@@ -89,6 +89,22 @@ and was removed. No TASK-010 product edits were mixed into correction. Original
 review/evidence remain unchanged. Return to original reviewer/1; acceptance is
 pending. TASK-006/TASK-018 remain open; owner LICENSE preserved.
 
+### R3 corrected submission, developer/1, 2026-11-27
+
+Product `de3c0221410b557d280c6cea69c53a302be2bb69` (with `8e40ec0`) binds
+prepared index/import proof to serialized final spawn and read-only native cursor
+verification. Recorded mapped writers, unresolved/orphaned imports and nested
+history-timeout classification have focused regressions. R1/R2/R3 reproductions
+now block. [Round-3 report and evidence](../../../../probes/TASK-009/round3/report.md).
+Local macOS: 725 portable passes, zero skips, actual branch 86.98%; lint/format,
+requirements, build, 23 distribution checks and package/source equality pass.
+Final exact-commit Docker Linux: 725 portable passes, zero skips, actual branch
+86.89%; Ruff passes, no mounts/test networks and container removed. Earlier
+unsubmitted 8e40 verification is retained separately. Returned to original
+reviewer/1; independent acceptance is pending.
+TASK-010 draft is preserved at 2bc9408 and only its three paths restored at
+a0b9490 before correction. Root owner LICENSE is untouched; TASK-006/TASK-018 open.
+
 ## Review
 
 Record independent findings and acceptance or rejection.

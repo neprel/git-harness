@@ -1,0 +1,68 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_older_recorded_writer_blocks_switch_to_third_harness[True-6] _______
+
+context = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1773/test_old...blo0/work')), <test_run_command.RunHarness object at 0x103d0dc70>, <test_run_command.RunHarness object at 0x103d0d9d0>)
+workspace = <tests.support.workspace.Workspace object at 0x104ee4b90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104ee6870>
+available = True, code = 6
+
+    @pytest.mark.parametrize("available,code", [(True, 6), (None, 5)])
+    def test_older_recorded_writer_blocks_switch_to_third_harness(
+        context, workspace, monkeypatch, available, code
+    ):
+        from git_harness.harnesses.base import Activity, ProbeResult
+    
+        target, a, b = context
+        store = saved(context)
+        result = synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+        a.append("A", new_turn("canonical source advances beyond old beta mapping"))
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
+        b.probe = lambda _: ProbeResult(
+            available, Activity.BUSY if available else Activity.UNKNOWN, "older mapped writer"
+        )
+        gamma = RunHarness("gamma", workspace.root / "native", target)
+        monkeypatch.setitem(HARNESSES, "gamma", gamma)
+        before = store.index_path.read_bytes()
+>       assert invoke(target, "--harness", "gamma") == code
+E       AssertionError: assert 0 == 6
+E        +  where 0 = invoke(Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1773/test_olde...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1773/test_older_recorded_writer_blo0/work')), '--harness', 'gamma')
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_run_command.py:587: AssertionError
+----------------------------- Captured stderr call -----------------------------
+warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.
+______ test_older_recorded_writer_blocks_switch_to_third_harness[None-5] _______
+
+context = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1773/test_old...blo1/work')), <test_run_command.RunHarness object at 0x104d8cb30>, <test_run_command.RunHarness object at 0x104d8ec90>)
+workspace = <tests.support.workspace.Workspace object at 0x103d0da60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103d0de50>
+available = None, code = 5
+
+    @pytest.mark.parametrize("available,code", [(True, 6), (None, 5)])
+    def test_older_recorded_writer_blocks_switch_to_third_harness(
+        context, workspace, monkeypatch, available, code
+    ):
+        from git_harness.harnesses.base import Activity, ProbeResult
+    
+        target, a, b = context
+        store = saved(context)
+        result = synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+        a.append("A", new_turn("canonical source advances beyond old beta mapping"))
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
+        b.probe = lambda _: ProbeResult(
+            available, Activity.BUSY if available else Activity.UNKNOWN, "older mapped writer"
+        )
+        gamma = RunHarness("gamma", workspace.root / "native", target)
+        monkeypatch.setitem(HARNESSES, "gamma", gamma)
+        before = store.index_path.read_bytes()
+>       assert invoke(target, "--harness", "gamma") == code
+E       AssertionError: assert 0 == 5
+E        +  where 0 = invoke(Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1773/test_olde...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1773/test_older_recorded_writer_blo1/work')), '--harness', 'gamma')
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_run_command.py:587: AssertionError
+----------------------------- Captured stderr call -----------------------------
+warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.
+=========================== short test summary info ============================
+FAILED tests/integration/test_run_command.py::test_older_recorded_writer_blocks_switch_to_third_harness[True-6]
+FAILED tests/integration/test_run_command.py::test_older_recorded_writer_blocks_switch_to_third_harness[None-5]
+2 failed, 35 deselected in 0.82s

@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_history_writer_timeout_is_not_reported_as_duplicate_launch ________
+
+context = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1778/test_his..._is0/work')), <test_run_command.RunHarness object at 0x1034d5c40>, <test_run_command.RunHarness object at 0x1034d5a30>)
+
+    def test_history_writer_timeout_is_not_reported_as_duplicate_launch(context):
+        target, a, b = context
+        store = saved(context)
+        store.enable()
+        before = store.index_path.read_bytes()
+        with store.writer(timeout=1):
+>           assert invoke(target, "--timeout", "10ms") == 5
+E           AssertionError: assert <ExitCode.CONFLICT: 6> == 5
+E            +  where <ExitCode.CONFLICT: 6> = invoke(Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1778/test_hist...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1778/test_history_writer_timeout_is0/work')), '--timeout', '10ms')
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_run_command.py:637: AssertionError
+----------------------------- Captured stderr call -----------------------------
+launch_busy: another launch is in progress
+=========================== short test summary info ============================
+FAILED tests/integration/test_run_command.py::test_history_writer_timeout_is_not_reported_as_duplicate_launch
+1 failed, 39 deselected in 1.21s
