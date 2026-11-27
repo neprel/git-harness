@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-018 remains assigned to developer/1; hosted portable and Linux native foundation checks pass, while full native acceptance remains pending. AS-003 corrections are submitted to original reviewer/1 at `tasks/review/reviewer/1/AS-003.md` (correction `0288a70`, submission `d50fa8c`). Independent acceptance is pending; round 1 rejection history is preserved. Reviewer is reviewer/1.
+AS-001, AS-002, AS-003, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 is assigned to developer/1 for shared delivery and safe tmux fallback; reviewer/1 performs independent acceptance. AS-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/AS-SPEC-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -79,3 +79,7 @@ Reviewer rejected the submission for two reproduced product defects and the inte
 ## AS-003 corrected submission, 2026-11-27
 
 Developer returned both product fixes and corrected interpreter evidence to the original reviewer. Developer reports 359 portable tests and 23 clean distribution checks passing under Python 3.12.13. Evidence and prior review remain linked in the task. AS-004 stays blocked until the task reaches done/. No manager acceptance.
+
+## AS-003 acceptance and AS-004 assignment, 2026-11-27
+
+Reviewer independently accepted correction `0288a70` and moved AS-003 to done/. Both product findings and metadata were verified corrected; 359 tests and 23 distribution checks passed. AS-004 is now assigned to developer/1, reviewed by reviewer/1. AS-005 and AS-008 are also dependency-eligible but remain unassigned to keep one implementation at a time in the shared checkout. No new requirement or dependency changes. AS-018 remains open.
