@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 is assigned to developer/1 for canonical history storage. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 product `c10da1c` is submitted to original reviewer/1 for canonical history storage acceptance. TASK-006 is the active developer/1 implementation. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -149,3 +149,7 @@ Reviewer accepted TASK-005 at `37701d8`, with independent 449-test macOS and act
 ## TASK-006 scheduled next assignment, 2026-11-27
 
 TASK-008 product `3675311` passes developer macOS checks (549 tests, reported actual branch coverage 85.79%); final Docker Linux verification is still running and no submission/acceptance is claimed. Manager assigned TASK-006 to developer/1 to start only after TASK-008 verification and review submission. Dependencies TASK-004/TASK-005 are accepted. Keep one implementation active and isolate review at exact revisions. Returned corrections retain priority. TASK-007/TASK-010 stay unassigned; TASK-018 remains open.
+
+## TASK-008 submission and TASK-006 start, 2026-11-27
+
+TASK-008 is in `tasks/review/reviewer/1/` (submission `f26702e`, final product `c10da1c`). Developer reports 555 portable passes on macOS/Docker Linux, actual branch coverage 85.86%/85.73%, Linux focused 106, and 23 distribution checks. Evidence is linked in the task. Independent acceptance is pending. TASK-006 may now start under its existing assignment, with one implementation active and exact-revision isolated review. Returned TASK-008 corrections retain priority at a safe separate boundary. TASK-009 remains blocked on TASK-008; TASK-018 remains open.
