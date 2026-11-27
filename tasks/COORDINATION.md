@@ -201,3 +201,7 @@ Reviewer returned TASK-009 to original developer/1: R1 valid run/init handoff wi
 ## TASK-009 corrected submission and TASK-010 continuation, 2026-11-27
 
 Developer returned R1/R2 correction `b3f6e70` to original reviewer/1 at `94673a7`. Exact-commit macOS/Linux evidence reports 708 passes, actual branch 87.20%/87.11%, lint/build and 23 distribution checks. Original reproduction now refuses both unsafe transitions with zero R2 destination writes. Evidence: `probes/TASK-009/round2/report.md`. Independent acceptance is pending. TASK-010 resumes as sole implementation; future corrections retain priority at a safe separate boundary. TASK-006 policy and TASK-018 native gates remain open.
+
+## TASK-009 stale prepared-history race, 2026-11-27
+
+Reviewer verified R1/R2 corrections but reproduced R3: canonical history advances during adapter launch planning while PreparedLaunch still refers to the prior revision/materialization. Final guard accepts the newer stable history without matching the prepared boundary. Formal return is pending. Manager requested safe TASK-010 boundary and correction priority; launch must prove prepared canonical revision/projection/cursor remains current under writer serialization or conflict/safely replan. No stale launch or guessed native retry is authorized. Existing final-sync requirements apply; no specification change.
