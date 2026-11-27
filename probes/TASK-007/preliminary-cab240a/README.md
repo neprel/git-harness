@@ -1,0 +1,2 @@
+Exact cab240a preliminary verification: 873 tests pass on each macOS 3.11/3.12/3.13 and Linux. Lint/build/29 distribution checks plus installed timer subset passed. Additional submicrosecond timestamp duplicate found before submission; these original results do not verify the later precision correction. See ../timestamp-precision-before.json.
+The archived driver retains its original parent output paths; use ../linux-verify.py for final reproduction, not this historical script.

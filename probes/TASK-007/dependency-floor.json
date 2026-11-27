@@ -1,0 +1,13 @@
+{
+  "existing_floor_before": ">=6",
+  "approved_floor_after": ">=7.0.0",
+  "resolved_croniter_before": "7.0.0",
+  "resolved_croniter_after": "7.0.0",
+  "all_resolved_package_metadata_unchanged": true,
+  "package_count": 16,
+  "approval": "TASK-007 dependency-floor approval",
+  "sources": [
+    "https://github.com/pallets-eco/croniter/blob/7.0.0/CHANGELOG.rst",
+    "https://docs.python.org/3.12/library/zoneinfo.html"
+  ]
+}

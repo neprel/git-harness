@@ -20,15 +20,15 @@ Implement cron and elapsed interval schedules with shared worker lifecycle.
 
 ## Acceptance criteria
 
-- [ ] Cron and interval validation and timezone/DST tests pass.
-- [ ] Ticks coalesce and never replay unbounded backlog.
-- [ ] Background, stop and timeout behavior match watcher.
+- [x] Cron and interval validation and timezone/DST tests pass.
+- [x] Ticks coalesce and never replay unbounded backlog.
+- [x] Background, stop and timeout behavior match watcher.
 
-- [ ] Implement timer in works/src/git_harness/commands/timer.py; reuse works/src/git_harness/delivery.py and works/src/git_harness/processes.py.
+- [x] Implement timer in works/src/git_harness/commands/timer.py; reuse works/src/git_harness/delivery.py and works/src/git_harness/processes.py.
 
-- [ ] Test timer defaults, required schedule selection and explicit overrides from FEATURE-001 R6.
+- [x] Test timer defaults, required schedule selection and explicit overrides from FEATURE-001 R6.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
 ## Execution
 
@@ -70,3 +70,41 @@ is authorized. Keep metadata and uv lock requirements consistent. Document/test
 actual 7.0.0 gap/fold semantics (including distinct UTC fold instants), rather than
 claiming one universal cron policy. Original reviewer verifies evidence, minimum,
 all supported Python versions and macOS/Linux timer tests before acceptance.
+
+### Implemented verification boundary, developer/1, 2026-11-27
+
+Product cab240ab77fa0bcfe01f5e05bee78e0ce3c7c7b8: initial873 macOS portable
+passes, actual branch88.26%, no skips/one native deselection; lint/format/map pass.
+Full TZif alias identity, documented croniter DST, latest one-pending-tick policy,
+real fake-adapter foreground/background/Ctrl+C/stop/offline/uncertain/owner-removal
+checks are implemented. Existing dependency floor approval applied with all
+resolved package data unchanged. Exact-commit all-supported-Python macOS, Docker
+Linux and distribution verification in progress; not submitted or accepted.
+
+### Timestamp precision correction before submission
+
+Exact cab240a passed all 873 tests on each supported macOS interpreter and Linux,
+lint/build/29 distribution checks and installed timer tests. These results are
+preserved under probes/TASK-007/preliminary-cab240a/. Additional review reproduced
+submicrosecond intervals rounding multiple due ticks to one UTC timestamp. The
+correction coalesces represented instants without a new public minimum or changing
+monotonic phase. New regression and final exact-source verification are required
+before submission; no acceptance claim.
+
+Precision correction product04a3b94836d6be62cfc8a4546e66fc84eee9c7a4 (series
+cab240a) passes54 focused checks. Final all-supported-Python macOS, Linux and
+installed artifact checks are now running against this exact immutable source.
+
+### Verified submission, developer/1, 2026-11-27
+
+Final product `04a3b94836d6be62cfc8a4546e66fc84eee9c7a4` (series cab240a).
+All 876 portable tests pass on macOS Python 3.11.15/3.12.13/3.13.0 and actual
+Docker Linux Python 3.12.12; zero skips, one native deselection. Actual branch
+88.28% macOS /88.20% Linux. Lint/format/map/build/source equality, 29 clean
+distribution checks and 69 installed timer/worker checks pass on Python 3.13.0.
+Linux has no mounts/test networks/capabilities and is removed. Approved existing
+croniter floor applied with resolved package data unchanged. [Final report and
+evidence](../../../../probes/TASK-007/report.md). Original draft, experiment
+provenance and preliminary evidence preserved. All criteria developer-verified;
+return to original reviewer/1 for independent acceptance. TASK-006/018 remain
+open; root LICENSE preserved, no native/inference/publication claim.

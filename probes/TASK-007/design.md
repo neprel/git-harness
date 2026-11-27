@@ -22,3 +22,27 @@ Actual local 7.0.0 probes show Berlin 02:30 spring-gap -> 03:00 (+02:00), and fa
 02:30 twice with distinct UTC instants; New York 01:30 behaves similarly at fall.
 Preserve this native dependency behavior, compare UTC instants, and test it.
 Probe data and final verification will be linked here. No new dependency.
+
+## Existing dependency floor investigation
+
+The declared croniter>=6 currently permits6.0.0, although uv.lock already selects
+7.0.0. Isolated version-specific probes show6.0.0 returns Berlin03:30 for a
+02:30 schedule after fall-back and introduces an extra wrong-hour next-day match
+after spring-forward. New York similarly drifts to02:30 after fall-back for01:30.
+These are nonmatching wall-clock schedules, not only a choice about missing/folded
+minutes. Version7.0.0 produces correct normal-day times and distinct fold UTC
+instants. See croniter-6.json, croniter-7.json and reproducible croniter-probe.py.
+Request manager approval to raise the existing dependency floor to>=7.0.0; no
+additional dependency or lock version change. Do not change floor before reply.
+
+## Implementation verification boundary
+
+TASK-010 independently accepted at f47fc50. Timer product cab240a implements
+scheduling, full TZif identity, bounded common WorkerSession/lifecycle and real
+synthetic worker checks. Initial macOS873 portable tests pass, actual branch88.26%,
+no skips/one native deselection. Lint/format/requirements pass. The existing croniter
+floor>=7.0.0 was manager-approved; all16 resolved package metadata/versions/hashes
+remain identical (dependency-floor.json). Exact-commit supported macOS Python
+3.11/3.12/3.13, actual Docker Linux and distribution checks are now pending.
+No submission/acceptance/native/inference claim. Native TASK-011 starts only after
+TASK-007 final verification/submission. Root LICENSE preserved.
