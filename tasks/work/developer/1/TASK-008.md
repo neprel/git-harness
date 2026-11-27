@@ -61,3 +61,14 @@ original reviewer/1 for independent acceptance.
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Round 1, reviewer/1, 2026-11-27 — rejected
+
+Reviewed exact product c10da1c in an isolated archive. 555 macOS portable tests,
+lint/format/workflows/builds and 23 distribution checks pass independently.
+Confirmed missing deliberate first-source transition after an empty A checkpoint:
+B checkpoint and import are both blocked despite zero canonical events.
+Required correction and reproduction: [review.md](../../../../probes/TASK-008/review.md).
+Return to original developer/1 at the available TASK-006 boundary; resubmit to
+reviewer/1. Preserve cursor/loss history and nonempty divergence guards. TASK-018
+remains open; root LICENSE untouched. Independent Linux rerun evidence follows.
