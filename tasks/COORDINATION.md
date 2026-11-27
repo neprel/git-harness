@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-AS-001, AS-002, AS-003, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 is returned to original developer/1 for round 1 correction (`5927095`); acceptance remains pending. AS-005 is assigned to developer/1 for worker records and selective stop. AS-018 remains assigned and open for full native acceptance.
+AS-001, AS-002, AS-003, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 correction `9973bdb` is resubmitted to original reviewer/1 at `tasks/review/reviewer/1/AS-004.md` (`8834554`); acceptance remains pending. AS-005 is assigned to developer/1 for worker records and selective stop. AS-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/AS-SPEC-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -16,7 +16,7 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 1. AS-019 is completed and independently accepted.
 2. Physical folder move is complete. Owner said “start from handoff” from the renamed checkout on 2026-11-27.
-3. AS-003 is accepted. AS-004 correction is prioritized at a safe AS-005 boundary; AS-018 remains open for its native gates.
+3. AS-003 is accepted. AS-004 correction is in independent review; AS-005 implementation resumes; AS-018 remains open for its native gates.
 4. Then follow the existing dependency graph through AS-016.
 
 A dependency is satisfied only in done/. Keep one developer implementation at a time in this checkout. Concurrent review tests require an isolated exact-revision checkout. Wake idle agents through native Codex messaging when eligible work exists.
@@ -95,3 +95,7 @@ Reviewer reported a reproduced post-paste descriptor-read failure classified as 
 ## AS-004 formal return, 2026-11-27
 
 Reviewer returned AS-004 at `5927095` with required post-paste uncertainty classification and typed safe-terminal verification clarification; details and reproduction are in `probes/AS-004/review.md`. The contract must distinguish empty input before paste from the expected pasted input before submit, while rejecting unrelated input and approvals. These are implementation details within approved FEATURE-003 safety requirements; no new product requirement is authorized. Original executor/reviewer and task dependencies remain unchanged. AS-005 work is preserved at a coordinated boundary.
+
+## AS-004 corrected submission and AS-005 continuation, 2026-11-27
+
+Developer preserved the unverified worker draft under `probes/AS-005/` at `c48e135`, restored product processes.py, then submitted AS-004 correction `9973bdb` to original reviewer (`8834554`). Reported verification: 406 portable passes, no skips, 97.80% combined coverage and 23 distribution checks. Typed expected-input verification and post-paste uncertain results await independent acceptance. Developer resumes AS-005 under its existing assignment while review runs in isolation; any further AS-004 correction retains priority at a safe boundary. AS-018 remains open.
