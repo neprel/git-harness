@@ -67,3 +67,20 @@ revision as well as the new R3 script. No shared TASK-010 WIP was tested.
 The exact-snapshot Docker rerun remains active; evidence will be retained
 separately. Native/hosted TASK-018 gates remain open. Root LICENSE, product code
 and executor evidence were not modified during review.
+
+## Independent Linux completion
+
+The separate exact b3f6e70 Docker rerun completed successfully: all 708 portable
+tests, no skips/one native deselection, Linux aarch64/Python 3.12.12; actual branch
+87.11%, combined coverage 92.53%; Ruff passes. Exact image and source snapshot
+digests match correction evidence. No host mounts or connected test networks;
+container removal confirmed. R1/R2 remain resolved; R3 still requires correction.
+
+Independent evidence retained without overwriting executor output:
+[verification](review-round2-linux-verification.json),
+[commands](review-round2-linux-commands.json),
+[coverage](review-round2-linux-coverage.json),
+[portable](review-round2-linux-portable.log),
+[Ruff](review-round2-linux-ruff.log), [sync](review-round2-linux-sync.log).
+The submitted driver ran with only its EVIDENCE path redirected. This is Linux
+core-runtime verification, not native or hosted TASK-018 gate acceptance.
