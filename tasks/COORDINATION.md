@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-018 remains assigned to developer/1; hosted portable and Linux native foundation checks pass, while full native acceptance remains pending. AS-003 is assigned and eligible after owner continuation from the renamed checkout. Reviewer is reviewer/1.
+AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-018 remains assigned to developer/1; hosted portable and Linux native foundation checks pass, while full native acceptance remains pending. AS-003 is submitted to reviewer/1 at `tasks/review/reviewer/1/AS-003.md` (implementation `d698f1a`, submission `32fdce2`). Independent acceptance is pending. Reviewer is reviewer/1.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/AS-SPEC-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -67,3 +67,7 @@ Owner explicitly instructed manager to bootstrap the restarted peers through tmu
 Native discovery now confirms both restarted peer threads active with launch directories in the renamed checkout. Current IDs are in Communication above. AS-003 may proceed after the native identity round trip. The old thread relocation/instruction blocker does not apply to these new sessions.
 
 Both restarted peers reported their role, new launch directory and current CODEX_THREAD_ID through native messaging. Manager confirmed the native round trip from `agents/manager/1/` and authorized developer/1 to proceed with AS-003. Reviewer/1 waits for submitted work. No remaining relocation blocker.
+
+## AS-003 review submission, 2026-11-27
+
+Developer reports 356 portable tests, zero skips, 98.97% combined coverage and 23 clean distribution checks passing. Evidence is linked in the submitted task. Reviewer was notified by developer. Verification metadata reports Python 3.9.6 despite the Python >=3.11 product contract; manager requested clarification through the original reviewer/developer, without changing acceptance state. AS-004 is the planned next assignment after AS-003 reaches done/. No unassigned task is currently eligible. AS-018 remains open.
