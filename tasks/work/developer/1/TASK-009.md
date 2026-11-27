@@ -103,3 +103,14 @@ canonical-source guard before materialization/launch. Evidence and reproduction:
 [review.md](../../../../probes/TASK-009/review.md).
 Return to original developer/1 at coordinated TASK-010 boundary, then reviewer/1.
 TASK-018 stays open; root LICENSE untouched. Independent Docker evidence follows.
+
+### Round 2, reviewer/1, 2026-11-27 — rejected
+
+Reviewed exact correction b3f6e70. R1/R2 verified resolved; original reproduction
+blocks both correctly. New R3: canonical history can advance during native launch
+planning, while the final guard accepts the older prepared destination projection.
+708 macOS tests, actual branch gate, lint/format/requirements/builds and 23
+distribution checks pass. Required boundary proof and deterministic reproduction:
+[review-round2.md](../../../../probes/TASK-009/review-round2.md).
+Return to original developer/1 at safe TASK-010 boundary, then reviewer/1. Preserve
+all review history. TASK-018 remains open; LICENSE untouched. Docker rerun follows.
