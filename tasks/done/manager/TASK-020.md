@@ -37,9 +37,9 @@ FEATURE-001–011 names already satisfy the convention. No product requirement c
 Manager/1 and both peers coordinated a pause through native messaging. Reviewer
 confirmed quiescence; developer confirmed no running test/build/worker writers and
 preserved the unverified TASK-005 draft in place. No task assignment changed.
-Evidence: [findings](../../../../probes/TASK-020/findings.md),
-[baseline](../../../../probes/TASK-020/baseline.json), and
-[verification](../../../../probes/TASK-020/verification.json).
+Evidence: [findings](../../../probes/TASK-020/findings.md),
+[baseline](../../../probes/TASK-020/baseline.json), and
+[verification](../../../probes/TASK-020/verification.json).
 Reproduce from repository root: `python3 probes/TASK-020/verify.py`.
 TASK-005 and TASK-018 remain open; implementation stays paused until acceptance.
 
@@ -53,3 +53,14 @@ No paused developer product changes or owner LICENSE are included in the commit.
 
 Independent reviewer/1 records acceptance or returns corrections to manager/1.
 Accepted location: tasks/done/manager/TASK-020.md.
+
+### Accepted, reviewer/1, 2026-11-27
+
+Independently reviewed migration `cb96d8c` and submission `6afff13` against the
+recorded paused baseline. All criteria pass: original task/probe mapping,
+metadata/history/lifecycle preservation, 43 unchanged graph edges, resolving
+identifiers/links, protected evidence and paused owner/developer bytes.
+Audit passed; expected baseline Git hashes also independently recomputed.
+Evidence: [review](../../../probes/TASK-020/review.md).
+Move to tasks/done/manager/. TASK-005/TASK-018 remain open; no product behavior
+or native support is accepted by this administrative review. LICENSE preserved.
