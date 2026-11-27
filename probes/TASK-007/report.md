@@ -49,7 +49,7 @@ and [Python ZoneInfo data/constructors](https://docs.python.org/3.12/library/zon
 One latest pending tick defers while busy/waiting/unknown unless native queue
 safety is proved. Checks run on the configured monotonic interval and immediately
 before send. Continuous confirmed offline time has the configured budget; unknown
-breaks that evidence, zero stops immediately and never waits indefinitely. Same-
+breaks that evidence, zero stops immediately and `never` disables the deadline. Same-
 owner reconnection resumes pending work. Owner removal/change exits. Uncertain
 admission exits without automatic resend. Notifications are one UTF-8 JSON object
 with scheduled UTC timestamp and an omitted message when absent; no timer.idle.
@@ -121,7 +121,7 @@ adapted from the unaccepted TASK-006 experiment af366d2, then independently test
 for this task. No watcher implementation, watchdog floor or own-log policy was
 restored. TASK-006 remains pending. [Initial design/provenance](design.md).
 
-The initial unverified draft8ca2f17 and four-path restoration79e7ffe preserved a
+The initial unverified draft 8ca2f17 and four-path restoration 79e7ffe preserved a
 safe boundary for accepted TASK-010 corrections. It resumed only its exact patch.
 Initial cab240a verification is unchanged under [preliminary-cab240a](preliminary-cab240a/README.md).
 The additional [timestamp duplicate reproduction](timestamp-precision-before.json)
