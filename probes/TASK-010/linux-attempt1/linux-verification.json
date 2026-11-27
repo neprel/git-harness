@@ -1,0 +1,25 @@
+{
+  "task": "TASK-010",
+  "revision": "6359bb5d798de21a3d1ebf7346b219211943bc4c",
+  "image": "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "host_source_writable_mounts": false,
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "result": "incomplete",
+  "image_id": "sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "image_architecture": "arm64",
+  "image_os": "linux",
+  "image_repo_digests": [
+    "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58"
+  ],
+  "snapshot_sha256": "625b661152ed205edaa3c400c5078dba0b3e362b1145980e6b42a84f1ca56790",
+  "mounts": [],
+  "test_networks": {},
+  "runtime": {
+    "python": "3.12.12",
+    "architecture": "aarch64",
+    "kernel": "7.2.12-orbstack-00394-gbecdd6130068",
+    "platform": "linux"
+  },
+  "container_removed": true
+}

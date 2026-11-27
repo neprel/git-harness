@@ -20,16 +20,16 @@ Implement works/src/git_harness/commands/config.py and works/src/git_harness/com
 
 ## Acceptance criteria
 
-- [ ] Repeated config does not duplicate or overwrite unrelated settings.
-- [ ] Custom config directory and nested targets work.
-- [ ] Prime stays under 200 words.
-- [ ] Trust and timeout requirements documented.
+- [x] Repeated config does not duplicate or overwrite unrelated settings.
+- [x] Custom config directory and nested targets work.
+- [x] Prime stays under 200 words.
+- [x] Trust and timeout requirements documented.
 
-- [ ] Config has no concrete harness installation branches; a fake harness provides its own resources.
+- [x] Config has no concrete harness installation branches; a fake harness provides its own resources.
 
-- [ ] Test selective hook merge, preserve unrelated entries and reject invalid existing configuration. Do not package JSON configuration templates.
+- [x] Test selective hook merge, preserve unrelated entries and reject invalid existing configuration. Do not package JSON configuration templates.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
 ## Execution
 
@@ -44,6 +44,26 @@ resume details and a product-only patch. Config command/adapters are unchanged;
 no config was installed. Restore only these unaccepted product paths to the
 TASK-009 baseline in a separate ordinary commit before correction; no history
 rewrite or owner LICENSE change. Task remains incomplete, not submitted.
+
+### Resumed implementation, developer/1, 2026-11-27
+
+TASK-009 is independently accepted at 2beae6d. Restored only the three preserved
+TASK-010 paths from their exact patch; its newer launch/history corrections remain
+intact. Common config/prime, generic owned file/array/resource edits and isolated
+runtime version/origin/code guard are implemented. Default supported selection
+follows manager's FEATURE-001 interpretation; explicit unsupported fails preflight.
+[Resume/contract notes](../../../../probes/TASK-010/resume-notes.md).
+Product commit: `6359bb5d798de21a3d1ebf7346b219211943bc4c`.
+[Final report and evidence](../../../../probes/TASK-010/report.md): all 807 portable
+tests pass on macOS arm64/Python 3.12.13 and actual Docker Linux aarch64/Python
+3.12.12; zero skips, one deliberate native deselection. Actual branch coverage
+87.81%/87.73%. Ruff/format/requirements/build/source-artifact checks and all 29
+clean distribution checks pass. The Docker driver provisions the existing Git
+prerequisite in its image; actual tests have no mounts/network/capabilities and
+container removal is confirmed. Prior missing-Git/setup attempts remain linked.
+No native support/acceptance claim, owner configuration install, new runtime
+dependency, paid inference or publication. Root LICENSE preserved. All task criteria
+are developer-verified; independent review remains required.
 
 ## Review
 

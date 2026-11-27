@@ -1,0 +1,26 @@
+Using CPython 3.12.12 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+Resolved 16 packages in 0.78ms
+   Building git-harness @ file:///workspace/works
+Downloading pygments (1.2MiB)
+Downloading ruff (9.8MiB)
+      Built git-harness @ file:///workspace/works
+ Downloaded pygments
+ Downloaded ruff
+Prepared 15 packages in 4m 09s
+Installed 15 packages in 49ms
+ + coverage==7.17.5
+ + croniter==7.0.0
+ + git-harness==0.1.0 (from file:///workspace/works)
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + python-dateutil==4.0.0
+ + ruff==0.17.6
+ + tzdata==2026.6
+ + unique-namer==1.6.2
+ + watchdog==7.1.1
