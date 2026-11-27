@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, TASK-010, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is independently accepted at `2beae6d`; TASK-010 correction `ea062d8` is independently accepted at `f47fc50`; TASK-007 is active and TASK-011 is assigned next. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, TASK-010, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is independently accepted at `2beae6d`; TASK-010 correction `ea062d8` is independently accepted at `f47fc50`; TASK-007 final `04a3b94` is submitted to original reviewer/1 and TASK-011 is active. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -245,3 +245,7 @@ Reviewer accepted TASK-010 at `f47fc50`: exact `ea062d8`, independent 820 tests 
 ## TASK-007 croniter minimum approval, 2026-11-27
 
 Manager inspected isolated 6.0.0/7.0.0 cron probes and existing lock. Approved raising only the existing declared minimum to >=7.0.0 to avoid demonstrated DST wrong-hour/extra-match regressions; resolved version remains 7.0.0. No new dependency or product requirement change. Task records actual gap/fold semantics and independent reviewer verification. TASK-007 remains active; TASK-011 is scheduled next, TASK-006 policy and TASK-018 remain open.
+
+## TASK-007 submission and TASK-011 start, 2026-11-27
+
+Timer final `04a3b94` (series `cab240a`) is submitted at `8b92423`, with report wording correction `f9c28a6`. Developer evidence: 876 passes on macOS Python 3.11/3.12/3.13 and Docker Linux, actual branch 88.28%/88.20%, lint/build/map/source equality, 29 distribution and 69 installed timer/worker checks. Submicrosecond represented-timestamp coalescing and approved croniter >=7.0.0 have final tests; resolved packages unchanged. Evidence: `probes/TASK-007/report.md`. Independent acceptance pending. TASK-011 Codex adapter now starts as sole implementation under its existing assignment, using isolated native mock-provider tests, no paid inference or user session access. TASK-007 corrections retain priority; TASK-006 policy and TASK-018 remain open.
