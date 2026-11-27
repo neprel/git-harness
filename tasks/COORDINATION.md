@@ -99,3 +99,7 @@ Reviewer returned AS-004 at `5927095` with required post-paste uncertainty class
 ## AS-004 corrected submission and AS-005 continuation, 2026-11-27
 
 Developer preserved the unverified worker draft under `probes/AS-005/` at `c48e135`, restored product processes.py, then submitted AS-004 correction `9973bdb` to original reviewer (`8834554`). Reported verification: 406 portable passes, no skips, 97.80% combined coverage and 23 distribution checks. Typed expected-input verification and post-paste uncertain results await independent acceptance. Developer resumes AS-005 under its existing assignment while review runs in isolation; any further AS-004 correction retains priority at a safe boundary. AS-018 remains open.
+
+## Owner-approved explicit tmux Enter, 2026-11-27
+
+Owner explicitly required Enter after tmux paste and requested specification wording. FEATURE-003 R3 now states separate Enter after verified paste and prompt readiness; paste alone is not completed delivery. Change record: `specs/changes/AS-SPEC-003-tmux-submit/CHANGE.md`. Existing AS-004 code already sends Enter after expected-input verification. Original reviewer is asked to verify sequence and uncertainty behavior before AS-004 acceptance and clarification archival. No manager product changes.
