@@ -257,3 +257,7 @@ Reviewer accepted TASK-007 at `5ff9e3a`: exact `04a3b94`, independently reproduc
 ## TASK-011 candidate Codex pin approval, 2026-11-27
 
 Manager approved only the Codex native candidate test/provisioning pin and integrity lock update to 0.165.0, keeping other clients/Node fixed. Recorded release-source Git blobs/SHA-256 verified; 0.144.4 lacks required Queue/SessionEnd implementations, 0.165.0 source contains them. This is test selection, not native compatibility approval. Preserve old source/fixtures/evidence unchanged and verify actual isolated mock-provider behavior/egress auditing before support claims. Original reviewer verifies exact pins and resulting native evidence. TASK-006 own-log policy and TASK-018 remain open.
+
+## TASK-011 failed emulated audit and native arm64 route, 2026-11-27
+
+Local amd64 emulation passed external-denial probes but failed positive syscall capture; developer correctly launched no native client and removed the container. Manager approved a generic positive audit self-check plus Codex-only native Linux arm64 provisioning using unchanged Node22.19.0 and existing locked Codex0.165.0 arm64 artifact, with official checksums. Native execution remains blocked until actual loopback capture/child audit and external denial are proved. No audit bypass, other-client version change, hosted-x64 removal, or support claim. Evidence stays under probes/TASK-011; original reviewer verifies with native adapter submission. TASK-018 remains open.

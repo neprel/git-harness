@@ -82,3 +82,13 @@ acceptance remains open; this is not a complete TASK-018 submission.
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Native audit positive control follow-up, manager/1, 2026-11-27
+
+TASK-011 found local x86_64 emulation can run a child loopback connection while
+strace records no connect. No native client was launched. Manager approved generic
+positive audit verification and Codex Linux arm64 test provisioning under TASK-011
+with unchanged Node/client versions. Empty audit is not evidence of confinement;
+verify actual loopback capture and denied external paths before native execution.
+Keep hosted x64 gates intact, preserve earlier evidence, and independently verify
+new infrastructure/platform limits before claiming native compatibility.

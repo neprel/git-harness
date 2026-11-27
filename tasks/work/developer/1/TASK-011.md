@@ -64,3 +64,30 @@ bootstrap, egress denial/auditing, hooks/timeout/queue/resume in isolated pinned
 tests before capability claims or acceptance. No requirement waiver, runtime Python
 dependency, paid inference or publication is authorized. Reviewer/1 verifies the
 pin/integrities and native behavior with TASK-011; TASK-018 remains open.
+
+### Verified audit prerequisite limitation
+
+Candidate pin update bdf36bb passes ten provisioning tests; old lock/fixtures and
+other client/Node versions preserved. amd64 Docker network confinement passes,
+but actual strace misses a synthetic loopback connect despite child success.
+Native launch is refused; probe result unavailable/exit4, container removed.
+[Evidence](../../../../probes/TASK-011/findings.md). Requested generic positive
+audit self-check and native arm64 provisioning using the same verified versions;
+no unconfined fallback or native support claim.
+
+### Positive audit and native arm64 test infrastructure, manager/1, 2026-11-27
+
+Approved a generic positive syscall-audit self-check before any native client
+execution and Linux arm64 provisioning for the approved Codex 0.165.0 candidate.
+Use the same Node 22.19.0 version and verify its official arm64 archive digest;
+use the already locked Codex arm64 artifact. Keep x86_64 provisioning/gates and
+other client versions unchanged, with unsupported architectures explicit for other
+clients until verified. No new runtime dependency or native-support claim.
+The amd64 emulation failed audit (successful synthetic loopback connection absent
+from strace), so preserve that evidence and do not launch clients on that route.
+Positive control must run through the actual confinement/audit path and capture
+known loopback network activity, including child tracing; missing/empty audit fails
+closed. Also retain verified external IPv4/IPv6/DNS denial and connection auditing
+for native tests. Record actual architecture/source/image and verify new native
+arm64 audit/isolation before client launch. Reviewer verifies infrastructure and
+Codex native results with TASK-011; TASK-018 stays open and x64 is unverified locally.
