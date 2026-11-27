@@ -66,3 +66,13 @@ no skips, one native deselection, 98.97% combined coverage, lint/workflows/build
 and 23 distribution checks pass. Prior submission/review evidence is preserved.
 AS-004 is unstarted until independent AS-003 acceptance in done/. AS-018 open;
 root LICENSE remains the sole owner modification. Await independent review.
+
+## AS-003 acceptance and AS-004 submission, 2026-11-27
+
+AS-003 independently accepted at 0288a70 and now in tasks/done/developer/.
+AS-004 was assigned by manager/1 and implemented at 3542e8b. Submitted task:
+tasks/review/reviewer/1/AS-004.md. Evidence probes/AS-004/findings.md and
+verification.json: 401 passes, no skips, one native deselection, 97.79% combined
+coverage, lint/workflows/builds and 23 distribution checks pass. Independent
+review remains required. Native adapters still unsupported; safe terminal proof
+defaults false. AS-018 remains open; root LICENSE preserved unstaged.
