@@ -1,0 +1,29 @@
+{
+  "task": "TASK-018",
+  "task_complete": false,
+  "cases": [
+    {
+      "actual_branch": 84.99,
+      "combined": 99.99,
+      "exit": 1
+    },
+    {
+      "actual_branch": 85,
+      "combined": 99.99,
+      "exit": 0
+    },
+    {
+      "actual_branch": 85.01,
+      "combined": 99.99,
+      "exit": 0
+    }
+  ],
+  "focused_ci_release_tests": 14,
+  "failures": 0,
+  "unexpected_skips": 0,
+  "ruff": "passed",
+  "format": "passed",
+  "workflow_changed": false,
+  "report_gate_changed": false,
+  "script_sha256": "da15f385215d81ea47e6c3b8f1d1d780f2bb90d982821960700cf944ef75a487"
+}

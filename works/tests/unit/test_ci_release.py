@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from scripts.report_ci import main as report_main
 from scripts.report_ci import summarize, verify_requirement_map
 from scripts.verify_release import release_identity, verify_owner_guards, verify_repository
 from tests.support.acceptance import CASES, CLIENTS, acceptance_nodes
@@ -159,3 +160,41 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     }
     assert "workflow_dispatch" in release["on"]
     assert "native-acceptance" not in release["jobs"]["build"]["needs"]
+
+
+@pytest.mark.parametrize("covered,expected", [(8499, 1), (8500, 0), (8501, 0)])
+def test_report_cli_enforces_actual_branch_floor_at_boundary(
+    tmp_path, monkeypatch, covered, expected
+):
+    junit = tmp_path / "junit.xml"
+    junit.write_text("<testsuites><testsuite><testcase/></testsuite></testsuites>")
+    coverage = tmp_path / "coverage.json"
+    coverage.write_text(
+        json.dumps(
+            {
+                "totals": {
+                    "num_branches": 10000,
+                    "covered_branches": covered,
+                    # A high combined percentage must not conceal a failed branch floor.
+                    "percent_covered": 99.99,
+                }
+            }
+        )
+    )
+    output = tmp_path / "summary.json"
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "report_ci.py",
+            "--junit",
+            str(junit),
+            "--coverage",
+            str(coverage),
+            "--output",
+            str(output),
+        ],
+    )
+    assert report_main() == expected
+    report = json.loads(output.read_text())
+    assert report["branch_coverage"] == covered / 100
+    assert report["tests"] == 1 and report["failures"] == report["errors"] == report["skipped"] == 0

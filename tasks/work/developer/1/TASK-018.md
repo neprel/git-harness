@@ -70,6 +70,15 @@ verify the existing gate's below-85 failure and exact-85 success with determinis
 fixture reports if not already covered; this is a verification check, not a new
 requirement. Full native acceptance remains pending as before.
 
+### Branch-floor verification, developer/1, 2026-11-27
+
+After TASK-009 submission, added deterministic CLI boundary tests for the existing
+report gate: 84.99% branch fails, exact 85.00% and 85.01% pass despite 99.99%
+combined coverage. All 14 CI/release unit checks, lint and formatting pass.
+[Evidence and reproduction](../../../../probes/TASK-018/branch-floor.md).
+No workflow or report-gate change, hosted run or publication. Full native/hosted
+acceptance remains open; this is not a complete TASK-018 submission.
+
 ## Review
 
 Record independent findings and acceptance or rejection.
