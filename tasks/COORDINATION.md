@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is independently accepted at `2beae6d`; TASK-010 is the active developer implementation. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is independently accepted at `2beae6d`; TASK-010 product `6359bb5` is submitted to original reviewer/1 (`a020ccd`); TASK-007 is the active developer implementation. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -221,3 +221,7 @@ Original reviewer accepted TASK-009 at `2beae6d` after exact final `de3c022` and
 ## TASK-007 scheduled after TASK-010, 2026-11-27
 
 TASK-010 product `6359bb5` has developer macOS 807-test, actual branch 87.81% and 29 clean distribution-check success; exact Docker Linux verification is still running, with no submission/acceptance claim. TASK-007 is assigned to developer/1 to start only after TASK-010 submission; its TASK-004/TASK-005 dependencies are accepted. Native adapters remain blocked on TASK-010 acceptance. Keep one implementation active and prioritize returned corrections. TASK-006 owner policy and TASK-018 stay open.
+
+## TASK-010 submission and TASK-007 start, 2026-11-27
+
+TASK-010 final evidence reports 807 macOS/Linux passes, actual branch 87.81%/87.73%, lint/build/source-artifact equality and 29 clean distribution checks. Disposable Linux image adds only the existing Git test prerequisite during setup; tests run without host mounts/network/capabilities and container removal is confirmed. Failed setup/missing-Git attempts are preserved. Task is in original reviewer queue at `a020ccd`, product `6359bb5`, independent acceptance pending. TASK-007 starts under existing assignment. Any neutral lifecycle code adapted from preserved TASK-006 experiments must be independently verified/reviewed within TASK-007; no wholesale watcher restoration or log-policy assumption. TASK-006 and TASK-018 remain open; native adapter tasks still await TASK-010 acceptance.
