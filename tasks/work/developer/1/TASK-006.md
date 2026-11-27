@@ -3,8 +3,8 @@ id: TASK-006
 title: Implement filesystem watcher
 role: developer
 review_role: reviewer
-developer: null
-reviewer: null
+developer: developer/1
+reviewer: reviewer/1
 priority: 1
 specs: ["git-harness/FEATURE-004", "git-harness/FEATURE-001"]
 depends_on: ["TASK-004", "TASK-005"]
@@ -33,7 +33,7 @@ Implement watchdog patterns, batching, event payloads and availability lifecycle
 
 ## Execution
 
-Record commit, test commands, results and limitations.
+Assigned by manager/1 as the next implementation after TASK-008 completes verification and is submitted to original reviewer/1. TASK-004 and TASK-005 are independently accepted; TASK-008 is not a dependency. Do not start two implementations at once. Follow FEATURE-004 R1/R3/R4 and FEATURE-001 R6: hidden/moved paths, either-endpoint inclusion with exclusions, no initial-event replay, bounded debounce/max-wait and 50-change overflow/rescan, one pending batch, owner/unavailability checks and no retry after uncertain admission. Reuse accepted worker and delivery services without native harness parsing. Use isolated deterministic tests plus actual filesystem/worker checks on macOS and Docker Linux where applicable; no inference or user transcript data. Record results and platform limits in probes/TASK-006/ and link them here. Submit to original reviewer/1; prioritize any returned TASK-008 corrections at a safe separate boundary. TASK-018 remains open; preserve root LICENSE.
 
 ## Review
 

@@ -145,3 +145,7 @@ Developer submitted TASK-005 to original reviewer/1: 449 portable tests pass on 
 ## TASK-005 acceptance, 2026-11-27
 
 Reviewer accepted TASK-005 at `37701d8`, with independent 449-test macOS and actual pinned-image Docker Linux reruns, focused 43 Linux checks, lint/build and 23 distribution checks. Evidence: `probes/TASK-005/review.md`. Boot/process/stop ownership safety and Docker snapshot/isolation/removal were verified. TASK-008 remains active. TASK-006, TASK-007 and TASK-010 are now dependency-eligible but stay unassigned to keep one implementation active in the shared checkout; choose the next task after TASK-008 submission/review state is known. TASK-018 stays open; no native/Windows/release claim.
+
+## TASK-006 scheduled next assignment, 2026-11-27
+
+TASK-008 product `3675311` passes developer macOS checks (549 tests, reported actual branch coverage 85.79%); final Docker Linux verification is still running and no submission/acceptance is claimed. Manager assigned TASK-006 to developer/1 to start only after TASK-008 verification and review submission. Dependencies TASK-004/TASK-005 are accepted. Keep one implementation active and isolate review at exact revisions. Returned corrections retain priority. TASK-007/TASK-010 stay unassigned; TASK-018 remains open.
