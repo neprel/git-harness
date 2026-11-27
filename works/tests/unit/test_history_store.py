@@ -431,3 +431,26 @@ def test_tool_link_conflicts_preserve_the_previous_checkpoint(store, defect):
     with store.writer() as writer, pytest.raises(HistoryConflict):
         writer.checkpoint(A, events, cursor(count=3))
     assert store.index_path.read_bytes() == before
+
+
+@pytest.mark.parametrize("failure_directory", ["parent", "history"])
+def test_new_history_directory_durability_failure_does_not_publish_opt_in(
+    store, monkeypatch, failure_directory
+):
+    from git_harness import history
+
+    original = history._fsync_directory
+    failed = store.root.parent if failure_directory == "parent" else store.root
+
+    def interrupt(path):
+        if path == failed:
+            raise OSError("directory durability unavailable")
+        original(path)
+
+    monkeypatch.setattr(history, "_fsync_directory", interrupt)
+    with pytest.raises(OSError):
+        store.enable()
+    assert not store.index_path.exists()
+    assert store.status() == {"status": "disabled"}
+    monkeypatch.setattr(history, "_fsync_directory", original)
+    assert store.enable().events == ()

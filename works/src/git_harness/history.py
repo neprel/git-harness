@@ -888,7 +888,11 @@ class HistoryStore:
         if not create and not self.index_path.exists() and not self.journal.exists():
             raise HistoryConflict("history is not enabled")
         self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        # Persist the history directory itself before publishing its opt-in index.
+        _fsync_directory(self.root.parent)
         with mutation_lock(self.lock_target, timeout):
+            # The lease can create the runtime directory holding recovery records.
+            _fsync_directory(self.root)
             self._recover()
             snapshot = self.snapshot()
             if snapshot is None:
