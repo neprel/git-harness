@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 correction `b3f6e70` was returned at `53acaf5` for R3 stale prepared-history proof; TASK-010 draft preservation/restoration precedes the priority correction. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is in the original reviewer queue; TASK-010 is resuming from its preserved draft after separate restoration. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -209,3 +209,7 @@ Reviewer verified R1/R2 corrections but reproduced R3: canonical history advance
 ## TASK-009 round 2 return and TASK-010 preservation, 2026-11-27
 
 Reviewer formally returned TASK-009 at `53acaf5`; prior R1/R2 are verified resolved, R3 requires current prepared-history proof before launch. Evidence: `probes/TASK-009/review-round2.md`. TASK-010 WIP is limited to new configuration.py/invocation.py and prime.py; developer will preserve exact draft/patch/hashes in ordinary commits, restore only those unaccepted product paths, then correct R3. Do not mix configuration changes into the correction or rewrite history. Original executor/reviewer/dependencies remain unchanged; TASK-006 owner decision and TASK-018 stay open.
+
+## TASK-009 R3 corrected submission, 2026-11-27
+
+Developer moved TASK-009 to original reviewer/1 with final product `de3c022` (series `8e40ec0`) and evidence `probes/TASK-009/round3/report.md`. Reported 725 macOS/Linux passes, actual branch 86.98%/86.89%, lint/build and 23 distribution checks. Final boundary checks include exact history pin, known mapped writers, unresolved/orphaned intents and writer exclusion only through guarded spawn; prior R1/R2 regressions retained. Independent acceptance is pending. TASK-010 resumes from its exact preserved three-file patch without reverting R3, preserving runtime version/package-origin verification and supported-adapter selection. TASK-006 owner-log policy and TASK-018 stay open.
