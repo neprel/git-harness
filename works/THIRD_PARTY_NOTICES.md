@@ -10,8 +10,11 @@ https://github.com/xhluca/session-migrate/tree/fefb719088dc0157b16f071065daa3043
 Modifications: explicit canonical/source identity, typed allowed content,
 cursor/projection values, strict deterministic versioned codecs, append-only
 rotation, transaction recovery, and omission of raw reasoning/context/opaque payloads.
-The native converters and offline provider have not yet been copied into the
-runtime package. The upstream license for the adapted neutral code follows.
+The native Codex codec in `src/git_harness/harnesses/codex/history.py` also
+adapts `formats/codex.py` from the same revision. It uses typed portable content,
+one canonical message plane per native history mode, validated prefix cursors
+and completed tool pairs; it does not deduplicate messages by text or copy
+private reasoning/runtime context. The license for the adapted code follows.
 
 Repository-only `tests/support/offline_provider.py`, native provisioning pin/path
 choices and the synthetic fixtures also adapt reviewed session-migrate test
