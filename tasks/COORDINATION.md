@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is the active developer implementation for work independent of the pending own-log policy. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 is the active developer implementation. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -177,3 +177,7 @@ TASK-006 draft `af366d2` has developer macOS 647-test success; Docker/distributi
 ## TASK-018 branch-floor triage, 2026-11-27
 
 Reported combined pytest coverage concern was traced through the complete workflow. CI/release already run report_ci.py on coverage JSON and fail actual branch coverage below 85%. No missing hosted gate or duplicate implementation is needed. Developer/reviewer notified to use/report the existing branch gate for local evidence and verify its deterministic threshold boundaries at a safe TASK-018 check. TASK-006/TASK-009 scheduling is unchanged.
+
+## TASK-006 preserved boundary and TASK-009 start, 2026-11-27
+
+Developer preserved watcher draft `af366d2` with evidence `72adc56`, then restored only its 12 unaccepted product paths in ordinary commit `999d462`. Manager verified the complete works/ tree matches accepted baseline `6b6345b`; owner LICENSE remains untouched. Draft results: 647 macOS/Linux tests, actual branch 86.60%/86.50%, Linux 119 focused and 23 distribution checks. These do not constitute acceptance. TASK-006 remains assigned/incomplete pending own-log owner clarification, root-recreation test refinement and final docs/verification. Exact patch/hashes/resume limits are in `probes/TASK-006/`. TASK-009 now starts as sole implementation. TASK-018 remains open.
