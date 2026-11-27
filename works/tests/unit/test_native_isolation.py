@@ -123,6 +123,7 @@ def test_no_client_process_is_launched_before_preflight(monkeypatch, workspace):
 @pytest.mark.parametrize("address,accepted", [("127.0.0.1", True), ("198.51.100.1", False)])
 def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, accepted):
     monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    monkeypatch.setattr(native_isolation, "verify_audit", lambda **_: {})
     monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="linux"))
     line = f'connect(4, {{sa_family=AF_INET, sin_addr=inet_addr("{address}")}}, 16) = -1 EPERM'
     tracer = workspace.executable(
@@ -144,3 +145,75 @@ def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, ac
     else:
         with pytest.raises(IsolationUnavailable, match="non-loopback"):
             native_isolation.run_audited_client(["synthetic-client"], **arguments)
+
+
+@pytest.mark.parametrize("mode", ["captured", "empty", "wrong-port", "failed-child"])
+def test_positive_audit_requires_real_child_network_capture_before_native_launch(
+    workspace, monkeypatch, mode
+):
+    import re
+    import sys
+
+    calls = []
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    monkeypatch.setattr(
+        native_isolation, "sys", SimpleNamespace(platform="linux", executable=sys.executable)
+    )
+
+    def traced(argv, **kwargs):
+        calls.append(argv)
+        if argv == ["native-client"]:
+            return subprocess.CompletedProcess(argv, 0, b"native fixed", b"")
+        assert "subprocess.run" in argv[-1] and "'-I'" in argv[-1]
+        port = int(re.search(r"127\.0\.0\.1[^0-9]+(\d+)", argv[-1])[1])
+        line = (
+            f"123 connect(4, {{sa_family=AF_INET, sin_port=htons({port + (mode == 'wrong-port')}), "
+            'sin_addr=inet_addr("127.0.0.1")}, 16) = 0\n'
+        )
+        kwargs["trace"].write_text("" if mode == "empty" else line)
+        return subprocess.CompletedProcess(
+            argv, 1 if mode == "failed-child" else 0, b"GIT_HARNESS_AUDIT_CONTROL\n", b""
+        )
+
+    monkeypatch.setattr(native_isolation, "_run_traced", traced)
+    arguments = dict(
+        environment={}, cwd=workspace.work, trace=workspace.work / "native.trace", strace="/strace"
+    )
+    if mode == "captured":
+        assert native_isolation.run_audited_client(["native-client"], **arguments).returncode == 0
+        assert len(calls) == 2 and calls[-1] == ["native-client"]
+    else:
+        with pytest.raises(IsolationUnavailable, match="(control failed|missed child)"):
+            native_isolation.run_audited_client(["native-client"], **arguments)
+        assert len(calls) == 1 and calls[0] != ["native-client"]
+
+
+def test_missing_audit_file_is_not_a_successful_empty_trace(workspace):
+    tracer = workspace.executable("no-trace", "pass")
+    with pytest.raises(IsolationUnavailable, match="not produced"):
+        native_isolation._run_traced(
+            ["synthetic-only"],
+            environment=workspace.environment,
+            cwd=workspace.work,
+            trace=workspace.work / "missing.trace",
+            strace=str(tracer),
+        )
+
+
+@pytest.mark.parametrize("flags", [0, 1])
+def test_loopback_already_up_needs_no_privileged_mutation(monkeypatch, flags):
+    import struct
+
+    calls = []
+
+    def ioctl(control, operation, data):
+        calls.append(operation)
+        if operation == 0x8913:
+            return struct.pack("16sH14x", b"lo", flags)
+        assert operation == 0x8914 and struct.unpack("16sH14x", data)[1] & 1
+        return data
+
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setitem(__import__("sys").modules, "fcntl", SimpleNamespace(ioctl=ioctl))
+    native_isolation.enable_loopback()
+    assert calls == ([0x8913] if flags else [0x8913, 0x8914])

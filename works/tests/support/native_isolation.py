@@ -68,7 +68,8 @@ def enable_loopback() -> None:
             interface = struct.pack("16sH14x", b"lo", 0)
             state = fcntl.ioctl(control, 0x8913, interface)  # SIOCGIFFLAGS
             flags = struct.unpack("16sH14x", state)[1]
-            fcntl.ioctl(control, 0x8914, struct.pack("16sH14x", b"lo", flags | 1))
+            if not flags & 1:
+                fcntl.ioctl(control, 0x8914, struct.pack("16sH14x", b"lo", flags | 1))
 
 
 def verify_isolation() -> dict:
@@ -131,7 +132,7 @@ def audit_network(trace: str) -> None:
                 raise IsolationUnavailable("native client attempted non-loopback connection")
 
 
-def run_audited_client(
+def _run_traced(
     argv: list[str],
     *,
     environment: dict[str, str],
@@ -140,9 +141,6 @@ def run_audited_client(
     strace: str | None,
     timeout=20,
 ) -> subprocess.CompletedProcess:
-    verify_isolation()
-    if sys.platform != "linux" or not strace:
-        raise IsolationUnavailable("audited native client execution requires Linux strace")
     from tests.support.workspace import Processes, Workspace
 
     with tempfile.TemporaryDirectory(prefix="owned-", dir=cwd) as temporary:
@@ -173,3 +171,61 @@ def run_audited_client(
                 raise IsolationUnavailable("native syscall audit was not produced")
             audit_network(trace.read_text())
     return subprocess.CompletedProcess(argv, process.returncode, stdout, stderr)
+
+
+def verify_audit(*, environment: dict[str, str], cwd: Path, strace: str) -> dict:
+    """Require a real grandchild loopback syscall, not merely an empty trace."""
+    with (
+        socket.socket() as listener,
+        tempfile.TemporaryDirectory(prefix="audit-control-", dir=cwd) as temporary,
+    ):
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(2)
+        port = listener.getsockname()[1]
+        child = (
+            "import socket;socket.create_connection(("
+            f"'127.0.0.1',{port}),1).close();print('GIT_HARNESS_AUDIT_CONTROL')"
+        )
+        parent = (
+            "import subprocess,sys;subprocess.run([sys.executable,'-I','-B','-c',"
+            + repr(child)
+            + "],check=True)"
+        )
+        trace = Path(temporary) / "control.trace"
+        result = _run_traced(
+            [sys.executable, "-I", "-B", "-c", parent],
+            environment=environment,
+            cwd=cwd,
+            trace=trace,
+            strace=strace,
+            timeout=5,
+        )
+        if result.returncode != 0 or result.stdout.strip() != b"GIT_HARNESS_AUDIT_CONTROL":
+            raise IsolationUnavailable("syscall audit positive control failed")
+        if not any(
+            "connect(" in line
+            and "AF_INET" in line
+            and "127.0.0.1" in line
+            and f"htons({port})" in line
+            for line in trace.read_text().splitlines()
+        ):
+            raise IsolationUnavailable("syscall audit missed child loopback connection")
+    return {"child_loopback_connect": "captured"}
+
+
+def run_audited_client(
+    argv: list[str],
+    *,
+    environment: dict[str, str],
+    cwd: Path,
+    trace: Path,
+    strace: str | None,
+    timeout=20,
+) -> subprocess.CompletedProcess:
+    verify_isolation()
+    if sys.platform != "linux" or not strace:
+        raise IsolationUnavailable("audited native client execution requires Linux strace")
+    verify_audit(environment=environment, cwd=cwd, strace=strace)
+    return _run_traced(
+        argv, environment=environment, cwd=cwd, trace=trace, strace=strace, timeout=timeout
+    )

@@ -2,6 +2,7 @@
 
 import json
 import os
+import select
 import signal
 import sys
 import time
@@ -51,6 +52,19 @@ def wait_for(predicate, seconds=5):
     raise AssertionError("timed out waiting for disposable timer")
 
 
+def wait_output(process, marker, seconds=5):
+    """Wait for the worker outcome before interrupting its next loop iteration."""
+    captured = bytearray()
+    deadline = time.monotonic() + seconds
+    while marker not in captured:
+        remaining = deadline - time.monotonic()
+        assert remaining > 0 and select.select([process.stdout], [], [], remaining)[0]
+        part = os.read(process.stdout.fileno(), 65536)
+        assert part, "timer exited before reporting admission"
+        captured.extend(part)
+    return bytes(captured)
+
+
 def admissions(workspace):
     path = workspace.root / "timer-admissions.jsonl"
     return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
@@ -83,8 +97,10 @@ def test_actual_foreground_timer_delivers_utf8_scheduled_instant_and_ctrl_c_clea
     scheduled = datetime.fromisoformat(payload["timestamp"]).timestamp()
     assert scheduled >= record["created_at"] + 0.25
     assert datetime.fromisoformat(delivered[0]["observed_at"]).timestamp() >= scheduled
+    completed = wait_output(process, b"send: accepted")
     os.kill(process.pid, signal.SIGINT)
-    stdout, stderr = process.communicate(timeout=3)
+    remaining, stderr = process.communicate(timeout=3)
+    stdout = completed + remaining
     assert process.returncode == 0 and not stderr
     assert b"tick: 1 pending" in stdout and b"send: accepted" in stdout
     assert read_workers(target, "timers") == []

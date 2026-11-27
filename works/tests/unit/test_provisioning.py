@@ -94,3 +94,22 @@ def test_native_install_uses_lock_ci_without_hooks_or_user_environment(tmp_path,
         install_client(node, destination, "codex", Path(__file__).parents[1] / "native/locks")
     with pytest.raises(ValueError, match="Linux"):
         client_executable(destination, "codex", "darwin")
+
+
+def test_codex_arm64_keeps_exact_candidate_and_other_clients_unexpanded(tmp_path):
+    assert client_executable(tmp_path, "codex", "linux", architecture="aarch64") == (
+        tmp_path
+        / "node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+    )
+    for client in ("claude", "opencode", "pi"):
+        with pytest.raises(ValueError, match="Codex only"):
+            client_executable(tmp_path, client, "linux", architecture="aarch64")
+    with pytest.raises(ValueError, match="architecture"):
+        client_executable(tmp_path, "codex", "linux", architecture="unknown")
+    from tests.support.provisioning import NODE_ARCHIVES
+
+    assert NODE_ARCHIVES[("linux", "aarch64")] == (
+        "linux-arm64.tar.xz",
+        "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc",
+    )
+    assert CLIENTS["codex"][1] == "0.165.0"

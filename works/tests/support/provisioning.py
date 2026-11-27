@@ -21,6 +21,10 @@ NODE_ARCHIVES = {
         "linux-x64.tar.xz",
         "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2",
     ),
+    ("linux", "aarch64"): (
+        "linux-arm64.tar.xz",
+        "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc",
+    ),
     ("darwin", "arm64"): (
         "darwin-arm64.tar.gz",
         "c59006db713c770d6ec63ae16cb3edc11f49ee093b5c415d667bb4f436c6526d",
@@ -78,9 +82,20 @@ def npm_command(node: Path, arguments: list[str]) -> list[str]:
     return [str(node / "bin/node"), str(node / "lib/node_modules/npm/bin/npm-cli.js"), *arguments]
 
 
-def client_executable(root: Path, client: str, platform: str) -> Path:
+def client_executable(
+    root: Path, client: str, platform: str, *, architecture: str = "x86_64"
+) -> Path:
     if platform != "linux":
-        raise ValueError("native client provisioning is currently Linux x86_64 only")
+        raise ValueError("native client provisioning requires Linux")
+    if architecture == "aarch64":
+        if client != "codex":
+            raise ValueError("native arm64 provisioning is currently Codex only")
+        return (
+            root
+            / "node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+        )
+    if architecture != "x86_64":
+        raise ValueError("native client architecture is unavailable")
     relative = {
         "codex": "@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
         "opencode": "@opencode/cli-linux-x64/bin/opencode",
@@ -92,8 +107,11 @@ def client_executable(root: Path, client: str, platform: str) -> Path:
     return root / "node_modules" / relative
 
 
-def install_client(node: Path, destination: Path, client: str, locks: Path) -> dict:
+def install_client(
+    node: Path, destination: Path, client: str, locks: Path, *, architecture: str = "x86_64"
+) -> dict:
     package, version = CLIENTS[client]
+    client_executable(destination, client, "linux", architecture=architecture)
     destination.mkdir(mode=0o700)
     lock = locks / f"{client}.json"
     value = json.loads(lock.read_text())
@@ -137,7 +155,9 @@ def install_client(node: Path, destination: Path, client: str, locks: Path) -> d
         timeout=180,
         capture_output=True,
     )
-    executable = client_executable(destination, client, "linux").resolve()
+    executable = client_executable(
+        destination, client, "linux", architecture=architecture
+    ).resolve()
     if not executable.is_relative_to(destination.resolve()) or not executable.is_file():
         raise ValueError("pinned native executable is unavailable")
     return {

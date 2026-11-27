@@ -19,6 +19,7 @@ from tests.support.provisioning import (  # noqa: E402
     CLIENTS,
     NODE_ARCHIVES,
     NODE_VERSION,
+    client_executable,
     download,
     extract_node,
     install_client,
@@ -38,9 +39,12 @@ def main():
         parser.error("select --client or --node-only")
     native_platform = (sys.platform, platform.machine())
     if native_platform not in NODE_ARCHIVES or (not args.node_only and sys.platform != "linux"):
-        parser.error(
-            "pinned native client provisioning is Linux x86_64; this platform is unavailable"
-        )
+        parser.error("pinned clients require Linux x86_64, or Linux arm64 for Codex")
+    if args.client:
+        try:
+            client_executable(Path("."), args.client, sys.platform, architecture=platform.machine())
+        except ValueError as error:
+            parser.error(str(error))
     destination = args.destination.resolve()
     destination.mkdir(mode=0o700)  # Refuse existing directories; preserve configuration.
     suffix, digest = NODE_ARCHIVES[native_platform]
@@ -51,6 +55,8 @@ def main():
     node = extract_node(archive, destination)
     manifest = {
         "schema_version": 1,
+        "platform": sys.platform,
+        "architecture": platform.machine(),
         "node": {
             "version": NODE_VERSION,
             "directory": str(node),
@@ -61,7 +67,11 @@ def main():
     }
     if args.client:
         manifest["clients"][args.client] = install_client(
-            node, destination / args.client, args.client, ROOT / "tests/native/locks"
+            node,
+            destination / args.client,
+            args.client,
+            ROOT / "tests/native/locks",
+            architecture=platform.machine(),
         )
     path = destination / "manifest.json"
     path.write_text(json.dumps(manifest, indent=2) + "\n")
