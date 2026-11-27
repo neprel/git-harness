@@ -38,3 +38,29 @@ Assigned by manager/1 as next implementation after TASK-007 completes verificati
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Initial investigation, developer/1, 2026-11-27
+
+TASK-007 independently accepted at5ff9e3a. Read approved requirements, common
+contracts and TASK-001/017 evidence. [Initial findings](../../../../probes/TASK-011/findings.md)
+record verified release-source absence of queue/SessionEnd at test pin0.144.4
+and presence at0.165.0. Requested manager approval for Codex-only test pin/lock
+update; no pin/product changes yet. Upstream MIT history sources match manifest;
+source licenses retained. amd64 Docker no-network bootstrap download in progress;
+no native client launched until denial/audit verified. macOS audit limitation
+retained. TASK-006/018 remain open; root LICENSE preserved.
+
+### Codex candidate test-pin approval, manager/1, 2026-11-27
+
+Approved updating only the Codex native candidate client/provisioning pin and its
+complete npm integrity lock from 0.144.4 to 0.165.0 for isolated verification.
+Manager verified recorded release-source SHA-256/Git blobs; old pin lacks required
+Queue/SessionEnd implementations, while recorded release source 360319d8 has them.
+Source presence is not runtime support proof. Keep other clients and Node unchanged;
+update associated provisioning expectations/test-pin documentation consistently.
+Preserve original 0.144.4 fixtures, manifests, source and historical evidence without
+relabeling them. New native fixtures need independent provenance. Verify actual
+bootstrap, egress denial/auditing, hooks/timeout/queue/resume in isolated pinned-client
+tests before capability claims or acceptance. No requirement waiver, runtime Python
+dependency, paid inference or publication is authorized. Reviewer/1 verifies the
+pin/integrities and native behavior with TASK-011; TASK-018 remains open.

@@ -253,3 +253,7 @@ Timer final `04a3b94` (series `cab240a`) is submitted at `8b92423`, with report 
 ## TASK-007 acceptance, 2026-11-27
 
 Reviewer accepted TASK-007 at `5ff9e3a`: exact `04a3b94`, independently reproduced 876 tests on macOS Python 3.11/3.12/3.13 and Linux, branch 88.28%/88.20%, lint/build/map/source equality, 29 distribution and 69 installed timer-worker checks. DST/full-rule equivalence/precision/lifecycle and versioned dependency probes verified. Evidence: `probes/TASK-007/review.md`. TASK-011 remains the sole implementation; no returned timer correction. TASK-006 own-log decision remains pending, and full TASK-015 integration still requires it plus all four native adapters. TASK-018 native gates stay open.
+
+## TASK-011 candidate Codex pin approval, 2026-11-27
+
+Manager approved only the Codex native candidate test/provisioning pin and integrity lock update to 0.165.0, keeping other clients/Node fixed. Recorded release-source Git blobs/SHA-256 verified; 0.144.4 lacks required Queue/SessionEnd implementations, 0.165.0 source contains them. This is test selection, not native compatibility approval. Preserve old source/fixtures/evidence unchanged and verify actual isolated mock-provider behavior/egress auditing before support claims. Original reviewer verifies exact pins and resulting native evidence. TASK-006 own-log policy and TASK-018 remain open.
