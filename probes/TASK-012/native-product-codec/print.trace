@@ -1,0 +1,7 @@
+62    connect(16, {sa_family=AF_INET, sin_port=htons(41121), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+62    sendto(16, "HEAD / HTTP/1.1\r\nConnection: keep-alive\r\nUser-Agent: Bun/1.4.0\r\nAccept: */*\r\nHost: 127.0.0.1:41121\r\nAccept-Encoding: gzip, deflate, br, zstd\r\n\r\n", 144, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 144
+60    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+57    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+57    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=66, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+62    connect(16, {sa_family=AF_INET, sin_port=htons(41121), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+62    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.209 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: bc404528-2325-4bfe-9724-4feccf55221f\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 6870, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 6870

@@ -1,0 +1,13 @@
+All checks passed!
+unformatted: File would be reformatted
+   --> tests/unit/test_provisioning.py:136:40
+    |
+135 |         ).read_bytes()
+    -         executable = client_executable(
+    -             destination, "claude", "linux", architecture="aarch64"
+    -         )
+136 +         executable = client_executable(destination, "claude", "linux", architecture="aarch64")
+137 |         executable.parent.mkdir(parents=True)
+    |
+
+1 file would be reformatted, 2 files already formatted

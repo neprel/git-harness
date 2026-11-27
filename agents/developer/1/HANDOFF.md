@@ -261,3 +261,43 @@ read while fault ran; no TASK-012 code/evidence yet. Continue one implementation
 keep Claude code inside its package, no guessed socket or sender inference,
 safe tmux only with prompt/ownership evidence, native loopback proof required.
 TASK-006 owner-log policy and TASK-018 remain open. Root LICENSE preserved.
+
+## TASK-012 Claude codec2cbb4e8, 2026-11-28
+
+TASK-012 sole implementation, incomplete. Approved ARM64 provisioningf4b4852 uses
+unchanged209 lock/Node22.19 and verified ELF64 ARM64 binary278cb68e...; no native
+execution in connected setup. Image81024fe09cf02ab0a91d75b79f6275bf51fa354185bbfff0ee0025afd7ce0840
+has exactf4 source plus previous declared Python deps/prerequisites; no hostmounts.
+TASK-012 independent run-native-probe.py driver uses its own arm64-provision.json;
+every actual root native call repeats positive grandchild audit/external denial.
+
+Private history codec2cbb4e8 (SHA6f17c2541dcd78de0d490f1f5f50e08d4e00f0a269840d6fbb10b3c1e19ba249)
+proves only2.1.209. Native UUID graph/strict prefix+branch, full tools/images/plain
+compaction, scoped tool normalization, omitted runtime/signed thinking/config,
+lagging last-prompt leaf holdback. 62focused/1013portable (branch87.905%), Ruff/
+format, build29distribution pass. Full-task Linux/3Python matrix not yet done.
+Native-product-codec2/compaction exact overlays pass actual cold resume, native
+context, same-ID prefix+2newmessages, all containers removed. Initialcodec oracle
+found native model=<synthetic> assistant message; reader now omits that explicit
+marker, real same-text replies preserved. Native compaction drops pre-summary
+model context while physical/export history remains. No lossless-context claim.
+
+Ordinary fresh209 TUI fails strictaudit due Anthropic onboarding connectivity
+probe before sign-in even with BASE_URL local. A HEAD/200 local health control
+fails identically. Bare print succeeds but skips hooks; NOT lifecycle/delivery
+acceptance. Do not spoof onboarding/auth/trust/managed-policy or permit external
+traffic. Official errors docs describe gateway-policy exceptions only after247/
+295. Manager approved ONLY candidate Claude test/provision pin/full SRI lock295,
+keeping Node/others, preserving old209lock/fixtures/probes. Approval in task;
+manager metadata+original lock in probes/TASK-012. Next: finish immutable metadata
+checkpoint, then separate pin/lock update, actual ELF/hash/audit/setup and normal
+documented user gateway settings probe. Any gateway auth stack needs concrete
+supported fixture plan/manager approval before adding deps/stack. Current test pin
+still209 until that update; codec support does NOT imply295 compatibility.
+
+Adapter.py still untouched Unsupported/allcaps empty; no native storage or hooks
+implemented. No pending product edits or active tests/probes/nativecontainers at
+this checkpoint. Root LICENSE untouched; TASK-011 incomplete/unsafe witness rejected,
+TASK-021 existing reviewer assessment underway, TASK-006 ownlog policy and TASK-018
+remain open. No additional agents/threads, paid inference, publication or common
+native-name branches. Continue TASK-012 after evidence commit.

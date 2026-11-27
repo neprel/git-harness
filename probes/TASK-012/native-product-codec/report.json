@@ -1,0 +1,64 @@
+{
+  "audited_root_invocations": 3,
+  "scope": "version/help and bare-print smoke only; no hooks/delivery claim",
+  "product_modules": {
+    "history.py": "cb9df36d9fde3ca35a2793180c23cdff5364e13a4756ded1bcad5ee1a9bc2217"
+  },
+  "image_source": "f4b4852913fae6166c40bd183ddba3bb93cd4fb2",
+  "product_module_source": "working tree checkpoint exact hash, private codec only",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.209",
+    "sha256": "278cb68ef7217cfcc5c949d2573bb8e59a8b1305f76689fba88eb722b0d9e2f0",
+    "lock_sha256": "f58322a78d5ef245c8c314de2efae22673b5df345f9f60cd9de308c3e6a740b6",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "session_id": "bc404528-2325-4bfe-9724-4feccf55221f",
+  "import": {
+    "canonical_count": 12,
+    "native_event_count": 12,
+    "losses": [
+      {
+        "reason": "claude.added_timestamp",
+        "count": 2
+      },
+      {
+        "reason": "claude.renamed_tool_identity",
+        "count": 2
+      }
+    ],
+    "fresh_native_mode": "0o600",
+    "native_prefix_sha256": "9dcaad5c053da413536bc063f3b78ecd6848de4b9c3408fef5d165a06ee32f9e",
+    "native_bytes": 6446,
+    "native_file_publication": "fixture-only, not product storage",
+    "native_provider_context_tools_linked_and_distinct": true,
+    "repeated_text_and_image_loaded": true
+  },
+  "print": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 1,
+  "transcripts": [
+    "projects/-tmp-first-claude-work/bc404528-2325-4bfe-9724-4feccf55221f.jsonl"
+  ],
+  "result": "failed",
+  "error": "AssertionError()"
+}

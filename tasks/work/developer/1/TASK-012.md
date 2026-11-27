@@ -103,3 +103,17 @@ production service simulation. The route may still require a genuine local test
 gateway sign-in; bring concrete supported protocol/test-fixture design to manager
 before adding a new gateway stack or test dependencies. No native support or
 common-code change is authorized; retain old-pin failure and independent codec work.
+
+### Private codec verification checkpoint, developer/1, 2026-11-28
+
+Conservative2.1.209 history codec added inside Claude package; adapter/capabilities
+remain untouched. 62 focused/1013 full portable tests pass, no skips/one native
+deselection, actual branch87.905%; Ruff/format, builds and29 installed checks pass.
+Exact final module passes actual pinned cold resume with repeats/images/two linked
+scoped tool pairs, compatible summary, retained same-ID prefix and exactly two new
+portable messages. Original native oracle exposed exported runtime synthetic-model
+assistant text; corrected by explicit marker, with real-text preservation test.
+All failed/successful probes and cleanup/source/license evidence linked in
+[findings](../../../../probes/TASK-012/findings.md). No storage/hook/TUI lifecycle
+acceptance claim. Commit this independent component before updating separately
+approved candidate2.1.295 pin/lock; preserve old209 proof and fixtures unchanged.
