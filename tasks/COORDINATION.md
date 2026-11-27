@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 product `8bd0f11` is submitted to original reviewer/1; TASK-010 is assigned as the next developer implementation. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 product `8bd0f11` is returned to original developer/1 for two ownership corrections; TASK-010 remains assigned at a clean boundary. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -193,3 +193,7 @@ Developer submitted TASK-009 product `8bd0f11` at `f2d33b9`: 680 portable macOS/
 ## TASK-010 hook pinning and TASK-009 handoff review, 2026-11-27
 
 Absolute installed Python/module invocation can meet the cached/installed hook path requirement, but manager requires expected-version validation at hook runtime before operations; config-time version checking alone does not prevent later environment upgrades. Keep native integration construction in adapters, deterministic bounded guards, isolated package resolution and no new public flags/environment aliases. Reviewer also reported a potential TASK-009 stale-preflight race when old local owner is dead but old native server became active: run-initiated replacement still needs fresh old-native verification regardless of dead/unknown local proof. Formal review finding is pending. Developer/reviewer coordinate a safe TASK-010 boundary for any returned correction.
+
+## TASK-009 formal round 1 return, 2026-11-27
+
+Reviewer returned TASK-009 to original developer/1: R1 valid run/init handoff with dead local proof skips fresh old-native verification; R2 absent agent.json skips the active/unknown canonical source before destination materialization. Both reproduced P1 findings are recorded in `probes/TASK-009/review.md`. Current requirements already require fail-closed ownership; no scope/dependency change. TASK-010 is at a clean no-product-edit boundary, so prioritize TASK-009 fixes and verified resubmission before resuming configuration work. Original reviewer remains assigned. TASK-006 owner-log decision and TASK-018 remain pending.
