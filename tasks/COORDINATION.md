@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-AS-001, AS-002, AS-003, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 is assigned to developer/1 for shared delivery and safe tmux fallback; reviewer/1 performs independent acceptance. AS-018 remains assigned and open for full native acceptance.
+AS-001, AS-002, AS-003, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 is submitted to reviewer/1 for independent acceptance (implementation `3542e8b`, submission `e103548`). AS-005 is assigned to developer/1 for worker records and selective stop. AS-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/AS-SPEC-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -16,7 +16,7 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 1. AS-019 is completed and independently accepted.
 2. Physical folder move is complete. Owner said “start from handoff” from the renamed checkout on 2026-11-27.
-3. AS-003 is accepted. AS-004 is the current assigned implementation; AS-018 remains open for its native gates.
+3. AS-003 is accepted. AS-004 is in independent review and AS-005 is the current assigned implementation; AS-018 remains open for its native gates.
 4. Then follow the existing dependency graph through AS-016.
 
 A dependency is satisfied only in done/. Keep one developer implementation at a time in this checkout. Concurrent review tests require an isolated exact-revision checkout. Wake idle agents through native Codex messaging when eligible work exists.
@@ -83,3 +83,7 @@ Developer returned both product fixes and corrected interpreter evidence to the 
 ## AS-003 acceptance and AS-004 assignment, 2026-11-27
 
 Reviewer independently accepted correction `0288a70` and moved AS-003 to done/. Both product findings and metadata were verified corrected; 359 tests and 23 distribution checks passed. AS-004 is now assigned to developer/1, reviewed by reviewer/1. AS-005 and AS-008 are also dependency-eligible but remain unassigned to keep one implementation at a time in the shared checkout. No new requirement or dependency changes. AS-018 remains open.
+
+## AS-004 submission and AS-005 assignment, 2026-11-27
+
+Developer reports 401 portable tests and 23 distribution checks passed for AS-004; evidence is linked in `tasks/review/reviewer/1/AS-004.md`. Safe-terminal attestation defaults false and native behavior remains unclaimed. AS-005 depends only on accepted AS-003 and may proceed while reviewer uses an isolated exact-revision checkout for AS-004. Manager assigned AS-005 to developer/1 with original reviewer/1. AS-008 remains unassigned to retain one active implementation. AS-018 stays open.
