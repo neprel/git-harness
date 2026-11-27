@@ -208,12 +208,16 @@ def test_private_reasoning_and_unknown_native_content_have_content_free_losses()
     assert "SECRET" not in str(result.events) + str(result.losses)
 
 
-def test_compaction_after_saved_cursor_requires_proven_continuity():
+def test_plain_legacy_compaction_appends_but_replacement_requires_proof():
     raw, native_id, cwd = load("legacy.jsonl")
     cursor = decode(raw, native_id, cwd).cursor
     compacted = {"timestamp": WHEN, "type": "compacted", "payload": {"message": "summary"}}
+    appended = decode(raw + pack([compacted]), native_id, cwd, cursor)
+    assert [e.content for e in appended.events] == [CompactionContent("summary")]
+    compacted["payload"]["replacement_history"] = []
     with pytest.raises(HistoryConflict):
         decode(raw + pack([compacted]), native_id, cwd, cursor)
+    del compacted["payload"]["replacement_history"]
     initial = decode(raw + pack([compacted]), native_id, cwd)
     assert initial.events[-1].content == CompactionContent("summary")
 
@@ -310,8 +314,61 @@ def test_unknown_tool_shape_omits_both_linked_records_with_counts(tmp_path):
     }
 
 
-def test_unsupported_compaction_is_explicit_and_does_not_claim_timestamp_write(tmp_path):
-    record = event(CompactionContent("summary"), EventKind.COMPACTION, None, timestamp=None)
+def test_empty_compaction_is_explicit_and_does_not_claim_timestamp_write(tmp_path):
+    record = event(CompactionContent(""), EventKind.COMPACTION, None, timestamp=None)
     raw, losses = serialize((record,), str(uuid4()), tmp_path, WHEN)
     assert len(raw.splitlines()) == 1
-    assert {v.reason: v.count for v in losses} == {"codex.unsupported_compaction": 1}
+    assert {v.reason: v.count for v in losses} == {"codex.empty_compaction": 1}
+
+
+def test_compatible_compaction_summary_roundtrips_with_native_shape(tmp_path):
+    record = event(CompactionContent("compatible summary"), EventKind.COMPACTION, None)
+    native_id = str(uuid4())
+    raw, losses = serialize((record,), native_id, tmp_path, WHEN)
+    assert not losses
+    assert decode(raw, native_id, tmp_path).events[0].content == record.content
+    _, transformed = serialize(
+        (replace(record, role=Role.ASSISTANT, timestamp=None),), str(uuid4()), tmp_path, WHEN
+    )
+    assert {v.reason: v.count for v in transformed} == {
+        "codex.added_timestamp": 1,
+        "codex.normalized_compaction_role": 1,
+    }
+
+
+def test_paginated_compaction_after_cursor_still_requires_native_proof():
+    raw, native_id, cwd = load("paginated.jsonl")
+    cursor = decode(raw, native_id, cwd).cursor
+    compacted = {
+        "ordinal": len(raw.splitlines()),
+        "timestamp": WHEN,
+        "type": "compacted",
+        "payload": {"message": "summary"},
+    }
+    with pytest.raises(HistoryConflict):
+        decode(raw + pack([compacted]), native_id, cwd, cursor)
+
+
+def test_tool_ids_are_scoped_by_source_and_collisions_remain_linked(tmp_path):
+    first = event(
+        ToolCallContent("shared-id", "read", {"path": "first"}), EventKind.TOOL_CALL, Role.ASSISTANT
+    )
+    first_result = event(
+        ToolResultContent("shared-id", "first result"), EventKind.TOOL_RESULT, Role.TOOL, 1
+    )
+    second = replace(first, event_id="second", provenance=Provenance("fake", "another-session", 0))
+    second_result = replace(
+        first_result, event_id="second-result", provenance=Provenance("fake", "another-session", 1)
+    )
+    native_id = str(uuid4())
+    raw, losses = serialize((first, first_result, second, second_result), native_id, tmp_path, WHEN)
+    result = decode(raw, native_id, tmp_path)
+    first_call, first_output, second_call, second_output = [
+        value.content for value in result.events
+    ]
+    assert first_call.call_id == first_output.call_id == "shared-id"
+    assert second_call.call_id == second_output.call_id != first_call.call_id
+    assert {value.reason: value.count for value in losses} == {"codex.renamed_tool_identity": 2}
+    assert (
+        serialize((first, first_result, second, second_result), native_id, tmp_path, WHEN)[0] == raw
+    )

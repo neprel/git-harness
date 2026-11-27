@@ -150,6 +150,8 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
     start = 0
     if cursor is not None:
         start = cursor.record_count
+        if type(start) is not int or not 0 <= start <= len(lines):
+            raise HistoryConflict("Codex native cursor position is invalid")
         prefix = b"".join(lines[:start])
         if (
             cursor.harness != "codex"
@@ -157,6 +159,8 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
             or cursor.format_version != format_version
             or type(start) is not int
             or not 0 <= start <= len(lines)
+            or cursor.last_record_id is not None
+            or cursor.branch_head is not None
             or cursor.byte_offset != len(prefix)
             or cursor.prefix_sha256 != hashlib.sha256(prefix).hexdigest()
         ):
@@ -200,7 +204,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
             continue
         if kind == "compacted":
             if payload.get("replacement_history") is not None or (
-                cursor is not None and index >= start
+                cursor is not None and index >= start and mode != "legacy"
             ):
                 raise HistoryConflict("Codex compaction continuity is not proved")
             emit(index, EventKind.COMPACTION, CompactionContent(_text(payload.get("message"))))
@@ -347,11 +351,13 @@ def serialize(
         }
     ]
     losses = Counter()
-    pending, complete = set(), set()
+    pending, complete, used_ids = {}, set(), set()
     for event in events:
         encode_event(event)
         when = event.timestamp or timestamp
-        if event.timestamp is None and not isinstance(event.content, CompactionContent):
+        if event.timestamp is None and (
+            not isinstance(event.content, CompactionContent) or event.content.summary
+        ):
             losses["codex.added_timestamp"] += 1
         content = event.content
 
@@ -380,9 +386,19 @@ def serialize(
             blocks.extend({"type": "input_image", "image_url": url} for url in urls)
             append("response_item", {"type": "message", "role": role, "content": blocks})
         elif isinstance(content, ToolCallContent):
-            if content.call_id in pending or content.call_id in complete:
+            source_key = (event.provenance.harness, event.provenance.session_id, content.call_id)
+            if source_key in pending or source_key in complete:
                 raise HistoryConflict("portable tool identity is reused")
-            pending.add(content.call_id)
+            projected_id = content.call_id
+            if projected_id in used_ids:
+                projected_id = (
+                    "call_gh_" + hashlib.sha256(_dump(source_key).encode()).hexdigest()[:32]
+                )
+                while projected_id in used_ids:
+                    projected_id += "_"
+                losses["codex.renamed_tool_identity"] += 1
+            used_ids.add(projected_id)
+            pending[source_key] = projected_id
             losses["codex.normalized_tool_role"] += event.role != Role.ASSISTANT
             append(
                 "response_item",
@@ -390,14 +406,16 @@ def serialize(
                     "type": "function_call",
                     "name": content.name,
                     "arguments": _dump(content.arguments),
-                    "call_id": content.call_id,
+                    "call_id": projected_id,
                 },
             )
         elif isinstance(content, ToolResultContent):
-            if content.call_id not in pending:
+            source_key = (event.provenance.harness, event.provenance.session_id, content.call_id)
+            if source_key not in pending:
                 raise HistoryConflict("portable tool result has no pending call")
-            pending.remove(content.call_id)
-            complete.add(content.call_id)
+            projected_id = pending.pop(source_key)
+            complete.add(source_key)
+            losses["codex.renamed_tool_identity"] += projected_id != content.call_id
             losses["codex.normalized_tool_role"] += event.role != Role.TOOL
             losses["codex.tool_result_image"] += len(content.images)
             losses["codex.tool_error_flag"] += content.is_error
@@ -405,13 +423,15 @@ def serialize(
                 "response_item",
                 {
                     "type": "function_call_output",
-                    "call_id": content.call_id,
+                    "call_id": projected_id,
                     "output": content.text,
                 },
             )
+        elif content.summary:
+            losses["codex.normalized_compaction_role"] += event.role is not None
+            append("compacted", {"message": content.summary})
         else:
-            # Compatible compaction projection still requires its native oracle.
-            losses["codex.unsupported_compaction"] += 1
+            losses["codex.empty_compaction"] += 1
     if pending:
         raise HistoryConflict("portable projection contains unfinished tools")
     raw = ("\n".join(_dump(record) for record in records) + "\n").encode("utf-8")
