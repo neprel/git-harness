@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is submitted to original reviewer/1 for independent acceptance (product `3b5130b`, Linux evidence `8328b89`). TASK-008 is assigned to developer/1 for canonical history storage. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 is assigned to developer/1 for canonical history storage. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -141,3 +141,7 @@ Owner requested Docker for Linux verification. Manager verified the existing Orb
 ## TASK-005 Docker submission and TASK-008 assignment, 2026-11-27
 
 Developer submitted TASK-005 to original reviewer/1: 449 portable tests pass on macOS and isolated Docker Linux arm64; 43 focused Linux checks pass. Pinned-image/snapshot evidence is in `probes/TASK-005/`; no native/inference claim. Independent acceptance is pending. TASK-008 depends only on accepted TASK-002/TASK-003 and is assigned to developer/1 while reviewer checks TASK-005 in an isolated exact-revision checkout. Returned corrections retain priority at a safe boundary. TASK-006/007/010 remain blocked on TASK-005; TASK-018 remains open.
+
+## TASK-005 acceptance, 2026-11-27
+
+Reviewer accepted TASK-005 at `37701d8`, with independent 449-test macOS and actual pinned-image Docker Linux reruns, focused 43 Linux checks, lint/build and 23 distribution checks. Evidence: `probes/TASK-005/review.md`. Boot/process/stop ownership safety and Docker snapshot/isolation/removal were verified. TASK-008 remains active. TASK-006, TASK-007 and TASK-010 are now dependency-eligible but stay unassigned to keep one implementation active in the shared checkout; choose the next task after TASK-008 submission/review state is known. TASK-018 stays open; no native/Windows/release claim.
