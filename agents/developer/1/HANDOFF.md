@@ -128,3 +128,24 @@ were read while verification ran; no watcher implementation started. Prioritize
 returned TASK-008 corrections at a safe separate boundary. TASK-007/010 remain
 unassigned. TASK-018 remains open; native adapters unsupported. Root LICENSE is
 owner-modified and unstaged. No new agents/threads, inference or publication.
+
+
+## TASK-008 R1 corrected and resubmitted, 2026-11-27
+
+Reviewer returned one confirmed finding: opted-in empty source A stranded a newly
+started source B. Correction f817599 adds explicit initialize_source=True only for
+empty canonical history, retains prior cursors/losses and all divergence/import
+checks, and documents/tests the API. Resubmitted to original reviewer/1 at
+tasks/review/reviewer/1/TASK-008.md. Evidence probes/TASK-008/round2/: 562 portable
+passes on macOS3.12.13/Linux aarch64 3.12.12; branch86.19%/86.06%, no skips/one native
+deselection; Linux113 focused, host lint/format/workflows/build and23 distribution
+checks pass. Final wheel matches source; isolated Linux container removed.
+
+TASK-006 is still read-only investigation; notes in probes/TASK-006/. Official
+watchdog v7.1.1 release establishes EventsLostEvent introduction, supporting that
+minimum for the existing dependency. Manager permits justified bound correction
+but no product/lock edit made. Own --log-file overlapping watched patterns awaits
+owner policy; do not assume automatic exclusion or required ignore. Continue
+independent watcher work only after this corrected submission notification;
+prioritize further returned TASK-008 correction at a safe boundary. TASK-018 open,
+LICENSE remains sole owner modification; no native/inference/publication claims.

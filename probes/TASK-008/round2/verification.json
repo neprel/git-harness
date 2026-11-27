@@ -1,0 +1,68 @@
+{
+  "task": "TASK-008",
+  "correction": "R1 deliberate empty first source",
+  "product_revision": "f817599bdb072bcf2c7820c1e14b15df065a389f",
+  "python": "3.12.13",
+  "test_interpreter": "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+  "metadata_collection": "uv run --locked python",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "portable": {
+    "passed": 562,
+    "skipped": 0,
+    "native_deselected": 1,
+    "command": "uv run --locked pytest",
+    "coverage": {
+      "covered_lines": 2340,
+      "num_statements": 2472,
+      "percent_covered": 92.62446220036878,
+      "percent_covered_display": "93",
+      "missing_lines": 132,
+      "excluded_lines": 33,
+      "percent_statements_covered": 94.66019417475728,
+      "percent_statements_covered_display": "95",
+      "num_branches": 782,
+      "num_partial_branches": 104,
+      "covered_branches": 674,
+      "missing_branches": 108,
+      "percent_branches_covered": 86.18925831202046,
+      "percent_branches_covered_display": "86"
+    }
+  },
+  "lint": {
+    "ruff": "passed",
+    "format": "passed",
+    "workflow": "passed",
+    "diff_check": "passed"
+  },
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "artifacts": {
+    "git_harness-0.1.0.tar.gz": "ecf9bda5c138b18a96308bc671e271b0017876ba1ee8b7d3da8bf94f395d5872",
+    "git_harness-0.1.0-py3-none-any.whl": "9cd8023cd38485994c42a2fca74f14927003ac4175e7952c178f7bbf5ed501af"
+  },
+  "built_wheel_matches_current_sources": true,
+  "distribution": {
+    "artifacts": [
+      "git_harness-0.1.0-py3-none-any.whl",
+      "git_harness-0.1.0.tar.gz"
+    ],
+    "checks": 23,
+    "result": "passed"
+  },
+  "linux": {
+    "evidence": "linux-verification.json",
+    "python": "3.12.12",
+    "architecture": "aarch64",
+    "focused_passed": 113,
+    "portable_passed": 562,
+    "skipped": 0,
+    "native_deselected": 1,
+    "combined_coverage": 92.53226797787339,
+    "branch_coverage": 86.06138107416879,
+    "ruff": "passed",
+    "no_host_mounts": true,
+    "test_networks": {},
+    "container_removed": true,
+    "product_revision": "f817599bdb072bcf2c7820c1e14b15df065a389f"
+  }
+}

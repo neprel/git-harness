@@ -1,0 +1,77 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collected 563 items / 1 deselected / 562 selected
+
+tests/integration/test_entrypoints.py ...                                [  0%]
+tests/integration/test_history_recovery.py ................              [  3%]
+tests/integration/test_interfaces.py .........                           [  4%]
+tests/integration/test_message.py ........................               [  9%]
+tests/integration/test_registration.py ..............                    [ 11%]
+tests/integration/test_worker_lifecycle.py ...............               [ 14%]
+tests/unit/test_boot_identity.py .........                               [ 16%]
+tests/unit/test_ci_release.py ...........                                [ 17%]
+tests/unit/test_cli.py ................................................. [ 26%]
+........................................................................ [ 39%]
+...........................                                              [ 44%]
+tests/unit/test_fixture_corpus.py ...                                    [ 44%]
+tests/unit/test_foundation.py ........                                   [ 46%]
+tests/unit/test_history_codec.py ..............................          [ 51%]
+tests/unit/test_history_rotation.py ..........                           [ 53%]
+tests/unit/test_history_store.py ....................................... [ 60%]
+..................                                                       [ 63%]
+tests/unit/test_native_isolation.py ..................                   [ 66%]
+tests/unit/test_offline_provider.py ...............................      [ 72%]
+tests/unit/test_provisioning.py ..........                               [ 74%]
+tests/unit/test_session.py .....................................         [ 80%]
+tests/unit/test_tmux.py .......................                          [ 84%]
+tests/unit/test_values.py .............................................. [ 92%]
+.....................                                                    [ 96%]
+tests/unit/test_workers.py ...................                           [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                                             Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------
+src/git_harness/__init__.py                          1      0      0      0   100%
+src/git_harness/__main__.py                          2      2      0      0     0%   3-5
+src/git_harness/cli.py                              49      0     12      0   100%
+src/git_harness/commands/__init__.py                12      0      0      0   100%
+src/git_harness/commands/base.py                     6      0      0      0   100%
+src/git_harness/commands/check.py                   26      0     12      1    97%   40->35
+src/git_harness/commands/config.py                  15      0      0      0   100%
+src/git_harness/commands/init.py                    53      0     20      0   100%
+src/git_harness/commands/message.py                 27      0      6      1    97%   51->53
+src/git_harness/commands/prime.py                    9      0      0      0   100%
+src/git_harness/commands/run.py                     12      0      0      0   100%
+src/git_harness/commands/stop.py                    38      0      8      1    98%   80->82
+src/git_harness/commands/sync.py                    16      0      0      0   100%
+src/git_harness/commands/timer.py                   16      0      0      0   100%
+src/git_harness/commands/watcher.py                 17      0      0      0   100%
+src/git_harness/defaults.py                         47      0      0      0   100%
+src/git_harness/delivery.py                         75      5     26      3    92%   82, 89, 95-96, 114
+src/git_harness/errors.py                           16      0      0      0   100%
+src/git_harness/harnesses/__init__.py                8      0      0      0   100%
+src/git_harness/harnesses/base.py                  122      0      0      0   100%
+src/git_harness/harnesses/claude/__init__.py         0      0      0      0   100%
+src/git_harness/harnesses/claude/adapter.py         21      0      0      0   100%
+src/git_harness/harnesses/codex/__init__.py          0      0      0      0   100%
+src/git_harness/harnesses/codex/adapter.py          21      0      0      0   100%
+src/git_harness/harnesses/opencode/__init__.py       0      0      0      0   100%
+src/git_harness/harnesses/opencode/adapter.py       21      0      0      0   100%
+src/git_harness/harnesses/pi/__init__.py             0      0      0      0   100%
+src/git_harness/harnesses/pi/adapter.py             21      0      0      0   100%
+src/git_harness/history.py                         950     69    384     61    90%   173, 195-196, 276, 281, 289, 299, 308, 327, 461, 517, 544, 547-548, 551, 562, 564-565, 611, 620, 653, 662, 670, 720, 726, 739, 773, 784, 796, 798, 857, 861, 866, 906, 920, 923, 927, 931, 937, 940, 945, 947, 949, 986-987, 994, 996->998, 1009, 1011, 1020-1022, 1029, 1037, 1044, 1046, 1052, 1065, 1085, 1089, 1096, 1106->1112, 1109, 1158, 1188, 1258, 1306, 1317, 1369, 1408, 1418
+src/git_harness/options.py                          17      0      2      0   100%
+src/git_harness/processes.py                       381     43    134     30    85%   118-120, 139->137, 144, 153-154, 175, 177, 194, 219, 225, 233, 240, 244, 249-251, 256, 259-260, 263-266, 300, 335-337, 355, 360, 366->373, 367->366, 369->366, 374, 378->384, 407->413, 429, 520, 523-524, 527-528, 538-539, 543, 571, 610, 631-633, 667->672, 678->681
+src/git_harness/session.py                         312      6    130      4    98%   245, 284-287, 469, 480
+src/git_harness/tmux.py                             99      7     28      3    92%   74, 87-88, 106-107, 113, 120
+src/git_harness/validation.py                       62      0     20      0   100%
+--------------------------------------------------------------------------------------------
+TOTAL                                             2472    132    782    104    93%
+Required test coverage of 85% reached. Total coverage: 92.62%
+====================== 562 passed, 1 deselected in 12.51s ======================

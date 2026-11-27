@@ -58,6 +58,18 @@ parsing, dependencies or inference were added. Sync/run/native acceptance remain
 later tasks; TASK-018 is open. Root LICENSE is preserved unstaged. Submitted to
 original reviewer/1 for independent acceptance.
 
+### Round 1 correction, developer/1, 2026-11-27
+
+R1 corrected at f817599 with explicit empty-canonical first-source initialization.
+Prior cursors/losses and ordinary/nonempty/pending-import/divergence guards remain.
+[Correction findings](../../../../probes/TASK-008/round2/findings.md) and
+[verification](../../../../probes/TASK-008/round2/verification.json) record 562
+portable passes on macOS/Linux, zero skips, one native deselection; branch coverage
+86.19%/86.06%. Linux 113 focused tests and Ruff pass. Host lint/format/workflows,
+builds, source/wheel equality and 23 distribution checks pass. Prior review and
+evidence are preserved. Returned to original reviewer/1; TASK-006 product work
+remains unstarted at the safe boundary. TASK-018 open, root LICENSE untouched.
+
 ## Review
 
 Record independent findings and acceptance or rejection.
