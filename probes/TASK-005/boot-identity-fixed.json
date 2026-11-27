@@ -1,0 +1,11 @@
+{
+  "python": "3.12.13",
+  "platform": "darwin",
+  "parent_child_equal": true,
+  "valid_versioned_shape": true,
+  "native_harnesses": 0,
+  "inference_calls": 0,
+  "source": "/usr/sbin/sysctl -n kern.bootsessionuuid",
+  "actual_linux_execution": false,
+  "runtime_proof_values_recorded": false
+}

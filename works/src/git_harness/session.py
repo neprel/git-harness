@@ -8,13 +8,16 @@ import hashlib
 import json
 import math
 import os
-import platform
+import re
+import subprocess
+import sys
 import tempfile
 import time
 import uuid
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -152,9 +155,42 @@ def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None
 
 
 def local_boot() -> str:
-    # Boot time, machine name and hardware node bind PID proof to this machine/boot.
-    value = f"{platform.node()}:{uuid.getnode()}:{psutil.boot_time()}"
-    return hashlib.sha256(value.encode()).hexdigest()
+    return _os_boot(sys.platform)
+
+
+@lru_cache(maxsize=3)
+def _os_boot(platform_name: str) -> str:
+    """Stable OS boot proof; never use uuid.getnode's random fallback.
+
+    A kernel boot UUID survives minimal PATH and differs across machine boots.
+    Cache only for this running kernel instance. Other platforms, including
+    Windows, remain unverified and fail closed instead of inventing boot proof.
+    """
+    try:
+        if platform_name == "darwin":
+            result = subprocess.run(
+                ["/usr/sbin/sysctl", "-n", "kern.bootsessionuuid"],
+                capture_output=True,
+                text=True,
+                timeout=2,
+                check=True,
+            )
+            value = str(uuid.UUID(result.stdout.strip()))
+        elif platform_name.startswith("linux"):
+            value = str(uuid.UUID(Path("/proc/sys/kernel/random/boot_id").read_text().strip()))
+        else:
+            raise ValueError("unsupported local boot proof")
+        if uuid.UUID(value).int == 0:
+            raise ValueError("empty kernel boot UUID")
+        return "os-boot-v1:" + hashlib.sha256(f"{platform_name}:{value}".encode()).hexdigest()
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        raise GitHarnessError(
+            "uncertain_owner", "local OS boot identity cannot be verified", ExitCode.UNCERTAIN
+        ) from exc
+
+
+def valid_boot_proof(value: object) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"os-boot-v1:[0-9a-f]{64}", value) is not None
 
 
 def process_alive(identity: ProcessIdentity) -> bool | None:
@@ -190,6 +226,10 @@ def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, b
     if proof is None:
         return None, None
     try:
+        if not valid_boot_proof(proof["boot"]):
+            # Prior random-node proof cannot establish this machine or boot.
+            # Keep it uncertain; never treat an unknown proof version as dead.
+            return None, None
         if proof["boot"] != local_boot():
             return None, False
         owner = RuntimeOwner(
