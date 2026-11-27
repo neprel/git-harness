@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is assigned to developer/1 for worker records and selective stop, paused for TASK-020 migration review. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is assigned to developer/1 for worker records and selective stop; TASK-020 naming migration is independently accepted, so implementation resumes. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -129,3 +129,7 @@ Owner requires AS-NNN task IDs/files and matching probe directories to become TA
 Both peers confirmed quiescence before renames. All 19 original tasks and nine probe directories now use TASK identifiers; original lifecycle locations/metadata and all 43 product dependency edges are unchanged. Three CHANGE archives and eleven FEATURE files already complied. TASK-020 records the migration for independent reviewer/1 acceptance. Verification passes: original normalized contents and protected upstream/draft/owner bytes, unique IDs, resolving task/feature/change references, valid DAG/diagram, local Markdown links. TASK-005 and TASK-018 remain paused until migration acceptance. No behavior changes or separate specification-change document.
 
 TASK-020 migration implementation `cb96d8c` is submitted to reviewer/1. Developer remains quiescent until independent acceptance. No product implementation or owner LICENSE was staged.
+
+## TASK-020 acceptance and implementation continuation, 2026-11-27
+
+Reviewer independently accepted migration at `f2c8aa8`; TASK-020 is in `tasks/done/manager/`. Evidence: `probes/TASK-020/review.md`. Final paused-snapshot audit passes after acceptance. All 19 original numbers, lifecycle locations, assignments, metadata and 43 dependency edges are preserved. Root instructions and maintained references use TASK/FEATURE/CHANGE conventions. Original upstream/provenance and paused owner/developer bytes are preserved. Manager authorizes developer/1 to resume TASK-005 at its preserved draft and use `probes/TASK-005/`; TASK-018 stays open. Native messaging remains the coordination channel. Historical raw output paths and the baseline mapping remain evidence, not current links.

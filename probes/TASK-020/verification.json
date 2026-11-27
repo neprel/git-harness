@@ -5,8 +5,8 @@
   "total_tasks": 20,
   "original_graph_edges": 43,
   "dag": true,
-  "markdown_links_checked": 30,
-  "task_references_checked": 607,
+  "markdown_links_checked": 31,
+  "task_references_checked": 620,
   "protected_files": [
     "LICENSE",
     "probes/TASK-001/reference-manifest.json",
