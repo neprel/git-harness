@@ -24,7 +24,9 @@ on that startup instant: first interval or next cron match, never an immediate
 startup event. Intervals use monotonic elapsed time; wall-clock adjustments do
 not move their phase. Their UTC scheduled timestamps are the startup UTC anchor
 plus the elapsed interval index. Positive intervals outside the runtime clock or
-datetime representation fail clearly. Interval timezone options have no effect.
+datetime range fail clearly. Submicrosecond ticks coalesce to distinct represented
+UTC timestamps; they never repeat a rounded instant. Interval timezone options
+have no effect.
 
 Cron uses timezone-aware croniter. Omitted `--timezone` loads full system rules
 from standard `TZ` (IANA name or TZif file) or `/etc/localtime`, including future

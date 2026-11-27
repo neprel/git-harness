@@ -125,6 +125,7 @@ class IntervalSchedule:
     def __init__(self, seconds: float, elapsed: float, wall: datetime):
         self.seconds, self.anchor, self.wall = seconds, elapsed, wall.astimezone(UTC)
         self.index = 1
+        self.last = self.wall
         try:
             self.wall + timedelta(seconds=seconds)
             if not math.isfinite(elapsed + seconds) or elapsed + seconds <= elapsed:
@@ -137,7 +138,13 @@ class IntervalSchedule:
             return None
         index = max(self.index, math.floor((elapsed - self.anchor) / self.seconds))
         self.index = index + 1
-        return self.wall + timedelta(seconds=index * self.seconds)
+        due = self.wall + timedelta(seconds=index * self.seconds)
+        # Datetime timestamps have microsecond resolution. Keep the interval
+        # phase but coalesce ticks that round to the same represented instant.
+        if due <= self.last:
+            return None
+        self.last = due
+        return due
 
     def wait(self, elapsed: float, wall: datetime) -> float:
         return max(0, self.anchor + self.index * self.seconds - elapsed)

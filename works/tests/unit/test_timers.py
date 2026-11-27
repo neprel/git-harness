@@ -349,3 +349,15 @@ def test_initial_probe_delay_does_not_make_first_tick_immediate(fake_clock):
     fake_clock.advance(60)
     timer.tick()
     assert session.sent[0]["timestamp"] == "2026-01-01T00:02:40Z"
+
+
+@pytest.mark.parametrize("seconds", [0.0000001, 0.00000051, 0.0000009])
+def test_submicrosecond_intervals_coalesce_unique_utc_instants_without_phase_drift(seconds):
+    anchor = instant("2026-01-01T00:00:00Z")
+    schedule = IntervalSchedule(seconds, 0, anchor)
+    due = [schedule.due(index * seconds, anchor) for index in range(1, 101)]
+    represented = [value for value in due if value is not None]
+    assert len(represented) < 100 and len(represented) == len(set(represented))
+    assert represented == sorted(represented) and represented[0] > anchor
+    assert represented[-1] <= anchor + timedelta(seconds=100 * seconds)
+    assert schedule.index >= 100
