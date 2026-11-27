@@ -153,3 +153,7 @@ TASK-008 product `3675311` passes developer macOS checks (549 tests, reported ac
 ## TASK-008 submission and TASK-006 start, 2026-11-27
 
 TASK-008 is in `tasks/review/reviewer/1/` (submission `f26702e`, final product `c10da1c`). Developer reports 555 portable passes on macOS/Docker Linux, actual branch coverage 85.86%/85.73%, Linux focused 106, and 23 distribution checks. Evidence is linked in the task. Independent acceptance is pending. TASK-006 may now start under its existing assignment, with one implementation active and exact-revision isolated review. Returned TASK-008 corrections retain priority at a safe separate boundary. TASK-009 remains blocked on TASK-008; TASK-018 remains open.
+
+## TASK-008 empty-first-source correction coordination, 2026-11-27
+
+Reviewer confirmed an empty-history source API gap: after empty session A checkpoint, the current API cannot deliberately initialize source B without invented content. Formal review return is pending. Developer confirmed TASK-006 has no product edits and is at a safe boundary. Manager prioritizes the returned TASK-008 API/tests correction within existing FEATURE-005 R4/R5: explicit deliberate initialization only for zero-content history, preserve prior mappings/cursors/loss evidence, keep ordinary unmapped/nonempty divergence rejection. No specification change, new task dependency or owner decision is needed. TASK-006 product edits wait for corrected submission; TASK-018 stays open.
