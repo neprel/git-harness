@@ -6,7 +6,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 AS-001, AS-002, AS-003, AS-004, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 correction `9973bdb` is independently accepted in `tasks/done/developer/AS-004.md`. AS-005 is assigned to developer/1 for worker records and selective stop. AS-018 remains assigned and open for full native acceptance.
 
-Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/AS-SPEC-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
+Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
 ## Workspace and evidence
 
@@ -102,16 +102,20 @@ Developer preserved the unverified worker draft under `probes/AS-005/` at `c48e1
 
 ## Owner-approved explicit tmux Enter, 2026-11-27
 
-Owner explicitly required Enter after tmux paste and requested specification wording. FEATURE-003 R3 now states separate Enter after verified paste and prompt readiness; paste alone is not completed delivery. Change record: `specs/archive/AS-SPEC-003-tmux-submit/CHANGE.md`. Existing AS-004 code already sends Enter after expected-input verification. Original reviewer is asked to verify sequence and uncertainty behavior before AS-004 acceptance and clarification archival. No manager product changes.
+Owner explicitly required Enter after tmux paste and requested specification wording. FEATURE-003 R3 now states separate Enter after verified paste and prompt readiness; paste alone is not completed delivery. Change record: `specs/archive/CHANGE-003-tmux-submit/CHANGE.md`. Existing AS-004 code already sends Enter after expected-input verification. Original reviewer is asked to verify sequence and uncertainty behavior before AS-004 acceptance and clarification archival. No manager product changes.
 
 ## AS-004 acceptance, 2026-11-27
 
-Reviewer accepted `9973bdb` and moved AS-004 to done/. Independent 406 portable tests, lint/build and 23 distribution checks passed; expected-input safety and post-paste uncertainty verified. Evidence: `probes/AS-004/review-round2.md`. AS-SPEC-003 wording verification is requested before archival. AS-005 remains active; AS-008 remains unassigned to preserve one implementation. AS-018 remains open.
+Reviewer accepted `9973bdb` and moved AS-004 to done/. Independent 406 portable tests, lint/build and 23 distribution checks passed; expected-input safety and post-paste uncertainty verified. Evidence: `probes/AS-004/review-round2.md`. CHANGE-003 wording verification is requested before archival. AS-005 remains active; AS-008 remains unassigned to preserve one implementation. AS-018 remains open.
 
-## AS-SPEC-003 closure, 2026-11-27
+## CHANGE-003 closure, 2026-11-27
 
-Reviewer independently verified the owner-approved wording and matching paste/verify/Enter implementation at `5796c01`. AS-004 is accepted, so manager archived AS-SPEC-003. FEATURE-003 R3 explicitly requires Enter after verified completed paste and excludes acceptance on paste alone. This closes the owner clarification. AS-005 continues; AS-018 and native gates remain open.
+Reviewer independently verified the owner-approved wording and matching paste/verify/Enter implementation at `5796c01`. AS-004 is accepted, so manager archived CHANGE-003. FEATURE-003 R3 explicitly requires Enter after verified completed paste and excludes acceptance on paste alone. This closes the owner clarification. AS-005 continues; AS-018 and native gates remain open.
 
 ## AS-005 cross-process ownership defect, 2026-11-27
 
 Developer reproduced process-specific uuid.getnode random fallback under minimal PATH, causing inconsistent local_boot identity between real processes. Manager coordinated a narrow correction inside AS-005 because stable ownership proof is necessary for worker lifecycle. Existing AS-003 acceptance/history and task dependencies remain unchanged. Developer must retain reproduction/platform evidence and regression checks for same-boot parent/child identity and foreign/changed-boot/PID rejection. Original reviewer independently verifies the correction with AS-005. No new dependency or specification change is authorized.
+
+## Owner specification-management instructions, 2026-11-27
+
+Root AGENTS.md now reserves change documents for substantial requirement changes and decisions. Explicit owner minor clarifications and editorial corrections update current specs/tasks directly, with Git/task review history. Existing archives are preserved under CHANGE-001-pypi-name, CHANGE-002-git-harness and CHANGE-003-tmux-submit; only identifiers and references were updated. New change directories use CHANGE-{NNN}-{description}; new artifact identifiers have no project-specific prefix. Existing task IDs and dependencies are unchanged. AS-005 implementation continues; AS-018 remains open.

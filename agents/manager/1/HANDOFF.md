@@ -27,7 +27,7 @@ Repository rename and access proof: probes/AS-019/repository-rename.json. Mainta
 Read AGENTS.md, the manager role/instance instructions, specs/current/git-harness/SPEC.md and TASK.md before resuming. Product files live in works/. Run uv commands there. Root workflows live in .github/workflows/. Investigations live in probes/{task-id}/. There is only one Git repository.
 
 - AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/.
-- AS-019 product commit: 2e4d2c8; final audit correction: 3741287; independent acceptance: 21594a2. Evidence: probes/AS-019/review.md. Completed specification change: specs/archive/AS-SPEC-002-git-harness/CHANGE.md.
+- AS-019 product commit: 2e4d2c8; final audit correction: 3741287; independent acceptance: 21594a2. Evidence: probes/AS-019/review.md. Completed specification change: specs/archive/CHANGE-002-git-harness/CHANGE.md.
 - AS-003: assigned to developer/1, paused before implementation. Its metadata dependencies remain AS-002 and AS-017, both accepted. The owner pause is a scheduling instruction, not a dependency change.
 - AS-018: assigned and open. Interim infrastructure review passed; full native adapter acceptance remains missing and intentionally fails closed. Task evidence links the exact snapshots and runs.
 - Other implementation tasks remain unassigned. Follow their dependency metadata after owner continuation.

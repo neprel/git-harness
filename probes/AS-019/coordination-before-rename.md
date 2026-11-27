@@ -80,4 +80,4 @@ On 2026-11-27, GitHub reported zero repository environments, no active rules for
 
 ## Distribution-name blocker
 
-Primary PyPI JSON on 2026-11-27 reports agent-session occupied by agent_session 0.1.0 (owner yihanc; unrelated source repository). Candidate checks and URLs: probes/AS-018/pypi-name-check.json. Proposed distribution-only rename: specs/changes/AS-SPEC-001-pypi-name/CHANGE.md. Independent review and owner approval are required before implementation. Developer notified; continue independent work. Publishing readiness is blocked pending the owner decision; no current name or spec was changed.
+Primary PyPI JSON on 2026-11-27 reports agent-session occupied by agent_session 0.1.0 (owner yihanc; unrelated source repository). Candidate checks and URLs: probes/AS-018/pypi-name-check.json. Proposed distribution-only rename: specs/archive/CHANGE-001-pypi-name/CHANGE.md. Independent review and owner approval are required before implementation. Developer notified; continue independent work. Publishing readiness is blocked pending the owner decision; no current name or spec was changed.

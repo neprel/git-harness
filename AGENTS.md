@@ -27,27 +27,21 @@ Your launch directory identifies your role and instance. Instructions for other 
 
 ## Specifications
 
-- `specs/current/`: approved product specifications.
-- `specs/changes/`: proposed changes to specifications.
-- `specs/archive/`: completed or cancelled specification changes.
+- `specs/current/`: authoritative product requirements.
+- `specs/changes/`: pending substantial requirement changes and decisions.
+- `specs/archive/`: completed, rejected or superseded changes.
 
-Read `SPEC.md`, `TASK.md` and the relevant feature specifications before starting work.
+Read `SPEC.md`, `TASK.md` and relevant feature specifications before work. Follow approved requirements, interfaces and defaults.
 
-Follow approved requirements, interfaces and default values.
+Use change documents for substantial changes to product behavior, architecture, public interfaces or constraints, and for substantial decisions. The manager coordinates them, the reviewer verifies them, and the owner approves them before implementation. After implementation and independent acceptance of related tasks, update current specifications and archive the change.
 
-Create proposed specification changes in `specs/changes/`.
+Apply the owner's explicit minor clarifications directly to current specifications and related tasks. Apply editorial corrections directly. Do not create separate change documents for these edits. Use Git and task review records to preserve their history. Preserve existing archived changes.
 
-The manager coordinates specification changes. The reviewer verifies them. The owner approves them before implementation.
+Name change directories `CHANGE-{NNN}-{description}` in both `specs/changes/` and `specs/archive/`. Use a unique three-digit sequence and a short lowercase hyphen-separated description, for example `CHANGE-004-history-retention`. Keep the identifier and directory name when archiving; do not reuse numbers. Use `CHANGE-{NNN}` as the change identifier and keep its document in `CHANGE.md`.
 
-After all related tasks are accepted, the manager updates the current specifications and moves the completed change to `specs/archive/`.
+Do not use project-specific prefixes for new artifact identifiers. Keep existing task IDs unchanged.
 
-Do not modify current specifications directly without owner approval.
-
-Do not implement unapproved changes.
-
-Do not use archived specifications as current requirements.
-
-Report contradictions and missing requirements to the manager.
+Use current specifications and applicable approved changes for implementation. Use archived changes only for historical reference. Do not implement unapproved requirement changes. Report contradictions and missing requirements to the manager.
 
 ## Tasks
 

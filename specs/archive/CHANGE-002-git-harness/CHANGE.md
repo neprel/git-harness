@@ -1,4 +1,4 @@
-# AS-SPEC-002: Git Harness
+# CHANGE-002: Git Harness
 
 Status: completed on 2026-11-27; owner approved; AS-019 independently accepted.
 Related task: AS-019.
@@ -15,7 +15,7 @@ Verification: obsolete-name audit of maintained content with explicit historical
 
 ## Owner approval
 
-Owner supplied these complete rename requirements in response to the naming decision on 2026-11-27. This supersedes AS-SPEC-001.
+Owner supplied these complete rename requirements in response to the naming decision on 2026-11-27. This supersedes CHANGE-001.
 
 The owner freed the GitHub target name. Manager verified target HTTP 404, renamed the source and confirmed repository ID 1472945224, history/default head, PR #1 and origin access. See probes/AS-019/repository-rename.json.
 

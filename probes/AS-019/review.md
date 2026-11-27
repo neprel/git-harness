@@ -3,7 +3,7 @@
 Reviewer: reviewer/1. Date: 2026-11-27.
 Implementation: `2e4d2c8e7724081041638b4502353084e82d27f9`.
 Final audit correction: `3741287d38aabd4ac0d13a4c151825f96ec35221`.
-Management rename: f93ecdd/c5ee5a0/bebe9a4; owner authority AS-SPEC-002.
+Management rename: f93ecdd/c5ee5a0/bebe9a4; owner authority CHANGE-002.
 
 ## Independent verification
 
