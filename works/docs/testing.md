@@ -86,7 +86,7 @@ uv run --locked python scripts/run_native.py --manifest /tmp/NEW_NATIVE_ROOT/man
 ```
 
 Choose `codex`, `claude`, `opencode` or `pi`. Exact candidate pins are Codex
-0.144.4, Claude 2.1.209, OpenCode 2.0.23 and Pi 0.80.6. Node 22.19.0 downloads
+0.165.0 (TASK-011 candidate; 0.144.4 fixtures remain historical), Claude 2.1.209, OpenCode 2.0.23 and Pi 0.80.6. Node 22.19.0 downloads
 from nodejs.org with committed SHA-256 values. Per-client npm lockfiles pin
 transitive public-registry integrity. `npm ci --ignore-scripts` installs only
 under a new private destination; provisioning executes no harness. Existing

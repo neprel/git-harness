@@ -27,7 +27,7 @@ NODE_ARCHIVES = {
     ),
 }
 CLIENTS = {
-    "codex": ("@openai/codex", "0.144.4"),
+    "codex": ("@openai/codex", "0.165.0"),
     "claude": ("@anthropic-ai/claude-code", "2.1.209"),
     "opencode": ("@opencode/cli", "2.0.23"),
     "pi": ("@earendil-works/pi-coding-agent", "0.80.6"),

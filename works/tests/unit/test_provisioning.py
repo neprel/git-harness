@@ -89,7 +89,7 @@ def test_native_install_uses_lock_ci_without_hooks_or_user_environment(tmp_path,
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     pin = install_client(node, destination, "codex", Path(__file__).parents[1] / "native/locks")
-    assert pin["version"] == "0.144.4" and pin["sha256"]
+    assert pin["version"] == "0.165.0" and pin["sha256"]
     with pytest.raises(FileExistsError):
         install_client(node, destination, "codex", Path(__file__).parents[1] / "native/locks")
     with pytest.raises(ValueError, match="Linux"):
