@@ -417,3 +417,50 @@ def test_invalid_native_path_text_fails_as_history_conflict():
     items[0]["cwd"] = "/work\0invalid"
     with pytest.raises(HistoryConflict):
         decode(raw(items), SID, CWD)
+
+
+def test_observed_295_graph_accepts_legacy_prefix_and_fresh_mixed_version_append():
+    initial = ROOT.read_bytes()
+    old = decode(initial, SID, CWD)
+    addition = append_turn(records())[-3:]
+    for item in addition:
+        if "version" in item:
+            item["version"] = "2.1.295"
+    current = decode(initial + raw(addition), SID, CWD, old.cursor)
+    assert len(current.events) == 2 and not current.losses
+    assert current.cursor.format_version == "claude-2.1.209+2.1.295-graph-v2"
+    all_current = records()
+    for item in all_current:
+        if "version" in item:
+            item["version"] = "2.1.295"
+    assert len(decode(raw(all_current), SID, CWD).events) == 9
+
+
+def test_unverified_intermediate_version_and_old_codec_cursor_refuse():
+    items = records()
+    items[0]["version"] = "2.1.294"
+    with pytest.raises(HistoryConflict):
+        decode(raw(items), SID, CWD)
+    initial = ROOT.read_bytes()
+    cursor = replace(decode(initial, SID, CWD).cursor, format_version="claude-2.1.209-graph-v1")
+    with pytest.raises(HistoryConflict):
+        decode(initial, SID, CWD, cursor)
+
+
+def test_actual_295_fixture_preserves_only_two_messages_across_metadata_ancestry():
+    fixture = ROOT.parents[1] / "claude-2.1.295/print.jsonl"
+    manifest = json.loads(fixture.with_name("manifest.json").read_text())
+    assert hashlib.sha256(fixture.read_bytes()).hexdigest() == manifest["fixture_sha256"]
+    snapshot = decode(fixture.read_bytes(), "60000000-0000-4000-8000-000000000000", CWD)
+    assert [event.content.text for event in snapshot.events] == [
+        "TASK012_FIRST_SYNTHETIC_PROMPT",
+        "TASK012_FIXED_REPLY",
+    ]
+    assert all(event.kind == EventKind.MESSAGE for event in snapshot.events)
+    assert b"PRIVATE-RUNTIME-CONTEXT" not in b"".join(
+        encode_event(event) for event in snapshot.events
+    )
+    assert snapshot.cursor.last_record_id != snapshot.cursor.branch_head
+    assert not decode(
+        fixture.read_bytes(), "60000000-0000-4000-8000-000000000000", CWD, snapshot.cursor
+    ).events

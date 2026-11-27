@@ -1,0 +1,14 @@
+{
+  "cli_version": "2.1.295",
+  "client_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+  "source": "probes/TASK-012/native-initial295/transcript-0.jsonl",
+  "source_sha256": "6f3f5ad6818af93faffd901d5a657b692ea84aad98e0488e9c85953228ab56fd",
+  "fixture_sha256": "476fb6b382c1b65947b7bce308176b39f9a62d9f8c443a42784315c0c51e0aaf",
+  "transformations": [
+    "Allowlisted envelope and conversation fields only; removed cost/latch details",
+    "Attachment payload retains only type; any rendered content replaced with private-context sentinel",
+    "Replaced UUID identities consistently, cwd with /work, timestamps with fixed UTC",
+    "Retained physical record order, complete UUID/parent links and native2.1.295 version",
+    "Synthetic own prompt/reply only; no auth data or runtime context copied"
+  ]
+}

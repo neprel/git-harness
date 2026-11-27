@@ -1,4 +1,4 @@
-"""Conservative Claude 2.1.209 UUID-graph history codec.
+"""Claude UUID-graph reader and verified 2.1.209 interchange writer.
 
 Adapted from session-migrate formats/claude.py at
 fefb719088dc0157b16f071065daa30434a0b980, copyright (c) 2026 xhluca,
@@ -38,7 +38,8 @@ from ...history import (
 )
 
 VERSION = "2.1.209"
-FORMAT = f"claude-{VERSION}-graph-v1"
+READ_VERSIONS = frozenset({"2.1.209", "2.1.295"})
+FORMAT = "claude-2.1.209+2.1.295-graph-v2"
 
 
 def _pairs(pairs):
@@ -158,12 +159,12 @@ def _all(raw, native_id, cwd):
                 raise HistoryConflict("Claude history has malformed conversation flags")
         if "sessionId" in record and record["sessionId"] != native_id:
             raise HistoryConflict("Claude history contains another session")
-        conversation = record.get("type") in {"user", "assistant"} or (
+        conversation = record.get("type") in {"user", "assistant", "attachment"} or (
             record.get("type") == "system" and record.get("subtype") == "compact_boundary"
         )
         if conversation and (
             record.get("sessionId") != native_id
-            or record.get("version") != VERSION
+            or record.get("version") not in READ_VERSIONS
             or not _same_cwd(record.get("cwd"), cwd)
         ):
             raise HistoryConflict("Claude history version or launch identity is unsupported")
