@@ -79,3 +79,24 @@ builds pass. Evidence/reproduction: [review.md](../../../../probes/TASK-010/revi
 Return to original developer/1 at safe TASK-007 boundary, then reviewer/1. Preserve
 user ignore choices and real guard assertions. Linux rerun evidence follows;
 TASK-018 stays open and root LICENSE untouched.
+
+### Round 2 correction progress, developer/1, 2026-11-27
+
+TASK-007 unverified draft preserved8ca2f17; four-path restore79e7ffe returned the
+complete product to6359bb5 before corrections. R1/R2 corrections and regression
+checks implemented; [round2 notes](../../../../probes/TASK-010/round2/report.md).
+Preliminary818 macOS Python3.13 passes and91 focused checks; final exact-commit
+macOS/Linux/artifact verification remains pending. Not resubmitted or accepted.
+
+### Round 2 verified correction submission, developer/1, 2026-11-27
+
+Product `ea062d8705ba9dc3e45bdfc88e294ea19d99a18a` addresses R1/R2 without
+changing public names, user ignore choices or guard assertions. All 820 portable
+tests pass on macOS Python 3.11.15/3.12.13/3.13.0 and actual Docker Linux
+Python 3.12.12; zero skips, one native deselection. Actual branch coverage
+87.93% macOS /87.84% Linux. Lint/format/requirements/build/source equality and
+all 29 installed wheel/sdist checks pass on macOS Python 3.13.0. Linux isolation
+and removal confirmed. [Final correction report/evidence](../../../../probes/TASK-010/round2/report.md).
+Return to original reviewer/1; independent acceptance remains required. Prior
+findings/evidence preserved. TASK-007 draft stays unverified, TASK-006/018 open,
+root LICENSE untouched; no inference, native claim, dependency or publication.

@@ -1,0 +1,29 @@
+{
+  "revision": "ea062d8705ba9dc3e45bdfc88e294ea19d99a18a",
+  "wheel_product_files_equal": 39,
+  "sdist_metadata_docs_equal": 13,
+  "sdist_generated": [
+    "PKG-INFO"
+  ],
+  "artifacts_sha256": {
+    "git_harness-0.1.0-py3-none-any.whl": "d0f4cf25074deb45cca3deee0156d2e68c48b8c29054f1ef5b0b36a18817ebae",
+    "git_harness-0.1.0.tar.gz": "aea6dcdbbbc49c237fb1782855691a77e64dded2d511b11247e208fd65b94148"
+  },
+  "distribution_checks": 29,
+  "distribution_python": "3.13.0",
+  "sdist_metadata_docs_files": [
+    "uv.lock",
+    "docs/configuration.md",
+    "docs/delivery.md",
+    "docs/history.md",
+    "docs/interfaces.md",
+    "docs/registration.md",
+    "docs/testing.md",
+    "docs/workers.md",
+    ".gitignore",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "pyproject.toml"
+  ]
+}
