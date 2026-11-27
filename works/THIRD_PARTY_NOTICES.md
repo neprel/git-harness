@@ -1,14 +1,17 @@
 # Third-party notices
 
-The event and provenance structure in `src/git_harness/history.py` adapts
-`src/session_migrate/model.py` from xhluca/session-migrate, revision
+The event/provenance structure, JSONL/private durable publication patterns and
+neutral validation in `src/git_harness/history.py` adapt
+`src/session_migrate/model.py`, `jsonl.py` and neutral parts of
+`formats/common.py` from xhluca/session-migrate, revision
 `fefb719088dc0157b16f071065daa30434a0b980`:
 https://github.com/xhluca/session-migrate/tree/fefb719088dc0157b16f071065daa30434a0b980
 
 Modifications: explicit canonical/source identity, typed allowed content,
-cursor/projection values, and omission of raw reasoning/context/opaque payloads.
+cursor/projection values, strict deterministic versioned codecs, append-only
+rotation, transaction recovery, and omission of raw reasoning/context/opaque payloads.
 The native converters and offline provider have not yet been copied into the
-runtime package. The upstream license for the adapted model follows.
+runtime package. The upstream license for the adapted neutral code follows.
 
 Repository-only `tests/support/offline_provider.py`, native provisioning pin/path
 choices and the synthetic fixtures also adapt reviewed session-migrate test

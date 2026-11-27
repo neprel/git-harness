@@ -40,11 +40,12 @@ Adapters must validate liveness/identity before admitting operations.
 `history.py` owns the version-1 portable model, cursor, projection and loss
 contracts. Kinds admit user/assistant text, linked tools/results, supported images
 and compaction summaries. The types intentionally omit arbitrary reasoning,
-system/developer context and raw native payloads. They do not yet implement
-serialization, storage validation, sync, transactions or recovery. Those belong
-to TASK-008/TASK-009. The accepted TASK-001 mapping is in
-[probe report](../../probes/TASK-001/report.md); preserve stable source positions, digest-validated
-prefixes and projected omitted events when implementing it.
+system/developer context and raw native payloads. `HistoryStore` implements strict
+versioned JSONL, index validation, source checkpoints, verified projection mapping,
+rotation and journal recovery. Use its lock-scoped writer for history mutations;
+read-only status does not enable storage. See [history](history.md) for the storage
+contract. Sync/run orchestration remains TASK-009. The accepted TASK-001 mapping is
+in the [probe report](../../probes/TASK-001/report.md).
 
 `session.py` implements target resolution, registration, local runtime proof and
 read-only inspection; see [registration](registration.md). `processes.py` owns

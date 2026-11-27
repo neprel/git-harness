@@ -11,8 +11,9 @@ and verified adapter discovery; `check` reports availability without mutation.
 verified safe tmux fallback only after definite non-delivery. Other command
 execution reports `unsupported` (exit 4), except `stop`, which stops verified
 trigger workers and preserves the harness/history. Shared worker startup,
-leases and records are available for the watcher/timer implementations; scheduling,
-history storage and native integration remain subsequent tasks. No native harness
+leases and records are available for the watcher/timer implementations. Shared
+[canonical history storage](docs/history.md) supports durable checkpoints and recovery;
+scheduling, sync/run orchestration and native integration remain subsequent tasks. No native harness
 version is advertised as supported yet. The packaged TypeScript resources are
 reserved placeholders and do not install working integrations.
 

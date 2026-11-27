@@ -64,5 +64,7 @@ transcript or pane alone never proves reachability. Worker inspection reports ID
 status; JSON/verbose output includes saved metadata. It briefly probes existing
 OS leases without changing file contents. Missing worker directories yield empty
 lists; inaccessible or malformed metadata stays unknown. History inspection
-remains unknown until its implementation task. Native adapters currently produce
+reports disabled, enabled, import_pending, recovery_required or conflict, with
+revision/event/segment counts for validated stores. It never emits transcript
+content or performs recovery; see [history](history.md). Native adapters currently produce
 unknown availability, even for an explicitly registered session.

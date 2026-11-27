@@ -1,0 +1,433 @@
+"""Canonical source identities, durable publication and imported-prefix policy."""
+
+import hashlib
+from dataclasses import replace
+
+import pytest
+
+from git_harness.history import (
+    CompactionContent,
+    EventKind,
+    HistoryConflict,
+    HistoryStore,
+    Image,
+    LossCounter,
+    MessageContent,
+    NativeCursor,
+    PortableEvent,
+    Provenance,
+    Role,
+    SourceIdentity,
+    ToolCallContent,
+    ToolResultContent,
+)
+from git_harness.session import Target
+
+pytestmark = pytest.mark.unit
+A = SourceIdentity("fake", "native-A")
+B = SourceIdentity("other", "native-B")
+
+
+def cursor(source=A, count=1, *, digest=None):
+    return NativeCursor(
+        source.harness,
+        source.session_id,
+        "synthetic-v1",
+        count,
+        digest or hashlib.sha256(f"prefix-{count}".encode()).hexdigest(),
+        count * 10,
+    )
+
+
+def event(position=0, text="identical 世界", source=A):
+    return PortableEvent(
+        "caller-id",
+        Provenance(source.harness, source.session_id, position),
+        EventKind.MESSAGE,
+        MessageContent(text),
+        Role.USER,
+    )
+
+
+@pytest.fixture
+def store(workspace, fake_clock):
+    target = Target(workspace.work / "agent.json", workspace.work)
+    target.path.write_text('{"agent_id":"test","harness":"fake","fake":{"session_id":"native-A"}}')
+    return HistoryStore(target, clock=fake_clock.now)
+
+
+def test_disabled_reader_never_creates_opt_in_or_auxiliary_files(store):
+    before = set(store.target.path.parent.iterdir())
+    assert store.snapshot() is None and store.status() == {"status": "disabled"}
+    assert set(store.target.path.parent.iterdir()) == before
+    with pytest.raises(HistoryConflict), store.writer():
+        pytest.fail("disabled store became writable")
+    assert not store.root.exists()
+
+
+def test_enable_checkpoint_repeated_text_and_read_only_snapshot(store):
+    assert store.enable().revision == 0
+    first_cursor = cursor(count=2)
+    with store.writer() as writer:
+        result = writer.checkpoint(A, (event(0), event(1)), first_cursor)
+        assert result.revision == 1 and len(result.events) == 2
+        assert result.events[0].event_id != result.events[1].event_id
+        before = store.index_path.read_bytes()
+        assert (
+            writer.checkpoint(A, (event(0), event(1)), first_cursor, validated_from=first_cursor)
+            == result
+        )
+        assert store.index_path.read_bytes() == before
+    files = {
+        p: (p.stat().st_mtime_ns, p.read_bytes()) for p in store.root.rglob("*") if p.is_file()
+    }
+    assert store.snapshot() == result
+    assert files == {
+        p: (p.stat().st_mtime_ns, p.read_bytes()) for p in store.root.rglob("*") if p.is_file()
+    }
+    with pytest.raises(HistoryConflict):
+        _ = writer.snapshot
+
+
+def test_exact_cursor_payload_and_source_guards_preserve_all_data(store):
+    store.enable()
+    old = cursor(count=1)
+    with store.writer() as writer:
+        first = writer.checkpoint(A, (event(),), old)
+    before = store.index_path.read_bytes()
+    cases = [
+        (A, (event(1),), cursor(count=2), None),
+        (B, (event(1, source=B),), cursor(B, 2), None),
+        (A, (), cursor(count=0), old),
+        (A, (), replace(old, prefix_sha256="0" * 64), old),
+        (A, (event(0, "changed prior payload"),), cursor(count=2), old),
+        (A, (event(2),), cursor(count=2), old),
+    ]
+    for source, events, new, previous in cases:
+        with store.writer() as writer, pytest.raises(HistoryConflict):
+            writer.checkpoint(source, events, new, validated_from=previous)
+        assert store.index_path.read_bytes() == before and store.snapshot() == first
+
+
+def test_imported_prefix_and_omitted_canonical_events_are_not_new_history(store):
+    store.enable()
+    with store.writer() as writer:
+        original = writer.checkpoint(
+            A,
+            (
+                replace(
+                    event(0),
+                    content=MessageContent("identical 世界", (Image("image/png", "aW1hZ2U="),)),
+                ),
+                event(1),
+            ),
+            cursor(count=2),
+        )
+        intent = writer.begin_import(B.harness)
+        imported = cursor(
+            B, 1
+        )  # one native record represents a lossy projection of two canonical records
+        result = writer.complete_import(
+            intent["id"],
+            B,
+            imported,
+            original.boundary,
+            verified=True,
+            losses=(LossCounter("unsupported_image", 1),),
+        )
+        assert result.revision == original.revision and len(result.events) == 2
+        assert result.source == A
+        assert result.events[0].content.images == original.events[0].content.images
+        next_cursor = cursor(B, 2)
+        updated = writer.checkpoint(
+            B,
+            (event(0, "native imported representation", B), event(1, source=B)),
+            next_cursor,
+            validated_from=imported,
+        )
+        assert len(updated.events) == 3 and updated.source == B
+        assert [value.content.text for value in updated.events] == ["identical 世界"] * 3
+        assert updated.sessions[B.key].projection_losses == (LossCounter("unsupported_image", 1),)
+        with pytest.raises(HistoryConflict):
+            writer.checkpoint(
+                A,
+                (event(2, "independent old-source extension"),),
+                cursor(count=3),
+                validated_from=cursor(count=2),
+            )
+
+
+def test_interrupted_unverified_native_import_blocks_retry_until_definite_resolution(store):
+    store.enable()
+    with store.writer() as writer:
+        first = writer.checkpoint(A, (event(),), cursor())
+        intent = writer.begin_import(B.harness)
+    assert store.snapshot().events == first.events
+    assert store.status()["status"] == "import_pending"
+    with store.writer() as writer:
+        with pytest.raises(HistoryConflict):
+            writer.checkpoint(A, (), cursor(), validated_from=cursor())
+        with pytest.raises(HistoryConflict):
+            writer.complete_import(intent["id"], B, cursor(B), first.boundary, verified=False)
+        with pytest.raises(HistoryConflict):
+            writer.abort_import(intent["id"], definite_failure=False)
+        writer.abort_import(intent["id"], definite_failure=True)
+        assert not writer.snapshot.pending_import
+    assert store.snapshot().events == first.events
+
+
+def test_loss_counters_and_snapshot_arguments_are_independent(store):
+    store.enable()
+    with store.writer() as writer:
+        first = writer.checkpoint(
+            A, (event(),), cursor(), losses=(LossCounter("private_reasoning", 2),)
+        )
+        assert first.losses == (LossCounter("private_reasoning", 2),)
+        second = writer.checkpoint(
+            A,
+            (),
+            cursor(count=2),
+            validated_from=cursor(),
+            losses=(LossCounter("private_reasoning", 3),),
+        )
+        assert second.revision == first.revision and second.losses[0].count == 5
+        assert (
+            writer.checkpoint(
+                A,
+                (),
+                cursor(count=2),
+                validated_from=cursor(count=2),
+                losses=(LossCounter("private_reasoning", 3),),
+            )
+            .losses[0]
+            .count
+            == 5
+        )
+
+
+def test_completed_tools_are_linked_in_order_and_incomplete_tools_never_publish(store):
+    store.enable()
+    call = PortableEvent(
+        "call",
+        Provenance(A.harness, A.session_id, 0),
+        EventKind.TOOL_CALL,
+        ToolCallContent("native-call", "read", {"path": "a"}),
+        Role.ASSISTANT,
+    )
+    result = PortableEvent(
+        "result",
+        Provenance(A.harness, A.session_id, 1),
+        EventKind.TOOL_RESULT,
+        ToolResultContent("native-call", "read result"),
+        Role.TOOL,
+    )
+    with store.writer() as writer:
+        with pytest.raises(HistoryConflict):
+            writer.checkpoint(A, (call,), cursor())
+        snapshot = writer.checkpoint(A, (call, result), cursor(count=2))
+        snapshot.events[0].content.arguments["path"] = "mutated external snapshot"
+        assert writer.snapshot.events[0].content.arguments["path"] == "a"
+    assert store.snapshot().events[1].content.call_id == "native-call"
+
+
+def test_store_does_not_parse_native_files_or_create_other_auxiliary_records(store):
+    source = store.target.path.parent / "native-transcript.jsonl"
+    source.write_bytes(b"opaque source must remain untouched\n")
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor())
+    assert source.read_bytes() == b"opaque source must remain untouched\n"
+    assert not (store.target.path.parent / "watchers").exists()
+
+
+@pytest.mark.parametrize("verified", [False, 1, "true"])
+def test_materialization_requires_a_strict_verified_result(store, verified):
+    store.enable()
+    with store.writer() as writer:
+        snapshot = writer.checkpoint(A, (event(),), cursor())
+        intent = writer.begin_import(B.harness)
+        with pytest.raises(HistoryConflict):
+            writer.complete_import(intent["id"], B, cursor(B), snapshot.boundary, verified=verified)
+        assert writer.pending_import["id"] == intent["id"]
+
+
+def test_unrelated_import_identity_and_boundary_cannot_claim_projection(store):
+    store.enable()
+    with store.writer() as writer:
+        first = writer.checkpoint(A, (event(0), event(1)), cursor(count=2))
+        intent = writer.begin_import(B.harness)
+        before = store.index_path.read_bytes()
+        with pytest.raises(HistoryConflict):
+            writer.complete_import(intent["id"], A, cursor(), first.boundary, verified=True)
+        with pytest.raises(HistoryConflict):
+            writer.complete_import(
+                intent["id"],
+                B,
+                cursor(B),
+                replace(first.boundary, canonical_revision=0),
+                verified=True,
+            )
+        assert store.index_path.read_bytes() == before
+        writer.abort_import(intent["id"], definite_failure=True)
+
+
+def test_compaction_is_durable_and_does_not_replace_original_events(store):
+    store.enable()
+    compacted = PortableEvent(
+        "summary",
+        Provenance(A.harness, A.session_id, 1),
+        EventKind.COMPACTION,
+        CompactionContent("completed context summary"),
+        Role.ASSISTANT,
+    )
+    with store.writer() as writer:
+        result = writer.checkpoint(A, (event(0), compacted, event(2)), cursor(count=3))
+    assert store.snapshot() == result
+    assert result.events[0].content.text == result.events[2].content.text
+    assert result.events[1].content.summary == "completed context summary"
+
+
+@pytest.mark.parametrize("layout", ["root", "index_path", "runtime", "import_path"])
+def test_history_aliases_fail_closed_without_touching_destination(store, workspace, layout):
+    destination = workspace.root / "protected"
+    destination.mkdir()
+    sentinel = destination / "sentinel"
+    sentinel.write_bytes(b"preserve")
+    path = getattr(store, layout)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.symlink_to(destination, target_is_directory=True)
+    assert store.status()["status"] == "conflict"
+    with pytest.raises(HistoryConflict):
+        store.enable()
+    assert sentinel.read_bytes() == b"preserve"
+    assert set(destination.iterdir()) == {sentinel}
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "version",
+        "revision",
+        "segments_type",
+        "sessions_type",
+        "identities",
+        "segment_order",
+        "segment_size",
+        "segment_count",
+        "segment_open",
+        "segment_bytes",
+        "last_date",
+        "source_missing",
+        "source_wrong",
+        "checkpoint_key",
+        "checkpoint_generation",
+        "checkpoint_source",
+        "checkpoint_boundary",
+        "projection_without_import",
+        "projection_losses_without_import",
+        "cursor_digest",
+        "cursor_branch",
+        "losses_type",
+        "losses_duplicate",
+        "losses_content",
+    ],
+)
+def test_corrupt_index_never_changes_canonical_or_external_bytes(store, mutation):
+    import json
+
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(0), event(1)), cursor(count=2))
+    index = json.loads(store.index_path.read_bytes())
+    segment = index["segments"][0]
+    checkpoint = index["sessions"][A.key]
+    match mutation:
+        case "version":
+            index["version"] = True
+        case "revision":
+            index["revision"] = 3
+        case "segments_type":
+            index["segments"] = {}
+        case "sessions_type":
+            index["sessions"] = []
+        case "identities":
+            index["identities"] = {}
+        case "segment_order":
+            index["segments"].append(dict(segment))
+        case "segment_size":
+            segment["size"] = 0
+        case "segment_count":
+            segment["events"] = 3
+        case "segment_open":
+            segment["closed"] = "true"
+        case "segment_bytes":
+            segment["sha256"] = "0" * 64
+        case "last_date":
+            index["last_date"] = "2020-01-01"
+        case "source_missing":
+            index["source"] = None
+        case "source_wrong":
+            index["source"]["session_id"] = "unknown"
+        case "checkpoint_key":
+            index["sessions"]["a" * 64] = index["sessions"].pop(A.key)
+        case "checkpoint_generation":
+            checkpoint["generation"] = index["generation"] + 1
+        case "checkpoint_source":
+            checkpoint["cursor"]["session_id"] = "another"
+        case "checkpoint_boundary":
+            checkpoint["boundary"]["last_event_id"] = "unrelated"
+        case "projection_without_import":
+            checkpoint["projection"] = dict(checkpoint["boundary"])
+        case "projection_losses_without_import":
+            checkpoint["projection_losses"] = [{"reason": "lost", "count": 1}]
+        case "cursor_digest":
+            checkpoint["cursor"]["prefix_sha256"] = "bad"
+        case "cursor_branch":
+            checkpoint["cursor"]["branch_head"] = ""
+        case "losses_type":
+            index["losses"] = {}
+        case "losses_duplicate":
+            index["losses"] = [{"reason": "lost", "count": 1}] * 2
+        case "losses_content":
+            index["losses"] = [{"reason": "private output text", "count": 1}]
+    store.index_path.write_text(json.dumps(index))
+    before = {p: p.read_bytes() for p in store.root.rglob("*") if p.is_file()}
+    assert store.status()["status"] == "conflict"
+    with pytest.raises(HistoryConflict), store.writer():
+        pytest.fail("corrupt index became writable")
+    assert before == {p: p.read_bytes() for p in store.root.rglob("*") if p.is_file()}
+
+
+@pytest.mark.parametrize("defect", ["orphan", "reused", "reverse"])
+def test_tool_link_conflicts_preserve_the_previous_checkpoint(store, defect):
+    store.enable()
+    call = PortableEvent(
+        "call",
+        Provenance(A.harness, A.session_id, 0),
+        EventKind.TOOL_CALL,
+        ToolCallContent("same-call", "read", {}),
+        Role.ASSISTANT,
+    )
+    result = PortableEvent(
+        "result",
+        Provenance(A.harness, A.session_id, 1),
+        EventKind.TOOL_RESULT,
+        ToolResultContent("same-call", "done"),
+        Role.TOOL,
+    )
+    events = {
+        "orphan": (result,),
+        "reused": (
+            call,
+            result,
+            replace(call, provenance=replace(call.provenance, record_index=2)),
+        ),
+        "reverse": (
+            replace(result, provenance=call.provenance),
+            replace(call, provenance=result.provenance),
+        ),
+    }[defect]
+    before = store.index_path.read_bytes()
+    with store.writer() as writer, pytest.raises(HistoryConflict):
+        writer.checkpoint(A, events, cursor(count=3))
+    assert store.index_path.read_bytes() == before

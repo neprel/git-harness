@@ -76,7 +76,7 @@ def test_init_then_check_read_only_and_exit_mapping(
         assert data["available"] is available and data["status"] == status
         assert data["harness"] == "fake" and data["session_id"] == "native-A"
         assert data["watchers"] == [] and data["timers"] == []
-        assert data["history"]["status"] == "unknown"
+        assert data["history"]["status"] == "disabled"
         assert snapshot(workspace.work) == before
     assert main(["check", "--quiet"]) == 5
     assert capsys.readouterr().out == ""

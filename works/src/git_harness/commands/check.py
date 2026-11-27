@@ -23,7 +23,7 @@ class CheckCommand:
 
     def execute(self, args: Namespace) -> int:
         target = resolve_target(args.target, args.launch_directory, args.environment)
-        report = check_registration(target, HARNESSES, args.timeout)
+        report = check_registration(target, HARNESSES, args.timeout, args.environment)
         if args.json:
             print(json.dumps(report, ensure_ascii=False, sort_keys=True))
         elif not args.quiet:
