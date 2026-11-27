@@ -122,3 +122,16 @@ optional announcement traffic (not disabled); unchanged strict socket audit.
 Earlier controller failures remain explicit. Shared-daemon queue attempt fails
 before any provider call because minimal image lacks native `ps` prerequisite;
 procps approval requested. Task remains incomplete; no queue/hook support claim.
+
+### Disposable native-test ps prerequisite, manager/1, 2026-11-28
+
+Approved adding procps (ps) only to the disposable Linux arm64 native-test image
+during network-enabled setup. Native daemon probe failed before provider requests
+because ps was absent; no queue support is claimed. Keep Python/runtime package
+dependencies, client/Node pins and integrity locks unchanged. Record resulting
+image digest and ps package/version/binary identity. Test phase stays private-PID,
+no host mounts, no external network, with mandatory positive syscall audit and
+denial checks. Repeat fresh queue/daemon checks only after preflight; verify all
+owned daemon/child cleanup and container removal. Preserve missing-prerequisite
+failure and earlier TUI/import evidence. Reviewer independently verifies the final
+native results; TASK-018 remains open.

@@ -1,6 +1,6 @@
 # Git Harness coordination
 
-Manager: manager/1. Updated: 2026-11-27.
+Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
@@ -265,3 +265,7 @@ Local amd64 emulation passed external-denial probes but failed positive syscall 
 ## TASK-011 native exec success and TUI audit blocker, 2026-11-27
 
 Native arm64 verified-audit setup and actual Codex0.165.0 exec against the fixed loopback provider pass with official pinned offline configuration; one request/no provider rejection, no native compatibility claim beyond that probe. Fresh TUI reaches the fixed reply but attempts raw.githubusercontent.com announcement DNS and correctly fails the audit. Pinned source/hash evidence is under `probes/TASK-011/`; developer investigates supported HTTP-factory offline policy without audit relaxation/client patch. Controller quit timing is a separate test issue. Failed/successful probes and container removal are recorded. Lifecycle/TUI idle-busy/resume acceptance remain unverified; TASK-011 continues independent work, TASK-018 stays open.
+
+## TASK-011 native ps test prerequisite, 2026-11-28
+
+Actual native import/resume and fixed-turn TUI/quit probes passed strict loopback auditing, with optional announcement requests rejected by the test-only no-forward proxy. Queue/shared-daemon probe failed before provider requests because the disposable image lacked ps. Manager approved procps solely as setup-time OS test prerequisite with recorded image/binary provenance, unchanged pins/dependencies and mandatory offline audit/cleanup. No queue/idle/busy/lifecycle support claim or acceptance. TASK-011 remains active; TASK-006 owner policy and TASK-018 stay open.
