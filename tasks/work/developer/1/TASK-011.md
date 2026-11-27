@@ -1,0 +1,40 @@
+---
+id: TASK-011
+title: Implement Codex adapter
+role: developer
+review_role: reviewer
+developer: developer/1
+reviewer: reviewer/1
+priority: 1
+specs: ["git-harness/FEATURE-007", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006"]
+depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010"]
+---
+
+# Implement Codex adapter
+
+## Objective
+
+Product root: `works/`. Run product commands there. Store investigations in `probes/TASK-011/`.
+
+Implement Codex discovery, hooks, native send/check, run and history conversion.
+
+## Acceptance criteria
+
+- [ ] Exact version tests demonstrate supported lifecycle and native resume.
+- [ ] Idle wake and busy queue behavior tested; limitations recorded.
+- [ ] Delayed exit cannot stop newer owner.
+- [ ] Reference license notices retained.
+
+- [ ] Implement all common Harness methods in works/src/git_harness/harnesses/codex/adapter.py; construct hook entries in Python and selectively merge the user's hooks.json. Keep native history conversion in that package. Do not ship a JSON template.
+
+- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+
+- [ ] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
+
+## Execution
+
+Assigned by manager/1 as next implementation after TASK-007 completes verification and is submitted to original reviewer/1. All dependencies TASK-001/TASK-004/TASK-009/TASK-010 are independently accepted. Keep one implementation active and isolate concurrent review at exact revisions. Start with current approved specifications and TASK-001 native/upstream evidence; verify exact pinned Codex interfaces/versions rather than guessing. Implement harness-specific behavior only inside the Codex package through the common protocol, with selective Python-generated native hooks and installed-wheel runtime version/origin guard, no JSON template or common native-name branches. Preserve upstream MIT provenance for adapted history code. Add deterministic synthetic tests and real pinned-client loopback-provider acceptance in fresh private homes with verified non-loopback network denial/auditing, no user sessions/credentials/tmux access or paid inference. Verify lifecycle, delayed ownership hooks, native delivery idle/busy behavior and import/readback/resume; native queue acceptance alone cannot prove idle wake. Use TASK-017/TASK-018 provisioning and report exact OS/client/image/source evidence, omissions and unsupported paths honestly. Version-only/synthetic success cannot satisfy native acceptance; coordinate TASK-018 gate updates without accepting that task prematurely. Record probes/TASK-011/ evidence and submit to original reviewer/1. Prioritize any returned TASK-007 corrections at a separate safe boundary. TASK-006 policy and TASK-018 remain open; preserve root LICENSE.
+
+## Review
+
+Record independent findings and acceptance or rejection.

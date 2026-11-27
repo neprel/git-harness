@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is independently accepted at `2beae6d`; TASK-010 correction `ea062d8` is resubmitted to original reviewer/1 at `ba1681e`; TASK-007 resumes from its preserved draft over the corrected baseline. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, TASK-010, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is independently accepted at `2beae6d`; TASK-010 correction `ea062d8` is independently accepted at `f47fc50`; TASK-007 is active and TASK-011 is assigned next. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -237,3 +237,7 @@ Reviewer returned TASK-010 at `7100877`: generated ignore rules hide valid custo
 ## TASK-010 round 2 resubmission, 2026-11-27
 
 Developer returned exact `ea062d8` at `ba1681e`: 820 portable passes on macOS Python 3.11/3.12/3.13 and Docker Linux 3.12, actual branch 87.93%/87.84%, lint/build/source equality and 29 installed checks on macOS 3.13. Evidence: `probes/TASK-010/round2/report.md`. Custom persistent-name/artifact-ignore and working isolated guard regressions are covered; independent acceptance is pending. TASK-007 resumes only its exact preserved patch over the corrected configuration baseline; returned corrections retain priority. TASK-006 policy and TASK-018 stay open; adapters await TASK-010 acceptance.
+
+## TASK-010 acceptance and TASK-011 scheduling, 2026-11-27
+
+Reviewer accepted TASK-010 at `f47fc50`: exact `ea062d8`, independent 820 tests on macOS Python 3.11/3.12/3.13 and Docker Linux, actual branch 87.93%/87.84%, lint/build and 29 installed checks. Evidence: `probes/TASK-010/review-round2.md`. TASK-011 Codex adapter now has all dependencies accepted and is assigned to developer/1 to begin only after current TASK-007 verification/submission. TASK-012–014 remain unassigned for one implementation at a time. Native functionality must be proved with isolated pinned clients/mock providers, not synthetic/version-only substitutes; TASK-018 stays open. TASK-006 own-log policy remains unanswered.
