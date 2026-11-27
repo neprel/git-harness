@@ -217,3 +217,7 @@ Developer moved TASK-009 to original reviewer/1 with final product `de3c022` (se
 ## TASK-009 acceptance, 2026-11-27
 
 Original reviewer accepted TASK-009 at `2beae6d` after exact final `de3c022` and submission `2d31b5e` verification. R1/R2/R3 and orphaned import checks resolved. Independent macOS/Linux 725 tests, actual branch 86.98%/86.89%, separate branch gate, lint/build/source-wheel equality and 23 distribution checks pass. Evidence: `probes/TASK-009/review-round3.md`. TASK-010 remains the sole implementation; adapters TASK-011–014 still require its independent acceptance. TASK-006 remains a preserved incomplete draft pending own-log clarification; TASK-018 native gates remain open.
+
+## TASK-007 scheduled after TASK-010, 2026-11-27
+
+TASK-010 product `6359bb5` has developer macOS 807-test, actual branch 87.81% and 29 clean distribution-check success; exact Docker Linux verification is still running, with no submission/acceptance claim. TASK-007 is assigned to developer/1 to start only after TASK-010 submission; its TASK-004/TASK-005 dependencies are accepted. Native adapters remain blocked on TASK-010 acceptance. Keep one implementation active and prioritize returned corrections. TASK-006 owner policy and TASK-018 stay open.
