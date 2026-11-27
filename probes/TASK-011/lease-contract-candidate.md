@@ -1,6 +1,11 @@
 # TASK-011 native lease investigation for manager review
 
-Status: experimental Linux evidence, not an approved common interface or a
+Status: CANDIDATE FALSIFIED by the authorized native directory-mode fault. See
+[actual failure evidence](writer-directory-fault-findings.md). The original
+qualified proposal below is retained for independent assessment; it does not
+provide runtime-generation authority.
+
+Original status: experimental Linux evidence, not an approved common interface or a
 lifecycle support claim. No common product file has changed. TASK-011 is not
 submitted. TASK-018 remains open.
 

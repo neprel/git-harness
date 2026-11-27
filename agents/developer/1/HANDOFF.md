@@ -239,3 +239,25 @@ work. Await manager's next implementation assignment; do not submit partial
 TASK-011. Directory-mode fault has NOT run and awaits assessment scope. Root
 LICENSE remains sole working-tree change before this metadata note. No active
 probe/test processes or owned containers remain.
+
+
+## Authorized fault complete; TASK-012 next, 2026-11-28
+
+Manager67531b8 approved private directory-mode fault; actual probe now completes.
+Candidate is FALSIFIED: native root-lock unlink EACCES, old pinned inode603160
+unlocked after true unload, SAME daemon resumes/relocks SAME inode and old proof
+incorrectly reports current. Strong UID/capability/canary/native-TID evidence;
+mode restored finally, native daemon/updater/container cleanup complete. See
+probes/TASK-011/writer-directory-fault-findings.md. No product/native-file content/
+path replacement or common guard edits. Candidate must not authorize lifecycle.
+
+Manager assigned TASK-021 to existing reviewer for independent source/evidence
+assessment, NOT contract implementation/approval. Send exact immutable fault
+checkpoint to manager before native replay. TASK-011 remains assigned/incomplete,
+caps empty, private accepted-unreviewed history components remain unchanged.
+TASK-012 is assigned to developer/1 with all deps done and starts ONLY after this
+fault is committed/notified at a clean boundary. FEATURE-008/task/Claude scaffold
+read while fault ran; no TASK-012 code/evidence yet. Continue one implementation,
+keep Claude code inside its package, no guessed socket or sender inference,
+safe tmux only with prompt/ownership evidence, native loopback proof required.
+TASK-006 owner-log policy and TASK-018 remain open. Root LICENSE preserved.

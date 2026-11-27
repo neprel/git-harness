@@ -183,3 +183,17 @@ retain failure or inconclusive results honestly. Strict offline/audit preflight,
 fixed mock provider and bounded timeouts remain required. This authorizes an
 experiment only, not a common contract, active-owner relaxation or lifecycle claim.
 Record an immutable evidence checkpoint for subsequent independent assessment.
+
+
+### Authorized fault result, developer/1, 2026-11-28
+
+Manager67531b8 approved one bounded fresh-private writer-lock directory-mode fault.
+Actual native EACCES (verified UID/caps, canary and native TID syscall) prevents
+unlink; true unload leaves old pinned inode unlocked, then same-daemon resume
+reacquires SAME inode. Experimental old proof falsely returns current. Candidate
+is falsified as a general runtime-generation authority; no common/lifecycle change.
+[Immutable result and reproduction](../../../../probes/TASK-011/writer-directory-fault-findings.md).
+Mode restored in finally; daemon/updater/container cleanup verified. No product
+changes, paid inference, user-state access, lock/transcript edits or native lock
+path replacement. Task remains incomplete; TASK-021 independent assessment receives
+this fault checkpoint. TASK-012 is assigned next after this clean checkpoint.

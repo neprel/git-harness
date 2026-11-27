@@ -349,3 +349,23 @@ No common interface or old-alive-owner rejection was changed. Source cleanup
 failure could permit inode reacquisition; requested manager direction for an
 explicit fresh-private-directory permission fault probe without changing native
 lock/transcript bytes or replacing/unlinking native lock paths.
+
+
+## Authorized native directory-mode fault: candidate falsified
+
+Manager67531b8 authorizes this one bounded fresh-private fault. Actual experiment
+native-writer-directory-fault completes with unchanged strict audit, no external
+network, native file content/path replacement or paid inference. Controller/native
+UID0 have only SYS_PTRACE, no DAC override; owned canary unlink errno13 and native
+TID66 exact root-lock unlinkat EACCES prove the mode0500 fault is effective. True
+native unload leaves old inode603160 unlocked at its original path; ordinary
+same-ID/same-daemon resume reacquires that SAME pinned inode and old helper returns
+current again. Thus inode witness is NOT a valid runtime-generation authority.
+This successful investigation is a counterexample, not a lifecycle acceptance.
+[Detailed evidence/reproduction](writer-directory-fault-findings.md) records exact
+identities, modes, syscall proof, limitations and complete cleanup. Original mode
+0777 restored in finally, daemon stopped, only exact private updater terminated,
+container removed. Candidate document now records its falsification. No product
+or common guard change; TASK-011 remains incomplete. Proceed to separately assigned
+TASK-012 only after committing/notifying this immutable clean boundary; TASK-021
+independently assesses evidence. TASK-006/018 stay open and LICENSE unchanged.
