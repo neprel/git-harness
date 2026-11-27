@@ -117,3 +117,27 @@ All failed/successful probes and cleanup/source/license evidence linked in
 [findings](../../../../probes/TASK-012/findings.md). No storage/hook/TUI lifecycle
 acceptance claim. Commit this independent component before updating separately
 approved candidate2.1.295 pin/lock; preserve old209 proof and fixtures unchanged.
+
+Candidate295 test pin/full9-record SRI lock committed9973414; actual ARM binary,
+fresh audit and bare print pass. Documented private USER gateway settings now
+reach normal theme/key/security/project-trust UI without a gateway auth stack.
+First full TUI probe reaches root response and SessionStart, but still FAILS
+strict audit for later external DNS; title request consumed first fixed marker
+and quit oracle also failed. No normal-exit or lifecycle acceptance claimed.
+Evidence/findings retain failed attempts and cleanup; seek only supported offline
+auxiliary policy, no auth/trust bypass or network relaxation.
+
+### Test-only rejecting proxy approval, manager/1, 2026-11-28
+
+Approved a bounded private loopback rejecting HTTP(S) proxy through officially
+documented HTTP_PROXY/HTTPS_PROXY/NO_PROXY settings, matching the TASK-011 test
+confinement policy. Every CONNECT/other non-fixture request must return rejection;
+never resolve, forward or tunnel upstream, forge remote/auth responses, or disable
+TLS validation. Own model loopback routing remains explicit. Preserve mandatory
+positive child syscall audit, external IPv4/IPv6/DNS denial and full child socket
+audit; direct bypass attempts still fail the probe. Record rejected destinations
+and overall status honestly. Keep all proxy/offline/manual permission settings
+fixture-only, with normal native own-key/workspace consent, no injected approval
+state or product/user configuration change. Correct title/main/quit oracle timing
+separately and verify native children/container cleanup. Earlier overall failed
+TUI probe remains failure; no lifecycle/delivery acceptance or new dependency.
