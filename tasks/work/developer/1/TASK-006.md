@@ -35,6 +35,19 @@ Implement watchdog patterns, batching, event payloads and availability lifecycle
 
 Assigned by manager/1 as the next implementation after TASK-008 completes verification and is submitted to original reviewer/1. TASK-004 and TASK-005 are independently accepted; TASK-008 is not a dependency. Do not start two implementations at once. Follow FEATURE-004 R1/R3/R4 and FEATURE-001 R6: hidden/moved paths, either-endpoint inclusion with exclusions, no initial-event replay, bounded debounce/max-wait and 50-change overflow/rescan, one pending batch, owner/unavailability checks and no retry after uncertain admission. Reuse accepted worker and delivery services without native harness parsing. Use isolated deterministic tests plus actual filesystem/worker checks on macOS and Docker Linux where applicable; no inference or user transcript data. Record results and platform limits in probes/TASK-006/ and link them here. Submit to original reviewer/1; prioritize any returned TASK-008 corrections at a safe separate boundary. TASK-018 remains open; preserve root LICENSE.
 
+### Pending log-file policy and dependency evidence, manager/1, 2026-11-27
+
+Developer identified that an explicit --log-file matching a watched glob may
+trigger a notification loop. Owner clarification is pending: automatically
+exclude only this watcher's own log file, or reject overlap unless explicitly
+ignored. Do not implement an unapproved automatic exclusion. Independent batching,
+worker and overflow investigations may continue after TASK-008 correction submission.
+The existing lock resolves watchdog 7.1.1 but the declared lower bound is >=6.
+A justified minimum-version correction for an already-approved dependency is
+permitted within this task only after recording the required API/version evidence;
+do not add dependencies or silently claim unsupported backend behavior. Reviewer
+must verify the minimum, package metadata/lock consistency and macOS/Linux behavior.
+
 ## Review
 
 Record independent findings and acceptance or rejection.
