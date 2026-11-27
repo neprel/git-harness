@@ -33,3 +33,25 @@ Reproduce from works/: uv sync --locked --dev; uv run --locked pytest; uv run --
 - Built-ins still return unsupported exit4. Adapter capabilities remain empty, TypeScript resources are placeholders. No native compatibility claim.
 - Publication requires real native acceptance, AS-016 acceptance, owner protections/environment/publisher setup and explicit authorization. PyPI git-harness endpoint was404 on2026-11-27; this does not reserve it.
 - Do not modify current specifications directly, self-accept tasks, add dependencies, publish, or consume paid inference without approval.
+
+## Resumed checkout and AS-003 submission, 2026-11-27
+
+Owner continuation supersedes the earlier stop. Current launch directory:
+`agents/developer/1/` in the renamed git-harness checkout. Current developer
+thread: 01a21d03-3f19-7911-80e5-44e8b2cc77cd. Current manager thread:
+01a21d03-2e07-7d80-91ac-a4ee0cfc3481. Current reviewer thread:
+01a21d03-4eaa-7d81-8922-13e0a74fe2ec. Native round trip and role launch paths
+were verified before AS-003 implementation.
+
+AS-003 implementation/evidence commit: d698f1a. Submitted to original reviewer
+at tasks/review/reviewer/1/AS-003.md. Evidence: probes/AS-003/findings.md and
+verification.json. 356 portable tests pass, no skips, one native deselection,
+98.97% combined coverage; Ruff/workflow lint and all 23 distribution checks pass.
+Repaired relocated venv entry points using locked uv sync --dev --reinstall;
+ordinary sync had left pytest's shebang pointing at the old checkout.
+
+AS-018 remains open for real native lifecycle/delivery/resume/all-route gates.
+No dependent task may be claimed until AS-003 is independently accepted in done/.
+Root LICENSE remains owner-modified and unstaged. No paid inference, new agents,
+threads, publication, tags, or current specification edits. Await independent
+review; correct confirmed findings and return to original reviewer.
