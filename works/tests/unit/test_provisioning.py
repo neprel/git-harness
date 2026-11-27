@@ -116,7 +116,7 @@ def test_arm64_keeps_exact_candidates_and_other_clients_unexpanded(tmp_path):
         "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc",
     )
     assert CLIENTS["codex"][1] == "0.165.0"
-    assert CLIENTS["claude"][1] == "2.1.209"
+    assert CLIENTS["claude"][1] == "2.1.295"
 
 
 def test_claude_arm64_installs_unchanged_lock_without_scripts(tmp_path, monkeypatch):
@@ -139,6 +139,6 @@ def test_claude_arm64_installs_unchanged_lock_without_scripts(tmp_path, monkeypa
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     pin = install_client(node, destination, "claude", locks, architecture="aarch64")
-    assert pin["version"] == "2.1.209"
+    assert pin["version"] == "2.1.295"
     assert pin["lock_sha256"] == sha256(locks / "claude.json")
     assert pin["executable"].endswith("/claude-code-linux-arm64/claude")
