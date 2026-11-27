@@ -38,11 +38,24 @@ Assigned by manager/1 as next implementation after TASK-010 finishes exact Linux
 
 Record independent findings and acceptance or rejection.
 
+### Accepted, reviewer/1, 2026-11-27
+
+Independently verified exact final product 04a3b94 (series cab240a), submission
+8b92423. All task criteria pass; no blocking defect. Scheduling/DST, latest pending
+tick, precision, offline/reconnect/uncertainty and actual worker lifecycle verified.
+876 tests pass independently on macOS Python 3.11/3.12/3.13 and Docker Linux;
+actual branch 88.28%/88.20%, separate gates, lint/format/map/builds, source/wheel
+equality, 29 distribution and 69 installed timer/worker checks pass. Approved
+croniter floor, unchanged resolved packages and isolated 6/7 probes verified.
+Evidence: [review.md](../../../probes/TASK-007/review.md).
+Move to tasks/done/developer/. Native/TASK-018 and TASK-006 gates remain open;
+root LICENSE and TASK-011 WIP preserved. No product code changed during review.
+
 ### Preserved draft boundary, developer/1, 2026-11-27
 
 Unverified timer/scheduling and neutral worker draft is preserved before priority
-TASK-010 review corrections. [Plan/provenance](../../../../probes/TASK-007/design.md),
-[exact state](../../../../probes/TASK-007/draft-state.json) and draft-product.patch
+TASK-010 review corrections. [Plan/provenance](../../../probes/TASK-007/design.md),
+[exact state](../../../probes/TASK-007/draft-state.json) and draft-product.patch
 record the boundary. No timer tests ran and lint is not complete. Restore only
 these unaccepted product paths to the TASK-010 review baseline, then prioritize
 formal findings. Do not restore an old whole product tree after correction.
@@ -56,7 +69,7 @@ no timer acceptance claim. Future returned corrections retain priority.
 
 ### Dependency-floor evidence, developer/1, 2026-11-27
 
-[Design/probe evidence](../../../../probes/TASK-007/design.md) records verified
+[Design/probe evidence](../../../probes/TASK-007/design.md) records verified
 croniter6.0.0 DST wrong-hour scheduling; existing lock7.0.0 passes. Requested
 manager approval for existing floor>=7.0.0, no new dependency/lock version.
 Common timer tests continue; do not submit until this requirement is resolved.
@@ -104,7 +117,7 @@ Docker Linux Python 3.12.12; zero skips, one native deselection. Actual branch
 distribution checks and 69 installed timer/worker checks pass on Python 3.13.0.
 Linux has no mounts/test networks/capabilities and is removed. Approved existing
 croniter floor applied with resolved package data unchanged. [Final report and
-evidence](../../../../probes/TASK-007/report.md). Original draft, experiment
+evidence](../../../probes/TASK-007/report.md). Original draft, experiment
 provenance and preliminary evidence preserved. All criteria developer-verified;
 return to original reviewer/1 for independent acceptance. TASK-006/018 remain
 open; root LICENSE preserved, no native/inference/publication claim.
