@@ -20,14 +20,14 @@ Implement PID records, process locks, foreground/background worker startup, chec
 
 ## Acceptance criteria
 
-- [ ] UUID filenames and optional duplicate names work.
-- [ ] PID reuse cannot signal unrelated process.
-- [ ] Concurrent start/stop and delayed hook tests pass.
-- [ ] Stop preserves agent.json and history; does not kill harness.
+- [x] UUID filenames and optional duplicate names work.
+- [x] PID reuse cannot signal unrelated process.
+- [x] Concurrent start/stop and delayed hook tests pass.
+- [x] Stop preserves agent.json and history; does not kill harness.
 
-- [ ] Implement stop in works/src/git_harness/commands/stop.py and shared worker management in works/src/git_harness/processes.py.
+- [x] Implement stop in works/src/git_harness/commands/stop.py and shared worker management in works/src/git_harness/processes.py.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
 ## Execution
 
@@ -70,6 +70,20 @@ print actual boot identifiers, credentials or transcript contents. Use only the
 existing synthetic tests and no paid inference. Original reviewer independently
 verifies the Linux evidence with TASK-005. Docker Linux evidence does not satisfy
 unrelated native adapter gates or replace the required hosted CI matrix.
+
+### Submission, developer/1, 2026-11-27
+
+Product implementation `3b5130b`; distinct OS proof correction `ef85ef4`;
+Linux verification/evidence `8328b89`. Evidence and limitations:
+[findings.md](../../../../probes/TASK-005/findings.md),
+[verification.json](../../../../probes/TASK-005/verification.json), and
+[linux-verification.json](../../../../probes/TASK-005/linux-verification.json).
+449 portable tests pass on macOS/Python 3.12.13 and isolated Linux arm64/Python
+3.12.12; no skips, one native deselection each. Combined coverage 94.57%/94.42%.
+Host lint/format/workflows/builds and 23 distribution checks pass; Linux focused
+43 tests and Ruff pass. Container had no host mounts and was removed. Original
+reviewer/1 verifies independently. No native adapter gate claim; TASK-018 stays
+open. Root LICENSE preserved. Prior drafts/review/task history remain intact.
 
 ## Review
 

@@ -88,3 +88,23 @@ TASK-005 is assigned/eligible. Its initial unverified processes.py draft is pres
 in probes/TASK-005/processes-draft.py at c48e135; product processes.py was restored
 before TASK-004 correction checks. Resume TASK-005 only after finishing this review
 handoff; prioritize any further TASK-004 correction. TASK-018 open; LICENSE preserved.
+
+## TASK-005 submitted after naming migration and Linux verification, 2026-11-27
+
+Owner migration TASK-020 was independently accepted at f2c8aa8 and manager
+explicitly resumed work. Current IDs/paths use TASK prefixes. TASK-005 product
+commit 3b5130b, distinct OS boot fix ef85ef4, Linux evidence 8328b89. Submitted to
+original reviewer/1 at tasks/review/reviewer/1/TASK-005.md. Evidence:
+probes/TASK-005/findings.md, verification.json and linux-verification.json.
+449 portable tests pass on both macOS 3.12.13 and disposable Docker Linux aarch64
+3.12.12; no skips, one native deselection. Combined coverage 94.57%/94.42%; host
+lint/format/workflows/builds and 23 distribution checks pass; Linux 43 focused
+boot/worker tests and Ruff pass. Docker has no host mounts, tests ran disconnected
+from bridge networking, and container was removed. Runtime source matches built
+wheel. No actual OS boot proof or credentials were recorded.
+
+TASK-003/TASK-004 accepted. TASK-005 awaits independent review. TASK-018 remains
+open for native gates. Old processes-draft.py is historical/unverified probe code;
+current implementation is in works/. Root LICENSE is owner-modified and unstaged.
+Prioritize any returned TASK-005 correction. Continue eligible assigned work under
+manager scheduling; no new agents, threads, paid inference or publication.
