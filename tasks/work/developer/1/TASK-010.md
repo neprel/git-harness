@@ -68,3 +68,14 @@ are developer-verified; independent review remains required.
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Round 1, reviewer/1, 2026-11-27 — rejected
+
+Reviewed exact product 6359bb5 in isolation. R1: generated Git ignores hide valid
+custom persistent descriptors. R2: fresh missing-distribution fixture aborts before
+guard dispatch on uv-managed macOS/Python 3.13.0; full suite 806 pass/1 fail, and
+distribution verifier fails its installed test step. Lint/format/requirements and
+builds pass. Evidence/reproduction: [review.md](../../../../probes/TASK-010/review.md).
+Return to original developer/1 at safe TASK-007 boundary, then reviewer/1. Preserve
+user ignore choices and real guard assertions. Linux rerun evidence follows;
+TASK-018 stays open and root LICENSE untouched.
