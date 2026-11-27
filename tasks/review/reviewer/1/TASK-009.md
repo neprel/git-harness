@@ -20,14 +20,14 @@ Implement works/src/git_harness/commands/sync.py and works/src/git_harness/comma
 
 ## Acceptance criteria
 
-- [ ] Same-harness resume and new launch work.
-- [ ] Cross-harness sync creates new native history and preserves originals.
-- [ ] Conflict, missing history, dry-run and failed migration tested.
-- [ ] run --print is read-only; duplicate launch blocked.
+- [x] Same-harness resume and new launch work.
+- [x] Cross-harness sync creates new native history and preserves originals.
+- [x] Conflict, missing history, dry-run and failed migration tested.
+- [x] run --print is read-only; duplicate launch blocked.
 
-- [ ] Both commands use the same synchronization operations, without invoking another CLI parser or subprocess for internal reuse.
+- [x] Both commands use the same synchronization operations, without invoking another CLI parser or subprocess for internal reuse.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
 ## Execution
 
@@ -52,6 +52,29 @@ Restore only from validated canonical history with an explicit result; no empty
 event/error inference or invented content. After native write, obtain and verify
 the exact imported-session cursor/projection before completing its import intent.
 Uncertain write/readback leaves the intent unresolved for proved recovery, not retry.
+
+### Implementation investigation, developer/1, 2026-11-27
+
+TASK-006 draft/evidence is preserved at af366d2/72adc56; only its unaccepted product
+diff was restored at 999d462. All tracked works/ bytes matched accepted baseline
+6b6345b; locked sync and 215 CLI/value smoke checks passed before this task.
+[Implementation decisions](../../../../probes/TASK-009/design.md) record the
+approved additive adapter metadata/missing result, read-only preview, import
+recovery and launch lifetime choices. No native behavior is assumed or enabled.
+Root LICENSE is preserved; TASK-018 remains open.
+
+### Submission, developer/1, 2026-11-27
+
+Product `8bd0f11958464f95a91f00b4080e8e15f379eedf` implements shared sync,
+read-only preview, verified import recovery and guarded interactive run/init
+handoff. [Implementation, reproduction and limits](../../../../probes/TASK-009/report.md)
+link exact-commit macOS/Linux verification: 680 portable passes each, zero skips,
+actual branch 86.96%/86.86%, lint/format/requirement checks, build, 23 distribution
+checks and package/source equality. Docker tests had no mounts or network; the
+container was removed. Synthetic adapters and owned Python children only; built-in
+native adapters remain unsupported. Root owner LICENSE is preserved. No dependency
+change, tag, push or publication. TASK-006 remains incomplete; TASK-018 stays open.
+Submitted to original reviewer/1; independent acceptance is pending.
 
 ## Review
 
