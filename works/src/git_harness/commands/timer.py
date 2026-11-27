@@ -1,10 +1,22 @@
 """Send scheduled notifications to a target."""
 
+import sys
 from argparse import ArgumentParser, Namespace
+from pathlib import Path
 
 from ..defaults import DEFAULTS
-from ..errors import not_implemented
+from ..errors import ExitCode, GitHarnessError
+from ..harnesses import HARNESSES
 from ..options import add_worker_options
+from ..processes import (
+    WorkerSession,
+    WorkerSpec,
+    public_invocation,
+    run_foreground,
+    start_background,
+)
+from ..session import invalid, read_registration, registered_owner, resolve_target
+from ..timers import TimerRuntime, settings_from_args
 from ..validation import cron_expression, duration, timezone
 
 
@@ -35,4 +47,45 @@ class TimerCommand:
         add_worker_options(parser)
 
     def execute(self, args: Namespace) -> int:
-        return not_implemented(self.name)
+        if args.worker_bootstrap is not None and args.background:
+            raise invalid("a worker bootstrap cannot start another background worker")
+        settings = settings_from_args(args)
+        log_file = (args.launch_directory / args.log_file).absolute() if args.log_file else None
+        target = resolve_target(args.target, args.launch_directory, args.environment)
+        owner, alive = registered_owner(target, read_registration(target))
+        if owner is None or alive is not True:
+            raise GitHarnessError(
+                "owner_changed", "timer runtime ownership is unverified", ExitCode.CONFLICT
+            )
+        invocation = tuple(sys.orig_argv)
+        spec = WorkerSpec(
+            target,
+            "timers",
+            owner,
+            settings.configuration(),
+            public_invocation(invocation),
+            args.name,
+        )
+        if args.background:
+            child = tuple(value for value in invocation[1:] if value not in {"-b", "--background"})
+            report = start_background(
+                spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
+            )
+            if not args.quiet:
+                print(
+                    f"timers: {report['id']} {report['record'].get('name', '')} "
+                    f"PID {report['record']['pid']}"
+                )
+            return ExitCode.SUCCESS
+        session = WorkerSession(spec, HARNESSES, args.timeout, args.unavailable_timeout)
+        runtime = TimerRuntime(settings, session, verbose=args.verbose, quiet=args.quiet)
+        run_foreground(
+            spec,
+            runtime.initialize,
+            runtime.run,
+            timeout=args.timeout,
+            bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
+            quiet=args.quiet,
+            log_file=log_file if args.worker_bootstrap is None else None,
+        )
+        return ExitCode.SUCCESS

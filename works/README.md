@@ -14,9 +14,10 @@ portable-history and interactive-launch operations through the adapter contract.
 `prime` prints short usage. `config` preflights adapter-owned local integrations,
 then installs managed instructions and ignore rules. With no verified configurable
 adapter it returns unsupported without writing. See [configuration](docs/configuration.md).
-Shared worker startup, leases and records are available for the watcher/timer implementations. Shared
-[canonical history storage](docs/history.md) supports durable checkpoints and recovery;
-scheduling and native integration remain subsequent tasks. No native harness
+`timer` provides monotonic intervals and timezone-aware cron schedules through
+shared worker ownership and delivery; see [timers](docs/timers.md). Filesystem
+watching remains pending. Shared [canonical history storage](docs/history.md)
+supports durable checkpoints and recovery; native integration remains a later task. No native harness
 version is advertised as supported yet. The packaged TypeScript resources are
 reserved placeholders and do not install working integrations.
 

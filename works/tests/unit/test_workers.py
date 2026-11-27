@@ -241,3 +241,23 @@ def test_unknown_record_cannot_be_silently_skipped_by_name_selector():
     with pytest.raises(GitHarnessError) as error:
         service.select_workers([{"id": None, "status": "unknown"}], "a name")
     assert error.value.exit_code == 5
+
+
+@pytest.mark.parametrize("typed", [True, False])
+def test_explicit_foreground_log_retains_one_error_after_cleanup(
+    worker_spec, tmp_path, capsys, typed
+):
+    log = tmp_path / "error.log"
+
+    def initialize():
+        if typed:
+            raise GitHarnessError("synthetic_unavailable", "bounded failure")
+        raise OSError("not for logging: SYNTHETIC_SECRET")
+
+    with pytest.raises((GitHarnessError, OSError)):
+        service.run_foreground(worker_spec, initialize, lambda _: None, log_file=log, quiet=True)
+    text = log.read_text()
+    assert len(text.splitlines()) == 1 and "SYNTHETIC_SECRET" not in text
+    assert text.startswith("synthetic_unavailable:" if typed else "operation_failed:")
+    assert service.read_workers(worker_spec.target, "timers") == []
+    assert capsys.readouterr().out == ""

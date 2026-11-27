@@ -66,7 +66,11 @@ def event_types(value: str) -> tuple[str, ...]:
 
 
 def cron_expression(value: str) -> str:
-    if len(value.split()) != 5 or not croniter.is_valid(value):
+    if (
+        len(value.split()) != 5
+        or any(re.search(r"(^|[^A-Za-z])R(?=[^A-Za-z]|$)", field, re.I) for field in value.split())
+        or not croniter.is_valid(value)
+    ):
         raise ValueError("cron must be a valid five-field expression")
     return value
 
