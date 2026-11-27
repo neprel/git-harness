@@ -1,0 +1,6 @@
+{
+  "image": "sha256:087d8647f2dc569041734600b4512933b59b700a84fbe6bc31f4f5a72aaa4404",
+  "base": "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "platform": "linux/arm64",
+  "native_clients_executed": 0
+}

@@ -91,3 +91,26 @@ closed. Also retain verified external IPv4/IPv6/DNS denial and connection auditi
 for native tests. Record actual architecture/source/image and verify new native
 arm64 audit/isolation before client launch. Reviewer verifies infrastructure and
 Codex native results with TASK-011; TASK-018 stays open and x64 is unverified locally.
+
+### Verification test synchronization correction
+
+The first full infrastructure run had883 passes/one timer test failure: the test
+interrupted after file-backed admission but before the worker could print send
+completion. Worker exited0 and cleaned its records; this is a test race, not a
+confirmed timer product defect. Original failure log preserved under TASK-011.
+The correction waits for the existing completion output before Ctrl+C, retaining
+all outcome/default-log/cleanup assertions. No product behavior or accepted
+TASK-007 requirements/history changed. Relevant repeat/full checks follow.
+
+Infrastructure checkpoint68b4757 passes36 focused/884 full tests and mandatory
+actual arm64 grandchild syscall preflight; root/kernel/source/image/script evidence
+recorded and container removed. Five timer test rechecks pass after synchronization
+fix; original failed log retained. No Codex client executed or support claimed.
+
+Native arm64 provisioning and actual version/exec checkpoint: first exec failed
+offline audit (blocked external DNS), preserved in native-initial. Pinned-source
+supported offline settings pass the fresh native-offline probe: one fixed local
+response, exact version, real denials/positive child tracing and clean connection
+audit; both containers removed. [Findings](../../../../probes/TASK-011/findings.md)
+record reproduction and exact provenance. This is exec-only evidence; adapter
+and native lifecycle/queue/import/resume acceptance remain incomplete.

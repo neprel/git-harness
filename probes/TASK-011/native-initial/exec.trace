@@ -1,0 +1,58 @@
+41    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+41    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+41    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+41    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+41    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=49, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+42    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+62    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+62    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=66, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=67, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+41    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=68, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+72    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+72    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+72    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=78, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+81    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=82, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+79    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=80, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+72    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=79, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+88    connect(7, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+88    connect(7, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+88    connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+88    connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+88    sendto(6, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+77    sendto(34, "q\265\1\0\0\1\0\0\0\0\0\0\7chatgpt\3com\0\0\1\0\1", 29, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+77    sendto(34, "r2\1\0\0\1\0\0\0\0\0\0\7chatgpt\3com\0\0\34\0\1", 29, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+70    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=71, si_uid=0, si_status=128, si_utime=0, si_stime=1 /* 0.01 s */} ---
+69    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=70, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=69, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+61    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+85    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=89, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+86    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=91, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+87    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=90, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+83    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=84, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+72    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=83, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+94    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=96, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+95    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=97, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+92    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=93, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+72    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=92, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+98    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=100, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+72    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=98, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+44    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=72, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+44    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+103   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+103   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=103, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+43    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+104   sendto(53, "%\273\1\0\0\1\0\0\0\0\0\0\3api\6github\3com\0\0\1\0\1", 32, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+104   sendto(53, "&\17\1\0\0\1\0\0\0\0\0\0\3api\6github\3com\0\0\34\0\1", 32, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+44    connect(50, {sa_family=AF_INET, sin_port=htons(36423), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+45    sendto(31, "\357i\1\0\0\1\0\0\0\0\0\0\2ab\7chatgpt\3com\0\0\1\0\1", 32, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+45    sendto(31, "\360\223\1\0\0\1\0\0\0\0\0\0\2ab\7chatgpt\3com\0\0\34\0\1", 32, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+77    sendto(34, "q\265\1\0\0\1\0\0\0\0\0\0\7chatgpt\3com\0\0\1\0\1", 29, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+77    sendto(34, "r2\1\0\0\1\0\0\0\0\0\0\7chatgpt\3com\0\0\34\0\1", 29, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+104   sendto(53, "%\273\1\0\0\1\0\0\0\0\0\0\3api\6github\3com\0\0\1\0\1", 32, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+104   sendto(53, "&\17\1\0\0\1\0\0\0\0\0\0\3api\6github\3com\0\0\34\0\1", 32, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+45    sendto(31, "\357i\1\0\0\1\0\0\0\0\0\0\2ab\7chatgpt\3com\0\0\1\0\1", 32, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+45    sendto(31, "\360\223\1\0\0\1\0\0\0\0\0\0\2ab\7chatgpt\3com\0\0\34\0\1", 32, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+108   sendto(36, "\256\226\1\0\0\1\0\0\0\0\0\0\7chatgpt\3com\0\0\1\0\1", 29, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+108   sendto(36, "\257\352\1\0\0\1\0\0\0\0\0\0\7chatgpt\3com\0\0\34\0\1", 29, MSG_NOSIGNAL, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)

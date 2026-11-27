@@ -1,0 +1,225 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 247B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#2 DONE 4.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/2] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#4 resolve ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 0.0s done
+#4 DONE 0.1s
+
+#4 [1/2] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#4 extracting sha256:4831516dd0cb86845f5f902cb9b9d25b5c853152c337eb57e4737a9b7e2a2eb9
+#4 extracting sha256:4831516dd0cb86845f5f902cb9b9d25b5c853152c337eb57e4737a9b7e2a2eb9 0.4s done
+#4 DONE 0.5s
+
+#4 [1/2] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#4 extracting sha256:f59651dbc0ea4d34347e36637f7143de9a2a05badade5b0bee87893c38ad739f 0.1s done
+#4 extracting sha256:322e9e97e47bc6b483f6658a018d5b1fbcac626debcc96684ef4311d2393b5c8
+#4 extracting sha256:322e9e97e47bc6b483f6658a018d5b1fbcac626debcc96684ef4311d2393b5c8 0.2s done
+#4 DONE 0.7s
+
+#4 [1/2] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#4 extracting sha256:15155ecba1d2995bdddf42e6eb67ef7a36eca6af3cbcb123114a6bb8da48ed03 0.0s done
+#4 extracting sha256:590f2846d3a720f68a8969f0bb555efc138279e08d91153308821e94a83fab3e
+#4 extracting sha256:590f2846d3a720f68a8969f0bb555efc138279e08d91153308821e94a83fab3e 0.2s done
+#4 DONE 1.0s
+
+#5 [2/2] RUN apt-get update && apt-get install --no-install-recommends --yes git strace && rm -rf /var/lib/apt/lists/*
+#5 1.680 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#5 1.972 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#5 2.259 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#5 2.404 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#5 82.96 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#5 83.08 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [383 kB]
+#5 86.06 Fetched 9422 kB in 1min 26s (110 kB/s)
+#5 86.06 Reading package lists...
+#5 86.52 Reading package lists...
+#5 86.93 Building dependency tree...
+#5 87.03 Reading state information...
+#5 87.26 The following additional packages will be installed:
+#5 87.26   git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1 libgdbm-compat4
+#5 87.26   libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5 librtmp1 libsasl2-2
+#5 87.26   libsasl2-modules-db libssh2-1 libunwind8 perl perl-base perl-modules-5.36
+#5 87.26 Suggested packages:
+#5 87.26   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+#5 87.26   gitk gitweb git-cvs git-mediawiki git-svn sensible-utils perl-doc
+#5 87.26   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+#5 87.26   libtap-harness-archive-perl
+#5 87.26 Recommended packages:
+#5 87.26   patch less ssh-client libldap-common publicsuffix libsasl2-modules
+#5 87.36 The following NEW packages will be installed:
+#5 87.36   git git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1
+#5 87.36   libgdbm-compat4 libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5 librtmp1
+#5 87.36   libsasl2-2 libsasl2-modules-db libssh2-1 libunwind8 perl perl-modules-5.36
+#5 87.36   strace
+#5 87.36 The following packages will be upgraded:
+#5 87.36   perl-base
+#5 87.62 1 upgraded, 19 newly installed, 0 to remove and 28 not upgraded.
+#5 87.62 Need to get 21.0 MB of archives.
+#5 87.62 After this operation, 104 MB of additional disk space will be used.
+#5 87.62 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-base amd64 5.36.0-7+deb12u4 [1610 kB]
+#5 101.3 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#5 131.8 Get:3 http://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+#5 132.6 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+#5 205.3 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+#5 210.5 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#5 217.9 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#5 218.5 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#5 219.8 Get:9 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#5 224.8 Get:10 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#5 226.4 Get:11 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#5 228.0 Get:12 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#5 229.3 Get:13 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#5 233.0 Get:14 http://deb.debian.org/debian bookworm/main amd64 libcurl3-gnutls amd64 7.88.1-10+deb12u15 [386 kB]
+#5 246.8 Get:15 http://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#5 248.1 Get:16 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]
+#5 248.5 Get:17 http://deb.debian.org/debian bookworm/main amd64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#5 308.4 Get:18 http://deb.debian.org/debian bookworm/main amd64 git amd64 1:2.39.5-0+deb12u3 [7264 kB]
+#5 424.4 Get:19 http://deb.debian.org/debian bookworm/main amd64 libunwind8 amd64 1.6.2-3 [51.2 kB]
+#5 426.8 Get:20 http://deb.debian.org/debian bookworm/main amd64 strace amd64 6.1-0.1 [1314 kB]
+#5 449.0 debconf: delaying package configuration, since apt-utils is not installed
+#5 449.1 Fetched 21.0 MB in 6min 1s (58.2 kB/s)
+#5 449.1 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6695 files and directories currently installed.)
+#5 449.1 Preparing to unpack .../perl-base_5.36.0-7+deb12u4_amd64.deb ...
+#5 449.3 Unpacking perl-base (5.36.0-7+deb12u4) over (5.36.0-7+deb12u3) ...
+#5 449.6 Setting up perl-base (5.36.0-7+deb12u4) ...
+#5 449.7 Selecting previously unselected package perl-modules-5.36.
+#5 449.7 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6696 files and directories currently installed.)
+#5 449.7 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#5 449.7 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#5 450.0 Selecting previously unselected package libgdbm-compat4:amd64.
+#5 450.0 Preparing to unpack .../01-libgdbm-compat4_1.23-3_amd64.deb ...
+#5 450.0 Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+#5 450.1 Selecting previously unselected package libperl5.36:amd64.
+#5 450.1 Preparing to unpack .../02-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+#5 450.1 Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#5 450.5 Selecting previously unselected package perl.
+#5 450.5 Preparing to unpack .../03-perl_5.36.0-7+deb12u4_amd64.deb ...
+#5 450.5 Unpacking perl (5.36.0-7+deb12u4) ...
+#5 450.7 Selecting previously unselected package libbrotli1:amd64.
+#5 450.7 Preparing to unpack .../04-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#5 450.7 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#5 450.8 Selecting previously unselected package libsasl2-modules-db:amd64.
+#5 450.8 Preparing to unpack .../05-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#5 450.8 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#5 450.9 Selecting previously unselected package libsasl2-2:amd64.
+#5 450.9 Preparing to unpack .../06-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#5 450.9 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#5 451.0 Selecting previously unselected package libldap-2.5-0:amd64.
+#5 451.0 Preparing to unpack .../07-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#5 451.0 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#5 451.1 Selecting previously unselected package libnghttp2-14:amd64.
+#5 451.1 Preparing to unpack .../08-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#5 451.1 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#5 451.2 Selecting previously unselected package libpsl5:amd64.
+#5 451.2 Preparing to unpack .../09-libpsl5_0.21.2-1_amd64.deb ...
+#5 451.2 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#5 451.3 Selecting previously unselected package librtmp1:amd64.
+#5 451.3 Preparing to unpack .../10-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#5 451.3 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#5 451.4 Selecting previously unselected package libssh2-1:amd64.
+#5 451.4 Preparing to unpack .../11-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#5 451.4 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#5 451.5 Selecting previously unselected package libcurl3-gnutls:amd64.
+#5 451.5 Preparing to unpack .../12-libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb ...
+#5 451.6 Unpacking libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#5 451.7 Selecting previously unselected package libexpat1:amd64.
+#5 451.7 Preparing to unpack .../13-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#5 451.7 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#5 451.8 Selecting previously unselected package liberror-perl.
+#5 451.8 Preparing to unpack .../14-liberror-perl_0.17029-2_all.deb ...
+#5 451.8 Unpacking liberror-perl (0.17029-2) ...
+#5 451.9 Selecting previously unselected package git-man.
+#5 451.9 Preparing to unpack .../15-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#5 451.9 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#5 452.1 Selecting previously unselected package git.
+#5 452.1 Preparing to unpack .../16-git_1%3a2.39.5-0+deb12u3_amd64.deb ...
+#5 452.1 Unpacking git (1:2.39.5-0+deb12u3) ...
+#5 452.5 Selecting previously unselected package libunwind8:amd64.
+#5 452.5 Preparing to unpack .../17-libunwind8_1.6.2-3_amd64.deb ...
+#5 452.5 Unpacking libunwind8:amd64 (1.6.2-3) ...
+#5 452.6 Selecting previously unselected package strace.
+#5 452.6 Preparing to unpack .../18-strace_6.1-0.1_amd64.deb ...
+#5 452.6 Unpacking strace (6.1-0.1) ...
+#5 452.7 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#5 452.7 Setting up libpsl5:amd64 (0.21.2-1) ...
+#5 452.7 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#5 452.7 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#5 452.7 Setting up libunwind8:amd64 (1.6.2-3) ...
+#5 452.7 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#5 452.7 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#5 452.7 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#5 452.7 Setting up strace (6.1-0.1) ...
+#5 452.7 Setting up libgdbm-compat4:amd64 (1.23-3) ...
+#5 452.7 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#5 452.7 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#5 452.8 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#5 452.8 Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+#5 452.8 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#5 452.8 Setting up perl (5.36.0-7+deb12u4) ...
+#5 452.9 Setting up libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#5 452.9 Setting up liberror-perl (0.17029-2) ...
+#5 452.9 Setting up git (1:2.39.5-0+deb12u3) ...
+#5 452.9 Processing triggers for libc-bin (2.36-9+deb12u13) ...
+#5 DONE 453.2s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 2.4s done
+#6 exporting manifest sha256:b0896b6c3e57244832806666357d4f6316fee390c7242c1b5e073cfac593d7e6
+#6 exporting manifest sha256:b0896b6c3e57244832806666357d4f6316fee390c7242c1b5e073cfac593d7e6 done
+#6 exporting config sha256:ffd096140270cb8b50696d4581b95e1807cbd34f51a815ce7a10682ba71baf99 done
+#6 exporting attestation manifest sha256:1f8b1ff310d166bff67535c64f654233959d1e4d28be17cbd21432e04c501422 done
+#6 exporting manifest list sha256:36e4da25c8e6850c5bb2f83e39d11d0c5bddd810ec040111bfd299e9eb36c8a8 done
+#6 naming to moby-dangling@sha256:36e4da25c8e6850c5bb2f83e39d11d0c5bddd810ec040111bfd299e9eb36c8a8 done
+#6 DONE 2.4s

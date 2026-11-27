@@ -1,0 +1,91 @@
+{
+  "tag": "rust-v0.144.4",
+  "tag_object": {
+    "sha": "632c07017ed17f00ca6d911b754683dee785af69",
+    "type": "tag",
+    "url": "https://api.github.com/repos/openai/codex/git/tags/632c07017ed17f00ca6d911b754683dee785af69"
+  },
+  "commit": "8c68d4c87dc54d38861f5114e920c3de2efa5876",
+  "commit_tree": "d6dab766c34a30ef1cd9c963c6ed6754e7367234",
+  "tree_response_sha": "d6dab766c34a30ef1cd9c963c6ed6754e7367234",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/LICENSE",
+      "git_blob": "4606e72e042564097e8780d66c1d4dcb611869bd",
+      "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+      "bytes": 10926
+    },
+    {
+      "path": "NOTICE",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/NOTICE",
+      "git_blob": "2805899d56d0332d175cfc613c67d45d6f006db7",
+      "sha256": "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915",
+      "bytes": 242
+    },
+    {
+      "path": "codex-rs/cli/src/main.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/cli/src/main.rs",
+      "git_blob": "04d59c24abf40dcac432b9370a77f99fb8d2de46",
+      "sha256": "9f0b17cfea4ffce46fdef5c155d55f85d6a9a0b39fd972e1416b49b26492d999",
+      "bytes": 144651
+    },
+    {
+      "path": "codex-rs/hooks/src/config_rules.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/hooks/src/config_rules.rs",
+      "git_blob": "2935cabc80761778640b6927064ab5cd619ebddc",
+      "sha256": "9a98bfb96ecffc16243e23287105751c7164dbea39db16db7d0711932fbbc3c8",
+      "bytes": 8420
+    },
+    {
+      "path": "codex-rs/hooks/src/declarations.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/hooks/src/declarations.rs",
+      "git_blob": "468fbc947a7901f16ff8fb4f50d3c44710d6b4f0",
+      "sha256": "8901439b3e17c8eb71df163c63d38348a99ffb5324b9cc9dc7301721cf79cd78",
+      "bytes": 3793
+    },
+    {
+      "path": "codex-rs/hooks/src/events/session_start.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/hooks/src/events/session_start.rs",
+      "git_blob": "bd1aa2096fcdc9b36394bb6fe70d4c1b9c8ca2cb",
+      "sha256": "5e9530834d7e55f779bf8fcd4621f7377256ea1998f6c748eac15e74d678015c",
+      "bytes": 18442
+    },
+    {
+      "path": "codex-rs/hooks/src/engine/discovery.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/hooks/src/engine/discovery.rs",
+      "git_blob": "cab28b64a15d3f0a1a2b8376c28180e4b9856773",
+      "sha256": "21f27353da32edfebf91d85a6658f6207c3bae36e253a0d253369ef2c37e7136",
+      "bytes": 38771
+    },
+    {
+      "path": "codex-rs/hooks/src/engine/command_runner.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/hooks/src/engine/command_runner.rs",
+      "git_blob": "9f4c4e60594911f70cd00769d874f5e1febc251c",
+      "sha256": "658d87d41124240d4fd942f84c7abdd5e5b469118d81711b2bd6f1061b7ac7c2",
+      "bytes": 5950
+    },
+    {
+      "path": "codex-rs/hooks/src/schema.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/hooks/src/schema.rs",
+      "git_blob": "d90d8a3e525301b5807a321dc6d6985d4812acda",
+      "sha256": "30bf2157497f84d8893cec9dd92d7a007c426c218eb665ec25d678a1c594c464",
+      "bytes": 43094
+    },
+    {
+      "path": "codex-rs/hooks/src/types.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/hooks/src/types.rs",
+      "git_blob": "6639308aa0a6637ed00fa2ceabe004efde450ba1",
+      "sha256": "ae56376e2f97880653a3e9aa0ea38fa8e7b04ea04eddcd7e47689013bcbeb700",
+      "bytes": 4375
+    },
+    {
+      "path": "codex-rs/hooks/src/registry.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/8c68d4c87dc54d38861f5114e920c3de2efa5876/codex-rs/hooks/src/registry.rs",
+      "git_blob": "1f4e01aa59502597b782e0b1579cb8630fe23782",
+      "sha256": "6c277137f36f2324d2ab82cf3ad3b6296cb3abbdb2e7d1d48b95fe2425f6636c",
+      "bytes": 7177
+    }
+  ],
+  "note": "Initial assertion incorrectly equated ref-tree response sha with commit.tree.sha; immutable commit/tree/blob bindings now checked separately."
+}

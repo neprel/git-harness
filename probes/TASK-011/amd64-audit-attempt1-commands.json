@@ -1,0 +1,14 @@
+[
+  {
+    "argv": [
+      "git",
+      "archive",
+      "--format=tar",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-audit-snapshot-unir_g5q/works.tar",
+      "bdf36bb",
+      "works"
+    ],
+    "exit": 128
+  }
+]

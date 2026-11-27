@@ -1,0 +1,1 @@
+{"python": "3.12.12 (main, Feb  3 2026, 03:12:00) [GCC 12.2.0]", "architecture": "x86_64", "kernel": "7.2.12-orbstack-00394-gbecdd6130068", "executable": "/usr/local/bin/python", "proc_executable": "/usr/local/bin/python3.12", "external_errno": {"ipv4": 101, "ipv6": 101, "dns": 101}}

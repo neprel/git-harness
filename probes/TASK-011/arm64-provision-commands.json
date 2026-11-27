@@ -1,0 +1,140 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "--format=tar",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-provision-391kxmu1/works.tar",
+      "68b475727e567ebe82f32228a3c58c819d795403",
+      "works"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:087d8647f2dc569041734600b4512933b59b700a84fbe6bc31f4f5a72aaa4404",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-provision-391kxmu1/works.tar",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52:/tmp/works.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52",
+      "/bin/sh",
+      "-c",
+      "mkdir -p /workspace /tmp/provision-home && tar -xf /tmp/works.tar -C /workspace && rm /tmp/works.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52",
+      "env",
+      "-i",
+      "HOME=/tmp/provision-home",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "uv",
+      "run",
+      "--no-project",
+      "--python",
+      "/usr/local/bin/python",
+      "scripts/provision_native.py",
+      "--destination",
+      "/opt/native",
+      "--client",
+      "codex"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52",
+      "cat",
+      "/opt/native/manifest.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "network",
+      "disconnect",
+      "bridge",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "commit",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "3447c8dea800b0713b990fdba2ce46644652f6081af0b558764ec6a76a754d52"
+    ],
+    "exit": 0
+  }
+]
