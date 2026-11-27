@@ -39,7 +39,7 @@ def main():
         parser.error("select --client or --node-only")
     native_platform = (sys.platform, platform.machine())
     if native_platform not in NODE_ARCHIVES or (not args.node_only and sys.platform != "linux"):
-        parser.error("pinned clients require Linux x86_64, or Linux arm64 for Codex")
+        parser.error("pinned clients require Linux x86_64, or Linux arm64 for Codex/Claude")
     if args.client:
         try:
             client_executable(Path("."), args.client, sys.platform, architecture=platform.machine())

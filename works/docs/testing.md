@@ -93,8 +93,9 @@ under a new private destination; provisioning executes no harness. Existing
 destinations are refused, including partial attempts. Native execution verifies
 the lock/binary hashes and versions again under confinement.
 
-Native Linux arm64 provisioning is available for Codex only, using the same
-Node/client versions and a separately verified official Node archive. Other
+Native Linux arm64 provisioning is available for Codex and Claude, using the same
+Node/client versions and a separately verified official Node archive. Claude uses
+its already locked glibc optional package without postinstall scripts. Other
 clients remain Linux x86_64 only. Candidate provisioning is not native support.
 Before any native client, the audit must capture a real synthetic grandchild
 loopback connection; missing or empty capture refuses execution. The local amd64

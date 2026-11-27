@@ -88,12 +88,13 @@ def client_executable(
     if platform != "linux":
         raise ValueError("native client provisioning requires Linux")
     if architecture == "aarch64":
-        if client != "codex":
-            raise ValueError("native arm64 provisioning is currently Codex only")
-        return (
-            root
-            / "node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
-        )
+        if client not in {"codex", "claude"}:
+            raise ValueError("native arm64 provisioning is currently Codex or Claude only")
+        relative = {
+            "codex": "@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+            "claude": "@anthropic-ai/claude-code-linux-arm64/claude",
+        }[client]
+        return root / "node_modules" / relative
     if architecture != "x86_64":
         raise ValueError("native client architecture is unavailable")
     relative = {

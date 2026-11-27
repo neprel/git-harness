@@ -96,13 +96,16 @@ def test_native_install_uses_lock_ci_without_hooks_or_user_environment(tmp_path,
         client_executable(destination, "codex", "darwin")
 
 
-def test_codex_arm64_keeps_exact_candidate_and_other_clients_unexpanded(tmp_path):
+def test_arm64_keeps_exact_candidates_and_other_clients_unexpanded(tmp_path):
     assert client_executable(tmp_path, "codex", "linux", architecture="aarch64") == (
         tmp_path
         / "node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
     )
-    for client in ("claude", "opencode", "pi"):
-        with pytest.raises(ValueError, match="Codex only"):
+    assert client_executable(tmp_path, "claude", "linux", architecture="aarch64") == (
+        tmp_path / "node_modules/@anthropic-ai/claude-code-linux-arm64/claude"
+    )
+    for client in ("opencode", "pi"):
+        with pytest.raises(ValueError, match="Codex or Claude only"):
             client_executable(tmp_path, client, "linux", architecture="aarch64")
     with pytest.raises(ValueError, match="architecture"):
         client_executable(tmp_path, "codex", "linux", architecture="unknown")
@@ -113,3 +116,29 @@ def test_codex_arm64_keeps_exact_candidate_and_other_clients_unexpanded(tmp_path
         "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc",
     )
     assert CLIENTS["codex"][1] == "0.165.0"
+    assert CLIENTS["claude"][1] == "2.1.209"
+
+
+def test_claude_arm64_installs_unchanged_lock_without_scripts(tmp_path, monkeypatch):
+    import subprocess
+
+    node = tmp_path / "node"
+    destination = tmp_path / "native-claude"
+    locks = Path(__file__).parents[1] / "native/locks"
+
+    def fake_run(argv, **kwargs):
+        assert argv[:2] == npm_command(node, [])
+        assert "ci" in argv and "--ignore-scripts" in argv
+        assert set(kwargs["env"]) == {"HOME", "PATH"}
+        assert (destination / "package-lock.json").read_bytes() == (
+            locks / "claude.json"
+        ).read_bytes()
+        executable = client_executable(destination, "claude", "linux", architecture="aarch64")
+        executable.parent.mkdir(parents=True)
+        executable.write_bytes(b"synthetic locked arm64 client")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    pin = install_client(node, destination, "claude", locks, architecture="aarch64")
+    assert pin["version"] == "2.1.209"
+    assert pin["lock_sha256"] == sha256(locks / "claude.json")
+    assert pin["executable"].endswith("/claude-code-linux-arm64/claude")
