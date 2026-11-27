@@ -4,6 +4,7 @@ import json
 import shlex
 import stat
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -422,3 +423,114 @@ def test_explicit_selection_cannot_enable_undeclared_configuration(adapter, work
     )
     before = tree(workspace.root)
     assert config() == 4 and tree(workspace.root) == before
+
+
+@pytest.mark.parametrize(
+    "directory,filename",
+    [
+        (".harness", ".git-harness-config-agent.json"),
+        (".git-harness-config-root", "agent.json"),
+        (".git-harness-config-_root", ".git-harness-config-__descriptor"),
+        ("watchers", "session.pid"),
+        ("timers", "session.pid"),
+        ("watchers", "0123456789abcdef0123456789abcdef.pid"),
+        ("timers", "0123456789abcdef0123456789abcdef.pid"),
+        (".agent.json.runtime", "agent.json"),
+        (".harness", "agent.json\nindex"),
+        ("root\nindex", "agent.json"),
+        ("root\rindex", "agent.json\rindex"),
+    ],
+)
+def test_persistent_name_collisions_keep_history_visible_and_actual_helpers_ignored(
+    adapter, workspace, monkeypatch, directory, filename
+):
+    import os
+    import shutil
+    import subprocess
+
+    from git_harness import configuration
+
+    git = shutil.which("git", path=os.defpath)
+    assert git is not None
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_HARNESS_DIR", directory)
+    monkeypatch.setenv("GIT_HARNESS_FILE", filename)
+    subprocess.run([git, "init", "-q", str(workspace.work)], check=True, timeout=15)
+    user = "# user first\nuser-only/\n"
+    (workspace.work / ".gitignore").write_text(user)
+    staged = []
+    original = configuration.os.replace
+
+    def replace(source, destination):
+        staged.append(Path(source))
+        original(source, destination)
+
+    monkeypatch.setattr(configuration.os, "replace", replace)
+    assert config() == 0
+    text = (workspace.work / ".gitignore").read_text()
+    assert text.startswith(user) and "\n!" not in text
+    before = tree(workspace.root)
+    assert config() == 0 and tree(workspace.root) == before
+
+    def ignored(relative):
+        result = subprocess.run(
+            [git, "check-ignore", "--no-index", "-q", "--", relative],
+            cwd=workspace.work,
+            timeout=15,
+        )
+        assert result.returncode in (0, 1)
+        return result.returncode == 0
+
+    visible = [
+        filename,
+        f"{directory}/{filename}",
+        "history/index.json",
+        "history/2026-11-27.001.jsonl",
+        f"{directory}/history/index.json",
+        f"{directory}/history/2026-11-27.001.jsonl",
+    ]
+    for relative in visible:
+        path = workspace.work / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("persistent")
+        assert not ignored(relative), relative
+    assert staged
+    for path in staged:
+        assert ignored(str(path.relative_to(workspace.work))), path
+    for kind in ("watchers", "timers"):
+        assert ignored(f"{directory}/{kind}/a.pid")
+    assert ignored(f"{directory}/.{filename}.runtime/owners.json")
+    if directory in {"watchers", "timers"}:
+        for index in range(32):
+            stem = "0123456789abcdef0123456789abcdef"
+            changed = stem[:index] + ("1" if stem[index] == "0" else "0") + stem[index + 1 :]
+            assert ignored(f"{directory}/{changed}.pid")
+    assert ignored("user-only/keep.json")
+
+
+def test_ignore_collision_fix_does_not_override_existing_user_choices(
+    adapter, workspace, monkeypatch
+):
+    import os
+    import shutil
+    import subprocess
+
+    git = shutil.which("git", path=os.defpath)
+    assert git is not None
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_HARNESS_FILE", ".git-harness-config-agent.json")
+    subprocess.run([git, "init", "-q", str(workspace.work)], check=True, timeout=15)
+    user = "# user's independent choice\n*.json\n"
+    (workspace.work / ".gitignore").write_text(user)
+    assert config() == 0
+    assert (workspace.work / ".gitignore").read_text().startswith(user)
+    result = subprocess.run(
+        [git, "check-ignore", "--no-index", "-v", "--", ".harness/.git-harness-config-agent.json"],
+        cwd=workspace.work,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode == 0 and "*.json" in result.stdout

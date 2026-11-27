@@ -7,7 +7,14 @@ from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
 from .. import __version__
-from ..configuration import FileEdit, conflict, invalid, managed_block
+from ..configuration import (
+    FileEdit,
+    configuration_prefix,
+    configuration_temporaries,
+    conflict,
+    invalid,
+    managed_block,
+)
 from ..defaults import DEFAULTS
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES, harness_names
@@ -37,15 +44,55 @@ IGNORE_BEGIN, IGNORE_END = "# git-harness:begin", "# git-harness:end"
 def artifact_ignores(environment):
     def literal(value):
         return "".join(
-            "\\" + character if character in "\\*?[]!# " else character for character in value
+            (
+                "?"
+                if character in "\r\n"
+                else "\\" + character
+                if character in "\\*?[]!# "
+                else character
+            )
+            for character in value
         )
 
-    directory, filename = literal(environment.session_dir), literal(environment.session_file)
-    patterns = ["**/.git-harness-config-*"]
+    raw_directory, raw_filename = environment.session_dir, environment.session_file
+    directory, filename = literal(raw_directory), literal(raw_filename)
+    # Omit colliding rules instead of negating them: a negation can override an
+    # unrelated user ignore. Public components have no reserved artifact names.
+    patterns = ["**/" + configuration_prefix(environment) + "*"]
     for prefix in ("", directory + "/"):
-        patterns.extend(
-            (f"/{prefix}watchers/*.pid", f"/{prefix}timers/*.pid", f"/{prefix}.{filename}.*")
-        )
+        for kind in ("watchers", "timers"):
+            if (
+                not prefix
+                and raw_directory.casefold() == kind
+                and raw_filename.casefold().endswith(".pid")
+            ):
+                # Preserve coverage of real worker UUID record names while
+                # excluding the configured descriptor without a Git negation.
+                alphabet = "0123456789abcdef"
+                atom = "[0-9a-f]"
+                stem = raw_filename.casefold()[:-4]
+                if len(stem) == 32 and all(character in alphabet for character in stem):
+                    for index, character in enumerate(stem):
+                        other = alphabet.replace(character, "")
+                        patterns.append(
+                            f"/{kind}/{stem[:index]}[{other}]" + atom * (31 - index) + ".pid"
+                        )
+                else:
+                    patterns.append(f"/{kind}/" + atom * 32 + ".pid")
+                continue
+            patterns.append(f"/{prefix}{kind}/*.pid")
+        runtime_prefix = "." + raw_filename.casefold() + "."
+        candidate = raw_directory.casefold()
+        if (
+            not prefix
+            and len(candidate) >= len(runtime_prefix)
+            and all(
+                expected in "\r\n" or expected == actual
+                for expected, actual in zip(runtime_prefix, candidate, strict=False)
+            )
+        ):
+            continue
+        patterns.append(f"/{prefix}.{filename}.*")
     return "\n".join((IGNORE_BEGIN, *patterns, IGNORE_END)) + "\n"
 
 
@@ -177,24 +224,25 @@ class ConfigCommand:
             edit.validate()
         verify_invocation(executable, args.launch_directory)
         if not args.dry_run:
-            for adapter, expected in planned:
-                for edit in edits:
-                    edit.validate()
-                result = _configure(
-                    adapter,
-                    ConfigureRequest(
-                        args.launch_directory, directory, dict(environment), executable, False
-                    ),
-                )
-                if isinstance(result, Unsupported):
-                    raise GitHarnessError(
-                        "unsupported", "configuration became unsupported", ExitCode.UNSUPPORTED
+            with configuration_temporaries(args.environment):
+                for adapter, expected in planned:
+                    for edit in edits:
+                        edit.validate()
+                    result = _configure(
+                        adapter,
+                        ConfigureRequest(
+                            args.launch_directory, directory, dict(environment), executable, False
+                        ),
                     )
-                actual = _result(result, reserved, set(), directory)
-                if actual != expected:
-                    raise conflict("adapter configuration changed after preflight")
-            for edit in edits:
-                edit.apply()
+                    if isinstance(result, Unsupported):
+                        raise GitHarnessError(
+                            "unsupported", "configuration became unsupported", ExitCode.UNSUPPORTED
+                        )
+                    actual = _result(result, reserved, set(), directory)
+                    if actual != expected:
+                        raise conflict("adapter configuration changed after preflight")
+                for edit in edits:
+                    edit.apply()
         if not args.quiet:
             for edit in edits:
                 print(f"{edit.action}: {edit.path}")

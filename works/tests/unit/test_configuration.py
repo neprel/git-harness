@@ -204,3 +204,26 @@ def test_existing_mode_is_preserved_without_optional_fchmod(tmp_path, monkeypatc
     monkeypatch.delattr(configuration.os, "fchmod")
     FileEdit.text(path, lambda _: "new").apply()
     assert path.read_text() == "new" and stat.S_IMODE(path.stat().st_mode) == 0o640
+
+
+def test_configuration_temporary_namespace_is_snapshotted_and_restored_on_error(
+    workspace, monkeypatch
+):
+    from git_harness import configuration
+    from git_harness.defaults import Environment
+
+    environment = Environment.from_environ({"GIT_HARNESS_FILE": ".git-harness-config-_descriptor"})
+    prefixes = []
+    original = configuration.tempfile.mkstemp
+
+    def create(*args, **kwargs):
+        prefixes.append(kwargs["prefix"])
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(configuration.tempfile, "mkstemp", create)
+    with pytest.raises(RuntimeError), configuration.configuration_temporaries(environment):
+        monkeypatch.setenv("GIT_HARNESS_FILE", "changed-after-startup")
+        FileEdit.bytes(workspace.work / "inside", b"owned").apply()
+        raise RuntimeError("test scope exit")
+    FileEdit.bytes(workspace.work / "outside", b"owned").apply()
+    assert prefixes == [".git-harness-config-__", ".git-harness-config-"]

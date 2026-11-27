@@ -7,10 +7,34 @@ import re
 import stat
 import tempfile
 from collections.abc import Callable, Sequence
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .errors import ExitCode, GitHarnessError
+
+_TEMPORARY_PREFIX = ContextVar("configuration_temporary_prefix", default=".git-harness-config-")
+
+
+def configuration_prefix(environment):
+    prefix = ".git-harness-config-"
+    while any(
+        value.casefold().startswith(prefix)
+        for value in (environment.session_dir, environment.session_file)
+    ):
+        prefix += "_"
+    return prefix
+
+
+@contextmanager
+def configuration_temporaries(environment):
+    """Bind helper staging names to the same startup snapshot as ignore rules."""
+    token = _TEMPORARY_PREFIX.set(configuration_prefix(environment))
+    try:
+        yield
+    finally:
+        _TEMPORARY_PREFIX.reset(token)
 
 
 def invalid(message="configuration is invalid"):
@@ -99,7 +123,7 @@ class FileEdit:
             return
         self.destination.parent.mkdir(parents=True, exist_ok=True)
         descriptor, temporary = tempfile.mkstemp(
-            prefix=".git-harness-config-", dir=self.destination.parent
+            prefix=_TEMPORARY_PREFIX.get(), dir=self.destination.parent
         )
         try:
             with os.fdopen(descriptor, "wb") as output:

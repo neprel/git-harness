@@ -86,7 +86,15 @@ Ignore rules cover direct/conventional watcher/timer *.pid files, configured
 prefix. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` are snapshotted at startup, with Git
 pattern characters escaped literally. Persistent agent.json and history/index.json
 or JSONL segments are not added to ignore rules. Existing user ignore choices are
-preserved; review them before opting in to tracked history. Config never commits
+preserved; review them before opting in to tracked history. If a generated rule
+would also hide a valid configured descriptor or its directory/history, config
+omits that rule or narrows it to actual UUID worker names excluding the descriptor.
+It adds no negation that could override a user rule. Other safe artifact rules remain; in a colliding namespace review temporary artifacts before
+staging them. Configuration helpers choose an underscore-extended temporary
+prefix when the usual prefix collides with configured persistent names, and the
+ignore block covers their actual staging names. Line breaks in path components
+use single-character wildcards confined to artifact patterns; raw line breaks are
+never inserted into an ignore rule. Config never commits
 or pushes data.
 
 Existing regular-file symlinks and directory links are preserved; edits atomically

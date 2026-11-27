@@ -95,9 +95,23 @@ def test_guard_ignores_shadow_module_in_cwd_and_pythonpath(workspace, monkeypatc
 
 def test_missing_distribution_fails_before_dispatch_in_clean_environment(workspace):
     fresh = workspace.root / "no-package"
-    venv.EnvBuilder(with_pip=False).create(fresh)
+    venv.EnvBuilder(with_pip=False, symlinks=os.name != "nt").create(fresh)
+    smoke = subprocess.run(
+        (
+            str(fresh / ("Scripts/python.exe" if os.name == "nt" else "bin/python")),
+            "-I",
+            "-c",
+            "import sys; print(sys.prefix)",
+        ),
+        cwd=workspace.work,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert smoke.returncode == 0 and not smoke.stderr
+    assert Path(smoke.stdout.strip()) == fresh
     invocation = list(installed_invocation())
-    invocation[0] = str(fresh / "bin/python")
+    invocation[0] = str(fresh / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
     before = tree(workspace.work)
     result = subprocess.run(
         (
