@@ -57,6 +57,19 @@ Interim infrastructure inspection: probes/TASK-018/interim-review-9f54116.md.
 Manual build-only run 45997347629 passed; no publication. Full native acceptance
 and owner publishing setup remain open. Stop with handoff after TASK-019 acceptance.
 
+### Branch-floor triage, manager/1, 2026-11-27
+
+Developer flagged that pytest-cov fail-under=85 measures combined coverage.
+Manager traced the complete CI path: `.github/workflows/_portable.yml` always
+runs `works/scripts/report_ci.py` with coverage JSON after pytest. That script
+computes covered_branches / num_branches and exits nonzero below 85%. CI and
+release both reuse this workflow. No missing hosted branch gate was confirmed;
+do not add a duplicate gate. Local verification must inspect/report actual branch
+coverage or run the same existing report gate. At the next safe TASK-018 boundary,
+verify the existing gate's below-85 failure and exact-85 success with deterministic
+fixture reports if not already covered; this is a verification check, not a new
+requirement. Full native acceptance remains pending as before.
+
 ## Review
 
 Record independent findings and acceptance or rejection.

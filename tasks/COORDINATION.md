@@ -173,3 +173,7 @@ Reviewer accepted TASK-008 at `1bfd16a`: exact `f817599`, independently reproduc
 ## TASK-006 preserved-draft / TASK-009 boundary, 2026-11-27
 
 TASK-006 draft `af366d2` has developer macOS 647-test success; Docker/distribution checks are running. Included unignored own-log behavior remains unsupported and task is not submitted/accepted. TASK-009 is now assigned to developer/1, eligible after accepted TASK-004/TASK-008, to start only at a verified safe boundary. If policy remains pending, developer preserves TASK-006 draft/evidence in normal commits and restores only unaccepted TASK-006 product files to accepted baseline in a separate commit before TASK-009. No history rewrite or owner LICENSE change. TASK-006 stays assigned; TASK-018 stays open.
+
+## TASK-018 branch-floor triage, 2026-11-27
+
+Reported combined pytest coverage concern was traced through the complete workflow. CI/release already run report_ci.py on coverage JSON and fail actual branch coverage below 85%. No missing hosted gate or duplicate implementation is needed. Developer/reviewer notified to use/report the existing branch gate for local evidence and verify its deterministic threshold boundaries at a safe TASK-018 check. TASK-006/TASK-009 scheduling is unchanged.
