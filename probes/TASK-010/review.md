@@ -86,3 +86,25 @@ validator accepts it under the approved single-component grammar. The expanded
 review reproduction also tests persistent history visibility for each case.
 Handle all accepted values safely without writing unintended rules or changing
 unrelated user ignore choices. This is the same R1 pattern-generation defect.
+
+## Independent Linux completion
+
+All 807 portable tests pass on actual Linux aarch64/Python 3.12.12, no skips/one
+native deselection; actual branch coverage 87.73%, combined 92.75%; Ruff passes.
+This confirms the submitted Linux result but does not resolve either R1 or the
+supported macOS/Python 3.13 fixture failure. Exact source/base-image digests,
+provisioned Git version and binary SHA-256 match executor evidence. No mounts or
+connected test networks; the disposable test container was removed. The driver
+was unchanged except for redirecting EVIDENCE to separate temporary review output.
+
+Independent records:
+[verification](review-round1-linux-verification.json),
+[commands](review-round1-linux-commands.json),
+[coverage](review-round1-linux-coverage.json),
+[portable](review-round1-linux-portable.log),
+[Ruff](review-round1-linux-ruff.log), [sync](review-round1-linux-sync.log),
+[Git image recipe](review-round1-linux-git-base.Dockerfile),
+[Git build](review-round1-linux-git-build.log).
+The failed macOS suite/report is retained in
+[review-macos-summary.json](review-macos-summary.json). No failed check is counted
+as a pass, and no native/hosted TASK-018 gate is waived.
