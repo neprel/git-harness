@@ -76,6 +76,19 @@ native adapters remain unsupported. Root owner LICENSE is preserved. No dependen
 change, tag, push or publication. TASK-006 remains incomplete; TASK-018 stays open.
 Submitted to original reviewer/1; independent acceptance is pending.
 
+### Corrected submission, developer/1, 2026-11-27
+
+Product `b3f6e70ccc28b126019283b46a26f491b25d6e65` corrects confirmed R1/R2:
+fresh old-native handoff proof includes stale/dead local owners; run guards the
+canonical source without a descriptor and rechecks before materialization.
+[Correction, before/after reproduction and evidence](../../../../probes/TASK-009/round2/report.md).
+All 708 portable tests pass on macOS and exact-commit Docker Linux, zero skips;
+actual branch 87.20%/87.11%, lint/format/requirements/build and 23 distribution
+checks pass. Package/source bytes match. Container has no mounts/test networks
+and was removed. No TASK-010 product edits were mixed into correction. Original
+review/evidence remain unchanged. Return to original reviewer/1; acceptance is
+pending. TASK-006/TASK-018 remain open; owner LICENSE preserved.
+
 ## Review
 
 Record independent findings and acceptance or rejection.

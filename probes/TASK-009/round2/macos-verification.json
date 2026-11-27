@@ -1,0 +1,30 @@
+{
+  "tests": 708,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "branch_coverage": 87.19851576994434,
+  "commit": "local",
+  "revision": "b3f6e70ccc28b126019283b46a26f491b25d6e65",
+  "runtime": {
+    "python": "3.12.13",
+    "architecture": "arm64",
+    "platform": "darwin"
+  },
+  "coverage": {
+    "covered_lines": 3013,
+    "num_statements": 3191,
+    "percent_covered": 92.59779807917545,
+    "percent_covered_display": "93",
+    "missing_lines": 178,
+    "excluded_lines": 37,
+    "percent_statements_covered": 94.42181134440614,
+    "percent_statements_covered_display": "94",
+    "num_branches": 1078,
+    "num_partial_branches": 134,
+    "covered_branches": 940,
+    "missing_branches": 138,
+    "percent_branches_covered": 87.19851576994434,
+    "percent_branches_covered_display": "87"
+  }
+}
