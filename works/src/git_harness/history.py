@@ -902,6 +902,8 @@ class HistoryStore:
             ):
                 raise HistoryConflict("unresolved history staging requires inspection")
             before = self.index_path.read_bytes() if self.index_path.exists() else None
+            if before is None and self.import_path.exists():
+                raise HistoryConflict("native import intent has no canonical history")
             result = self._read(_decode(before)) if before is not None else self._read()
             after = self.index_path.read_bytes() if self.index_path.exists() else None
             if before != after or self.journal.exists():
@@ -938,6 +940,8 @@ class HistoryStore:
         self._layout()
         with mutation_lock(self.lock_target, timeout):
             self.check_pin(expected)
+            if expected.import_sha256 is not None:
+                raise HistoryConflict("unresolved native import cannot authorize launch")
             yield
 
     def status(self) -> dict:

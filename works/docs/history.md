@@ -142,3 +142,8 @@ Checks share the operation's activity-proof budget and fail closed when it runs
 out. These checks do not scan unrelated histories or invent endpoints; they rely
 on each named adapter's verified inactivity attestation for the recorded session.
 Unsupported, unknown and failed proof never count as inactivity.
+
+A surviving private native-import intent without its canonical index is a conflict,
+not disabled history. Read-only status reports that conflict. Final spawn refuses
+an unresolved import even when a caller holds a matching physical-state pin;
+resolution must complete through the verified shared import-recovery operation.

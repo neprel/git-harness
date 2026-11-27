@@ -4,7 +4,7 @@ import math
 import subprocess
 import time
 from collections.abc import Callable, Mapping
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -286,16 +286,17 @@ def launch_lease(target: Target):
     # Different OS lease from target mutation: the child init hook must be able
     # to acquire the target lock while this parent waits interactively.
     lease_target = Target(target.runtime_directory / "launch-lease.json", target.launch_directory)
-    try:
-        with mutation_lock(lease_target, 0):
-            inspect_intent(target)
-            yield
-    except GitHarnessError as error:
-        if error.code == "lock_timeout":
-            raise failure(
-                "launch_busy", "another launch is in progress", ExitCode.CONFLICT
-            ) from error
-        raise
+    with ExitStack() as stack:
+        try:
+            stack.enter_context(mutation_lock(lease_target, 0))
+        except GitHarnessError as error:
+            if error.code == "lock_timeout":
+                raise failure(
+                    "launch_busy", "another launch is in progress", ExitCode.CONFLICT
+                ) from error
+            raise
+        inspect_intent(target)
+        yield
 
 
 def _associated(owner, child: ProcessIdentity | None) -> bool:

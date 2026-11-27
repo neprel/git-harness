@@ -588,3 +588,52 @@ def test_older_recorded_writer_blocks_switch_to_third_harness(
     assert not gamma.writes and not gamma.requests and store.index_path.read_bytes() == before
     assert len(b.data(result.target_session_id)["records"]) == 1
     assert read_registration(target)["harness"] == "alpha"
+
+
+def test_orphaned_import_is_not_disabled_history_and_never_plans_launch(context, monkeypatch):
+    import git_harness.launch as launch
+
+    target, a, b = context
+    store = saved(context)
+    b.fail_readback = True
+    with pytest.raises(launch.GitHarnessError):
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+    private = store.import_path.read_bytes()
+    store.index_path.unlink()
+    for path in store.root.glob("*.jsonl"):
+        path.unlink()
+    a.requests.clear()
+    monkeypatch.setattr(
+        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("orphaned import spawn")
+    )
+    assert invoke(target) == 6
+    assert not a.requests and store.import_path.read_bytes() == private
+    assert not store.index_path.exists() and len(b.writes) == 1
+    assert store.status()["status"] == "conflict"
+
+
+def test_matching_pending_pin_cannot_authorize_final_spawn(context):
+    import git_harness.launch as launch
+
+    target, a, b = context
+    store = saved(context)
+    b.fail_readback = True
+    with pytest.raises(launch.GitHarnessError):
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+    pin = store.pin()
+    assert pin.import_sha256 is not None
+    before = store.import_path.read_bytes()
+    with pytest.raises(launch.GitHarnessError) as error, store.unchanged(pin, 1):
+        pytest.fail("unresolved import authorized a launch boundary")
+    assert error.value.exit_code == 6 and store.import_path.read_bytes() == before
+
+
+def test_history_writer_timeout_is_not_reported_as_duplicate_launch(context):
+    target, a, b = context
+    store = saved(context)
+    store.enable()
+    before = store.index_path.read_bytes()
+    with store.writer(timeout=1):
+        assert invoke(target, "--timeout", "10ms") == 5
+    assert not a.requests and not b.requests and not a.writes and not b.writes
+    assert store.index_path.read_bytes() == before
