@@ -16,7 +16,7 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 1. AS-019 is completed and independently accepted.
 2. Physical folder move is complete. Owner said “start from handoff” from the renamed checkout on 2026-11-27.
-3. AS-003 resumes next; AS-018 remains open for its native gates.
+3. AS-003 is accepted. AS-004 is the current assigned implementation; AS-018 remains open for its native gates.
 4. Then follow the existing dependency graph through AS-016.
 
 A dependency is satisfied only in done/. Keep one developer implementation at a time in this checkout. Concurrent review tests require an isolated exact-revision checkout. Wake idle agents through native Codex messaging when eligible work exists.
