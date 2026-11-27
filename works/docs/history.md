@@ -36,6 +36,15 @@ storage does not guess continuity. A native import records a verified projection
 covering all canonical events, including omissions. Its consumed native prefix is
 not appended again. Independent extensions from an older canonical tip conflict.
 
+An opted-in store can have a saved native source with zero canonical events,
+including when all source content was omitted. To select a newly started session
+as the first content source, call `writer.checkpoint(source, events, cursor,
+initialize_source=True)` explicitly. An empty checkpoint can select that session
+before its first real event. This preserves previous session cursors and loss
+counters and creates no synthetic event or native materialization. The option is
+rejected once any canonical event exists; ordinary unmapped sessions still
+conflict, and pending-import and exact-cursor checks remain in force.
+
 Private staged data and a durable journal precede data publication; data precedes
 the index. Recovery finishes only when index/data hashes and boundaries match.
 Unrelated edits, unknown tails and incomplete staging remain conflicts with their

@@ -483,3 +483,66 @@ def test_past_source_checkpoint_must_still_cover_its_canonical_records(store, mi
     with pytest.raises(HistoryConflict), store.writer():
         pytest.fail("old source records lost their exact checkpoint")
     assert store.index_path.read_bytes() == before
+
+
+def test_deliberate_empty_source_transition_keeps_omissions_and_accepts_first_real_event(store):
+    store.enable()
+    old = cursor(A, 2)  # native records omitted from canonical storage
+    empty_b = cursor(B, 0)
+    with store.writer() as writer:
+        original = writer.checkpoint(A, (), old, losses=(LossCounter("private_reasoning", 2),))
+        before = store.index_path.read_bytes()
+        with pytest.raises(HistoryConflict):
+            writer.checkpoint(B, (), empty_b)
+        with pytest.raises(HistoryConflict):
+            writer.checkpoint(B, (), empty_b, validated_from=old, initialize_source=True)
+        assert store.index_path.read_bytes() == before
+        selected = writer.checkpoint(B, (), empty_b, initialize_source=True)
+        assert selected.events == () and selected.revision == 0
+        assert selected.source == B and selected.sessions[A.key] == original.sessions[A.key]
+        assert selected.losses == original.losses == (LossCounter("private_reasoning", 2),)
+        assert selected.sessions[B.key].cursor == empty_b
+        assert selected.sessions[B.key].imported_cursor is None
+        result = writer.checkpoint(B, (event(0, source=B),), cursor(B), validated_from=empty_b)
+        assert len(result.events) == 1 and result.events[0].provenance.session_id == B.session_id
+        assert result.sessions[A.key] == original.sessions[A.key]
+        assert result.losses == original.losses
+        with pytest.raises(HistoryConflict):
+            writer.checkpoint(A, (event(2),), cursor(A, 3), validated_from=old)
+    assert store.snapshot() == result
+
+
+@pytest.mark.parametrize("source", [A, B])
+def test_first_source_initialization_never_replaces_nonempty_history(store, source):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor())
+        before = store.index_path.read_bytes()
+        with pytest.raises(HistoryConflict):
+            writer.checkpoint(source, (), cursor(source), initialize_source=True)
+        assert store.index_path.read_bytes() == before
+
+
+def test_first_source_initialization_does_not_bypass_pending_import(store):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor())
+        intent = writer.begin_import(B.harness)
+        before = store.index_path.read_bytes()
+        with pytest.raises(HistoryConflict):
+            writer.checkpoint(B, (), cursor(B, 0), initialize_source=True)
+        assert writer.pending_import == intent
+        assert store.index_path.read_bytes() == before
+
+
+@pytest.mark.parametrize("explicit", [None, 1, "true"])
+def test_first_source_initialization_requires_an_explicit_boolean(store, explicit):
+    from git_harness.errors import GitHarnessError
+
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (), cursor(A, 0))
+        before = store.index_path.read_bytes()
+        with pytest.raises(GitHarnessError):
+            writer.checkpoint(B, (), cursor(B, 0), initialize_source=explicit)
+        assert store.index_path.read_bytes() == before

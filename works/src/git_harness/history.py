@@ -1238,8 +1238,19 @@ class HistoryWriter:
         *,
         validated_from: NativeCursor | None = None,
         losses: tuple[LossCounter, ...] = (),
+        initialize_source: bool = False,
     ) -> HistorySnapshot:
+        """Checkpoint a validated source, with deliberate first-source selection.
+
+        initialize_source permits a new source only while canonical history is
+        empty. Prior source cursors/losses remain intact; it invents no events.
+        It never bypasses pending imports, cursor validation or divergence guards.
+        """
         self._no_import()
+        if type(initialize_source) is not bool:
+            raise _invalid("first-source initialization must be an explicit boolean")
+        if initialize_source and self._snapshot.events:
+            raise HistoryConflict("first-source initialization requires empty canonical history")
         _source(asdict(source))
         _cursor_record(cursor)
         _losses([asdict(item) for item in losses])
@@ -1247,7 +1258,9 @@ class HistoryWriter:
             raise HistoryConflict("native cursor does not identify the checkpoint source")
         previous = self._snapshot.sessions.get(source.key)
         if previous is None:
-            if validated_from is not None or self._snapshot.source is not None:
+            if validated_from is not None or (
+                self._snapshot.source is not None and not initialize_source
+            ):
                 raise HistoryConflict("unmapped native history is not the authoritative source")
             start = 0
             imported_count = 0
