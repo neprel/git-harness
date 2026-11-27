@@ -322,6 +322,8 @@ def test_history_aliases_fail_closed_without_touching_destination(store, workspa
         "checkpoint_key",
         "checkpoint_generation",
         "checkpoint_source",
+        "checkpoint_rewind",
+        "checkpoint_missing",
         "checkpoint_boundary",
         "projection_without_import",
         "projection_losses_without_import",
@@ -374,6 +376,10 @@ def test_corrupt_index_never_changes_canonical_or_external_bytes(store, mutation
             checkpoint["generation"] = index["generation"] + 1
         case "checkpoint_source":
             checkpoint["cursor"]["session_id"] = "another"
+        case "checkpoint_rewind":
+            checkpoint["cursor"]["record_count"] = 0
+        case "checkpoint_missing":
+            index["sessions"] = {}
         case "checkpoint_boundary":
             checkpoint["boundary"]["last_event_id"] = "unrelated"
         case "projection_without_import":
@@ -454,3 +460,26 @@ def test_new_history_directory_durability_failure_does_not_publish_opt_in(
     assert store.status() == {"status": "disabled"}
     monkeypatch.setattr(history, "_fsync_directory", original)
     assert store.enable().events == ()
+
+
+@pytest.mark.parametrize("missing", [False, True])
+def test_past_source_checkpoint_must_still_cover_its_canonical_records(store, missing):
+    import json
+
+    store.enable()
+    with store.writer() as writer:
+        first = writer.checkpoint(A, (event(),), cursor())
+        intent = writer.begin_import(B.harness)
+        writer.complete_import(intent["id"], B, cursor(B), first.boundary, verified=True)
+        writer.checkpoint(B, (event(1, source=B),), cursor(B, 2), validated_from=cursor(B))
+    index = json.loads(store.index_path.read_bytes())
+    if missing:
+        del index["sessions"][A.key]
+    else:
+        index["sessions"][A.key]["cursor"]["record_count"] = 0
+    store.index_path.write_text(json.dumps(index))
+    before = store.index_path.read_bytes()
+    assert store.status()["status"] == "conflict"
+    with pytest.raises(HistoryConflict), store.writer():
+        pytest.fail("old source records lost their exact checkpoint")
+    assert store.index_path.read_bytes() == before

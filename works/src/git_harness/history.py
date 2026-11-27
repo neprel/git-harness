@@ -827,6 +827,12 @@ class HistoryStore:
                 ):
                     raise _invalid("history projection does not match a canonical prefix")
             sessions[key] = entry
+        for event in events:
+            provenance = event.provenance
+            key = SourceIdentity(provenance.harness, provenance.session_id).key
+            checkpoint = sessions.get(key)
+            if checkpoint is None or provenance.record_index >= checkpoint.cursor.record_count:
+                raise _invalid("canonical provenance exceeds its saved native checkpoint")
         tip = ProjectionBoundary(revision, total, events[-1].event_id if events else None)
         if source is not None and (
             source.key not in sessions or sessions[source.key].boundary != tip
