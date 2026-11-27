@@ -123,3 +123,22 @@ warns once after the operation budget or early exit; it does not kill/relaunch t
 child or impose an interactive lifetime. Run waits for and returns the child's
 status, with signal termination mapped to 128 + signal. Lost parent/unknown spawn
 outcomes remain conservative conflicts; no automatic retry or native termination.
+
+A prepared launch binds a content-free digest of the exact validated index and
+private import state while synchronization still holds its writer lease. This
+binds enabled/disabled state, canonical boundary and every cursor/projection/
+mapping, including changes that keep the integer revision unchanged. Planning
+checks the binding again after the adapter returns its arguments. The final spawn
+holds the same history lease as writers, then the target mutation lock, verifies
+that binding, and performs read-only cursor/prefix synchronization plus activity
+checks. Changed or unresolved state conflicts without another import or launch.
+No file descriptor for these leases is inherited by the child. Both leases end
+immediately after guarded spawn/proof publication, before child init and waiting;
+the separate launch lease remains responsible for duplicate attempts.
+
+Activity proof covers the descriptor and every exact native identity recorded in
+the canonical map, including older projections that may still have a writer.
+Checks share the operation's activity-proof budget and fail closed when it runs
+out. These checks do not scan unrelated histories or invent endpoints; they rely
+on each named adapter's verified inactivity attestation for the recorded session.
+Unsupported, unknown and failed proof never count as inactivity.

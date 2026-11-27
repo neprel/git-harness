@@ -418,6 +418,14 @@ class HistorySnapshot:
         )
 
 
+@dataclass(frozen=True)
+class HistoryPin:
+    """Content-free physical index/import identity, including disabled state."""
+
+    index_sha256: str | None
+    import_sha256: str | None
+
+
 def _hash(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
@@ -903,6 +911,34 @@ class HistoryStore:
             if isinstance(exc, HistoryConflict):
                 raise
             raise HistoryConflict("canonical history cannot be validated") from exc
+
+    def pin(self) -> HistoryPin:
+        self._layout()
+        before = self.index_path.read_bytes() if self.index_path.exists() else None
+        pending = self.import_path.read_bytes() if self.import_path.exists() else None
+        self.snapshot()
+        after = self.index_path.read_bytes() if self.index_path.exists() else None
+        current = self.import_path.read_bytes() if self.import_path.exists() else None
+        if before != after or pending != current:
+            raise HistoryConflict("history changed while binding launch state")
+        return HistoryPin(
+            _hash(before) if before is not None else None,
+            _hash(pending) if pending is not None else None,
+        )
+
+    def check_pin(self, expected: HistoryPin) -> None:
+        if not isinstance(expected, HistoryPin) or self.pin() != expected:
+            raise HistoryConflict("prepared history changed; run synchronization again")
+
+    @contextmanager
+    def unchanged(self, expected: HistoryPin, timeout=15) -> Iterator[None]:
+        """Serialize final spawn against writers, without enabling or recovering."""
+        from .session import mutation_lock
+
+        self._layout()
+        with mutation_lock(self.lock_target, timeout):
+            self.check_pin(expected)
+            yield
 
     def status(self) -> dict:
         if self.journal.exists():
@@ -1608,6 +1644,7 @@ class SyncResult:
     would_materialize: bool = False
     native_missing: bool = False
     source_missing: bool = False
+    history_pin: HistoryPin | None = None
 
     def public(self) -> dict:
         """Only identities/counts/warnings, never portable contents or environment."""
@@ -1970,6 +2007,10 @@ class _Synchronization:
     def finish(self, direction, target, *, projection_losses=(), would_materialize=False):
         snapshot = self.writer.snapshot
         self.guard()
+        pin = self.store.pin()
+        expected = self.writer._disk_raw if self.request.dry_run else self.writer._raw
+        if pin.index_sha256 != (_hash(expected) if expected is not None else None):
+            raise HistoryConflict("synchronized history changed before launch binding")
         return SyncResult(
             direction,
             snapshot.source or self.current,
@@ -1988,6 +2029,7 @@ class _Synchronization:
             would_materialize,
             bool(target and target.key in self.missing),
             bool(self.missing),
+            pin,
         )
 
     def materialize(self, previous: SourceIdentity | None):
@@ -2158,10 +2200,24 @@ def synchronize(
     data = read_registration(store.target) if store.target.path.exists() else None
     was_enabled = store.index_path.exists()
     if not request.enable and not store.index_path.exists() and not store.journal.exists():
-        store.snapshot()  # Unknown data/staging is a conflict, never an opt-in guess.
+        pin = store.pin()  # Validate disabled state without creating a lease/marker.
+        if pin.index_sha256 is not None:
+            raise HistoryConflict("history became enabled during disabled planning")
         harness = request.harness or (data["harness"] if data else "")
         return SyncResult(
-            "disabled", None, harness, None, 0, 0, (), (), (), request.dry_run, False, "disabled"
+            "disabled",
+            None,
+            harness,
+            None,
+            0,
+            0,
+            (),
+            (),
+            (),
+            request.dry_run,
+            False,
+            "disabled",
+            history_pin=pin,
         )
     _sync_guard(store, data, request)
     context = (

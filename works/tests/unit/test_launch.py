@@ -197,3 +197,22 @@ def test_spawn_failure_is_definite_and_clears_intent(context):
             target, HistoryStore(target), adapters, {}, None, 1, warning=lambda _: None
         )
     assert not launch.intent_path(target).exists()
+
+
+def test_activity_guard_shares_budget_across_recorded_native_checks(context, monkeypatch):
+    target, adapters = context
+    a = adapters["alpha"]
+    b = HistoryHarness("beta", a.root.parent)
+    adapters[b.name] = b
+    clock, budgets = [0.0], []
+    monkeypatch.setattr(launch.time, "monotonic", lambda: clock[0])
+
+    def probe(request):
+        budgets.append(request.timeout)
+        clock[0] += 0.6
+        return ProbeResult(False, Activity.OFFLINE, "offline")
+
+    a.probe = b.probe = probe
+    with pytest.raises(GitHarnessError) as error:
+        launch.guard(target, launch.registration(target), adapters, 1, ("beta", "B"))
+    assert error.value.exit_code == 5 and budgets == [1.0, 0.4]

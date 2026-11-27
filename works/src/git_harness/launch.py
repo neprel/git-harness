@@ -20,7 +20,7 @@ from .harnesses.base import (
     Unsupported,
     clean_environment,
 )
-from .history import HistoryStore, SyncRequest, _fsync_directory, synchronize
+from .history import HistoryPin, HistoryStore, SyncRequest, _fsync_directory, synchronize
 from .processes import ProcessIdentity
 from .session import (
     NativeSession,
@@ -66,37 +66,47 @@ def inactive(native: NativeSession, adapters: Mapping[str, Harness], timeout: fl
 
 
 def guard(
-    target: Target, data, adapters, timeout, destination=None, *, store=None, sources=()
+    target: Target,
+    data,
+    adapters,
+    timeout,
+    destination=None,
+    *,
+    store=None,
+    sources=(),
+    expected_history=None,
 ) -> None:
     if registration(target) != data:
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
+    if expected_history is not None:
+        store.check_pin(expected_history)
     checked = set()
+    deadline = time.monotonic() + timeout
+
+    def verify(native):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise failure("uncertain_owner", "native activity proof exceeded its budget")
+        inactive(native, adapters, remaining)
+        if time.monotonic() > deadline:
+            raise failure("uncertain_owner", "native activity proof exceeded its budget")
+
     if data is not None:
         owner, alive = registered_owner(target, data)
         if alive is True:
             raise failure("live_owner", "target belongs to a live runtime", ExitCode.CONFLICT)
         native = native_session(target, data, owner)
         # A dead local process does not exclude a reachable native server/writer.
-        inactive(native, adapters, timeout)
+        verify(native)
         checked.add((native.harness, native.session_id))
     snapshot = store.snapshot() if store is not None else None
     candidates = list(sources)
     if snapshot is not None:
         if snapshot.source is not None:
             candidates.append(snapshot.source)
-        if destination and destination[1] is None:
-            # With no descriptor, the saved destination may exist only in the
-            # canonical map. Use generation, never timestamps, as sync does.
-            entries = sorted(
-                (
-                    entry
-                    for entry in snapshot.sessions.values()
-                    if entry.source.harness == destination[0]
-                ),
-                key=lambda entry: (-entry.generation, entry.source.key),
-            )
-            if entries:
-                candidates.append(entries[0].source)
+        # Retained projections can still have active writers, even when they
+        # are older than the authoritative source and not the selected harness.
+        candidates.extend(snapshot.sessions[key].source for key in sorted(snapshot.sessions))
     if destination and destination[1] is not None:
         from .history import SourceIdentity
 
@@ -104,12 +114,14 @@ def guard(
     for source in candidates:
         key = (source.harness, source.session_id)
         if key not in checked:
-            inactive(NativeSession(*key, target.launch_directory), adapters, timeout)
+            verify(NativeSession(*key, target.launch_directory))
             checked.add(key)
     if store is not None and store.snapshot() != snapshot:
         raise failure(
             "history_changed", "canonical source changed during launch checks", ExitCode.CONFLICT
         )
+    if expected_history is not None:
+        store.check_pin(expected_history)
     if registration(target) != data:
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
 
@@ -121,6 +133,7 @@ class PreparedLaunch:
     plan: LaunchPlan | None
     migration: bool = False
     revision: int = 0
+    history_pin: HistoryPin | None = None
 
 
 def prepare(target, store, adapters, environment, harness, timeout, *, preview, warning):
@@ -177,9 +190,18 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
                 "requested native context is missing and cannot be restored",
                 ExitCode.UNAVAILABLE,
             )
-    guard(target, data, adapters, timeout, (selected, session_id), store=store)
+    store.check_pin(result.history_pin)
+    guard(
+        target,
+        data,
+        adapters,
+        timeout,
+        (selected, session_id),
+        store=store,
+        expected_history=result.history_pin,
+    )
     if migration and preview:
-        return data, PreparedLaunch(selected, None, None, True, revision)
+        return data, PreparedLaunch(selected, None, None, True, revision, result.history_pin)
     try:
         cleaned = clean_environment(adapters, environment)
         plan = adapter.launch(LaunchRequest(target.launch_directory, cleaned, session_id))
@@ -208,7 +230,8 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         ) from error
     if registration(target) != data:
         raise failure("owner_changed", "target changed during launch planning", ExitCode.CONFLICT)
-    return data, PreparedLaunch(selected, session_id, plan, migration, revision)
+    store.check_pin(result.history_pin)
+    return data, PreparedLaunch(selected, session_id, plan, migration, revision, result.history_pin)
 
 
 def publish_intent(target, intent):
@@ -317,7 +340,7 @@ def interactive(
         data, prepared = prepare(
             target, store, adapters, environment, harness, timeout, preview=False, warning=warning
         )
-        with mutation_lock(target, timeout):
+        with store.unchanged(prepared.history_pin, timeout), mutation_lock(target, timeout):
             guard(
                 target,
                 data,
@@ -325,7 +348,36 @@ def interactive(
                 timeout,
                 (prepared.harness, prepared.session_id),
                 store=store,
+                expected_history=prepared.history_pin,
             )
+            if prepared.history_pin.index_sha256 is not None:
+                verification = synchronize(
+                    store,
+                    adapters,
+                    environment,
+                    SyncRequest(
+                        timeout,
+                        harness=prepared.harness,
+                        session_id=prepared.session_id,
+                        dry_run=True,
+                        enable=False,
+                    ),
+                )
+                if verification.changed or verification.target_session_id != prepared.session_id:
+                    raise failure(
+                        "history_changed",
+                        "native context changed after launch planning",
+                        ExitCode.CONFLICT,
+                    )
+                guard(
+                    target,
+                    data,
+                    adapters,
+                    timeout,
+                    (prepared.harness, prepared.session_id),
+                    store=store,
+                    expected_history=prepared.history_pin,
+                )
             parent = psutil.Process()
             intent = {
                 "version": 1,
@@ -339,7 +391,10 @@ def interactive(
             publish_intent(target, intent)
             try:
                 child = subprocess.Popen(
-                    prepared.plan.argv, cwd=prepared.plan.cwd, env=dict(prepared.plan.environment)
+                    prepared.plan.argv,
+                    cwd=prepared.plan.cwd,
+                    env=dict(prepared.plan.environment),
+                    close_fds=True,
                 )  # Inherited terminal I/O and process group, never shell=True.
             except OSError:
                 intent_path(target).unlink(missing_ok=True)

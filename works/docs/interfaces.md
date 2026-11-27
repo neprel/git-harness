@@ -106,3 +106,11 @@ operation. It rechecks the exact recorded authoritative source/destination activ
 at that boundary, including canonical source identity when agent.json is absent.
 Explicit sync retains its independent checkpoint behavior. Native probes remain
 inside their adapters; the guard introduces no native format or name logic.
+
+SyncResult.history_pin is private launch metadata and excluded from public JSON.
+HistoryPin binds physical index/import digests, with a missing index representing
+disabled history. It is captured before the sync writer lease ends; preview pins
+its physical initial state while computing planned changes in memory.
+HistoryStore.unchanged(pin) acquires the same OS lease as all history writers and
+validates the pinned state without enable/recovery. Launch nests the target lock
+inside that lease only for final proof/spawn, then releases both before waiting.
