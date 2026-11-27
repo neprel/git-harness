@@ -38,3 +38,31 @@ Assigned by manager/1 as next independent implementation after TASK-011 complete
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Initial investigation, developer/1, 2026-11-28
+
+Started as sole implementation after TASK-011 fault checkpoint6d93c27 and manager
+confirmation. Read approved specs, accepted dependencies, TASK-001 and current
+contracts. [Findings/provenance](../../../../probes/TASK-012/findings.md) record
+verified MIT upstream sources and unchanged Claude2.1.209 lock/arm64 npm metadata.
+No product changes/native execution yet. Requesting manager approval to extend
+existing audited Linux arm64 provisioning only for this already locked Claude
+package; pins/Node/x64 gates unchanged. Current official docs include later-version
+behavior, so pinned hooks/timeout/resume must be observed separately. No Channels
+auth bypass, guessed socket or sender inference. TASK-011/006/018 stay open;
+unsafe Codex witness is not reused and owner LICENSE is preserved.
+
+### Claude Linux arm64 test provisioning approval, manager/1, 2026-11-28
+
+Approved extending existing Linux aarch64 executable selection only for the
+already locked Claude2.1.209 glibc artifact at
+node_modules/@anthropic-ai/claude-code-linux-arm64/claude. Manager verified the
+unchanged lock hash and recorded official npm package version/URL/SHA512 matches
+for root/glibc/musl records. Preserve lock bytes, Node22.19.0, other clients and
+x64 behavior; no new runtime dependency or support claim. Verify actual binary
+architecture/hash after isolated provisioning. Install during disposable setup only;
+client execution requires fresh mandatory positive child syscall audit and external
+IPv4/IPv6/DNS denial in private no-mount/offline fixtures. Keep mock provider fixed,
+no real credentials/inference or native auth/trust bypass, and verify cleanup.
+Original reviewer verifies platform/provisioning and actual native behavior with
+TASK-012; TASK-018 remains open.
