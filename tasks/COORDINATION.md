@@ -111,3 +111,7 @@ Reviewer accepted `9973bdb` and moved AS-004 to done/. Independent 406 portable 
 ## AS-SPEC-003 closure, 2026-11-27
 
 Reviewer independently verified the owner-approved wording and matching paste/verify/Enter implementation at `5796c01`. AS-004 is accepted, so manager archived AS-SPEC-003. FEATURE-003 R3 explicitly requires Enter after verified completed paste and excludes acceptance on paste alone. This closes the owner clarification. AS-005 continues; AS-018 and native gates remain open.
+
+## AS-005 cross-process ownership defect, 2026-11-27
+
+Developer reproduced process-specific uuid.getnode random fallback under minimal PATH, causing inconsistent local_boot identity between real processes. Manager coordinated a narrow correction inside AS-005 because stable ownership proof is necessary for worker lifecycle. Existing AS-003 acceptance/history and task dependencies remain unchanged. Developer must retain reproduction/platform evidence and regression checks for same-boot parent/child identity and foreign/changed-boot/PID rejection. Original reviewer independently verifies the correction with AS-005. No new dependency or specification change is authorized.
