@@ -48,9 +48,19 @@ prefixes and projected omitted events when implementing it.
 
 `session.py` implements target resolution, registration, local runtime proof and
 read-only inspection; see [registration](registration.md). `processes.py` and
-`delivery.py` define common identity/outcome values. `tmux.py` reserves the shared transport boundary. Native formats, hooks,
+`delivery.py` define common identity/outcome values. `delivery.py` also owns
+serialized native-first delivery, and `tmux.py` owns guarded terminal fallback;
+see [delivery](delivery.md). Native formats, hooks,
 configuration merge and resources remain inside each harness package. Load
 resources with `importlib.resources`; the wheel contains the reserved OpenCode
 `plugin.ts` and Pi `extension.ts`. No Codex/Claude JSON templates are shipped.
 Future implementation must preserve this boundary and verify supported native
 versions before enabling a capability.
+
+ProbeResult.safe_queue attests that the native transport can safely admit queued
+messages in the reported state. ProbeResult.safe_terminal defaults to false;
+adapters may set it only after verifying that the associated native foreground
+terminal is at an idle text-input prompt with no partial input or approval prompt.
+Pane presence is insufficient. Delivery requires this separate attestation plus
+OS foreground and bracketed-paste checks before tmux submission. No built-in
+adapter currently attests a safe native terminal state.

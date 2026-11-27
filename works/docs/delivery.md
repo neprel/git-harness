@@ -1,0 +1,52 @@
+# Message delivery
+
+`message TEXT` sends one argument unchanged. With no argument it reads all stdin,
+including Unicode and trailing newlines. Empty input, NUL, and simultaneous
+argument plus stdin data return exit 2. Text is data, never shell source.
+
+`message --from SENDER --target RECIPIENT TEXT` first validates the sender
+registration using the usual target conventions. A sender can be offline.
+Delivery receives a JSON object with exactly `from` (the absolute resolved sender
+file) and `message` (the original text). Both transports receive the same serialized
+envelope. The absolute `from` value can be used as a reply's `--target` from
+another directory. It is routing information, not authenticated identity. No
+automatic reply is generated.
+
+The common `deliver` service accepts a canonical Target, text, harness registry,
+timeout, and optional expected runtime owner. Background callers can use this
+service directly. It locks against concurrent sends and registration mutation,
+verifies the local runtime proof, and probes only the selected harness. Unknown
+ownership/availability returns uncertain; obsolete/offline owners return
+unavailable. Idle input or an explicitly safe native queue is required. The
+adapter receives expected ownership and must recheck it when admitting input.
+
+Native delivery has priority. Accepted, deferred, and uncertain results are final;
+there is no retry or tmux fallback after possible admission. Only definite native
+unavailable/unsupported results may reach fallback. No harness is launched,
+resumed, or changed for delivery. Native timeout/transport errors return uncertain.
+
+Tmux fallback requires the saved pane and explicit server socket, a live native
+owner, matching process ancestry, matching controlling terminal and foreground
+process group, no dead pane/copy mode/disabled input, and bracketed-paste mode.
+The adapter must separately attest `ProbeResult.safe_terminal` at a verified idle
+text prompt, with no approval or partial input. It defaults to false. A safe
+native queue is not proof of a safe terminal prompt. Discovery reads TMUX_PANE
+and the actual server's socket path; automatic init uses it only when native
+process ownership and pane association are verified. Explicit registration of
+another session never acquires caller environment endpoints.
+
+The transport rechecks native state, ownership and pane association before loading
+a private named buffer, immediately before literal bracketed paste, and before
+submission. It preserves newlines with `paste-buffer -p -r`. Control characters
+that could terminate bracketed paste or act as terminal keys cause deferral.
+A changed/approval state prevents Enter. Once paste has been attempted, failures
+or a state change return uncertain; do not retry blindly. The private buffer is
+removed after the attempt, including failure paths. All tmux commands use `-N` to prevent server startup. Subprocess calls use
+argument arrays, stdin bytes encoded as UTF-8 text, and bounded timeouts.
+
+Success reports target, transport and admission result without printing message
+content. Failures report a short status/reason on stderr. Exit codes are 0
+accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Admission is
+not proof of wake, processing, or task completion. Built-in adapters still have
+no verified native discovery/probe/send or safe-terminal support; no native
+wake/queue behavior or compatibility is claimed by these synthetic tests.

@@ -1,9 +1,12 @@
 """Submit text to the current harness."""
 
+import sys
 from argparse import ArgumentParser, Namespace
 
 from ..defaults import DEFAULTS
-from ..errors import not_implemented
+from ..delivery import DeliveryStatus, deliver, delivery_exit, message_payload
+from ..harnesses import HARNESSES
+from ..session import invalid, resolve_target
 from ..validation import nonempty
 
 
@@ -28,4 +31,23 @@ class MessageCommand:
         )
 
     def execute(self, args: Namespace) -> int:
-        return not_implemented(self.name)
+        incoming = "" if sys.stdin.isatty() else sys.stdin.read()
+        if args.message is not None and incoming:
+            raise invalid("provide one message argument or stdin, not both")
+        text = args.message if args.message is not None else incoming
+        sender = (
+            resolve_target(args.sender, args.launch_directory, args.environment)
+            if args.sender is not None
+            else None
+        )
+        payload = message_payload(text, sender)
+        target = resolve_target(args.target, args.launch_directory, args.environment)
+        result = deliver(target, payload, HARNESSES, args.timeout)
+        if result.status != DeliveryStatus.ACCEPTED:
+            print(
+                f"{result.status}: {target.path} via {result.transport or 'none'}: {result.reason}",
+                file=sys.stderr,
+            )
+        elif not args.quiet:
+            print(f"{target.path}: {result.transport or 'native'} {result.status}: {result.reason}")
+        return delivery_exit(result.status)

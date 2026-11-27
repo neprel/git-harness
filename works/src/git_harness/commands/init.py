@@ -4,11 +4,13 @@ import json
 import os
 import sys
 from argparse import SUPPRESS, ArgumentParser, Namespace
+from dataclasses import replace
 
 from ..defaults import DEFAULTS
 from ..errors import ExitCode
 from ..harnesses import HARNESSES, harness_names
 from ..session import discover_session, invalid, register, resolve_target
+from ..tmux import TmuxTransport
 from ..validation import nonempty
 
 
@@ -84,6 +86,9 @@ class InitCommand:
             hook_payload=payload,
             no_tmux=args.no_tmux,
         )
+        if not args.no_tmux and not args.tmux_pane and "tmux_pane_id" not in session.endpoints:
+            discovered = TmuxTransport().discover_current(session, dict(os.environ), args.timeout)
+            session = replace(session, endpoints={**session.endpoints, **discovered})
         data = register(target, session, HARNESSES[session.harness], args.timeout)
         if not args.quiet:
             print(f"{target.path}: {data['agent_id']}")

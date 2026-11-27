@@ -68,6 +68,9 @@ class ProbeResult:
     status: Activity
     reason: str
     safe_queue: bool = False
+    # Adapter attestation: the owned foreground terminal accepts literal pasted
+    # text at a safe idle prompt; no approval, shell, or partial input is present.
+    safe_terminal: bool = False
 
 
 @dataclass(frozen=True)

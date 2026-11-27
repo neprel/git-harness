@@ -1,0 +1,198 @@
+"""Tmux commands are mocked; no user panes or native clients are contacted."""
+
+import subprocess
+from dataclasses import replace
+
+import pytest
+
+from git_harness.delivery import DeliveryStatus
+from git_harness.harnesses.base import Activity, ProbeResult
+from git_harness.session import NativeSession
+from git_harness.tmux import TmuxTransport
+
+pytestmark = pytest.mark.unit
+
+
+def state():
+    return ProbeResult(True, Activity.IDLE, "verified prompt", safe_terminal=True)
+
+
+@pytest.fixture
+def transport(workspace, monkeypatch):
+    transport = TmuxTransport()
+    calls = []
+
+    def run(socket, args, timeout, data=None, environment=None):
+        calls.append((socket, args, data))
+        if args[0] == "display-message":
+            if args[-1] == "#{socket_path}":
+                return "/custom/socket\n"
+            return "%7\t123\t0\t0\t0\t1\t/dev/tty-test\t/custom/socket\n"
+        return ""
+
+    monkeypatch.setattr(transport, "_run", run)
+    monkeypatch.setattr(transport, "_foreground", lambda *args: True)
+    return transport, calls
+
+
+def native(workspace):
+    return NativeSession(
+        "fake", "A", workspace.work, {"tmux_pane_id": "%7", "tmux_socket": "/custom/socket"}
+    )
+
+
+def test_multiline_literal_buffer_custom_socket_and_submission(workspace, transport):
+    tmux, calls = transport
+    message = "世界\n$(false); quoted ' text\n"
+    result = tmux.send(native(workspace), message, 1, state)
+    assert result.status == DeliveryStatus.ACCEPTED
+    assert all(socket == "/custom/socket" for socket, _, _ in calls)
+    load = next(call for call in calls if call[1][0] == "load-buffer")
+    assert load[2] == message
+    paste = next(call for call in calls if call[1][0] == "paste-buffer")
+    assert "-p" in paste[1] and "-r" in paste[1]
+    assert [c[1][0] for c in calls].count("display-message") == 3
+    assert calls[-2][1] == ["send-keys", "-t", "%7", "Enter"]
+    assert calls[-1][1][0] == "delete-buffer"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        ProbeResult(True, Activity.WAITING, "approval", safe_terminal=True),
+        ProbeResult(True, Activity.IDLE, "no safe proof"),
+        None,
+    ],
+)
+def test_approval_or_unverified_prompt_never_loads(workspace, transport, bad):
+    tmux, calls = transport
+    assert tmux.send(native(workspace), "hello", 1, lambda: bad).status == DeliveryStatus.DEFERRED
+    assert not calls
+
+
+@pytest.mark.parametrize("text", ["escape\x1b[201~\n", "carriage\r", "delete\x7f"])
+def test_terminal_controls_defer_without_input(workspace, transport, text):
+    tmux, calls = transport
+    assert tmux.send(native(workspace), text, 1, state).status == DeliveryStatus.DEFERRED
+    assert not calls
+
+
+@pytest.mark.parametrize(
+    "change_at,expected", [(1, DeliveryStatus.DEFERRED), (2, DeliveryStatus.UNCERTAIN)]
+)
+def test_state_changes_no_enter(workspace, transport, change_at, expected):
+    tmux, calls = transport
+    states = iter([state()] * change_at + [ProbeResult(True, Activity.WAITING, "approval")])
+    assert tmux.send(native(workspace), "hello", 1, lambda: next(states)).status == expected
+    assert not any(c[1][0] == "send-keys" for c in calls)
+    assert calls[-1][1][0] == "delete-buffer"
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [(0, "%8"), (1, "bad"), (2, "1"), (3, "1"), (4, "1"), (5, "0"), (7, "/another/socket")],
+)
+def test_reused_dead_unsafe_or_wrong_socket_pane(workspace, transport, monkeypatch, field, value):
+    tmux, calls = transport
+    fields = ["%7", "123", "0", "0", "0", "1", "/dev/tty-test", "/custom/socket"]
+    fields[field] = value
+    monkeypatch.setattr(tmux, "_run", lambda *a, **k: "\t".join(fields))
+    assert tmux.send(native(workspace), "hello", 1, state).status == DeliveryStatus.DEFERRED
+
+
+@pytest.mark.parametrize(
+    "operation,expected",
+    [
+        ("load-buffer", DeliveryStatus.UNAVAILABLE),
+        ("paste-buffer", DeliveryStatus.UNCERTAIN),
+        ("send-keys", DeliveryStatus.UNCERTAIN),
+    ],
+)
+def test_failure_or_timeout_never_retries(workspace, transport, monkeypatch, operation, expected):
+    tmux, calls = transport
+    original = tmux._run
+
+    def fail(socket, args, timeout, data=None, **kwargs):
+        if args[0] == operation:
+            calls.append((socket, args, data))
+            raise subprocess.TimeoutExpired("tmux", 1)
+        return original(socket, args, timeout, data)
+
+    monkeypatch.setattr(tmux, "_run", fail)
+    assert tmux.send(native(workspace), "hello", 1, state).status == expected
+    assert sum(c[1][0] == operation for c in calls) == 1
+    assert calls[-1][1][0] == "delete-buffer"
+
+
+def test_discovery_uses_actual_server_socket(transport):
+    tmux, calls = transport
+    assert tmux.discover({}, 1) == {}
+    assert tmux.discover({"TMUX_PANE": "%7"}, 1) == {
+        "tmux_pane_id": "%7",
+        "tmux_socket": "/custom/socket",
+    }
+    assert calls[-1][1][-1] == "#{socket_path}"
+
+
+def test_foreground_requires_owner_ancestry_tty_and_group(workspace, monkeypatch):
+    from git_harness import tmux as module
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import RuntimeOwner
+
+    session = replace(
+        native(workspace), owner=RuntimeOwner("agent", ProcessIdentity(77, 100), "run")
+    )
+
+    class Process:
+        pid = 77
+
+        def parents(self):
+            return [type("Parent", (), {"pid": 123})()]
+
+        def terminal(self):
+            return "/dev/tty-test"
+
+    monkeypatch.setattr(module, "process_alive", lambda identity: True)
+    monkeypatch.setattr(module.psutil, "Process", lambda pid: Process())
+    monkeypatch.setattr(module.os, "open", lambda *args: 42)
+    closed = []
+    monkeypatch.setattr(module.os, "close", closed.append)
+    monkeypatch.setattr(module.os, "tcgetpgrp", lambda fd: 7)
+    monkeypatch.setattr(module.os, "getpgid", lambda pid: 7)
+    tmux = TmuxTransport()
+    assert tmux._foreground(session, 123, "/dev/tty-test")
+    assert closed == [42]
+    assert not tmux._foreground(session, 999, "/dev/tty-test")
+    assert not tmux._foreground(session, 123, "/dev/wrong")
+    monkeypatch.setattr(module.os, "getpgid", lambda pid: 8)
+    assert not tmux._foreground(session, 123, "/dev/tty-test")
+    assert not tmux._foreground(replace(session, owner=None), 123, "/dev/tty-test")
+
+
+def test_real_subprocess_wrapper_passes_stdin_and_arguments_without_shell(workspace):
+    workspace.executable(
+        "tmux", "import sys,json; print(json.dumps({'args':sys.argv[1:], 'text':sys.stdin.read()}))"
+    )
+    import json
+
+    literal = "世界\n$(false); quoted ' text"
+    output = TmuxTransport()._run(
+        "/custom/socket", ["load-buffer", "-b", "private", "-"], 1, literal
+    )
+    assert json.loads(output) == {
+        "args": ["-N", "-S", "/custom/socket", "load-buffer", "-b", "private", "-"],
+        "text": literal,
+    }
+
+
+def test_current_pane_discovery_requires_live_native_association(workspace, transport, monkeypatch):
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import RuntimeOwner
+
+    tmux, calls = transport
+    assert tmux.discover_current(native(workspace), {"TMUX_PANE": "%7"}, 1) == {}
+    assert not calls
+    current = replace(native(workspace), owner=RuntimeOwner("a", ProcessIdentity(1, 1), "runtime"))
+    assert tmux.discover_current(current, {"TMUX_PANE": "%7"}, 1)["tmux_socket"] == "/custom/socket"
+    monkeypatch.setattr(tmux, "_foreground", lambda *args: False)
+    assert tmux.discover_current(current, {"TMUX_PANE": "%7"}, 1) == {}
