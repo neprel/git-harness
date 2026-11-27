@@ -13,7 +13,7 @@ from git_harness.tmux import TmuxTransport
 pytestmark = pytest.mark.unit
 
 
-def state():
+def state(expected_input=None):
     return ProbeResult(True, Activity.IDLE, "verified prompt", safe_terminal=True)
 
 
@@ -66,7 +66,10 @@ def test_multiline_literal_buffer_custom_socket_and_submission(workspace, transp
 )
 def test_approval_or_unverified_prompt_never_loads(workspace, transport, bad):
     tmux, calls = transport
-    assert tmux.send(native(workspace), "hello", 1, lambda: bad).status == DeliveryStatus.DEFERRED
+    assert (
+        tmux.send(native(workspace), "hello", 1, lambda expected=None: bad).status
+        == DeliveryStatus.DEFERRED
+    )
     assert not calls
 
 
@@ -83,7 +86,10 @@ def test_terminal_controls_defer_without_input(workspace, transport, text):
 def test_state_changes_no_enter(workspace, transport, change_at, expected):
     tmux, calls = transport
     states = iter([state()] * change_at + [ProbeResult(True, Activity.WAITING, "approval")])
-    assert tmux.send(native(workspace), "hello", 1, lambda: next(states)).status == expected
+    assert (
+        tmux.send(native(workspace), "hello", 1, lambda expected=None: next(states)).status
+        == expected
+    )
     assert not any(c[1][0] == "send-keys" for c in calls)
     assert calls[-1][1][0] == "delete-buffer"
 

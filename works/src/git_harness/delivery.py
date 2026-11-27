@@ -82,12 +82,12 @@ def deliver(
             return DeliveryResult(DeliveryStatus.UNSUPPORTED, "selected harness is unsupported")
         native = native_session(target, data, owner)
 
-        def verify():
+        def verify(expected_input: str | None = None):
             current = read_registration(target)
             actual, live = registered_owner(target, current)
             if current != data or actual != owner or live is not True:
                 return None
-            result = adapter.probe(ProbeRequest(native, timeout))
+            result = adapter.probe(ProbeRequest(native, timeout, expected_input))
             return None if isinstance(result, Unsupported) else result
 
         try:

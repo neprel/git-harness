@@ -60,7 +60,10 @@ versions before enabling a capability.
 ProbeResult.safe_queue attests that the native transport can safely admit queued
 messages in the reported state. ProbeResult.safe_terminal defaults to false;
 adapters may set it only after verifying that the associated native foreground
-terminal is at an idle text-input prompt with no partial input or approval prompt.
+terminal is at an idle text-input prompt with input exactly equal to
+ProbeRequest.expected_input (None means empty), with no unrelated partial input,
+shell, or approval prompt. The post-paste probe receives the complete expected
+pasted text; it must verify that exact text and never submit or modify input.
 Pane presence is insufficient. Delivery requires this separate attestation plus
 OS foreground and bracketed-paste checks before tmux submission. No built-in
 adapter currently attests a safe native terminal state.

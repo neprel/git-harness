@@ -37,7 +37,7 @@ paste/submission followed by failure is uncertain and is never retried.
 
 ## Verification
 
-42 new isolated tests extend the accepted 359-test suite: Unicode/multiline/trailing
+47 new isolated tests extend the accepted 359-test suite: Unicode/multiline/trailing
 newlines; identical native/tmux sender envelopes; offline sender and invalid-sender
 rejection; successful reply from another cwd; unchanged no-sender text; ambiguity;
 all native admission results and timeout; idle/busy/waiting/unknown/offline probes;
@@ -64,8 +64,8 @@ uv build
 uv run --locked python scripts/verify_distribution.py
 ```
 
-[verification.json](verification.json): Python 3.12.13, 401 passed, no skips,
-one native deselection, 97.79% combined coverage. Ruff/workflow lint and
+[verification.json](verification.json): Python 3.12.13, 406 passed, no skips,
+one native deselection, 97.80% combined coverage. Ruff/workflow lint and
 wheel/sdist builds pass. [distribution.json](distribution.json): 23 clean
 install/API/uvx/tool/native-Git checks pass. [portable-tests.log](portable-tests.log)
 retains test output. Root LICENSE and dependencies are unchanged.
@@ -79,3 +79,28 @@ queueing, approval handling or native compatibility. Those remain adapter tasks
 and AS-018 gates. No paid inference, publication or additional agent/thread.
 The adapter attestation must cover foreground input readiness and exclude partial
 input/approval prompts; pane/process existence alone can never enable fallback.
+
+## Round 1 corrections
+
+Both requirements in review.md are addressed. Expected registration/ownership
+configuration failures after any paste attempt return uncertain delivery (exit 5),
+retain buffer cleanup, and send no Enter. Configuration errors before a paste
+retain exit 2. The code catches the known GitHarnessError category without hiding
+programming errors. The original reviewer reproduction now returns UNCERTAIN;
+see review-repro-corrected.log.
+
+ProbeRequest.expected_input now describes the terminal state that must be
+verified: None means empty before paste; after paste it contains the complete
+expected text. safe_terminal must attest exact input equality and an idle
+non-approval prompt, never merely permit any partial input. Five new regression
+cases exercise the actual shared verifier with a stateful fake prompt: clean
+paste success, malformed post-paste descriptor, unrelated partial input,
+approval transition, and malformed descriptor before paste. Only the exact clean
+state reaches Enter. Native adapters retain safe_terminal=False until they can
+prove this contract; no native behavior is assumed.
+
+The previous verification/output are preserved in verification-round1.json and
+portable-tests-round1.log. Current uv-collected metadata records Python 3.12.13,
+406 tests and all lint/workflow/build/distribution checks passing. AS-005's
+unverified draft was separately checkpointed in probes/AS-005 and removed from
+product code before these corrections and their exact-revision verification.

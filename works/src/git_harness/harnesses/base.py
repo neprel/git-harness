@@ -52,6 +52,9 @@ class DiscoverResult:
 class ProbeRequest:
     session: NativeSession
     timeout: float
+    # Terminal prompt proof: None means empty; after paste, require exactly this
+    # input and no unrelated partial text. Never submit or modify input in probe.
+    expected_input: str | None = None
 
 
 class Activity(StrEnum):
@@ -68,8 +71,8 @@ class ProbeResult:
     status: Activity
     reason: str
     safe_queue: bool = False
-    # Adapter attestation: the owned foreground terminal accepts literal pasted
-    # text at a safe idle prompt; no approval, shell, or partial input is present.
+    # Adapter attestation: owned foreground text prompt is idle, not a shell or
+    # approval, and input equals ProbeRequest.expected_input (None means empty).
     safe_terminal: bool = False
 
 

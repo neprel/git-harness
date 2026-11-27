@@ -1,9 +1,9 @@
 ........................................................................ [ 17%]
 ........................................................................ [ 35%]
 ........................................................................ [ 53%]
-........................................................................ [ 71%]
-........................................................................ [ 89%]
-.........................................                                [100%]
+........................................................................ [ 70%]
+........................................................................ [ 88%]
+..............................................                           [100%]
 ================================ tests coverage ================================
 ______________ coverage: platform darwin, python 3.12.13-final-0 _______________
 
@@ -28,7 +28,7 @@ src/git_harness/defaults.py                         47      0      0      0   10
 src/git_harness/delivery.py                         75      5     26      3    92%   82, 89, 95-96, 114
 src/git_harness/errors.py                           16      0      0      0   100%
 src/git_harness/harnesses/__init__.py                8      0      0      0   100%
-src/git_harness/harnesses/base.py                  121      0      0      0   100%
+src/git_harness/harnesses/base.py                  122      0      0      0   100%
 src/git_harness/harnesses/claude/__init__.py         0      0      0      0   100%
 src/git_harness/harnesses/claude/adapter.py         21      0      0      0   100%
 src/git_harness/harnesses/codex/__init__.py          0      0      0      0   100%
@@ -41,10 +41,10 @@ src/git_harness/history.py                          71      0      0      0   10
 src/git_harness/options.py                          16      0      2      0   100%
 src/git_harness/processes.py                         5      0      0      0   100%
 src/git_harness/session.py                         290      6    122      4    98%   205, 244-247, 429, 440
-src/git_harness/tmux.py                             94      7     26      3    92%   70, 83-84, 102-103, 109, 116
+src/git_harness/tmux.py                             99      7     28      3    92%   74, 87-88, 106-107, 113, 120
 src/git_harness/validation.py                       62      0     20      0   100%
 --------------------------------------------------------------------------------------------
-TOTAL                                             1161     20    240     11    98%
+TOTAL                                             1167     20    242     11    98%
 Coverage JSON written to file ../probes/AS-004/coverage-full.json
-Required test coverage of 85% reached. Total coverage: 97.79%
-401 passed, 1 deselected in 4.98s
+Required test coverage of 85% reached. Total coverage: 97.80%
+406 passed, 1 deselected in 6.06s

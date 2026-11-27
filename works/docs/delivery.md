@@ -29,7 +29,7 @@ Tmux fallback requires the saved pane and explicit server socket, a live native
 owner, matching process ancestry, matching controlling terminal and foreground
 process group, no dead pane/copy mode/disabled input, and bracketed-paste mode.
 The adapter must separately attest `ProbeResult.safe_terminal` at a verified idle
-text prompt, with no approval or partial input. It defaults to false. A safe
+text prompt, with no approval or unrelated partial input. It defaults to false. A safe
 native queue is not proof of a safe terminal prompt. Discovery reads TMUX_PANE
 and the actual server's socket path; automatic init uses it only when native
 process ownership and pane association are verified. Explicit registration of
@@ -37,9 +37,14 @@ another session never acquires caller environment endpoints.
 
 The transport rechecks native state, ownership and pane association before loading
 a private named buffer, immediately before literal bracketed paste, and before
-submission. It preserves newlines with `paste-buffer -p -r`. Control characters
+submission. Before paste, ProbeRequest.expected_input is None (empty input).
+After paste, it is the exact full pasted text; safe_terminal must verify that
+known text and exclude unrelated input or approval state. Probe itself never
+changes or submits input. It preserves newlines with `paste-buffer -p -r`. Control characters
 that could terminate bracketed paste or act as terminal keys cause deferral.
-A changed/approval state prevents Enter. Once paste has been attempted, failures
+A changed/approval state prevents Enter. Expected configuration/ownership errors
+after possible paste return uncertain (exit 5), while configuration errors before
+any paste retain their invalid-configuration result. Once paste has been attempted, failures
 or a state change return uncertain; do not retry blindly. The private buffer is
 removed after the attempt, including failure paths. All tmux commands use `-N` to prevent server startup. Subprocess calls use
 argument arrays, stdin bytes encoded as UTF-8 text, and bounded timeouts.

@@ -190,3 +190,89 @@ def test_successful_reply_uses_absolute_from_in_other_directory(
     monkeypatch.chdir(workspace.environment["HOME"])
     assert main(["message", "--target", envelope["from"], "reply text"]) == 0
     assert fake_harness.sent == ["reply text"]
+
+
+@pytest.mark.parametrize("transition", ["clean", "malformed", "unrelated-input", "approval"])
+def test_stateful_tmux_prompt_verifies_expected_pasted_input(
+    recipient, fake_harness, monkeypatch, transition
+):
+    from git_harness.tmux import TmuxTransport
+
+    prompt = {"text": "", "approval": False}
+    expected_inputs = []
+    operations = []
+    payload = "世界\nknown pasted text\n"
+    buffer = []
+
+    def probe(request):
+        expected_inputs.append(request.expected_input)
+        status = Activity.WAITING if prompt["approval"] else Activity.IDLE
+        return ProbeResult(
+            True,
+            status,
+            "stateful fake prompt",
+            safe_terminal=(
+                not prompt["approval"] and prompt["text"] == (request.expected_input or "")
+            ),
+        )
+
+    def run(self, socket, arguments, timeout, data=None):
+        operation = arguments[0]
+        operations.append(operation)
+        if operation == "load-buffer":
+            buffer.append(data)
+        elif operation == "paste-buffer":
+            prompt["text"] = buffer[-1]
+            if transition == "malformed":
+                recipient.path.write_text("{")
+            elif transition == "unrelated-input":
+                prompt["text"] += "unrelated text"
+            elif transition == "approval":
+                prompt["approval"] = True
+        return ""
+
+    monkeypatch.setattr(fake_harness, "probe", probe)
+    monkeypatch.setattr(
+        fake_harness, "send", lambda r: Unsupported(Capability.SEND, "definite non-delivery")
+    )
+    monkeypatch.setattr(TmuxTransport, "_pane", lambda *args: ("%7", "/private/tmux"))
+    monkeypatch.setattr(TmuxTransport, "_run", run)
+    result = deliver(recipient, payload, HARNESSES, 1)
+    if transition == "clean":
+        assert result.status == DeliveryStatus.ACCEPTED
+        assert operations.count("send-keys") == 1
+    else:
+        assert result.status == DeliveryStatus.UNCERTAIN
+        assert "send-keys" not in operations
+    assert operations.count("paste-buffer") == 1 and operations[-1] == "delete-buffer"
+    if transition != "malformed":
+        assert expected_inputs == [None, None, None, payload]
+    assert prompt["text"].startswith(payload)
+
+
+def test_config_error_before_paste_remains_invalid(recipient, fake_harness, monkeypatch):
+    from git_harness.errors import GitHarnessError
+    from git_harness.tmux import TmuxTransport
+
+    operations = []
+    monkeypatch.setattr(
+        fake_harness,
+        "probe",
+        lambda r: ProbeResult(True, Activity.IDLE, "safe", safe_terminal=True),
+    )
+    monkeypatch.setattr(
+        fake_harness, "send", lambda r: Unsupported(Capability.SEND, "definite non-delivery")
+    )
+    monkeypatch.setattr(TmuxTransport, "_pane", lambda *args: ("%7", "/private/tmux"))
+
+    def run(self, socket, arguments, timeout, data=None):
+        operations.append(arguments[0])
+        if arguments[0] == "load-buffer":
+            recipient.path.write_text("{")
+        return ""
+
+    monkeypatch.setattr(TmuxTransport, "_run", run)
+    with pytest.raises(GitHarnessError) as error:
+        deliver(recipient, "hello", HARNESSES, 1)
+    assert error.value.exit_code == 2
+    assert operations == ["load-buffer", "delete-buffer"]

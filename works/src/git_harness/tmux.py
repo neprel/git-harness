@@ -13,10 +13,14 @@ from typing import TYPE_CHECKING
 import psutil
 
 from .delivery import DeliveryResult, DeliveryStatus
+from .errors import GitHarnessError
 from .session import NativeSession, process_alive
 
 if TYPE_CHECKING:
     pass
+
+if TYPE_CHECKING:
+    from .harnesses.base import ProbeResult
 
 _FORMAT = "\t".join(
     f"#{{{name}}}"
@@ -129,12 +133,16 @@ class TmuxTransport:
         return pane, socket
 
     def send(
-        self, native: NativeSession, message: str, timeout: float, verify: Callable
+        self,
+        native: NativeSession,
+        message: str,
+        timeout: float,
+        verify: Callable[[str | None], "ProbeResult | None"],
     ) -> DeliveryResult:
         from .harnesses.base import Activity
 
-        def safe():
-            state = verify()
+        def safe(expected_input: str | None = None):
+            state = verify(expected_input)
             return (
                 state is not None
                 and state.available is True
@@ -167,13 +175,21 @@ class TmuxTransport:
                 )
             attempted = True
             self._run(socket, ["paste-buffer", "-p", "-r", "-b", buffer, "-t", pane], timeout)
-            if not safe():
+            if not safe(message):
                 return DeliveryResult(
                     DeliveryStatus.UNCERTAIN, "text pasted; submission unverified", "tmux"
                 )
             self._run(socket, ["send-keys", "-t", pane, "Enter"], timeout)
             return DeliveryResult(
                 DeliveryStatus.ACCEPTED, "terminal input submitted; processing unverified", "tmux"
+            )
+        except GitHarnessError:
+            if not attempted:
+                raise
+            return DeliveryResult(
+                DeliveryStatus.UNCERTAIN,
+                "text may be pasted; ownership verification failed",
+                "tmux",
             )
         except (OSError, subprocess.SubprocessError):
             status = DeliveryStatus.UNCERTAIN if attempted else DeliveryStatus.UNAVAILABLE
