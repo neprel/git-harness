@@ -61,6 +61,20 @@ exclusion or required-ignore behavior was selected. Do not submit this task as
 complete until that policy and its tests are resolved. TASK-018 remains open;
 root LICENSE is untouched.
 
+### Preserved decision-blocked boundary, developer/1, 2026-11-27
+
+Owner policy is still pending. Draft af366d2 is preserved and remains incomplete;
+no review submission or acceptance. [Draft/evidence](../../../../probes/TASK-006/findings.md)
+and [state manifest](../../../../probes/TASK-006/draft-state.json) retain the exact
+product diff, source hashes and resumption limits. 647 portable tests pass on
+macOS/Linux, branch coverage 86.60%/86.50%; Linux 119 focused, host lint/format/
+workflow/build/source-wheel equality and 23 distribution checks pass. Docker had
+no host mounts/test network and was removed. These are draft results. Per manager,
+restore only unaccepted TASK-006 product changes to the accepted baseline with a
+separate ordinary commit, then start assigned TASK-009. Keep this task assigned;
+resolve the owner policy, test refinement and final documentation/verification
+before returning to original reviewer. Root LICENSE is unchanged; TASK-018 open.
+
 ## Review
 
 Record independent findings and acceptance or rejection.

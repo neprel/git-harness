@@ -1,0 +1,217 @@
+[
+  {
+    "arguments": [
+      "docker",
+      "image",
+      "inspect",
+      "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "git",
+      "archive",
+      "--format=tar",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-task006-linux-mveq9guy/snapshot.tar",
+      "af366d213e04e78324bb0d270ad91759cb649993",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "create",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--env",
+      "HOME=/tmp/task006-home",
+      "--env",
+      "UV_CACHE_DIR=/tmp/task006-cache",
+      "--env",
+      "UV_LINK_MODE=copy",
+      "--env",
+      "UV_PYTHON_DOWNLOADS=never",
+      "--env",
+      "UV_NO_PROGRESS=1",
+      "--entrypoint",
+      "/bin/sh",
+      "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "start",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-task006-linux-mveq9guy/snapshot.tar",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53:/tmp/snapshot.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53",
+      "/bin/sh",
+      "-c",
+      "mkdir -p /workspace /tmp/task006-home && tar -xf /tmp/snapshot.tar -C /workspace && rm /tmp/snapshot.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53",
+      "uv",
+      "sync",
+      "--locked",
+      "--dev"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "network",
+      "disconnect",
+      "bridge",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "inspect",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53",
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import json,platform,sys,importlib.metadata\nprint(json.dumps({'python':sys.version.split()[0], 'architecture':platform.machine(),\n 'kernel':platform.release(), 'platform':sys.platform, 'watchdog':importlib.metadata.version('watchdog')}))"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53",
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "-q",
+      "--tb=no",
+      "--no-cov",
+      "tests/unit/test_watcher_batches.py",
+      "tests/unit/test_watcher_command.py",
+      "tests/unit/test_watcher_options.py",
+      "tests/unit/test_watcher_runtime.py",
+      "tests/unit/test_worker_session.py",
+      "tests/integration/test_watcher.py",
+      "tests/unit/test_workers.py",
+      "tests/integration/test_worker_lifecycle.py"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53",
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "-q",
+      "--tb=no"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53",
+      "uv",
+      "run",
+      "--locked",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/coverage.json"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "cp",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53:/tmp/coverage.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-006/linux-coverage.json"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53",
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "rm",
+      "--force",
+      "7226c8ea18d286bf4766297b6cfce4b95929abb816a62c8b2ce261241809ea53"
+    ],
+    "exit": 0
+  }
+]

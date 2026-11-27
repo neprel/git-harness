@@ -45,3 +45,32 @@ root recreation, foreground Ctrl+C, detached duplicates/cwd, busy/unknown recove
 uncertain admission, startup exit codes and append logs. Final platform/build
 verification is pending; no native harness or Linux support claim follows from
 these macOS/synthetic results.
+
+
+## Verified decision-blocked boundary
+
+Draft commit af366d2 is preserved, not submitted or accepted. [verification.json](verification.json)
+records 647 portable passes on macOS 3.12.13 and actual Docker Linux aarch64 3.12.12;
+no skips, one native deselection. Actual branch coverage is 86.60%/86.50%.
+Linux 119 focused cases and Ruff pass. Host lint/format/workflows/builds,
+source/wheel equality and all 23 clean distribution checks pass. The pinned Docker
+snapshot has no host mounts and tests ran after bridge disconnection; container
+removal is confirmed. linux-* files record snapshot/image/runtime and commands.
+These results verify the draft's independent behavior; they do not complete
+TASK-006 or decide its own-log overlap policy.
+
+Manager authorized preserving the exact draft, then restoring only its unaccepted
+product diff to the accepted baseline in a separate ordinary commit before TASK-009.
+[draft-state.json](draft-state.json) binds all 12 product paths, their draft/baseline
+hashes and the source commit. [draft-product.patch](draft-product.patch) retains the
+complete product-only patch for later three-way application. Root LICENSE is not
+included. The source commit remains reachable; no Git history is rewritten.
+
+After the owner decides the log policy, restore/apply only this task's product diff
+on top of the then-current accepted product, resolve changes without overwriting
+later work, implement the policy, update product documentation/test map and rerun
+verification at the exact final revision before submission. Strengthen the native
+root-recreation test by taking a capture-count boundary immediately before root
+recreation; its current predicate can observe a previous rescan. Do not treat this
+preserved draft or its unsupported overlap branch as a complete watcher release.
+TASK-018 remains open; no native harness, inference, publication or Windows claim.

@@ -1,0 +1,70 @@
+{
+  "task": "TASK-006",
+  "scope": "independent watcher draft; own-log overlap policy pending",
+  "task_complete": false,
+  "product_revision": "af366d213e04e78324bb0d270ad91759cb649993",
+  "python": "3.12.13",
+  "test_interpreter": "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+  "metadata_collection": "uv run --locked python",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "portable": {
+    "passed": 647,
+    "skipped": 0,
+    "native_deselected": 1,
+    "command": "uv run --locked pytest",
+    "coverage": {
+      "covered_lines": 2741,
+      "num_statements": 2905,
+      "percent_covered": 92.44744355048014,
+      "percent_covered_display": "92",
+      "missing_lines": 164,
+      "excluded_lines": 34,
+      "percent_statements_covered": 94.35456110154905,
+      "percent_statements_covered_display": "94",
+      "num_branches": 948,
+      "num_partial_branches": 117,
+      "covered_branches": 821,
+      "missing_branches": 127,
+      "percent_branches_covered": 86.60337552742617,
+      "percent_branches_covered_display": "87"
+    }
+  },
+  "lint": {
+    "ruff": "passed",
+    "format": "passed",
+    "workflow": "passed",
+    "diff_check": "passed"
+  },
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "artifacts": {
+    "git_harness-0.1.0.tar.gz": "4ea1dfcbc4602d1643cc09f635b5bb0ae4ae1e1c971d6071e9c55db7e9829600",
+    "git_harness-0.1.0-py3-none-any.whl": "f1e25372045a3421f7ceb75654c8c2f3296cbecda6d1497d4130a359a9118932"
+  },
+  "built_wheel_matches_draft_sources": true,
+  "distribution": {
+    "artifacts": [
+      "git_harness-0.1.0-py3-none-any.whl",
+      "git_harness-0.1.0.tar.gz"
+    ],
+    "checks": 23,
+    "result": "passed"
+  },
+  "linux": {
+    "evidence": "linux-verification.json",
+    "python": "3.12.12",
+    "watchdog": "7.1.1",
+    "architecture": "aarch64",
+    "focused_passed": 119,
+    "portable_passed": 647,
+    "skipped": 0,
+    "native_deselected": 1,
+    "combined_coverage": 92.36958214378406,
+    "branch_coverage": 86.49789029535864,
+    "ruff": "passed",
+    "no_host_mounts": true,
+    "test_networks": {},
+    "container_removed": true,
+    "product_revision": "af366d213e04e78324bb0d270ad91759cb649993"
+  }
+}
