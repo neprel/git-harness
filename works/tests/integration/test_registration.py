@@ -250,3 +250,36 @@ def test_check_human_output_and_tmux_unknown(workspace, capsys):
     report = json.loads(capsys.readouterr().out)
     assert report["transports"][-1] == {"name": "tmux", "available": None}
     assert snapshot(workspace.work) == before
+
+
+@pytest.mark.parametrize(
+    "folder,filename", [(".harness", "agent.json"), ("custom-state", "custom.json")]
+)
+def test_conventional_directory_target_discovery_uses_project_root(
+    workspace, registration_harness, folder, filename
+):
+    directory = workspace.work / folder
+    directory.mkdir()
+    path = directory / filename
+    path.write_text(
+        json.dumps({"agent_id": "old", "harness": "fake", "fake": {"session_id": "native-A"}})
+    )
+    settings = Environment.from_environ({"GIT_HARNESS_DIR": folder, "GIT_HARNESS_FILE": filename})
+    for value in (str(workspace.work), str(directory)):
+        target = resolve_target(value, workspace.work, settings)
+        assert target.path == path and target.launch_directory == workspace.work
+        discovered = discover_session(target, {"fake": registration_harness}, {})
+        assert discovered.launch_directory == workspace.work
+    explicit = resolve_target(str(path), workspace.work, settings)
+    assert explicit.path == path and explicit.launch_directory == directory
+
+
+def test_check_rejects_selected_tmux_as_configuration_error(workspace, capsys):
+    path = workspace.work / "invalid.json"
+    path.write_text('{"agent_id":"a","harness":"tmux","tmux":{"pane_id":"%1"}}')
+    before = snapshot(workspace.work)
+    assert main(["check", "--target", str(path), "--json"]) == 2
+    output = capsys.readouterr()
+    assert output.out == "" and output.err.startswith("invalid_registration:")
+    assert "KeyError" not in output.err
+    assert snapshot(workspace.work) == before

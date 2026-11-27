@@ -2,7 +2,7 @@
 ........................................................................ [ 40%]
 ........................................................................ [ 60%]
 ........................................................................ [ 80%]
-....................................................................     [100%]
+.......................................................................  [100%]
 ================================ tests coverage ================================
 ______________ coverage: platform darwin, python 3.12.13-final-0 _______________
 
@@ -39,11 +39,11 @@ src/git_harness/harnesses/pi/adapter.py             21      0      0      0   10
 src/git_harness/history.py                          71      0      0      0   100%
 src/git_harness/options.py                          16      0      2      0   100%
 src/git_harness/processes.py                         5      0      0      0   100%
-src/git_harness/session.py                         288      6    122      4    98%   203, 242-245, 427, 438
+src/git_harness/session.py                         290      6    122      4    98%   205, 244-247, 429, 440
 src/git_harness/tmux.py                              0      0      0      0   100%
 src/git_harness/validation.py                       62      0     20      0   100%
 --------------------------------------------------------------------------------------------
-TOTAL                                              985      8    180      4    99%
+TOTAL                                              987      8    180      4    99%
 Coverage JSON written to file ../probes/AS-003/coverage-full.json
 Required test coverage of 85% reached. Total coverage: 98.97%
-356 passed, 1 deselected in 4.94s
+359 passed, 1 deselected in 5.59s

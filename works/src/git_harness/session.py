@@ -86,7 +86,8 @@ def resolve_target(
         # layouts gives no unambiguous native launch directory; require a file target.
         if path.parent not in (source, source / environment.session_dir):
             raise invalid("ambiguous registration layout; use an explicit file target")
-        return Target(path, source)
+        launch = path.parent.parent if path.parent.name == environment.session_dir else path.parent
+        return Target(path, launch)
     if source.is_file() or (
         create
         and not source.exists()
@@ -123,8 +124,9 @@ def read_registration(target: Target) -> dict:
             nonempty(data[key])
         if "session_id" in data or "transports" in data:
             raise ValueError("unsupported descriptor schema")
-        if not isinstance(data.get(data["harness"]), dict):
+        if data["harness"] == "tmux" or not isinstance(data.get(data["harness"]), dict):
             raise ValueError("missing selected harness")
+        nonempty(data[data["harness"]]["session_id"])
         for key, record in data.items():
             if key in {"agent_id", "harness"}:
                 continue

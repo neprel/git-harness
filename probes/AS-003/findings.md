@@ -26,7 +26,7 @@ replace a live owner. Dead/reused PIDs and foreign-boot records are stale.
 Delayed hooks with dead process evidence fail before descriptor mutation.
 The proof is operational local evidence, not an authentication mechanism.
 
-48 new isolated tests extend the accepted 308-test suite. They cover the three
+51 new isolated tests extend the accepted 308-test suite. They cover the three
 target forms, conventions/overrides and invalid environment values, malformed
 first-file precedence, aliases and ambiguous symlinks, all four saved harness
 IDs, stale endpoints, same-runtime idempotence, same-native-ID resume, stale hook
@@ -49,7 +49,7 @@ uv build
 uv run --locked python scripts/verify_distribution.py
 ```
 
-[verification.json](verification.json) records 356 passes, no skips, one explicit
+[verification.json](verification.json) records 359 passes, no skips, one explicit
 native deselection, 98.97% combined coverage, lint/workflow passes, wheel/sdist
 builds and 23 clean-install/API/uvx/tool/native-Git checks. Full portable output:
 [portable-tests.log](portable-tests.log). No native client or paid inference was
@@ -71,3 +71,24 @@ until AS-005/AS-008 implement those stores. This task makes no native support or
 native acceptance claim. Locks have actual macOS process tests; Windows integration
 is not claimed. Public behavior and the proof protocol are documented in
 works/docs/registration.md for subsequent adapter tasks.
+
+## Round 1 corrections, developer/1, 2026-11-27
+
+All required findings in [review.md](review.md) are corrected. Conventional
+session-directory targets now select the parent project as their launch root,
+including custom names; direct file targets retain their own parent. Added
+regression tests verify default/custom directory forms and the launch directory
+passed through discovery. Selected harness session IDs are validated separately
+from endpoint records; tmux cannot serve as a selected harness. Malformed input
+returns exit 2 and stderr without an uncaught KeyError or filesystem mutation.
+The reviewer reproduction now shows both project launch roots and invalid exit 2:
+[review-repro-corrected.log](review-repro-corrected.log).
+
+The original verification metadata mistakenly captured system Python 3.9.6
+while summarizing evidence outside uv. The original retained test log records
+the actual Python 3.12.13 run. Current verification.json is collected with
+`uv run --locked python`, identifies the actual 3.12.13 interpreter and matches
+the new 359-pass log. Original submitted metadata/output are preserved as
+verification-round1.json and portable-tests-round1.log. Independent round 1
+review's Python 3.13.0 results remain in review.md. Latest distribution proof:
+[distribution-round2.json](distribution-round2.json), all 23 checks passed.

@@ -12,8 +12,11 @@ the explicit file, `TARGET/agent.json`, `TARGET/.harness/agent.json`. An invalid
 first file fails without falling back. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE`
 replace the conventional names. `init` creates the nested registration in an
 existing directory, or a specified new `.json` file in an existing parent.
-A directory lookup uses that directory for launch. A direct file target uses
-its parent. A directory layout that resolves outside those conventions is
+For a conventional registration, directory lookup uses the parent of the
+configured session directory for launch. Both `PROJECT` and `PROJECT/.harness`
+therefore launch from `PROJECT`; configured directory/filename names work the
+same way. A direct file target uses its parent, even when that file is inside
+the configured session directory. A directory layout that resolves outside those conventions is
 ambiguous; use an explicit file target. Symlink file aliases share one lock.
 
 `agent.json` contains the current harness, its native ID, all previously used
