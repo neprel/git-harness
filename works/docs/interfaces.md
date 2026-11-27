@@ -114,3 +114,23 @@ its physical initial state while computing planned changes in memory.
 HistoryStore.unchanged(pin) acquires the same OS lease as all history writers and
 validates the pinned state without enable/recovery. Launch nests the target lock
 inside that lease only for final proof/spawn, then releases both before waiting.
+
+
+ConfigureRequest separates the fixed launch directory (where AGENTS.md is managed)
+from the selected integration directory. Its executable tuple is an installed,
+isolated, version/origin/code-bound public invocation; adapters own native quoting,
+paths, dictionaries, resources and native timeout budgeting. Runtime guard failure
+is stderr-only and dispatches no operation. Use importlib.resources for packaged
+assets; no Codex/Claude JSON templates or concrete installation branches belong in
+common code.
+
+Configure dry-run must perform all validation without writes. ConfigureResult lists
+absolute file paths/actions and content-free descriptions/warnings. Preview/apply
+results must remain stable for one plan. Common code preflights every selected
+adapter before actual configuration, rejects overlapping/out-of-root plans and
+validates common edits. Each adapter must revalidate its native file state before
+writing, preserve unrelated entries/matchers/order and protect user-owned resources.
+There is no cross-file or cross-adapter rollback transaction. The generic
+configuration.py helpers provide snapshot/atomic edits, one-array owned-entry
+replacement, strict JSON object I/O and signature-protected resource updates; they
+know no native schema/path. See [configuration](configuration.md).

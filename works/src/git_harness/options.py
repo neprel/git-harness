@@ -10,6 +10,7 @@ class SelectHarness(Action):
     """Repeatable selection replaces the all-harness default on first use."""
 
     def __call__(self, parser, namespace: Namespace, values, option_string=None):
+        setattr(namespace, f"_{self.dest}_selected", True)
         previous = getattr(namespace, self.dest)
         if previous is self.default:
             previous = ()

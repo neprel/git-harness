@@ -109,6 +109,24 @@ def main():
             run([uv, "--no-config", "pip", "install", "--python", str(python), str(artifact)])
             check_commands(venv / "bin")
             assert "watcher" in run([str(python), "-m", "git_harness", "--help"])
+            prime = run([str(venv / "bin/git-harness"), "prime"])
+            assert prime.startswith("# Git Harness") and len(prime.split()) <= 200
+            assert "--from ." in prime and "--target" in prime
+            assert "# Git Harness" in run([git, "harness", "prime"])
+            run(
+                [
+                    str(python),
+                    "-c",
+                    "\n".join(
+                        [
+                            "from pathlib import Path",
+                            "from git_harness.invocation import ("
+                            "installed_invocation, verify_invocation)",
+                            "verify_invocation(installed_invocation(), Path.cwd())",
+                        ]
+                    ),
+                ]
+            )
             # The fake command/harness test uses only installed package APIs.
             # It cannot import the source checkout or rely on pytest.
             run(
@@ -169,6 +187,8 @@ def main():
                     "-c",
                     os.devnull,
                     str(product / "tests/integration/test_interfaces.py"),
+                    str(product / "tests/integration/test_config_command.py"),
+                    str(product / "tests/unit/test_invocation.py"),
                 ]
             )
         version = run(

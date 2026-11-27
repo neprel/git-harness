@@ -10,8 +10,11 @@ and verified adapter discovery; `check` reports availability without mutation.
 `message` validates ownership and routes through the selected adapter, with
 verified safe tmux fallback only after definite non-delivery. `stop` stops verified
 trigger workers and preserves the harness/history. `sync` and `run` use shared
-portable-history and interactive-launch operations through the adapter contract. Shared worker startup,
-leases and records are available for the watcher/timer implementations. Shared
+portable-history and interactive-launch operations through the adapter contract.
+`prime` prints short usage. `config` preflights adapter-owned local integrations,
+then installs managed instructions and ignore rules. With no verified configurable
+adapter it returns unsupported without writing. See [configuration](docs/configuration.md).
+Shared worker startup, leases and records are available for the watcher/timer implementations. Shared
 [canonical history storage](docs/history.md) supports durable checkpoints and recovery;
 scheduling and native integration remain subsequent tasks. No native harness
 version is advertised as supported yet. The packaged TypeScript resources are
@@ -61,7 +64,7 @@ Exit codes for other operations: 0 success, 1 failure, 2 invalid arguments/confi
 unavailable or deferred, 4 unsupported, 5 timeout/uncertain delivery, 6 conflict.
 Transport acceptance does not prove that a receiving agent processed a message.
 
-See [workers](docs/workers.md), [delivery](docs/delivery.md), [registration](docs/registration.md), [interfaces](docs/interfaces.md), [testing](docs/testing.md) and
+See [configuration](docs/configuration.md), [workers](docs/workers.md), [delivery](docs/delivery.md), [registration](docs/registration.md), [interfaces](docs/interfaces.md), [testing](docs/testing.md) and
 [third-party notices](THIRD_PARTY_NOTICES.md). Portable model adaptation retains
 session-migrate's MIT notice; native converters are not runtime dependencies.
 
