@@ -46,6 +46,13 @@ Interrupted native imports require exact session/projection continuity proof or
 conflict; never repeat a possibly completed write by guessing. These are internal
 contract decisions under current requirements, not new product scope.
 
+An additive typed MissingHistory result may attest an exact requested native
+session is missing; keep unsupported, unavailable and failed reads distinct.
+Restore only from validated canonical history with an explicit result; no empty
+event/error inference or invented content. After native write, obtain and verify
+the exact imported-session cursor/projection before completing its import intent.
+Uncertain write/readback leaves the intent unresolved for proved recovery, not retry.
+
 ## Review
 
 Record independent findings and acceptance or rejection.
