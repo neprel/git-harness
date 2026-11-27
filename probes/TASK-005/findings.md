@@ -44,8 +44,8 @@ standalone regression tests. See [boot-identity.md](boot-identity.md), original
 Minimal PATH made uuid.getnode choose different random nodes across processes.
 The new versioned OS boot proof is stable across actual macOS parent/child
 processes, strict about legacy/malformed proof, and fails closed on unprovable
-identity. Linux kernel source semantics are documented; actual Linux execution
-is left to the hosted matrix. Windows runtime proof remains unverified. No actual
+identity. Linux kernel source semantics are documented and the actual Linux branch was
+then verified in the isolated Docker follow-up below. Windows runtime proof remains unverified. No actual
 OS boot proof, native transcript, credentials or sensitive session data is stored
 in this probe.
 
@@ -89,3 +89,25 @@ LICENSE, current requirements, release tags, publication, agents or threads adde
 
 The historical processes-draft.py is unverified checkpoint material, not runtime
 code or final evidence. Current implementation and tests are only in works/.
+
+## Owner-requested Linux Docker follow-up
+
+At exact product revision 3b5130bd77d3ad46eee942fc715d7ba420bfc26a, an immutable
+uv/Python image on Linux arm64 ran 43 focused boot/worker tests, all 449 portable
+tests (no skips, one native deselection), 94.42% combined coverage and Ruff.
+Python 3.12.12, aarch64, kernel 7.2.12-orbstack-00394-gbecdd6130068. Actual minimal-
+PATH parent/child boot proof agrees and has the validated versioned shape.
+[linux-verification.json](linux-verification.json) records image/digest, snapshot
+hash, revision, runtime and cleanup. [linux-focused.log](linux-focused.log),
+[linux-portable.log](linux-portable.log) and [linux-ruff.log](linux-ruff.log) retain
+results. Reproduce from works/ with the pinned [linux-verify.py](linux-verify.py).
+
+Tracked works/ and workflows were copied through git archive into a disposable
+container; it had no host mounts, no inherited credentials and no host virtualenv.
+Locked uv dependencies were installed, then bridge networking was disconnected
+before tests. Loopback-only synthetic providers remain local. Container resources
+were bounded; no privileges were added; the container was removed. This verifies
+Linux core behavior in Docker, not bare-metal Linux, x86_64, the full Python/hosted
+matrix, native client integrations, or TASK-018 gates. ARM64 workflow actionlint
+was not run (the existing bootstrap pin covers Linux x86_64); host workflow lint
+passed. No boot identifiers or local runtime proof values were recorded.

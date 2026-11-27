@@ -46,7 +46,23 @@
     "git_harness-0.1.0-py3-none-any.whl": "11fdb8d4da476af92a4268ea105f7af8fcab57b31863f44303128a5e1c6323f0"
   },
   "os_boot_fix_commit": "ef85ef4",
-  "actual_linux_execution": false,
+  "actual_linux_execution": true,
   "native_harness_tests": 0,
-  "inference_calls": 0
+  "inference_calls": 0,
+  "linux": {
+    "evidence": "linux-verification.json",
+    "python": "3.12.12",
+    "architecture": "aarch64",
+    "kernel": "7.2.12-orbstack-00394-gbecdd6130068",
+    "focused_passed": 43,
+    "portable_passed": 449,
+    "skipped": 0,
+    "native_deselected": 1,
+    "combined_coverage": 94.42,
+    "ruff": "passed",
+    "no_host_mounts": true,
+    "test_networks": {},
+    "container_removed": true,
+    "product_revision": "3b5130bd77d3ad46eee942fc715d7ba420bfc26a"
+  }
 }

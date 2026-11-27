@@ -39,3 +39,10 @@ parent/child equality and actual parent registration verification, foreign boot,
 legacy/malformed proof, unsupported platform, and invalid/nil Linux source. Existing
 PID-reuse tests remain in test_session.py, and TASK-005 worker tests verify real
 cross-process registration/stop using the new proof. No native client or inference.
+
+## Actual Linux follow-up
+
+Owner-requested Docker verification now also confirms the actual Linux boot
+source at product revision 3b5130b. See linux-verification.json and findings.md:
+minimal-PATH parent/child equality, 43 focused boot/worker passes and 449 portable
+passes on Linux aarch64/Python 3.12.12. Prior macOS evidence remains unchanged.
