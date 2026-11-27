@@ -1,6 +1,6 @@
 # AS-SPEC-003: Explicit tmux submission key
 
-Status: owner-approved clarification applied to FEATURE-003 R3; independently verified by reviewer/1. Ready for manager archival.
+Status: completed and archived by manager/1 on 2026-11-27; owner-approved clarification applied to FEATURE-003 R3, independently verified by reviewer/1 at 5796c01. Related AS-004 independently accepted.
 Related task: AS-004. Date: 2026-11-27.
 
 ## Owner instruction and approval

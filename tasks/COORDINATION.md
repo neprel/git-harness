@@ -102,8 +102,12 @@ Developer preserved the unverified worker draft under `probes/AS-005/` at `c48e1
 
 ## Owner-approved explicit tmux Enter, 2026-11-27
 
-Owner explicitly required Enter after tmux paste and requested specification wording. FEATURE-003 R3 now states separate Enter after verified paste and prompt readiness; paste alone is not completed delivery. Change record: `specs/changes/AS-SPEC-003-tmux-submit/CHANGE.md`. Existing AS-004 code already sends Enter after expected-input verification. Original reviewer is asked to verify sequence and uncertainty behavior before AS-004 acceptance and clarification archival. No manager product changes.
+Owner explicitly required Enter after tmux paste and requested specification wording. FEATURE-003 R3 now states separate Enter after verified paste and prompt readiness; paste alone is not completed delivery. Change record: `specs/archive/AS-SPEC-003-tmux-submit/CHANGE.md`. Existing AS-004 code already sends Enter after expected-input verification. Original reviewer is asked to verify sequence and uncertainty behavior before AS-004 acceptance and clarification archival. No manager product changes.
 
 ## AS-004 acceptance, 2026-11-27
 
 Reviewer accepted `9973bdb` and moved AS-004 to done/. Independent 406 portable tests, lint/build and 23 distribution checks passed; expected-input safety and post-paste uncertainty verified. Evidence: `probes/AS-004/review-round2.md`. AS-SPEC-003 wording verification is requested before archival. AS-005 remains active; AS-008 remains unassigned to preserve one implementation. AS-018 remains open.
+
+## AS-SPEC-003 closure, 2026-11-27
+
+Reviewer independently verified the owner-approved wording and matching paste/verify/Enter implementation at `5796c01`. AS-004 is accepted, so manager archived AS-SPEC-003. FEATURE-003 R3 explicitly requires Enter after verified completed paste and excludes acceptance on paste alone. This closes the owner clarification. AS-005 continues; AS-018 and native gates remain open.
