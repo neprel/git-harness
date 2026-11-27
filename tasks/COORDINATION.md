@@ -59,3 +59,7 @@ Owner continuation supersedes the stop instructions above. Manager resumed in `a
 ## Restarted peer sessions, 2026-11-27
 
 Owner reports developer and reviewer restarted in other tmux panes. Read-only pane inspection confirms fresh Codex prompts in the renamed role directories at `GIT-HARNESS:0.1` and `GIT-HARNESS:0.2`. Native discovery currently lists only the old peer threads; do not send them further assignments. Earlier developer reported deleted default cwd and revoked earlier instructions; AS-003 has not started. Fresh sessions need an initial owner prompt before native thread discovery and communication can resume. No tmux input was injected and no new thread was created by manager. AS-003 remains assigned and eligible, awaiting the restarted developer session.
+
+## Owner-authorized tmux bootstrap, 2026-11-27
+
+Owner explicitly instructed manager to bootstrap the restarted peers through tmux. This overrides the normal no-injection rule for this bootstrap only. Fresh role prompts and renamed working directories were verified before sending. Bootstrap asks each peer to read current instructions/handoff, verify identity and report through native messaging before work. All later coordination uses native messaging.
