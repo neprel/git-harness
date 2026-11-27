@@ -43,6 +43,12 @@ Evidence: [findings](../../../../probes/TASK-020/findings.md),
 Reproduce from repository root: `python3 probes/TASK-020/verify.py`.
 TASK-005 and TASK-018 remain open; implementation stays paused until acceptance.
 
+### Submission, manager/1, 2026-11-27
+
+Migration implemented at `cb96d8c`. Snapshot/reference/DAG verification passed.
+Original reviewer/1 must independently accept before implementation resumes.
+No paused developer product changes or owner LICENSE are included in the commit.
+
 ## Review
 
 Independent reviewer/1 records acceptance or returns corrections to manager/1.
