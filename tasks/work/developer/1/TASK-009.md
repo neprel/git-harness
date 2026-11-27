@@ -3,8 +3,8 @@ id: TASK-009
 title: Implement sync and run core
 role: developer
 review_role: reviewer
-developer: null
-reviewer: null
+developer: developer/1
+reviewer: reviewer/1
 priority: 1
 specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-005"]
 depends_on: ["TASK-004", "TASK-008"]
@@ -31,7 +31,7 @@ Implement works/src/git_harness/commands/sync.py and works/src/git_harness/comma
 
 ## Execution
 
-Record commit, test commands, results and limitations.
+Assigned by manager/1 as next work after TASK-006 draft verification reaches a safe boundary. Dependencies TASK-004/TASK-008 are independently accepted. If TASK-006 owner-log policy is still pending, preserve its exact draft/evidence in ordinary Git commits and restore only its unaccepted product changes to the accepted baseline with a separate commit; do not rewrite history or touch owner LICENSE. Notify manager of boundary before starting TASK-009 and keep one implementation active. Follow FEATURE-005 R4/R5/R7 and FEATURE-002 R4: same shared sync operations, exact native/canonical identities and pending-import recovery, no active-session writes, no content invention, explicit first-source handling, read-only dry-run/print, duplicate/uncertain owner rejection, and bounded argument-array launch without inheriting unrelated native identity. Use fake adapters and isolated mock endpoints/tests, no paid inference or native support claims. Record evidence in probes/TASK-009/ and submit to original reviewer/1. TASK-006 remains assigned and incomplete pending owner decision; TASK-018 remains open.
 
 ## Review
 

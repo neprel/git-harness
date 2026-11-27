@@ -169,3 +169,7 @@ Correction `f817599` is in the original reviewer queue with 562 developer-report
 ## TASK-008 acceptance, 2026-11-27
 
 Reviewer accepted TASK-008 at `1bfd16a`: exact `f817599`, independently reproduced 562 portable tests on macOS and Docker Linux, focused 113 and 23 distribution checks. Evidence: `probes/TASK-008/review-round2.md`. Empty-source fix and retained ownership/cursor/loss/divergence guards verified. TASK-009 now has satisfied dependencies TASK-004/TASK-008 and is the planned next implementation at a safe TASK-006 submission or decision-blocked boundary. It remains unassigned while TASK-006 independent work is active. Own-log policy still awaits owner clarification; no default inferred. TASK-018 stays open.
+
+## TASK-006 preserved-draft / TASK-009 boundary, 2026-11-27
+
+TASK-006 draft `af366d2` has developer macOS 647-test success; Docker/distribution checks are running. Included unignored own-log behavior remains unsupported and task is not submitted/accepted. TASK-009 is now assigned to developer/1, eligible after accepted TASK-004/TASK-008, to start only at a verified safe boundary. If policy remains pending, developer preserves TASK-006 draft/evidence in normal commits and restores only unaccepted TASK-006 product files to accepted baseline in a separate commit before TASK-009. No history rewrite or owner LICENSE change. TASK-006 stays assigned; TASK-018 stays open.
