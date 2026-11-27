@@ -1,0 +1,79 @@
+# Trigger workers and stop
+
+`stop` stops verified watcher/timer workers for one target. It preserves the
+harness, agent.json, all native IDs and history. It does not execute saved commands
+or terminate a harness. Runtime endpoints are preserved; this implementation does
+not guess which native sockets are obsolete.
+
+By default all workers for the target are selected. `--watcher SELECTOR` and
+`--timer SELECTOR` restrict their respective kinds; supplying one leaves the other
+kind untouched. A selector can be a full UUID4 hex ID, an unambiguous ID prefix,
+or an exact name. Exact names select all matching names. Multiple ID-prefix
+matches or different ID/name matches are conflicts (exit 6); there is no silent
+ID-over-name precedence. Unknown metadata prevents reliable selector resolution
+(exit 5). Missing matches are safe no-ops. Manual `--agent-id`/`--session` filters
+must match the current target. Hooks additionally require both IDs and verified
+adapter runtime process evidence, so a delayed hook cannot stop a resumed runtime
+that reused the same native session ID.
+
+Records are `watchers/UUID4HEX.pid` or `timers/UUID4HEX.pid` beside agent.json.
+They contain the actual worker PID, psutil creation timestamp, agent ID, startup
+working directory, an observed public argument array, and name only if supplied.
+Duplicate names are allowed for different configurations. No unavailable launcher
+arguments are invented; private bootstrap arguments are omitted. New record and
+proof files are private. PID records are ignored through an appended `.gitignore`
+rule; existing rules are preserved. Do not force-add runtime records to Git.
+
+Private proof binds the worker to this OS boot, actual process arguments and
+runtime owner. An OS equivalence lease covers canonical target, owner, worker
+kind and normalized execution configuration. Name, log file and background mode
+are excluded. The owning command must provide normalized scheduling/path values;
+no harness parsing belongs in this service. Equivalent active workers return the
+existing record without initializing a second worker. A different path or schedule
+gets a separate lease. Locks release on process exit. Closed contexts mark proof
+closed before releasing the lease; stale metadata cannot masquerade as an active
+duplicate. Unknown proof is never permission to signal a process.
+
+Publication and stop share the target mutation lock. Initialization completes
+before private proof and an atomically linked, exclusively created PID record
+are published. Failure does not overwrite a pre-existing record. Stop rechecks
+identity, process creation time, arguments and target ownership before signaling.
+psutil's terminate also checks PID reuse. Stop uses SIGTERM and a bounded total
+wait; it does not force-kill a trigger that exceeds the budget. Such a failure
+preserves its record. Records are removed only after confirmed exit, closed lease,
+or stale process/boot identity; unknown inspection preserves them. Default-main-
+thread workers install a graceful SIGTERM exit, preserving custom signal handlers.
+Normal cleanup releases the lease before attempting target metadata cleanup, so
+a stop waiting with that lock cannot deadlock with the exiting worker.
+
+`check` reads IDs, optional names, PID and running/stale/unknown state without
+creating or rewriting records. JSON/verbose output includes metadata. It does not
+assume that a saved PID, native transcript or pane is live. Trigger state does not
+change the native session's separate availability/exit code.
+
+The shared API in processes.py supports the pending watcher/timer commands:
+
+- `WorkerSpec` holds the fixed target, verified RuntimeOwner, kind, normalized
+  configuration, observed public command array and optional name.
+- `worker(spec, initialize, ...)` acquires a lease, verifies ownership, initializes
+  and publishes before yielding `(record, duplicate)`. The caller owns its event
+  loop and resource cleanup; initialization must not recursively acquire the same
+  target lock or deliver events. `worker_is_current(spec)` lets the loop exit on
+  registration removal or owner change. Delivery separately checks expected owner
+  immediately before admission.
+- `run_foreground` wraps that context, prints startup identity and runs the loop.
+  Ctrl+C ends it with cleanup. An explicit log appends terminal output as UTF-8;
+  no default log is created. Event/batch/send output belongs to the owning loop.
+- `start_background(spec, child_arguments, timeout, log_file=...)` invokes the
+  current Python with fresh supplied arguments (for example `-m git_harness ...`
+  with background mode removed). It never launches a command from an old record.
+  A private hidden `--worker-bootstrap` file binds child initialization to the
+  exact expected owner/configuration. Success requires a published, verified live
+  record and lease, with the actual worker PID. Duplicate readiness identifies the
+  existing worker. A failed/timed-out child is reaped within a bounded budget.
+  Default stdout/stderr go to the null device; an explicit log appends privately.
+
+Watcher/timer CLI scheduling remains unsupported until their owning tasks are
+implemented. These common-core tests use disposable Python workers and synthetic
+owners, not native harnesses or inference. Native integration and Windows runtime
+proof remain unverified; no compatibility claim follows from these services.

@@ -9,8 +9,10 @@ commands provide help and validate arguments. `init` supports explicit registrat
 and verified adapter discovery; `check` reports availability without mutation.
 `message` validates ownership and routes through the selected adapter, with
 verified safe tmux fallback only after definite non-delivery. Other command
-execution reports `unsupported` (exit 4); workers, history storage and native
-integration are implemented by subsequent tasks. No native harness
+execution reports `unsupported` (exit 4), except `stop`, which stops verified
+trigger workers and preserves the harness/history. Shared worker startup,
+leases and records are available for the watcher/timer implementations; scheduling,
+history storage and native integration remain subsequent tasks. No native harness
 version is advertised as supported yet. The packaged TypeScript resources are
 reserved placeholders and do not install working integrations.
 
@@ -55,7 +57,7 @@ Exit codes: 0 success, 1 failure, 2 invalid arguments/configuration, 3 confirmed
 unavailable or deferred, 4 unsupported, 5 timeout/uncertain delivery, 6 conflict.
 Transport acceptance does not prove that a receiving agent processed a message.
 
-See [delivery](docs/delivery.md), [registration](docs/registration.md), [interfaces](docs/interfaces.md), [testing](docs/testing.md) and
+See [workers](docs/workers.md), [delivery](docs/delivery.md), [registration](docs/registration.md), [interfaces](docs/interfaces.md), [testing](docs/testing.md) and
 [third-party notices](THIRD_PARTY_NOTICES.md). Portable model adaptation retains
 session-migrate's MIT notice; native converters are not runtime dependencies.
 

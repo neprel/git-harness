@@ -47,8 +47,9 @@ to TASK-008/TASK-009. The accepted TASK-001 mapping is in
 prefixes and projected omitted events when implementing it.
 
 `session.py` implements target resolution, registration, local runtime proof and
-read-only inspection; see [registration](registration.md). `processes.py` and
-`delivery.py` define common identity/outcome values. `delivery.py` also owns
+read-only inspection; see [registration](registration.md). `processes.py` owns
+worker leases/startup/records/stop; see [workers](workers.md). `delivery.py`
+defines common delivery outcomes. `delivery.py` also owns
 serialized native-first delivery, and `tmux.py` owns guarded terminal fallback;
 see [delivery](delivery.md). Native formats, hooks,
 configuration merge and resources remain inside each harness package. Load

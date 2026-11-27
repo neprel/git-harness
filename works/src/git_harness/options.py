@@ -1,6 +1,6 @@
 """Shared parser declarations; services and harnesses never import this module."""
 
-from argparse import Action, ArgumentParser, Namespace
+from argparse import SUPPRESS, Action, ArgumentParser, Namespace
 
 from .defaults import DEFAULTS
 from .validation import duration, nonempty, unavailable_duration
@@ -17,6 +17,7 @@ class SelectHarness(Action):
 
 
 def add_worker_options(parser: ArgumentParser) -> None:
+    parser.add_argument("--worker-bootstrap", type=nonempty, default=None, help=SUPPRESS)
     parser.add_argument(
         "--name",
         type=nonempty,

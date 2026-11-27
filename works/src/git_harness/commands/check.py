@@ -31,6 +31,14 @@ class CheckCommand:
                 f"{report['target']}: {report['agent_id']} {report['harness']} "
                 f"{report['session_id']} {report['status']}"
             )
+            for kind in ("watchers", "timers"):
+                for worker in report[kind]:
+                    print(
+                        f"{kind}: {worker['id']} {worker.get('name', '')} "
+                        f"PID {worker.get('pid', '?')} {worker['status']}"
+                    )
+                    if args.verbose:
+                        print(json.dumps(worker, ensure_ascii=False, sort_keys=True))
         if report["available"] is None:
             return ExitCode.UNCERTAIN
         return ExitCode.SUCCESS if report["available"] else ExitCode.UNAVAILABLE

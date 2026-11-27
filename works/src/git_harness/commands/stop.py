@@ -1,10 +1,16 @@
 """Stop owned triggers; preserve the harness and history."""
 
+import json
+import os
+import sys
 from argparse import SUPPRESS, ArgumentParser, Namespace
+from dataclasses import replace
 
 from ..defaults import DEFAULTS
-from ..errors import not_implemented
-from ..harnesses import harness_names
+from ..errors import ExitCode
+from ..harnesses import HARNESSES, harness_names
+from ..processes import stop_workers
+from ..session import discover_session, invalid, resolve_target
 from ..validation import nonempty
 
 
@@ -42,4 +48,35 @@ class StopCommand:
         )
 
     def execute(self, args: Namespace) -> int:
-        return not_implemented(self.name)
+        target = resolve_target(args.target, args.launch_directory, args.environment)
+        expected_owner = None
+        if args.hook:
+            if args.agent_id is None or args.session is None:
+                raise invalid("stop hook requires expected agent and native session IDs")
+            try:
+                payload = json.load(sys.stdin)
+                if not isinstance(payload, dict):
+                    raise ValueError
+            except (ValueError, UnicodeError) as exc:
+                raise invalid("hook input must be a JSON object") from exc
+            native = discover_session(
+                target,
+                HARNESSES,
+                dict(os.environ),
+                hook=args.hook,
+                session_id=args.session,
+                hook_payload=payload,
+            )
+            expected_owner = replace(native.owner, agent_id=args.agent_id)
+        stopped = stop_workers(
+            target,
+            args.timeout,
+            watcher=args.watcher,
+            timer=args.timer,
+            agent_id=args.agent_id,
+            session_id=args.session,
+            expected_owner=expected_owner,
+        )
+        if not args.quiet:
+            print(f"{target.path}: stopped {len(stopped)} trigger(s)")
+        return ExitCode.SUCCESS

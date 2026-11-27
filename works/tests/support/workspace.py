@@ -4,7 +4,6 @@ import os
 import signal
 import subprocess
 import sys
-from contextlib import suppress
 from pathlib import Path
 
 
@@ -66,19 +65,27 @@ class Processes:
         self.children.append(process)
         return process
 
+    def _signal_group(self, process, signum):
+        try:
+            os.killpg(process.pid, signum)
+        except ProcessLookupError:
+            pass
+        except PermissionError:
+            # macOS can return EPERM for an already reaped private group. Do not
+            # signal an inaccessible/reused group, or hide failure for a live child.
+            if process.poll() is None:
+                raise
+
     def close(self):
         for process in reversed(self.children):
             # Signal the private group even if its leader already exited.
-            with suppress(ProcessLookupError):
-                os.killpg(process.pid, signal.SIGTERM)
+            self._signal_group(process, signal.SIGTERM)
             try:
                 process.communicate(timeout=1)
             except subprocess.TimeoutExpired:
-                with suppress(ProcessLookupError):
-                    os.killpg(process.pid, signal.SIGKILL)
+                self._signal_group(process, signal.SIGKILL)
                 process.communicate(timeout=3)
-            with suppress(ProcessLookupError):
-                os.killpg(process.pid, signal.SIGKILL)
+            self._signal_group(process, signal.SIGKILL)
             for stream in (process.stdin, process.stdout, process.stderr):
                 if stream is not None:
                     stream.close()

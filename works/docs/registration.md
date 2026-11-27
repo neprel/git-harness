@@ -36,9 +36,13 @@ cannot overwrite a new registration.
 
 The local proof is stored beside the descriptor in `.FILENAME.runtime/`, with
 owner-only permissions on newly created runtime directories and files. It binds
-the descriptor digest to the runtime identity and a machine/boot digest (hostname,
-hardware node and OS boot time). A PID match alone is insufficient. Foreign-boot
-proof is stale. Descriptor edits invalidate the proof. Proof is local operational
+the descriptor digest to runtime identity and a versioned OS boot digest.
+Linux uses `/proc/sys/kernel/random/boot_id`; macOS uses a bounded absolute
+`/usr/sbin/sysctl -n kern.bootsessionuuid` query. The digest is cached only in the
+current process. A PID match alone is insufficient. Valid foreign-boot proof is
+stale. Legacy random-node or malformed boot proof is unknown and cannot authorize
+replacement or signaling. Unverified platforms, including Windows, fail closed
+for runtime ownership; no Windows integration support is claimed. Descriptor edits invalidate the proof. Proof is local operational
 evidence, not an authentication credential or a tamper-resistant security token.
 The directory's `.gitignore` excludes its contents, including the OS mutation
 lock. Do not force-add runtime files. Descriptor/history tracking is opt-in;
@@ -54,9 +58,11 @@ proof usable. A subsequent mutation reconciles obsolete proof entries.
 
 `check --json` reports `agent_id`, `harness`, `session_id`, `available`, `status`,
 `transports`, `watchers`, `timers`, `history` and the resolved `target`. Check
-creates no directories, locks, or files and does not launch services or inference.
+creates no directories, lock files, or records and does not launch services or inference.
 Availability is true/false/null; exits are 0/3/5 respectively. A saved descriptor,
-transcript or pane alone never proves reachability. Unimplemented trigger and
-history inspection returns null/unknown. These fields will gain verified values
-with their owning implementation tasks. Native adapters currently produce
+transcript or pane alone never proves reachability. Worker inspection reports IDs, optional names, PID and running/stale/unknown
+status; JSON/verbose output includes saved metadata. It briefly probes existing
+OS leases without changing file contents. Missing worker directories yield empty
+lists; inaccessible or malformed metadata stays unknown. History inspection
+remains unknown until its implementation task. Native adapters currently produce
 unknown availability, even for an explicitly registered session.

@@ -485,6 +485,7 @@ def discover_session(
 def check_registration(target: Target, adapters: Mapping[str, "Harness"], timeout: float) -> dict:
     """Read only. Neither a saved descriptor nor OS proof establishes reachability."""
     from .harnesses.base import Activity, ProbeRequest, Unsupported
+    from .processes import read_workers
 
     data = read_registration(target)
     owner, _ = registered_owner(target, data)
@@ -505,7 +506,7 @@ def check_registration(target: Target, adapters: Mapping[str, "Harness"], timeou
         "available": available,
         "status": str(status),
         "transports": transports,
-        "watchers": None,
-        "timers": None,
+        "watchers": read_workers(target, "watchers"),
+        "timers": read_workers(target, "timers"),
         "history": {"status": "unknown"},
     }

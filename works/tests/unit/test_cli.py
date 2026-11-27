@@ -36,7 +36,7 @@ def test_every_command_help_and_explicit_unsupported(name, options, capsys):
         assert "--target" in help_text and "(default: .)" in help_text
         assert ("5s" if name == "stop" else "15s") in help_text
     assert "--hook" not in help_text
-    if name in {"init", "check", "message"}:
+    if name in {"init", "check", "message", "stop"}:
         return  # Behavior is covered by test_registration.
     assert main([name, *options]) == ExitCode.UNSUPPORTED
     result = capsys.readouterr()
