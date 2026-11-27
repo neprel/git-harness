@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 is the active developer implementation. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 product `8bd0f11` is submitted to original reviewer/1; TASK-010 is assigned as the next developer implementation. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -185,3 +185,7 @@ Developer preserved watcher draft `af366d2` with evidence `72adc56`, then restor
 ## TASK-009 restored-owner launch handoff, 2026-11-27
 
 Manager coordinated the proposed private launch intent with developer and reviewer. It may bind the unchanged old descriptor, requested harness/session, boot and spawned process, but may not turn stale preflight evidence into permission to replace unknown/live ownership. Before init publication under mutation lock, recheck current old ownership and, if needed, exact old native inactivity through its own adapter using a generic interface. Live conflicts and unknown/unsupported/errors fail closed. No weakening of approved lifecycle guards or requirement change is authorized; race/intent/PID tests belong in TASK-009 review.
+
+## TASK-009 submission and TASK-010 assignment, 2026-11-27
+
+Developer submitted TASK-009 product `8bd0f11` at `f2d33b9`: 680 portable macOS/Linux passes, actual branch 86.96%/86.86%, lint/build and 23 distribution checks, synthetic-only/no native claim. Independent review is pending. TASK-010 is assigned to developer/1 because TASK-003/TASK-005 are accepted, after a short deterministic existing TASK-018 branch-gate boundary check. Reviewer uses isolated exact revision while TASK-010 changes proceed. TASK-006 remains an incomplete preserved draft awaiting owner log-file policy; TASK-018 native gates remain open.
