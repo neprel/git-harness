@@ -169,3 +169,17 @@ a separate independent evidence assessment, not contract implementation/approval
 No partial-adapter submission, lifecycle claim or guard relaxation. Private
 lock-directory permission fault was proposed but not run; await assessment scope
 and next assignment at this clean boundary. TASK-011 remains assigned/incomplete.
+
+### Controlled writer-directory fault experiment, manager/1, 2026-11-28
+
+Approved one bounded native unlink-failure experiment in a new disposable private
+container/home, to falsify or qualify the writer-inode lease candidate. Change only
+the synthetic writer-lock directory mode; never lock/transcript bytes, native lock
+paths, owner settings or host paths. Prove effective UID/capabilities and actual
+permission denial (root privilege must not invalidate the fault). Observe old-lock
+release/path/inode and same-daemon normal reload without forcing lock replacement.
+Restore directory mode in finally and verify daemon/children/container cleanup;
+retain failure or inconclusive results honestly. Strict offline/audit preflight,
+fixed mock provider and bounded timeouts remain required. This authorizes an
+experiment only, not a common contract, active-owner relaxation or lifecycle claim.
+Record an immutable evidence checkpoint for subsequent independent assessment.
