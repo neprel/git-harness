@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-018 remains assigned to developer/1; hosted portable and Linux native foundation checks pass, while full native acceptance remains pending. AS-003 was returned to original executor developer/1 at `tasks/work/developer/1/AS-003.md` after round 1 review (implementation `d698f1a`, submission `32fdce2`). Corrections and independent acceptance are pending. Reviewer is reviewer/1.
+AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-018 remains assigned to developer/1; hosted portable and Linux native foundation checks pass, while full native acceptance remains pending. AS-003 corrections are submitted to original reviewer/1 at `tasks/review/reviewer/1/AS-003.md` (correction `0288a70`, submission `d50fa8c`). Independent acceptance is pending; round 1 rejection history is preserved. Reviewer is reviewer/1.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/AS-SPEC-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -75,3 +75,7 @@ Developer reports 356 portable tests, zero skips, 98.97% combined coverage and 2
 ## AS-003 round 1 correction, 2026-11-27
 
 Reviewer rejected the submission for two reproduced product defects and the interpreter metadata error. See `probes/AS-003/review.md` and the task review history. Original developer was notified by reviewer; corrected work returns to original reviewer. AS-004 remains unassigned and blocked on AS-003 acceptance. No requirement or dependency change is needed. AS-018 remains open.
+
+## AS-003 corrected submission, 2026-11-27
+
+Developer returned both product fixes and corrected interpreter evidence to the original reviewer. Developer reports 359 portable tests and 23 clean distribution checks passing under Python 3.12.13. Evidence and prior review remain linked in the task. AS-004 stays blocked until the task reaches done/. No manager acceptance.
