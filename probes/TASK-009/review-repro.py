@@ -16,6 +16,10 @@ from git_harness.history import (
 )
 from git_harness.launch import guard, prepare
 from git_harness.processes import ProcessIdentity
+
+# The script lives outside works/; make its documented launch cwd available for
+# the repository-only synthetic adapter (never installed in the product wheel).
+sys.path.insert(0, str(Path.cwd()))
 from tests.support.history_harness import HistoryHarness
 
 
