@@ -37,3 +37,12 @@ Assigned by manager/1 as next implementation after TASK-010 finishes exact Linux
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Preserved draft boundary, developer/1, 2026-11-27
+
+Unverified timer/scheduling and neutral worker draft is preserved before priority
+TASK-010 review corrections. [Plan/provenance](../../../../probes/TASK-007/design.md),
+[exact state](../../../../probes/TASK-007/draft-state.json) and draft-product.patch
+record the boundary. No timer tests ran and lint is not complete. Restore only
+these unaccepted product paths to the TASK-010 review baseline, then prioritize
+formal findings. Do not restore an old whole product tree after correction.

@@ -31,6 +31,7 @@ import psutil
 from .errors import ExitCode, GitHarnessError
 
 if TYPE_CHECKING:
+    from .harnesses.base import Harness, ProbeResult
     from .session import RuntimeOwner, Target
 
 
@@ -152,6 +153,109 @@ def worker_is_current(spec: WorkerSpec) -> bool:
         return owner == spec.owner and live is True
     except (OSError, GitHarnessError):
         return False
+
+
+class WorkerSession:
+    """Bounded availability and delivery policy shared by trigger event loops."""
+
+    def __init__(
+        self,
+        spec: WorkerSpec,
+        adapters: Mapping[str, Harness],
+        timeout: float,
+        unavailable_timeout: float | None,
+        *,
+        clock: Callable[[], float] = time.monotonic,
+    ):
+        self.spec, self.adapters = spec, adapters
+        self.timeout, self.unavailable_timeout = timeout, unavailable_timeout
+        self.clock = clock
+        self.offline_since = None
+
+    def _current(self) -> None:
+        if not worker_is_current(self.spec):
+            raise GitHarnessError(
+                "owner_changed",
+                "trigger registration was removed or its owner changed",
+                ExitCode.CONFLICT,
+            )
+
+    def observe(self, available: bool | None) -> None:
+        now = self.clock()
+        if available is False:
+            if self.offline_since is None:
+                self.offline_since = now
+            if (
+                self.unavailable_timeout is not None
+                and now - self.offline_since >= self.unavailable_timeout
+            ):
+                raise GitHarnessError(
+                    "session_unavailable",
+                    "trigger session remained confirmed unavailable",
+                    ExitCode.UNAVAILABLE,
+                )
+        else:
+            # Unknown breaks continuous confirmed unavailability; it is not offline.
+            self.offline_since = None
+
+    def check(self) -> ProbeResult:
+        from .harnesses.base import Activity, ProbeRequest, ProbeResult, Unsupported
+        from .session import native_session, read_registration, registered_owner
+
+        self._current()
+        try:
+            data = read_registration(self.spec.target)
+            owner, alive = registered_owner(self.spec.target, data)
+        except (OSError, GitHarnessError) as error:
+            raise GitHarnessError(
+                "owner_changed", "trigger registration became unverified", ExitCode.CONFLICT
+            ) from error
+        if owner != self.spec.owner or alive is not True:
+            self._current()
+            raise GitHarnessError("owner_changed", "trigger owner is unverified", ExitCode.CONFLICT)
+        adapter = self.adapters.get(data["harness"])
+        if adapter is None:
+            raise GitHarnessError(
+                "unsupported", "trigger harness is unsupported", ExitCode.UNSUPPORTED
+            )
+        try:
+            state = adapter.probe(
+                ProbeRequest(native_session(self.spec.target, data, owner), self.timeout)
+            )
+        except (OSError, subprocess.SubprocessError):
+            state = ProbeResult(None, Activity.UNKNOWN, "availability check failed")
+        self._current()
+        if isinstance(state, Unsupported):
+            raise GitHarnessError(
+                "unsupported", "trigger availability probe is unsupported", ExitCode.UNSUPPORTED
+            )
+        self.observe(state.available)
+        return state
+
+    def send(self, message: str):
+        from .delivery import DeliveryResult, DeliveryStatus, deliver
+        from .harnesses.base import Activity
+
+        state = self.check()
+        if state.available is not True or (state.status != Activity.IDLE and not state.safe_queue):
+            return DeliveryResult(DeliveryStatus.DEFERRED, "session cannot safely accept input")
+        result = deliver(
+            self.spec.target, message, self.adapters, self.timeout, expected_owner=self.spec.owner
+        )
+        self._current()
+        if result.status == DeliveryStatus.UNCERTAIN:
+            raise GitHarnessError(
+                "delivery_uncertain",
+                "trigger delivery is uncertain; no automatic retry",
+                ExitCode.UNCERTAIN,
+            )
+        if result.status == DeliveryStatus.UNSUPPORTED:
+            raise GitHarnessError(
+                "unsupported", "trigger delivery is unsupported", ExitCode.UNSUPPORTED
+            )
+        if result.status == DeliveryStatus.UNAVAILABLE:
+            self.observe(False)
+        return result
 
 
 def read_workers(target: Target, kind: str) -> list[dict]:
@@ -559,6 +663,7 @@ def start_background(
     timeout: float,
     *,
     log_file: Path | None = None,
+    cwd: Path | None = None,
 ) -> dict:
     """Launch supplied Python worker arguments, never a saved PID command.
 
@@ -585,7 +690,7 @@ def start_background(
                 stdin=subprocess.DEVNULL,
                 stdout=output,
                 stderr=output,
-                cwd=spec.target.launch_directory,
+                cwd=cwd or spec.target.launch_directory,
                 start_new_session=True,
             )
             try:
@@ -613,9 +718,12 @@ def start_background(
                         if report.get("duplicate"):
                             process.wait(timeout=1)
                         return report
-                    if process.poll() is not None:
+                    status = process.poll()
+                    if status is not None:
                         raise GitHarnessError(
-                            "worker_start_failed", "worker exited before initialization"
+                            "worker_start_failed",
+                            "worker exited before initialization",
+                            ExitCode(status) if status in range(1, 7) else ExitCode.FAILURE,
                         )
                     time.sleep(min(0.01, max(0, deadline - time.monotonic())))
                 raise GitHarnessError(
@@ -656,6 +764,8 @@ def run_foreground(
     *,
     timeout: float = 15,
     log_file: Path | None = None,
+    bootstrap: Path | None = None,
+    quiet: bool = False,
 ) -> WorkerRecord:
     """Run one initialized worker; Ctrl+C and caller exceptions release its lease.
 
@@ -669,13 +779,27 @@ def run_foreground(
             log = stack.enter_context(os.fdopen(descriptor, "a", encoding="utf-8"))
             stack.enter_context(redirect_stdout(_Tee(sys.stdout, log)))
             stack.enter_context(redirect_stderr(_Tee(sys.stderr, log)))
-        with worker(spec, initialize, timeout) as (record, duplicate):
-            print(
-                f"{spec.kind}: {record.identifier} {record.name or ''} PID {record.pid} "
-                f"{'already running' if duplicate else 'started'}",
-                flush=True,
-            )
-            if not duplicate:
-                with suppress(KeyboardInterrupt):
-                    run(record)
-            return record
+        try:
+            with worker(spec, initialize, timeout, bootstrap) as (record, duplicate):
+                if not quiet:
+                    print(
+                        f"{spec.kind}: {record.identifier} {record.name or ''} PID {record.pid} "
+                        f"{'already running' if duplicate else 'started'}",
+                        flush=True,
+                    )
+                if not duplicate:
+                    with suppress(KeyboardInterrupt):
+                        run(record)
+                return record
+        except (GitHarnessError, OSError) as error:
+            # The CLI prints after this redirection context has closed. Retain one
+            # matching error in the explicit log, without duplicating terminal output.
+            if log_file is not None:
+                text = (
+                    f"{error.code}: {error}"
+                    if isinstance(error, GitHarnessError)
+                    else "operation_failed: operating system operation failed"
+                )
+                log.write(text + "\n")
+                log.flush()
+            raise
