@@ -1,6 +1,6 @@
 # Git Harness manager handoff
 
-Status: RESUMED after the physical folder move. Owner said “start from handoff” from the renamed checkout on 2026-11-27. AS-019 is independently accepted. AS-003 is independently accepted; AS-004 is in independent review and AS-005 is assigned to developer/1. See tasks/COORDINATION.md for the current queue. Use repository-relative paths.
+Status: RESUMED after the physical folder move. Owner said “start from handoff” from the renamed checkout on 2026-11-27. AS-019 is independently accepted. AS-003 is independently accepted; AS-004 is independently accepted and AS-005 is assigned to developer/1. See tasks/COORDINATION.md for the current queue. Use repository-relative paths.
 
 Locked uv sync and entry point relocation checks passed. See tasks/COORDINATION.md for current communication and delivery state. Earlier stop instructions below are historical and superseded by owner continuation.
 

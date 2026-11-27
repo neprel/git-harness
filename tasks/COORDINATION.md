@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-AS-001, AS-002, AS-003, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 correction `9973bdb` is resubmitted to original reviewer/1 at `tasks/review/reviewer/1/AS-004.md` (`8834554`); acceptance remains pending. AS-005 is assigned to developer/1 for worker records and selective stop. AS-018 remains assigned and open for full native acceptance.
+AS-001, AS-002, AS-003, AS-004, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 correction `9973bdb` is independently accepted in `tasks/done/developer/AS-004.md`. AS-005 is assigned to developer/1 for worker records and selective stop. AS-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/AS-SPEC-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -16,7 +16,7 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 1. AS-019 is completed and independently accepted.
 2. Physical folder move is complete. Owner said “start from handoff” from the renamed checkout on 2026-11-27.
-3. AS-003 is accepted. AS-004 correction is in independent review; AS-005 implementation resumes; AS-018 remains open for its native gates.
+3. AS-003 is accepted. AS-004 is accepted; AS-005 implementation continues; AS-018 remains open for its native gates.
 4. Then follow the existing dependency graph through AS-016.
 
 A dependency is satisfied only in done/. Keep one developer implementation at a time in this checkout. Concurrent review tests require an isolated exact-revision checkout. Wake idle agents through native Codex messaging when eligible work exists.
@@ -103,3 +103,7 @@ Developer preserved the unverified worker draft under `probes/AS-005/` at `c48e1
 ## Owner-approved explicit tmux Enter, 2026-11-27
 
 Owner explicitly required Enter after tmux paste and requested specification wording. FEATURE-003 R3 now states separate Enter after verified paste and prompt readiness; paste alone is not completed delivery. Change record: `specs/changes/AS-SPEC-003-tmux-submit/CHANGE.md`. Existing AS-004 code already sends Enter after expected-input verification. Original reviewer is asked to verify sequence and uncertainty behavior before AS-004 acceptance and clarification archival. No manager product changes.
+
+## AS-004 acceptance, 2026-11-27
+
+Reviewer accepted `9973bdb` and moved AS-004 to done/. Independent 406 portable tests, lint/build and 23 distribution checks passed; expected-input safety and post-paste uncertainty verified. Evidence: `probes/AS-004/review-round2.md`. AS-SPEC-003 wording verification is requested before archival. AS-005 remains active; AS-008 remains unassigned to preserve one implementation. AS-018 remains open.
