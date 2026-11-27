@@ -58,7 +58,7 @@ Uncertain write/readback leaves the intent unresolved for proved recovery, not r
 TASK-006 draft/evidence is preserved at af366d2/72adc56; only its unaccepted product
 diff was restored at 999d462. All tracked works/ bytes matched accepted baseline
 6b6345b; locked sync and 215 CLI/value smoke checks passed before this task.
-[Implementation decisions](../../../../probes/TASK-009/design.md) record the
+[Implementation decisions](../../../probes/TASK-009/design.md) record the
 approved additive adapter metadata/missing result, read-only preview, import
 recovery and launch lifetime choices. No native behavior is assumed or enabled.
 Root LICENSE is preserved; TASK-018 remains open.
@@ -67,7 +67,7 @@ Root LICENSE is preserved; TASK-018 remains open.
 
 Product `8bd0f11958464f95a91f00b4080e8e15f379eedf` implements shared sync,
 read-only preview, verified import recovery and guarded interactive run/init
-handoff. [Implementation, reproduction and limits](../../../../probes/TASK-009/report.md)
+handoff. [Implementation, reproduction and limits](../../../probes/TASK-009/report.md)
 link exact-commit macOS/Linux verification: 680 portable passes each, zero skips,
 actual branch 86.96%/86.86%, lint/format/requirement checks, build, 23 distribution
 checks and package/source equality. Docker tests had no mounts or network; the
@@ -81,7 +81,7 @@ Submitted to original reviewer/1; independent acceptance is pending.
 Product `b3f6e70ccc28b126019283b46a26f491b25d6e65` corrects confirmed R1/R2:
 fresh old-native handoff proof includes stale/dead local owners; run guards the
 canonical source without a descriptor and rechecks before materialization.
-[Correction, before/after reproduction and evidence](../../../../probes/TASK-009/round2/report.md).
+[Correction, before/after reproduction and evidence](../../../probes/TASK-009/round2/report.md).
 All 708 portable tests pass on macOS and exact-commit Docker Linux, zero skips;
 actual branch 87.20%/87.11%, lint/format/requirements/build and 23 distribution
 checks pass. Package/source bytes match. Container has no mounts/test networks
@@ -95,7 +95,7 @@ Product `de3c0221410b557d280c6cea69c53a302be2bb69` (with `8e40ec0`) binds
 prepared index/import proof to serialized final spawn and read-only native cursor
 verification. Recorded mapped writers, unresolved/orphaned imports and nested
 history-timeout classification have focused regressions. R1/R2/R3 reproductions
-now block. [Round-3 report and evidence](../../../../probes/TASK-009/round3/report.md).
+now block. [Round-3 report and evidence](../../../probes/TASK-009/round3/report.md).
 Local macOS: 725 portable passes, zero skips, actual branch 86.98%; lint/format,
 requirements, build, 23 distribution checks and package/source equality pass.
 Final exact-commit Docker Linux: 725 portable passes, zero skips, actual branch
@@ -116,7 +116,7 @@ actual branch gate, lint/format/requirements/workflows, builds and 23 distributi
 checks pass. Two ownership defects reproduced: stale/dead local proof skips fresh
 old-native verification in run/init handoff; missing registration skips active
 canonical-source guard before materialization/launch. Evidence and reproduction:
-[review.md](../../../../probes/TASK-009/review.md).
+[review.md](../../../probes/TASK-009/review.md).
 Return to original developer/1 at coordinated TASK-010 boundary, then reviewer/1.
 TASK-018 stays open; root LICENSE untouched. Independent Docker evidence follows.
 
@@ -127,6 +127,19 @@ blocks both correctly. New R3: canonical history can advance during native launc
 planning, while the final guard accepts the older prepared destination projection.
 708 macOS tests, actual branch gate, lint/format/requirements/builds and 23
 distribution checks pass. Required boundary proof and deterministic reproduction:
-[review-round2.md](../../../../probes/TASK-009/review-round2.md).
+[review-round2.md](../../../probes/TASK-009/review-round2.md).
 Return to original developer/1 at safe TASK-010 boundary, then reviewer/1. Preserve
 all review history. TASK-018 remains open; LICENSE untouched. Docker rerun follows.
+
+### Round 3, reviewer/1, 2026-11-27 — accepted
+
+Independently verified exact final product de3c022 (including 8e40ec0), submission
+2d31b5e, in an isolated archive and pinned Docker Linux rerun. R1/R2/R3 resolved;
+all task criteria pass. Exact prepared history state is pinned through serialized
+final spawn with native cursor/activity proof; leases release before init/wait.
+725 portable tests pass on macOS/Linux; actual branch coverage 86.98%/86.89%,
+separate branch gate, lint/format/requirements/builds, source/wheel equality and
+23 distribution checks pass. Original reproductions and orphan-import check block.
+Evidence: [review-round3.md](../../../probes/TASK-009/review-round3.md).
+Move to tasks/done/developer/. Native/hosted TASK-018 gates remain open; root
+LICENSE preserved. No product code changed during review.
