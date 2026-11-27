@@ -114,3 +114,11 @@ response, exact version, real denials/positive child tracing and clean connectio
 audit; both containers removed. [Findings](../../../../probes/TASK-011/findings.md)
 record reproduction and exact provenance. This is exec-only evidence; adapter
 and native lifecycle/queue/import/resume acceptance remain incomplete.
+
+Further native checks: `native-import` proves upstream legacy writer/read-resume
+with repeated text and actual same-ID append. `native-tui-quit` proves private TUI
+fixed response and normal exit0 using a test-only supported rejecting proxy for
+optional announcement traffic (not disabled); unchanged strict socket audit.
+Earlier controller failures remain explicit. Shared-daemon queue attempt fails
+before any provider call because minimal image lacks native `ps` prerequisite;
+procps approval requested. Task remains incomplete; no queue/hook support claim.

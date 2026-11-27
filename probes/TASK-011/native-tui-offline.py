@@ -1,0 +1,91 @@
+"""First real pinned Codex launch: confined version then fixed loopback response."""
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, '/workspace/works')
+from tests.support.native_isolation import enable_loopback, run_audited_client, verify_audit, verify_isolation
+from tests.support.offline_provider import offline_provider, Step
+from tests.support.workspace import Workspace
+
+output = Path('/evidence')
+output.mkdir()
+report = {'native_clients_executed': 0}
+controller = '"""Private PTY for pinned mock-provider native client, with bounded owned cleanup."""\nimport errno\nimport fcntl\nimport json\nimport os\nimport pty\nimport select\nimport signal\nimport struct\nimport sys\nimport termios\nimport time\nfrom pathlib import Path\n\nclient = sys.argv[1]\nreport = {}\npid, master = pty.fork()\nif pid == 0:\n    os.execv(client, [client, \'--no-daemon\', \'--no-alt-screen\', \'TASK011_TUI_SYNTHETIC_PROMPT\'])\nfcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack(\'HHHH\', 40, 120, 0, 0))\ntranscript = bytearray()\nstatus = None\nsent_exit = False\nstarted = time.monotonic()\ntry:\n    while time.monotonic() - started < 35:\n        if select.select([master], [], [], .1)[0]:\n            try:\n                chunk = os.read(master, 65536)\n            except OSError as error:\n                if error.errno == errno.EIO:\n                    break\n                raise\n            if not chunk:\n                break\n            transcript.extend(chunk)\n            if b\'\\x1b[6n\' in chunk:\n                os.write(master, b\'\\x1b[1;1R\')\n            if b\'TASK011_TUI_FIXED_REPLY\' in transcript and b\'7501;state=idle:app=codex\' in chunk and not sent_exit:\n                os.write(master, b\'/quit\\r\')\n                sent_exit = True\n                report[\'reply_observed\'] = True\n        waited, status_value = os.waitpid(pid, os.WNOHANG)\n        if waited:\n            status = status_value\n            break\n    if status is None:\n        waited, status_value = os.waitpid(pid, os.WNOHANG)\n        if waited:\n            status = status_value\n    report[\'status\'] = os.waitstatus_to_exitcode(status) if status is not None else None\n    report[\'sent_exit\'] = sent_exit\nfinally:\n    if status is None:\n        try:\n            os.killpg(pid, signal.SIGKILL)\n        except ProcessLookupError:\n            pass\n        os.waitpid(pid, 0)\n    os.close(master)\n    Path(\'/evidence/tui-output.bin\').write_bytes(transcript)\n    Path(\'/evidence/tui-controller.json\').write_text(json.dumps(report, indent=2) + \'\\n\')\nprint(json.dumps(report))\n'
+Path('/tmp/pty-controller.py').write_text(controller)
+try:
+    enable_loopback()
+    report['isolation'] = verify_isolation()
+    manifest = json.loads(Path('/opt/native/manifest.json').read_text())
+    client = manifest['clients']['codex']['executable']
+    root = Path('/tmp/first-codex')
+    root.mkdir()
+    workspace = Workspace(root)
+    environment = workspace.environment
+    environment['PATH'] = manifest['node']['directory'] + '/bin:/usr/local/bin:/usr/bin:/bin'
+    environment['FIXTURE_API_KEY'] = 'local-dummy'
+    environment['TERM'] = 'xterm-256color'
+    report['audit_control'] = verify_audit(environment=environment, cwd=workspace.work, strace='/usr/bin/strace')
+    def invoke(name, argv):
+        report['native_clients_executed'] += 1
+        result = run_audited_client(([sys.executable, '/tmp/pty-controller.py', client] if name == 'exec' else [client, *argv]), environment=environment, cwd=workspace.work, trace=output / (name + '.trace'), strace='/usr/bin/strace', timeout=40)
+        (output / (name + '.stdout')).write_bytes(result.stdout)
+        (output / (name + '.stderr')).write_bytes(result.stderr)
+        report[name] = {'exit': result.returncode}
+        return result
+    version = invoke('version', ['--version'])
+    assert version.returncode == 0 and version.stdout.strip() == b'codex-cli 0.165.0', version.stdout
+    proxy_requests = []
+    class RejectProxy(BaseHTTPRequestHandler):
+        def log_message(self, *args): pass
+        def do_CONNECT(self):
+            proxy_requests.append({'method': 'CONNECT', 'destination': self.path, 'action': 'rejected_without_tunnel'})
+            self.send_error(503, 'offline fixture: no upstream route')
+    proxy = ThreadingHTTPServer(('127.0.0.1', 0), RejectProxy)
+    proxy_thread = threading.Thread(target=proxy.serve_forever, daemon=True)
+    proxy_thread.start()
+    environment['HTTPS_PROXY'] = f'http://127.0.0.1:{proxy.server_port}'
+    environment['HTTP_PROXY'] = environment['HTTPS_PROXY']
+    environment['NO_PROXY'] = '127.0.0.1,localhost,::1'
+    with offline_provider(steps=(Step(text='TASK011_TUI_FIXED_REPLY'),)) as provider:
+        config = Path(environment['CODEX_HOME']) / 'config.toml'
+        config.write_text('model = "fixture-model"\nmodel_provider = "fixture"\n'
+            'check_for_update_on_startup = false\n'
+            '[analytics]\nenabled = false\n[feedback]\nenabled = false\n'
+            '[otel]\nexporter = "none"\ntrace_exporter = "none"\nmetrics_exporter = "none"\n'
+            '[features]\nremote_models = false\nplugins = false\nremote_plugin = false\nrecommended_plugins = false\n'
+            '[model_providers.fixture]\nname = "TASK011 loopback"\n'
+            f'base_url = "{provider.url}/v1"\nenv_key = "FIXTURE_API_KEY"\n'
+            'wire_api = "responses"\nrequires_openai_auth = false\n')
+        result = invoke('exec', ['exec', '--skip-git-repo-check', '--json', 'TASK011_FIRST_SYNTHETIC_PROMPT'])
+        (output / 'provider-requests.json').write_text(json.dumps(provider.requests, indent=2) + '\n')
+        report['provider_rejections'] = provider.rejections
+        report['provider_requests'] = len(provider.requests)
+        provider.assert_clean()
+        assert result.returncode == 0
+        controller_result = json.loads((output / 'tui-controller.json').read_text())
+        assert controller_result.get('reply_observed') and controller_result.get('status') == 0, controller_result
+        assert len(provider.requests) == 1
+    report['proxy_requests'] = proxy_requests
+    proxy.shutdown()
+    proxy.server_close()
+    proxy_thread.join(3)
+    assert not proxy_thread.is_alive()
+    assert proxy_requests and all(item['destination'] == 'raw.githubusercontent.com:443' for item in proxy_requests), proxy_requests
+    codex_home = Path(environment['CODEX_HOME'])
+    rollouts = list(codex_home.glob('sessions/**/*.jsonl'))
+    report['rollouts'] = [str(path.relative_to(codex_home)) for path in rollouts]
+    for number, path in enumerate(rollouts):
+        shutil.copyfile(path, output / f'rollout-{number}.jsonl')
+    assert rollouts
+    report['result'] = 'passed'
+except Exception as error:
+    report['result'] = 'failed'
+    report['error'] = repr(error)
+finally:
+    (output / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps(report, indent=2))
+raise SystemExit(0 if report['result'] == 'passed' else 1)

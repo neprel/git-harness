@@ -99,3 +99,40 @@ no non-loopback attempted connection in the actual audited process tree. Native
 rollout is preserved from this synthetic-only session. No user configuration,
 authentication or session is read. This proves only pinned arm64 exec behavior;
 TUI lifecycle/delivery/import/resume remain required, and adapter is unsupported.
+
+## Native import and TUI checkpoints
+
+`native-import` uses the exact retained MIT upstream serializer in the private
+container to generate a new legacy session, then actual Codex0.165 exec resume.
+Provider input contains two copies each of the repeated user/assistant messages;
+the same native ID receives the new completed fixed turn and transcript append
+preserves the original prefix. All real connections pass unchanged syscall audit.
+No existing native session is overwritten. This establishes the legacy writer
+candidate's compatibility, not acceptance of a future product converter.
+
+`native-tui-initial` reaches the fixed reply but fails the audit because the TUI
+unconditionally requests raw.githubusercontent.com announcement_tip.toml.
+Exact pinned lib.rs/tooltips.rs confirm the call without a local disable at that
+call site. Subsequent TUI probes use the supported HTTPS_PROXY/NO_PROXY route
+verified in pinned http-client/outbound_proxy.rs: a private loopback fixture
+returns503 for every CONNECT without DNS, socket forwarding or tunnel creation.
+The direct loopback model endpoint bypasses that rejecting proxy. This is test
+configuration only, never product/user configuration. The announcement is NOT
+disabled; attempted destination/rejection are recorded honestly. Real network
+namespace denial and positive child tracing remain mandatory and unchanged.
+Manager explicitly accepted this fixture route with these constraints.
+
+`native-tui-offline` and `native-tui-complete` pass connection auditing and provider
+response, but fail controller assertions (first waited for idle instead of done;
+next wrote /quit and Enter in one burst, which the TUI treated as pasted text).
+They are preserved failed probes. The final `native-tui-quit` separates typing
+from Enter, observes completed response and native exit0, and passes actual audit.
+TUI makes a second local Responses call for its generated title; this is explicit
+fixed provider traffic, not paid inference. Both requests are saved and checked.
+Every probe's container is removed, including failed controller attempts.
+
+`native-tui-queue` attempts the shared-daemon path, but Codex exits1 before model
+requests because `ps` is absent from the minimal image. The explicit stop returns
+notRunning. No queue acceptance or wake is claimed. Requested procps as an OS test
+prerequisite; no client/runtime Python dependency change. Native lifecycle/queue
+and product implementation remain incomplete.
