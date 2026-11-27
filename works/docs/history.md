@@ -1,10 +1,12 @@
 # Canonical history storage
 
 `history.py` provides shared storage for adapter orchestration. It does not parse
-native transcripts. Native history read/write, `sync` and `run` orchestration
-remain unsupported until their implementation and independent acceptance.
+native transcripts. `sync` and `run` share its synchronization operations. All
+built-in native adapters remain unsupported pending native implementation and
+independent verification; synthetic tests establish only the common contract.
 
-History is opt-in. `HistoryStore.enable()` or `writer(create=True)` creates
+History is opt-in. Explicit `sync` (without `--dry-run`) or
+`HistoryStore.enable()` / `writer(create=True)` creates
 `history/index.json` beside the resolved registration file. Inspection never
 enables storage. `check --json` reports status and validated counts without
 transcript content. Recovery runs only inside a mutation lease.
@@ -58,3 +60,60 @@ Large histories also consume native context when materialized; adapters report
 losses, and storage does not use an LLM to reduce that cost. Local runtime staging
 is ignored and must not be force-added. POSIX durability is tested on macOS and
 Linux; Windows filesystem durability is not a native integration claim.
+
+## Synchronization and launch
+
+`sync` checkpoints the current/last native session. `sync --harness H` first reads
+the authoritative source and relevant saved sessions, rejects independent native
+extensions, then reuses a verified current projection or creates a new H session.
+Older or missing native sessions remain untouched. Only exact native identity,
+validated cursor and canonical projection establish continuity. Event timestamps
+and repeated text do not select direction. Native absence is a typed adapter
+attestation. If no portable canonical copy exists, report `no_history`; invent no
+context. A deliberately selected session may become the first source only while
+the canonical event set is empty.
+
+Use `sync --dry-run` for a read-only plan. It performs the same portable validation
+in memory and never creates locks, temporary files, history indexes, import intents
+or native histories. Destination ID and loss counts remain unknown until actual
+verified import. JSON output reports only direction, IDs, revision, added counts,
+omission counters and warnings. It contains no transcript or environment values.
+Cross-provider materialization warns before native writing; resumed cloud clients
+can send earlier context to their providers. No automatic redaction is promised.
+
+Managed shutdown `sync --hook H` does nothing for disabled targets. Enabled hooks
+require the exact current session and locally cached expected owner. Ownership is
+rechecked after the history lease and under short target leases before publication;
+delayed hooks cannot checkpoint over a replacement runtime. Hooks must still
+attempt stop even when synchronization fails; integration installation is a later
+native task.
+
+After a native import reports a verified created session, a durable private intent
+stores its exact ID and projection loss counters, never transcript/auth contents.
+The native cursor and canonical projection must verify on readback before the
+mapping is committed. Transport failure, unknown activity or corruption leaves the
+intent for investigation. A repeated sync resolves a known candidate using reads
+only. An unknown outcome requires explicit exact-session/projection evidence;
+deleting intent files or repeating the writer can duplicate native histories.
+
+`run` resumes the selected saved harness independently when history is disabled.
+A new target requires `--harness H`. With history enabled, it calls the same final
+sync and uses the returned native ID; failure never becomes a fresh-session fallback.
+`run --print` performs read-only sync/launch planning. A migration plan lists steps
+rather than inventing an ID or pretending destination losses are known.
+
+A separate private launch lease serializes attempts while allowing init to acquire
+the target mutation lock. Confirmed or uncertain active ownership blocks launch.
+A durable spawn intent binds exact previous descriptor, boot, launcher/child process
+identity and requested harness/session. A restored cross-harness init can use this
+live handoff only to authorize a fresh old-session activity probe through the old
+harness's own adapter under the target lock. Active/unknown/unsupported/error
+results still refuse replacement. Direct unrelated init gets no exception.
+
+Interactive execution uses an argument array, target cwd and inherited terminal
+I/O. Verified adapter identity environment keys are stripped from inherited values;
+other user/auth/configuration settings are preserved. Missing init confirmation
+warns once after the operation budget or early exit; it does not kill/relaunch the
+child or impose an interactive lifetime. Run waits for and returns the child's
+status, with signal termination mapped to 128 + signal. Lost parent/unknown spawn
+outcomes remain conservative conflicts; no automatic retry or native termination.

@@ -1,0 +1,437 @@
+"""Generic synchronization with isolated synthetic native histories, no inference."""
+
+import json
+
+import pytest
+
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import Capability, Unsupported
+from git_harness.history import (
+    CompactionContent,
+    EventKind,
+    HistoryConflict,
+    HistoryStore,
+    Image,
+    LossCounter,
+    MessageContent,
+    PortableEvent,
+    Provenance,
+    Role,
+    SourceIdentity,
+    SyncRequest,
+    synchronize,
+)
+from git_harness.session import NativeSession, Target, read_registration, register
+from tests.support.history_harness import HistoryHarness
+
+pytestmark = pytest.mark.integration
+
+
+def message(text="identical 世界", index=0, *, images=()):
+    return PortableEvent(
+        "incoming",
+        Provenance("fixture", "source", index),
+        EventKind.MESSAGE,
+        MessageContent(text, images),
+        Role.USER,
+    )
+
+
+def tree(root):
+    return {
+        path: (
+            path.is_dir(),
+            path.stat().st_mtime_ns,
+            path.read_bytes() if path.is_file() else None,
+        )
+        for path in root.rglob("*")
+    }
+
+
+@pytest.fixture
+def context(workspace, fake_clock):
+    root = workspace.root / "native"
+    a, b = HistoryHarness("alpha", root), HistoryHarness("beta", root)
+    a.create("A", [message(), message(index=1)])
+    target = Target(workspace.work / "agent.json", workspace.work)
+    register(target, NativeSession(a.name, "A", workspace.work), a, 1)
+    store = HistoryStore(target, clock=fake_clock.now)
+    return store, {a.name: a, b.name: b}, workspace.environment
+
+
+def sync(context, **options):
+    store, adapters, environment = context
+    return synchronize(store, adapters, environment, SyncRequest(1, **options))
+
+
+def test_first_export_and_repeated_checkpoint_preserve_identical_messages(context):
+    result = sync(context)
+    store = context[0]
+    assert result.direction == "checkpoint" and result.added_count == 2 and result.changed
+    assert result.history_status == "enabled" and result.target_session_id == "A"
+    assert len({event.event_id for event in store.snapshot().events}) == 2
+    before = store.index_path.read_bytes()
+    repeat = sync(context)
+    assert repeat.added_count == 0 and not repeat.changed
+    assert store.index_path.read_bytes() == before
+    public = json.dumps(result.public(), ensure_ascii=False)
+    assert "identical 世界" not in public
+
+
+def test_cross_harness_new_session_preserves_originals_and_reuses_verified_projection(context):
+    store, adapters, _ = context
+    a, b = adapters["alpha"], adapters["beta"]
+    old = a.path("A").read_bytes()
+    descriptor = store.target.path.read_bytes()
+    result = sync(context, harness="beta")
+    assert result.direction == "materialize" and len(b.writes) == 1
+    assert result.target_session_id == b.writes[0]
+    assert a.path("A").read_bytes() == old and store.target.path.read_bytes() == descriptor
+    before = store.index_path.read_bytes()
+    repeat = sync(context, harness="beta")
+    assert repeat.direction == "reuse" and repeat.target_session_id == result.target_session_id
+    assert len(b.writes) == 1 and store.index_path.read_bytes() == before
+    assert store.snapshot().source == SourceIdentity("alpha", "A")
+
+
+def test_imported_native_prefix_does_not_duplicate_after_new_turn(context):
+    store, adapters, _ = context
+    result = sync(context, harness="beta")
+    adapters["beta"].append(result.target_session_id, message())
+    updated = sync(context, harness="beta")
+    assert updated.added_count == 1 and updated.target_session_id == result.target_session_id
+    assert len(store.snapshot().events) == 3 and len(adapters["beta"].writes) == 1
+    assert [event.content.text for event in store.snapshot().events] == ["identical 世界"] * 3
+    # An unchanged older A can be validated without moving authority backward.
+    repeat = sync(context, harness="beta")
+    assert repeat.added_count == 0 and len(store.snapshot().events) == 3
+
+
+def test_independent_old_native_extension_conflicts_without_overwriting_either_branch(context):
+    store, adapters, _ = context
+    result = sync(context, harness="beta")
+    adapters["alpha"].append("A", message("A extended", 2))
+    adapters["beta"].append(result.target_session_id, message("B independently extended", 2))
+    original_b = adapters["beta"].path(result.target_session_id).read_bytes()
+    with pytest.raises(HistoryConflict):
+        sync(context, harness="beta")
+    assert adapters["beta"].path(result.target_session_id).read_bytes() == original_b
+    assert len(adapters["beta"].writes) == 1
+    assert read_registration(store.target)["harness"] == "alpha"
+
+
+def test_dry_run_is_memory_only_and_does_not_invoke_native_writer(context, workspace):
+    before = tree(workspace.root)
+    result = sync(context, harness="beta", dry_run=True)
+    assert result.would_materialize and result.target_session_id is None
+    assert result.projection_losses is None and result.history_status == "would_enable"
+    assert result.added_count == 2 and context[1]["beta"].writes == []
+    assert tree(workspace.root) == before and context[0].snapshot() is None
+
+
+def test_lossy_projection_retains_canonical_images_compaction_and_accounts_omissions(context):
+    store, adapters, _ = context
+    a, b = adapters["alpha"], adapters["beta"]
+    image = Image("image/png", "aW1hZ2U=")
+    summary = PortableEvent(
+        "summary",
+        Provenance("fixture", "source", 1),
+        EventKind.COMPACTION,
+        CompactionContent("completed summary"),
+        Role.ASSISTANT,
+    )
+    a.create("A", [message(images=(image,)), summary, "private_reasoning"])
+    b.images, b.compaction = False, False
+    result = sync(context, harness="beta")
+    assert result.source_losses == (LossCounter("private_reasoning", 1),)
+    assert set(result.projection_losses) == {
+        LossCounter("unsupported_image", 1),
+        LossCounter("unsupported_compaction", 1),
+    }
+    assert store.snapshot().events[0].content.images == (image,)
+    assert store.snapshot().events[1].kind == EventKind.COMPACTION
+    adapters["beta"].append(result.target_session_id, message())
+    updated = sync(context, harness="beta")
+    assert updated.added_count == 1 and len(store.snapshot().events) == 3
+
+
+def test_missing_native_source_restores_only_validated_canonical_copy(context):
+    store, adapters, _ = context
+    sync(context)
+    adapters["alpha"].path("A").unlink()
+    result = sync(context)
+    assert result.direction == "restore" and result.target_session_id != "A"
+    assert result.added_count == 0 and len(store.snapshot().events) == 2
+    assert len(adapters["alpha"].writes) == 1
+
+
+def test_missing_native_and_empty_canonical_reports_no_history_without_invention(context):
+    store, adapters, _ = context
+    adapters["alpha"].path("A").unlink()
+    result = sync(context, harness="beta")
+    assert result.direction == "no_history" and result.target_session_id is None
+    assert result.source_missing and store.snapshot().events == ()
+    assert not adapters["beta"].writes
+
+
+def test_deliberate_empty_a_to_existing_b_first_source_preserves_old_losses(context):
+    store, adapters, _ = context
+    a, b = adapters["alpha"], adapters["beta"]
+    a.create("A", ["private_reasoning"])
+    assert sync(context).direction == "no_history"
+    b.create("B", [message("B first real event")])
+    result = sync(context, harness="beta", session_id="B")
+    assert result.target_session_id == "B" and len(b.writes) == 0
+    snapshot = store.snapshot()
+    assert len(snapshot.events) == 1 and snapshot.events[0].content.text == "B first real event"
+    assert snapshot.losses == (LossCounter("private_reasoning", 1),)
+    assert SourceIdentity("alpha", "A").key in snapshot.sessions
+
+
+def test_explicit_unrelated_nonempty_history_is_rejected(context):
+    store, adapters, _ = context
+    sync(context)
+    adapters["beta"].create("unrelated", [message("unrelated")])
+    before = store.index_path.read_bytes()
+    with pytest.raises(HistoryConflict):
+        sync(context, harness="beta", session_id="unrelated")
+    assert store.index_path.read_bytes() == before and not adapters["beta"].writes
+
+
+def test_readback_transport_failure_retains_known_candidate_and_retry_only_reads(context):
+    store, adapters, _ = context
+    b = adapters["beta"]
+    b.fail_readback = True
+    with pytest.raises(GitHarnessError) as error:
+        sync(context, harness="beta")
+    assert error.value.exit_code == 5 and len(b.writes) == 1
+    assert store.status()["status"] == "import_pending"
+    known = json.loads(store.import_path.read_text())["candidate"]["source"]["session_id"]
+    b.fail_reads.clear()
+    result = sync(context, harness="beta")
+    assert result.direction == "recover" and result.target_session_id == known
+    assert len(b.writes) == 1 and not store.import_path.exists()
+
+
+def test_unknown_write_outcome_is_not_repeated_without_explicit_projection_proof(context):
+    store, adapters, _ = context
+    b = adapters["beta"]
+    original = b.write_history
+
+    def interrupted(request):
+        original(request)
+        raise OSError("unknown outcome with sensitive marker")
+
+    b.write_history = interrupted
+    with pytest.raises(GitHarnessError) as error:
+        sync(context, harness="beta")
+    assert error.value.exit_code == 5 and "sensitive marker" not in str(error.value)
+    assert len(b.writes) == 1
+    with pytest.raises(HistoryConflict):
+        sync(context, harness="beta")
+    assert len(b.writes) == 1
+    result = sync(context, harness="beta", session_id=b.writes[0])
+    assert result.direction == "recover" and len(b.writes) == 1
+    assert not store.import_path.exists()
+
+
+def test_corrupt_projection_readback_conflicts_and_keeps_native_result_for_investigation(context):
+    store, adapters, _ = context
+    adapters["beta"].corrupt_readback = True
+    with pytest.raises(HistoryConflict):
+        sync(context, harness="beta")
+    assert store.import_path.exists() and len(adapters["beta"].writes) == 1
+    assert adapters["beta"].path(adapters["beta"].writes[0]).exists()
+    assert len(store.snapshot().events) == 2
+
+
+def test_unsupported_native_write_is_definite_nonoperation_and_does_not_leave_intent(context):
+    store, adapters, _ = context
+    adapters["beta"].write_history = lambda _: Unsupported(
+        Capability.WRITE_HISTORY, "synthetic unsupported"
+    )
+    with pytest.raises(GitHarnessError) as error:
+        sync(context, harness="beta")
+    assert error.value.exit_code == 4 and not store.import_path.exists()
+    assert len(store.snapshot().events) == 2
+
+
+def test_native_prefix_replacement_conflicts_instead_of_text_deduplication(context):
+    store, adapters, _ = context
+    sync(context)
+    value = adapters["alpha"].data("A")
+    value["records"][0]["content"]["text"] = "changed native prefix"
+    adapters["alpha"].save("A", value)
+    before = store.index_path.read_bytes()
+    with pytest.raises(HistoryConflict):
+        sync(context)
+    assert store.index_path.read_bytes() == before
+
+
+def test_disabled_automatic_sync_does_not_opt_in_or_read_native_history(context, workspace):
+    before = tree(workspace.root)
+    result = sync(context, enable=False)
+    assert result.direction == "disabled" and not context[1]["alpha"].reads
+    assert tree(workspace.root) == before
+
+
+def test_privacy_warning_precedes_native_materialization_and_has_no_contents(context):
+    store, adapters, environment = context
+    events = []
+    original = adapters["beta"].write_history
+
+    def write(request):
+        events.append("write")
+        return original(request)
+
+    adapters["beta"].write_history = write
+    result = synchronize(
+        store,
+        adapters,
+        environment,
+        SyncRequest(1, harness="beta"),
+        warning=lambda _: events.append("warning"),
+    )
+    assert events.index("warning") < events.index("write")
+    assert "identical 世界" not in json.dumps(result.public(), ensure_ascii=False)
+
+
+def test_dry_run_recovers_known_candidate_only_in_memory(context, workspace):
+    store, adapters, _ = context
+    b = adapters["beta"]
+    b.fail_readback = True
+    with pytest.raises(GitHarnessError):
+        sync(context, harness="beta")
+    b.fail_reads.clear()
+    before = tree(workspace.root)
+    candidate = b.writes[0]
+    result = sync(context, harness="beta", dry_run=True)
+    assert result.direction == "recover" and result.target_session_id == candidate
+    assert len(b.writes) == 1 and tree(workspace.root) == before
+    assert store.import_path.exists()
+
+
+def test_claimed_lossless_projection_still_requires_ordered_portable_readback(context):
+    store, adapters, _ = context
+    b = adapters["beta"]
+    original = b.write_history
+    originals = {}
+
+    def corrupted(request):
+        result = original(request)
+        value = b.data(result.session.session_id)
+        originals[result.session.session_id] = json.loads(json.dumps(value))
+        value["records"][0]["content"]["text"] = "wrong despite claimed projection"
+        # Deliberately dishonest fixture claims the requested projection anyway.
+        value["projected_digest"] = b.digest(value["records"])
+        b.save(result.session.session_id, value)
+        return result
+
+    b.write_history = corrupted
+    with pytest.raises(HistoryConflict):
+        sync(context, harness="beta")
+    assert len(b.writes) == 1 and store.import_path.exists()
+    for identity, data in originals.items():
+        b.save(identity, data)
+    result = sync(context, harness="beta")
+    assert result.direction == "recover" and len(b.writes) == 1
+
+
+@pytest.mark.parametrize(
+    "mode,code",
+    [
+        ("active", 6),
+        ("unknown", 5),
+        ("unsupported", 4),
+        ("invalid", 5),
+        ("error", 5),
+    ],
+)
+def test_import_activity_is_verified_before_mapping_and_retry_never_rewrites(context, mode, code):
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    store, adapters, _ = context
+    b = adapters["beta"]
+    original = b.probe
+
+    def probe(_):
+        if mode == "error":
+            raise TypeError("sensitive internal detail")
+        return {
+            "active": ProbeResult(True, Activity.BUSY, "active"),
+            "unknown": ProbeResult(None, Activity.UNKNOWN, "unknown"),
+            "unsupported": Unsupported(Capability.PROBE, "unsupported"),
+            "invalid": object(),
+        }[mode]
+
+    b.probe = probe
+    with pytest.raises(GitHarnessError) as error:
+        sync(context, harness="beta")
+    assert error.value.exit_code == code and "sensitive" not in str(error.value)
+    assert store.import_path.exists() and len(b.writes) == 1
+    assert all(entry.source.harness != "beta" for entry in store.snapshot().sessions.values())
+    b.probe = original
+    assert sync(context, harness="beta").direction == "recover"
+    assert len(b.writes) == 1
+
+
+@pytest.mark.parametrize("mode", ["identity", "cwd", "cursor", "provenance", "order", "shape"])
+def test_invalid_native_history_is_rejected_before_portable_checkpoint(context, mode):
+    from dataclasses import replace
+
+    from git_harness.history import NativeCursor
+
+    store, adapters, _ = context
+    a = adapters["alpha"]
+    original = a.read_history
+
+    def read(request):
+        result = original(request)
+        if mode == "identity":
+            return replace(result, session=replace(result.session, session_id="different"))
+        if mode == "cwd":
+            return replace(
+                result,
+                session=replace(
+                    result.session, launch_directory=store.target.launch_directory.parent
+                ),
+            )
+        if mode == "cursor":
+            return replace(result, cursor=NativeCursor("other", "A", "v1", 2, "a" * 64))
+        if mode == "provenance":
+            event = replace(result.events[0], provenance=Provenance("other", "A", 0))
+            return replace(result, events=(event, result.events[1]))
+        if mode == "order":
+            return replace(result, events=tuple(reversed(result.events)))
+        return object()
+
+    a.read_history = read
+    with pytest.raises(HistoryConflict):
+        sync(context)
+    assert store.snapshot().events == ()
+
+
+def test_source_and_import_native_omissions_are_incremental_and_preserved(context):
+    store, adapters, _ = context
+    a, b = adapters["alpha"], adapters["beta"]
+    a.create("A", [message(), "private_reasoning"])
+    result = sync(context, harness="beta")
+    b.append(result.target_session_id, message("new portable turn"))
+    updated = sync(context, harness="beta")
+    assert updated.source_losses == (LossCounter("private_reasoning", 1),)
+    assert sync(context, harness="beta").source_losses == updated.source_losses
+    assert len(store.snapshot().events) == 2
+
+
+def test_native_read_failure_and_unsupported_are_distinct_from_missing(context):
+    store, adapters, _ = context
+    a = adapters["alpha"]
+    a.fail_reads.add("A")
+    with pytest.raises(GitHarnessError) as error:
+        sync(context, harness="beta")
+    assert error.value.exit_code == 5 and not adapters["beta"].writes
+    a.read_history = lambda _: Unsupported(Capability.READ_HISTORY, "not implemented")
+    with pytest.raises(GitHarnessError) as error:
+        sync(context, harness="beta")
+    assert error.value.exit_code == 4 and not adapters["beta"].writes
+    assert not store.snapshot().events

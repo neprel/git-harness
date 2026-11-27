@@ -34,7 +34,8 @@ from .defaults import Environment
 from .errors import ExitCode, GitHarnessError
 
 if TYPE_CHECKING:
-    from .session import Target
+    from .harnesses.base import Harness
+    from .session import NativeSession, RuntimeOwner, Target
 
 JSONValue: TypeAlias = str | int | float | bool | None | list["JSONValue"] | dict[str, "JSONValue"]
 SCHEMA_VERSION = 1
@@ -681,6 +682,32 @@ def _index_header(value: dict) -> None:
     _losses(value["losses"])
 
 
+def _validate_publication(
+    old: HistorySnapshot | None, future: HistorySnapshot | None, files: Mapping[str, bytes]
+) -> dict[str, Segment]:
+    if future is None or future.generation != (old.generation + 1 if old else 1):
+        raise HistoryConflict("history publication generation is invalid")
+    previous_events = old.events if old else ()
+    if len(future.events) < len(previous_events) or any(
+        encode_event(left) != encode_event(right)
+        for left, right in zip(previous_events, future.events, strict=False)
+    ):
+        raise HistoryConflict("history publication would replace canonical content")
+    added = len(future.events) - len(previous_events)
+    if future.revision != ((old.revision if old else 0) + bool(added)):
+        raise HistoryConflict("history revision does not match its extension")
+    previous_segments = {item.name: item for item in old.segments} if old else {}
+    for name, previous in previous_segments.items():
+        current = next((item for item in future.segments if item.name == name), None)
+        if current is None:
+            raise HistoryConflict("history publication would remove a segment")
+        if previous.closed and current != previous:
+            raise HistoryConflict("closed history segments are immutable")
+        if name in files and _hash(files[name][: previous.size]) != previous.sha256:
+            raise HistoryConflict("history append does not preserve its original prefix")
+    return previous_segments
+
+
 class HistoryStore:
     """One opt-in canonical stream. Readers do not acquire mutation locks or write."""
 
@@ -721,12 +748,19 @@ class HistoryStore:
         if not self.import_path.exists():
             return None
         value = _decode(self.import_path.read_bytes())
-        _shape(value, {"version", "id", "harness", "boundary"})
+        _shape(value, {"version", "id", "harness", "boundary"}, {"candidate"})
         if value["version"] != 1 or type(value["version"]) is not int:
             raise _invalid("unsupported history import intent")
         _uuid(value["id"])
         _text(value["harness"])
         _boundary(value["boundary"])
+        if "candidate" in value:
+            candidate = value["candidate"]
+            _shape(candidate, {"source", "losses", "verified"})
+            source = _source(candidate["source"])
+            _losses(candidate["losses"])
+            if source.harness != value["harness"] or candidate["verified"] is not True:
+                raise _invalid("native import candidate is not a verified exact destination")
         return value
 
     def _read(
@@ -887,7 +921,9 @@ class HistoryStore:
             return {"status": "conflict"}
 
     @contextmanager
-    def writer(self, *, create=False, timeout=15) -> Iterator[HistoryWriter]:
+    def writer(
+        self, *, create=False, timeout=15, guard: Callable[[], None] | None = None
+    ) -> Iterator[HistoryWriter]:
         from .session import mutation_lock
 
         self._layout()
@@ -899,6 +935,8 @@ class HistoryStore:
         with mutation_lock(self.lock_target, timeout):
             # The lease can create the runtime directory holding recovery records.
             _fsync_directory(self.root)
+            if guard is not None:
+                guard()
             self._recover()
             snapshot = self.snapshot()
             if snapshot is None:
@@ -910,6 +948,16 @@ class HistoryStore:
                 yield writer
             finally:
                 writer.closed = True
+
+    @contextmanager
+    def preview(self) -> Iterator[HistoryWriter]:
+        """Validate and simulate the same storage operations without any writes."""
+        self.snapshot()
+        writer = HistoryWriter(self, preview=True)
+        try:
+            yield writer
+        finally:
+            writer.closed = True
 
     def enable(self, timeout=15) -> HistorySnapshot:
         with self.writer(create=True, timeout=timeout) as writer:
@@ -927,26 +975,7 @@ class HistoryStore:
                 raise HistoryConflict("history index changed during publication")
             old = self._read(_decode(base))
         future = self._read(index, files)
-        if future is None or future.generation != (old.generation + 1 if old else 1):
-            raise HistoryConflict("history publication generation is invalid")
-        previous_events = old.events if old else ()
-        if len(future.events) < len(previous_events) or any(
-            encode_event(left) != encode_event(right)
-            for left, right in zip(previous_events, future.events, strict=False)
-        ):
-            raise HistoryConflict("history publication would replace canonical content")
-        added = len(future.events) - len(previous_events)
-        if future.revision != ((old.revision if old else 0) + bool(added)):
-            raise HistoryConflict("history revision does not match its extension")
-        previous_segments = {item.name: item for item in old.segments} if old else {}
-        for name, previous in previous_segments.items():
-            current = next((item for item in future.segments if item.name == name), None)
-            if current is None:
-                raise HistoryConflict("history publication would remove a segment")
-            if previous.closed and current != previous:
-                raise HistoryConflict("closed history segments are immutable")
-            if name in files and _hash(files[name][: previous.size]) != previous.sha256:
-                raise HistoryConflict("history append does not preserve its original prefix")
+        previous_segments = _validate_publication(old, future, files)
         identifier = uuid.uuid4().hex
         directory = self.runtime / f"stage-{identifier}"
         directory.mkdir(mode=0o700)
@@ -1121,13 +1150,33 @@ class HistoryStore:
             pending = self._pending()
             if pending and self.index_path.exists():
                 snapshot = self._read()
-                if snapshot and any(
-                    entry.import_id == pending["id"]
-                    and entry.source.harness == pending["harness"]
-                    and asdict(entry.projection) == pending["boundary"]
-                    for entry in snapshot.sessions.values()
-                    if entry.projection is not None
-                ):
+                matches = (
+                    [
+                        entry
+                        for entry in snapshot.sessions.values()
+                        if entry.import_id == pending["id"]
+                    ]
+                    if snapshot
+                    else []
+                )
+                if matches:
+                    candidate = pending.get("candidate")
+                    entry = matches[0]
+                    if (
+                        len(matches) != 1
+                        or entry.source.harness != pending["harness"]
+                        or asdict(entry.projection) != pending["boundary"]
+                        or (
+                            candidate is not None
+                            and (
+                                candidate["source"] != asdict(entry.source)
+                                or candidate["losses"] != _merge_losses((), entry.projection_losses)
+                            )
+                        )
+                    ):
+                        raise HistoryConflict(
+                            "pending native result disagrees with its committed mapping"
+                        )
                     self.import_path.unlink()
                     _fsync_directory(self.runtime)
         except (OSError, GitHarnessError) as exc:
@@ -1139,35 +1188,66 @@ class HistoryStore:
 class HistoryWriter:
     """A lock-scoped canonical writer; never parses or writes native history."""
 
-    def __init__(self, store: HistoryStore):
+    def __init__(self, store: HistoryStore, *, preview: bool = False):
         self.store = store
         self.closed = False
+        self.preview = preview
+        self._virtual_files = {}
+        self._disk_raw = (
+            self.store.index_path.read_bytes() if self.store.index_path.exists() else None
+        )
+        self._disk_pending = (
+            self.store.import_path.read_bytes() if self.store.import_path.exists() else None
+        )
+        self._virtual_pending = copy.deepcopy(self.store._pending())
+        if preview:
+            self._raw = self._disk_raw or (_encode(_empty_index()) + b"\n")
         self._refresh()
 
     def _refresh(self) -> None:
-        self._raw = self.store.index_path.read_bytes()
+        if not self.preview:
+            self._raw = self.store.index_path.read_bytes()
         self._index = _decode(self._raw)
-        self._snapshot = self.store._read(self._index)
+        self._snapshot = self.store._read(self._index, self._virtual_files)
 
     def _open(self) -> None:
         if self.closed:
             raise HistoryConflict("history writer lease is closed")
+        self.store._layout()
         if self.store.journal.exists():
             raise HistoryConflict("history writer requires transaction recovery")
-        if self.store.index_path.read_bytes() != self._raw:
+        actual = self.store.index_path.read_bytes() if self.store.index_path.exists() else None
+        expected = self._disk_raw if self.preview else self._raw
+        if actual != expected:
             raise HistoryConflict("history index changed outside its writer lease")
+        if self.preview:
+            pending = (
+                self.store.import_path.read_bytes() if self.store.import_path.exists() else None
+            )
+            if pending != self._disk_pending:
+                raise HistoryConflict("native import changed during read-only planning")
 
     @property
     def snapshot(self) -> HistorySnapshot:
         self._open()
         return replace(
-            copy.deepcopy(self._snapshot), pending_import=self.store._pending() is not None
+            copy.deepcopy(self._snapshot), pending_import=self.pending_import is not None
         )
 
     @property
     def pending_import(self) -> dict | None:
         self._open()
-        return self.store._pending()
+        return copy.deepcopy(self._virtual_pending) if self.preview else self.store._pending()
+
+    def _write_pending(self, value: dict | None, *, exclusive=False) -> None:
+        self._open()
+        if self.preview:
+            self._virtual_pending = copy.deepcopy(value)
+        elif value is None:
+            self.store.import_path.unlink()
+            _fsync_directory(self.store.runtime)
+        else:
+            _private_write(self.store.import_path, _encode(value) + b"\n", exclusive=exclusive)
 
     def _no_import(self) -> None:
         self._open()
@@ -1176,7 +1256,14 @@ class HistoryWriter:
 
     def _save(self, index: dict, files: Mapping[str, bytes]) -> HistorySnapshot:
         self._open()
-        self.store._commit(self._raw, index, files)
+        if self.preview:
+            future_files = {**self._virtual_files, **files}
+            future = self.store._read(index, future_files)
+            _validate_publication(self._snapshot, future, files)
+            self._virtual_files = future_files
+            self._raw = _encode(index) + b"\n"
+        else:
+            self.store._commit(self._raw, index, files)
         self._refresh()
         return self.snapshot
 
@@ -1218,7 +1305,11 @@ class HistoryWriter:
                 files[name] = b""
             name = active["name"]
             if name not in files:
-                files[name] = (self.store.root / name).read_bytes()
+                files[name] = (
+                    self._virtual_files[name]
+                    if name in self._virtual_files
+                    else (self.store.root / name).read_bytes()
+                )
             files[name] += line
             active["size"] = len(files[name])
             active["sha256"] = _hash(files[name])
@@ -1257,6 +1348,7 @@ class HistoryWriter:
         if (cursor.harness, cursor.session_id) != (source.harness, source.session_id):
             raise HistoryConflict("native cursor does not identify the checkpoint source")
         previous = self._snapshot.sessions.get(source.key)
+        stale_boundary = False
         if previous is None:
             if validated_from is not None or (
                 self._snapshot.source is not None and not initialize_source
@@ -1265,10 +1357,7 @@ class HistoryWriter:
             start = 0
             imported_count = 0
         else:
-            if previous.boundary != self._snapshot.boundary:
-                raise HistoryConflict(
-                    "native histories independently extended an older canonical boundary"
-                )
+            stale_boundary = previous.boundary != self._snapshot.boundary
             if validated_from != previous.cursor:
                 raise HistoryConflict("native checkpoint did not validate its exact saved cursor")
             old = previous.cursor
@@ -1317,13 +1406,14 @@ class HistoryWriter:
                 raise HistoryConflict("native identity was reused after its checkpoint")
             observed.add(event.event_id)
             additions.append(event)
+        if stale_boundary:
+            if cursor == previous.cursor and not additions:
+                return self.snapshot
+            raise HistoryConflict(
+                "native histories independently extended an older canonical boundary"
+            )
         _links((*self._snapshot.events, *additions))
-        if (
-            previous
-            and cursor == previous.cursor
-            and not additions
-            and self._snapshot.source == source
-        ):
+        if previous and cursor == previous.cursor and not additions and not initialize_source:
             return self.snapshot
         index = copy.deepcopy(self._index)
         files = self._append(index, tuple(additions))
@@ -1373,9 +1463,44 @@ class HistoryWriter:
             "harness": harness,
             "boundary": asdict(self._snapshot.boundary),
         }
-        _private_write(self.store.import_path, _encode(intent) + b"\n", exclusive=True)
+        self._write_pending(intent, exclusive=True)
         self._refresh()
         return copy.deepcopy(intent)
+
+    def record_import_result(
+        self,
+        identifier: str,
+        source: SourceIdentity,
+        *,
+        verified: bool,
+        losses: tuple[LossCounter, ...] = (),
+    ) -> dict:
+        """Retain a verified native result before readback; never record transcript data."""
+        self._open()
+        _uuid(identifier)
+        _source(asdict(source))
+        pending = self.pending_import
+        if (
+            verified is not True
+            or pending is None
+            or pending["id"] != identifier
+            or pending["harness"] != source.harness
+            or pending["boundary"] != asdict(self._snapshot.boundary)
+            or source.key in self._snapshot.sessions
+        ):
+            raise HistoryConflict("native import result does not match its pending destination")
+        candidate = {
+            "source": asdict(source),
+            "losses": _merge_losses((), losses),
+            "verified": True,
+        }
+        if "candidate" in pending:
+            if pending["candidate"] != candidate:
+                raise HistoryConflict("native import already has a different verified result")
+            return copy.deepcopy(pending)
+        pending["candidate"] = candidate
+        self._write_pending(pending)
+        return copy.deepcopy(pending)
 
     def complete_import(
         self,
@@ -1386,6 +1511,7 @@ class HistoryWriter:
         *,
         verified: bool,
         losses: tuple[LossCounter, ...] = (),
+        native_losses: tuple[LossCounter, ...] = (),
     ) -> HistorySnapshot:
         self._open()
         _uuid(identifier)
@@ -1393,6 +1519,7 @@ class HistoryWriter:
         _cursor_record(cursor)
         _boundary(asdict(projection))
         _losses([asdict(item) for item in losses])
+        _losses([asdict(item) for item in native_losses])
         if verified is not True:
             raise HistoryConflict("native materialization was not verified")
         previous = self._snapshot.sessions.get(source.key)
@@ -1414,26 +1541,32 @@ class HistoryWriter:
             or (cursor.harness, cursor.session_id) != (source.harness, source.session_id)
         ):
             raise HistoryConflict("native import result does not match its exact intent")
+        candidate = pending.get("candidate")
+        if candidate is not None and (
+            candidate["source"] != asdict(source)
+            or candidate["losses"] != _merge_losses((), losses)
+        ):
+            raise HistoryConflict("native import resolution differs from its verified result")
         if previous is not None:
             raise HistoryConflict(
                 "native materialization would replace an existing session mapping"
             )
         index = copy.deepcopy(self._index)
         index["generation"] += 1
+        index["losses"] = _merge_losses(self._snapshot.losses, native_losses)
         index["sessions"][source.key] = {
             "source": asdict(source),
             "cursor": _cursor_record(cursor),
             "boundary": asdict(projection),
             "imported_cursor": _cursor_record(cursor),
             "projection": asdict(projection),
-            "source_losses": [],
+            "source_losses": _merge_losses((), native_losses),
             "projection_losses": _merge_losses((), losses),
             "import_id": identifier,
             "generation": index["generation"],
         }
         self._save(index, {})
-        self.store.import_path.unlink()
-        _fsync_directory(self.store.runtime)
+        self._write_pending(None)
         self._refresh()
         return self.snapshot
 
@@ -1442,6 +1575,588 @@ class HistoryWriter:
         pending = self.pending_import
         if definite_failure is not True or pending is None or pending["id"] != identifier:
             raise HistoryConflict("unresolved native import cannot be guessed or retried")
-        self.store.import_path.unlink()
-        _fsync_directory(self.store.runtime)
+        self._write_pending(None)
         self._refresh()
+
+
+@dataclass(frozen=True)
+class SyncRequest:
+    timeout: float
+    harness: str | None = None
+    session_id: str | None = None
+    dry_run: bool = False
+    enable: bool = True
+    expected_owner: RuntimeOwner | None = None
+    expected_source: SourceIdentity | None = None
+    require_owner: bool = False
+
+
+@dataclass(frozen=True)
+class SyncResult:
+    direction: str
+    source: SourceIdentity | None
+    target_harness: str
+    target_session_id: str | None
+    revision: int
+    added_count: int
+    source_losses: tuple[LossCounter, ...]
+    projection_losses: tuple[LossCounter, ...] | None
+    warnings: tuple[str, ...]
+    dry_run: bool
+    changed: bool
+    history_status: str
+    would_materialize: bool = False
+    native_missing: bool = False
+    source_missing: bool = False
+
+    def public(self) -> dict:
+        """Only identities/counts/warnings, never portable contents or environment."""
+        return {
+            "direction": self.direction,
+            "source_harness": self.source.harness if self.source else None,
+            "source_session_id": self.source.session_id if self.source else None,
+            "target_harness": self.target_harness,
+            "target_session_id": self.target_session_id,
+            "revision": self.revision,
+            "added_count": self.added_count,
+            "source_omissions": [asdict(value) for value in self.source_losses],
+            "projection_omissions": (
+                [asdict(value) for value in self.projection_losses]
+                if self.projection_losses is not None
+                else None
+            ),
+            "warnings": list(self.warnings),
+            "dry_run": self.dry_run,
+            "changed": self.changed,
+            "history_status": self.history_status,
+            "would_materialize": self.would_materialize,
+            "native_missing": self.native_missing,
+            "source_missing": self.source_missing,
+        }
+
+
+def _sync_guard(store: HistoryStore, data: dict | None, request: SyncRequest) -> None:
+    from .session import read_registration, registered_owner
+
+    actual = read_registration(store.target) if store.target.path.exists() else None
+    if actual != data:
+        raise HistoryConflict("registration changed during synchronization")
+    expected = request.expected_owner
+    if request.require_owner and expected is None:
+        raise GitHarnessError(
+            "uncertain_owner", "synchronization hook owner is unverified", ExitCode.UNCERTAIN
+        )
+    if expected is not None:
+        if actual is None or registered_owner(store.target, actual)[0] != expected:
+            raise HistoryConflict("synchronization hook belongs to another runtime")
+        current = SourceIdentity(actual["harness"], actual[actual["harness"]]["session_id"])
+        if request.expected_source != current or not expected.agent_id:
+            raise HistoryConflict("synchronization hook has no exact current owner")
+
+
+class _Synchronization:
+    """One exact-target operation; all native interpretation stays in adapters."""
+
+    def __init__(self, store, writer, adapters, environment, request, data, warning, was_enabled):
+        from .harnesses.base import clean_environment
+
+        self.store, self.writer, self.adapters = store, writer, adapters
+        self.request, self.data, self.warning = request, data, warning
+        self.warnings, self.reads, self.processed, self.missing = [], {}, set(), set()
+        self.recovered = False
+        self.initial = writer.snapshot
+        self.was_enabled = was_enabled
+        try:
+            self.environment = clean_environment(adapters, environment)
+        except ValueError as error:
+            raise GitHarnessError(
+                "invalid_environment", "adapter environment is invalid", ExitCode.INVALID
+            ) from error
+        self.current = (
+            SourceIdentity(data["harness"], data[data["harness"]]["session_id"]) if data else None
+        )
+        self.target_harness = request.harness or (self.current.harness if self.current else None)
+        if self.target_harness is None:
+            raise _invalid("a synchronization target harness is required")
+        _text(self.target_harness)
+        if request.session_id is not None:
+            _text(request.session_id)
+        self.guard()
+
+    def warn(self, message: str) -> None:
+        if message not in self.warnings:
+            self.warnings.append(message)
+            if self.warning is not None:
+                self.warning(message)
+
+    def guard(self) -> None:
+        _sync_guard(self.store, self.data, self.request)
+
+    def adapter(self, harness: str):
+        adapter = self.adapters.get(harness)
+        if adapter is None:
+            raise GitHarnessError(
+                "unsupported", "history harness is unsupported", ExitCode.UNSUPPORTED
+            )
+        if adapter.name != harness:
+            raise HistoryConflict("history adapter registry identity is inconsistent")
+        return adapter
+
+    def native(self, source: SourceIdentity) -> NativeSession:
+        from .session import NativeSession, native_session, registered_owner
+
+        if self.data is not None and source == self.current:
+            owner = registered_owner(self.store.target, self.data)[0]
+            return native_session(self.store.target, self.data, owner)
+        return NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
+
+    def identity(self, native, source: SourceIdentity) -> None:
+        from .session import NativeSession
+
+        if (
+            not isinstance(native, NativeSession)
+            or not isinstance(native.launch_directory, Path)
+            or (native.harness, native.session_id) != (source.harness, source.session_id)
+            or native.launch_directory.resolve() != self.store.target.launch_directory
+        ):
+            raise HistoryConflict("native history result has another session or launch target")
+
+    def read(self, source: SourceIdentity, cursor=None, *, native=None):
+        import subprocess
+
+        from .harnesses.base import (
+            MissingHistory,
+            ReadHistoryRequest,
+            ReadHistoryResult,
+            Unsupported,
+        )
+
+        if source.key in self.reads:
+            return self.reads[source.key]
+        self.guard()
+        try:
+            result = self.adapter(source.harness).read_history(
+                ReadHistoryRequest(native or self.native(source), self.request.timeout, cursor)
+            )
+        except (OSError, subprocess.SubprocessError) as error:
+            raise GitHarnessError(
+                "native_history_unavailable", "native history could not be read", ExitCode.UNCERTAIN
+            ) from error
+        except (ValueError, TypeError) as error:
+            raise HistoryConflict("native history could not be validated") from error
+        self.guard()
+        if isinstance(result, Unsupported):
+            raise GitHarnessError(
+                "unsupported", "native history reading is unsupported", ExitCode.UNSUPPORTED
+            )
+        if not isinstance(result, (ReadHistoryResult, MissingHistory)):
+            raise HistoryConflict("native history adapter returned an invalid result")
+        self.identity(result.session, source)
+        if isinstance(result, MissingHistory):
+            self.missing.add(source.key)
+            self.reads[source.key] = result
+            self.warn(
+                "Native history is missing; restoration requires validated canonical history."
+            )
+            return result
+        try:
+            if not isinstance(result.cursor, NativeCursor) or not isinstance(result.events, tuple):
+                raise ValueError
+            _cursor_record(result.cursor)
+            if (result.cursor.harness, result.cursor.session_id) != (
+                source.harness,
+                source.session_id,
+            ):
+                raise ValueError
+            events = tuple(event_from_record(event_record(event)) for event in result.events)
+            positions, identities = [], set()
+            for event in events:
+                positions.append(
+                    (
+                        event.provenance.record_index,
+                        event.provenance.block_index
+                        if event.provenance.block_index is not None
+                        else -1,
+                    )
+                )
+                identity = canonical_event_id(event.provenance)
+                if identity in identities:
+                    raise ValueError
+                identities.add(identity)
+                if (event.provenance.harness, event.provenance.session_id) != (
+                    source.harness,
+                    source.session_id,
+                ) or event.provenance.record_index >= result.cursor.record_count:
+                    raise ValueError
+            if positions != sorted(positions):
+                raise ValueError
+            _losses([asdict(value) for value in result.losses])
+            if result.projection is not None:
+                if not isinstance(result.projection, ProjectionBoundary):
+                    raise ValueError
+                _boundary(asdict(result.projection))
+        except (GitHarnessError, ValueError, TypeError, AttributeError, RecursionError) as error:
+            raise HistoryConflict(
+                "native history has invalid portable provenance or content"
+            ) from error
+        result = replace(result, events=events)
+        self.reads[source.key] = result
+        return result
+
+    def checkpoint(self, source: SourceIdentity, *, deliberate=False) -> None:
+        from .harnesses.base import MissingHistory
+
+        if source.key in self.processed:
+            return
+        previous = self.writer.snapshot.sessions.get(source.key)
+        result = self.read(source, previous.cursor if previous else None)
+        self.processed.add(source.key)
+        if isinstance(result, MissingHistory):
+            return
+        self.guard()
+        self.publish(
+            self.writer.checkpoint,
+            source,
+            result.events,
+            result.cursor,
+            validated_from=previous.cursor if previous else None,
+            losses=result.losses,
+            initialize_source=bool(
+                deliberate and previous is None and not self.writer.snapshot.events
+            ),
+        )
+
+    def publish(self, method, *args, **kwargs):
+        # History lease precedes the short target mutation lease. No adapter call
+        # runs here: init stays free to register while native I/O is in progress.
+        from .session import mutation_lock
+
+        if self.request.dry_run:
+            self.guard()
+            return method(*args, **kwargs)
+        with mutation_lock(self.store.target, self.request.timeout):
+            self.guard()
+            return method(*args, **kwargs)
+
+    def inactive_import(self, native) -> None:
+        import subprocess
+
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+
+        self.guard()
+        try:
+            state = self.adapter(native.harness).probe(ProbeRequest(native, self.request.timeout))
+        except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
+            raise GitHarnessError(
+                "native_import_uncertain",
+                "native import activity cannot be verified",
+                ExitCode.UNCERTAIN,
+            ) from error
+        self.guard()
+        if isinstance(state, Unsupported):
+            raise GitHarnessError(
+                "unsupported", "native import activity probe is unsupported", ExitCode.UNSUPPORTED
+            )
+        if not isinstance(state, ProbeResult) or state.available is None:
+            raise GitHarnessError(
+                "native_import_uncertain", "native import activity is unknown", ExitCode.UNCERTAIN
+            )
+        if state.available is not False:
+            raise HistoryConflict(
+                "materialized native session is active; import remains unresolved"
+            )
+
+    def verify_import(self, source, result, projection, losses) -> None:
+        from .harnesses.base import MissingHistory
+
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict(
+                "materialized native history is missing; import remains unresolved"
+            )
+        if result.projection != projection:
+            raise HistoryConflict("native readback has no verified canonical projection")
+        _links(result.events)
+        if not losses and tuple(_payload_digest(value) for value in result.events) != tuple(
+            _payload_digest(value) for value in self.writer.snapshot.events
+        ):
+            raise HistoryConflict("native readback changed ordered portable contents")
+        self.identity(result.session, source)
+
+    def recover(self) -> None:
+        pending = self.writer.pending_import
+        if pending is None:
+            return
+        projection = _boundary(pending["boundary"])
+        if projection != self.writer.snapshot.boundary:
+            raise HistoryConflict("pending native import belongs to another canonical boundary")
+        candidate = pending.get("candidate")
+        if candidate is not None:
+            source = _source(candidate["source"])
+            losses = _losses(candidate["losses"])
+            if self.request.session_id is not None and (
+                self.target_harness != source.harness
+                or self.request.session_id != source.session_id
+            ):
+                raise HistoryConflict("requested session differs from the known native import")
+        elif self.request.session_id is not None and self.target_harness == pending["harness"]:
+            source = SourceIdentity(self.target_harness, self.request.session_id)
+            losses = ()
+        else:
+            raise HistoryConflict(
+                "native import outcome is unknown; do not repeat the native write"
+            )
+        result = self.read(source)
+        self.verify_import(source, result, projection, losses)
+        self.inactive_import(result.session)
+        self.guard()
+        self.publish(
+            self.writer.record_import_result, pending["id"], source, verified=True, losses=losses
+        )
+        self.publish(
+            self.writer.complete_import,
+            pending["id"],
+            source,
+            result.cursor,
+            projection,
+            verified=True,
+            losses=losses,
+            native_losses=result.losses,
+        )
+        self.recovered = True
+        self.warn("Recovered a verified native import without repeating its native write.")
+
+    def target(self) -> SourceIdentity | None:
+        if self.request.session_id is not None:
+            return SourceIdentity(self.target_harness, self.request.session_id)
+        snapshot = self.writer.snapshot
+        current = snapshot.sessions.get(self.current.key) if self.current else None
+        if (
+            self.current is not None
+            and self.current.harness == self.target_harness
+            and current is not None
+            and current.boundary == snapshot.boundary
+            and self.current.key not in self.missing
+        ):
+            return self.current
+        entries = sorted(
+            (
+                entry
+                for entry in snapshot.sessions.values()
+                if entry.source.harness == self.target_harness
+            ),
+            key=lambda entry: (-entry.generation, entry.source.key),
+        )
+        for entry in entries:
+            if entry.boundary == snapshot.boundary and entry.source.key not in self.missing:
+                return entry.source
+        if entries:
+            return entries[0].source
+        if self.data and self.target_harness in self.data:
+            return SourceIdentity(self.target_harness, self.data[self.target_harness]["session_id"])
+        return None
+
+    def finish(self, direction, target, *, projection_losses=(), would_materialize=False):
+        snapshot = self.writer.snapshot
+        self.guard()
+        return SyncResult(
+            direction,
+            snapshot.source or self.current,
+            self.target_harness,
+            target.session_id if target else None,
+            snapshot.revision,
+            len(snapshot.events) - len(self.initial.events),
+            snapshot.losses,
+            projection_losses,
+            tuple(self.warnings),
+            self.request.dry_run,
+            snapshot.generation != self.initial.generation
+            or would_materialize
+            or not self.was_enabled,
+            "enabled" if self.store.index_path.exists() else "would_enable",
+            would_materialize,
+            bool(target and target.key in self.missing),
+            bool(self.missing),
+        )
+
+    def materialize(self, previous: SourceIdentity | None):
+        import subprocess
+
+        from .harnesses.base import Unsupported, WriteHistoryRequest, WriteHistoryResult
+
+        snapshot = self.writer.snapshot
+        if any(event.provenance.harness != self.target_harness for event in snapshot.events):
+            self.warn(
+                "Resuming transferred history can send prior contents to its provider. "
+                "Review privacy and costs."
+            )
+        direction = "restore" if previous and previous.key in self.missing else "materialize"
+        if self.request.dry_run:
+            self.warn("Destination losses are assessed after verified materialization.")
+            return self.finish(direction, None, projection_losses=None, would_materialize=True)
+        adapter = self.adapter(self.target_harness)
+        self.guard()
+        intent = self.publish(self.writer.begin_import, self.target_harness)
+        try:
+            written = adapter.write_history(
+                WriteHistoryRequest(
+                    self.store.target.launch_directory,
+                    self.environment,
+                    copy.deepcopy(snapshot.events),
+                    snapshot.boundary,
+                    self.request.timeout,
+                )
+            )
+        except (OSError, subprocess.SubprocessError, ValueError, TypeError) as error:
+            raise GitHarnessError(
+                "native_import_uncertain",
+                "native import outcome is uncertain; do not repeat it",
+                ExitCode.UNCERTAIN,
+            ) from error
+        if isinstance(written, Unsupported):
+            self.publish(self.writer.abort_import, intent["id"], definite_failure=True)
+            raise GitHarnessError(
+                "unsupported", "native history writing is unsupported", ExitCode.UNSUPPORTED
+            )
+        if not isinstance(written, WriteHistoryResult) or written.verified is not True:
+            raise GitHarnessError(
+                "native_import_uncertain", "native import was not verified", ExitCode.UNCERTAIN
+            )
+        from .session import NativeSession
+
+        if not isinstance(written.session, NativeSession) or not isinstance(
+            written.projection, ProjectionBoundary
+        ):
+            raise HistoryConflict("native writer returned an invalid session or projection")
+        source = SourceIdentity(written.session.harness, written.session.session_id)
+        try:
+            _source(asdict(source))
+            _boundary(asdict(written.projection))
+            _losses([asdict(value) for value in written.losses])
+        except (GitHarnessError, TypeError, AttributeError) as error:
+            raise HistoryConflict("native writer returned invalid portable metadata") from error
+        self.identity(written.session, source)
+        if source.harness != self.target_harness or written.projection != snapshot.boundary:
+            raise HistoryConflict("native import result disagrees with its requested projection")
+        forbidden = set(snapshot.sessions) | set(self.reads)
+        if self.data and self.target_harness in self.data:
+            forbidden.add(
+                SourceIdentity(
+                    self.target_harness, self.data[self.target_harness]["session_id"]
+                ).key
+            )
+        if source.key in forbidden:
+            raise HistoryConflict("native writer reused an existing native identity")
+        self.publish(
+            self.writer.record_import_result,
+            intent["id"],
+            source,
+            verified=True,
+            losses=written.losses,
+        )
+        self.guard()
+        result = self.read(source, native=written.session)
+        self.verify_import(source, result, snapshot.boundary, written.losses)
+        self.inactive_import(result.session)
+        self.guard()
+        self.publish(
+            self.writer.complete_import,
+            intent["id"],
+            source,
+            result.cursor,
+            snapshot.boundary,
+            verified=True,
+            losses=written.losses,
+            native_losses=result.losses,
+        )
+        if written.losses:
+            self.warn(
+                "Destination projection reports losses; canonical originals remain available."
+            )
+        return self.finish(direction, source, projection_losses=written.losses)
+
+    def execute(self) -> SyncResult:
+        self.recover()
+        source = self.writer.snapshot.source
+        if source is not None:
+            self.checkpoint(source)
+        if self.current is not None:
+            self.checkpoint(self.current, deliberate=True)
+        target = self.target()
+        if target is not None and target.key not in self.processed:
+            previous = self.writer.snapshot.sessions.get(target.key)
+            if (
+                previous is not None
+                or not self.writer.snapshot.events
+                or self.request.session_id is not None
+            ):
+                self.checkpoint(
+                    target, deliberate=bool(self.request.harness or self.request.session_id)
+                )
+            else:
+                self.warn(
+                    "A new destination session will preserve the previous destination separately."
+                )
+        snapshot = self.writer.snapshot
+        if not snapshot.events:
+            if snapshot.losses:
+                self.warn(
+                    "Canonical history has no portable events; source omissions are recorded."
+                )
+            return self.finish("no_history", target)
+        entry = snapshot.sessions.get(target.key) if target else None
+        if (
+            entry is not None
+            and entry.boundary == snapshot.boundary
+            and target.key not in self.missing
+        ):
+            direction = (
+                "recover"
+                if self.recovered
+                else ("checkpoint" if self.request.harness is None else "reuse")
+            )
+            return self.finish(direction, target, projection_losses=entry.projection_losses)
+        return self.materialize(target)
+
+
+def synchronize(
+    store: HistoryStore,
+    adapters: Mapping[str, Harness],
+    environment: Mapping[str, str],
+    request: SyncRequest,
+    *,
+    warning: Callable[[str], None] | None = None,
+) -> SyncResult:
+    """Shared command/run synchronization, with exact read-only preview semantics."""
+    from .session import read_registration
+
+    if (
+        type(request.timeout) not in {float, int}
+        or not math.isfinite(request.timeout)
+        or request.timeout <= 0
+        or type(request.dry_run) is not bool
+        or type(request.enable) is not bool
+        or type(request.require_owner) is not bool
+    ):
+        raise _invalid("synchronization requires valid explicit options")
+    data = read_registration(store.target) if store.target.path.exists() else None
+    was_enabled = store.index_path.exists()
+    if not request.enable and not store.index_path.exists() and not store.journal.exists():
+        store.snapshot()  # Unknown data/staging is a conflict, never an opt-in guess.
+        harness = request.harness or (data["harness"] if data else "")
+        return SyncResult(
+            "disabled", None, harness, None, 0, 0, (), (), (), request.dry_run, False, "disabled"
+        )
+    _sync_guard(store, data, request)
+    context = (
+        store.preview()
+        if request.dry_run
+        else store.writer(
+            create=request.enable,
+            timeout=request.timeout,
+            guard=lambda: _sync_guard(store, data, request),
+        )
+    )
+    with context as writer:
+        return _Synchronization(
+            store, writer, adapters, environment, request, data, warning, was_enabled
+        ).execute()

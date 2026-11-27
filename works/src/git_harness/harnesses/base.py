@@ -25,6 +25,8 @@ class Capability(StrEnum):
 class Capabilities:
     supported: frozenset[Capability] = frozenset()
     tested_versions: tuple[str, ...] = ()
+    # Verified session/runtime variables owned by this adapter, never auth/config.
+    identity_environment: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -115,6 +117,14 @@ class ReadHistoryResult:
 
 
 @dataclass(frozen=True)
+class MissingHistory:
+    """Adapter attestation that this exact native history is absent, not unreachable."""
+
+    session: NativeSession
+    reason: str = "not_found"
+
+
+@dataclass(frozen=True)
 class WriteHistoryRequest:
     launch_directory: Path
     environment: Mapping[str, str]
@@ -174,7 +184,35 @@ class Harness(Protocol):
     def probe(self, request: ProbeRequest) -> ProbeResult | Unsupported: ...
     def launch(self, request: LaunchRequest) -> LaunchPlan | Unsupported: ...
     def send(self, request: SendRequest) -> DeliveryResult | Unsupported: ...
-    def read_history(self, request: ReadHistoryRequest) -> ReadHistoryResult | Unsupported: ...
+    def read_history(
+        self, request: ReadHistoryRequest
+    ) -> ReadHistoryResult | MissingHistory | Unsupported: ...
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported: ...
     def configure(self, request: ConfigureRequest) -> ConfigureResult | Unsupported: ...
     def configure_options(self) -> tuple[Option, ...]: ...
+
+
+def clean_environment(
+    adapters: Mapping[str, Harness], environment: Mapping[str, str]
+) -> dict[str, str]:
+    """Remove declared inherited identity only; adapters own every native key name."""
+    result = dict(environment)
+    if any(
+        not isinstance(key, str)
+        or not key
+        or "=" in key
+        or "\0" in key
+        or not isinstance(value, str)
+        or "\0" in value
+        for key, value in result.items()
+    ):
+        raise ValueError("invalid launch environment")
+    for adapter in adapters.values():
+        keys = adapter.capabilities.identity_environment
+        if not isinstance(keys, tuple) or any(
+            not isinstance(key, str) or not key or "=" in key or "\0" in key for key in keys
+        ):
+            raise ValueError("invalid adapter identity environment declaration")
+        for key in keys:
+            result.pop(key, None)
+    return result

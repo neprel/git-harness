@@ -32,7 +32,13 @@ CLI child. A process with the same native session ID but a different creation
 time or runtime identifier is a different runtime. A live previous owner blocks
 replacement. Missing ownership proof requires a definite offline native probe;
 unknown availability fails with exit 5. Delayed hooks with dead process evidence
-cannot overwrite a new registration.
+cannot overwrite a new registration. A restored cross-harness descriptor requires
+an exact live run handoff (previous descriptor digest, boot, launcher/child proof
+and requested harness/session), then a fresh old-session probe through its own
+adapter under the target mutation lock. The handoff never substitutes for native
+inactivity proof. Active, unknown, unsupported and failed probes refuse replacement;
+ordinary unrelated cross-harness init retains its conservative rejection. See
+[history and launch](history.md) for the launch lease and recovery behavior.
 
 The local proof is stored beside the descriptor in `.FILENAME.runtime/`, with
 owner-only permissions on newly created runtime directories and files. It binds

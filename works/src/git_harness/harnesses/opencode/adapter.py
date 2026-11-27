@@ -10,6 +10,7 @@ from ..base import (
     DiscoverResult,
     LaunchPlan,
     LaunchRequest,
+    MissingHistory,
     Option,
     ProbeRequest,
     ProbeResult,
@@ -38,7 +39,9 @@ class Adapter:
     def send(self, request: SendRequest) -> DeliveryResult | Unsupported:
         return Unsupported(Capability.SEND, "opencode send is not implemented")
 
-    def read_history(self, request: ReadHistoryRequest) -> ReadHistoryResult | Unsupported:
+    def read_history(
+        self, request: ReadHistoryRequest
+    ) -> ReadHistoryResult | MissingHistory | Unsupported:
         return Unsupported(Capability.READ_HISTORY, "opencode read_history is not implemented")
 
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported:

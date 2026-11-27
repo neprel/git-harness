@@ -8,12 +8,12 @@ This foundation build defines the CLI and typed adapter contracts. All ten
 commands provide help and validate arguments. `init` supports explicit registration
 and verified adapter discovery; `check` reports availability without mutation.
 `message` validates ownership and routes through the selected adapter, with
-verified safe tmux fallback only after definite non-delivery. Other command
-execution reports `unsupported` (exit 4), except `stop`, which stops verified
-trigger workers and preserves the harness/history. Shared worker startup,
+verified safe tmux fallback only after definite non-delivery. `stop` stops verified
+trigger workers and preserves the harness/history. `sync` and `run` use shared
+portable-history and interactive-launch operations through the adapter contract. Shared worker startup,
 leases and records are available for the watcher/timer implementations. Shared
 [canonical history storage](docs/history.md) supports durable checkpoints and recovery;
-scheduling, sync/run orchestration and native integration remain subsequent tasks. No native harness
+scheduling and native integration remain subsequent tasks. No native harness
 version is advertised as supported yet. The packaged TypeScript resources are
 reserved placeholders and do not install working integrations.
 
@@ -54,7 +54,10 @@ Native discovery defaults are intentionally unresolved until execution has
 verified a session; no endpoint, native ID or local timezone is guessed by
 the parser.
 
-Exit codes: 0 success, 1 failure, 2 invalid arguments/configuration, 3 confirmed
+`run` returns the interactive child's exit status (signal exits use 128 + signal).
+Its timeout bounds init confirmation, not the interactive child's lifetime.
+
+Exit codes for other operations: 0 success, 1 failure, 2 invalid arguments/configuration, 3 confirmed
 unavailable or deferred, 4 unsupported, 5 timeout/uncertain delivery, 6 conflict.
 Transport acceptance does not prove that a receiving agent processed a message.
 

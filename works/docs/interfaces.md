@@ -30,7 +30,15 @@ adapters never import argparse or use CLI exit codes. The test-only FakeHarness
 provides discovery, probe, launch planning, delivery, portable history read/write,
 configuration and an extra option without modifying common code.
 
-Launch produces an argument tuple, cwd and environment; it does not spawn.
+Launch planning is read-only. It produces an argument tuple, cwd and environment;
+it does not spawn or write native configuration/history. A saved session ID means
+resume that exact session; never silently fall back to a fresh one. Common launch
+code validates the plan, inherits terminal I/O and returns the child status.
+Capabilities.identity_environment declares verified identity variable names owned
+by the adapter. Common code removes the declared union before planning, preserves
+other auth/configuration variables and never prints environment values. An adapter
+may explicitly supply identity for the requested launch. Built-ins declare no keys
+until their native tasks verify them.
 Send requires a native session, timeout and expected runtime owner. Discovery
 receives an explicitly scoped environment/hook payload. A process ID plus its
 creation time and a runtime identifier distinguish same-ID resumes. These typed
@@ -44,7 +52,11 @@ system/developer context and raw native payloads. `HistoryStore` implements stri
 versioned JSONL, index validation, source checkpoints, verified projection mapping,
 rotation and journal recovery. Use its lock-scoped writer for history mutations;
 read-only status does not enable storage. See [history](history.md) for the storage
-contract. Sync/run orchestration remains TASK-009. The accepted TASK-001 mapping is
+contract. `synchronize` is the shared sync/run operation; neither command invokes
+another CLI parser or process for synchronization. `HistoryStore.preview()` uses
+the same checkpoint/rotation/publication validation in memory, with no temporary
+files, lock creation, recovery or native writes. Concurrent snapshot changes fail
+with conflict. `launch.py` owns generic interactive process/lease orchestration. The accepted TASK-001 mapping is
 in the [probe report](../../probes/TASK-001/report.md).
 
 `session.py` implements target resolution, registration, local runtime proof and
@@ -69,3 +81,22 @@ pasted text; it must verify that exact text and never submit or modify input.
 Pane presence is insufficient. Delivery requires this separate attestation plus
 OS foreground and bracketed-paste checks before tmux submission. No built-in
 adapter currently attests a safe native terminal state.
+
+Native readers return either validated ReadHistoryResult, Unsupported or exact
+MissingHistory(session, reason). MissingHistory attests absence of that requested
+native history. Transport errors and empty event tuples are not missing evidence.
+Readers must bind events to exact session/cursor/provenance, validate the entire
+consumed prefix and return new portable events with incremental source omissions.
+An imported prefix must carry the verified canonical ProjectionBoundary needed to
+resolve an interrupted import; never infer lineage from text equality.
+
+Native writers create a new inactive native session and return a verified exact
+identity, requested canonical projection and transformation/omission counts. They
+must not edit an active or existing native history. Shared code persists a private
+content-free known candidate before readback, reads its exact cursor/projection,
+checks ordered portable payload digests when no transformations were reported,
+then probes inactivity before completing the mapping. Lossy projection verification
+requires trustworthy adapter-native prefix/projection evidence. An uncertain writer
+or readback leaves the import unresolved. Retrying synchronization reads a known
+candidate; it never repeats a potentially completed native write. An unknown
+candidate requires an explicit exact session and verified full projection proof.

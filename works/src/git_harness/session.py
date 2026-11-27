@@ -311,9 +311,71 @@ def _new_id(previous: str | None) -> str:
     raise GitHarnessError("id_collision", "could not generate a distinct agent identifier")
 
 
-def register(target: Target, session: NativeSession, adapter: "Harness", timeout: float) -> dict:
+def process_descends(identity: ProcessIdentity, ancestor: ProcessIdentity) -> bool:
+    if identity == ancestor:
+        return process_alive(identity) is True
+    try:
+        process = psutil.Process(identity.pid)
+        return process.create_time() == identity.created_at and any(
+            p.pid == ancestor.pid and p.create_time() == ancestor.created_at
+            for p in process.parents()
+        )
+    except psutil.Error:
+        return False
+
+
+def _launch_handoff(target: Target, previous: dict, session: NativeSession) -> bool:
+    """Local launch evidence gates a fresh old-adapter probe, never replaces it."""
+    path = target.runtime_directory / "launch.json"
+    if session.owner is None or not path.is_file() or path.is_symlink():
+        return False
+    try:
+        value = _read_json(path)
+        if (
+            type(value["version"]) is not int
+            or value["version"] != 1
+            or not valid_boot_proof(value["boot"])
+            or value["boot"] != local_boot()
+            or value["previous"] != _digest(previous)
+            or value["harness"] != session.harness
+            or value["session_id"] not in (None, session.session_id)
+        ):
+            return False
+        parent, child = (ProcessIdentity(**value[key]) for key in ("parent", "child"))
+        for identity in (parent, child):
+            if (
+                type(identity.pid) is not int
+                or identity.pid <= 0
+                or type(identity.created_at) not in {int, float}
+                or not math.isfinite(identity.created_at)
+                or identity.created_at <= 0
+                or process_alive(identity) is not True
+            ):
+                return False
+        if parent == child or session.owner.process == parent:
+            return False
+        # The recorded direct child must still belong to the recorded launcher.
+        process = psutil.Process(child.pid).parent()
+        if process is None or (process.pid, process.create_time()) != (
+            parent.pid,
+            parent.created_at,
+        ):
+            return False
+        return process_descends(session.owner.process, child)
+    except (KeyError, ValueError, TypeError, OSError, psutil.Error, GitHarnessError):
+        return False
+
+
+def register(
+    target: Target,
+    session: NativeSession,
+    adapter: "Harness",
+    timeout: float,
+    *,
+    adapters: Mapping[str, "Harness"] | None = None,
+) -> dict:
     """Publish a descriptor only with verified current or explicit native identity."""
-    from .harnesses.base import ProbeRequest, Unsupported
+    from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
 
     nonempty(session.session_id)
     nonempty(session.harness)
@@ -345,19 +407,55 @@ def register(target: Target, session: NativeSession, adapter: "Harness", timeout
                         "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
                     )
                 if alive is None:
-                    # The incoming adapter must never probe a different harness.
-                    if previous["harness"] != adapter.name:
+                    # A restored cross-harness descriptor requires an exact live
+                    # run handoff, then fresh old-session proof via its own adapter.
+                    old_adapter = adapter
+                    handoff = previous["harness"] != adapter.name
+                    if handoff:
+                        old_adapter = (adapters or {}).get(previous["harness"])
+                        if (
+                            old_adapter is None
+                            or old_adapter.name != previous["harness"]
+                            or not _launch_handoff(target, previous, session)
+                        ):
+                            raise GitHarnessError(
+                                "uncertain_owner",
+                                "previous runtime is unverified",
+                                ExitCode.UNCERTAIN,
+                            )
+                    try:
+                        probe = old_adapter.probe(
+                            ProbeRequest(native_session(target, previous), timeout)
+                        )
+                    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+                        raise GitHarnessError(
+                            "uncertain_owner",
+                            "previous native runtime probe failed",
+                            ExitCode.UNCERTAIN,
+                        ) from exc
+                    if (
+                        isinstance(probe, Unsupported)
+                        or not isinstance(probe, ProbeResult)
+                        or probe.available is None
+                    ):
                         raise GitHarnessError(
                             "uncertain_owner", "previous runtime is unverified", ExitCode.UNCERTAIN
                         )
-                    probe = adapter.probe(ProbeRequest(native_session(target, previous), timeout))
-                    if isinstance(probe, Unsupported) or probe.available is None:
-                        raise GitHarnessError(
-                            "uncertain_owner", "previous runtime is unverified", ExitCode.UNCERTAIN
-                        )
-                    if probe.available:
+                    if probe.available is not False:
                         raise GitHarnessError(
                             "live_owner", "target has a reachable native session", ExitCode.CONFLICT
+                        )
+                    if read_registration(target) != previous or (
+                        handoff
+                        and (
+                            not _launch_handoff(target, previous, session)
+                            or registered_owner(target, previous)[1] is True
+                        )
+                    ):
+                        raise GitHarnessError(
+                            "owner_changed",
+                            "launch handoff changed during verification",
+                            ExitCode.CONFLICT,
                         )
         data = dict(previous or {})
         data["agent_id"] = (
