@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/tmp/native-probe.py", line 25, in <module>
+    from git_harness.harnesses.codex.history import serialize, decode
+  File "/workspace/works/src/git_harness/harnesses/__init__.py", line 3, in <module>
+    from .base import Harness
+  File "/workspace/works/src/git_harness/harnesses/base.py", line 9, in <module>
+    from ..delivery import DeliveryResult
+  File "/workspace/works/src/git_harness/delivery.py", line 9, in <module>
+    from .session import RuntimeOwner, Target
+  File "/workspace/works/src/git_harness/session.py", line 24, in <module>
+    import namer
+ModuleNotFoundError: No module named 'namer'

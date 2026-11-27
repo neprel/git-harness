@@ -1,0 +1,28 @@
+{
+  "pid": 156,
+  "arguments": [
+    "resume",
+    "01a21ef3-dce6-7190-9e0c-9348da054c7b",
+    "--no-alt-screen"
+  ],
+  "exit": 0,
+  "reply_or_replay_observed": true,
+  "hooks_after_view": [
+    {
+      "session_id": "01a21ef3-dce6-7190-9e0c-9348da054c7b",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-40-28-01a21ef3-dce6-7190-9e0c-9348da054c7b.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionStart",
+      "model": "fixture-model",
+      "permission_mode": "default",
+      "source": "startup"
+    },
+    {
+      "session_id": "01a21ef3-dce6-7190-9e0c-9348da054c7b",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-40-28-01a21ef3-dce6-7190-9e0c-9348da054c7b.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionEnd",
+      "reason": "other"
+    }
+  ]
+}

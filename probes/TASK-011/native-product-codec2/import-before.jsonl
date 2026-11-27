@@ -1,0 +1,13 @@
+{"timestamp":"2026-11-27T21:27:52Z","type":"session_meta","payload":{"session_id":"832c508b-9f5c-49db-b306-f59b8fac87a3","id":"832c508b-9f5c-49db-b306-f59b8fac87a3","timestamp":"2026-11-27T21:27:52Z","cwd":"/tmp/first-codex/work","originator":"git-harness","cli_version":"0.165.0","source":"cli","history_mode":"legacy"}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"event_msg","payload":{"type":"user_message","message":"TASK011_IMPORTED_REPEAT","images":[]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"TASK011_IMPORTED_REPEAT"}]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"event_msg","payload":{"type":"agent_message","message":"TASK011_IMPORTED_REPLY","images":[]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"TASK011_IMPORTED_REPLY"}]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"event_msg","payload":{"type":"user_message","message":"TASK011_IMPORTED_REPEAT","images":[]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"TASK011_IMPORTED_REPEAT"}]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"event_msg","payload":{"type":"agent_message","message":"TASK011_IMPORTED_REPLY","images":[]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"TASK011_IMPORTED_REPLY"}]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"response_item","payload":{"type":"function_call","name":"read","arguments":"{\"path\":\"synthetic.txt\"}","call_id":"call_task011_codec"}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_task011_codec","output":"TASK011_CODEC_TOOL_RESULT"}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"event_msg","payload":{"type":"user_message","message":"TASK011_IMPORTED_IMAGE","images":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"]}}
+{"timestamp":"2026-11-27T21:27:52Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"TASK011_IMPORTED_IMAGE"},{"type":"input_image","image_url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"}]}}

@@ -1,0 +1,28 @@
+{
+  "native_clients_executed": 2,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "import": {
+    "session_id": "a20d39e3-6d84-4887-bda2-30510a994fdb",
+    "writer_losses": {},
+    "context_user_occurrences": 2,
+    "context_assistant_occurrences": 2
+  },
+  "exec": {
+    "exit": 0
+  },
+  "result": "failed",
+  "error": "AssertionError()"
+}

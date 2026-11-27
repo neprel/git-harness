@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/pty-controller.py", line 201, in <module>
+    assert report['second_view']['exit'] == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

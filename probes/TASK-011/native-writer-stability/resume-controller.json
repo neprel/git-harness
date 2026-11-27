@@ -1,0 +1,91 @@
+{
+  "first_view": {
+    "pid": 43,
+    "arguments": [
+      "--no-alt-screen",
+      "TASK011_TUI_SYNTHETIC_PROMPT"
+    ],
+    "normal_native_fixture_trust": true,
+    "idle_writer_proof": {
+      "home": "/tmp/first-codex/home/.codex",
+      "native_id": "01a21f31-b368-7a13-a506-d5ddfce965de",
+      "native_path": "/tmp/first-codex/home/.codex/thread-writer-locks/01a21f31-b368-7a13-a506-d5ddfce965de.lock",
+      "coordinator": [
+        86,
+        602209
+      ],
+      "peer": {
+        "pid": 62,
+        "boot": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+        "start": "19940428",
+        "exe_sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+      },
+      "object": [
+        86,
+        602210
+      ],
+      "witness": "/evidence/writer-proof/one-continuous-idle-writer-ec96f7a18f2b455da041675babec1438",
+      "device": 86,
+      "inode": 602210
+    },
+    "idle_readonly_checks": [
+      "current",
+      "current",
+      "current",
+      "current",
+      "current"
+    ],
+    "native_lock_namespace_unchanged_by_inspection": true,
+    "exit": null,
+    "reply_or_replay_observed": true,
+    "hooks_after_view": [
+      {
+        "session_id": "01a21f31-b368-7a13-a506-d5ddfce965de",
+        "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-48-00-01a21f31-b368-7a13-a506-d5ddfce965de.jsonl",
+        "cwd": "/tmp/first-codex/work",
+        "hook_event_name": "SessionStart",
+        "model": "fixture-model",
+        "permission_mode": "default",
+        "source": "startup"
+      }
+    ]
+  },
+  "daemon_stop": {
+    "exit": 0,
+    "stdout": "{\"status\":\"stopped\",\"backend\":\"pid\",\"managedCodexPath\":\"/tmp/first-codex/home/.codex/packages/app-server-daemon/current/bin/codex\",\"managedCodexVersion\":\"0.165.0\",\"socketPath\":\"/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock\",\"cliVersion\":\"0.165.0\"}\n",
+    "stderr": "{\"timestampMs\":1795819697032,\"processPid\":158,\"event\":\"shutdown_requested\",\"details\":{\"pid\":62}}\n"
+  },
+  "hooks_after_stop": [
+    {
+      "session_id": "01a21f31-b368-7a13-a506-d5ddfce965de",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-48-00-01a21f31-b368-7a13-a506-d5ddfce965de.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionStart",
+      "model": "fixture-model",
+      "permission_mode": "default",
+      "source": "startup"
+    },
+    {
+      "session_id": "01a21f31-b368-7a13-a506-d5ddfce965de",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-48-00-01a21f31-b368-7a13-a506-d5ddfce965de.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionEnd",
+      "reason": "other"
+    }
+  ],
+  "remaining_owned_native": [
+    {
+      "pid": 90,
+      "executable": "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+      "argv": [
+        "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+        "app-server",
+        "daemon",
+        "pid-update-loop",
+        ""
+      ],
+      "start_ticks": "19940467",
+      "terminated": true
+    }
+  ]
+}

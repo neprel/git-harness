@@ -1,0 +1,36 @@
+{
+  "native_clients_executed": 2,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "import": {
+    "session_id": "e5d4d3d3-947b-411d-9d33-fc860fd12df2",
+    "writer_losses": {},
+    "context_user_occurrences": 2,
+    "context_assistant_occurrences": 2,
+    "tool_call_present": true,
+    "tool_result_present": true,
+    "image_url_present": true,
+    "linked_tool_and_image_loaded": true
+  },
+  "exec": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 1,
+  "rollouts": [
+    "sessions/2026/11/27/rollout-2026-11-27T21-06-45-e5d4d3d3-947b-411d-9d33-fc860fd12df2.jsonl"
+  ],
+  "result": "passed"
+}

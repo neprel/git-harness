@@ -1,0 +1,45 @@
+{
+  "audited_root_invocations": 2,
+  "product_base": "daa073de0528279b101a2010b7d3952c4ec7ff7d",
+  "product_modules": "working tree checkpoint, exact hashes below",
+  "module_sha256": {
+    "history.py": "2c034fd0f635a075e00ad859c2cb172d1543665dfbbc3f8f8338626eb022c5c5",
+    "storage.py": "60742e996becc21d0243f728e88e64149b65002fbd5414e80c9271f089580108"
+  },
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "import": {
+    "session_id": "d5c6bc09-62a5-4683-a82e-1ad132153faf",
+    "projection": "ProjectionBoundary(canonical_revision=3, event_count=10, last_event_id='10')",
+    "losses": [
+      {
+        "reason": "codex.renamed_tool_identity",
+        "count": 2
+      }
+    ],
+    "private_mode": "0o600",
+    "native_context_tool_ids_distinct_and_linked": true,
+    "fresh_publication_indexed_readback_and_incremental_append": true
+  },
+  "exec": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 1,
+  "rollouts": [
+    "sessions/2026/11/27/rollout-2026-11-27T22-26-34-d5c6bc09-62a5-4683-a82e-1ad132153faf.jsonl"
+  ],
+  "result": "passed"
+}

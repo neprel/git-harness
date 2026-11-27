@@ -1,0 +1,62 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from python-dependencies.Dockerfile
+#1 transferring dockerfile: 324B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task011-procps:local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/git-harness-task011-procps:local@sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e
+#4 resolve docker.io/library/git-harness-task011-procps:local@sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e 0.0s done
+#4 DONE 0.1s
+
+#5 [2/3] WORKDIR /workspace/works
+#5 DONE 0.0s
+
+#6 [3/3] RUN env -i HOME=/tmp/python-provision-home PATH=/usr/local/bin:/usr/bin:/bin uv sync --locked --dev
+#6 0.275 Using CPython 3.12.12 interpreter at: /usr/local/bin/python3
+#6 0.275 Creating virtual environment at: .venv
+#6 0.278 Resolved 16 packages in 0.69ms
+#6 0.280    Building git-harness @ file:///workspace/works
+#6 0.920 Downloading pygments (1.2MiB)
+#6 0.920 Downloading ruff (9.8MiB)
+#6 22.00       Built git-harness @ file:///workspace/works
+#6 57.41  Downloaded pygments
+#6 141.6  Downloaded ruff
+#6 141.6 Prepared 15 packages in 2m 21s
+#6 141.6 Installed 15 packages in 33ms
+#6 141.6  + coverage==7.17.5
+#6 141.6  + croniter==7.0.0
+#6 141.6  + git-harness==0.1.0 (from file:///workspace/works)
+#6 141.6  + iniconfig==2.3.1
+#6 141.6  + packaging==26.4
+#6 141.6  + pluggy==1.7.0
+#6 141.6  + psutil==7.2.2
+#6 141.6  + pygments==2.21.0
+#6 141.6  + pytest==9.2.0
+#6 141.6  + pytest-cov==7.1.0
+#6 141.6  + python-dateutil==4.0.0
+#6 141.6  + ruff==0.17.6
+#6 141.6  + tzdata==2026.6
+#6 141.6  + unique-namer==1.6.2
+#6 141.6  + watchdog==7.1.1
+#6 DONE 141.7s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 0.9s done
+#7 exporting manifest sha256:2d32afad6b64e2b9ff9125c224ec206a9fdee6047fbd7926212eb9bb396300e4
+#7 exporting manifest sha256:2d32afad6b64e2b9ff9125c224ec206a9fdee6047fbd7926212eb9bb396300e4 done
+#7 exporting config sha256:44277316937ac0b33decf04a8a9d0611e4ac729cf4cc598f6c24b4feb0e4e3e8 0.1s done
+#7 exporting attestation manifest sha256:3a8a2512675727b0139a82d3720559fee2772f1f84293b16603bda2b6e1a7434 0.0s done
+#7 exporting manifest list sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb
+#7 exporting manifest list sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb done
+#7 naming to moby-dangling@sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb done
+#7 unpacking to moby-dangling@sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb
+#7 unpacking to moby-dangling@sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb 0.3s done
+#7 DONE 1.3s

@@ -1,0 +1,51 @@
+....................
+ERROR: Coverage failure: total of 20 is less than fail-under=85
+                                                                         [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                                             Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------
+src/git_harness/__init__.py                          1      0      0      0   100%
+src/git_harness/__main__.py                          2      2      0      0     0%   3-5
+src/git_harness/cli.py                              49     49     12      0     0%   3-95
+src/git_harness/commands/__init__.py                12     12      0      0     0%   3-15
+src/git_harness/commands/base.py                     6      6      0      0     0%   3-10
+src/git_harness/commands/check.py                   26     26     12      0     0%   3-44
+src/git_harness/commands/config.py                 133    133     70      0     0%   3-261
+src/git_harness/commands/init.py                    53     53     20      0     0%   3-97
+src/git_harness/commands/message.py                 27     27      6      0     0%   3-53
+src/git_harness/commands/prime.py                   11     11      0      0     0%   3-43
+src/git_harness/commands/run.py                     31     31      4      0     0%   3-67
+src/git_harness/commands/stop.py                    38     38      8      0     0%   3-82
+src/git_harness/commands/sync.py                    48     48     14      0     0%   3-115
+src/git_harness/commands/timer.py                   41     41      8      0     0%   3-91
+src/git_harness/commands/watcher.py                 17     17      0      0     0%   3-48
+src/git_harness/configuration.py                   162    162     62      0     0%   3-227
+src/git_harness/defaults.py                         47      4      0      0    91%   54-61
+src/git_harness/delivery.py                         75     55     26      0    20%   32, 43-52, 65-116
+src/git_harness/errors.py                           16      1      0      0    94%   25
+src/git_harness/harnesses/__init__.py                8      1      0      0    88%   18
+src/git_harness/harnesses/base.py                  138     10      8      0    88%   199-218
+src/git_harness/harnesses/claude/__init__.py         0      0      0      0   100%
+src/git_harness/harnesses/claude/adapter.py         21      8      0      0    62%   31, 34, 37, 40, 45, 48, 51, 54
+src/git_harness/harnesses/codex/__init__.py          0      0      0      0   100%
+src/git_harness/harnesses/codex/adapter.py          21      8      0      0    62%   31, 34, 37, 40, 45, 48, 51, 54
+src/git_harness/harnesses/codex/history.py         236     37    112     23    82%   51, 64, 70, 74-76, 83-85, 91-92, 120, 145, 184-185, 209, 215, 218-219, 222, 228, 231-234, 237, 245, 267, 272-273, 275-276, 287, 291, 296, 300, 306, 412
+src/git_harness/harnesses/opencode/__init__.py       0      0      0      0   100%
+src/git_harness/harnesses/opencode/adapter.py       21      8      0      0    62%   31, 34, 37, 40, 45, 48, 51, 54
+src/git_harness/harnesses/pi/__init__.py             0      0      0      0   100%
+src/git_harness/harnesses/pi/adapter.py             21      8      0      0    62%   31, 34, 37, 40, 45, 48, 51, 54
+src/git_harness/history.py                        1379   1036    556     16    20%   141, 146, 149-150, 156, 166, 174, 187, 196-197, 201-206, 210, 214-221, 228, 232-234, 240, 247, 260-261, 270-272, 277, 282, 290, 300, 308-309, 327-328, 336-338, 346, 348, 366-368, 378, 416, 430, 434-436, 440-442, 446-460, 464-471, 475-486, 490-494, 498-499, 503-519, 525-531, 535-547, 551-561, 565-574, 578, 593-632, 646-690, 696-716, 729-741, 744-751, 754-772, 777-885, 897-915, 918-926, 932-933, 938-945, 948-961, 967-990, 995-1000, 1003-1004, 1007-1057, 1060-1092, 1095-1125, 1128-1182, 1185-1225, 1232-1245, 1248-1251, 1254-1268, 1272-1273, 1279-1280, 1283-1290, 1293-1295, 1298-1308, 1311-1362, 1380-1493, 1496-1508, 1519-1543, 1556-1611, 1614-1619, 1655, 1680-1695, 1713-1737, 1740-1743, 1746, 1749-1756, 1759-1764, 1767-1775, 1778-1857, 1860-1870, 1885-1892, 1895-1918, 1923-1936, 1939-1979, 1982-2009, 2012-2018, 2040-2136, 2139-2179, 2193-2237
+src/git_harness/invocation.py                       28     28      4      0     0%   3-82
+src/git_harness/launch.py                          234    234     96      0     0%   3-444
+src/git_harness/options.py                          18     18      2      0     0%   3-53
+src/git_harness/processes.py                       446    373    160      0    12%   66-71, 76-85, 89-100, 106, 110, 116-128, 132-134, 138-145, 149-155, 170-173, 176-177, 184-199, 202-233, 236-258, 263-314, 318-370, 374-375, 379, 392-400, 404, 420-564, 568-582, 595-657, 673-742, 747-748, 751-753, 756-757, 776-805
+src/git_harness/session.py                         354    289    152      0    13%   60, 64, 71-101, 105-110, 114-120, 124-145, 149-152, 158, 169-187, 193, 197-206, 210, 214, 218-221, 225-248, 253-261, 267-302, 306-311, 315-324, 329-366, 378-506, 527-587, 599-614
+src/git_harness/timers.py                          179    179     46      0     0%   3-255
+src/git_harness/tmux.py                             99     99     28      0     0%   3-200
+src/git_harness/validation.py                       62     44     20      0    22%   16-18, 22-24, 28-36, 40, 44-48, 52-55, 60-65, 69-75, 79-83, 87-100
+--------------------------------------------------------------------------------------------
+TOTAL                                             4060   3096   1426     39    20%
+FAIL Required test coverage of 85% not reached. Total coverage: 19.89%
+20 passed in 0.49s

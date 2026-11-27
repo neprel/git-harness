@@ -1,0 +1,71 @@
+...............................................F...FF...                 [100%]
+=================================== FAILURES ===================================
+_ test_import_evidence_is_strict_and_does_not_silently_skip_content[duplicate] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1833/test_import_evidence_is_strict4')
+case = 'duplicate'
+
+    @pytest.mark.parametrize(
+        "case", ["projection", "hash", "cursor", "path_escape", "duplicate", "symlink"]
+    )
+    def test_import_evidence_is_strict_and_does_not_silently_skip_content(tmp_path, case):
+        source = request(tmp_path)
+        native = storage.materialize(source).session
+        path = (
+            storage.native_home(source.environment)
+            / ".git-harness-imports"
+            / (native.session_id + ".json")
+        )
+        value = json.loads(path.read_bytes())
+        if case == "projection":
+            value["projection"]["event_count"] = -1
+        elif case == "hash":
+            value["prefix_sha256"] = "0" * 64
+        elif case == "cursor":
+            value["record_count"] += 1
+        elif case == "path_escape":
+            value["relative_path"] = "sessions/../../outside-" + native.session_id + ".jsonl"
+        if case == "duplicate":
+            path.write_text(json.dumps(value)[:-1] + ',"version":1}')
+        elif case == "symlink":
+            other = path.with_suffix(".saved")
+            path.rename(other)
+            path.symlink_to(other)
+        else:
+            path.write_text(json.dumps(value))
+>       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_storage.py:180: Failed
+_______ test_invalid_budget_and_dry_run_never_publish_native_files[inf] ________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1833/test_invalid_budget_and_dry_ru2')
+timeout = inf
+
+    @pytest.mark.parametrize("timeout", [0, -1, float("inf"), float("nan")])
+    def test_invalid_budget_and_dry_run_never_publish_native_files(tmp_path, timeout):
+        source = replace(request(tmp_path), timeout=timeout)
+>       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_storage.py:187: Failed
+_______ test_invalid_budget_and_dry_run_never_publish_native_files[nan] ________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-1833/test_invalid_budget_and_dry_ru3')
+timeout = nan
+
+    @pytest.mark.parametrize("timeout", [0, -1, float("inf"), float("nan")])
+    def test_invalid_budget_and_dry_run_never_publish_native_files(tmp_path, timeout):
+        source = replace(request(tmp_path), timeout=timeout)
+>       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_storage.py:187: Failed
+=========================== short test summary info ============================
+FAILED tests/unit/test_codex_storage.py::test_import_evidence_is_strict_and_does_not_silently_skip_content[duplicate]
+FAILED tests/unit/test_codex_storage.py::test_invalid_budget_and_dry_run_never_publish_native_files[inf]
+FAILED tests/unit/test_codex_storage.py::test_invalid_budget_and_dry_run_never_publish_native_files[nan]
+3 failed, 53 passed in 0.28s

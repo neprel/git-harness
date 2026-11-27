@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/pty-controller.py", line 78, in <module>
+    initialized = request(1, 'initialize', {'clientInfo': {'name': 'task011_fixture', 'version': '0.0.0'}, 'capabilities': {'experimentalApi': True}})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pty-controller.py", line 76, in request
+    raise TimeoutError('native proxy response deadline')
+TimeoutError: native proxy response deadline

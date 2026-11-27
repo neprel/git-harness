@@ -1,0 +1,27 @@
+{
+  "procps_version": "2:4.0.2-3",
+  "ps_version": "ps from procps-ng 4.0.2",
+  "ps_sha256": "9d20cb2fe16ba1b80b516287fb1df43d23876620266103a78557faf64cda1349",
+  "image": "sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e",
+  "parent_image": "sha256:a8b9d5f730fc1c51ab1bf9722369459d81ade70b11c23cb5925a203743bcbbcd",
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/arm64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--entrypoint",
+    "/usr/local/bin/python",
+    "sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e",
+    "-c",
+    "import json,hashlib,subprocess;from pathlib import Path;print(json.dumps({'procps_version':subprocess.check_output(['dpkg-query','-W','-f=${Version}','procps'],text=True),'ps_version':subprocess.check_output(['/usr/bin/ps','--version'],text=True).strip(),'ps_sha256':hashlib.sha256(Path('/usr/bin/ps').read_bytes()).hexdigest()},indent=2))"
+  ],
+  "container_removed": true,
+  "native_clients_executed": 0
+}

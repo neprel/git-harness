@@ -135,3 +135,24 @@ denial checks. Repeat fresh queue/daemon checks only after preflight; verify all
 owned daemon/child cleanup and container removal. Preserve missing-prerequisite
 failure and earlier TUI/import evidence. Reviewer independently verifies the final
 native results; TASK-018 remains open.
+
+
+### Private history checkpoint and lifecycle investigation, developer/1, 2026-11-28
+
+Codec daa073d and guarded storage86bf6f1 are private building blocks, not a
+completed adapter. Final950 portable tests pass (actual branch87.763%),66 focused,
+Ruff/format, build and29 installed distribution checks pass. Exact final module
+hashes pass actual pinned native storage/readback/resume in fresh audited Linux
+arm64 container; removed. [Findings and reproduction](../../../../probes/TASK-011/findings.md)
+retain failed attempts, source/license provenance and compaction limits. No
+adapter method/capability is advertised; task remains assigned/incomplete.
+
+Native busy queue, idle wake, real import/resume and phased view/unload/restart
+probes are recorded independently. Delayed ownership remains unresolved. An empty
+native writer-lock hardlink witness distinguishes true unload/reload under one
+daemon and passes conservative Linux identity/tamper controls, but is experimental
+only. Callback ordering/timeout and immutable old-generation binding need further
+proof; any neutral contract change requires manager/reviewer/owner process before
+common edits. No native-name common branches or alive-owner relaxation. TASK-006
+owner-log policy and TASK-018 native/all-route gates remain open; root LICENSE
+preserved. No paid inference, new coordination agents/threads or publication.

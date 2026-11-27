@@ -177,3 +177,57 @@ FEATURE-002/005 and accepted history API (including initialize_source=True) befo
 orchestration. Use generic adapters/synthetic tests, no inference/native claims.
 TASK-018 remains open. Current developer thread01a21d03-3f19-7911-80e5-44e8b2cc77cd;
 manager01a21d03-2e07-7d80-91ac-a4ee0cfc3481; reviewer01a21d03-4eaa-7d81-8922-13e0a74fe2ec.
+
+
+## TASK-011 private history checkpoint and lease blocker, 2026-11-28
+
+Current identity/path/thread are unchanged and natively reverified. Manager is
+01a21d03-2e07-7d80-91ac-a4ee0cfc3481; reviewer is
+01a21d03-4eaa-7d81-8922-13e0a74fe2ec. Native communication works; no bootstrap
+wait remains. Use current task files rather than old paused sections above.
+TASK-003/004/005/007/008/009/010 are independently accepted. TASK-006 preserved
+watcher draft remains incomplete awaiting owner's included own-log policy; do not
+restore it wholesale. TASK-018 remains open. TASK-011 is sole implementation,
+still assigned/incomplete; no acceptance/submission or native support claim.
+
+Approved Codex candidate test pin0.165.0/Node22.19 and native ARM64 positive-audit
+infrastructure are committed bdf36bb/68b4757; old sources/fixtures unchanged. Native
+mock-provider probes use ONLY fresh private Docker homes/PIDs/networknone, no
+mounts, real external denial and positive grandchild syscall control before every
+native root command, then full child socket audit. Official offline settings and
+private rejecting proxy never forward upstream. procps and existing locked Python
+dependencies are setup prerequisites only; image metadata/provenance in probes.
+No paid inference, user auth/session/tmux, new coordination agents/threads or
+package publication. Root LICENSE remains owner-modified; never stage it.
+
+Codec daa073d plus guarded storage86bf6f1 are private modules only. Final950 tests
+pass macOS3.12 and actual Linux3.12 (branch87.763%/87.697%),66 focused, Ruff/format,
+uv build and29 installed distribution checks pass. Exact final module hashes pass
+native-product-storage3 real readback/resume/tool-ID-collision/image/incremental
+append; container removed. Native compaction resets prior model context despite
+retaining physical transcript; never claim lossless context. See current
+probes/TASK-011/findings.md for failed attempts, reproduction and provenance.
+
+Adapter.py still empty capabilities/allmethods Unsupported; no generic common
+Codex branches or lifecycle helper exists. Native idle queue/busy delivery,
+consented hooks, view/resume, actual archive/unload and daemon restart probes pass
+independently, but integrated acceptance is not done. Lazy SessionStart requires
+next turn; daemonPID/nativeID/loaded snapshots and current descriptor do not prove
+runtime generation. Ordinary quit/resume/newturn changes native writer inode even
+when loaded snapshots match. Five read-only checks inside one idle view do retain
+one object and leave native namespace unchanged (native-writer-stability2).
+
+Private empty-lock hardlink witness under native coordination distinguishes old
+revoked/new current writer under same daemon. Exact native parent PID/boot/birth/
+executable and kernel FLOCK/FD proof; foreign/tampered evidence refuses. Actual
+End3s timeout kills sleeping4s helper before delayed marker, but full immutable
+old-binding proof and macOS route remain gaps. Native lock cleanup failure may
+allow same inode reacquisition, so candidate is NOT universally monotonic proof.
+probes/TASK-011/lease-contract-candidate.md describes qualified generic lease
+current/revoked/unknown contract and all limits. Manager requires separate neutral
+contract task/review/owner decision before any common change; alive-owner rejection
+must remain now. Logical SID liveness must stay separate from old lease revocation
+(TASK-009 R1). Requested manager direction for fresh-private lock-directory mode
+fault probe, never touching lock/transcript bytes or replacing/unlinking native
+lock paths. Wait for that direction while preserving independent work. No active
+native/test/container sessions remain at this checkpoint.

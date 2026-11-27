@@ -10,6 +10,8 @@ evidence = root / 'probes/TASK-011'
 parser = argparse.ArgumentParser()
 parser.add_argument('script')
 parser.add_argument('destination')
+parser.add_argument('--image')
+parser.add_argument('--python', default='/usr/local/bin/python')
 args = parser.parse_args()
 script = evidence / args.script
 destination = evidence / args.destination
@@ -28,7 +30,8 @@ def run(argv, timeout=60, check=True):
 try:
     provisioning = json.loads((evidence / 'arm64-provision.json').read_text())
     assert provisioning['result'] == 'provisioned_without_client_execution'
-    report['image'] = provisioning['local_image']
+    report['image'] = args.image or provisioning['local_image']
+    report['driver_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     report['source'] = provisioning['source']
     container = run(['docker', 'create', '--platform', 'linux/arm64', '--network', 'none', '--init', '--cpus', '2', '--memory', '2g', '--pids-limit', '256', '--cap-drop', 'ALL', '--cap-add', 'SYS_PTRACE', '--security-opt', 'no-new-privileges', '--workdir', '/workspace/works', '--entrypoint', '/bin/sh', report['image'], '-c', 'exec sleep infinity']).stdout.strip()
     run(['docker', 'start', container])
@@ -37,7 +40,7 @@ try:
     assert inspection['Mounts'] == [] and inspection['HostConfig']['NetworkMode'] == 'none'
     report['mounts'] = []
     report['network'] = 'none'
-    result = run(['docker', 'exec', container, 'env', '-i', 'HOME=/tmp', 'PATH=/usr/local/bin:/usr/bin:/bin', '/usr/local/bin/python', '/tmp/native-probe.py'], timeout=120, check=False)
+    result = run(['docker', 'exec', container, 'env', '-i', 'HOME=/tmp', 'PATH=/usr/local/bin:/usr/bin:/bin', args.python, '/tmp/native-probe.py'], timeout=120, check=False)
     (destination / 'driver.stdout').write_text(result.stdout)
     (destination / 'driver.stderr').write_text(result.stderr)
     run(['docker', 'cp', container + ':/evidence/.', str(destination)], check=False)

@@ -1,0 +1,120 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "86bf6f1"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-storage-r0t75z15/source.tar",
+      "86bf6f1ab571641110fead2537e1cb36288b4d40",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "55ec67c5fb02ed6c37cadce5c3af641a6e22a8ca2566c69ece817f79d1ca7380"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-storage-r0t75z15/source.tar",
+      "55ec67c5fb02ed6c37cadce5c3af641a6e22a8ca2566c69ece817f79d1ca7380:/tmp/source.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "55ec67c5fb02ed6c37cadce5c3af641a6e22a8ca2566c69ece817f79d1ca7380",
+      "tar",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "55ec67c5fb02ed6c37cadce5c3af641a6e22a8ca2566c69ece817f79d1ca7380"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "55ec67c5fb02ed6c37cadce5c3af641a6e22a8ca2566c69ece817f79d1ca7380",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--offline",
+      "--locked",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 1
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "55ec67c5fb02ed6c37cadce5c3af641a6e22a8ca2566c69ece817f79d1ca7380"
+    ],
+    "exit": 0
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "audited_root_invocations": 2,
+  "product_base": "daa073de0528279b101a2010b7d3952c4ec7ff7d",
+  "product_modules": "working tree checkpoint, exact hashes below",
+  "module_sha256": {
+    "history.py": "2c034fd0f635a075e00ad859c2cb172d1543665dfbbc3f8f8338626eb022c5c5",
+    "storage.py": "dbc26557e787e5b29856480acc1f0b0b689f5983bb6b4d17331b926844a5b99c"
+  },
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "import": {
+    "session_id": "56a5fa3d-4b1e-484d-b837-e48d978b77af",
+    "projection": "ProjectionBoundary(canonical_revision=1, event_count=10, last_event_id='10')",
+    "losses": [
+      {
+        "reason": "codex.renamed_tool_identity",
+        "count": 2
+      }
+    ],
+    "private_mode": "0o600"
+  },
+  "exec": {
+    "exit": 0
+  },
+  "result": "failed",
+  "error": "AssertionError()"
+}

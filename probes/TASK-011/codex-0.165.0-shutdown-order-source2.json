@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/session/session.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/core/src/session/session.rs",
+    "git_blob": "9c415e6020965926bb37a00f0018847f075c8ee0",
+    "sha256": "9a97ddc94a43dd42f5b6561dc00c306c564fc622f046b3bc8379d5cf56c55b20"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/session/handlers.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/core/src/session/handlers.rs",
+    "git_blob": "5ded792689cdc7fd179540545d9e792a6d057dab",
+    "sha256": "e24598bddd85d7a3093769ab0a03d0b99257aeef4c1fa3452afd16159dd30d47"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/hook_runtime/executor.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/core/src/hook_runtime/executor.rs",
+    "git_blob": "e779271aa2f3b48e4af884b4620682549d6c8f90",
+    "sha256": "86f2638b8ff7651741d68a735f949ad1d84495cac1754da93f3512d67cb4b997"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/thread-store/src/local/live_writer.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/thread-store/src/local/live_writer.rs",
+    "git_blob": "0fba3f55f8a40cf58b49c91edf33f9e70a25367a",
+    "sha256": "1e11169c69e9126de9708d8dc1506f04783c56628a43237b7fea1de8aa5480b9"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/utils/pty/src/process_group.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/utils/pty/src/process_group.rs",
+    "git_blob": "f403b7e647dbf697b88d14e8f5468dc277da648e",
+    "sha256": "26668450452dd42b4a9a5a61b873e336a2cfe72be33410b9352d72f31e5bcf22"
+  }
+]

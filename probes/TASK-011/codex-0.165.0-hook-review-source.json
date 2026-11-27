@@ -1,0 +1,23 @@
+[
+  {
+    "path": "codex-rs/tui/src/startup_hooks_review.rs",
+    "url": "https://api.github.com/repos/openai/codex/git/blobs/6ad297e20c7cac0e381de1e1934ec1bc7e61e748",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "6ad297e20c7cac0e381de1e1934ec1bc7e61e748",
+    "sha256": "15a7b1ccbd2f045052a6933bb39680168f3e7c78ae2b2baba16112b828ade819"
+  },
+  {
+    "path": "codex-rs/tui/src/snapshots/codex_tui__startup_hooks_review__tests__startup_hooks_review_prompt.snap",
+    "url": "https://api.github.com/repos/openai/codex/git/blobs/fe983254cbcb234a0280e96a0bba0507cd94876c",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "fe983254cbcb234a0280e96a0bba0507cd94876c",
+    "sha256": "8aae9accf02ef494a594aa0cca1a28040c76de4259c38bad15e4f07e3543e863"
+  },
+  {
+    "path": "codex-rs/tui/src/hooks_rpc.rs",
+    "url": "https://api.github.com/repos/openai/codex/git/blobs/52be4da0eff1d83905ea5b7aeaadae4b040739ca",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "52be4da0eff1d83905ea5b7aeaadae4b040739ca",
+    "sha256": "77dc41d222747937507ee86b97df04784a3db1624a4872ed2a43677fcfd69ca6"
+  }
+]

@@ -1,0 +1,12 @@
+{"timestamp":"2026-11-27T21:06:45Z","type":"session_meta","payload":{"session_id":"e5d4d3d3-947b-411d-9d33-fc860fd12df2","id":"e5d4d3d3-947b-411d-9d33-fc860fd12df2","timestamp":"2026-11-27T21:06:45Z","cwd":"/tmp/first-codex/work","originator":"session-migrate","cli_version":"0.165.0","source":"cli","model_provider":"fixture","history_mode":"legacy"}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"event_msg","payload":{"type":"user_message","message":"TASK011_IMPORTED_REPEAT"}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"TASK011_IMPORTED_REPEAT"}]}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"event_msg","payload":{"type":"agent_message","message":"TASK011_IMPORTED_REPLY"}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"TASK011_IMPORTED_REPLY"}]}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"event_msg","payload":{"type":"user_message","message":"TASK011_IMPORTED_REPEAT"}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"TASK011_IMPORTED_REPEAT"}]}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"event_msg","payload":{"type":"agent_message","message":"TASK011_IMPORTED_REPLY"}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"TASK011_IMPORTED_REPLY"}]}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"response_item","payload":{"type":"function_call","name":"read","arguments":"{\"path\":\"synthetic.txt\"}","call_id":"call_task011_import"}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_task011_import","output":"TASK011_IMPORTED_TOOL_RESULT"}}
+{"timestamp":"2026-11-27T21:06:45Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_image","image_url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"}]}}

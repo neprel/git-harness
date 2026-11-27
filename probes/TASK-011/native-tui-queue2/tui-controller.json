@@ -1,0 +1,16 @@
+{
+  "queue": {
+    "exit": 0,
+    "stdout": "Queued message 01a21ed4-840b-7b83-9435-a0ae2e26bcb5 for thread 01a21ed4-8249-7090-9d41-ea7ebc475f75.\n",
+    "stderr": "",
+    "session_id": "01a21ed4-8249-7090-9d41-ea7ebc475f75"
+  },
+  "reply_observed": true,
+  "status": 0,
+  "sent_exit": true,
+  "daemon_stop": {
+    "exit": 0,
+    "stdout": "{\"status\":\"stopped\",\"backend\":\"pid\",\"managedCodexPath\":\"/tmp/first-codex/home/.codex/packages/app-server-daemon/current/bin/codex\",\"managedCodexVersion\":\"0.165.0\",\"socketPath\":\"/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock\",\"cliVersion\":\"0.165.0\"}\n",
+    "stderr": "{\"timestampMs\":1795813574212,\"processPid\":177,\"event\":\"shutdown_requested\",\"details\":{\"pid\":62}}\n"
+  }
+}

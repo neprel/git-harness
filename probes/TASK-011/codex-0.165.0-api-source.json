@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-protocol/src/protocol/v2/thread.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/thread.rs",
+    "git_blob": "79422eba095eb7d0407adba1ee925f471e0f761b",
+    "sha256": "3532f87c9e55c9e539ed3c48c74701a14f4b9e401564b5cbafe624941302755c"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-protocol/src/protocol/v2/thread_data.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/thread_data.rs",
+    "git_blob": "015d813462076fcdff6420f819e5270b53755195",
+    "sha256": "293359f14a1a11da8d54acce7bc69b5756c1d30b5a59e8768f5ce6b4e02edeb1"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-client/src/lib.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/app-server-client/src/lib.rs",
+    "git_blob": "e038e439f69169ed6dff13c15daea9c6f9a6ece5",
+    "sha256": "4e2e15fb5cbd8e9bfa0322e12b579251a89ed1b74007c83cd8512b6a8829b39e"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-client/src/path.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/app-server-client/src/path.rs",
+    "git_blob": "b2d782ecc7df16f8ce86710d5bc079f87c20850a",
+    "sha256": "d8d73364280b595468d60ca6a33ab2d6461013feb0d182d142022d13e0c94f7f"
+  }
+]

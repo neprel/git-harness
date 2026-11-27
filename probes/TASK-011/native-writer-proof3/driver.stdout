@@ -1,0 +1,469 @@
+{
+  "audited_root_invocations": 2,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "exec": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 4,
+  "proxy_requests": [
+    {
+      "method": "CONNECT",
+      "destination": "raw.githubusercontent.com:443",
+      "action": "rejected_without_tunnel"
+    },
+    {
+      "method": "CONNECT",
+      "destination": "raw.githubusercontent.com:443",
+      "action": "rejected_without_tunnel"
+    }
+  ],
+  "rollouts": [
+    "sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl"
+  ],
+  "hook_names": [
+    "SessionStart",
+    "SessionEnd",
+    "SessionStart",
+    "SessionEnd"
+  ],
+  "same_id_hook_phase_observation": {
+    "first_view": {
+      "pid": 43,
+      "arguments": [
+        "--no-alt-screen",
+        "TASK011_TUI_SYNTHETIC_PROMPT"
+      ],
+      "normal_native_fixture_trust": true,
+      "exit": 0,
+      "reply_or_replay_observed": true,
+      "hooks_after_view": [
+        {
+          "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+          "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+          "cwd": "/tmp/first-codex/work",
+          "hook_event_name": "SessionStart",
+          "model": "fixture-model",
+          "permission_mode": "default",
+          "source": "startup"
+        }
+      ]
+    },
+    "before_resume": {
+      "initialize": {
+        "id": 1,
+        "result": {
+          "userAgent": "codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (task011_resume_fixture; 0.0.0)",
+          "codexHome": "/tmp/first-codex/home/.codex",
+          "platformFamily": "unix",
+          "platformOs": "linux"
+        }
+      },
+      "peer": [
+        61,
+        0,
+        0
+      ],
+      "thread": {
+        "id": 2,
+        "result": {
+          "thread": {
+            "id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+            "environments": [
+              {
+                "environmentId": "local",
+                "cwd": "/tmp/first-codex/work",
+                "runtimeWorkspaceRoots": [
+                  "/tmp/first-codex/work"
+                ]
+              }
+            ],
+            "extra": null,
+            "sessionId": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+            "forkedFromId": null,
+            "parentThreadId": null,
+            "preview": "TASK011_TUI_SYNTHETIC_PROMPT",
+            "ephemeral": false,
+            "section": null,
+            "sectionEnteredAt": null,
+            "projectId": null,
+            "historyMode": "paginated",
+            "modelProvider": "fixture",
+            "model": "fixture-model",
+            "reasoningEffort": null,
+            "createdAt": 1795819461,
+            "updatedAt": 1795819462,
+            "recencyAt": 1795819462,
+            "status": {
+              "type": "idle"
+            },
+            "path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+            "cwd": "/tmp/first-codex/work",
+            "cliVersion": "0.165.0",
+            "originator": "codex-tui",
+            "source": "vscode",
+            "canAcceptDirectInput": true,
+            "threadSource": "user",
+            "agentNickname": null,
+            "agentRole": null,
+            "gitInfo": null,
+            "name": null,
+            "daybreakEnabled": null,
+            "turns": []
+          },
+          "readState": {
+            "firstUnread": {
+              "type": "turn",
+              "turnId": "01a21f2e-5d7a-7722-a4e1-7ceabda352b0"
+            },
+            "revision": "e4204d54-3b02-4b94-98a1-cf524169c73a"
+          }
+        }
+      },
+      "loaded": {
+        "id": 3,
+        "result": {
+          "data": [
+            "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+            "01a21f2e-5e52-7821-81c2-bf2aac7e5ebb"
+          ],
+          "nextCursor": null
+        }
+      }
+    },
+    "old_writer": {
+      "home": "/tmp/first-codex/home/.codex",
+      "native_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+      "native_path": "/tmp/first-codex/home/.codex/thread-writer-locks/01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.lock",
+      "coordinator": [
+        86,
+        578874
+      ],
+      "peer": {
+        "pid": 61,
+        "boot": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+        "start": "19918580",
+        "exe_sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+      },
+      "object": [
+        86,
+        578875
+      ],
+      "witness": "/evidence/writer-proof/before-unload-4d0787de68854b93a8a86720565c4db8",
+      "device": 86,
+      "inode": 578875
+    },
+    "old_writer_before_unload": {
+      "writer_lock_held": true,
+      "classification": "current"
+    },
+    "negative_proof_checks": {
+      "wrong_boot": "unknown",
+      "wrong_birth": "unknown",
+      "wrong_executable": "unknown",
+      "wrong_object": "unknown",
+      "wrong_coordinator": "unknown",
+      "foreign_witness": "unknown",
+      "symlink_witness": "unknown",
+      "replaced_witness": "unknown"
+    },
+    "unload": {
+      "archive": {
+        "id": 2,
+        "result": {}
+      },
+      "loaded_after_archive": {
+        "id": 3,
+        "result": {
+          "data": [
+            "01a21f2e-5e52-7821-81c2-bf2aac7e5ebb"
+          ],
+          "nextCursor": null
+        }
+      },
+      "unarchive": {
+        "id": 4,
+        "result": {
+          "thread": {
+            "id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+            "environments": null,
+            "extra": null,
+            "sessionId": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+            "forkedFromId": null,
+            "parentThreadId": null,
+            "preview": "TASK011_TUI_SYNTHETIC_PROMPT",
+            "ephemeral": false,
+            "section": null,
+            "sectionEnteredAt": null,
+            "projectId": null,
+            "historyMode": "paginated",
+            "modelProvider": "fixture",
+            "model": "fixture-model",
+            "reasoningEffort": null,
+            "createdAt": 1795819461,
+            "updatedAt": 1795819464,
+            "recencyAt": 1795819462,
+            "status": {
+              "type": "notLoaded"
+            },
+            "path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+            "cwd": "/tmp/first-codex/work",
+            "cliVersion": "0.165.0",
+            "originator": "codex-tui",
+            "source": "vscode",
+            "canAcceptDirectInput": null,
+            "threadSource": "user",
+            "agentNickname": null,
+            "agentRole": null,
+            "gitInfo": null,
+            "name": null,
+            "daybreakEnabled": null,
+            "turns": []
+          }
+        }
+      },
+      "peer": [
+        61,
+        0,
+        0
+      ],
+      "hooks_after_archive": [
+        {
+          "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+          "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+          "cwd": "/tmp/first-codex/work",
+          "hook_event_name": "SessionStart",
+          "model": "fixture-model",
+          "permission_mode": "default",
+          "source": "startup"
+        },
+        {
+          "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+          "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+          "cwd": "/tmp/first-codex/work",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        }
+      ]
+    },
+    "old_writer_after_unload": {
+      "writer_lock_held": false,
+      "classification": "revoked"
+    },
+    "second_view": {
+      "pid": 156,
+      "arguments": [
+        "resume",
+        "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+        "--no-alt-screen",
+        "TASK011_AFTER_RESUME"
+      ],
+      "exit": 0,
+      "reply_or_replay_observed": true,
+      "hooks_after_view": [
+        {
+          "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+          "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+          "cwd": "/tmp/first-codex/work",
+          "hook_event_name": "SessionStart",
+          "model": "fixture-model",
+          "permission_mode": "default",
+          "source": "startup"
+        },
+        {
+          "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+          "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+          "cwd": "/tmp/first-codex/work",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        {
+          "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+          "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+          "cwd": "/tmp/first-codex/work",
+          "hook_event_name": "SessionStart",
+          "model": "fixture-model",
+          "permission_mode": "default",
+          "source": "resume"
+        }
+      ]
+    },
+    "after_resume": {
+      "initialize": {
+        "id": 1,
+        "result": {
+          "userAgent": "codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (task011_resume_fixture; 0.0.0)",
+          "codexHome": "/tmp/first-codex/home/.codex",
+          "platformFamily": "unix",
+          "platformOs": "linux"
+        }
+      },
+      "peer": [
+        61,
+        0,
+        0
+      ],
+      "thread": {
+        "id": 2,
+        "result": {
+          "thread": {
+            "id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+            "environments": [
+              {
+                "environmentId": "local",
+                "cwd": "/tmp/first-codex/work",
+                "runtimeWorkspaceRoots": [
+                  "/tmp/first-codex/work"
+                ]
+              }
+            ],
+            "extra": null,
+            "sessionId": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+            "forkedFromId": null,
+            "parentThreadId": null,
+            "preview": "TASK011_TUI_SYNTHETIC_PROMPT",
+            "ephemeral": false,
+            "section": null,
+            "sectionEnteredAt": null,
+            "projectId": null,
+            "historyMode": "paginated",
+            "modelProvider": "fixture",
+            "model": "fixture-model",
+            "reasoningEffort": null,
+            "createdAt": 1795819461,
+            "updatedAt": 1795819465,
+            "recencyAt": 1795819464,
+            "status": {
+              "type": "idle"
+            },
+            "path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+            "cwd": "/tmp/first-codex/work",
+            "cliVersion": "0.165.0",
+            "originator": "codex-tui",
+            "source": "vscode",
+            "canAcceptDirectInput": true,
+            "threadSource": "user",
+            "agentNickname": null,
+            "agentRole": null,
+            "gitInfo": null,
+            "name": null,
+            "daybreakEnabled": null,
+            "turns": []
+          },
+          "readState": {
+            "firstUnread": {
+              "type": "turn",
+              "turnId": "01a21f2e-5d7a-7722-a4e1-7ceabda352b0"
+            },
+            "revision": "9058a04d-cf07-41fb-b8ed-08a200903df2"
+          }
+        }
+      },
+      "loaded": {
+        "id": 3,
+        "result": {
+          "data": [
+            "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+            "01a21f2e-5e52-7821-81c2-bf2aac7e5ebb",
+            "01a21f2e-695b-79c3-8dab-dc2e6aeec64e"
+          ],
+          "nextCursor": null
+        }
+      }
+    },
+    "new_writer": {
+      "home": "/tmp/first-codex/home/.codex",
+      "native_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+      "native_path": "/tmp/first-codex/home/.codex/thread-writer-locks/01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.lock",
+      "coordinator": [
+        86,
+        578874
+      ],
+      "peer": {
+        "pid": 61,
+        "boot": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+        "start": "19918580",
+        "exe_sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+      },
+      "object": [
+        86,
+        578917
+      ],
+      "witness": "/evidence/writer-proof/after-reload-f77b2cdd9d6b4e8db878c9233a4ad450",
+      "device": 86,
+      "inode": 578917
+    },
+    "new_writer_state": {
+      "writer_lock_held": true,
+      "classification": "current"
+    },
+    "daemon_stop": {
+      "exit": 0,
+      "stdout": "{\"status\":\"stopped\",\"backend\":\"pid\",\"managedCodexPath\":\"/tmp/first-codex/home/.codex/packages/app-server-daemon/current/bin/codex\",\"managedCodexVersion\":\"0.165.0\",\"socketPath\":\"/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock\",\"cliVersion\":\"0.165.0\"}\n",
+      "stderr": "{\"timestampMs\":1795819466542,\"processPid\":271,\"event\":\"shutdown_requested\",\"details\":{\"pid\":61}}\n"
+    },
+    "hooks_after_stop": [
+      {
+        "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+        "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+        "cwd": "/tmp/first-codex/work",
+        "hook_event_name": "SessionStart",
+        "model": "fixture-model",
+        "permission_mode": "default",
+        "source": "startup"
+      },
+      {
+        "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+        "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+        "cwd": "/tmp/first-codex/work",
+        "hook_event_name": "SessionEnd",
+        "reason": "other"
+      },
+      {
+        "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+        "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+        "cwd": "/tmp/first-codex/work",
+        "hook_event_name": "SessionStart",
+        "model": "fixture-model",
+        "permission_mode": "default",
+        "source": "resume"
+      },
+      {
+        "session_id": "01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1",
+        "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-44-21-01a21f2e-5d2e-7cc2-b12a-f33e8553b0c1.jsonl",
+        "cwd": "/tmp/first-codex/work",
+        "hook_event_name": "SessionEnd",
+        "reason": "other"
+      }
+    ],
+    "remaining_owned_native": [
+      {
+        "pid": 88,
+        "executable": "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+        "argv": [
+          "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+          "app-server",
+          "daemon",
+          "pid-update-loop",
+          ""
+        ],
+        "start_ticks": "19918600",
+        "terminated": true
+      }
+    ]
+  },
+  "result": "passed"
+}
