@@ -189,3 +189,7 @@ Manager coordinated the proposed private launch intent with developer and review
 ## TASK-009 submission and TASK-010 assignment, 2026-11-27
 
 Developer submitted TASK-009 product `8bd0f11` at `f2d33b9`: 680 portable macOS/Linux passes, actual branch 86.96%/86.86%, lint/build and 23 distribution checks, synthetic-only/no native claim. Independent review is pending. TASK-010 is assigned to developer/1 because TASK-003/TASK-005 are accepted, after a short deterministic existing TASK-018 branch-gate boundary check. Reviewer uses isolated exact revision while TASK-010 changes proceed. TASK-006 remains an incomplete preserved draft awaiting owner log-file policy; TASK-018 native gates remain open.
+
+## TASK-010 hook pinning and TASK-009 handoff review, 2026-11-27
+
+Absolute installed Python/module invocation can meet the cached/installed hook path requirement, but manager requires expected-version validation at hook runtime before operations; config-time version checking alone does not prevent later environment upgrades. Keep native integration construction in adapters, deterministic bounded guards, isolated package resolution and no new public flags/environment aliases. Reviewer also reported a potential TASK-009 stale-preflight race when old local owner is dead but old native server became active: run-initiated replacement still needs fresh old-native verification regardless of dead/unknown local proof. Formal review finding is pending. Developer/reviewer coordinate a safe TASK-010 boundary for any returned correction.
