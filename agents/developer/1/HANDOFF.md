@@ -108,3 +108,23 @@ open for native gates. Old processes-draft.py is historical/unverified probe cod
 current implementation is in works/. Root LICENSE is owner-modified and unstaged.
 Prioritize any returned TASK-005 correction. Continue eligible assigned work under
 manager scheduling; no new agents, threads, paid inference or publication.
+
+
+## TASK-008 submitted and TASK-006 next, 2026-11-27
+
+TASK-005 is independently accepted. TASK-008 final product c10da1c (initial
+3675311, directory durability cb8b420) is submitted to original reviewer/1 at
+tasks/review/reviewer/1/TASK-008.md. Evidence probes/TASK-008/findings.md and
+verification.json: macOS 3.12.13 and actual Docker Linux aarch64 3.12.12 both
+pass 555 portable tests, zero skips, one native deselection; branch coverage
+85.86%/85.73%. Linux 106 focused tests and Ruff pass; host lint/format/workflows,
+builds and 23 distribution checks pass. Final wheel matches source. Linux tests
+ran without host mounts or bridge network and the container was removed. Earlier
+successful revisions and one dependency-setup timeout remain separate evidence.
+
+TASK-006 is assigned next by manager/1 at tasks/work/developer/1/TASK-006.md.
+Start after TASK-008 review submission notification. Only requirements/source
+were read while verification ran; no watcher implementation started. Prioritize
+returned TASK-008 corrections at a safe separate boundary. TASK-007/010 remain
+unassigned. TASK-018 remains open; native adapters unsupported. Root LICENSE is
+owner-modified and unstaged. No new agents/threads, inference or publication.

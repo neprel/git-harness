@@ -1,0 +1,1 @@
+Final c10da1c attempt: locked uv dependency preparation exceeded its 180-second setup timeout before any test ran. Container was removed in finally. This is incomplete verification, not a test pass. Retry uses a 420-second setup budget; product revision, image and test timeouts remain unchanged.

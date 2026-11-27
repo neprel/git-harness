@@ -1,0 +1,17 @@
+{
+  "task": "TASK-008",
+  "revision": "c10da1ce215dca8f0f5e2397211ae85e2aaa0e2d",
+  "image": "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "host_source_writable_mounts": false,
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "result": "incomplete",
+  "image_id": "sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "image_architecture": "arm64",
+  "image_os": "linux",
+  "image_repo_digests": [
+    "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58"
+  ],
+  "snapshot_sha256": "b209806fb6e864ce7172c5ee333588faa5e94d6f5eac6b1fbd3f12f179257b0e",
+  "container_removed": true
+}

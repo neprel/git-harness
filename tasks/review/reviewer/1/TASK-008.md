@@ -20,16 +20,16 @@ Implement the shared portable event model, JSONL storage, index, checkpoints, ro
 
 ## Acceptance criteria
 
-- [ ] 256 KiB and UTC date rotation tested, including large record and rollback.
-- [ ] Imported prefixes never duplicate; repeated identical text preserved.
-- [ ] Interrupted writes recover safely or report conflict.
-- [ ] No automatic truncation, compression or LLM calls.
+- [x] 256 KiB and UTC date rotation tested, including large record and rollback.
+- [x] Imported prefixes never duplicate; repeated identical text preserved.
+- [x] Interrupted writes recover safely or report conflict.
+- [x] No automatic truncation, compression or LLM calls.
 
-- [ ] No native harness format parsing or writing in shared works/src/git_harness/history.py.
+- [x] No native harness format parsing or writing in shared works/src/git_harness/history.py.
 
-- [ ] Test 256K rotation default, override, empty and invalid GIT_HARNESS_HISTORY_MAX_SIZE.
+- [x] Test 256K rotation default, override, empty and invalid GIT_HARNESS_HISTORY_MAX_SIZE.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
 ## Execution
 
@@ -42,6 +42,21 @@ Version-1 serialization/storage mapping is defined before product code in
 reference files and LICENSE were retrieved at the reviewed pin and verified
 against TASK-001 hashes; reference.json records provenance. No requirement or
 native interface change. Product storage implementation and verification follow.
+
+### Submission, developer/1, 2026-11-27
+
+Implemented at 3675311, with directory durability cb8b420 and persisted cursor
+coverage c10da1c. Pre-code mapping db5d8e8 remains authoritative for version 1.
+[Findings and reproduction](../../../../probes/TASK-008/findings.md) link pinned
+neutral-source attribution, fault/recovery cases and platform evidence;
+[verification.json](../../../../probes/TASK-008/verification.json) records exact
+revision/interpreters/artifacts. 555 portable tests pass on macOS and disposable
+Docker Linux, zero skips, one native deselection; actual branch coverage
+85.86%/85.73%. Linux 106 focused tests pass. Ruff/format/workflow lint, builds,
+source/wheel equality and 23 clean distribution checks pass. No native format
+parsing, dependencies or inference were added. Sync/run/native acceptance remain
+later tasks; TASK-018 is open. Root LICENSE is preserved unstaged. Submitted to
+original reviewer/1 for independent acceptance.
 
 ## Review
 
