@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 product `8bd0f11` is returned to original developer/1 for two ownership corrections; TASK-010 remains assigned at a clean boundary. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 corrections `b3f6e70` are resubmitted to original reviewer/1 (`94673a7`); TASK-010 is the active developer implementation. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -197,3 +197,7 @@ Absolute installed Python/module invocation can meet the cached/installed hook p
 ## TASK-009 formal round 1 return, 2026-11-27
 
 Reviewer returned TASK-009 to original developer/1: R1 valid run/init handoff with dead local proof skips fresh old-native verification; R2 absent agent.json skips the active/unknown canonical source before destination materialization. Both reproduced P1 findings are recorded in `probes/TASK-009/review.md`. Current requirements already require fail-closed ownership; no scope/dependency change. TASK-010 is at a clean no-product-edit boundary, so prioritize TASK-009 fixes and verified resubmission before resuming configuration work. Original reviewer remains assigned. TASK-006 owner-log decision and TASK-018 remain pending.
+
+## TASK-009 corrected submission and TASK-010 continuation, 2026-11-27
+
+Developer returned R1/R2 correction `b3f6e70` to original reviewer/1 at `94673a7`. Exact-commit macOS/Linux evidence reports 708 passes, actual branch 87.20%/87.11%, lint/build and 23 distribution checks. Original reproduction now refuses both unsafe transitions with zero R2 destination writes. Evidence: `probes/TASK-009/round2/report.md`. Independent acceptance is pending. TASK-010 resumes as sole implementation; future corrections retain priority at a safe separate boundary. TASK-006 policy and TASK-018 native gates remain open.
