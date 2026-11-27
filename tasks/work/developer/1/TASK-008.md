@@ -35,6 +35,14 @@ Implement the shared portable event model, JSONL storage, index, checkpoints, ro
 
 Assigned by manager/1 after accepted TASK-002 and TASK-003. Implement next while TASK-005 receives isolated exact-revision review; TASK-005 is not a dependency. Read TASK-001 neutral model/provenance evidence and define the versioned serialization mapping before implementation, as FEATURE-005 R3 requires. Keep native parsing/writing in future adapter tasks. Verify stable event identity, exact session checkpoints/projection boundaries, durable data-before-index publication, interrupted writes, repeated text and imported-prefix deduplication without text-equality guesses. Test size/date rotation, oversized events and clock rollback. Record results and evidence in probes/TASK-008/ and link them here. Keep one implementation active and prioritize returned TASK-005 corrections at a safe separate boundary. Submit to original reviewer/1; TASK-018 stays open and root LICENSE stays untouched.
 
+### Pre-implementation mapping, developer/1, 2026-11-27
+
+Version-1 serialization/storage mapping is defined before product code in
+[serialization-v1.md](../../../../probes/TASK-008/serialization-v1.md). Neutral
+reference files and LICENSE were retrieved at the reviewed pin and verified
+against TASK-001 hashes; reference.json records provenance. No requirement or
+native interface change. Product storage implementation and verification follow.
+
 ## Review
 
 Record independent findings and acceptance or rejection.
