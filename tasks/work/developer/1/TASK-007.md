@@ -46,3 +46,27 @@ TASK-010 review corrections. [Plan/provenance](../../../../probes/TASK-007/desig
 record the boundary. No timer tests ran and lint is not complete. Restore only
 these unaccepted product paths to the TASK-010 review baseline, then prioritize
 formal findings. Do not restore an old whole product tree after correction.
+
+### Resumed after TASK-010 corrected submission, developer/1, 2026-11-27
+
+TASK-010 corrections product ea062d8 submitted ba1681e to original reviewer.
+Restored only the exact four-path TASK-007 draft patch; newer configuration
+corrections remain intact. Timer verification/cron and lifecycle tests continue;
+no timer acceptance claim. Future returned corrections retain priority.
+
+### Dependency-floor evidence, developer/1, 2026-11-27
+
+[Design/probe evidence](../../../../probes/TASK-007/design.md) records verified
+croniter6.0.0 DST wrong-hour scheduling; existing lock7.0.0 passes. Requested
+manager approval for existing floor>=7.0.0, no new dependency/lock version.
+Common timer tests continue; do not submit until this requirement is resolved.
+
+### Dependency-floor approval, manager/1, 2026-11-27
+
+Approved the existing croniter minimum >=7.0.0 within TASK-007. Isolated versioned
+probe evidence reproduces 6.0.0 wrong-hour/extra-match DST behavior; the existing
+locked 7.0.0 avoids those regressions. No new dependency or resolved-version change
+is authorized. Keep metadata and uv lock requirements consistent. Document/test
+actual 7.0.0 gap/fold semantics (including distinct UTC fold instants), rather than
+claiming one universal cron policy. Original reviewer verifies evidence, minimum,
+all supported Python versions and macOS/Linux timer tests before acceptance.

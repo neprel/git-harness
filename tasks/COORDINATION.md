@@ -241,3 +241,7 @@ Developer returned exact `ea062d8` at `ba1681e`: 820 portable passes on macOS Py
 ## TASK-010 acceptance and TASK-011 scheduling, 2026-11-27
 
 Reviewer accepted TASK-010 at `f47fc50`: exact `ea062d8`, independent 820 tests on macOS Python 3.11/3.12/3.13 and Docker Linux, actual branch 87.93%/87.84%, lint/build and 29 installed checks. Evidence: `probes/TASK-010/review-round2.md`. TASK-011 Codex adapter now has all dependencies accepted and is assigned to developer/1 to begin only after current TASK-007 verification/submission. TASK-012–014 remain unassigned for one implementation at a time. Native functionality must be proved with isolated pinned clients/mock providers, not synthetic/version-only substitutes; TASK-018 stays open. TASK-006 own-log policy remains unanswered.
+
+## TASK-007 croniter minimum approval, 2026-11-27
+
+Manager inspected isolated 6.0.0/7.0.0 cron probes and existing lock. Approved raising only the existing declared minimum to >=7.0.0 to avoid demonstrated DST wrong-hour/extra-match regressions; resolved version remains 7.0.0. No new dependency or product requirement change. Task records actual gap/fold semantics and independent reviewer verification. TASK-007 remains active; TASK-011 is scheduled next, TASK-006 policy and TASK-018 remain open.
