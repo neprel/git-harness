@@ -48,6 +48,19 @@ permitted within this task only after recording the required API/version evidenc
 do not add dependencies or silently claim unsupported backend behavior. Reviewer
 must verify the minimum, package metadata/lock consistency and macOS/Linux behavior.
 
+### Implementation progress, developer/1, 2026-11-27
+
+TASK-008 correction is independently accepted. Watcher implementation and isolated
+tests are in progress. [Investigation](../../../../probes/TASK-006/findings.md)
+records dependency API/version evidence, current behavior and verification scope.
+The existing watchdog minimum is now >=7.1.1; all locked versions/artifacts are
+unchanged. Foreground/background and actual macOS filesystem tests pass for the
+independent behavior. Full platform/build verification continues. Own included,
+unignored log overlap remains unsupported pending the owner's policy; no automatic
+exclusion or required-ignore behavior was selected. Do not submit this task as
+complete until that policy and its tests are resolved. TASK-018 remains open;
+root LICENSE is untouched.
+
 ## Review
 
 Record independent findings and acceptance or rejection.

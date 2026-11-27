@@ -1,0 +1,23 @@
+{
+  "task": "TASK-006",
+  "status": "pre-implementation read-only dependency inspection",
+  "watchdog_version": "7.1.1",
+  "events_lost_type": "events_lost",
+  "events_lost_documents_linux_reconciliation": true,
+  "macos_native_loss_flags": {
+    "must_scan_subdirs": true,
+    "is_user_dropped": true,
+    "is_kernel_dropped": true,
+    "is_root_changed": true
+  },
+  "reference_sha256": {
+    "events.py": "37400f5dc1c3fa926584ee93d922ba40f9a36fbb2f44ebd6fa5f534d27ca385a",
+    "observers/inotify.py": "2454f3fcaaa4621d4638643a3cfb3cae62c2420dc0fb643486e982046187c06e",
+    "observers/fsevents.py": "f602ec3a805c91073edf22eb988fb4d81c2ad6acd73f7a81e406a06eba1a85fb"
+  },
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "official_release": "https://github.com/gorakhargosh/watchdog/releases/tag/v7.1.1",
+  "api_introduction_version": "7.1.1",
+  "minimum_justification": "The official v7.1.1 release introduces EventsLostEvent and on_events_lost after inotify watch repair; earlier allowed versions cannot provide this required overflow signal."
+}

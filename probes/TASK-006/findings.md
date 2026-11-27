@@ -1,0 +1,47 @@
+# TASK-006 investigation
+
+TASK-008 is independently accepted after correction f817599. TASK-006 is in
+progress; dependencies TASK-004/TASK-005 are accepted. Own-log overlap policy is
+still pending with the owner, so this task is not submitted or complete.
+
+Local locked watchdog 7.1.1 source and runtime introspection are recorded in
+[watchdog-inspection.json](watchdog-inspection.json). Its public EventsLostEvent
+docstring specifies Linux kernel overflow notification after recursive-watch
+recovery. The macOS native event type exposes must_scan_subdirs, is_user_dropped,
+is_kernel_dropped and is_root_changed; FSEventsEmitter.queue_events does not map
+those into EventsLostEvent. Its suppress_history option defaults false; explicit
+suppression is needed to avoid startup replay. The [official v7.1.1 release](https://github.com/gorakhargosh/watchdog/releases/tag/v7.1.1)
+introduces the lost-event notification after inotify repair. This justifies a
+minimum of 7.1.1 for the existing dependency, matching the unchanged locked version.
+These are dependency observations,
+not implemented or tested product behavior.
+
+Reproduce from works/: use `uv run --locked python` with importlib.metadata,
+inspect.getsource/getdoc and dir(watchdog.observers.fsevents._fsevents.NativeEvent).
+Read events.py and observers/{inotify,fsevents}.py under the installed watchdog
+package; inspect Linux source without importing its libc-specific module on macOS.
+The JSON hashes bind the inspected source. No native harness, inference or user
+transcript was accessed.
+
+Pending implementation choices: preserve original watcher cwd in detached startup,
+normalize execution configuration for duplicate leases, use bounded pending batches
+and monotonic deadlines, handle native lost-event signals and watch-root recreation.
+Manager permitted a justified minimum correction for the existing watchdog
+dependency. The lower bound is now >=7.1.1; [dependency-bound.json](dependency-bound.json)
+verifies every locked version/artifact is unchanged and only root requirement
+metadata differs semantically. Own included/unignored log overlap remains disabled
+through the prior unsupported path; no exclusion or required-ignore policy is
+selected. Logs outside the watched set or explicitly ignored by the user append
+through the shared foreground/background helpers without detached duplication.
+
+Independent implementation now includes hidden/component globs and normalized
+move endpoints, bounded monotonic batching/rescan, native lost-event/root-rebind
+handling, periodic availability and exact-owner checks, deferred delivery,
+uncertain-admission exit, original-cwd detached startup, duplicate leases and
+bounded observer cleanup. Shared WorkerSession uses the accepted delivery service.
+An explicit bootstrap passes through the accepted worker handshake. Actual macOS
+watchdog/process tests cover filesystem changes, hidden/moved/excluded paths,
+root recreation, foreground Ctrl+C, detached duplicates/cwd, busy/unknown recovery,
+uncertain admission, startup exit codes and append logs. Final platform/build
+verification is pending; no native harness or Linux support claim follows from
+these macOS/synthetic results.
