@@ -70,3 +70,22 @@ The submitted Docker evidence pins exact product/image and has no mounts or test
 networks, with 680 passes and container removal. A separate independent exact-
 snapshot Docker rerun is in progress; results will be retained separately and do
 not resolve either reproduced guard defect. TASK-018/native gates remain open.
+
+## Completed independent Linux rerun
+
+The isolated pinned-image rerun completed successfully: 680 portable tests on
+Linux aarch64/Python 3.12.12, zero skips/one native deselection; actual branch
+coverage 86.86%, combined coverage 92.47%; Ruff passes. Exact image and Git snapshot
+digests match executor evidence. No mounts or connected test networks; container
+removal is confirmed. This leaves R1/R2 unchanged.
+
+Retained separately as review-round1-linux-*:
+[verification](review-round1-linux-verification.json),
+[commands](review-round1-linux-commands.json),
+[coverage](review-round1-linux-coverage.json),
+[portable](review-round1-linux-portable.log),
+[Ruff](review-round1-linux-ruff.log), [sync](review-round1-linux-sync.log).
+Only EVIDENCE was redirected when rerunning the submitted Docker driver; no
+executor evidence or product code was changed. The saved independent reproduction
+script resolves the repository-only test helper from the documented works/ cwd;
+both findings reproduce through that script after correcting its import path.
