@@ -1,0 +1,19 @@
+{
+  "task": "TASK-010",
+  "task_complete": false,
+  "verified": false,
+  "reason": "preserved before priority TASK-009 R3 review correction",
+  "base": "b3f6e70ccc28b126019283b46a26f491b25d6e65",
+  "draft": "2bc9408613bd6a21089aa54fb0f28d87ea90383c",
+  "paths": {
+    "works/src/git_harness/configuration.py": "a79fb3933a39562f848ae7a8f23adca9823aa89add68bf4a7e1466c29232a78c",
+    "works/src/git_harness/invocation.py": "152002bf71e563d0a715bdcf2a60a6d7d910a59e7d72db9362ac42d7ef459596",
+    "works/src/git_harness/commands/prime.py": "a8ea3cd8c6e1ff275477c88b27509dc862c5cc65d1894774c25221919bcdcde7"
+  },
+  "limitations": [
+    "No config command implementation or tests yet",
+    "Guard embedded string still needs lint line wrapping",
+    "Review empty-existing JSON and dangling parent symlink handling before reuse",
+    "No config installation performed"
+  ]
+}

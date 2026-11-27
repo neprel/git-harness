@@ -1,0 +1,312 @@
+diff --git a/works/src/git_harness/commands/prime.py b/works/src/git_harness/commands/prime.py
+index d75ebb3..4434d06 100644
+--- a/works/src/git_harness/commands/prime.py
++++ b/works/src/git_harness/commands/prime.py
+@@ -2,7 +2,33 @@
+ 
+ from argparse import ArgumentParser, Namespace
+ 
+-from ..errors import not_implemented
++from ..errors import ExitCode
++
++PRIME = """# Git Harness
++
++Targets default to `.`. Use a directory or its agent.json file.
++
++```sh
++uvx git-harness init
++uvx git-harness check --target PATH
++uvx git-harness run --harness codex
++uvx git-harness message --target PATH --from . "TEXT"
++uvx git-harness watcher --path "tasks/**/*.md" -b
++uvx git-harness timer --every 1m -b
++uvx git-harness stop
++uvx git-harness sync --harness claude
++uvx git-harness config --config-dir .
++uvx git-harness prime
++uvx git-harness --help
++```
++
++Workers run in the foreground unless `--background` (`-b`) is set. Stop ends
++workers, not the harness. Run is interactive. Use `--from .` when a reply is
++needed; reply with the received `from` value as `--target`. Transport acceptance
++does not prove the agent processed a message. Explicit sync enables history;
++review privacy before transferring context. Native capabilities require verified
++adapters and trusted lifecycle integration.
++"""
+ 
+ 
+ class PrimeCommand:
+@@ -13,4 +39,5 @@ class PrimeCommand:
+         pass
+ 
+     def execute(self, args: Namespace) -> int:
+-        return not_implemented(self.name)
++        print(PRIME, end="")
++        return ExitCode.SUCCESS
+diff --git a/works/src/git_harness/configuration.py b/works/src/git_harness/configuration.py
+new file mode 100644
+index 0000000..3970967
+--- /dev/null
++++ b/works/src/git_harness/configuration.py
+@@ -0,0 +1,170 @@
++"""Harness-neutral configuration edits and selective ownership operations."""
++
++import copy
++import json
++import os
++import re
++import stat
++import tempfile
++from collections.abc import Callable, Sequence
++from dataclasses import dataclass
++from pathlib import Path
++
++from .errors import ExitCode, GitHarnessError
++
++
++def invalid(message="configuration is invalid"):
++    return GitHarnessError("invalid_configuration", message, ExitCode.INVALID)
++
++
++def conflict(message="configuration changed during installation"):
++    return GitHarnessError("configuration_conflict", message, ExitCode.CONFLICT)
++
++
++def _existing(path: Path):
++    if not path.exists():
++        if path.is_symlink():
++            raise invalid("configuration has a dangling symlink")
++        return None, None
++    if not path.is_file():
++        raise invalid("configuration must be a regular file")
++    return path.read_bytes(), stat.S_IMODE(path.stat().st_mode)
++
++
++@dataclass(frozen=True)
++class FileEdit:
++    """Byte-preserving no-op; atomic referent replacement preserves symlink objects."""
++
++    path: Path
++    destination: Path
++    before: bytes | None
++    after: bytes
++    mode: int | None
++
++    @classmethod
++    def text(cls, path: Path, update: Callable[[str], str]):
++        path = path.absolute()
++        before, mode = _existing(path)
++        try:
++            text = before.decode("utf-8") if before is not None else ""
++            after = update(text).encode("utf-8")
++        except (UnicodeError, ValueError, TypeError) as error:
++            raise invalid("configuration must contain valid UTF-8 text") from error
++        return cls(path, path.resolve(), before, after, mode)
++
++    @classmethod
++    def bytes(cls, path: Path, after: bytes):
++        path = path.absolute()
++        before, mode = _existing(path)
++        if not isinstance(after, bytes):
++            raise invalid("configuration resource must contain bytes")
++        return cls(path, path.resolve(), before, after, mode)
++
++    @property
++    def action(self):
++        return (
++            "unchanged"
++            if self.before == self.after
++            else ("create" if self.before is None else "update")
++        )
++
++    def validate(self):
++        if self.path.resolve() != self.destination or _existing(self.path) != (
++            self.before,
++            self.mode,
++        ):
++            raise conflict()
++        for parent in self.destination.parents:
++            if parent.exists() and not parent.is_dir():
++                raise invalid("configuration parent must be a directory")
++
++    def apply(self):
++        self.validate()
++        if self.action == "unchanged":
++            return
++        self.destination.parent.mkdir(parents=True, exist_ok=True)
++        descriptor, temporary = tempfile.mkstemp(
++            prefix=".git-harness-config-", dir=self.destination.parent
++        )
++        try:
++            with os.fdopen(descriptor, "wb") as output:
++                if self.mode is not None:
++                    os.fchmod(output.fileno(), self.mode)
++                output.write(self.after)
++                output.flush()
++                os.fsync(output.fileno())
++            self.validate()
++            os.replace(temporary, self.destination)
++        finally:
++            Path(temporary).unlink(missing_ok=True)
++
++
++def managed_block(text: str, block: str, begin: str, end: str) -> str:
++    """Replace only a unique complete marked block; preserve all outside bytes."""
++    opening = list(re.finditer(rf"^{re.escape(begin)}\r?$", text, re.MULTILINE))
++    closing = list(re.finditer(rf"^{re.escape(end)}\r?$", text, re.MULTILINE))
++    if text.count(begin) != len(opening) or text.count(end) != len(closing):
++        raise invalid("managed configuration markers must occupy complete lines")
++    newline = "\r\n" if "\r\n" in text else "\n"
++    replacement = block.strip("\n").replace("\n", newline)
++    if not opening and not closing:
++        separator = "" if not text else (newline if text.endswith("\n") else newline * 2)
++        return text + separator + replacement + newline
++    if len(opening) != 1 or len(closing) != 1 or closing[0].start() <= opening[0].start():
++        raise invalid("managed configuration markers are incomplete or ambiguous")
++    return text[: opening[0].start()] + replacement + text[closing[0].end() :]
++
++
++def owned_entries(existing: list, replacements: Sequence, owns: Callable[[object], bool]) -> list:
++    """Replace only adapter-identified entries in one array; no recursive array merge."""
++    if not isinstance(existing, list):
++        raise invalid("managed configuration entries must be an array")
++    result, inserted = [], False
++    for entry in existing:
++        if owns(entry):
++            if not inserted:
++                result.extend(copy.deepcopy(replacements))
++                inserted = True
++        else:
++            result.append(copy.deepcopy(entry))
++    if not inserted:
++        result.extend(copy.deepcopy(replacements))
++    return result
++
++
++def json_edit(path: Path, update: Callable[[dict], dict]) -> FileEdit:
++    """Strict generic JSON object I/O; adapters own structure, paths and ownership."""
++
++    def pairs(values):
++        result = {}
++        for key, value in values:
++            if key in result:
++                raise invalid("configuration JSON has duplicate keys")
++            result[key] = value
++        return result
++
++    def bad_constant(_):
++        raise invalid("configuration JSON has non-finite values")
++
++    def transform(text):
++        try:
++            before = (
++                json.loads(text, object_pairs_hook=pairs, parse_constant=bad_constant)
++                if text
++                else {}
++            )
++        except (ValueError, RecursionError) as error:
++            raise invalid("configuration JSON is invalid") from error
++        if not isinstance(before, dict):
++            raise invalid("configuration JSON must contain an object")
++        after = update(copy.deepcopy(before))
++        if not isinstance(after, dict):
++            raise invalid("configuration update must produce an object")
++        if after == before and text:
++            return text
++        try:
++            return json.dumps(after, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
++        except (ValueError, TypeError, RecursionError) as error:
++            raise invalid("configuration update is invalid JSON") from error
++
++    return FileEdit.text(path, transform)
+diff --git a/works/src/git_harness/invocation.py b/works/src/git_harness/invocation.py
+new file mode 100644
+index 0000000..b925f45
+--- /dev/null
++++ b/works/src/git_harness/invocation.py
+@@ -0,0 +1,84 @@
++"""Installed, isolated, version-bound invocation for adapter-owned hooks."""
++
++import hashlib
++import json
++import os
++import subprocess
++import sys
++from pathlib import Path
++
++from . import __version__
++from .defaults import DEFAULTS
++from .errors import ExitCode, GitHarnessError
++from .validation import duration
++
++COMMAND_MARKER = "# git-harness:managed-command:v1"
++# Keep package resolution isolated from cwd/PYTHONPATH. Verify before importing
++# product code or dispatching an operation. Native command quoting stays adapter-owned.
++GUARD = (
++    COMMAND_MARKER
++    + """
++import hashlib,json,sys
++from pathlib import Path
++from importlib import metadata,util
++try:
++    version,origin,expected=sys.argv[1:4]
++    spec=util.find_spec("git_harness")
++    if metadata.version("git-harness") != version or spec is None or spec.origin is None:
++        raise ValueError()
++    actual=Path(spec.origin).resolve()
++    if str(actual) != origin:
++        raise ValueError()
++    files=sorted(p for p in actual.parent.rglob("*") if p.is_file() and p.suffix in {".py",".ts"})
++    records=[(str(p.relative_to(actual.parent)),hashlib.sha256(p.read_bytes()).hexdigest()) for p in files]
++    digest=hashlib.sha256(json.dumps(records,separators=(",",":")).encode()).hexdigest()
++    if digest != expected:
++        raise ValueError()
++except (ValueError,TypeError,OSError,ImportError,AttributeError):
++    print("installation_changed: configured git-harness is missing or changed; reinstall the pinned version and rerun config",file=sys.stderr)
++    raise SystemExit(4)
++from git_harness.cli import main
++raise SystemExit(main(sys.argv[4:]))
++"""
++)
++
++
++def installed_invocation() -> tuple[str, ...]:
++    # Do not resolve the executable symlink: doing so can escape a virtualenv.
++    executable = Path(sys.executable).absolute()
++    if not executable.is_file() or not os.access(executable, os.X_OK):
++        raise GitHarnessError(
++            "executable_unavailable", "installed Python is unavailable", ExitCode.UNAVAILABLE
++        )
++    origin = Path(__file__).resolve().parent / "__init__.py"
++    files = sorted(
++        p for p in origin.parent.rglob("*") if p.is_file() and p.suffix in {".py", ".ts"}
++    )
++    records = [
++        (str(p.relative_to(origin.parent)), hashlib.sha256(p.read_bytes()).hexdigest())
++        for p in files
++    ]
++    digest = hashlib.sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
++    return (str(executable), "-I", "-B", "-c", GUARD, __version__, str(origin), digest)
++
++
++def verify_invocation(executable: tuple[str, ...], directory: Path) -> None:
++    try:
++        result = subprocess.run(
++            (*executable, "--version"),
++            cwd=directory,
++            capture_output=True,
++            text=True,
++            timeout=duration(DEFAULTS.timeout),
++            check=False,
++        )
++    except (OSError, UnicodeError, subprocess.SubprocessError) as error:
++        raise GitHarnessError(
++            "executable_unavailable", "installed hook invocation cannot run", ExitCode.UNAVAILABLE
++        ) from error
++    if result.returncode or result.stdout.strip() != f"git-harness {__version__}" or result.stderr:
++        raise GitHarnessError(
++            "installation_changed",
++            "installed hook invocation failed verification; reinstall and rerun config",
++            ExitCode.UNSUPPORTED,
++        )
