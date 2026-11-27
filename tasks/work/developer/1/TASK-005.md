@@ -56,6 +56,21 @@ parent/child identity verification under minimal PATH and negative ownership
 regressions; record platform evidence and limitations in probes/TASK-005/. Return
 the complete TASK-005 change to original reviewer/1.
 
+### Linux Docker verification, manager/1, 2026-11-27
+
+Owner instructed that Linux can be verified in Docker. Manager confirmed Docker
+is available through OrbStack with a Linux arm64 engine. Developer must run the
+Linux boot-identity and real parent/child worker lifecycle regressions in an
+isolated Linux container before submission; run the portable suite there when
+feasible. Use uv and locked dependencies from works/. Use a disposable copy or
+read-only source mount so container builds/tests cannot alter host source or its
+virtualenv. Record image digest, architecture/kernel, exact revision or draft
+snapshot, commands, results and container limits in probes/TASK-005/. Do not
+print actual boot identifiers, credentials or transcript contents. Use only the
+existing synthetic tests and no paid inference. Original reviewer independently
+verifies the Linux evidence with TASK-005. Docker Linux evidence does not satisfy
+unrelated native adapter gates or replace the required hosted CI matrix.
+
 ## Review
 
 Record independent findings and acceptance or rejection.

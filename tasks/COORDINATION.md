@@ -133,3 +133,7 @@ TASK-020 migration implementation `cb96d8c` is submitted to reviewer/1. Develope
 ## TASK-020 acceptance and implementation continuation, 2026-11-27
 
 Reviewer independently accepted migration at `f2c8aa8`; TASK-020 is in `tasks/done/manager/`. Evidence: `probes/TASK-020/review.md`. Final paused-snapshot audit passes after acceptance. All 19 original numbers, lifecycle locations, assignments, metadata and 43 dependency edges are preserved. Root instructions and maintained references use TASK/FEATURE/CHANGE conventions. Original upstream/provenance and paused owner/developer bytes are preserved. Manager authorizes developer/1 to resume TASK-005 at its preserved draft and use `probes/TASK-005/`; TASK-018 stays open. Native messaging remains the coordination channel. Historical raw output paths and the baseline mapping remain evidence, not current links.
+
+## TASK-005 Linux verification, 2026-11-27
+
+Owner requested Docker for Linux verification. Manager verified the existing OrbStack Docker engine is Linux arm64 and coordinated Linux boot-proof/worker regressions with developer/1 under TASK-005. Preserve host source/virtualenv through disposable container workspace, locked uv and recorded image/snapshot evidence. Reviewer independently checks the result. TASK-018 native/hosted gates remain unchanged.
