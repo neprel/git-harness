@@ -75,9 +75,9 @@ unrelated native adapter gates or replace the required hosted CI matrix.
 
 Product implementation `3b5130b`; distinct OS proof correction `ef85ef4`;
 Linux verification/evidence `8328b89`. Evidence and limitations:
-[findings.md](../../../../probes/TASK-005/findings.md),
-[verification.json](../../../../probes/TASK-005/verification.json), and
-[linux-verification.json](../../../../probes/TASK-005/linux-verification.json).
+[findings.md](../../../probes/TASK-005/findings.md),
+[verification.json](../../../probes/TASK-005/verification.json), and
+[linux-verification.json](../../../probes/TASK-005/linux-verification.json).
 449 portable tests pass on macOS/Python 3.12.13 and isolated Linux arm64/Python
 3.12.12; no skips, one native deselection each. Combined coverage 94.57%/94.42%.
 Host lint/format/workflows/builds and 23 distribution checks pass; Linux focused
@@ -88,3 +88,16 @@ open. Root LICENSE preserved. Prior drafts/review/task history remain intact.
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Accepted, reviewer/1, 2026-11-27
+
+Independently reviewed exact product `3b5130b`, including boot fix `ef85ef4`,
+and Linux evidence `8328b89`. All task criteria pass; no blocking defect found.
+Actual worker/ownership/stop regressions and same-boot minimal-PATH parent/child
+proof pass on macOS and independent pinned-image Linux Docker rerun.
+449 portable tests pass on both platforms; focused Linux 43 pass. Host
+lint/format/workflows/builds and 23 distribution checks pass. Docker digest,
+snapshot, no mounts/test networks and removal verified. Evidence and limits:
+[review.md](../../../probes/TASK-005/review.md).
+Move to tasks/done/developer/. TASK-018/native gates remain open. Root LICENSE
+preserved; no Windows/native support claim is accepted.
