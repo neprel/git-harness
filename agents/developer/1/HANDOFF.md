@@ -55,3 +55,14 @@ No dependent task may be claimed until AS-003 is independently accepted in done/
 Root LICENSE remains owner-modified and unstaged. No paid inference, new agents,
 threads, publication, tags, or current specification edits. Await independent
 review; correct confirmed findings and return to original reviewer.
+
+## AS-003 review corrections, 2026-11-27
+
+Round 1 review returned AS-003 for conventional-directory launch roots, malformed
+selected harness validation and Python evidence metadata. All findings corrected
+at 0288a70; resubmitted to original reviewer/1 in tasks/review/reviewer/1/AS-003.md.
+Latest verification.json is collected inside uv (Python 3.12.13): 359 passes,
+no skips, one native deselection, 98.97% combined coverage, lint/workflows/builds
+and 23 distribution checks pass. Prior submission/review evidence is preserved.
+AS-004 is unstarted until independent AS-003 acceptance in done/. AS-018 open;
+root LICENSE remains the sole owner modification. Await independent review.
