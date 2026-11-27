@@ -66,3 +66,40 @@ IPv4/IPv6/DNS denial in private no-mount/offline fixtures. Keep mock provider fi
 no real credentials/inference or native auth/trust bypass, and verify cleanup.
 Original reviewer verifies platform/provisioning and actual native behavior with
 TASK-012; TASK-018 remains open.
+
+### Candidate native prerequisite and print smoke
+
+Test-only provisioningf4b4852 passes37 focused/951 full portable tests, actual
+branch87.763%, Ruff/format; unchanged pins/locks and no adapter capabilities added.
+Actual ARM64 binary/hash and private image source are recorded; setup invokes no
+client. Fresh no-client audit/denial preflight passes. native-initial2 then proves
+actual version/help and bare print fixed local response with exact native transcript
+identity, one request/zero rejections, strict audit and container removal. First
+print timeout from mismatched local fixture dummy key is retained honestly. This
+is not hook/TUI/message/lifecycle acceptance; continue pinned native lifecycle and
+private history work. [Findings](../../../../probes/TASK-012/findings.md).
+
+Fresh ordinary interactive startup is currently audit-blocked: TUI attempts
+external DNS even with fixed loopback provider and nonessential-traffic settings;
+no Messages request. Adding only observed local HEAD / health support does not
+remove it. Failed traces/UI and clean removal recorded under TASK-012. No trust,
+auth or native patch/network relaxation; investigate supported route and continue
+independent codec work. Bare print remains a separate verified history oracle.
+
+### Documented gateway candidate pin, manager/1, 2026-11-28
+
+Manager independently verified official error/gateway documentation: user-level
+forceLoginMethod/forceLoginGatewayUrl can select the supported gateway onboarding
+route from 2.1.295; this skips initial Anthropic reachability checks, not gateway
+authentication or trust. Official npm metadata confirms 2.1.295 root/ARM artifacts
+and Node >=22, compatible with existing22.19.0. Approved updating only Claude
+candidate test/provisioning pin and complete integrity lock to 2.1.295 for isolated
+verification. Metadata and original2.1.209 lock are preserved under probes/TASK-012/.
+Keep other clients/Node unchanged and preserve original fixtures/evidence without
+relabeling. Verify fresh binary/hash/platform and mandatory audit before execution.
+Investigate only documented user-level gateway configuration in private test home;
+no managed-policy/onboarding/auth-store spoof, trust bypass, external allowance or
+production service simulation. The route may still require a genuine local test
+gateway sign-in; bring concrete supported protocol/test-fixture design to manager
+before adding a new gateway stack or test dependencies. No native support or
+common-code change is authorized; retain old-pin failure and independent codec work.

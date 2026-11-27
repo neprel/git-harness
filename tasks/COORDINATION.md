@@ -295,3 +295,7 @@ Immutable fault checkpoint `6d93c27` proves the inode candidate unsafe: actual n
 ## TASK-012 candidate arm64 provisioning, 2026-11-28
 
 Manager verified unchanged Claude2.1.209 lock hash and official metadata SRI/URL/version matches, and approved only existing Linux aarch64 executable selection for its glibc artifact. Node22.19.0, other client pins, x64 behavior and lock bytes stay unchanged. Actual private offline native checks still require positive child trace, external denial, fixed provider and cleanup before support/acceptance. No new runtime dependency, user configuration/credentials or trust bypass. TASK-012 remains active; TASK-021 independently assesses the falsified Codex candidate.
+
+## TASK-012 supported gateway candidate verification, 2026-11-28
+
+Old Claude2.1.209 ordinary fresh TUI fails strict audit on mandatory pre-login external reachability checks, even with local model BASE_URL; bare print remains history-only evidence. Manager independently checked official docs and npm metadata and approved only the Claude test candidate pin/integrity lock2.1.295, keeping Node22.19/other clients fixed. Documented user-level gateway onboarding can avoid that reachability probe but does not waive authentication/trust; actual offline behavior still needs proof. Original2.1.209 lock/fixtures/failures are preserved. No external/managed-policy/auth spoof, native support claim or new gateway stack/dependencies/common changes are authorized. TASK-012 continues; TASK-021 independent evidence assessment remains separate.
