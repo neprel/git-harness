@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is in the original reviewer queue; TASK-010 is resuming from its preserved draft after separate restoration. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-008, TASK-009, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is independently accepted at `1bfd16a` in done/developer/. TASK-006 is preserved as an incomplete decision-blocked draft; TASK-009 R3 correction `de3c022` is independently accepted at `2beae6d`; TASK-010 is the active developer implementation. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -213,3 +213,7 @@ Reviewer formally returned TASK-009 at `53acaf5`; prior R1/R2 are verified resol
 ## TASK-009 R3 corrected submission, 2026-11-27
 
 Developer moved TASK-009 to original reviewer/1 with final product `de3c022` (series `8e40ec0`) and evidence `probes/TASK-009/round3/report.md`. Reported 725 macOS/Linux passes, actual branch 86.98%/86.89%, lint/build and 23 distribution checks. Final boundary checks include exact history pin, known mapped writers, unresolved/orphaned intents and writer exclusion only through guarded spawn; prior R1/R2 regressions retained. Independent acceptance is pending. TASK-010 resumes from its exact preserved three-file patch without reverting R3, preserving runtime version/package-origin verification and supported-adapter selection. TASK-006 owner-log policy and TASK-018 stay open.
+
+## TASK-009 acceptance, 2026-11-27
+
+Original reviewer accepted TASK-009 at `2beae6d` after exact final `de3c022` and submission `2d31b5e` verification. R1/R2/R3 and orphaned import checks resolved. Independent macOS/Linux 725 tests, actual branch 86.98%/86.89%, separate branch gate, lint/build/source-wheel equality and 23 distribution checks pass. Evidence: `probes/TASK-009/review-round3.md`. TASK-010 remains the sole implementation; adapters TASK-011–014 still require its independent acceptance. TASK-006 remains a preserved incomplete draft pending own-log clarification; TASK-018 native gates remain open.
