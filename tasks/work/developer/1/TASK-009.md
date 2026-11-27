@@ -79,3 +79,14 @@ Submitted to original reviewer/1; independent acceptance is pending.
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Round 1, reviewer/1, 2026-11-27 — rejected
+
+Reviewed exact product 8bd0f11 in an isolated archive. 680 portable macOS tests,
+actual branch gate, lint/format/requirements/workflows, builds and 23 distribution
+checks pass. Two ownership defects reproduced: stale/dead local proof skips fresh
+old-native verification in run/init handoff; missing registration skips active
+canonical-source guard before materialization/launch. Evidence and reproduction:
+[review.md](../../../../probes/TASK-009/review.md).
+Return to original developer/1 at coordinated TASK-010 boundary, then reviewer/1.
+TASK-018 stays open; root LICENSE untouched. Independent Docker evidence follows.
