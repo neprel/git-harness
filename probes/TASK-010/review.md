@@ -76,3 +76,13 @@ original reviewer/1. Preserve requirements, previous evidence and owner LICENSE.
 No product code, owner/global configuration or root LICENSE was changed during
 review. All experimental files are under private temporary paths or this probe.
 TASK-006 policy and TASK-018 native/hosted gates remain open.
+
+## Additional verified R1 case
+
+The accepted component GIT_HARNESS_FILE=`agent.json\nindex` (a literal LF between
+the two parts) injects a second ignore-pattern line `index.*`. Actual Git then
+ignores `.harness/history/index.json` via that generated line. The component
+validator accepts it under the approved single-component grammar. The expanded
+review reproduction also tests persistent history visibility for each case.
+Handle all accepted values safely without writing unintended rules or changing
+unrelated user ignore choices. This is the same R1 pattern-generation defect.

@@ -16,6 +16,7 @@ with TemporaryDirectory() as temporary:
         {},
         {"GIT_HARNESS_FILE": ".git-harness-config-agent.json"},
         {"GIT_HARNESS_DIR": "watchers", "GIT_HARNESS_FILE": "session.pid"},
+        {"GIT_HARNESS_FILE": "agent.json\nindex"},
     )
     for number, values in enumerate(cases):
         project = root / str(number)
@@ -31,9 +32,18 @@ with TemporaryDirectory() as temporary:
              str(descriptor.relative_to(project))],
             cwd=project, capture_output=True, text=True,
         )
-        print("persistent descriptor:", descriptor.relative_to(project), "ignored:", result.returncode == 0)
+        print("persistent descriptor:", repr(str(descriptor.relative_to(project))), "ignored:", result.returncode == 0)
         if result.stdout:
             print("matched:", result.stdout.strip())
+        history = project / settings.session_dir / "history/index.json"
+        history.parent.mkdir(exist_ok=True)
+        history.write_text("{}")
+        result = subprocess.run(
+            ["git", "-c", "core.excludesfile=/dev/null", "check-ignore", "--no-index", "-v",
+             str(history.relative_to(project))],
+            cwd=project, capture_output=True, text=True,
+        )
+        print("persistent history ignored:", result.returncode == 0)
     for symlinks in (False, True):
         fresh = root / f"python-{symlinks}"
         venv.EnvBuilder(with_pip=False, symlinks=symlinks).create(fresh)
