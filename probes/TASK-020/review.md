@@ -48,3 +48,17 @@ TASK-005 behavior is accepted by this review.
 Move TASK-020 to `tasks/done/manager/`. Manager can resume coordinated work after
 this acceptance. TASK-005 and TASK-018 remain open; native acceptance/release gates
 are unchanged. Root LICENSE and developer work were not modified during review.
+
+## Supplemental lifecycle-path assessment
+
+Manager identified plain-text review/work paths in old handoff entries,
+TASK-002 findings and chronological coordination entries. These describe the
+task location at that recorded submission or pause; subsequent acceptance entries
+and current task locations supersede them. Their identifiers were migrated and
+resolve uniquely. They are historical lifecycle evidence, not maintained current
+navigation links. Raw coverage/command output paths are also execution evidence.
+No broken live Markdown link or unresolved task ID was found. Preserving those
+historical locations is consistent with the owner's history requirement;
+rewriting them to a later lifecycle location would misstate the event. Acceptance
+is unchanged. A historical label may improve a handoff but is not a migration
+blocker; any future live navigation path must resolve when published.
