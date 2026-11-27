@@ -1,10 +1,14 @@
 """Register a verified native session."""
 
+import json
+import os
+import sys
 from argparse import SUPPRESS, ArgumentParser, Namespace
 
 from ..defaults import DEFAULTS
-from ..errors import not_implemented
-from ..harnesses import harness_names
+from ..errors import ExitCode
+from ..harnesses import HARNESSES, harness_names
+from ..session import discover_session, invalid, register, resolve_target
 from ..validation import nonempty
 
 
@@ -45,4 +49,42 @@ class InitCommand:
         )
 
     def execute(self, args: Namespace) -> int:
-        return not_implemented(self.name)
+        target = resolve_target(args.target, args.launch_directory, args.environment, create=True)
+        endpoints = {}
+        native_endpoints = {}
+        for name in HARNESSES:
+            native_endpoints[name] = {}
+            for kind in ("socket", "url"):
+                value = getattr(args, f"{name}_{kind}", None)
+                if value is not None:
+                    native_endpoints[name][kind] = value
+        if args.tmux_socket and not args.tmux_pane:
+            raise invalid("tmux socket requires a pane ID")
+        if args.tmux_pane:
+            endpoints["tmux_pane_id"] = args.tmux_pane
+            if args.tmux_socket:
+                endpoints["tmux_socket"] = args.tmux_socket
+        payload = None
+        if args.hook:
+            try:
+                payload = json.load(sys.stdin)
+                if not isinstance(payload, dict):
+                    raise ValueError
+            except (ValueError, UnicodeError) as exc:
+                raise invalid("hook input must be a JSON object") from exc
+        session = discover_session(
+            target,
+            HARNESSES,
+            dict(os.environ),
+            harness=args.harness,
+            session_id=args.session,
+            endpoints=endpoints,
+            native_endpoints=native_endpoints,
+            hook=args.hook,
+            hook_payload=payload,
+            no_tmux=args.no_tmux,
+        )
+        data = register(target, session, HARNESSES[session.harness], args.timeout)
+        if not args.quiet:
+            print(f"{target.path}: {data['agent_id']}")
+        return ExitCode.SUCCESS

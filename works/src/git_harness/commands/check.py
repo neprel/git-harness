@@ -1,9 +1,12 @@
 """Inspect session availability without inference."""
 
+import json
 from argparse import ArgumentParser, Namespace
 
 from ..defaults import DEFAULTS
-from ..errors import not_implemented
+from ..errors import ExitCode
+from ..harnesses import HARNESSES
+from ..session import check_registration, resolve_target
 
 
 class CheckCommand:
@@ -19,4 +22,15 @@ class CheckCommand:
         )
 
     def execute(self, args: Namespace) -> int:
-        return not_implemented(self.name)
+        target = resolve_target(args.target, args.launch_directory, args.environment)
+        report = check_registration(target, HARNESSES, args.timeout)
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+        elif not args.quiet:
+            print(
+                f"{report['target']}: {report['agent_id']} {report['harness']} "
+                f"{report['session_id']} {report['status']}"
+            )
+        if report["available"] is None:
+            return ExitCode.UNCERTAIN
+        return ExitCode.SUCCESS if report["available"] else ExitCode.UNAVAILABLE

@@ -46,8 +46,9 @@ to AS-008/AS-009. The accepted AS-001 mapping is in
 `../probes/AS-001/report.md`; preserve stable source positions, digest-validated
 prefixes and projected omitted events when implementing it.
 
-`session.py`, `processes.py` and `delivery.py` define common identity/outcome
-values. `tmux.py` reserves the shared transport boundary. Native formats, hooks,
+`session.py` implements target resolution, registration, local runtime proof and
+read-only inspection; see [registration](registration.md). `processes.py` and
+`delivery.py` define common identity/outcome values. `tmux.py` reserves the shared transport boundary. Native formats, hooks,
 configuration merge and resources remain inside each harness package. Load
 resources with `importlib.resources`; the wheel contains the reserved OpenCode
 `plugin.ts` and Pi `extension.ts`. No Codex/Claude JSON templates are shipped.

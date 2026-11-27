@@ -94,7 +94,7 @@ def test_environment_overrides_are_snapshots(key, value, field, expected, monkey
     env[key] = ""
     assert getattr(snapshot, field) == expected
     monkeypatch.setenv(key, value)
-    assert main(["check"]) == ExitCode.UNSUPPORTED
+    assert main(["check"]) == ExitCode.INVALID  # Valid settings; registration is absent.
 
 
 @pytest.mark.parametrize(

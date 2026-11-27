@@ -1,10 +1,33 @@
-"""Harness-neutral native-session and runtime ownership values."""
+"""Target resolution, descriptors and serialized runtime registration.
 
-from collections.abc import Mapping
-from dataclasses import dataclass, field
+Native discovery stays in adapters. A descriptor is portable; local process proof
+is deliberately separate and never establishes native reachability by itself.
+"""
+
+import hashlib
+import json
+import math
+import os
+import platform
+import tempfile
+import time
+import uuid
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from typing import TYPE_CHECKING
 
+import namer
+import psutil
+
+from .defaults import DEFAULTS, Environment
+from .errors import ExitCode, GitHarnessError
 from .processes import ProcessIdentity
+from .validation import endpoint_url, nonempty
+
+if TYPE_CHECKING:
+    from .harnesses.base import Harness
 
 
 @dataclass(frozen=True)
@@ -22,3 +45,425 @@ class NativeSession:
     endpoints: Mapping[str, str] = field(default_factory=dict)
     history_path: Path | None = None
     owner: RuntimeOwner | None = None
+
+
+@dataclass(frozen=True)
+class Target:
+    path: Path
+    launch_directory: Path
+
+    @property
+    def runtime_directory(self) -> Path:
+        return self.path.parent / f".{self.path.name}.runtime"
+
+
+def invalid(message: str) -> GitHarnessError:
+    return GitHarnessError("invalid_registration", message, ExitCode.INVALID)
+
+
+def resolve_target(
+    value: str, launch_directory: Path, environment: Environment, *, create: bool = False
+) -> Target:
+    """Freeze paths and conventions once; symlink aliases share a mutation lock."""
+    source = Path(value)
+    if not source.is_absolute():
+        source = launch_directory / source
+    source = source.resolve()
+    if source.is_dir():
+        candidates = (
+            source / environment.session_file,
+            source / environment.session_dir / environment.session_file,
+        )
+        path = next((p for p in candidates if p.is_file()), None)
+        if path is None:
+            if not create:
+                raise invalid("target has no registration file")
+            path = candidates[-1]
+            if path.exists():
+                raise invalid("registration destination is not a regular file")
+        path = path.resolve()
+        # Directory lookup has two conventional layouts. A symlink out of those
+        # layouts gives no unambiguous native launch directory; require a file target.
+        if path.parent not in (source, source / environment.session_dir):
+            raise invalid("ambiguous registration layout; use an explicit file target")
+        return Target(path, source)
+    if source.is_file() or (
+        create
+        and not source.exists()
+        and source.suffix.lower() == ".json"
+        and source.parent.is_dir()
+    ):
+        return Target(source, source.parent)
+    raise invalid("target must be an existing directory or a regular registration file")
+
+
+def _object(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError("duplicate JSON field")
+        value[key] = item
+    return value
+
+
+def _read_json(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_object)
+        if not isinstance(data, dict):
+            raise ValueError("expected JSON object")
+        return data
+    except (ValueError, UnicodeError) as exc:
+        raise invalid("file must contain an unambiguous UTF-8 JSON object") from exc
+
+
+def read_registration(target: Target) -> dict:
+    data = _read_json(target.path)
+    try:
+        for key in ("agent_id", "harness"):
+            nonempty(data[key])
+        if "session_id" in data or "transports" in data:
+            raise ValueError("unsupported descriptor schema")
+        if not isinstance(data.get(data["harness"]), dict):
+            raise ValueError("missing selected harness")
+        for key, record in data.items():
+            if key in {"agent_id", "harness"}:
+                continue
+            if not isinstance(record, dict):
+                raise ValueError("invalid harness record")
+            nonempty(record["pane_id"] if key == "tmux" else record["session_id"])
+            for name, value in record.items():
+                nonempty(value)
+                if name == "url":
+                    endpoint_url(value)
+    except (KeyError, TypeError, AttributeError, ValueError) as exc:
+        raise invalid("descriptor has invalid identity or endpoint fields") from exc
+    return data
+
+
+def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None) -> NativeSession:
+    record = data[data["harness"]]
+    endpoints = {key: value for key, value in record.items() if key != "session_id"}
+    endpoints.update({f"tmux_{k}": v for k, v in data.get("tmux", {}).items()})
+    return NativeSession(
+        data["harness"], record["session_id"], target.launch_directory, endpoints, owner=owner
+    )
+
+
+def local_boot() -> str:
+    # Boot time, machine name and hardware node bind PID proof to this machine/boot.
+    value = f"{platform.node()}:{uuid.getnode()}:{psutil.boot_time()}"
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def process_alive(identity: ProcessIdentity) -> bool | None:
+    try:
+        process = psutil.Process(identity.pid)
+        return process.create_time() == identity.created_at and process.status() not in {
+            psutil.STATUS_ZOMBIE,
+            psutil.STATUS_DEAD,
+        }
+    except psutil.NoSuchProcess:
+        return False
+    except psutil.AccessDenied:
+        return None
+
+
+def _bytes(data: dict) -> bytes:
+    return (json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode()
+
+
+def _digest(data: dict) -> str:
+    return hashlib.sha256(_bytes(data)).hexdigest()
+
+
+def _proofs(target: Target) -> dict:
+    path = target.runtime_directory / "owners.json"
+    if not path.exists():
+        return {}
+    return _read_json(path)
+
+
+def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, bool | None]:
+    proof = _proofs(target).get(_digest(data))
+    if proof is None:
+        return None, None
+    try:
+        if proof["boot"] != local_boot():
+            return None, False
+        owner = RuntimeOwner(
+            **{**proof["owner"], "process": ProcessIdentity(**proof["owner"]["process"])}
+        )
+        if (
+            owner.agent_id != data["agent_id"]
+            or not owner.runtime_id
+            or type(owner.process.pid) is not int
+            or owner.process.pid <= 0
+            or not math.isfinite(owner.process.created_at)
+        ):
+            raise ValueError
+        return owner, process_alive(owner.process)
+    except (KeyError, TypeError, ValueError) as exc:
+        raise invalid("invalid local runtime ownership proof") from exc
+
+
+def atomic_json(path: Path, data: dict) -> None:
+    """Replace only after a complete, private, fsynced temporary file exists."""
+    descriptor, name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(_bytes(data))
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(name, path)
+    finally:
+        Path(name).unlink(missing_ok=True)
+
+
+@contextmanager
+def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
+    """OS lock releases on process death; no stale PID can remove a live lock."""
+    folder = target.runtime_directory
+    folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+    ignore = folder / ".gitignore"
+    try:
+        descriptor = os.open(ignore, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        pass
+    else:
+        with os.fdopen(descriptor, "w") as stream:
+            stream.write("*\n")
+    descriptor = os.open(folder / "mutation.lock", os.O_RDWR | os.O_CREAT, 0o600)
+    deadline = time.monotonic() + timeout
+    locked = False
+    try:
+        while not locked:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+
+                    os.lseek(descriptor, 0, os.SEEK_SET)
+                    msvcrt.locking(descriptor, msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+
+                    fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                locked = True
+            except (BlockingIOError, PermissionError):
+                if time.monotonic() >= deadline:
+                    raise GitHarnessError(
+                        "lock_timeout", "target mutation lock is busy", ExitCode.UNCERTAIN
+                    ) from None
+                time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+        yield
+    finally:
+        # Closing the handle releases the OS lock, including on failure.
+        os.close(descriptor)
+
+
+def _new_id(previous: str | None) -> str:
+    for _ in range(100):
+        # unique-namer calls the approved animal category "animals".
+        value = namer.generate(category="animals", suffix_length=DEFAULTS.agent_suffix_length)
+        if value != previous:
+            return value
+    raise GitHarnessError("id_collision", "could not generate a distinct agent identifier")
+
+
+def register(target: Target, session: NativeSession, adapter: "Harness", timeout: float) -> dict:
+    """Publish a descriptor only with verified current or explicit native identity."""
+    from .harnesses.base import ProbeRequest, Unsupported
+
+    nonempty(session.session_id)
+    nonempty(session.harness)
+    with mutation_lock(target, timeout):
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True:
+                    raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+                if alive is None:
+                    # The incoming adapter must never probe a different harness.
+                    if previous["harness"] != adapter.name:
+                        raise GitHarnessError(
+                            "uncertain_owner", "previous runtime is unverified", ExitCode.UNCERTAIN
+                        )
+                    probe = adapter.probe(ProbeRequest(native_session(target, previous), timeout))
+                    if isinstance(probe, Unsupported) or probe.available is None:
+                        raise GitHarnessError(
+                            "uncertain_owner", "previous runtime is unverified", ExitCode.UNCERTAIN
+                        )
+                    if probe.available:
+                        raise GitHarnessError(
+                            "live_owner", "target has a reachable native session", ExitCode.CONFLICT
+                        )
+        data = dict(previous or {})
+        data["agent_id"] = (
+            previous["agent_id"] if same else _new_id(previous["agent_id"] if previous else None)
+        )
+        data["harness"] = session.harness
+        # All endpoint fields describe a runtime, unlike native session IDs.
+        for key, record in tuple(data.items()):
+            if isinstance(record, dict):
+                if key == "tmux":
+                    del data[key]
+                else:
+                    data[key] = {"session_id": record["session_id"]}
+        record = {"session_id": session.session_id}
+        for key in ("socket", "url"):
+            if key in session.endpoints:
+                record[key] = nonempty(session.endpoints[key])
+                if key == "url":
+                    endpoint_url(record[key])
+        data[session.harness] = record
+        if "tmux_pane_id" in session.endpoints:
+            data["tmux"] = {"pane_id": nonempty(session.endpoints["tmux_pane_id"])}
+            if "tmux_socket" in session.endpoints:
+                data["tmux"]["socket"] = nonempty(session.endpoints["tmux_socket"])
+        # Commit proof first, retaining the previous digest until descriptor replace.
+        # A failed replace therefore leaves both previous descriptor and proof valid.
+        proofs = {}
+        if previous:
+            old_proof = _proofs(target).get(_digest(previous))
+            if old_proof:
+                proofs[_digest(previous)] = old_proof
+        if session.owner:
+            proof = asdict(session.owner)
+            proof["agent_id"] = data["agent_id"]
+            proofs[_digest(data)] = {"boot": local_boot(), "owner": proof}
+        atomic_json(target.runtime_directory / "owners.json", proofs)
+        target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        atomic_json(target.path, data)
+        return data
+
+
+def discover_session(
+    target: Target,
+    adapters: Mapping[str, "Harness"],
+    environment: Mapping[str, str],
+    *,
+    harness: str | None = None,
+    session_id: str | None = None,
+    endpoints: Mapping[str, str] | None = None,
+    native_endpoints: Mapping[str, Mapping[str, str]] | None = None,
+    hook: str | None = None,
+    hook_payload: Mapping | None = None,
+    no_tmux: bool = False,
+) -> NativeSession:
+    """Select exactly one verified discovery, or a fully explicit native identity.
+
+    A different explicit native ID is never enriched with caller endpoints.
+    Hook discovery must include stable runtime process evidence from the adapter.
+    """
+    from .harnesses.base import DiscoverRequest, Unsupported
+
+    if hook and harness and hook != harness:
+        raise invalid("hook and harness disagree")
+    selected = hook or harness
+    overrides = native_endpoints or {}
+    if selected and any(name != selected and fields for name, fields in overrides.items()):
+        raise invalid("endpoint options belong to a different harness")
+    explicit = dict(endpoints or {})
+    if no_tmux:
+        explicit = {k: v for k, v in explicit.items() if not k.startswith("tmux_")}
+    results = []
+    for name, adapter in adapters.items():
+        if selected and name != selected:
+            continue
+        result = adapter.discover(
+            DiscoverRequest(
+                target.launch_directory,
+                dict(environment),
+                session_id,
+                {**explicit, **overrides.get(name, {})},
+                hook_payload,
+            )
+        )
+        if isinstance(result, Unsupported):
+            continue
+        native = result.session
+        if (
+            not result.evidence
+            or native.harness != name
+            or native.launch_directory.resolve() != target.launch_directory
+        ):
+            raise invalid("discovery has no verified identity or disagrees with the launch target")
+        if session_id and native.session_id != session_id:
+            # Keep the explicit identity; discard every automatically discovered endpoint.
+            continue
+        if not native.owner or not native.owner.runtime_id:
+            raise GitHarnessError(
+                "uncertain_owner", "discovery has no runtime ownership evidence", ExitCode.UNCERTAIN
+            )
+        results.append(native)
+    if len(results) > 1:
+        raise GitHarnessError(
+            "ambiguous_discovery", "multiple current sessions were discovered", ExitCode.CONFLICT
+        )
+    if results:
+        native = results[0]
+        merged = {**native.endpoints, **explicit, **overrides.get(native.harness, {})}
+        if no_tmux:
+            merged = {k: v for k, v in merged.items() if not k.startswith("tmux_")}
+        return NativeSession(
+            native.harness, native.session_id, target.launch_directory, merged, owner=native.owner
+        )
+    if selected and session_id and not hook:
+        return NativeSession(
+            selected,
+            session_id,
+            target.launch_directory,
+            {**explicit, **overrides.get(selected, {})},
+        )
+    raise GitHarnessError(
+        "unsupported", "no verified current session discovery is available", ExitCode.UNSUPPORTED
+    )
+
+
+def check_registration(target: Target, adapters: Mapping[str, "Harness"], timeout: float) -> dict:
+    """Read only. Neither a saved descriptor nor OS proof establishes reachability."""
+    from .harnesses.base import Activity, ProbeRequest, Unsupported
+
+    data = read_registration(target)
+    owner, _ = registered_owner(target, data)
+    native = native_session(target, data, owner)
+    adapter = adapters.get(native.harness)
+    result = adapter.probe(ProbeRequest(native, timeout)) if adapter else None
+    available, status = None, Activity.UNKNOWN
+    if result is not None and not isinstance(result, Unsupported):
+        available, status = result.available, result.status
+    transports = [{"name": "native", "available": available}]
+    if "tmux" in data:
+        transports.append({"name": "tmux", "available": None})
+    return {
+        "target": str(target.path),
+        "agent_id": data["agent_id"],
+        "harness": native.harness,
+        "session_id": native.session_id,
+        "available": available,
+        "status": str(status),
+        "transports": transports,
+        "watchers": None,
+        "timers": None,
+        "history": {"status": "unknown"},
+    }

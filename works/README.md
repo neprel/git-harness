@@ -5,9 +5,10 @@ from this `works/` directory; project specifications and task records live in
 the parent repository.
 
 This foundation build defines the CLI and typed adapter contracts. All ten
-commands provide help and validate arguments. Execution currently reports
-`unsupported` (exit 4); registration, delivery, workers, history storage and
-native integration are implemented by subsequent tasks. No native harness
+commands provide help and validate arguments. `init` supports explicit registration
+and verified adapter discovery; `check` reports availability without mutation.
+Other command execution reports `unsupported` (exit 4); delivery, workers,
+history storage and native integration are implemented by subsequent tasks. No native harness
 version is advertised as supported yet. The packaged TypeScript resources are
 reserved placeholders and do not install working integrations.
 
@@ -52,7 +53,7 @@ Exit codes: 0 success, 1 failure, 2 invalid arguments/configuration, 3 confirmed
 unavailable or deferred, 4 unsupported, 5 timeout/uncertain delivery, 6 conflict.
 Transport acceptance does not prove that a receiving agent processed a message.
 
-See [interfaces](docs/interfaces.md), [testing](docs/testing.md) and
+See [registration](docs/registration.md), [interfaces](docs/interfaces.md), [testing](docs/testing.md) and
 [third-party notices](THIRD_PARTY_NOTICES.md). Portable model adaptation retains
 session-migrate's MIT notice; native converters are not runtime dependencies.
 
