@@ -231,3 +231,11 @@ must remain now. Logical SID liveness must stay separate from old lease revocati
 fault probe, never touching lock/transcript bytes or replacing/unlinking native
 lock paths. Wait for that direction while preserving independent work. No active
 native/test/container sessions remain at this checkpoint.
+
+
+Evidence checkpoint94d295b is complete; manager received exact checkpoint and
+confirmed separate independent evidence assessment before any common contract
+work. Await manager's next implementation assignment; do not submit partial
+TASK-011. Directory-mode fault has NOT run and awaits assessment scope. Root
+LICENSE remains sole working-tree change before this metadata note. No active
+probe/test processes or owned containers remain.

@@ -156,3 +156,16 @@ proof; any neutral contract change requires manager/reviewer/owner process befor
 common edits. No native-name common branches or alive-owner relaxation. TASK-006
 owner-log policy and TASK-018 native/all-route gates remain open; root LICENSE
 preserved. No paid inference, new coordination agents/threads or publication.
+
+
+### Evidence boundary, 2026-11-28
+
+Complete checkpoint94d295b records product86bf6f1, native/portable failed and
+successful probes, exact sources, reproduction, limits and current handoff. All
+probe/test sessions complete; owned containers removed. Working tree retains only
+owner LICENSE modification. Manager reviewed candidate and confirmed reuse,
+callback and platform gaps prevent common-code authorization. Manager will arrange
+a separate independent evidence assessment, not contract implementation/approval.
+No partial-adapter submission, lifecycle claim or guard relaxation. Private
+lock-directory permission fault was proposed but not run; await assessment scope
+and next assignment at this clean boundary. TASK-011 remains assigned/incomplete.
