@@ -1,14 +1,14 @@
 # Git Harness manager handoff
 
-Status: STOPPED for the owner's physical folder rename. AS-019 is independently accepted.
+Status: RESUMED after the physical folder move. Owner said “start from handoff” from the renamed checkout on 2026-11-27. AS-019 is independently accepted. AS-003 is eligible under its existing assignment. Use repository-relative paths.
 
-The owner will rename the physical project folder. Do not rename it or start further work. Resume only after the owner supplies the new location and says to continue. Use repository-relative paths.
+Locked uv sync and entry point relocation checks passed. See tasks/COORDINATION.md for current communication and delivery state. Earlier stop instructions below are historical and superseded by owner continuation.
 
 ## Identity and communication
 
 Role: manager/1. Relative launch directory: agents/manager/1/.
 
-- Manager thread: 01a21c90-df87-74d2-9c7a-987776f2c652.
+- Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481. Prior manager: 01a21c90-df87-74d2-9c7a-987776f2c652.
 - Developer thread: 01a21c90-ef19-7612-a747-b9520f062deb.
 - Reviewer thread: 01a21c91-08df-7840-9f1c-123aca6c8794.
 

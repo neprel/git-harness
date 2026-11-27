@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-018 remains assigned to developer/1; hosted portable and Linux native foundation checks pass, while full native acceptance remains pending. AS-003 is assigned and paused until the owner supplies the renamed physical folder and says to continue. Reviewer is reviewer/1.
+AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-018 remains assigned to developer/1; hosted portable and Linux native foundation checks pass, while full native acceptance remains pending. AS-003 is assigned and eligible after owner continuation from the renamed checkout. Reviewer is reviewer/1.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/AS-SPEC-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -15,8 +15,8 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 ## Next work
 
 1. AS-019 is completed and independently accepted.
-2. All agents write relative-path handoffs and stop. The owner will rename the physical project folder.
-3. Resume only after the owner supplies the new folder and says to continue. AS-003 is next; AS-018 remains open for its native gates.
+2. Physical folder move is complete. Owner said “start from handoff” from the renamed checkout on 2026-11-27.
+3. AS-003 resumes next; AS-018 remains open for its native gates.
 4. Then follow the existing dependency graph through AS-016.
 
 A dependency is satisfied only in done/. Keep one developer implementation at a time in this checkout. Concurrent review tests require an isolated exact-revision checkout. Wake idle agents through native Codex messaging when eligible work exists.
@@ -35,7 +35,7 @@ Owner freed the target name. Authenticated gh user neprel verified the target re
 
 ## Communication
 
-Manager thread: 01a21c90-df87-74d2-9c7a-987776f2c652.
+Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481. Previous manager thread: 01a21c90-df87-74d2-9c7a-987776f2c652.
 Developer thread: 01a21c90-ef19-7612-a747-b9520f062deb.
 Reviewer thread: 01a21c91-08df-7840-9f1c-123aca6c8794.
 Both native round trips and launch identities were verified. Initial tmux bootstrap was owner-authorized; all later coordination uses native messaging. No additional agents or threads.
@@ -51,3 +51,7 @@ Product 2e4d2c8 and final correction 3741287 accepted by reviewer/1 at 21594a2. 
 ## Stop handoffs
 
 Reviewer and developer reported STOPPED after AS-019 acceptance. Handoffs: agents/reviewer/1/HANDOFF.md, agents/developer/1/HANDOFF.md and agents/manager/1/HANDOFF.md. Manager stops after recording this handoff. No further implementation or review until the owner provides the renamed folder and continuation. Preserve the owner root LICENSE modification.
+
+## Continuation after physical move, 2026-11-27
+
+Owner continuation supersedes the stop instructions above. Manager resumed in `agents/manager/1/` in the renamed checkout. Locked uv sync rebuilt the editable install at the new location. Interpreter, package import, console shebang and module/console version checks resolve correctly. Root LICENSE remains untouched. AS-003 is eligible; all other unassigned tasks still require unfinished dependencies. Existing developer/reviewer threads were discovered through native tools and match their recorded role handoffs; native continuation messages returned successful delivery to both, and both threads became active. Current launch-path confirmations are pending. No additional agents or threads are authorized.
