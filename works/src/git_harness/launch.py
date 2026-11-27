@@ -65,7 +65,9 @@ def inactive(native: NativeSession, adapters: Mapping[str, Harness], timeout: fl
         raise failure("uncertain_owner", "native activity is unknown")
 
 
-def guard(target: Target, data, adapters, timeout, destination=None) -> None:
+def guard(
+    target: Target, data, adapters, timeout, destination=None, *, store=None, sources=()
+) -> None:
     if registration(target) != data:
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
     checked = set()
@@ -77,8 +79,37 @@ def guard(target: Target, data, adapters, timeout, destination=None) -> None:
         # A dead local process does not exclude a reachable native server/writer.
         inactive(native, adapters, timeout)
         checked.add((native.harness, native.session_id))
-    if destination and destination[1] is not None and destination not in checked:
-        inactive(NativeSession(*destination, target.launch_directory), adapters, timeout)
+    snapshot = store.snapshot() if store is not None else None
+    candidates = list(sources)
+    if snapshot is not None:
+        if snapshot.source is not None:
+            candidates.append(snapshot.source)
+        if destination and destination[1] is None:
+            # With no descriptor, the saved destination may exist only in the
+            # canonical map. Use generation, never timestamps, as sync does.
+            entries = sorted(
+                (
+                    entry
+                    for entry in snapshot.sessions.values()
+                    if entry.source.harness == destination[0]
+                ),
+                key=lambda entry: (-entry.generation, entry.source.key),
+            )
+            if entries:
+                candidates.append(entries[0].source)
+    if destination and destination[1] is not None:
+        from .history import SourceIdentity
+
+        candidates.append(SourceIdentity(*destination))
+    for source in candidates:
+        key = (source.harness, source.session_id)
+        if key not in checked:
+            inactive(NativeSession(*key, target.launch_directory), adapters, timeout)
+            checked.add(key)
+    if store is not None and store.snapshot() != snapshot:
+        raise failure(
+            "history_changed", "canonical source changed during launch checks", ExitCode.CONFLICT
+        )
     if registration(target) != data:
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
 
@@ -104,16 +135,29 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     if adapter.name != selected:
         raise failure("invalid_launch", "adapter registry identity disagrees", ExitCode.CONFLICT)
     saved = data.get(selected, {}).get("session_id") if data else None
-    guard(target, data, adapters, timeout, (selected, saved))
+    guard(target, data, adapters, timeout, (selected, saved), store=store)
     session_id, migration, revision = saved, False, 0
+
     # Disabled history remains disabled. Enabled targets share sync's full source,
     # divergence, candidate recovery and projection verification operations.
+    def before_materialize(source, destination):
+        guard(
+            target,
+            data,
+            adapters,
+            timeout,
+            (destination.harness, destination.session_id) if destination else (selected, saved),
+            store=store,
+            sources=(source,) if source is not None else (),
+        )
+
     result = synchronize(
         store,
         adapters,
         environment,
         SyncRequest(timeout, harness=selected, dry_run=preview, enable=False),
         warning=warning,
+        before_materialize=before_materialize,
     )
     if result.history_status != "disabled":
         session_id, migration, revision = (
@@ -133,7 +177,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
                 "requested native context is missing and cannot be restored",
                 ExitCode.UNAVAILABLE,
             )
-    guard(target, data, adapters, timeout, (selected, session_id))
+    guard(target, data, adapters, timeout, (selected, session_id), store=store)
     if migration and preview:
         return data, PreparedLaunch(selected, None, None, True, revision)
     try:
@@ -274,7 +318,14 @@ def interactive(
             target, store, adapters, environment, harness, timeout, preview=False, warning=warning
         )
         with mutation_lock(target, timeout):
-            guard(target, data, adapters, timeout, (prepared.harness, prepared.session_id))
+            guard(
+                target,
+                data,
+                adapters,
+                timeout,
+                (prepared.harness, prepared.session_id),
+                store=store,
+            )
             parent = psutil.Process()
             intent = {
                 "version": 1,

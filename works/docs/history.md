@@ -102,11 +102,17 @@ sync and uses the returned native ID; failure never becomes a fresh-session fall
 `run --print` performs read-only sync/launch planning. A migration plan lists steps
 rather than inventing an ID or pretending destination losses are known.
 
+Run checks the recorded canonical source and relevant mapped destination even if
+agent.json is absent, before native writing or launch. An activity check runs again
+at the shared operation's materialization boundary. Unknown/unsupported/failed
+source proof refuses the switch without a destination write.
+
 A separate private launch lease serializes attempts while allowing init to acquire
 the target mutation lock. Confirmed or uncertain active ownership blocks launch.
 A durable spawn intent binds exact previous descriptor, boot, launcher/child process
 identity and requested harness/session. A restored cross-harness init can use this
-live handoff only to authorize a fresh old-session activity probe through the old
+live handoff only to authorize a fresh old-session activity probe, even when the
+old local process proof is dead/stale. The check routes through the old
 harness's own adapter under the target lock. Active/unknown/unsupported/error
 results still refuse replacement. Direct unrelated init gets no exception.
 

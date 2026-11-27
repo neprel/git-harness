@@ -100,3 +100,9 @@ requires trustworthy adapter-native prefix/projection evidence. An uncertain wri
 or readback leaves the import unresolved. Retrying synchronization reads a known
 candidate; it never repeats a potentially completed native write. An unknown
 candidate requires an explicit exact session and verified full projection proof.
+
+Run supplies a neutral pre-materialization guard to the shared synchronization
+operation. It rechecks the exact recorded authoritative source/destination activity
+at that boundary, including canonical source identity when agent.json is absent.
+Explicit sync retains its independent checkpoint behavior. Native probes remain
+inside their adapters; the guard introduces no native format or name logic.

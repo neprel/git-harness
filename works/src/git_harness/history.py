@@ -1657,13 +1657,25 @@ def _sync_guard(store: HistoryStore, data: dict | None, request: SyncRequest) ->
 class _Synchronization:
     """One exact-target operation; all native interpretation stays in adapters."""
 
-    def __init__(self, store, writer, adapters, environment, request, data, warning, was_enabled):
+    def __init__(
+        self,
+        store,
+        writer,
+        adapters,
+        environment,
+        request,
+        data,
+        warning,
+        was_enabled,
+        before_materialize,
+    ):
         from .harnesses.base import clean_environment
 
         self.store, self.writer, self.adapters = store, writer, adapters
         self.request, self.data, self.warning = request, data, warning
         self.warnings, self.reads, self.processed, self.missing = [], {}, set(), set()
         self.recovered = False
+        self.before_materialize = before_materialize
         self.initial = writer.snapshot
         self.was_enabled = was_enabled
         try:
@@ -1990,6 +2002,9 @@ class _Synchronization:
                 "Review privacy and costs."
             )
         direction = "restore" if previous and previous.key in self.missing else "materialize"
+        if self.before_materialize is not None:
+            self.before_materialize(snapshot.source, previous)
+            self.guard()
         if self.request.dry_run:
             self.warn("Destination losses are assessed after verified materialization.")
             return self.finish(direction, None, projection_losses=None, would_materialize=True)
@@ -2125,6 +2140,8 @@ def synchronize(
     request: SyncRequest,
     *,
     warning: Callable[[str], None] | None = None,
+    before_materialize: Callable[[SourceIdentity | None, SourceIdentity | None], None]
+    | None = None,
 ) -> SyncResult:
     """Shared command/run synchronization, with exact read-only preview semantics."""
     from .session import read_registration
@@ -2158,5 +2175,13 @@ def synchronize(
     )
     with context as writer:
         return _Synchronization(
-            store, writer, adapters, environment, request, data, warning, was_enabled
+            store,
+            writer,
+            adapters,
+            environment,
+            request,
+            data,
+            warning,
+            was_enabled,
+            before_materialize,
         ).execute()

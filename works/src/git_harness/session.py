@@ -406,17 +406,26 @@ def register(
                     raise GitHarnessError(
                         "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
                     )
-                if alive is None:
+                handoff = False
+                intent = target.runtime_directory / "launch.json"
+                if intent.exists() or intent.is_symlink():
+                    handoff = _launch_handoff(target, previous, session)
+                    if not handoff:
+                        raise GitHarnessError(
+                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        )
+                if alive is None or handoff:
+                    # A dead local process does not exclude a native server.
+                    # Every valid run handoff needs a fresh native probe too.
                     # A restored cross-harness descriptor requires an exact live
                     # run handoff, then fresh old-session proof via its own adapter.
                     old_adapter = adapter
-                    handoff = previous["harness"] != adapter.name
-                    if handoff:
+                    if previous["harness"] != adapter.name:
                         old_adapter = (adapters or {}).get(previous["harness"])
                         if (
                             old_adapter is None
                             or old_adapter.name != previous["harness"]
-                            or not _launch_handoff(target, previous, session)
+                            or not handoff
                         ):
                             raise GitHarnessError(
                                 "uncertain_owner",

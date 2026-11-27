@@ -182,3 +182,90 @@ def test_handoff_accepts_descendant_and_rejects_sibling(context, processes):
     assert session._launch_handoff(target, session.read_registration(target), native)
     result = session.register(target, native, b, 1, adapters={a.name: a, b.name: b})
     assert session.registered_owner(target, result)[0].process == descendant
+
+
+def stale_local_owner(context, processes, *, foreign_boot=False):
+    target, a, _, _, intent = context
+    path = target.runtime_directory / "launch.json"
+    path.unlink()
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(0.1)"])
+    process = psutil.Process(child.pid)
+    owner = session.RuntimeOwner(
+        "", ProcessIdentity(child.pid, process.create_time()), "old-runtime"
+    )
+    previous = session.register(
+        target, session.NativeSession("alpha", "A", target.launch_directory, owner=owner), a, 1
+    )
+    child.wait(timeout=2)
+    if foreign_boot:
+        proofs = session._proofs(target)
+        proofs[session._digest(previous)]["boot"] = "os-boot-v1:" + "0" * 64
+        session.atomic_json(target.runtime_directory / "owners.json", proofs)
+    assert session.registered_owner(target, previous)[1] is False
+    intent["previous"] = session._digest(previous)
+    session.atomic_json(path, intent)
+    return previous
+
+
+@pytest.mark.parametrize("foreign_boot", [False, True])
+@pytest.mark.parametrize(
+    "mode,code",
+    [
+        ("active", 6),
+        ("unknown", 5),
+        ("unsupported", 5),
+        ("error", 5),
+        ("offline", 0),
+    ],
+)
+def test_stale_local_handoff_freshly_probes_native_after_preflight(
+    context, processes, foreign_boot, mode, code
+):
+    from git_harness.launch import guard
+
+    target, a, b, native, _ = context
+    previous = stale_local_owner(context, processes, foreign_boot=foreign_boot)
+    guard(target, previous, {a.name: a, b.name: b}, 1, ("beta", "B"))
+    before = target.path.read_bytes()
+    proofs = (target.runtime_directory / "owners.json").read_bytes()
+    calls = []
+
+    def probe(request):
+        calls.append(request.session)
+        if mode == "error":
+            raise OSError("sensitive fake transport failure")
+        return {
+            "active": ProbeResult(True, Activity.BUSY, "became active after preflight"),
+            "unknown": ProbeResult(None, Activity.UNKNOWN, "cannot verify"),
+            "unsupported": Unsupported(Capability.PROBE, "unsupported"),
+            "offline": ProbeResult(False, Activity.OFFLINE, "confirmed inactive"),
+        }[mode]
+
+    a.probe = probe
+    if code:
+        with pytest.raises(GitHarnessError) as error:
+            register(context)
+        assert error.value.exit_code == code and "sensitive" not in str(error.value)
+        assert target.path.read_bytes() == before
+        assert (target.runtime_directory / "owners.json").read_bytes() == proofs
+    else:
+        assert register(context)["harness"] == "beta"
+    assert len(calls) == 1 and (calls[0].harness, calls[0].session_id) == ("alpha", "A")
+
+
+@pytest.mark.parametrize("mode", ["wrong-session", "reused-child", "expired-parent"])
+def test_stale_local_owner_does_not_bypass_invalid_run_intent(context, processes, mode):
+    target, a, _, _, intent = context
+    stale_local_owner(context, processes)
+    if mode == "wrong-session":
+        intent["session_id"] = "unrelated"
+    elif mode == "reused-child":
+        intent["child"]["created_at"] += 1
+    else:
+        intent["parent"]["created_at"] += 1
+    session.atomic_json(target.runtime_directory / "launch.json", intent)
+    a.probe = lambda _: pytest.fail("unverified run must fail before native proof")
+    before = target.path.read_bytes()
+    with pytest.raises(GitHarnessError) as error:
+        register(context)
+    assert error.value.exit_code == 5 and target.path.read_bytes() == before

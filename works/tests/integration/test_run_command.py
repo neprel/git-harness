@@ -263,3 +263,110 @@ def test_restored_descriptor_launch_uses_live_handoff_and_old_adapter_recheck(co
     assert read_registration(target)["harness"] == "beta"
     assert read_registration(target)["alpha"]["session_id"] == "A"
     assert b.requests[-1].session_id is None
+
+
+@pytest.mark.parametrize("preview", [False, True])
+@pytest.mark.parametrize(
+    "mode,code",
+    [
+        ("active", 6),
+        ("unknown", 5),
+        ("unsupported", 5),
+        ("error", 5),
+    ],
+)
+def test_absent_descriptor_still_guards_canonical_source_before_native_write(
+    context, workspace, preview, mode, code
+):
+    from git_harness.harnesses.base import Activity, Capability, ProbeResult, Unsupported
+
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    before = files(workspace.root)
+    calls = []
+
+    def probe(request):
+        calls.append(request.session)
+        if mode == "error":
+            raise OSError("sensitive fake activity failure")
+        return {
+            "active": ProbeResult(True, Activity.BUSY, "active canonical source"),
+            "unknown": ProbeResult(None, Activity.UNKNOWN, "unknown"),
+            "unsupported": Unsupported(Capability.PROBE, "unsupported"),
+        }[mode]
+
+    a.probe = probe
+    args = ["--print"] if preview else []
+    assert invoke(target, "--harness", "beta", *args) == code
+    assert len(calls) == 1 and (calls[0].harness, calls[0].session_id) == ("alpha", "A")
+    assert not b.writes and not b.requests and not target.path.exists()
+    assert store.index_path.read_bytes() == before[store.index_path][2]
+    if preview:
+        assert files(workspace.root) == before
+
+
+def test_absent_descriptor_inactive_source_can_restore_and_launch(context):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    assert invoke(target, "--harness", "beta") == 0
+    assert b.requests[-1].session_id == b.writes[0]
+    assert read_registration(target)["beta"]["session_id"] == b.writes[0]
+    assert len(store.snapshot().events) == 1 and a.path("A").exists()
+
+
+def test_source_reactivated_during_final_native_read_is_rechecked_before_materialization(context):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    original = a.read_history
+
+    def reactivated(request):
+        result = original(request)
+        a.active.add("A")
+        return result
+
+    a.read_history = reactivated
+    before = store.index_path.read_bytes()
+    assert invoke(target, "--harness", "beta") == 6
+    assert not b.writes and not b.requests and store.index_path.read_bytes() == before
+
+
+def test_absent_descriptor_also_checks_saved_destination_from_canonical_map(context):
+    target, a, b = context
+    store = saved(context)
+    result = synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+    target.path.unlink()
+    b.active.add(result.target_session_id)
+    before = store.index_path.read_bytes()
+    assert invoke(target, "--harness", "beta") == 6
+    assert len(b.writes) == 1 and not b.requests and store.index_path.read_bytes() == before
+
+
+def test_source_change_during_activity_proof_invalidates_launch_snapshot(context):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    original = a.probe
+
+    def changed(request):
+        event = PortableEvent(
+            "new",
+            Provenance("fixture", "source", 1),
+            EventKind.MESSAGE,
+            MessageContent("new source turn"),
+            Role.USER,
+        )
+        a.append("A", event)
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
+        return original(request)
+
+    a.probe = changed
+    assert invoke(target, "--harness", "beta", "--print") == 6
+    assert not b.writes and not b.requests and not target.path.exists()
+    assert len(store.snapshot().events) == 2

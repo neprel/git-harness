@@ -35,7 +35,9 @@ unknown availability fails with exit 5. Delayed hooks with dead process evidence
 cannot overwrite a new registration. A restored cross-harness descriptor requires
 an exact live run handoff (previous descriptor digest, boot, launcher/child proof
 and requested harness/session), then a fresh old-session probe through its own
-adapter under the target mutation lock. The handoff never substitutes for native
+adapter under the target mutation lock, including a valid handoff whose old local
+process proof is dead/stale. A present unverified launch intent refuses replacement.
+The handoff never substitutes for native
 inactivity proof. Active, unknown, unsupported and failed probes refuse replacement;
 ordinary unrelated cross-harness init retains its conservative rejection. See
 [history and launch](history.md) for the launch lease and recovery behavior.
