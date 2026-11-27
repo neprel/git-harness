@@ -149,3 +149,31 @@ owner policy; do not assume automatic exclusion or required ignore. Continue
 independent watcher work only after this corrected submission notification;
 prioritize further returned TASK-008 correction at a safe boundary. TASK-018 open,
 LICENSE remains sole owner modification; no native/inference/publication claims.
+
+## TASK-006 preserved; TASK-009 starts, 2026-11-27
+
+TASK-008 is independently accepted at 1bfd16a (product correction f817599).
+TASK-006 own included/unignored log overlap policy is still pending with owner;
+no automatic exclusion or required-ignore behavior is authorized. Draft product
+commit af366d2 and evidence commit72adc56 preserve its exact source, dependency
+minimum evidence, patch and per-file baseline/draft hashes in probes/TASK-006/.
+Draft verification:647 portable passes macOS3.12.13/Linux aarch64 3.12.12,
+branch86.60%/86.50%, Linux119 focused and Ruff, host lint/format/workflows/build,
+source-wheel equality and23 clean distribution checks. All Linux mounts/test
+networks empty; container removed. This is not a Task006 acceptance/submission.
+Known root-recreation test refinement and remaining docs/policy are in findings.
+
+Per manager, product restoration is separate ordinary commit999d462. All tracked
+works/ bytes equal accepted baseline6b6345b (Task008 productf817599); Task006 stays
+assigned/incomplete. Locked sync and215 CLI/value smoke checks pass after restore.
+Local ignored dist/ artifacts still reflect Task006 draft; rebuild before future
+package claims. Do not restore a whole old tree over later accepted work; apply
+only preserved Task006 diff with three-way conflict resolution after policy answer.
+No history rewrite or root LICENSE change.
+
+TASK-009 is now assigned at tasks/work/developer/1/TASK-009.md and is the sole
+active implementation after notifying manager of this boundary. Read current
+FEATURE-002/005 and accepted history API (including initialize_source=True) before
+orchestration. Use generic adapters/synthetic tests, no inference/native claims.
+TASK-018 remains open. Current developer thread01a21d03-3f19-7911-80e5-44e8b2cc77cd;
+manager01a21d03-2e07-7d80-91ac-a4ee0cfc3481; reviewer01a21d03-4eaa-7d81-8922-13e0a74fe2ec.
