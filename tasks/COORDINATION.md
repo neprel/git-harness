@@ -87,3 +87,7 @@ Reviewer independently accepted correction `0288a70` and moved AS-003 to done/. 
 ## AS-004 submission and AS-005 assignment, 2026-11-27
 
 Developer reports 401 portable tests and 23 distribution checks passed for AS-004; evidence is linked in `tasks/review/reviewer/1/AS-004.md`. Safe-terminal attestation defaults false and native behavior remains unclaimed. AS-005 depends only on accepted AS-003 and may proceed while reviewer uses an isolated exact-revision checkout for AS-004. Manager assigned AS-005 to developer/1 with original reviewer/1. AS-008 remains unassigned to retain one active implementation. AS-018 stays open.
+
+## AS-004 review finding coordination, 2026-11-27
+
+Reviewer reported a reproduced post-paste descriptor-read failure classified as configuration error despite possible message admission; the specified result must preserve uncertain delivery. Formal review return is pending. Manager requested developer coordinate a safe AS-005 task boundary, then prioritize the AS-004 correction when returned, keeping commits/evidence separate. AS-005 assignment and dependencies are unchanged. No product changes or acceptance by manager.
