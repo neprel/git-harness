@@ -181,3 +181,7 @@ Reported combined pytest coverage concern was traced through the complete workfl
 ## TASK-006 preserved boundary and TASK-009 start, 2026-11-27
 
 Developer preserved watcher draft `af366d2` with evidence `72adc56`, then restored only its 12 unaccepted product paths in ordinary commit `999d462`. Manager verified the complete works/ tree matches accepted baseline `6b6345b`; owner LICENSE remains untouched. Draft results: 647 macOS/Linux tests, actual branch 86.60%/86.50%, Linux 119 focused and 23 distribution checks. These do not constitute acceptance. TASK-006 remains assigned/incomplete pending own-log owner clarification, root-recreation test refinement and final docs/verification. Exact patch/hashes/resume limits are in `probes/TASK-006/`. TASK-009 now starts as sole implementation. TASK-018 remains open.
+
+## TASK-009 restored-owner launch handoff, 2026-11-27
+
+Manager coordinated the proposed private launch intent with developer and reviewer. It may bind the unchanged old descriptor, requested harness/session, boot and spawned process, but may not turn stale preflight evidence into permission to replace unknown/live ownership. Before init publication under mutation lock, recheck current old ownership and, if needed, exact old native inactivity through its own adapter using a generic interface. Live conflicts and unknown/unsupported/errors fail closed. No weakening of approved lifecycle guards or requirement change is authorized; race/intent/PID tests belong in TASK-009 review.
