@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is assigned to developer/1 for worker records and selective stop; TASK-020 naming migration is independently accepted, so implementation resumes. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is submitted to original reviewer/1 for independent acceptance (product `3b5130b`, Linux evidence `8328b89`). TASK-008 is assigned to developer/1 for canonical history storage. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -137,3 +137,7 @@ Reviewer independently accepted migration at `f2c8aa8`; TASK-020 is in `tasks/do
 ## TASK-005 Linux verification, 2026-11-27
 
 Owner requested Docker for Linux verification. Manager verified the existing OrbStack Docker engine is Linux arm64 and coordinated Linux boot-proof/worker regressions with developer/1 under TASK-005. Preserve host source/virtualenv through disposable container workspace, locked uv and recorded image/snapshot evidence. Reviewer independently checks the result. TASK-018 native/hosted gates remain unchanged.
+
+## TASK-005 Docker submission and TASK-008 assignment, 2026-11-27
+
+Developer submitted TASK-005 to original reviewer/1: 449 portable tests pass on macOS and isolated Docker Linux arm64; 43 focused Linux checks pass. Pinned-image/snapshot evidence is in `probes/TASK-005/`; no native/inference claim. Independent acceptance is pending. TASK-008 depends only on accepted TASK-002/TASK-003 and is assigned to developer/1 while reviewer checks TASK-005 in an isolated exact-revision checkout. Returned corrections retain priority at a safe boundary. TASK-006/007/010 remain blocked on TASK-005; TASK-018 remains open.
