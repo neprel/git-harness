@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "format": 3,
+    "version": "7.17.5",
+    "timestamp": "2026-11-27T15:23:16.294341",
+    "branch_coverage": true,
+    "show_contexts": false
+  },
+  "totals": {
+    "covered_lines": 2333,
+    "num_statements": 2468,
+    "percent_covered": 92.42144177449168,
+    "percent_covered_display": "92",
+    "missing_lines": 135,
+    "excluded_lines": 33,
+    "percent_statements_covered": 94.52998379254457,
+    "percent_statements_covered_display": "95",
+    "num_branches": 778,
+    "num_partial_branches": 105,
+    "covered_branches": 667,
+    "missing_branches": 111,
+    "percent_branches_covered": 85.73264781491002,
+    "percent_branches_covered_display": "86"
+  },
+  "history": {
+    "covered_lines": 876,
+    "num_statements": 946,
+    "percent_covered": 89.81900452488688,
+    "percent_covered_display": "90",
+    "missing_lines": 70,
+    "excluded_lines": 3,
+    "percent_statements_covered": 92.60042283298097,
+    "percent_statements_covered_display": "93",
+    "num_branches": 380,
+    "num_partial_branches": 61,
+    "covered_branches": 315,
+    "missing_branches": 65,
+    "percent_branches_covered": 82.89473684210526,
+    "percent_branches_covered_display": "83"
+  }
+}

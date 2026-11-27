@@ -66,3 +66,22 @@ Return to original developer/1, then resubmit to original reviewer/1.
 
 No product code, root LICENSE or executor evidence was modified by this review.
 No native integration/hosted/release claim is accepted. TASK-018 remains open.
+
+## Completed independent Linux rerun
+
+The separate Docker run completed successfully after the formal return. Exact
+c10da1c snapshot/image digests match the submitted evidence; no mounts or connected
+test networks; container removed. Actual Linux aarch64/Python 3.12.12: 106 focused
+and all 555 portable tests pass, no skips/one native deselection, 92.42% combined
+and 85.73% actual branch coverage; Ruff passes. This does not resolve R1.
+
+Independent metadata and logs are retained as review-round1-linux-* files:
+[verification](review-round1-linux-verification.json),
+[commands](review-round1-linux-commands.json),
+[coverage](review-round1-linux-coverage.json),
+[focused](review-round1-linux-focused.log),
+[portable](review-round1-linux-portable.log),
+[Ruff](review-round1-linux-ruff.log), [sync](review-round1-linux-sync.log).
+The submitted linux-verify.py was executed with only EVIDENCE redirected to a
+separate temporary output directory. Executor evidence remains unchanged. Linux
+Docker is core-runtime evidence, not native adapter or hosted-gate acceptance.
