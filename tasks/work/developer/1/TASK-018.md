@@ -1,0 +1,62 @@
+---
+id: TASK-018
+title: Implement GitHub CI and release workflows
+role: developer
+review_role: reviewer
+developer: developer/1
+reviewer: reviewer/1
+priority: 1
+specs: ["git-harness/FEATURE-011"]
+depends_on: ["TASK-017"]
+---
+
+# Implement GitHub CI and release workflows
+
+## Objective
+
+Product root: `works/`. Run product commands there. Store investigations in `probes/TASK-018/`.
+
+Create CI and release workflows as specified in FEATURE-011 R8-R9. Add the owner publishing guide at `works/PUBLISHING.md`. Keep workflows in root `.github/workflows/`; run build and test steps from `works/` and use `works/dist/` artifacts.
+
+## Acceptance criteria
+
+- [ ] CI runs locked tests on Linux and macOS with the specified Python matrix, lint, coverage and package smoke tests.
+- [ ] Native CI provisions pinned clients and runs the required isolated mock-provider tests with no real credentials.
+- [ ] CI reports failures and unexpected skips. No real transcript or secret artifacts.
+- [ ] Release verifies tag, commit, test gates and distribution contents. Build-only manual run cannot publish.
+- [ ] Separate publish job uses pypi environment, owner approval, job-level OIDC and exact tested artifacts. No long-lived PyPI token.
+- [ ] Pin action SHAs and uv version. Test workflow syntax and build-only path. Do not create a release tag or publish.
+
+## Execution
+
+Assigned by manager/1 after TASK-017 independent acceptance (2dabf33). Establish workflows and real hosted-runner provisioning evidence now. Native adapter matrix completes as adapters become available; keep this task open with remaining gates recorded if necessary and continue independent eligible tasks. Do not substitute version-only tests for acceptance. Submit all completed implementation for independent review. Use root workflows with works/ product paths. Record concise results and links to probes/TASK-018/.
+
+### Infrastructure snapshot by developer/1, 2026-11-27
+
+Implementation commit `6eaa2cdf6870ad35133f2b4efcb5e2b9cc0f7e69` on shared
+`work/agent-session-implementation`; draft PR https://github.com/neprel/agent-session/pull/1.
+Local validation: 305 tests pass, Ruff and actionlint pass. Hosted CI and PR
+build-only runs started; manual build-only dispatch accepted as run 45995736421.
+Action pins are recorded in `probes/TASK-018/action-pins.json`. Hosted outcomes
+are pending and are not claimed as verified.
+
+Native acceptance deliberately fails until real adapter/all-route nodes exist;
+version gates cannot satisfy it. Publication is also blocked on the occupied
+PyPI name; see `probes/TASK-018/pypi-name-check.json`. Owner-approved name change
+is pending. No rename, merge, tag, publication or account change was performed.
+Keep this task open until all remaining acceptance criteria are independently
+verified. The infrastructure snapshot will be reviewed separately from full
+native/release acceptance.
+
+### Current coordination, manager/1, 2026-11-27
+
+TASK-019 implements the owner-approved Git Harness rename. Current repository and
+draft PR: https://github.com/neprel/git-harness/pull/2. The earlier snapshot
+above remains historical. Its naming blocker was resolved by the full rename.
+Interim infrastructure inspection: probes/TASK-018/interim-review-9f54116.md.
+Manual build-only run 45997347629 passed; no publication. Full native acceptance
+and owner publishing setup remain open. Stop with handoff after TASK-019 acceptance.
+
+## Review
+
+Record independent findings and acceptance or rejection.

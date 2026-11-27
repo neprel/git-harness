@@ -4,20 +4,20 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-AS-001, AS-002, AS-003, AS-004, AS-017 and AS-019 are independently accepted in tasks/done/developer/. AS-004 correction `9973bdb` is independently accepted in `tasks/done/developer/AS-004.md`. AS-005 is assigned to developer/1 for worker records and selective stop. AS-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is assigned to developer/1 for worker records and selective stop, paused for TASK-020 migration review. TASK-018 remains assigned and open for full native acceptance.
 
-Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. AS-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
+Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
 ## Workspace and evidence
 
-Product source/tests/docs/scripts/config live in works/. Run product commands there. Root .github/workflows/ uses works/ and works/dist/. Agents/specs/tasks/probes stay outside; only the root Git repository exists. Store investigations in probes/{task-id}/ and link findings from concise tasks. Preserve original probes, upstream evidence and historical execution/review records; their original names/paths are historical. A copy of the prior coordination view is in probes/AS-019/.
+Product source/tests/docs/scripts/config live in works/. Run product commands there. Root .github/workflows/ uses works/ and works/dist/. Agents/specs/tasks/probes stay outside; only the root Git repository exists. Store investigations in probes/{task-id}/ and link findings from concise tasks. Preserve original probes, upstream evidence and historical execution/review records; their original names/paths are historical. A copy of the prior coordination view is in probes/TASK-019/.
 
 ## Next work
 
-1. AS-019 is completed and independently accepted.
+1. TASK-019 is completed and independently accepted.
 2. Physical folder move is complete. Owner said “start from handoff” from the renamed checkout on 2026-11-27.
-3. AS-003 is accepted. AS-004 is accepted; AS-005 implementation continues; AS-018 remains open for its native gates.
-4. Then follow the existing dependency graph through AS-016.
+3. TASK-003 is accepted. TASK-004 is accepted; TASK-005 implementation continues; TASK-018 remains open for its native gates.
+4. Then follow the existing dependency graph through TASK-016.
 
 A dependency is satisfied only in done/. Keep one developer implementation at a time in this checkout. Concurrent review tests require an isolated exact-revision checkout. Wake idle agents through native Codex messaging when eligible work exists.
 
@@ -31,7 +31,7 @@ Pending owner setup: branch protection/required CI, pypi environment approval/ta
 
 ## Repository identity
 
-Owner freed the target name. Authenticated gh user neprel verified the target returned 404, then renamed source repository ID 1472945224 to neprel/git-harness. The ID, history/default head and open draft PR #1 remain intact. Origin is git@github.com:neprel/git-harness.git; repository access and remote head verified. Current proof: probes/AS-019/repository-rename.json. Earlier collision evidence remains unchanged. PyPI git-harness returned 404 on 2026-11-27; recheck before publication. No tags or publication.
+Owner freed the target name. Authenticated gh user neprel verified the target returned 404, then renamed source repository ID 1472945224 to neprel/git-harness. The ID, history/default head and open draft PR #1 remain intact. Origin is git@github.com:neprel/git-harness.git; repository access and remote head verified. Current proof: probes/TASK-019/repository-rename.json. Earlier collision evidence remains unchanged. PyPI git-harness returned 404 on 2026-11-27; recheck before publication. No tags or publication.
 
 ## Communication
 
@@ -42,80 +42,88 @@ Both native round trips and launch identities were verified. Initial tmux bootst
 
 ## Owner pause after rename
 
-The owner ordered all agents to stop with handoffs after the complete rename. Do not resume AS-003 or other work at rename completion. Each agent writes agents/{role}/1/HANDOFF.md, preserves task state/evidence and awaits the new folder/continuation instruction. Use relative workspace paths in handoffs. Historical records/upstream evidence remain intact as previously required.
+The owner ordered all agents to stop with handoffs after the complete rename. Do not resume TASK-003 or other work at rename completion. Each agent writes agents/{role}/1/HANDOFF.md, preserves task state/evidence and awaits the new folder/continuation instruction. Use relative workspace paths in handoffs. Historical records/upstream evidence remain intact as previously required.
 
 ## Final rename verification
 
-Product 2e4d2c8 and final correction 3741287 accepted by reviewer/1 at 21594a2. Independent 308 portable tests and 23 install/native Git checks passed. Final manual Release 45998800861 and PR Release 45998807187 passed; publication skipped. Exact CI 45998807121 passes all infrastructure jobs and fails only the four intentionally missing native acceptance gates (AS-018). Hosted proof: probes/AS-019/hosted-verification.json; independent review: probes/AS-019/review.md. No further implementation before owner continuation.
+Product 2e4d2c8 and final correction 3741287 accepted by reviewer/1 at 21594a2. Independent 308 portable tests and 23 install/native Git checks passed. Final manual Release 45998800861 and PR Release 45998807187 passed; publication skipped. Exact CI 45998807121 passes all infrastructure jobs and fails only the four intentionally missing native acceptance gates (TASK-018). Hosted proof: probes/TASK-019/hosted-verification.json; independent review: probes/TASK-019/review.md. No further implementation before owner continuation.
 
 ## Stop handoffs
 
-Reviewer and developer reported STOPPED after AS-019 acceptance. Handoffs: agents/reviewer/1/HANDOFF.md, agents/developer/1/HANDOFF.md and agents/manager/1/HANDOFF.md. Manager stops after recording this handoff. No further implementation or review until the owner provides the renamed folder and continuation. Preserve the owner root LICENSE modification.
+Reviewer and developer reported STOPPED after TASK-019 acceptance. Handoffs: agents/reviewer/1/HANDOFF.md, agents/developer/1/HANDOFF.md and agents/manager/1/HANDOFF.md. Manager stops after recording this handoff. No further implementation or review until the owner provides the renamed folder and continuation. Preserve the owner root LICENSE modification.
 
 ## Continuation after physical move, 2026-11-27
 
-Owner continuation supersedes the stop instructions above. Manager resumed in `agents/manager/1/` in the renamed checkout. Locked uv sync rebuilt the editable install at the new location. Interpreter, package import, console shebang and module/console version checks resolve correctly. Root LICENSE remains untouched. AS-003 is eligible; all other unassigned tasks still require unfinished dependencies. Existing developer/reviewer threads were discovered through native tools and match their recorded role handoffs; native continuation messages returned successful delivery to both, and both threads became active. Reviewer confirmed commands run from the relocated role directory, the old path is absent, and no review is submitted. Developer path confirmation is pending; native thread output already shows successful reads from the new repository root. Use explicit new working directories because restored thread metadata retains the old path. No additional agents or threads are authorized.
+Owner continuation supersedes the stop instructions above. Manager resumed in `agents/manager/1/` in the renamed checkout. Locked uv sync rebuilt the editable install at the new location. Interpreter, package import, console shebang and module/console version checks resolve correctly. Root LICENSE remains untouched. TASK-003 is eligible; all other unassigned tasks still require unfinished dependencies. Existing developer/reviewer threads were discovered through native tools and match their recorded role handoffs; native continuation messages returned successful delivery to both, and both threads became active. Reviewer confirmed commands run from the relocated role directory, the old path is absent, and no review is submitted. Developer path confirmation is pending; native thread output already shows successful reads from the new repository root. Use explicit new working directories because restored thread metadata retains the old path. No additional agents or threads are authorized.
 
 ## Restarted peer sessions, 2026-11-27
 
-Owner reports developer and reviewer restarted in other tmux panes. Read-only pane inspection confirms fresh Codex prompts in the renamed role directories at `GIT-HARNESS:0.1` and `GIT-HARNESS:0.2`. Native discovery currently lists only the old peer threads; do not send them further assignments. Earlier developer reported deleted default cwd and revoked earlier instructions; AS-003 has not started. Fresh sessions need an initial owner prompt before native thread discovery and communication can resume. No tmux input was injected and no new thread was created by manager. AS-003 remains assigned and eligible, awaiting the restarted developer session.
+Owner reports developer and reviewer restarted in other tmux panes. Read-only pane inspection confirms fresh Codex prompts in the renamed role directories at `GIT-HARNESS:0.1` and `GIT-HARNESS:0.2`. Native discovery currently lists only the old peer threads; do not send them further assignments. Earlier developer reported deleted default cwd and revoked earlier instructions; TASK-003 has not started. Fresh sessions need an initial owner prompt before native thread discovery and communication can resume. No tmux input was injected and no new thread was created by manager. TASK-003 remains assigned and eligible, awaiting the restarted developer session.
 
 ## Owner-authorized tmux bootstrap, 2026-11-27
 
 Owner explicitly instructed manager to bootstrap the restarted peers through tmux. This overrides the normal no-injection rule for this bootstrap only. Fresh role prompts and renamed working directories were verified before sending. Bootstrap asks each peer to read current instructions/handoff, verify identity and report through native messaging before work. All later coordination uses native messaging.
 
-Native discovery now confirms both restarted peer threads active with launch directories in the renamed checkout. Current IDs are in Communication above. AS-003 may proceed after the native identity round trip. The old thread relocation/instruction blocker does not apply to these new sessions.
+Native discovery now confirms both restarted peer threads active with launch directories in the renamed checkout. Current IDs are in Communication above. TASK-003 may proceed after the native identity round trip. The old thread relocation/instruction blocker does not apply to these new sessions.
 
-Both restarted peers reported their role, new launch directory and current CODEX_THREAD_ID through native messaging. Manager confirmed the native round trip from `agents/manager/1/` and authorized developer/1 to proceed with AS-003. Reviewer/1 waits for submitted work. No remaining relocation blocker.
+Both restarted peers reported their role, new launch directory and current CODEX_THREAD_ID through native messaging. Manager confirmed the native round trip from `agents/manager/1/` and authorized developer/1 to proceed with TASK-003. Reviewer/1 waits for submitted work. No remaining relocation blocker.
 
-## AS-003 review submission, 2026-11-27
+## TASK-003 review submission, 2026-11-27
 
-Developer reports 356 portable tests, zero skips, 98.97% combined coverage and 23 clean distribution checks passing. Evidence is linked in the submitted task. Reviewer was notified by developer. Verification metadata reports Python 3.9.6 despite the Python >=3.11 product contract; manager requested clarification through the original reviewer/developer, without changing acceptance state. AS-004 is the planned next assignment after AS-003 reaches done/. No unassigned task is currently eligible. AS-018 remains open.
+Developer reports 356 portable tests, zero skips, 98.97% combined coverage and 23 clean distribution checks passing. Evidence is linked in the submitted task. Reviewer was notified by developer. Verification metadata reports Python 3.9.6 despite the Python >=3.11 product contract; manager requested clarification through the original reviewer/developer, without changing acceptance state. TASK-004 is the planned next assignment after TASK-003 reaches done/. No unassigned task is currently eligible. TASK-018 remains open.
 
-## AS-003 round 1 correction, 2026-11-27
+## TASK-003 round 1 correction, 2026-11-27
 
-Reviewer rejected the submission for two reproduced product defects and the interpreter metadata error. See `probes/AS-003/review.md` and the task review history. Original developer was notified by reviewer; corrected work returns to original reviewer. AS-004 remains unassigned and blocked on AS-003 acceptance. No requirement or dependency change is needed. AS-018 remains open.
+Reviewer rejected the submission for two reproduced product defects and the interpreter metadata error. See `probes/TASK-003/review.md` and the task review history. Original developer was notified by reviewer; corrected work returns to original reviewer. TASK-004 remains unassigned and blocked on TASK-003 acceptance. No requirement or dependency change is needed. TASK-018 remains open.
 
-## AS-003 corrected submission, 2026-11-27
+## TASK-003 corrected submission, 2026-11-27
 
-Developer returned both product fixes and corrected interpreter evidence to the original reviewer. Developer reports 359 portable tests and 23 clean distribution checks passing under Python 3.12.13. Evidence and prior review remain linked in the task. AS-004 stays blocked until the task reaches done/. No manager acceptance.
+Developer returned both product fixes and corrected interpreter evidence to the original reviewer. Developer reports 359 portable tests and 23 clean distribution checks passing under Python 3.12.13. Evidence and prior review remain linked in the task. TASK-004 stays blocked until the task reaches done/. No manager acceptance.
 
-## AS-003 acceptance and AS-004 assignment, 2026-11-27
+## TASK-003 acceptance and TASK-004 assignment, 2026-11-27
 
-Reviewer independently accepted correction `0288a70` and moved AS-003 to done/. Both product findings and metadata were verified corrected; 359 tests and 23 distribution checks passed. AS-004 is now assigned to developer/1, reviewed by reviewer/1. AS-005 and AS-008 are also dependency-eligible but remain unassigned to keep one implementation at a time in the shared checkout. No new requirement or dependency changes. AS-018 remains open.
+Reviewer independently accepted correction `0288a70` and moved TASK-003 to done/. Both product findings and metadata were verified corrected; 359 tests and 23 distribution checks passed. TASK-004 is now assigned to developer/1, reviewed by reviewer/1. TASK-005 and TASK-008 are also dependency-eligible but remain unassigned to keep one implementation at a time in the shared checkout. No new requirement or dependency changes. TASK-018 remains open.
 
-## AS-004 submission and AS-005 assignment, 2026-11-27
+## TASK-004 submission and TASK-005 assignment, 2026-11-27
 
-Developer reports 401 portable tests and 23 distribution checks passed for AS-004; evidence is linked in `tasks/review/reviewer/1/AS-004.md`. Safe-terminal attestation defaults false and native behavior remains unclaimed. AS-005 depends only on accepted AS-003 and may proceed while reviewer uses an isolated exact-revision checkout for AS-004. Manager assigned AS-005 to developer/1 with original reviewer/1. AS-008 remains unassigned to retain one active implementation. AS-018 stays open.
+Developer reports 401 portable tests and 23 distribution checks passed for TASK-004; evidence is linked in `tasks/review/reviewer/1/TASK-004.md`. Safe-terminal attestation defaults false and native behavior remains unclaimed. TASK-005 depends only on accepted TASK-003 and may proceed while reviewer uses an isolated exact-revision checkout for TASK-004. Manager assigned TASK-005 to developer/1 with original reviewer/1. TASK-008 remains unassigned to retain one active implementation. TASK-018 stays open.
 
-## AS-004 review finding coordination, 2026-11-27
+## TASK-004 review finding coordination, 2026-11-27
 
-Reviewer reported a reproduced post-paste descriptor-read failure classified as configuration error despite possible message admission; the specified result must preserve uncertain delivery. Formal review return is pending. Manager requested developer coordinate a safe AS-005 task boundary, then prioritize the AS-004 correction when returned, keeping commits/evidence separate. AS-005 assignment and dependencies are unchanged. No product changes or acceptance by manager.
+Reviewer reported a reproduced post-paste descriptor-read failure classified as configuration error despite possible message admission; the specified result must preserve uncertain delivery. Formal review return is pending. Manager requested developer coordinate a safe TASK-005 task boundary, then prioritize the TASK-004 correction when returned, keeping commits/evidence separate. TASK-005 assignment and dependencies are unchanged. No product changes or acceptance by manager.
 
-## AS-004 formal return, 2026-11-27
+## TASK-004 formal return, 2026-11-27
 
-Reviewer returned AS-004 at `5927095` with required post-paste uncertainty classification and typed safe-terminal verification clarification; details and reproduction are in `probes/AS-004/review.md`. The contract must distinguish empty input before paste from the expected pasted input before submit, while rejecting unrelated input and approvals. These are implementation details within approved FEATURE-003 safety requirements; no new product requirement is authorized. Original executor/reviewer and task dependencies remain unchanged. AS-005 work is preserved at a coordinated boundary.
+Reviewer returned TASK-004 at `5927095` with required post-paste uncertainty classification and typed safe-terminal verification clarification; details and reproduction are in `probes/TASK-004/review.md`. The contract must distinguish empty input before paste from the expected pasted input before submit, while rejecting unrelated input and approvals. These are implementation details within approved FEATURE-003 safety requirements; no new product requirement is authorized. Original executor/reviewer and task dependencies remain unchanged. TASK-005 work is preserved at a coordinated boundary.
 
-## AS-004 corrected submission and AS-005 continuation, 2026-11-27
+## TASK-004 corrected submission and TASK-005 continuation, 2026-11-27
 
-Developer preserved the unverified worker draft under `probes/AS-005/` at `c48e135`, restored product processes.py, then submitted AS-004 correction `9973bdb` to original reviewer (`8834554`). Reported verification: 406 portable passes, no skips, 97.80% combined coverage and 23 distribution checks. Typed expected-input verification and post-paste uncertain results await independent acceptance. Developer resumes AS-005 under its existing assignment while review runs in isolation; any further AS-004 correction retains priority at a safe boundary. AS-018 remains open.
+Developer preserved the unverified worker draft under `probes/TASK-005/` at `c48e135`, restored product processes.py, then submitted TASK-004 correction `9973bdb` to original reviewer (`8834554`). Reported verification: 406 portable passes, no skips, 97.80% combined coverage and 23 distribution checks. Typed expected-input verification and post-paste uncertain results await independent acceptance. Developer resumes TASK-005 under its existing assignment while review runs in isolation; any further TASK-004 correction retains priority at a safe boundary. TASK-018 remains open.
 
 ## Owner-approved explicit tmux Enter, 2026-11-27
 
-Owner explicitly required Enter after tmux paste and requested specification wording. FEATURE-003 R3 now states separate Enter after verified paste and prompt readiness; paste alone is not completed delivery. Change record: `specs/archive/CHANGE-003-tmux-submit/CHANGE.md`. Existing AS-004 code already sends Enter after expected-input verification. Original reviewer is asked to verify sequence and uncertainty behavior before AS-004 acceptance and clarification archival. No manager product changes.
+Owner explicitly required Enter after tmux paste and requested specification wording. FEATURE-003 R3 now states separate Enter after verified paste and prompt readiness; paste alone is not completed delivery. Change record: `specs/archive/CHANGE-003-tmux-submit/CHANGE.md`. Existing TASK-004 code already sends Enter after expected-input verification. Original reviewer is asked to verify sequence and uncertainty behavior before TASK-004 acceptance and clarification archival. No manager product changes.
 
-## AS-004 acceptance, 2026-11-27
+## TASK-004 acceptance, 2026-11-27
 
-Reviewer accepted `9973bdb` and moved AS-004 to done/. Independent 406 portable tests, lint/build and 23 distribution checks passed; expected-input safety and post-paste uncertainty verified. Evidence: `probes/AS-004/review-round2.md`. CHANGE-003 wording verification is requested before archival. AS-005 remains active; AS-008 remains unassigned to preserve one implementation. AS-018 remains open.
+Reviewer accepted `9973bdb` and moved TASK-004 to done/. Independent 406 portable tests, lint/build and 23 distribution checks passed; expected-input safety and post-paste uncertainty verified. Evidence: `probes/TASK-004/review-round2.md`. CHANGE-003 wording verification is requested before archival. TASK-005 remains active; TASK-008 remains unassigned to preserve one implementation. TASK-018 remains open.
 
 ## CHANGE-003 closure, 2026-11-27
 
-Reviewer independently verified the owner-approved wording and matching paste/verify/Enter implementation at `5796c01`. AS-004 is accepted, so manager archived CHANGE-003. FEATURE-003 R3 explicitly requires Enter after verified completed paste and excludes acceptance on paste alone. This closes the owner clarification. AS-005 continues; AS-018 and native gates remain open.
+Reviewer independently verified the owner-approved wording and matching paste/verify/Enter implementation at `5796c01`. TASK-004 is accepted, so manager archived CHANGE-003. FEATURE-003 R3 explicitly requires Enter after verified completed paste and excludes acceptance on paste alone. This closes the owner clarification. TASK-005 continues; TASK-018 and native gates remain open.
 
-## AS-005 cross-process ownership defect, 2026-11-27
+## TASK-005 cross-process ownership defect, 2026-11-27
 
-Developer reproduced process-specific uuid.getnode random fallback under minimal PATH, causing inconsistent local_boot identity between real processes. Manager coordinated a narrow correction inside AS-005 because stable ownership proof is necessary for worker lifecycle. Existing AS-003 acceptance/history and task dependencies remain unchanged. Developer must retain reproduction/platform evidence and regression checks for same-boot parent/child identity and foreign/changed-boot/PID rejection. Original reviewer independently verifies the correction with AS-005. No new dependency or specification change is authorized.
+Developer reproduced process-specific uuid.getnode random fallback under minimal PATH, causing inconsistent local_boot identity between real processes. Manager coordinated a narrow correction inside TASK-005 because stable ownership proof is necessary for worker lifecycle. Existing TASK-003 acceptance/history and task dependencies remain unchanged. Developer must retain reproduction/platform evidence and regression checks for same-boot parent/child identity and foreign/changed-boot/PID rejection. Original reviewer independently verifies the correction with TASK-005. No new dependency or specification change is authorized.
 
 ## Owner specification-management instructions, 2026-11-27
 
-Root AGENTS.md now reserves change documents for substantial requirement changes and decisions. Explicit owner minor clarifications and editorial corrections update current specs/tasks directly, with Git/task review history. Existing archives are preserved under CHANGE-001-pypi-name, CHANGE-002-git-harness and CHANGE-003-tmux-submit; only identifiers and references were updated. New change directories use CHANGE-{NNN}-{description}; new artifact identifiers have no project-specific prefix. Existing task IDs and dependencies are unchanged. AS-005 implementation continues; AS-018 remains open.
+Root AGENTS.md now reserves change documents for substantial requirement changes and decisions. Explicit owner minor clarifications and editorial corrections update current specs/tasks directly, with Git/task review history. Existing archives are preserved under CHANGE-001-pypi-name, CHANGE-002-git-harness and CHANGE-003-tmux-submit; only identifiers and references were updated. New change directories use CHANGE-{NNN}-{description}; new artifact identifiers have no project-specific prefix. Existing task IDs and dependencies are unchanged. TASK-005 implementation continues; TASK-018 remains open.
+
+## Owner artifact migration coordination, 2026-11-27
+
+Owner requires AS-NNN task IDs/files and matching probe directories to become TASK-NNN, preserving numbers, lifecycle locations and history. Implementation is to pause at a safe boundary; manager awaits explicit developer/reviewer quiescence before migration. Independent reviewer acceptance is required before implementation resumes. No original upstream evidence or Git history may be rewritten.
+
+## TASK-020 migration verification and review gate, 2026-11-27
+
+Both peers confirmed quiescence before renames. All 19 original tasks and nine probe directories now use TASK identifiers; original lifecycle locations/metadata and all 43 product dependency edges are unchanged. Three CHANGE archives and eleven FEATURE files already complied. TASK-020 records the migration for independent reviewer/1 acceptance. Verification passes: original normalized contents and protected upstream/draft/owner bytes, unique IDs, resolving task/feature/change references, valid DAG/diagram, local Markdown links. TASK-005 and TASK-018 remain paused until migration acceptance. No behavior changes or separate specification-change document.

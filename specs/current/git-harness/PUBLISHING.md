@@ -1,6 +1,6 @@
 # Owner guide: GitHub Actions and PyPI
 
-This guide applies after AS-018 implements the workflows and AS-016 verifies the release candidate. Do not publish until the owner approves. Use the actual GitHub repository owner and repository name. No PyPI API token is necessary. Workflow files stay in `.github/workflows/`; product build and test steps run from `works/`.
+This guide applies after TASK-018 implements the workflows and TASK-016 verifies the release candidate. Do not publish until the owner approves. Use the actual GitHub repository owner and repository name. No PyPI API token is necessary. Workflow files stay in `.github/workflows/`; product build and test steps run from `works/`.
 
 ## 1. GitHub repository
 

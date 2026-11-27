@@ -2,11 +2,11 @@
 
 Status: superseded by the owner-approved complete Git Harness rename (CHANGE-002). Historical proposal and independent review follow unchanged.
 Manager: manager/1. Date: 2026-11-27.
-Related tasks: AS-018, AS-016.
+Related tasks: TASK-018, TASK-016.
 
 ## Problem
 
-PyPI already contains agent_session 0.1.0, owned by yihanc, with source at yingluosanqian/agent_session. PyPI normalizes underscores and hyphens, so the approved distribution name agent-session conflicts. See [PyPI](https://pypi.org/project/agent_session/) and probes/AS-018/pypi-name-check.json. No ownership by this project is established.
+PyPI already contains agent_session 0.1.0, owned by yihanc, with source at yingluosanqian/agent_session. PyPI normalizes underscores and hyphens, so the approved distribution name agent-session conflicts. See [PyPI](https://pypi.org/project/agent_session/) and probes/TASK-018/pypi-name-check.json. No ownership by this project is established.
 
 ## Proposed decision
 

@@ -1,0 +1,61 @@
+---
+id: TASK-005
+title: Implement worker process records and stop
+role: developer
+review_role: reviewer
+developer: developer/1
+reviewer: reviewer/1
+priority: 1
+specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-004"]
+depends_on: ["TASK-003"]
+---
+
+# Implement worker process records and stop
+
+## Objective
+
+Product root: `works/`. Run product commands there. Store investigations in `probes/TASK-005/`.
+
+Implement PID records, process locks, foreground/background worker startup, check reporting and selective stop.
+
+## Acceptance criteria
+
+- [ ] UUID filenames and optional duplicate names work.
+- [ ] PID reuse cannot signal unrelated process.
+- [ ] Concurrent start/stop and delayed hook tests pass.
+- [ ] Stop preserves agent.json and history; does not kill harness.
+
+- [ ] Implement stop in works/src/git_harness/commands/stop.py and shared worker management in works/src/git_harness/processes.py.
+
+- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+
+## Execution
+
+Assigned by manager/1 on 2026-11-27 after TASK-003 independent acceptance. Proceed while TASK-004 receives isolated exact-revision review; TASK-004 is not a dependency. Follow FEATURE-002 R5 and FEATURE-004 R3-R4 for worker identity, publication/stop locks, selectors and bounded startup/shutdown. Use isolated tests and mock processes where possible; preserve user configuration, registration/history and the live harness. Record results and evidence in probes/TASK-005/ and link them here. Submit to original reviewer/1. Prioritize any TASK-004 correction by coordinating task boundaries with reviewer. Keep TASK-018 open and root LICENSE untouched.
+
+### Safe boundary for TASK-004 correction, developer/1, 2026-11-27
+
+Initial worker-management draft is preserved in probes/TASK-005/processes-draft.py.
+It is unverified experimental code, not a completed implementation. No worker
+command or tests were added. Product processes.py is restored to the accepted
+version. Per manager ordering, prioritize returned TASK-004 corrections before
+resuming TASK-005. Assignment/dependencies remain unchanged.
+
+### Cross-process ownership correction, manager/1, 2026-11-27
+
+Coordinate the narrow `session.local_boot` correction within TASK-005: stable
+same-machine/same-boot proof is necessary for real worker registration and stop.
+Developer reproduced process-specific random `uuid.getnode()` fallback under the
+isolated minimal PATH. Preserve TASK-003 acceptance and review history; this is a
+newly discovered defect under the existing FEATURE-002 ownership requirements.
+Keep its implementation/evidence distinct within TASK-005 for independent review.
+Verify OS boot identity sources rather than guessing; use bounded calls and no
+new dependencies. Do not weaken foreign-machine, changed-boot or stale/PID-reuse
+rejection. Fail safely when boot identity cannot be proved. Add isolated real
+parent/child identity verification under minimal PATH and negative ownership
+regressions; record platform evidence and limitations in probes/TASK-005/. Return
+the complete TASK-005 change to original reviewer/1.
+
+## Review
+
+Record independent findings and acceptance or rejection.

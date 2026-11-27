@@ -37,9 +37,9 @@ Use change documents for substantial changes to product behavior, architecture, 
 
 Apply the owner's explicit minor clarifications directly to current specifications and related tasks. Apply editorial corrections directly. Do not create separate change documents for these edits. Use Git and task review records to preserve their history. Preserve existing archived changes.
 
-Name change directories `CHANGE-{NNN}-{description}` in both `specs/changes/` and `specs/archive/`. Use a unique three-digit sequence and a short lowercase hyphen-separated description, for example `CHANGE-004-history-retention`. Keep the identifier and directory name when archiving; do not reuse numbers. Use `CHANGE-{NNN}` as the change identifier and keep its document in `CHANGE.md`.
+Name change directories `CHANGE-{NNN}-{description}` in both `specs/changes/` and `specs/archive/`. Use a unique three-digit sequence and a short lowercase hyphen-separated description, for example `CHANGE-003-tmux-submit`. Keep the identifier and directory name when archiving; do not reuse numbers. Use `CHANGE-{NNN}` as the change identifier and keep its document in `CHANGE.md`.
 
-Do not use project-specific prefixes for new artifact identifiers. Keep existing task IDs unchanged.
+Do not use project-specific prefixes for artifact identifiers. The owner-authorized task naming migration preserves numeric suffixes; after migration keep identifiers unchanged.
 
 Use current specifications and applicable approved changes for implementation. Use archived changes only for historical reference. Do not implement unapproved requirement changes. Report contradictions and missing requirements to the manager.
 
@@ -60,6 +60,20 @@ A dependency is satisfied only when its task is in `done/`.
 Move task files atomically. Do not overwrite another task.
 
 Return rejected work to its original executor. Return corrected work to its original reviewer.
+
+## Artifact identifiers
+
+- Use `TASK-{NNN}.md` for task filenames and `TASK-{NNN}` for task identifiers.
+- Use `FEATURE-{NNN}.md` for feature filenames and `FEATURE-{NNN}` for feature identifiers.
+- Use `CHANGE-{NNN}-{description}/` for specification change directories and `CHANGE-{NNN}` for their identifiers.
+- Use `probes/{task-id}/` for probe directories, for example `probes/TASK-005/`.
+- Task and change IDs must be unique within the workspace.
+- Feature IDs must be unique within their specification.
+- Preserve identifiers after creation.
+- Never reuse identifiers.
+- Preserve task lifecycle locations, assignments, dependencies, approvals and review history during authorized renames. Update all maintained references and diagrams.
+- Keep original upstream evidence byte-for-byte unchanged. Do not rewrite Git history.
+- Do not use product-specific prefixes.
 
 ## Probes
 

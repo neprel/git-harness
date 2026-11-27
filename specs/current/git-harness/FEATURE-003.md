@@ -2,7 +2,7 @@
 
 ## R1 - Adapter contract
 
-Use a small explicit registry in harnesses/__init__.py. Define one common typed Harness protocol in harnesses/base.py. Each harness MUST implement this interface in its own package. Define typed requests, results and capability declarations in the common contract. The following method names and responsibilities are required; define concrete argument and result types in AS-002.
+Use a small explicit registry in harnesses/__init__.py. Define one common typed Harness protocol in harnesses/base.py. Each harness MUST implement this interface in its own package. Define typed requests, results and capability declarations in the common contract. The following method names and responsibilities are required; define concrete argument and result types in TASK-002.
 
 | Method | Responsibility |
 |---|---|
@@ -32,7 +32,7 @@ Accept optional `--from PATH` on the message command only. Resolve PATH with the
 ```json
 {
   "from": "/workspace/agents/platform-backend-developer/1/.harness/agent.json",
-  "message": "TASK-042 is ready for review."
+  "message": "The task is ready for review."
 }
 ```
 

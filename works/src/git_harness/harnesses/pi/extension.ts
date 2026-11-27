@@ -1,2 +1,2 @@
-// Reserved for the version-verified Pi integration in AS-014.
+// Reserved for the version-verified Pi integration in TASK-014.
 // This foundation resource creates no socket and registers no lifecycle handlers.

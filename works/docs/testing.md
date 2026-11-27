@@ -31,11 +31,11 @@ that subprocess coverage is not merged into the parent coverage report.
 | --- | --- | --- |
 | FEATURE-001 R1/R4 distribution | `integration/test_entrypoints.py`; `scripts/verify_distribution.py` | Clean wheel/sdist installs, installed fake interface tests, local-wheel uvx, resources/licenses and repository-only test exclusion; release workflow is later. |
 | FEATURE-001 R2/R5 command modules/dispatch | `unit/test_cli.py`, `integration/test_interfaces.py` | All ten help/parser/explicit-unsupported paths, fake command without dispatcher edits. |
-| FEATURE-001 R3 errors | `unit/test_cli.py::test_common_error_mapping`, `unit/test_values.py::test_delivery_results_preserve_uncertain_and_deferred_outcomes` | Exit codes and stderr mapping; real transport policy follows AS-004. |
+| FEATURE-001 R3 errors | `unit/test_cli.py::test_common_error_mapping`, `unit/test_values.py::test_delivery_results_preserve_uncertain_and_deferred_outcomes` | Exit codes and stderr mapping; real transport policy follows TASK-004. |
 | FEATURE-001 R6 defaults | `unit/test_cli.py`, `unit/test_values.py` | Every current parser default, explicit overrides, required/conflicting options, durations, cron/zone validation, help, environment snapshots/empty/invalid values and fixed policy values. Automatic discovery remains absent until verified. |
 | FEATURE-003 R1 adapter extension | `integration/test_interfaces.py` | Complete typed fake harness flow, native unsupported results and parser options from an adapter. No concrete native imports in core. |
-| FEATURE-005 R3/R7 portable contracts | `integration/test_interfaces.py` | Repeated text has separate identities, linked tools and typed images/summaries/loss/projection values. Serialization, validation, storage and transaction tests follow AS-008. |
-| FEATURE-006 R5 resources | `integration/test_interfaces.py` and AS-002 installed-wheel inspection | Package-relative placeholder resources; no working hooks/plugin/extension claimed. |
+| FEATURE-005 R3/R7 portable contracts | `integration/test_interfaces.py` | Repeated text has separate identities, linked tools and typed images/summaries/loss/projection values. Serialization, validation, storage and transaction tests follow TASK-008. |
+| FEATURE-006 R5 resources | `integration/test_interfaces.py` and TASK-002 installed-wheel inspection | Package-relative placeholder resources; no working hooks/plugin/extension claimed. |
 | FEATURE-011 R4/R6 layout/test foundation | `integration/test_interfaces.py`, `tests/conftest.py`, pyproject marker/coverage config | Explicit interfaces, isolated default tests, dev-only pytest/coverage/ruff and locked uv environment. Full requirement-to-test map grows with implemented tasks. |
 | FEATURE-011 R1/R6 fake time/processes/corpus | `unit/test_foundation.py`, `unit/test_fixture_corpus.py` | Literal fake executables, clean homes, bounded forced worker cleanup, wall rollback versus monotonic time, immutable four-harness native corpus and explicit lifecycle/failure scenarios. Actual product parsing follows adapter tasks. |
 | FEATURE-011 R7 provider | `unit/test_offline_provider.py` | Chat Completions, Responses and Anthropic Messages JSON/SSE, tools/results, terminal events, bounded/strict requests, query matching, errors/timeouts/malformed streams, local-only dummy keys and cleanup. No model inference. |
@@ -46,7 +46,7 @@ Do not weaken coverage or skip a required test to hide a missing native client.
 Both wheel and source distribution exclude repository-only `tests/` and
 `scripts/`, including provider, fixtures, native locks and provisioning code.
 The sdist retains product source/docs/build metadata, uv.lock and licenses.
-This changes the initial AS-002 sdist policy; its historical probe is preserved.
+This changes the initial TASK-002 sdist policy; its historical probe is preserved.
 
 ## Reusable support
 
@@ -73,7 +73,7 @@ subset, not an implementation of every provider API feature.
 Provision first on a **clean Linux x86_64 runner**, with network access for
 dependency installation only. `unshare` (util-linux), user/PID/network namespace
 support and `strace` are OS prerequisites; use hosted-runner provisioning in
-AS-018. No preinstalled harness, local model, account or key is required.
+TASK-018. No preinstalled harness, local model, account or key is required.
 
 ```sh
 uv sync --locked --dev

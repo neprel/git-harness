@@ -1,7 +1,7 @@
 # CHANGE-002: Git Harness
 
-Status: completed on 2026-11-27; owner approved; AS-019 independently accepted.
-Related task: AS-019.
+Status: completed on 2026-11-27; owner approved; TASK-019 independently accepted.
+Related task: TASK-019.
 
 Use Git Harness as the product; git-harness as repository, distribution and executable; git_harness as Python package; and git harness through native Git external command discovery. The default registration directory is .harness; agent.json stays unchanged. Public variables are GIT_HARNESS_DIR, GIT_HARNESS_FILE and GIT_HARNESS_HISTORY_MAX_SIZE. Preserve other behavior/defaults. Add no compatibility aliases, legacy configuration names, Git aliases or wrapper scripts. The utility must work outside a Git repository.
 
@@ -17,8 +17,8 @@ Verification: obsolete-name audit of maintained content with explicit historical
 
 Owner supplied these complete rename requirements in response to the naming decision on 2026-11-27. This supersedes CHANGE-001.
 
-The owner freed the GitHub target name. Manager verified target HTTP 404, renamed the source and confirmed repository ID 1472945224, history/default head, PR #1 and origin access. See probes/AS-019/repository-rename.json.
+The owner freed the GitHub target name. Manager verified target HTTP 404, renamed the source and confirmed repository ID 1472945224, history/default head, PR #1 and origin access. See probes/TASK-019/repository-rename.json.
 
 ## Independent review
 
-Accepted by reviewer/1 with AS-019 at 21594a2. Reviewed product 2e4d2c8 and final correction 3741287 plus manager specification/task/instruction/repository changes. Evidence: probes/AS-019/review.md. All related rename work is accepted; current requirements remain in specs/current/git-harness/.
+Accepted by reviewer/1 with TASK-019 at 21594a2. Reviewed product 2e4d2c8 and final correction 3741287 plus manager specification/task/instruction/repository changes. Evidence: probes/TASK-019/review.md. All related rename work is accepted; current requirements remain in specs/current/git-harness/.

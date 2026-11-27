@@ -4,7 +4,7 @@ Event/provenance structure adapted from xhluca/session-migrate model.py at
 fefb719088dc0157b16f071065daa30434a0b980, copyright (c) 2026 xhluca, MIT.
 See THIRD_PARTY_NOTICES.md. Changes: canonical/source identities, typed allowed
 content, cursor/projection contracts; no raw reasoning/context/opaque payloads.
-Storage/serialization/transactions are assigned to AS-008.
+Storage/serialization/transactions are assigned to TASK-008.
 """
 
 from dataclasses import dataclass

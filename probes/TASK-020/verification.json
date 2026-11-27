@@ -1,0 +1,35 @@
+{
+  "result": "passed",
+  "baseline_commit": "22292a45aaae3779ecb452d18818dbd62d9e604a",
+  "original_tasks": 19,
+  "total_tasks": 20,
+  "original_graph_edges": 43,
+  "dag": true,
+  "markdown_links_checked": 30,
+  "task_references_checked": 606,
+  "protected_files": [
+    "LICENSE",
+    "probes/TASK-001/reference-manifest.json",
+    "probes/TASK-017/upstream-fixture-paths.json",
+    "works/LICENSE",
+    "works/THIRD_PARTY_NOTICES.md",
+    "works/tests/fixtures/v1/claude-2.1.209.jsonl",
+    "works/tests/fixtures/v1/codex-0.144.4.jsonl",
+    "works/tests/fixtures/v1/manifest.json",
+    "works/tests/fixtures/v1/opencode-1.17.20.json",
+    "works/tests/fixtures/v1/opencode-2.0.23.json",
+    "works/tests/fixtures/v1/pi-0.80.6-branch-compaction.jsonl",
+    "works/tests/fixtures/v1/pi-0.80.6.jsonl",
+    "works/tests/fixtures/v1/scenarios.json",
+    "works/tests/support/LICENSE.session-migrate"
+  ],
+  "preserved_files_checked": 188,
+  "documented_editorial_exceptions": [
+    "AGENTS.md",
+    "specs/current/git-harness/FEATURE-003.md",
+    "tasks/COORDINATION.md",
+    "works/docs/interfaces.md"
+  ],
+  "scope": "Repository-managed task IDs, metadata, DAG/diagram, local Markdown links, and preserved baseline bytes. Historical command outputs and original external paths remain historical evidence, not live repository links.",
+  "errors": []
+}

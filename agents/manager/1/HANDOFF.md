@@ -1,6 +1,6 @@
 # Git Harness manager handoff
 
-Status: RESUMED after the physical folder move. Owner said “start from handoff” from the renamed checkout on 2026-11-27. AS-019 is independently accepted. AS-003 is independently accepted; AS-004 is independently accepted and AS-005 is assigned to developer/1. See tasks/COORDINATION.md for the current queue. Use repository-relative paths.
+Status: RESUMED after the physical folder move. Owner said “start from handoff” from the renamed checkout on 2026-11-27. TASK-019 is independently accepted. TASK-003 is independently accepted; TASK-004 is independently accepted and TASK-005 is assigned to developer/1. See tasks/COORDINATION.md for the current queue. Use repository-relative paths.
 
 Locked uv sync and entry point relocation checks passed. See tasks/COORDINATION.md for current communication and delivery state. Earlier stop instructions below are historical and superseded by owner continuation.
 
@@ -20,27 +20,27 @@ Repository: https://github.com/neprel/git-harness. ID: 1472945224. Origin: git@g
 
 The owner approved the complete Git Harness rename. Product/distribution/executable: Git Harness / git-harness. Package: git_harness. Native Git command: git harness. Default registration directory: .harness. Registration file: agent.json. Public variables: GIT_HARNESS_DIR, GIT_HARNESS_FILE, GIT_HARNESS_HISTORY_MAX_SIZE. No compatibility aliases or Git wrappers.
 
-Repository rename and access proof: probes/AS-019/repository-rename.json. Maintained-name audit: probes/AS-019/workspace-name-audit.json. Original probes, upstream evidence, archived proposals and task execution/review records retain historical names and paths as required.
+Repository rename and access proof: probes/TASK-019/repository-rename.json. Maintained-name audit: probes/TASK-019/workspace-name-audit.json. Original probes, upstream evidence, archived proposals and task execution/review records retain historical names and paths as required.
 
 ## Workspace and task state
 
 Read AGENTS.md, the manager role/instance instructions, specs/current/git-harness/SPEC.md and TASK.md before resuming. Product files live in works/. Run uv commands there. Root workflows live in .github/workflows/. Investigations live in probes/{task-id}/. There is only one Git repository.
 
-- AS-001, AS-002, AS-017 and AS-019 are independently accepted in tasks/done/developer/.
-- AS-019 product commit: 2e4d2c8; final audit correction: 3741287; independent acceptance: 21594a2. Evidence: probes/AS-019/review.md. Completed specification change: specs/archive/CHANGE-002-git-harness/CHANGE.md.
-- AS-003: assigned to developer/1, paused before implementation. Its metadata dependencies remain AS-002 and AS-017, both accepted. The owner pause is a scheduling instruction, not a dependency change.
-- AS-018: assigned and open. Interim infrastructure review passed; full native adapter acceptance remains missing and intentionally fails closed. Task evidence links the exact snapshots and runs.
+- TASK-001, TASK-002, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/.
+- TASK-019 product commit: 2e4d2c8; final audit correction: 3741287; independent acceptance: 21594a2. Evidence: probes/TASK-019/review.md. Completed specification change: specs/archive/CHANGE-002-git-harness/CHANGE.md.
+- TASK-003: assigned to developer/1, paused before implementation. Its metadata dependencies remain TASK-002 and TASK-017, both accepted. The owner pause is a scheduling instruction, not a dependency change.
+- TASK-018: assigned and open. Interim infrastructure review passed; full native adapter acceptance remains missing and intentionally fails closed. Task evidence links the exact snapshots and runs.
 - Other implementation tasks remain unassigned. Follow their dependency metadata after owner continuation.
 
 After the folder move, run uv sync --locked --dev from the new works/ and verify entry points resolve the new folder. Do not reuse previous absolute virtualenv paths.
 
-After continuation, AS-003 is next. Keep AS-018 open while implementing the shared services/adapters and all 12 migration routes. Do not approve work on behalf of reviewer/1 or implement product code as manager.
+After continuation, TASK-003 is next. Keep TASK-018 open while implementing the shared services/adapters and all 12 migration routes. Do not approve work on behalf of reviewer/1 or implement product code as manager.
 
 ## Verification and limits
 
-Local rename verification: 308 portable tests, no skips, 99.72% combined product coverage, all 34 measured branches. Ruff/actionlint passed. Wheel/sdist builds and 23 clean-install checks passed, including module/standalone entry points, local-wheel uvx, private uv tool install and native Git discovery outside repositories. Evidence: probes/AS-019/product-rename.md and distribution-verification.json.
+Local rename verification: 308 portable tests, no skips, 99.72% combined product coverage, all 34 measured branches. Ruff/actionlint passed. Wheel/sdist builds and 23 clean-install checks passed, including module/standalone entry points, local-wheel uvx, private uv tool install and native Git discovery outside repositories. Evidence: probes/TASK-019/product-rename.md and distribution-verification.json.
 
-Final manual Release 45998800861 and PR Release 45998807187 passed at final correction 3741287; publication skipped. Hosted evidence is recorded at 5ed47e3 in probes/AS-019/hosted-verification.json. CI 45998807121 passes all infrastructure jobs and fails only the four missing native acceptance gates. Four Linux pinned-client foundation/version gates pass with confinement and auditing. Full lifecycle/delivery/history/resume routes are not implemented; a version-only pass is not native compatibility proof.
+Final manual Release 45998800861 and PR Release 45998807187 passed at final correction 3741287; publication skipped. Hosted evidence is recorded at 5ed47e3 in probes/TASK-019/hosted-verification.json. CI 45998807121 passes all infrastructure jobs and fails only the four missing native acceptance gates. Four Linux pinned-client foundation/version gates pass with confinement and auditing. Full lifecycle/delivery/history/resume routes are not implemented; a version-only pass is not native compatibility proof.
 
 Built-in operations remain unsupported scaffolds. Native capabilities are unclaimed and TypeScript integration files are placeholders. The product is not release-ready. All required tests use isolated fixtures or deterministic loopback providers. No paid inference. Preserve session-migrate MIT provenance. Use only the four approved runtime dependencies and uv.
 

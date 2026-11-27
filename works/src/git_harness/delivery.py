@@ -1,4 +1,4 @@
-"""Shared delivery outcomes; routing implementation follows in AS-004."""
+"""Shared delivery outcomes; routing implementation follows in TASK-004."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass

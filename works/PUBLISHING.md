@@ -15,7 +15,7 @@ portable matrix, workflow lint, builds/clean installs, pinned Linux native
 provisioning/version checks and separate required native acceptance gates.
 Native acceptance currently fails explicitly: adapter lifecycle/delivery/resume
 and all 12 cross-harness tests are not implemented. A version-only pass never
-satisfies that gate. Keep AS-018 open until the real native matrix passes.
+satisfies that gate. Keep TASK-018 open until the real native matrix passes.
 
 `release.yml` builds and verifies distributions on a manual `workflow_dispatch`.
 For infrastructure review, relevant pull requests exercise the same build-only
@@ -69,7 +69,7 @@ project. Account setup and publication require separate explicit owner approval.
 
 Run CI and the manual build-only workflow, inspect exact commit/run reports and
 distributions, and complete the native adapter/all-route acceptance. Only after
-AS-016 acceptance and owner approval may an authorized operator create/push the
+TASK-016 acceptance and owner approval may an authorized operator create/push the
 matching release tag. Approve the `pypi` deployment only for the reviewed tested
 artifact. Inspect partial-upload failures; do not enable blanket skip-existing
 or overwrite/delete releases automatically.

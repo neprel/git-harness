@@ -1,6 +1,6 @@
 # reviewer/1 handoff
 
-Owner requires STOP after AS-019 closure while the physical project folder is
+Owner requires STOP after TASK-019 closure while the physical project folder is
 renamed. Wait for the owner to provide the new folder and continuation. Do not
 rename the folder or resume any task/review on your own.
 
@@ -23,8 +23,8 @@ Origin git@github.com:neprel/git-harness.git.
 Branch work/git-harness-implementation; current draft PR #2.
 Exact product revision: 2e4d2c8e7724081041638b4502353084e82d27f9.
 Final test/verifier correction: 3741287d38aabd4ac0d13a4c151825f96ec35221.
-Review evidence: probes/AS-019/review.md. Acceptance commit is the commit that
-records this handoff and moves AS-019 to tasks/done/developer/.
+Review evidence: probes/TASK-019/review.md. Acceptance commit is the commit that
+records this handoff and moves TASK-019 to tasks/done/developer/.
 
 Local independent checks: 308 tests, no skips/one native deselection; all 34
 product branches covered; lint/format/actionlint, builds and 23 installed
@@ -32,14 +32,14 @@ wheel/sdist/uvx/tool/native Git checks pass. Historical records preserved.
 
 ## Open work
 
-AS-001, AS-002, AS-017 and AS-019 are accepted in tasks/done/developer/.
+TASK-001, TASK-002, TASK-017 and TASK-019 are accepted in tasks/done/developer/.
 Final manual Release 45998800861 and PR Release 45998807187 succeeded at the
 exact final correction SHA; both skipped publication. Reviewer is stopped.
-AS-018 stays open in tasks/work/developer/1/AS-018.md: full native lifecycle,
+TASK-018 stays open in tasks/work/developer/1/TASK-018.md: full native lifecycle,
 delivery, history/resume and all 12 directed migration routes remain absent.
-Infrastructure review: probes/AS-018/interim-review-9f54116.md.
-AS-003 is assigned and paused before implementation. Owner continuation is
-required even after AS-019 acceptance. Do not begin any other review/work.
+Infrastructure review: probes/TASK-018/interim-review-9f54116.md.
+TASK-003 is assigned and paused before implementation. Owner continuation is
+required even after TASK-019 acceptance. Do not begin any other review/work.
 Commands/adapters still explicitly return unsupported; resources are placeholders.
 No native support/release claim, merge, tag or publication is approved.
 

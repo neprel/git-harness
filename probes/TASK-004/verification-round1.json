@@ -1,0 +1,43 @@
+{
+  "task": "TASK-004",
+  "python": "3.12.13",
+  "test_interpreter": "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+  "metadata_collection": "uv run --locked python",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "portable": {
+    "passed": 401,
+    "skipped": 0,
+    "native_deselected": 1,
+    "command": "uv run --locked pytest -q",
+    "coverage": {
+      "covered_lines": 1141,
+      "num_statements": 1161,
+      "percent_covered": 97.78729478943612,
+      "percent_covered_display": "98",
+      "missing_lines": 20,
+      "excluded_lines": 24,
+      "percent_statements_covered": 98.27734711455642,
+      "percent_statements_covered_display": "98",
+      "num_branches": 240,
+      "num_partial_branches": 11,
+      "covered_branches": 229,
+      "missing_branches": 11,
+      "percent_branches_covered": 95.41666666666667,
+      "percent_branches_covered_display": "95"
+    }
+  },
+  "lint": {
+    "ruff": "passed",
+    "workflows": "passed",
+    "diff_check": "passed"
+  },
+  "distribution": {
+    "artifacts": [
+      "git_harness-0.1.0-py3-none-any.whl",
+      "git_harness-0.1.0.tar.gz"
+    ],
+    "checks": 23,
+    "result": "passed"
+  },
+  "inference_calls": 0
+}

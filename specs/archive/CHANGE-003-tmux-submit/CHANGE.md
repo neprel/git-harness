@@ -1,7 +1,7 @@
 # CHANGE-003: Explicit tmux submission key
 
-Status: completed and archived by manager/1 on 2026-11-27; owner-approved clarification applied to FEATURE-003 R3, independently verified by reviewer/1 at 5796c01. Related AS-004 independently accepted.
-Related task: AS-004. Date: 2026-11-27.
+Status: completed and archived by manager/1 on 2026-11-27; owner-approved clarification applied to FEATURE-003 R3, independently verified by reviewer/1 at 5796c01. Related TASK-004 independently accepted.
+Related task: TASK-004. Date: 2026-11-27.
 
 ## Owner instruction and approval
 
@@ -13,7 +13,7 @@ After successful literal paste, send a separate Enter key to the same verified p
 
 ## Implementation and verification
 
-Existing AS-004 correction 9973bdb already has paste, expected-input verification and a separate send-keys Enter operation. Reviewer/1 must verify operation ordering, exactly one Enter on safe success, no Enter after failed verification, and uncertain results after possible admission. Existing unit and stateful integration tests cover these paths. No product code changed by manager. Preserve AS-004 review history. Archive this clarification after independent verification and AS-004 acceptance.
+Existing TASK-004 correction 9973bdb already has paste, expected-input verification and a separate send-keys Enter operation. Reviewer/1 must verify operation ordering, exactly one Enter on safe success, no Enter after failed verification, and uncertain results after possible admission. Existing unit and stateful integration tests cover these paths. No product code changed by manager. Preserve TASK-004 review history. Archive this clarification after independent verification and TASK-004 acceptance.
 
 ## Independent verdict, reviewer/1, 2026-11-27
 
@@ -28,11 +28,11 @@ socket. Acceptance is returned only after Enter succeeds. There is no retry.
 Failed paste or post-paste proof returns uncertain without unsafe Enter; an
 Enter timeout returns uncertain after its single attempt.
 
-Independent AS-004 verification already ran against this exact code in an
+Independent TASK-004 verification already ran against this exact code in an
 isolated checkout: 406 portable tests passed, including literal-buffer ordering,
 stateful clean-input success with one Enter, unrelated-input/approval rejection,
 malformed post-paste descriptor and paste/Enter timeout tests. No product changes
-followed those checks. Evidence: [AS-004 round 2 review](../../../probes/AS-004/review-round2.md).
-AS-004 is accepted in tasks/done/developer/. Both archival conditions are met;
-manager may archive this clarification. Native adapter acceptance and AS-018
+followed those checks. Evidence: [TASK-004 round 2 review](../../../probes/TASK-004/review-round2.md).
+TASK-004 is accepted in tasks/done/developer/. Both archival conditions are met;
+manager may archive this clarification. Native adapter acceptance and TASK-018
 remain open. Root LICENSE is untouched.

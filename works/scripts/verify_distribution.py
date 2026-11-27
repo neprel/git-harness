@@ -61,7 +61,7 @@ def main():
         assert any(n.endswith("/uv.lock") for n in names)
         assert not any("/tests/" in n or "/scripts/" in n for n in names)
         assert not any("/tasks/" in n or "/probes/" in n for n in names)
-    with tempfile.TemporaryDirectory(prefix="git-harness-AS-017-dist-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="git-harness-TASK-017-dist-") as temporary:
         root = Path(temporary)
         env = {"HOME": str(root / "home"), "PATH": "/usr/bin:/bin", "TERM": "dumb"}
         # A clean HOME prevents uv config inheritance. Dependency caches are
