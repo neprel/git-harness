@@ -4,7 +4,7 @@ Manager: manager/1. Updated: 2026-11-27.
 
 ## Current work
 
-TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 product `c10da1c` was returned to original developer/1 for the confirmed empty-source API correction; acceptance is pending. TASK-006 remains assigned at a safe investigation boundary while TASK-008 correction is prioritized. TASK-018 remains assigned and open for full native acceptance.
+TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-017 and TASK-019 are independently accepted in tasks/done/developer/. TASK-004 correction `9973bdb` is independently accepted in `tasks/done/developer/TASK-004.md`. TASK-005 is independently accepted at `37701d8` (product `3b5130b`, Linux evidence `8328b89`). TASK-008 correction `f817599` is resubmitted to original reviewer/1 (`85bc4ef`); acceptance is pending. TASK-006 is the active developer implementation for work independent of the pending own-log policy. TASK-018 remains assigned and open for full native acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -161,3 +161,7 @@ Reviewer confirmed an empty-history source API gap: after empty session A checkp
 ## TASK-008 formal correction and TASK-006 policy question, 2026-11-27
 
 Reviewer formally returned TASK-008 to original developer/1 with empty-source finding/evidence. TASK-006 has no product edits. Owner is asked to clarify overlapping own-log behavior; no implicit exclusion is approved yet. Manager permits a justified existing-watchdog minimum-version correction within TASK-006 after concrete required-API/version evidence and independent review; this adds no runtime dependency. No owner decision blocks the current TASK-008 correction.
+
+## TASK-008 round 2 submission, 2026-11-27
+
+Correction `f817599` is in the original reviewer queue with 562 developer-reported macOS/Linux portable passes, branch coverage 86.19%/86.06%, Linux focused 113 and 23 distribution checks. Evidence: `probes/TASK-008/round2/`. Independent acceptance is pending. TASK-006 may proceed independently; own-log overlap remains an unanswered owner question and must not be resolved by assumption. Official watchdog release/source evidence for >=7.1.1 is recorded under `probes/TASK-006/`; existing lock version is unchanged. TASK-018 remains open.
