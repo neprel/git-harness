@@ -36,8 +36,8 @@ Owner freed the target name. Authenticated gh user neprel verified the target re
 ## Communication
 
 Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481. Previous manager thread: 01a21c90-df87-74d2-9c7a-987776f2c652.
-Developer thread: 01a21c90-ef19-7612-a747-b9520f062deb.
-Reviewer thread: 01a21c91-08df-7840-9f1c-123aca6c8794.
+Developer thread: 01a21d03-3f19-7911-80e5-44e8b2cc77cd. Previous developer: 01a21c90-ef19-7612-a747-b9520f062deb.
+Reviewer thread: 01a21d03-4eaa-7d81-8922-13e0a74fe2ec. Previous reviewer: 01a21c91-08df-7840-9f1c-123aca6c8794.
 Both native round trips and launch identities were verified. Initial tmux bootstrap was owner-authorized; all later coordination uses native messaging. No additional agents or threads.
 
 ## Owner pause after rename
@@ -63,3 +63,7 @@ Owner reports developer and reviewer restarted in other tmux panes. Read-only pa
 ## Owner-authorized tmux bootstrap, 2026-11-27
 
 Owner explicitly instructed manager to bootstrap the restarted peers through tmux. This overrides the normal no-injection rule for this bootstrap only. Fresh role prompts and renamed working directories were verified before sending. Bootstrap asks each peer to read current instructions/handoff, verify identity and report through native messaging before work. All later coordination uses native messaging.
+
+Native discovery now confirms both restarted peer threads active with launch directories in the renamed checkout. Current IDs are in Communication above. AS-003 may proceed after the native identity round trip. The old thread relocation/instruction blocker does not apply to these new sessions.
+
+Both restarted peers reported their role, new launch directory and current CODEX_THREAD_ID through native messaging. Manager confirmed the native round trip from `agents/manager/1/` and authorized developer/1 to proceed with AS-003. Reviewer/1 waits for submitted work. No remaining relocation blocker.
