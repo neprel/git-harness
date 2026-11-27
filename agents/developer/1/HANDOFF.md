@@ -76,3 +76,15 @@ verification.json: 401 passes, no skips, one native deselection, 97.79% combined
 coverage, lint/workflows/builds and 23 distribution checks pass. Independent
 review remains required. Native adapters still unsupported; safe terminal proof
 defaults false. AS-018 remains open; root LICENSE preserved unstaged.
+
+## AS-004 correction and AS-005 boundary, 2026-11-27
+
+AS-004 round 1 corrected at 9973bdb: post-paste verification errors return
+uncertain and typed expected_input verifies exact known text before Enter.
+406 tests pass, no skips, one native deselection, 97.80% combined coverage;
+lint/format/workflows/builds and 23 distribution checks pass. Returned to
+original reviewer at tasks/review/reviewer/1/AS-004.md with history preserved.
+AS-005 is assigned/eligible. Its initial unverified processes.py draft is preserved
+in probes/AS-005/processes-draft.py at c48e135; product processes.py was restored
+before AS-004 correction checks. Resume AS-005 only after finishing this review
+handoff; prioritize any further AS-004 correction. AS-018 open; LICENSE preserved.
