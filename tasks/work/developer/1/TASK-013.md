@@ -190,3 +190,13 @@ This scope permits probe artifacts only. Do not implement registration, stop,
 lease replacement, common contract changes or public capabilities. Do not claim
 exclusive writer authority or macOS support. Submit an immutable evidence
 checkpoint for independent review before any proposed product integration.
+
+Scoped peer experiment completes defined assertions with actual native Bun Unix
+listener, kernel TUI peer identity, frozen old callback/helper acknowledgement,
+ABA/reload, concurrent/abrupt-death and malformed/oversized/timed-out frames.
+Replay checks use actual acknowledgements in the validator; wrong-process forged
+current is configured but rejected before any request/response is delivered.
+Endpoint loss stays unknown and backend remains separately alive/busy. Concrete
+limits and reproduction: [peer findings](../../../../probes/TASK-013/peer-bound/findings.md).
+Prepare immutable snapshot for original reviewer independent evidence review;
+no task completion, neutral proposal or product integration is claimed.
