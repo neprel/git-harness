@@ -397,3 +397,7 @@ Checkpoint `da96ada` completes the single authorized probe-only Unix endpoint ru
 ## TASK-014 socket verdict and finite nested discovery scope
 
 Reviewer `156654a` independently verifies the narrow `da96ada` socket observations, records protocol/authority limits and releases native resources. No full task/common/public acceptance. Manager authorized at most four zero-inference nested-directory discovery launches (two generated role directories, default versus source-supported explicit loading), with audit/consent/cleanup unchanged. No symlink/configuration/product integration experiments. This addresses an existing independent acceptance item while authority/storage/admission blockers remain.
+
+## TASK-014 finite discovery source/evidence review
+
+Checkpoint `e01ccc9` uses exactly four authorized launches. Both nested explicit-loading cases and the reviewer-directory default-absence/normal-quit case pass; the developer-directory default case retains its readiness-oracle/forced-cleanup failure. Manager requested original reviewer source/evidence assessment only, with no fifth launch. All native resources are clear. Lifecycle/admission/live-storage blockers remain; no configuration/product/common acceptance.
