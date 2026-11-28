@@ -384,3 +384,16 @@ def test_actual_native_import_resume_exports_preserve_stable_prefix(name, expect
         assert len(set(calls)) == 2 and calls == results
     else:
         assert any(e.kind == EventKind.COMPACTION for e in initial.events)
+
+
+@pytest.mark.parametrize("value", [[], {}])
+@pytest.mark.parametrize("field", ["tool-state", "file-source", "assistant-block"])
+def test_nested_invalid_tags_raise_history_conflict(data, field, value):
+    if field == "tool-state":
+        data["messages"][2]["content"][0]["state"]["status"] = value
+    elif field == "file-source":
+        data["messages"][0]["files"][0]["source"]["type"] = value
+    else:
+        data["messages"][1]["content"][0]["type"] = value
+    with pytest.raises(HistoryConflict):
+        read(data)

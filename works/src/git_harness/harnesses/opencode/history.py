@@ -192,7 +192,7 @@ def _pending(record):
             isinstance(b, dict)
             and b.get("type") == "tool"
             and isinstance(b.get("state"), dict)
-            and b["state"].get("status") in {"streaming", "running"}
+            and b["state"].get("status") in ("streaming", "running")
             for b in record.get("content", [])
         )
     return kind in {"compaction", "shell"} and record.get("status") == "running"
@@ -347,7 +347,7 @@ def decode(
                 if (
                     not isinstance(attachment, dict)
                     or not isinstance(attachment.get("source"), dict)
-                    or attachment["source"].get("type") not in {"inline", "uri"}
+                    or attachment["source"].get("type") not in ("inline", "uri")
                 ):
                     raise HistoryConflict("OpenCode user file source is invalid")
                 if attachment["source"]["type"] == "uri" and not isinstance(
@@ -392,7 +392,7 @@ def decode(
             for block_index, block in enumerate(record["content"]):
                 if not isinstance(block, dict):
                     raise HistoryConflict("OpenCode assistant content is malformed")
-                if block.get("type") in {"text", "reasoning"}:
+                if block.get("type") in ("text", "reasoning"):
                     if not isinstance(block.get("text"), str):
                         raise HistoryConflict("OpenCode assistant text is malformed")
                     if block["type"] == "reasoning":
@@ -416,7 +416,7 @@ def decode(
                     ) or not isinstance(block.get("state"), dict):
                         raise HistoryConflict("OpenCode tool identity or state is malformed")
                     state = block["state"]
-                    if state.get("status") not in {"completed", "error"} or not isinstance(
+                    if state.get("status") not in ("completed", "error") or not isinstance(
                         state.get("input"), dict
                     ):
                         raise HistoryConflict("OpenCode tool is not a completed pair")
