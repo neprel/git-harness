@@ -1,6 +1,7 @@
 """Canonical source identities, durable publication and imported-prefix policy."""
 
 import hashlib
+import json
 from dataclasses import replace
 
 import pytest
@@ -54,6 +55,82 @@ def store(workspace, fake_clock):
     target = Target(workspace.work / "agent.json", workspace.work)
     target.path.write_text('{"agent_id":"test","harness":"fake","fake":{"session_id":"native-A"}}')
     return HistoryStore(target, clock=fake_clock.now)
+
+
+def test_optional_context_preserves_old_shape_and_round_trips_checkpoint(store):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor())
+    assert "history_context" not in json.loads(store.index_path.read_text())["sessions"][A.key]
+    assert store.snapshot().sessions[A.key].history_context is None
+    with store.writer() as writer:
+        writer.checkpoint(A, (), cursor(), validated_from=cursor(), history_context="opaque-origin")
+    assert store.snapshot().sessions[A.key].history_context == "opaque-origin"
+    before = store.index_path.read_bytes()
+    with store.writer() as writer:
+        writer.checkpoint(A, (), cursor(), validated_from=cursor(), history_context="opaque-origin")
+        with pytest.raises(HistoryConflict, match="changed its saved read context"):
+            writer.checkpoint(A, (), cursor(), validated_from=cursor(), history_context="different")
+    assert store.index_path.read_bytes() == before
+
+
+@pytest.mark.parametrize("bad", [None, 1, {}, "", "\0"])
+def test_provided_invalid_checkpoint_context_is_not_treated_as_absent(store, bad):
+    store.enable()
+    with store.writer() as writer:
+        writer.checkpoint(A, (event(),), cursor())
+    value = json.loads(store.index_path.read_text())
+    value["sessions"][A.key]["history_context"] = bad
+    store.index_path.write_text(json.dumps(value))
+    before = store.index_path.read_bytes()
+    with pytest.raises(HistoryConflict):
+        store.snapshot()
+    assert store.index_path.read_bytes() == before
+
+
+def test_import_candidate_context_requires_exact_completion_and_promotion(store):
+    store.enable()
+    with store.writer() as writer:
+        first = writer.checkpoint(A, (event(),), cursor())
+        intent = writer.begin_import(B.harness)
+        writer.record_import_result(intent["id"], B, verified=True, history_context="opaque-import")
+        before = store.import_path.read_bytes()
+        for context in (None, "different"):
+            with pytest.raises(HistoryConflict):
+                writer.record_import_result(intent["id"], B, verified=True, history_context=context)
+            with pytest.raises(HistoryConflict):
+                writer.complete_import(
+                    intent["id"],
+                    B,
+                    cursor(B),
+                    first.boundary,
+                    verified=True,
+                    history_context=context,
+                )
+        assert store.import_path.read_bytes() == before
+        result = writer.complete_import(
+            intent["id"],
+            B,
+            cursor(B),
+            first.boundary,
+            verified=True,
+            history_context="opaque-import",
+        )
+        assert result.sessions[B.key].history_context == "opaque-import"
+    assert not store.import_path.exists()
+    assert store.snapshot().sessions[B.key].history_context == "opaque-import"
+    # Publication can complete before the pending intent is retired.
+    store.import_path.write_bytes(before)
+    with store.writer() as writer:
+        assert writer.pending_import is None
+    pending = json.loads(before)
+    pending["candidate"]["history_context"] = "foreign"
+    store.import_path.write_text(json.dumps(pending))
+    unresolved = store.import_path.read_bytes()
+    index = store.index_path.read_bytes()
+    with pytest.raises(HistoryConflict), store.writer():
+        pytest.fail("mismatched committed candidate must not be retired")
+    assert store.import_path.read_bytes() == unresolved and store.index_path.read_bytes() == index
 
 
 def test_disabled_reader_never_creates_opt_in_or_auxiliary_files(store):

@@ -24,7 +24,7 @@ import tempfile
 import uuid
 from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager, suppress
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
@@ -399,6 +399,7 @@ class SessionCheckpoint:
     projection_losses: tuple[LossCounter, ...] = ()
     import_id: str | None = None
     generation: int = 0
+    history_context: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
@@ -604,6 +605,7 @@ def _checkpoint(value: dict) -> SessionCheckpoint:
             "import_id",
             "generation",
         },
+        {"history_context"},
     )
     source = _source(value["source"])
     cursor = _cursor(value["cursor"])
@@ -640,6 +642,7 @@ def _checkpoint(value: dict) -> SessionCheckpoint:
         _losses(value["projection_losses"]),
         value["import_id"],
         _number(value["generation"], minimum=1),
+        _text(value["history_context"]) if "history_context" in value else None,
     )
 
 
@@ -765,7 +768,9 @@ class HistoryStore:
         _boundary(value["boundary"])
         if "candidate" in value:
             candidate = value["candidate"]
-            _shape(candidate, {"source", "losses", "verified"})
+            _shape(candidate, {"source", "losses", "verified"}, {"history_context"})
+            if "history_context" in candidate:
+                _text(candidate["history_context"])
             source = _source(candidate["source"])
             _losses(candidate["losses"])
             if source.harness != value["harness"] or candidate["verified"] is not True:
@@ -1212,6 +1217,7 @@ class HistoryStore:
                             and (
                                 candidate["source"] != asdict(entry.source)
                                 or candidate["losses"] != _merge_losses((), entry.projection_losses)
+                                or candidate.get("history_context") != entry.history_context
                             )
                         )
                     ):
@@ -1371,6 +1377,7 @@ class HistoryWriter:
         validated_from: NativeCursor | None = None,
         losses: tuple[LossCounter, ...] = (),
         initialize_source: bool = False,
+        history_context: str | None = None,
     ) -> HistorySnapshot:
         """Checkpoint a validated source, with deliberate first-source selection.
 
@@ -1389,6 +1396,10 @@ class HistoryWriter:
         if (cursor.harness, cursor.session_id) != (source.harness, source.session_id):
             raise HistoryConflict("native cursor does not identify the checkpoint source")
         previous = self._snapshot.sessions.get(source.key)
+        if history_context is not None:
+            _text(history_context)
+            if previous and previous.history_context not in (None, history_context):
+                raise HistoryConflict("native checkpoint changed its saved read context")
         stale_boundary = False
         if previous is None:
             if validated_from is not None or (
@@ -1454,7 +1465,13 @@ class HistoryWriter:
                 "native histories independently extended an older canonical boundary"
             )
         _links((*self._snapshot.events, *additions))
-        if previous and cursor == previous.cursor and not additions and not initialize_source:
+        if (
+            previous
+            and cursor == previous.cursor
+            and not additions
+            and not initialize_source
+            and history_context in (None, previous.history_context)
+        ):
             return self.snapshot
         index = copy.deepcopy(self._index)
         files = self._append(index, tuple(additions))
@@ -1490,6 +1507,8 @@ class HistoryWriter:
             source_losses=source_losses,
             generation=index["generation"],
         )
+        if history_context is not None:
+            entry["history_context"] = history_context
         index["sessions"][source.key] = entry
         return self._save(index, files)
 
@@ -1515,6 +1534,7 @@ class HistoryWriter:
         *,
         verified: bool,
         losses: tuple[LossCounter, ...] = (),
+        history_context: str | None = None,
     ) -> dict:
         """Retain a verified native result before readback; never record transcript data."""
         self._open()
@@ -1535,6 +1555,8 @@ class HistoryWriter:
             "losses": _merge_losses((), losses),
             "verified": True,
         }
+        if history_context is not None:
+            candidate["history_context"] = _text(history_context)
         if "candidate" in pending:
             if pending["candidate"] != candidate:
                 raise HistoryConflict("native import already has a different verified result")
@@ -1553,6 +1575,7 @@ class HistoryWriter:
         verified: bool,
         losses: tuple[LossCounter, ...] = (),
         native_losses: tuple[LossCounter, ...] = (),
+        history_context: str | None = None,
     ) -> HistorySnapshot:
         self._open()
         _uuid(identifier)
@@ -1563,6 +1586,8 @@ class HistoryWriter:
         _losses([asdict(item) for item in native_losses])
         if verified is not True:
             raise HistoryConflict("native materialization was not verified")
+        if history_context is not None:
+            _text(history_context)
         previous = self._snapshot.sessions.get(source.key)
         pending = self.pending_import
         if pending is None:
@@ -1571,6 +1596,7 @@ class HistoryWriter:
                 and previous.import_id == identifier
                 and previous.projection == projection
                 and previous.imported_cursor == cursor
+                and previous.history_context == history_context
             ):
                 return self.snapshot
             raise HistoryConflict("native import has no matching intent")
@@ -1586,6 +1612,7 @@ class HistoryWriter:
         if candidate is not None and (
             candidate["source"] != asdict(source)
             or candidate["losses"] != _merge_losses((), losses)
+            or candidate.get("history_context") != history_context
         ):
             raise HistoryConflict("native import resolution differs from its verified result")
         if previous is not None:
@@ -1606,6 +1633,8 @@ class HistoryWriter:
             "import_id": identifier,
             "generation": index["generation"],
         }
+        if history_context is not None:
+            index["sessions"][source.key]["history_context"] = history_context
         self._save(index, {})
         self._write_pending(None)
         self._refresh()
@@ -1782,9 +1811,14 @@ class _Synchronization:
             retained_native_sessions,
         )
 
+        entry = self.writer.snapshot.sessions.get(source.key)
+
+        def captured(native):
+            return replace(native, history_context=entry.history_context) if entry else native
+
         if self.data is not None and source == self.current:
             owner = registered_owner(self.store.target, self.data)[0]
-            return native_session(self.store.target, self.data, owner)
+            return captured(native_session(self.store.target, self.data, owner))
         retained = retained_native_sessions(self.store.target, source.harness, source.session_id)
         if retained:
             contexts = set()
@@ -1810,8 +1844,10 @@ class _Synchronization:
                     ExitCode.UNCERTAIN,
                 )
             # Equivalent read locators only; transaction order grants no authority.
-            return min(retained, key=lambda native: native.enrollment.transaction_id)
-        return NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
+            return captured(min(retained, key=lambda native: native.enrollment.transaction_id))
+        return captured(
+            NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
+        )
 
     def identity(self, native, source: SourceIdentity, *, launch_directory=None) -> None:
         from .session import NativeSession
@@ -1827,7 +1863,7 @@ class _Synchronization:
         ):
             raise HistoryConflict("native history result has another session or launch target")
 
-    def read(self, source: SourceIdentity, cursor=None, *, native=None):
+    def read(self, source: SourceIdentity, cursor=None, *, native=None, persisted_context=False):
         import subprocess
 
         from .harnesses.base import (
@@ -1836,11 +1872,22 @@ class _Synchronization:
             ReadHistoryResult,
             Unsupported,
         )
+        from .session import NativeSession
 
         if source.key in self.reads:
             return self.reads[source.key]
         self.guard()
         expected = native or self.native(source)
+        entry = self.writer.snapshot.sessions.get(source.key)
+        captured_directory = (
+            expected.enrollment is None
+            and source != self.current
+            and expected.history_context is not None
+            and (
+                persisted_context
+                or (native is None and entry and entry.history_context == expected.history_context)
+            )
+        )
         try:
             result = self.adapter(source.harness).read_history(
                 ReadHistoryRequest(expected, self.request.timeout, cursor)
@@ -1858,7 +1905,23 @@ class _Synchronization:
             )
         if not isinstance(result, (ReadHistoryResult, MissingHistory)):
             raise HistoryConflict("native history adapter returned an invalid result")
-        self.identity(result.session, source, launch_directory=expected.launch_directory)
+        directory = expected.launch_directory
+        if captured_directory and isinstance(result.session, NativeSession):
+            directory = result.session.launch_directory
+            if (
+                not isinstance(directory, Path)
+                or not directory.is_absolute()
+                or directory.resolve() != directory
+            ):
+                raise HistoryConflict("native saved read directory is not canonical")
+        self.identity(result.session, source, launch_directory=directory)
+        if result.session.history_context is not None:
+            _text(result.session.history_context)
+        if (
+            expected.history_context is not None
+            and result.session.history_context != expected.history_context
+        ):
+            raise HistoryConflict("native history result changed its saved read context")
         if isinstance(result, MissingHistory):
             self.missing.add(source.key)
             self.reads[source.key] = result
@@ -1931,6 +1994,7 @@ class _Synchronization:
             initialize_source=bool(
                 deliberate and previous is None and not self.writer.snapshot.events
             ),
+            history_context=result.session.history_context,
         )
 
     def publish(self, method, *args, **kwargs):
@@ -1987,7 +2051,8 @@ class _Synchronization:
             _payload_digest(value) for value in self.writer.snapshot.events
         ):
             raise HistoryConflict("native readback changed ordered portable contents")
-        self.identity(result.session, source)
+        # read() already checked exact source/context and the captured directory;
+        # a recovered locator need not use the caller's current alias directory.
 
     def recover(self) -> None:
         pending = self.writer.pending_import
@@ -2012,12 +2077,27 @@ class _Synchronization:
             raise HistoryConflict(
                 "native import outcome is unknown; do not repeat the native write"
             )
-        result = self.read(source)
+        native = self.native(source)
+        if candidate is not None:
+            context = candidate.get("history_context")
+            if native.history_context is not None and native.history_context != context:
+                raise HistoryConflict("native import differs from its saved read context")
+            native = replace(native, history_context=context)
+        result = self.read(
+            source,
+            native=native,
+            persisted_context=bool(candidate and candidate.get("history_context") is not None),
+        )
         self.verify_import(source, result, projection, losses)
         self.inactive_import(result.session)
         self.guard()
         self.publish(
-            self.writer.record_import_result, pending["id"], source, verified=True, losses=losses
+            self.writer.record_import_result,
+            pending["id"],
+            source,
+            verified=True,
+            losses=losses,
+            history_context=result.session.history_context,
         )
         self.publish(
             self.writer.complete_import,
@@ -2028,6 +2108,7 @@ class _Synchronization:
             verified=True,
             losses=losses,
             native_losses=result.losses,
+            history_context=result.session.history_context,
         )
         self.recovered = True
         self.warn("Recovered a verified native import without repeating its native write.")
@@ -2176,6 +2257,7 @@ class _Synchronization:
             source,
             verified=True,
             losses=written.losses,
+            history_context=written.session.history_context,
         )
         self.guard()
         result = self.read(source, native=written.session)
@@ -2191,6 +2273,7 @@ class _Synchronization:
             verified=True,
             losses=written.losses,
             native_losses=result.losses,
+            history_context=result.session.history_context,
         )
         if written.losses:
             self.warn(

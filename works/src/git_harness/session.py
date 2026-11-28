@@ -54,6 +54,7 @@ class NativeSession:
     owner: RuntimeOwner | None = None
     invocation: ActivationInvocation | None = None
     enrollment: Enrollment | None = None
+    history_context: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)

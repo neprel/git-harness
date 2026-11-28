@@ -188,12 +188,24 @@ def test_former_read_does_not_choose_between_distinct_native_processes(
     assert error.value.code == "uncertain_native_context" and not seen
 
 
+@pytest.mark.parametrize("saved_context", [False, True])
 def test_selected_missing_proof_is_not_recovered_from_former_read_references(
-    retained_views, monkeypatch
+    retained_views, monkeypatch, saved_context
 ):
-    from git_harness.history import HistoryStore
+    from git_harness.history import HistoryStore, NativeCursor, SourceIdentity
 
     target, adapter, data, _ = retained_views
+    if saved_context:
+        store = HistoryStore(target)
+        store.enable()
+        source = SourceIdentity(adapter.name, "C")
+        with store.writer() as writer:
+            writer.checkpoint(
+                source,
+                (),
+                NativeCursor(adapter.name, "C", "1", 0, "a" * 64),
+                history_context="opaque-selected",
+            )
     path = target.runtime_directory / "owners.json"
     raw = json.loads(path.read_text())
     raw["entries"].pop(session._digest(data))

@@ -1,6 +1,8 @@
 """Generic synchronization with isolated synthetic native histories, no inference."""
 
 import json
+from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -62,6 +64,128 @@ def context(workspace, fake_clock):
 def sync(context, **options):
     store, adapters, environment = context
     return synchronize(store, adapters, environment, SyncRequest(1, **options))
+
+
+@pytest.mark.parametrize("wrong", [None, "context", "relative-cwd", "projection", "active"])
+def test_saved_import_context_recovers_from_alias_without_repeating_write(
+    context, monkeypatch, wrong
+):
+    store, adapters, environment = context
+    beta = adapters["beta"]
+    original_write, original_read, original_probe = (
+        beta.write_history,
+        beta.read_history,
+        beta.probe,
+    )
+    captured = store.target.launch_directory
+    opaque = json.dumps({"fixture-directory": str(captured)})
+
+    def write(request):
+        result = original_write(request)
+        return replace(result, session=replace(result.session, history_context=opaque))
+
+    reads, probes = [], []
+
+    def read(request):
+        assert request.session.history_context == opaque
+        result = original_read(request)
+        reads.append(request.session)
+        return replace(
+            result,
+            session=replace(
+                result.session,
+                launch_directory=Path("relative") if wrong == "relative-cwd" else captured,
+                history_context="changed" if wrong == "context" else opaque,
+            ),
+            projection=None if wrong == "projection" else result.projection,
+        )
+
+    def probe(request):
+        probes.append(request.session)
+        assert (
+            request.session.launch_directory == captured
+            and request.session.history_context == opaque
+        )
+        return original_probe(request)
+
+    monkeypatch.setattr(beta, "write_history", write)
+    monkeypatch.setattr(beta, "read_history", read)
+    monkeypatch.setattr(beta, "probe", probe)
+    beta.fail_readback = True
+    with pytest.raises(GitHarnessError):
+        sync(context, harness="beta")
+    candidate = json.loads(store.import_path.read_text())["candidate"]
+    assert candidate["history_context"] == opaque and len(beta.writes) == 1
+    beta.fail_reads.clear()
+    if wrong == "active":
+        beta.active.add(beta.writes[0])
+    alias = HistoryStore(Target(store.target.path, captured.parent))
+    before = (store.index_path.read_bytes(), store.import_path.read_bytes())
+    if wrong is not None:
+        with pytest.raises(HistoryConflict):
+            synchronize(alias, adapters, environment, SyncRequest(1, harness="beta"))
+        assert before == (store.index_path.read_bytes(), store.import_path.read_bytes())
+    else:
+        result = synchronize(alias, adapters, environment, SyncRequest(1, harness="beta"))
+        assert result.direction == "recover"
+        assert (
+            alias.snapshot().sessions[SourceIdentity("beta", beta.writes[0]).key].history_context
+            == opaque
+        )
+        assert probes and probes[-1].launch_directory == captured
+        assert not store.import_path.exists()
+        index = store.index_path.read_bytes()
+        repeated = synchronize(alias, adapters, environment, SyncRequest(1, harness="beta"))
+        assert repeated.direction == "reuse" and store.index_path.read_bytes() == index
+    assert len(beta.writes) == 1
+
+
+def test_selected_source_keeps_exact_directory_when_context_is_present(context, monkeypatch):
+    alpha = context[1]["alpha"]
+    original = alpha.read_history
+    changed = [False]
+
+    def read(request):
+        result = original(request)
+        return replace(
+            result,
+            session=replace(
+                result.session,
+                history_context="opaque-selected",
+                launch_directory=request.session.launch_directory.parent
+                if changed[0]
+                else request.session.launch_directory,
+            ),
+        )
+
+    monkeypatch.setattr(alpha, "read_history", read)
+    sync(context)
+    before = context[0].index_path.read_bytes()
+    changed[0] = True
+    with pytest.raises(HistoryConflict, match="another session or launch target"):
+        sync(context)
+    assert context[0].index_path.read_bytes() == before
+
+
+def test_new_import_result_keeps_requested_directory_even_with_context(context, monkeypatch):
+    beta = context[1]["beta"]
+    original = beta.write_history
+
+    def wrong_directory(request):
+        result = original(request)
+        return replace(
+            result,
+            session=replace(
+                result.session,
+                launch_directory=request.launch_directory.parent,
+                history_context="opaque-origin",
+            ),
+        )
+
+    monkeypatch.setattr(beta, "write_history", wrong_directory)
+    with pytest.raises(HistoryConflict, match="another session or launch target"):
+        sync(context, harness="beta")
+    assert context[0].import_path.exists() and len(beta.writes) == 1
 
 
 def test_first_export_and_repeated_checkpoint_preserve_identical_messages(context):
