@@ -434,3 +434,12 @@ unchanged, provision0native/tmux/model. [Infrastructure evidence and preservedse
 Final885 strictnetworknone/no mounts/capdrop/audit smokePASS withliteralPythonfake,
 Unicodecapture/ownserverpidfdexit0/rm/native0. No nativefooter/client executed;
 ONEauthorized observation still requires exactfixture originalreviewerpreflight.
+
+### ONE native footer observation prepared, developer/1
+
+Infrastructure1655b1b passes native0. [Whole frozen fixture](../../../../probes/TASK-011/native-footer-fixture.md): capsuled0b5f0d6/controllerf6ab0f00/recorder0a6,
+exact341/63wheel6e4/final885, samepins/foundation/55invoke120outer. ActualHTTP frozen
+Responsescounter smokePASS/native0; compiler/sourcechecks done. ONEordinaryTUI,
+privatefullSID+status footer/knownUNSENTUnicode/noEnter/providerdelta0/normalclear/
+wide-narrow-restore/quit/daemon/servercleanup; no defaultmode/product/probeauthority/
+safeterminal/message claim. Native notrun; originalreviewer exactpreflight requested.
