@@ -1,0 +1,17 @@
+{
+  "forced_tui": false,
+  "cases": [],
+  "first_exit": 0,
+  "typed_absence_after_owned_idle_native_delete": true,
+  "public_dry_run_preserves_history_and_proofs": true,
+  "public_restore_fresh_id_then_reuse_no_duplicate": true,
+  "infrastructure_inference_delta": 0,
+  "old_sid": "ses_ddd4eb3e1ffeaFb1Lesbcq9QVy",
+  "restored_sid": "ses_1801ea6920c446ecbc724c25fb67bd95",
+  "restored_core_sid_fresh_activation_old_context_new_turn": true,
+  "old_prefix_preserved_and_one_new_turn": true,
+  "second_exit": 0,
+  "same_backend_pid": 75,
+  "result": "passed",
+  "native_service_stop_exit": 0
+}

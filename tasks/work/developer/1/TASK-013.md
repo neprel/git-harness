@@ -1141,3 +1141,15 @@ canonicalprefix/oldUNKNOWN/normalcleanup assertions inspected.
 Executor1650Mac/Linux/dist nowreported/sourcehash checked, notindependentlyrerun.
 NO nativepass/restore/fulltaskacceptance yet; finitepins/bounds unchanged, no
 reviewer native/container/productedit/campaign. Checksended/nativeclear.
+
+### Owned native restore fixture preflight complete
+
+Originalreviewer restorecontroller4b02/generatord63/capsule2d2f exactbf3/wheel084/60runtime verified/no definiteblocker. ActualownedA idle/checkpoint/deadview beforeofficialDELETE, typedabsence+independentactivity, CLIpreview/freshBrestore/reuse/sameCoretarget/newproof/newturn/prefix/cleanup flow assessed. [Preflight](../../../../probes/TASK-013/missing-history-review/implementation.md). Coordinatedsingleoracle starts now unchangedpins/driver/bounds; no nativepassclaim untilfinished.
+
+### Owned native absence and Core restore oracle passed
+
+Exactbf3/wheel08460runtime/capsule2d2f actualnative PASS: realCore-ownedidleA canonicalcheckpoint/normalTUI0→officialfixtureDELETE onlyA→typedMissingHistory+independentactivityfalse→CLIdryrun/proofsunchanged→freshBrestore/reuse/no canonicalduplicates→sameCoretarget/helperfreshactivation/SIDB/context/newturn/nativeoldprefix/canonical+2/oldUNKNOWN. SecondTUI0/samebackendalive/service-stop0/provider3(original2+explicitnew1)/infra0/rejectionsnone/auditdenials/containerremoved. [Raw report](../../../../probes/TASK-013/missing-history/restore-first/report.json). Native slotclear/allchecksended; recordingqualifiedevidence+docs thenoriginalreviewer. Sameharnessonly/full013/018/Mac/absentbackend/differentroutes remainopen.
+
+### Typed absence/Core restore native evidence submitted
+
+[Qualified findings](../../../../probes/TASK-013/missing-history/restore-findings.md), restore-verification.json/rawrestore-first/ prove exactbf3/60runtime/084wheel/2d2f: realownedidleA deletion→positiveabsence→CLIfreshBrestore/reuse→sameactualCoretarget/nativehelperB context/newturn/proof/prefix/canonical+2; normalbothTUI0/service0/provider3baseline2+new1/infra0/audit/removal. Docs0c18a09 qualify sameharness/runningbackend. ExactpinnedupstreamLICENSE retained with probe source copies; rootownerLICENSE untouched. Originalreviewer boundedsource/evidence requested; allchecksended/nativeclear/taskwork/no full013/018/Mac/startup/differentroute claim.

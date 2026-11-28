@@ -1,0 +1,62 @@
+{
+  "source_revision": "bf3a47ffef8610d08e110ac057d41792546bd47d",
+  "archive_sha256": "7c7100f1b1eaf948612dafc4a2fa0fe54a23f2d24db8ef22e7534682070fead0",
+  "wheel_sha256": "084aa86f42b63f5e9de356ac6c039968bc3bb4cdc776098a33cc7dc533000898",
+  "controller_sha256": "4b02f287d01110687056a4ad6c823957a6276cf969920a3ca5b342fbba76522b",
+  "script_sha256": "2d2f12a4286c36d09e916b73fc2a89dd34dd9fc8f807bc94803a8b9ff4df60d6",
+  "runtime_source_files_exact": 60,
+  "native_result": {
+    "forced_tui": false,
+    "cases": [],
+    "first_exit": 0,
+    "typed_absence_after_owned_idle_native_delete": true,
+    "public_dry_run_preserves_history_and_proofs": true,
+    "public_restore_fresh_id_then_reuse_no_duplicate": true,
+    "infrastructure_inference_delta": 0,
+    "old_sid": "ses_ddd4eb3e1ffeaFb1Lesbcq9QVy",
+    "restored_sid": "ses_1801ea6920c446ecbc724c25fb67bd95",
+    "restored_core_sid_fresh_activation_old_context_new_turn": true,
+    "old_prefix_preserved_and_one_new_turn": true,
+    "second_exit": 0,
+    "same_backend_pid": 75,
+    "result": "passed",
+    "native_service_stop_exit": 0
+  },
+  "provider": {
+    "requests": 3,
+    "new_turn_requests": 1,
+    "unrelated_requests": 2,
+    "new_turn_has_imported_context": true
+  },
+  "provider_rejections": [],
+  "pin": {
+    "version": "2.0.23",
+    "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+    "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit": {
+    "child_loopback_connect": "captured"
+  },
+  "driver": {
+    "script_sha256": "2d2f12a4286c36d09e916b73fc2a89dd34dd9fc8f807bc94803a8b9ff4df60d6",
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+    "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "docs_revision": "0c18a09d27c75c0a42953b61f72c3c16e452ae6b",
+  "scope": "same-harness real Core/native missing-session canonical restore; absent backend/Mac/different harness routes/fulltask open"
+}

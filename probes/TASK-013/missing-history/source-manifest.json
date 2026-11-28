@@ -38,5 +38,11 @@
       "git_blob": "60d6bada1b3eb37e42c908e5e13a8db0ea077d79",
       "sha256": "a32453553d9a2e64fe86c325ba4f3b078f8cdea16189183963987c77d61acf35"
     }
-  ]
+  ],
+  "license": {
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/LICENSE",
+    "git_blob": "6439474beed8e0271df9862eff97ffd70ec2464c",
+    "sha256": "625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b"
+  }
 }
