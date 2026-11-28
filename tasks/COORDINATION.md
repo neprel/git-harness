@@ -435,3 +435,7 @@ Developer returned product `fa02ee4`/evidence `656d13f` to original reviewer: no
 ## Reviewer session failure recovered and R2 correction coordination
 
 Owner asked why work stopped. Native status inspection found reviewer systemError before its saved round2 findings were committed/delivered; manager missed the failed session. Existing review records prove R1 fixed and identify R2 owner-entry state loss falling through the weaker legacy gate. Manager resumed the existing reviewer to finalize the already saved report, notified original developer to prioritize the approved-scope R2 correction, and kept all evidence/task history. No new owner approval, thread, native experiment or common-contract relaxation is required.
+
+## Owner-restarted reviewer session
+
+Owner restarted reviewer in the same GIT-HARNESS:0.2 pane (%38) and requested a handoff/continuation. Native discovery has not yet exposed the new prompt-only thread; old reviewer thread is replaced and must not receive more messages. Manager prepared a current reviewer handoff preserving historical content and will bootstrap the existing verified role pane once, with literal paste followed by separate Enter. No new session/thread is created; subsequent coordination returns to native messaging after new identity verification. TASK-023 remains with original developer for R2 correction; new reviewer continues reviewer/1 history after corrected submission.

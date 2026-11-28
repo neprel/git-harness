@@ -1,3 +1,75 @@
+# Current reviewer restart handoff — 2026-11-28
+
+Owner restarted reviewer/1 in the existing GIT-HARNESS:0.2 pane (%38) and
+explicitly instructed manager to give this handoff and ask the reviewer to
+continue. This supersedes all historical STOP/pause instructions below.
+Do not create another session/thread. Your launch directory must be
+agents/reviewer/1/. Read root, agents/, reviewer/ and instance AGENTS.md first.
+
+## Identity and coordination
+
+Your new CODEX_THREAD_ID must be discovered/reported; do not reuse the old
+reviewer thread01a21d03-4eaa-7d81-8922-13e0a74fe2ec (failed/replaced).
+Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
+Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
+Verify peer launch directories using native codex_tui tools. Report your new
+identity/thread to manager; subsequent coordination uses native messages.
+The owner permits this one existing-pane tmux bootstrap. Manager sends literal
+paste followed by a SEPARATE Enter so it is actually submitted.
+
+## Current task and next review
+
+TASK-023 optional neutral activation foundation is at
+`tasks/work/developer/1/TASK-023.md`, returned for correction R2 by old reviewer
+at3b34ebd. Developer is working on it; do not change product code or overwrite
+its assigned task while it prepares the correction. After corrected submission,
+continue independent review as reviewer/1; preserve all earlier reviewer records
+and identify your new session in the new review entry. Existing task assignment
+remains reviewer/1, not the retired thread ID.
+
+- Approved contract: specs/changes/CHANGE-004-activation-ownership/CHANGE.md.
+  Owner explicitly approved policy+conditional implementation with “confirm, go”.
+  Initial/revised design assessments in TASK-022 remain preserved; latest
+  readinesse7d6fae is design-only, not implementation/native acceptance.
+- First submissiona07b4e1/evidencebb9ee93 failed R1 FIFO bounded metadata reads.
+- Correctionfa02ee4/evidence656d13f fixed R1. Independent1383 macOS/Linux ARM
+  tests pass, but R2 blocks foundation acceptance.
+- R2: lost descriptor-keyed owner entry falls through the weaker legacy/logical-
+  offline path despite alive/unknown previous activation. Preserve missing-entry
+  and wholly missing ownership metadata refusal, no guessed reconstruction;
+  genuinely verified legacy and unsupported-adapter behavior must remain safe.
+- Authoritative review: probes/TASK-023/review-round2/review.md; repro/log files
+  referenced there. Prior review probes remain unchanged. Native resource clear;
+  no reviewer container/client run active. Build/distribution recheck deferred
+  until correction. Inspect exact new checkpoint, not only execution reports.
+
+Read tasks/COORDINATION.md, specs/current/git-harness/SPEC.md and TASK.md plus
+FEATURE-002/003/004/005/006 and the approved change. Task files define lifecycle.
+If no corrected task is in your review queue yet, notify developer of your new
+thread, inspect saved findings/source as useful, then await its submission.
+No duplicate native experiments merely to repeat the already recorded finding.
+
+## Preserved boundaries
+
+Only neutral foundation is authorized now. Native adapters TASK-011–014 remain
+incomplete, public native capabilities unchanged; TASK-013 source plan97c9dba is
+source-only pending foundation acceptance and concrete scope. TASK-018 full
+native/all-route acceptance remains open. Private codecs/mechanics reviews are
+qualified components, not accepted adapters. Preserve TASK-021 Codex inode
+rejection, Pi reload failure and void-before-admission observations.
+
+Use isolated exact-revision checks; execute product commands from works/ with uv.
+Docker Linux is approved; preserve finite isolation, positive child audit/network
+denial/fixed-provider rules for any later authorized native runs. No user session
+access, paid inference, new dependencies/pins, publication, tags or merge.
+Root LICENSE is owner-modified: NEVER stage/revert/include it in a commit.
+Shared index: stage and commit ONLY your explicit paths; preserve peer changes.
+Do not accept your own work, relax requirements or approve native support.
+
+---
+
+# Historical handoff preserved below — superseded where stated above
+
 # reviewer/1 handoff
 
 Owner requires STOP after TASK-019 closure while the physical project folder is
