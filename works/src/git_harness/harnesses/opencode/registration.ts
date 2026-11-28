@@ -14,7 +14,7 @@ function frozen<T>(value: T): T {
 
 type Enrollment = { transaction_id: string; owner: { key: any; agent_id: string; runtime_id: string }; responder: any }
 type Receipt = { descriptor: any; enrollment: Enrollment }
-type Activation = { token: string; session_id: string; retired: boolean; key?: any; enrollment?: Enrollment; receipt?: Receipt }
+type Activation = { token: string; session_id: string; retired: boolean; unresolved: Set<string>; key?: any; enrollment?: Enrollment; receipt?: Receipt }
 type RootView = { kind: "ended" } | { kind: "unknown" } | { kind: "root"; sessionID: string }
 type Options = {
   target: string
@@ -47,11 +47,9 @@ export function registration(context: Plugin.Context, options: Options) {
   const same = (a: any, b: any) => JSON.stringify(a) === JSON.stringify(b)
   const captured = (a: Activation) => ({ target, launch_directory: launch, pid: process.pid,
     setup, endpoint, token: a.token, session_id: a.session_id })
-  const rootView = (): RootView => {
-    const route = context.ui.router.current()
-    if (route.type !== "session") return { kind: "ended" }
+  const rootOf = (sessionID: string): RootView => {
     const seen = new Set<string>()
-    let sid = route.sessionID
+    let sid = sessionID
     try {
       for (let depth = 0; depth < 128; depth++) {
         if (typeof sid !== "string" || !sid || seen.has(sid)) return { kind: "unknown" }
@@ -65,16 +63,35 @@ export function registration(context: Plugin.Context, options: Options) {
     } catch { return { kind: "unknown" } }
     return { kind: "unknown" }
   }
+  const rootView = (): RootView => {
+    const route = context.ui.router.current()
+    if (route.type !== "session") return { kind: "ended" }
+    const view = rootOf(route.sessionID)
+    if (view.kind === "unknown" && current && !current.retired)
+      current.unresolved.add(route.sessionID)
+    return view
+  }
+  const continuity = (a: Activation) => {
+    let unknown = false
+    for (const sid of a.unresolved) {
+      const view = rootOf(sid)
+      if (view.kind !== "root") { unknown = true; continue }
+      if (view.sessionID !== a.session_id) return "revoked"
+      a.unresolved.delete(sid)
+    }
+    return unknown ? "unknown" : "current"
+  }
   const isCurrent = (a: Activation) => {
     const view = rootView()
-    return endpointCurrent() && !a.retired && current === a && view.kind === "root" && view.sessionID === a.session_id
+    return endpointCurrent() && !a.retired && current === a && view.kind === "root" &&
+      view.sessionID === a.session_id && continuity(a) === "current"
   }
   const viewState = (a: Activation) => {
     if (!endpointCurrent()) return "unknown"
     if (a.retired) return "revoked"
     const view = rootView()
     if (view.kind === "unknown") return "unknown"
-    return current === a && view.kind === "root" && view.sessionID === a.session_id ? "current" : "revoked"
+    return current === a && view.kind === "root" && view.sessionID === a.session_id ? continuity(a) : "revoked"
   }
   const matches = (key: any, a: Activation) => key && key.target === target &&
     key.launch_directory === launch && key.harness === "opencode" &&
@@ -234,7 +251,7 @@ export function registration(context: Plugin.Context, options: Options) {
       const view = rootView()
       if (view.kind === "unknown") return
       const sid = view.kind === "root" ? view.sessionID : undefined
-      if (sid === current?.session_id) return
+      if (sid === current?.session_id && current && continuity(current) !== "revoked") return
       if (current) {
         current.retired = true
         observe("retired", { activation: captured(current), enrollment: current.enrollment })
@@ -242,7 +259,7 @@ export function registration(context: Plugin.Context, options: Options) {
       }
       current = undefined
       if (!sid || disposed || known.size >= 128) return
-      current = { session_id: sid, token: randomUUID(), retired: false }
+      current = { session_id: sid, token: randomUUID(), retired: false, unresolved: new Set() }
       known.set(current.token, current)
       observe("activation", captured(current))
       void enqueue(current, "init").catch(() => {})
