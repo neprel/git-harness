@@ -827,3 +827,13 @@ publication/restoration, nevernewconstraint onregistered_owner/explicitstop--gc/
 capturedreceiptworkerstop. RevieweragreesBsourcechoice; currentCHANGE-008rechecked,
 no code/native/spec edits byexecutor. Manager/reviewer exactdelta approval before
 ownerdecision/implementation; rootownerfilespreserved.
+
+### CHANGE-008 exact D1 shape verification, reviewer/1
+
+e4d74d9+latestbriefadbbc8f3 sourceverified: exactly6slotkeys target/descriptor/
+boot/owner/launch_directory/history_context; H/SID/endpointsderivekey+descriptor.
+CURRENTcarry/prune/proof+intentdigestbeforeseal/current-formerhydration/history
+None/conflict/launchcandidate guards fitB. Originvalidation independentof
+registered_owner/explicitstop--gc/originalreceiptstop; no newauthority/Session
+field/file/registry/extrafields. LatestCURRENTreviewinCHANGE008 confirmsready
+ownerdecision; no implementation/native/default/capsapproval.

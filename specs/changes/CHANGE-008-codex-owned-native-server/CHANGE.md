@@ -286,3 +286,40 @@ neutral proof-context reuse, not native support acceptance or a safety waiver.
 Implementation source/serialization and exact scoped mock-provider fixture
 preflight must still precede native verification. No current-spec synchronization,
 archive, product edit or native client execution was performed by this review.
+
+### CURRENT exact D1 source-shape verification — reviewer/1, 2026-11-29
+
+Verified e4d74d9 plus the latest minimum clarification in the existing concrete
+brief, SHA256 `adbbc8f34fe0fb74dbace6cac1bbeb9876fb0919f89a250c0f626cfd30ceb7e6`.
+Owner-decision readiness remains confirmed. No owner approval, implementation or
+native execution is implied.
+
+The concrete slot contains exactly six keys: target, descriptor, boot, owner,
+launch_directory, history_context. Harness is the map key; original descriptor
+supplies its SID/label/endpoints, so no duplicated identity/socket/profile fields
+are needed. The bounded map lives on the current selected proof and carries only
+validated slots from the prior current pair while saved SIDs remain. Existing
+legacy proof and optional activation intent construction include the context
+before sealing/publishing their digests; unresolved transaction contents must not
+be changed afterward. This matches the agreed narrow durable-origin delta.
+
+The listed source points cover current hydration, retained legacy hydration,
+checkpoint None precedence/conflict, and launch-candidate construction. Retained
+legacy locations must not enter code assuming enrollment.key/transaction_id, and
+must not suppress existing enrolled or distinct writer references. Actual source
+cwd comes from validated capture; new LaunchPlan cwd/target checks stay strict.
+No historical/orphan scan, implicit checkpoint creation or old-origin promotion
+is introduced.
+
+The latest clarification correctly keeps owner_from_entry/registered_owner,
+explicit user stop/--gc and original-receipt worker stop independent of origin
+validation. A locator neither creates current owner/enrollment authority nor
+changes the cleanup receipt. Publication/restoration can refuse invalid origin;
+that does not make verified worker stopping depend on history availability.
+
+No further data fields or framework are necessary for this stated source design.
+Implementation must still verify the existing atomic/intent/rollback behavior,
+old-proof compatibility, cold/no-checkpoint multi-switch routing and all native
+composition gates. This is the exact limited serialization choice eligible for
+the owner's decision; current requirements and defaults remain unchanged until
+that approval and subsequent implementation acceptance workflow.
