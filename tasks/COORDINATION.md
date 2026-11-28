@@ -6,7 +6,7 @@ Manager: manager/1. Updated: 2026-11-28.
 
 Accepted developer tasks: TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-007, TASK-008, TASK-009, TASK-010, TASK-017 and TASK-019. Administrative TASK-020 and TASK-021 are independently accepted; TASK-021 concludes no safe lease design.
 
-TASK-013 (OpenCode adapter) is the sole active implementation under developer/1. TASK-012 is preserved at clean checkpoint `8395c5c`, assigned/incomplete with public capabilities unchanged. TASK-011 remains assigned/incomplete: the writer-inode lifecycle candidate was falsified at `6d93c27`; adapter capabilities and shared guards are unchanged. TASK-021 assessment is accepted at `93831fb` with an independently reproduced negative design conclusion; no adapter or contract is approved. TASK-006 is an incomplete preserved draft awaiting the owner's log-file clarification. TASK-018 remains open for full native/all-route acceptance.
+TASK-014 (Pi adapter) is the sole active implementation under developer/1 after TASK-013 clean probe checkpoint `b433be6`. TASK-013 stays assigned/incomplete with independent probe-evidence review pending; no public capabilities or common contract are approved. TASK-012 is preserved at clean checkpoint `8395c5c`, assigned/incomplete with public capabilities unchanged. TASK-011 remains assigned/incomplete: the writer-inode lifecycle candidate was falsified at `6d93c27`; adapter capabilities and shared guards are unchanged. TASK-021 assessment is accepted at `93831fb` with an independently reproduced negative design conclusion; no adapter or contract is approved. TASK-006 is an incomplete preserved draft awaiting the owner's log-file clarification. TASK-018 remains open for full native/all-route acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -355,3 +355,7 @@ peer work preserved.
 ## TASK-013 peer-bound experiment scope
 
 Source-only feasibility `2342092` confirms the witness listener is in the real TUI plugin and builtin Unix listening is a candidate. Manager authorized one isolated Linux ARM kernel-peer/exact-witness/immutable-ack probe, bounded by the TASK-013 scope. Actual native Unix support and authority remain unproved. No common/product capability or owner-replacement change is authorized; independent evidence review precedes integration decisions.
+
+## TASK-013 checkpoint and TASK-014 assignment
+
+TASK-013 scoped probe checkpoint `b433be6` is submitted to original reviewer/1 for independent evidence assessment, not adapter acceptance. Developer reports real native Unix peer/immutable-witness controls passing with explicit replay/wrong-peer qualifications and remaining authority limits. TASK-014 is now assigned to developer/1 with reviewer/1; its four dependencies are accepted. Keep one implementation active and prioritize returned findings at a safe boundary. Source/contract checks precede any separately verified ARM selector or native execution. TASK-011/012/013 remain incomplete with public capabilities unchanged.
