@@ -125,3 +125,16 @@ actual branch85.6025/85.7981%, Ruff/format/build/29 installed checks pass.
 No native/capability/common-contract/pin/dependency changes; all executor checks
 and containers ended. Root LICENSE remains owner-modified/unstaged. Returned to original reviewer/1; independent acceptance remains required.
 Correction evidence checkpoint: 656d13f2980ea604f94189f4bba601dade73e94e.
+
+### Independent review, reviewer/1, round 2
+
+R1 verified resolved atfa02ee4; real FIFO/open-substitution/legacy regressions
+and original reproduction pass without kills. New R2 P1 requires correction:
+missing current activation entry downgrades to legacy logical-offline guard,
+allowing B/new label while same process's retained A enrollment remains unknown.
+Intact-entry control correctly refuses; removing only that entry makes it pass.
+[Concrete reproduction and independent results](../../../../probes/TASK-023/review-round2/review.md).
+Independent1383 macOS/LinuxARM passes and Ruff, actual branch85.6025/85.7981%;
+Linux container removed/no native clients. Build/distribution deferred for R2.
+Return to original developer/1, preserve original reviewer/history; no contract
+relaxation/guessed proof repair or native-support approval. LICENSE preserved.
