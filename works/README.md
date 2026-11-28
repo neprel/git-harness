@@ -26,8 +26,11 @@ supports durable checkpoints and recovery. OpenCode 2.0.23 has a Linux TUI
 registration/probe configuration and native queued messages, tested on Linux
 ARM64 with the installed wheel. Installed first-start `run` is also verified for
 two explicit files sharing a cwd and default/custom names in nested project directories.
-Saved-session resume and history
-adapter operations are unfinished; macOS native integration and the full acceptance matrix are
+Linux history reads can checkpoint an enrolled session through its captured live
+backend, including a former session after a TUI view switch. An unchanged repeat
+adds no events. Unverified backend origins remain uncertain; a failed export is
+not proof of missing history. Native history writes, cold recovery and saved-session
+resume are unfinished; macOS native integration and the full acceptance matrix are
 unfinished. See [configuration](docs/configuration.md) for the exact scope and
 TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
 
