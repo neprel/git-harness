@@ -1373,3 +1373,16 @@ nativeprefix andcanonical+2, oldactivationUNKNOWN. BothTUI0/serviceStop0; provid
 source/wheel/nativesourcehashes match. No realcredentials/paidtokens/provider used.
 Originalreviewer boundedcomponent assessment requested; native resourceCLEAR,
 no further campaign. FullTASK013/018/Mac/differentharness routes remainopen.
+
+### Cold native evidence and remaining task scope, reviewer/1
+
+Evidencefbb2a39/source631e098 qualifies boundedCHANGE007 coldIO/sameSID Core
+resume; [assessment](../../../../probes/TASK-013/backend-startup-review/native-assessment.md).
+62runtimehashes/rawcommands/importonce/child5-5-0/sameSID distinctPID68-317/
+transcripts/provider3-infra0/normalcleanup agree. Source/evidence only, no replay
+needed; nativeclear. Correct stale configuration.md startup/read statements.
+[Scope trace](../../../../probes/TASK-013/backend-startup-review/remaining-scope.md):
+Darwinnative is not a Linuxadapter acceptance gate; all12routes/hostedintegration
+belong015/018. Beforefullsubmission mapOWNcriteria and dispositionexplicitnative
+acceptance-test deliverable (works currently versiononly/emptyclients). No new
+campaign/framework/requirements/taskacceptance/specsync/archive authorized here.
