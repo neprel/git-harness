@@ -266,3 +266,12 @@ and four locked dependency versions, no native/socket/provider calls; removed.
 Corrected diagnostics-only capsule dacace27/controller7636/product341 submitted
 for original reviewer preflight on explicit image51 before one authorized repeat.
 No product/pin/dependency/timeout/capability change or native API success claim.
+
+### Corrected RPC fixture bootstrap preflight, reviewer/1
+
+9f4a04e correctedcapsuledacace27/explicitexistingimage51 verified; product341/
+archiveb6d718/wheel6e4f63runtimefiles/controller7636 unchanged. [Updatedpreflight](../../../../probes/TASK-011/api-review/native-preflight.md).
+Guardedsmoke63installedhashes/fourlockdeps/native0/socket0/exit0/rm verified.
+First3esetupfailure/preclient0 andsmokefailures remainqualified. Onlyboundedsetup
+diagnostics changed; no blocker for manager-approvedONEsameobjective retry using
+explicit51image. No reviewer nativeexec/authority/caps/taskacceptance; nativeclear.

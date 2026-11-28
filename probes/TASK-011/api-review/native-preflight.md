@@ -43,3 +43,32 @@ No new native command/provider/container execution by reviewer; resource clear.
 Original developer may perform only the coordinated bounded observation and submit
 immutable evidence. No broader campaign, common contract, inode-proof revival,
 activation/delivery acceptance or full TASK-011 move follows from this preflight.
+
+## Bootstrap/image correction preflight,9f4a04e
+
+Earlier fc73/3e preflight is superseded only for fixture setup. Preserved first
+execution failed at private venv creation before client/root invocations0; it is
+not an API failure. Metadata-only layout inspection finds old3e has no project
+venv/dependencies. Existing accepted image51c96ebc has the required cached venv
+and identical pinned Codex0.165.0 binary/lock/Node. No pin, dependency, native
+scenario or product/controller changes are made. Explicit image51 is now required;
+do not use the driver's older default or the earlier3e image for this fixture.
+
+Independently verified corrected capsule dacace273e441feda5414514294008a15751a1ed88d192d649715413427c9c70:
+archiveb6d718a2 still equals exact341 Git archive; wheel6e4f3851 still matches all63
+runtime files; embedded controller7636b28b is unchanged. Generator diff only adds
+30s-bounded setup subprocess diagnostics. Normal55s invoke/120s outer, readonly
+request/provider/normalquit/cleanup assertions remain the reviewed ones.
+
+Checked successful smoke-third raw bootstrap/driver evidence, exact smoke capsule
+hashce75e6cc, all63 installed-file hashes against the wheel/Git, and four dependency
+versions against exact341 uv.lock. Guarded import forbids sockets/native execution,
+permitting only stdlib platform inspection via file -b on the Python executable.
+Actual recorded counts native0/socket0; offline no mounts/networknone/exit0/rm.
+Both prior bootstrap-smoke failures remain qualified with diagnostics limits; no
+unsupported failure cause is inferred or rewritten. This proves setup/import only.
+
+No source/fixture blocker for manager-approved ONE corrected same-scope observation
+on explicit image51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad.
+Native read-only product behavior is still unverified until that run; no delivery/
+activation/full-task acceptance or native replay by reviewer. Native resource clear.
