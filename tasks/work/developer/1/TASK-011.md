@@ -466,3 +466,15 @@ usesunsetreportSID (rawStart/Endagree). [Failure+savedframe replay](../../../../
 OriginalpredicateFalse/trimblankcandidateTrue/wrongfullSIDrefused replay0native;
 frozenfixture unchanged. No autorerun/timeout/oracle relaxation/productchange;
 manager/originalreviewer scopedassessment requested before any nextattempt.
+
+### First footer failure assessment, reviewer/1
+
+13artifacthashes/crossrecords/rawhooks/localtrace/audit/rm checked. Actualsaved
+frame fullSID+Ready23/40+16blankrows reproduces last8physicalpredicatefault;
+preflightmissedinlinegeometry. Independentoffline replay trimblankcandidate
+match/wrongfullSIDrefusalPASS/native0. Draft/resize/delta/normalquit unexecuted
+artifactsabsent; forcedcleanup+secondarymissingreportSIDassert preserved.
+[Assessment](../../../../probes/TASK-011/embedded-review/assessment.md). Narrow
+geometry+failurediagnostic correction feasible; managerconditionalONEcorrected
+sameobjective run stillrequires exactchangedfixturepreflight/noautorerun. No
+timeoutincrease/newscenario/product/default/authority/capability/taskacceptance.

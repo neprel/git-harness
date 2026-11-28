@@ -169,3 +169,38 @@ proof. Plain/styled snapshots are separate reads and must not be represented as
 one atomic state or full raw terminal stream. Managed hook parent is the daemon,
 not pane authority. No ready-input, delivery, callback binding, default or product
 capability acceptance. Native resource clear; reviewer launched no native/tmux.
+
+## First footer observation failure assessment
+
+Exact d0b5f0d6/885 run is a preserved failure. Independently checked all13 exported
+artifact hashes, report/controller/stdout equality, raw hook equality, explicit
+image/capsule/driver, five Internet-family trace records all127.0.0.1, isolation
+and positive child audit. Raw Start/End SID agree; daemon99/birth/hash has pane
+TUI48 as ancestor. Final frame contains full SID+Ready at zero-based23/40 with16
+trailing blank rows. Source original footer() examines only last8 physical rows.
+Reviewer preflight missed this inline-screen geometry; it was a fixture predicate
+fault, not demonstrated absence of the native footer.
+
+Independent actual saved-frame replay reproduces original None and the proposed
+trailing-blank normalization match; a different full SID remains refused. This
+is no native replay. Trimming blank pane padding is a narrowly justified geometry
+correction for the observation predicate, not a complete composer parser or a
+safe-input claim. Exact changed bytes still require preflight. No wider match,
+ID prefix, timeout increase or extra scenario is justified by this fault.
+
+Only final snapshots exist. Independently confirmed wide-empty/draft/cleared,
+narrow/restored and rollout-metadata artifacts are absent. No draft typing,
+provider baseline/delta, resize or normal /quit occurred. Native process cleanup
+was forced; official daemon stop0, exact recorded native cleanup, tmux server
+pidfd exit and container removal are reported. No normal shutdown pass. The
+secondary cleanup assertion compares raw hooks with missing report.session_id:
+source assigns it only after failed readiness returns. Raw hooks agree, so this
+is a diagnostic fault, not evidence that cleanup passed all checks or that SID
+identity was independently exported earlier. A corrected fixture should validate
+raw Start/End equality independently when the main operation fails, preserving
+all forced-cleanup failure semantics and exact-SID requirements on success.
+
+Manager now conditionally authorizes ONE corrected same-objective observation
+after exact preflight. Current failure assessment does not satisfy that preflight
+or authorize execution of unknown changed bytes. Preserve original evidence;
+no automatic retry. Task/default/product/authority/capabilities stay unchanged.
