@@ -915,3 +915,15 @@ acceptance or taskmove. Reviewerchecksended/nativeclear; owner/peerchanges intac
 ### CHANGE-006 native component R1 correction submitted
 
 Product190ef28 checks exact savedmemoryinstance against selectedbackend before enrolledexport; enrolled probes also validate providedcontext cwd/origin/instance.374 focused checks/Ruff pass; immutable730b original control4expectedfail/2sameinstancepass independently covers read/probe PIDbirth. [Evidence](../../../../probes/TASK-013/history-context/native-component-r1.md). Returned tooriginalreviewer before nativeoracle; earlier1592full/29dist evidence remains730b-qualified, no newfull/native claim.
+
+### CHANGE-006 native component R1 correction, reviewer/1
+
+Exact190ef28 R1 corrected/no further sourcefinding.374 independentMac3.13 focused
+checks/Ruff/format pass; repeatedimmutable730b control4wrongPID/birth read/probe
+failures/2sameinstancepasses. Both enrolledread+probe compare providedmemoryinstance
+beforeHTTP; cwd/origin/deadlines/prefix/proof/SEND boundaries preserved.
+[Assessment/control](../../../../probes/TASK-013/history-context-review/native-component-round2.md).
+Baseorigin+additionalcheckpointwriter sourcecomponent reviewed; actualnative
+restart/importoracle stillrequired. Prior1592/29dist/59wheel remains730b-qualified;
+NO correctedfull/Linux/build/nativeclaim or fullCHANGE006/013 acceptance. All
+reviewerchecksended/nativeclear; no product/spec edit, owner/peerchanges preserved.
