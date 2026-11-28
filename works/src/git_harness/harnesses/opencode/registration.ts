@@ -19,6 +19,7 @@ type Options = {
   target: string
   launchDirectory: string
   helper: readonly string[]
+  environment?: Record<string, string | undefined>
   observe?: (event: string, value: any) => void
 }
 
@@ -28,6 +29,7 @@ export function registration(context: Plugin.Context, options: Options) {
       realpathSync(context.location.directory) !== launch)
     throw Error("unverified OpenCode version or launch context")
   const target = options.target
+  const environment = { ...(options.environment ?? process.env) }
   const setup = randomUUID()
   const directory = mkdtempSync("/tmp/gh-opencode-")
   chmodSync(directory, 0o700)
@@ -112,7 +114,7 @@ export function registration(context: Plugin.Context, options: Options) {
           Number.isFinite(value.backend?.created_at) && value.backend.created_at > 0
       } catch { return false }
     }
-    const child = Bun.spawn([...options.helper], { stdin: "pipe", stdout: "pipe", stderr: "pipe", cwd: launch })
+    const child = Bun.spawn([...options.helper], { stdin: "pipe", stdout: "pipe", stderr: "pipe", cwd: launch, env: environment })
     const timer = setTimeout(() => child.kill(), 10000)
     const errorText = new Response(child.stderr).text()
     let receipt: Receipt | undefined
@@ -170,7 +172,9 @@ export function registration(context: Plugin.Context, options: Options) {
         }
       }
       if (bytes || await child.exited !== 0 || !result) throw Error("OpenCode helper did not complete")
-      observe(operation, { activation: captured(a), receipt, result })
+      observe(operation, { activation: captured(a), receipt, result,
+        ...(operation === "init" ? { cleanup: capturedCleanup(a) } : {}),
+      })
       return receipt
     } finally {
       clearTimeout(timer)
@@ -187,6 +191,18 @@ export function registration(context: Plugin.Context, options: Options) {
     chain = work.then(() => {}, (error) => observe("refused", { operation, reason: String(error) }))
     return work
   }
+  function capturedCleanup(a?: Activation) {
+    const enrolled = a?.receipt?.enrollment
+    return () => a && enrolled ? enqueue(a, "cleanup", enrolled) : Promise.reject(Error("no enrolled activation"))
+  }
+  function retireCleanup(a: Activation) {
+    // Finish this activation's owned init first; never select a later current view.
+    const work = chain.then(() => {
+      const enrolled = a.receipt?.enrollment
+      return enrolled ? helper(a, "cleanup", enrolled) : undefined
+    })
+    chain = work.then(() => {}, (error) => observe("refused", { operation: "cleanup", reason: String(error) }))
+  }
   const stopRoot = createRoot((dispose) => {
     createEffect(() => {
       const route = context.ui.router.current()
@@ -195,6 +211,7 @@ export function registration(context: Plugin.Context, options: Options) {
       if (current) {
         current.retired = true
         observe("retired", { activation: captured(current), enrollment: current.enrollment })
+        retireCleanup(current)
       }
       current = undefined
       if (!sid || disposed || known.size >= 128) return
@@ -208,11 +225,7 @@ export function registration(context: Plugin.Context, options: Options) {
   return {
     repeat: () => current ? enqueue(current, "init") : Promise.reject(Error("no current session")),
     // Capture before any caller delay; never resolve today's owner for an old callback.
-    captureCleanup: () => {
-      const a = current
-      const enrolled = a?.receipt?.enrollment
-      return () => a && enrolled ? enqueue(a, "cleanup", enrolled) : Promise.reject(Error("no enrolled activation"))
-    },
+    captureCleanup: () => capturedCleanup(current),
     settled: () => chain,
     dispose: () => {
       if (disposed) return
