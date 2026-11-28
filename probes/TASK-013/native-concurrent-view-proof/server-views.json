@@ -1,0 +1,280 @@
+{
+  "native_child_commands": [
+    "explicit serve --stdio",
+    "TUI --server --prompt"
+  ],
+  "force_server_termination": false,
+  "absent_endpoint": "connection refused, no native command used",
+  "server": {
+    "pid": 125,
+    "birth": "20959475",
+    "url": "http://127.0.0.1:54915"
+  },
+  "invalid_auth_refused": true,
+  "pre_view_probe_provider_counts": [
+    0,
+    0
+  ],
+  "first_view": {
+    "pid": 134,
+    "arguments": [
+      "--server",
+      "http://127.0.0.1:54915",
+      "--prompt",
+      "TASK013_FIRST_SYNTHETIC_PROMPT"
+    ],
+    "forced_kill": false,
+    "actions": [
+      "type-native-exit",
+      "submit-native-exit"
+    ],
+    "exit": 0,
+    "events": [
+      {
+        "kind": "setup",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "location": {
+          "directory": "/tmp/task013/work",
+          "project": {
+            "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+            "directory": "/tmp/task013/work",
+            "canonical": "/tmp/task013/work"
+          }
+        }
+      },
+      {
+        "kind": "server-info",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "server": {
+          "pid": 125,
+          "version": "2.0.23",
+          "urls": [
+            "http://127.0.0.1:54915"
+          ]
+        }
+      },
+      {
+        "kind": "proof-endpoint",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "url": "http://127.0.0.1:42119/",
+        "view": "5f89ac17-b058-4e9e-81a5-565343d7fff0"
+      },
+      {
+        "kind": "route",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "route": {
+          "type": "home"
+        }
+      },
+      {
+        "kind": "route",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de032cc82ffeGp1bEthBVNreLc"
+        }
+      },
+      {
+        "kind": "activation-start",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "activation": {
+          "token": "461f61d9-867c-4f32-84a5-c51084c34b85",
+          "sessionID": "ses_de032cc82ffeGp1bEthBVNreLc"
+        }
+      },
+      {
+        "kind": "succeeded",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "sessionID": "ses_de032cc82ffeGp1bEthBVNreLc"
+      },
+      {
+        "kind": "cleanup-begin",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de032cc82ffeGp1bEthBVNreLc"
+        }
+      },
+      {
+        "kind": "activation-end",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "expected": {
+          "token": "461f61d9-867c-4f32-84a5-c51084c34b85",
+          "sessionID": "ses_de032cc82ffeGp1bEthBVNreLc"
+        },
+        "reason": "plugin-cleanup"
+      },
+      {
+        "kind": "cleanup-end",
+        "nonce": "5f89ac17-b058-4e9e-81a5-565343d7fff0",
+        "pid": 134,
+        "birth": "20959496",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23"
+      }
+    ],
+    "captured_bytes": 23379
+  },
+  "after_first_exit": {
+    "backend_still_alive": true,
+    "server_pid": 125,
+    "session_id": "ses_de032cc82ffeGp1bEthBVNreLc",
+    "provider_counts": [
+      2,
+      2
+    ]
+  },
+  "backend_busy_after_view_death": true,
+  "backend_alive_after_all_views": true,
+  "same_sid_concurrent_current_is_not_exclusive_writer": true,
+  "proof_checks": [
+    {
+      "name": "concurrent-first-current",
+      "actual": "current",
+      "expected": "current"
+    },
+    {
+      "name": "concurrent-second-current",
+      "actual": "current",
+      "expected": "current"
+    },
+    {
+      "name": "foreign-view-witness",
+      "actual": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "mixed-view-token",
+      "actual": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "busy-first-current",
+      "actual": "current",
+      "expected": "current"
+    },
+    {
+      "name": "busy-second-current",
+      "actual": "current",
+      "expected": "current"
+    },
+    {
+      "name": "abrupt-death-not-revocation-proof",
+      "actual": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "other-view-survives-peer-death",
+      "actual": "current",
+      "expected": "current"
+    },
+    {
+      "name": "fresh-view-after-peer-death",
+      "actual": "current",
+      "expected": "current"
+    },
+    {
+      "name": "old-view-cannot-query-fresh-endpoint",
+      "actual": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "existing-view-still-current",
+      "actual": "current",
+      "expected": "current"
+    },
+    {
+      "name": "normal-view-endpoint-unknown",
+      "actual": "unknown",
+      "expected": "unknown"
+    },
+    {
+      "name": "third-view-survives-normal-peer-exit",
+      "actual": "current",
+      "expected": "current"
+    },
+    {
+      "name": "final-view-endpoint-unknown",
+      "actual": "unknown",
+      "expected": "unknown"
+    }
+  ],
+  "provider_counts": [
+    2,
+    3,
+    3
+  ],
+  "result": "passed",
+  "views": [
+    {
+      "pid": 153,
+      "status": -9,
+      "birth": "20959705",
+      "url": "http://127.0.0.1:40289/",
+      "witness": {
+        "view": "8417e99a-e977-4978-a1f5-d225ff0720b0",
+        "token": "2b443f85-7ee5-4aaa-a5a6-508cde3856e1",
+        "sessionID": "ses_de032cc82ffeGp1bEthBVNreLc"
+      }
+    },
+    {
+      "pid": 163,
+      "status": 0,
+      "birth": "20959829",
+      "url": "http://127.0.0.1:39053/",
+      "witness": {
+        "view": "db70b1a4-4d33-48df-9d0e-3a9899f9d3d7",
+        "token": "482ef39b-8eec-4476-9aea-65478740927e",
+        "sessionID": "ses_de032cc82ffeGp1bEthBVNreLc"
+      }
+    },
+    {
+      "pid": 178,
+      "status": 0,
+      "birth": "20959990",
+      "url": "http://127.0.0.1:33661/",
+      "witness": {
+        "view": "affef2d8-a8ed-44e2-ab8b-bd60cbc32593",
+        "token": "a62e484b-75c6-43eb-986c-149d9fe6d8f5",
+        "sessionID": "ses_de032cc82ffeGp1bEthBVNreLc"
+      }
+    }
+  ],
+  "server_exit": 0
+}

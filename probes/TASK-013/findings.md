@@ -280,3 +280,58 @@ container removed. Fixtures remain explicitly sourced from prior successful
 native-codec4/moduleba51c2, not relabeled as the hardening run. Final Linux
 verification archives exact committed6e592f0; native image base stays23e4660 with
 explicit overlays. Earlier failed probes and their exact hashes remain retained.
+
+## Recorder-only exact witness and nested discovery, developer/1, 2026-11-28
+
+`native-readonly-proof` PASSES12 direct HTTP observations of the trusted private
+TUI recorder's exact expected `{view,token,sessionID}`. The endpoint returns only
+`{state: current|revoked|unknown}` and never enumerates a current token. Actual
+native A->home->B->A revokes old A/B; the genuine old callback freezes its witness
+before waiting, then receives revoked after A2 and cannot select A2's test label.
+The test label is NOT a registration; no product register/stop/owner changes occur.
+Missing/foreign/mixed witnesses return unknown. A real native source-watched
+plugin hot reload keeps the TUI PID but creates a new setup/activation nonce;
+new witness is current, old endpoint is unknown and old view cannot query the new
+endpoint. Normal exit also makes the endpoint unknown. It does not supply durable
+revocation proof when the endpoint is gone.
+
+`native-concurrent-view-proof` PASSES14 direct checks with one explicitly started
+native backend and three later same-ID replay views. Two simultaneous native
+TUIs each return current for their own distinct witness; foreign/mixed witnesses
+return unknown. A queued follow-up reaches an actual held fixed-provider request.
+The controller deliberately SIGKILLs only its own first view (expected exit-9),
+then verifies its endpoint unknown, the second view current, the SAME backend
+PID/birth still alive and public native active-session state still running.
+After release, a third view is current and cannot use the dead view's witness;
+normal peer exit does not revoke it. All views end, backend/session still alive,
+provider counter2->3->3, then backend stdin EOF exits0. No unexpected forced
+cleanup, no extra model call for replay/proof, strict full no-payload audit and
+owned-container removal pass. A view token is demonstrably NOT an exclusive
+logical backend-session/writer lease. Preserve existing backend busy/liveness
+guards even for a revoked/dead view.
+
+These are recorder-only probes, NOT an authority implementation or neutral
+contract proposal. Callback origin is bounded only to this trusted installed
+extension's frozen in-process handler. The fixture HTTP endpoint is unsigned and
+unauthenticated: UUID comparison alone does not authenticate a response from a
+replacement listener. That is a source-level unresolved origin risk, not an
+executed spoof experiment or a verified mitigation. No arbitrary caller's claimed
+nonce/label is product authority. OS/socket or cryptographic response binding,
+secure handoff to helpers, durable hot-reload/unknown-owner handling, timeouts,
+platform behavior (Linux ARM only here) and full logical-writer exclusion remain
+unproved. Do not convert unavailable/unknown to revoked/dead, read current owner
+as old callback authority, or force frontend identity onto backend lifetime.
+
+`native-nested-discovery` is retained FAILED because the single-view recorder
+oracle accumulated prior-view rows and asserted exactly one setup on the second
+run. Both native exits/provider turns occurred, but this is no passing check.
+Its byte-exact failed script is preserved. `native-nested-discovery2` corrects
+PTY records to the actual child PID and PASSES launches from both
+`repo/agents/role/1` and `/2`, with one root `.git` and root-only
+`.opencode/plugins/git-harness/tui.ts`. Each plugin setup/route/cleanup reports
+its own nested launch directory and native location, never the config root; no
+local plugin copies/links or global plugin config were created. Both native
+exits0/no force, fixed provider4calls/no rejects, distinct audited child traces,
+strict denials/positive prechecks and container removal pass. Ordinary root
+launch is covered by earlier recorder probes. No automatic target registration
+is implemented or accepted by this discovery evidence.

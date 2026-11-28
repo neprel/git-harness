@@ -1,0 +1,384 @@
+{
+  "audited_root_invocations": 8,
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "scope": "native version/help and completed fixed run only; no TUI/ownership/delivery acceptance",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.0.23",
+    "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+    "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "run-help": {
+    "exit": 0
+  },
+  "serve-help": {
+    "exit": 0
+  },
+  "session-help": {
+    "exit": 0
+  },
+  "api-help": {
+    "exit": 0
+  },
+  "nested_cases": [
+    {
+      "launch": "/tmp/task013/work/agents/role/1",
+      "plugin_source": "/tmp/task013/work/.opencode/plugins/git-harness/tui.ts",
+      "view": {
+        "pid": 126,
+        "arguments": [
+          "--standalone",
+          "--prompt",
+          "TASK013_FIRST_SYNTHETIC_PROMPT"
+        ],
+        "forced_kill": false,
+        "actions": [
+          "type-native-exit",
+          "submit-native-exit"
+        ],
+        "exit": 0,
+        "events": [
+          {
+            "kind": "setup",
+            "nonce": "f0fa696e-1d07-4fe5-acfe-e638f710a562",
+            "pid": 126,
+            "birth": "20970891",
+            "cwd": "/tmp/task013/work/agents/role/1",
+            "version": "2.0.23",
+            "monotonic": "1550207563",
+            "location": {
+              "directory": "/tmp/task013/work/agents/role/1",
+              "project": {
+                "id": "global",
+                "directory": "/tmp/task013/work",
+                "canonical": "/tmp/task013/work"
+              }
+            },
+            "nativeSessionEnvironment": null
+          },
+          {
+            "kind": "server-info",
+            "nonce": "f0fa696e-1d07-4fe5-acfe-e638f710a562",
+            "pid": 126,
+            "birth": "20970891",
+            "cwd": "/tmp/task013/work/agents/role/1",
+            "version": "2.0.23",
+            "monotonic": "1551552120",
+            "server": {
+              "pid": 133,
+              "version": "2.0.23",
+              "urls": [
+                "http://127.0.0.1:37979"
+              ]
+            }
+          },
+          {
+            "kind": "route",
+            "nonce": "f0fa696e-1d07-4fe5-acfe-e638f710a562",
+            "pid": 126,
+            "birth": "20970891",
+            "cwd": "/tmp/task013/work/agents/role/1",
+            "version": "2.0.23",
+            "monotonic": "1551717914",
+            "route": {
+              "type": "home"
+            }
+          },
+          {
+            "kind": "route",
+            "nonce": "f0fa696e-1d07-4fe5-acfe-e638f710a562",
+            "pid": 126,
+            "birth": "20970891",
+            "cwd": "/tmp/task013/work/agents/role/1",
+            "version": "2.0.23",
+            "monotonic": "1656355275",
+            "route": {
+              "type": "session",
+              "sessionID": "ses_de0310e47ffeMshrqffXyEZ5Sr"
+            }
+          },
+          {
+            "kind": "succeeded",
+            "nonce": "f0fa696e-1d07-4fe5-acfe-e638f710a562",
+            "pid": 126,
+            "birth": "20970891",
+            "cwd": "/tmp/task013/work/agents/role/1",
+            "version": "2.0.23",
+            "monotonic": "1853953776",
+            "sessionID": "ses_de0310e47ffeMshrqffXyEZ5Sr"
+          },
+          {
+            "kind": "cleanup-begin",
+            "nonce": "f0fa696e-1d07-4fe5-acfe-e638f710a562",
+            "pid": 126,
+            "birth": "20970891",
+            "cwd": "/tmp/task013/work/agents/role/1",
+            "version": "2.0.23",
+            "monotonic": "2371694684",
+            "route": {
+              "type": "session",
+              "sessionID": "ses_de0310e47ffeMshrqffXyEZ5Sr"
+            }
+          },
+          {
+            "kind": "cleanup-end",
+            "nonce": "f0fa696e-1d07-4fe5-acfe-e638f710a562",
+            "pid": 126,
+            "birth": "20970891",
+            "cwd": "/tmp/task013/work/agents/role/1",
+            "version": "2.0.23",
+            "monotonic": "2371902770"
+          }
+        ],
+        "captured_bytes": 24146
+      }
+    },
+    {
+      "launch": "/tmp/task013/work/agents/role/2",
+      "plugin_source": "/tmp/task013/work/.opencode/plugins/git-harness/tui.ts",
+      "view": {
+        "pid": 189,
+        "arguments": [
+          "--standalone",
+          "--prompt",
+          "TASK013_FIRST_SYNTHETIC_PROMPT"
+        ],
+        "forced_kill": false,
+        "actions": [
+          "type-native-exit",
+          "submit-native-exit"
+        ],
+        "exit": 0,
+        "events": [
+          {
+            "kind": "setup",
+            "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+            "pid": 189,
+            "birth": "20971142",
+            "cwd": "/tmp/task013/work/agents/role/2",
+            "version": "2.0.23",
+            "monotonic": "1421751171",
+            "location": {
+              "directory": "/tmp/task013/work/agents/role/2",
+              "project": {
+                "id": "global",
+                "directory": "/tmp/task013/work",
+                "canonical": "/tmp/task013/work"
+              }
+            },
+            "nativeSessionEnvironment": null
+          },
+          {
+            "kind": "server-info",
+            "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+            "pid": 189,
+            "birth": "20971142",
+            "cwd": "/tmp/task013/work/agents/role/2",
+            "version": "2.0.23",
+            "monotonic": "1423556317",
+            "server": {
+              "pid": 196,
+              "version": "2.0.23",
+              "urls": [
+                "http://127.0.0.1:38923"
+              ]
+            }
+          },
+          {
+            "kind": "route",
+            "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+            "pid": 189,
+            "birth": "20971142",
+            "cwd": "/tmp/task013/work/agents/role/2",
+            "version": "2.0.23",
+            "monotonic": "1423733861",
+            "route": {
+              "type": "home"
+            }
+          },
+          {
+            "kind": "route",
+            "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+            "pid": 189,
+            "birth": "20971142",
+            "cwd": "/tmp/task013/work/agents/role/2",
+            "version": "2.0.23",
+            "monotonic": "1543003395",
+            "route": {
+              "type": "session",
+              "sessionID": "ses_de031050affeyV9OmxDqJB5eoC"
+            }
+          },
+          {
+            "kind": "succeeded",
+            "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+            "pid": 189,
+            "birth": "20971142",
+            "cwd": "/tmp/task013/work/agents/role/2",
+            "version": "2.0.23",
+            "monotonic": "1788584546",
+            "sessionID": "ses_de031050affeyV9OmxDqJB5eoC"
+          },
+          {
+            "kind": "cleanup-begin",
+            "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+            "pid": 189,
+            "birth": "20971142",
+            "cwd": "/tmp/task013/work/agents/role/2",
+            "version": "2.0.23",
+            "monotonic": "2292736044",
+            "route": {
+              "type": "session",
+              "sessionID": "ses_de031050affeyV9OmxDqJB5eoC"
+            }
+          },
+          {
+            "kind": "cleanup-end",
+            "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+            "pid": 189,
+            "birth": "20971142",
+            "cwd": "/tmp/task013/work/agents/role/2",
+            "version": "2.0.23",
+            "monotonic": "2293043381"
+          }
+        ],
+        "captured_bytes": 24933
+      }
+    }
+  ],
+  "fixed-run-1": {
+    "exit": 0
+  },
+  "fixed-run-2": {
+    "exit": 0
+  },
+  "provider_requests": 4,
+  "provider_rejections": [],
+  "native_tui": {
+    "pid": 189,
+    "arguments": [
+      "--standalone",
+      "--prompt",
+      "TASK013_FIRST_SYNTHETIC_PROMPT"
+    ],
+    "forced_kill": false,
+    "actions": [
+      "type-native-exit",
+      "submit-native-exit"
+    ],
+    "exit": 0,
+    "events": [
+      {
+        "kind": "setup",
+        "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+        "pid": 189,
+        "birth": "20971142",
+        "cwd": "/tmp/task013/work/agents/role/2",
+        "version": "2.0.23",
+        "monotonic": "1421751171",
+        "location": {
+          "directory": "/tmp/task013/work/agents/role/2",
+          "project": {
+            "id": "global",
+            "directory": "/tmp/task013/work",
+            "canonical": "/tmp/task013/work"
+          }
+        },
+        "nativeSessionEnvironment": null
+      },
+      {
+        "kind": "server-info",
+        "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+        "pid": 189,
+        "birth": "20971142",
+        "cwd": "/tmp/task013/work/agents/role/2",
+        "version": "2.0.23",
+        "monotonic": "1423556317",
+        "server": {
+          "pid": 196,
+          "version": "2.0.23",
+          "urls": [
+            "http://127.0.0.1:38923"
+          ]
+        }
+      },
+      {
+        "kind": "route",
+        "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+        "pid": 189,
+        "birth": "20971142",
+        "cwd": "/tmp/task013/work/agents/role/2",
+        "version": "2.0.23",
+        "monotonic": "1423733861",
+        "route": {
+          "type": "home"
+        }
+      },
+      {
+        "kind": "route",
+        "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+        "pid": 189,
+        "birth": "20971142",
+        "cwd": "/tmp/task013/work/agents/role/2",
+        "version": "2.0.23",
+        "monotonic": "1543003395",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de031050affeyV9OmxDqJB5eoC"
+        }
+      },
+      {
+        "kind": "succeeded",
+        "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+        "pid": 189,
+        "birth": "20971142",
+        "cwd": "/tmp/task013/work/agents/role/2",
+        "version": "2.0.23",
+        "monotonic": "1788584546",
+        "sessionID": "ses_de031050affeyV9OmxDqJB5eoC"
+      },
+      {
+        "kind": "cleanup-begin",
+        "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+        "pid": 189,
+        "birth": "20971142",
+        "cwd": "/tmp/task013/work/agents/role/2",
+        "version": "2.0.23",
+        "monotonic": "2292736044",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de031050affeyV9OmxDqJB5eoC"
+        }
+      },
+      {
+        "kind": "cleanup-end",
+        "nonce": "77d4ebc5-e945-4c9d-97ff-2a57a40f894e",
+        "pid": 189,
+        "birth": "20971142",
+        "cwd": "/tmp/task013/work/agents/role/2",
+        "version": "2.0.23",
+        "monotonic": "2293043381"
+      }
+    ],
+    "captured_bytes": 24933
+  },
+  "result": "passed"
+}

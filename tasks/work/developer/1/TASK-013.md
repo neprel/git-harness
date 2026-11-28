@@ -140,3 +140,12 @@ Codec checkpoints07ead1f/6e592f0 pass1144 portable tests on macOS/Linux,
 actual branch86.1744%/86.4718%, lint/format/build and29 installed checks.
 Exact final-module native-codec5 official import/resume/context probe passes;
 all owned containers removed. Full task and activation authority remain open.
+
+Recorder-only exact-witness HTTP checks now pass actual ABA/hot reload and
+concurrent-view/abrupt-death phases; native backend remains separately alive/busy.
+This is not exclusive logical-writer authority, authenticated response origin or
+registered-label protection. Unknown after endpoint loss stays unknown; no
+neutral contract proposal/common/public capability change. Corrected actual
+root-plugin discovery from both nested launch directories passes; failed
+accumulated-row oracle is retained. Findings record source-level origin and
+handoff/platform gaps. Task remains incomplete pending those interfaces.
