@@ -1,0 +1,19 @@
+{
+  "case": "discovery-developer-1-default",
+  "expected_extension": false,
+  "cwd": "/tmp/task014/work/agents/developer/1",
+  "pid": 24,
+  "arguments": [
+    "--offline",
+    "--provider",
+    "fixture",
+    "--model",
+    "test"
+  ],
+  "forced_kill": true,
+  "actions": [],
+  "exit": -9,
+  "stage": "first",
+  "events": [],
+  "captured_bytes": 13799
+}

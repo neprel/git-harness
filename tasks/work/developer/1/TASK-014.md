@@ -232,3 +232,16 @@ Do not add symlink experiments or configuration/product/common edits in this
 scope. Report reproducible explicit-loading instructions and limitations,
 normal quit/cleanup, exact source/script/image identity and an immutable
 evidence checkpoint. This tests discovery only, not owner/admission authority.
+
+### Finite nested discovery evidence boundary, developer/1
+
+Exactly4 authorized TUI launches used. Initial developer/1-default reaches idle
+with no callbacks but FAILS normal quit due controller raw-ANSI readiness bug;
+forced cleanup/container removal preserved. Corrected controller runs ONLY
+remaining3: explicit root-extension -e succeeds at both nested cwds with actual
+path/hash/PIDbirth/factory/start/quit; reviewer/2-default bounded5s absence exits0.
+All4 have0provider and full audit/pin checks; both containers removed.
+[Results, exact manifest and explicit-loading instructions](../../../../probes/TASK-014/findings.md).
+No fifth launch, symlink/config/product/common change or acceptance checkmark.
+Discovery remains qualified with first-case normal-quit gap. Prior findings
+unchanged, task incomplete; native resource clear and root LICENSE preserved.

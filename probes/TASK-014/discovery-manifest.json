@@ -1,0 +1,20 @@
+{
+  "scope": "finite discovery only; four native TUI launches total; initial normal-quit criterion failed",
+  "native_tui_launches": 4,
+  "initial_result": "failed",
+  "remaining_result": "passed",
+  "total_provider_requests": 0,
+  "files": {
+    "native-discovery-exact.py": "71a5f6463ed6bebcbf0109deec817b70d7e8d10d56a8ff28e5be127933e201ce",
+    "native-discovery-remaining-exact.py": "e8f4270e5727ad72c22996a756757064efb57078a38b9d9d54418a080e58b544",
+    "prepare-discovery-initial-exact.py": "fde1ac2c647731c08249648b11cff193e721b699678f35ac9c2e907ff279358b",
+    "prepare-discovery-native.py": "5594c701dcbf8fca9d4403c247f723d01515c7c4c4ff1d9291e87307557683b0",
+    "pty-discovery-initial-exact.py": "9963b9f2b07f6dc3e8719dd179bbec3ffbd90171713b050e01a281a3bb0f2b23",
+    "pty-discovery-controller.py": "595b1c825d1db1ee0cca424840ae8f10b0eedd1e136ed1196ed876910cb047ca",
+    "recorder-discovery.ts": "9a2d22a9ad45d3aa4e69033a337b17f1c174e7b900632fec47257b03cd8a1b6a"
+  },
+  "containers_removed": [
+    true,
+    true
+  ]
+}

@@ -402,3 +402,82 @@ This completes one bounded foundation observation, not full socket/owner or
 TASK-014 acceptance. No further native loop is launched at this boundary.
 Guarded storage remains blocked on live leaf/writer provenance; positive receipt
 and authenticated lifecycle/owner integration remain open as mapped above.
+
+## Finite nested discovery: four launches, preserved controller failure
+
+Manager limited scope to two generated nested role/instance directories, default
+versus explicit -e, at most4 TUI launches. Exactly4 were used across2 disposable
+containers. No symlink/config/product/common/socket/send/register experiment.
+Both roots use the same generated root extension bytes9a2d22a9... at
+/tmp/task014/work/.pi/extensions/git-harness.ts. Remaining three cases share
+one private fixture HOME sequentially; this is not four independent HOME tests.
+
+| Generated launch cwd suffix | Loading | Observation | Normal quit |
+| --- | --- | --- | --- |
+| agents/developer/1 | default | Idle TUI, no factory recorded; initial controller failed readiness | FAILED: bounded timeout, child killed/removal |
+| agents/developer/1 | -e root extension | Exact root path/hash, nested cwd/context cwd, nativePID24/birth21641018, one factory/start/quit | PASS0/no force |
+| agents/reviewer/2 | default | No extension callbacks during5.014s after rendered startup readiness; nativePID44/birth21641667 | PASS0/no force |
+| agents/reviewer/2 | -e root extension | Exact root path/hash, nested cwd/context cwd, nativePID64/birth21642326, one factory/start/quit | PASS0/no force |
+
+The first run FAILED. Exact native-discovery-exact.py SHA256
+71a5f6463ed6bebcbf0109deec817b70d7e8d10d56a8ff28e5be127933e201ce
+incorrectly searched raw bytes for 'pi v0.80.6'; actual ANSI formatting separates
+'pi' from ' v0.80.6'. TUI reached the correct idle nested cwd with no factory,
+but the controller never issued /quit, hit its55s loop bound and force-killed
+child24. Birth/final startup-period oracle was not reached. All raw failed
+outputs and generator/controller exact snapshots are retained, not relabeled
+passing. Full child audit,165 JS digest and provider0 checks completed; container
+removed. This does not satisfy that case's normal-quit acceptance requirement.
+
+Corrected native-discovery-remaining-exact.py SHA256
+e8f4270e5727ad72c22996a756757064efb57078a38b9d9d54418a080e58b544
+normalizes rendered ANSI text and runs ONLY the remaining3 cases, never retries
+the first case. native-discovery-remaining/ PASSES its3-case assertions. Explicit
+loads observe5.026s/5.094s after ready before quit. Factories report actual
+import.meta.url realpath, loaded-file SHA, process.cwd/native context cwd,
+/proc birth and native session ID, independently matched to controller childPID
+and birth. Default reviewer/2 has no callbacks; absence is a bounded observation,
+not a proof of every future lifecycle/discovery behavior. No nested local .pi
+is created before/after the passing cases. Two explicit cases record startup
+and session_shutdown(reason=quit), with no owned resource cleanup action needed.
+
+No trust dialog appeared in these four generated nested cases; controller would
+select normal session-only trust if presented. No trust store/flags/policy was
+seeded or bypassed. Explicit CLI resources load by the documented native -e
+mechanism; these results do not establish project trust or automatic inheritance.
+
+All runs retain exact Pi0.80.6/Node22.19 entry/addon/165 root JS provenance and
+reviewed trace foundation; image71f4d2/base sourcea65334f is not the latest tree.
+Mandatory positive traced-grandchild and actual IPv4/IPv6/DNS-denial preflight
+apply per native root, full child metadata egress auditing passes. No observed
+provider traffic; zero calls/rejections. Actual native commands are four TUI
+roots (no extra version/help roots). Fresh private containers have no mounts or
+external network. Both own containers removed. discovery-manifest.json binds
+exact scripts/controller/extension, launch count and removal. Product tests are
+not rerun for probe-only changes. Root LICENSE remains unchanged by developer.
+
+### Reproduce and explicitly load from nested launch directories
+
+From repository works/, each immutable probe uses:
+`uv run --locked python ../probes/TASK-014/run-native-probe.py SCRIPT UNIQUE_DEST`.
+Original SCRIPT=native-discovery-exact.py is the preserved failed first attempt;
+corrected SCRIPT=native-discovery-remaining-exact.py covers ONLY the remaining
+three cases. Their combined native launch count is4. Original failure must not
+be reported as a successful reproduction. Current finite authorization is now
+exhausted; no fifth native launch is performed.
+
+For this verified0.80.6 loading behavior, start in the intended nested directory
+and explicitly name the root-local extension: `pi -e
+/absolute/project/.pi/extensions/git-harness.ts`. For the generated offline
+fixture, commands additionally use --offline --provider fixture --model test and
+the prepared private models.json; those are test configuration, not installed
+product defaults. This preserves the nested cwd rather than changing to project
+root. Do not assume ancestor .pi/extensions auto-discovery from nested roles.
+Explicit -e is temporary CLI loading: reload/persistent installation, symlink
+behavior, arbitrary projects/platforms and configure integration remain untested.
+
+This is qualified discovery evidence, not an accepted full four-case test or
+full TASK-014. First default case lacks normal quit. No owner, active writer,
+positive receipt, live leaf or storage authority follows. Prior independently
+verified private codec/socket and negative reload verdicts remain unchanged.
+All own native work ended; resource CLEAR for manager/reviewer coordination.

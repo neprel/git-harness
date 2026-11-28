@@ -1,0 +1,5 @@
+64    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=71, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+64    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=72, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+64    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=73, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+64    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=64, si_uid=0} ---
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=0, si_utime=69 /* 0.69 s */, si_stime=18 /* 0.18 s */} ---

@@ -489,3 +489,14 @@ authenticated Coreowner, reload/reuse/storage/receipt acceptance; no public code
 or capability change. All own checks ended; no further native loop authorized
 at this evidence boundary. Guarded live storage blocked on live leaf/writer
 provenance; coldSDK/getter success insufficient. Preserve owner LICENSE.
+
+Manager finite nested discovery scope used exactly4 TUI launches, no more.
+First developer/1-default native idle/no callbacks but controller raw-ANSI
+readiness bug prevents quit; FAILED55s bounded timeout/forced cleanup retained.
+Corrected remaining3 pass: developer1 -e and reviewer2 -e exact rootfile/hash
+with nestedcwd/PIDbirth/factory/start/quit, reviewer2 default bounded5s absence
+normalquit0.0provider all4/audit/165JS checks; both containers removed.
+See TASK-014 findings/discovery-manifest.json for exact scripts/count/instructions.
+No fifth launch authorized, no product/config/symlink/owner/common/caps change.
+Do not represent initial failure or full four-case discovery as accepted.
+Native resource CLEAR, awaiting manager coordination; owner LICENSE preserved.
