@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec /usr/local/bin/python -I /tmp/registration-native-recorder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec /usr/local/bin/python -I /tmp/registration-native-recorder.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

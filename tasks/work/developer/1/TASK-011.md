@@ -671,3 +671,19 @@ No confirmedblocker to managerauthorizedatmostTWOexact1577/explicit885/new-resum
 autorerun/oracleweakening. Nativeprefix/providerbodyassertions qualified, repeated
 init syntheticonly; no publicCorelaunch/default/caps/Endcleanup/taskacceptance.
 Reviewer native/tmux0/resourceclear.
+
+### Exact installed helper native new/resume proof passed, developer/1
+
+Afteroriginalreviewer1577exactpreflight, authorizedTWOexplicitembeddednativeviews
+PASS source8815/wheel8136/image885/fixed22/65/120. Realinstalledbuilderselective
+userhooks+actualproductionselectedkey preserved; exactCorefile/PIDbirth/SID owner,
+newTUI47labelmirthful-beagle-1mgz→resumeTUI123 samereusedSID/newlabeldraconian-gecko-9woz.
+EachactualEnd bothguardrefusals/unchangedCorebytes; no automaticcleanupclaim.
+NormalTUI0both/no daemon/no forced/remaining/rm/audit/4localmockrequests pass.
+[Findings/limits](../../../../probes/TASK-011/native-registration-helper-findings.md),
+[exactverification](../../../../probes/TASK-011/native-registration-helper-first/verification.json).
+Sameprocessrepeatinit syntheticonly/fixedfirstturnlazyStart; no publicAdapter/
+default/caps/safe_terminal/managedassociation/historyrun/delivery/Endreceipt/
+fulltask acceptance. Allnativechecks/containerended/resourceclear; originalreviewer
+source/evidence assessment requested NOadditionalreplay, two-viewauthorizationused.
+Awaitmanager nextintegrationdirection; no furthernative campaignauthorizedbyresult.

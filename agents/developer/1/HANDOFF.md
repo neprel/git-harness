@@ -1145,3 +1145,26 @@ resume only, actualproductionkey/Corelabel/Endrefusal; allpublicdefault/caps/com
 unchanged. Originalreviewer correction+exactpreflightrequested; DO NOT execute
 untilspecific1577manifestcleared. Destinationnative-registration-helper-first
 stillabsent. No independentnativeprocess/resourceconflict; rootownerfilespreserved.
+
+## Current TWO installed native helper views PASSED; evidence review pending
+
+Originalreviewer exact1577preflight received thenEXECUTEDauthorizedonepair on8815/
+wheel8136/final885/controllerbe679/generatorcbbf/driver0683. Destination
+native-registration-helper-first exists/PASS0/containerremoved/allresourcesclear.
+ActualnewTUI47/startticks28498403→resumeTUI123/28498691 sameSID
+01a2244b-8b57-7ff0-be6d-29b2a5cee18c, differentactualCorelabels mirthful-beagle-1mgz→
+draconian-gecko-9woz. InstalledPythonbuilder preservesuserhooks/idempotency; actual
+productionprivatekey canonicalCoreselectedfile remainsStart+End, configuredDIR/FILE
+unused/no predecessorlaunchintent. EachliveCoreowner PID/birth/SID verifiedbefore
+quit; Endhistorysync+triggerstopguards refuseboth/descriptor+runtimebytesunchanged.
+Normal /quit both0/no forced/no daemon/socket/remaining/rm/audit/4localmockrequests.
+RolloutprefixsameSID +hashedprovidercontext oldprompt/reply/resume, no bodyexport.
+See native-registration-helper-findings.md andfirst/verification.json/rawrecords.
+
+No additionalnative replay authorized/requested: exactlyTWOviews nowused. Original
+reviewer source/evidenceassessmentrequested/no replay. PublicAdapter/caps/default/
+common unchanged; manualinit/managedreuse/currentwholecomposer/modal/postpaste/
+deliveryidlebusy/bareCorehistoryorigin/originalEndreceipt/automaticlifecycle remain
+open. SameTUIrepeatStart syntheticonly/oneactualfixedturnperviewlazyStart. Taskwork/
+noTASK018acceptance/no supportwaiver. Waitmanagernextintegrationdirection; no more
+native/sourceframework/promptcampaign inferred. Allownerfilespreserved/unstaged.

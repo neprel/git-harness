@@ -1,0 +1,296 @@
+{
+  "views": [
+    {
+      "pid": 47,
+      "start_ticks": "28498403",
+      "arguments": [
+        "--no-daemon",
+        "--no-alt-screen",
+        "TASK011_REGISTER_NEW"
+      ],
+      "selected_file": "/tmp/task011-api/work/core-selected.json",
+      "forced": false,
+      "normal_native_fixture_trust": true,
+      "descriptor": {
+        "agent_id": "mirthful-beagle-1mgz",
+        "codex": {
+          "session_id": "01a2244b-8b57-7ff0-be6d-29b2a5cee18c"
+        },
+        "harness": "codex"
+      },
+      "owner": {
+        "pid": 47,
+        "created_at": 1795905259.03,
+        "runtime_id": "codex:01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+        "agent_id": "mirthful-beagle-1mgz"
+      },
+      "before_End_snapshot": {
+        "core-selected.json": "96895015ec88e66e8ce2ca59a34ded68f5c42a443cf5de35ca4ca28410d79dca",
+        ".core-selected.json.runtime/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+        ".core-selected.json.runtime/mutation.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".core-selected.json.runtime/owners.json": "b6d787b65c01047f4a1f44a97b0a5cf9a549697cc4fcfd85e759ab9ed7db5524"
+      },
+      "native_before_quit": [
+        {
+          "pid": 47,
+          "created_at": 1795905259.03,
+          "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+          "managed_daemon": false
+        }
+      ],
+      "exit": 0,
+      "hook_records": [
+        {
+          "payload": {
+            "session_id": "01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+            "cwd": "/tmp/task011-api/work",
+            "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T22-34-20-01a2244b-8b57-7ff0-be6d-29b2a5cee18c.jsonl",
+            "hook_event_name": "SessionStart",
+            "source": "startup"
+          },
+          "ancestors": [
+            {
+              "pid": 47,
+              "ppid": 45,
+              "start_ticks": "28498403",
+              "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            {
+              "pid": 45,
+              "ppid": 42,
+              "start_ticks": "28498380",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            },
+            {
+              "pid": 42,
+              "ppid": 7,
+              "start_ticks": "28498380",
+              "executable": "/usr/bin/strace",
+              "sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28"
+            },
+            {
+              "pid": 7,
+              "ppid": 0,
+              "start_ticks": "28498301",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            }
+          ],
+          "environment": {
+            "_GIT_HARNESS_CODEX_REGISTRATION": "/tmp/task011-api/work/core-selected.json",
+            "GIT_HARNESS_DIR": "unused-configured",
+            "GIT_HARNESS_FILE": "unused-agent.json"
+          },
+          "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+          "monotonic_ns": 284985673151807
+        },
+        {
+          "payload": {
+            "session_id": "01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+            "cwd": "/tmp/task011-api/work",
+            "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T22-34-20-01a2244b-8b57-7ff0-be6d-29b2a5cee18c.jsonl",
+            "hook_event_name": "SessionEnd",
+            "reason": "other"
+          },
+          "ancestors": [
+            {
+              "pid": 47,
+              "ppid": 45,
+              "start_ticks": "28498403",
+              "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            {
+              "pid": 45,
+              "ppid": 42,
+              "start_ticks": "28498380",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            },
+            {
+              "pid": 42,
+              "ppid": 7,
+              "start_ticks": "28498380",
+              "executable": "/usr/bin/strace",
+              "sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28"
+            },
+            {
+              "pid": 7,
+              "ppid": 0,
+              "start_ticks": "28498301",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            }
+          ],
+          "environment": {
+            "_GIT_HARNESS_CODEX_REGISTRATION": "/tmp/task011-api/work/core-selected.json",
+            "GIT_HARNESS_DIR": "unused-configured",
+            "GIT_HARNESS_FILE": "unused-agent.json"
+          },
+          "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+          "monotonic_ns": 284986835608398
+        }
+      ],
+      "after_End_snapshot": {
+        "core-selected.json": "96895015ec88e66e8ce2ca59a34ded68f5c42a443cf5de35ca4ca28410d79dca",
+        ".core-selected.json.runtime/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+        ".core-selected.json.runtime/mutation.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".core-selected.json.runtime/owners.json": "b6d787b65c01047f4a1f44a97b0a5cf9a549697cc4fcfd85e759ab9ed7db5524"
+      },
+      "End_guard_refusals": 2
+    },
+    {
+      "pid": 123,
+      "start_ticks": "28498691",
+      "arguments": [
+        "--no-daemon",
+        "resume",
+        "01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+        "--no-alt-screen",
+        "TASK011_REGISTER_RESUME"
+      ],
+      "selected_file": "/tmp/task011-api/work/core-selected.json",
+      "forced": false,
+      "descriptor": {
+        "agent_id": "draconian-gecko-9woz",
+        "codex": {
+          "session_id": "01a2244b-8b57-7ff0-be6d-29b2a5cee18c"
+        },
+        "harness": "codex"
+      },
+      "owner": {
+        "pid": 123,
+        "created_at": 1795905261.91,
+        "runtime_id": "codex:01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+        "agent_id": "draconian-gecko-9woz"
+      },
+      "before_End_snapshot": {
+        "core-selected.json": "01b96f622ed146719ff8169557fbb5dc0746249d27e5dd2aa37bd36bf56f5a43",
+        ".core-selected.json.runtime/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+        ".core-selected.json.runtime/mutation.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".core-selected.json.runtime/owners.json": "81c5028954f2da9edb381303ab317b045af1c41a7af0cda6db84a64117d5edeb"
+      },
+      "native_before_quit": [
+        {
+          "pid": 123,
+          "created_at": 1795905261.91,
+          "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+          "managed_daemon": false
+        }
+      ],
+      "exit": 0,
+      "hook_records": [
+        {
+          "payload": {
+            "session_id": "01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+            "cwd": "/tmp/task011-api/work",
+            "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T22-34-20-01a2244b-8b57-7ff0-be6d-29b2a5cee18c.jsonl",
+            "hook_event_name": "SessionStart",
+            "source": "resume"
+          },
+          "ancestors": [
+            {
+              "pid": 123,
+              "ppid": 45,
+              "start_ticks": "28498691",
+              "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            {
+              "pid": 45,
+              "ppid": 42,
+              "start_ticks": "28498380",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            },
+            {
+              "pid": 42,
+              "ppid": 7,
+              "start_ticks": "28498380",
+              "executable": "/usr/bin/strace",
+              "sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28"
+            },
+            {
+              "pid": 7,
+              "ppid": 0,
+              "start_ticks": "28498301",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            }
+          ],
+          "environment": {
+            "_GIT_HARNESS_CODEX_REGISTRATION": "/tmp/task011-api/work/core-selected.json",
+            "GIT_HARNESS_DIR": "unused-configured",
+            "GIT_HARNESS_FILE": "unused-agent.json"
+          },
+          "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+          "monotonic_ns": 284987848512468
+        },
+        {
+          "payload": {
+            "session_id": "01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+            "cwd": "/tmp/task011-api/work",
+            "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T22-34-20-01a2244b-8b57-7ff0-be6d-29b2a5cee18c.jsonl",
+            "hook_event_name": "SessionEnd",
+            "reason": "other"
+          },
+          "ancestors": [
+            {
+              "pid": 123,
+              "ppid": 45,
+              "start_ticks": "28498691",
+              "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            {
+              "pid": 45,
+              "ppid": 42,
+              "start_ticks": "28498380",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            },
+            {
+              "pid": 42,
+              "ppid": 7,
+              "start_ticks": "28498380",
+              "executable": "/usr/bin/strace",
+              "sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28"
+            },
+            {
+              "pid": 7,
+              "ppid": 0,
+              "start_ticks": "28498301",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            }
+          ],
+          "environment": {
+            "_GIT_HARNESS_CODEX_REGISTRATION": "/tmp/task011-api/work/core-selected.json",
+            "GIT_HARNESS_DIR": "unused-configured",
+            "GIT_HARNESS_FILE": "unused-agent.json"
+          },
+          "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+          "monotonic_ns": 284989056771941
+        }
+      ],
+      "after_End_snapshot": {
+        "core-selected.json": "01b96f622ed146719ff8169557fbb5dc0746249d27e5dd2aa37bd36bf56f5a43",
+        ".core-selected.json.runtime/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+        ".core-selected.json.runtime/mutation.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".core-selected.json.runtime/owners.json": "81c5028954f2da9edb381303ab317b045af1c41a7af0cda6db84a64117d5edeb"
+      },
+      "End_guard_refusals": 2
+    }
+  ],
+  "forced_cleanup": [],
+  "native_repeated_start_tested": false,
+  "repeated_start_limit": "synthetic Core test only; one actual Start per native view",
+  "session_id": "01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+  "prefix_sha256": "49df25cb3efe1aea6283a04a16c11683eb0d2e4a3b306f1faf2483c4b4154e7d",
+  "same_id_native_prefix_preserved": true,
+  "fresh_process_same_SID_new_Core_label": true,
+  "result": "passed",
+  "remaining_native": []
+}

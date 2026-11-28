@@ -1,0 +1,109 @@
+{
+  "result": "passed",
+  "scope": "exact two explicit embedded installed private helper views, not public/lifecycle/task acceptance",
+  "manifest": {
+    "source_revision": "8815d6a02143aa36655419359af1296732cc1a1e",
+    "archive_sha256": "e60c317cfb7a3721f8a4508f18265c59953fe8b4c4b6ed878a6c12df7fdfdd34",
+    "wheel_sha256": "813678b61979a4c2640ae0dae42fcabbbfd3ebb01fa3681c525146ce604859eb",
+    "controller_sha256": "be679172db4b4f64098fce68f7e268a3373bebc0566d027eed7590b1ac8b87e0",
+    "hook_sha256": "3d82a82c238ca8d12c4da64c459c7365e41b0ebd7b37b541e3e83efb87de4863",
+    "script_sha256": "1577cb811fa50b3df65d4c257657e1ba2f98472e23282fc7fcc77be193636c6f",
+    "image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+    "driver_sha256": "0683fc5c0a9d13bee3150bde4d6b16c967d8a5c4d00bcf71f2f6f81abca9b723",
+    "generator_sha256": "cbbf52f21f6c16068385ea3c693735c0461d87104cafc270332ffadda8a7f621",
+    "native_execution_authorized_only_after_exact_preflight": true,
+    "launches": 2,
+    "native_executed": false,
+    "supersedes_unexecuted_fixture": "314c11b / capsule23890ce9: native integer timeout correction8815d6a"
+  },
+  "driver": {
+    "script_sha256": "1577cb811fa50b3df65d4c257657e1ba2f98472e23282fc7fcc77be193636c6f",
+    "image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+    "driver_sha256": "0683fc5c0a9d13bee3150bde4d6b16c967d8a5c4d00bcf71f2f6f81abca9b723",
+    "source": "68b475727e567ebe82f32228a3c58c819d795403",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "source_revision": "8815d6a02143aa36655419359af1296732cc1a1e",
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "client": {
+    "version": "0.165.0",
+    "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "provider_requests": 4,
+  "provider_context_observations": [
+    {
+      "path": "/v1/responses",
+      "request_sha256": "9cf242fb0de3587f4704e81f2a25e5c45a21344c80f89899da04ca8703ed001d",
+      "old_prompt": true,
+      "old_reply": false,
+      "resume_prompt": false
+    },
+    {
+      "path": "/v1/responses",
+      "request_sha256": "b7494fdd721bb66e323506e6cf086b1889678da815fb217ccd4ee5cef2b88be2",
+      "old_prompt": true,
+      "old_reply": false,
+      "resume_prompt": false
+    },
+    {
+      "path": "/v1/responses",
+      "request_sha256": "e6e55754927990ef1927b26c91e6f6938ed6ece4f0aee89f191715554306aa6a",
+      "old_prompt": true,
+      "old_reply": true,
+      "resume_prompt": true
+    },
+    {
+      "path": "/v1/responses",
+      "request_sha256": "9a740707ebd92245e39930294d0c97a89c3d8086da819a4ed452351576c8cb34",
+      "old_prompt": false,
+      "old_reply": false,
+      "resume_prompt": true
+    }
+  ],
+  "same_SID": "01a2244b-8b57-7ff0-be6d-29b2a5cee18c",
+  "new_Core_labels": [
+    "mirthful-beagle-1mgz",
+    "draconian-gecko-9woz"
+  ],
+  "native_TUIs": [
+    {
+      "pid": 47,
+      "start_ticks": "28498403",
+      "exit": 0,
+      "forced": false
+    },
+    {
+      "pid": 123,
+      "start_ticks": "28498691",
+      "exit": 0,
+      "forced": false
+    }
+  ],
+  "unchanged_End_Core_bytes": true,
+  "total_End_guard_refusals": 4,
+  "forced_cleanup": [],
+  "remaining_native": [],
+  "native_same_process_repeated_Start_tested": false,
+  "limits": "one fixed initial turn per view; same-process repeated init remains synthetic; no body export/delivery/writer/automatic End pairing authority",
+  "files": {
+    "commands.json": "f7cd7fecf92efab7f6eeee18e1e4b40df2e5e8fd8c2467a4d9f40302f39f6ccf",
+    "driver.json": "3a0ca50db436574db200c08874a48db3cc6dd05dfa1b15693530d7dab1216d94",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stdout": "cb2a31773771980fef6d06f12f7b122546c0f3683cfc97d4d4577d08c2699f2a",
+    "executed-hooks.json": "7dbd2bfad81ad0e87685e71b714101eed4bbfd25d84d4f39d934ba2b8de5a88c",
+    "new-terminal.bin": "7e16c83fdccd05948868374f690383583cd2d9f7c059001a32b3fb327665daad",
+    "registration-controller.json": "434c75b37f6da42321f634fa5a542c598746597de0ac5e9112c6a4af5251fec6",
+    "registration-helper.stderr": "d3ade0aab27e9b15418eb4875f8609f6dfe87b604f7bcf957e83b6d0bf7d4afb",
+    "registration-hooks.jsonl": "3ed452df39f3ac2d2c918b6c525256822a97e9d458ba7e0eb4cdd9998a80585f",
+    "registration.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "registration.stdout": "434c75b37f6da42321f634fa5a542c598746597de0ac5e9112c6a4af5251fec6",
+    "registration.trace": "7d56d5976efcf78bcb39858dcc5b1fb2775a64cf81663c03e90ed56f89664e8f",
+    "report.json": "cb2a31773771980fef6d06f12f7b122546c0f3683cfc97d4d4577d08c2699f2a",
+    "resume-terminal.bin": "85a239d12310c6138c643c100c948c5718da15e4a698a015044007864b219322",
+    "user-hooks-before.json": "ff85bc566758067cbadaebe09f0d05425434df768b1e191622e00e367126b0ac"
+  }
+}
