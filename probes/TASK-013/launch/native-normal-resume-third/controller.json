@@ -1,0 +1,16 @@
+{
+  "forced_tui": false,
+  "cases": [],
+  "first_exit": 0,
+  "backend_alive_after_first_view": true,
+  "resume_preview_exit": 0,
+  "preview_proof_bytes_unchanged": true,
+  "same_sid": "ses_dddba6b97ffeGV5F66wTsdhWHC",
+  "fresh_label_and_activation": true,
+  "old_prefix_preserved_and_one_new_turn": true,
+  "stale_captured_cleanup_refused_new_timer_preserved": true,
+  "second_exit": 0,
+  "same_backend_pid": 75,
+  "result": "passed",
+  "native_service_stop_exit": 0
+}

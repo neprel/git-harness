@@ -1,0 +1,12 @@
+{
+  "forced_tui": false,
+  "cases": [],
+  "first_exit": 0,
+  "backend_alive_after_first_view": true,
+  "resume_preview_exit": 0,
+  "preview_proof_bytes_unchanged": true,
+  "result": "failed",
+  "error": "AttributeError(\"'ActivationKey' object has no attribute 'view_token'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/normal-resume-controller.py\", line 115, in <module>\n    assert current['opencode']['session_id']==sid and new.owner.key.view_token!=old.owner.key.view_token\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'ActivationKey' object has no attribute 'view_token'\n",
+  "native_service_stop_exit": 0
+}
