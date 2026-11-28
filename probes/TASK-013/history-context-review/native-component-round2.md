@@ -98,3 +98,12 @@ no implicit native startup; fixture service operations are explicit setup.
 No new requirement, product edit, full campaign or acceptance follows from this
 preflight. The already-coordinated single bounded native oracle may proceed.
 Reviewer source checks ended/nativeclear; owner/peer changes preserved.
+
+Preflight fixture-only follow-up: recovery child now passes provider_id='fixture'
+and model_id='test' through existing serialize parameters; these names/signature
+were verified in exact190ef source. Child SHA256 is now
+e784bae30036db505ee406e36cbc2b2ef1432ecb4dc81c58741c0ad4361593b8.
+The one-line delta and plan qualification remove a mock default-model dependency;
+no product default-model support is inferred. Controller/generator unchanged.
+No new source/preflight blocker or native execution; earlier child hash is
+historical and the capsule must record this latest child.
