@@ -1259,3 +1259,14 @@ secondbareSID/cwd. Preserveallnativeowner/enrollment/writer/lease/CAS predicates
 locatornotcurrentauthority/ambientfallback. Aliascwd restored fromnativecapture.
 No implementation/native/newfieldsactuallywritten; sourcechoice for manager/
 reviewer verification andownerapprovalexplicitdelta. Unknownprobecheckpointfrozen.
+
+## Current D1 exact choice verified for owner decision
+
+D1 source choice e4d74d9, exactminimum/usercleanupclarification bba8ba9. Sixprivate
+slotkeys {target,descriptor,boot,owner,launch_directory,history_context}; derive
+H/SID/endpoints fromkey+snapshot, nofuturefields. Originvalidation nevernewcondition
+forregistered_owner/explicitstop--gc/receiptedworkerstop. ReviewerLATEST current
+CHANGE008doc71377f0a verdict: D1designomissionRESOLVED, ownerdecision-ready inclB/
+committedCURRENTcarry/capturedcwd+opaque/formerSID/noindex/socketclear. No blocking
+source/scopeconflict. Notownerapproval/implementation/native/capabilityacceptance.
+Manager notified/currentproposalpendingownerdecision. No newcode/native/validators.
