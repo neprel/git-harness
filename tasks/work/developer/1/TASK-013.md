@@ -371,3 +371,14 @@ Independent8 bridge/witness tests/Ruff pass;53 native source hashes exact.
 No independent native run, product/spec edit or task move; no new owner decision.
 Original qualified observations and failed runs preserved; TASK-013 remains
 assigned/incomplete. Native resource clear, AGENTS.md/LICENSE untouched.
+
+### Witness R1 correction, developer/1, 2026-11-28
+
+Reviewer6dd28dc helper endpoint-loss classification corrected at product
+`51b352faf3fef5e368b0f50ffe6811e0e21874db`; shared endpoint check returns unknown
+for missing/replaced socket before captured callback cleanup. Ordinary actual-TS
+helper regression fails on original3ea7dcb and passes corrected source;8 focused
+Python tests/Ruff pass. [Evidence](../../../../probes/TASK-013/core-witness-correction/findings.md).
+No native replay or change to prior qualified native reports, common protocol,
+manual explicit stop or public capabilities. Return this component to original
+reviewer; TASK-013 remains incomplete/work. Smart-reference work is separate.
