@@ -1890,7 +1890,7 @@ class _Synchronization:
         )
         try:
             result = self.adapter(source.harness).read_history(
-                ReadHistoryRequest(expected, self.request.timeout, cursor)
+                ReadHistoryRequest(expected, self.request.timeout, cursor, self.request.dry_run)
             )
         except (OSError, subprocess.SubprocessError) as error:
             raise GitHarnessError(

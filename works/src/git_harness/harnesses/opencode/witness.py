@@ -251,7 +251,13 @@ class WitnessAdapter(Adapter):
             if enrolled is None and context is not None:
                 if request.session.harness != "opencode":
                     return unknown
-                client, backend = origin.connect(context.origin, instance=context.instance)
+                try:
+                    client, backend = origin.connect(context.origin, instance=context.instance)
+                except (OSError, APIError, psutil.Error):
+                    if context.instance is not None or not origin.offline(context.origin):
+                        raise
+                    budget.remaining()
+                    return ProbeResult(False, Activity.OFFLINE, "named native backend has ended")
                 busy = client.busy(
                     request.session.session_id, context.launch_directory, budget.remaining()
                 )
@@ -291,7 +297,25 @@ class WitnessAdapter(Adapter):
                 return unknown
             from .read_context import enrolled_client
 
-            client, backend = enrolled_client(enrolled)
+            try:
+                client, backend = enrolled_client(enrolled)
+            except (OSError, APIError, psutil.Error):
+                if (
+                    alive is not False
+                    or value["version"] != 2
+                    or not origin.offline(value["origin"])
+                ):
+                    raise
+                ended = process_alive(key.process) is False
+                if not ended:
+                    view = verify(EnrollmentRequest(enrolled, uuid.uuid4().hex, budget.remaining()))
+                    ended = view.state == ActivationState.REVOKED
+                budget.remaining()
+                return (
+                    ProbeResult(False, Activity.OFFLINE, "known view and named backend ended")
+                    if ended
+                    else unknown
+                )
             if context is not None and context.instance is not None and context.instance != backend:
                 return unknown
             busy = client.busy(key.session_id, request.session.launch_directory, budget.remaining())

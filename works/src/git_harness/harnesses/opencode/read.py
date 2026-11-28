@@ -1,5 +1,6 @@
 """Read a stable native prefix only through its captured live backend."""
 
+import os
 from dataclasses import replace
 from pathlib import Path
 
@@ -8,11 +9,46 @@ import psutil
 from ...activation import Budget, namespace
 from ...errors import ExitCode, GitHarnessError
 from ...session import local_boot, process_alive
-from ..base import MissingHistory, ReadHistoryResult
-from . import origin, read_context
+from ..base import MissingHistory, ProbeRequest, ReadHistoryResult
+from . import cold, origin, profile, read_context
 from .api import APIError, SessionAbsent
 from .read_context import enrolled_client as native_client
 from .witness import reference
+
+
+def _cold(request, native, selected, context, budget):
+    from .witness import WitnessAdapter
+
+    if (
+        request.dry_run
+        or selected is None
+        or selected["database"] == ":memory:"
+        or not origin.offline(selected)
+        or WitnessAdapter().probe(ProbeRequest(native, budget.remaining())).available is not False
+    ):
+        raise APIError("native cold read is not authorized or inactive")
+    _, environment = profile.selected(os.environ, selected)
+    snapshot = cold.transfer(
+        selected,
+        native.launch_directory,
+        environment,
+        budget,
+        native.session_id,
+        cursor=request.cursor,
+        imported_cursor=context.imported_cursor if context else None,
+    )
+    profile.selected(os.environ, selected)
+    if native.history_context is None:
+        native = replace(
+            native, history_context=read_context.encode(selected, native.launch_directory)
+        )
+    return ReadHistoryResult(
+        native,
+        snapshot.events,
+        snapshot.cursor,
+        snapshot.losses,
+        context.projection if context else None,
+    )
 
 
 def read(request):
@@ -45,10 +81,16 @@ def read(request):
                 if selected_origin is not None and selected_origin != captured:
                     raise ValueError("native history origin differs")
                 selected_origin = captured
-            client, backend = native_client(enrolled)
+            try:
+                client, backend = native_client(enrolled)
+            except (OSError, APIError, psutil.Error):
+                return _cold(request, native, selected_origin, context, budget)
         elif context is not None:
             native = replace(native, launch_directory=context.launch_directory)
-            client, backend = origin.connect(context.origin, instance=context.instance)
+            try:
+                client, backend = origin.connect(context.origin, instance=context.instance)
+            except (OSError, APIError, psutil.Error):
+                return _cold(request, native, selected_origin, context, budget)
         else:
             raise ValueError("native history has no saved context")
         if context is not None and context.instance is not None and context.instance != backend:

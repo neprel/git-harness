@@ -139,6 +139,46 @@ def capture(backend, url):
     return inspect(backend, url)[0]
 
 
+def offline(value):
+    """Positive absence/death of this named managed registration, never a spawn.
+
+    False means a live PID still needs ordinary verified origin/activity checks.
+    Malformed, unreadable and ambiguous state raises instead of becoming offline.
+    """
+    validate(value)
+    if value["database"] == ":memory:":
+        raise APIError("in-memory history has no cold origin")
+    try:
+        info = _private_read(canonical(value["service_file"]))
+    except FileNotFoundError:
+        return True
+    if (
+        type(info.get("pid")) is not int
+        or info["pid"] <= 0
+        or info.get("version") != VERSION
+        or not isinstance(info.get("password"), str)
+        or not info["password"]
+    ):
+        raise APIError("native named registration is unverified")
+    Endpoint(info.get("url"), password=info["password"])
+    try:
+        process = psutil.Process(info["pid"])
+        backend = ProcessIdentity(process.pid, process.create_time())
+    except psutil.NoSuchProcess:
+        return True
+    state = process_alive(backend)
+    if state is None:
+        raise APIError("native named process state is unknown")
+    if state is False:
+        try:
+            current = psutil.Process(info["pid"])
+            if current.create_time() != backend.created_at:
+                raise APIError("native named PID was reused")
+        except psutil.NoSuchProcess:
+            return True
+    return state is False
+
+
 def connect(value, *, instance=None):
     """Locate an already running matching service. Never ensure/start a service."""
     validate(value)

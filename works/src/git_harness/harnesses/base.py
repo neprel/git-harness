@@ -108,6 +108,7 @@ class ReadHistoryRequest:
     session: NativeSession
     timeout: float
     cursor: NativeCursor | None = None
+    dry_run: bool = False
 
 
 @dataclass(frozen=True)

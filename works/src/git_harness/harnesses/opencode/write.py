@@ -9,7 +9,7 @@ from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict
 from ...session import NativeSession
 from ..base import Capability, Unsupported, WriteHistoryResult
-from . import origin, read_context
+from . import cold, origin, profile, read_context
 from .api import APIError
 from .history import serialize
 
@@ -33,13 +33,24 @@ def write(request):
     except (OSError, ValueError, TypeError, KeyError, psutil.Error, APIError):
         # No API write has been attempted. The common importer can retire its
         # intent on this defined unsupported result; it must not start a service.
-        budget.remaining()
-        return Unsupported(
-            Capability.WRITE_HISTORY, "OpenCode import needs a verified running managed destination"
-        )
+        try:
+            selected, environment = profile.selected(request.environment)
+            if not origin.offline(selected):
+                raise APIError("native destination is not positively offline")
+            cold._cli(environment)
+        except (OSError, ValueError, TypeError, KeyError, psutil.Error, APIError):
+            budget.remaining()
+            return Unsupported(Capability.WRITE_HISTORY, "native destination profile is unverified")
+        client = backend = None
     try:
-        snapshot = client.import_history(payload, request.launch_directory, budget.remaining())
-        origin.recheck(selected, backend, client)
+        if client is None:
+            snapshot = cold.transfer(
+                selected, request.launch_directory, environment, budget, session_id, payload=payload
+            )
+            profile.selected(request.environment, selected)
+        else:
+            snapshot = client.import_history(payload, request.launch_directory, budget.remaining())
+            origin.recheck(selected, backend, client)
         budget.remaining()
         context = read_context.encode(
             selected,

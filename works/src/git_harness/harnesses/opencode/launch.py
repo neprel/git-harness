@@ -29,4 +29,43 @@ def plan(request):
         native_id(request.session_id)
         argv += ("--session", request.session_id)
     environment = {**request.environment, REGISTRATION: str(path)}
+    if request.session_id is not None:
+        from ...history import HistoryStore, SourceIdentity
+        from ...session import Target, native_session, read_registration
+        from . import cold, origin, profile, read_context
+        from .witness import reference
+
+        target = Target(path, request.launch_directory)
+        selected = None
+        captured_cwd = request.launch_directory
+        if path.is_file():
+            data = read_registration(target)
+            if (
+                data["harness"] == "opencode"
+                and data["opencode"]["session_id"] == request.session_id
+            ):
+                native = native_session(target, data)
+                if native.enrollment is not None:
+                    selected = reference(native.enrollment)[0].get("origin")
+                    captured_cwd = native.launch_directory
+        snapshot = HistoryStore(target).snapshot()
+        entry = (
+            snapshot.sessions.get(SourceIdentity("opencode", request.session_id).key)
+            if snapshot is not None
+            else None
+        )
+        if entry is not None and entry.history_context is not None:
+            context = read_context.parse(entry.history_context, request.session_id)
+            if selected is not None and selected != context.origin:
+                raise ValueError("native launch origin disagrees with selected proof")
+            selected, captured_cwd = context.origin, context.launch_directory
+        if selected is not None and selected["database"] != ":memory:":
+            _, routed = profile.selected(request.environment, selected)
+            if origin.offline(selected):
+                # A pure plan cannot run native recovery/migrations. Refuse an
+                # uncheckpointed store rather than ignore a possibly pending WAL.
+                if Path(selected["database"] + "-wal").exists():
+                    raise ValueError("native storage needs a verified actual history read")
+                cold.metadata(selected, request.session_id, captured_cwd, immutable=True)
+            environment = {**routed, REGISTRATION: str(path)}
     return LaunchPlan(argv, request.launch_directory, environment)

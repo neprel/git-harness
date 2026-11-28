@@ -1,0 +1,316 @@
+"""Scoped native command adaptation with a literal isolated fake executable."""
+
+import json
+import os
+import sqlite3
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+
+import psutil
+import pytest
+
+from git_harness.activation import ActivationState, Budget, VerifyResult
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest, WriteHistoryRequest
+from git_harness.harnesses.opencode import (
+    adapter,
+    cold,
+    origin,
+    profile,
+    read,
+    read_context,
+    witness,
+)
+from git_harness.harnesses.opencode.api import APIError
+from git_harness.history import (
+    EventKind,
+    MessageContent,
+    PortableEvent,
+    ProjectionBoundary,
+    Provenance,
+    Role,
+)
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, atomic_json
+from tests.unit.test_opencode_origin import dead_child, enrolled_origin
+
+
+@pytest.fixture
+def native(workspace, monkeypatch):
+    selected, environment = profile.selected(workspace.environment)
+    database = Path(selected["database"])
+    database.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(database) as db:
+        db.execute("CREATE TABLE session_v2(id TEXT PRIMARY KEY,directory TEXT,version TEXT)")
+    control = workspace.root / "control.json"
+    atomic_json(control, {})
+    log = workspace.root / "native-calls.jsonl"
+    workspace.executable(
+        "opencode",
+        f"""
+import json,os,sys,sqlite3,time
+from pathlib import Path
+control=json.loads(Path({str(control)!r}).read_text())
+args=sys.argv[1:]
+with Path({str(log)!r}).open('a') as output:output.write(json.dumps(args)+'\\n')
+if control.get('hang'):
+    import subprocess
+    child=subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)'])
+    Path({str(workspace.root / "child-pid")!r}).write_text(str(child.pid))
+    time.sleep(60)
+database=Path(os.environ['OPENCODE_DB'])
+if args==['--version']:
+    print(control.get('version','2.0.23'));raise SystemExit(0)
+if args[:2]==['session','import']:
+    assert args[-1]=='--standalone' and '--directory' in args
+    if control.get('conflict'):print('conflict');raise SystemExit(0)
+    value=json.loads(Path(args[2]).read_text());sid=value['info']['id']
+    with sqlite3.connect(database) as db:
+        db.execute('INSERT INTO session_v2 VALUES(?,?,?)',(sid,os.getcwd(),'2.0.23'))
+    database.with_name(sid+'.json').write_text(json.dumps(value))
+    print('Imported session: '+sid)
+elif args[:2]==['session','export']:
+    assert args[-1]=='--standalone'
+    value=json.loads(database.with_name(args[2]+'.json').read_text())
+    if control.get('replace'):value['messages'][0]['text']+=' replaced'
+    if control.get('badexport'):print('not json');raise SystemExit(0)
+    print(json.dumps(value))
+else:raise SystemExit(7)
+""",
+    )
+    event = PortableEvent(
+        "old",
+        Provenance("fixture", "A", 0),
+        EventKind.MESSAGE,
+        MessageContent("owned cold context 世界"),
+        Role.USER,
+    )
+    request = WriteHistoryRequest(
+        workspace.work, environment, (event,), ProjectionBoundary(1, 1, "old"), 3
+    )
+    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="linux"))
+    return selected, request, control, log
+
+
+def calls(log):
+    return [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+
+
+def test_real_writer_scoped_import_then_cold_reader_validates_receipt_and_delta(native):
+    selected, request, _, log = native
+    written = adapter.Adapter().write_history(request)
+    assert written.verified and written.session.owner is None
+    context = read_context.parse(written.session.history_context, written.session.session_id)
+    assert context.origin == selected and context.projection == request.projection
+    loaded = read.read(ReadHistoryRequest(written.session, 3))
+    assert loaded.events[0].content.text == request.events[0].content.text
+    assert loaded.projection == request.projection
+    repeated = read.read(ReadHistoryRequest(written.session, 3, loaded.cursor))
+    assert not repeated.events
+    assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1
+    assert not Path(selected["service_file"]).exists()
+    assert witness.WitnessAdapter().probe(ProbeRequest(written.session, 1)).available is False
+
+
+def test_cold_preview_refuses_before_any_native_command_or_metadata_write(native):
+    selected, request, _, log = native
+    context = read_context.encode(selected, request.launch_directory)
+    native_session = NativeSession(
+        "opencode", "ses_preview", request.launch_directory, history_context=context
+    )
+    before = Path(selected["database"]).read_bytes()
+    with pytest.raises(GitHarnessError) as error:
+        read.read(ReadHistoryRequest(native_session, 1, dry_run=True))
+    assert error.value.exit_code == 5 and not log.exists()
+    assert Path(selected["database"]).read_bytes() == before
+
+
+@pytest.mark.parametrize("mode", ["conflict", "badexport"])
+def test_unknown_import_is_not_returned_as_verified_or_retried(native, mode):
+    _, request, control, log = native
+    atomic_json(control, {mode: True})
+    with pytest.raises(GitHarnessError) as error:
+        adapter.Adapter().write_history(request)
+    assert error.value.exit_code == 5
+    assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1
+
+
+def test_imported_prefix_replacement_is_conflict_not_a_new_projection(native):
+    _, request, control, _ = native
+    written = adapter.Adapter().write_history(request)
+    atomic_json(control, {"replace": True})
+    with pytest.raises(GitHarnessError) as error:
+        read.read(ReadHistoryRequest(written.session, 3))
+    assert error.value.exit_code == 6
+
+
+@pytest.mark.parametrize("change", ["disabled", "database", "state", "config"])
+def test_native_overlay_conflicts_are_checked_without_spawning(native, workspace, change):
+    selected, _, _, log = native
+    config = origin._root(workspace.environment, "XDG_CONFIG_HOME", ".config")
+    config.mkdir(parents=True, exist_ok=True)
+    settings = (
+        {"disabled": True}
+        if change == "disabled"
+        else {
+            "env": {
+                {
+                    "database": "OPENCODE_DB",
+                    "state": "XDG_STATE_HOME",
+                    "config": "OPENCODE_CONFIG_DIR",
+                }[change]: str(workspace.root / "other")
+            }
+        }
+    )
+    atomic_json(config / "service.json", settings)
+    with pytest.raises(APIError):
+        profile.selected(workspace.environment, selected)
+    assert not log.exists()
+
+
+def test_native_database_overlay_is_used_for_fresh_destination(native, workspace):
+    _, _, _, _ = native
+    config = origin._root(workspace.environment, "XDG_CONFIG_HOME", ".config")
+    config.mkdir(parents=True, exist_ok=True)
+    chosen = workspace.root / "explicit.sqlite"
+    atomic_json(config / "service.json", {"env": {"OPENCODE_DB": str(chosen)}})
+    selected, environment = profile.selected(workspace.environment)
+    assert selected["database"] == environment["OPENCODE_DB"] == str(chosen)
+
+
+@pytest.mark.parametrize("mode", ["missing", "malformed", "live", "dead", "unknown"])
+def test_named_discovery_does_not_turn_unverified_state_into_inactivity(native, monkeypatch, mode):
+    selected, _, _, _ = native
+    if mode == "missing":
+        assert origin.offline(selected)
+        return
+    path = Path(selected["service_file"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    info = {
+        "pid": os.getpid(),
+        "version": "2.0.23",
+        "url": "http://127.0.0.1:12345",
+        "password": "synthetic",
+    }
+    if mode == "malformed":
+        info["version"] = "wrong"
+    atomic_json(path, info)
+    if mode == "dead":
+
+        def gone(pid):
+            raise psutil.NoSuchProcess(pid)
+
+        monkeypatch.setattr(
+            origin, "psutil", SimpleNamespace(Process=gone, NoSuchProcess=psutil.NoSuchProcess)
+        )
+        assert origin.offline(selected)
+    elif mode in ("malformed", "unknown"):
+        if mode == "unknown":
+            monkeypatch.setattr(origin, "process_alive", lambda process: None)
+        with pytest.raises(APIError):
+            origin.offline(selected)
+    else:
+        assert origin.offline(selected) is False
+
+
+@pytest.mark.parametrize("view", ["ended", "revoked", "current", "unknown"])
+def test_known_backend_end_and_named_absence_keep_view_rules(
+    native, workspace, processes, monkeypatch, view
+):
+    selected, request, _, log = native
+    ended = dead_child(processes)
+    live = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    enrolled = enrolled_origin(workspace, ended if view == "ended" else live, selected)
+    value = json.loads(enrolled.responder.identity)
+    value["backend"] = {"pid": ended.pid, "created_at": ended.created_at}
+    enrolled = replace(enrolled, responder=replace(enrolled.responder, identity=json.dumps(value)))
+    session = NativeSession("opencode", "ses_origin", request.launch_directory, enrollment=enrolled)
+    monkeypatch.setattr(
+        witness,
+        "verify",
+        lambda request: VerifyResult(
+            {"revoked": ActivationState.REVOKED, "current": ActivationState.CURRENT}.get(
+                view, ActivationState.UNKNOWN
+            )
+        ),
+    )
+    result = witness.WitnessAdapter().probe(ProbeRequest(session, 1))
+    assert result.available is (False if view in ("ended", "revoked") else None)
+    assert not log.exists()
+
+
+def test_deadline_kills_owned_fake_command_group(native, workspace):
+    selected, request, control, _ = native
+    atomic_json(control, {"hang": True})
+    with pytest.raises(APIError):
+        cold.transfer(
+            selected,
+            request.launch_directory,
+            dict(request.environment),
+            Budget(0.75),
+            "ses_deadline",
+        )
+    pid = int((workspace.root / "child-pid").read_text())
+    from git_harness.session import process_alive
+
+    try:
+        identity = ProcessIdentity(pid, psutil.Process(pid).create_time())
+    except psutil.NoSuchProcess:
+        return
+    assert process_alive(identity) is False
+
+
+def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(
+    native, workspace, monkeypatch, capsys
+):
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+    from git_harness.history import HistoryStore
+    from git_harness.session import Target, register
+    from tests.support.history_harness import HistoryHarness
+
+    _, request, _, log = native
+    source = HistoryHarness("alpha", workspace.root / "synthetic")
+    source.create("A", request.events)
+    target = Target(workspace.work / "agent.json", workspace.work)
+    register(target, NativeSession("alpha", "A", workspace.work), source, 1)
+    destination = adapter.Adapter()
+    original = destination.read_history
+    monkeypatch.setitem(HARNESSES, "alpha", source)
+    monkeypatch.setitem(HARNESSES, "opencode", destination)
+    monkeypatch.setattr(
+        destination, "read_history", lambda request: (_ for _ in ()).throw(OSError("interruption"))
+    )
+    args = ["sync", "--target", str(target.path), "--harness", "opencode", "--json"]
+    assert main(args) == 5
+    capsys.readouterr()
+    store = HistoryStore(target)
+    pending = store.import_path.read_bytes()
+    before = calls(log)
+    monkeypatch.setattr(destination, "read_history", original)
+    assert main([*args, "--dry-run"]) == 5
+    capsys.readouterr()
+    assert calls(log) == before and store.import_path.read_bytes() == pending
+    assert main(args) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["direction"] == "recover" and report["added_count"] == 0
+    assert not store.import_path.exists()
+    assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1
+    assert len(store.snapshot().events) == 1
+    # Pure launch validation reuses the saved receipt and metadata, with no
+    # standalone invocation or profile initialization.
+    from git_harness.harnesses.base import LaunchRequest
+
+    before = calls(log)
+    plan = destination.launch(
+        LaunchRequest(
+            workspace.work, target.path, workspace.environment, report["target_session_id"]
+        )
+    )
+    assert plan.argv == ("opencode", "--session", report["target_session_id"])
+    assert plan.environment["OPENCODE_DB"] == str(Path(plan.environment["OPENCODE_DB"]).resolve())
+    assert calls(log) == before
+    assert main(["run", "--target", str(target.path), "--harness", "opencode", "--print"]) == 5
+    capsys.readouterr()
+    assert calls(log) == before
