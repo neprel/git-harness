@@ -229,3 +229,32 @@ Original failure remains failed. Failure-diagnostic acceptance without a main SI
 does not turn readiness failure or forced cleanup into success. Footer predicate
 remains an observation, not input safety or native owner authority. Execution
 failure cannot authorize another retry; TASK011/default/capabilities unchanged.
+
+## Corrected footer observation evidence assessment
+
+Exact588cc1b/79f6be60/a82f6dd3/885 completes the bounded objective. Independent
+saved-data assessment passes24 artifact hashes, report/controller/stdout copies,
+raw hook copies and official rollout metadata0.165 SID. Actual frozen footer
+function matches each wide frame, refuses a different full SID and returns None
+for narrow28. Known Unicode draft appears only in its intended frame while full
+SID+Ready persists; cursor moves2 ->23 ->2. Command sequence contains no Enter
+from draft typing until /quit and uses exactly19 Backspaces. Restored wide frame
+again has full footer and no known draft. Provider baseline/final count2 agrees
+across records, with no rejection and reported delta0.
+
+TUI48 is the pinned executable; hooks are directly parented by pinned daemon100,
+with Start ancestry to TUI48. Both events carry the same exact SID. TUI exit0,
+daemon stop0, no forced TUI, only updater140 recorded for owned native cleanup,
+private tmux server pidfd exit, driver0/network-none/no mounts/container removal
+agree. Seven Internet-family trace records are all127.0.0.1; mandatory denials
+and positive child audit pass. Original failed observation remains unchanged.
+
+No correction or native replay is required for this qualified observation. It
+proves displayed full-SID, controlled unsent-draft/width behavior and normal
+shutdown for this one ordinary managed TUI. Ready with a nonempty draft is an
+actual negative control against Ready-only admission. This does not implement or
+verify a general empty-composer/attachment/modal parser, post-paste admission,
+Core selection/managed reuse association, A-B-A callback identity, receipt,
+writer inactivity or safe terminal delivery. Separate frame/metadata reads are
+not atomic attestations. TASK011 remains in work, capabilities/defaults unchanged;
+no reviewer native/tmux execution, resource clear.
