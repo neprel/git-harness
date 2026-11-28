@@ -1,0 +1,164 @@
+{
+  "info": {
+    "id": "ses_c9458b88ccb74d87a8e1ef88dc3662af",
+    "projectID": "32d87291988f0ae7eac77265c26add64fff5f30d",
+    "agent": "build",
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1786971600000,
+      "updated": 1795829219471
+    },
+    "title": "Imported session",
+    "location": {
+      "directory": "/tmp/task013/work"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_00fceb480001667b53bbc8114c",
+      "time": {
+        "created": 1786971600000
+      },
+      "text": "Remember synthetic migrator nonce BETA-2048.",
+      "files": [
+        {
+          "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+          "mime": "image/png",
+          "source": {
+            "type": "inline"
+          }
+        }
+      ],
+      "type": "user"
+    },
+    {
+      "id": "msg_00fceb8680011071f3b815c341",
+      "time": {
+        "created": 1786971601000,
+        "completed": 1786971601000
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "I will remember the synthetic nonce."
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_00fcebc500019603bc4c194849",
+      "time": {
+        "created": 1786971602000,
+        "completed": 1786971603000
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "call_gh_8f1f94dd95e9d50d271e83bdd924521adb5c98187c35c31f",
+          "name": "shell",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "pwd"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "/work"
+              },
+              {
+                "type": "file",
+                "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                "mime": "image/png"
+              }
+            ]
+          },
+          "time": {
+            "created": 1786971602000,
+            "completed": 1786971603000
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_00fcec8080019dae73dafca440",
+      "time": {
+        "created": 1786971605000
+      },
+      "text": "Continue after the synthetic compaction.",
+      "type": "user"
+    },
+    {
+      "id": "msg_00fcecbf0001dae6756f8b4040",
+      "time": {
+        "created": 1786971606000,
+        "completed": 1786971606000
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The synthetic post-compaction fixture is complete."
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    }
+  ]
+}

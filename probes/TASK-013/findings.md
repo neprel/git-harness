@@ -205,3 +205,78 @@ concurrent-view exclusion or a safe common contract. Test code writes only
 observations: no lease/owner publication, register/stop calls or common edits.
 Manager coordinates any next concrete design/investigation and owner decision.
 Private codec/history work can proceed independently inside OpenCode package.
+
+## Private pinned transfer codec, developer/1, 2026-11-28
+
+`works/src/git_harness/harnesses/opencode/history.py` is a private, pure codec.
+It adapts the verified MIT session-migrate OpenCode formats at fefb7190, preserves
+the notice, accepts only peer version2.0.23 and public transfer envelopes with
+matching native ID/location. It never reads/writes the native database, starts a
+service, sends a request or changes configuration. Native-ID acceptance is a
+conservative generated alphanumeric subset of the native prefix schema; forks,
+reverts, subagents, legacy data and unknown record shapes refuse.
+
+The cursor hashes canonical complete native message records, not export-file
+bytes. Title/root metadata and JSON whitespace do not affect it. Stable completed
+prefixes preserve repeated text and source positions; mutable assistants/tools
+and running compaction/shell records hold the remaining tail. Prefix edits,
+rollback and cursor tampering conflict. Inline tool identities are qualified by
+source SID/message/block/native call ID; new projections qualify colliding
+source-scoped calls and keep completed result linkage, with explicit losses for
+renames, inline reordering, normalization and omissions. Images use inline
+base64; origin URIs are never fetched. Reasoning/provider/runtime context is not
+portable. Compaction preserves summary and later events, not old model context.
+
+`native-codec` and `native-codec2` are FAILED checks: rich import/resume passed,
+but the equality assertion detected native stripping of compaction
+`time.completed`. Actual2.0.23 compaction schema has only base `time.created`.
+The serializer was corrected. `native-codec3` PASSES both cases, then expanded
+`native-codec4` PASSES repeated text, two colliding source-scoped tool pairs and
+three images in actual provider context. Both cases officially import fresh IDs,
+read messages back exactly, reject duplicate409 without model calls, resume a
+real TUI normally, retain the imported native prefix, and produce only the new
+user/assistant events on incremental decode. The historical model placeholder
+does not override current fixture/test model choice. Summary provider context
+contains the checkpoint and later turns while omitting old pre-summary content.
+
+Final tested codec SHA256 is
+`ba51c2874654fd293f939e0dc84ff0564f566b7a2fd791fe509b11079865e3df`.
+Native image remains base23e4660/image51c96e; the exact codec plus reviewed
+foundation60a77e are explicit script overlays, not a new whole-image revision.
+Each audited root has actual external-family/DNS denials and a positive traced
+grandchild precheck; native provider-port socket traffic and fixed provider
+requests both pass, with no payload capture, rejects or forced exit. All four
+probe containers are removed. `native-codec*-exact.py` are byte-exact scripts;
+`retain-codec-scripts.py` verifies every driver-recorded SHA, including failures.
+The inherited report scope string describes earlier version/help probes only;
+case-specific reports and assertions define these additional codec checks.
+
+`sanitize-codec-fixtures.py` copies actual before/after public exports, changing
+only generated root location/project metadata. Manifest records original and
+sanitized hashes; native message bytes/values remain unchanged. Portable tests
+consume these actual exports alongside malformed/pending/cursor/tool/image cases.
+Reproduce native check from works/ with
+`uv run --locked python ../probes/TASK-013/run-native-probe.py native-codec4-exact.py UNIQUE_DEST --python /workspace/works/.venv/bin/python`.
+This verifies a component, not lifecycle authority, safe API storage/probing,
+public adapter capability or full TASK-013 acceptance. Existing guards remain.
+
+### Final codec error boundary and checkpoint
+
+Product07ead1f passed1138 macOS/Linux portable checks, actual branch86.075%/
+86.373%, lint/format, build and29 installed distribution checks. Final inspection
+found nested array/object tag fields could raise TypeError; hardening6e592f0
+uses equality membership without hashing untrusted JSON tags and adds six
+confirmed malformed-input regressions. It passes1144 tests on macOS3.12.13 and
+Linux3.12.12/aarch64, zero skips/one native deselection, actual branch86.1744%/
+86.4718%, Ruff/format, build and29 installed checks. No new dependency or public
+adapter/common change. Root owner LICENSE remains untouched.
+
+Final module SHA256 is
+`a2c581e238baf093f7fb7c36b9f92d9f486b2255a0a3f96529c21dd51c59ca89`.
+Exact script `native-codec5-exact.py` replays both expanded native cases with this
+module and PASSES all earlier rich/summary/context/prefix/409/normal-exit/audit
+assertions. Both native TUI exits and backend EOF are0, no forced termination;
+container removed. Fixtures remain explicitly sourced from prior successful
+native-codec4/moduleba51c2, not relabeled as the hardening run. Final Linux
+verification archives exact committed6e592f0; native image base stays23e4660 with
+explicit overlays. Earlier failed probes and their exact hashes remain retained.

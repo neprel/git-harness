@@ -125,3 +125,18 @@ Corrected recorder-only A->B->A phase probe passes with distinct frozen extensio
 callback UUIDs across same-native-ID reentry. Earlier optional-command failures
 stay failed. Closure observation is not durable revocation/attestation; no common
 change or public adapter capability. Findings document remaining proof gaps.
+
+Private pure2.0.23 transfer codec now passes actual official import/export plus
+rich/summary TUI resume, repeated text, image and colliding tool linkage,
+duplicate409/no-model import and incremental-prefix checks. Failed compaction
+normalization assertions are retained; corrected output matches native schema.
+Actual sanitized native fixtures and strict malformed/pending/cursor tests are
+included. Verification/checkpoint details remain in
+[findings](../../../../probes/TASK-013/findings.md). Public adapter/capabilities
+remain empty; no generation/ownership/common/API-storage contract approved.
+TASK-013 remains assigned and incomplete.
+
+Codec checkpoints07ead1f/6e592f0 pass1144 portable tests on macOS/Linux,
+actual branch86.1744%/86.4718%, lint/format/build and29 installed checks.
+Exact final-module native-codec5 official import/resume/context probe passes;
+all owned containers removed. Full task and activation authority remain open.

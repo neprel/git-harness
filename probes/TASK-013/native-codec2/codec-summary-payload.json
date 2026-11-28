@@ -1,0 +1,180 @@
+{
+  "info": {
+    "agent": "build",
+    "cost": 0,
+    "id": "ses_b5069f37320a43269ff64f0331181806",
+    "location": {
+      "directory": "/tmp/task013/work"
+    },
+    "projectID": "global",
+    "time": {
+      "created": 1786971600000,
+      "updated": 1786971606000
+    },
+    "title": "Imported session",
+    "tokens": {
+      "cache": {
+        "read": 0,
+        "write": 0
+      },
+      "input": 0,
+      "output": 0,
+      "reasoning": 0
+    }
+  },
+  "messages": [
+    {
+      "files": [
+        {
+          "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+          "mime": "image/png",
+          "source": {
+            "type": "inline"
+          }
+        }
+      ],
+      "id": "msg_00fceb480001674a0643b1f043",
+      "text": "Remember synthetic migrator nonce BETA-2048.",
+      "time": {
+        "created": 1786971600000
+      },
+      "type": "user"
+    },
+    {
+      "agent": "build",
+      "content": [
+        {
+          "text": "I will remember the synthetic nonce.",
+          "type": "text"
+        }
+      ],
+      "cost": 0,
+      "finish": "stop",
+      "id": "msg_00fceb86800187b03e432c7d4b",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "time": {
+        "completed": 1786971601000,
+        "created": 1786971601000
+      },
+      "tokens": {
+        "cache": {
+          "read": 0,
+          "write": 0
+        },
+        "input": 0,
+        "output": 0,
+        "reasoning": 0
+      },
+      "type": "assistant"
+    },
+    {
+      "agent": "build",
+      "content": [
+        {
+          "id": "call_gh_8f1f94dd95e9d50d271e83bdd924521adb5c98187c35c31f",
+          "name": "shell",
+          "state": {
+            "content": [
+              {
+                "text": "/work",
+                "type": "text"
+              },
+              {
+                "mime": "image/png",
+                "type": "file",
+                "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+              }
+            ],
+            "input": {
+              "command": "pwd"
+            },
+            "status": "completed"
+          },
+          "time": {
+            "completed": 1786971603000,
+            "created": 1786971602000
+          },
+          "type": "tool"
+        }
+      ],
+      "cost": 0,
+      "finish": "tool-calls",
+      "id": "msg_00fcebc50001483c66f275544f",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "time": {
+        "completed": 1786971603000,
+        "created": 1786971602000
+      },
+      "tokens": {
+        "cache": {
+          "read": 0,
+          "write": 0
+        },
+        "input": 0,
+        "output": 0,
+        "reasoning": 0
+      },
+      "type": "assistant"
+    },
+    {
+      "id": "msg_00fcec420001029e2359a49c47",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "reason": "manual",
+      "recent": "",
+      "status": "completed",
+      "summary": "Synthetic summary: remember nonce BETA-2048 and the completed shell result.",
+      "time": {
+        "completed": 1786971604000,
+        "created": 1786971604000
+      },
+      "type": "compaction"
+    },
+    {
+      "id": "msg_00fcec808001922944c192ad47",
+      "text": "Continue after the synthetic compaction.",
+      "time": {
+        "created": 1786971605000
+      },
+      "type": "user"
+    },
+    {
+      "agent": "build",
+      "content": [
+        {
+          "text": "The synthetic post-compaction fixture is complete.",
+          "type": "text"
+        }
+      ],
+      "cost": 0,
+      "finish": "stop",
+      "id": "msg_00fcecbf0001bf7d8c051fbb40",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "time": {
+        "completed": 1786971606000,
+        "created": 1786971606000
+      },
+      "tokens": {
+        "cache": {
+          "read": 0,
+          "write": 0
+        },
+        "input": 0,
+        "output": 0,
+        "reasoning": 0
+      },
+      "type": "assistant"
+    }
+  ]
+}

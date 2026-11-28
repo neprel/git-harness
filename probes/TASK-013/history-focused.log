@@ -1,0 +1,97 @@
+..F...................................F.............                     [100%]
+=================================== FAILURES ===================================
+____ test_repeated_text_is_distinct_and_runtime_reasoning_is_never_exported ____
+
+data = {'info': {'id': 'ses_22222222222242228222222222222222', 'projectID': 'global', 'title': 'Imported session', 'agent': '...0000000', 'time': {'created': 1786971606000, 'completed': 1786971606000}, 'type': 'assistant', 'agent': 'build', ...}]}
+
+    def test_repeated_text_is_distinct_and_runtime_reasoning_is_never_exported(data):
+        first = data["messages"][1]
+        first["content"] = [
+            {"type": "text", "text": "same"},
+            {
+                "type": "reasoning",
+                "text": "PRIVATE_REASONING_SENTINEL",
+                "state": {"signature": "PRIVATE_SIGNATURE"},
+            },
+            {"type": "text", "text": "same"},
+        ]
+        result = read(data)
+        text = [e for e in result.events if e.kind == EventKind.MESSAGE and e.content.text == "same"]
+        assert len(text) == 2 and text[0].event_id != text[1].event_id
+>       assert "PRIVATE_" not in json.dumps([encode_event(e) for e in result.events])
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_opencode_history.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/__init__.py:231: in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x1055617f0>
+o = b'{"content":{"images":[{"data_base64":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAA...222","source_id":"msg_00fceb48000100000000000000"},"role":"user","timestamp":"2026-08-17T13:00:00.000Z","version":1}\n'
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type bytes is not JSON serializable
+
+/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py:180: TypeError
+_____ test_selected_malformed_content_is_never_silently_skipped[bad-text] ______
+
+data = {'info': {'id': 'ses_22222222222242228222222222222222', 'projectID': 'global', 'title': 'Imported session', 'agent': '...0000000', 'time': {'created': 1786971606000, 'completed': 1786971606000}, 'type': 'assistant', 'agent': 'build', ...}]}
+change = 'bad-text'
+
+    @pytest.mark.parametrize(
+        "change", ["bad-image", "bad-text", "bad-tool", "bad-result", "bad-error", "bad-summary"]
+    )
+    def test_selected_malformed_content_is_never_silently_skipped(data, change):
+        if change == "bad-image":
+            data["messages"][0]["files"][0]["data"] = "not base64"
+        elif change == "bad-text":
+            data["messages"][0]["text"] = "\0"
+        elif change == "bad-tool":
+            data["messages"][2]["content"][0]["state"]["input"] = "not object"
+        elif change == "bad-result":
+            data["messages"][2]["content"][0]["state"]["content"] = []
+        elif change == "bad-error":
+            data["messages"][2]["content"][0]["state"] = {
+                "status": "error",
+                "input": {},
+                "error": {"type": "ToolError", "message": 4},
+            }
+        elif change == "bad-summary":
+            data["messages"][3]["summary"] = 4
+>       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_opencode_history.py:270: Failed
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_history.py::test_repeated_text_is_distinct_and_runtime_reasoning_is_never_exported
+FAILED tests/unit/test_opencode_history.py::test_selected_malformed_content_is_never_silently_skipped[bad-text]
+2 failed, 50 passed in 0.24s
