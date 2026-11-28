@@ -37,6 +37,7 @@ from ...processes import ProcessIdentity, stop_workers
 from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
 from .adapter import Adapter
 from .api import Endpoint
+from .origin import capture
 
 MAX_FRAME = 65536
 
@@ -194,14 +195,19 @@ def run(pipe):
     if Path(backend.exe()).name != "opencode" or backend.uids().real != os.getuid():
         raise uncertain("OpenCode backend process is unverified")
     Endpoint(context["url"])
+    backend_identity = ProcessIdentity(backend.pid, backend.create_time())
+    metadata = {
+        "version": 1,
+        "setup": context["setup"],
+        "endpoint": context["endpoint"],
+        "backend": asdict(backend_identity),
+        "url": context["url"],
+    }
+    selected_origin = capture(backend_identity, context["url"])
+    if selected_origin is not None:
+        metadata.update(version=2, origin=selected_origin)
     identity = json.dumps(
-        {
-            "version": 1,
-            "setup": context["setup"],
-            "endpoint": context["endpoint"],
-            "backend": asdict(ProcessIdentity(backend.pid, backend.create_time())),
-            "url": context["url"],
-        },
+        metadata,
         sort_keys=True,
         separators=(",", ":"),
     )

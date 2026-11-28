@@ -190,7 +190,7 @@ def test_dead_or_unknown_backend_does_not_read_caller_auth(workspace, monkeypatc
             1,
         )
         monkeypatch.setattr(service, "process_alive", lambda identity: False)
-        assert service.WitnessAdapter().probe(request).available is False
+        assert service.WitnessAdapter().probe(request).available is None
         monkeypatch.setattr(service, "process_alive", lambda identity: None)
         assert service.WitnessAdapter().probe(request).available is None
         legacy = replace(

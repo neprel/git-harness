@@ -1,5 +1,6 @@
 """Private owned-helper boundary checks; synthetic parent is not native proof."""
 
+import json
 import os
 import socket
 import sys
@@ -33,6 +34,7 @@ def bridge(workspace, processes, monkeypatch):
         ),
     )
     monkeypatch.setattr(service, "sys", SimpleNamespace(platform="linux", stderr=sys.stderr))
+    monkeypatch.setattr(service, "capture", lambda backend, url: None)
     context = {
         "target": str(workspace.work / "agent.json"),
         "launch_directory": str(workspace.work),
@@ -109,6 +111,33 @@ def test_real_core_receipt_repeat_switch_and_delayed_cleanup(bridge):
         service.Path(channel.context["target"]), service.Path(channel.context["launch_directory"])
     )
     assert read_registration(target) == second["descriptor"]
+
+
+def test_v2_helper_captures_origin_in_opaque_responder_and_repeats_exactly(
+    bridge, monkeypatch, workspace
+):
+    from git_harness.activation import enrollment_from_record
+    from git_harness.harnesses.opencode.witness import reference
+
+    channel, parent = bridge
+    selected = {
+        "version": 1,
+        "mode": "managed",
+        "service_file": str(workspace.work / "service.json"),
+        "database": str(workspace.work / "opencode.db"),
+    }
+    calls = []
+    monkeypatch.setattr(
+        service, "capture", lambda backend, url: (calls.append((backend, url)), selected)[1]
+    )
+    service.run(channel)
+    first = channel.output[-1]["receipt"]
+    enrolled = enrollment_from_record(first["enrollment"])
+    value, backend = reference(enrolled)
+    assert value["version"] == 2 and value["origin"] == selected and backend.pid == parent.pid
+    assert "password" not in json.dumps(value)
+    service.run(channel)
+    assert channel.output[-1]["receipt"] == first and len(calls) == 2
 
 
 def test_captured_current_cleanup_and_unknown_refusal(bridge):

@@ -289,6 +289,48 @@ def test_all_retained_writer_checks_share_one_budget_and_keep_legacy_fallback(
     )
 
 
+@pytest.mark.parametrize("active", [False, True, None])
+def test_launch_checks_saved_checkpoint_context_beside_known_enrollments(
+    retained_views, monkeypatch, active
+):
+    from git_harness import launch
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.history import HistoryStore, NativeCursor, SourceIdentity
+
+    target, adapter, data, enrolled = retained_views
+    store = HistoryStore(target)
+    store.enable()
+    source = SourceIdentity(adapter.name, "C")
+    with store.writer() as writer:
+        writer.checkpoint(
+            source,
+            (),
+            NativeCursor(adapter.name, "C", "1", 0, "a" * 64),
+            history_context="captured-origin",
+        )
+    seen = []
+
+    def probe(request):
+        seen.append(request.session)
+        state = active if request.session.history_context is not None else False
+        return ProbeResult(
+            state,
+            Activity.UNKNOWN if state is None else Activity.BUSY if state else Activity.OFFLINE,
+            "modeled saved native origin",
+        )
+
+    monkeypatch.setattr(adapter, "probe", probe)
+    monkeypatch.setattr(launch, "registered_owner", lambda *args: (None, False))
+    if active is False:
+        launch.guard(target, data, {adapter.name: adapter}, 2, store=store)
+    else:
+        with pytest.raises(GitHarnessError) as error:
+            launch.guard(target, data, {adapter.name: adapter}, 2, store=store)
+        assert error.value.exit_code == (5 if active is None else 6)
+    assert [native.enrollment for native in seen] == [enrolled[3], *enrolled[:3], None]
+    assert seen[-1].history_context == "captured-origin"
+
+
 def register(target, adapter, native):
     return session.register(target, native, adapter, 2, adapters={adapter.name: adapter})
 

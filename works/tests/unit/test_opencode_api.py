@@ -47,7 +47,20 @@ def history_request():
     enrolled = Enrollment(
         str(uuid.uuid4()),
         BoundOwner(key, "fixture-owner", "fixture-runtime"),
-        ResponderIdentity(process, key.boot, key.namespace, "fixture-native-context"),
+        ResponderIdentity(
+            process,
+            key.boot,
+            key.namespace,
+            json.dumps(
+                {
+                    "version": 1,
+                    "setup": "fixture-setup",
+                    "endpoint": "/fixture/view.sock",
+                    "backend": {"pid": process.pid, "created_at": process.created_at},
+                    "url": "http://127.0.0.1:12345",
+                }
+            ),
+        ),
     )
     return ReadHistoryRequest(NativeSession("opencode", SID, CWD, enrollment=enrolled), 2)
 
@@ -76,6 +89,93 @@ def test_bound_history_read_uses_real_export_prefix_and_propagates_conflict(monk
         with pytest.raises(HistoryConflict, match="prefix changed"):
             operation.read(replace(request, cursor=first.cursor))
         assert all(method == "GET" for method, *_ in state["requests"])
+
+
+def test_saved_context_checks_original_import_prefix_after_later_turns(monkeypatch):
+    from git_harness.harnesses.base import ReadHistoryRequest
+    from git_harness.harnesses.opencode import read as operation
+    from git_harness.harnesses.opencode import read_context
+    from git_harness.harnesses.opencode.history import decode
+    from git_harness.history import ProjectionBoundary
+    from git_harness.session import NativeSession
+
+    with server() as (state, client):
+        first = client.export(SID, CWD, 2)
+        projection = ProjectionBoundary(1, len(first.events), first.events[-1].event_id)
+        selected = {
+            "version": 1,
+            "mode": "managed",
+            "service_file": "/fixture/service.json",
+            "database": "/fixture/opencode.db",
+        }
+        context = read_context.encode(
+            selected, CWD, imported_cursor=first.cursor, projection=projection
+        )
+        monkeypatch.setattr(
+            operation.origin, "connect", lambda value, **options: (client, "verified-backend")
+        )
+        checks = []
+        monkeypatch.setattr(
+            operation.origin, "recheck", lambda value, backend, client: checks.append(value)
+        )
+        monkeypatch.setattr(
+            operation, "process_alive", lambda backend: backend == "verified-backend"
+        )
+        request = ReadHistoryRequest(
+            NativeSession("opencode", SID, Path("/different/caller"), history_context=context), 2
+        )
+        loaded = operation.read(request)
+        assert loaded.projection == projection and loaded.events == first.events
+        assert loaded.session.launch_directory == CWD and loaded.session.history_context == context
+        changed = copy.deepcopy(PAYLOAD)
+        appended = copy.deepcopy(changed["messages"][0])
+        appended["id"] = "msg_appended"
+        changed["messages"].append(appended)
+        state["overrides"]["GET", "/api/experimental/session/" + SID + "/export"] = (
+            200,
+            {"data": changed},
+        )
+        delta = operation.read(replace(request, cursor=first.cursor))
+        assert len(delta.events) == 1 and delta.projection == projection
+        assert operation.read(replace(request, cursor=delta.cursor)).events == ()
+        assert len(checks) == 3
+        # A matching newer cursor cannot excuse replacement of the imported prefix.
+        changed["messages"][0]["text"] += " replaced"
+        newer = decode(json.dumps(changed).encode(), SID, CWD, native_version=VERSION)
+        with pytest.raises(HistoryConflict, match="prefix changed"):
+            operation.read(replace(request, cursor=newer.cursor))
+        assert all(method == "GET" for method, *_ in state["requests"])
+
+
+def test_v2_bound_read_returns_noncredential_context_without_changing_enrollment(monkeypatch):
+    from git_harness.harnesses.opencode import read as operation
+    from git_harness.harnesses.opencode import read_context
+
+    request = history_request()
+    selected = {
+        "version": 1,
+        "mode": "managed",
+        "service_file": "/fixture/service.json",
+        "database": "/fixture/opencode.db",
+    }
+    old = request.session.enrollment
+    metadata = json.loads(old.responder.identity)
+    metadata.update(version=2, origin=selected)
+    enrolled = replace(old, responder=replace(old.responder, identity=json.dumps(metadata)))
+    request = replace(request, session=replace(request.session, enrollment=enrolled))
+    with server() as (_, client):
+        monkeypatch.setattr(
+            operation, "native_client", lambda enrolled: (client, "verified-backend")
+        )
+        monkeypatch.setattr(
+            operation, "process_alive", lambda backend: backend == "verified-backend"
+        )
+        monkeypatch.setattr(operation.origin, "recheck", lambda *args: None)
+        result = operation.read(request)
+        parsed = read_context.parse(result.session.history_context, SID)
+        assert parsed.origin == selected and parsed.launch_directory == CWD
+        assert result.session.enrollment == enrolled and result.projection is None
+        assert "password" not in result.session.history_context
 
 
 @pytest.mark.parametrize("change", ["missing", "sid", "cwd", "harness"])

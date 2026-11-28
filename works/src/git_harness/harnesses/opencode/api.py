@@ -207,16 +207,17 @@ class Client:
         self._info(deadline)
         return session_id in active
 
-    def export(self, session_id, cwd: Path, timeout: float, *, cursor=None):
+    def export(self, session_id, cwd: Path, timeout: float, *, cursor=None, imported_cursor=None):
         deadline = _deadline(timeout)
         self._info(deadline)
         native_id(session_id)
         value = _data(
             self._request("/api/experimental/session/" + session_id + "/export", deadline)
         )
-        snapshot = decode(
-            _dump(value).encode(), session_id, cwd, native_version=VERSION, cursor=cursor
-        )
+        payload = _dump(value).encode()
+        if imported_cursor is not None:
+            decode(payload, session_id, cwd, native_version=VERSION, cursor=imported_cursor)
+        snapshot = decode(payload, session_id, cwd, native_version=VERSION, cursor=cursor)
         self._info(deadline)
         return snapshot
 

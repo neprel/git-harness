@@ -152,7 +152,11 @@ export function registration(context: Plugin.Context, options: Options) {
     const matchesResponder = (identity: string) => {
       try {
         const value = JSON.parse(identity)
-        return value.version === 1 && value.setup === setup && value.endpoint === endpoint &&
+        const origin = value.origin
+        const format = value.version === 1 || (value.version === 2 && origin?.version === 1 &&
+          origin.mode === "managed" && typeof origin.service_file === "string" && origin.service_file.startsWith("/") &&
+          typeof origin.database === "string" && (origin.database === ":memory:" || origin.database.startsWith("/")))
+        return format && value.setup === setup && value.endpoint === endpoint &&
           value.backend?.pid === backend.pid && value.url === backend.urls[0] &&
           Number.isFinite(value.backend?.created_at) && value.backend.created_at > 0
       } catch { return false }

@@ -94,7 +94,7 @@ def guard(
         reference = (
             ("enrollment", native.enrollment)
             if native.enrollment is not None
-            else ("legacy", native.harness, native.session_id)
+            else ("legacy", native.harness, native.session_id, native.history_context)
         )
         if reference in checked:
             return
@@ -141,8 +141,10 @@ def guard(
         candidates.append(SourceIdentity(*destination))
     for source in candidates:
         key = (source.harness, source.session_id)
-        if key not in referenced_sources:
-            verify(NativeSession(*key, target.launch_directory))
+        entry = snapshot.sessions.get(source.key) if snapshot is not None else None
+        context = entry.history_context if entry else None
+        if key not in referenced_sources or context is not None:
+            verify(NativeSession(*key, target.launch_directory, history_context=context))
     if store is not None and store.snapshot() != snapshot:
         raise failure(
             "history_changed", "canonical source changed during launch checks", ExitCode.CONFLICT

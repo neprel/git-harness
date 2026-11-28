@@ -48,15 +48,23 @@ def reference(enrollment):
     value = json.loads(enrollment.responder.identity, object_pairs_hook=_object)
     if (
         not isinstance(value, dict)
-        or set(value) != {"version", "setup", "endpoint", "backend", "url"}
         or type(value["version"]) is not int
-        or value["version"] != 1
+        or value["version"] not in (1, 2)
+        or set(value)
+        != (
+            {"version", "setup", "endpoint", "backend", "url"}
+            | ({"origin"} if value["version"] == 2 else set())
+        )
         or any(
             not isinstance(value[name], str) or not value[name]
             for name in ("setup", "endpoint", "url")
         )
     ):
         raise ValueError("invalid native reference")
+    if value["version"] == 2:
+        from .origin import validate
+
+        validate(value["origin"])
     backend = ProcessIdentity(**value["backend"])
     if (
         type(backend.pid) is not int
@@ -233,6 +241,27 @@ class WitnessAdapter(Adapter):
         try:
             budget = Budget(request.timeout)
             enrolled = request.session.enrollment
+            if enrolled is None and request.session.history_context is not None:
+                from . import origin, read_context
+
+                context = read_context.parse(
+                    request.session.history_context, request.session.session_id
+                )
+                if request.session.harness != "opencode":
+                    return unknown
+                client, backend = origin.connect(context.origin, instance=context.instance)
+                busy = client.busy(
+                    request.session.session_id, context.launch_directory, budget.remaining()
+                )
+                origin.recheck(context.origin, backend, client)
+                budget.remaining()
+                return ProbeResult(
+                    busy,
+                    Activity.BUSY if busy else Activity.OFFLINE,
+                    "native imported history has an active drain"
+                    if busy
+                    else "native imported history is inactive",
+                )
             value, backend = reference(enrolled)
             key = enrolled.owner.key
             if (
@@ -247,14 +276,22 @@ class WitnessAdapter(Adapter):
             ):
                 return unknown
             alive = process_alive(backend)
-            if alive is False:
-                return ProbeResult(False, Activity.OFFLINE, "bound native backend exited")
-            if alive is not True:
+            if alive is False and value["version"] == 1:
+                # v1 has no persistent origin with which to exclude a restarted
+                # logical writer. Its old backend's death is not inactivity.
                 return unknown
-            client, backend = native_client(enrolled)
+            if alive is None:
+                return unknown
+            from .read_context import enrolled_client
+
+            client, backend = enrolled_client(enrolled)
             busy = client.busy(key.session_id, request.session.launch_directory, budget.remaining())
             if process_alive(backend) is not True:
                 return unknown
+            if value["version"] == 2:
+                from .origin import recheck
+
+                recheck(value["origin"], backend, client)
             if busy:
                 return ProbeResult(
                     True, Activity.BUSY, "native backend has an active drain", safe_queue=True

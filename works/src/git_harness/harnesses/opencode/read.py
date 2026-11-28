@@ -1,5 +1,6 @@
 """Read a stable native prefix only through its captured live backend."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import psutil
@@ -8,8 +9,10 @@ from ...activation import Budget, namespace
 from ...errors import ExitCode, GitHarnessError
 from ...session import local_boot, process_alive
 from ..base import ReadHistoryResult
+from . import origin, read_context
 from .api import APIError
-from .witness import native_client
+from .read_context import enrolled_client as native_client
+from .witness import reference
 
 
 def read(request):
@@ -17,28 +20,80 @@ def read(request):
     try:
         budget = Budget(request.timeout)
         enrolled = native.enrollment
-        key = enrolled.owner.key
-        if (
-            native.harness != "opencode"
-            or key.harness != native.harness
-            or key.session_id != native.session_id
-            or Path(key.launch_directory) != native.launch_directory.resolve()
-            or key.boot != local_boot()
-            or key.namespace != namespace()
-        ):
+        context = (
+            read_context.parse(native.history_context, native.session_id)
+            if native.history_context is not None
+            else None
+        )
+        selected_origin = context.origin if context else None
+        if native.harness != "opencode":
             raise ValueError("native history context differs")
-        client, backend = native_client(enrolled)
+        if enrolled is not None:
+            key = enrolled.owner.key
+            if (
+                key.harness != native.harness
+                or key.session_id != native.session_id
+                or Path(key.launch_directory) != native.launch_directory.resolve()
+                or key.boot != local_boot()
+                or key.namespace != namespace()
+                or (context is not None and context.launch_directory != native.launch_directory)
+            ):
+                raise ValueError("native history context differs")
+            value, _ = reference(enrolled)
+            captured = value.get("origin")
+            if captured is not None:
+                if selected_origin is not None and selected_origin != captured:
+                    raise ValueError("native history origin differs")
+                selected_origin = captured
+            client, backend = native_client(enrolled)
+        elif context is not None:
+            native = replace(native, launch_directory=context.launch_directory)
+            client, backend = origin.connect(context.origin, instance=context.instance)
+        else:
+            raise ValueError("native history has no saved context")
+        prefix = (
+            {"imported_cursor": context.imported_cursor}
+            if context and context.imported_cursor
+            else {}
+        )
         snapshot = client.export(
-            native.session_id, native.launch_directory, budget.remaining(), cursor=request.cursor
+            native.session_id,
+            native.launch_directory,
+            budget.remaining(),
+            cursor=request.cursor,
+            **prefix,
         )
         if process_alive(backend) is not True:
             raise ValueError("native history backend changed")
+        if selected_origin is not None:
+            origin.recheck(selected_origin, backend, client)
+            if native.history_context is None:
+                native = replace(
+                    native,
+                    history_context=read_context.encode(
+                        selected_origin, native.launch_directory, backend=backend
+                    ),
+                )
         budget.remaining()
-    except (OSError, ValueError, TypeError, AttributeError, psutil.Error, APIError) as error:
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        psutil.Error,
+        APIError,
+    ) as error:
         # A transport error or HTTP404 is not an attestation of missing history.
         raise GitHarnessError(
             "native_history_unavailable",
             "OpenCode history context or export is unverified",
             ExitCode.UNCERTAIN,
         ) from error
-    return ReadHistoryResult(native, snapshot.events, snapshot.cursor, losses=snapshot.losses)
+    return ReadHistoryResult(
+        native,
+        snapshot.events,
+        snapshot.cursor,
+        losses=snapshot.losses,
+        projection=context.projection if context else None,
+    )
