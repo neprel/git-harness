@@ -224,3 +224,49 @@ from ordinary native mode to a per-run owned backend with bounded teardown; it
 is not merely a hook configuration edit. No current-spec synchronization/archive
 until related implementation is independently accepted. Root AGENTS.md, LICENSE
 and peer product work were preserved; reviewer ran no native client for this review.
+
+### CURRENT independent review — explicit choice B, reviewer/1, 2026-11-29
+
+Verdict: ready for explicit owner decision, including the now-concrete durable
+origin delta. Reviewed complete document SHA256 before this append:
+`71377f0af08970b7c8b033f6d174022b8590c80128eae622f8b4e44ec7fef76b`.
+This latest review supersedes the earlier undetermined-origin-field caveat and
+absolute pre-first-turn wording. Historical reviews remain preserved. Owner
+approval, implementation and native execution are still pending.
+
+The bounded native_contexts map matches coordinated choice B: existing CURRENT
+proof store, one slot per retained public harness/SID, captured target/cwd/opaque
+context and original descriptor/boot/owner, with existing source/endpoints derived
+or checked from that descriptor. Selected slot capture uses final Core identity
+inside the existing proof-before-descriptor publication; carry uses only the
+previous current descriptor's validated slots. No historical proof scan, orphan
+promotion, new NativeSession field, separate origin file or generic registry.
+This identifies the needed data and routing before owner approval; serialization
+review remains limited to those data, not future reserved fields.
+
+The proposal explicitly covers cold disabled-history/checkpoint-failure recovery,
+three-or-more harness transitions, cleared public socket fields, caller-home/cwd
+alias differences and missing/invalid/orphan context refusal. Common code restores
+captured cwd and preserves known opaque context without parsing native home.
+Retained legacy-source hydration must be distinct from optional enrollment
+hydration; checkpoint None cannot erase a known capture, and conflicting known
+contexts stay unknown. Original descriptors/owners in former slots are historical
+routing evidence only: they cannot enroll/revive the selected owner, authorize a
+stale callback or remove a writer exclusion. Explicit user stop retains its
+existing verified-worker contract without requiring native-origin availability.
+Old absent-context and optional activation/transaction behavior remain covered.
+
+Idle registration means no initialization turn is required to discover the root;
+it is not an atomic barrier against a user typing immediately. The clarified
+wording avoids introducing a terminal relay. The remaining source/native gates
+are concrete and finite: exact idle root/peer and receipt, Remote config/cwd/home,
+actual queue idle/busy/uncertainty, writer/history checks, original-owner cleanup,
+drain/checkpoint ordering and bounded interruption/error handling. No private
+unknown-only terminal expansion or universal generation mechanism is required.
+
+No blocking consistency, feasibility or scope defect remains for this owner
+choice. Approval would authorize the specified launch composition and narrow
+neutral proof-context reuse, not native support acceptance or a safety waiver.
+Implementation source/serialization and exact scoped mock-provider fixture
+preflight must still precede native verification. No current-spec synchronization,
+archive, product edit or native client execution was performed by this review.
