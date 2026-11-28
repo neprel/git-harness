@@ -639,3 +639,12 @@ manager resumes the clarified minimal native scope. Other blocked backlog remain
 
 Evidence checkpoint8615f969622c5cd3e136f726dc84063681e04088.
 Review location: tasks/review/reviewer/1/TASK-024.md.
+
+
+TASK-013 resumed briefly after024 submission; no native client launched. Private
+source drafts restored, adding one shared exchange deadline and deeply frozen
+captured enrollment/receipt. Before tests/native execution, reviewer024 R1
+returned; manager prioritizes correction. Updated unverified sources moved back
+outside works/ to probes/TASK-013/registration-draft2/. Only import/Ruff checks
+from prior source checkpoint; no new tested/native/adapter claim. Resume013
+after corrected024 review handoff/manager schedule. LICENSE preserved.

@@ -277,3 +277,12 @@ Manager resumed this minimal integration after TASK-024 submission `fa78199`
 for independent exact-snapshot review. TASK-023 dependency is accepted. Native
 resources are clear; no additional owner approval is needed. TASK-024 review
 corrections take priority at a safe, separately committed checkpoint.
+
+
+TASK-013 resumed briefly after024 submission; no native client launched. Private
+source drafts restored, adding one shared exchange deadline and deeply frozen
+captured enrollment/receipt. Before tests/native execution, reviewer024 R1
+returned; manager prioritizes correction. Updated unverified sources moved back
+outside works/ to probes/TASK-013/registration-draft2/. Only import/Ruff checks
+from prior source checkpoint; no new tested/native/adapter claim. Resume013
+after corrected024 review handoff/manager schedule. LICENSE preserved.
