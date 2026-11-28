@@ -1241,3 +1241,21 @@ locatorreviewonlyifnecessary/no genericframework. Manager notifiedofupdatedverdi
 executorconsistencycheckf2eda98 sourcefacts/gapsunchanged. Privateb3fc/be6587d scoped
 accepted, frozenUNKNOWN/no usableterminalclaim; allchecks/nativecontainersended.
 No furtherimplementation/default/nativecomposition untilownerdecision isrecorded.
+
+## Latest CHANGE-008 D1 selected B, not deferred owner scope
+
+Manager requiresconcretepersistencebeforeownerask. SelectedB reuseexistingprivate
+owners.json proof, NativeSession/interfacesunchanged/noTargetfield/newCodexfile.
+Existingdecisionbrief D1section contains exactfields: optionalnative_contexts map
+attachedCURRENTdescriptorproof, ≤one slot perharnesssavedSID. Slot canonicaltarget,
+originaldescriptor (derivesharness/SID/label/endpoints), originalboot/owner, actual
+nativecwd, existingopaquehistory_context. Coreknowsfinallabel/Targetunderlock;
+writecontextwithproofbeforedescriptor. CarryONLYpriorCURRENTcommittedproof slots,
+prunechangedSID; oldorphanstagedproof neverpromoted. Thuslegacyproofpruning/socket
+clear/3+harnessswitches/noindex don'tloseorigin. Needbothlegacy andactivationintent
+proofconstruction tocopybeforeintentdigest; exactcurrent native_session +retained
+legacycontext restore, historycaptured()notclobberNone, launchguardnotconstruct
+secondbareSID/cwd. Preserveallnativeowner/enrollment/writer/lease/CAS predicates;
+locatornotcurrentauthority/ambientfallback. Aliascwd restored fromnativecapture.
+No implementation/native/newfieldsactuallywritten; sourcechoice for manager/
+reviewer verification andownerapprovalexplicitdelta. Unknownprobecheckpointfrozen.

@@ -145,3 +145,118 @@ proof, exact native RPC/queue idle+busy, new/resume history, receipt capture/sta
 owner/final-sync-failure→stop and bounded normal/error native cleanup. No native
 execution, implementation, mode/default/capability or safety waiver is authorized
 by this source option. Upstream blobs/licenses: managed-routing-source/manifest.json.
+
+## D1 concrete minimum selected before owner decision: reuse private owner proofs
+
+Choose **B: extend the existing descriptor-keyed private owners.json entry**.
+NativeSession and every public adapter request/method remain unchanged. No new
+Target field, Codex locator file, target lookup API, registry or authority source.
+The required change is neutral persistence/restoration of the existing opaque
+history_context and actual launch_directory, with its exact original binding.
+
+### Exact private fields and bounded retention
+
+An owner-proof entry keeps its existing boot/owner/activation fields and may add
+one optional `native_contexts` object. It has at most one slot per harness whose
+last saved SID still appears in the current public descriptor. Example shape:
+
+```
+proofs[digest(current_descriptor)] = {
+  ...existing proof...,
+  "native_contexts": {
+    "codex": {
+      "target": "/canonical/selected/agent.json",
+      "descriptor": { ...original published Core descriptor... },
+      "boot": original_core_boot_proof,
+      "owner": original_runtime_owner,
+      "launch_directory": "/actual/native/cwd",
+      "history_context": "existing opaque adapter-owned value"
+    }
+  }
+}
+```
+
+The original descriptor supplies harness, SID, Core label and existing endpoints
+(including codex.socket); do not duplicate them as new independent fields. Its
+harness must match the slot key; its SID must match that harness's saved SID in
+the currently selected descriptor. Target/cwd are canonical absolute paths. Owner
+label/tuple/boot must agree with the original descriptor/proof captured by Core.
+The opaque value remains parsed only by its adapter; Codex already encodes actual
+home/SID/cwd/version. No transcript, auth or projection data is newly invented.
+Absent optional metadata stays absent. New public schema remains only the already
+proposed codex.socket; the context object is private local proof metadata.
+
+Publication must be anchored in the CURRENT descriptor's proof, not discovered by
+scanning every historical digest. Under the existing registration mutation lock:
+
+1. Read the exact prior selected descriptor and its matching proof. Copy context
+   slots only from that committed pair, retaining those saved SIDs still present
+   in the new descriptor. Do not import unselected/orphan staged proof entries.
+2. For a verified incoming NativeSession with opaque context, capture final Core
+   descriptor/label, original boot/RuntimeOwner, actual native cwd and canonical
+   Target. If the selected incoming session has no verified context, do not carry
+   an old same-harness slot forward as if it belonged to this new owner.
+3. Write the new proof plus slots before the existing atomic descriptor publication,
+   using the existing proof/intent/CAS ordering. Repeated identical registration
+   may populate missing metadata only from the same verified current owner.
+
+Thus a crash before publication leaves metadata unreachable through the still-old
+current descriptor. Subsequent registrations carry only the old committed pair;
+an unpublished new proof never becomes a former-history locator. Existing proof
+entry pruning can remain: each new selected proof carries the few saved-source
+slots. This survives Codex→other→third harness without index.json or codex.socket
+in the new public descriptor, without retaining every past receipt/epoch.
+
+### Concrete code points and validation
+
+- session.register legacy proof construction/write (currently609-640): construct
+  this optional block once final label exists, before descriptor publication.
+- activation.register_locked/_publish intent proof construction/write: carry the
+  same committed slots across registration by an enrolled *other* harness. Include
+  the metadata in the existing intent proof digest before intent publication;
+  never mutate it after sealing the intent. Optional004 ownership rules unchanged.
+- session.native_session: read only the exact current descriptor-keyed proof;
+  validate matching target/source/original-owner binding, then reconstruct actual
+  cwd and opaque context for its selected source. Do not replace a missing or
+  invalid selected owner/enrollment with context-derived authority.
+- session.retained_native_sessions: restore former saved-SID read/writer references
+  from the current proof's validated slots after public socket removal. Preserve
+  all existing enrolled references and distinct writer checks; do not select an
+  arbitrary old proof by SID or discard an enrolled reference in favor of metadata.
+- history._Synchronization.native/captured: handle these legacy retained locators
+  without assuming every entry has enrollment; keep non-None proof context when a
+  checkpoint has no context. Contradictory provided checkpoint/proof contexts fail,
+  never fall back to ambient home or replace the bound source/cwd.
+- launch.guard source-candidate construction: reuse the validated retained locator
+  for its saved SID/cwd/context instead of constructing a second contextless
+  NativeSession from caller Target.cwd. Check every distinct required reference.
+  LaunchPlan cwd validation, parent/child proof, native inactivity, lease and CAS
+  predicates remain unchanged. Codex launch already receives registration_path;
+  no extra neutral path plumbing is needed to obtain the chosen Target.
+
+Restoring a data locator must not restore current liveness or optional activation.
+Boot mismatch/dead process remains exactly as current owner_from_entry reports;
+old metadata cannot grant probe/send/register/stop authority. Read-only historical
+routing validates the captured tuple as original metadata plus actual native
+SID/cwd/version bytes; unknown binding or missing context returns uncertainty.
+Malformed context is not permission to try caller HOME or a surviving socket.
+
+### Why this is the minimum complete route
+
+A per-Target Codex file would still lack Target.path at reconstructed adapter
+calls, and actual cwd would still be overwritten by the caller's alias hint.
+Prewriting its final descriptor/owner binding would additionally require exposing
+Core's not-yet-published label or adding another publication callback. B uses
+fields/Target/final label already present under Core's existing atomic boundary.
+A lone extra context beside one old proof is insufficient because legacy pruning
+and public socket clearing lose that proof after subsequent switches; the bounded
+carry-forward slots above are necessary for the demonstrated no-checkpoint case.
+It does not force history enablement or create index.json when history is disabled.
+
+Before support: prove no-index first/final-sync failure, backend death plus unrelated
+caller HOME, three harness switches/public socket removal, alias cwd different from
+actual captured cwd, wrong descriptor/owner/SID/target and missing/contradictory
+context, staged-proof-before-publication crash, enrolled-other-harness transition
+and unchanged native writer/owner/CAS guards. These are concrete regression/native
+proof cases for this selected delta, not permission to add more future fields.
+No implementation or persistence is added until the concrete change is approved.

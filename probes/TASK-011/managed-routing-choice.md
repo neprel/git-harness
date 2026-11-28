@@ -141,3 +141,9 @@ than adding speculative fields. The startup receipt is not native SessionEnd dat
 No implementation/native run/default change or approval follows from this check.
 Private owned-pane component is frozen at b3fce6f and submitted be6587d, with no
 more validators. All executor checks/containers/native resources are ended/clear.
+
+D1 persistence selection is now explicit in codex-mode-cleanup-decision.md:
+reuse private descriptor-keyed owner proof with bounded committed-source context
+slots. No new NativeSession Target path or Codex file. This replaces the earlier
+proposal's deferred choice; exact fields/public-private boundary/code points,
+commit/crash retention and no-checkpoint/harness-switch/cwd cases are stated.

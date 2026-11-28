@@ -795,3 +795,17 @@ CURRENTslots/prunechangedSID/no globalhistoricalororphanpromotion. Restore
 existingNativeSession/cwd/context; historylegacybranch/no Noneoverwrite/known
 conflictunknown. Explicituserstopunchanged/no newNativeSessionfield/authority.
 ManagerexactCHANGE008delta pendingverification, no implementation/nativeapproval.
+
+### CHANGE-008 D1 concrete persistence source choice, developer/1
+
+SelectedB existingprivateowners proof reuse; exactschema/codepoints andminimum
+rationale in [decision brief](../../../../probes/TASK-011/codex-mode-cleanup-decision.md#d1-concrete-minimum-selected-before-owner-decision-reuse-private-owner-proofs).
+Optionalnative_contexts percurrentdescriptorproof carriesboundedpersavedharness
+slot {canonicaltarget,originaldescriptor/boot/owner,actualcwd,opaquehistory_context}.
+Source/SID/endpoints derivedoriginaldescriptor; no NativeSession/Target API/newfile.
+CopyonlypriorCURRENTcommittedproof beforeexistingproof→descriptorpublish, prune
+changedSID; neverpromoteorphanstagedproof. Restoreselected/former readlocators,
+carrythroughenrolledotherharness/current+history/launchcandidate routes without
+repairingowner/activation orusingambientHOME. Scopeincludesneutralprivateproof
+publication/retention/restoration, notgenericregistry. No code/native/persistence
+implemented; ownerapproval mustexplicitlyinclude thisdelta beforeimplementation.
