@@ -1782,14 +1782,17 @@ class _Synchronization:
             return native_session(self.store.target, self.data, owner)
         return NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
 
-    def identity(self, native, source: SourceIdentity) -> None:
+    def identity(self, native, source: SourceIdentity, *, launch_directory=None) -> None:
         from .session import NativeSession
 
         if (
             not isinstance(native, NativeSession)
             or not isinstance(native.launch_directory, Path)
             or (native.harness, native.session_id) != (source.harness, source.session_id)
-            or native.launch_directory.resolve() != self.store.target.launch_directory
+            or native.launch_directory.resolve()
+            != (
+                self.store.target.launch_directory if launch_directory is None else launch_directory
+            )
         ):
             raise HistoryConflict("native history result has another session or launch target")
 
@@ -1806,9 +1809,10 @@ class _Synchronization:
         if source.key in self.reads:
             return self.reads[source.key]
         self.guard()
+        expected = native or self.native(source)
         try:
             result = self.adapter(source.harness).read_history(
-                ReadHistoryRequest(native or self.native(source), self.request.timeout, cursor)
+                ReadHistoryRequest(expected, self.request.timeout, cursor)
             )
         except (OSError, subprocess.SubprocessError) as error:
             raise GitHarnessError(
@@ -1823,7 +1827,7 @@ class _Synchronization:
             )
         if not isinstance(result, (ReadHistoryResult, MissingHistory)):
             raise HistoryConflict("native history adapter returned an invalid result")
-        self.identity(result.session, source)
+        self.identity(result.session, source, launch_directory=expected.launch_directory)
         if isinstance(result, MissingHistory):
             self.missing.add(source.key)
             self.reads[source.key] = result

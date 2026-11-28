@@ -219,6 +219,69 @@ def test_successor_launch_context_is_distinct_from_captured_predecessor(activati
     assert not service.intent_path(target).exists()
 
 
+@pytest.mark.parametrize("wrong_read_context", [False, True])
+def test_history_read_checks_captured_request_context_not_file_alias(
+    activation, monkeypatch, wrong_read_context
+):
+    from git_harness.defaults import Environment
+    from git_harness.history import (
+        EventKind,
+        HistoryConflict,
+        HistoryStore,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        SyncRequest,
+        synchronize,
+    )
+
+    original, adapter, native = activation
+    adapter.events = (
+        PortableEvent(
+            "source-record",
+            Provenance(adapter.name, "A", 0),
+            EventKind.MESSAGE,
+            MessageContent("captured context"),
+            Role.USER,
+        ),
+    )
+    target = Target(original.path.parent / ".harness/agent.json", original.launch_directory)
+    current = native()
+    invocation = replace(
+        current.invocation, key=replace(current.invocation.key, target=str(target.path))
+    )
+    adapter.add(invocation)
+    register(target, adapter, replace(current, invocation=invocation))
+    alias = session.resolve_target(
+        str(target.path), original.launch_directory, Environment.from_environ({})
+    )
+    assert alias.launch_directory != target.launch_directory
+    read = adapter.read_history
+    seen = []
+
+    def history(request):
+        seen.append(request.session.launch_directory)
+        result = read(request)
+        return (
+            replace(
+                result, session=replace(result.session, launch_directory=alias.launch_directory)
+            )
+            if wrong_read_context
+            else result
+        )
+
+    monkeypatch.setattr(adapter, "read_history", history)
+    store = HistoryStore(alias)
+    if wrong_read_context:
+        with pytest.raises(HistoryConflict, match="another session or launch target"):
+            synchronize(store, {adapter.name: adapter}, {}, SyncRequest(2))
+    else:
+        result = synchronize(store, {adapter.name: adapter}, {}, SyncRequest(2))
+        assert result.direction == "checkpoint" and store.index_path.exists()
+    assert seen == [target.launch_directory]
+
+
 @pytest.mark.parametrize("state", [ActivationState.CURRENT, ActivationState.UNKNOWN])
 def test_same_process_other_activation_requires_positive_old_revocation(activation, state):
     target, adapter, native = activation
