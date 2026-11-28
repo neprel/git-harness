@@ -100,6 +100,7 @@ Return rejected work to its original executor. Return corrected work to its orig
 ## Engineering
 
 - Keep the implementation simple and deterministic.
+- Keep implementation and review focused on the specified local harness interactions. Do not add broader security threat models, exploratory security work or authentication infrastructure beyond the stated requirements. Preserve the specified runtime ownership, stale-callback, timeout, delivery and history protections.
 - Follow the specified command and harness interfaces.
 - Keep harness-specific logic inside its harness implementation.
 - Do not introduce additional dependencies without justification and approval.
