@@ -1,0 +1,9 @@
+{"kind":"start","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe","session_id":"01a22030-848e-7ecb-858a-3725062e8f65"}
+{"kind":"readonly-action","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe"}
+{"kind":"rejected-frame","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe"}
+{"kind":"rejected-frame","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe"}
+{"kind":"rejected-frame","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe"}
+{"kind":"rejected-frame","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe"}
+{"kind":"rejected-frame","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe"}
+{"kind":"readonly-action","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe"}
+{"kind":"shutdown","pid":56,"agent_id":"7123cfaa-a86e-4780-b052-efcd36eb4cfe","reason":"quit"}

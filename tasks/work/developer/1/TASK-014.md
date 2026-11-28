@@ -205,3 +205,15 @@ writer, sender-auth, parent-rmdir or full protocol claim. No product/common/caps
 change and no further native loop. Task/018 stay incomplete; live storage still
 requires live leaf/writer provenance. Submit this immutable qualified evidence
 for manager coordination; no task move/full review submission.
+
+### Independent read-only socket evidence review, reviewer/1
+
+Exactda96ada script/provenance and one native replay verified. Two fixture-ID
+reads/two wrong-ID refusals/six framing-timeout controls, actual10 AF_UNIX
+connects, kernel peer/birth/modes/UID, zero provider calls and normal owned quit
+pass. [Qualified assessment and raw replay](../../../../probes/TASK-014/socket-review/review.md).
+No correction to these narrow observations. Fixture ID is not authenticated Core
+owner authority; absolute deadlines/resource limits, replay/path reuse, reload,
+writer/admission/cleanup/platform boundaries remain unproved. Full task stays
+assigned/incomplete, prior codec/reload verdicts unchanged. Reviewer native
+resource clear; container removed and LICENSE preserved.

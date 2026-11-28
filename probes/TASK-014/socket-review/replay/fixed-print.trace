@@ -1,0 +1,27 @@
+56    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+56    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=56, si_uid=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=63, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+56    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=56, si_uid=0} ---
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 151, 0, NULL, 0) = 151
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 128, 0, NULL, 0) = 128
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 130, 0, NULL, 0) = 130
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 28, 0, NULL, 0)  = 28
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 6, 0, NULL, 0)   = 6
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 6, 0, NULL, 0)   = 6
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 4097, 0, NULL, 0) = 4097
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 7, 0, NULL, 0)   = 7
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 2, 0, NULL, 0)   = 2
+55    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/task014-socket-04pH15/endpoint"}, 38) = 0
+55    sendto(4, ""..., 151, 0, NULL, 0) = 151
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=56, si_uid=0, si_status=0, si_utime=80 /* 0.80 s */, si_stime=10 /* 0.10 s */} ---
