@@ -927,3 +927,7 @@ Baseorigin+additionalcheckpointwriter sourcecomponent reviewed; actualnative
 restart/importoracle stillrequired. Prior1592/29dist/59wheel remains730b-qualified;
 NO correctedfull/Linux/build/nativeclaim or fullCHANGE006/013 acceptance. All
 reviewerchecksended/nativeclear; no product/spec edit, owner/peerchanges preserved.
+
+### CHANGE-006 bounded native fixture preparation
+
+R1 source190ef28 independentlyverified; [oracle plan](../../../../probes/TASK-013/history-context/native-plan.md) and controller/child prepared for reviewer preflight before run. Actual managed restart, wrong-caller reads, typedfixture nativeimport/candidate freshprocess alias recovery, prefix/newturn/busyguard, actual memory replacement refusal planned. PublicWRITE staysUnsupported; no run/acceptance claimed yet, nativeclear.
