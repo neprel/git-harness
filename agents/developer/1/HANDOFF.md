@@ -987,3 +987,20 @@ not approved or built. No hosttmux fallback/newpackage/default/productchange.
 Reportto manager before infrastructureaddition. Observation notexecuted; native
 clear. Narrow sourcecheckpointaad4da6 verified16sourceblobs; rootlisting filename
 collisionclarified separately withrootrecapture/sameimmutableblobs. Ownerfileskept.
+
+## Current tmux infrastructure ready, native footer fixture next
+
+Manager approvedtest-only derivative51 withtmux+requiredsystempackages; provision
+second succeeds0native/tmux/model, signedofficialDebian3newpackages only (tmux3.3a-3,
+libevent-core2.1.12-stable-8+deb12u1, libutempter1.2.1-3). Exactdebhashes/URIs/signed
+InRelease/nativebeforeafter andcommands recorded. Intermediate438558cf cleaned
+infinalize-third ->FINALimage885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6.
+Strictnetworknone/nomounts/capdrop/audit fake-only tmuxbootstrapSECOND PASS: source
+341/foundation60a77, script7a2dca8b, Unicodecapture/fakeexit0/ownserverpidfdexit/rm,
+native0. PreservedpreAPTcommentguard failure, twofinalization failures (syntax,
+APTcachepermissions), precontainerrootpathspec failure. No nativeTUI onnewimage.
+footer-tmux-infrastructure.md+verification.json are sourceoftruth. Replayinner
+nowpinsall3observedversions/hashes/compiledonly; exactexecuted354 preserved.
+Next prepareONEauthorized ordinarynativeTUI footer/fullSID/UNSENTUnicode draft
+observation onFINAL885, wholefixture originalreviewerpreflight beforeexecution.
+No hosttmux/product/default/nativecapabilities changes. Resourceclear/rootfileskept.

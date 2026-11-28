@@ -1,0 +1,1 @@
+Initial smoke generator ran Git archive from works with root-relative pathspecs and exited128 (fatal: pathspec works did not match any files). Subsequent driver had no capsule to read; its stdout/stderr file retained. No container/tmux/native/model execution. Fixed generator uses explicit repository-root Git -C, product commands still run from works.

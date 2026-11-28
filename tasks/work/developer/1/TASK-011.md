@@ -424,3 +424,13 @@ Metadata script/driver hash and rawrecords checked: no tmux in specifiedPATH,
 no tmpentries, clientexec0/exit0/networknone/no mounts/rm. Supports boundedabsence
 only; frozen nativefixture preflight remainspending. No hostfallback/image/package
 change authorized byreview; manager infrastructure coordination remainsseparate.
+
+### Isolated tmux infrastructure, developer/1
+
+Manager approved minimaltest-only derivative51. AuthenticatedofficialDebian
+adds onlytmux3.3a-3 +libeventcore2.1.12 +libutempter1.2.1 arm64; debhashes/version/
+URIs/InRelease/base438/final885 commands retained. Native/Node/manifest/ps hashes
+unchanged, provision0native/tmux/model. [Infrastructure evidence and preservedsetupfailures](../../../../probes/TASK-011/footer-tmux-infrastructure.md).
+Final885 strictnetworknone/no mounts/capdrop/audit smokePASS withliteralPythonfake,
+Unicodecapture/ownserverpidfdexit0/rm/native0. No nativefooter/client executed;
+ONEauthorized observation still requires exactfixture originalreviewerpreflight.

@@ -1,0 +1,98 @@
+{
+  "base_image": "sha256:438558cf441cb63c7caf718ea5f2b33b140450398af7f613795cbb9ce1c040f5",
+  "original_base_image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "native_invocations": 0,
+  "tmux_invocations": 0,
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--init",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "256",
+        "--security-opt",
+        "no-new-privileges",
+        "--entrypoint",
+        "/usr/local/bin/python",
+        "sha256:438558cf441cb63c7caf718ea5f2b33b140450398af7f613795cbb9ce1c040f5",
+        "-c",
+        "import time;time.sleep(300)"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "8fbed6f4ff6a7abc0a6af1767c3906f26e2a06eec00e9e567c418c1e9d430fca"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "8fbed6f4ff6a7abc0a6af1767c3906f26e2a06eec00e9e567c418c1e9d430fca",
+        "/usr/local/bin/python",
+        "-c",
+        "import hashlib,json,shutil\nfrom pathlib import Path\nreport=json.loads(Path('/evidence/provision.json').read_text())\nassert report['native_before']==report['native_after']\nassert hashlib.sha256(Path('/usr/bin/tmux').read_bytes()).hexdigest()==report['tmux_executable_sha256']\nPath('/opt/task011-tmux/provision.json').write_bytes(Path('/evidence/provision.json').read_bytes())\nshutil.rmtree('/evidence')\nshutil.rmtree('/tmp/task011-tmux-debs')\nPath('/tmp/provision-footer-tmux-inner.py').unlink()\nassert not Path('/evidence').exists()\nprint(json.dumps({'scratch_removed':True,'tmux_sha256':report['tmux_executable_sha256'],'native_invocations':0,'tmux_invocations':0}))\n"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "8fbed6f4ff6a7abc0a6af1767c3906f26e2a06eec00e9e567c418c1e9d430fca"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "commit",
+        "8fbed6f4ff6a7abc0a6af1767c3906f26e2a06eec00e9e567c418c1e9d430fca"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "8fbed6f4ff6a7abc0a6af1767c3906f26e2a06eec00e9e567c418c1e9d430fca"
+      ],
+      "exit": 0
+    }
+  ],
+  "cleanup": {
+    "scratch_removed": true,
+    "tmux_sha256": "39d32aa901e277eea6eb447eeab472c0cc850ef783711ed26ce3ffee4e3f9011",
+    "native_invocations": 0,
+    "tmux_invocations": 0
+  },
+  "network": "none",
+  "mounts": [],
+  "result_image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+  "architecture": "arm64",
+  "result": "fresh_test_image_without_native_or_tmux_execution",
+  "container_removed": true
+}
