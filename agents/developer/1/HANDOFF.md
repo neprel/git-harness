@@ -844,3 +844,30 @@ work/fullincomplete; next nativeDarwin boundary needs verifiedpeeridentity and
 mandatoryisolation/childaudit feasibility, not guessedconstants orguardrelaxation.
 Differentharness routes alsoopen. Manager notified nextscope coordination needed,
 not jumping TASK006. OwnerrootAGENTS/LICENSE unstagedpreserved.
+
+## TASK013 whole Linux implementation submitted for independent review
+
+TASK013 is now tasks/review/reviewer/1/TASK-013.md; originalreviewer retains
+identity/history. Executorcheckedcriteria/map complete forverifiedLinux2.0.23
+ARM64 scope, not selfacceptance. Coldnativeproof/source631 independentlyassessed
+713e09e; package/testpromotion815+testonlyfixturecorrectioncf5. Newreusable
+works/tests/native/opencode controllers/tests andcasesmanifest exerciseCURRENT
+product. --suite adapter selectscases; fullacceptance remainsstrictmissingroutes.
+
+1679Mac/Linux portablepasses/5nativedeselections;44focused; Ruff148format;
+finalbuild/29dist pass. Finalwheel833a6016 has62runtimefilesbyte-identical to
+qualifiednative9622wheel. submission-verification.json records exacthashes.
+Nativepromotion815 had3passes/1coldfailure; correctedcf5coldpytest PASS1/16.32s,
+outerwrapperartifactexportFAIL afterward fromtoo-longpytestbasenameglob. Raw
+stdout/JUnit/results preservedfc00bb7; detailedcase/provider/traceexportmissing,
+notclaimedpresent. Reviewerfinds combinedsource/assertions/prior631rawcoldproof
+sufficient, no furthernative replay. Futuregenerator uses explicitbasetemp and
+basename-independentdiscovery (compile/two-namefilesystemcontrol), notexecuted;
+frozenfailed58capsule unchanged. Allchecksended/nativeCLEAR.
+
+Manager clarified Maclocalverification/supportclaim gate andTASK015allroutes/
+TASK018hostedintegration are separate; no inventedprerequisite toLinux013. No
+Macnativeclaim/fullreleaseacceptance. No newnativecampaign whilefullreviewpending;
+prioritizeconfirmedreviewfindings. RootownerAGENTS/LICENSE remainunstaged. No
+newagents/threads/paidinference/publication/current-specsync. Usecurrentnative
+manager/reviewer threadIDs above; nextscope coordinatedbymanager.

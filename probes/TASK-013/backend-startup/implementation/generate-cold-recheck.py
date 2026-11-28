@@ -43,10 +43,10 @@ try:
  (sites/'fixture-cached-dependencies.pth').write_text(str(cached)+'\n')
  report['runtime_files']={str(p.relative_to('/workspace/works/src')):hashlib.sha256(p.read_bytes()).hexdigest() for p in Path('/workspace/works/src/git_harness').rglob('*') if p.is_file() and p.suffix in {'.py','.ts'}}
  environment={'HOME':'/tmp','PATH':'/usr/local/bin:/usr/bin:/bin','PYTEST_DISABLE_PLUGIN_AUTOLOAD':'1'}
- result=subprocess.run([str(installed/'bin/python'),'-I','-m','pytest','-o','addopts=','-m','native','--strict-markers','-q','--junitxml',str(out/'cold-junit.xml'),'--native-manifest','/opt/native/manifest.json','--native-client','opencode','tests/native/test_opencode.py::test_cold_history_and_core_resume'],env=environment,cwd='/workspace/works',capture_output=True,text=True,timeout=100)
+ result=subprocess.run([str(installed/'bin/python'),'-I','-m','pytest','-o','addopts=','-m','native','--strict-markers','-q','--basetemp',str(out/'pytest'),'--junitxml',str(out/'cold-junit.xml'),'--native-manifest','/opt/native/manifest.json','--native-client','opencode','tests/native/test_opencode.py::test_cold_history_and_core_resume'],env=environment,cwd='/workspace/works',capture_output=True,text=True,timeout=100)
  (out/'cold.stdout').write_text(result.stdout);(out/'cold.stderr').write_text(result.stderr)
  report['exit']=result.returncode;report['counts']=summarize(out/'cold-junit.xml')
- cases=list(Path('/tmp').glob('pytest-of-*/pytest-*/test_cold_history_and_core_resu*/opencode-evidence'))
+ cases=list((out/'pytest').glob('*/opencode-evidence'))
  assert cases,'retained owned cold evidence is missing'
  shutil.copytree(cases[0],out/'case')
  assert result.returncode==0

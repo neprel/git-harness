@@ -20,21 +20,21 @@ Implement TUI plugin lifecycle, API transport and official history transfer.
 
 ## Acceptance criteria
 
-- [ ] Plugin registers resumed session and actual target.
-- [ ] Queue behavior and no implicit service launch verified.
-- [ ] Native import/export and resume tested.
-- [ ] TUI cleanup and nested discovery documented.
-- [ ] Viewing a verified child preserves the root registration/ID/triggers and messages address the root; unrelated root switches still retire the old activation.
+- [x] Plugin registers resumed session and actual target.
+- [x] Queue behavior and no implicit service launch verified.
+- [x] Native import/export and resume tested.
+- [x] TUI cleanup and nested discovery documented.
+- [x] Viewing a verified child preserves the root registration/ID/triggers and messages address the root; unrelated root switches still retire the old activation.
 
-- [ ] Implement all common Harness methods in works/src/git_harness/harnesses/opencode/adapter.py; keep plugin.ts and native history conversion in that package.
+- [x] Implement all common Harness methods in works/src/git_harness/harnesses/opencode/adapter.py; keep plugin.ts and native history conversion in that package.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
-- [ ] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
+- [x] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
 
 ## Current executor acceptance map
 
-This is an execution map for independent review, not self-acceptance. Historical
+Checked boxes record executor verification for Linux2.0.23 (native ARM64 evidence), not independent acceptance. This is an execution map for independent review. Historical
 component records below retain their original source/failure qualifications.
 
 | Criterion | Verified implementation/evidence | Remaining scope |
@@ -46,7 +46,7 @@ component records below retain their original source/failure qualifications.
 | Root/child policy and unrelated root retirement | [Native root family](../../../../probes/TASK-013/root-family/findings.md), [corrected unresolved ancestry](../../../../probes/TASK-013/root-family-r1/findings.md), [independent correction review](../../../../probes/TASK-013/root-family-review/round2/review.md) | No new gap identified by executor. |
 | Harness methods and package boundary | Linux capabilities PROBE/CONFIGURE/SEND/LAUNCH/READ_HISTORY/WRITE_HISTORY; adapter-local native logic, exact62 runtime source/wheel checks | Shell discovery without owned plugin channel is explicitly unsupported; macOS native capability is not advertised. |
 | Unit/synthetic regressions | Final631e0981676 Mac/Linux tests, branch floor met, lint/build/29distribution checks; [verification](../../../../probes/TASK-013/backend-startup/implementation/verification.json) | No required portable skip; one deliberate native deselection. |
-| Pinned native acceptance tests | Actual installed pinned lifecycle/delivery/history oracles above use local mock provider and verified isolation | Promoted current-source opt-in tests and OpenCode case manifest prepared below; original reviewer source/dispatch assessment pending. Incoming native routes stay empty for TASK-015; hosted gate integration stays TASK-018. |
+| Pinned native acceptance tests | Actual installed pinned lifecycle/delivery/history oracles above use local mock provider and verified isolation | Promoted current-source opt-in tests and OpenCode case manifest independently source/dispatch assessed. Three actual815 passes plus correctedcf5 cold pass are separately qualified; outer artifact-export failure is preserved below. Incoming native routes stay empty for TASK-015; hosted gate integration stays TASK-018. |
 
 FEATURE-011 R7/R8 requires macOS native verification before advertising that
 support; optional local smoke is not a Linux task acceptance prerequisite.
@@ -1460,3 +1460,20 @@ With3prior815passes/sourcecorrection/prior631detailedcoldproof, promotionassembl
 verification sufficient; no furthernative rerunneeded/no overallwrapperpassclaim.
 No additionalownTASK013 blockeridentified; prepareexactfullLinuxsubmission with
 finalchecks/map/limitations. Fullreview/acceptance stillpending, nativeclear.
+
+### Full Linux implementation submitted, developer/1
+
+Executor acceptance map andcheckedcriteria above are complete forverifiedLinux
+2.0.23/ARM64 scope, subjecttooriginalreviewer independentacceptance. Runtime631,
+reusabletests815+testonlyfixturecorrectioncf5. Final1679Mac/Linuxportablepasses,
+5deliberatenativedeselections, coveragefloor;44focuseddispatch/isolation +Ruff/
+148format pass. Finalbuild/29distributionchecks pass; wheel833a6016 runtime62files
+byte-identical to native9622wheel. [Exactfinalverification](../../../../probes/TASK-013/backend-startup/implementation/submission-verification.json).
+Whole-task native evidence isconsolidatedabove; promotedtestexecution qualifiers
+remain3passes815+1coldPASScf5, firstcoldfailure/outerartifactexportFAIL preserved,
+missingdetailedexport explicit. Reviewer assessed evidence sufficient; no further
+nativerun requested. Futuregenerator uses explicitretainedbasetemp andbasename-
+independentdiscovery, two-namefilesystemcontrol/compilepass, notexecuted; frozen58
+capsule unchanged. Allownchecks ended/nativeCLEAR. Macnative notadvertised;
+TASK015routes/TASK018hosted/fullrelease remainopen. No selfacceptance/specsync/
+archive/publish/paidinference; ownerrootAGENTS/LICENSE unchangedbyexecutor.
