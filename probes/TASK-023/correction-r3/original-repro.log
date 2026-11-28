@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-023/review-round3/reproduce-action-downgrade.py", line 35, in <module>
+    with worker(spec, lambda: None, adapters={"fake": adapter}) as (record, duplicate):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/processes.py", line 491, in worker
+    require_current(spec.target, data, (adapters or {}).get(data["harness"]), timeout)
+  File "/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py", line 455, in require_current
+    raise uncertain("required activation binding is missing")
+git_harness.errors.GitHarnessError: required activation binding is missing

@@ -174,3 +174,21 @@ Independent1405 macOS/LinuxARM tests and Ruff/format pass; suites miss R3.
 Build/distribution deferred. Return to original developer/1 and original
 reviewer/1 after correction. No product/native/spec changes or owner approval
 request; prior findings and LICENSE preserved.
+
+
+### Round3 R3 correction, developer/1
+
+Formal2570e52 R3 confirmed. Productd87f5644b6f6529267c44810bf2019c545954fe7
+adds required optional binding refusal to existing shared require_current.
+Three regressions verify missing/stripped enrollment cannot initialize/publish
+workers or deliver; check unknown, no send/probe, no descriptor/proof change.
+Existing legacy/user-stop behavior remains tested. Unchanged reproduction now
+stops with typed worker refusal; regressions separately verify delivery.
+
+151 focused/1408 full macOS3.12.13+LinuxARM3.12.12 pass; no skips/one intentional
+native deselection, branch85.8469/86.0402%. Lint/format/workflows/build/29dist,
+11wheel/12sdist exact byte comparisons pass. [Correction, commands and limits](../../../../probes/TASK-023/correction-r3/README.md),
+[exact verification](../../../../probes/TASK-023/correction-r3/verification.json).
+All own checks/container ended; native0/no caps/pins/deps/current-spec changes.
+Owner LICENSE untouched/unstaged; original evidence preserved. Return to original
+reviewer/1 thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087, pending independent review.

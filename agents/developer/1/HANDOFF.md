@@ -573,3 +573,23 @@ implementation exists. TASK-013 source-only plan97c9dba remains planning only.
 
 R2 evidence checkpoint44a7ba323d7776525ea87c46e27886756bfefb4b.
 Corrected submission: tasks/review/reviewer/1/TASK-023.md.
+
+
+## CURRENT: TASK-023 R3 correction, 2026-11-28
+
+Original reviewer formal2570e52 verified R2 but found missing required binding
+passed None==None worker/delivery gates. Two-line shared require_current fix
+productd87f5644b6f6529267c44810bf2019c545954fe7 refuses this optional-capability
+state. Three routine worker/delivery regressions;151 focused/1408 full
+macOS3.12.13+LinuxARM3.12.12 pass, branch85.8469/86.0402%; lint/format/workflows/
+build/29dist and11wheel/12sdist exact bytes pass. Evidence correction-r3/.
+Unchanged reviewer reproduction now stops with typed worker refusal; delivery
+refusal verified separately. All own checks/container ended; native0. LICENSE
+owner modification preserved unstaged. Return to original reviewer thread
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087. No self-acceptance.
+
+Owner clarification/root AGENTS limits work to specified local harness behavior;
+no new security/auth research/protocol framework. Manager updated TASK-013 with
+dependency023 and minimal native plugin/Core bridge scope. Read it after023
+acceptance; until then no native integration/client launch. Existing audit,
+ownership, stale callbacks, bounded I/O and independent history guards stay.

@@ -227,3 +227,26 @@ owner modification preserved unstaged.
 [exact source/image/artifact verification](correction-r2/verification.json).
 Prior review failures and all evidence remain unchanged. Return to original
 reviewer/1; neutral foundation acceptance does not grant native support.
+
+
+## TASK-023 R3 shared action gate, 2026-11-28
+
+Formal review2570e52 confirmed the same missing enrollment was unknown to check
+but passed worker/delivery None comparisons. Product
+d87f5644b6f6529267c44810bf2019c545954fe7 adds the missing required-binding refusal
+to existing shared require_current; no new protocol or consumer framework. Three
+regressions cover legacy-shaped stripped proof, owner-file loss and empty map.
+Workers do not initialize/publish; delivery returns uncertain without send;
+descriptor/proof bytes stay unchanged. The unchanged reproduction now exits1
+at worker creation with typed missing-binding refusal; regression separately
+checks delivery after refusal. Existing legacy/user-stop cases remain covered.
+
+151 focused/1408 full macOS3.12.13 pass; lint/format/workflows/build/29dist and
+11wheel/12sdist byte comparisons pass. Original review evidence preserved.
+[Exact correction and reproduction](correction-r3/README.md),
+[verification](correction-r3/verification.json). No native/client/capability/
+pin/dependency/current-spec changes. Independent acceptance remains required.
+
+Final LinuxARM3.12.12 exact product run also passes1408 tests; actual branch
+85.8469% macOS/86.0402% Linux. Network-none/no-mounts bounded container removed.
+All own checks ended; owner LICENSE remains untouched and unstaged.
