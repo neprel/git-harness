@@ -1,0 +1,147 @@
+// Private native TUI/Core bridge. No installation or public capabilities yet.
+import { createEffect, createRoot } from "solid-js"
+import { randomUUID } from "node:crypto"
+import { realpathSync } from "node:fs"
+import type { Context } from "@opencode/plugin/tui"
+
+type Enrollment = { transaction_id: string; owner: { key: any; agent_id: string; runtime_id: string }; responder: any }
+type Receipt = { descriptor: any; enrollment: Enrollment }
+type Activation = { token: string; session_id: string; retired: boolean; key?: any; enrollment?: Enrollment; receipt?: Receipt }
+type Options = {
+  target: string
+  launchDirectory: string
+  helper: readonly string[]
+  observe?: (event: string, value: any) => void
+}
+
+export function registration(context: Context, options: Options) {
+  const launch = realpathSync(options.launchDirectory)
+  const target = options.target
+  const setup = randomUUID()
+  const known = new Map<string, Activation>()
+  let current: Activation | undefined
+  let disposed = false
+  let chain = Promise.resolve()
+  const observe = options.observe ?? (() => {})
+  const same = (a: any, b: any) => JSON.stringify(a) === JSON.stringify(b)
+  const captured = (a: Activation) => ({ target, launch_directory: launch, pid: process.pid,
+    setup, token: a.token, session_id: a.session_id })
+  const isCurrent = (a: Activation) => {
+    const route = context.ui.router.current()
+    return !disposed && !a.retired && current === a && route.type === "session" && route.sessionID === a.session_id
+  }
+  const matches = (key: any, a: Activation) => key && key.target === target &&
+    key.launch_directory === launch && key.harness === "opencode" &&
+    key.session_id === a.session_id && key.token === a.token && key.process?.pid === process.pid
+
+  async function helper(a: Activation, operation: "init" | "cleanup", enrolled?: Enrollment) {
+    if (disposed) throw Error("OpenCode registration disposed")
+    const child = Bun.spawn([...options.helper], { stdin: "pipe", stdout: "pipe", stderr: "pipe", cwd: launch })
+    const timer = setTimeout(() => child.kill(), 10000)
+    const errorText = new Response(child.stderr).text()
+    let receipt: Receipt | undefined
+    let result: any
+    try {
+      child.stdin.write(JSON.stringify({ operation, context: captured(a), ...(enrolled ? { enrollment: enrolled } : {}) }) + "\n")
+      await child.stdin.flush()
+      const reader = child.stdout.getReader()
+      let bytes = ""
+      let count = 0
+      while (true) {
+        const chunk = await reader.read()
+        if (chunk.done) break
+        bytes += new TextDecoder().decode(chunk.value)
+        if (bytes.length > 65536) throw Error("OpenCode helper frame exceeds limit")
+        while (bytes.includes("\n")) {
+          if (++count > 32) throw Error("OpenCode helper request limit")
+          const end = bytes.indexOf("\n")
+          const message = JSON.parse(bytes.slice(0, end))
+          bytes = bytes.slice(end + 1)
+          if (message.operation === "error") throw Error(message.reason)
+          if (message.operation === "result") {
+            if (operation === "init") {
+              receipt = message.receipt
+              if (!receipt || !a.enrollment || !same(receipt.enrollment, a.enrollment) ||
+                  receipt.descriptor.agent_id !== a.enrollment.owner.agent_id)
+                throw Error("OpenCode helper receipt differs from captured enrollment")
+              a.receipt = Object.freeze(receipt)
+            }
+            result = message
+            continue
+          }
+          const request = message.request
+          let reply: any
+          if (message.operation === "authorize") {
+            const invocation = request.invocation
+            const valid = matches(invocation.key, a) && invocation.responder.identity === setup &&
+              invocation.responder.process.pid === process.pid && isCurrent(a)
+            if (valid && !a.key) a.key = Object.freeze(invocation.key)
+            reply = { challenge: request.challenge, verified: valid && same(a.key, invocation.key) }
+          } else if (message.operation === "enroll" || message.operation === "verify") {
+            const enrollment = request.enrollment as Enrollment
+            const view = known.get(enrollment.owner.key.token)
+            const recognized = view && matches(enrollment.owner.key, view) &&
+              same(view.key, enrollment.owner.key) && enrollment.responder.identity === setup
+            if (message.operation === "enroll" && recognized && isCurrent(view!) && !view!.enrollment)
+              view!.enrollment = Object.freeze(enrollment)
+            const exact = recognized && same(view!.enrollment, enrollment)
+            reply = { challenge: request.challenge, enrollment,
+              state: exact ? (isCurrent(view!) ? "current" : "revoked") : "unknown" }
+          } else throw Error("unknown OpenCode helper request")
+          child.stdin.write(JSON.stringify(reply) + "\n")
+          await child.stdin.flush()
+        }
+      }
+      if (bytes || await child.exited !== 0 || !result) throw Error("OpenCode helper did not complete")
+      observe(operation, { activation: captured(a), receipt, result })
+      return receipt
+    } finally {
+      clearTimeout(timer)
+      child.stdin.end()
+      child.kill()
+      await child.exited
+      await errorText
+    }
+  }
+
+  function enqueue(a: Activation, operation: "init" | "cleanup", enrolled?: Enrollment) {
+    const work = chain.then(() => helper(a, operation, enrolled))
+    chain = work.then(() => {}, (error) => observe("refused", { operation, reason: String(error) }))
+    return work
+  }
+  const stopRoot = createRoot((dispose) => {
+    createEffect(() => {
+      const route = context.ui.router.current()
+      const sid = route.type === "session" ? route.sessionID : undefined
+      if (sid === current?.session_id) return
+      if (current) {
+        current.retired = true
+        observe("retired", { activation: captured(current), enrollment: current.enrollment })
+      }
+      current = undefined
+      if (!sid || disposed || known.size >= 128) return
+      current = { session_id: sid, token: randomUUID(), retired: false }
+      known.set(current.token, current)
+      observe("activation", captured(current))
+      void enqueue(current, "init").catch(() => {})
+    })
+    return dispose
+  })
+  return {
+    repeat: () => current ? enqueue(current, "init") : Promise.reject(Error("no current session")),
+    // Capture before any caller delay; never resolve today's owner for an old callback.
+    captureCleanup: () => {
+      const a = current
+      const enrolled = a?.receipt?.enrollment
+      return () => a && enrolled ? enqueue(a, "cleanup", enrolled) : Promise.reject(Error("no enrolled activation"))
+    },
+    settled: () => chain,
+    dispose: () => {
+      if (current) current.retired = true
+      disposed = true
+      current = undefined
+      stopRoot()
+      // Native quit ordering is not verified. No asynchronous cleanup claim.
+    },
+  }
+}

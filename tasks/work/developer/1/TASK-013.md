@@ -260,3 +260,15 @@ fixtures alone, no weakening of common checks to make native tests pass.
 Return the concrete native integration and evidence to reviewer/1. Independent
 review remains required, with no extra owner approval for routine implementation
 within already approved CHANGE-004 and this clarified scope.
+
+
+### Bridge source checkpoint; manager redirected to cleanup scope
+
+TASK-023 accepted0f93f87, dependency satisfied. Started clarified minimal owned-
+pipe bridge source: native captured route/token, ephemeral Python Core helper,
+final enrollment/receipt and immutable delayed cleanup. Before any native run,
+manager redirected developer to source-only TASK-024 GC assessment. Unverified
+drafts preserved at probes/TASK-013/registration-draft/; they are not product
+code or verified native behavior. Only Python import/Ruff checks ran; no tests,
+TS compilation or native behavior verified. Public adapter/plugin/capabilities
+unchanged. Pause this integration until manager resumes it after cleanup work.

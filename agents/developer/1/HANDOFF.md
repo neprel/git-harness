@@ -596,3 +596,20 @@ ownership, stale callbacks, bounded I/O and independent history guards stay.
 
 R3 evidence checkpointc17a74f414f872059d00940e36683a89f2a6be68.
 Corrected submission: tasks/review/reviewer/1/TASK-023.md.
+
+
+## CURRENT: common accepted, native bridge paused for cleanup priority
+
+Reviewer accepted TASK-023 at0f93f87, tasks/done/developer/TASK-023.md. Original
+reviewer/new thread remains01a220e2-cf30-7a21-bd3d-cc2b16bdf087. All prior checks
+ended and LICENSE preserved. Manager clarified minimal TASK-013 owned native
+pipe bridge; source drafts started, then owner redirected to manual old-worker
+GC. Manager explicitly requested pause at source-only boundary and no GC product
+changes before recorded scope/CLI. No native client launched.
+
+Unverified registration.py/.ts moved OUT of works/ to
+probes/TASK-013/registration-draft/ (source checkpoint only; import/Ruff only,
+no tests/TS/native proof). Public adapter/plugin/common/caps unchanged. Old
+source-only97c9dba plan superseded by TASK-013 clarified scope. GC source-only
+assessment uses existing process worker proof/records, psutil PID/birth/cmdline
+and held-lease checks; manager decides CLI/scope. Do not expand auth research.
