@@ -476,14 +476,12 @@ def test_context_home_alias_change_is_not_silently_followed(tmp_path):
         storage.read(ReadHistoryRequest(native, 10), source.environment)
 
 
-def test_context_encoder_refuses_another_harness_and_relative_launch(tmp_path):
+def test_context_encoder_refuses_another_harness(tmp_path):
     from git_harness.harnesses.codex import read_context
 
     native = storage.materialize(request(tmp_path)).session
     with pytest.raises(HistoryConflict):
         read_context.encode(replace(native, harness="other"), tmp_path)
-    with pytest.raises(HistoryConflict):
-        read_context.encode(replace(native, launch_directory=Path("relative")), tmp_path)
 
 
 @pytest.mark.parametrize("context", [1, b"{}", {}])
@@ -494,3 +492,20 @@ def test_nonstring_context_is_not_an_ambient_read_request(tmp_path, context):
             ReadHistoryRequest(replace(native, history_context=context), 10),
             request(tmp_path).environment,
         )
+
+
+def test_origin_capture_preserves_existing_launch_directory_alias_support(tmp_path):
+    from git_harness.harnesses.codex import read_context
+
+    launch = tmp_path / "real-work"
+    launch.mkdir()
+    alias = tmp_path / "alias-work"
+    alias.symlink_to(launch, target_is_directory=True)
+    source = replace(request(tmp_path), launch_directory=alias)
+    native = storage.materialize(source).session
+    context = json.loads(native.history_context)
+    assert context["launch_directory"] == str(launch.resolve())
+    assert native.launch_directory == alias
+    assert read_context.home(native) == storage.native_home(source.environment)
+    result = storage.read(ReadHistoryRequest(native, 10), {})
+    assert result.projection == source.projection

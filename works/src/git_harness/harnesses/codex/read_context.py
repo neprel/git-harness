@@ -24,7 +24,7 @@ def encode(native, home):
         "harness": "codex",
         "client_version": VERSION,
         "session_id": session_id(native.session_id),
-        "launch_directory": str(_path(str(native.launch_directory))),
+        "launch_directory": str(_path(str(native.launch_directory.resolve()))),
         "home": str(_path(str(home))),
     }
     return json.dumps(record, sort_keys=True, separators=(",", ":"))
@@ -46,7 +46,7 @@ def home(native):
             or native.harness != "codex"
             or record["client_version"] != VERSION
             or session_id(record["session_id"]) != native.session_id
-            or _path(record["launch_directory"]) != native.launch_directory
+            or _path(record["launch_directory"]) != native.launch_directory.resolve()
         ):
             raise HistoryConflict("Codex history origin differs from the selected source")
         return _path(record["home"])
