@@ -306,3 +306,17 @@ All own checks/container ended; owner AGENTS/LICENSE edits preserved. Request
 original reviewer/1's component assessment, not full-task acceptance. Task stays
 assigned/incomplete; public registry/caps/config, external check/send, native
 writer/recovery/reload/automatic quit gates remain unclaimed.
+
+### Independent private Core bridge assessment, reviewer/1
+
+Exact product `3ecf991`/evidence `d1e0773` qualified observations verified; no
+correction requested. One unchanged pinned native LinuxARM replay passes real
+Core init/repeat label, old-revoked A→B new label, delayed immutable old callback
+refusal, TUI0/backend-retained then server0, provider0 and full audit/cleanup.
+Independent1441 macOS portable tests and Ruff/format pass; all52 native product
+hashes match exact commit. [Assessment and evidence](../../../../probes/TASK-013/core-bridge-review/review.md).
+Private component only: no public capability/config/external check/send/admission/
+quit-cleanup/history-writer/reload/race/platform acceptance. Task stays assigned
+and incomplete; original failures and native limits preserved. Reviewer checks
+and container ended; developer native resource released. AGENTS.md/LICENSE
+and peer work untouched.
