@@ -60,7 +60,7 @@ Exact git archive exported to `/tmp/git-harness-review-TASK-024`.
 Independent macOS CPython3.13 full locked suite: **1432 passed**, one deliberate
 native deselection,8 warnings, actual branch **85.57046980%**.
 [Full log](full-portable.log), [coverage](coverage.json). Ruff/format pass,
-120 files formatted. Full suite includes the actual CLI removed-registration
+121 files formatted. Full suite includes the actual CLI removed-registration
 smoke, but misses a launcher parent.
 
 Independent exact-revision Docker LinuxARM/Python3.12.12: **1432 passed**, actual
