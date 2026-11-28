@@ -32,12 +32,15 @@ Evidence and independent concrete assessment:
    its request/result types. Ordinary foreground OpenCode retains its native
    service lifecycle; Core does not add a managed-service startup phase.
 2. For each required known native reference, the owning adapter checks its exact
-   captured view/backend process identities and the saved origin's native service
-   registration. Positively ended known processes together with positively absent
-   or ended matching registered replacement permit an offline result for that
-   known reference. A live verified replacement uses existing fresh activity
-   checks. Live/unknown relevant processes, unverified/malformed native state and
-   missing origin remain uncertain. A temporary helper's empty activity map alone
+   captured view/backend identities and the saved origin's native service
+   registration. Preserve existing view eligibility and local-owner refusals;
+   positive view revocation alone does not prove writer inactivity. Positively
+   ended known backend processes together with positively absent or ended matching
+   registered replacement can establish backend inactivity for that reference.
+   A live verified replacement uses existing fresh activity checks. An unknown
+   or rejected discovery result alone is not positive absence. Unverified relevant
+   identities, malformed/unreadable native state and missing origin remain
+   uncertain. A temporary helper's empty activity map alone
    never proves another writer inactive. No arbitrary all-client census is added.
 3. Actual history operations may use the reference's official --standalone
    export/import path after required activity checks. Bind the command to the
@@ -68,7 +71,7 @@ No persistent managed service, daemon or registry is introduced by a history rea
 ## Preserved requirements and limits
 
 Exact selected binding/proof validation, per-target locking, all distinct known
-retained-writer checks, history pins and final launch comparisons still apply.
+   retained-writer checks, history pins and final launch comparisons still apply.
 The normal run must verify saved SID/history before opening the receiving TUI;
 no silent fresh-session fallback or retry of an unknown native write. An offline
 result for one known reference does not waive the other required writer checks.
