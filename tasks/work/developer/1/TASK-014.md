@@ -142,3 +142,16 @@ This verifies a controlled native observation, not a general accepted receipt.
 Exact final script/results and initial descriptive-label correction retained in
 findings; two fixed calls, normal quit, all audit/provenance/cleanup checks pass.
 No native work remains active; no stale send, product/common or capability edit.
+
+### Independent private codec assessment, reviewer/1, round 1
+
+Correction required at product1c8cc22/evidence50d6fff: R1 generated native tool
+IDs collide with preserved literals from another source. Six valid portable
+events serialize to three calls/two distinct IDs; own decode refuses ambiguous
+identity. [Concrete reproduction and verification](../../../../probes/TASK-014/codec-review/review.md).
+Independent1295 portable checks and Ruff pass, actual branch86.500888%; existing
+tests miss R1. Hardened-module/fixture/native provenance checked; no native replay
+of known-broken component. Allocate a collision-free native ID namespace and add
+regression, then return a separate immutable component checkpoint to original
+reviewer/1. Task stays assigned/incomplete; prior reload verdict and separate
+admission616d7de evidence unchanged. LICENSE and peer WIP preserved.
