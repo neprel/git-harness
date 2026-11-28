@@ -83,3 +83,11 @@ old A2 getter remains callable after reload/new factory. Exact source reload
 omits old-runner invalidate. Keep this counterexample and original trust-wait
 failure; no lifecycle authority/support claim or shared guard relaxation.
 Findings specify unexecuted final provider-port assertion and all other limits.
+
+Manager follow-up to counterexample `a78ed22`: preserve failed runs unchanged.
+At a safe boundary, run a separate bounded diagnostic that explicitly expects
+the observed missing reload invalidation and completes final provider-port
+audit and cleanup checks. Commit exact evidence for original reviewer
+falsification; no lifecycle acceptance follows. Do not use the readonly native
+guard alone as per-extension authority or test stale side-effect/inference APIs.
+Independent private history/receipt work remains authorized under prior scope.

@@ -367,3 +367,7 @@ Manager reviewed source checkpoint `36e13e3` and matching unchanged lock/JS entr
 ## TASK-013 independent evidence verdict and native resource release
 
 Reviewer verdict `faf28c3` independently reproduces exact `b433be6` controls and adds actual native-peer on-wire stale/mismatched/duplicate acknowledgement refusals. No correction to qualified evidence is required. This does not accept an adapter, lifecycle mutation authority or common contract; TASK-013/018 stay incomplete. Both reviewer containers are removed and backends exited0. Developer/1 was notified that TASK-014 native testing may now proceed under its approved selector and unchanged isolation/audit requirements.
+
+## TASK-014 reload counterexample
+
+Checkpoint `a78ed22` records an actual same-process Pi reload where an old extension getter remains callable after a new factory, despite stale getters throwing after session replacement. This falsifies the proposed readonly guard as per-extension reload authority. Original probe stays failed with final provider-port assertion unexecuted. Manager requested a separate bounded negative diagnostic completing audit/cleanup and an immutable review checkpoint; no shared guard/public capability change or lifecycle acceptance.
