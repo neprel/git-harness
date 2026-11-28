@@ -25,16 +25,24 @@ the exact canonical file selected by Core, separately from the native cwd; this
 private startup selection grants no ownership authority. The helper pins the installed package bytes.
 Default and overridden names, a regular project and two nested role directories
 were tested with one root plugin and no nested copies. Configure the shared
-project root; outside that project's discovery, run config in the launch directory.
+project root; outside that project's discovery, run `git-harness config --harness opencode`
+in the actual launch directory. OpenCode2.0.23 finds a Git/Hg project boundary;
+without one, its project-local plugin lookup starts at the launch cwd. A non-Git
+root launch with local config is verified. Non-Git nested launches do not inherit
+an arbitrary ancestor's plugin; they need the local setup above. A shared plugin
+inside the verified project boundary needs no per-directory copy.
 The client must be 2.0.23 and retain its normal plugin trust requirements.
 
 Public checks verify the captured native view and independent backend activity.
 Shell `init` cannot reconstruct the plugin's owned enrollment channel from a
 manual session ID. Native queued send is also verified on Linux ARM64, including
 idle/busy admission and uncertainty when the view retires after the actual receipt.
-An installed Linux first-start `run` with an explicit registration file is verified,
-including its native parent binding and fresh public check. Remaining launch/resume
-cases are still under verification. History and macOS integration remain unsupported.
+Installed Linux first-start `run` is verified for two explicit files with one cwd,
+default names and a custom non-JSON FILE in nested project directories. Each has
+native parent binding, fresh public check and actual Core message delivery.
+Saved-session resume is still under verification: a preview after view exit with
+the backend alive reports unknown and preserves the existing launch guard.
+History and macOS integration remain unsupported.
 For managed native services, backend API access uses the private native Service.Info
 from the captured backend's own profile, matched to its exact PID, URL and version.
 Its password stays in memory; registration and ownership records contain no credential.

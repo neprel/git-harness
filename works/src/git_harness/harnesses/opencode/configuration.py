@@ -55,6 +55,9 @@ def configure(request):
         (
             "OpenCode integration is verified on Linux only; native plugin trust is required.",
             "The shared project plugin registers each native launch directory independently.",
+            "OpenCode inherits project plugins within its Git/Hg project boundary. "
+            "If this config is outside native discovery, run git-harness config --harness opencode "
+            "in the actual launch directory.",
             "TUI quit cleanup is not guaranteed; use git-harness stop to reconcile triggers.",
         ),
     )
