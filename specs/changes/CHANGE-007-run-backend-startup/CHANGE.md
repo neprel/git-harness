@@ -1,6 +1,6 @@
 # CHANGE-007: Start a required native backend during actual run
 
-Status: proposed; owner approval pending. No implementation authorization.
+Status: proposed; under reassessment against session-migrate reuse. Owner approval pending. No implementation authorization.
 Manager: manager/1. Reviewer: reviewer/1. Related work: TASK-013.
 Date: 2026-11-28.
 
@@ -93,6 +93,13 @@ required work. After related implementation and independent acceptance, synchron
 current specifications and archive this change with the same identifier.
 
 ## Review and approval record
+
+Owner requested reinspection and reuse of session-migrate's ready migration,
+import/export and storage mechanisms before deciding this proposal. Manager,
+developer and reviewer are comparing its official standalone CLI orchestration
+with the proposed shared startup operation. Earlier source verification below
+is preserved; it does not establish that this operation is the simplest solution.
+No owner approval has been given for CHANGE-007.
 
 The source-level candidate has independent assessment linked above. This concrete
 change requires reviewer verification and owner approval before implementation.
