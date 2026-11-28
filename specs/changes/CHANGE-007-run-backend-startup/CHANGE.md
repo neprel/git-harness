@@ -1,98 +1,110 @@
-# CHANGE-007: Start a required native backend during actual run
+# CHANGE-007: Reuse scoped native CLI for cold history
 
-Status: proposed; under reassessment against session-migrate reuse. Owner approval pending. No implementation authorization.
+Status: revised proposal; owner approval pending. No implementation authorization.
 Manager: manager/1. Reviewer: reviewer/1. Related work: TASK-013.
 Date: 2026-11-28.
 
-## Problem and evidence
+## Problem and corrected source assessment
 
-FEATURE-002 R4 and FEATURE-005 R5 require saved-session run with verified history.
-OpenCode's official history API needs a running backend. Current Core checks
-history/activity before asking the adapter for its launch plan, so a saved run
-cannot reach the native startup when its backend is stopped. Official CLI export
-can start a service and is not a read-only workaround.
+FEATURE-002 R4 and FEATURE-005 R5 require saved-session run and history continuity
+when the former backend has ended. Our first proposal introduced START_BACKEND
+before history checks. Owner requested reuse of session-migrate before deciding.
+Independent reinspection found an existing route: pinned/current session-migrate
+fefb719 uses official session export/import --standalone with a temporary scoped
+backend. A new common startup operation is not established as necessary.
 
-Source findings: probes/TASK-013/backend-startup/source-findings.md.
-Independent assessment: probes/TASK-013/backend-startup-review/assessment.md.
-CHANGE-006 retained history origin and recovery context but explicitly did not
-authorize startup. Existing live-backend and same-harness restoration proofs stand.
+Reuse conversion.py load_opencode_session, install_opencode_artifact and their
+export/import helpers, preserving required MIT notices. They export to a regular
+private file, import the public transfer bundle and verify with official export.
+For OpenCode the reference reads SQLite session metadata only; it does not read
+message tables or write the shared database directly. Existing adapted codecs
+and already-accepted history work remain; do not implement duplicate converters.
 
-## Proposed interface and ordering
+Evidence and independent concrete assessment:
+- probes/TASK-013/backend-startup-review/upstream-reassessment.md
+- probes/TASK-013/backend-startup-review/reuse-first-candidate.md
+- probes/TASK-013/backend-startup/source-findings.md (earlier conclusions qualified
+  by the upstream reassessment and candidate above).
 
-Add one optional START_BACKEND capability and start_backend adapter operation:
+## Proposed bounded behavior
 
-```
-BackendStartRequest(launch: LaunchRequest,
-                    references: tuple[NativeSession, ...], timeout: float)
-BackendStartResult(started: bool)
-```
+1. Keep existing adapter operations. Do not add START_BACKEND, start_backend or
+   its request/result types. Ordinary foreground OpenCode retains its native
+   service lifecycle; Core does not add a managed-service startup phase.
+2. For each required known native reference, the owning adapter checks its exact
+   captured view/backend process identities and the saved origin's native service
+   registration. Positively ended known processes together with positively absent
+   or ended matching registered replacement permit an offline result for that
+   known reference. A live verified replacement uses existing fresh activity
+   checks. Live/unknown relevant processes, unverified/malformed native state and
+   missing origin remain uncertain. A temporary helper's empty activity map alone
+   never proves another writer inactive. No arbitrary all-client census is added.
+3. Actual history operations may use the reference's official --standalone
+   export/import path after required activity checks. Bind the command to the
+   exact selected native origin/effective database and requested receiving profile;
+   never substitute a different caller profile or invent missing saved roots.
+   Retain bounded process cleanup, version/SID/cwd/prefix and post-read origin
+   checks. Export stdout goes to a private regular file, as in the reference.
+4. Preserve CHANGE-006 context, imported-prefix receipt, candidate recovery and
+   no-duplicate-write behavior. A saved imported checkpoint must support verified
+   scoped CLI readback when its former backend is gone. Reuse existing public
+   bundle/API codecs and loss accounting. In-memory history remains limited to
+   the exact original live instance. Generic CLI failure is not MissingHistory;
+   absence must retain an independently supported exact native attestation.
+5. Native standalone initialization can create directories, WAL state or run
+   migrations. Preserve strict non-mutating preview: add dry_run: bool = False
+   to existing ReadHistoryRequest and propagate existing SyncRequest dry-run
+   state through every relevant read/recovery path. If required cold reading
+   would initialize native state, preview reports uncertainty before invoking it.
+   Existing verified live-backend read-only previews may continue. Preview never
+   imports. Do not treat the flag as ownership authority or hide it in opaque
+   context/environment. No new LaunchRequest or persisted profile fields.
 
-Reuse existing canonical registration path, launch directory/environment, saved
-SID and typed native references. Pass only references belonging to the selected
-adapter. No new LaunchRequest/profile fields or persisted setup record. Adapters
-without the capability keep their existing path. Advertising it without an
-implementation fails explicitly. The result acknowledges setup/no-op only; it
-does not attest history, inactivity, registration or CURRENT authority.
+This explicitly revises CHANGE-006's blanket no-start-read boundary only for
+bounded temporary official CLI history operations in actual authorized commands.
+Probe/send do not launch native services, and preview does not initialize them.
+No persistent managed service, daemon or registry is introduced by a history read.
 
-Actual interactive run fixes selection under the existing launch lease and
-validates descriptor-keyed predecessor proof, local owner and outstanding launch
-intent before calling this bounded operation. Retain exact descriptor/proof/history
-pins across the call. Place the call before native guard/read operations requiring
-the backend. After setup, reread and compare those pins and perform every existing
-guard, synchronization, native prefix/activity and final locked pre-spawn check.
-Preserve lock ordering; if a lock is released over setup, exact post-call comparison
-is required. Concurrent changes or unknown setup do not permit TUI launch or a
-fresh-session fallback. Core must not repeat an official startup invocation whose
-outcome is uncertain. The native command's own bounded internal behavior is not
-changed by this rule.
+## Preserved requirements and limits
 
-Read, probe, sync, configure, pure launch planning and run --print do not invoke
-startup. Preview may report uncertainty when a stopped backend prevents required
-verification. A service started by actual run may remain after later validation
-fails; report that outcome and retain normal native service ownership. Existing
-stop semantics do not change.
+Exact selected binding/proof validation, per-target locking, all distinct known
+retained-writer checks, history pins and final launch comparisons still apply.
+The normal run must verify saved SID/history before opening the receiving TUI;
+no silent fresh-session fallback or retry of an unknown native write. An offline
+result for one known reference does not waive the other required writer checks.
+Do not upgrade old unknown-origin records or relax unrelated native guards.
 
-## OpenCode implementation boundary
-
-Use the pinned official native service-start operation inside its package. Before
-starting, determine the requested backend mode/profile and effective native
-ServiceConfig env overlay using verified native rules. In particular, a profile
-requesting standalone behavior must not silently receive a managed service.
-For saved history, require the selected
-service-file/effective database to match its known origin. Unknown/mismatched
-routing refuses before startup; do not overwrite user configuration or use guessed
-caller defaults to reconstruct missing origin. For a fresh profile, validate its
-requested routing and verify the actual resulting service before TUI launch.
-
-After setup, independently verify the actual service identity, mode/version and
-effective origin, then ordinary SID/history/activity proofs. CLI success alone
-does not verify resume. Existing live services are not stopped or replaced.
-
-This bounded operation starts the selected requested matching profile only. All
-required retained-writer checks still run, including distinct references for the
-same SID. Do not auto-start unrelated retained profiles or discard unverifiable
-references. Different-profile and old v1 unknown-origin cases remain explicit
-unfinished support, not permanent exclusions from the existing requirements.
-
-No daemon, registry, lifecycle framework, credential snapshot or public option is
-introduced. No origin fields are reserved for future arbitrary profile startup.
+Conflicting or unverifiable caller/native configuration and missing context stay
+explicit incomplete support. Do not claim arbitrary profile reconstruction.
+macOS and different-harness routes remain required separate work; this change
+alone does not complete TASK-013. No paid inference or new dependency is needed.
 
 ## Verification and lifecycle
 
-After owner approval, verify the optional shared contract and native profile
-selection, including configuration overrides, before claiming implementation.
-Use the existing isolated pinned-native foundation for a bounded actual stopped
-matching backend -> actual run startup -> same saved SID/prefix (or verified
-canonical restore) -> receiving TUI/new-turn proof. Verify preview/read/probe/sync
-do not start services; mismatch/unknown routing refuses before startup; an existing
-live service is preserved; busy/unknown retained writers block; changed pins after
-setup prevent TUI launch; timeout never becomes fresh fallback.
+After owner approval, verify exact upstream/native process cleanup and origin
+routing, known-process/replacement combinations, malformed state and preview-flag
+propagation. Test imported receipt/prefix recovery without a live former backend,
+all retained-writer busy/unknown refusals and no duplicate import. Use one bounded
+pinned native proof for stopped managed backend -> scoped cold read/import as
+needed -> ordinary Core run -> saved/restored context and new turn. Verify no
+helper survives its command and strict preview has no native initialization.
+Do not repeat completed campaigns without a concrete changed concern.
 
-macOS, different-harness routes and complete TASK-013 acceptance remain separate
-required work. After related implementation and independent acceptance, synchronize
-current specifications and archive this change with the same identifier.
+After related implementation and independent acceptance, synchronize current
+specifications and archive with the same CHANGE-007 identifier. Approval of this
+revised proposal, not the superseded START_BACKEND design, is required first.
 
 ## Review and approval record
+
+The reuse-first candidate has independent source assessment linked above. This
+revised document awaits reviewer verification and owner approval. The owner's
+request to inspect/reuse session-migrate did not approve the earlier proposal.
+
+## Historical review of superseded START_BACKEND proposal
+
+The following earlier source-review records are preserved for history. They do
+not verify or approve the revised proposal above.
+
 
 Owner requested reinspection and reuse of session-migrate's ready migration,
 import/export and storage mechanisms before deciding this proposal. Manager,
