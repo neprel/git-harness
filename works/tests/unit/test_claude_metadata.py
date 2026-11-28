@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 
-from git_harness.errors import ExitCode, GitHarnessError
 from git_harness.harnesses.claude import metadata
 
 SID = "10000000-0000-4000-8000-000000000000"
@@ -49,10 +48,9 @@ def observe(published):
 
 
 def unknown(published):
-    with pytest.raises(GitHarnessError) as error:
+    with pytest.raises(metadata.MetadataUnknown) as error:
         observe(published)
-    assert error.value.code == "claude_metadata_unknown"
-    assert error.value.exit_code == ExitCode.UNCERTAIN
+    assert str(error.value) == "Claude native metadata cannot be verified"
 
 
 def test_idle_and_busy_observations_are_read_only(published):
@@ -163,7 +161,7 @@ def test_process_birth_changes_are_unknown(published, monkeypatch):
 @pytest.mark.parametrize("timeout", [0, -1, True, float("nan"), float("inf")])
 def test_invalid_budget_is_unknown(published, timeout):
     home, cwd, _, _ = published
-    with pytest.raises(GitHarnessError):
+    with pytest.raises(metadata.MetadataUnknown):
         metadata.observe(home, 42, SID, cwd, timeout)
 
 
@@ -178,7 +176,7 @@ def test_linux_process_snapshot_refuses_foreign_executable(monkeypatch):
         return
     from time import monotonic
 
-    with pytest.raises(GitHarnessError):
+    with pytest.raises(metadata.MetadataUnknown):
         metadata._process(os.getpid(), monotonic() + 5)
     checksum = hashlib.sha256(Path("/proc/self/exe").read_bytes()).hexdigest()
     monkeypatch.setattr(metadata, "_EXECUTABLE_HASHES", {checksum})

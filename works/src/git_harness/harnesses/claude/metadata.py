@@ -18,7 +18,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from ...errors import ExitCode, GitHarnessError
+from ...errors import GitHarnessError
 from .history import _json, session_id
 
 VERSION = "2.1.295"
@@ -26,10 +26,12 @@ _EXECUTABLE_HASHES = frozenset({"cfb9dc1332fb6f92a683f835823e91b3179a803398ca785
 _LIMIT = 65536
 
 
+class MetadataUnknown(Exception):
+    """The private native observation cannot establish the requested identity."""
+
+
 def _unknown():
-    return GitHarnessError(
-        "claude_metadata_unknown", "Claude native metadata cannot be verified", ExitCode.UNCERTAIN
-    )
+    return MetadataUnknown("Claude native metadata cannot be verified")
 
 
 def _budget(deadline):
@@ -184,6 +186,4 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
     except (OSError, ValueError, IndexError, TypeError, RecursionError) as error:
         raise _unknown() from error
     except GitHarnessError as error:
-        if error.code == "claude_metadata_unknown":
-            raise
         raise _unknown() from error
