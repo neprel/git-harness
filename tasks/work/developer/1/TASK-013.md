@@ -1335,3 +1335,18 @@ and62wheelruntimefiles; embeddedchild/observer/source match. [Preflight](../../.
 Optionalconfigabsence corrected, synthetic-source preview explicitlyregistered.
 No source/fixtureblocker for alreadycoordinated singleboundednative run after
 completed checks; nativeclear. Preflight only, no nativeexecution/fulltaskacceptance.
+
+### CHANGE007 actual cold native oracle submission
+
+Final631e098/capsule7ac6ccf6 installedLinuxARM nativecoldoracle PASS,
+[findings/reproduction](../../../../probes/TASK-013/backend-startup/implementation/findings.md).
+Strictcoldpreview noinit/nohelper; actualcoldexport no persistentservice/helper;
+receivingprofile mismatch refusedbeforehelper. Oneactualcoldimport interrupted
+aftercandidate persistence ->strictpreview5 ->freshprocessaliasrecover0 once with
+SAMEreceipt/sourceunchanged. OrdinaryCore sameSID resumesoldcontext underfresh
+PID/token/label and nativeforegroundnormally startsreplacement. Newturn preserves
+nativeprefix andcanonical+2, oldactivationUNKNOWN. BothTUI0/serviceStop0; provider3
+(initial2+explicitnew1), infrastructure0; audit/denials/rm pass. Exact62runtime
+source/wheel/nativesourcehashes match. No realcredentials/paidtokens/provider used.
+Originalreviewer boundedcomponent assessment requested; native resourceCLEAR,
+no further campaign. FullTASK013/018/Mac/differentharness routes remainopen.

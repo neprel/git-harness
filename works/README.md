@@ -42,7 +42,11 @@ imports use a fresh session on a verified running managed service, with exact
 readback, projection/loss accounting and durable candidate recovery. Installed
 CLI import/recovery and a receiving native TUI with prior context plus a new turn
 are verified with a synthetic source; this does not establish a native cross-harness
-Core migration. Startup without a matching backend, macOS native integration and the full acceptance matrix are
+Core migration. With positively ended known backends, actual history commands can
+use bounded native standalone helpers for the exact saved persistent database;
+strict cold previews refuse before native initialization. Core run after a normal
+backend stop is verified to resume the same SID and prior context, with a new
+turn and normal native service startup. macOS native integration and the full acceptance matrix are
 unfinished. See [configuration](docs/configuration.md) for the exact scope and
 TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
 

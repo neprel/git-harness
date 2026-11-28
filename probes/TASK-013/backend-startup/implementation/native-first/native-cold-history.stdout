@@ -1,0 +1,17 @@
+{
+  "forced_tui": false,
+  "cases": [],
+  "first_exit": 0,
+  "cold_preview_no_initialization_or_native_command": true,
+  "official_cold_export_no_managed_service_or_helpers_left": true,
+  "profile_mismatch_refused_before_helper": true,
+  "actual_cold_import_candidate_alias_recovery_once": true,
+  "infrastructure_inference_delta": 0,
+  "same_sid": "ses_ddc7b25f2ffeaDyasesqX1q2kx",
+  "fresh_label_and_activation": true,
+  "old_prefix_preserved_and_one_new_turn": true,
+  "second_exit": 0,
+  "normal_native_foreground_started_replacement": true,
+  "result": "passed",
+  "native_service_stop_exit": 0
+}

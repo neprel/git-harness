@@ -6,20 +6,30 @@ native compatibility requires adapter-specific verification; synthetic tests
 establish only the common contract. Linux OpenCode 2.0.23 reads and fresh imports
 have bounded installed-wheel evidence; full native route acceptance remains open.
 
-OpenCode imports require an already-running verified managed service in the
+OpenCode imports prefer an already-running verified managed service in the
 requested profile. They create a fresh session through its official API, verify
 the actual native prefix and retain a noncredential origin/prefix/projection
 receipt. Timestamp additions and other transformations are reported as losses.
 A known returned candidate can recover without another write; an unknown import
-outcome stays pending and is not retried. Reads, previews and imports do not start
-a service. Installed public CLI import/recovery and receiving TUI continuation
+outcome stays pending and is not retried. When the known persistent backend and
+its named replacement have positively ended or are absent, actual history commands
+can use the pinned native `session export/import --standalone` CLI. These temporary
+helpers must exit with their command; history operations do not start a persistent
+managed service. The receiving profile and exact database must match the saved
+origin. Unknown processes/configuration and in-memory cold history stay uncertain.
+Strict previews, including `run --print`, refuse required cold initialization
+before invoking the native CLI. Installed public CLI import/recovery and receiving TUI continuation
 are verified with a synthetic source, not a native cross-harness Core migration.
 The pinned exact session-not-found DTO for the requested SID, bracketed by native
 health and origin checks, can attest native absence. Generic404, malformed replies
 and unavailable backends cannot. The activity query remains independent of row
 absence. An owned idle native-session deletion followed by public CLI restore to
 a fresh SID, repeat reuse and Core same-harness continuation is verified. This
-does not establish startup without a matching backend or different-harness routes.
+is separate from the verified stopped-backend path: ordinary Core run resumes the
+same saved SID and context after bounded cold verification, then the native
+foreground command starts its normal replacement service. Cold import candidate
+recovery is verified once with a synthetic source. Different-harness routes and
+macOS native integration remain unfinished.
 
 History is opt-in. Explicit `sync` (without `--dry-run`) or
 `HistoryStore.enable()` / `writer(create=True)` creates

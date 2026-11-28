@@ -88,5 +88,43 @@
     "git_harness/harnesses/pi/extension.ts": "194ff7a6f2f0ca8cbe764482ab2ed765521db4d601b7878ae16bebefd56b817d",
     "git_harness/harnesses/pi/history.py": "b69f32cec05ccd6c7b42b46522434429236bd78fa120e912aa40e3e1912d3291"
   },
-  "native_execution": "not run; original reviewer immutable preflight pending"
+  "native_execution": {
+    "directory": "native-first",
+    "result": "passed",
+    "driver": {
+      "script_sha256": "7ac6ccf61a8a2f1dabc7d69c027d0d8c959e495848acdb3cd39fa048d289fa76",
+      "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+      "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+      "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+      "mounts": [],
+      "network": "none",
+      "exit": 0,
+      "container_removed": true
+    },
+    "controller": {
+      "forced_tui": false,
+      "cases": [],
+      "first_exit": 0,
+      "cold_preview_no_initialization_or_native_command": true,
+      "official_cold_export_no_managed_service_or_helpers_left": true,
+      "profile_mismatch_refused_before_helper": true,
+      "actual_cold_import_candidate_alias_recovery_once": true,
+      "infrastructure_inference_delta": 0,
+      "same_sid": "ses_ddc7b25f2ffeaDyasesqX1q2kx",
+      "fresh_label_and_activation": true,
+      "old_prefix_preserved_and_one_new_turn": true,
+      "second_exit": 0,
+      "normal_native_foreground_started_replacement": true,
+      "result": "passed",
+      "native_service_stop_exit": 0
+    },
+    "provider_context": {
+      "requests": 3,
+      "new_turn_requests": 1,
+      "unrelated_requests": 2,
+      "new_turn_has_imported_context": true
+    },
+    "provider_rejections": [],
+    "runtime_files_match": 62
+  }
 }
