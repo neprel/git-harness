@@ -713,3 +713,15 @@ origin/qualifiers and exactLinuxarchive provenance inspected.
 No native campaign/schema/authority/newwrite change. Native history/resume/profile/
 Mac/allroute/fullTASK013 remainopen; taskwork/incomplete, nativeclear.
 No product/spec edit; AGENTS.md/LICENSE and peer work preserved.
+
+### Source-only cold-origin options assessment, reviewer/1
+
+Manager-requested draft assessed against exact1fad4b6 and pinnednative sources.
+Livebound read fits existinginterface; cold route remains unverified/incomplete.
+Minimum persisted locator must distinguish servicefile AND effective database
+(OPENCODE_DB/channel/:memory: qualify data-root-only suggestion), plus mode.
+Private responder version can cover formerenrollment subset; interruptedimport
+candidate still loses transient context and needs separate coordinated design.
+[Assessment/options](../../../../probes/TASK-013/cold-origin-review/review.md).
+Observed deadview/livebackend preview5 remains distinct from untestedcoldcase.
+No product/spec edits/nativecampaign/newpolicy/acceptance; peer draft preserved.
