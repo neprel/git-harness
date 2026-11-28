@@ -1,0 +1,40 @@
+{
+  "version": "1.4.2",
+  "purpose": "exact native source package SDK feasibility, not proof of binary embedded Bun revision",
+  "metadata_url": "https://registry.npmjs.org/bun-types/1.4.2",
+  "dist": {
+    "shasum": "8f213b0263187e4a12520a06d195b219bf8684d9",
+    "tarball": "https://registry.npmjs.org/bun-types/-/bun-types-1.4.2.tgz",
+    "fileCount": 368,
+    "integrity": "sha512-bxV1FgK7yBIzjRe5zBozIM4Bem11ZJcCXSrjWRG3YWLt8yFDePu4cLjpebO8OvPeIE9trbyPF4fuj3Cia4Fj3w==",
+    "signatures": [
+      {
+        "sig": "MEYCIQDeXuDKE/Dyc7mOvg4CFswmKzRCzDEAfDaPYp4k1cqOCwIhAID/xhDBhJgSCVYhIj8NrLcRsVd8lzTjEuy51PerXuSm",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEUCIHv2rJn5mHHKMlWkvxSlPORKYeAPk3erRSqMNWnayisXAiEAt7d9I9QBsBK2pbOb8lPqU7MOBZIrO7myW1PL8GMBVBY=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 2967599
+  },
+  "archive_sha256": "2e40d8d93343d5540979a6087943d7fd4604fecbdd02102c26a25cd6218d6240",
+  "native_execution": false,
+  "files": [
+    {
+      "path": "bun-types-1.4.2/package.json",
+      "archive_path": "package/package.json",
+      "sha256": "3a84571e93b9af8e5503ea535a5deec9b7800513250a16eab43151988f10ba74"
+    },
+    {
+      "path": "bun-types-1.4.2/bun.d.ts",
+      "archive_path": "package/bun.d.ts",
+      "sha256": "2089ccdcdfb5b2ffe365a797387a024cd69146c4ea271fa6d2b6e2079ca5c8e9"
+    }
+  ],
+  "license": {
+    "url": "https://raw.githubusercontent.com/oven-sh/bun/bun-v1.4.2/LICENSE.md",
+    "sha256": "b9caf52728691b4057e371232c221a132883198be2f3d2ddf92c90404c984b1a"
+  }
+}

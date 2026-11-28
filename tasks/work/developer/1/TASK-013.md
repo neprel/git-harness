@@ -157,3 +157,10 @@ held busy queue, rich/summary import/resume, duplicate409 and closed-server
 unknown/no launch. Earlier fixture failures are retained. This is consistency
 checking, not authenticated peer/activation/writer authority; no projection
 sidecar or missing-history attestation. Linux exact-revision check passes1216 tests, actual branch86.5924%; macOS86.3020%. All owned containers/checks ended. Lifecycle authority, authenticated peer/helper handoff, live-process unknown cleanup and logical-writer exclusion remain unproved; manager scheduling/decision coordination is required before public integration.
+
+Manager-requested source-only peer feasibility: HTTP witness listener runs in
+the real native TUI plugin (Python is its client). Exact source/SDK declares
+builtin Unix Bun.listen without a new dependency/daemon. Exact binary AF_UNIX,
+SO_PEERCRED TUI binding and immutable helper acknowledgement are unverified;
+no native control started. [Report](../../../../probes/TASK-013/peer-feasibility.md)
+bounds next experiment and retains unknown/reload/logical-writer limitations.
