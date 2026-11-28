@@ -1,7 +1,7 @@
 """Readonly replay of frozen predicate against actually exported native frame."""
 import ast,hashlib,json,re
 from pathlib import Path
-p=Path('../probes/TASK-011');raw=(p/'footer-native-controller.py').read_bytes()
+p=Path('../probes/TASK-011');raw=(p/'footer-native-controller-first-exact.py').read_bytes()
 tree=ast.parse(raw);fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='footer')
 context={'re':re};exec(compile(ast.fix_missing_locations(ast.Module(body=[fn],type_ignores=[])),'frozen-footer','exec'),context)
 frame=(p/'native-footer-first/final.txt').read_text()

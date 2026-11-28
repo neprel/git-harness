@@ -37,7 +37,7 @@ def metadata():
  return dict(zip(keys,values,strict=True))
 
 def footer(screen,sid):
- for line in screen.splitlines()[-8:]:
+ for line in screen.rstrip().splitlines()[-8:]:
   if sid in line and re.search(r'\bReady\b',line):return line
  return None
 
@@ -146,7 +146,10 @@ finally:
    except (psutil.NoSuchProcess,FileNotFoundError,ProcessLookupError):pass
   report['hook_records']=hooks()
   assert [r['payload']['hook_event_name'] for r in report['hook_records']]==['SessionStart','SessionEnd']
-  assert all(r['payload']['session_id']==report.get('session_id') for r in report['hook_records'])
+  hook_sid=report['hook_records'][0]['payload']['session_id']
+  assert hook_sid and all(r['payload']['session_id']==hook_sid for r in report['hook_records'])
+  if report.get('session_id') is not None:assert hook_sid==report['session_id']
+  report['cleanup_hook_sid']=hook_sid
  except Exception as error:report['cleanup_error']=repr(error)
  finally:
   if serverfd is not None:

@@ -1,6 +1,6 @@
 {
   "result": "passed",
-  "capsule_sha256": "d0b5f0d6f93c5363a0b188b236ff743c7fd3eb90088ef73381e123c2aecfab40",
+  "capsule_sha256": "79f6be6090868d7accd216c6521330ef075732c260e7fecd1d7a87481859b80e",
   "scope": "actual local HTTP fixture Responses counter, no native client",
   "observations": [
     {

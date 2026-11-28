@@ -8,7 +8,7 @@ is requested by this document; no product/default/capability change.
 
 ## Frozen inputs
 
-- native-footer.py / native-footer-manifest.json: capsuled0b5f0d6, controllerf6ab0f00,
+- native-footer.py / native-footer-manifest.json: capsule79f6be60, controllera82f6dd3,
   same read-only recorder0a6e2fc9. Generator verifies exact341 source archiveb6d718
   and all63 runtime files in wheel6e4. Actual source/runtime remains unchanged.
 - Explicit final image sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6.
@@ -66,7 +66,7 @@ consumes this observation; preserve it and coordinate before any additional run.
 ## Oracles and limits
 
 The footer predicate only looks for the exact full known native SID and Ready in
-one of the current pane's bottom8 rows. It is an observation predicate, **not** a
+one of the last8 content-area rows after trimming trailing blank pane padding. It is an observation predicate, **not** a
 ready-input/safe_terminal API. It does not infer composer emptiness, approval
 absence, attachments, hidden multiline input, native activation generation or
 safe message delivery. Narrow failure is unknown, not offline or writer death.
@@ -91,5 +91,26 @@ and no cleanup error; final providerdelta0. Any forced cleanup stays a failure.
 From works/, preserve existing evidence destinations:
 
 ```sh
-uv run --locked python ../probes/TASK-011/run-native-probe.py native-footer.py native-footer-first --image sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6
+uv run --locked python ../probes/TASK-011/run-native-probe.py native-footer.py native-footer-second --image sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6
 ```
+
+## Corrected same-objective attempt after retained first failure
+
+Manager separately authorized ONE corrected same-bounded observation after original
+reviewer exact changed-byte preflight. Firstd0b5/f6ab failure/native artifacts remain
+unchanged under native-footer-first/, with exact first controller/capsule/manifest/
+fixture copies retained as *first-exact* / first-manifest / first-fixture files.
+
+Only controller differences: trim trailing blank pane padding before the same
+last8-row/fullSID/Ready predicate; verify Start/End SIDs against each other and,
+when assigned, main SID, instead of failing solely because readiness did not set
+report.session_id. cleanup_hook_sid is diagnostic and confers no new authority.
+
+native-footer-correction-replay.json exercises the exact corrected predicate and
+cleanup statements on actual saved frame/report: full match, wrong-fullSID
+refusal; missing/matching main SID accepted, wrong main SID/different End SID
+refused. Native0. Original readiness replay now points at the preserved exact
+first controller and produces byte-identical prior JSON. Exact frozen Responses
+counter actualHTTP nonstream/stream smoke also passes for the corrected capsule.
+All unchanged source/wheel/image/pins/55-120 bounds/scenario/trust/normalcompletion
+and no general-ready-input claims remain. No corrected native attempt has run.
