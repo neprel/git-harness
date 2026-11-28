@@ -26,6 +26,11 @@ qualified inline tools, exact export-prefix cursors, explicit loss accounting
 and no native database, private reasoning or runtime configuration. The license
 for the adapted code follows.
 
+`src/git_harness/harnesses/pi/history.py` adapts `formats/pi.py` and `jsonl.py`
+from the same pinned revision. It uses typed portable content, an explicit
+selected leaf, physical-prefix/lineage validation and completed tool linkage;
+it excludes opaque native context and never performs native storage writes.
+
 Repository-only `tests/support/offline_provider.py`, native provisioning pin/path
 choices and the synthetic fixtures also adapt reviewed session-migrate test
 material at that revision. Their complete license is retained in

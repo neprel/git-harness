@@ -1,0 +1,55 @@
+{
+  "version": "0.80.6",
+  "codec_sha256": "fceed824558784a5c7657eb497556191cb2953045bc55c3ac8ffa4e5c0527e6f",
+  "leaf_qualification": "actual public SessionManager.open/getLeafId cold reads before and after completed native CLI; no tested transcript mutation/inference during SDK reads",
+  "files": [
+    {
+      "file": "rich-before.jsonl",
+      "source": "probes/TASK-014/native-history/codec-rich-before.jsonl",
+      "source_sha256": "706f11744bf5b775111543a7e6d41237b2808c0c087e90b59c2f9d6359344e62",
+      "sha256": "e661aeec06f339adeaa1f59c879b0a42815415e68131157532d30b3150736a33",
+      "session_id": "91cca4ac-a760-468e-9525-486be599dae7",
+      "leaf_id": "d16c8ca0",
+      "transforms": [
+        "normalize generated header.cwd to /fixture/work; compact JSONL encoding"
+      ],
+      "native_message_values_unchanged": true
+    },
+    {
+      "file": "rich-after.jsonl",
+      "source": "probes/TASK-014/native-history/codec-rich-after.jsonl",
+      "source_sha256": "43efdafff750cdf42788d5df0a63102532236c21e0be12825ac50d15ad1f1d1b",
+      "sha256": "86e0755e93a0a80dfd2aa152b3ee2c62773f5ee219dcd2bfba4c3ae4ec7befb7",
+      "session_id": "91cca4ac-a760-468e-9525-486be599dae7",
+      "leaf_id": "52a5cddc",
+      "transforms": [
+        "normalize generated header.cwd to /fixture/work; compact JSONL encoding"
+      ],
+      "native_message_values_unchanged": true
+    },
+    {
+      "file": "summary-before.jsonl",
+      "source": "probes/TASK-014/native-history/codec-summary-before.jsonl",
+      "source_sha256": "438378a0448da8354d55b12083cd717fb28dae2d59ce970617737168d3c013a5",
+      "sha256": "be1db678a65b52c790062095d0f52c2809f2525c05433ba933a79c9593267715",
+      "session_id": "1a870923-0e5f-4121-a812-c202fab8c9c1",
+      "leaf_id": "f94bccef",
+      "transforms": [
+        "normalize generated header.cwd to /fixture/work; compact JSONL encoding"
+      ],
+      "native_message_values_unchanged": true
+    },
+    {
+      "file": "summary-after.jsonl",
+      "source": "probes/TASK-014/native-history/codec-summary-after.jsonl",
+      "source_sha256": "3bed436b9b4e782d65007a002473e7f147d736d30dccce8f4230c624a457074f",
+      "sha256": "d0976e72122ef2eeff83e8567d19615a871f5e5ba490cf8087f36f3d230a89b7",
+      "session_id": "1a870923-0e5f-4121-a812-c202fab8c9c1",
+      "leaf_id": "1a70fcae",
+      "transforms": [
+        "normalize generated header.cwd to /fixture/work; compact JSONL encoding"
+      ],
+      "native_message_values_unchanged": true
+    }
+  ]
+}
