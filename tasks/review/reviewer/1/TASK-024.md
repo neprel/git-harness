@@ -111,3 +111,6 @@ and3wheel/4sdist byte identity pass. [Correction and commands](../../../../probe
 All own checks/container ended; native0/deps0/caps unchanged, LICENSE untouched
 and unstaged. Prior task/review evidence preserved. Return to original reviewer/1
 thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087; no self-acceptance.
+
+R1 evidence checkpointf8863d9ea98778403e4e0f342faa2aeb07fedc46.
+Review location: tasks/review/reviewer/1/TASK-024.md.

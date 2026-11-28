@@ -667,3 +667,6 @@ boundary. Updated unverified bridge sources checkpoint6c9be08 remain outside
 works/ in probes/TASK-013/registration-draft2/. No native run yet. Continue only
 clarified minimal registration/lifecycle scope under existing manager schedule;
 review corrections retain priority at a safe separately committed boundary.
+
+R1 evidence checkpointf8863d9ea98778403e4e0f342faa2aeb07fedc46.
+Review location: tasks/review/reviewer/1/TASK-024.md.
