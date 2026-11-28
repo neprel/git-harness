@@ -40,9 +40,13 @@ idle/busy admission and uncertainty when the view retires after the actual recei
 Installed Linux first-start `run` is verified for two explicit files with one cwd,
 default names and a custom non-JSON FILE in nested project directories. Each has
 native parent binding, fresh public check and actual Core message delivery.
-Saved-session resume is still under verification: a preview after view exit with
-the backend alive reports unknown and preserves the existing launch guard.
-History and macOS integration remain unsupported.
+Saved-session `run` is verified after normal view exit while the same captured
+backend remains alive and reports the session inactive. Preview preserves target
+proofs; the resumed native TUI loads prior context and adds a turn under a fresh
+Core activation. Busy backends and live or unknown views with lost endpoints
+still block a new launch. Linux live-backend history checkpoint/repeat and former
+session reads are verified. Native history writes, cold recovery and macOS
+integration remain unfinished.
 For managed native services, backend API access uses the private native Service.Info
 from the captured backend's own profile, matched to its exact PID, URL and version.
 Its password stays in memory; registration and ownership records contain no credential.

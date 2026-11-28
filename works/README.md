@@ -29,8 +29,10 @@ two explicit files sharing a cwd and default/custom names in nested project dire
 Linux history reads can checkpoint an enrolled session through its captured live
 backend, including a former session after a TUI view switch. An unchanged repeat
 adds no events. Unverified backend origins remain uncertain; a failed export is
-not proof of missing history. Native history writes, cold recovery and saved-session
-resume are unfinished; macOS native integration and the full acceptance matrix are
+not proof of missing history. Saved-session `run` is verified after normal view
+exit while the captured backend remains alive: the same session loads its prior
+context and accepts a new turn under a fresh Core activation. Native history
+writes and cold recovery are unfinished; macOS native integration and the full acceptance matrix are
 unfinished. See [configuration](docs/configuration.md) for the exact scope and
 TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
 
