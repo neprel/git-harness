@@ -319,3 +319,14 @@ No correction/replay needed for boundedprivateLinuxread-onlyclient observation.
 No activation/exclusivity/delivery/publiccaps/fulltaskacceptance; prior preclient
 bootstrap andpreRPCcounter failures preserved. No reviewer nativeexec/productedit,
 resourceclear. Future approvedprocess-route observations remainseparatepreflight.
+
+### Explicit embedded observation fixture, developer/1
+
+Manager authorized prepare then exact-preflight execution of TWO explicit
+--no-daemon observations (new/sameID resume) after readonly component checkpoint.
+[Exact fixture, limits and reproduction](../../../../probes/TASK-011/embedded-fixture.md).
+Capsule2115a081/controller3244083e/recorder0a6e2fc9, source341/wheel6e4/image51/
+foundation/pins/55invoke120outer unchanged. ActualLinux recorderallowlist smoke0/
+rm/native0 and localResponses stream/nonstream distinctreply smokePASS; host/proc
+smokefailure preserved. No nativeembedded execution yet; originalreviewer exact
+preflight requested. No product/defaultmode/authority/capabilities changes.

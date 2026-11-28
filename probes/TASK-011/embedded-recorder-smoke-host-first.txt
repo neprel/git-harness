@@ -1,0 +1,1 @@
+Local macOS smoke failed at recorder child success assertion, before native execution. Recorder requires Linux /proc (host /proc exists: False). No detailed child stderr was exported by the first smoke. Actual Linux smoke is required; do not replace proc metadata with mock claims.
