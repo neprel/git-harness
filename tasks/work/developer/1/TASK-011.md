@@ -710,3 +710,15 @@ stillneedsnativeinvocation/fixedtarget/backendassociation/receipt. TUIproofneede
 forterminal/CoreTUIhandoff, notallnativequeue. Smallestsourcecandidate managed
 actualhook+SID+independentlysourcedconfiguredtarget, arbitraryCoreselectedlaunch
 unsupporteduntilrealchannelproven. No mode/default/framework/native/capsapproval.
+
+### Foreground-owned native server candidate source assessment, reviewer/1
+
+[Assessment](../../../../probes/TASK-011/registration-review/review.md): pinned
+app-server --listen unix://PATH +TUI --remote unix://PATH sourcefeasible;
+perrunforehelper notpersistentcentralservice. FreshservercaninheritexactFILE,
+backendqueueavoidscomposer, supervisorstartupcapturedreceipt canfinalizewithout
+unpairedEndauthority. Concretecommands/config-cwd-home/receipt/finalizer/writer
+precheckproposal needed; Remote changesconfig semantics, serverpersistsafterTUI
+disconnect/SIGTERMdrainmustbound. ExistingCorechild/owner/lease/historychecksreuse.
+Substantialroutechange awaitsreviewedownerdecision; no implementation/native/
+mode/capsapproval/newframework. Defaultsunchanged.

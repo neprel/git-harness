@@ -218,3 +218,76 @@ No owner mode choice is necessary merely to assess that concrete source path.
 If a required feature is to be removed rather than implemented, its precise
 requirement change belongs in the existing owner approval workflow; unknown
 private validators cannot substitute for it.
+
+## Foreground-owned native server plus remote TUI candidate
+
+Manager's candidate is source-feasible; no demonstrated requirement conflict
+justifies rejecting it as a central daemon. A private foreground run helper
+supervising one native server and its TUI for that run is different from adding a
+persistent/shared Git Harness service. It is nevertheless a substantial native
+launch-route change, requiring the existing reviewed owner decision before
+implementation/public use. No such approval or native execution occurs here.
+
+Pinned CLI main.rs:577-605 accepts `app-server --listen unix://PATH`; main.rs:976
+and tui/lib.rs:470-505 accept explicit `--remote unix://PATH`. TUI treats Remote
+as a remote workspace, so set actual launch cwd explicitly and verify new/resume
+configuration/permissions/approval behavior; do not assume ordinary managed-TUI
+configuration semantics. App-server native code has foreground Unix listener and
+signal shutdown paths. Its home-wide startup lock is released after listener
+startup (lib.rs:666-674,863), not held for the whole run; no lifetime singleton
+conflict is demonstrated. Native socket binding validates private paths/refuses a
+live existing endpoint. Use an explicit per-run socket, never its implicit shared
+home default. No network listener, remote-control pairing or auth framework needed.
+
+Primary source inspected directly at360319d8:
+- https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/app-server/src/lib.rs
+  SHA256314e9b2fe129e053b8c7cf261c366a19f9df681f9bc2c7288761d695152fad2f.
+- https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/app-server-transport/src/transport/unix_socket.rs
+  SHA256a2ff08a28cb52c8a11895bb4cff41401180fb0efd0491984b77af381e7efafe3.
+Cached exact CLI/TUI and session_queue_commands.rs provide the client-side trace.
+Some initially guessed split-module paths returned404; directory lookup located
+the actual transport modules. No unavailable source is treated as inspected.
+
+Smallest plumbing boundary:
+
+- LaunchPlan executes one Codex-private foreground helper inheriting terminal I/O;
+  it starts the native server with the exact selected-file child environment and
+  actual CODEX_HOME/config origin, then its native TUI on that explicit endpoint.
+  Keep all children as descendants of the recorded Core child and reuse existing
+  native/boot/PID-birth checks. Never attach a stale pre-existing managed server.
+- Register one exact logical SID under a verified native server/process owner and
+  fixed target; preserve legacy conflict/refusal behavior for other sessions.
+  Fresh server snapshot removes the reused-daemon selection problem. This must be
+  verified with the actual app-server hook provenance/source schema, which differs
+  from accepted embedded-only registration.py. Do not simply widen its argv test.
+- Reuse exact UDS peer/home/version/SID metadata and a bounded native queue method
+  or explicit-remote native queue with no server-start fallback. No foreground
+  composer proof is needed for backend admission. Native idle wake/busy/receipt
+  and uncertain-no-retry semantics still require their own verification.
+- After its own successful startup registration, the supervisor can freeze the
+  exact returned/verified owner, SID, target and source in memory for its own run.
+  This is a startup receipt, not an old End's lookup of today's descriptor. Specify
+  that actual capture point and equality checks in the concrete source design;
+  current helper main does not yet return such an in-process receipt. Retain it
+  across wait/finally and never replace it from later descriptor state. Unpaired
+  native End stays refusing. Supervisor cleanup uses existing expected-owner/source
+  sync then attempts stop even on sync failure; explicit stop/gc remains separate.
+- Native server does not exit merely because a TUI disconnects. Supervisor must
+  handle normal exit/signals/failure, bounded owned server shutdown and verified
+  process/socket cleanup. Pinned SIGTERM drains running turns and may wait; define
+  bounded failure/uncertainty rather than promising immediate graceful exit or
+  using the managed-daemon global stop command against this custom endpoint.
+  Preserve terminal foreground/signal behavior and restore it on all exits.
+- Keep native home/history origin persistent and captured; a fresh per-run home
+  would silently change history/config and is not a shortcut. Existing lease,
+  known-writer/native prefix and Core prelaunch checks apply before starting a
+  second native writer. A private socket alone proves no global writer absence.
+
+Cost is two native children plus a small synchronous supervisor, endpoint/receipt
+and bounded queue integration, not a new broker or common operation. It could
+address both delivery and finalization gaps more directly than embedded mode plus
+an always-unknown terminal parser. No complete implementation/native support is
+established. Next source proposal should specify exact commands, config/cwd/home,
+startup receipt, finalizer ordering and existing writer/prelaunch checks for owner
+review; avoid further unrelated validators or a broad prompt campaign. Current
+source metadata-only/public unsupported behavior and defaults remain unchanged.
