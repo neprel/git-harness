@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+from types import SimpleNamespace
 
 import pytest
 
@@ -65,3 +66,14 @@ def test_resume_argument_and_directory_selection_refusal(workspace):
     assert prepared.argv == ("opencode", "--session", "ses_saved")
     with pytest.raises(ValueError):
         plan(LaunchRequest(workspace.work, workspace.work, {}))
+
+
+def test_public_linux_launch_uses_exact_file_and_mac_remains_unsupported(workspace, monkeypatch):
+    from git_harness.harnesses.base import Unsupported
+    from git_harness.harnesses.opencode import adapter
+
+    request = LaunchRequest(workspace.work, workspace.work / "one.json", {})
+    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="linux"))
+    assert Adapter().launch(request) == plan(request)
+    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="darwin"))
+    assert isinstance(Adapter().launch(request), Unsupported)

@@ -29,7 +29,7 @@ from .launch import REGISTRATION
 class Adapter:
     name = "opencode"
     capabilities = Capabilities(
-        frozenset({Capability.PROBE, Capability.CONFIGURE, Capability.SEND})
+        frozenset({Capability.PROBE, Capability.CONFIGURE, Capability.SEND, Capability.LAUNCH})
         if sys.platform == "linux"
         else frozenset(),
         ("2.0.23",) if sys.platform == "linux" else (),
@@ -46,6 +46,10 @@ class Adapter:
         return WitnessAdapter().probe(request)
 
     def launch(self, request: LaunchRequest) -> LaunchPlan | Unsupported:
+        if sys.platform == "linux":
+            from .launch import plan
+
+            return plan(request)
         return Unsupported(Capability.LAUNCH, "opencode launch is not implemented")
 
     def send(self, request: SendRequest) -> DeliveryResult | Unsupported:
