@@ -807,3 +807,12 @@ No product/spec edits/nativecampaign/acceptance; sourcechecksended/nativeclear.
 ### Recovery proposal coordination boundary
 
 Manager proposal [CHANGE-006](../../../../specs/changes/CHANGE-006-native-history-context/CHANGE.md) now owns pending private origin/common opaque recovery design. It is not implementation-authorized. Approved live-reader scope remains separate. Original reviewer source assessment supports bounded normal-resume inactive-backend plus exact dead-original-view correction within existing interfaces; implementation/native verification remains to do under manager coordination.
+
+### CHANGE-006 bounded document verification, reviewer/1
+
+Verified proposed CHANGE006 against narrowed sourceproposal0c0c0f4 and prior
+assessment. No material blocker for stated runningreplacement/contextrecovery
+subset; review recorded in its Review/approval section. No future data/configroot
+or LaunchRequest fields. Runtimeproof remainsrequired; absentbackendstartup,
+normalresume and fulltask separate. Proposed/ownerpending; reviewer verification
+is NOT ownerapproval or implementationauthority. No product/native changes.
