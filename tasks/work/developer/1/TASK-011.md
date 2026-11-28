@@ -366,3 +366,15 @@ or replay required for this scope. FreshTUI candidate needs concrete approved
 mode/currentSID-safeprobe/sameprocesspolicy/oldhook/delivery assessment; no
 universalgeneration/allclient requirement added. No product/default/capability/
 authority/fulltaskacceptance; task stayswork, nativeclear/no reviewerlaunch.
+
+### Minimal integration source proposal, developer/1
+
+Manager requested SOURCEONLY legacyfreshTUI versusmanaged route assessment.
+[Concrete proposal/requirements/code trace/gaps](../../../../probes/TASK-011/minimal-integration-proposal.md).
+ExactCoreselected-file/launchchild/legacylabel/service reuse mapped; embedded
+PID+env facts do not establish activeSID or immutable sameTUIA-B-A. RejectedBinit
+alone leaves staleA descriptor; lazyStart/delayedEnd cannot attest every inputview.
+Untilproof, unknownprobe/no delivery; embeddedqueueunsupported, tmuxrequiresactual
+nativeSID/prompt/input proof. Nativeorigin/cursor/writer/config/nested checks open.
+No default/product edit/nativecampaign/newframework. Manager toassess narrow
+existingnativeTUI interface feasibility before mode decision or implementation.

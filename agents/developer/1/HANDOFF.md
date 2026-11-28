@@ -946,3 +946,16 @@ pending/no replayrequested. Nativeclear, no furthernative/objective authorized.
 Manager assesses minimal legacyprocess-owned route andmode decision; sametui
 backendgeneration, safeprobe/tmux/delivery/Corehandoff stillunproved. No newbroker/
 commonAPI/capabilities/defaultmode change. Task011/018open, rootownerfilespreserved.
+
+## Current source-only minimal integration proposal
+
+Manager directed source-only assessment after249c4f3; no product edits/native
+campaign/defaultmode authorized. probes/TASK-011/minimal-integration-proposal.md
+maps existing Core selectedfile/launchchild/legacyguard/service reuse, actual
+sameTUIA-B-A andactiveSID gaps, safeprobe/tmux/nativequeueunsupported, exactorigin/
+writer/nestedconfig requirements andmode decision boundary. RejectingBinit alone
+leaves oldA descriptor anddoesnotstopwrongtargetdelivery; lazyStart/delayedEnd/PID
+cannot proveinputview. Proposal recommends narrowexistingnativeTUIactiveSID/prompt
+interface sourcefeasibility first, not owner-modequestion as substitute forproof.
+Manager assessment pending; originalreviewer249 evidenceassessment independent.
+No furthernative planned or productcapabilities enabled. All resources clear.
