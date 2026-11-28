@@ -775,3 +775,7 @@ all reviewerchecksended/nativeclear; owner/peerchanges preserved.
 ### Cold-origin/import-context source proposal for coordination
 
 [Concrete proposal](../../../../probes/TASK-013/former-context/cold-origin-proposal.md) identifies exact noncredential private origin, v1 compatibility, optional common opaque candidate/checkpoint/launch plumbing, prefix-bound import projection receipt, :memory: and native startup/overlay constraints, approved requirement trace and separate remaining gaps. No product/interface/schema edit. Absent-backend startup remains unresolved; proposed bounded reconnect is not full TASK-013 acceptance. Independent existing-interface normal-resume source assessment can proceed without changing observed unknown5 until proof supports a correction. Manager/reviewer source assessment requested before owner decision.
+
+### Independent existing-interface normal-resume source assessment
+
+[Assessment](../../../../probes/TASK-013/launch/normal-resume-source.md) locates observed preview5 in idle live-backend probe followed by dead-view external verification becoming UNKNOWN. Candidate correction requires both fresh inactive captured backend and positive original-view process death; keeps busy/unknown/live endpoint-loss refusal, verify_activation and cold-origin behavior unchanged. Source coordination requested before implementation/native campaign; no product/schema edit or resume claim.
