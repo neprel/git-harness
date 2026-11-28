@@ -36,8 +36,13 @@ try:
  env.update(PATH=node['directory']+'/bin:/usr/local/bin:/usr/bin:/bin',FIXTURE_API_KEY='local-dummy',TERM='xterm-256color')
  report['audit_control']=verify_audit(environment=env,cwd=workspace.work,strace='/usr/bin/strace')
  installed=Path('/tmp/task011-installed')
- subprocess.run(['uv','venv','--offline','--python','/workspace/works/.venv/bin/python',str(installed)],check=True,capture_output=True)
- subprocess.run(['uv','pip','install','--offline','--no-deps','--python',str(installed/'bin/python'),'/tmp/git_harness-0.1.0-py3-none-any.whl'],check=True,capture_output=True)
+ for command in [
+  ['uv','venv','--offline','--python','/workspace/works/.venv/bin/python',str(installed)],
+  ['uv','pip','install','--offline','--no-deps','--python',str(installed/'bin/python'),'/tmp/git_harness-0.1.0-py3-none-any.whl'],
+ ]:
+  setup=subprocess.run(command,capture_output=True,text=True,timeout=30)
+  report.setdefault('offline_setup',[]).append({'argv':command,'exit':setup.returncode,'stdout':setup.stdout,'stderr':setup.stderr})
+  assert setup.returncode==0, 'offline setup failed; see offline_setup diagnostics'
  sites=next((installed/'lib').glob('python*/site-packages'));cached=next(Path('/workspace/works/.venv/lib').glob('python*/site-packages'))
  (sites/'fixture-cached-dependencies.pth').write_text(str(cached)+'\n')
  class RejectProxy(BaseHTTPRequestHandler):

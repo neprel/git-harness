@@ -254,3 +254,15 @@ explicit--image3e1fb03d required(defaultdriveroldera8b9). Samepins/mock/audit/
 55s-invoke/120s-outer/normalquit/ownedcleanup, fourmetadatawiremethods+RPCprovider
 delta0 assertions; no activation/delivery/fulltaskclaim. Reviewer no nativeexec,
 nativeclear; submit actualimmutableevidence afterward.
+
+### Native fixture setup correction, developer/1
+
+Original fc73/3e run failed before client invocation: absent project venv, not a
+product RPC defect. Preserved first failure and two bootstrap failures. Existing
+accepted image51 contains the same pinned Codex/Node/ps and approved dependencies.
+Guarded offline private install/import smoke passed with63 exact runtime hashes
+and four locked dependency versions, no native/socket/provider calls; removed.
+[Findings and reproduction](../../../../probes/TASK-011/resumed-api-bootstrap-findings.md).
+Corrected diagnostics-only capsule dacace27/controller7636/product341 submitted
+for original reviewer preflight on explicit image51 before one authorized repeat.
+No product/pin/dependency/timeout/capability change or native API success claim.

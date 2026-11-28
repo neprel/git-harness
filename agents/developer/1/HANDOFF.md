@@ -900,3 +900,17 @@ Prioritizeanyreturned006corrections. Awaitmanager nextscope coordination;TASK018
 otherunfinishedadapters remainopen. NoWindows/nativeclaim added, no newagents/
 threads/dependencies/paidinference/publish/current-specchanges bydeveloper. Owner
 rootAGENTS/LICENSE dirtyunstagedpreserved. Currentnativepeeridentities unchanged.
+
+## Current TASK-011 checkpoint
+
+TASK-006 acceptedbfedb37; TASK-013 acceptedf2a070c. TASK-011 sole active. Private
+readonly API source3416951 passed independent source review and1792 Mac/Linux
+portable tests; public capabilities unchanged. Exact wheel6e4f3851 has63 files.
+First native attempt fc73/3e failed before client from absent image venv. Existing
+accepted51 image has same pins and environment; guarded offline install/import
+smoke passed63 hashes/four locked dependencies, no native/socket/provider.
+See probes/TASK-011/resumed-api-bootstrap-findings.md and current task. Corrected
+capsule dacace27/controller7636 requires original reviewer preflight then ONE
+manager-authorized same readonly native repeat, explicit51 image,55/120 bounds.
+No client currently running; native slot clear. Preserve all prior failures and
+owner root AGENTS/LICENSE. Current native thread/peer identities unchanged.

@@ -1,0 +1,23 @@
+{
+  "runtime_files_matched": 63,
+  "locked_runtime_packages": {
+    "psutil": "7.2.2",
+    "watchdog": "7.1.1",
+    "unique-namer": "1.6.2",
+    "croniter": "7.0.0"
+  },
+  "native_client_invocations": 0,
+  "socket_creations": 0,
+  "allowed_metadata_processes": [
+    [
+      "file",
+      "-b",
+      "/usr/local/bin/python3.12"
+    ]
+  ],
+  "ps_sha256": "9d20cb2fe16ba1b80b516287fb1df43d23876620266103a78557faf64cda1349",
+  "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "wheel_sha256": "6e4f38513269ced0f13a57b4ca3760f5da3a0c253ce27636f71af52d142d09cd",
+  "private_python": "/workspace/works/.venv/bin/python",
+  "scope": "full offline setup/install/import smoke; no Codex execution"
+}

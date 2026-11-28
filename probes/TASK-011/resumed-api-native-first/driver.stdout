@@ -1,0 +1,27 @@
+{
+  "source_revision": "34169514dd058f0918b389245ca83a86cc8a60e0",
+  "archive_sha256": "b6d718a2729f42b4511f5e0155a1e916a1e4c8a112424d52b8aa27e9a70c5a76",
+  "wheel_sha256": "6e4f38513269ced0f13a57b4ca3760f5da3a0c253ce27636f71af52d142d09cd",
+  "audited_root_invocations": 0,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "client": {
+    "version": "0.165.0",
+    "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "result": "failed",
+  "error": "CalledProcessError(2, ['uv', 'venv', '--offline', '--python', '/workspace/works/.venv/bin/python', '/tmp/task011-installed'])",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/native-probe.py\", line 39, in <module>\n    subprocess.run(['uv','venv','--offline','--python','/workspace/works/.venv/bin/python',str(installed)],check=True,capture_output=True)\n  File \"/usr/local/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['uv', 'venv', '--offline', '--python', '/workspace/works/.venv/bin/python', '/tmp/task011-installed']' returned non-zero exit status 2.\n",
+  "proxy_requests": []
+}
