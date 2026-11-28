@@ -217,3 +217,18 @@ owner authority; absolute deadlines/resource limits, replay/path reuse, reload,
 writer/admission/cleanup/platform boundaries remain unproved. Full task stays
 assigned/incomplete, prior codec/reload verdicts unchanged. Reviewer native
 resource clear; container removed and LICENSE preserved.
+
+### Manager: finite nested discovery check
+
+After socket evidence verdict `156654a`, the native resource is clear. Verify
+one remaining independent acceptance item: actual discovery from two generated
+nested role/instance launch directories. Use at most four isolated TUI launches
+(two directories, default versus source-supported explicit `-e` loading of the
+same generated project-local extension). Record actual loaded path, cwd, native
+PID/birth and factory/cleanup observations; expected absence must be bounded,
+not an indefinite wait. Follow normal session-only trust UI and audit/denial
+requirements, with zero inference/provider requests and no registration/send.
+Do not add symlink experiments or configuration/product/common edits in this
+scope. Report reproducible explicit-loading instructions and limitations,
+normal quit/cleanup, exact source/script/image identity and an immutable
+evidence checkpoint. This tests discovery only, not owner/admission authority.

@@ -393,3 +393,7 @@ Reviewer verdict `e700e83` closes R1 for product `39a821b`/evidence `0825df7`: o
 ## TASK-014 readonly socket evidence assessment
 
 Checkpoint `da96ada` completes the single authorized probe-only Unix endpoint run with bounded frames, kernel peer/fixture-ID checks, zero provider calls and normal shutdown/cleanup. Original reviewer was requested to independently assess the qualified evidence and perform one bounded replay if needed. Developer pauses further native loops at this clean boundary. Fixture labels are not Core owner authentication; storage/admission/lifecycle authority remain unresolved and no product/common/capability integration is approved.
+
+## TASK-014 socket verdict and finite nested discovery scope
+
+Reviewer `156654a` independently verifies the narrow `da96ada` socket observations, records protocol/authority limits and releases native resources. No full task/common/public acceptance. Manager authorized at most four zero-inference nested-directory discovery launches (two generated role directories, default versus source-supported explicit loading), with audit/consent/cleanup unchanged. No symlink/configuration/product integration experiments. This addresses an existing independent acceptance item while authority/storage/admission blockers remain.
