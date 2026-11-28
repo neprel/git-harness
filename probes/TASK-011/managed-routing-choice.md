@@ -99,3 +99,45 @@ Manager should select either the existing manual-managed candidate for separable
 progress or a concrete reviewed mode/support-boundary proposal; no owner waiver
 of safety or automatic cleanup is inferred. Stop adding unknown-only terminal
 validators. No new native campaign or default change is authorized by this document.
+
+## CHANGE-008 executor source consistency check
+
+Manager requested checking the concrete proposed change, not independent approval.
+The proposal matches inspected native commands, explicit endpoint/no fallback,
+preserved actual home/cwd/config, existing Core socket persistence and descendant
+child/lease/CAS contracts. Original receipt capture can use register's returned
+label plus the independently verified original backend PID/birth/runtime ID;
+no current-label reconstruction or new common/persisted interface is required.
+Standalone server signal/drain support exists; endpoint peer/routing is not owner
+or writer authority. Embedded argv guards must remain separate. No confirmed
+source contradiction prevents presenting this as a conditional mode option.
+
+Three points must remain clearly qualified:
+
+1. Register-before-first-turn means a bootstrap that does not require inference or
+   an initialization prompt, with idle-before-input acceptance. Native thread
+   creation precedes the TUI's optional initial message in inspected source, but
+   the supervisor's readonly root observation/register can race fast foreground
+   user input. Source alone does not prove an absolute input barrier. If the change
+   intends a mandatory ordering against every input, that needs a concrete native
+   barrier/proof; do not silently invent PTY/input interception or claim source
+   establishes it. Ambiguous/no root must refuse rather than manufacture a turn.
+2. Final sync before native drain is not automatically the final durable record.
+   Preserve the proposal's explicit ordering verification: graceful native thread
+   shutdown/flush and the final captured-origin read must be settled before calling
+   a final checkpoint successful. On failure still attempt original-owner worker
+   stop and bound only owned child cleanup; forced outcomes remain qualified.
+3. Two supervisor-owned root children do not imply the native harness has no normal
+   tool/worker descendants. Keep the intended fixed backend+TUI composition and
+   explicit owned cleanup scope, not a false global child-count or writer claim.
+   Existing per-home startup lock is not a lifetime native writer exclusion.
+
+Cold/bare-descriptor origin is also correctly a gate: while backend lives its
+verified process/peer and preserved actual home can supply origin; startup/final
+captured context can feed existing history_context checkpoint storage. Actual
+persistence/recovery must be demonstrated before claiming cold run support, rather
+than adding speculative fields. The startup receipt is not native SessionEnd data.
+
+No implementation/native run/default change or approval follows from this check.
+Private owned-pane component is frozen at b3fce6f and submitted be6587d, with no
+more validators. All executor checks/containers/native resources are ended/clear.

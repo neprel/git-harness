@@ -1215,3 +1215,18 @@ Nativehelpertwo-viewproof0fd8218/ec7f scoped independentlysupported(no replay),
 exactTWOauthorizationused. AllpublicAdapter/default/caps/common unchanged; own
 rootAGENTS/LICENSE preserveddirty/unstaged. Awaitmanager/reviewer sourceassessment
 andconcreteowner-mode workflow; no more unknownvalidators ornative withoutscope.
+
+## Latest CHANGE-008 source-only check
+
+Manager drafted specs/changes/CHANGE-008-codex-owned-native-server/CHANGE.md and
+requested exactnativefacts/gaps. Readproposal; executorconsistencycheck appended
+managed-routing-choice.md/task, no spec/product edits/no ownapproval. Nativeflags/
+explicitendpoint/Core socket+descendantchild/lease/CAS fit sourceconditionaloption.
+Flagged wording: idlebootstrap independentofinitialprompt isplausible, but source
+notabsoluteinputbarrier againstfastTUIuserentry; don'tinventPTYinterception. Also
+finalsync-before-drain notautomaticallyfinaldurablecheckpoint; twoownedrootnative
+children notuniversaldescendant/writercensus. Coldorigin capture/persistencestill
+nativeproofgate/no speculativefields. OriginalCore receipt capturedonce viareturn
+label+verifiedoriginalbackendtuple, nevertoday'slabelatshutdown. ScopeSOURCEONLY;
+reviewerverificationthenownerapproval REQUIRED beforemode/default/nativecomposition
+implementation. Frozenunknownprobe b3fc/be6587d complete; no morevalidators/native.

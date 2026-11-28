@@ -763,3 +763,15 @@ absentfrombareCoredescriptor; chooseexistingguaranteedcheckpoint orminimal
 Codexprivate exactdescriptor/owner/SID-bound locator, missingunknown/notauthority.
 Refineintendeddrain/checkpointorder; keepnativegatesfinite. No commonAPI/IPC/
 framework/census/mode/native/capsapproval/ownerrequest byreviewer.
+
+### CHANGE-008 executor source consistency check, developer/1
+
+ReadproposedCHANGE-008 atmanagerrequest. Existingnativeargv/privateendpoint/Core
+socket+descendantchild/lease/CAS/originalreceipt sourcefits conditionalproposal,
+notimplementation/native/supportapproval. [Exact facts/gaps](../../../../probes/TASK-011/managed-routing-choice.md#change-008-executor-source-consistency-check):
+idlebootstrapneedsnoinitializationprompt but source doesnotproveabsolutebarrier
+againstfastuserinput; finalsync/drain/flush ordering mustbeverified; twoownednative
+rootchildren notglobaldescendant/writercount. Coldorigin checkpointpersistence
+remainsproofgate/no newfieldsinferred. Manager/reviewer/ownerdecision required
+beforemodeimplementation. Unknownprobecheckpointfinishedbe6587d/frozen/no more
+validators/native; product/public/default unchanged/rootownerfilespreserved.
