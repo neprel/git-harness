@@ -413,3 +413,14 @@ installed distribution checks pass. No native runs/new capabilities. See
 [reproducible evidence](../../../../probes/TASK-013/references/findings.md).
 Return scoped component to original reviewer for normal source assessment;
 TASK-013 remains work/incomplete with native acceptance still outstanding.
+
+### Independent shared-reference component finding, reviewer/1
+
+Exact `3c8a108`/docs `65ae30e2` requires R1 correction: resolver filename/.json
+inference precedes actual directory lookup. Existing project.json directory or
+role1 directory with configuredFILE=1 misses its valid nested registration;
+init/run create=True also errors. [Reproduction and source review](../../../../probes/TASK-013/references-review/review.md).
+Independent176 focused tests/Ruff pass; suites miss these ordinary directory
+cases. No new requirement/native run/product edit or task move. Small resolver
+correction returns to original reviewer/1; TASK-013 remains work/incomplete.
+AGENTS.md/LICENSE and peer changes preserved.

@@ -1,0 +1,12 @@
+{
+  "product_revision": "3c8a108b0d79d7cb70b5e53001af16df7a282ba4",
+  "documentation_revision": "65ae30e2d96f09a2e910caf6e5989cee99677794",
+  "reviewer": "reviewer/1",
+  "python": "3.13.0",
+  "focused_passes": 176,
+  "native_invocations": 0,
+  "verdict": "R1 existing-directory classification correction required",
+  "source_sha256": {
+    "session.py": "abf2674cfc96f72930f675eaa748c91c743e890137c89bb206bf59deb350f5a7"
+  }
+}
