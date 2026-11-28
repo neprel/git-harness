@@ -60,3 +60,16 @@ these points. [Concrete source/evidence findings](../../../probes/TASK-022/revie
 No native launch/product/common/current-spec edit, support or owner approval.
 CHANGE-004 stays proposed; existing guard and TASK-021 inode rejection stand.
 Completing TASK-022 authorizes no implementation. LICENSE preserved.
+
+### Source-only re-review, reviewer/1, round 2
+
+Exactdd7932d materially addresses D1-D4 at model level, with explicit R3 policy
+exception and conservative snapshot/unknown boundaries. Policy choice is now
+concrete; implementation contract still requires revisions: separate explicit
+user stop from captured callback cleanup, finish durable-intent CAS/completion/
+duplicate recovery rules, and define accurate read-only check consistency.
+[Round-two findings](../../../probes/TASK-022/round2.md).
+Original accepted negative assessment remains unchanged; task stays done and
+CHANGE-004 proposed. No native/code/current-spec edit or owner/implementation
+approval. Policy-only approval, if considered, must grant no implementation
+authority. LICENSE preserved.

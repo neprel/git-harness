@@ -187,3 +187,12 @@ Current FEATURE-002/003/005/006 and shared guards remain authoritative. This
 change stays pending until independent review and explicit owner decision.
 Only explicit owner approval permits scoped implementation. Sync current specs
 and archive after all related implementation tasks are independently accepted.
+
+## Independent review history
+
+- TASK-022 round1 at6b98061: accepted negative assessmentef40046; D1-D4 unresolved.
+- Reviewer/1 round2 atdd7932d: policy choice now concrete, further contract
+  revisions required. Explicit user stop/callback cleanup, durable-intent
+  completion/recovery and read-only snapshot consistency need clarification.
+  Findings: `probes/TASK-022/round2.md`. No owner or implementation approval;
+  original assessment remains preserved and this change remains proposed.
