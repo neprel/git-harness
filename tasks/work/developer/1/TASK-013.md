@@ -214,3 +214,15 @@ neutral-contract, adapter or full-task acceptance. View exchange remains separat
 from logical writer activity; integrated origin/label/mutation/cleanup/platform
 boundaries remain unproved. Task stays assigned/incomplete; reviewer native runs
 have ended and both containers are removed. LICENSE preserved.
+
+### Source-only next bridge scope while TASK-023 is reviewed
+
+Optional Core interfacea07b4e1 mapped to existing pinned peer fixtures in
+[findings](../../../../probes/TASK-013/findings.md). Smallest candidate is one
+private real-Core enrollment bridge with native closure-owned helper/channel,
+full final label/transaction binding and exact immutable callback receipts.
+Actual helper-origin/channel and installed-code provenance remain first proof
+gates; existing server-peer witness alone does not establish them. Durable
+route/recovery/resource/trigger gates and quit-ordering limitation are explicit.
+No native run/product/common/config/capability change now. TASK-023 corrections
+take priority; implementation waits for its acceptance and concrete manager scope.

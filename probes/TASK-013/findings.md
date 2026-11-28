@@ -401,3 +401,85 @@ container remains; owner root LICENSE is the only unrelated dirty file.
 `api-verification.json` records this final component boundary; TASK-013 remains
 assigned/incomplete. No safe public integration follows from these private
 consistency/protocol observations without the unresolved authority decisions.
+
+## Source-only next ownership bridge scope after TASK-023 submission
+
+Manager permits planning only while original reviewer assesses TASK-023
+a07b4e1/bb9ee93. Implementation/native runs/public integration still wait for
+foundation acceptance and a concrete manager scope. Existing evidenceb433be6/
+faf28c3 verifies kernel-peer exact-witness mechanics only.
+
+Smallest next candidate is ONE private Core-library enrollment bridge in the
+existing isolated pinned2.0.23/LinuxARM fixture. Keep production HARNESSES,
+Adapter.capabilities, plugin.ts and common code unchanged. An isolated private
+adapter/helper exercises the accepted Core library with real native-owned
+state; it must not replace native state with the neutral test adapter. Reuse
+peer-bound/peer-plugin.ts and peer_client.py mechanisms, exact binary371820cf...,
+image51c96e/base23e4660 and reviewed audit foundation with qualified Core overlay.
+No send, import, launch/config installation or backend activity authority follows.
+
+Concrete interface map:
+- Route closure captures fixed canonical target/launch, native SID, fresh token
+  and stable setup/responder epoch before any delay. Helper independently maps
+  actual kernel identity to Core ProcessIdentity.created_at, local_boot and
+  namespace(); prior witness start ticks/ns readlink must not simply be copied
+  into differently typed Core fields. Responder identity may hold an adapter-
+  parsed opaque exact-witness record, keeping Unix endpoint out of new public
+  descriptor fields. Keep it fixed across routes and reject changed setup/peer.
+- authorize_activation must verify actual invocation origin and actual responder.
+  Parent PID/executable, copied JSON, source-file hash or caller-supplied PID
+  alone do not establish closure origin. Candidate: a fixed-code ephemeral
+  child spawned by the trusted native closure, with private inherited request/
+  reply channel and closure-owned per-child grant. Native enrollment runs only
+  through that owned channel, never the generally reachable read-only witness
+  listener. Actual process/birth/channel ownership, fresh challenge and exact
+  target/key/child grant need independent proof. No bearer credential belongs
+  in argv/env/intent or persistent invocation_id. Ordinary manual CLI and raw
+  socket enrollment attempts must refuse even with copied identity fields.
+- enroll_activation freezes exactly Core transaction/final agent_id/runtime_id/
+  full key/responder once, handles exact duplicates and rejects rebinding. Native
+  helper consumes the captured RegistrationReceipt/committed tuple, not today's
+  descriptor. verify_activation is read-only exact EnrollmentRequest/current/
+  revoked/unknown; it never enumerates another tuple. Route end captures the
+  enrolled object before any deferred callback. Retired tokens never revive.
+- Lost endpoint/state, reload, wrong peer/helper or exhausted state is unknown
+  or refusal. Retain original responder/tombstones for the supported route scope;
+  add finite state/helper/connection/frame caps and absolute per-exchange deadlines
+  within Core's remaining budget. Existing probe's unbounded known map and lack
+  of server absolute/connection bounds are not production-ready.
+
+Source support and open gates:
+Exact peer-plugin.ts:84 already spawns a real ephemeral Python helper and consumes
+its owned stdout; this is not Core enrollment or client authentication. Exact
+bun-types1.4.2 declarations support piped subprocess stdin/stdout (PipedSubprocess
+8514; Subprocess7896), but the compiled native runtime's duplex origin channel
+remains untested. No server-side AF_UNIX client-PID API was established by the
+retained socket declarations. The owned-channel/grant candidate must therefore
+be falsified on the actual binary before product adoption. Loaded plugin source/
+installation and other-code-in-process trust boundaries still need explicit
+review; kernel server PID alone cannot prove which closure invoked a helper.
+
+installed_invocation() is a version/module-hash guard that dispatches CLI only;
+it does not currently authenticate a harness-owned helper module or plugin
+origin. First private fixture may call frozen Core library directly with exact
+module-byte checks. Packaging/guarded lifecycle entrypoint selection is a later
+concrete integration step, not permission for a native branch in common code.
+
+First gate: real fixed-origin helper -> Core-generated label -> native exact
+enrollment -> committed receipt and repeated-init same tuple, with no public
+capability. Negative gate includes manually launched helper/same args, copied
+invocation ID, forged pipe/parent, wrong peer/code and foreign/replayed binding.
+If origin cannot be proved, record that blocker and stop before label publication.
+After that gate only, manager can bound route-before-auth/between-auth-enroll/
+prepublication races, lost helper reply/Core crash at intent/proof/descriptor
+phases, old callback vs new label, concurrent views and old-worker barrier.
+An authorized activation retiring before first enrollment needs a genuine exact
+retired-binding acknowledgement/abort under the approved contract, or remains
+blocked unknown; never fabricate revocation for an unenrolled tuple.
+
+Quit helper completion before listener close is not established by the current
+synchronous disposer. Initial scope should make no automatic quit cleanup claim;
+explicit user stop/reconcile remains necessary until teardown ordering is proved.
+Existing logical backend PID/session and writer/busy guards remain independent,
+even when an interactive activation is positively retired. No native run, test,
+product edit or new approval inference accompanies this source plan.
