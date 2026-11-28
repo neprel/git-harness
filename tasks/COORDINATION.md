@@ -4,19 +4,19 @@ Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
-TASK-023 is independently accepted. TASK-024 is assigned as sole active
-implementation of owner-requested manual system-wide stop cleanup. TASK-013
-is preserved at its source checkpoint. Other unfinished files retain original executor and review history;
+TASK-023 is independently accepted. TASK-024 is submitted for independent
+review at fa78199; TASK-013 minimal native integration is the sole active
+implementation, resumed from its preserved source checkpoint. Other unfinished files retain original executor and review history;
 they are not parallel active implementations.
 
 | Task | Scheduling state | Reason / next step |
 |---|---|---|
 | TASK-023 | Accepted | Reviewer0f93f87; R1/R2/R3 closed;1408 independent macOS/Linux checks |
-| TASK-024 | Active | Manual old-worker cleanup; compatible stop --gc interface assumption |
+| TASK-024 | Independent review | Productb8df143/evidence8615f96/submissionfa78199; stop --gc |
 | TASK-006 | Blocked | Owner's own-log overlap policy and remaining watcher verification |
 | TASK-011 | Blocked | Codex activation provenance; inode candidate independently falsified |
 | TASK-012 | Blocked | Claude activation binding and verified admission/safe delivery |
-| TASK-013 | Source checkpoint | Foundation accepted; minimal native bridge scope ready; new stop-GC requirement prioritized |
+| TASK-013 | Active implementation | Minimal real plugin/Core registration bridge;024 corrections priority |
 | TASK-014 | Blocked | Foundation/native activation, admission and live leaf/writer proof |
 | TASK-018 | Blocked for final acceptance | Native adapters, all migration routes and final CI gates |
 
@@ -483,3 +483,7 @@ Reviewer accepted TASK-023 at `0f93f87` (product `d87f564`):1408 independent mac
 ## TASK-024 manual cleanup implementation
 
 Manager recorded owner's system cleanup requirement as concise CHANGE-005 and assigned TASK-024 after the TASK-013 source checkpoint. Compatible interface assumption is stop --gc, preserving targeted stop; owner preference question is optional and syntax can be steered separately. Reviewer checks the small contract while developer reuses existing worker discovery/cleanup utilities. No new background service, registry or authentication architecture. TASK-023 acceptance remains preserved.
+
+## TASK-024 review and TASK-013 resumption
+
+Submission `fa78199` (product `b8df143`, evidence `8615f96`) is under active independent review at the exact snapshot. Developer reports193 focused/1432 macOS/Linux ARM checks, actual CLI orphan smoke and distribution checks passing; all executor checks/containers ended. Manager resumed TASK-013 minimal native integration while reviewer inspects cleanup independently; TASK-024 corrections take priority. No new owner permission, native capability advertisement or extra authentication/probe architecture.

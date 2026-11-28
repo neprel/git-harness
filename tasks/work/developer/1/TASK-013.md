@@ -272,3 +272,8 @@ drafts preserved at probes/TASK-013/registration-draft/; they are not product
 code or verified native behavior. Only Python import/Ruff checks ran; no tests,
 TS compilation or native behavior verified. Public adapter/plugin/capabilities
 unchanged. Pause this integration until manager resumes it after cleanup work.
+
+Manager resumed this minimal integration after TASK-024 submission `fa78199`
+for independent exact-snapshot review. TASK-023 dependency is accepted. Native
+resources are clear; no additional owner approval is needed. TASK-024 review
+corrections take priority at a safe, separately committed checkpoint.
