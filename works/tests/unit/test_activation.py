@@ -1145,10 +1145,12 @@ def test_optional_capability_does_not_override_legacy_live_owner_guard(activatio
     assert session.read_registration(target) == first
 
 
-def test_builtin_adapters_do_not_advertise_enrollment_from_contract_tests():
+def test_only_native_opencode_wiring_opts_into_enrollment_on_linux():
     from git_harness.harnesses import HARNESSES
 
-    assert all(not service.supported(adapter) for adapter in HARNESSES.values())
+    assert {name for name, adapter in HARNESSES.items() if service.supported(adapter)} == (
+        {"opencode"} if sys.platform == "linux" else set()
+    )
 
 
 def test_positive_retired_abort_needs_no_guess_about_predecessor_current_state(activation):

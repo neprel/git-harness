@@ -77,6 +77,11 @@ def test_default_empty_and_explicit_unsupported_never_write(adapter, workspace, 
     assert [request.dry_run for request in adapter.requests] == [True]
     assert tree(workspace.root) == before
     adapter.capabilities = replace(adapter.capabilities, supported=frozenset())
+    for name, builtin in HARNESSES.items():
+        if name != adapter.name:
+            monkeypatch.setattr(
+                builtin, "capabilities", replace(builtin.capabilities, supported=frozenset())
+            )
     adapter.requests.clear()
     assert main(["config"]) == 4
     assert not adapter.requests and tree(workspace.root) == before

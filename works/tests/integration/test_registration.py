@@ -99,6 +99,12 @@ def test_builtins_explicit_init_and_unknown_check(workspace, capsys, monkeypatch
 
 
 def test_custom_names_and_explicit_endpoints(workspace, monkeypatch):
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import Capabilities
+
+    # Exercise the shared explicit legacy descriptor path, independently of
+    # the native OpenCode plugin's required enrollment channel.
+    monkeypatch.setattr(HARNESSES["opencode"], "capabilities", Capabilities())
     monkeypatch.setenv("GIT_HARNESS_DIR", "custom")
     monkeypatch.setenv("GIT_HARNESS_FILE", "record")
     assert (

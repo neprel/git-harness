@@ -81,3 +81,31 @@ def test_native_startup_resolver_uses_own_environment_and_creates_nothing(worksp
 def test_public_probe_without_enrollment_is_unknown_and_does_not_launch(tmp_path):
     result = Adapter().probe(ProbeRequest(NativeSession("opencode", "unverified", tmp_path), 1))
     assert result.available is None and result.status.value == "unknown"
+
+
+def test_manual_native_id_does_not_replace_the_owned_registration_channel(workspace, monkeypatch):
+    from dataclasses import replace
+
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+
+    adapter = HARNESSES["opencode"]
+    monkeypatch.setattr(
+        adapter, "capabilities", replace(adapter.capabilities, activation_ownership=True)
+    )
+    assert (
+        main(
+            [
+                "init",
+                "--harness",
+                "opencode",
+                "--session",
+                "ses_manual",
+                "--target",
+                "new.json",
+                "--no-tmux",
+            ]
+        )
+        == 4
+    )
+    assert not (workspace.work / "new.json").exists()
