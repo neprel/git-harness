@@ -126,3 +126,46 @@ bounded absence, not an exhaustive filesystem search. Exact native preflight
 remains pending. No host tmux fallback or infrastructure addition is authorized
 by this review; the manager can coordinate the minimum test-only option already
 recorded in footer-tmux-metadata-findings.md. No replay is needed for metadata.
+
+## Exact ONE footer fixture preflight
+
+Frozen capsule d0b5f0d6f93c5363a0b188b236ff743c7fd3eb90088ef73381e123c2aecfab40,
+controller f6ab0f00c2398f26b6edc8fb4bbf785910c501c8cb1e0a2a87ff30da2a4cbed3,
+recorder0a6e2fc9, exact341 archiveb6d718 and63 wheel6e4 runtime files independently
+verified, including embedded controller/recorder text. A reviewer checker initially
+assumed AST traversal order for encoded blobs and selected ZIP as gzip; identifying
+blobs by format corrected that checker, and all comparisons pass. No fixture was
+modified. Independent actual localhost HTTP stream/nonstream Responses counter
+smoke passes1/2 at this exact capsule hash; no native client executed.
+
+Infrastructure records1655b1b support the manager-approved51 ->438 ->885 image
+chain: three new Debian arm64 packages only, explicit versions/deb hashes/official
+APT metadata and signed repository configuration, native/Node/manifest/ps hashes
+unchanged. Strict fake-only bootstrap records foundation60a77, mandatory three
+network denials, positive child trace, tmux39d32aa9, fake0/private server pidfd exit,
+network-none/no mounts/container removal. Historical provisioning/bootstrap
+failures remain preserved. Package bytes remain in the recorded image; this
+assessment compares retained provisioning reports, not newly downloaded packages.
+
+The whole controller path was inspected: one direct ordinary native TUI argv on
+an explicit private tmux socket/config; pane PID birth/executable/hash wait;
+normal actual-prompt consent; official rollout metadata and raw Start SID/cwd/
+path/daemon-parent hash; fixed reply/full footer before baseline; literal Unicode
+draft without Enter, known-count Backspaces, wide/narrow/restored snapshots;
+provider count unchanged; normal /quit and pane dead0; native daemon stop and
+verified private native-process cleanup; owned tmux server pidfd exit. Generator
+retains exact native/Node/lock/foundation hashes, rejects external proxy tunnels,
+requires final provider count equality, successful TUI/daemon exits and cleanup.
+Driver retains55s audited invocation/120s outer, explicit885/network-none/no mounts
+and unconditional container removal. No queue/resume/second TUI or Core mutation.
+
+No confirmed blocker to the previously manager-authorized at most ONE observation
+with this exact capsule and explicit final885 image. This preflight does not
+predict native rendering success: unavailable/truncated footer, draft deletion or
+shutdown failure must remain failures, not authorize a second launch or weaker
+oracle. Bottom8-row exact SID+Ready predicate is explicitly an observation only;
+absence of the full known draft after Backspaces is not a general empty-composer
+proof. Plain/styled snapshots are separate reads and must not be represented as
+one atomic state or full raw terminal stream. Managed hook parent is the daemon,
+not pane authority. No ready-input, delivery, callback binding, default or product
+capability acceptance. Native resource clear; reviewer launched no native/tmux.

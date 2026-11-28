@@ -443,3 +443,14 @@ Responsescounter smokePASS/native0; compiler/sourcechecks done. ONEordinaryTUI,
 privatefullSID+status footer/knownUNSENTUnicode/noEnter/providerdelta0/normalclear/
 wide-narrow-restore/quit/daemon/servercleanup; no defaultmode/product/probeauthority/
 safeterminal/message claim. Native notrun; originalreviewer exactpreflight requested.
+
+### Exact ONE footer fixture preflight, reviewer/1
+
+Exactd0b5f0d6/controllerf6ab0f00/recorder0a6/341archive/63wheelbytes verified;
+independentactualHTTP Responsescounter1/2PASS/native0. Infrastructure51→438→885
+reports/strictfake0/audit/rm checked; wholetrust/SID/draft-noEnter/counter/resize/
+quit/native+servercleanup/export reviewed. [Preflight](../../../../probes/TASK-011/embedded-review/assessment.md).
+No confirmedblocker for previouslyauthorizedatmostONEexactcapsule/explicit885/
+55-120bounds observation. Failurepreserved/noautorerun/weakenedoracle. Predicate
+observationonly/no emptycomposer/delivery/authority/default/capabilityacceptance.
+No reviewer native/tmux execution; resourceclear.
