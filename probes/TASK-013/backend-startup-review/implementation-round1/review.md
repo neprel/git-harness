@@ -59,3 +59,28 @@ snapshot works run:
 The fixture's fake executable and SQLite database are isolated temporary files.
 No native process/provider/container or paid inference was used. All checks ended;
 native resource remains clear. Owner LICENSE/AGENTS and peer changes preserved.
+
+## Actual-run final verification clarification
+
+Manager authorized this implementation clarification within approved CHANGE-007.
+Source inspection confirms launch.interactive final synchronize uses
+SyncRequest(dry_run=True) to prevent canonical/index/import mutation while checking
+the final history pin, even though the command is an actual interactive run.
+Propagating that flag unconditionally into ReadHistoryRequest incorrectly treats
+this internal verification as public preview and refuses the required cold read.
+
+A minimal explicit private keyword at synchronize, defaulting read-preview intent
+to request.dry_run, is consistent with the approved actual-command CLI exception.
+Only actual interactive final verification overrides the read intent to false.
+Keep request.dry_run=True there: store.preview, no native import/materialization,
+changed-result/SID rejection, unchanged pin and subsequent writer guards stay.
+Carry the selected read intent through the central read function so recovery reads
+also see it. Public sync --dry-run and run --print retain the default and never
+initialize a cold native helper. No public flag, new operation, profile fields,
+context heuristic or adapter authority is needed.
+
+Verify an actual interactive run reaches the final read with preview=false while
+the canonical writer remains a preview; separately public preview must still
+refuse before any cold invocation. This is source design assessment only, not
+verification of an implementation or closure of R1/R2; corrected exact source and
+regressions are still due from developer/1 before native proof.
