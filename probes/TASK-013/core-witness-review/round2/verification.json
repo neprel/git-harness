@@ -1,0 +1,11 @@
+{
+  "product_revision": "51b352faf3fef5e368b0f50ffe6811e0e21874db",
+  "registration_ts_sha256": "145490606f1ccb5cc5cd81d358dbbcdaea1ef89480f9d530f1691dfcecd03d0e",
+  "fixture_sha256": "5bb1658897657b79318655332fd73cf57dceeae8010b62ee00f1061759a36031",
+  "reviewer": "reviewer/1",
+  "runtime": "Bun1.4.4 macOS arm64; CPython3.13.0",
+  "independent_focused_passes": 8,
+  "independent_native_invocations": 0,
+  "finding": "R1 resolved",
+  "full_task_acceptance": false
+}

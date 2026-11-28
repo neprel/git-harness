@@ -382,3 +382,14 @@ Python tests/Ruff pass. [Evidence](../../../../probes/TASK-013/core-witness-corr
 No native replay or change to prior qualified native reports, common protocol,
 manual explicit stop or public capabilities. Return this component to original
 reviewer; TASK-013 remains incomplete/work. Smart-reference work is separate.
+
+### Independent witness R1 correction assessment, reviewer/1
+
+Exact `51b352f` resolves `6dd28dc` R1: helper uses the same positive endpoint
+guard as external verification. Unchanged actual-TS/local-Bun fixture passes
+current/missing/replaced callback checks; exact old3ea7dcb control fails.
+Independent8 Python tests/Ruff pass. [Review and exact results](../../../../probes/TASK-013/core-witness-review/round2/review.md).
+No further scoped correction requested; no native replay/full-task/public
+capability acceptance. Prior native evidence stays qualified at its exact
+revision. Task remainswork/incomplete; smart-reference changes separate.
+Native resource clear; AGENTS.md/LICENSE and peer work preserved.
