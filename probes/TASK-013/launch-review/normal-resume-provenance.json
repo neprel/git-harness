@@ -1,0 +1,10 @@
+{
+  "source_revision": "3a86674a10825723d3feefa5687223c4cc1df582",
+  "all_three_archives_equal_git": true,
+  "all_three_wheel_archive_driver_fixture_identical": true,
+  "only_controller_changed": true,
+  "runtime_sources_verified": 57,
+  "wheel_sha256": "0dc764f9683e7888032e595270c131f670e2541f977e4f27ca8ea035fb00af8a",
+  "controller_sha256": "47803253cc10c90049eb38aa705ea22b20ac78059d75de1ef06fc274fdcfa620",
+  "independent_native_replay": false
+}

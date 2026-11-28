@@ -220,3 +220,47 @@ Source preflight does not guarantee a pass in the real native client. No timeout
 relaxation, product change, extra campaign or inferred support. The already
 coordinated bounded fixture repeat remains separate from CHANGE-006. All source
 checks ended; reviewer holds no native slot.
+
+## Qualified installed saved-resume evidence assessment (41b3bb0)
+
+Exact product3a86674, docs2ffacab, evidence41b3bb0 assessed; no correction
+requested to the qualified same-live-backend component. Prior independent357
+focused tests/old control remain the product verification; no repeat suite,
+build or independent native replay ran for this evidence assessment.
+
+[Independent capsule/package provenance](normal-resume-provenance.json): all
+three capsule archives equal exact3a86674 git archives, all archive/wheel/driver/
+fixture statements are identical, and57 final installed runtime source hashes
+match exact source and wheel bytes. Final wheel SHA
+0dc764f9683e7888032e595270c131f670e2541f977e4f27ca8ea035fb00af8a.
+Only controller changed: first-to-second replaces home-only readiness with actual
+resumed route/old context/Build; second-to-final corrects view_token to token.
+Final controller hash is exactly the preflighted47803253. No product, timeout
+or native guard relaxation across retries. Both original failed records remain
+qualified and preserved; neither proves appended turn or stale-cleanup success.
+
+Inspected final controller/report, actual native case rows, provider context
+boolean and driver records. Recorded successful oracle performs both public
+Core.run invocations with normal exits0. After first view exit, exact original
+process is dead and same managed backend remains alive; preview0 preserves
+all target/runtime proof bytes. Second TUI loads sameSID and original text,
+fresh label/token/native process; official export preserves old ordered prefix
+and cursor while adding exactly one user/assistant turn. The deterministic
+provider actually receives original and appended context (stored only as boolean).
+Old enrollment verify remainsUNKNOWN. Real shared captured cleanup with old
+binding refuses6 and preserves new one-hour timer plus descriptor/proof bytes;
+manual current stop0 removes it. This is shared callback-guard evidence, not an
+exited old helper executing again. Same backend alive after second exit;
+official service-stop0, forced_tui false. Three provider requests/no rejections;
+read/preview do not independently invoke inference. Existing pinned client/audit/
+child-positive/external-denial controls, networknone/no mounts and container
+removal are recorded. No paid inference in review.
+
+README/configuration qualification matches this particular same captured live
+backend case and keeps live/unknown endpoint loss and busy refusal. This closes
+the previously observed dead-view/live-backend preview refusal for the tested
+route; it does not imply missing-history restoration, cold/restarted backend,
+public native writes, interrupted imports, macOS or fullTASK013/TASK018/routes.
+Executor29distribution checks inspected, not independently rerun. No full-suite
+claim added. TASK013 remains work/incomplete, CHANGE006 separate. Reviewer
+checks ended/nativeclear; no product/spec edits; owner/peer changes preserved.
