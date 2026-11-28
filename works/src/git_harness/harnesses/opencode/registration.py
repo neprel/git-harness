@@ -54,7 +54,8 @@ class Pipe:
         self.deadline = time.monotonic() + timeout
         self.pending = bytearray()
         for fd in (incoming, outgoing):
-            if not stat.S_ISFIFO(os.fstat(fd).st_mode):
+            mode = os.fstat(fd).st_mode
+            if not (stat.S_ISFIFO(mode) or stat.S_ISSOCK(mode)):
                 raise uncertain("OpenCode helper requires owned subprocess pipes")
             os.set_blocking(fd, False)
 

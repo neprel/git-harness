@@ -1,6 +1,7 @@
 """Private owned-helper boundary checks; synthetic parent is not native proof."""
 
 import os
+import socket
 import sys
 import time
 from dataclasses import asdict
@@ -171,3 +172,13 @@ def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch
     finally:
         for fd in (incoming, reader, outgoing):
             os.close(fd)
+
+
+def test_owned_socketpair_uses_same_bounded_frames():
+    parent, child = socket.socketpair()
+    with parent, child:
+        pipe = service.Pipe(child.fileno(), child.fileno(), timeout=1)
+        parent.sendall(b'{"native":"request"}\n')
+        assert pipe.read() == {"native": "request"}
+        pipe.write({"core": "reply"})
+        assert parent.recv(100) == b'{"core":"reply"}\n'
