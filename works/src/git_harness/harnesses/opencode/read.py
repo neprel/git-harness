@@ -8,9 +8,9 @@ import psutil
 from ...activation import Budget, namespace
 from ...errors import ExitCode, GitHarnessError
 from ...session import local_boot, process_alive
-from ..base import ReadHistoryResult
+from ..base import MissingHistory, ReadHistoryResult
 from . import origin, read_context
-from .api import APIError
+from .api import APIError, SessionAbsent
 from .read_context import enrolled_client as native_client
 from .witness import reference
 
@@ -58,13 +58,19 @@ def read(request):
             if context and context.imported_cursor
             else {}
         )
-        snapshot = client.export(
-            native.session_id,
-            native.launch_directory,
-            budget.remaining(),
-            cursor=request.cursor,
-            **prefix,
-        )
+        missing = False
+        try:
+            snapshot = client.export(
+                native.session_id,
+                native.launch_directory,
+                budget.remaining(),
+                cursor=request.cursor,
+                **prefix,
+            )
+        except SessionAbsent as error:
+            if error.session_id != native.session_id:
+                raise
+            missing = True
         if process_alive(backend) is not True:
             raise ValueError("native history backend changed")
         if selected_origin is not None:
@@ -86,12 +92,14 @@ def read(request):
         psutil.Error,
         APIError,
     ) as error:
-        # A transport error or HTTP404 is not an attestation of missing history.
+        # A transport error or generic404 is not an attestation of missing history.
         raise GitHarnessError(
             "native_history_unavailable",
             "OpenCode history context or export is unverified",
             ExitCode.UNCERTAIN,
         ) from error
+    if missing:
+        return MissingHistory(native)
     return ReadHistoryResult(
         native,
         snapshot.events,

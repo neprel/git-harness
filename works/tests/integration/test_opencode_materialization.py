@@ -139,3 +139,23 @@ def test_cli_known_no_write_retires_intent_and_unknown_write_preserves_it(
     capsys.readouterr()
     assert "candidate" not in json.loads(store.import_path.read_text())
     assert command(target) == 6 and len(posts(state)) == 1
+
+
+def test_cli_missing_native_history_restores_canonical_copy_then_reuses_it(materialization, capsys):
+    from tests.unit.test_opencode_missing import absence
+
+    target, store, state, _ = materialization
+    assert command(target) == 0
+    first = json.loads(capsys.readouterr().out)["target_session_id"]
+    canonical = store.snapshot().events
+    del state["sessions"][first]
+    for path in ("/api/session/" + first, "/api/experimental/session/" + first + "/export"):
+        state["overrides"]["GET", path] = (404, absence(first))
+    assert command(target) == 0
+    restored = json.loads(capsys.readouterr().out)
+    assert restored["direction"] == "restore" and restored["target_session_id"] != first
+    assert restored["added_count"] == 0 and store.snapshot().events == canonical
+    assert len(posts(state)) == 2
+    assert command(target) == 0
+    assert json.loads(capsys.readouterr().out)["target_session_id"] == restored["target_session_id"]
+    assert len(posts(state)) == 2 and store.snapshot().events == canonical

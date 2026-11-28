@@ -35,6 +35,14 @@ class APIError(Exception):
         self.ambiguous = ambiguous
 
 
+class SessionAbsent(APIError):
+    """Pinned exact-ID row absence, distinct from a failed or generic404 request."""
+
+    def __init__(self, session_id):
+        super().__init__("OpenCode exact native session is absent", status=404)
+        self.session_id = session_id
+
+
 @dataclass(frozen=True)
 class Endpoint:
     url: str
@@ -137,7 +145,13 @@ class Client:
             started = True
             connection.request("GET" if raw is None else "POST", path, body=raw, headers=headers)
             response = connection.getresponse()
-            if response.status != 200:
+            # Only these read-only paths can attest the exact requested ID.
+            absence_route = body is None and (
+                path.startswith("/api/session/ses_")
+                or path.startswith("/api/experimental/session/ses_")
+                and path.endswith("/export")
+            )
+            if response.status != 200 and not (response.status == 404 and absence_route):
                 raise APIError("OpenCode API refused the request", status=response.status)
             if response.getheader("Content-Encoding", "identity") != "identity":
                 raise APIError("OpenCode API response encoding is unsupported")
@@ -147,6 +161,27 @@ class Client:
                 raise APIError("OpenCode API response exceeds the private size bound")
             result = _load(raw)
             _remaining(deadline)
+            if response.status == 404:
+                if (
+                    isinstance(result, dict)
+                    and set(result) == {"_tag", "sessionID", "message"}
+                    and result["_tag"] == "SessionNotFoundError"
+                    and isinstance(result["sessionID"], str)
+                    and result["message"] == "Session not found: " + result["sessionID"]
+                    and path
+                    in (
+                        "/api/session/" + result["sessionID"],
+                        "/api/experimental/session/" + result["sessionID"] + "/export",
+                    )
+                ):
+                    try:
+                        native_id(result["sessionID"])
+                    except HistoryConflict as error:
+                        raise APIError(
+                            "OpenCode absence identity is malformed", status=404
+                        ) from error
+                    raise SessionAbsent(result["sessionID"])
+                raise APIError("OpenCode API refused the request", status=404)
             return result
         except APIError as error:
             error.ambiguous = error.ambiguous or (body is not None and started)
@@ -196,7 +231,9 @@ class Client:
         """Read pinned native activity, independently of TUI view/epoch state."""
         deadline = _deadline(timeout)
         self._info(deadline)
-        self._session(session_id, cwd, deadline)
+        # Row absence is not activity evidence. A drain can still exist.
+        with suppress(SessionAbsent):
+            self._session(session_id, cwd, deadline)
         active = _data(self._request("/api/session/active", deadline))
         if not isinstance(active, dict):
             raise APIError("OpenCode active-session response is malformed")
@@ -211,9 +248,13 @@ class Client:
         deadline = _deadline(timeout)
         self._info(deadline)
         native_id(session_id)
-        value = _data(
-            self._request("/api/experimental/session/" + session_id + "/export", deadline)
-        )
+        try:
+            value = _data(
+                self._request("/api/experimental/session/" + session_id + "/export", deadline)
+            )
+        except SessionAbsent:
+            self._info(deadline)
+            raise
         payload = _dump(value).encode()
         if imported_cursor is not None:
             decode(payload, session_id, cwd, native_version=VERSION, cursor=imported_cursor)
