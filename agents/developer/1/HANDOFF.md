@@ -395,3 +395,27 @@ corrected uses public native router API. All containers removed. Next independen
 work: conservative private OpenCode2.0.23 canonical codec with MIT provenance,
 while manager coordinates any concrete closure/neutral-contract investigation.
 Publicadapter/caps remain unchanged, no task submission/acceptance.
+
+## TASK-013 private component boundary, 2026-11-28
+
+Product codec07ead1f + hardening6e592f0 (modulea2c581e...), evidence d039d3f;
+API protocol b791be6 (module0f08e8...), evidence f8cbd6e. Final1216 portable
+passes on macOS3.12.13/Linux3.12.12, zero skips/one native deselection, actual
+branch86.3020%/86.5924%, Ruff/format/build/29 installed checks. Exact native-api3
+passes actual held busy queued admission, no-autostart on closed server,
+rich/summary official import/readback/conflict409 and real resume/context/prefix.
+Failed fixture probes/exact scripts retained. No direct native DB writes.
+
+Recorder-only view/nested checkpoint c58c67b proves ABA/hot reload and exact
+expected-witness observations, concurrent current same-SID views, abrupt view
+death while backend remains busy, and both nested launch locations. It supplies
+NO authority: unsigned HTTP reply origin, helper binding, live-process unknown
+cleanup, logical-writer exclusion and macOS are unproved. Endpoint loss is
+unknown; frontend nonce is not backend lifetime. Task/findings contain details.
+
+TASK-013 remains assigned/incomplete; adapter/caps/common unchanged. TASK-011/
+012 remain incomplete, TASK-006 owner logfile policy and TASK-018 full gates
+remain open. Manager received clean f8cbd6e boundary and scheduling request for
+eligible TASK-014 or a concrete authority investigation. Await manager scheduling
+before another implementation; no native/portable/build work is active and all
+owned containers are removed. Owner root LICENSE remains dirty and untouched.
