@@ -138,6 +138,11 @@ namespace and process identity; harness/SID/activation; fresh transaction ID;
 exact BoundOwner and responder identity; predecessor descriptor digest (or
 explicit absent sentinel) AND predecessor owner-proof digest; complete proposed
 descriptor digest/content and proposed proof digest/content; and terminal phase.
+Proof digests above are over the canonical, validated descriptor-keyed owner
+entry (including its boot/enrollment binding), NOT the entire owners.json map.
+Validate the enclosing proof-file schema/version separately. Staging another
+entry leaves the predecessor entry digest unchanged; changes to that exact
+entry fail comparison. Descriptor digests cover the complete canonical descriptor.
 Equality includes transaction, target, responder and the full owner tuple. Local
 proof/intent files have owner-only permissions, finite size and no credentials.
 
@@ -222,7 +227,9 @@ bounded observation, never a continuing availability guarantee.
 
 If both attempts change or the budget/proof is uncertain, report available:null,
 status:unknown and exit5 for the last complete captured descriptor with native
-availability unknown; do not attach a native result from another pair. Existing
+availability unknown; do not attach a native result from another pair. If no complete valid descriptor was captured before timeout/instability, return
+the standard CLI error uncertain_snapshot, exit5, diagnostic on stderr and no
+check report on stdout (including --json); never fabricate an owner label. Existing
 stable malformed-descriptor validation errors remain unchanged. Worker/history
 fields are separate bounded diagnostic snapshots, not authorization under the
 reported native binding. They must not infer native activity or repair files.
