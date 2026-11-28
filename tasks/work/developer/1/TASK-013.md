@@ -792,3 +792,14 @@ no speculative startupfields approved by review. Nativeoverlay/missingSID/orderi
 limits sourceconfirmed; absentbackendstartup and normalresume5 remain separate.
 Scoped ownerdecision required for substantialchanges; NO implementationauthority,
 product/spec edits/nativecampaign/fullacceptance. Checksended/nativeclear.
+
+### Independent live-backend saved-resume source assessment, reviewer/1
+
+[Assessment](../../../../probes/TASK-013/launch-review/review.md) appended for
+launch/normal-resume-source.md. Narrow samecapturedlivebackend freshinactive plus
+exactoriginalview PID/birth positivelydead fits existingrequirements; native
+session.active documents absentforegrounddraininactive. Unknown/liveendpointloss
+staysunknown, busyblocks, verify_activationunchanged; no backenddeathshortcut or
+arbitraryexternalclient claim. Existingguards/allretainedwriters remain.
+Genericmatrix and single scopednative resumeoracle needed before supportclaim.
+No product/spec edits/nativecampaign/acceptance; sourcechecksended/nativeclear.

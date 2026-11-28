@@ -87,3 +87,69 @@ macOS/all-route/full TASK-013/018 acceptance is not granted. No new native campa
 or owner requirement is introduced. All checks/container ended; no product/spec
 edit/task move. AGENTS.md/LICENSE and peer changes preserved.
 [Summary](verification.json).
+
+## Normal saved resume: independent source assessment
+
+Requested by manager/1 and developer/1; proposal
+`../launch/normal-resume-source.md`. Current qualified source1fad4b6/a184b55.
+No product/spec edit, native run, or resume acceptance in this assessment.
+
+Result: the proposed narrow activity correction is consistent with existing
+FEATURE-002 R4, FEATURE-005 R5, FEATURE-009 R1/R2 and CHANGE-004 D4. It combines
+positive original-view death with an independent fresh query of the same live
+captured backend; it is not view-death/revocation alone as writer proof. No new
+persistence/interface requirement or changed activation-verification result is
+needed. The observed saved-resume unknown5 remains until correction verification.
+
+The native API basis is concrete: pinned protocol groups/session.ts documents
+session.active as foreground Session drains owned by this OpenCode process,
+with absent sessions inactive. The native server handler maps session.active to
+running entries. Existing Client.busy checks health PID/version, exact SID/cwd,
+that active map and health again. WitnessAdapter separately rechecks captured
+backend PID/birth liveness after the call. Those are already the bounded native
+activity semantics used for busy and live-revoked probes. For this same backend,
+adding exact original-view PID/birth positively dead as the alternative to a
+positively revoked live view removes an unnecessary socket proof from an exited
+process. It does not assert that one API inventories every external client or
+that a dead backend rules out a restarted writer in another process.
+
+Minimum source correction boundary:
+
+- Keep boot/namespace/SID/cwd and exact captured backend/profile checks first.
+- Fresh running drain remains BUSY/available true even with a dead old view.
+- Only a successful inactive result for that same still-live captured backend
+  plus process_alive(original key.process) is exactly False permits offline/
+  unavailable. Do not use falsiness (which would include unknown) or endpoint
+  absence. Retain existing total deadline and post-query identity validation.
+- An unknown original-view process remains unknown. A live view with missing or
+  uncertain witness still remains unknown; existing CURRENT/REVOKED paths retain
+  their meanings. Do not change verify_activation or manufacture a binding state.
+- Leave backend-dead/restarted-origin behavior out of this correction. Shared
+  launch continues to verify every distinct retained source, local live owners,
+  exact launch handoff, current descriptor/history pin and pre-spawn checks.
+
+No requirement for a new writer registry, arbitrary-client census or a native
+lease is introduced by this source assessment. Such a redesign would be outside
+this scoped correction. A time-of-check observation is not a guarantee against
+future native input; preserve the existing repeated guards instead of claiming
+that the Core target lock freezes the native API.
+
+Focused verification should cover idle/busy crossed with dead/unknown/live view,
+actual ended OS process and PID/birth semantics, live endpoint-loss preservation,
+wrong backend/profile and backend change during the query. Existing revoked/
+CURRENT checks and all retained-source launch guard tests must remain intact.
+Then the coordinated single native saved-resume proof must demonstrate normal
+first exit/backend alive, read-only preview without mutation/spawn, actual same
+SID loading previous context, fresh Core activation/label, one subsequent fixed
+turn, stale callback refusal and normal exits/service stop/audit/provider counts.
+An SID-only successful invocation is insufficient: native --session may create
+missing history on first prompt. Cold recovery/import/write/Mac/fullTASK013 are
+not accepted by that narrow proof.
+
+Sources inspected: exact existing api.py/witness.py/launch.py/activation.py,
+local pinned0fd7e282 protocol/groups/session.ts lines273-280 and
+server/handlers/session.ts lines182-186, and the prior launch-case observation.
+These native files belong to the existing selected-source evidence. No new
+native campaign or new owner policy is needed for this existing-behavior
+correction; substantial cold-origin proposal remains a separate owner decision.
+All reviewer source checks ended; native slot clear.
