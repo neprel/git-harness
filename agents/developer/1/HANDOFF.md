@@ -929,3 +929,20 @@ capabilities. Nativeclear. Manager directs simplest --no-daemon sourceassessment
 no established RPCreachability/safetmux/generationproof limits. No defaultchange,
 newframework or embeddednative launched. Coordinate concrete nextobjective through
 native manager/reviewer. RootAGENTS/LICENSE remain ownerdirty untouched.
+
+## Explicit embedded observations completed
+
+Readonly component1fd8b16 independentlyassessed d16e62a/no correction/replay.
+Manager then authorized exactlyTWO explicit --no-daemon observations, not product
+mode/default approval. Fixturea2d2bca/capsule2115a081/controller3244083e/hook0a6e2fc9,
+preflight98af9ef, existing51/source341/wheel6e4/pins/foundation/bounds unchanged.
+Bothnew/resumePASS: sameSID/historyprefix, freshPID44->115, Start/End directownTUI
+PID/birth/hash andperlaunch twofixtureenvkeys, startup/resume+Endother, bothTUI0,
+no manageddaemon/controlsocket/forcedcleanup/remaining/rm/audit, provider4 local.
+See embedded-findings.md and embedded-native-first/verification.json. Rawrollout/
+requestbodies notexported; frozenprefix/contextassertions/hashobservations qualified.
+Rawhooks/terminal/controller/trace retained. Originalreviewer scopedassessment
+pending/no replayrequested. Nativeclear, no furthernative/objective authorized.
+Manager assesses minimal legacyprocess-owned route andmode decision; sametui
+backendgeneration, safeprobe/tmux/delivery/Corehandoff stillunproved. No newbroker/
+commonAPI/capabilities/defaultmode change. Task011/018open, rootownerfilespreserved.

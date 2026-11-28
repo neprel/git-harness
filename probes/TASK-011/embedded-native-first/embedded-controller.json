@@ -1,0 +1,241 @@
+{
+  "views": [
+    {
+      "pid": 44,
+      "start_ticks": "27928253",
+      "arguments": [
+        "--no-daemon",
+        "--no-alt-screen",
+        "TASK011_EMBED_NEW"
+      ],
+      "sentinel": "TASK011_SENTINEL_NEW",
+      "selected_target": "/tmp/task011-api/work/first-selected.json",
+      "forced": false,
+      "normal_native_fixture_trust": true,
+      "native_before_quit": [
+        {
+          "pid": 44,
+          "created_at": 1795899557.53,
+          "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+          "managed_daemon": false
+        }
+      ],
+      "control_socket_exists": false,
+      "exit": 0,
+      "hook_records": [
+        {
+          "payload": {
+            "session_id": "01a223f4-8bca-7e20-af4e-e6e5752da3d7",
+            "cwd": "/tmp/task011-api/work",
+            "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T20-59-18-01a223f4-8bca-7e20-af4e-e6e5752da3d7.jsonl",
+            "hook_event_name": "SessionStart",
+            "source": "startup"
+          },
+          "ancestors": [
+            {
+              "pid": 44,
+              "ppid": 43,
+              "start_ticks": "27928253",
+              "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            {
+              "pid": 43,
+              "ppid": 40,
+              "start_ticks": "27928232",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            },
+            {
+              "pid": 40,
+              "ppid": 7,
+              "start_ticks": "27928232",
+              "executable": "/usr/bin/strace",
+              "sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28"
+            },
+            {
+              "pid": 7,
+              "ppid": 0,
+              "start_ticks": "27928164",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            }
+          ],
+          "environment": {
+            "TASK011_DUMMY_SENTINEL": "TASK011_SENTINEL_NEW",
+            "TASK011_SELECTED_TARGET": "/tmp/task011-api/work/first-selected.json"
+          },
+          "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+          "monotonic_ns": 279284097992475
+        },
+        {
+          "payload": {
+            "session_id": "01a223f4-8bca-7e20-af4e-e6e5752da3d7",
+            "cwd": "/tmp/task011-api/work",
+            "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T20-59-18-01a223f4-8bca-7e20-af4e-e6e5752da3d7.jsonl",
+            "hook_event_name": "SessionEnd",
+            "reason": "other"
+          },
+          "ancestors": [
+            {
+              "pid": 44,
+              "ppid": 43,
+              "start_ticks": "27928253",
+              "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            {
+              "pid": 43,
+              "ppid": 40,
+              "start_ticks": "27928232",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            },
+            {
+              "pid": 40,
+              "ppid": 7,
+              "start_ticks": "27928232",
+              "executable": "/usr/bin/strace",
+              "sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28"
+            },
+            {
+              "pid": 7,
+              "ppid": 0,
+              "start_ticks": "27928164",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            }
+          ],
+          "environment": {
+            "TASK011_DUMMY_SENTINEL": "TASK011_SENTINEL_NEW",
+            "TASK011_SELECTED_TARGET": "/tmp/task011-api/work/first-selected.json"
+          },
+          "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+          "monotonic_ns": 279285016409808
+        }
+      ]
+    },
+    {
+      "pid": 115,
+      "start_ticks": "27928505",
+      "arguments": [
+        "--no-daemon",
+        "resume",
+        "01a223f4-8bca-7e20-af4e-e6e5752da3d7",
+        "--no-alt-screen",
+        "TASK011_EMBED_RESUME"
+      ],
+      "sentinel": "TASK011_SENTINEL_RESUME",
+      "selected_target": "/tmp/task011-api/work/second-selected.json",
+      "forced": false,
+      "native_before_quit": [
+        {
+          "pid": 115,
+          "created_at": 1795899560.05,
+          "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+          "managed_daemon": false
+        }
+      ],
+      "control_socket_exists": false,
+      "exit": 0,
+      "hook_records": [
+        {
+          "payload": {
+            "session_id": "01a223f4-8bca-7e20-af4e-e6e5752da3d7",
+            "cwd": "/tmp/task011-api/work",
+            "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T20-59-18-01a223f4-8bca-7e20-af4e-e6e5752da3d7.jsonl",
+            "hook_event_name": "SessionStart",
+            "source": "resume"
+          },
+          "ancestors": [
+            {
+              "pid": 115,
+              "ppid": 43,
+              "start_ticks": "27928505",
+              "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            {
+              "pid": 43,
+              "ppid": 40,
+              "start_ticks": "27928232",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            },
+            {
+              "pid": 40,
+              "ppid": 7,
+              "start_ticks": "27928232",
+              "executable": "/usr/bin/strace",
+              "sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28"
+            },
+            {
+              "pid": 7,
+              "ppid": 0,
+              "start_ticks": "27928164",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            }
+          ],
+          "environment": {
+            "TASK011_DUMMY_SENTINEL": "TASK011_SENTINEL_RESUME",
+            "TASK011_SELECTED_TARGET": "/tmp/task011-api/work/second-selected.json"
+          },
+          "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+          "monotonic_ns": 279285927515661
+        },
+        {
+          "payload": {
+            "session_id": "01a223f4-8bca-7e20-af4e-e6e5752da3d7",
+            "cwd": "/tmp/task011-api/work",
+            "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T20-59-18-01a223f4-8bca-7e20-af4e-e6e5752da3d7.jsonl",
+            "hook_event_name": "SessionEnd",
+            "reason": "other"
+          },
+          "ancestors": [
+            {
+              "pid": 115,
+              "ppid": 43,
+              "start_ticks": "27928505",
+              "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            {
+              "pid": 43,
+              "ppid": 40,
+              "start_ticks": "27928232",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            },
+            {
+              "pid": 40,
+              "ppid": 7,
+              "start_ticks": "27928232",
+              "executable": "/usr/bin/strace",
+              "sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28"
+            },
+            {
+              "pid": 7,
+              "ppid": 0,
+              "start_ticks": "27928164",
+              "executable": "/usr/local/bin/python3.12",
+              "sha256": "7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57"
+            }
+          ],
+          "environment": {
+            "TASK011_DUMMY_SENTINEL": "TASK011_SENTINEL_RESUME",
+            "TASK011_SELECTED_TARGET": "/tmp/task011-api/work/second-selected.json"
+          },
+          "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+          "monotonic_ns": 279286835378481
+        }
+      ]
+    }
+  ],
+  "forced_cleanup": [],
+  "session_id": "01a223f4-8bca-7e20-af4e-e6e5752da3d7",
+  "prefix_sha256": "292b4591904f21b2a92fce46700ad5785c7a3b395de21eb5b99665cf6e138f2b",
+  "same_id_native_prefix_preserved": true,
+  "result": "passed",
+  "remaining_native": []
+}

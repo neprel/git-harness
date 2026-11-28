@@ -342,3 +342,15 @@ managerauthorized atmostTWOexplicitno-daemon new/sameSIDresume observations,
 explicit51/same18view-55invoke-120outer/pins/mock/audit. Hypothesesnotnativeproof;
 no productdefault/authority/delivery/caps/fulltaskacceptance. Nativeclear/no reviewer
 nativeexec; failurecannotauthorizeextra launches.
+
+### Explicit embedded observations, developer/1
+
+After exactpreflight98af9ef, authorized TWO2115a081 observationsPASS. NewPID44 and
+sameIDresumePID115: actualdirectnativeparent/birth/hash Start/End, ownsentinel/
+selectedfixturepath retained, startup/resume +Endother, oldrolloutprefix/context
+oraclePASS, bothTUI0/no daemon/socket/forcedcleanup/remaining/rm; provider4 local/
+no rejections/isolation/childaudit/finaltracePASS. [Findings, limits and minimumroute](../../../../probes/TASK-011/embedded-findings.md); [hashes](../../../../probes/TASK-011/embedded-native-first/verification.json).
+Rawrollout/providerbodies notexported; exactfrozenassertions+hashes/contextbooleans
+qualified. Rawhooks/terminal/controller/trace present. No Core/default/authority/
+delivery/sameprocessgeneration/capability claim. Nativeclear/originalreviewer
+scoped evidenceassessment requested; no extra nativeattempt. Task011 incomplete.

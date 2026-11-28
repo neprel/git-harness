@@ -1,0 +1,26 @@
+{
+  "result": "passed",
+  "source_revision": "34169514dd058f0918b389245ca83a86cc8a60e0",
+  "capsule_sha256": "2115a08195a32d2e79d72dedfe533a22dc66b57a508d9cd4d049336af1dea64a",
+  "controller_sha256": "3244083e0d64d373f9b5d773fe22235468c5b3f9d119077608573f4e5985f5c0",
+  "hook_sha256": "0a6e2fc97d3a7dd571d6518d3859700405b4156e9a76eb16dc4ee1efb4416005",
+  "native_launches": 2,
+  "native_mode": "explicit --no-daemon",
+  "scope": "native process/environment/new-resume observations only; not Core selection or runtime-generation authority",
+  "artifact_limits": "Raw rollout and provider request bodies were not exported. Prefix equality/context booleans were executed by frozen reviewed oracle; request and old prefix hashes retained. Raw hook records, controller, terminal, trace and reports are exported.",
+  "artifacts": {
+    "embedded.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "report.json": "f99cd73b199de1188a12a62294134f415b14928685e402205548d7cb914cec1c",
+    "driver.stdout": "f99cd73b199de1188a12a62294134f415b14928685e402205548d7cb914cec1c",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "embedded.trace": "2f028626566929c8f055236f5f5d29bcb59dca257e553b27fbac51b02f40c5b8",
+    "embedded.stdout": "86c9693c383c43947072e3bd50ea13befb176ecf764bc88f158c8bf26ae83005",
+    "commands.json": "9c097337e3bc5d04bfa6c9cca16b9b0d461bea112689cde82d28c26c69f0d8da",
+    "resume-terminal.bin": "b8e75a54b08aa794646d7707b29ebe1d769272870585790b2924726025cd912c",
+    "embedded-hooks.jsonl": "b8bc0d4d68e2fe51f71f5f0c1ea5bdca85f8458052b60f28f07edb6a60517612",
+    "driver.json": "48496b359acf209796a4c9efe2f8446d0c674b2d7b25cd82e9a9cc3d7fae6da3",
+    "embedded-controller.json": "86c9693c383c43947072e3bd50ea13befb176ecf764bc88f158c8bf26ae83005",
+    "new-terminal.bin": "e31ef502db4357d4d248e2634a700efe049e8e4ad7c827369b612fc6eeedebcd"
+  },
+  "native_resource": "clear; both TUI exit0, no forced cleanup, no remaining native, container removed"
+}
