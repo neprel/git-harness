@@ -1,0 +1,40 @@
+sion configuration
+  /permissions - choose what
+ Codex is allowed to do
+  /model - choose what model
+ and reasoning effort to use
+  /review - review any chang
+es and find issues
+
+
+› TASK011_FOOTER_PROMPT
+
+
+• TASK011_FOOTER_REPLY
+
+  Worked for <1s • 21:34
+
+
+› Ask Codex to do anything
+
+
+
+› Ask Codex to do anything
+
+  01a22414-fe11-…  ⚠ 2 · f2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
