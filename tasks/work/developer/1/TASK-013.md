@@ -701,3 +701,15 @@ matches pinnednative source, no Gitprerequisite.4 independent configtests/
 Ruff/format pass; no new native/fullcampaign. [Assessment](../../../../probes/TASK-013/launch-cases-review/review.md).
 Resume5/nospawn remains unmet acceptance item, no savedresumesupport inferred.
 TASK013 work/incomplete, nativeclear; AGENTS.md/LICENSE/peer work preserved.
+
+### Independent former-source context assessment, reviewer/1
+
+Exact `3ebeac7`/evidence `641e379` generic routing verified; no correction.
+Selectedstrictfirst/no ledgerrepair, fullcapturedread-context equivalence/stable
+locator, distinctcontext uncertainty and ALL distinct writerreferences/shared
+budget checked.1506 independent macOS tests/Ruff/format pass; oldcontrol source
+origin/qualifiers and exactLinuxarchive provenance inspected.
+[Assessment/evidence](../../../../probes/TASK-013/former-context-review/review.md).
+No native campaign/schema/authority/newwrite change. Native history/resume/profile/
+Mac/allroute/fullTASK013 remainopen; taskwork/incomplete, nativeclear.
+No product/spec edit; AGENTS.md/LICENSE and peer work preserved.
