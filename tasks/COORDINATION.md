@@ -4,14 +4,15 @@ Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
-TASK-023 is independently accepted. Owner has clarified manual system-wide
-stop cleanup; developer is assessing simple reuse at a clean TASK-013 source
-checkpoint. Other unfinished files retain original executor and review history;
+TASK-023 is independently accepted. TASK-024 is assigned as sole active
+implementation of owner-requested manual system-wide stop cleanup. TASK-013
+is preserved at its source checkpoint. Other unfinished files retain original executor and review history;
 they are not parallel active implementations.
 
 | Task | Scheduling state | Reason / next step |
 |---|---|---|
 | TASK-023 | Accepted | Reviewer0f93f87; R1/R2/R3 closed;1408 independent macOS/Linux checks |
+| TASK-024 | Active | Manual old-worker cleanup; compatible stop --gc interface assumption |
 | TASK-006 | Blocked | Owner's own-log overlap policy and remaining watcher verification |
 | TASK-011 | Blocked | Codex activation provenance; inode candidate independently falsified |
 | TASK-012 | Blocked | Claude activation binding and verified admission/safe delivery |
@@ -478,3 +479,7 @@ TASK-013 future scope is simplified to the actual native plugin-to-Core bridge a
 ## TASK-023 acceptance and owner stop-cleanup clarification
 
 Reviewer accepted TASK-023 at `0f93f87` (product `d87f564`):1408 independent macOS/Linux ARM checks and distribution verification, all three findings closed, no native capability acceptance. Owner clarified manual stop as system-wide garbage collection of our old watcher/timer processes from inactive/restarted sessions. Existing stop handles a selected target and still reads its registration first; manager is clarifying public invocation choice while assessing reuse of worker proofs/process enumeration. No background daemon/central registry or extra authentication work. Developer was notified at the clean TASK-013 source-only boundary; no native launch underway.
+
+## TASK-024 manual cleanup implementation
+
+Manager recorded owner's system cleanup requirement as concise CHANGE-005 and assigned TASK-024 after the TASK-013 source checkpoint. Compatible interface assumption is stop --gc, preserving targeted stop; owner preference question is optional and syntax can be steered separately. Reviewer checks the small contract while developer reuses existing worker discovery/cleanup utilities. No new background service, registry or authentication architecture. TASK-023 acceptance remains preserved.

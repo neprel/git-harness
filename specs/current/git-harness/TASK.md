@@ -26,6 +26,10 @@ graph TD
   A21["TASK-021: Assess native inode lease evidence"]
   A22["TASK-022: Assess exact activation contract"]
   A23["TASK-023: Implement optional activation ownership contract"]
+  A24["TASK-024: Clean orphan watcher and timer processes"]
+  A3 --> A24
+  A5 --> A24
+  A23 --> A24
   A3 --> A21
   A5 --> A21
   A9 --> A21
@@ -96,3 +100,7 @@ implements the optional common foundation first; existing adapters retain their
 current behavior/capabilities until separately scoped native integration proves
 the new contract. TASK-013/TASK-014 remain incomplete at preserved checkpoints.
 This planning graph does not itself advertise native support or archive a change.
+
+Owner requested manual system-wide stop cleanup. TASK-024 implements CHANGE-005
+using existing worker/process utilities; TASK-013 native bridge stays at its
+source checkpoint while cleanup is prioritized.
