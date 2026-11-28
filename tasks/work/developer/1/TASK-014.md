@@ -104,3 +104,15 @@ TUI0/no force, container removed). Original FAILED lifecycle probes stay failed.
 Prepare exact immutable diagnostic for original reviewer independent falsification;
 no public integration/authority/receipt acceptance. Private history draft remains
 unverified and excluded from the native image/diagnostic claim.
+
+### Independent reload diagnostic review, reviewer/1, 2026-11-28
+
+Verified exact3c88622 with independent native replay and source/provenance checks.
+A1/B captured getters throw after replacement; A2 getter remains callable after
+reload/new factory. All three gates release. Final actual provider-port audit,
+two fixed requests/no rejects,165 JS digests and normal TUI0/cleanup pass.
+[Negative assessment and raw replay](../../../../probes/TASK-014/reload-review/review.md).
+No correction to qualified evidence. Prior failed probes remain failed. No stale
+side-effect API, codec, lifecycle authority, delivery receipt, adapter or full-task
+acceptance. Task remains assigned/incomplete; container removed and reviewer
+native resource boundary clear. LICENSE and private history WIP preserved.
