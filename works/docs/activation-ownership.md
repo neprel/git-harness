@@ -1,8 +1,10 @@
 # Conditional activation ownership
 
-This common foundation implements approved CHANGE-004. Built-in native adapters
-have **not** enabled it. Neutral test adapters verify the Core contract; they
-provide no native provenance, platform or capability evidence.
+This common foundation implements approved CHANGE-004. OpenCode's Linux 2.0.23
+TUI registration/probe integration enables it; other built-in adapters do not.
+Neutral test adapters verify the Core contract and provide no native provenance,
+platform or capability evidence. See [configuration](configuration.md) for the
+tested native scope and remaining unsupported operations.
 
 Adapters may opt into `Capabilities.activation_ownership` and implement the
 optional `git_harness.activation.ActivationHarness` protocol. Existing adapters

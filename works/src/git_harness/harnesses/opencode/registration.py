@@ -1,8 +1,8 @@
-"""Private TUI-owned pipe bridge to Core registration; not a public adapter.
+"""TUI-owned pipe bridge to Core registration and captured lifecycle cleanup.
 
 The native plugin owns the child's pipes and answers exact challenged requests
 from its captured route state. No endpoint, service launch or manual init path
-is added. General probe/send and public capabilities remain unsupported.
+is added. External verification/probing uses the separate witness client.
 """
 
 from __future__ import annotations
@@ -28,8 +28,11 @@ from ...activation import (
     VerifyResult,
     enrollment_from_record,
     namespace,
+    runtime_owner,
     uncertain,
 )
+from ...errors import GitHarnessError
+from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...processes import ProcessIdentity, stop_workers
 from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
 from .adapter import Adapter
@@ -220,9 +223,28 @@ def run(pipe):
         enrolled = enrollment_from_record(start["enrollment"])
         if enrolled.owner.key != key or enrolled.responder != invocation.responder:
             raise uncertain("OpenCode cleanup differs from captured activation")
-        removed = stop_workers(
-            target, 5, expected_enrollment=enrolled, adapters={adapter.name: adapter}
-        )
+        try:
+            synchronize(
+                HistoryStore(target),
+                {adapter.name: adapter},
+                dict(os.environ),
+                SyncRequest(
+                    2,
+                    enable=False,
+                    expected_owner=runtime_owner(enrolled),
+                    expected_source=SourceIdentity(key.harness, key.session_id),
+                    require_owner=True,
+                    expected_enrollment=enrolled,
+                ),
+            )
+        except (GitHarnessError, OSError):
+            print(
+                "git-harness: shutdown sync failed; trigger cleanup will still run", file=sys.stderr
+            )
+        finally:
+            removed = stop_workers(
+                target, 5, expected_enrollment=enrolled, adapters={adapter.name: adapter}
+            )
         pipe.write({"operation": "result", "removed": removed})
     else:
         raise uncertain("unsupported OpenCode bridge operation")

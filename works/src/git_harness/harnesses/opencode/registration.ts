@@ -1,4 +1,4 @@
-// Private native TUI/Core bridge. No installation or public capabilities yet.
+// Native TUI/Core bridge. The owning adapter installs this packaged resource.
 import { createEffect, createRoot } from "solid-js"
 import { randomUUID } from "node:crypto"
 import { realpathSync, mkdtempSync, chmodSync, lstatSync, unlinkSync, rmdirSync } from "node:fs"
@@ -177,7 +177,8 @@ export function registration(context: Plugin.Context, options: Options) {
       child.stdin.end()
       child.kill()
       await child.exited
-      await errorText
+      const diagnostics = await errorText
+      if (diagnostics) console.error(diagnostics.trim())
     }
   }
 

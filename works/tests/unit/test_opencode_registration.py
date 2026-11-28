@@ -32,7 +32,7 @@ def bridge(workspace, processes, monkeypatch):
             Process=lambda pid=None: parent if pid else SimpleNamespace(parent=lambda: parent)
         ),
     )
-    monkeypatch.setattr(service, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setattr(service, "sys", SimpleNamespace(platform="linux", stderr=sys.stderr))
     context = {
         "target": str(workspace.work / "agent.json"),
         "launch_directory": str(workspace.work),
@@ -121,6 +121,33 @@ def test_captured_current_cleanup_and_unknown_refusal(bridge):
     channel.states["token-A"] = "unknown"
     with pytest.raises(GitHarnessError):
         service.run(channel)
+
+
+def test_cleanup_attempts_disabled_by_default_sync_then_stops_even_on_failure(bridge, monkeypatch):
+    channel, _ = bridge
+    service.run(channel)
+    channel.operation = "cleanup"
+    channel.captured = channel.output[-1]["receipt"]["enrollment"]
+    observed = []
+
+    def failed_sync(store, adapters, environment, request):
+        observed.append("sync")
+        assert request.enable is False and request.require_owner
+        assert asdict(request.expected_enrollment) == channel.captured
+        assert request.expected_owner == service.runtime_owner(request.expected_enrollment)
+        assert request.expected_source.session_id == "A"
+        raise GitHarnessError("unsupported", "native history is unavailable")
+
+    def stop(target, timeout, **options):
+        observed.append("stop")
+        assert asdict(options["expected_enrollment"]) == channel.captured
+        return []
+
+    monkeypatch.setattr(service, "synchronize", failed_sync)
+    monkeypatch.setattr(service, "stop_workers", stop)
+    service.run(channel)
+    assert observed == ["sync", "stop"]
+    assert channel.output[-1] == {"operation": "result", "removed": []}
 
 
 def test_helper_parent_context_and_malformed_operation_fail_before_commit(bridge, monkeypatch):

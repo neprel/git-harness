@@ -10,9 +10,30 @@ stdout with `--quiet`.
 Harness.configure for native integrations under `--config-dir` (default `.`).
 The adapter owns its native file paths, schema, Python-built hook dictionaries
 and package resources. The shared command has no native installation branches.
-No native harness currently declares verified configuration support. The four
-scaffolds remain unsupported; placeholder TypeScript resources install no hooks.
-Portable/fake tests do not establish native compatibility.
+OpenCode 2.0.23 has a Linux TUI registration/probe integration, tested on Linux
+ARM64 from an installed wheel. Other native configuration remains unsupported.
+Portable/fake tests alone do not establish native compatibility.
+
+`config --harness opencode` installs managed `tui.ts` and `registration.ts` under
+`.opencode/plugins/git-harness/`. Ownership uses the leading
+`// git-harness:managed-opencode:v1` signature. It uses native project plugin
+discovery and leaves existing CLI settings and unrelated plugins unchanged.
+Startup resolves the target through the installed Python helper using the native
+process's `GIT_HARNESS_DIR`/`GIT_HARNESS_FILE` snapshot. No registration names are
+baked into the installed plugin. The helper pins the installed package bytes.
+Default and overridden names, a regular project and two nested role directories
+were tested with one root plugin and no nested copies. Configure the shared
+project root; outside that project's discovery, run config in the launch directory.
+The client must be 2.0.23 and retain its normal plugin trust requirements.
+
+Public checks verify the captured native view and independent backend activity.
+Shell `init` cannot reconstruct the plugin's owned enrollment channel from a
+manual session ID. Native send/run/history and macOS integration remain
+unsupported. Plugin cleanup attempts sync only for enabled history and then
+captured-owner trigger cleanup even if sync fails. The native host may not await
+plugin cleanup on TUI quit: use explicit `stop` to reconcile triggers and do not
+depend on shutdown sync for durability. A surviving backend does not establish
+that an exited view is still current; such checks remain unknown.
 
 ## Selection, plans and ownership
 

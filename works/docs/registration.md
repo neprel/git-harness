@@ -3,7 +3,9 @@
 `init --harness codex --session ID` registers an explicitly identified native
 session without launching it. Supply endpoints explicitly for another session;
 caller environment endpoints are never used to enrich that identity. Native
-adapters still return unsupported discovery/probe in this build. Automatic
+adapters generally return unsupported discovery/probe in this build. OpenCode's
+configured Linux 2.0.23 TUI plugin registers its owned context and supports probe;
+shell discovery without that owned channel remains unsupported. Automatic
 `init` therefore returns exit 4 until a verified adapter is installed. Explicit
 registration does not claim the session is live.
 

@@ -22,9 +22,12 @@ adapter it returns unsupported without writing. See [configuration](docs/configu
 `timer` provides monotonic intervals and timezone-aware cron schedules through
 shared worker ownership and delivery; see [timers](docs/timers.md). Filesystem
 watching remains pending. Shared [canonical history storage](docs/history.md)
-supports durable checkpoints and recovery; native integration remains a later task. No native harness
-version is advertised as supported yet. The packaged TypeScript resources are
-reserved placeholders and do not install working integrations.
+supports durable checkpoints and recovery. OpenCode 2.0.23 has a Linux TUI
+registration/probe configuration, tested on Linux ARM64 with the installed wheel
+in regular and nested projects. Native send, launch and history adapter operations
+remain unsupported; macOS native integration and the full acceptance matrix are
+unfinished. See [configuration](docs/configuration.md) for the exact scope and
+TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
 
 ```sh
 uv sync --locked --dev
