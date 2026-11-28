@@ -1,0 +1,33 @@
+{
+  "product_revision": "f8d9be81d79f9757802989b8dcd2e0565a2bcd61",
+  "evidence_revision": "f8863d9ea98778403e4e0f342faa2aeb07fedc46",
+  "reviewer": "reviewer/1",
+  "reviewer_thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "macos_python": "3.13.0",
+  "macos_portable_passes": 1436,
+  "macos_actual_branch_coverage": 85.62407132243685,
+  "linux": {
+    "revision": "f8d9be81d79f9757802989b8dcd2e0565a2bcd61",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "c1f5f0e1e2bf52ee351f6d203f08c3dae105b1a38cfe61f4660bf5f679a769ea",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.80980683506687,
+    "result": "passed",
+    "container_removed": true
+  },
+  "source_sha256": {
+    "works/README.md": "8d273c8c530b7b8cd5f907f477302d32cac0a48de46cc76f83334955220a15da",
+    "works/src/git_harness/cli.py": "0fc8f8866920d332e52c5c6fa42126ab981be565cc96f9988590c16fb3c389cf",
+    "works/src/git_harness/commands/stop.py": "66bcc57e722da5871357291a0afc57627054a9365ce577cc3252ece9aecb7369",
+    "works/src/git_harness/worker_gc.py": "0b49b076f978139384c06b6bb31c58f9963c8dcb6f885c18ecf2260e7d75d403",
+    "works/tests/unit/test_worker_gc.py": "713b66d4a7f655b95afdbd65e00caf2946e8766b19621cf04331a11823dcbbc4"
+  },
+  "uv_lock_sha256": "9749c2c0d39ecdddbc54ada7062034baa939a1821611ecf8f2104030293048c7",
+  "distribution_checks": 29,
+  "native_client_invocations": 0,
+  "verdict": "accepted"
+}

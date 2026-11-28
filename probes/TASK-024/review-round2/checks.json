@@ -1,0 +1,66 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-024/review/reproduce-uv-launcher.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/lint_workflows.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "build"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/verify_distribution.py"
+    ],
+    "exit": 0
+  }
+]

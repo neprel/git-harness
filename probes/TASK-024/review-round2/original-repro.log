@@ -1,0 +1,9 @@
+{
+  "uv_launcher_pid": 86017,
+  "actual_worker_pid": 86018,
+  "distinct_launcher": true,
+  "gc_exit": 0,
+  "stdout": "gc: cleaned 1, skipped 0, failed 0\ncleaned f11f399431b74035a740e630001c0f26\n",
+  "stderr": "",
+  "remaining_records": []
+}
