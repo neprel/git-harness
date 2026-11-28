@@ -495,7 +495,11 @@ def register(
                 "entries": retained,
                 "enrollments": [asdict(value) for value in ledger],
             }
-        atomic_json(target.runtime_directory / "owners.json", proofs)
+            from .activation import _write
+
+            _write(target.runtime_directory / "owners.json", proofs)
+        else:
+            atomic_json(target.runtime_directory / "owners.json", proofs)
         target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         atomic_json(target.path, data)
         return RegistrationReceipt(data, None) if return_receipt else data

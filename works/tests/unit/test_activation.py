@@ -1227,3 +1227,25 @@ def test_helper_reply_does_not_reread_a_later_owner_entry(activation, monkeypatc
     result = json.loads(capsys.readouterr().out)
     assert service.enrollment_from_record(result["enrollment"]) == frozen[0]
     assert service.binding(target, result["descriptor"]) != frozen[0]
+
+
+def test_legacy_successor_cannot_overflow_retained_activation_proofs(
+    activation, processes, fake_harness, monkeypatch
+):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    path = target.runtime_directory / "owners.json"
+    before = path.read_bytes()
+    dead = psutil.Process(old.owner.process.pid)
+    dead.terminate()
+    dead.wait(timeout=2)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    process = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    legacy = NativeSession(
+        "fake", "B", target.launch_directory, owner=RuntimeOwner("", process, "legacy-runtime")
+    )
+    monkeypatch.setattr(service, "MAX_FILE", len(before) + 10)
+    with pytest.raises(GitHarnessError):
+        session.register(target, legacy, fake_harness, 1)
+    assert session.read_registration(target) == first and path.read_bytes() == before
