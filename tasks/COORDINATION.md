@@ -4,9 +4,9 @@ Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
-Accepted developer tasks: TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-007, TASK-008, TASK-009, TASK-010, TASK-017 and TASK-019. Administrative TASK-020 is independently accepted.
+Accepted developer tasks: TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-007, TASK-008, TASK-009, TASK-010, TASK-017 and TASK-019. Administrative TASK-020 and TASK-021 are independently accepted; TASK-021 concludes no safe lease design.
 
-TASK-012 (Claude adapter) is the sole active implementation under developer/1. TASK-011 remains assigned/incomplete: the writer-inode lifecycle candidate was falsified at `6d93c27`; adapter capabilities and shared guards are unchanged. TASK-021 is in reviewer/1's independent evidence assessment, not adapter or contract approval. TASK-006 is an incomplete preserved draft awaiting the owner's log-file clarification. TASK-018 remains open for full native/all-route acceptance.
+TASK-012 (Claude adapter) is the sole active implementation under developer/1. TASK-011 remains assigned/incomplete: the writer-inode lifecycle candidate was falsified at `6d93c27`; adapter capabilities and shared guards are unchanged. TASK-021 assessment is accepted at `93831fb` with an independently reproduced negative design conclusion; no adapter or contract is approved. TASK-006 is an incomplete preserved draft awaiting the owner's log-file clarification. TASK-018 remains open for full native/all-route acceptance.
 
 Approved requirements: specs/current/git-harness/. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
 
@@ -303,3 +303,7 @@ Old Claude2.1.209 ordinary fresh TUI fails strict audit on mandatory pre-login e
 ## TASK-012 normal UI and rejecting proxy investigation, 2026-11-28
 
 Claude2.1.295 documented private user-gateway settings reach normal theme, own dummy API-key confirmation, security and generated-workspace trust without auth-store/policy spoofing or an added gateway stack. Actual SessionStart/main response occurred, but full probe still failed unchanged external DNS audit and title/quit oracle; no lifecycle acceptance. Manager verified official network-config docs and approved test-only non-forwarding loopback HTTP(S) proxy with rejected destination logs, explicit local model bypass, unchanged denial/auditing and no TLS/auth/trust bypass. Normal manual permission mode must be native-documented. Product settings/requirements unchanged; TASK-012 continues, TASK-006/011/018 and independent TASK-021 remain open.
+
+## TASK-021 independent negative conclusion, 2026-11-28
+
+Reviewer accepted the evidence assessment at `93831fb` after independent exact-script replay of fault checkpoint `6d93c27`. Effective native unlink denial, old unlock, same-daemon/inode reacquisition and false old-proof current all reproduced under strict audit/cleanup. Report: `probes/TASK-021/review.md`, including revoked-branch identity and callback/parent-death/witness-lifetime/macOS gaps. No safe neutral contract is established; no common/specification implementation or lifecycle support is authorized. Stop pursuing this inode witness as authority. TASK-011 remains assigned/incomplete and its guards/capabilities unchanged; stronger native proof or an owner-approved explicit support decision would be needed. TASK-012 continues independently, TASK-006 policy/TASK-018 remain open.
