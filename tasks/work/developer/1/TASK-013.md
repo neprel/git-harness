@@ -619,3 +619,14 @@ No further scoped correction requested; no native/full/build campaign or new
 Core/wire/policy change. Earliernative/full evidence remainsqualified. Separate
 launchsource not accepted by this verdict; TASK-013 work/incomplete. Nativeclear,
 AGENTS.md/LICENSE/peer work preserved.
+
+### Independent common launch-runtime creation assessment, reviewer/1
+
+Exact `10f4145` new-runtime0700 creation before nestedlease verified under actual
+umask022; existing0755 remains unchanged and private_runtime refusal preserved.
+141 independent launch/activation tests/Ruff/format pass (3.13).
+[Assessment/evidence](../../../../probes/TASK-013/launch-runtime-review/review.md).
+No correction requested; Service.Info draft and native replay excluded. No new
+native/full/build campaign, product/spec edit or task acceptance. TASK-013 stays
+work/incomplete; developer retains separate native slot. AGENTS.md/LICENSE and
+peer changes preserved.
