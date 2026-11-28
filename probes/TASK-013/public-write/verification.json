@@ -13,5 +13,21 @@
   "wheel_sha256": "e07131055c0c78f539557c718f7a01d14411e4f26ddeb1c2d8c8b955fe2dac1a",
   "exact_runtime_files": 60,
   "native_execution": "not yet run",
-  "status": "source checkpoint submitted; full task open"
+  "status": "source checkpoint submitted; full task open",
+  "linux": {
+    "revision": "ef99124e9bdf42dc3c9e9073262338197b9051f7",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "3f0d0fa09f97b134fe196a76cdb904f0ac00dd2f4eee9c709bc8bf2b40d524de",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.79545454545455,
+    "result": "passed",
+    "container_removed": true
+  },
+  "linux_tests": 1614,
+  "linux_combined": 90.97702223052494,
+  "linux_initial_failure": "cc8e2fc stale Linux capability expectation, 1613 pass/1 failure; corrected test-only ef99124"
 }

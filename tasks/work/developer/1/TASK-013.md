@@ -997,3 +997,11 @@ No productbehavior defect found in writerorchestration; nativeplan publicwriter+
 syntheticsource/separatereceiver qualification sound if exact importedcwd/target/
 SID/proof preserved, no Corecrossroute claim. No native/fullacceptance/taskmove;
 checksended/nativeclear; owner/peerchanges preserved.
+
+### Public writer Linux contract correction
+
+First exactcc8e Linux run preserved:1613pass/1 stale capability-contract failure; containerremoved/0native. Originalreviewer independently confirmed same R1. ef99124 updates both capsetWRITE and skip of implemented write in old notimplemented loop; dedicated writer tests remain.12Mac interface/CLI regressions +Ruff/format pass. Exactef991 Linux rerun in public-write/linux-second running; no product behavior change/full/native claim.
+
+### Corrected public writer Linux checks and native fixture
+
+Exactef991 Linux full1614pass/1native deselection/90.98combined85.80branch/lint/0native/containerremoved. Firstcc8e stalecontract failure preserved. Verification updated in public-write/; product wheel60files still exactcc8e (testonlycorrection)/29dist pass. Prepared ordinaryCLI child with inherited realwriter, observedAPIonce, controlledreadback interruption; actualnative receivingFILE same importedcwd/SID/process/proof before newturn/defaultunknownmodel verification. Probe compile/F821 pass; originalreviewer correction/fixture preflight requested before native. No fulltask/route/startup claim.
