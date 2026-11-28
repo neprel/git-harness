@@ -385,3 +385,7 @@ Product `1c8cc22`/evidence `50d6fff` submitted for original reviewer component s
 ## TASK-014 codec correction coordination
 
 Reviewer reproduced a deterministic generated/preserved native tool-ID collision in `1c8cc22`; formal component findings/repro are pending. Manager notified developer to finish/clean up the current admission observation at a safe boundary, preserve its evidence separately, then prioritize formal codec corrections and return to the original reviewer. No task move or component/full-task acceptance.
+
+## TASK-014 codec correction independently verified
+
+Reviewer verdict `e700e83` closes R1 for product `39a821b`/evidence `0825df7`: original/adversarial regressions,1297 portable checks, distribution checks and corrected-module native rich/summary replay pass. This verifies a qualified private component, not TASK-014/018 or lifecycle/storage/writer/admission authority. Native resource is clear. Manager requested a concise remaining-acceptance map and source-supported next step or concrete blocker before further experiments; no shared guard/public-capability change is authorized.
