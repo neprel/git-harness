@@ -15,6 +15,7 @@ function frozen<T>(value: T): T {
 type Enrollment = { transaction_id: string; owner: { key: any; agent_id: string; runtime_id: string }; responder: any }
 type Receipt = { descriptor: any; enrollment: Enrollment }
 type Activation = { token: string; session_id: string; retired: boolean; key?: any; enrollment?: Enrollment; receipt?: Receipt }
+type RootView = { kind: "ended" } | { kind: "unknown" } | { kind: "root"; sessionID: string }
 type Options = {
   target: string
   launchDirectory: string
@@ -46,9 +47,34 @@ export function registration(context: Plugin.Context, options: Options) {
   const same = (a: any, b: any) => JSON.stringify(a) === JSON.stringify(b)
   const captured = (a: Activation) => ({ target, launch_directory: launch, pid: process.pid,
     setup, endpoint, token: a.token, session_id: a.session_id })
-  const isCurrent = (a: Activation) => {
+  const rootView = (): RootView => {
     const route = context.ui.router.current()
-    return endpointCurrent() && !a.retired && current === a && route.type === "session" && route.sessionID === a.session_id
+    if (route.type !== "session") return { kind: "ended" }
+    const seen = new Set<string>()
+    let sid = route.sessionID
+    try {
+      for (let depth = 0; depth < 128; depth++) {
+        if (typeof sid !== "string" || !sid || seen.has(sid)) return { kind: "unknown" }
+        seen.add(sid)
+        const info = context.data.session.get(sid)
+        if (!info || info.id !== sid) return { kind: "unknown" }
+        if (info.parentID === undefined) return { kind: "root", sessionID: sid }
+        if (typeof info.parentID !== "string" || !info.parentID) return { kind: "unknown" }
+        sid = info.parentID
+      }
+    } catch { return { kind: "unknown" } }
+    return { kind: "unknown" }
+  }
+  const isCurrent = (a: Activation) => {
+    const view = rootView()
+    return endpointCurrent() && !a.retired && current === a && view.kind === "root" && view.sessionID === a.session_id
+  }
+  const viewState = (a: Activation) => {
+    if (!endpointCurrent()) return "unknown"
+    if (a.retired) return "revoked"
+    const view = rootView()
+    if (view.kind === "unknown") return "unknown"
+    return current === a && view.kind === "root" && view.sessionID === a.session_id ? "current" : "revoked"
   }
   const matches = (key: any, a: Activation) => key && key.target === target &&
     key.launch_directory === launch && key.harness === "opencode" &&
@@ -79,7 +105,7 @@ export function registration(context: Plugin.Context, options: Options) {
               request.challenge.length > 100) throw Error()
           const view = known.get(request.enrollment?.owner?.key?.token)
           const exact = view?.enrollment && same(view.enrollment, request.enrollment)
-          const state = exact && endpointCurrent() ? (isCurrent(view!) ? "current" : "revoked") : "unknown"
+          const state = exact ? viewState(view!) : "unknown"
           socket.end(JSON.stringify({ challenge: request.challenge, enrollment: request.enrollment, state }) + "\n")
         } catch { socket.end() }
       },
@@ -165,7 +191,7 @@ export function registration(context: Plugin.Context, options: Options) {
               view!.enrollment = frozen(enrollment)
             const exact = recognized && same(view!.enrollment, enrollment)
             reply = { challenge: request.challenge, enrollment,
-              state: exact && endpointCurrent() ? (isCurrent(view!) ? "current" : "revoked") : "unknown" }
+              state: exact ? viewState(view!) : "unknown" }
           } else throw Error("unknown OpenCode helper request")
           child.stdin.write(JSON.stringify(reply) + "\n")
           await child.stdin.flush()
@@ -205,8 +231,9 @@ export function registration(context: Plugin.Context, options: Options) {
   }
   const stopRoot = createRoot((dispose) => {
     createEffect(() => {
-      const route = context.ui.router.current()
-      const sid = route.type === "session" ? route.sessionID : undefined
+      const view = rootView()
+      if (view.kind === "unknown") return
+      const sid = view.kind === "root" ? view.sessionID : undefined
       if (sid === current?.session_id) return
       if (current) {
         current.retired = true
