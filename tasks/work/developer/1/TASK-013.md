@@ -911,3 +911,7 @@ Real-loopback API/codec + modeled nativeconnection/origin repro confirms it.
 Originaldeveloper corrects exactinstance validation/regression before nativeoracle;
 no new interface/policy/campaign needed. No component/native/fullCHANGE006/013
 acceptance or taskmove. Reviewerchecksended/nativeclear; owner/peerchanges intact.
+
+### CHANGE-006 native component R1 correction submitted
+
+Product190ef28 checks exact savedmemoryinstance against selectedbackend before enrolledexport; enrolled probes also validate providedcontext cwd/origin/instance.374 focused checks/Ruff pass; immutable730b original control4expectedfail/2sameinstancepass independently covers read/probe PIDbirth. [Evidence](../../../../probes/TASK-013/history-context/native-component-r1.md). Returned tooriginalreviewer before nativeoracle; earlier1592full/29dist evidence remains730b-qualified, no newfull/native claim.

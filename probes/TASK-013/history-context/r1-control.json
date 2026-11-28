@@ -1,0 +1,6 @@
+{
+  "source_revision": "730b5a10c2ca7ad056d883f4d4c689d19c5f3c88",
+  "origin_assertion": "old immutable archive source verified before pytest",
+  "result": "4 expected wrong PID/birth read/probe failures; 2 same-instance preservation passes",
+  "exit": 1
+}
