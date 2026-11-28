@@ -359,3 +359,15 @@ Task remains assigned/incomplete and public caps/config/registry unchanged.
 Directory-target proof only; direct-file captured-context conflict reported to
 manager, no common/spec correction or weakened launch guard. All own checks/
 containers ended; owner AGENTS/LICENSE preserved.
+
+### Independent external witness component finding, reviewer/1
+
+Exact `3ea7dcb`/evidence `803527b` requires R1 correction: owned-helper verify
+returns revoked when exact enrollment remains but endpointCurrent is false;
+external listener correctly returns unknown. Core automatic cleanup accepts
+revoked. Submitted dispose-based loss fixture does not cover this running-helper
+path. [Concrete source evidence and small correction](../../../../probes/TASK-013/core-witness-review/review.md).
+Independent8 bridge/witness tests/Ruff pass;53 native source hashes exact.
+No independent native run, product/spec edit or task move; no new owner decision.
+Original qualified observations and failed runs preserved; TASK-013 remains
+assigned/incomplete. Native resource clear, AGENTS.md/LICENSE untouched.
