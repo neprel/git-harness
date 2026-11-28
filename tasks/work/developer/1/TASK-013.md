@@ -1058,3 +1058,7 @@ NO independentnative/full/buildrepeat; prior146independent/R1selection and
 executor1614Linux sourcequalified. Syntheticregistry/source +separatereceiver
 NOT Corecrossroute/fulltask; missinghistory/absentbackend/Mac/013/018 open.
 Taskwork/incomplete/no specsync/archive; checksended/nativeclear/ownerchangespreserved.
+
+### Missing-history source assessment
+
+Managerrequested next exactabsence investigation. [Pinnedsource findings](../../../../probes/TASK-013/missing-history/source-findings.md) trace export→typedSessionNotFound→exactID DBlookup;6newsourceblobs match exact0fd7tree. Generic404 notabsence; wiretag/envelope stillunverified. Proposed adapter-private typedabsence+existinginfo/OS/origin/deadline→existingMissingHistory, independentactualactivity stillrequired; no commonfields/startup inference. No product/nativechange; coordinate minimalapproach beforecode.
