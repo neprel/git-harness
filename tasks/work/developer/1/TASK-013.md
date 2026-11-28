@@ -1044,3 +1044,17 @@ Exactef991 installedwheel e071/60runtime/capsule29da passes publicCLI inheritedr
 ### Public writer native evidence submitted
 
 [Qualified findings](../../../../probes/TASK-013/public-write/native-findings.md), native-verification.json and rawnative-first/ record actualpublicCLI realwriter/oncecandidate recovery/receivingTUI defaultunknown/newturn/prefix/lossproof;60runtime exactef991/e071/capsule29da, normalTUI0/service0/provider1/infrastructure0/audit/removal. Docs f755aa9 describe bounded verifiedbehavior without fullroute/startup/Mac claims. Originalreviewer source/evidence assessment requested; taskstayswork/incomplete, no selfacceptance/specsync/archive. Allchecksended/nativeclear; ownerchanges preserved.
+
+### Qualified public writer/native receiver assessment, reviewer/1
+
+Runtimecc8/testef991/docsf755/evidence7c8 scopedcomponent verified/no correction.
+Capsule29da/controller eed30/child464 +60installedruntime hashes exactsource/wheel.
+Recorded ordinaryCLI inheritedrealwriter candidate5→freshprocessrecover0/reuse0
+once/loss2/metadata5/defaultunknown preserved; actualreceivingseparatestore samecwd
+SID/process/FILE/CURRENT/capturedrestore/renderold/newturn/provideroldusercontext/
+oldprefix/receipt/checkpoint4/TUI0/service0/provider1infra0/audit/removal inspected.
+[Assessment/provenance](../../../../probes/TASK-013/public-write-review/native-assessment.md).
+NO independentnative/full/buildrepeat; prior146independent/R1selection and
+executor1614Linux sourcequalified. Syntheticregistry/source +separatereceiver
+NOT Corecrossroute/fulltask; missinghistory/absentbackend/Mac/013/018 open.
+Taskwork/incomplete/no specsync/archive; checksended/nativeclear/ownerchangespreserved.
