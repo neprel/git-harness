@@ -12,11 +12,11 @@ they are not parallel active implementations.
 | Task | Scheduling state | Reason / next step |
 |---|---|---|
 | TASK-023 | Accepted | Reviewer0f93f87; R1/R2/R3 closed;1408 independent macOS/Linux checks |
-| TASK-024 | Active correction | R1 b5a532e: uv launcher must not be classified as worker |
+| TASK-024 | Independent re-review | Corrected f8d9be8/evidencef8863d9; actual uv cleanup exit0 |
 | TASK-006 | Blocked | Owner's own-log overlap policy and remaining watcher verification |
 | TASK-011 | Blocked | Codex activation provenance; inode candidate independently falsified |
 | TASK-012 | Blocked | Claude activation binding and verified admission/safe delivery |
-| TASK-013 | Safe checkpoint | Minimal bridge paused for prioritized024 launcher correction |
+| TASK-013 | Active implementation | Minimal bridge resumed;024 findings priority at safe boundary |
 | TASK-014 | Blocked | Foundation/native activation, admission and live leaf/writer proof |
 | TASK-018 | Blocked for final acceptance | Native adapters, all migration routes and final CI gates |
 
@@ -491,3 +491,7 @@ Submission `fa78199` (product `b8df143`, evidence `8615f96`) is under active ind
 ## TASK-024 ordinary launcher correction
 
 Reviewer returned TASK-024 at `b5a532e`: normal uv launcher is mistaken for another worker, causing false incomplete-cleanup exit5 after real worker cleanup succeeds.1432 independent macOS/Linux tests and lint/format pass but miss this case. Manager requested a small discovery correction/regression at the developer's safe TASK-013 checkpoint; no expanded scope or new owner approval.
+
+## TASK-024 launcher correction re-review
+
+Developer returned product `f8d9be8`/evidence `f8863d9` to original reviewer:197 focused/1436 macOS/Linux ARM checks pass, original uv reproduction cleans1/skips0/fails0/exit0 and actual uv CLI regression passes. Packaging checks pass and executor containers ended. Developer resumes already authorized minimal TASK-013 scope from separate source checkpoint `6c9be08`; any further cleanup finding retains priority.
