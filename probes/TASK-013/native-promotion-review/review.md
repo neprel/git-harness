@@ -53,3 +53,31 @@ full TASK-013 submission with its own reconciled checklist and existing evidence
 map. No Darwin or all-route/hosted completion prerequisite is added. Full acceptance
 still requires original reviewer verification of that submitted exact state; this
 source/dispatch assessment does not itself move the task or sync/archive specs.
+
+## First promoted native execution and targeted correction boundary
+
+Executor's promotion-native-first raw adapter output/counts show root-family,
+nested/config/launch and send cases PASS; cold case FAIL, total3pass/1fail in40.15s,
+no skips. Driver reports container removed. Cold output records first_exit0 and
+no subsequent cold flags, normal final service stop0 and no forced TUI kill.
+Pytest truncated the assertion tuple containing controller traceback, so the exact
+failed assertion is not recoverable from this output. Do not claim that this raw
+run establishes the precise failed line or a passing cold promotion test.
+
+Source diagnosis identifies a concrete oracle adaptation defect: _exercise puts
+evidence inside workspace.root, while cold_controller.files snapshots every file
+under workspace.root for its no-initialization preview comparison. Active native
+audit trace and provider evidence are therefore included in the supposedly stable
+native-state snapshot, unlike the original independently verified cold fixture
+whose evidence directory was outside its workspace root. Separating owned native
+state and evidence beneath the same disposable parent restores that original
+boundary without weakening the snapshot. Emitting full controller stdout/stderr
+with pytest.fail also makes any remaining failed line reviewable. Runtime bytes
+are unchanged and this does not authorize ignoring native-state changes.
+
+Await exact committed test-only correction and focused checks; then the only
+remaining native verification need is the previously failed promoted cold case.
+Retain the3 passing original-case results and failed first run; no repeat of those
+3 cases/new scenario/timeout increase or broad campaign is justified. Targeted
+replay is subject to manager coordination. Reviewer has made no product edits or
+native execution; slot is clear. Full task remains unaccepted.
