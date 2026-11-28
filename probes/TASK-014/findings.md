@@ -155,3 +155,29 @@ whole native run as passing acceptance. Exact scriptccfe49e8... and raw outputs
 are retained. This is a concrete limitation, not a reason to relax shared guards
 or rewrite a native runtime. Continue independent private history/admission
 investigation; public Pi capabilities remain empty.
+
+## Separate bounded negative diagnostic for independent falsification
+
+Manager requested a separate expected-negative diagnostic, not relabeling the
+failed lifecycle probe. `native-reload-diagnostic` PASSES exactly that diagnostic:
+same native startup/new/resume/reload/quit sequence, frozen old A1/B getters throw
+stale and frozen A2 getter remains callable after reload/new factory. Current
+getters work in all four epochs. Normal session-only trust is selected through
+the real UI, TUI exits0/no force, three actual gated callbacks finish. No stale
+send or other side-effect action is executed.
+
+Unlike the original failed assertion run, this script records provider port42149
+and completes the final actual provider-port correlation, two fixed requests/no
+rejects, full child egress audit/positive prechecks and165 JS digest checks.
+Private image/source remain71f4d2/a65334f; no host mount, fresh HOME/PID/network
+namespace, fixed provider only. Container is removed and no native work remains.
+Exact script SHA256b23dbe842fc82e87b50554c41ddd836bb8df2179add009a4c70bc2f3fb1feab6.
+Reproduce from works/ with run-native-probe.py native-reload-diagnostic-exact.py
+UNIQUE_DEST. Original failed scripts/results remain byte-for-byte preserved.
+
+This confirms a negative read-only guard boundary; it is NOT lifecycle, native
+writer/exclusive owner, delivery receipt, or adapter acceptance. No authority
+proposal/common/public capability is implemented. Original reviewer/1 is asked
+to independently inspect/replay/attempt falsification before any integration.
+Private Pi history code is a separate UNVERIFIED working draft, not part of this
+native image or diagnostic checkpoint's claims.

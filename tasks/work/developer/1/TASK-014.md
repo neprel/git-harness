@@ -91,3 +91,16 @@ audit and cleanup checks. Commit exact evidence for original reviewer
 falsification; no lifecycle acceptance follows. Do not use the readonly native
 guard alone as per-extension authority or test stale side-effect/inference APIs.
 Independent private history/receipt work remains authorized under prior scope.
+
+Manager requested a separate bounded negative-expectation reload diagnostic with
+final actual provider-port audit/cleanup assertions, preserving failed originals.
+No side-effect stale API/send test or integration is authorized. Source/private
+history draft remains unverified; codec smoke parses/roundtrips fixture5/7 and
+native-print2 events with explicit leaf, pending full tests/native verification.
+
+Separate native-reload-diagnostic passes the expected negative boundary and all
+final actual provider-port/audit/cleanup assertions (two fixed calls, normal
+TUI0/no force, container removed). Original FAILED lifecycle probes stay failed.
+Prepare exact immutable diagnostic for original reviewer independent falsification;
+no public integration/authority/receipt acceptance. Private history draft remains
+unverified and excluded from the native image/diagnostic claim.
