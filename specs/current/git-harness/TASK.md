@@ -94,9 +94,10 @@ Verify native contracts first. Define both common interfaces and all ten command
 Implement TASK-017 immediately after TASK-002. Run TASK-018 as soon as the test foundation is available; complete its native matrix as adapters become available. TASK-016 requires TASK-015 and TASK-018. Do not publish during implementation.
 
 TASK-023 is independently accepted and supplies the owner-approved CHANGE-004
-common foundation. TASK-013 is the current native integration; TASK-014 and
+common foundation. TASK-013 is independently accepted for Linux OpenCode2.0.23;
+CHANGE-006/007 are synchronized and archived. TASK-006 is active; TASK-014 and
 other adapters retain their recorded unfinished scope. Native capability claims
-still depend on their actual acceptance requirements.
+remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
 is in FEATURE-004 and TASK-006; that policy blocker is resolved. Remaining task

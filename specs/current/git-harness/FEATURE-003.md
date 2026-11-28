@@ -19,6 +19,15 @@ The typed LaunchRequest carries the canonical registration_path from the selecte
 
 Declare supported capabilities and tested version ranges. Implement each interface member or return the defined unsupported result. Do not guess missing capabilities. Keep native paths, environment variable discovery, API requests, hook payload parsing, native history formats and lifecycle resources inside the harness package. Keep common storage and synchronization direction in history.py, not in individual harnesses. Keep common delivery policy in delivery.py. Keep tmux in tmux.py as a shared fallback, not a harness. Do not use argparse or CLI exit codes in harness implementations. Use safe command arrays, bounded timeouts and strict input validation.
 
+NativeSession may carry optional opaque history_context. The owning adapter
+validates its native origin and captured read context; common code preserves it
+without parsing native data. It is a history locator, not current-owner authority.
+ReadHistoryRequest.dry_run defaults to false and conveys strict preview intent.
+Propagate public sync/run preview intent through reads and recovery. Actual run's
+internal canonical verification may explicitly permit scoped native reading while
+keeping canonical storage read-only; this does not authorize import during that
+verification. No START_BACKEND capability or adapter startup method is required.
+
 Use package-relative resources (importlib.resources). Build hook configuration fragments as Python dictionaries in the owning adapter. Put TypeScript extensions/plugins and other executable native resources in their own harness package. Do not ship JSON hook or settings templates. Do not use a central harness template directory. A harness may split private native conversion or transport code into additional modules inside its package, but adapter.py implements the complete common interface.
 
 Add a fake harness in tests. Prove that a new harness needs only its implementation package and registry entry for common operations. Harness-specific CLI options, if necessary, are registered through a harness-provided option declaration, not a conditional block in cli.py. Validate the public CLI behavior against FEATURE-001. No changes to watcher, timer, common history storage, delivery routing or CLI dispatch are permitted for a new harness.

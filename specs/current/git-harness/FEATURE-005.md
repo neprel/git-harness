@@ -4,6 +4,10 @@
 
 Use xhluca/session-migrate as the source reference for neutral events, readers, writers, validation, loss accounting and test approach. Pin the reviewed upstream revision. Preserve its MIT copyright and license in copied or adapted substantial code; identify provenance and modifications. Do not copy proprietary harness code. No LLM inference or background Keeper. History is opt-in: explicit `sync` enables history for that target by creating history/index.json; config-generated shutdown hooks call sync only for enabled targets, or if user opts in through the managed integration. Document how to enable it. Native transcripts remain untouched. Warn before cross-provider transfer; users must understand that a resumed cloud harness can submit historical content to its provider. No automatic redaction promise.
 
+Adapt code, ideas and verified approaches into Git Harness. Do not require,
+import or invoke session-migrate at runtime. Native CLI import/export remains
+inside each owning adapter.
+
 ## R2 - Storage
 
 Use history/ beside the configured registration file. UTF-8 JSONL, LF, deterministic JSON serialization, one complete event per line. Use daily UTC rotation and maximum segment size 256 KiB by default. Environment `GIT_HARNESS_HISTORY_MAX_SIZE` default `256K`; K/M mean powers of 1024, positive integer bytes also accepted. Use filenames YYYY-MM-DD.NNN.jsonl, ordered lexically by date and numeric sequence (pad to at least 3 digits; sort sequence numerically). Date is UTC publication date, not untrusted event timestamp. Rotate before appending an event that exceeds limit or when date changes. Never split event; an oversized event can occupy a larger file. No compression, pruning or automatic deletion. Retain all portable records. Append only; closed segments immutable. Handle clock rollback without reordering history (use index ordering or reject unsafe rotation). Git friendly, no automatic commit. Smaller segments do not limit total Git size or model context.
@@ -16,9 +20,36 @@ Adopt the upstream validated event model where practical; define and document a 
 
 index.json contains version, canonical revision, active source harness/session, per-session imported boundary and validated native cursor, segment publication metadata if necessary, and content-free loss counters. A checkpoint binds to exact native session identity, not merely harness or event count. Track canonical-to-native projection boundary, including omitted events; a re-export of imported content is not new history. Use durable staged writes under one target/history lock; publish index only after data is durable. Recovery must detect uncommitted tails, incomplete records and incomplete native imports without duplicating events or clobbering source. Never guess based on timestamps or text equality. If cursor validation fails due to rewind, branch, compaction or transcript replacement, stop with conflict unless adapter can prove continuity. Keep one authoritative writer for the logical history.
 
+Preserve optional opaque history_context in pending native import candidates and
+session checkpoints, including readback, interruption recovery and promotion.
+Absent context remains None and is omitted on disk; malformed provided context
+must not fall back to caller defaults. Old strict binaries need not read extended
+records. Bind imported context to the existing native-prefix cursor/projection
+receipt and loss accounting. Verify that prefix before returning its projection,
+including after later turns. A known uncertain import is never repeated blindly.
+Exact selected binding/proof validation takes precedence over stored context;
+context cannot repair a missing selected proof or revive an activation. Keep new
+write/launch identity strict. Former reads may use verified captured context;
+check every distinct required retained writer rather than discarding by SID.
+
 ## R5 - Direction and run
 
 `sync` with no harness checkpoints current/last native session into history. `sync --harness H` first checkpoints authoritative source, then materializes latest history for H if necessary. If same session is up to date, no-op. If target native session is older, create a new native session; do not rewrite existing native transcript/database. If native history is missing and a valid canonical copy exists, materialize a new session with explicit result. If no history exists, report no history; do not invent content. If independently extended histories diverge, fail with conflict. Do not materialize into an active session or switch while another writer is active. Explicit --session identifies the requested native session; reject unrelated history unless deliberately initialized as the first source. --dry-run makes no changes. JSON result includes direction, source/target harness and ID, revision, added count, omission counters and warnings. Update destination mapping only after verified import; do not change current harness until init confirms launch. Repeated sync without changes must reuse the already verified materialization. `run` does final sync before a switch when history enabled, including recovery after failed shutdown; never silently start fresh or discard context. Without history enabled, resume each harness independently. Shutdown sync is best effort; always attempt stop within hook budget. Do not use timestamps alone for direction.
+
+For actual authorized history operations, an owning adapter may use a bounded
+official CLI with a temporary scoped backend, adapting the verified upstream
+approach. Preserve exact native origin, database, SID, version, prefix and process
+cleanup checks. Do not add a persistent service or hidden startup to probe/send.
+Strict previews cannot run native initialization that creates directories, WAL
+state or migrations; report uncertainty if cold reading requires such changes.
+Keep ordinary foreground harness startup and final Core guards unchanged.
+
+Inactivity for each known reference requires its existing view/local-owner rules
+plus independent backend evidence. Positively ended known backend processes and
+positive absence/death of the exact origin's registered replacement can establish
+backend inactivity. Unknown discovery is not absence; a temporary helper's empty
+activity map does not prove another writer inactive. Live verified replacements
+use fresh native activity checks. No arbitrary client census is required.
 
 ## R6 - Verification
 

@@ -2,9 +2,13 @@
 
 ## Current implementation state
 
-TASK-013 is the active minimal native integration. Private product bridge
-`e0130eb` has initial portable verification; actual native registration is not
-accepted yet. TASK-023 accepted0f93f87; TASK-024 accepted2594f22. Owner confirmed
+TASK-006 watcher is active. TASK-013 Linux OpenCode2.0.23 is independently
+accepted atf2a070c (submission8e5f8e0); task is in done/developer. Independent
+1679 portable checks and29 distribution checks pass; native qualification and
+missing duplicate cold-case diagnostics remain explicit in final-review evidence.
+No Mac/native cross-route/hosted-release acceptance follows. CHANGE-006/007 are
+synchronized and archived; reuse is adapted code, no session-migrate runtime.
+TASK-023 accepted0f93f87; TASK-024 accepted2594f22. Owner confirmed
 stop --gc with targeted stop retained; CHANGE-005 is synchronized and archived.
 Owner also confirmed automatic exclusion of the watcher's own log with startup
 notice. TASK-006 policy blocker is resolved; draft adaptation/testing remains.

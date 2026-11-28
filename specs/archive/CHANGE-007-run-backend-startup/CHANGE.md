@@ -1,6 +1,6 @@
 # CHANGE-007: Reuse scoped native CLI for cold history
 
-Status: owner-approved revised reuse-first scope; implementation and acceptance pending.
+Status: completed; independently accepted and synchronized into current specifications.
 Manager: manager/1. Reviewer: reviewer/1. Related work: TASK-013.
 Date: 2026-11-28.
 
@@ -203,3 +203,11 @@ configuration) cannot silently receive a managed service. Existing incumbent,
 profile/origin and post-call proof obligations remain. No material blocker added;
 ready for owner decision, still proposed with approval pending. No implementation
 or native acceptance follows from this source clarification review.
+
+## Completion record
+
+Manager synchronized the approved implemented scope into current FEATURE-003,
+FEATURE-005 and FEATURE-009 after reviewer/1 accepted TASK-013 at f2a070c
+(submission8e5f8e0). The verified adapter scope is Linux OpenCode2.0.23; macOS,
+TASK-015 cross-harness routes and TASK-018 hosted/release gates remain separate.
+All preceding proposal/approval/review records retain their historical meaning.

@@ -4,8 +4,8 @@ Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
-TASK-006 watcher is the sole active implementation. TASK-013 verified Linux
-integration is submitted to reviewer/1 at8e5f8e0 for independent final acceptance.
+TASK-006 watcher is the sole active implementation. TASK-013 Linux OpenCode
+integration is independently accepted atf2a070c (submission8e5f8e0).
 TASK-023 and TASK-024 are independently accepted. Other assigned tasks are
 unfinished checkpoints, not parallel active implementations.
 
@@ -16,16 +16,17 @@ unfinished checkpoints, not parallel active implementations.
 | TASK-006 | Active | Adapt preserved draft to current services; own-log exclusion approved |
 | TASK-011 | Blocked | Codex activation provenance; inode candidate falsified |
 | TASK-012 | Blocked | Claude activation binding and verified delivery |
-| TASK-013 | In review | Whole Linux submission8e5f8e0; native evidence qualified, Mac unsupported |
+| TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
 | TASK-014 | Unfinished checkpoint | Native activation, admission and live leaf/writer proof |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
-Review queue contains TASK-013 in tasks/review/reviewer/1/. Current reviewer thread:
+Review queue is empty after TASK-013 acceptance. Current reviewer thread:
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. The replaced reviewer thread
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
-Accepted developer tasks: TASK-001/002/003/004/005/007/008/009/010/017/019/023/024.
+Accepted developer tasks: TASK-001/002/003/004/005/007/008/009/010/013/017/019/023/024.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
-Current requirements plus approved CHANGE-004/006/007 apply; CHANGE-005 is synchronized.
+Current requirements plus approved CHANGE-004 apply; CHANGE-005/006/007 are
+synchronized and archived. CHANGE-004 remains pending its other native task.
 CHANGE-007 adapts source code and approaches from session-migrate into Git
 Harness; it adds no session-migrate runtime dependency. Native inference is
 replaced by local mock API responses only. TASK-015 owns cross-harness routes;
@@ -37,8 +38,8 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 ## Next work
 
-1. Complete TASK-013 independent review against its immutable submitted revision;
-   prioritize any returned correction at a coordinated TASK-006 boundary.
+1. Preserve TASK-013 acceptance and its Linux-only scope; do not rerun completed
+   native scenarios without a concrete reason.
 2. Complete and verify TASK-006 under the confirmed own-log behavior. Reuse the
    preserved draft selectively; do not restore old shared services over current code.
 3. Continue remaining adapter/integration/release work by task dependencies.

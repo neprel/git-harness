@@ -8,6 +8,18 @@ The registered OpenCode session is the verified main/root conversation. Explicit
 
 Switching to an unrelated verified root uses the existing retire/cleanup/new-registration behavior. Returning to a retired root requires a fresh activation; do not revive its old token. Determine root/descendant membership from actual native session metadata; unavailable or incomplete ancestry is unknown, not evidence that the viewed SID is a root. Keep native logical writer/history activity separate from this UI eligibility policy.
 
+OpenCode history context captures a noncredential managed origin: native
+service-file locator, effective database identity and mode, using adapter-private
+versioning. Preserve existing v1 live-instance behavior; never infer missing old
+origin. Reconnect to a replacement only after verifying its actual process and
+origin. Credentials are obtained fresh in memory and never persisted. In-memory
+history remains bound to its exact original live instance. Reuse the official
+session export/import --standalone approach for cold persistent history under
+FEATURE-005's scoped-operation and strict preview rules. Export to a private
+regular file and verify imported history through official readback. Do not encode
+a fictional live managed backend in a scoped CLI receipt. Generic CLI/HTTP errors
+are uncertain; only an exact verified native absence attestation is MissingHistory.
+
 ## R2 - Acceptance
 
 Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Fail closed when identity, liveness or delivery safety cannot be established. Document unsupported features; do not advertise unverified behavior.

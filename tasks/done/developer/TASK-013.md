@@ -829,7 +829,7 @@ No product/spec edits/nativecampaign/acceptance; sourcechecksended/nativeclear.
 
 ### Recovery proposal coordination boundary
 
-Manager proposal [CHANGE-006](../../../specs/changes/CHANGE-006-native-history-context/CHANGE.md) now owns pending private origin/common opaque recovery design. It is not implementation-authorized. Approved live-reader scope remains separate. Original reviewer source assessment supports bounded normal-resume inactive-backend plus exact dead-original-view correction within existing interfaces; implementation/native verification remains to do under manager coordination.
+Manager proposal [CHANGE-006](../../../specs/archive/CHANGE-006-native-history-context/CHANGE.md) now owns pending private origin/common opaque recovery design. It is not implementation-authorized. Approved live-reader scope remains separate. Original reviewer source assessment supports bounded normal-resume inactive-backend plus exact dead-original-view correction within existing interfaces; implementation/native verification remains to do under manager coordination.
 
 ### CHANGE-006 bounded document verification, reviewer/1
 
@@ -1209,7 +1209,7 @@ Macmetadata notnativepeer/auditproof. No product/nativeedit/run/campaign; slotcl
 
 ### Proposed startup contract checked by developer/1
 
-Read [CHANGE007 proposal](../../../specs/changes/CHANGE-007-run-backend-startup/CHANGE.md) against sourceordering/nativeprofile findings; no concrete contradiction in proposedphase/request/result found. Two pinnedsource details sentmanager for interpretation: officialService.ensure contains nativecontender/retrylogic, so no-retry mustmean no repeat of uncertain officialoperation, not reimplementingitsinternals; nativeServiceConfig.disabled makesnormalTUI chooseStandalone while officialservice.start stillensuresmanaged, so selectedmode/routing checks must accountforit beforestartup. These clarify existingnativeprofile/mode/no-unknown-retry constraints, no newpublicfield/framework/acceptancecriterion. Proposal remainsunapproved; no product/nativecampaign authorized.
+Read [CHANGE007 proposal](../../../specs/archive/CHANGE-007-run-backend-startup/CHANGE.md) against sourceordering/nativeprofile findings; no concrete contradiction in proposedphase/request/result found. Two pinnedsource details sentmanager for interpretation: officialService.ensure contains nativecontender/retrylogic, so no-retry mustmean no repeat of uncertain officialoperation, not reimplementingitsinternals; nativeServiceConfig.disabled makesnormalTUI chooseStandalone while officialservice.start stillensuresmanaged, so selectedmode/routing checks must accountforit beforestartup. These clarify existingnativeprofile/mode/no-unknown-retry constraints, no newpublicfield/framework/acceptancecriterion. Proposal remainsunapproved; no product/nativecampaign authorized.
 
 ### CHANGE-007 concrete document verification, reviewer/1
 
@@ -1281,7 +1281,7 @@ Readreuse-firstrevisedproposal; existingCLI/readflag/006exception/SAMEreceipt bo
 
 Verified document through a234fa2 against pinned source/candidate and existing
 read/sync call path. No material bounded-proposal blocker; current review is in
-[CHANGE-007](../../../specs/changes/CHANGE-007-run-backend-startup/CHANGE.md).
+[CHANGE-007](../../../specs/archive/CHANGE-007-run-backend-startup/CHANGE.md).
 Preserves live activity/view rules; cold branch requires per-reference positive
 backend-end plus named-origin negative evidence. Honest persistent CLI receipt,
 receiving routing, original contexts and prefix recovery remain; no fake PID.

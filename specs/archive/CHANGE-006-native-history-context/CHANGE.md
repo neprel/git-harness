@@ -1,6 +1,6 @@
 # CHANGE-006: Retain native history context across interruption
 
-Status: owner-approved for scoped implementation; implementation and acceptance pending.
+Status: completed; independently accepted and synchronized into current specifications.
 Manager: manager/1. Reviewer: reviewer/1. Related work: TASK-013.
 Date: 2026-11-28.
 
@@ -120,3 +120,13 @@ This approval authorizes the bounded implementation above within TASK-013.
 The preceding proposed/pending statements record the earlier review state.
 Implementation verification and independent acceptance remain required before
 current-specification synchronization and archival.
+
+## Completion record
+
+Manager synchronized the approved implemented scope into current FEATURE-003,
+FEATURE-005 and FEATURE-009 after reviewer/1 accepted TASK-013 at f2a070c
+(submission8e5f8e0). The verified adapter scope is Linux OpenCode2.0.23; macOS,
+TASK-015 cross-harness routes and TASK-018 hosted/release gates remain separate.
+All preceding proposal/approval/review records retain their historical meaning.
+CHANGE-007 subsequently permits bounded temporary official CLI history operations
+for actual commands while preserving strict preview and probe/send boundaries.
