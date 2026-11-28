@@ -1437,3 +1437,16 @@ checks/5nativecollect/Ruffpass. [Review](../../../../probes/TASK-013/native-prom
 No sourceblocker for managercoordinated ONEfailedcoldcase replay; retainnewpytest
 evidencebeforecontainerremoval and3priorpasses/firstfailure. No replaybyreviewer,
 nativeclear; exactoldfailureline remainsunknown/fulltaskunaccepted.
+
+### Targeted promoted cold test result and export limitation
+
+ONEcoordinated correctedcf5 coldtest PASSED1/0fail/0error/0skip in16.32s under
+currentinstalled9622wheel; [JUnit](../../../../probes/TASK-013/backend-startup/implementation/promotion-cold-recheck/cold-junit.xml)
+andstdout preserved. Capsule58e161bc/sourcearchive22b19484. Outerwrapper result
+is FAILED AFTERpytestsuccess because artifactcopy glob assumedtestbasename
+...core_resu*, while pytest's30characterprefix is ...core_res. No detailedcase/
+controller/provider/trace was exported; cannotrecover fromremovedcontainer and
+notclaimedpresent. Native slotCLEAR/containerremoved; no furthernative replay.
+Threeactual815passes andtargetedcf5coldpass qualifyseparately; firstcoldfailure
+andexportfailure remainimmutable. Original631fullcoldrawproof remains separately
+qualified. Runtimeunchanged; finalsource/evidence/fullsubmissionassessment requested.

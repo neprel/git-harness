@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="16.320" timestamp="2026-11-28T19:15:31.893185+00:00" hostname="ebcb06c87b76"><testcase classname="tests.native.test_opencode" name="test_cold_history_and_core_resume" time="16.299" /></testsuite></testsuites>
