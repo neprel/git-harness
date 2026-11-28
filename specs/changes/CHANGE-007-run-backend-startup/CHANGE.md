@@ -103,6 +103,43 @@ The reuse-first candidate has independent source assessment linked above. This
 revised document awaits reviewer verification and owner approval. The owner's
 request to inspect/reuse session-migrate did not approve the earlier proposal.
 
+### Current reuse-first review, reviewer/1
+
+Verified revised document through `a234fa2` against the pinned upstream/native
+source assessment, existing ReadHistoryRequest/SyncRequest call path, approved
+CHANGE-006 and FEATURE-002 R4/R5, FEATURE-005 R4/R5 and FEATURE-009 R1/R3.
+No material completeness, consistency or feasibility blocker remains for this
+bounded proposal. It is ready for owner decision; approval is still pending.
+The superseded START_BACKEND review below does not apply to this design.
+
+Clause 2 preserves the existing verified live-backend/activity path and existing
+view eligibility, including positively revoked activation semantics. Its new
+cold branch requires positive known-backend end plus positive absent/dead matching
+registered replacement, separately for every required reference. Revocation,
+discover(undefined), connection failure and the helper's activity map cannot
+substitute for those checks. This adds no all-client census or requirement that
+every old view OS process end when existing view rules already permit it.
+
+Clauses 3/4 retain the same selected origin, receiving routing and verified
+prefix/projection receipt. A scoped CLI receipt must describe actual persistent
+storage; it cannot fabricate a captured managed backend/PID. Reuse the existing
+private shape where sufficient and revise it only for demonstrated storage-read
+needs, preserving prior valid contexts. A subsequent native init supplies its own
+real binding. Existing live-source checkpoints remain supported; this proposal
+does not restrict all reads to cold stores. Generic CLI failure remains uncertain.
+
+Clause 5 chooses strict preview over upstream's initialization-allowed dry-run.
+The defaulted read flag and propagation through recovery are the only proposed
+common request addition; no new launch operation/profile fields are justified.
+The scoped CHANGE-006 exception permits actual bounded native CLI history IO,
+while probe/send and preview keep their stated non-starting behavior. Verification
+must exercise that distinction and the changed cold route, not repeat unrelated
+completed campaigns. Source review establishes feasibility, not runtime proof.
+
+Documentation/source-only review: no product edits, native execution, test run,
+current-spec synchronization, task acceptance or implementation authorization.
+Existing task findings/evidence and owner LICENSE/AGENTS changes are preserved.
+
 ## Historical review of superseded START_BACKEND proposal
 
 The following earlier source-review records are preserved for history. They do

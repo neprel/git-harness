@@ -1253,3 +1253,15 @@ pendingrevised007. No code/nativecampaign/approval; checksended/nativeclear.
 ### Rewritten CHANGE007 document check, developer/1
 
 Readreuse-firstrevisedproposal; existingCLI/readflag/006exception/SAMEreceipt bounds consistent, no materialroute contradiction. Sentmanager/reviewer onepreservationwordingclarification: genericliveprocessuncertainty mustnotreplace existingverifiedlivebackend/activityFalse+deadview or positivelyREVOKED semantics; newcoldnegative branch alone requires positiveendedprocess evidence. Existinglive-sourcecheckpoint also remains. No newcriterion/designartifact/product/nativeimplementation; revisedproposalawaitsownerapproval.
+
+### Revised reuse-first CHANGE-007 review, reviewer/1
+
+Verified document through a234fa2 against pinned source/candidate and existing
+read/sync call path. No material bounded-proposal blocker; current review is in
+[CHANGE-007](../../../../specs/changes/CHANGE-007-run-backend-startup/CHANGE.md).
+Preserves live activity/view rules; cold branch requires per-reference positive
+backend-end plus named-origin negative evidence. Honest persistent CLI receipt,
+receiving routing, original contexts and prefix recovery remain; no fake PID.
+Strict preview flag propagates reads/recovery; scoped actual IO exception only.
+Ready for owner decision, approval pending; no code/native/test campaign or task
+acceptance. Prior findings and owner/peer changes preserved; reviewer nativeclear.
