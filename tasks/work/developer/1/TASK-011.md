@@ -378,3 +378,14 @@ Untilproof, unknownprobe/no delivery; embeddedqueueunsupported, tmuxrequiresactu
 nativeSID/prompt/input proof. Nativeorigin/cursor/writer/config/nested checks open.
 No default/product edit/nativecampaign/newframework. Manager toassess narrow
 existingnativeTUI interface feasibility before mode decision or implementation.
+
+### Minimal integration proposal source assessment, reviewer/1
+
+[Assessment](../../../../probes/TASK-011/embedded-review/assessment.md) verifies
+pinnedview-switch/input-state versus backendmetadata distinction. PID+SID A-B-A
+is a concrete proposedreceipt counterexample, not a reproducednative race. No
+reviewedinterface closes embeddedactiveSID/prompt or managedTUI-owner binding;
+this is boundedsourceabsence, not universalnonexistence. ForegroundSID/prompt is
+terminalroute requirement, not newglobalcondition on verifiedbackendnativequeue.
+Conservativeunknown/refusal allowed; no universal generation/allclientframework.
+Defaultsunchanged/no nativecampaign/productedit/ownerrequest/taskacceptance.

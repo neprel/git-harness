@@ -42,3 +42,55 @@ all-client census is required by this assessment. Embedded queue is explicitly
 unsupported by the inspected pinned source. Default/mode changes need their
 approved requirement basis before implementation. The prior falsified inode
 proof remains rejected. No product code or requirements were changed.
+
+## Minimal integration proposal — source-only assessment
+
+Reviewed the current minimal-integration-proposal.md against FEATURE002 R3/R5,
+FEATURE003 R1-R3, FEATURE006 R3 and FEATURE007 R1-R3, plus the optional approved
+CHANGE004 contract. The proposal correctly keeps defaults unchanged and rejects
+PID+SID as a sufficient immutable callback identity. Its fresh-process selection
+transport and reuse of existing Core services are reasonable candidates; they
+are not yet verified integrated behavior.
+
+Concrete pinned-source basis (codex-source/0.165.0/codex-rs/ below TASK011):
+
+- tui/src/app/session_lifecycle.rs:550-704 independently changes active_thread_id,
+  keeps multiple thread channels, handles replay-only selection, and restores
+  snapshot.input_state. Selection and per-thread backend liveness are distinct.
+- core/src/session/session.rs:2004-2032 queues the startup source; it does not
+  publish a foreground-view lease to the external helper. Hook schemas and the
+  observed records contain SID but no paired immutable activation identity.
+- tui/src/app_server_connection.rs:18-20 rejects Embedded remote connections;
+  tui/src/session_queue_commands.rs:32-35 rejects no-daemon queue without an
+  explicit remote endpoint. A separate server would not become this embedded TUI.
+- The inspected app-server protocol and installed readonly client return backend
+  thread/status/direct-input metadata. No reviewed field binds those answers to
+  a particular TUI's active_thread_id or its editable input/approval state.
+  thread_attachment.rs describes persisted thread attachments, not TUI focus.
+
+The A-B-A example is a concrete design counterexample to a proposed PID+SID-only
+receipt, not a reproduced native race: the source permits view changes while the
+PID survives, and the proposed receipt would compare equal after return to A.
+A delayed callback must retain its original owner, never recover it from today's
+descriptor. If integration cannot distinguish reentry, conservative unknown and
+refusal suffice; this does not require implementing CHANGE004, an all-client
+census, or a universal generation mechanism for Codex. Rejecting B init alone
+cannot attest what a terminal currently submits to during the intervening view.
+
+Clarification to the proposal's general probe language: exact foreground SID and
+prompt/input attestation are necessary for this proposed terminal route. They
+are not an additional universal condition on a future independently verified
+backend-directed native queue. Such a managed route could address its exact
+registered backend without terminal focus, provided native owner/admission and
+receipt requirements are established. Current managed metadata evidence alone
+still does not establish that binding. View loss also does not prove writer death.
+
+No existing reviewed interface closes the embedded active-SID/prompt gap or the
+managed TUI-to-owner binding gap. This is a bounded assessment of the inspected
+pinned interfaces, not proof that no native interface exists anywhere. Mode
+selection alone closes neither gap. A source-backed concrete association can be
+reviewed next without a new framework or native campaign; otherwise preserve
+unsupported/unknown for the affected paths. Ordinary configuration merge and
+native history work remain separable existing-scope candidates for the manager.
+No owner mode decision is needed merely to record this result. No product edits,
+native execution, new approval request or TASK011 acceptance occurred.
