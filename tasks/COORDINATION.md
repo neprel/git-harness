@@ -12,11 +12,11 @@ they are not parallel active implementations.
 | Task | Scheduling state | Reason / next step |
 |---|---|---|
 | TASK-023 | Accepted | Reviewer0f93f87; R1/R2/R3 closed;1408 independent macOS/Linux checks |
-| TASK-024 | Independent review | Productb8df143/evidence8615f96/submissionfa78199; stop --gc |
+| TASK-024 | Active correction | R1 b5a532e: uv launcher must not be classified as worker |
 | TASK-006 | Blocked | Owner's own-log overlap policy and remaining watcher verification |
 | TASK-011 | Blocked | Codex activation provenance; inode candidate independently falsified |
 | TASK-012 | Blocked | Claude activation binding and verified admission/safe delivery |
-| TASK-013 | Active implementation | Minimal real plugin/Core registration bridge;024 corrections priority |
+| TASK-013 | Safe checkpoint | Minimal bridge paused for prioritized024 launcher correction |
 | TASK-014 | Blocked | Foundation/native activation, admission and live leaf/writer proof |
 | TASK-018 | Blocked for final acceptance | Native adapters, all migration routes and final CI gates |
 
@@ -487,3 +487,7 @@ Manager recorded owner's system cleanup requirement as concise CHANGE-005 and as
 ## TASK-024 review and TASK-013 resumption
 
 Submission `fa78199` (product `b8df143`, evidence `8615f96`) is under active independent review at the exact snapshot. Developer reports193 focused/1432 macOS/Linux ARM checks, actual CLI orphan smoke and distribution checks passing; all executor checks/containers ended. Manager resumed TASK-013 minimal native integration while reviewer inspects cleanup independently; TASK-024 corrections take priority. No new owner permission, native capability advertisement or extra authentication/probe architecture.
+
+## TASK-024 ordinary launcher correction
+
+Reviewer returned TASK-024 at `b5a532e`: normal uv launcher is mistaken for another worker, causing false incomplete-cleanup exit5 after real worker cleanup succeeds.1432 independent macOS/Linux tests and lint/format pass but miss this case. Manager requested a small discovery correction/regression at the developer's safe TASK-013 checkpoint; no expanded scope or new owner approval.
