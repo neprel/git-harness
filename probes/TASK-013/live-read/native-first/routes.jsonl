@@ -1,0 +1,2 @@
+{"phase":"initial","sessions":[]}
+{"phase":"former-source","viewed":{"type":"session","sessionID":"ses_ddde37218ffepuW7Zrl3z1Whsl"},"sessions":[{"id":"ses_ddde37218ffepuW7Zrl3z1Whsl","projectID":"global","cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"time":{"created":1795868626445,"updated":1795868626445},"title":"unrelated-view","subpath":"agents/reader/1","location":{"directory":"/tmp/task013/work/agents/reader/1"}}]}

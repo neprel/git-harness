@@ -1,0 +1,6 @@
+{"phase":"initial","sessions":[]}
+{"sampled":{"type":"home"},"info":null}
+{"sampled":{"type":"session","sessionID":"ses_ddddf5bc9ffe5tlFN8q2yc1hga"},"info":{"id":"ses_ddddf5bc9ffe5tlFN8q2yc1hga"}}
+{"phase":"former-source","viewed":{"type":"session","sessionID":"ses_ddddf5546ffeTP4GYW4TOC0KWC"},"sessions":[{"id":"ses_ddddf5546ffeTP4GYW4TOC0KWC","projectID":"global","cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"time":{"created":1795868895951,"updated":1795868895951},"title":"unrelated-view","subpath":"agents/reader/1","location":{"directory":"/tmp/task013/work/agents/reader/1"}}]}
+{"sampled":{"type":"session","sessionID":"ses_ddddf5546ffeTP4GYW4TOC0KWC"},"info":{"id":"ses_ddddf5546ffeTP4GYW4TOC0KWC"}}
+{"refusal":"git-harness registration refused: Error: launch handoff is unverified"}

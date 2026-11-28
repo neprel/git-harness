@@ -1,0 +1,44 @@
+{
+  "forced_tui": false,
+  "cases": [],
+  "selected_file": "/tmp/task013/work/agents/reader/1/state/record",
+  "launch_directory": "/tmp/task013/work/agents/reader/1",
+  "session_id": "ses_dddc92542ffeQ52WFBGmiGd00q",
+  "first_sync": {
+    "added_count": 4,
+    "changed": true,
+    "direction": "checkpoint",
+    "dry_run": false,
+    "history_status": "enabled",
+    "native_missing": false,
+    "projection_omissions": [],
+    "revision": 1,
+    "source_harness": "opencode",
+    "source_missing": false,
+    "source_omissions": [
+      {
+        "count": 2,
+        "reason": "opencode.native_context_record"
+      },
+      {
+        "count": 17,
+        "reason": "opencode.native_metadata"
+      }
+    ],
+    "source_session_id": "ses_dddc92542ffeQ52WFBGmiGd00q",
+    "target_harness": "opencode",
+    "target_session_id": "ses_dddc92542ffeQ52WFBGmiGd00q",
+    "warnings": [],
+    "would_materialize": false
+  },
+  "repeat_noop_and_infrastructure_inference_zero": true,
+  "descriptor_and_proof_unchanged": true,
+  "captured_alias_context_and_backend_profile_used": true,
+  "former_source_real_common_read_without_current_revived": true,
+  "canonical_events": 4,
+  "canonical_revision": 1,
+  "run_exit": 0,
+  "backend_alive_after_view": true,
+  "result": "passed",
+  "native_service_stop_exit": 0
+}

@@ -753,3 +753,7 @@ actualCorechild immediateA-to-B and replacementintent exit protection.
 All reviewerchecks ended/nativeclear; no native/Linux/full/buildclaim or taskmove.
 TASK013 stayswork/incomplete; owner/peerchanges preserved. Native live-read repeat
 is separate, not inferred accepted from this generic correction.
+
+### Live captured-backend history reader component submitted
+
+Reader `1fad4b6`, completed-launch correction `a184b55` and docs `184e067`: live Linux read support with exact captured context/cursor and fail-uncertain errors.1513 macOS/Linux checks at reader source,239 focused correction checks,29 distribution checks,57 exact wheel runtime files. Single same-controller final installed native repeat passes current checkpoint/repeat then actual common formerA read after real B switch; Core/TUI0/backendalive/service-stop0/provider3/audit/removed. Both prior B-registration failures preserved and qualified. [Evidence](../../../../probes/TASK-013/live-read/findings.md). Original reviewer component assessment requested; TASK stays work/incomplete. Cold origin/write/resume/Mac/full018 remain open; no schema edits authorized.
