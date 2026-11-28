@@ -1,0 +1,14 @@
+{
+  "result": "reproduced_fixture_predicate_failure",
+  "native_invocations": 0,
+  "controller_sha256": "f6ab0f00c2398f26b6edc8fb4bbf785910c501c8cb1e0a2a87ff30da2a4cbed3",
+  "frame_sha256": "efd9d11846947a447c681abc035041501b6b3dc810acf25047b49545af5cb552",
+  "exact_native_sid": "01a2240f-365d-7cd2-b366-757d8501295e",
+  "frame_lines": 40,
+  "trailing_blank_rows": 16,
+  "full_sid_ready_line_index": 23,
+  "frozen_last8_predicate_match": null,
+  "trim_trailing_blank_rows_candidate_match": "  01a2240f-365d-7cd2-b366-757d8501295e \u00b7 Ready \u00b7 \u2190 for agents                                 \u26a0 2 warnings \u00b7 f2 to view",
+  "wrong_full_sid_refused": true,
+  "scope": "saved native frame replay only; no draft/narrow/normalquit or ready-input proof"
+}

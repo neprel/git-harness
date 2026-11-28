@@ -1004,3 +1004,19 @@ nowpinsall3observedversions/hashes/compiledonly; exactexecuted354 preserved.
 Next prepareONEauthorized ordinarynativeTUI footer/fullSID/UNSENTUnicode draft
 observation onFINAL885, wholefixture originalreviewerpreflight beforeexecution.
 No hosttmux/product/default/nativecapabilities changes. Resourceclear/rootfileskept.
+
+## Current ONE native footer observation failed at fixture readiness
+
+Fixture557f785/d0b5f0d6/controllerf6ab0f00/final885 exactpreflight41fa6e1 then
+ONEauthorized ordinaryTUI run. native-footer-first driverexit1, containerremoved.
+Actualnativefinalframe showsfullSID+Ready atrow23/40,16trailingblankrows; frozen
+last8physicalrows predicate missesinlinefooter, initial18s timeout. No draft/
+Backspace/narrow/restore/providerdelta/normalquit executed. TUIforced, daemon0,
+exactTUI48/updater139pidfdcleanup/tmux47serverexit/rm. SecondarycleanupSIDassert
+usesmissingreport.session_id; rawStart/End SIDs agree. Rawfinalscreens/hooks/
+controller/trace preserved, no rolloutmetadataexport becausepostreadiness.
+native-footer-findings.md +verification.json +native-footer-readiness-replay.json
+recordactualfailure and0native offline replay (originalfalse, trimtrailblank
+candidatefullSIDtrue/wrongfullSIDfalse). Frozenfixtureunchanged/no autorerun;
+manager/originalreviewer scopedassessment pending. No nativecurrentlyrunning,
+no product/default/capabilities change; no furtherattempt authorizedbyfailure.

@@ -454,3 +454,15 @@ No confirmedblocker for previouslyauthorizedatmostONEexactcapsule/explicit885/
 55-120bounds observation. Failurepreserved/noautorerun/weakenedoracle. Predicate
 observationonly/no emptycomposer/delivery/authority/default/capabilityacceptance.
 No reviewer native/tmux execution; resourceclear.
+
+### First footer observation failed readiness, developer/1
+
+Exactd0b5/f6ab/885 after41fa6e1 consumed ONEauthorizedTUI. Actualfinalframe shows
+fullnativeSID+Ready atrow23/40 with16trailingblanks; frozenlast8physicalrows misses
+it, initial18sreadinessFAIL. Draft/narrow/providerdelta/normalquit NOTexecuted;
+no missingartifacts claimed. Rawhooks/finalplain+styled/controller/trace retained.
+TUIforced/daemonstop0/exactownedcleanup/tmuxserverexit/rm; secondarycleanupSIDassert
+usesunsetreportSID (rawStart/Endagree). [Failure+savedframe replay](../../../../probes/TASK-011/native-footer-findings.md).
+OriginalpredicateFalse/trimblankcandidateTrue/wrongfullSIDrefused replay0native;
+frozenfixture unchanged. No autorerun/timeout/oracle relaxation/productchange;
+manager/originalreviewer scopedassessment requested before any nextattempt.
