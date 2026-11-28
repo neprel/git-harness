@@ -1,6 +1,6 @@
 # CHANGE-006: Retain native history context across interruption
 
-Status: proposed; owner approval pending. No implementation authorization.
+Status: owner-approved for scoped implementation; implementation and acceptance pending.
 Manager: manager/1. Reviewer: reviewer/1. Related work: TASK-013.
 Date: 2026-11-28.
 
@@ -113,3 +113,10 @@ separate. Ready for owner decision on this scope. This record is reviewer
 verification only: status remains proposed, owner approval pending, and no
 implementation is authorized by the review. No product/current-spec edits or
 native campaign were performed.
+
+Owner approved this reviewed scope on 2026-11-28 with “подтверждаю” in
+manager/1's thread, in reply to the explicit CHANGE-006 approval request.
+This approval authorizes the bounded implementation above within TASK-013.
+The preceding proposed/pending statements record the earlier review state.
+Implementation verification and independent acceptance remain required before
+current-specification synchronization and archival.
