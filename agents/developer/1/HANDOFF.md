@@ -520,8 +520,8 @@ probes/TASK-023/findings.md, verification.json, linux-submission/. No native
 clients, user sessions, paid inference, pins/dependencies or native files changed.
 All own checks/containers ended; root LICENSE still owner-modified/unstaged.
 
-TASK-023 is ready for original reviewer/1; next operation is atomic submission
-from tasks/work/developer/1/TASK-023.md to tasks/review/reviewer/1/TASK-023.md.
+TASK-023 submitted to original reviewer/1 at tasks/review/reviewer/1/TASK-023.md.
+Evidence checkpoint bb9ee93a374ac18393aab1ca5af9fbf7da655530.
 Correct confirmed findings and return to same reviewer. Do not self-accept or
 resume native integrations until independent foundation acceptance and separately
 concrete manager scope. TASK-006/011/012/013/014/018 remain incomplete under their
