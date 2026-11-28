@@ -286,3 +286,14 @@ localHTTP streaming/nonstreaming smokePASS counts1/2 matchrequests, native0.
 Findings above link failures/reproduction. Product341/controller7636 unchanged;
 originalreviewer assesses whole remainingreadiness/RPC/export/cleanup before ONE
 manager-authorized sameboundedretry. No API success/authority/capability claim.
+
+### Responses counter and completion-path preflight, reviewer/1
+
+4c288bf/capsule0fff7599 verified vs unchanged341archive/63wheel/controller7636.
+[Full-path recheck](../../../../probes/TASK-011/api-review/native-preflight.md):
+independentactualHTTP Responses stream/nonstream counts1/2 matchrequests; prior
+secondnative failurepreRPC/provider2-counter0 preserved. Readiness/peer/typedRPC/
+quit/export/ownedcleanup rechecked. Manageddaemonargv confirmed retainednative
+record+pinnedfinal-launcher source. No blocker for managerconditionalONEsame
+objective retry explicit51/same55-120bounds/mock/audit. No nativebyreviewer,
+resourceclear/no authority/capability/fulltaskacceptance.

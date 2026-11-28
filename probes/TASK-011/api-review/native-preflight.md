@@ -72,3 +72,47 @@ No source/fixture blocker for manager-approved ONE corrected same-scope observat
 on explicit image51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad.
 Native read-only product behavior is still unverified until that run; no delivery/
 activation/full-task acceptance or native replay by reviewer. Native resource clear.
+
+## Responses counter and complete completion-path recheck,4c288bf
+
+Preserved native-second correctly remains FAILED before product RPC: fixed native
+turn completes and provider records2, but wrong _chat hook leaves counter0, so
+controller times out at count readiness and forces TUI cleanup. Daemon stop0/owned
+updater termination/rm and audit are recorded. Prior preflight missed this fixture
+protocol mismatch; it is not a product API result.
+
+Corrected capsule0fff759956c0f9e3e565493ba04451de497e031de70d53561a07e77552750e41
+changes only provider counter dispatch to _responses. Independently decoded exact
+archive341/b6d718, wheel6e4f63 runtime files and unchanged controller7636 match.
+Independently executed the actual frozen counter function via its AST extraction
+smoke with real localhost HTTP Responses requests: nonstream and stream fixed
+response bodies succeed, counts1/2 equal observed requests1/2. No native client
+was executed by this smoke. Native-second transcript independently contains the
+initial reply/done marker; counter readiness is now tested on the real protocol.
+
+Rechecked the entire remaining controller path, not only the hook: private rollout
+metadata schema matches originalAPI2; actual socket peer PID/UID/birth/executable
+hash/home and managed-daemon argv checks precede product RPC; only four actual
+metadata methods are observed through a delegating _send; priorAPI2 native result
+shapes plus101 product mock regressions support strict thread/cwd/path/version/
+loaded/status/parent/ephemeral expectations. Provider delta is compared after the
+shared Responses counter. /quit plus separate Enter matches earlier successful
+native quit; normal status0 is required. Daemon stop and exact-owned hash/path/
+birth/pidfd cleanup match retained controls. stdout/controller/trace/fixture-only
+TUI bytes are exported by the unchanged driver before container rm.
+
+Investigated a possible further argv assumption rather than launching blindly:
+base daemon command_args omits --managed-daemon, but the pinned final launcher
+adds it after a compatibility check. Direct primary source:
+https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/app-server-daemon/src/backend/pid_start.rs
+Source SHA2568ded330f... recorded in native-preflight-responses.json. Retained
+actual native-resume-views/native-hooks.jsonl also contains the expected exact
+app-server/--listen unix:///--analytics-default-enabled/--managed-daemon argv.
+Thus that controller assertion has both pinned source and prior native support,
+not an invented prerequisite. No further concrete completion-path blocker found.
+
+Manager's conditional ONE same-scope corrected retry may proceed on explicit51,
+with unchanged product341/controller/pins/deps/foundation55s/outer120s/localmock
+and reject-only optional-announcement proxy. No new scenario/native campaign,
+activation/delivery/capability/task acceptance. Reviewer source/HTTP checks ended,
+no native run/container/provider inference by reviewer; native slot clear.

@@ -1,0 +1,16 @@
+{
+  "source_revision": "34169514dd058f0918b389245ca83a86cc8a60e0",
+  "archive_sha256": "b6d718a2729f42b4511f5e0155a1e916a1e4c8a112424d52b8aa27e9a70c5a76",
+  "wheel_sha256": "6e4f38513269ced0f13a57b4ca3760f5da3a0c253ce27636f71af52d142d09cd",
+  "controller_sha256": "7636b28b267fa54cffcb4cc995e99a0dc429f16320f999a7394fc0609c2cceb4",
+  "script_sha256": "0fff759956c0f9e3e565493ba04451de497e031de70d53561a07e77552750e41",
+  "fixture_checkpoint": "4c288bf",
+  "runtime_files_verified": 63,
+  "native_image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "reviewer_local_http_responses_smoke": "passed nonstream and stream; counter1/2 matches requests1/2",
+  "reviewer_native_invocations": 0,
+  "controller_complete_path_checked": true,
+  "managed_daemon_argv_verified_in": "probes/TASK-011/native-resume-views/native-hooks.jsonl",
+  "pinned_backend_pid_rs_sha256": "65387bd8848aca6caa98d370bc774b732f6f41ec6e0caa70bf26023f041988b1",
+  "pinned_backend_pid_start_rs_sha256": "8ded330f05e2119a5295090f5dc66ba3dd86dd361433d65c9cfc8ab772febc1d"
+}
