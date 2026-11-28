@@ -111,3 +111,34 @@ It exports pytest stdout/stderr/JUnit and retained cold-case evidence before rm.
 No replay of the three passing cases or runtime mutation is embedded. No additional
 source blocker; original developer may execute the already manager-coordinated
 single failed-case validation. Reviewer checks ended/native clear; no native run.
+
+## Qualified promoted-test execution verdict
+
+Targetedcf5b591 capsule58e161bc ran the actual corrected cold pytest case:
+retained cold.stdout says1passed16.32s; JUnit names the exact promoted cold test
+and records1test/0failures/0errors/0skips. Report.exit0/counts agree. Independently
+verified62 report runtime hashes against exactcf5 Git blobs and capsule identity
+against preflight. Existing foundation/isolation controls agree. The driver
+subsequently exits1: wrapper's artifact-directory glob finds no retained case.
+Detailed cold trace/provider/controller files were NOT exported; container removal
+is confirmed. Do not describe that wrapper/export as a successful overall run.
+
+This limited evidence is sufficient for the promoted assembly deliverable together
+with3 actual passing cases at815a4d6, retained original failed cold case, exact
+test-onlycf5 correction review and prior detailed native cold proof at631e098.
+Source checks enforce run_audited_client positive child audit and network validation
+before returning, fixed provider.clean/count/context assertions, actual controller
+return/report and normal cleanup before the test can PASS. These were not mocked
+by this native invocation. Detailed first cold proof and independent earlier
+component replay records remain qualified to their exact snapshots, not fabricated
+as newly exported test data. No new native replay is necessary merely to repeat
+assertions that passed or recover optional duplicate raw export after container rm.
+The export-glob defect may be corrected for future use without claiming a replay.
+
+No further concrete TASK-013 implementation/test criterion blocker identified in
+this promotion review. Eligible for original reviewer full Linux TASK-013 review
+submission with exact final source/test/docs, completed applicable portable/package
+checks, consolidated criterion map and these limitations. This is not the final
+full-task acceptance/move: developer must submit and reviewer verify that exact
+state. No Darwin support, native cross-route, hosted CI or release acceptance
+follows. No product edit/native run by reviewer; resource remains clear.
