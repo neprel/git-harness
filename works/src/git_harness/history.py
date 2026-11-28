@@ -1757,13 +1757,13 @@ class _Synchronization:
         warning,
         was_enabled,
         before_materialize,
-        read_dry_run,
+        read_dry_run=None,
     ):
         from .harnesses.base import clean_environment
 
         self.store, self.writer, self.adapters = store, writer, adapters
         self.request, self.data, self.warning = request, data, warning
-        self.read_dry_run = read_dry_run
+        self.read_dry_run = request.dry_run if read_dry_run is None else read_dry_run
         self.warnings, self.reads, self.processed, self.missing = [], {}, set(), set()
         self.recovered = False
         self.before_materialize = before_materialize

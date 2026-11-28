@@ -243,15 +243,28 @@ def test_known_backend_end_and_named_absence_keep_view_rules(
 
 
 def test_deadline_kills_owned_fake_command_group(native, workspace):
-    selected, request, control, _ = native
+    import time
+
+    _, request, control, _ = native
     atomic_json(control, {"hang": True})
+
+    def remaining_after_ready():
+        # Exercise timeout cleanup after the child group exists. Interpreter
+        # startup time is not the behavior under test.
+        deadline = time.monotonic() + 5
+        while not (workspace.root / "child-pid").exists():
+            assert time.monotonic() < deadline, "fake command did not become ready"
+            time.sleep(0.01)
+        return 0.05
+
     with pytest.raises(APIError):
-        cold.transfer(
-            selected,
-            request.launch_directory,
+        cold._call(
+            workspace.bin / "opencode",
+            ["--version"],
             dict(request.environment),
-            Budget(0.75),
-            "ses_deadline",
+            request.launch_directory,
+            workspace.root / "timeout-output",
+            SimpleNamespace(remaining=remaining_after_ready),
         )
     pid = int((workspace.root / "child-pid").read_text())
     from git_harness.session import process_alive
