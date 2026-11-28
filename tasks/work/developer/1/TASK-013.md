@@ -1129,3 +1129,15 @@ no native/fulltaskacceptance/taskmove/specsync. Checksended/nativeclear/ownercha
 ### Typed absence source verified and restore fixture prepared
 
 Originalreviewer212focused/no correction, [assessment](../../../../probes/TASK-013/missing-history-review/implementation.md). Exactbf3 Mac/Linux1650pass/90.84&91.01combined/85.73&85.87branch/Ruff139format/workflows/build/29dist;60runtime wheel084aa86f exact. [Implementation evidence](../../../../probes/TASK-013/missing-history/implementation-findings.md), verification.json/logs. PreparedrealCore ownedidleA checkpoint/normalexit→officialDELETE A→typedmissing+independentactivity→publicrestorefreshB/reuse→Core sameharnessB context/newturn oracle; capsule2d2f/controller4b02/archive7c71. Compile/F821 pass; originalreviewer fixturecheck requested before native. No native restore/fulltask/startup/Mac/routes claim; allchecksended/nativeclear.
+
+### Owned same-target native absence/restore oracle preflight, reviewer/1
+
+cbb9bc2 controller4b02/generatord63/capsule2d2f hasno definitefixture blocker.
+Compile/F821/exactbf3 signatures pass;60wheelruntime/archive exactbf3. ActualA
+checkpoint+idle+normalexit precede officialDELETE ownSID; typedabsence/independent
+activity/dryrun/freshBrestore/reuse/sameCoretargetrunB/realhelperfreshproof/newturn/
+canonicalprefix/oldUNKNOWN/normalcleanup assertions inspected.
+[Preflight](../../../../probes/TASK-013/missing-history-review/implementation.md).
+Executor1650Mac/Linux/dist nowreported/sourcehash checked, notindependentlyrerun.
+NO nativepass/restore/fulltaskacceptance yet; finitepins/bounds unchanged, no
+reviewer native/container/productedit/campaign. Checksended/nativeclear.

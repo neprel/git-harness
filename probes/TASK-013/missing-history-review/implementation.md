@@ -47,3 +47,44 @@ restart/memory/publicwriter campaigns or infer missing-backend startup. No nativ
 support/fullTASK013/018/macOS/routes acceptance, task move, spec sync/archive.
 All reviewer checks ended/nativeclear; no product/spec edits, owner AGENTS.md/
 LICENSE and peer work preserved.
+
+## Owned same-target native restore oracle preflight (cbb9bc2)
+
+Controller4b02f287d01110687056a4ad6c823957a6276cf969920a3ca5b342fbba76522b;
+generatord63f287a98346c49f377c7fa4788544bb1370674ba09fc752e51eb1b0ba25d41.
+Compile-in-memory/F821 and exactbf3 type/signature checks pass, including token,
+MissingHistory/requests, Client.export(cursor), native_session(target,data) and
+SyncResult.public source_missing. Independently decoded capsule2d2f12a4: archive
+equals exactbf3 git, all60 runtime wheel sources equal exactbf3, wheel084aa86f.
+Executor full1650Mac/Linux/lint/build/dist evidence is now available; inspected
+as reported, not independently rerun here. Linux source archive hash7c7100f1
+matches exact archive. No product changed by this fixture.
+
+No definite fixture type/flow blocker found. SourceA is created by actual public
+Core.run/installed managed plugin in the disposable native profile. It is
+checkpointed, has no active drain, and its exact view process is confirmed dead
+after normal exit before official DELETE of that same owned SID. No supplied
+user SID or unrelated history is deleted; no native DB editing. The actual
+existing adapter must attest MissingHistory and independently inactive activity.
+Dry-run preserves index/proof bytes; actual CLI restore uses freshB/add0 with
+same canonical contents and unchanged descriptorA until init; repeat/reuse and
+run preview preserve index/proofs/no provider calls.
+
+Actual second Core.run uses same target and real same-harness predecessor, so
+this can test the actual handoff without a synthetic registry/separate target.
+Exact SIDB/process/fresh label/token, rendered source text/new provider turn,
+old native prefix/cursor, old activationUNKNOWN, canonical oldprefix+2, normal
+both Core/TUI exits/backendlive/service-stop0 are asserted. Existing fixed provider
+counter tracks original input/title baseline versus explicit restored turn and
+requires old+new text in actual request; no model arguments injected into writer.
+No other completed origin/restart/memory/publicwriter campaign is repeated.
+
+Readiness predicate uses a session route and old rendered context; subsequent
+exact SIDB descriptor/enrollment and sameSID exported new turn prevent that
+predicate alone from establishing false resume success. Existing finite100/120
+bounds and native pins/audit/denials remain; finally attempts normal owned TUI
+exit and service stop, rejects forced cleanup as success. This is a preflight,
+not a guarantee of native pass or actual absence/restore acceptance. The already
+coordinated single owned-fixture oracle may proceed; no broader route/macOS/
+missing-backend startup/fulltask claim. No reviewer native/container execution,
+product/spec edit or new campaign. Checks ended/nativeclear.
