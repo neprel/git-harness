@@ -31,8 +31,11 @@ backend, including a former session after a TUI view switch. An unchanged repeat
 adds no events. New managed bindings retain a noncredential origin and can read
 through an already-running matching replacement service. In-memory history stays
 bound to its original live instance; older bindings retain live-only access.
-Unverified backend origins remain uncertain; a failed export is
-not proof of missing history. Saved-session `run` is verified after normal view
+Unverified backend origins remain uncertain; a generic failed export is
+not proof of missing history. An exact verified native absence response can
+attest a missing SID. With a valid canonical copy, public sync restores a fresh
+SID and reuses it; Core then loads that restored context and accepts a new turn.
+Saved-session `run` is verified after normal view
 exit while the captured backend remains alive: the same session loads its prior
 context and accepts a new turn under a fresh Core activation. Native history
 imports use a fresh session on a verified running managed service, with exact

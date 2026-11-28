@@ -51,6 +51,12 @@ readback. Installed public CLI import, interrupted candidate recovery and a
 receiving native TUI with prior context plus one new turn are verified with a
 synthetic source. This is not a native cross-harness Core migration result.
 Startup without a matching backend and macOS integration remain unfinished.
+On the verified running backend, the exact native session-not-found response
+can attest missing history after health/origin checks. Public sync restores a
+validated canonical copy to a fresh SID, and repeat sync reuses it. Core same-harness
+restore is verified through the real helper, prior context and one new turn.
+Generic404 and transport errors stay uncertain; an absent row never replaces
+the separate native activity query or the existing view ownership checks.
 Managed bindings retain a noncredential native service-file/effective-database
 origin. History reads and activity checks can reconnect to an already-running
 replacement only after its actual process/profile/database and native SID/prefix

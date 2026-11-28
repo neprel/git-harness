@@ -14,6 +14,12 @@ A known returned candidate can recover without another write; an unknown import
 outcome stays pending and is not retried. Reads, previews and imports do not start
 a service. Installed public CLI import/recovery and receiving TUI continuation
 are verified with a synthetic source, not a native cross-harness Core migration.
+The pinned exact session-not-found DTO for the requested SID, bracketed by native
+health and origin checks, can attest native absence. Generic404, malformed replies
+and unavailable backends cannot. The activity query remains independent of row
+absence. An owned idle native-session deletion followed by public CLI restore to
+a fresh SID, repeat reuse and Core same-harness continuation is verified. This
+does not establish startup without a matching backend or different-harness routes.
 
 History is opt-in. Explicit `sync` (without `--dry-run`) or
 `HistoryStore.enable()` / `writer(create=True)` creates
