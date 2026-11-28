@@ -1320,3 +1320,10 @@ and nativeverification stillpending; no taskacceptance/productedits/native run.
 wheel9622ece1. Buildsuccess; workflow/distribution stillrunning. Nativecapsule
 267a60bc/controllerbb25c5ea prepared withsamepins/invoke100/outer120; noexecution.
 Originalreviewer fixturepreflight requested before boundedcoldoracle.
+
+Final631e098 workflowlint/build and29distributionchecks passed;
+implementation/verification.json records exact runtime wheel/source correspondence.
+Reviewer preliminary fixture issue corrected: optional serviceconfig preserves
+originalabsence/bytes acrossownedmismatchcase. Regenerated finalcapsule7ac6ccf6/
+controller643a1bce, originalsource/wheel unchanged. No nativeexecution; final
+immutable reviewerpreflight pending.

@@ -142,14 +142,16 @@ try:
     assert any(row[:2]==['session','export'] and row[-1]=='--standalone' for row in commands()[len(before_commands):])
     # Actual receiving-profile mismatch refuses before any helper is invoked.
     config_file=Path(base['XDG_CONFIG_HOME'])/'opencode/service.json'
-    config_before=config_file.read_bytes();settings=json.loads(config_before)
+    config_before=config_file.read_bytes() if config_file.exists() else None
+    settings=json.loads(config_before) if config_before is not None else {}
     settings['env']={**settings.get('env',{}),'OPENCODE_DB':'/tmp/unrequested-cold.sqlite'}
     atomic_json(config_file,settings)
     before_commands=commands()
     rejected=cli(['sync','--target',str(target.path),'--json'],base,launch)
     assert rejected.returncode==5 and commands()==before_commands
     assert not Path('/tmp/unrequested-cold.sqlite').exists()
-    config_file.write_bytes(config_before)
+    if config_before is None:config_file.unlink()
+    else:config_file.write_bytes(config_before)
     assert service_bytes()==absent_service and not native_processes()
     # Separate ordinary CLI target with explicit synthetic source, real cold writer.
     import_launch=root/'agents/cold-import/1';import_launch.mkdir(parents=True)
