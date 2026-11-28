@@ -172,7 +172,7 @@ requires-dist = [
     { name = "croniter", specifier = ">=7.0.0" },
     { name = "psutil", specifier = ">=7" },
     { name = "unique-namer", specifier = ">=1" },
-    { name = "watchdog", specifier = ">=6" },
+    { name = "watchdog", specifier = ">=7.1.1" },
 ]
 
 [package.metadata.requires-dev]
