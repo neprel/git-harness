@@ -393,3 +393,10 @@ No further scoped correction requested; no native replay/full-task/public
 capability acceptance. Prior native evidence stays qualified at its exact
 revision. Task remainswork/incomplete; smart-reference changes separate.
 Native resource clear; AGENTS.md/LICENSE and peer work preserved.
+
+Owner reiterated that .harness/agent.json are defaults only. Shared target/from
+completion and native/worker/GC consumers must use the validated captured
+Environment DIR/FILE values; keep defaults centralized. Cover configured names
+including FILE without .json and explicit file references under different caller
+conventions. This clarifies existing FEATURE-001 R6/FEATURE-002 R1, not new public
+parameters or a separate process/artifact.

@@ -28,7 +28,7 @@ Foreground is default; show changes, batch counts, sends and errors in terminal;
 
 ## R4 - PID records
 
-Store under watchers/ or timers/ beside agent.json. Filename is full UUID4 hex + .pid, not name or PID. Names optional, duplicate names allowed. Use unique exclusive publication and private permissions. PID is actual worker, not uvx launcher. Record:
+Store under watchers/ or timers/ beside the configured registration file. Filename is full UUID4 hex + .pid, not name or PID. Names optional, duplicate names allowed. Use unique exclusive publication and private permissions. PID is actual worker, not uvx launcher. Record:
 
 ```json
 {"name":"task-monitor","pid":18452,"agent_id":"curious-fox-a82f","created_at":1795708800.123,"cwd":"/workspace","command":["git-harness","watcher","--target","agents/supervisor/1","--path","tasks/**/*.md","--background"]}

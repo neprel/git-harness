@@ -2,23 +2,25 @@
 
 ## R1 - Target and environment
 
-Resolve relative --target and --from paths from the command launch directory. Default target is `.`. Both use the same bounded registration-path completion. Use the first existing regular file: PATH itself, PATH/agent.json, PATH/.harness/agent.json. If the selected file is invalid, fail; do not use a lower-priority file. Environment variables GIT_HARNESS_DIR (default .harness) and GIT_HARNESS_FILE (default agent.json) replace those names. Each must be a non-empty single component other than . or ..; reject separators.
+Resolve relative --target and --from paths from the command launch directory. Default target is `.`. Both use the same bounded registration-path completion. Let DIR be the validated GIT_HARNESS_DIR value and FILE the validated GIT_HARNESS_FILE value, using the shared defaults in FEATURE-001 R6 only when unset. Use the first existing regular file: PATH itself, PATH/FILE, PATH/DIR/FILE. If the selected file is invalid, fail; do not use a lower-priority file. DIR and FILE must each be a non-empty single component other than . or ..; reject separators. Do not hardcode their default values in lookup, sender routing, native integration, worker cleanup or runtime ownership checks.
 
 If the registration suffix is omitted and no candidate exists, complete the supplied directory path with the configured DIR/FILE rather than requiring the registration to exist before computing its path. If PATH already denotes the configured registration directory, append only FILE. An existing explicit file, a supplied configured filename, or an explicitly supplied JSON file remains a file path even if absent; do not append DIR/FILE again. Other absent inputs are directory prefixes. Do not search ancestors or arbitrary directories. Apply the same completion to an omitted/default target when target lookup is required; stop --gc without explicit --target retains its approved system-wide scope.
 
-With default names, examples are:
+Examples below use configured DIR/FILE, not fixed names:
 
 | Supplied path | Registration lookup/completion |
 |---|---|
-| /project/agent | existing /project/agent/agent.json first, otherwise /project/agent/.harness/agent.json |
-| /project/agent/.harness | /project/agent/.harness/agent.json |
-| /project/agent/.harness/agent.json | unchanged |
+| /project/agent | existing /project/agent/FILE first, otherwise /project/agent/DIR/FILE |
+| /project/agent/DIR | /project/agent/DIR/FILE |
+| /project/agent/DIR/FILE | unchanged |
+
+With the defaults only, DIR/FILE is .harness/agent.json. Overrides apply throughout the same algorithm, including a configured FILE without a .json suffix. Explicit file references remain usable independently of the caller's naming conventions.
 
 Path completion alone creates no directories, registration, owner identity or harness process. Commands requiring a registration still fail if the completed file is missing. --from must identify a valid sender registration, without requiring a live sender. init retains its allowed creation in an existing directory or an explicit nonexisting JSON file; run may start a new harness in an existing launch directory. Completion does not authorize mkdir or automatic init during check/message.
 
 Canonicalize aliases for locking and existing-registration identity. For operations on an existing runtime, the same canonical registration file retains its exact validated captured native launch context regardless of path spelling; never infer it from retained ledger entries or repair missing proof. Missing/unprovable context remains unknown. For new runtime discovery/launch, retain the existing rules: conventional nested registrations launch from the parent of DIR, direct file targets from the file's parent. Keep predecessor runtime inspection in its captured context separate from any requested successor launch context. Reject ambiguous custom launch layouts rather than guessing. Auxiliary directories are siblings of the registration file. Long-running processes fix target path and environment at startup.
 
-## R2 - agent.json
+## R2 - Registration file
 
 UTF-8 JSON object. Preserve native IDs for all previously used harnesses. Example:
 
@@ -46,10 +48,10 @@ Use saved harness if --harness is absent. If no saved session exists, require a 
 
 ## R5 - check and stop
 
-Check does not modify files. Report agent_id, harness, session_id, available (true/false/null), status (idle/busy/waiting/offline/unknown), transports, watchers, timers and history status. Probe without starting services or inference. Existence of transcript or pane alone is not proof of liveness. `stop` stops trigger processes, not the harness. Without --gc, default stops all triggers for the target; selectors restrict by ID or exact name (all matching names); reject ambiguous ID prefixes. If selectors are supplied, do not clean unrelated session endpoints. Hooks use expected ownership to prevent delayed cleanup of a new runtime. Preserve agent.json, all native IDs and history. Full stop may remove obsolete runtime endpoints only if verified obsolete; never delete active sockets needed by the running harness. Repeated stop is safe. Recheck ownership before signaling or publishing. Serialize mutations and trigger registration to prevent stop/start races. Return failure if a verified worker cannot stop within timeout; preserve its record.
+Check does not modify files. Report agent_id, harness, session_id, available (true/false/null), status (idle/busy/waiting/offline/unknown), transports, watchers, timers and history status. Probe without starting services or inference. Existence of transcript or pane alone is not proof of liveness. `stop` stops trigger processes, not the harness. Without --gc, default stops all triggers for the target; selectors restrict by ID or exact name (all matching names); reject ambiguous ID prefixes. If selectors are supplied, do not clean unrelated session endpoints. Hooks use expected ownership to prevent delayed cleanup of a new runtime. Preserve the registration file, all native IDs and history. Full stop may remove obsolete runtime endpoints only if verified obsolete; never delete active sockets needed by the running harness. Repeated stop is safe. Recheck ownership before signaling or publishing. Serialize mutations and trigger registration to prevent stop/start races. Return failure if a verified worker cannot stop within timeout; preserve its record.
 
 Manual `stop --gc` collects orphan watchers/timers across current-user processes. Without explicit --target it scans recognized Git Harness workers; explicit --target restricts cleanup, including when that registration was removed. Recover targets from actual worker invocation/cwd and existing worker records; do not recursively scan the filesystem or use a central registry. A normal uv/uvx launcher is not itself a worker. Collect workers with obsolete owner labels, ended/restarted owner processes or removed registrations; preserve current workers. Apply FEATURE-004 R4 worker identity and confirmed-exit checks before signaling/removing records. Native availability is not a prerequisite for manual cleanup; missing worker evidence is reported as unknown and skipped. Preserve native harnesses, unrelated processes, agent IDs and history. Use one bounded termination budget. Print cleaned/skipped/failed counts and relevant worker IDs. Current-worker skips are successful; uncertain skips return5 and verified stop failures return1. --gc rejects hook mode and worker/owner selectors; use ordinary targeted stop for selected cleanup.
 
 ## R6 - Git
 
-Track history and agent.json if the user opts in; do not auto-commit or push. Ignore watchers, timers, locks, sockets and temporary files. Keep local-only runtime proof out of Git. Restored descriptors from another machine are not live registrations. Use owner-only permissions for new runtime and history files where supported. Warn that transcript data can contain private code or credentials and Git history persists deleted data.
+Track history and the registration file if the user opts in; do not auto-commit or push. Ignore watchers, timers, locks, sockets and temporary files. Keep local-only runtime proof out of Git. Restored descriptors from another machine are not live registrations. Use owner-only permissions for new runtime and history files where supported. Warn that transcript data can contain private code or credentials and Git history persists deleted data.
