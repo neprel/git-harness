@@ -377,3 +377,7 @@ Checkpoint `a78ed22` records an actual same-process Pi reload where an old exten
 Checkpoint `3c88622` records a separate negative-expectation reload diagnostic, preserving the original failed runs. Developer reports the same stale-getter counterexample with completed final provider-port/audit/cleanup assertions. Original reviewer/1 is independently replaying the exact checkpoint; no lifecycle authority or task acceptance. Developer remains on portable private history tests while reviewer owns the native test boundary. Untracked Pi codec is excluded from the native diagnostic.
 
 Independent verdict `69512dc` confirms the exact Pi negative diagnostic and completed audit/provider/cleanup checks, with no correction to qualified evidence and no task/authority/receipt acceptance. Reviewer native work is finished; developer/1 was notified to resume authorized isolated native history/receipt checks alongside private portable history work.
+
+## TASK-014 private codec component review
+
+Product `1c8cc22`/evidence `50d6fff` submitted for original reviewer component source/portable/evidence assessment. Developer reports1295 macOS/Linux ARM passes plus audited rich/summary resume; public adapter/lifecycle/admission remain unclaimed. Developer may continue previously authorized current-instance admission observation, with native replay scheduling coordinated between peers. No concurrent native runs or full-task acceptance.

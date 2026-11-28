@@ -128,3 +128,9 @@ number diagnostic justifies rejecting unsafe integers. Full details, exact
 scripts, provenance and limitations: [findings](../../../../probes/TASK-014/findings.md).
 No task acceptance box is checked: public adapter/lifecycle/admission remain
 unimplemented or unproved. No active native run; owner LICENSE preserved.
+
+Manager requests original reviewer independent component assessment of product
+`1c8cc22`/evidence `50d6fff`, starting with exact-snapshot source/portable checks
+and evidence provenance. Coordinate native replay with developer's bounded
+current-instance admission observation; no concurrent native runs. Component
+review cannot accept the full adapter or establish activation/writer authority.
