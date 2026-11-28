@@ -892,3 +892,11 @@ inspected/notrerun. [Assessment/coverage](../../../../probes/TASK-013/history-co
 Uncommittednativeorigin draft excluded. Nativev2/restartedorigin/importreceipt/
 interruption proof and fullCHANGE006/TASK013 remainopen; no native/build/distclaim
 or taskmove. Checksended/nativeclear; owner/peerchanges preserved.
+
+### CHANGE-006 native-origin/context source checkpoint
+
+Product730b5a1 implements privatev2 managedorigin andv1livecompat, actualeffectiveDB identification, read/activity-only replacement lookup, in-memory exactinstance, original-prefix projection receipt/readback, and checkpoint-context launch probes alongside knownrefs. SEND staysinstancebound; approveddead-v1/noorigin→UNKNOWN correction included.1592 fullMac/329priorfocused checks, allRuff/format, ordinaryv1/v2/cleanup Bun fixtures and59exactwheel sources pass; immutableLinux/distribution in progress. [Evidence](../../../../probes/TASK-013/history-context/native-component-findings.md). Originalreviewer source assessment before coordinated actualrestart/import oracle; no native/fullchange/publicwrite acceptance.
+
+### Native-origin checkpoint verification complete for source review
+
+Exact730b5a1 has1592Mac/Linux checks passing,29distribution checks and59exactwheel sources. Immutable Linux nativeinvocations0/containerremoved; ordinary TS fixtures only. [Evidence](../../../../probes/TASK-013/history-context/native-component-findings.md). All executorchecks ended/nativeclear; no restarted-native/import/fullchange acceptance yet.
