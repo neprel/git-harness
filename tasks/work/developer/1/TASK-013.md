@@ -1077,3 +1077,14 @@ busyfirst/liveunknown guards preserved. Managerauthorized smallreadonlygenerated
 wireobservation beforeparser/code; no new commonfields/startup/ownerpolicy.
 Minortrace: historyrecoveryFEATURE005. No product/nativeedit/run/acceptance;
 sourcechecksended/nativeclear, priorqualifiers/ownerchanges intact.
+
+### Missing-history native wire observer preflight, reviewer/1
+
+Controlleraf1cdcaf/generator db14ac53/capsule5fe304bd sourceef991 preflight hasno
+definitefixture blocker; in-memorycompile/F821/signatures pass. Knownemptyowned
+positivecontrol initializesDB; generatedunknownSID GETonly/no deletion/TUI/model.
+ActualboundedDTO+independentactive+health/originbeforeafter/stop0/zeroProvider
+requirements inspected. [Preflight](../../../../probes/TASK-013/missing-history-review/source-assessment.md).
+Prior wording no-create clarified as unknownSID/userhistory, not authorizedowned
+positivefixture setup. NO nativeexecution/parser/supportacceptance; wire mustbe
+reviewed before implementation. Sourcechecksended/nativeclear/ownerchangespreserved.

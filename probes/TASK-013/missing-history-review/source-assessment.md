@@ -58,3 +58,37 @@ No requirements change needed. Source line numbers in proposal are references,
 not wire proof. Full native routes/missing-backend startup/macOS/fulltasks stay
 open. No reviewer product/spec edit, native campaign or acceptance. Source checks
 ended/nativeclear; owner AGENTS.md/LICENSE and peer work preserved.
+
+## Read-only wire observer preflight
+
+Controlleraf1cdcafdad2ae1bc43ac36b3c86bcb16d342a091ab7227e3921344f1516436f,
+generatordb14ac536aa25ea701e7cb6a414daea32145d233135770c11eed4227e051cc1e,
+recorded capsule5fe304bd/sourceef991/wheele071 reviewed. No definite fixture
+source/type/call-flow blocker identified. Both scripts compile in memory and
+pass Ruff F821; exactef991 Client._info/export and origin.connect(instance)/
+capture/recheck signatures support the calls. No native execution in review.
+
+Explicit setup starts the isolated owned service and creates one empty owned
+positive-control session to initialize the actual DB. This is legitimate fixture
+setup, not product auto-start or the requested unknown-session observation.
+Clarification to earlier 'must not create/delete a session' wording: the generated
+unknown SID and user history must not be created/deleted; that wording does not
+prohibit this explicitly authorized owned empty positive control and is not a
+new product constraint. The unknown SID receives GET only; no deletion/restore/
+TUI/model request is in this observer.
+
+Verified source flow positively exports the known empty session before and after,
+records actual bounded status/content-type/JSON body for generated unknown get/
+export without presupposing a tag/envelope, reads active map independently, and
+brackets with native health PID/version and actual OS/origin recheck. HTTP body
+limit16KiB/socket3s plus existing outer invoke100/driver bounds remain. The
+observer stores generated SID/error DTO, not native credential/service-info/env.
+The observed404 assertion tests the pinned source expectation; a different wire
+result must stay failed/uninterpreted, not be converted to an attestation.
+
+Finally stops owned native service, requires stop0; generator requires zero
+provider requests and unchanged pinned audit/denial/isolation controls. Runtime
+imports are in installed controller after dependency setup; no previous raw
+product-counter import is reintroduced. No new native campaign, product parser
+or MissingHistory support is accepted by preflight. Actual wire must return for
+review before implementation. Reviewer checks ended/nativeclear.
