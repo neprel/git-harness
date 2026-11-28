@@ -371,3 +371,7 @@ Reviewer verdict `faf28c3` independently reproduces exact `b433be6` controls and
 ## TASK-014 reload counterexample
 
 Checkpoint `a78ed22` records an actual same-process Pi reload where an old extension getter remains callable after a new factory, despite stale getters throwing after session replacement. This falsifies the proposed readonly guard as per-extension reload authority. Original probe stays failed with final provider-port assertion unexecuted. Manager requested a separate bounded negative diagnostic completing audit/cleanup and an immutable review checkpoint; no shared guard/public capability change or lifecycle acceptance.
+
+## TASK-014 audited negative diagnostic review
+
+Checkpoint `3c88622` records a separate negative-expectation reload diagnostic, preserving the original failed runs. Developer reports the same stale-getter counterexample with completed final provider-port/audit/cleanup assertions. Original reviewer/1 is independently replaying the exact checkpoint; no lifecycle authority or task acceptance. Developer remains on portable private history tests while reviewer owns the native test boundary. Untracked Pi codec is excluded from the native diagnostic.
