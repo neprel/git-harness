@@ -1,0 +1,262 @@
+{
+  "forced_tui": false,
+  "forced_server": false,
+  "cases": [
+    {
+      "name": "regular",
+      "session_id": "ses_dde810c0bffeqmyKMhj9QIvp1u",
+      "launch_directory": "/tmp/task013/work",
+      "target": "/tmp/task013/work/.harness/agent.json",
+      "tui_pid": 80,
+      "checks": [
+        {
+          "reference": "/tmp/task013/work",
+          "exit": 0,
+          "report": {
+            "agent_id": "deaf-kingfisher-h7h1",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde810c0bffeqmyKMhj9QIvp1u",
+            "status": "idle",
+            "target": "/tmp/task013/work/.harness/agent.json",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        },
+        {
+          "reference": "/tmp/task013/work/.harness",
+          "exit": 0,
+          "report": {
+            "agent_id": "deaf-kingfisher-h7h1",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde810c0bffeqmyKMhj9QIvp1u",
+            "status": "idle",
+            "target": "/tmp/task013/work/.harness/agent.json",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        },
+        {
+          "reference": "/tmp/task013/work/.harness/agent.json",
+          "exit": 0,
+          "report": {
+            "agent_id": "deaf-kingfisher-h7h1",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde810c0bffeqmyKMhj9QIvp1u",
+            "status": "idle",
+            "target": "/tmp/task013/work/.harness/agent.json",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        }
+      ],
+      "readonly_registration_unchanged": true,
+      "tui_exit": 0,
+      "backend_alive_after_view": true,
+      "dead_view_check_exit": 5,
+      "explicit_stop_exit": 0
+    },
+    {
+      "name": "nested-one",
+      "session_id": "ses_dde80fbffffePkpsCRL4I7TlQI",
+      "launch_directory": "/tmp/task013/work/agents/role/1",
+      "target": "/tmp/task013/work/agents/role/1/state/record",
+      "tui_pid": 140,
+      "checks": [
+        {
+          "reference": "/tmp/task013/work/agents/role/1",
+          "exit": 0,
+          "report": {
+            "agent_id": "unused-ladybug-b0s8",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde80fbffffePkpsCRL4I7TlQI",
+            "status": "idle",
+            "target": "/tmp/task013/work/agents/role/1/state/record",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        },
+        {
+          "reference": "/tmp/task013/work/agents/role/1/state",
+          "exit": 0,
+          "report": {
+            "agent_id": "unused-ladybug-b0s8",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde80fbffffePkpsCRL4I7TlQI",
+            "status": "idle",
+            "target": "/tmp/task013/work/agents/role/1/state/record",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        },
+        {
+          "reference": "/tmp/task013/work/agents/role/1/state/record",
+          "exit": 0,
+          "report": {
+            "agent_id": "unused-ladybug-b0s8",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde80fbffffePkpsCRL4I7TlQI",
+            "status": "idle",
+            "target": "/tmp/task013/work/agents/role/1/state/record",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        }
+      ],
+      "readonly_registration_unchanged": true,
+      "tui_exit": 0,
+      "backend_alive_after_view": true,
+      "dead_view_check_exit": 5,
+      "explicit_stop_exit": 0
+    },
+    {
+      "name": "nested-two",
+      "session_id": "ses_dde80eb98ffeuabQPab263DHwL",
+      "launch_directory": "/tmp/task013/work/agents/role/2",
+      "target": "/tmp/task013/work/agents/role/2/state/record",
+      "tui_pid": 193,
+      "checks": [
+        {
+          "reference": "/tmp/task013/work/agents/role/2",
+          "exit": 0,
+          "report": {
+            "agent_id": "influential-scorpion-411j",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde80eb98ffeuabQPab263DHwL",
+            "status": "idle",
+            "target": "/tmp/task013/work/agents/role/2/state/record",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        },
+        {
+          "reference": "/tmp/task013/work/agents/role/2/state",
+          "exit": 0,
+          "report": {
+            "agent_id": "influential-scorpion-411j",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde80eb98ffeuabQPab263DHwL",
+            "status": "idle",
+            "target": "/tmp/task013/work/agents/role/2/state/record",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        },
+        {
+          "reference": "/tmp/task013/work/agents/role/2/state/record",
+          "exit": 0,
+          "report": {
+            "agent_id": "influential-scorpion-411j",
+            "available": true,
+            "harness": "opencode",
+            "history": {
+              "status": "disabled"
+            },
+            "session_id": "ses_dde80eb98ffeuabQPab263DHwL",
+            "status": "idle",
+            "target": "/tmp/task013/work/agents/role/2/state/record",
+            "timers": [],
+            "transports": [
+              {
+                "available": true,
+                "name": "native"
+              }
+            ],
+            "watchers": []
+          }
+        }
+      ],
+      "readonly_registration_unchanged": true,
+      "tui_exit": 0,
+      "backend_alive_after_view": true,
+      "dead_view_check_exit": 5,
+      "explicit_stop_exit": 0
+    }
+  ],
+  "installed_origin": "/tmp/task013-installed/lib/python3.12/site-packages/git_harness/__init__.py",
+  "public_config_first_repeat": true,
+  "backend_pid": 69,
+  "backend_url": "http://127.0.0.1:41361",
+  "no_nested_plugin_copies": true,
+  "result": "passed",
+  "server_exit": 0
+}

@@ -459,3 +459,16 @@ Original reviewer assesses scoped component. Task remains incomplete/work; no
 SEND/run/history/macOS/full native acceptance. Next approved native SEND work
 uses exact SID/actual receipt with fresh pre/post immutable current proof under
 Corelock; no new public fields, native auth payload or broker required.
+
+### Independent installed public registration/probe assessment, reviewer/1
+
+Exact `42e71ab` qualified component independently verified; no correction.
+One unchanged installed-wheel/LinuxARM native replay passes public config/repeat,
+3root/nestedcustomname TUIs,9directory/file checks, normalTUI0/backendalive/
+deadviewunknown5/explicitstop0/serverEOF0/provider0/full audit/container removal.
+All54 embedded wheel source bytes exact. Independent1457 macOS portable tests/
+Ruff/format pass. [Assessment and evidence](../../../../probes/TASK-013/public-wiring-review/review.md).
+Shutdown sync-before-stop ordering verified by ordinary tests only; no native
+quit-await/history success claim. TASK-013 remainswork/incomplete; SEND/history/
+run/reload/race/macOS/all-route acceptance remains separate. All reviewer checks
+ended; native slot released. No product/spec changes; AGENTS.md/LICENSE preserved.

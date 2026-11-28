@@ -1,0 +1,26 @@
+{
+  "product_revision": "42e71ab56cc5415d98b438f04505b0320caf0923",
+  "reviewer": "reviewer/1",
+  "reviewer_thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "independent_macos_python": "3.13.0",
+  "independent_portable_passes": 1457,
+  "actual_branch_coverage": 85.36148890479599,
+  "native_driver": {
+    "script_sha256": "f60c5854e700198e4061ffbc4e8f9ad7e1c22af839d9352679e1f1a25f76f19b",
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+    "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "native_cases": 3,
+  "native_checks": 9,
+  "provider_requests": 0,
+  "installed_origin": "/tmp/task013-installed/lib/python3.12/site-packages/git_harness/__init__.py",
+  "wheel_sha256": "af57178e7b9c525d45152d3aa109d3389f3c2624a893ab51a8adc796dd163681",
+  "native_foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "qualified_verdict": "installed LinuxARM config/registration/probe component verified; no correction",
+  "full_task_acceptance": false
+}
