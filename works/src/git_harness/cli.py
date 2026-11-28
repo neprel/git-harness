@@ -16,6 +16,12 @@ from .validation import duration, endpoint_url, nonempty
 TARGET_COMMANDS = frozenset({"init", "check", "run", "stop", "sync", "message", "watcher", "timer"})
 
 
+class TargetAction(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        setattr(namespace, self.dest, values)
+        namespace.target_explicit = True
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="git-harness", allow_abbrev=False)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -44,8 +50,10 @@ def build_parser() -> argparse.ArgumentParser:
             help="suppress routine output",
         )
         if name in TARGET_COMMANDS:
+            child.set_defaults(target_explicit=False)
             child.add_argument(
                 "--target",
+                action=TargetAction,
                 type=nonempty,
                 default=DEFAULTS.target,
                 help="registration file or target directory",

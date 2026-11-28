@@ -7,7 +7,7 @@ from argparse import SUPPRESS, ArgumentParser, Namespace
 from dataclasses import replace
 
 from ..defaults import DEFAULTS
-from ..errors import ExitCode
+from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES, harness_names
 from ..processes import stop_workers
 from ..session import discover_session, invalid, resolve_target
@@ -19,6 +19,12 @@ class StopCommand:
     description = "Stop owned triggers; preserve the harness and history."
 
     def configure(self, parser: ArgumentParser) -> None:
+        parser.add_argument(
+            "--gc",
+            action="store_true",
+            default=False,
+            help="collect orphan watchers/timers across targets; --target restricts scope",
+        )
         parser.add_argument(
             "--agent-id",
             type=nonempty,
@@ -48,6 +54,8 @@ class StopCommand:
         )
 
     def execute(self, args: Namespace) -> int:
+        if args.gc:
+            return self.collect(args)
         target = resolve_target(args.target, args.launch_directory, args.environment)
         expected_owner = None
         expected_enrollment = None
@@ -94,4 +102,36 @@ class StopCommand:
         )
         if not args.quiet:
             print(f"{target.path}: stopped {len(stopped)} trigger(s)")
+        return ExitCode.SUCCESS
+
+    def collect(self, args: Namespace) -> int:
+        from ..worker_gc import collect, target_without_registration
+
+        if any(
+            getattr(args, name) is not None
+            for name in ("hook", "agent_id", "session", "watcher", "timer")
+        ):
+            raise invalid("--gc cannot be combined with hook or worker/owner selectors")
+        target = (
+            target_without_registration(args.target, args.launch_directory, args.environment)
+            if args.target_explicit
+            else None
+        )
+        result = collect(args.timeout, target)
+        if not args.quiet:
+            print(
+                f"gc: cleaned {len(result.cleaned)}, skipped {len(result.skipped)}, "
+                f"failed {len(result.failed)}"
+            )
+            for identifier in result.cleaned:
+                print(f"cleaned {identifier}")
+            for identifier, reason in result.skipped + result.failed:
+                if args.verbose or reason != "current worker":
+                    print(f"{identifier}: {reason}")
+        if result.failed or any(reason != "current worker" for _, reason in result.skipped):
+            raise GitHarnessError(
+                "worker_gc_incomplete",
+                "some workers remain unverified or unstopped",
+                ExitCode.FAILURE if result.failed else ExitCode.UNCERTAIN,
+            )
         return ExitCode.SUCCESS

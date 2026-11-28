@@ -9,7 +9,12 @@ commands provide help and validate arguments. `init` supports explicit registrat
 and verified adapter discovery; `check` reports availability without mutation.
 `message` validates ownership and routes through the selected adapter, with
 verified safe tmux fallback only after definite non-delivery. `stop` stops verified
-trigger workers and preserves the harness/history. `sync` and `run` use shared
+trigger workers and preserves the harness/history. `stop --gc` finds this user's
+watcher/timer processes across targets and collects verified orphan workers,
+including those with removed registrations. Current workers are preserved;
+unknown evidence is reported and skipped. `stop --gc --target PATH` restricts
+cleanup to one target, and cannot be combined with stop selectors or hook mode.
+It does not scan the disk for abandoned files. `sync` and `run` use shared
 portable-history and interactive-launch operations through the adapter contract.
 `prime` prints short usage. `config` preflights adapter-owned local integrations,
 then installs managed instructions and ignore rules. With no verified configurable

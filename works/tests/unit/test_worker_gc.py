@@ -1,0 +1,303 @@
+"""Manual orphan selection and actual owned worker cleanup; no native clients."""
+
+import json
+import sys
+import time
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+
+import psutil
+import pytest
+
+from git_harness import processes as workers
+from git_harness import worker_gc as gc
+from git_harness.cli import build_parser, main
+from git_harness.defaults import Environment
+from git_harness.session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    atomic_json,
+    read_registration,
+    register,
+)
+
+
+@pytest.fixture
+def live_workers(tmp_path, processes, fake_harness, monkeypatch):
+    script = tmp_path / "gc-bin" / "git-harness"
+    script.parent.mkdir()
+    script.write_text(
+        f"import sys;sys.path.insert(0,{str(Path.cwd())!r})\n"
+        "import json,time,os\nfrom pathlib import Path\n"
+        "from git_harness.processes import WorkerSpec,worker,public_invocation\n"
+        "from git_harness.session import Target,read_registration,registered_owner\n"
+        "os.chdir(Path(sys.argv[3]).parent)\ntarget=Target(Path(sys.argv[3]),Path.cwd())\n"
+        "data=read_registration(target);owner,alive=registered_owner(target,data)\n"
+        "spec=WorkerSpec(target,'timers' if sys.argv[1]=='timer' else 'watchers',owner,"
+        "{'every':60},public_invocation(tuple(sys.orig_argv)))\n"
+        "with worker(spec,lambda:None) as (record,duplicate):\n"
+        " Path('ready.json').write_text(json.dumps({'id':record.identifier,'kind':record.kind}))\n"
+        " time.sleep(60)\n"
+    )
+    created = []
+
+    def spawn(name, kind="timer"):
+        directory = tmp_path / name
+        directory.mkdir()
+        target = Target(directory / "agent.json", directory)
+        native = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+        owner = RuntimeOwner(
+            "",
+            workers.ProcessIdentity(native.pid, psutil.Process(native.pid).create_time()),
+            "owner-" + name,
+        )
+        register(target, NativeSession("fake", "A", directory, owner=owner), fake_harness, 1)
+        child = processes.spawn([sys.executable, str(script), kind, "--target", str(target.path)])
+        deadline = time.monotonic() + 5
+        while (
+            not (directory / "ready.json").exists()
+            and child.poll() is None
+            and time.monotonic() < deadline
+        ):
+            time.sleep(0.01)
+        assert (directory / "ready.json").exists(), child.communicate(timeout=1)
+        ready = json.loads((directory / "ready.json").read_text())
+        record = workers._record(workers.read_workers(target, ready["kind"])[0], ready["kind"])
+        assert workers.worker_status(target, record) == "running"
+        created.append(child)
+        return target, native, child, record
+
+    def scan(attrs):
+        rows = []
+        for child in created:
+            if child.poll() is None:
+                process = psutil.Process(child.pid)
+                process.info = process.as_dict(attrs=attrs)
+                rows.append(process)
+        return iter(rows)
+
+    monkeypatch.setattr(gc.psutil, "process_iter", scan)
+    return spawn
+
+
+def changed(target):
+    data = read_registration(target)
+    data["agent_id"] = "new-owner-a111"
+    atomic_json(target.path, data)
+
+
+def test_global_two_targets_preserves_current_and_cleans_old_owner(live_workers):
+    target, native, old, record = live_workers("old")
+    current, current_native, active, active_record = live_workers("current", "watcher")
+    changed(target)
+    result = gc.collect(2)
+    assert result.cleaned == [record.identifier] and not result.failed
+    assert result.skipped == [(active_record.identifier, "current worker")]
+    assert old.poll() is not None and active.poll() is None
+    assert native.poll() is None and current_native.poll() is None
+    assert not workers.read_workers(target, "timers")
+    assert workers.worker_status(current, active_record) == "running"
+
+
+def test_removed_registration_actual_cli_smoke(live_workers, processes):
+    target, native, child, record = live_workers("removed")
+    target.path.unlink()
+    command = processes.spawn(
+        [sys.executable, "-m", "git_harness", "stop", "--gc", "--target", str(target.path)]
+    )
+    output, error = command.communicate(timeout=5)
+    assert command.returncode == 0, (output, error)
+    assert record.identifier.encode() in output and b"cleaned 1" in output
+    child.wait(timeout=2)
+    assert native.poll() is None and not target.path.exists()
+    assert not workers.read_workers(target, "timers")
+
+
+def test_ended_owner_and_restarted_pid_birth_are_orphans(live_workers):
+    first, native, child, record = live_workers("ended")
+    native.terminate()
+    native.wait(timeout=2)
+    assert gc.collect(2, first).cleaned == [record.identifier]
+    second, native2, child2, record2 = live_workers("restarted")
+    proof_path = workers._proof_path(second, record2.identifier)
+    proof = json.loads(proof_path.read_text())
+    proof["owner"]["process"]["created_at"] -= 10
+    atomic_json(proof_path, proof)
+    assert gc.collect(2, second).cleaned == [record2.identifier]
+    assert native2.poll() is None
+
+
+def test_reused_worker_pid_is_stale_metadata_not_signal(live_workers, processes):
+    target, native, child, record = live_workers("reused")
+    unrelated = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    bad = replace(
+        record, pid=unrelated.pid, created_at=psutil.Process(unrelated.pid).create_time() - 10
+    )
+    atomic_json(workers._record_path(target, bad), bad.public())
+    result = gc.collect(1, target)
+    assert result.cleaned == [record.identifier] and not result.failed
+    assert unrelated.poll() is None and child.poll() is None and native.poll() is None
+
+
+def test_uncertain_and_missing_worker_proof_skipped(live_workers, monkeypatch):
+    target, native, child, record = live_workers("uncertain")
+    monkeypatch.setattr(gc, "registered_owner", lambda *args: (None, None))
+    result = gc.collect(1, target)
+    assert result.skipped == [(record.identifier, "owner is unknown")] and child.poll() is None
+    workers._proof_path(target, record.identifier).unlink()
+    result = gc.collect(1, target)
+    assert result.skipped == [(record.identifier, "worker proof is unknown")]
+    assert workers._record_path(target, record).exists() and child.poll() is None
+
+
+def test_partial_stop_failure_preserves_record_and_continues(live_workers, monkeypatch):
+    a, na, ca, ra = live_workers("a")
+    b, nb, cb, rb = live_workers("b")
+    changed(a)
+    changed(b)
+    terminate = psutil.Process.terminate
+
+    def refuse(process):
+        if process.pid == ca.pid:
+            raise psutil.AccessDenied(process.pid)
+        return terminate(process)
+
+    monkeypatch.setattr(psutil.Process, "terminate", refuse)
+    result = gc.collect(2)
+    assert result.cleaned == [rb.identifier] and result.failed[0][0] == ra.identifier
+    assert ca.poll() is None and workers._record_path(a, ra).exists()
+    assert cb.poll() is not None and na.poll() is None and nb.poll() is None
+
+
+def test_dead_record_cleaned_at_explicit_target(live_workers):
+    target, native, child, record = live_workers("stale")
+    # Simulate abrupt worker loss retaining its known record/proof.
+    child.kill()
+    child.wait(timeout=2)
+    assert gc.collect(1, target).cleaned == [record.identifier]
+    assert native.poll() is None
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["/python", "-m", "git_harness", "timer"],
+        ["/python", "-I", "-B", "-m", "git_harness", "timer"],
+        ["/python", "-u", "/bin/git-harness", "watcher"],
+        ["/bin/git-harness", "watcher"],
+        ["/python", "/bin/git-harness", "timer"],
+    ],
+)
+def test_worker_command_recognition(argv):
+    assert gc.worker_arguments(argv)[0] in {"watcher", "timer"}
+    assert gc.worker_arguments(["/python", "-c", "print('timer')"]) is None
+    assert gc.worker_arguments(["/bin/git-harness", "check"]) is None
+
+
+def test_target_recovery_custom_layout_and_explicit_default(tmp_path):
+    env = Environment.from_environ(
+        {"GIT_HARNESS_DIR": ".custom", "GIT_HARNESS_FILE": "session.json"}
+    )
+    runtime = tmp_path / ".custom/.session.json.runtime"
+    runtime.mkdir(parents=True)
+    target = gc.target_without_registration(".", tmp_path, env)
+    assert target.path == tmp_path / ".custom/session.json" and target.launch_directory == tmp_path
+    parser = build_parser()
+    assert not parser.parse_args(["stop", "--gc"]).target_explicit
+    assert parser.parse_args(["stop", "--gc", "--target", "."]).target_explicit
+    assert parser.parse_args(["stop", "--gc", "--target=."]).target_explicit
+
+
+@pytest.mark.parametrize("option", ["--hook", "--agent-id", "--session", "--watcher", "--timer"])
+def test_gc_rejects_selectors(option, capsys):
+    value = "opencode" if option == "--hook" else "selected"
+    assert main(["stop", "--gc", option, value]) == 2
+    assert "cannot be combined" in capsys.readouterr().err
+
+
+def test_missing_whole_record_reported_and_worker_kept(live_workers):
+    target, native, child, record = live_workers("no-record")
+    workers._record_path(target, record).unlink()
+    workers._proof_path(target, record.identifier).unlink()
+    result = gc.collect(1)
+    assert result.skipped == [(f"pid:{child.pid}", "worker record is missing or unreadable")]
+    assert not result.cleaned and child.poll() is None and native.poll() is None
+
+
+def test_explicit_target_restricts_scan_without_omitting_stale_records(live_workers):
+    a, na, ca, ra = live_workers("scoped")
+    b, nb, cb, rb = live_workers("other")
+    changed(a)
+    changed(b)
+    result = gc.collect(2, a)
+    assert result.cleaned == [ra.identifier] and not result.skipped and not result.failed
+    assert cb.poll() is None and workers.worker_status(b, rb) == "running"
+
+
+def test_worker_changes_before_signal_and_budget_failure(live_workers, monkeypatch):
+    target, native, child, record = live_workers("changed-before-signal")
+    changed(target)
+    original = gc.orphan
+    calls = []
+
+    def changing(*args):
+        calls.append(True)
+        return original(*args) if len(calls) == 1 else False
+
+    monkeypatch.setattr(gc, "orphan", changing)
+    result = gc.collect(1, target)
+    assert result.skipped == [(record.identifier, "worker changed during cleanup")]
+    assert child.poll() is None
+    monkeypatch.setattr(gc, "orphan", original)
+    monkeypatch.setattr(psutil.Process, "terminate", lambda process: None)
+    result = gc.collect(0.1, target)
+    assert result.failed and not result.cleaned
+    assert workers._record_path(target, record).exists() and child.poll() is None
+
+
+def test_discovery_unknown_inspection_and_finite_budget(monkeypatch):
+    result = gc.Collection()
+    row = SimpleNamespace(pid=123, info={"cmdline": ["git-harness", "timer"], "uids": None})
+    monkeypatch.setattr(psutil, "process_iter", lambda attrs: iter([row]))
+    assert gc.discover_targets(time.monotonic() + 1, result) == []
+    assert result.skipped == [("pid:123", "process ownership or cwd is unknown")]
+    result = gc.Collection()
+    assert gc.discover_targets(time.monotonic() - 1, result) == []
+    assert result.failed == [("discovery", "cleanup budget expired")]
+
+
+def test_installed_invocation_discovery_and_other_user(monkeypatch):
+    from git_harness.invocation import installed_invocation
+
+    argv = [*installed_invocation(), "timer", "--every", "1m"]
+    assert gc.worker_arguments(argv) == ["timer", "--every", "1m"]
+    row = SimpleNamespace(
+        pid=123, info={"cmdline": argv, "uids": SimpleNamespace(real=gc.os.getuid() + 1)}
+    )
+    monkeypatch.setattr(psutil, "process_iter", lambda attrs: iter([row]))
+    result = gc.Collection()
+    assert not gc.discover_targets(time.monotonic() + 1, result)
+    assert not result.skipped and not result.failed
+
+
+def test_gc_cli_counts_quiet_unknown_and_scope(monkeypatch, capsys, tmp_path):
+    calls = []
+
+    def collect(timeout, target=None):
+        calls.append(target)
+        return gc.Collection(cleaned=["worker-id"], skipped=[("current-id", "current worker")])
+
+    monkeypatch.setattr(gc, "collect", collect)
+    assert main(["stop", "--gc"]) == 0
+    assert calls == [None] and "cleaned 1, skipped 1, failed 0" in capsys.readouterr().out
+    assert main(["stop", "--gc", "-q"]) == 0 and not capsys.readouterr().out
+    target = Target(tmp_path / "lost.json", tmp_path)
+    monkeypatch.setattr(gc, "target_without_registration", lambda *args: target)
+    assert main(["stop", "--gc", "--target", ".", "--verbose"]) == 0
+    assert calls[-1] == target and "current-id: current worker" in capsys.readouterr().out
+    monkeypatch.setattr(
+        gc, "collect", lambda *args: gc.Collection(skipped=[("id", "owner is unknown")])
+    )
+    assert main(["stop", "--gc"]) == 5 and "worker_gc_incomplete" in capsys.readouterr().err
