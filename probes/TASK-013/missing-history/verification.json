@@ -1,0 +1,30 @@
+{
+  "source": "bf3a47ffef8610d08e110ac057d41792546bd47d",
+  "mac_tests": 1650,
+  "mac_native_deselected": 1,
+  "mac_combined": 90.83798882681565,
+  "mac_branch": 85.73333333333333,
+  "linux": {
+    "revision": "bf3a47ffef8610d08e110ac057d41792546bd47d",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "7c7100f1b1eaf948612dafc4a2fa0fe54a23f2d24db8ef22e7534682070fead0",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.86666666666666,
+    "result": "passed",
+    "container_removed": true
+  },
+  "linux_tests": 1650,
+  "linux_combined": 91.00558659217877,
+  "ruff": "passed",
+  "formatted_files": 139,
+  "workflows": "passed",
+  "build": "wheel/sdist passed",
+  "distribution_checks": 29,
+  "wheel_sha256": "084aa86f42b63f5e9de356ac6c039968bc3bb4cdc776098a33cc7dc533000898",
+  "exact_runtime_files": 60,
+  "native_parser_restore_result": "not yet run; source assessment pending"
+}
