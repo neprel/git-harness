@@ -30,7 +30,7 @@ import sqlite3
 import subprocess
 import tempfile
 import time
-from contextlib import suppress
+from contextlib import closing, suppress
 from pathlib import Path
 
 from . import origin
@@ -40,17 +40,22 @@ from .history import VERSION, HistoryConflict, decode, native_id
 LIMIT = 32 * 1024 * 1024
 
 
-def metadata(selected, session_id, cwd, *, immutable=False):
+def metadata(selected, session_id, cwd, *, immutable=False, budget=None):
     """Corroborate only native identity/location, never parse message tables."""
     path = origin.canonical(selected["database"])
     try:
         uri = path.as_uri() + "?mode=ro" + ("&immutable=1" if immutable else "")
-        with sqlite3.connect(uri, uri=True, timeout=1) as db:
+        timeout = min(1, budget.remaining()) if budget is not None else 0
+        with closing(sqlite3.connect(uri, uri=True, timeout=timeout)) as db:
+            if budget is not None:
+                db.set_progress_handler(lambda: time.monotonic() >= budget.deadline, 100)
             db.execute("PRAGMA query_only = ON")
             db.execute("BEGIN")
             row = db.execute(
                 "SELECT id,directory,version FROM session_v2 WHERE id=?", (native_id(session_id),)
             ).fetchone()
+            if budget is not None:
+                budget.remaining()
     except sqlite3.Error as error:
         raise APIError("native metadata inventory is unverified") from error
     if (
@@ -166,7 +171,7 @@ def transfer(
                 directory / "export.json",
                 budget,
             )
-            metadata(selected, session_id, cwd)
+            metadata(selected, session_id, cwd, budget=budget)
             if imported_cursor is not None:
                 decode(raw, session_id, cwd, native_version=VERSION, cursor=imported_cursor)
             snapshot = decode(raw, session_id, cwd, native_version=VERSION, cursor=cursor)

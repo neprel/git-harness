@@ -396,6 +396,7 @@ def interactive(
                         dry_run=True,
                         enable=False,
                     ),
+                    _read_dry_run=False,
                 )
                 if verification.changed or verification.target_session_id != prepared.session_id:
                     raise failure(

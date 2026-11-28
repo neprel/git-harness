@@ -45,7 +45,8 @@ def selected(environment, expected=None):
     if database is None:
         # Official pinned 2.0.23 release uses the standard channel filename.
         # A known captured filename is retained rather than replacing its store.
-        database = Path(expected["database"]).name if expected else "opencode.db"
+        standard = effective.get("OPENCODE_DISABLE_CHANNEL_DB") in ("1", "true")
+        database = Path(expected["database"]).name if expected and not standard else "opencode.db"
     database = str((data / database).resolve())
     result = origin.validate(
         {

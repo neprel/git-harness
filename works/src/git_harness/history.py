@@ -1757,11 +1757,13 @@ class _Synchronization:
         warning,
         was_enabled,
         before_materialize,
+        read_dry_run,
     ):
         from .harnesses.base import clean_environment
 
         self.store, self.writer, self.adapters = store, writer, adapters
         self.request, self.data, self.warning = request, data, warning
+        self.read_dry_run = read_dry_run
         self.warnings, self.reads, self.processed, self.missing = [], {}, set(), set()
         self.recovered = False
         self.before_materialize = before_materialize
@@ -1890,7 +1892,7 @@ class _Synchronization:
         )
         try:
             result = self.adapter(source.harness).read_history(
-                ReadHistoryRequest(expected, self.request.timeout, cursor, self.request.dry_run)
+                ReadHistoryRequest(expected, self.request.timeout, cursor, self.read_dry_run)
             )
         except (OSError, subprocess.SubprocessError) as error:
             raise GitHarnessError(
@@ -2334,6 +2336,7 @@ def synchronize(
     warning: Callable[[str], None] | None = None,
     before_materialize: Callable[[SourceIdentity | None, SourceIdentity | None], None]
     | None = None,
+    _read_dry_run: bool | None = None,
 ) -> SyncResult:
     """Shared command/run synchronization, with exact read-only preview semantics."""
     from .session import read_registration
@@ -2345,6 +2348,7 @@ def synchronize(
         or type(request.dry_run) is not bool
         or type(request.enable) is not bool
         or type(request.require_owner) is not bool
+        or (_read_dry_run is not None and type(_read_dry_run) is not bool)
     ):
         raise _invalid("synchronization requires valid explicit options")
     data = read_registration(store.target) if store.target.path.exists() else None
@@ -2390,4 +2394,5 @@ def synchronize(
             warning,
             was_enabled,
             before_materialize,
+            request.dry_run if _read_dry_run is None else _read_dry_run,
         ).execute()

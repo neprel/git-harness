@@ -61,10 +61,11 @@ def plan(request):
             selected, captured_cwd = context.origin, context.launch_directory
         if selected is not None and selected["database"] != ":memory:":
             _, routed = profile.selected(request.environment, selected)
-            if origin.offline(selected):
+            if origin.offline(selected) and entry is None:
                 # A pure plan cannot run native recovery/migrations. Refuse an
                 # uncheckpointed store rather than ignore a possibly pending WAL.
-                if Path(selected["database"] + "-wal").exists():
+                wal = Path(selected["database"] + "-wal")
+                if wal.exists() and wal.stat().st_size:
                     raise ValueError("native storage needs a verified actual history read")
                 cold.metadata(selected, request.session_id, captured_cwd, immutable=True)
             environment = {**routed, REGISTRATION: str(path)}

@@ -42,7 +42,9 @@ def native(workspace, monkeypatch):
     database = Path(selected["database"])
     database.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(database) as db:
+        db.execute("PRAGMA journal_mode=WAL")
         db.execute("CREATE TABLE session_v2(id TEXT PRIMARY KEY,directory TEXT,version TEXT)")
+    db.close()
     control = workspace.root / "control.json"
     atomic_json(control, {})
     log = workspace.root / "native-calls.jsonl"
@@ -314,3 +316,90 @@ def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(
     assert main(["run", "--target", str(target.path), "--harness", "opencode", "--print"]) == 5
     capsys.readouterr()
     assert calls(log) == before
+
+
+def test_metadata_reads_committed_wal_without_writing_database_or_wal(native):
+    selected, request, _, _ = native
+    path = Path(selected["database"])
+    writer = sqlite3.connect(path)
+    try:
+        writer.execute(
+            "INSERT INTO session_v2 VALUES(?,?,?)",
+            ("ses_wal", str(request.launch_directory), "2.0.23"),
+        )
+        writer.commit()
+        wal = Path(str(path) + "-wal")
+        assert wal.exists() and wal.stat().st_size > 32
+        before = (path.read_bytes(), wal.read_bytes())
+        cold.metadata(selected, "ses_wal", request.launch_directory, budget=Budget(0.5))
+        assert (path.read_bytes(), wal.read_bytes()) == before
+    finally:
+        writer.close()
+
+
+def test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock(native):
+    import time
+
+    selected, request, _, _ = native
+    written = adapter.Adapter().write_history(request)
+    # Let the immutable old-source control reach the lock wait despite its
+    # separate connection-leak defect; the corrected reader closes explicitly.
+    import gc
+
+    gc.collect()
+    lock = sqlite3.connect(selected["database"])
+    try:
+        lock.execute("PRAGMA locking_mode=EXCLUSIVE")
+        lock.execute("BEGIN EXCLUSIVE")
+        started = time.monotonic()
+        with pytest.raises(GitHarnessError) as error:
+            read.read(ReadHistoryRequest(written.session, 0.5))
+        elapsed = time.monotonic() - started
+        assert error.value.exit_code == 5 and elapsed < 0.85
+    finally:
+        lock.rollback()
+        lock.close()
+
+
+def test_internal_actual_read_override_keeps_canonical_preview_no_import(
+    native, workspace, monkeypatch, capsys
+):
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+    from git_harness.history import HistoryStore, SyncRequest, synchronize
+    from git_harness.session import Target, register
+    from tests.support.history_harness import HistoryHarness
+
+    _, request, _, log = native
+    source = HistoryHarness("alpha", workspace.root / "source")
+    source.create("A", request.events)
+    target = Target(workspace.work / "agent.json", workspace.work)
+    register(target, NativeSession("alpha", "A", workspace.work), source, 1)
+    monkeypatch.setitem(HARNESSES, "alpha", source)
+    monkeypatch.setitem(HARNESSES, "opencode", adapter.Adapter())
+    assert main(["sync", "--target", str(target.path), "--harness", "opencode", "--json"]) == 0
+    sid = json.loads(capsys.readouterr().out)["target_session_id"]
+    store = HistoryStore(target)
+    before = store.index_path.read_bytes()
+    before_commands = calls(log)
+    request = SyncRequest(3, harness="opencode", session_id=sid, dry_run=True, enable=False)
+    with pytest.raises(GitHarnessError):
+        synchronize(store, HARNESSES, workspace.environment, request)
+    assert calls(log) == before_commands and store.index_path.read_bytes() == before
+    result = synchronize(store, HARNESSES, workspace.environment, request, _read_dry_run=False)
+    assert result.changed is False and result.target_session_id == sid
+    assert store.index_path.read_bytes() == before
+    assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1
+    assert len(calls(log)) > len(before_commands)
+
+
+def test_explicit_disable_channel_does_not_silently_use_saved_channel_database(native, workspace):
+    selected, _, _, log = native
+    selected = {
+        **selected,
+        "database": str(Path(selected["database"]).with_name("opencode-feature.db")),
+    }
+    environment = {**workspace.environment, "OPENCODE_DISABLE_CHANNEL_DB": "true"}
+    with pytest.raises(APIError):
+        profile.selected(environment, selected)
+    assert not log.exists()

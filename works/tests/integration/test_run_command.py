@@ -653,3 +653,31 @@ def test_history_writer_timeout_is_not_reported_as_duplicate_launch(context):
         assert invoke(target, "--timeout", "10ms") == 5
     assert not a.requests and not b.requests and not a.writes and not b.writes
     assert store.index_path.read_bytes() == before
+
+
+def test_actual_final_verification_allows_cold_read_but_public_print_does_not(
+    context, monkeypatch, capsys
+):
+    from git_harness.errors import GitHarnessError
+
+    target, a, _ = context
+    store = saved(context)
+    synchronize(store, HARNESSES, {}, SyncRequest(2))
+    original = a.read_history
+    intents = []
+
+    def cold_read(request):
+        intents.append(request.dry_run)
+        if request.dry_run:
+            raise GitHarnessError("cold_preview", "native initialization refused", 5)
+        return original(request)
+
+    monkeypatch.setattr(a, "read_history", cold_read)
+    before = store.index_path.read_bytes()
+    assert invoke(target, "--print") == 5
+    capsys.readouterr()
+    assert intents == [True] and store.index_path.read_bytes() == before
+    intents.clear()
+    assert invoke(target) == 0
+    assert len(intents) >= 2 and not any(intents)
+    assert store.index_path.read_bytes() == before and not a.writes
