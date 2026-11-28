@@ -46,3 +46,38 @@ optional activation support, manual init, safe_terminal or mode/default choice.
 The manager's next TWO installed-native helper observations require their exact
 fixture preflight; this source verdict alone does not execute or preflight them.
 Previous failures/findings remain preserved; reviewer native/tmux0/resources clear.
+
+## Captured history origin component review
+
+Product7097e33 plus alias correction8434fb1, evidence314c11b: scoped private
+component accepted. Exact isolated snapshot /tmp/git-harness-review-TASK-011-
+8434fb1/works with locked uv/Python3.13 passes150 history/storage/registration
+checks; read_context.py26 statements/10 branches all covered. Ruff on changed
+modules/tests passes. Independently compared all67 source/wheel/sdist runtime
+files and artifact hashes. Re-executed the recorded isolated-wheel package command:
+history materialization/read after ambient-home change and cold helper selective
+config/refusing End pass. No native client runs. Executor1982 Mac/Linux whole
+suite remains executor evidence; no independent full-matrix claim here.
+
+Known opaque context binds canonical home to exact harness/SID/cwd/version;
+malformed or different-source context refuses without ambient fallback. Discovery
+captures actual validated native home; subsequent storage reads prefer the captured
+origin and retain existing path/index/import/prefix verification. Alias correction
+resolves caller launch cwd without weakening canonical saved paths. Real symlink
+regression and installed macOS alias path pass. Prior failed runtime/package
+assertion and later script-oracle failure remain preserved. This is a locator,
+not a process/activation/writer proof. Bare Core descriptor integration still
+needs actual captured source resolution; no common schema or public capability
+changed.
+
+## Installed-native helper fixture hold
+
+Source8434/wheelaeb8/capsule23890ce9/controllerbe679172 preflight is NOT cleared.
+Developer identified native timeout serialization before any execution: private
+builder emits a float for Start while native schema expects integer. Exact
+corrected source/wheel/config/capsule must be resubmitted after regression checks.
+History component verdict is independent and remains valid. No native launch or
+automatic retry authorized by this note. Proposed next fixture uses22s/view and
+65s audited root versus earlier18/55 observations, outer120; manager should retain
+these explicit bounds in its exact scope, not describe them as unchanged55.
+No product mode/default/automatic lifecycle or full-task acceptance.

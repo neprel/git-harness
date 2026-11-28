@@ -634,3 +634,14 @@ ExistingCoretargetresolve/privateLaunchRequesthandoff, realnativeparent/key/Core
 PIDbirth+label/newprocesssavedSID, selectiveinstalledhooks, normalquit/audit/End
 bothrefusals+unchangedCorebytes. No nativeexecution beforeoriginalreviewer exact
 preflight; no publicdefault/caps/tmux/nativequeue/automaticlifecycle claim.
+
+### Captured history origin assessment, reviewer/1
+
+7097e33+8434fb1/evidence314c11b scopedprivatecomponentaccepted. Independent
+isolated150history/storage/registrationchecks/context26stmts10branches100%/Ruff
+PASS;67source-wheel-sdistbytes+hashes/actualisolatedwheel originread+materialize/
+changedambienthome/coldhookPASS. [Review](../../../../probes/TASK-011/registration-review/review.md).
+Canonicalaliascorrection verified, oldfailurespreserved; locatornotowner/writer
+authority. Nativefixture23890ce9 NOTcleared: developerfoundfloathooktimeoutvs
+nativeinteger, correctingbeforeexecution/re-freeze. Proposed22view/65audit/120
+outer explicit; no reviewer native/tmux/default/caps/automaticlifecycle/taskacceptance.
