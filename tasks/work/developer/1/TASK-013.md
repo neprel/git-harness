@@ -200,3 +200,17 @@ Endpoint loss stays unknown and backend remains separately alive/busy. Concrete
 limits and reproduction: [peer findings](../../../../probes/TASK-013/peer-bound/findings.md).
 Prepare immutable snapshot for original reviewer independent evidence review;
 no task completion, neutral proposal or product integration is claimed.
+
+### Independent peer-bound evidence review, reviewer/1, 2026-11-28
+
+Verified exactb433be6 scoped evidence. Independent exact-script native replay
+passes12 first-view/14 concurrent/death controls. A separate test-plugin-only
+on-wire attack run refuses stale challenge, foreign token, duplicate key and old
+activation acknowledgements from the verified native peer. Strict audit/denial,
+five fixed provider requests per run and complete owned cleanup pass.
+[Assessment and reproducible raw evidence](../../../../probes/TASK-013/peer-bound-review/review.md).
+No correction requested to the qualified evidence. This is not registration/stop,
+neutral-contract, adapter or full-task acceptance. View exchange remains separate
+from logical writer activity; integrated origin/label/mutation/cleanup/platform
+boundaries remain unproved. Task stays assigned/incomplete; reviewer native runs
+have ended and both containers are removed. LICENSE preserved.

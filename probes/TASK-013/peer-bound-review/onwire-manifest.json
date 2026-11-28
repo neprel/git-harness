@@ -1,0 +1,7 @@
+{
+  "base_revision": "b433be6",
+  "script_sha256": "bdd0dd0cec7f668a02eb83731be50dd9bf32fe863f63059c50d8db77e2c66353",
+  "phase_sha256": "e9017b25b3679f94f4b5225656bb2d8be6751553632dd7aec2297697f67e4282",
+  "plugin_sha256": "70567dab05ce62f3841c0069e5994bf78a612a00014d91313678079c2872efef",
+  "changes": "Test-plugin responses and controller assertions only; native executable and peer helper unchanged"
+}

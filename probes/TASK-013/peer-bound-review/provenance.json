@@ -1,0 +1,15 @@
+{
+  "revision": "b433be6",
+  "script_sha256": "7680ed804a8a159222e8a8121cad58b08b755b3445a47bb49bc336649bf2dab0",
+  "embedded_overlays_match": {
+    "Path('/workspace/works/tests/support/native_isolation.py')": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+    "Path('/tmp/peer_client.py')": "972dd3ce681f271fd0e200de5af30426266ca2d1829ba30692640cff60e424d6",
+    "Path('/tmp/pty-tui-controller.py')": "bc542f3b4f5d66c90dc4c2e5c337bc246c49d678f917303eea9a191fff9a60f0",
+    "Path('/tmp/server-views-controller.py')": "d65a5397fa18d371f73f8bd5f02989b0c2ee145aa188c19aeafb5973411c30f9",
+    "directory / 'tui.ts'": "01e2fd54fbcd84a99ba9fce9798dbe5e41e60e74dc9a6a4f4ebe2e987b673ccd"
+  },
+  "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+  "base_source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+  "compiled_probe_modules": 6,
+  "independent_driver_matches": true
+}
