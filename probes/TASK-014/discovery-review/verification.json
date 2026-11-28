@@ -1,0 +1,37 @@
+{
+  "checkpoint": "e01ccc9",
+  "review_scope": "source/evidence only; zero new native launches",
+  "manifest_and_embedded_source_hashes_verified": true,
+  "retained_traces_pass_unchanged_audit_parser": true,
+  "recorded_native_launches": 4,
+  "cases": [
+    {
+      "case": "discovery-developer-1-default",
+      "exit": -9,
+      "forced_kill": true,
+      "observed_seconds": null,
+      "extension": false
+    },
+    {
+      "case": "discovery-developer-1-explicit",
+      "exit": 0,
+      "forced_kill": false,
+      "observed_seconds": 5.025612564990297,
+      "extension": true
+    },
+    {
+      "case": "discovery-reviewer-2-default",
+      "exit": 0,
+      "forced_kill": false,
+      "observed_seconds": 5.014188822999131,
+      "extension": false
+    },
+    {
+      "case": "discovery-reviewer-2-explicit",
+      "exit": 0,
+      "forced_kill": false,
+      "observed_seconds": 5.093951126997126,
+      "extension": true
+    }
+  ]
+}

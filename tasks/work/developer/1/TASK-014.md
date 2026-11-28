@@ -245,3 +245,15 @@ All4 have0provider and full audit/pin checks; both containers removed.
 No fifth launch, symlink/config/product/common change or acceptance checkmark.
 Discovery remains qualified with first-case normal-quit gap. Prior findings
 unchanged, task incomplete; native resource clear and root LICENSE preserved.
+
+### Independent finite discovery source/evidence review, reviewer/1
+
+Exacte01ccc9 manifest, scripts/source hashes, retained traces, case oracles and
+explicit-loading instructions verified without any new native launch. Three
+passing cases support their narrow observations; developer/1 default remains
+FAILED with raw-ANSI readiness/forced-cleanup/normal-quit gap. Exactly1+3 roots,
+zero provider calls and both recorded container removals retained.
+[Assessment and reproducible static checks](../../../../probes/TASK-014/discovery-review/review.md).
+No correction to qualified findings; no full four-case, config/integration,
+authority or task acceptance. No fifth launch or new native scope. Prior verdicts
+and owner LICENSE preserved; task stays assigned/incomplete.
