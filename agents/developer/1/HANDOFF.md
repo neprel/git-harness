@@ -500,3 +500,29 @@ See TASK-014 findings/discovery-manifest.json for exact scripts/count/instructio
 No fifth launch authorized, no product/config/symlink/owner/common/caps change.
 Do not represent initial failure or full four-case discovery as accepted.
 Native resource CLEAR, awaiting manager coordination; owner LICENSE preserved.
+
+## TASK-023 conditional neutral foundation, 2026-11-28
+
+Owner approvalfcaabc4 revokes earlier pause only for assigned TASK-023.
+Producta07b4e109293552b6cb6ccfa63842d2ae56b3f75 includes foundationc397a3d,
+legacy proof-capacity correction76e82d0 and stop-race/user-stop correctiona07b4e1.
+Exact policy/conditional contract is approved CHANGE-004; current specifications
+are not directly edited. Typed optional Core binding/enrollment, durable intent
+entryCAS/recovery, immutable callbacks/worker binding, trigger/native guards and
+read-only snapshots implemented. All built-in activation flags/capabilities stay
+unchanged; native adapters remain incomplete and unaccepted.
+
+Final1378 macOS3.12.13+LinuxARM3.12.12 portable passes, no skips/one intentional
+native deselection, actual branch85.6304/85.8262%;106 focused, Ruff/format/build/29
+installed checks pass. Wheel11 source modules and sdist12 source/doc files match
+final bytes. Exact source/image/module/commands and intermediate qualification:
+probes/TASK-023/findings.md, verification.json, linux-submission/. No native
+clients, user sessions, paid inference, pins/dependencies or native files changed.
+All own checks/containers ended; root LICENSE still owner-modified/unstaged.
+
+TASK-023 is ready for original reviewer/1; next operation is atomic submission
+from tasks/work/developer/1/TASK-023.md to tasks/review/reviewer/1/TASK-023.md.
+Correct confirmed findings and return to same reviewer. Do not self-accept or
+resume native integrations until independent foundation acceptance and separately
+concrete manager scope. TASK-006/011/012/013/014/018 remain incomplete under their
+prior policy/proof gates; never treat model tests as native support evidence.

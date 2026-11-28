@@ -71,3 +71,25 @@ enrollment/recovery/races/resource gates remain mandatory in subsequent native
 integration scopes. Report concrete contradictions promptly and continue
 independent authorized work; no new owner approval is needed for routine choices
 that implement the already approved contract.
+
+### Verified execution, developer/1
+
+Producta07b4e109293552b6cb6ccfa63842d2ae56b3f75 (foundationc397a3d, bounded
+legacy handoff76e82d0, final stop-race/user-stop correctiona07b4e1). All five
+dependencies verified in done/. Optional typed contract, durable exact-entry CAS/
+enrollment/recovery, immutable callback and worker binding, user-stop split,
+trigger gate/read-only snapshots and independent writer retention implemented.
+Legacy/default native capabilities remain unchanged and unsupported.
+
+1378 portable tests pass on macOS3.12.13 and Docker LinuxARM3.12.12; no skips,
+one deliberate native deselection. Actual branch85.6304%/85.8262%; Ruff/format,
+build and29 installed checks pass.106 focused tests pass. Wheel11 modules and
+sdist12 source/doc files match exact final bytes. [Evidence, commands and qualified limits](../../../../probes/TASK-023/findings.md),
+[verification](../../../../probes/TASK-023/verification.json),
+[product contract](../../../../works/docs/activation-ownership.md).
+
+No native client/inference/user session access, dependency/pin/current-spec or
+built-in capability changes. All executor checks/containers ended. Root LICENSE
+remains owner-modified and unstaged. This verifies only the conditional neutral
+foundation; actual native proof gates and incomplete tasks remain unchanged.
+Ready for original reviewer/1 independent review; no own acceptance.
