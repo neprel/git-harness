@@ -1,0 +1,228 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "2b23aa4"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-history-1u1pnvxz/source.tar",
+      "2b23aa46f2aa1b52ce681ea3be87ba1154c41853",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-history-1u1pnvxz/source.tar",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e:/tmp/source.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e",
+      "tar",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "--junitxml=/tmp/junit.xml"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/coverage.json"
+    ],
+    "exit": 0,
+    "stderr": "Wrote JSON report to /tmp/coverage.json\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e:/tmp/junit.xml",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-006/review/linux/junit.xml"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e:/tmp/coverage.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-006/review/linux/coverage.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "115651bdefb92c630c735f7a94671d30fb3f7796e695c0a5f215593599eb484e"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

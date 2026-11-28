@@ -61,7 +61,7 @@ must verify the minimum, package metadata/lock consistency and macOS/Linux behav
 ### Implementation progress, developer/1, 2026-11-27
 
 TASK-008 correction is independently accepted. Watcher implementation and isolated
-tests are in progress. [Investigation](../../../../probes/TASK-006/findings.md)
+tests are in progress. [Investigation](../../../probes/TASK-006/findings.md)
 records dependency API/version evidence, current behavior and verification scope.
 The existing watchdog minimum is now >=7.1.1; all locked versions/artifacts are
 unchanged. Foreground/background and actual macOS filesystem tests pass for the
@@ -74,8 +74,8 @@ root LICENSE is untouched.
 ### Preserved decision-blocked boundary, developer/1, 2026-11-27
 
 Owner policy is still pending. Draft af366d2 is preserved and remains incomplete;
-no review submission or acceptance. [Draft/evidence](../../../../probes/TASK-006/findings.md)
-and [state manifest](../../../../probes/TASK-006/draft-state.json) retain the exact
+no review submission or acceptance. [Draft/evidence](../../../probes/TASK-006/findings.md)
+and [state manifest](../../../probes/TASK-006/draft-state.json) retain the exact
 product diff, source hashes and resumption limits. 647 portable tests pass on
 macOS/Linux, branch coverage 86.60%/86.50%; Linux 119 focused, host lint/format/
 workflow/build/source-wheel equality and 23 distribution checks pass. Docker had
@@ -116,8 +116,8 @@ packageverification next, notclaimedcomplete. RootAGENTS/LICENSE preserved.
 
 Executorcheckedcriteria above, notselfacceptance. Source10b9bb65c80047633e8af0711cdc9d178e8b0588
 adaptsapproveddraft tocurrentworker/enrollment/adapters andapprovedownlogpolicy.
-[Findings/reproduction](../../../../probes/TASK-006/findings.md),
-[exactverification](../../../../probes/TASK-006/resumed-verification.json):1757
+[Findings/reproduction](../../../probes/TASK-006/findings.md),
+[exactverification](../../../probes/TASK-006/resumed-verification.json):1757
 Mac/Linuxportablepass/5deliberatenativedeselections, actualbranch85.4012/85.5247%,
 92focused, Ruff154format/workflowlint/build/29distpass. ActualFSEvents/inotify
 privateprocess tests coverrequiredcriteria; rootrecreationcapture strengthened.
@@ -127,3 +127,16 @@ renamefailure preserved beforedevice/inodefix; otherlogs stilldelivered and
 mandatorynoticeonceonstderr/log evenquiet. No paidinference/nativeharness/
 userstate access/Windowsclaim. Allownchecksended/containerremoved. Original
 reviewer reviewrequired; TASK018 remainsopen; rootAGENTS/LICENSE preserved.
+
+### Final independent acceptance, reviewer/1
+
+ACCEPTED exactsubmission2b23aa4/product10b9bb6. [Review](../../../probes/TASK-006/review/review.md),
+[verification](../../../probes/TASK-006/review/verification.json):92focused,1757
+independentMac+1757independentLinux PASS/5deliberatenative deselections each;
+actualbranch85.4012%/85.5247%,Ruff154format/build/29distPASS. Independentwheel
+bc126fb0 identicalsubmittedbytes/62runtimefiles. Allowncriteria verified with
+actualprivateFSEvents/inotify workers+syntheticadapter; no nativeharness/inference.
+Approvedownlogexclusion/rename/notice and unchanged16lockedartifacts verified.
+Originalhistory/failures/IDs/deps/executor/reviewer preserved; movedtodone.
+No productedits/Windows/hosted/releaseclaim; Linuxcontainerremoved/allchecksended.
+OwnerAGENTS/LICENSE andconcurrentTASK011 preserved; managernotified.
