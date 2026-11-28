@@ -81,3 +81,48 @@ automatic retry authorized by this note. Proposed next fixture uses22s/view and
 65s audited root versus earlier18/55 observations, outer120; manager should retain
 these explicit bounds in its exact scope, not describe them as unchanged55.
 No product mode/default/automatic lifecycle or full-task acceptance.
+
+## Integer timeout correction and exact helper preflight
+
+Product8815d6a/evidence36f28c7 fixes Start timeout15.0 ->15 in generated JSON;
+End remains3. Independent isolated10 configuration tests pass, including JSON
+integer types and actual cold hook guard. Prior23890ce9 fixture stays unexecuted,
+superseded and preserved. This is the narrow schema correction; private component
+acceptance remains bounded by the previous native-integration caveats.
+
+Exact replacement capsule1577cb811fa50b3df65d4c257657e1ba2f98472e23282fc7fcc77be193636c6f,
+controllerbe679172, recorder3d82a82c, generatorcbbf52f2, driver0683 independently
+hash-checked. Embedded controller/recorder texts match. Decoded source archive
+byte-matches exact8815 Git archivee60c317c, and all67 frozen wheel813678b6 runtime
+files match committed source. Re-executed actual isolated installed-wheel helper/
+history check passes. Independently exercised the exact frozen registration_response
+helper over real localhost Responses HTTP: distinct new nonstream/resume stream
+replies pass; no native invocation.
+
+Full flow inspected: mandatory denials/positive child trace and exact native/Node/
+lock/foundation checks; offline installed wheel and installed-origin assertion;
+selective user recorder hook preservation/idempotency/integer timeouts, fixture-
+only stderr redirection; normal native consent; actual Core resolve_target and
+LaunchRequest canonical file transported by production private key without parent
+environment mutation; exact parent identity/registered owner/label checks; native
+reply/current done before quit; normal separate /quit Enter; Start/End parent/key
+cross-checks; descriptor/runtime hash equality and both End refusal diagnostics;
+no fallback target/launch predecessor/managed daemon/socket; fresh process resume
+same SID/new Core label; native prefix/provider-context assertions; final owned
+cleanup/export/container removal. Known lazy Start is handled by a fixed initial
+mock turn before demanding registration; this proves that path, not immediate
+pre-turn registration. It does not exercise public Core run capability.
+
+Manager explicitly approved22s/view,65s audited root,120s outer for this new
+installed-helper/Core-write objective. These differ from earlier dummy-hook18/55
+and are not a failed-timeout retry. No confirmed blocker to the previously
+manager-authorized at most TWO exact explicit embedded new/resume observations
+with1577 and explicit885 image under those bounds. Any failure is preserved and
+cannot authorize another run or weaker oracle. Synthetic repeated init is not a
+native observation. Prefix/provider bodies are not exported; executed frozen
+assertions/hashes must remain qualified. Recorder captures three fixed routing
+keys despite its stale docstring saying two; no whole environment/secret capture.
+
+No native/tmux execution by reviewer. No default/mode/public capability/manual
+init, safe delivery, automatic cleanup, same-process activation or whole TASK011
+acceptance. Actual installed-native helper behavior remains the pending proof.

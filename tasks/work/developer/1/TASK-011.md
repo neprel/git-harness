@@ -659,3 +659,15 @@ for correction+exactpreflight. Managerexplicitlyapproved22view/65audit/120outer
 fornewinstalledhelper/Core work versusprior18/55dummyrecorder; no timeoutfailure
 or newobjectiveexecution hidden/no furtherincreaseorretryauthorized. Source/current
 publicAdapter/defaults unchanged; historycomponent separatelyscopedaccepted.
+
+### Corrected installed-helper exact preflight, reviewer/1
+
+8815d6a/36f28c7 timeoutinteger correction independently10configchecksPASS.
+1577cb81/controllerbe679172/recorder3d82/generatorcbbf/driver0683 exacthashes/
+8815archive/67wheel8136bytes verified. Independentactualisolatedwheel helper+
+history andfrozenResponsesHTTP new/nonstream+resume/streamPASS/native0. [Wholeflowpreflight](../../../../probes/TASK-011/registration-review/review.md).
+No confirmedblocker to managerauthorizedatmostTWOexact1577/explicit885/new-resume
+22view/65audit/120outer observations. Old23890 preserved/unexecuted; nofailure
+autorerun/oracleweakening. Nativeprefix/providerbodyassertions qualified, repeated
+init syntheticonly; no publicCorelaunch/default/caps/Endcleanup/taskacceptance.
+Reviewer native/tmux0/resourceclear.
