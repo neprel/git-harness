@@ -1183,3 +1183,7 @@ originproof; no speculativefields/unrelatedretainedprofilestart/guardbypass.
 Differentprofile/v1/absent-startup fullrequirements remainopen; substantialcommon
 operation/order needsmanager/ownerchangeprocess, not yetimplementationauthorized.
 Macmetadata notnativepeer/auditproof. No product/nativeedit/run/campaign; slotclear.
+
+### Proposed startup contract checked by developer/1
+
+Read [CHANGE007 proposal](../../../../specs/changes/CHANGE-007-run-backend-startup/CHANGE.md) against sourceordering/nativeprofile findings; no concrete contradiction in proposedphase/request/result found. Two pinnedsource details sentmanager for interpretation: officialService.ensure contains nativecontender/retrylogic, so no-retry mustmean no repeat of uncertain officialoperation, not reimplementingitsinternals; nativeServiceConfig.disabled makesnormalTUI chooseStandalone while officialservice.start stillensuresmanaged, so selectedmode/routing checks must accountforit beforestartup. These clarify existingnativeprofile/mode/no-unknown-retry constraints, no newpublicfield/framework/acceptancecriterion. Proposal remainsunapproved; no product/nativecampaign authorized.
