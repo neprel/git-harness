@@ -1,4 +1,22 @@
 {
   "schema_version": 1,
-  "clients": {}
+  "clients": {
+    "opencode": {
+      "cases": {
+        "discovery": "tests/native/test_opencode.py::test_root_family",
+        "configuration": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "startup": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "shutdown": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "registration": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "native_delivery": "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "idle_wake": "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "busy_queue": "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "check": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "run_resume": "tests/native/test_opencode.py::test_cold_history_and_core_resume",
+        "safe_cleanup": "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "nested_layout": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets"
+      },
+      "routes": {}
+    }
+  }
 }

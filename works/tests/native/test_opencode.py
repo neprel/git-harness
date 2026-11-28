@@ -1,0 +1,184 @@
+"""Opt-in OpenCode 2.0.23 adapter checks promoted from TASK-013 native oracles.
+
+Controllers preserve the reviewed assertions; paths now belong to each test.
+Only the existing fixed loopback provider is used. No frozen prior source or pass
+report is executed. The current Python environment supplies Git Harness.
+"""
+
+import json
+import os
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+import pytest
+
+import git_harness
+from tests.support.native_isolation import run_audited_client, verify_isolation
+from tests.support.offline_provider import Handler, Step, offline_provider
+from tests.support.provisioning import CLIENTS, NODE_VERSION, sha256
+from tests.support.workspace import Workspace
+
+pytestmark = pytest.mark.native
+ROOT = Path(__file__).resolve().parents[2]
+SUPPORT = Path(__file__).with_name("opencode")
+
+
+def _exercise(request, monkeypatch, scenario):
+    # Assert confinement before looking up or invoking any native executable.
+    verify_isolation()
+    manifest_path = request.config.getoption("--native-manifest")
+    assert request.config.getoption("--native-client") == "opencode"
+    assert manifest_path, "an explicitly provisioned manifest is required"
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["schema_version"] == 1
+    pin = manifest["clients"]["opencode"]
+    client = Path(pin["executable"])
+    assert pin["version"] == CLIENTS["opencode"][1] == "2.0.23"
+    assert sha256(client) == pin["sha256"]
+    assert sha256(Path(__file__).parent / "locks/opencode.json") == pin["lock_sha256"]
+    node = Path(manifest["node"]["directory"])
+    assert manifest["node"]["version"] == NODE_VERSION
+    assert sha256(node / "bin/node") == manifest["node"]["sha256"]
+    # Short private roots also keep native Unix socket paths within OS limits.
+    with tempfile.TemporaryDirectory(prefix="gh-oc-", dir="/tmp") as directory:
+        workspace = Workspace(Path(directory))
+        out = workspace.root / "evidence"
+        out.mkdir()
+        environment = {
+            **workspace.environment,
+            "PATH": f"{node / 'bin'}:/usr/local/bin:/usr/bin:/bin",
+            "TERM": "xterm-256color",
+            "COLORTERM": "truecolor",
+            "OPENCODE_DISABLE_MODELS_FETCH": "1",
+            "OPENCODE_DISABLE_AUTOUPDATE": "1",
+            "TASK013_EVIDENCE": str(out),
+            "TASK013_WORKSPACE": str(workspace.root),
+            "TASK013_TEST_ROOT": str(ROOT),
+            "TASK013_PACKAGE": str(Path(git_harness.__file__).resolve()),
+            "TASK013_RELEASE": str(workspace.root / "release"),
+            "TASK013_ROUTE_HOME": str(workspace.root / "route-home"),
+            "TASK013_FAMILY_ROUTE": str(workspace.root / "family-route"),
+        }
+        original_chat = Handler._chat
+        lock = threading.Lock()
+        seen, turns = [], []
+
+        def counted_chat(self, value, step, sequence):
+            encoded = json.dumps(value)
+            relevant = "COLD_SCOPE_NEW_TURN" in encoded
+            with lock:
+                seen.append(relevant and "COLD_SCOPE_OLD_CONTEXT" in encoded)
+                turns.append(relevant)
+                counter = {
+                    "requests": len(turns),
+                    "new_turn_requests": sum(turns),
+                    "unrelated_requests": len(turns) - sum(turns),
+                    "new_turn_has_imported_context": any(seen),
+                }
+                temporary = out / ".provider-count.json"
+                temporary.write_text(json.dumps(counter))
+                os.replace(temporary, out / "provider-count.json")
+            if (
+                scenario == "send"
+                and value.get("tools")
+                and "SEND_IDLE" in encoded
+                and not (out / "provider-held").exists()
+            ):
+                (out / "provider-held").write_text("fixed local response held")
+                deadline = time.monotonic() + 20
+                while not Path(environment["TASK013_RELEASE"]).exists():
+                    assert time.monotonic() < deadline, "fixed response was not released"
+                    time.sleep(0.02)
+            return original_chat(self, value, step, sequence)
+
+        monkeypatch.setattr(Handler, "_chat", counted_chat)
+        reply = {
+            "cases": "LAUNCH_CASE_FIXED_REPLY",
+            "cold": "COLD_SCOPE_FIXED_REPLY",
+            "send": "SEND_FIXED_REPLY",
+            "family": "ROOT_FAMILY_FIXED_REPLY",
+        }[scenario]
+        maximum = 16 if scenario == "cases" else 8
+        with offline_provider(steps=(Step(text=reply),) * maximum) as provider:
+            config = workspace.work / "opencode.json"
+            config.write_text(
+                json.dumps(
+                    {
+                        "model": "fixture/test",
+                        "warming": False,
+                        "disabled_providers": ["opencode"],
+                        "providers": {
+                            "fixture": {
+                                "package": "@opencode/ai/providers/openai-compatible",
+                                "settings": {
+                                    "apiKey": "local-dummy",
+                                    "baseURL": provider.url + "/v1",
+                                },
+                                "models": {"test": {"limit": {"context": 64000, "output": 4096}}},
+                            }
+                        },
+                    }
+                )
+            )
+            environment["OPENCODE_CONFIG"] = str(config)
+            result = run_audited_client(
+                [sys.executable, "-I", str(SUPPORT / f"{scenario}_controller.py"), str(client)],
+                environment=environment,
+                cwd=workspace.work,
+                trace=out / "native.trace",
+                strace="/usr/bin/strace",
+                timeout=100,
+            )
+            assert result.returncode == 0, (result.stdout.decode(), result.stderr.decode())
+            report = json.loads((out / "controller.json").read_text())
+            assert report["result"] == "passed" and not report["forced_tui"]
+            if scenario in {"family", "send"}:
+                assert not report["forced_server"] and report["server_exit"] == 0
+            else:
+                assert report["native_service_stop_exit"] == 0
+            provider.assert_clean()
+            assert (8 if scenario == "cases" else 1) <= len(provider.requests) <= maximum
+            assert "127.0.0.1" in (out / "native.trace").read_text()
+            if scenario == "cold":
+                counter = json.loads((out / "provider-count.json").read_text())
+                assert counter["requests"] == len(provider.requests) == 3
+                assert counter["new_turn_requests"] == 1
+                assert counter["new_turn_has_imported_context"]
+                assert report["infrastructure_inference_delta"] == 0
+            return report
+
+
+def test_root_family(request, monkeypatch):
+    report = _exercise(request, monkeypatch, "family")
+    assert report["initial_viewed_grandchild_registered_root"]
+    assert report["root_child_root_same_binding_trigger_endpoints"]
+    assert report["unrelated_root_new_owner_and_old_timer_clean"]
+    assert report["retired_root_reentry_fresh_owner"]
+
+
+def test_launch_configuration_and_nested_targets(request, monkeypatch):
+    report = _exercise(request, monkeypatch, "cases")
+    assert len(report["cases"]) == 4
+    assert all(case["result"] == "passed" for case in report["cases"])
+
+
+def test_send_queue_and_retirement(request, monkeypatch):
+    report = _exercise(request, monkeypatch, "send")
+    assert report["idle_cli_admission_exit"] == report["busy_cli_admission"]["exit"] == 0
+    assert report["transition_cli_exit"] == 5
+    assert report["transition_native_api_attempts"] == 1
+    assert report["retired_activation_cleaned_own_timer"]
+    assert report["three_inputs_exactly_once"]
+
+
+def test_cold_history_and_core_resume(request, monkeypatch):
+    report = _exercise(request, monkeypatch, "cold")
+    assert report["cold_preview_no_initialization_or_native_command"]
+    assert report["official_cold_export_no_managed_service_or_helpers_left"]
+    assert report["actual_cold_import_candidate_alias_recovery_once"]
+    assert report["profile_mismatch_refused_before_helper"]
+    assert report["normal_native_foreground_started_replacement"]
+    assert report["old_prefix_preserved_and_one_new_turn"]

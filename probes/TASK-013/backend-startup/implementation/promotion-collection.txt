@@ -1,0 +1,7 @@
+tests/native/test_opencode.py::test_root_family
+tests/native/test_opencode.py::test_launch_configuration_and_nested_targets
+tests/native/test_opencode.py::test_send_queue_and_retirement
+tests/native/test_opencode.py::test_cold_history_and_core_resume
+tests/native/test_pinned_version.py::test_provisioned_version_is_integrity_checked_and_confined
+
+5 tests collected in 0.02s

@@ -34,7 +34,9 @@ def main(argv=None):
         action="store_true",
         help="use privileged namespaces on clean hosted Linux runners",
     )
-    parser.add_argument("--suite", choices=("foundation", "acceptance"), default="foundation")
+    parser.add_argument(
+        "--suite", choices=("foundation", "adapter", "acceptance"), default="foundation"
+    )
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--client", choices=("codex", "claude", "opencode", "pi"))
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
@@ -60,8 +62,8 @@ def main(argv=None):
             from tests.support.acceptance import acceptance_nodes
 
             nodes = (
-                acceptance_nodes(args.client)
-                if args.suite == "acceptance"
+                acceptance_nodes(args.client, include_routes=args.suite == "acceptance")
+                if args.suite in {"adapter", "acceptance"}
                 else [str(ROOT / "tests/native/test_pinned_version.py")]
             )
 

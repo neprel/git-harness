@@ -39,14 +39,14 @@ component records below retain their original source/failure qualifications.
 
 | Criterion | Verified implementation/evidence | Remaining scope |
 |---|---|---|
-| Resumed session and exact target | [Launch](../../../../probes/TASK-013/launch/findings.md), [normal resume](../../../../probes/TASK-013/launch/normal-resume-findings.md), [cold Core resume](../../../../probes/TASK-013/backend-startup/implementation/findings.md) | Cold component assessment pending. |
+| Resumed session and exact target | [Launch](../../../../probes/TASK-013/launch/findings.md), [normal resume](../../../../probes/TASK-013/launch/normal-resume-findings.md), [cold Core resume](../../../../probes/TASK-013/backend-startup/implementation/findings.md) | Cold component independently assessed713e09e; no correction. |
 | Queue, no probe/send service launch | [Installed idle/busy/retired receipt checks](../../../../probes/TASK-013/send/findings.md), [independent review](../../../../probes/TASK-013/send-review/review.md) | No new gap identified by executor. |
 | Native import/export and resume | [Public import recovery](../../../../probes/TASK-013/public-write/findings.md), [native absence restore](../../../../probes/TASK-013/missing-history/restore-findings.md), [cold export/import/resume](../../../../probes/TASK-013/backend-startup/implementation/findings.md) | Actual different-harness routes belong to TASK-015; not claimed here. |
 | Cleanup and nested discovery | [Public wiring](../../../../probes/TASK-013/public-wiring/findings.md), [nested/default/custom launch cases](../../../../probes/TASK-013/launch/cases-findings.md), [send retirement](../../../../probes/TASK-013/send/findings.md) | Native TUI quit may not await callback; explicit stop/reconcile limitation documented. |
 | Root/child policy and unrelated root retirement | [Native root family](../../../../probes/TASK-013/root-family/findings.md), [corrected unresolved ancestry](../../../../probes/TASK-013/root-family-r1/findings.md), [independent correction review](../../../../probes/TASK-013/root-family-review/round2/review.md) | No new gap identified by executor. |
 | Harness methods and package boundary | Linux capabilities PROBE/CONFIGURE/SEND/LAUNCH/READ_HISTORY/WRITE_HISTORY; adapter-local native logic, exact62 runtime source/wheel checks | Shell discovery without owned plugin channel is explicitly unsupported; macOS native capability is not advertised. |
 | Unit/synthetic regressions | Final631e0981676 Mac/Linux tests, branch floor met, lint/build/29distribution checks; [verification](../../../../probes/TASK-013/backend-startup/implementation/verification.json) | No required portable skip; one deliberate native deselection. |
-| Pinned native acceptance tests | Actual installed pinned lifecycle/delivery/history oracles above use local mock provider and verified isolation | Reusable works/tests/native acceptance nodes are not yet promoted: acceptance.json clients is empty, only pinned-version test exists. Coordinate this task criterion with TASK-018 before full submission. |
+| Pinned native acceptance tests | Actual installed pinned lifecycle/delivery/history oracles above use local mock provider and verified isolation | Promoted current-source opt-in tests and OpenCode case manifest prepared below; original reviewer source/dispatch assessment pending. Incoming native routes stay empty for TASK-015; hosted gate integration stays TASK-018. |
 
 FEATURE-011 R7/R8 requires macOS native verification before advertising that
 support; optional local smoke is not a Linux task acceptance prerequisite.
@@ -1386,3 +1386,18 @@ Darwinnative is not a Linuxadapter acceptance gate; all12routes/hostedintegratio
 belong015/018. Beforefullsubmission mapOWNcriteria and dispositionexplicitnative
 acceptance-test deliverable (works currently versiononly/emptyclients). No new
 campaign/framework/requirements/taskacceptance/specsync/archive authorized here.
+
+### Reusable native adapter tests source checkpoint
+
+Manager authorized smallestpromotion ofexistingverifiedoracles. Added
+works/tests/native/test_opencode.py andprivate opencode controllers/observation
+fixtures adapted from priorcold/send/rootfamily/launchcase oracles. CurrentPython
+product (exactpackagepath check), not frozenarchive/passreport; per-testshortprivate
+workspace, existingmanifest/binary/node/lock checks, mandatorychildaudit/denials,
+fixedlocalmock, boundedcalls/normalcleanup assertions retained. Originalprobes
+unchanged. OpenCode cases map actualfourtests, no otherclient or routeclaims.
+Test-only --suite adapter selects cases; existingacceptance defaults stillrequire
+all incomingroutes.44focused dispatch/manifest/isolation checks pass, all5native
+nodes collect without execution, Ruff/148format pass; fivecontrollers/generated
+observer compile. No newnativeexecution or changedruntimebytes. Originalreviewer
+source/dispatch preflight next; actualpromotion execution remains unclaimed.

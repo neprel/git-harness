@@ -122,6 +122,62 @@ def test_incomplete_native_cases_cannot_be_replaced_with_version_only_tests(tmp_
     ]
 
 
+def test_adapter_nodes_do_not_satisfy_cross_harness_release_acceptance():
+    nodes = acceptance_nodes("opencode", include_routes=False)
+    assert set(nodes) == {
+        "tests/native/test_opencode.py::test_root_family",
+        "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "tests/native/test_opencode.py::test_cold_history_and_core_resume",
+    }
+    with pytest.raises(ValueError, match="route:codex->opencode"):
+        acceptance_nodes("opencode")
+    for client in ("codex", "claude", "pi"):
+        with pytest.raises(ValueError, match="incomplete"):
+            acceptance_nodes(client, include_routes=False)
+
+
+@pytest.mark.parametrize("suite,include_routes", [("adapter", False), ("acceptance", True)])
+def test_native_runner_dispatch_preserves_explicit_route_gate(
+    monkeypatch, tmp_path, suite, include_routes
+):
+    from types import SimpleNamespace
+
+    from scripts import run_native
+    from tests.support import acceptance
+
+    calls, selections = [], []
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    monkeypatch.setitem(
+        run_native.sys.modules, "pytest", SimpleNamespace(main=lambda args: calls.append(args) or 0)
+    )
+
+    def selected(client, **options):
+        selections.append((client, options))
+        return ["tests/native/test_opencode.py::test_root_family"]
+
+    monkeypatch.setattr(acceptance, "acceptance_nodes", selected)
+    assert (
+        run_native.main(
+            [
+                "--inside",
+                "--suite",
+                suite,
+                "--manifest",
+                str(tmp_path / "manifest.json"),
+                "--client",
+                "opencode",
+            ]
+        )
+        == 0
+    )
+    assert selections == [("opencode", {"include_routes": include_routes})]
+    assert calls[0][-1] == "tests/native/test_opencode.py::test_root_family"
+
+
 def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     workflows = {p.stem: json.loads(p.read_text()) for p in WORKFLOWS.glob("*.yml")}
     portable = workflows["_portable"]["jobs"]["portable"]

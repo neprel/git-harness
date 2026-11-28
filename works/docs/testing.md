@@ -99,6 +99,21 @@ its already locked glibc optional package without postinstall scripts. OpenCode
 selects its already locked glibc ARM executable directly. Pi selects its existing
 Node entry through `.bin/pi`, with Node22.19.0 and dependency locks unchanged.
 Artifact selection does not establish native compatibility or adapter support.
+OpenCode's opt-in adapter tests are in `tests/native/test_opencode.py`, reusing
+the TASK-013 controllers for root/child lifecycle, idle/busy delivery and cleanup,
+nested target/configuration/launch checks, and cold history import/recovery/Core
+resume. They run the current Python environment's product, with the existing
+fixed loopback provider and per-test private paths. Historical frozen probe
+archives and passing reports are not their execution source.
+
+After provisioning, use `scripts/run_native.py --suite adapter --client opencode
+--manifest PATH` from `works/` to select the mapped adapter cases under the same
+confinement. `--suite acceptance` still requires all incoming native migration
+routes; adapter tests alone cannot satisfy release acceptance. Other clients and
+the route manifest remain incomplete. Shell discovery without the owned native
+plugin channel stays unsupported. macOS native support remains unadvertised and
+subject to its local verification gate.
+
 Before any native client, the audit must capture a real synthetic grandchild
 loopback connection; missing or empty capture refuses execution. The local amd64
 emulation route failed this control and is not used for native verification.
