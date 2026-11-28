@@ -24,8 +24,9 @@ shared worker ownership and delivery; see [timers](docs/timers.md). Filesystem
 watching remains pending. Shared [canonical history storage](docs/history.md)
 supports durable checkpoints and recovery. OpenCode 2.0.23 has a Linux TUI
 registration/probe configuration and native queued messages, tested on Linux
-ARM64 with the installed wheel. Native launch and history adapter operations
-remain unsupported; macOS native integration and the full acceptance matrix are
+ARM64 with the installed wheel. An installed first-start `run` with an explicit
+registration file is also verified. Remaining launch/resume cases and history
+adapter operations are unfinished; macOS native integration and the full acceptance matrix are
 unfinished. See [configuration](docs/configuration.md) for the exact scope and
 TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
 

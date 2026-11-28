@@ -20,7 +20,9 @@ Portable/fake tests alone do not establish native compatibility.
 discovery and leaves existing CLI settings and unrelated plugins unchanged.
 Startup resolves the target through the installed Python helper using the native
 process's `GIT_HARNESS_DIR`/`GIT_HARNESS_FILE` snapshot. No registration names are
-baked into the installed plugin. The helper pins the installed package bytes.
+baked into the installed plugin. For a Core `run`, the helper instead consumes
+the exact canonical file selected by Core, separately from the native cwd; this
+private startup selection grants no ownership authority. The helper pins the installed package bytes.
 Default and overridden names, a regular project and two nested role directories
 were tested with one root plugin and no nested copies. Configure the shared
 project root; outside that project's discovery, run config in the launch directory.
@@ -30,8 +32,13 @@ Public checks verify the captured native view and independent backend activity.
 Shell `init` cannot reconstruct the plugin's owned enrollment channel from a
 manual session ID. Native queued send is also verified on Linux ARM64, including
 idle/busy admission and uncertainty when the view retires after the actual receipt.
-Native run/history and macOS integration remain
-unsupported. Plugin cleanup attempts sync only for enabled history and then
+An installed Linux first-start `run` with an explicit registration file is verified,
+including its native parent binding and fresh public check. Remaining launch/resume
+cases are still under verification. History and macOS integration remain unsupported.
+For managed native services, backend API access uses the private native Service.Info
+from the captured backend's own profile, matched to its exact PID, URL and version.
+Its password stays in memory; registration and ownership records contain no credential.
+Plugin cleanup attempts sync only for enabled history and then
 captured-owner trigger cleanup even if sync fails. The native host may not await
 plugin cleanup on TUI quit: use explicit `stop` to reconcile triggers and do not
 depend on shutdown sync for durability. Retirement serializes cleanup of that

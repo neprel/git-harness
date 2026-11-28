@@ -30,15 +30,18 @@ adapters never import argparse or use CLI exit codes. The test-only FakeHarness
 provides discovery, probe, launch planning, delivery, portable history read/write,
 configuration and an extra option without modifying common code.
 
-Launch planning is read-only. It produces an argument tuple, cwd and environment;
+LaunchRequest carries the selected canonical registration_path separately from
+launch_directory, environment and optional session_id. Two registration files can
+share a cwd. Launch planning is read-only. It produces an argument tuple, cwd and environment;
 it does not spawn or write native configuration/history. A saved session ID means
 resume that exact session; never silently fall back to a fresh one. Common launch
 code validates the plan, inherits terminal I/O and returns the child status.
 Capabilities.identity_environment declares verified identity variable names owned
 by the adapter. Common code removes the declared union before planning, preserves
 other auth/configuration variables and never prints environment values. An adapter
-may explicitly supply identity for the requested launch. Built-ins declare no keys
-until their native tasks verify them.
+may explicitly supply identity for the requested launch. OpenCode declares its
+private child-startup file selection so inherited selections are removed before
+a fresh one is supplied; it is not a public environment setting or owner proof.
 Send requires a native session, timeout and expected runtime owner. Discovery
 receives an explicitly scoped environment/hook payload. A process ID plus its
 creation time and a runtime identifier distinguish same-ID resumes. These typed
