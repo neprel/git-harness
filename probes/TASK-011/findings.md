@@ -1,3 +1,24 @@
+## Current resumed source gap and next implementation step
+
+TASK011 resumed after acceptedCore/CHANGE004 foundation and acceptedOpenCode;
+TASK006 wasindependentlyacceptedbfedb37 duringthis sourcework. ExistingCodex
+pin0.165.0/source360319d8, procpsARMimage3e1fb03d andpriornativecontrols remain
+qualified; no newpin, nativecampaign or paidinference started.
+
+| Piece | Existing verified source/evidence | Current gap / action |
+|---|---|---|
+| Read-only native RPC | remote.rs /rpc WebSocket-over-UDS; native-api2 exactID/cwd/version/loaded/status/canAcceptDirectInput anddaemonOSpeer verified | Adapt existing smallclient into Codex-local bounded readonly API withmockUDS regressions, no publiccapability yet. |
+| Native idle/busy queue | queue_cmd.rs andnative-tui-queue3/native-busy actualfixedproviderwake/queue, owneddaemon/updatercleanup | Connect throughcurrentdeliver withfresh exactnativechecks/receipt; acceptance is not processing. No --resume delivery. |
+| History | ExistingMITadapted history.py/storage.py, exactnativeimport/media/compaction/read-resume evidence | Wireexistingcomponents tocurrentread/write requests withorigin/cursor/projection andcurrentwriterchecks; no duplicateconverter/runtime session-migrate. |
+| Config/hook discovery | Nativehooks JSON merge/discovery/session snapshot source; native-hooks2 ordinarytrustconsent evidence | ImplementselectivePythonfragments/installedinvocationguard; preserveuserhooks/trust/nestedroots. Do not enableunverifiedlifecyclehelper. |
+| Runtime and delayed callback | Start/End schema containsstableSID/cwd/path/source/reason, no pairedgeneration; nativeparentdaemon survivesview changes; oldwriter-inode candidatefalsified | Re-evaluateactualnativehook snapshot/process/readonlyevents againstcurrentprocesscontract andoptional004. Needimmutableoldcallback association; no rereadtoday'slabel, inodeauthority ornewframework. Unsupportednativepaths stayexplicit; don'tinventuniversalnewconstraint. |
+
+Implementedinitial Codex-local nativeRPC readonlyclient, adapting
+existingAPI2probe: exactpeer PID/birth andpinnednativeversion/home, bounded
+WebSockethandshake/frames/totaldeadline/JSON andstrictsessionmetadata checks.
+This neitherstartsdaemon norinvokesinference anddoesnot itselfgrantlifecycle
+authority. 101 focusedAPI/history/storage tests pass, includingactualprivateUDS, handshake/frames/notifications, strictRPCid/version/home/threadfields, deadlines anddaemonbirth/peer checks. Mac unitrun mocks onlyunsupportedOSpeer call; Linux useskernelSO_PEERCRED. Initialmockserver teardownracefailed1/25 thenfixedjoin-before-close; originalfailure preserved. No publiccapability/nativeproductreplay yet.
+
 # TASK-011 initial interface investigation
 
 Developer/1. TASK-007 independently accepted at5ff9e3a. No Codex product changes

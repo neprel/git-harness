@@ -197,3 +197,28 @@ Mode restored in finally; daemon/updater/container cleanup verified. No product
 changes, paid inference, user-state access, lock/transcript edits or native lock
 path replacement. Task remains incomplete; TASK-021 independent assessment receives
 this fault checkpoint. TASK-012 is assigned next after this clean checkpoint.
+
+### Resumed active implementation, developer/1
+
+Manager resumedTASK011 while TASK0062b23aa4 isfrozenfororiginalreview. Readcurrent
+FEATURE007/003/005/006 andexistingpin/source/nativeevidence; useacceptedCore and
+CHANGE004 foundation. Falsifiedwriter-inode authority remainsrejected; no new
+framework/commonAPI/pin change. Firstrecordconciseexisting-sourcegapmap then
+implementeligibleCodex-local pieces, adaptingupstream ideas/code withMIT/no
+runtime session-migrate dependency. Native checks onlyexistingpinnedDocker plus
+fixedmockOpenAIURLs/dummykeys/no subscription; no unconfined/paidfallback.
+Prioritizereturned006correction atsafecommittedboundary; rootAGENTS/LICENSE kept.
+
+[Current sourcegap/nextstep](../../../../probes/TASK-011/findings.md) recorded:
+verifiedRPC/queue/history/source reused; firsteligiblepiece boundedCodex-local
+readonlyRPCclient+mockUDS regressions. Lifecycle needsactualsnapshot/process/event
+association againstcurrentcontracts; oldfalsifiedinodeproof staysrejected. No
+newnativecampaign/commonAPI/pin/capability claim. TASK006acceptedbfedb37, no correction.
+
+Codex-local api.py boundedreadonlycomponent nowimplemented,101focusedAPI/history/
+storage checks pass; no publiccapability/nativeclientexecution. ActualUDSmock
+checks readonlymethods, strictnativeversion/home/ID/path/peer/reply/deadline and
+fragments/ping/notifications. Macnative peer unsupported; OSpeer callmockedonly
+there inunitfixture, LinuxactualSO_PEERCRED nextportablematrix. Initialfixture
+close-before-accept teardownracefailed1/25, correctedandpreserved. CurrentCore/
+configuration/lifecycle untouched; meaningfulcomponent sourceassessment next.

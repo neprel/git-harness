@@ -1,0 +1,343 @@
+"""Actual private UDS with a literal pinned-protocol metadata fixture, no harness."""
+
+import base64
+import contextlib
+import hashlib
+import json
+import os
+import socket
+import struct
+import threading
+import time
+from pathlib import Path
+from types import SimpleNamespace
+
+import psutil
+import pytest
+
+from git_harness.harnesses.codex import api
+from git_harness.processes import ProcessIdentity
+
+pytestmark = pytest.mark.unit
+SID = "01900000-0000-7000-8000-000000000001"
+
+
+def exact(connection, count):
+    result = bytearray()
+    while len(result) < count:
+        chunk = connection.recv(count - len(result))
+        if not chunk:
+            raise EOFError
+        result.extend(chunk)
+    return bytes(result)
+
+
+def incoming(connection):
+    first, second = exact(connection, 2)
+    assert first & 128 and second & 128
+    length = second & 127
+    if length == 126:
+        length = struct.unpack(">H", exact(connection, 2))[0]
+    elif length == 127:
+        length = struct.unpack(">Q", exact(connection, 8))[0]
+    assert length < api.LIMIT
+    mask, data = exact(connection, 4), exact(connection, length)
+    return first & 15, bytes(value ^ mask[index % 4] for index, value in enumerate(data))
+
+
+def frame(value, opcode=1, final=True):
+    data = value if isinstance(value, bytes) else json.dumps(value).encode()
+    length = len(data)
+    header = bytes([length]) if length < 126 else b"\x7e" + struct.pack(">H", length)
+    return bytes([opcode | (128 if final else 0)]) + header + data
+
+
+@pytest.fixture
+def server(workspace, monkeypatch):
+    # Linux exercises the real peer credential API. macOS has no supported native
+    # credential implementation here; only that OS call is mocked in its unit run.
+    process = psutil.Process()
+    backend = ProcessIdentity(process.pid, process.create_time())
+    if not hasattr(socket, "SO_PEERCRED"):
+        monkeypatch.setattr(
+            api, "_peer", lambda connection: (process.pid, os.getuid(), os.getgid())
+        )
+
+    @contextlib.contextmanager
+    def create(mode="normal", **overrides):
+        # A short pathname avoids the native AF_UNIX pathname limit on macOS.
+        import tempfile
+
+        with tempfile.TemporaryDirectory(prefix="gh-codex-rpc-", dir="/tmp") as directory:
+            path = Path(directory) / "rpc.sock"
+            listener = socket.socket(socket.AF_UNIX)
+            listener.bind(str(path))
+            listener.listen()
+            listener.settimeout(2)
+            state = SimpleNamespace(calls=[], errors=[], closed=False)
+            row = {
+                "id": SID,
+                "sessionId": SID,
+                "cliVersion": "0.165.0",
+                "cwd": str(workspace.work),
+                "status": {"type": "idle"},
+                "path": str(Path(workspace.environment["CODEX_HOME"]) / "sessions/rollout.jsonl"),
+                "parentThreadId": None,
+                "ephemeral": False,
+                "canAcceptDirectInput": True,
+            }
+            row.update(overrides)
+
+            def run():
+                try:
+                    with listener.accept()[0] as connection:
+                        connection.settimeout(2)
+                        header = bytearray()
+                        while not header.endswith(b"\r\n\r\n"):
+                            header.extend(exact(connection, 1))
+                        assert header.startswith(b"GET /rpc HTTP/1.1\r\n")
+                        key = next(
+                            line.split(": ", 1)[1]
+                            for line in header.decode().split("\r\n")
+                            if line.startswith("Sec-WebSocket-Key:")
+                        )
+                        accept = base64.b64encode(
+                            hashlib.sha1(
+                                (key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()
+                            ).digest()
+                        ).decode()
+                        if mode == "bad_handshake":
+                            accept = "wrong"
+                        connection.sendall(
+                            (
+                                "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n"
+                                "Connection: keep-alive,Upgrade\r\nSec-WebSocket-Accept: "
+                                + accept
+                                + "\r\n\r\n"
+                            ).encode()
+                        )
+                        while True:
+                            opcode, data = incoming(connection)
+                            if opcode == 10:
+                                assert data == b"ping"
+                                continue
+                            request = json.loads(data)
+                            state.calls.append(request)
+                            method = request["method"]
+                            if method == "initialized":
+                                continue
+                            if method == "initialize":
+                                result = {
+                                    "userAgent": "codex-tui/"
+                                    + ("0.1.0" if mode == "wrong_version" else "0.165.0")
+                                    + " (fixture)",
+                                    "codexHome": workspace.environment["CODEX_HOME"],
+                                }
+                                if mode == "wrong_home":
+                                    result["codexHome"] = "/tmp/unrequested"
+                            elif method == "thread/read":
+                                result = {"thread": row}
+                            elif method == "thread/loaded/list":
+                                result = {
+                                    "data": [] if mode in {"unloaded", "incomplete"} else [SID],
+                                    "nextCursor": "next" if mode == "incomplete" else None,
+                                }
+                            else:
+                                raise AssertionError("unexpected RPC method")
+                            response = {"id": request["id"], "result": result}
+                            if mode == "wrong_id":
+                                response["id"] += 1
+                            if mode == "boolean_id":
+                                response["id"] = True
+                            if mode == "rpc_error":
+                                response = {"id": request["id"], "error": {"code": -1}}
+                            if mode == "bad_json":
+                                connection.sendall(frame(b'{"id":1,"id":1}'))
+                                continue
+                            if mode == "oversized":
+                                connection.sendall(b"\x81\x7f" + struct.pack(">Q", api.LIMIT + 1))
+                                continue
+                            if mode == "timeout":
+                                time.sleep(0.2)
+                                continue
+                            if mode == "fragmented":
+                                raw = json.dumps(response).encode()
+                                connection.sendall(frame({"method": "fixture/notice"}))
+                                connection.sendall(
+                                    frame(raw[:8], final=False)
+                                    + frame(b"ping", 9)
+                                    + frame(raw[8:], 0)
+                                )
+                            else:
+                                connection.sendall(frame(response))
+                except (EOFError, BrokenPipeError, ConnectionResetError):
+                    state.closed = True
+                except Exception as error:
+                    state.errors.append(error)
+                finally:
+                    listener.close()
+
+            thread = threading.Thread(target=run)
+            thread.start()
+            try:
+                yield path, backend, state
+            finally:
+                thread.join(timeout=3)
+                listener.close()
+                assert not thread.is_alive() and not state.errors, state.errors
+
+    return create
+
+
+def client(path, backend, workspace, timeout=1):
+    return api.Client(path, backend, Path(workspace.environment["CODEX_HOME"]), timeout)
+
+
+@pytest.mark.parametrize("mode", ["normal", "fragmented", "unloaded"])
+def test_verified_read_uses_only_metadata_methods_and_closes(server, workspace, mode):
+    with server(mode) as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            result = native.thread(SID, workspace.work)
+            assert result.session_id == SID and result.cwd == workspace.work
+            assert result.status == "idle" and result.direct_input
+            assert result.loaded is (mode != "unloaded")
+        assert [item["method"] for item in state.calls] == [
+            "initialize",
+            "initialized",
+            "thread/read",
+            "thread/loaded/list",
+        ]
+        assert state.calls[2]["params"] == {"threadId": SID, "includeTurns": False}
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "bad_handshake",
+        "wrong_version",
+        "wrong_home",
+        "wrong_id",
+        "boolean_id",
+        "rpc_error",
+        "bad_json",
+        "oversized",
+        "incomplete",
+    ],
+)
+def test_unverified_native_responses_refuse(server, workspace, mode):
+    with (
+        server(mode) as (path, backend, _),
+        pytest.raises(api.APIError),
+        client(path, backend, workspace) as native,
+    ):
+        native.thread(SID, workspace.work)
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"id": "wrong"},
+        {"sessionId": "wrong"},
+        {"cliVersion": "old"},
+        {"cwd": "/tmp/elsewhere"},
+        {"status": None},
+        {"status": {"type": "active", "activeFlags": [3]}},
+        {"canAcceptDirectInput": "yes"},
+        {"ephemeral": 0},
+        {"parentThreadId": 3},
+        {"path": "relative"},
+    ],
+)
+def test_exact_thread_fields_are_checked_before_loaded_lookup(server, workspace, changes):
+    with server(**changes) as (path, backend, state):
+        with client(path, backend, workspace) as native, pytest.raises(api.APIError):
+            native.thread(SID, workspace.work)
+        assert "thread/loaded/list" not in [item["method"] for item in state.calls]
+
+
+def test_peer_identity_mismatch_refuses_before_native_rpc(server, workspace, monkeypatch):
+    with server() as (path, backend, state):
+        monkeypatch.setattr(
+            api, "_peer", lambda connection: (backend.pid + 1, os.getuid(), os.getgid())
+        )
+        with pytest.raises(api.APIError):
+            client(path, backend, workspace)
+        assert not state.calls
+
+
+def test_deadline_is_shared_with_handshake_and_response(server, workspace):
+    with server("timeout") as (path, backend, _):
+        started = time.monotonic()
+        with pytest.raises((api.APIError, TimeoutError)):
+            client(path, backend, workspace, 0.05)
+        assert time.monotonic() - started < 0.2
+
+
+def test_changed_daemon_after_read_is_not_verified(server, workspace, monkeypatch):
+    observations = iter([True, True, False])
+    monkeypatch.setattr(api, "process_alive", lambda backend: next(observations))
+    with (
+        server() as (path, backend, _),
+        client(path, backend, workspace) as native,
+        pytest.raises(api.APIError),
+    ):
+        native.thread(SID, workspace.work)
+
+
+@pytest.mark.parametrize("timeout", [0, -1, float("inf"), float("nan"), "1"])
+def test_invalid_time_budget_performs_no_socket_operation(workspace, monkeypatch, timeout):
+    def unexpected(*args, **kwargs):
+        raise AssertionError("invalid budget must not open a socket")
+
+    monkeypatch.setattr(api.socket, "socket", unexpected)
+    process = psutil.Process()
+    with pytest.raises(api.APIError):
+        client(
+            workspace.work / "missing.sock",
+            ProcessIdentity(process.pid, process.create_time()),
+            workspace,
+            timeout,
+        )
+
+
+@pytest.mark.parametrize("available", [False, None])
+def test_ended_or_unknown_daemon_does_not_connect(workspace, monkeypatch, available):
+    monkeypatch.setattr(api, "process_alive", lambda backend: available)
+    process = psutil.Process()
+    with pytest.raises(api.APIError):
+        client(
+            workspace.work / "missing.sock",
+            ProcessIdentity(process.pid, process.create_time()),
+            workspace,
+        )
+
+
+def test_peer_uid_mismatch_refuses_before_rpc(server, workspace, monkeypatch):
+    with server() as (path, backend, state):
+        monkeypatch.setattr(
+            api, "_peer", lambda connection: (backend.pid, os.getuid() + 1, os.getgid())
+        )
+        with pytest.raises(api.APIError):
+            client(path, backend, workspace)
+        assert not state.calls
+
+
+def test_missing_platform_peer_credentials_is_explicitly_unsupported(monkeypatch):
+    monkeypatch.delattr(api.socket, "SO_PEERCRED", raising=False)
+    with pytest.raises(api.APIError, match="unsupported"):
+        api._peer(None)
+
+
+def test_active_thread_metadata_does_not_become_a_delivery_receipt(server, workspace):
+    with (
+        server(
+            status={"type": "active", "activeFlags": ["waitingOnApproval"]},
+            parentThreadId=SID,
+            ephemeral=True,
+        ) as (path, backend, _),
+        client(path, backend, workspace) as native,
+    ):
+        row = native.thread(SID, workspace.work)
+        assert row.status == "active" and row.active_flags == ("waitingOnApproval",)
+        assert row.ephemeral and row.parent_id == SID
+        assert not hasattr(row, "accepted")
