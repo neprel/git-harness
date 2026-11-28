@@ -1,0 +1,22 @@
+{
+  "result": "passed",
+  "source_revision": "34169514dd058f0918b389245ca83a86cc8a60e0",
+  "capsule_sha256": "0fff759956c0f9e3e565493ba04451de497e031de70d53561a07e77552750e41",
+  "wheel_sha256": "6e4f38513269ced0f13a57b4ca3760f5da3a0c253ce27636f71af52d142d09cd",
+  "controller_sha256": "7636b28b267fa54cffcb4cc995e99a0dc429f16320f999a7394fc0609c2cceb4",
+  "scope": "installed product readonly metadata only; no activation or delivery proof",
+  "artifacts": {
+    "api.stdout": "22204c32ff71e3c1f7803f7011d486ecc3437e8fcfbe74b17ddaa808893f9be3",
+    "api-tui.bin": "88acef196fe7e0754f5e20a53f932bded9a3387a4f3e919bd6ba55927b4f4544",
+    "report.json": "26e7089b3ba4fa206254aac5fae50c175f648bfce7e0e8b931c0714d4d68f7c3",
+    "driver.stdout": "26e7089b3ba4fa206254aac5fae50c175f648bfce7e0e8b931c0714d4d68f7c3",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "api.trace": "622d34c8e76820d35cc0c1eacf896cdcd82242ca39f49f16e8bbbe1e12d622ed",
+    "api-controller.json": "22204c32ff71e3c1f7803f7011d486ecc3437e8fcfbe74b17ddaa808893f9be3",
+    "api.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "commands.json": "0dc28632b61ab83d1feacad25eebe3fc1f449b931f29652c88efa82ebd1596c1",
+    "api-provider-count.json": "c2d1a9ae27edb3dbf55b7352de01a5a4971a811e1b3a7ea1beacb9ac979a8ede",
+    "driver.json": "fb8c8d86632744d605138e79d37483fc2199ca8540d06e705270d70014bf5ccf"
+  },
+  "native_resource": "clear; normal TUI and daemon exit, owned updater removed, container removed"
+}

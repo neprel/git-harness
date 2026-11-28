@@ -84,3 +84,24 @@ still demonstrate exact four methods, unchanged provider count, normal quit/daem
 stop and exported trace/controller evidence. These are assertions of the unchanged
 controller, not passed native outcomes. Original reviewer must assess the entire
 readiness/RPC/export/cleanup path before manager-authorized ONE same-scope retry.
+
+## Installed readonly product observation passed
+
+After original reviewer full-path preflightf13a848, exact0fff7599/explicit51 run
+`resumed-api-native-third/` passed. Source341/archiveb6d718/wheel6e4/controller7636
+remain exact. Private installed module hashfbed51f1 equals source. Actual native
+peer PID/UID/birth/executable/version/home and exact SID/cwd/path verified; loaded
+idle direct-input root nonephemeral metadata returned. Exactly initialize,
+initialized, thread/read, thread/loaded/list; provider baseline2 and RPC delta0.
+Native TUI exit0, daemon stop0, no forced TUI, exact owned updater cleanup; driver
+exit0 and container removed. Mandatory external denial/positive child audit and
+final local connection audit passed. Optional announcements proxy rejected external
+CONNECT without opening a tunnel. No real credentials or inference.
+
+verification.json records immutable artifact hashes including raw terminal bytes,
+RPC controller/stdout/stderr and trace. Previous failures remain unchanged. This
+verifies only the private installed readonly component on Linux ARM64 with pinned
+Codex0.165.0. No activation/lifecycle/delivery/capability/full TASK-011 acceptance.
+Next: original reviewer scoped evidence assessment, then simplest process-owned
+route source assessment in resumed-embedded-source-assessment.md. No additional
+native launch is authorized by this successful result alone.

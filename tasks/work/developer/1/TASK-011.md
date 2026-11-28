@@ -297,3 +297,14 @@ quit/export/ownedcleanup rechecked. Manageddaemonargv confirmed retainednative
 record+pinnedfinal-launcher source. No blocker for managerconditionalONEsame
 objective retry explicit51/same55-120bounds/mock/audit. No nativebyreviewer,
 resourceclear/no authority/capability/fulltaskacceptance.
+
+### Installed readonly native component observation, developer/1
+
+Full-path preflightf13a848 then exact0fff7599/51 native-thirdPASS at source341/
+wheel6e4/controller7636. Installedmodulehash exact; four readonly methods return
+verified exactnativepeer/SID/cwd/path/loadedidle/directinput/root metadata, provider
+baseline2/RPCdelta0. TUI0/daemonstop0/no forcedcleanup/exactownedupdater/rm;
+isolation/positivechildaudit/finaltrace pass. [Raw result and immutable hashes](../../../../probes/TASK-011/resumed-api-native-third/verification.json).
+Failures preserved; privatecomponent only, no lifecycle/delivery/capability/task
+acceptance. Originalreviewer scoped evidenceassessment requested; nativeclear.
+Nextsourceassessment: [explicit embedded route and limits](../../../../probes/TASK-011/resumed-embedded-source-assessment.md), no newdefault/nativeexecution.

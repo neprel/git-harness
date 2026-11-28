@@ -914,3 +914,18 @@ capsule dacace27/controller7636 requires original reviewer preflight then ONE
 manager-authorized same readonly native repeat, explicit51 image,55/120 bounds.
 No client currently running; native slot clear. Preserve all prior failures and
 owner root AGENTS/LICENSE. Current native thread/peer identities unchanged.
+
+## Current readonly native result
+
+Native-second dacace failed preRPC because fixture instrumented Chat notResponses;
+provider2/counter0, forcedTUI cleanup/daemon0/rm preserved. Counter-only corrected
+0fff7599 passed actualHTTP stream/nonstream smoke; reviewer full-pathpreflight
+f13a848. Native-third exact0fff/51/source341/wheel6e4/controller7636 PASS: four
+readonlyRPC methods/providerdelta0/TUI0/daemon0/no forced/exactupdater/rm/audit.
+See resumed-api-native-third/verification.json and bootstrap-findings.md.
+Scoped originalreviewer evidenceassessment pending; task011 incomplete/no public
+capabilities. Nativeclear. Manager directs simplest --no-daemon sourceassessment;
+654f87c embeddedsource doc records inprocess/env candidate and queueunsupported/
+no established RPCreachability/safetmux/generationproof limits. No defaultchange,
+newframework or embeddednative launched. Coordinate concrete nextobjective through
+native manager/reviewer. RootAGENTS/LICENSE remain ownerdirty untouched.
