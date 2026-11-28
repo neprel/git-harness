@@ -1,6 +1,7 @@
 """Explicit native leaves, immutable physical prefixes and completed portable Pi trees."""
 
 import copy
+import hashlib
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -575,3 +576,56 @@ def test_safe_json_numeric_boundaries_and_boolean_types_roundtrip(records):
         result.events[2].content.arguments == args
         and result.events[2].content.arguments["values"][0] is True
     )
+
+
+@pytest.mark.parametrize("literal_first", [False, True])
+def test_literal_tool_id_cannot_collide_with_generated_scoped_id(records, literal_first):
+    call, result = read(records).events[2:4]
+
+    def pair(label, call_id):
+        return tuple(
+            replace(
+                event,
+                event_id=event.event_id + "-" + label,
+                provenance=replace(event.provenance, session_id=label),
+                content=replace(event.content, call_id=call_id),
+            )
+            for event in (call, result)
+        )
+
+    a, b = pair("source-a", "shared"), pair("source-b", "shared")
+    key = [a[0].provenance.harness, a[0].provenance.session_id, "shared"]
+    generated = (
+        "call_gh_"
+        + hashlib.sha256(
+            json.dumps(key, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()[:48]
+    )
+    literal = pair("source-c", generated)
+    # Also reserve the first fallback name, before or after synthesized pairs.
+    fallback_literal = pair("source-d", generated + "_1")
+    pairs = (
+        (literal, fallback_literal, a, b) if literal_first else (a, b, literal, fallback_literal)
+    )
+    events = tuple(p[0] for p in pairs) + tuple(p[1] for p in pairs)
+    projected = serialize(events, TARGET, Path(records[0]["cwd"]))
+    rows = [json.loads(line) for line in projected.data.splitlines()][1:]
+    ids = [r["message"]["content"][0]["id"] for r in rows if r["message"]["role"] == "assistant"]
+    results = [r["message"]["toolCallId"] for r in rows if r["message"]["role"] == "toolResult"]
+    assert len(set(ids)) == 4 and ids == results
+    assert generated in ids and generated + "_1" in ids and generated + "_2" in ids
+    assert all(len(value) <= 64 for value in ids)
+    decoded = decode(
+        projected.data,
+        TARGET,
+        Path(records[0]["cwd"]),
+        native_version=VERSION,
+        leaf_id=projected.leaf_id,
+    )
+    assert [e.kind for e in decoded.events] == [e.kind for e in events]
+    assert [e.content.arguments for e in decoded.events if e.kind == EventKind.TOOL_CALL] == [
+        e.content.arguments for e in events if e.kind == EventKind.TOOL_CALL
+    ]
+    assert [e.content.text for e in decoded.events if e.kind == EventKind.TOOL_RESULT] == [
+        e.content.text for e in events if e.kind == EventKind.TOOL_RESULT
+    ]

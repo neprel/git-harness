@@ -542,12 +542,26 @@ def serialize(
     if set(calls) != set(results) or any(results[key] <= calls[key] for key in calls):
         raise HistoryConflict("Pi projection requires ordered completed tool pairs")
     duplicated = Counter(key[2] for key in calls)
+    # Reserve preserved native IDs before allocating any synthesized identity.
+    # Otherwise a literal source ID can equal another scope's generated hash.
     native_calls = {
         key: key[2]
-        if duplicated[key[2]] == 1 and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", key[2])
-        else "call_gh_" + hashlib.sha256(_dump(key).encode()).hexdigest()[:48]
         for key in calls
+        if duplicated[key[2]] == 1 and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", key[2])
     }
+    allocated = set(native_calls.values())
+    for key in calls:
+        if key in native_calls:
+            continue
+        base = "call_gh_" + hashlib.sha256(_dump(key).encode()).hexdigest()[:48]
+        candidate = base
+        suffix = 0
+        while candidate in allocated:
+            suffix += 1
+            ending = "_" + str(suffix)
+            candidate = base[: 64 - len(ending)] + ending
+        native_calls[key] = candidate
+        allocated.add(candidate)
     records = [
         {
             "type": "session",
