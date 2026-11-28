@@ -1275,3 +1275,13 @@ candidate recovery; fixed1s SQLite lock wait exceeds actual0.5s read budget
 (observed~1.15s).163 independent focused checks/Ruff pass but miss these cases.
 No product edits/native execution/task acceptance; nativeclear. Original executor
 and reviewer retained; TASK-013 already remains with developer/1 in work.
+
+### CHANGE-007 correction round 2, reviewer/1
+
+Exact97f02dc R1/R2 independently closed at source/portable level;211 focused checks
+pass including both original WAL-launch/0.5s lock-budget reproductions; Ruff20files
+pass. [Verdict](../../../../probes/TASK-013/backend-startup-review/implementation-round2/review.md).
+Actual-final-read private override keeps canonical preview/noimport/pins/guards;
+public previews/recovery default strict. No further source correction before
+bounded native oracle assessment; no native/fullTASK-013 acceptance or taskmove.
+No product changes, all reviewer checks ended/nativeclear; peer changes preserved.
