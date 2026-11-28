@@ -338,3 +338,24 @@ configured names, missing paths, current/unknown exact proof and unchanged new-
 launch semantics. Include worker/GC consumers where their same-file lookup is
 affected; do not simply remove launch checks globally. Reviewer's normal source
 assessment remains required before acceptance. No new task/change artifact.
+
+
+### Private external binding/check component checkpoint
+
+Product3ea7dcb40a817dda0ce2aa89c2747fe91c474bc3 reuses native-owned state and
+read-only Unix witness for exact challenged enrollment verification; existing
+API provides separate captured-backend activity, with no stored credentials.
+Actual pinned Linux TUI verifies external common check via private test adapter,
+B worker gate/stale-A callback preservation, witness loss→unknown/refused new
+worker/deferred existing worker, unchanged registration bytes and normal cleanup.
+Native provider0/full audit pass. Incorrect first fixture exception oracle is
+preserved failed; existing Core unknown behavior is retained unchanged.
+
+1444 macOS/Linux portable pass, branch85.2666/85.4827%; lint/format/workflows/
+build/29dist and53 package-source byte matches. [Evidence and scope](../../../../probes/TASK-013/core-witness/findings.md),
+[verification](../../../../probes/TASK-013/core-witness/verification.json).
+Original reviewer component assessment requested, not full-task acceptance.
+Task remains assigned/incomplete and public caps/config/registry unchanged.
+Directory-target proof only; direct-file captured-context conflict reported to
+manager, no common/spec correction or weakened launch guard. All own checks/
+containers ended; owner AGENTS/LICENSE preserved.

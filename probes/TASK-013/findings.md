@@ -499,3 +499,20 @@ all packaged source bytes match the native-tested revision.
 caps/config/registry/common source unchanged; TASK-013 remains incomplete with
 external availability/delivery/history/lifecycle gates unclaimed. All own
 checks/container ended; owner AGENTS/LICENSE edits preserved.
+
+
+## Private external witness/check and worker gate, 2026-11-28
+
+Product3ea7dcb extends reviewed572600a bridge with read-only exact enrollment/
+challenge witness and independent captured-backend API activity. Actual pinned
+Linux TUI verifies external common CLI-check path (private adapter selected in
+controller), current B worker gate, stale A callback preserving B worker, own
+witness loss→unknown/refused new worker/deferred existing worker, unchanged
+registration bytes, normal TUI0/backend-retained/server0, provider0/audit/cleanup.
+First extended run's incorrect exception oracle stays failed; only fixture
+assertion changed to existing unknown/deferred behavior, no Core changes.
+1444 macOS/Linux portable, branch85.2666/85.4827%, lint/build/29dist and all53
+package-source byte comparisons pass. [Methods/limits/commands](core-witness/findings.md),
+[verification](core-witness/verification.json). Public caps/config/registry
+unchanged; alias interpretation pending manager/owner, no weakened guard.
+Task remains incomplete; all own resources ended, owner AGENTS/LICENSE preserved.

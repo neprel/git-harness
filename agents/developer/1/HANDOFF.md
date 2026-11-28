@@ -695,3 +695,32 @@ incomplete. Helper channel only spans its own invocation; public external
 availability/send/config, writer/recovery/reload/automatic-quit support remain
 unclaimed. Review and manager scheduling determine next concrete native/public
 integration boundary; avoid additional native runs while reviewer uses resource.
+
+
+## CURRENT: TASK-013 private external witness checkpoint
+
+Reviewer572600a independently verifies prior3ecf991 private bridge, resource
+released. Manager then authorized current013 external exact-binding/check/worker
+step. Product3ea7dcb uses read-only native Unix witness for exact enrolled tuple,
+original pipes only for enrollment, captured backend PID/birth/URL and existing
+API for separate activity. Backend auth read from only that verified local
+process; not caller env, never persisted. No broker/common/CLI-field change.
+
+Actual native2.0.23 ARM test with private adapter in external controller verifies
+check available/idle, B Core worker, stale A callback preservation, own witness
+loss→check unknown/exit5/new worker refused/existing worker unknown+deferred;
+registration bytes unchanged, TUI0/backend remains/server0, provider0/audit/cleanup.
+First attempt fixture wrongly expected exception; preserved failed, corrected
+oracle uses intended WorkerSession unknown/deferred, no Core change. Evidence
+probes/TASK-013/core-witness/ + native-core-witness-normal/.1444 macOS/Linux
+portable, branch85.2666/85.4827%, lint/build/29dist and53 source-byte matches.
+All own resources ended. Public flags/config/registry unchanged, task incomplete.
+
+Source mapping found material file-target alias issue: FEATURE002 direct-file
+new launch=parent vs stored conventional runtime launch=root, exact binding
+requires stored launch. Manager/source-reviewer confirm effect on absolute-file
+replies; owner proposal pending. Do NOT change Core/spec/launch guard until
+coordinated approval. Current native proof uses normal directory target.
+Owner AGENTS/LICENSE preserved;006 remains approved nextqueued, no scope jump.
+Request original reviewer01a220e2-cf30-7a21-bd3d-cc2b16bdf087 component assessment,
+keep own native paused while they replay; current013 source work may continue.

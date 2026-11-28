@@ -1,0 +1,197 @@
+44    connect(3, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(3, ""..., 210, 0, NULL, 0) = 210
+45    sendto(14, ""..., 307, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 307
+44    connect(3, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(3, ""..., 234, 0, NULL, 0) = 234
+44    sendto(3, ""..., 73, 0, NULL, 0)  = 73
+45    sendto(14, ""..., 471, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 471
+44    connect(3, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(3, ""..., 234, 0, NULL, 0) = 234
+44    sendto(3, ""..., 74, 0, NULL, 0)  = 74
+45    sendto(14, ""..., 472, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 472
+53    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+60    connect(12, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    sendto(12, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+45    sendto(14, ""..., 335, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 335
+60    sendto(12, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+45    sendto(14, ""..., 499, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 499
+60    sendto(12, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+45    sendto(14, ""..., 368, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 368
+64    connect(21, {sa_family=AF_INET, sin_port=htons(1234), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+64    connect(21, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+64    connect(21, {sa_family=AF_INET, sin_port=htons(8000), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    sendto(12, ""..., 220, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 220
+45    sendto(14, ""..., 362, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 362
+45    sendto(14, ""..., 18, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 18
+60    connect(15, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+45    sendto(21, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+60    sendto(15, ""..., 229, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 229
+60    connect(16, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    connect(17, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    connect(18, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+45    sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+60    connect(19, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    connect(20, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    sendto(16, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+60    sendto(17, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+45    sendto(22, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+60    sendto(18, ""..., 222, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 222
+60    sendto(19, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+45    sendto(23, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+60    <... sendto resumed>)             = 219
+45    <... sendto resumed>)             = 253
+60    sendto(20, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+45    sendto(24, ""..., 365, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 365
+45    sendto(25, ""..., 335, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 335
+45    sendto(26, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+60    sendto(15, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+60    sendto(16, ""..., 273, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 273
+45    sendto(21, ""..., 499, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 499
+45    sendto(22, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+60    sendto(15, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+45    sendto(21, ""..., 335, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 335
+60    sendto(15, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+45    sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+60    sendto(15, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+60    sendto(16, ""..., 281, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 281
+60    sendto(17, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+60    sendto(18, ""..., 258, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 258
+45    sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+45    sendto(22, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+45    sendto(23, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+45    sendto(24, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+60    sendto(15, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+45    sendto(21, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+53    sendto(23, ""..., 365, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 365
+60    sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+60    sendto(16, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+60    sendto(17, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+60    sendto(18, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+60    sendto(19, ""..., 274, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 274
+60    sendto(20, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+45    sendto(21, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+60    connect(25, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    connect(22, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    connect(27, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+45    sendto(22, ""..., 1197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1197
+60    connect(29, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    connect(30, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    connect(32, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+45    sendto(24, ""..., 390, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 390
+60    connect(31, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+60    sendto(25, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+60    sendto(22, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+45    sendto(26, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+60    <... sendto resumed>)             = 268
+45    <... sendto resumed>)             = 242
+60    sendto(27, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+45    sendto(27, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+60    sendto(29, ""..., 272, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 272
+60    sendto(30, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+60    sendto(32, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+60    sendto(31, ""..., 267, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 267
+45    sendto(28, ""..., 786, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 786
+45    sendto(29, ""..., 426, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 426
+45    sendto(30, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+45    sendto(32, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+45    sendto(33, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+45    sendto(25, ""..., 5423, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 5423
+45    sendto(23, ""..., 2823, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2823
+45    sendto(31, ""..., 7064, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 7064
+67    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=68, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+53    sendto(23, ""..., 65, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 65
+53    sendto(23, ""..., 1020, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1020
+53    sendto(23, ""..., 1020, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1020
+53    sendto(23, ""..., 1020, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1020
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=67, si_uid=0, si_status=0, si_utime=16 /* 0.16 s */, si_stime=4 /* 0.04 s */} ---
+53    sendto(24, ""..., 365, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 365
+69    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=70, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+53    sendto(24, ""..., 65, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 65
+53    sendto(24, ""..., 1020, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1020
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=69, si_uid=0, si_status=0, si_utime=8 /* 0.08 s */, si_stime=2 /* 0.02 s */} ---
+60    sendto(15, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+45    sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+60    sendto(15, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+60    sendto(16, ""..., 281, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 281
+60    sendto(18, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+60    sendto(25, ""..., 273, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 273
+60    sendto(20, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+45    sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+60    sendto(22, ""..., 258, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 258
+45    sendto(22, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+45    sendto(24, ""..., 500, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 500
+45    sendto(27, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+53    sendto(24, ""..., 365, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 365
+45    sendto(26, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+45    sendto(28, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+60    sendto(15, ""..., 240, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 240
+45    sendto(21, ""..., 208, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 208
+71    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=72, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+53    sendto(24, ""..., 65, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 65
+53    sendto(24, ""..., 1020, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1020
+53    sendto(24, ""..., 1020, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1020
+53    sendto(24, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+53    sendto(24, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+53    sendto(24, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=71, si_uid=0, si_status=0, si_utime=9 /* 0.09 s */, si_stime=5 /* 0.05 s */} ---
+44    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=73, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+44    connect(6, {sa_family=AF_UNIX, sun_path="/tmp/gh-opencode-5n2wuE/view.sock"}, 36) = 0
+44    sendto(6, ""..., 1027, 0, NULL, 0) = 1027
+53    sendto(23, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+44    connect(6, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(6, ""..., 153, 0, NULL, 0) = 153
+45    sendto(34, ""..., 335, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 335
+44    connect(6, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(6, ""..., 187, 0, NULL, 0) = 187
+45    sendto(34, ""..., 500, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 500
+44    connect(6, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(6, ""..., 163, 0, NULL, 0) = 163
+45    sendto(34, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+44    connect(6, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(6, ""..., 153, 0, NULL, 0) = 153
+45    sendto(34, ""..., 335, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 335
+44    connect(6, {sa_family=AF_UNIX, sun_path="/tmp/gh-opencode-5n2wuE/view.sock"}, 36) = 0
+44    sendto(6, ""..., 1027, 0, NULL, 0) = 1027
+53    sendto(23, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+44    connect(7, {sa_family=AF_UNIX, sun_path="/tmp/gh-opencode-5n2wuE/view.sock"}, 36) = 0
+44    sendto(7, ""..., 1027, 0, NULL, 0) = 1027
+53    sendto(23, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+44    connect(8, {sa_family=AF_UNIX, sun_path="/tmp/gh-opencode-5n2wuE/view.sock"}, 36) = 0
+44    sendto(8, ""..., 1027, 0, NULL, 0) = 1027
+53    sendto(23, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+44    connect(8, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(8, ""..., 153, 0, NULL, 0) = 153
+45    sendto(34, ""..., 335, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 335
+44    connect(8, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(8, ""..., 187, 0, NULL, 0) = 187
+45    sendto(34, ""..., 500, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 500
+44    connect(8, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(8, ""..., 163, 0, NULL, 0) = 163
+45    sendto(34, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+44    connect(8, {sa_family=AF_INET, sin_port=htons(36017), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+44    sendto(8, ""..., 153, 0, NULL, 0) = 153
+45    sendto(34, ""..., 335, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 335
+44    connect(8, {sa_family=AF_UNIX, sun_path="/tmp/gh-opencode-5n2wuE/view.sock"}, 36) = 0
+44    sendto(8, ""..., 1027, 0, NULL, 0) = 1027
+53    sendto(23, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+44    connect(8, {sa_family=AF_UNIX, sun_path="/tmp/gh-opencode-5n2wuE/view.sock"}, 36) = 0
+44    sendto(8, ""..., 1027, 0, NULL, 0) = 1027
+53    sendto(23, ""..., 1024, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1024
+53    sendto(24, ""..., 1321, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1321
+82    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=83, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+82    --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=53, si_uid=0} ---
+82    +++ killed by SIGTERM +++
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=82, si_uid=0, si_status=SIGTERM, si_utime=6 /* 0.06 s */, si_stime=2 /* 0.02 s */} ---
+57    +++ killed by SIGKILL +++
+65    +++ killed by SIGKILL +++
+54    +++ killed by SIGKILL +++
+55    +++ killed by SIGKILL +++
+66    +++ killed by SIGKILL +++
+59    +++ killed by SIGKILL +++
+58    +++ killed by SIGKILL +++
+56    +++ killed by SIGKILL +++
+60    +++ killed by SIGKILL +++
+53    +++ killed by SIGKILL +++
+44    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=53, si_uid=0, si_status=SIGKILL, si_utime=49 /* 0.49 s */, si_stime=9 /* 0.09 s */} ---
+44    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=45, si_uid=0, si_status=0, si_utime=81 /* 0.81 s */, si_stime=11 /* 0.11 s */} ---
