@@ -121,3 +121,13 @@ Ready for owner decision on this bounded scope. This record is reviewer
 verification only; status remains proposed, owner approval pending. No product
 implementation, native experiment, spec synchronization or approval was performed
 by this review. Preserve all previous component evidence and owner changes.
+
+Reviewer/1 checked the latest retry/mode clarifications against developer source
+assessment `2a6e9be` and pinned ServerConnection/ServiceConfig/Service.ensure.
+They resolve wording without changing the reviewed bounded scope: Core does not
+repeat an uncertain official startup invocation; native bounded internal ensure
+behavior is not redefined. Requested standalone mode (including disabled managed
+configuration) cannot silently receive a managed service. Existing incumbent,
+profile/origin and post-call proof obligations remain. No material blocker added;
+ready for owner decision, still proposed with approval pending. No implementation
+or native acceptance follows from this source clarification review.

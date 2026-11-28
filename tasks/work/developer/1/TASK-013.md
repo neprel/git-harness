@@ -1197,3 +1197,10 @@ notcreate-only proof, effectiveenvprecheck/postactualorigin/CAS/allguards remain
 implementation verification obligations. Readyownerdecision ONLY; proposed/
 approvalpending, no implementationauthority/native/fulltaskacceptance. No product
 edit/nativecampaign; ownerAGENTS/LICENSE/peerhistory preserved.
+
+### CHANGE-007 retry/mode clarification review, reviewer/1
+
+Latestdocument nativeinternalensure vsCoreuncertainretry and ServiceConfig.disabled
+standalonemode clauses verified vs2a6e9be/pinnedsource. No scopechange/materialblocker;
+review appendedChange record. Readyownerdecisiononly/proposed/approvalpending;
+no implementation/nativeacceptance/productedit/campaign, ownerchangespreserved.
