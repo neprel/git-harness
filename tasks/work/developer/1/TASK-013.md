@@ -725,3 +725,14 @@ candidate still loses transient context and needs separate coordinated design.
 [Assessment/options](../../../../probes/TASK-013/cold-origin-review/review.md).
 Observed deadview/livebackend preview5 remains distinct from untestedcoldcase.
 No product/spec edits/nativecampaign/newpolicy/acceptance; peer draft preserved.
+
+### Source-only completed launch-intent assessment, reviewer/1
+
+Managerreported A-to-B stalehandoff supported by exact1fad4b6 source: initial
+previous=None intent survives successfulA until childexit, then cannot match
+predecessorA. FEATURE002R4 permits completion retirement after freshregistration.
+[Minimal correction boundary](../../../../probes/TASK-013/launch-retirement-review/review.md):
+exactintent/childassociation/publishedproof under targetlock, no mismatchbypass;
+parentpoll-only approach must address immediateA-to-B race. Unknown/duplicate/
+nativeexit protections preserved. Genericrepro/correction not yet independently
+verified. No product/spec edit/nativecampaign/fullacceptance; ownerchanges intact.
