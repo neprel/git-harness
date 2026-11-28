@@ -1,8 +1,9 @@
 # CHANGE-004: Exact activation ownership for long-lived native processes
 
-Status: proposed; independent design assessment and owner approval pending.
-Manager: manager/1. Related assessment: TASK-022. Date: 2026-11-28.
-No current requirement or common implementation is changed by this proposal.
+Status: owner-approved for scoped implementation; implementation and acceptance pending.
+Manager: manager/1. Assessment: TASK-022. Shared implementation: TASK-023. Native integration: TASK-013, TASK-014. Date: 2026-11-28.
+This approved change supplements current requirements only in its explicit scope.
+Current specifications will be synchronized after related tasks are accepted.
 
 ## Problem and evidence
 
@@ -307,3 +308,18 @@ Assessment: `probes/TASK-022/round3.md`. This is not owner approval, implementat
 authorization or native capability acceptance. All adapter provenance/race/
 durability/resource gates remain; current specs/guards stay authoritative and
 this change remains proposed pending explicit owner decision.
+
+## Owner approval
+
+Owner confirmed “confirm, go” after the concise explanation that registration
+may switch inside the same native process only after proving the old interactive
+activation ended, even if its backend remains running, while uncertainty blocks
+switching and history writer protections remain unchanged. This approves the
+reviewed policy and conditional contract (`0c9242f`/`cfdc94a`, independent readiness
+`e7d6fae`) for scoped implementation. It grants no native capability acceptance
+or waiver of provenance, enrollment, recovery, race or resource proof gates.
+
+Manager assigns TASK-023 for the neutral common foundation first. Native
+integration resumes under TASK-013/TASK-014 after foundation acceptance and
+separate concrete scopes. Historical pending-approval wording above describes
+the proposal/review lifecycle; this explicit approval supersedes that status.

@@ -1,0 +1,73 @@
+---
+id: TASK-023
+title: Implement optional exact activation ownership contract
+role: developer
+review_role: reviewer
+developer: developer/1
+reviewer: reviewer/1
+priority: 1
+specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-004", "git-harness/FEATURE-006", "CHANGE-004"]
+depends_on: ["TASK-003", "TASK-004", "TASK-005", "TASK-009", "TASK-022"]
+---
+
+# Implement optional exact activation ownership contract
+
+## Authorization and objective
+
+Owner approved reviewed CHANGE-004 with “confirm, go”. Implement the neutral
+shared foundation in works/ under the [approved contract](../../../../specs/changes/CHANGE-004-activation-ownership/CHANGE.md).
+TASK-022 original negative assessments/revisions/readiness are preserved.
+One active implementation. TASK-011/012/013/014 remain incomplete at preserved
+checkpoints; they are not dependencies of this neutral foundation.
+
+## Acceptance criteria
+
+- Add optional typed activation/enrollment/verification interfaces with exact
+  BoundOwner/transaction/target/responder identity and explicit unknown default.
+  Keep all native mechanics in adapters; no common client names/native paths.
+- Preserve current behavior for adapters without this optional capability and
+  reject unsupported/manual/unproved enrollment. Do not enable built-in native
+  capabilities using fixture labels, supplied PID or synthetic test results.
+- Implement final Core label enrollment, bounded durable intent and exact
+  predecessor/successor descriptor plus owner-entry digest compare-and-publish,
+  two-file commit, same-binding repeated init, challenged acknowledgements,
+  crash recovery, committed retirement and positive-retired/dead abort exactly
+  as specified. Unknown retains/blocking intent; no guessed repair/relabeling.
+- Permit same-process replacement only through the approved old-revoked/new-
+  current path, with no live or uncertain predecessor triggers. Competing current
+  views, distinct live process, reload/state loss or endpoint loss do not pass.
+- Preserve explicit user stop with verified workers even when native proof is
+  unknown. Automatic cleanup uses only immutable captured owner binding and
+  fresh matching proof; stale callbacks never acquire a newer label or signal
+  another owner's worker. No added native-path deletion authority.
+- Implement bounded read-only check consistency (maximum two attempts/one total
+  budget; no runtime file/lock creation or repair), no mixed descriptor/proof,
+  specified null/unknown/exit5 and no-valid-snapshot error behavior.
+- Trigger creation has a current-binding observation point under target lock;
+  later deliveries retain fresh exact expected-owner checks. This task extends
+  no native admission authority and does not weaken uncertain/no-retry behavior.
+- Preserve independent logical-writer/known-writer/history/launch exclusions.
+  View revocation never establishes exclusive writer inactivity.
+- Meaningfully test deterministic native-transition and stale-callback races,
+  wrong/replayed binding, intent CAS conflicts, partial proof staging, crash at
+  each durable boundary, duplicate init, terminal retirement/abort, unknown gates,
+  explicit user cleanup and read-only snapshot changes. Stateful test adapters
+  are neutral contract tests, not actual native support evidence.
+- Run appropriate focused/full locked portable checks on macOS and disposable
+  Docker Linux, lint/build/distribution checks. Record exact source/image/module
+  identity and commands; preserve existing audit/isolation requirements for any
+  native work, which is not needed for this foundation task.
+
+## Execution and review
+
+Record concise results and link evidence in probes/TASK-023/. No new dependencies,
+client pins, user session access, paid inference, publication or unrelated edits.
+Preserve root LICENSE. Do not edit current specs or archive CHANGE-004; manager
+synchronizes only after related independent task acceptance.
+
+Return to original reviewer/1 for independent contract/implementation review.
+Acceptance verifies only this common foundation; actual native provenance,
+enrollment/recovery/races/resource gates remain mandatory in subsequent native
+integration scopes. Report concrete contradictions promptly and continue
+independent authorized work; no new owner approval is needed for routine choices
+that implement the already approved contract.

@@ -23,6 +23,20 @@ graph TD
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]
+  A21["TASK-021: Assess native inode lease evidence"]
+  A22["TASK-022: Assess exact activation contract"]
+  A23["TASK-023: Implement optional activation ownership contract"]
+  A3 --> A21
+  A5 --> A21
+  A9 --> A21
+  A3 --> A22
+  A9 --> A22
+  A21 --> A22
+  A3 --> A23
+  A4 --> A23
+  A5 --> A23
+  A9 --> A23
+  A22 --> A23
   A2 --> A19
   A17 --> A19
   A2 --> A17
@@ -75,3 +89,9 @@ Verify native contracts first. Define both common interfaces and all ten command
 Implement TASK-017 immediately after TASK-002. Run TASK-018 as soon as the test foundation is available; complete its native matrix as adapters become available. TASK-016 requires TASK-015 and TASK-018. Do not publish during implementation.
 
 Owner ordered TASK-019 before resuming TASK-003. After rename acceptance, all agents stop with handoffs for the owner's physical folder rename. Resume only on owner instruction. Existing task IDs and dependency metadata are unchanged. TASK-018 remains open for its full native gates.
+
+Owner approved CHANGE-004 after independent TASK-022 design assessment. TASK-023
+implements the optional common foundation first; existing adapters retain their
+current behavior/capabilities until separately scoped native integration proves
+the new contract. TASK-013/TASK-014 remain incomplete at preserved checkpoints.
+This planning graph does not itself advertise native support or archive a change.
