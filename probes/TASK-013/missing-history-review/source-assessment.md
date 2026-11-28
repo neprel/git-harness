@@ -92,3 +92,44 @@ imports are in installed controller after dependency setup; no previous raw
 product-counter import is reintroduced. No new native campaign, product parser
 or MissingHistory support is accepted by preflight. Actual wire must return for
 review before implementation. Reviewer checks ended/nativeclear.
+
+## Actual pinned wire assessment (8d43bcc)
+
+Inspected wire-first original report/controller/driver and frozen capsule5fe304bd.
+No contradiction between pinned source and actual wire was identified. Independent
+provenance check: capsule hash equals driver/snapshot, all60 installed runtime
+source hashes equal exactef991 source and wheele071. No reviewer native replay.
+
+Both generated unknown-SID get/export return404/application-json with exactly:
+_tag=SessionNotFoundError, sessionID=queried generatedSID, message='Session not
+found: '+SID. No data/error wrapper. Independent active request200 returns data{};
+known owned empty session export succeeds before/after; actual PID/version/OS/
+managed service-file/effective-database origin checks bracket observation.
+Recorded provider0/no TUI, service-stop0/audit-positive/external denial/networknone/
+no mounts/containerremoved. Only the generated SID/DTO is stored; not credentials.
+
+The exact observed status/tag/keys/SID/message supports the proposed private
+read-operation handling within existing TASK013 requirements. Implementation
+should select the recognized operation/requested SID explicitly, parse error
+body using existing bounded strict JSON/encoding/deadline handling, and retain
+all positive pre/post info/OS/origin checks before existing MissingHistory.
+Wrong status/tag/SID/body/shape, health failure, wrong origin or generic404 is
+not this attestation. Do not generalize `_request` so an import POST, health
+error or delivery error becomes confirmed history absence. No new common
+protocol field, broad status mapping or product service-start path is needed.
+
+For activity, a typed absent session.get is only permission to continue to the
+independent same-backend active map and postchecks. Running drain must win even
+if absent row was observed; failed map remainsunknown. Idle map still requires
+existing view-current/revoked/positively-dead logic and all memory/v1/selected
+proof rules. This observation of an absent inactive SID does not establish that
+native activity/deletion overlap is impossible. Preserve that case by source/
+mock-HTTP regression rather than inventing a no-overlap assumption.
+
+Ready for the already-coordinated scoped private parser/guard implementation;
+not a native MissingHistory/restore acceptance. Product implementation/regressions
+must be independently assessed before the separate owned-fixture deletion and
+ordinary recovery oracle. Missing service/backend/startup remainsunknown;
+macOS/native cross-routes/fulltasks remainopen. No reviewer product/spec edit,
+native/full/build campaign or task move. Checks ended/nativeclear; owner/peer
+changes and original evidence preserved.
