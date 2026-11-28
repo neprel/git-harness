@@ -1412,3 +1412,19 @@ executionofpromotedwrapper/pertestpaths/providerassembly; recommend ONE bounded
 run ofexistingfourcases underexistingisolation, nonewscenarios/campaign. Manager
 coordinates; reviewer no nativeexecution/nativeclear. Fullsubmission follows
 thatvalidation+finalchecks, no Darwin/allroutes dependency or acceptanceyet.
+
+### Promoted suite validation and fixture-only correction
+
+815a4d6 fullMac/Linux1679pass/5native deselections/branchfloor met. Oneapproved
+fourcase currentinstalledwheel validation ran40.15s: rootfamily, nestedlaunch
+andSENDqueue PASSED; cold FAILED afterfirstnormalTUI0. All4executed/noskips,
+containerremoved/nativeCLEAR. Preserve promotion-native-first/ andmanifestf2dd3ec7.
+No runtimecorrection. Firstpytesttupleassert abbreviatedcontrollertrace; oldtest
+TemporaryDirectory also deleted privateevidence, so exactfailedassertion cannot
+be recovered and itscause is notclaimedverified. Confirmedadaptationdifference:
+evidenceout nestedinsideWorkspace thatcoldstrictpreview snapshots, unlikeoriginal
+externalout; activeaudit/providerfiles contaminatedobservedfootprint.
+Correctedtest-only evidenceout to pytestretained tmp_path outside shortnative
+Workspace; pytest.fail emits fullcontrollerstdout/trace onfailure. Originalreviewer
+preflight beforeONEfailedcoldcase repeat alreadycoordinated bymanager; no rerun
+ofthreepasses. Same631runtime/pins/bounds/localmock, no paidinference.

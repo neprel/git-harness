@@ -106,9 +106,14 @@ resume. They run the current Python environment's product, with the existing
 fixed loopback provider and per-test private paths. Historical frozen probe
 archives and passing reports are not their execution source.
 
-After provisioning, use `scripts/run_native.py --suite adapter --client opencode
---manifest PATH` from `works/` to select the mapped adapter cases under the same
-confinement. `--suite acceptance` still requires all incoming native migration
+After provisioning, select the mapped adapter cases from `works/` under the same
+confinement:
+
+```sh
+uv run --locked python scripts/run_native.py --suite adapter --client opencode --manifest /tmp/NEW_NATIVE_ROOT/manifest.json
+```
+
+`--suite acceptance` still requires all incoming native migration
 routes; adapter tests alone cannot satisfy release acceptance. Other clients and
 the route manifest remain incomplete. Shell discovery without the owned native
 plugin channel stays unsupported. macOS native support remains unadvertised and

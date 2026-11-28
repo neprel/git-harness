@@ -1,0 +1,144 @@
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_cold_history_and_core_resume _______________________
+
+request = <FixtureRequest for <Function test_cold_history_and_core_resume>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffad648ec0>
+
+    def test_cold_history_and_core_resume(request, monkeypatch):
+>       report = _exercise(request, monkeypatch, "cold")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/workspace/works/tests/native/test_opencode.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = <FixtureRequest for <Function test_cold_history_and_core_resume>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffad648ec0>
+scenario = 'cold'
+
+    def _exercise(request, monkeypatch, scenario):
+        # Assert confinement before looking up or invoking any native executable.
+        verify_isolation()
+        manifest_path = request.config.getoption("--native-manifest")
+        assert request.config.getoption("--native-client") == "opencode"
+        assert manifest_path, "an explicitly provisioned manifest is required"
+        manifest = json.loads(manifest_path.read_text())
+        assert manifest["schema_version"] == 1
+        pin = manifest["clients"]["opencode"]
+        client = Path(pin["executable"])
+        assert pin["version"] == CLIENTS["opencode"][1] == "2.0.23"
+        assert sha256(client) == pin["sha256"]
+        assert sha256(Path(__file__).parent / "locks/opencode.json") == pin["lock_sha256"]
+        node = Path(manifest["node"]["directory"])
+        assert manifest["node"]["version"] == NODE_VERSION
+        assert sha256(node / "bin/node") == manifest["node"]["sha256"]
+        # Short private roots also keep native Unix socket paths within OS limits.
+        with tempfile.TemporaryDirectory(prefix="gh-oc-", dir="/tmp") as directory:
+            workspace = Workspace(Path(directory))
+            out = workspace.root / "evidence"
+            out.mkdir()
+            environment = {
+                **workspace.environment,
+                "PATH": f"{node / 'bin'}:/usr/local/bin:/usr/bin:/bin",
+                "TERM": "xterm-256color",
+                "COLORTERM": "truecolor",
+                "OPENCODE_DISABLE_MODELS_FETCH": "1",
+                "OPENCODE_DISABLE_AUTOUPDATE": "1",
+                "TASK013_EVIDENCE": str(out),
+                "TASK013_WORKSPACE": str(workspace.root),
+                "TASK013_TEST_ROOT": str(ROOT),
+                "TASK013_PACKAGE": str(Path(git_harness.__file__).resolve()),
+                "TASK013_RELEASE": str(workspace.root / "release"),
+                "TASK013_ROUTE_HOME": str(workspace.root / "route-home"),
+                "TASK013_FAMILY_ROUTE": str(workspace.root / "family-route"),
+            }
+            original_chat = Handler._chat
+            lock = threading.Lock()
+            seen, turns = [], []
+    
+            def counted_chat(self, value, step, sequence):
+                encoded = json.dumps(value)
+                relevant = "COLD_SCOPE_NEW_TURN" in encoded
+                with lock:
+                    seen.append(relevant and "COLD_SCOPE_OLD_CONTEXT" in encoded)
+                    turns.append(relevant)
+                    counter = {
+                        "requests": len(turns),
+                        "new_turn_requests": sum(turns),
+                        "unrelated_requests": len(turns) - sum(turns),
+                        "new_turn_has_imported_context": any(seen),
+                    }
+                    temporary = out / ".provider-count.json"
+                    temporary.write_text(json.dumps(counter))
+                    os.replace(temporary, out / "provider-count.json")
+                if (
+                    scenario == "send"
+                    and value.get("tools")
+                    and "SEND_IDLE" in encoded
+                    and not (out / "provider-held").exists()
+                ):
+                    (out / "provider-held").write_text("fixed local response held")
+                    deadline = time.monotonic() + 20
+                    while not Path(environment["TASK013_RELEASE"]).exists():
+                        assert time.monotonic() < deadline, "fixed response was not released"
+                        time.sleep(0.02)
+                return original_chat(self, value, step, sequence)
+    
+            monkeypatch.setattr(Handler, "_chat", counted_chat)
+            reply = {
+                "cases": "LAUNCH_CASE_FIXED_REPLY",
+                "cold": "COLD_SCOPE_FIXED_REPLY",
+                "send": "SEND_FIXED_REPLY",
+                "family": "ROOT_FAMILY_FIXED_REPLY",
+            }[scenario]
+            maximum = 16 if scenario == "cases" else 8
+            with offline_provider(steps=(Step(text=reply),) * maximum) as provider:
+                config = workspace.work / "opencode.json"
+                config.write_text(
+                    json.dumps(
+                        {
+                            "model": "fixture/test",
+                            "warming": False,
+                            "disabled_providers": ["opencode"],
+                            "providers": {
+                                "fixture": {
+                                    "package": "@opencode/ai/providers/openai-compatible",
+                                    "settings": {
+                                        "apiKey": "local-dummy",
+                                        "baseURL": provider.url + "/v1",
+                                    },
+                                    "models": {"test": {"limit": {"context": 64000, "output": 4096}}},
+                                }
+                            },
+                        }
+                    )
+                )
+                environment["OPENCODE_CONFIG"] = str(config)
+                result = run_audited_client(
+                    [sys.executable, "-I", str(SUPPORT / f"{scenario}_controller.py"), str(client)],
+                    environment=environment,
+                    cwd=workspace.work,
+                    trace=out / "native.trace",
+                    strace="/usr/bin/strace",
+                    timeout=100,
+                )
+>               assert result.returncode == 0, (result.stdout.decode(), result.stderr.decode())
+E               AssertionError: ('{
+E                   "forced_tui": false,
+E                   "cases": [],
+E                   "first_exit": 0,
+E                   "result": "failed",
+E                   "error": "AssertionError()",...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+E                 AssertionError\
+E                 ",
+E                   "native_service_stop_exit": 0
+E                 }
+E                 ', '')
+E               assert 1 == 0
+E                +  where 1 = CompletedProcess(args=['/tmp/task013-installed/bin/python', '-I', '/workspace/works/tests/native/opencode/cold_control...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\\n",\n  "native_service_stop_exit": 0\n}\n', stderr=b'').returncode
+
+/workspace/works/tests/native/test_opencode.py:135: AssertionError
+=========================== short test summary info ============================
+FAILED tests/native/test_opencode.py::test_cold_history_and_core_resume - Ass...
+1 failed, 3 passed in 40.15s

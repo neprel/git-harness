@@ -44,8 +44,8 @@ def _exercise(request, monkeypatch, scenario):
     assert sha256(node / "bin/node") == manifest["node"]["sha256"]
     # Short private roots also keep native Unix socket paths within OS limits.
     with tempfile.TemporaryDirectory(prefix="gh-oc-", dir="/tmp") as directory:
-        workspace = Workspace(Path(directory))
-        out = workspace.root / "evidence"
+        workspace = Workspace(Path(directory) / "native")
+        out = request.getfixturevalue("tmp_path") / "opencode-evidence"
         out.mkdir()
         environment = {
             **workspace.environment,
@@ -132,7 +132,8 @@ def _exercise(request, monkeypatch, scenario):
                 strace="/usr/bin/strace",
                 timeout=100,
             )
-            assert result.returncode == 0, (result.stdout.decode(), result.stderr.decode())
+            if result.returncode:
+                pytest.fail(result.stdout.decode() + result.stderr.decode(), pytrace=False)
             report = json.loads((out / "controller.json").read_text())
             assert report["result"] == "passed" and not report["forced_tui"]
             if scenario in {"family", "send"}:
