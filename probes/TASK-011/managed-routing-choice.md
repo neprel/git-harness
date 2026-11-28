@@ -147,3 +147,10 @@ reuse private descriptor-keyed owner proof with bounded committed-source context
 slots. No new NativeSession Target path or Codex file. This replaces the earlier
 proposal's deferred choice; exact fields/public-private boundary/code points,
 commit/crash retention and no-checkpoint/harness-switch/cwd cases are stated.
+
+D1 current CHANGE-008 recheck: chosen B is source-feasible with no interface field.
+Exact serialized slot is six keys {target,descriptor,boot,owner,launch_directory,
+history_context}; harness/SID/needed endpoints derive from map key/original
+snapshot. Both legacy and enrolled-other-harness proof publication need carry-
+forward before their existing proof/intent digests are sealed. Existing owner and
+explicit user-stop paths must not acquire any origin-validation dependency.

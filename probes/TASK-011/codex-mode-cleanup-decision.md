@@ -260,3 +260,12 @@ context, staged-proof-before-publication crash, enrolled-other-harness transitio
 and unchanged native writer/owner/CAS guards. These are concrete regression/native
 proof cases for this selected delta, not permission to add more future fields.
 No implementation or persistence is added until the concrete change is approved.
+
+D1 source-check clarification: the slot has exactly the six serialized keys shown
+above: target, descriptor, boot, owner, launch_directory, history_context. Map key
+plus original descriptor supply harness/SID/endpoints; no duplicate fields or
+future profile fields. Common owner_from_entry/registered_owner and explicit
+stop/stop --gc must keep ignoring locator metadata. Validate it only for context
+publication/restoration; corrupt/missing origin may fail history recovery but must
+not add a new origin requirement to explicit user stop or original-receipt worker
+stop. Restoring context never sets owner/enrollment from it as current authority.
