@@ -861,3 +861,14 @@ preservesnewtimer/manualstop0/bothCoreTUI0/samebackend/service-stop0 inspected.
 Prior357independentchecks remain; NO independentnative/full/buildrepeatclaim.
 Failurespreserved; samecapturedlivebackend scope only. Cold/import/write/Mac/
 fulltask remainopen; TASKwork/incomplete/nativeclear/ownerchangespreserved.
+
+### CHANGE-006 opaque read-context alias coordination, reviewer/1
+
+[Contract assessment](../../../../probes/TASK-013/cold-origin-review/review.md):
+persisted candidate/checkpoint no-enrollment read may trust adaptervalidated
+capturedcwd on exactharness/SID/context roundtrip; common staysopaque. Equality
+alone doesNOT prove actualorigin/location/prefix. Current/enrolled bindingcwd and
+newwrite/launch targetcwd strict; no selectedproofrepair/contextfallback. Preserve
+candidate context through verify_import/inactive_import without aliascwd recheck.
+Focused alias/negative/projection/writer tests needed; no approval of unsubmitted
+productdraft, no product/spec edit/nativecampaign. Checksended/nativeclear.

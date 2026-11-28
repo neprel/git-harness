@@ -194,3 +194,55 @@ plus service-config/global-roots/database-path previously cited. No runtime
 feasibility claim follows from this source review. Owner decision/manager change
 coordination precede implementation of substantial persisted/interface changes.
 TASK-013 remains work/incomplete; reviewer native slot clear and checks ended.
+
+## Approved CHANGE-006: opaque read context and alias cwd contract
+
+Manager requested source coordination before generic guard edits. Current draft
+product changes are not a submitted revision and are not accepted by this note.
+The owner-approved CHANGE-006 includes captured launch directory inside the
+adapter-owned opaque read context; this can support alias recovery without
+another persisted generic cwd field or a native parser in common history code.
+
+Minimal contract consistent with that approval:
+
+- Current selected registration and any enrolled read keep their exact validated
+  captured cwd and binding precedence. A saved context cannot repair missing or
+  malformed selected proof, bypass an enrollment, or redirect its read.
+- For a prior candidate/checkpoint without enrollment, common code may construct
+  its read request with the separately persisted exact harness/SID/context while
+  target.launch_directory is only the ordinary fallback location. The adapter
+  must decode and validate the provided context, reconstruct the captured cwd,
+  verify actual native origin/SID/location/prefix and return that verified cwd.
+  A malformed/unknown supplied context is an error, never a fallback selector.
+- On this specific stored-context read path, result harness/SID and context must
+  round-trip exactly; resulting cwd must be a valid canonical absolute Path.
+  Common code can trust the owning adapter's verified captured cwd as it trusts
+  the adapter's native-history attestation. It need not parse OpenCode JSON or
+  require an alias-derived caller cwd to equal a different captured native cwd.
+  Opaque-string equality is a routing/continuity check only, not proof that the
+  adapter actually validated origin/location/content. Adapter tests/native
+  verification must demonstrate that separate obligation.
+- Keep the existing strict target cwd rule for a newly returned WriteHistoryResult
+  and newly requested launch. Saved recovery context does not authorize writing
+  to another directory or changing LaunchRequest/cwd. Immediate fresh import
+  still validates the written session before readback; candidate recovery passes
+  the persisted context and checks the same original projection/prefix. Do not
+  relax all calls to identity merely because some context is present.
+- Preserve exact context on repeated candidate completion and checkpoint
+  promotion, and use the reconstructed read context consistently in subsequent
+  verify_import/inactive_import operations. Do not accidentally recheck a
+  verified saved cwd against the alias's fallback cwd later in recovery.
+
+This is a narrow generic read-result contract within approved CHANGE-006, not a
+blanket removal of launch-directory identity. No extra public API/setting or
+new native-context store is needed. Exact implementation remains to review.
+
+Meaningful focused checks: persisted candidate and completed checkpoint recover
+through an explicit-file alias with different fallback cwd; wrong/missing/context
+mutation and harness/SID mismatch fail; a current/enrolled selected binding never
+falls back to stored context; malformed provided adapter context/wrong actual
+native origin/cwd fail; new-write target mismatch still fails; recovered prefix/
+projection and inactive-writer proof remain required. Existing launch and
+captured-cwd alias regressions must remain unchanged. No native run, product/spec
+edit or implementation acceptance occurred in this source coordination; reviewer
+checks ended/nativeclear.
