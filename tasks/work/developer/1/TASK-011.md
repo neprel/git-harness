@@ -389,3 +389,15 @@ this is boundedsourceabsence, not universalnonexistence. ForegroundSID/prompt is
 terminalroute requirement, not newglobalcondition on verifiedbackendnativequeue.
 Conservativeunknown/refusal allowed; no universal generation/allclientframework.
 Defaultsunchanged/no nativecampaign/productedit/ownerrequest/taskacceptance.
+
+### Narrow native active-input source feasibility, developer/1
+
+Manager-authorized SOURCEONLY investigation found existing configurable native
+statusline fullthread-id+status candidate, not complete readiness API. Terminal
+TitleID truncates32/36chars; OSC7501 hasstate/blockkind butnoSID/input; internal
+composer methods checktext/bash/attachments/pasteburst, external readyquery not
+established ininspected surfaces. [Exact source facts/limits/minimumproofobjective](../../../../probes/TASK-011/active-input-feasibility.md).
+Officialpinnedfiles Gitblob/SHA256 verified, licensesretained; no product/native/
+default changes. Corrected priorproposal scope: foregroundSID/composer isterminal
+route requirement, not universalnativequeue requirement. ManagedTUI/Corehook
+association andsameTUIA-B-A oldcallback stillopen; no registry/framework proposed.

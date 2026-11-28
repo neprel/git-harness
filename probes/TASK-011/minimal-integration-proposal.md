@@ -95,8 +95,11 @@ file updated by Start/End cannot close those lazy/delayed intervals. A current
 writer lock or loaded/list result cannot revive the falsified inode identity or
 establish the foreground input target.
 
-Required result until a supported current-SID attestation exists: probe unknown,
-safe_queue=false, safe_terminal=false; no message submission to the stale target.
+For this embedded terminal-route candidate, until a supported current-SID
+attestation exists: probe unknown, safe_queue=false, safe_terminal=false; no
+terminal submission to the stale target. A separately verified backend-directed
+native queue needs its exact registered backend/SID/owner/admission checks; it
+does not acquire a universal foreground-TUI or composer requirement.
 Core delivery and trigger gates already defer unknown availability. Do not claim
 unavailability/inactivity of a logical backend from loss of its foreground view.
 Do not advertise discovery/probe/lifecycle support that cannot maintain this rule.
