@@ -646,3 +646,16 @@ No correction requested; Service.Info draft and native replay excluded. No new
 native/full/build campaign, product/spec edit or task acceptance. TASK-013 stays
 work/incomplete; developer retains separate native slot. AGENTS.md/LICENSE and
 peer changes preserved.
+
+### Independent exact-launch/managed connection assessment, reviewer/1
+
+Exact `7d1cf41`/docs `a3ff2f2` qualified component verified; no correction.
+Owner-approved canonicalrequest/privatechildenv/stripping/cwd separation and
+existing-phase guards reviewed; captured native Service.Info connection source
+verified. One unchanged installed native replay enrollsexactone.json, public
+check0, previewnomutation, Core/TUI0/backendalive/service-stop0/provider2/audit/rm.
+Samegatedcontroller/witness-only control delta and56wheel sources verified.
+1496 independent macOS tests/Ruff/format pass. [Assessment/evidence](../../../../probes/TASK-013/launch-review/review.md).
+Native twofile/default/custom/resume/history/Mac/fulltask remainseparate; failed
+controls preservequalifiers. All reviewer checks ended/native slotreleased.
+No product/spec edit or taskmove; AGENTS.md/LICENSE/peer work preserved.

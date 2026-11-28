@@ -1,0 +1,89 @@
+# TASK-013 exact launch / managed connection assessment
+
+Reviewer/1, 2026-11-28. Exact product
+`7d1cf41b4a8bfb70c8ea1dcb4ecbff038dfa1a60`, docs-only `a3ff2f2`, evidence `1c590d4`.
+**Qualified component verified; no correction requested. TASK-013 remains incomplete.**
+
+## Source/interface review
+
+Reviewed owner-approved LaunchRequest.registration_path and common caller plus
+OpenCode owning-package transport, preparation, public launch wiring and managed
+connection delta. Canonical target remains distinct from cwd. Private selection
+uses existing LaunchPlan.environment copy and declared identity_environment so
+inherited selection is stripped before a fresh launch. Parent environment is
+unchanged. Prepare consumes canonical FILE without completion, rejects malformed
+provided input without default fallback, and uses ordinary configured lookup when
+private context is absent. No new public option/environment alias or persisted
+schema. Existing Core launch.json/native-owner checks remain in their applicable
+phases; no new prepare-time predecessor/authority gate for empty targets.
+
+Ordinary tests distinguish two files with same cwd, default/custom/non-JSON FILE,
+manual-native lookup, invalid context, inherited stripping, copy semantics,
+platform gates and saved --session argument. These are source/portable results;
+only one explicit-file first-start case is independently native-verified here.
+
+Previously reviewed10f4145 creates new runtime0700 before nested launch lease,
+without chmodding existing directories. Managed native_client reads connection
+info only from the captured backend's own profile after PID/birth/UID checks,
+validating private bounded file PID/URL/version/password. No caller-profile or
+caller-auth fallback in managed mode. Ordinary stdio uses captured native backend
+environment. Credentials remain in native file/client memory; no record or public
+wire change, broker or new auth mechanism.
+
+Pinned primary upstream profile/connection semantics support this compatibility:
+[global roots](https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/util/src/global-roots.ts),
+[service configuration](https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/services/service-config.ts),
+and repository's exact pinned client Service.Info/server-process source. Native
+profile state/filename are native conventions, separate from configurable Git
+Harness DIR/FILE. No user credential store or unrelated profile is inspected.
+
+## One unchanged installed native replay
+
+From works/:
+
+```
+uv run --locked python ../probes/TASK-013/run-native-probe.py native-managed-launch.py launch-review/native
+```
+
+Exact script74535940.../unchanged driver/image51c96ebc...; old23e4660 provisioning
+base plus7d1cf41 overlay are explicitly separate. Embedded source archive equals
+git archive and all56 wheel Python/TS files match commit. Docs-only delta changes
+no runtime/test/workflow bytes. [Source verification](source-verification.json).
+Actual pinned OpenCode2.0.23/LinuxARM/binary371820cf.../lock pass.
+
+Installed-I public config, preview and run use the real managed default service.
+Preview creates no registration/runtime. Rendered prompt/input-echo gating is
+fixture-only. Actual Core launcher child is native TUI; its own helper enrolls
+exact one.json in the intended cwd. Conflicting inherited private target is
+replaced; default registration is not created. Public check returns0/available.
+Core/TUI normal exit0; backend survives view exit and native service stop exits0.
+Two fixed local provider calls, no paid inference/rejections. Fresh child syscall
+positive control, IPv4/IPv6/DNS denial, full metadata-only destination audit,
+loopback-port observation and container removal pass. No host mounts/network;
+finite resource bounds. [Native report](native/report.json),
+[controller](native/controller.json), [driver](native/driver.json),
+[commands](native/commands.json). Native slot is released.
+
+Causal comparison verified statically: control10f4145 and fixed7d1cf41 embed the
+SAME gated controller SHAe668d1e2...; only runtime wheel-source delta is witness.py.
+Prior gated control check5 versus fixed check0 is not conflated with earlier input-
+readiness/runtime-permission failures. All ungated, duplicate and reconstructed
+controls remain qualified at their exact revision; no failure is relabeled.
+No native generated password value is recorded in review evidence.
+
+## Portable checks and limits
+
+Exact git archive `/tmp/git-harness-review-TASK-013-launch`, macOS CPython3.13:
+**1496 pass**, one deliberate native deselection,8 warnings, actual branch
+**85.31914894%**. [Full log](full-portable.log), [coverage](coverage.json).
+Ruff/format pass (130 files). Executor1496 Linux/build/29 distribution/sdist reports
+inspected as executor evidence, not independent reruns. Actual native Linux and
+56 exact installed-wheel sources independently verified above.
+
+This verifies canonical-selection/managed connection source and demonstrated
+one-file first-start case. Native two-file same-cwd/default/custom directory/
+saved resume and history integration remain their required separate checks;
+macOS/all-route/full TASK-013/018 acceptance is not granted. No new native campaign
+or owner requirement is introduced. All checks/container ended; no product/spec
+edit/task move. AGENTS.md/LICENSE and peer changes preserved.
+[Summary](verification.json).
