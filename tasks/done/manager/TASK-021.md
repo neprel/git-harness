@@ -16,8 +16,8 @@ depends_on: ["TASK-003", "TASK-005", "TASK-009"]
 
 Independently assess the experimental lease candidate and known failure cases,
 not the unfinished Codex adapter. Immutable initial evidence checkpoint: 94d295b;
-private product components: 86bf6f1. [Candidate and explicit proof gaps](../../../../probes/TASK-011/lease-contract-candidate.md)
-and [native findings](../../../../probes/TASK-011/findings.md) are the inputs.
+private product components: 86bf6f1. [Candidate and explicit proof gaps](../../../probes/TASK-011/lease-contract-candidate.md)
+and [native findings](../../../probes/TASK-011/findings.md) are the inputs.
 
 Manager assessment: current evidence is insufficient to authorize shared-code or
 specification changes. Alive-owner rejection remains unchanged. An inode witness
@@ -58,3 +58,17 @@ runs with developer's fault checkpoint to avoid concurrent experiments.
 Reviewer/1 may accept this evidence assessment with a qualified or negative design
 conclusion. Acceptance authorizes no common implementation or support boundary.
 If accepted, move to tasks/done/manager/TASK-021.md and adjust link depth.
+
+### Independent review, 2026-11-28
+
+Accepted by reviewer/1 with a negative design conclusion. Exact initial94d295b
+source/evidence and final fault6d93c27 verified. Independent exact-script native
+Linux arm64 replay reproduces effective directory permission denial, native
+unload/unlock, same-daemon same-inode reacquisition and false old-proof current.
+No safe neutral runtime-generation design is established. Preserve existing
+alive-owner rejection and logical-writer history guards. Additional tampering,
+immutable End binding, parent-death/cleanup and macOS proof gaps remain.
+
+[Independent assessment and reproducible evidence](../../../probes/TASK-021/review.md).
+Acceptance authorizes no common/specification implementation or adapter support.
+TASK-011 and TASK-018 remain open. Owner LICENSE and original evidence preserved.

@@ -1,0 +1,722 @@
+43    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+43    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+43    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+43    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+43    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+43    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+43    flock(4, LOCK_EX|LOCK_NB)         = 0
+43    unlinkat(4, ".lock", 0)           = 0
+43    unlinkat(4, "apply_patch", 0)     = 0
+43    unlinkat(4, "applypatch", 0)      = 0
+43    unlinkat(4, "codex-linux-sandbox", 0) = 0
+43    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/.tmpBJntWw", AT_REMOVEDIR) = 0
+43    flock(3, LOCK_EX|LOCK_NB)         = 0
+47    connect(10, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/xdg_runtime_dir/bus"}, 39) = -1 ENOENT (No such file or directory)
+44    connect(10, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+47    connect(10, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/xdg_runtime_dir/bus"}, 39) = -1 ENOENT (No such file or directory)
+44    flock(10, LOCK_EX|LOCK_NB)        = 0
+44    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+44    flock(11, LOCK_EX|LOCK_NB)        = 0
+44    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/app-server-daemon/loaded-threads.json", 0) = -1 ENOENT (No such file or directory)
+44    flock(11, LOCK_EX|LOCK_NB)        = 0
+44    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+44    flock(11, LOCK_EX|LOCK_NB)        = 0
+44    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+46    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=53, si_uid=0, si_status=1, si_utime=0, si_stime=0} ---
+44    flock(11, LOCK_EX|LOCK_NB)        = 0
+44    flock(16, LOCK_EX|LOCK_NB)        = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/sources.json", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/runtime.json", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/manifest.json", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/licenses/zlib.txt", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/licenses/sljit.txt", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/licenses/proxy-libintl.txt", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/licenses/libffi.txt", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/licenses/PCRE2.md", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/licenses/Opus.txt", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/licenses/LGPL-2.1.txt", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libz.so.1", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libpcre2-8.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libopus.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libintl.so.8", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstvideo-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgsttag-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstrtp-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstreamer-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstpbutils-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstnet-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstbase-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstaudio-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstapp-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgstallocators-1.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgobject-2.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgmodule-2.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libglib-2.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libgio-2.0.so.0", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/libffi.so.8", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/gstreamer-1.0/libgstrtpmanager.so", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/gstreamer-1.0/libgstrtp.so", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/gstreamer-1.0/libgstopus.so", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/gstreamer-1.0/libgstcoreelements.so", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/gstreamer-1.0/libgstaudioresample.so", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/gstreamer-1.0/libgstaudioconvert.so", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/lib/gstreamer-1.0/libgstapp.so", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/bin/codex-voice-host", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/voice/NOTICE.md", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-resources/bwrap", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-path/rg", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/codex-package.json", 0100666) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/bin/codex-code-mode-host", 0100777) = 0
+44    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/.staging.pNSEhY/bin/codex", 0100777) = 0
+54    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+54    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+54    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+54    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+54    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+54    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+54    flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+54    flock(3, LOCK_EX|LOCK_NB)         = 0
+46    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=54, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+44    connect(16, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+44    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/packages/app-server-daemon/.tmpFhuP7s", AT_REMOVEDIR) = 0
+44    flock(16, LOCK_EX|LOCK_NB)        = 0
+44    connect(16, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+44    flock(16, LOCK_EX|LOCK_NB)        = 0
+44    flock(16, LOCK_EX|LOCK_NB)        = 0
+44    flock(11, LOCK_EX|LOCK_NB)        = 0
+58    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+58    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+58    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+58    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+58    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+58    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+58    flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+58    flock(4, LOCK_EX|LOCK_NB)         = 0
+58    unlinkat(4, ".lock", 0)           = 0
+58    unlinkat(4, "apply_patch", 0)     = 0
+58    unlinkat(4, "applypatch", 0)      = 0
+58    unlinkat(4, "codex-linux-sandbox", 0) = 0
+58    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/.tmpmNEvU8", AT_REMOVEDIR) = 0
+58    flock(3, LOCK_EX|LOCK_NB)         = 0
+46    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=58, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+62    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+62    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+62    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+62    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+62    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+62    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+62    flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+62    flock(4, LOCK_EX|LOCK_NB)         = 0
+62    unlinkat(4, ".lock", 0)           = 0
+62    unlinkat(4, "apply_patch", 0)     = 0
+62    unlinkat(4, "applypatch", 0)      = 0
+62    unlinkat(4, "codex-linux-sandbox", 0) = 0
+62    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/.tmpHEKkIA", AT_REMOVEDIR) = 0
+62    flock(3, LOCK_EX|LOCK_NB)         = 0
+46    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=63, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+44    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+68    flock(10, LOCK_EX)                = 0
+72    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/state_5.sqlite-journal", 0) = 0
+72    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/state_5.sqlite-journal", 0) = 0
+44    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+74    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/logs_2.sqlite-journal", 0) = 0
+74    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/logs_2.sqlite-journal", 0) = 0
+75    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/goals_1.sqlite-journal", 0) = 0
+75    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/goals_1.sqlite-journal", 0) = 0
+76    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/memories_1.sqlite-journal", 0) = 0
+44    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+76    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/memories_1.sqlite-journal", 0) = 0
+77    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/queue_1.sqlite-journal", 0) = 0
+77    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/queue_1.sqlite-journal", 0) = 0
+68    flock(33, LOCK_EX)                = 0
+69    flock(33, LOCK_EX|LOCK_NB)        = 0
+64    connect(34, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = -1 ENOENT (No such file or directory)
+64    connect(34, {sa_family=AF_UNIX, sun_path="/tmp/codex-daemon-0/8058d444340df9b0f0c7030c90b27e92532c04ce945344d59b028c5498e00a33"}, 87) = -1 ENOENT (No such file or directory)
+70    fchmodat(AT_FDCWD, "/tmp/codex-daemon-0/8058d444340df9b0f0c7030c90b27e92532c04ce945344d59b028c5498e00a33", 0600) = 0
+64    flock(33, LOCK_UN)                = 0
+69    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/app-server-daemon/loaded-threads.json", 0) = -1 ENOENT (No such file or directory)
+44    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+44    sendto(11, "GET / HTTP/1.1\r\nHost: localhost\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: l19jKFRg9YcKVkvj32ZZ0w==\r\n\r\n", 148, MSG_NOSIGNAL, NULL, 0) = 148
+66    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: 12rPMaRw/mGJ96eLprGn4zXoewM=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+44    sendto(11, "\201\376\0\217\252G\262k\321e\333\17\210}\203G\210*\327\37\302(\326I\220e\333\5\3033\333\n\306.\310\16\210k\220\33\3135\323\6\331e\210\20\210$\336\2\317)\306\"\304!\335I\220<\220\5\313*\327I\220e\321\4\316\"\3124\3137\3024\331\"\300\35\3175\355\17\313\"\337\4\304e\236I\336.\306\7\317e\210I\351(\326\16\322g\363\33\332g\341\16\3301\327\31\212\3\323\16\307(\334I\206e\304\16\3304\333\4\304e\210I\232i\203]\237i\202I\327:\317", 151, MSG_NOSIGNAL, NULL, 0) = 151
+62    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=82, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+62    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=83, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+62    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=84, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+62    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=85, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+65    sendto(40, "\201~\0\266{\"id\":1,\"result\":{\"userAgent\":\"codex_cli_rs/0.165.0 (Debian 12.0.0; aarch64) xterm-256color\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 186, MSG_NOSIGNAL, NULL, 0) = 186
+65    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+65    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820064265}", 209, MSG_NOSIGNAL, NULL, 0) = 209
+44    sendto(11, "\201\230\315r\327\235\266P\272\370\271\32\270\371\357H\365\364\243\33\243\364\254\36\276\347\250\26\365\340", 30, MSG_NOSIGNAL, NULL, 0) = 30
+44    sendto(11, "\210\200.\241\351\216", 6, MSG_NOSIGNAL, NULL, 0) = 6
+86    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+86    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+86    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+86    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+86    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+86    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+86    flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+86    flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+86    flock(3, LOCK_EX|LOCK_NB)         = 0
+46    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=86, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+46    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+44    flock(11, LOCK_EX|LOCK_NB)        = 0
+90    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+90    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+90    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+90    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+90    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+90    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+90    flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+90    flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+90    flock(4, LOCK_EX|LOCK_NB)         = 0
+90    unlinkat(4, ".lock", 0)           = 0
+90    unlinkat(4, "apply_patch", 0)     = 0
+90    unlinkat(4, "applypatch", 0)      = 0
+90    unlinkat(4, "codex-linux-sandbox", 0) = 0
+90    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/.tmp5UIJz6", AT_REMOVEDIR) = 0
+90    flock(3, LOCK_EX|LOCK_NB)         = 0
+46    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=91, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+46    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+100   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+100   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+100   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+100   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+100   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+100   fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+100   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+100   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+100   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+100   flock(3, LOCK_EX|LOCK_NB)         = 0
+44    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=100, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+44    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+44    connect(10, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+44    sendto(10, "GET /rpc HTTP/1.1\r\nHost: localhost\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: v5QFPxFFDGVvhtnC/XNXtA==\r\n\r\n", 151, MSG_NOSIGNAL, NULL, 0) = 151
+66    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: x2Po5pOmlo/0tRgZNAP91TO5rHw=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+44    sendto(10, "\201\376\0\333\367W\354\17\214u\205k\325m\316f\231>\230f\226;\205u\222u\300-\2322\230g\2303\3165\325>\202f\203>\215c\236-\211-\333u\234n\2056\201|\325m\227-\224;\205j\231#\245a\2218\3165\214u\202n\2322\3165\3254\203k\222/\301{\202>\316#\325#\205{\2332\3165\231\"\200c\333u\232j\205$\205`\231u\326-\307y\3359\302y\334-\212{\316l\226'\215m\236;\205{\2362\237-\315,\316j\217'\211}\236:\211a\2036\200N\207>\3165\203%\231j\333u\236j\206\"\211|\203\26\230{\222$\230n\203>\203a\325m\212n\233$\211#\3258\234{\270\"\230A\230#\205i\2364\215{\2368\202B\222#\204`\223$\3165\231\"\200c\212*\221", 227, MSG_NOSIGNAL, NULL, 0) = 227
+66    sendto(40, "\201~\0\323{\"id\":\"initialize\",\"result\":{\"userAgent\":\"codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (codex-tui; 0.165.0)\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 215, MSG_NOSIGNAL, NULL, 0) = 215
+66    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+66    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820064327}", 209, MSG_NOSIGNAL, NULL, 0) = 209
+44    sendto(10, "\201\230\274\363\233\235\307\321\366\370\310\233\364\371\236\311\271\364\322\232\357\364\335\237\362\347\331\227\271\340", 30, MSG_NOSIGNAL, NULL, 0) = 30
+46    sendto(10, "\210\200\35b|,", 6, MSG_NOSIGNAL, NULL, 0) = 6
+44    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/log/codex-tui.log", 0) = -1 ENOENT (No such file or directory)
+44    connect(33, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+44    sendto(33, "GET /rpc HTTP/1.1\r\nHost: localhost\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: KKiCJxyNgsM26GhjCfYfZw==\r\n\r\n", 151, MSG_NOSIGNAL, NULL, 0) = 151
+66    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: X0fcBr+ZhCcPdpXbL8DaO8PkkaM=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+44    sendto(33, "\201\376\0\333\353\345\252\333\220\307\303\277\311\337\210\262\205\214\336\262\212\211\303\241\216\307\206\371\206\200\336\263\204\201\210\341\311\214\304\262\237\214\313\267\202\237\317\371\307\307\332\272\231\204\307\250\311\337\321\371\210\211\303\276\205\221\343\265\215\212\210\341\220\307\304\272\206\200\210\341\311\206\305\277\216\235\207\257\236\214\210\367\311\221\303\257\207\200\210\341\205\220\306\267\307\307\334\276\231\226\303\264\205\307\220\371\333\313\233\355\336\313\232\371\226\311\210\270\212\225\313\271\202\211\303\257\202\200\331\371\321\236\210\276\223\225\317\251\202\210\317\265\237\204\306\232\233\214\210\341\237\227\337\276\307\307\330\276\232\220\317\250\237\244\336\257\216\226\336\272\237\214\305\265\311\337\314\272\207\226\317\367\311\212\332\257\244\220\336\225\204\221\303\275\202\206\313\257\202\212\304\226\216\221\302\264\217\226\210\341\205\220\306\267\226\230\327", 227, MSG_NOSIGNAL, NULL, 0) = 227
+66    sendto(40, "\201~\0\323{\"id\":\"initialize\",\"result\":{\"userAgent\":\"codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (codex-tui; 0.165.0)\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 215, MSG_NOSIGNAL, NULL, 0) = 215
+66    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+66    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820064393}", 209, MSG_NOSIGNAL, NULL, 0) = 209
+44    sendto(33, "\201\230\r\250\220\fv\212\375iy\300\377h/\222\262ec\301\344el\304\371vh\314\262q", 30, MSG_NOSIGNAL, NULL, 0) = 30
+46    sendto(33, "\201\254\360\214\255\200\213\256\304\344\322\266\234\254\322\341\310\364\230\343\311\242\312\256\314\343\223\343\330\356\204\243\337\345\221\350\217\254\322\374\314\362\221\341\336\242\312\367\320\375", 50, MSG_NOSIGNAL, NULL, 0) = 50
+65    sendto(40, "\201U{\"id\":1,\"result\":{\"account\":null,\"requiresOpenaiAuth\":false,\"workspaceRouting\":null}}", 87, MSG_NOSIGNAL, NULL, 0) = 87
+46    sendto(33, "\201\376\0\231\314l\264\251\267N\335\315\356V\226\335\271\5\231\331\276\3\336\314\257\30\231\335\276\31\307\335\341\36\321\310\250A\201\237\364[\200\312\256]\231\236\365Z\207\204\370\10\320\233\341U\327\314\250A\325\235\373X\214\237\256_\215\234\375^\226\205\356\1\321\335\244\3\320\213\366N\327\306\242\n\335\316\343\36\321\310\250N\230\213\274\r\306\310\241\37\226\223\267N\335\307\257\0\301\315\251 \325\320\251\36\307\213\366\30\306\334\251@\226\312\273\10\226\223\356C\300\304\274C\322\300\276\37\300\204\257\3\320\314\264C\303\306\276\7\226\324\261", 161, MSG_NOSIGNAL, NULL, 0) = 161
+66    sendto(40, "\201~4B{\"id\":\"tui-project-trust-read-56874cb1-7963-4dd2-9ced-a47486b39512\",\"result\":{\"config\":{\"model\":\"fixture-model\",\"review_model\":null,\"model_context_window\":null,\"model_auto_compact_token_limit\":null,\"model_auto_compact_token_limit_scope\":null,\"model_pro"..., 13382, MSG_NOSIGNAL, NULL, 0) = 13382
+45    sendto(33, "\201\372O\3735\0074\331\\cm\301\27o \224^tb\227\\t;\326\r5)\236Sf|\236\30b\177\302\2*{\316\6cb\232\f?\177\326V>|\237Sev\231\7f+\303\27+m\226Ps'\224Q%u\331]h \220F(#\222Fsm\327\27w.\211Tj<\331\17|m\230Bc<\331\17\\m\324Aj?\324Sn=\210A*,\224Qb7\324Bh=\220\27Z2\206", 128, MSG_NOSIGNAL, NULL, 0) = 128
+45    sendto(33, "\201\356\25\260+\305n\222B\2417\212\t\364s\325O\360&\211I\350'\202\34\3648\204\30\363$\235\23\362t\206\6\374t\202N\365!\205\37\366#\324\22\3479\222F\240a\330D\2417\212\t\244v\323D\260{\304\4\247p\324Y\252v\333\4\246}\325H\256R\337]\206y\337^\241G\325Z\260|\302N\250p\336_\2667\234\t\265t\302J\250f\222\21\276h\315", 116, MSG_NOSIGNAL, NULL, 0) = 116
+65    sendto(40, "\201^{\"id\":\"1fed539b-2271-4361-87a6-9a2e045436d9\",\"result\":{\"isGovCloud\":false,\"shouldWarn\":false}}", 96, MSG_NOSIGNAL, NULL, 0) = 96
+66    sendto(40, "\201~\4\236{\"id\":\"hooks-list-82fefa3e-e097-453d-a980-c93dfb9b2ad8\",\"result\":{\"data\":[{\"cwd\":\"/tmp/first-codex/work\",\"hooks\":[{\"key\":\"/tmp/first-codex/home/.codex/hooks.json:session_start:0:0\",\"eventName\":\"sessionStart\",\"handlerType\":\"command\",\"command\":\"/usr/loca"..., 1186, MSG_NOSIGNAL, NULL, 0) = 1186
+46    connect(34, {sa_family=AF_INET, sin_port=htons(43549), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+46    sendto(34, "CONNECT raw.githubusercontent.com:443 HTTP/1.1\r\nHost: raw.githubusercontent.com:443\r\n\r\n", 87, MSG_NOSIGNAL, NULL, 0) = 87
+92    flock(10, LOCK_EX|LOCK_NB)        = 0
+92    flock(10, LOCK_EX|LOCK_NB)        = 0
+97    flock(10, LOCK_EX|LOCK_NB)        = 0
+92    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-daemon/daemon-updater.sock"}, 69) = -1 ENOENT (No such file or directory)
+92    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/codex-daemon-0/9e40ee83f9269074ecb51ed700410455c07ebd6593c778daa1b434b291db6531"}, 87) = -1 ENOENT (No such file or directory)
+98    fchmodat(AT_FDCWD, "/tmp/codex-daemon-0/9e40ee83f9269074ecb51ed700410455c07ebd6593c778daa1b434b291db6531", 0600) = 0
+92    flock(10, LOCK_UN)                = 0
+45    sendto(33, "\201\376\2\32$\24\245\2_6\314f\6.\207jK{\316q\tw\312lB}\302/Sf\314vA9\303gEr\2347\21-\210f\26u\300/\20\"\2272\t-\2251\259\3040\34%\235cAr\224c\34$\207.\6y\300vL{\301 \0366\306mJr\314e\vv\304vG|\362pM`\300 \0106\325cVu\310q\6.\336 Ap\314vW6\237Y_6\316g]D\304vL6\237 L{\312iW:\326vE`\300 \0106\323cHa\300 \36o\207-Py\325-B}\327qP9\306m@q\335-L{\310g\v:\306m@q\335-L{\312iW:\317qKz\237qAg\326kKz\372qPu\327v\36$\2372\6.\336 Pf\320qPq\301]Lu\326j\6.\207qLu\2277\22.\227d\22p\3070B \224f\27&\307dEr\303d"..., 546, MSG_NOSIGNAL, NULL, 0) = 546
+66    sendto(40, "\201~\0\375{\"id\":\"hooks-config-write-feaf9559-d2ae-4620-9031-a2818aef1a80\",\"result\":{\"status\":\"ok\",\"version\":\"sha256:cbe2125deb30188be59995c96f84ef4c838d9d37a07145a306f03ebb70cb2f3a\",\"filePath\":\"/tmp/first-codex/home/.codex/config.toml\",\"overriddenMetadata\":null}"..., 257, MSG_NOSIGNAL, NULL, 0) = 257
+46    sendto(33, "\201\376\0\222L-\206\3767\17\357\232n\27\244\2129D\253\235#C\340\227+\0\364\233-I\253\310}\30\276\234uO\263\323.H\262\235a\31\277\306/\0\277\235~\25\253\230{\35\263\314t\30\263\312t\37\260\334`\17\353\2338E\351\232n\27\244\235#C\340\227+\2\364\233-I\244\322n]\347\214-@\365\334vV\244\227\"N\352\213(H\312\2375H\364\215n\27\362\2149H\252\334/Z\342\334v\17\251\212!]\251\230%_\365\212aN\351\232)U\251\211#_\355\3341P", 154, MSG_NOSIGNAL, NULL, 0) = 154
+65    sendto(40, "\201~9\254{\"id\":\"tui-config-read-6158b9b5-be4c-498c-9c28-f70528554826\",\"result\":{\"config\":{\"model\":\"fixture-model\",\"review_model\":null,\"model_context_window\":null,\"model_auto_compact_token_limit\":null,\"model_auto_compact_token_limit_scope\":null,\"model_provider\":"..., 14768, MSG_NOSIGNAL, NULL, 0) = 14768
+45    sendto(33, "\201\254\374\2465l\207\204\\\10\336\234\7@\336\313P\30\224\311QN\306\204T\17\237\311@\2\210\211G\t\235\302\27@\336\326T\36\235\313FN\306\335H\21", 50, MSG_NOSIGNAL, NULL, 0) = 50
+65    sendto(40, "\201U{\"id\":2,\"result\":{\"account\":null,\"requiresOpenaiAuth\":false,\"workspaceRouting\":null}}", 87, MSG_NOSIGNAL, NULL, 0) = 87
+46    sendto(33, "\201\331\376\366n\227\205\324\7\363\334\314]\273\334\233\v\343\226\231\n\265\304\324\3\370\232\223\2\270\222\237\35\343\334\332L\347\237\204\17\372\215\324T\354\334\225\33\345\215\231\34\265\304\230\33\373\222\332L\373\227\233\7\343\334\314\0\342\222\232B\265\227\230\r\373\213\222\v\337\227\222\n\362\220\324T\343\214\203\v\352\203", 95, MSG_NOSIGNAL, NULL, 0) = 95
+46    sendto(33, "\201\253\266([w\315\n2\23\224\22o[\224E>\3\336G?U\214\n8\30\330N2\20\344M*\2\337Z>\32\323F/\4\231Z>\26\322\n&", 49, MSG_NOSIGNAL, NULL, 0) = 49
+46    sendto(33, "\201\363\26\262\rom\220d\v4\210/\fy\336a\16t\335\177\16b\333b\1;\337b\vs\237a\6e\306 \nr\326o\16/\323<B\"\213;\v;\206i\tu\237o\\t\324 \16 \324=Zp\201>\\r\203>M:\220`\nb\332b\v4\210/\fy\336a\16t\335\177\16b\333b\1[\335i\n9\336d\34b\220!Mf\323\177\16{\301/Um\317p", 121, MSG_NOSIGNAL, NULL, 0) = 121
+66    sendto(40, "\201~\0\351{\"id\":\"collaboration-mode-list-eddba9a1-496d-4dfc-b3bf-a6f05f333d13\",\"result\":{\"data\":[{\"name\":\"Plan\",\"mode\":\"plan\",\"model\":null,\"reasoning_effort\":\"medium\"},{\"name\":\"Default\",\"mode\":\"default\",\"model\":null,\"reasoning_effort\":null}]}}", 237, MSG_NOSIGNAL, NULL, 0) = 237
+66    sendto(40, "\201~7R{\"id\":3,\"result\":{\"data\":[{\"id\":\"gpt-6.1-sol\",\"model\":\"gpt-6.1-sol\",\"upgrade\":null,\"upgradeInfo\":null,\"availabilityNux\":{\"message\":\"Maximize usage with GPT-6.1 Sol. Try it on complex work for near-Astra performance at a lower cost.\"},\"displayName\":\"GPT"..., 14166, MSG_NOSIGNAL, NULL, 0) = 14166
+66    sendto(40, "\201L{\"id\":4,\"result\":{\"supportsIndependentSpeedModes\":true,\"requirements\":null}}", 78, MSG_NOSIGNAL, NULL, 0) = 78
+45    sendto(33, "\201\376\0\244\216\207\243\354\365\245\312\210\254\275\201\215\270\260\302\330\271\342\233\301\270\265\221\335\243\263\222\211\355\252\232\334\271\345\216\325\350\264\226\335\275\267\223\336\267\263\306\316\242\245\316\211\372\357\314\210\254\275\201\230\346\365\306\215\352\250\302\230\372\346\300\204\343\342\315\230\241\353\312\237\372\245\217\316\376\346\321\215\343\364\201\326\365\245\327\204\374\342\302\210\307\343\201\326\254\343\223\333\275\264\220\324\270\252\220\210\275\342\216\330\357\341\232\301\354\346\225\211\243\346\307\335\267\267\220\332\274\264\227\215\270\245\217\316\355\362\321\237\341\365\201\326\340\362\317\200\242\245\317\205\343\356\327\316\264\266\336\221", 172, MSG_NOSIGNAL, NULL, 0) = 172
+66    sendto(40, "\201T{\"id\":\"a67a47e8-6221-41ec-907b-9f351300294e\",\"result\":{\"data\":[],\"nextCursor\":null}}", 86, MSG_NOSIGNAL, NULL, 0) = 86
+45    sendto(33, "\201\376\4\2032\303-]I\341D9\20\371\17.F\242_)G\263\0)Z\261H<V\356^)S\261Yp\6\360IoV\362\25n\37\364\37;Q\356\31oT\361\0<T\364\24pW\366\37i\4\240\36n\n\242L?\20\357\0170W\267E2V\341\27\177F\253_8S\247\2.F\242_)\20\357\17-S\261L0A\341\27&\20\256B9W\257\17g\\\266A1\36\341@2V\246A\r@\254[4V\246_\177\10\255X1^\357\17>E\247\17g\20\354Y0B\354K4@\260YpQ\254I8J\354Z2@\250\17q\20\261X3F\252@8e\254_6A\263L>W\221B2F\260\17gi\341\2)_\263\2;[\261^)\37\240B9W\273\2*]\261F\177o\357\17<B\263_2D\242A\r]\257D>K\341\27&\20\244_<\\\266A<@\341\27&\20\260L3"..., 1163, MSG_NOSIGNAL, NULL, 0) = 1163
+46    sendto(33, "\201\376\1\253V8\372>-\32\223Zt\2\330\10g\t\231]4\n\317\23d\r\302\10{\f\312\16b\25\303\0163\16\327\\4\t\237]e\10\310\vn\17\230\34z\32\227[\"P\225Zt\2\330J>J\237_2\27\226W%L\330\22tH\233L7U\211\34lC\330]#J\211Q$\32\300P#T\226\22tT\223S?L\330\4g\10\312\22t]\202]:M\236[2l\222L3Y\236w2K\330\48M\226Rz\32\211Q$L\261[/\32\300\34%]\231J?W\224a&W\211W\"Q\225Pt\24\330M9J\216z?J\237]\"Q\225Pt\2\224K:T\326\34;W\236[:h\210Q Q\236[$K\330\4\re\326\34%W\217L5]\261W8\\\211\34lc\247\22tW\210W1Q\224_\"W\210Mt\2\224K:T\326\0347J\231V?N\237Zt\2\234_"..., 435, MSG_NOSIGNAL, NULL, 0) = 435
+66    sendto(40, "\201{{\"id\":\"611ccb25-2586-4004-90e6-bb1ec302587b\",\"result\":{\"data\":[],\"readStates\":{},\"nextCursor\":null,\"backwardsCursor\":null}}", 125, MSG_NOSIGNAL, NULL, 0) = 125
+45    sendto(33, "\201\376\1\2757\2442oL\206[\v\25\236\20]Q\221P\tV\306\4BV\226\v\t\32\220SY\2\211S\n\17\306\37\16U\306\v\r\16\302S^\3\300\6M\33\206_\nC\314]\v\25\236\20\33_\326W\16S\213^\6D\320\20C\25\324S\35V\311AM\r\337\20\fB\326A\0E\206\10\1B\310^C\25\310[\2^\320\20U\6\224\2C\25\301J\f[\321V\nS\360Z\35R\305V&S\327\20UY\321^\3\33\206A\0E\320y\nN\206\10MD\301Q\33^\313\\0G\313A\6C\315]\1\25\210\20\34X\326F+^\326W\fC\315]\1\25\236\\\32[\310\36MZ\313V\n[\364@\0A\315V\nE\327\20Ul\371\36MD\313G\35T\301y\6Y\300AM\r\377\20\nO\301QM\33\206S\37G\367W\35A\301@Mj\210\20\0E\315U\6Y\305F\0E\327\20U"..., 453, MSG_NOSIGNAL, NULL, 0) = 453
+46    sendto(33, "\201\376\0\227\25wa\320nU\10\2647MC\243a\26\23\244`\7L\243~\36\r\274fZ\r\271f\3L\351#DT\261&\25P\375&\25W\3448CU\346qZ\3\340q\22L\264v\24Q\350sN\4\340v\25X\3629U\f\265a\37\16\2647MC\243~\36\r\274fX\r\271f\3C\3747\7\0\242t\32\22\362/\fC\263b\23\22\362/,C\377a\32\21\377s\36\23\243aZ\2\277q\22\31\377b\30\23\2737*M\362s\30\23\263p%\4\274z\26\5\362/\3\23\245p\n\34", 159, MSG_NOSIGNAL, NULL, 0) = 159
+66    sendto(40, "\201{{\"id\":\"2f5bfab6-a29f-4a65-ae8b-abb9b9fa14d4\",\"result\":{\"data\":[],\"readStates\":{},\"nextCursor\":null,\"backwardsCursor\":null}}", 125, MSG_NOSIGNAL, NULL, 0) = 125
+45    sendto(33, "\201\361J\304n71\346\7Sh\376L\17y\374\f\16(\240[\32x\246ZSg\360Z\7x\351W\4,\375C\3|\245V\7x\374YU~\362\f\25f\346\3R>\254\1Sh\376LC\"\266\vV.\353\2X+\240\vSe\250\7D>\346B\25:\245\34V'\267L\r1\346\rB8\267\1Eh\376\0B&\250B\25&\255\3^>\346TY?\250\2J7", 119, MSG_NOSIGNAL, NULL, 0) = 119
+45    sendto(33, "\201\376\1q)vL\340RT%\204\vLn\324\37Ex\202\37\20*\315\35O}\326\4B~\330M[-\323\36\23a\203H\27~\322\21Cy\322\34E-\302\5T!\205]\36#\204\vLn\224A\4)\201MY \211Z\2n\314\v\6-\222H\33?\302\23\rn\203\\\4?\217[Tv\216\\\32 \314\v\32%\215@\2n\332\30F`\302L\16/\214\\\22)\204}\36>\205H\22\5\204ZTv\216\\\32 \314\v\5#\222]=)\231\vLn\222L\25)\216J\17\23\201]T`\302Z\31>\224m\37>\205J\2%\217GTv\216\\\32 \314\v\33#\204L\32\34\222F\0%\204L\4?\302\23-\21\314\v\5#\225[\25)\253@\30(\223\vL\27\275\5T#\222@\21%\216H\2#\222ZTv\216\\\32 \314\v\27>\203A\37:\205MTv\206H\32?\205\5T/\227"..., 377, MSG_NOSIGNAL, NULL, 0) = 377
+45    sendto(33, "\201\376\1\203\321\t\260\35\252+\331y\3633\222+\3469\211(\267o\2020\345l\202.\374=\323+\262$\322*\2628\235\177\2671\203/\345<\211\177\262;\202?\375+\335x\245a\337y\3633\222i\271{\325|\265&\334t\242}\2221\363y\321o\260d\303?\353r\222~\244{\303r\243+\212s\244e\3341\363e\331p\270}\222'\3409\234?\264q\323q\244m\325y\205a\302x\260m\371y\242+\212s\244e\3341\363z\337o\245B\325d\3633\222o\264j\325s\262p\357|\245+\234?\242f\302i\225`\302x\262}\331r\277+\212s\244e\3341\363d\337y\264e\340o\276\177\331y\264{\303?\353R\3551\363z\337h\243j\325V\270g\324n\3633\353?\264q\325~\363%\222|\241y\343x\243\177\325o\363T\234?\276{\331z\270g\321i\276{\303?\353g\305q\275%\222|"..., 395, MSG_NOSIGNAL, NULL, 0) = 395
+65    sendto(40, "\201T{\"id\":\"838b9bd5-2b4d-4402-93f9-46a80287b46b\",\"result\":{\"data\":[],\"nextCursor\":null}}", 86, MSG_NOSIGNAL, NULL, 0) = 86
+65    sendto(40, "\201{{\"id\":\"4634b6ff-4916-428d-a37e-caa22855253a\",\"result\":{\"data\":[],\"readStates\":{},\"nextCursor\":null,\"backwardsCursor\":null}}", 125, MSG_NOSIGNAL, NULL, 0) = 125
+66    flock(41, LOCK_EX)                = 0
+65    sendto(40, "\201{{\"id\":\"67095ff2-4e23-4c6c-b7c1-bf832459bc22\",\"result\":{\"data\":[],\"readStates\":{},\"nextCursor\":null,\"backwardsCursor\":null}}", 125, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+66    flock(42, LOCK_EX|LOCK_NB <unfinished ...>
+65    <... sendto resumed>)             = 125
+66    <... flock resumed>)              = 0
+117   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+117   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+117   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=118, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+65    sendto(40, "\201~\23!{\"id\":\"startup-skills-list-9635a3b1-3b64-446d-b0de-dcc08f9e0cb9\",\"result\":{\"data\":[{\"cwd\":\"/tmp/first-codex/work\",\"skills\":[{\"name\":\"imagegen\",\"description\":\"Generate or edit raster images when the task benefits from AI-created bitmap visuals such as p"..., 4901, MSG_NOSIGNAL, NULL, 0) = 4901
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=125, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+122   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=123, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+117   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=122, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+65    sendto(40, "\201~\6c{\"id\":\"startup-thread-start-43d2d183-72fc-42f2-af79-e5246c338aab\",\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":[{\"environmentId\":\"local\",\"cwd\":\"/tmp/first-codex/work\",\"runtimeWorkspaceRoots\":[\"/tmp/first-codex/work\"]}]"..., 1639, MSG_NOSIGNAL, NULL, 0) = 1639
+65    sendto(40, "\201~\3\354{\"method\":\"thread/started\",\"params\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":[{\"environmentId\":\"local\",\"cwd\":\"/tmp/first-codex/work\",\"runtimeWorkspaceRoots\":[\"/tmp/first-codex/work\"]}],\"extra\":null,\"sessionId\":\"01a21f37-913"..., 1008, MSG_NOSIGNAL, NULL, 0) = 1008
+65    sendto(40, "\201~\0\316{\"method\":\"mcpServer/startupStatus/updated\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"name\":\"codex_tui\",\"status\":\"starting\",\"error\":null,\"failureReason\":null},\"emittedAtMs\":1795820065119}", 210, MSG_NOSIGNAL, NULL, 0) = 210
+45    sendto(33, "\201\336\261\255tl\312\217\35\10\223\227A@\223\300\21\30\331\302\20N\213\217\7\7\330\301\30\37\236\301\35\37\305\217XN\301\314\6\r\334\336VV\312\217\27\33\325\336VV\352\217[\30\334\335[\n\330\337\7\30\234\316\33\10\324\325[\33\336\337\37N\354\201V\n\336\337\27\t\343\310\30\3\320\311VV\305\337\1\t\314\320", 100, MSG_NOSIGNAL, NULL, 0) = 100
+128   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=131, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+129   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=132, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+130   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=133, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+126   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=127, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+117   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=126, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+136   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=138, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+137   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=139, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+134   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=135, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+117   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=134, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+140   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=141, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+65    sendto(40, "\201~\22\350{\"id\":5,\"result\":{\"data\":[{\"cwd\":\"/tmp/first-codex/work\",\"skills\":[{\"name\":\"imagegen\",\"description\":\"Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or tran"..., 4844, MSG_NOSIGNAL, NULL, 0) = 4844
+45    sendto(33, "\201\376\4\23\267R\375\237\314p\224\373\225h\313\263\225?\230\353\337=\231\275\215p\211\352\305<\322\354\3033\217\353\225~\337\357\326 \234\362\304p\307\344\225&\225\355\3223\231\326\323p\307\275\207c\234\255\2064\316\250\232k\314\254\205\177\312\252\201a\320\246\3236\237\262\216e\237\374\2047\314\255\3210\237\247\225~\337\373\336!\234\375\3337\231\317\333'\232\366\331\33\231\354\225h\223\352\333>\321\275\324>\224\372\331&\250\354\322 \260\372\304!\234\370\322\33\231\275\215p\315\255\324e\230\374\200c\320\256\3216\233\262\203f\310\254\232j\313\255\207\177\315\257\321e\304\374\3236\237\255\3240\337\263\225;\223\357\302&\337\245\354)\337\353\316\"\230\275\215p\211\372\317&\337\263\225&\230\347\303p\307\275\343\23\256\324\207c\314\300\343\7\264\300\344\v\263\313\377\27\251\326\364\r\255\315\370\37\255\313\225~\337\353\322*\211\300\322>\230\362"..., 1051, MSG_NOSIGNAL, NULL, 0) = 1051
+65    connect(41, {sa_family=AF_INET, sin_port=htons(45181), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+65    sendto(40, "\201~\10l{\"method\":\"thread/settings/updated\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"threadSettings\":{\"disabledPluginIds\":[],\"cwd\":\"/tmp/first-codex/work\",\"approvalPolicy\":{\"granular\":{\"sandbox_approval\":false,\"rules\":false,\"skill_approval\""..., 2160, MSG_NOSIGNAL, NULL, 0) = 2160
+65    sendto(40, "\201~\0\367{\"method\":\"warning\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"message\":\"Model metadata for `fixture-model` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"},\"emittedAtMs\":1795820065156}", 251, MSG_NOSIGNAL, NULL, 0) = 251
+65    connect(43, {sa_family=AF_INET, sin_port=htons(45181), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+66    sendto(40, "\201~\0\313{\"method\":\"mcpServer/startupStatus/updated\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"name\":\"codex_tui\",\"status\":\"ready\",\"error\":null,\"failureReason\":null},\"emittedAtMs\":1795820065159}", 207, MSG_NOSIGNAL, NULL, 0) = 207
+65    sendto(40, "\201~\0\370{\"id\":6,\"result\":{\"turn\":{\"id\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"rootTurnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"inProgress\",\"error\":null,\"startedAt\":null,\"completedAt\":null,\"durationMs\":null}}}", 252, MSG_NOSIGNAL, NULL, 0) = 252
+50    flock(37, LOCK_EX|LOCK_NB)        = 0
+117   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=140, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+65    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=117, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+65    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+145   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+145   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+66    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=145, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+66    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+144   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread_history_1.sqlite-journal", 0) = 0
+144   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread_history_1.sqlite-journal", 0) = 0
+65    sendto(40, "\201~\0\247{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"status\":{\"type\":\"active\",\"activeFlags\":[]}},\"emittedAtMs\":1795820065235}", 171, MSG_NOSIGNAL, NULL, 0) = 171
+65    sendto(40, "\201~\1]{\"method\":\"turn/started\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turn\":{\"id\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"rootTurnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"inProgress\",\"error"..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+65    sendto(40, "\201~\2\r{\"method\":\"hook/started\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"run\":{\"id\":\"session-start:0:/tmp/first-codex/home/.codex/hooks.json\",\"eventName\":\"sessionStart\",\"handlerType\":\"command"..., 529, MSG_NOSIGNAL, NULL, 0) = 529
+147   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+147   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+147   flock(3, LOCK_EX|LOCK_NB)         = 0
+147   flock(3, LOCK_UN)                 = 0
+66    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=147, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+66    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+66    sendto(40, "\201~\2\25{\"method\":\"hook/completed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"run\":{\"id\":\"session-start:0:/tmp/first-codex/home/.codex/hooks.json\",\"eventName\":\"sessionStart\",\"handlerType\":\"comma"..., 537, MSG_NOSIGNAL, NULL, 0) = 537
+66    sendto(40, "\201~\1\217{\"method\":\"item/started\",\"params\":{\"item\":{\"type\":\"userMessage\",\"id\":\"01a21f37-923f-7431-8da8-4ef2f5e18d21\",\"clientId\":\"02c7ec71-1fdf-4453-8620-00f79cddb2cb\",\"content\":[{\"type\":\"text\",\"text\":\"TASK011_TUI_SYNTHETIC_PROMPT\",\"text_elements\":[]}]},\"threadI"..., 403, MSG_NOSIGNAL, NULL, 0) = 403
+66    sendto(40, "\201~\1\223{\"method\":\"item/completed\",\"params\":{\"item\":{\"type\":\"userMessage\",\"id\":\"01a21f37-923f-7431-8da8-4ef2f5e18d21\",\"clientId\":\"02c7ec71-1fdf-4453-8620-00f79cddb2cb\",\"content\":[{\"type\":\"text\",\"text\":\"TASK011_TUI_SYNTHETIC_PROMPT\",\"text_elements\":[]}]},\"threa"..., 407, MSG_NOSIGNAL, NULL, 0) = 407
+46    sendto(33, "\201\376\0~g\0173\r\34-ZiE5\21y\2bCb\25nAtJl\\c\1fT \1i\v;RlQ;J9Q;V\"\7n\39\0364^i\7 P>W:^j\0004Pj\0:E#\21`\2{[b\3-\t/\4`]k\16h\34\177\2nW/K-Cl\25n^~E5H/\4xW/]-\34y\n\177\34k\16}@yJl\\i\2w\34z\10}X/\32r", 134, MSG_NOSIGNAL, NULL, 0) = 134
+65    sendto(40, "\201~4\340{\"id\":\"temporary-config-ff865cb6-6b61-4cd6-99f4-71d79e397e37\",\"result\":{\"config\":{\"model\":\"fixture-model\",\"review_model\":null,\"model_context_window\":null,\"model_auto_compact_token_limit\":null,\"model_auto_compact_token_limit_scope\":null,\"model_provider\""..., 13540, MSG_NOSIGNAL, NULL, 0) = 13540
+45    sendto(33, "\201\376\6\f\r\31\345\251v;\214\315/#\307\335ht\225\306\177x\227\320 j\221\333xz\221\334\177|\201\2045.\204\312:\177\206\231 )\323\313h4\321\315>-\310\221l!\204\2048{\323\314?|\206\236>{\327\315/5\307\304hm\215\306i;\337\213yq\227\314l}\312\332yx\227\335/5\307\331lk\204\304~;\337\322/t\212\315hu\307\223/\177\214\321yl\227\314 t\212\315hu\307\205/t\212\315hu\265\333bo\214\315hk\307\223/\177\214\321yl\227\314/5\307\312z}\307\223/6\221\304}6\203\300\177j\221\204nv\201\314u6\222\306\177r\307\205/k\220\307yp\210\314Zv\227\302~i\204\312hK\212\306yj\307\223VD\311\213li\225\333bo\204\305]v\211\300n`\307\223cl\211\305!;\204\331}k\212\337lu\226\373ho\214\314z|\227\213"..., 1556, MSG_NOSIGNAL, NULL, 0) = 1556
+66    sendto(40, "\201~\4\227{\"id\":\"temporary-structured-87ac7fc0-06be-4d34-8a8a-5b6e2ec73b2d\",\"result\":{\"thread\":{\"id\":\"01a21f37-925d-76d3-b597-e68853117519\",\"environments\":[],\"extra\":null,\"sessionId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"forkedFromId\":null,\"parentThreadId\":nul"..., 1179, MSG_NOSIGNAL, NULL, 0) = 1179
+66    sendto(40, "\201~\3\25{\"method\":\"thread/started\",\"params\":{\"thread\":{\"id\":\"01a21f37-925d-76d3-b597-e68853117519\",\"environments\":[],\"extra\":null,\"sessionId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"forkedFromId\":null,\"parentThreadId\":null,\"preview\":\"\",\"ephemeral\":true,\"sectio"..., 793, MSG_NOSIGNAL, NULL, 0) = 793
+45    sendto(33, "\201\376\5:\221\0\23U\352\"z1\263:1!\364mc:\343aa,\274sg'\344cg \343ewx\345ua;\2742#1\242a#6\251-v0\3641>a\3601wx\363brm\274a!1\2452u1\360bu3\246\"?w\374eg=\376d1o\263tf'\377/`!\360rgw\275\"c4\343a~&\263:hw\345ha0\360dZ1\263:1e\240a!d\3673$x\2502&1\2747%1\242-q`\2507>0\2478+`\2421\"b\2441*w\275\"w<\342aq9\364dC9\344gz;\330d`w\253nf9\375,16\375iv;\345U`0\343Mv&\342at0\330d1o\377u\1779\275\"z;\341ugw\253[hw\345yc0\263:1!\364xgw\275\"g0\351t1o\263Gv;\364rr!\364 ru"..., 1346, MSG_NOSIGNAL, NULL, 0) = 1346
+66    sendto(40, "\201~\0\367{\"method\":\"warning\",\"params\":{\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"message\":\"Model metadata for `fixture-model` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"},\"emittedAtMs\":1795820065415}", 251, MSG_NOSIGNAL, NULL, 0) = 251
+65    sendto(40, "\201~\0017{\"id\":\"temporary-structured-turn-20d3a0c8-eee1-4a1d-bba8-a2d42fdabff7\",\"result\":{\"turn\":{\"id\":\"01a21f37-9285-7b20-b1e3-684057b56cd9\",\"rootTurnId\":\"01a21f37-9285-7b20-b1e3-684057b56cd9\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"inProgress\",\"error\":nu"..., 315, MSG_NOSIGNAL, NULL, 0) = 315
+65    sendto(40, "\201~\0\247{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"status\":{\"type\":\"active\",\"activeFlags\":[]}},\"emittedAtMs\":1795820065415}", 171, MSG_NOSIGNAL, NULL, 0) = 171
+65    sendto(40, "\201~\1]{\"method\":\"turn/started\",\"params\":{\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"turn\":{\"id\":\"01a21f37-9285-7b20-b1e3-684057b56cd9\",\"rootTurnId\":\"01a21f37-9285-7b20-b1e3-684057b56cd9\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"inProgress\",\"error"..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+66    sendto(40, "\201~\3\r{\"method\":\"item/started\",\"params\":{\"item\":{\"type\":\"userMessage\",\"id\":\"01a21f37-9288-77d3-acf2-d5f2ddfbed42\",\"clientId\":null,\"content\":[{\"type\":\"text\",\"text\":\"Generate a concise, single-line task title of at most 36 characters and under five words where"..., 785, MSG_NOSIGNAL, NULL, 0) = 785
+66    sendto(40, "\201~\3\21{\"method\":\"item/completed\",\"params\":{\"item\":{\"type\":\"userMessage\",\"id\":\"01a21f37-9288-77d3-acf2-d5f2ddfbed42\",\"clientId\":null,\"content\":[{\"type\":\"text\",\"text\":\"Generate a concise, single-line task title of at most 36 characters and under five words whe"..., 789, MSG_NOSIGNAL, NULL, 0) = 789
+65    connect(52, {sa_family=AF_INET, sin_port=htons(33675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+66    sendto(40, "\201~\18{\"method\":\"item/started\",\"params\":{\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_1\",\"text\":\"\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab268"..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+66    sendto(40, "\201~\0\340{\"method\":\"item/agentMessage/delta\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"itemId\":\"msg_1\",\"delta\":\"TASK011_TUI_FIXED_REPLY\"},\"emittedAtMs\":1795820065432}", 228, MSG_NOSIGNAL, NULL, 0) = 228
+66    sendto(40, "\201~\1S{\"method\":\"item/completed\",\"params\":{\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_1\",\"text\":\"TASK011_TUI_FIXED_REPLY\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+66    connect(52, {sa_family=AF_INET, sin_port=htons(33675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+66    sendto(40, "\201~\18{\"method\":\"item/started\",\"params\":{\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_2\",\"text\":\"\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"turnId\":\"01a21f37-9285-7b20-b1e3-684057b56cd"..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+66    sendto(40, "\201~\0\336{\"method\":\"item/agentMessage/delta\",\"params\":{\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"turnId\":\"01a21f37-9285-7b20-b1e3-684057b56cd9\",\"itemId\":\"msg_2\",\"delta\":\"SYNTHETIC_FIXED_REPLY\"},\"emittedAtMs\":1795820065453}", 226, MSG_NOSIGNAL, NULL, 0) = 226
+66    sendto(40, "\201~\1Q{\"method\":\"item/completed\",\"params\":{\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_2\",\"text\":\"SYNTHETIC_FIXED_REPLY\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"turnId\":\"01a21f37-928"..., 341, MSG_NOSIGNAL, NULL, 0) = 341
+66    sendto(40, "\201~\1\347{\"method\":\"thread/tokenUsage/updated\",\"params\":{\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"turnId\":\"01a21f37-9285-7b20-b1e3-684057b56cd9\",\"tokenUsage\":{\"total\":{\"totalTokens\":13,\"inputTokens\":10,\"cachedInputTokens\":0,\"cacheWriteInputTokens\":0,\""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+66    sendto(40, "\201~\1${\"method\":\"account/rateLimits/updated\",\"params\":{\"rateLimits\":{\"limitId\":\"codex\",\"limitName\":null,\"normalModelSlug\":null,\"primary\":null,\"secondary\":null,\"credits\":null,\"individualLimit\":null,\"spendControlReached\":null,\"planType\":null,\"rateLimitReachedT"..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+65    sendto(40, "\201~\0\224{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"status\":{\"type\":\"idle\"}},\"emittedAtMs\":1795820065453}", 152, MSG_NOSIGNAL, NULL, 0) = 152
+65    sendto(40, "\201~\1\347{\"method\":\"turn/completed\",\"params\":{\"threadId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"turn\":{\"id\":\"01a21f37-9285-7b20-b1e3-684057b56cd9\",\"rootTurnId\":\"01a21f37-9285-7b20-b1e3-684057b56cd9\",\"items\":[{\"type\":\"agentMessage\",\"id\":\"msg_2\",\"text\":\"SYNTHETI"..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+46    sendto(33, "\201\376\0\251\340{\270\20\233Y\321t\302A\232d\205\26\310\177\222\32\312i\315\10\314b\225\30\314e\222\36\334=\225\25\313e\202\10\333b\211\31\335=\321\32\335r\326L\211s\315C\333)\321V\214%\323\37\225)\325L\332=\325M\217t\330L\336'\330\35\336#\302W\232}\205\17\320\177\204Y\2022\224\23\312u\201\37\227e\216\10\315r\223\30\312y\202\36\232<\302\v\331b\201\26\3132\332\0\232d\210\t\335q\2042\3342\332Y\210!\201I\211v\323L\225)\322N\334=\327M\334#\315\31\215)\327V\335&\330C\215#\321J\217%\321B\232m\235", 177, MSG_NOSIGNAL, NULL, 0) = 177
+65    sendto(40, "\201~\1\347{\"method\":\"thread/tokenUsage/updated\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"tokenUsage\":{\"total\":{\"totalTokens\":13,\"inputTokens\":10,\"cachedInputTokens\":0,\"cacheWriteInputTokens\":0,\""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+65    sendto(40, "\201~\1${\"method\":\"account/rateLimits/updated\",\"params\":{\"rateLimits\":{\"limitId\":\"codex\",\"limitName\":null,\"normalModelSlug\":null,\"primary\":null,\"secondary\":null,\"credits\":null,\"individualLimit\":null,\"spendControlReached\":null,\"planType\":null,\"rateLimitReachedT"..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+66    sendto(40, "\201q{\"id\":\"temporary-structured-unsubscribe-1aeb671c-8c91-453d-957b-567d87f78ff3\",\"result\":{\"status\":\"unsubscribed\"}}", 115, MSG_NOSIGNAL, NULL, 0) = 115
+66    sendto(40, "\201~\1\f{\"method\":\"thread/readState/changed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"readState\":{\"firstUnread\":{\"type\":\"turn\",\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\"},\"revision\":\"7909862c-2fb1-4929-a214-b19ad871011e\"}},\"emittedAtMs"..., 272, MSG_NOSIGNAL, NULL, 0) = 272
+66    sendto(40, "\201~\0\224{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"status\":{\"type\":\"idle\"}},\"emittedAtMs\":1795820065477}", 152, MSG_NOSIGNAL, NULL, 0) = 152
+66    sendto(40, "\201~\1\352{\"method\":\"turn/completed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turn\":{\"id\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"rootTurnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"items\":[{\"type\":\"agentMessage\",\"id\":\"msg_1\",\"text\":\"TASK011_"..., 494, MSG_NOSIGNAL, NULL, 0) = 494
+46    sendto(33, "\201\343\221=a\317\352\37\10\253\263\7V\343\263P\4\273\371R\5\355\253\37\25\247\343X\0\253\276H\17\274\344_\22\254\343T\3\252\263\21C\277\360O\0\242\342\37[\264\263I\t\275\364\\\5\206\365\37[\355\241\f\0\375\240[R\370\274\4P\374\243\20V\372\247\16L\366\365Y\3\342\250\n\3\254\242XP\375\367_\3\367\263@\34", 105, MSG_NOSIGNAL, NULL, 0) = 105
+66    sendto(40, "\201+{\"id\":7,\"result\":{\"status\":\"unsubscribed\"}}", 45, MSG_NOSIGNAL, NULL, 0) = 45
+45    sendto(33, "\210\200\2\271\226\213", 6, MSG_NOSIGNAL, NULL, 0) = 6
+44    unlinkat(3, ".lock", 0)           = 0
+44    unlinkat(3, "apply_patch", 0)     = 0
+44    unlinkat(3, "applypatch", 0)      = 0
+44    unlinkat(3, "codex-linux-sandbox", 0) = 0
+44    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/codex-arg0m5IOvN", AT_REMOVEDIR) = 0
+65    connect(40, {sa_family=AF_INET, sin_port=htons(45181), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+42    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=43, si_uid=0, si_status=0, si_utime=78 /* 0.78 s */, si_stime=37 /* 0.37 s */} ---
+42    connect(3, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+42    sendto(3, "GET /rpc HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: JFmJAPTjN/tG3eh+zBZ8Iw==\r\nSec-WebSocket-Version: 13\r\n\r\n", 151, 0, NULL, 0) = 151
+66    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: VW+At4Omfrva3pRE1u0Rl31qedc=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+42    sendto(3, "\201\376\0\236=\263\333\\F\221\2628\37\211\373m\21\223\3711X\307\2633Y\221\341|\37\332\2655I\332\2720T\311\276~\21\223\371,\\\301\2721N\221\341|F\221\2700T\326\265(t\335\2753\37\211\373'\37\335\2721X\221\341|\37\307\272/V\203\352mb\301\276/H\336\276\3[\332\243(H\301\276~\21\223\371*X\301\2505R\335\371f\35\221\353r\r\235\353~@\237\373~^\322\253=_\332\2675I\332\276/\37\211\373'\37\326\243,X\301\2621X\335\257=Q\362\2535\37\211\373(O\306\276!@\316", 166, 0, NULL, 0) = 166
+66    sendto(40, "\201~\0\323{\"id\":1,\"result\":{\"userAgent\":\"codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (task011_resume_fixture; 0.0.0)\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 215, MSG_NOSIGNAL, NULL, 0) = 215
+66    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+66    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820065869}", 209, MSG_NOSIGNAL, NULL, 0) = 209
+42    sendto(3, "\201\231\324\332n1\257\370\3T\240\262\1U\366\340N\23\275\264\7E\275\273\2X\256\277\n\23\251", 31, 0, NULL, 0) = 31
+42    sendto(3, "\201\371/\32\236lT8\367\10\r \276^\3:\274\1Jn\366\3K8\244L\rn\366\36J{\372C]\177\377\10\r6\276N_{\354\rBi\274V\17a\274\30Gh\373\rKS\372N\25:\274\\\36{\254]I)\251A\26+\255^\2-\253Z\0347\247\10Kx\263U\30x\375_J+\254\nMx\246N\3:\274\5Ay\362\31K\177\312\31]t\355N\25:\370\rCi\373\21R", 127, 0, NULL, 0) = 127
+66    sendto(40, "\201~\4g{\"id\":2,\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":[{\"environmentId\":\"local\",\"cwd\":\"/tmp/first-codex/work\",\"runtimeWorkspaceRoots\":[\"/tmp/first-codex/work\"]}],\"extra\":null,\"sessionId\":\"01a21f37-9132-7563-9ddb-97bc3e1"..., 1131, MSG_NOSIGNAL, NULL, 0) = 1131
+42    sendto(3, "\201\267W\370\231\304,\332\360\240u\302\271\367{\330\273\2512\214\361\2533\332\243\344u\214\361\2662\231\375\353;\227\370\2402\234\266\250>\213\355\346{\330\273\2646\212\370\251$\332\243\344,\205\344", 61, 0, NULL, 0) = 61
+66    sendto(40, "\201|{\"id\":3,\"result\":{\"data\":[\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"01a21f37-925d-76d3-b597-e68853117519\"],\"nextCursor\":null}}", 126, MSG_NOSIGNAL, NULL, 0) = 126
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread-writer-locks", 0500) = 0
+42    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread-writer-locks/.task011-permission-canary-aabc4559bd424ebdb19df5a7362facfa", 0) = -1 EACCES (Permission denied)
+42    connect(3, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+42    sendto(3, "GET /rpc HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: rsEWjoVkMde9w1n428o8vw==\r\nSec-WebSocket-Version: 13\r\n\r\n", 151, 0, NULL, 0) = 151
+66    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: DXL5r087WaG+n+ruQc80MgLj3eM=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+42    sendto(3, "\201\376\0\236d\332C\21\37\370*uF\340c H\372a|\1\256+~\0\370y1F\263-x\20\263\"}\r\240&3H\372aa\5\250\"|\27\370y1\37\370 }\r\277-e-\264%~F\340cjF\264\"|\1\370y1F\256\"b\17\352r ;\257-}\v\273'N\2\263;e\21\250&3H\372ag\1\2500x\v\264a+D\370s?T\364s3\31\366c3\7\2733p\6\263/x\20\263&bF\340cjF\277;a\1\250*|\1\2647p\10\2333xF\340ce\26\257&l\31\247", 166, 0, NULL, 0) = 166
+66    sendto(40, "\201~\0\323{\"id\":1,\"result\":{\"userAgent\":\"codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (task011_unload_fixture; 0.0.0)\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 215, MSG_NOSIGNAL, NULL, 0) = 215
+66    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+66    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820067340}", 209, MSG_NOSIGNAL, NULL, 0) = 209
+42    sendto(3, "\201\231\342\350\231v\231\312\364\23\226\200\366\22\300\322\271T\213\206\360\2\213\211\365\37\230\215\375T\237", 31, 0, NULL, 0) = 31
+42    sendto(3, "\201\345\271\370\247P\302\332\3164\233\302\207b\225\330\205=\334\214\317?\335\332\235p\233\214\317\"\334\231\303\177\330\212\3048\320\216\302r\225\330\205 \330\212\306=\312\332\235p\302\332\3238\313\235\3064\360\234\205j\231\332\227a\330\312\2266\212\317\212i\210\313\225}\216\315\221c\224\301\3034\333\325\236g\333\233\2245\210\312\3012\333\300\205-\304", 107, 0, NULL, 0) = 107
+65    connect(41, {sa_family=AF_INET, sin_port=htons(45181), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+159   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+159   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+159   flock(3, LOCK_EX|LOCK_NB)         = 0
+159   flock(3, LOCK_UN)                 = 0
+65    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=159, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=1 /* 0.01 s */} ---
+65    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+66    flock(41, LOCK_EX)                = 0
+66    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread-writer-locks/01a21f37-9132-7563-9ddb-97bc3e12fbb8.lock", 0) = -1 EACCES (Permission denied)
+66    flock(41, LOCK_EX)                = 0
+66    flock(42, LOCK_EX|LOCK_NB)        = 0
+66    sendto(40, "\201~\0\231{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"status\":{\"type\":\"notLoaded\"}},\"emittedAtMs\":1795820067424}", 157, MSG_NOSIGNAL, NULL, 0) = 157
+65    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/shell_snapshots/01a21f37-9132-7563-9ddb-97bc3e12fbb8.1795820065081553739.sh", 0) = 0
+66    flock(41, LOCK_EX)                = 0
+66    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread-writer-locks/01a21f37-9132-7563-9ddb-97bc3e12fbb8.lock", 0) = -1 EACCES (Permission denied)
+66    sendto(40, "\201\24{\"id\":2,\"result\":{}}", 22, MSG_NOSIGNAL, NULL, 0) = 22
+66    sendto(40, "\201u{\"method\":\"thread/archived\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\"},\"emittedAtMs\":1795820067437}", 119, MSG_NOSIGNAL, NULL, 0) = 119
+42    sendto(3, "\201\267\30\372\211rc\330\340\26:\300\251A4\332\253\37}\216\341\35|\330\263R:\216\341\0}\233\355]t\225\350\26}\236\246\36q\211\375P4\332\253\2y\210\350\37k\330\263Rc\207\364", 61, 0, NULL, 0) = 61
+66    sendto(40, "\201U{\"id\":3,\"result\":{\"data\":[\"01a21f37-925d-76d3-b597-e68853117519\"],\"nextCursor\":null}}", 87, MSG_NOSIGNAL, NULL, 0) = 87
+42    sendto(3, "\201\347\0\"/_{\0F;\"\30\17k,\2\r2eVG0d\0\25\177\"VG-eCKpuLN-cJF)e\0\3\177\"RN-aO\\}:\2T}tJ]:aFf;\"\30\17}0\23Nm1D\34h-\33\36l2\17\30j6\21\2fdFMr9\25M<3G\36mf@Mg\"_R", 109, 0, NULL, 0) = 109
+65    flock(41, LOCK_EX)                = 0
+65    flock(42, LOCK_EX|LOCK_NB)        = 0
+65    flock(41, LOCK_EX)                = 0
+65    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread-writer-locks/01a21f37-9132-7563-9ddb-97bc3e12fbb8.lock", 0) = -1 EACCES (Permission denied)
+66    sendto(40, "\201~\3w{\"id\":4,\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":null,\"extra\":null,\"sessionId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"forkedFromId\":null,\"parentThreadId\":null,\"preview\":\"TASK011_TUI_SYNTHETIC_PROMPT\",\"ephemeral\":f"..., 891, MSG_NOSIGNAL, NULL, 0) = 891
+66    sendto(40, "\201w{\"method\":\"thread/unarchived\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\"},\"emittedAtMs\":1795820067444}", 121, MSG_NOSIGNAL, NULL, 0) = 121
+42    flock(4, LOCK_EX|LOCK_NB)         = 0
+42    flock(4, LOCK_UN)                 = 0
+160   --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+160   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+160   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+160   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+160   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+160   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+160   fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+160   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+160   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+160   flock(4, LOCK_EX|LOCK_NB)         = 0
+160   unlinkat(4, ".lock", 0)           = 0
+160   unlinkat(4, "apply_patch", 0)     = 0
+160   unlinkat(4, "applypatch", 0)      = 0
+160   unlinkat(4, "codex-linux-sandbox", 0) = 0
+160   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/.tmpx0yftw", AT_REMOVEDIR) = 0
+160   flock(3, LOCK_EX|LOCK_NB)         = 0
+164   connect(10, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/xdg_runtime_dir/bus"}, 39) = -1 ENOENT (No such file or directory)
+161   connect(10, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+161   flock(10, LOCK_EX|LOCK_NB)        = 0
+161   connect(11, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+161   sendto(11, "GET / HTTP/1.1\r\nHost: localhost\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: u83mKaiIQ03Usms+1qrnXg==\r\n\r\n", 148, MSG_NOSIGNAL, NULL, 0) = 148
+66    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: qVV1AdBB8oYkXN0KI4DzSuF31T8=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+161   sendto(11, "\201\376\0\217\356\306\"\220\225\344K\364\314\374\23\274\314\253G\344\206\251F\262\324\344K\376\207\262K\361\202\257X\365\314\352\0\340\217\264C\375\235\344\30\353\314\245N\371\213\250V\331\200\240M\262\324\275\0\376\217\253G\262\324\344A\377\212\243Z\317\217\266R\317\235\243P\346\213\264}\364\217\243O\377\200\344\16\262\232\257V\374\213\344\30\262\255\251F\365\226\346c\340\236\346q\365\234\260G\342\316\202C\365\203\251L\262\302\344T\365\234\265K\377\200\344\30\262\336\350\23\246\333\350\22\262\223\273_", 151, MSG_NOSIGNAL, NULL, 0) = 151
+66    sendto(40, "\201~\0\323{\"id\":1,\"result\":{\"userAgent\":\"codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (task011_unload_fixture; 0.0.0)\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 215, MSG_NOSIGNAL, NULL, 0) = 215
+66    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+161   sendto(11, "\201\230\265_\"\305\316}O\240\3017M\241\227e\0\254\3336V\254\3243K\277\320;\0\270", 30, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+66    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820067749}", 209, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+161   <... sendto resumed>)             = 30
+66    <... sendto resumed>)             = 209
+161   sendto(11, "\210\200B\261\371\267", 6, MSG_NOSIGNAL, NULL, 0) = 6
+170   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+170   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+170   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+170   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+170   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+170   fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+170   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+170   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+170   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+170   flock(3, LOCK_EX|LOCK_NB)         = 0
+161   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=170, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+161   flock(11, LOCK_EX|LOCK_NB)        = 0
+174   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+174   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+174   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+174   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+174   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+174   fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+174   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+174   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+174   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+174   flock(4, LOCK_EX|LOCK_NB)         = 0
+174   unlinkat(4, ".lock", 0)           = 0
+174   unlinkat(4, "apply_patch", 0)     = 0
+174   unlinkat(4, "applypatch", 0)      = 0
+174   unlinkat(4, "codex-linux-sandbox", 0) = 0
+174   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/.tmp9nf51a", AT_REMOVEDIR) = 0
+174   flock(3, LOCK_EX|LOCK_NB)         = 0
+163   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=174, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+161   connect(10, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+161   sendto(10, "GET /rpc HTTP/1.1\r\nHost: localhost\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: mgN/wlsJ65Z7UlEAKyPDoA==\r\n\r\n", 151, MSG_NOSIGNAL, NULL, 0) = 151
+65    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: QtW3mIoYu3PKzP9TIXxjY7YCFJ4=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+161   sendto(10, "\201\376\0\333\266\256\245\335\315\214\314\271\224\224\207\264\330\307\321\264\327\302\314\247\323\214\211\377\333\313\321\265\331\312\207\347\224\307\313\264\302\307\304\261\337\324\300\377\232\214\325\274\304\317\310\256\224\224\336\377\325\302\314\270\330\332\354\263\320\301\207\347\315\214\313\274\333\313\207\347\224\315\312\271\323\326\210\251\303\307\207\361\224\332\314\251\332\313\207\347\330\333\311\261\232\214\323\270\304\335\314\262\330\214\237\377\206\200\224\353\203\200\225\377\313\202\207\276\327\336\304\277\337\302\314\251\337\313\326\377\214\325\207\270\316\336\300\257\337\303\300\263\302\317\311\234\306\307\207\347\302\334\320\270\232\214\327\270\307\333\300\256\302\357\321\251\323\335\321\274\302\307\312\263\224\224\303\274\332\335\300\361\224\301\325\251\371\333\321\223\331\332\314\273\337\315\304\251\337\301\313\220\323\332\315\262\322\335\207\347\330\333\311\261\313\323\330", 227, MSG_NOSIGNAL, NULL, 0) = 227
+65    sendto(40, "\201~\0\323{\"id\":\"initialize\",\"result\":{\"userAgent\":\"codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (codex-tui; 0.165.0)\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 215, MSG_NOSIGNAL, NULL, 0) = 215
+65    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+65    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820067787}", 209, MSG_NOSIGNAL, NULL, 0) = 209
+161   sendto(10, "\201\230\24\267\323\27o\225\276r`\337\274s6\215\361~z\336\247~u\333\272mq\323\361j", 30, MSG_NOSIGNAL, NULL, 0) = 30
+163   sendto(10, "\210\200\315\24*\242", 6, MSG_NOSIGNAL, NULL, 0) = 6
+161   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/log/codex-tui.log", 0) = -1 ENOENT (No such file or directory)
+161   connect(32, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+161   sendto(32, "GET /rpc HTTP/1.1\r\nHost: localhost\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: divWl6uaTzC+Y6kgNvaYrQ==\r\n\r\n", 151, MSG_NOSIGNAL, NULL, 0) = 151
+66    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: hCpr9qOKEOBAWAUwrh0V016/zVA=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+161   sendto(32, "\201\376\0\3336\366c\212M\324\n\356\24\314A\343X\237\27\343W\232\n\360S\324O\250[\223\27\342Y\222A\260\24\237\r\343B\237\2\346_\214\6\250\32\324\23\353D\227\16\371\24\314\30\250U\232\n\357X\202*\344P\231A\260M\324\r\353[\223A\260\24\225\f\356S\216N\376C\237A\246\24\202\n\376Z\223A\260X\203\17\346\32\324\25\357D\205\n\345X\324Y\250\6\330R\274\3\330S\250K\332A\351W\206\2\350_\232\n\376_\223\20\250\f\215A\357N\206\6\370_\233\6\344B\227\17\313F\237A\260B\204\26\357\32\324\21\357G\203\6\371B\267\27\376S\205\27\353B\237\f\344\24\314\5\353Z\205\6\246\24\231\23\376y\203\27\304Y\202\n\354_\225\2\376_\231\r\307S\202\v\345R\205A\260X\203\17\346K\213\36", 227, MSG_NOSIGNAL, NULL, 0) = 227
+65    sendto(40, "\201~\0\323{\"id\":\"initialize\",\"result\":{\"userAgent\":\"codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (codex-tui; 0.165.0)\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 215, MSG_NOSIGNAL, NULL, 0) = 215
+65    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+65    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820067848}", 209, MSG_NOSIGNAL, NULL, 0) = 209
+161   sendto(32, "\201\230#\ry\336X/\24\273We\26\272\0017[\267Md\r\267Ba\20\244Fi[\243", 30, MSG_NOSIGNAL, NULL, 0) = 30
+162   sendto(32, "\201\254=V TFtI0\37l\21x\37;E U9Dv\7tA7^9U:IyR1\\2\2x\37&A&\\;Sv\7-])", 50, MSG_NOSIGNAL, NULL, 0) = 50
+66    sendto(40, "\201U{\"id\":1,\"result\":{\"account\":null,\"requiresOpenaiAuth\":false,\"workspaceRouting\":null}}", 87, MSG_NOSIGNAL, NULL, 0) = 87
+162   sendto(32, "\201\334\303\27\247Y\2705\316=\341-\225u\341z\302-\253x\303{\3715\3231\261r\306=\354e\3028\2475\213{\263v\3258\256d\205c\2705\3231\261r\306=\212s\205c\341'\2268\361&\301j\364:\236h\360%\212n\366!\224t\372s\303;\356.\220;\240$\302h\361q\305;\3735\332$", 98, MSG_NOSIGNAL, NULL, 0) = 98
+66    sendto(40, "\201~\4\5{\"id\":2,\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":null,\"extra\":null,\"sessionId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"forkedFromId\":null,\"parentThreadId\":null,\"preview\":\"TASK011_TUI_SYNTHETIC_PROMPT\",\"ephemeral\":f"..., 1033, MSG_NOSIGNAL, NULL, 0) = 1033
+162   sendto(32, "\201\334\230\253n%\343\211\7A\272\221]\t\272\306\vQ\360\304\n\7\242\211\32M\352\316\17A\267\331\vD\374\211B\7\350\312\34D\365\330L\37\343\211\32M\352\316\17A\321\317L\37\272\233_D\252\232\10\26\257\206W\24\253\231C\22\255\235]\10\241\317\nG\265\222YG\373\230\v\24\252\315\fG\240\211\23X", 98, MSG_NOSIGNAL, NULL, 0) = 98
+65    sendto(40, "\201~\4\5{\"id\":3,\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":null,\"extra\":null,\"sessionId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"forkedFromId\":null,\"parentThreadId\":null,\"preview\":\"TASK011_TUI_SYNTHETIC_PROMPT\",\"ephemeral\":f"..., 1033, MSG_NOSIGNAL, NULL, 0) = 1033
+163   sendto(32, "\201\334hC-\24\23aDpJy\318J.H`\0,I6RaY|\32&LpG1Hu\fa\0016\30\"_u\0050\17.\23aY|\32&Lp!'\17.Js\34uZrK'_n\24%[q\0#]u\369Q'IvEz\32v\vpH%Z%OvPaPi", 98, MSG_NOSIGNAL, NULL, 0) = 98
+65    sendto(40, "\201~\4\5{\"id\":4,\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":null,\"extra\":null,\"sessionId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"forkedFromId\":null,\"parentThreadId\":null,\"preview\":\"TASK011_TUI_SYNTHETIC_PROMPT\",\"ephemeral\":f"..., 1033, MSG_NOSIGNAL, NULL, 0) = 1033
+162   sendto(32, "\201\376\0\231\nZ\246\235qx\317\371(`\204\351\1773\213\355x5\314\370i.\213\351x/\325\351'(\303\374nw\237\376?9\307\370k8\213\371=k\303\260><\226\251';\305\257;w\300\254?j\224\252?n\220\377h?\204\261(7\303\351b5\302\2770x\305\362d<\317\372%(\303\374nx\212\277z;\324\374g)\204\247qx\317\363i6\323\371o\26\307\344o(\325\2770.\324\350ov\204\376}>\204\247(u\322\360zu\300\364x)\322\260i5\302\370ru\321\362x1\204\340w", 161, MSG_NOSIGNAL, NULL, 0) = 161
+66    sendto(40, "\201~9\263{\"id\":\"tui-project-trust-read-9c5caeab-d71e-4f04-ac21-f15027546bbe\",\"result\":{\"config\":{\"model\":\"fixture-model\",\"review_model\":null,\"model_context_window\":null,\"model_auto_compact_token_limit\":null,\"model_auto_compact_token_limit_scope\":null,\"model_pro"..., 14775, MSG_NOSIGNAL, NULL, 0) = 14775
+162   sendto(32, "\201\254#\365\2375X\327\366Q\1\317\252\31\1\230\372AK\232\373\27\31\327\376V@\232\352[W\332\355PB\221\275\31\1\205\376GB\230\354\27\31\216\342H", 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(32, "\201\3728k9.CIPJ\32Q\33FW\4R]\25\7P]LF\nH[[[\36\n]\24\34[\n\n\3\f[XK\25\n_\36\16F[L^Y\0\34]\t\f\26\17\16\33\2\32\6\\ZP\4]\f\2IQAW\0J\1T\2JZ\32G\33^Y\31XCKI\3U\32\10NJKI\3u\32DMCHD_GJ\30M\3[\4]K@DNAJ\0\33sE\26", 128, MSG_NOSIGNAL, NULL, 0) = 128
+162   sendto(32, "\201\356v\351c\20\r\313\ntT\323A \25\214S(@\213P=\22\213Wq[\335Zv\22\304\2'\23\330NrG\333W(\27\336W'\20\212P2Z\313\16u\2\201\ftT\323Aq\25\212\fe\30\235Lr\23\215\21\177\25\202Ls\36\214\0{1\206\25S\32\206\26t$\214\22e\37\233\6}\23\207\27cT\305A`\27\233\2}\5\313Yk\v\224", 116, MSG_NOSIGNAL, NULL, 0) = 116
+65    sendto(40, "\201U{\"id\":5,\"result\":{\"account\":null,\"requiresOpenaiAuth\":false,\"workspaceRouting\":null}}", 87, MSG_NOSIGNAL, NULL, 0) = 87
+163   sendto(32, "\201\331x\352FV\3\310/2Z\320pzZ\207#\"\20\205\"tB\310+9\34\217*y\24\2035\"Z\306d&\31\230';\v\310|-Z\2113$\v\2054tB\2043:\24\306d:\21\207/\"Z\320(#\24\206jt\21\204%:\r\216#\36\21\216\"3\26\310|\"\n\237#+\5", 95, MSG_NOSIGNAL, NULL, 0) = 95
+163   sendto(32, "\201\253\330O\3645\243m\235Q\372u\303\31\372\"\221A\260 \220\27\342m\227Z\266)\235R\212*\205@\261=\221X\275!\200F\367=\221T\274m\211", 49, MSG_NOSIGNAL, NULL, 0) = 49
+163   sendto(32, "\201\363\235@\323.\346b\272J\277z\361M\362,\277O\377/\241O\351)\274@\260-\274J\370m\277G\3564\376\34\251t\341\30\370u\265\3\374w\265\32\260t\347\35\244m\353\36\252&\376J\256$\265\33\245r\262L\370v\342\f\261b\276K\351(\274J\277z\361M\362,\277O\377/\241O\351)\274@\320/\267K\262,\272]\351b\377\f\355!\241O\3603\361\24\346=\256", 121, MSG_NOSIGNAL, NULL, 0) = 121
+162   connect(34, {sa_family=AF_INET, sin_port=htons(43549), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+65    sendto(40, "\201~\0\351{\"id\":\"collaboration-mode-list-24426e5f-a7f4-4439-807f-d3df582abe61\",\"result\":{\"data\":[{\"name\":\"Plan\",\"mode\":\"plan\",\"model\":null,\"reasoning_effort\":\"medium\"},{\"name\":\"Default\",\"mode\":\"default\",\"model\":null,\"reasoning_effort\":null}]}}", 237, MSG_NOSIGNAL, NULL, 0) = 237
+162   sendto(34, "CONNECT raw.githubusercontent.com:443 HTTP/1.1\r\nHost: raw.githubusercontent.com:443\r\n\r\n", 87, MSG_NOSIGNAL, NULL, 0) = 87
+66    sendto(40, "\201^{\"id\":\"0ce086b3-db4a-49fd-a7e1-b1248a747fc3\",\"result\":{\"isGovCloud\":false,\"shouldWarn\":false}}", 96, MSG_NOSIGNAL, NULL, 0) = 96
+65    sendto(40, "\201L{\"id\":7,\"result\":{\"supportsIndependentSpeedModes\":true,\"requirements\":null}}", 78, MSG_NOSIGNAL, NULL, 0) = 78
+65    sendto(40, "\201~\4\232{\"id\":\"hooks-list-3fc0b026-2ca3-40ae-af06-bbf292eb587e\",\"result\":{\"data\":[{\"cwd\":\"/tmp/first-codex/work\",\"hooks\":[{\"key\":\"/tmp/first-codex/home/.codex/hooks.json:session_start:0:0\",\"eventName\":\"sessionStart\",\"handlerType\":\"command\",\"command\":\"/usr/loca"..., 1182, MSG_NOSIGNAL, NULL, 0) = 1182
+66    sendto(40, "\201~7R{\"id\":6,\"result\":{\"data\":[{\"id\":\"gpt-6.1-sol\",\"model\":\"gpt-6.1-sol\",\"upgrade\":null,\"upgradeInfo\":null,\"availabilityNux\":{\"message\":\"Maximize usage with GPT-6.1 Sol. Try it on complex work for near-Astra performance at a lower cost.\"},\"displayName\":\"GPT"..., 14166, MSG_NOSIGNAL, NULL, 0) = 14166
+163   sendto(32, "\201\376\0\244\272\214\374f\301\256\225\2\230\266\336_\330\275\237\5\203\275\305K\216\351\232^\227\270\235_\334\241\236P\337\352\321R\210\273\304\5\333\275\311\7\334\352\310D\226\256\221\3\316\344\223\2\230\266\336\22\322\376\231\7\336\243\235\22\316\355\237\16\327\351\222\22\225\340\225\25\316\256\320D\312\355\216\7\327\377\336\\\301\256\210\16\310\351\235\2\363\350\336\\\230\276\316\2\333\357\312W\333\241\317U\214\271\321R\215\276\230K\202\351\316\4\227\270\231S\216\356\315W\215\352\237^\211\256\320D\331\371\216\25\325\376\336\\\324\371\220\n\226\256\220\17\327\345\210D\200\275\201\33", 172, MSG_NOSIGNAL, NULL, 0) = 172
+66    sendto(40, "\201T{\"id\":\"9b1cc919-4ef8-4a9f-b6ef-4278ca15aff4\",\"result\":{\"data\":[],\"nextCursor\":null}}", 86, MSG_NOSIGNAL, NULL, 0) = 86
+162   sendto(32, "\201\376\3\32\"\3371\263Y\375X\327\0\345\t\237\0\262T\307J\260U\221\30\375E\333P\272P\327\r\255T\300W\262T\221\16\375A\322P\276\\\300\0\345J\221V\267C\326C\273x\327\0\345\23\203\23\276\3\202D\354\6\236\33\356\2\201\17\350\4\205\21\362\10\327F\275\34\212\25\275R\200G\356\3\325@\275\t\221\16\375Y\332Q\253^\301[\375\v\335W\263]\237\0\257P\307J\375\v\335W\263]\237\0\262^\327G\263\23\211L\252]\337\16\375\\\334F\272]\343P\260G\332F\272C\221\30\261D\337N\363\23\320U\273\23\211\0\360E\336R\360W\332P\254E\236A\260U\326Z\360F\334P\264\23\237\0\255D\335V\266\\\326u\260C\330Q\257P\320G\215^\334V\254\23\211L\252]\337\16\375P\303R\255^\305C\263a\334N\266R\312\0\345_\306N\263\35\221C\257A\301M\251P\337Q\215T\305"..., 802, MSG_NOSIGNAL, NULL, 0) = 802
+66    flock(41, LOCK_EX)                = 0
+66    flock(42, LOCK_EX|LOCK_NB)        = 0
+186   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+186   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+186   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=188, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+191   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=192, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+189   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=190, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+186   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=189, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+65    sendto(40, "\201~\0\316{\"method\":\"mcpServer/startupStatus/updated\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"name\":\"codex_tui\",\"status\":\"starting\",\"error\":null,\"failureReason\":null},\"emittedAtMs\":1795820067987}", 210, MSG_NOSIGNAL, NULL, 0) = 210
+65    connect(43, {sa_family=AF_INET, sin_port=htons(42141), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+65    connect(48, {sa_family=AF_INET, sin_port=htons(42141), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+195   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=198, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+65    sendto(40, "\201~\0\224{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"status\":{\"type\":\"idle\"}},\"emittedAtMs\":1795820067995}", 152, MSG_NOSIGNAL, NULL, 0) = 152
+196   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=199, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+197   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=200, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+66    sendto(40, "\201~\0\313{\"method\":\"mcpServer/startupStatus/updated\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"name\":\"codex_tui\",\"status\":\"ready\",\"error\":null,\"failureReason\":null},\"emittedAtMs\":1795820067997}", 207, MSG_NOSIGNAL, NULL, 0) = 207
+193   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=194, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+186   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=193, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+66    sendto(40, "\201~\rT{\"id\":8,\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":[{\"environmentId\":\"local\",\"cwd\":\"/tmp/first-codex/work\",\"runtimeWorkspaceRoots\":[\"/tmp/first-codex/work\"]}],\"extra\":null,\"sessionId\":\"01a21f37-9132-7563-9ddb-97bc3e1"..., 3416, MSG_NOSIGNAL, NULL, 0) = 3416
+66    sendto(40, "\201~\1\347{\"method\":\"thread/tokenUsage/updated\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"tokenUsage\":{\"total\":{\"totalTokens\":13,\"inputTokens\":10,\"cachedInputTokens\":0,\"cacheWriteInputTokens\":0,\""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+162   sendto(32, "\201\376\0012\23\332=\213h\370T\3571\340\4\2471\267X\377{\265Y\251)\370I\343a\277\\\357<\256H\371}\251\22\347z\251I\251?\370M\352a\273P\3701\340F\251g\262O\356r\276t\3571\340\37\273\"\273\17\272u\351\n\246*\353\16\271>\355\10\275 \367\4\357w\270\20\262$\270^\270v\353\17\355q\270\5\251?\370^\376a\251R\3711\340\37\360O\370O\356b\257X\370g\277Y\337{\250X\352w\223Y\3271\340a\251#\353\\\271\"\274\16\274>\343\f\270!\367\n\276%\351\20\262w\276_\246*\355_\350 \277\f\271u\270_\263O\370\21\3271\250R\347\177\265H\377\\\250Y\342}\273Q\3271\340\f\247O\370T\345p\266H\357v\233S\350{\265O\3271\340I\371f\277\21\3271\251^\344c\277a\251)\241a\251x\263S\357O\370\7\3271\256H\371}\251a\251n\247\37\247"..., 314, MSG_NOSIGNAL, NULL, 0) = 314
+66    sendto(40, "\201y{\"method\":\"thread/goal/cleared\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\"},\"emittedAtMs\":1795820068003}", 123, MSG_NOSIGNAL, NULL, 0) = 123
+66    sendto(40, "\201~\1\266{\"id\":9,\"result\":{\"data\":[{\"id\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"rootTurnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"completed\",\"error\":null,\"startedAt\":1795820065,\"completedAt\":1795820065,\"durationMs\""..., 442, MSG_NOSIGNAL, NULL, 0) = 442
+163   sendto(32, "\201\376\1=R\f\4}).m\31p65M~.i\30&dk\31p6&\t:~a\0346#m\t7awR>ew\tp &\r3~e\20!.>\6pxl\0177m`46.>_b=eOcj7J\17755N`!3Hd?)D6hfPk;f\36ai5O4nfEp &\t'~j46.>\23'`hQpoq\17!cv_h.\177!p~a\f'iw\t7hP\25 ie\31\33hX_hP&Mcm6L4?3Pk=7O\177;1Ka!=\0316n)DengN7=6\0330n<!p X_ ch\21=yp2 hm\0233`X_h5(!pej\36>y`\30\23bg\25=~X_hxv\0107 X_!ok\r7P&G)P&\26;b`!"..., 325, MSG_NOSIGNAL, NULL, 0) = 325
+203   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=205, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+204   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=206, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+66    sendto(40, "\201~\3\33{\"id\":10,\"result\":{\"data\":[{\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_1\",\"text\":\"TASK011_TUI_FIXED_REPLY\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"startedAtMs\":1795820065432,\"co"..., 799, MSG_NOSIGNAL, NULL, 0) = 799
+201   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=202, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+186   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=201, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+207   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=208, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+162   sendto(32, "\201\376\1\253Sl\300@(N\251$qV\342wk[\370\"e_\243m2Y\244p~X\363vdA\242q5Y\355%6X\367$d\r\242v2\t\363b\177N\255%'\4\257$qV\3424;\36\245!7C\254) \30\342lq\34\24122\1\263bi\27\342#&\36\263/!N\372.&\0\254lq\0\251-:\30\342zb\\\360lq\t\270#?\31\244%78\25026\r\244\t7\37\342z=\31\254,\177N\263/!\30\213%*N\372b \t\2434:\3\256\37#\3\263)'\5\257.q@\3423<\36\264\4:\36\245#'\5\257.qV\2565?\0\354b>\3\244%?<\262/%\5\244%!\37\342z\0101\354b \3\26520\t\213)=\10\263bi7\235lq\3\262)4\5\256!'\3\2623qV\2565?\0\354b2\36\243(:\32\245$qV\246!"..., 435, MSG_NOSIGNAL, NULL, 0) = 435
+65    sendto(40, "\201{{\"id\":\"7878b63c-a5d0-4367-b1f5-ee47d7ab6ae3\",\"result\":{\"data\":[],\"readStates\":{},\"nextCursor\":null,\"backwardsCursor\":null}}", 125, MSG_NOSIGNAL, NULL, 0) = 125
+163   sendto(32, "\201\376\1\275\37\225\245?d\267\314[=\257\207\6~\360\226\\z\360\300\22.\363\307\r2\241\224\7&\270\307\7)\360\210\10~\240\304\17{\246\307\10(\246\307\0353\267\310Zk\375\312[=\257\207Kw\347\300^{\272\311Vl\341\207\23=\345\304M~\370\326\35%\356\207\\j\347\326Pm\267\237Qj\371\311\23=\371\314Rv\341\207\5.\245\225\23=\360\335\\s\340\301Z{\301\315Mz\364\301v{\346\207\5q\340\311S3\267\326Pm\341\356Zf\267\237\35l\360\306Kv\372\313`o\372\326Vk\374\312Q=\271\207Lp\347\321{v\347\300\\k\374\312Q=\257\313Js\371\211\35r\372\301Zs\305\327Pi\374\301Zm\346\207\5D\310\211\35l\372\320M|\360\356Vq\361\326\35%\316\207Zg\360\306\0353\267\304Oo\306\300Mi\360\327\35B\271\207Pm\374\302Vq\364\321Pm\346\207\5"..., 453, MSG_NOSIGNAL, NULL, 0) = 453
+65    sendto(40, "\201{{\"id\":\"9ae3ceee-1fb2-4189-b86e-7a5a0d3b773b\",\"result\":{\"data\":[],\"readStates\":{},\"nextCursor\":null,\"backwardsCursor\":null}}", 125, MSG_NOSIGNAL, NULL, 0) = 125
+163   sendto(32, "\201\361\224.;o\357\fR\v\266\24\31Z\241M\2X\254\27\fB\243M\t[\271\32]^\240\3\2W\241M\26]\242O\f\v\365\33\t\t\246\37\2M\270\fV\n\340FT\v\266\24\31\33\374\\^\16\360\1W\0\365J^\v\273BR\34\340\f\27M\344OI\16\371]\31U\357\fX\32\346]T\35\266\24U\32\370B\27M\370GV\6\340\f\1\1\341BW\22\351", 119, MSG_NOSIGNAL, NULL, 0) = 119
+163   sendto(32, "\201\376\1q\3\326]\274x\3644\330!\354\177\2102\264;\335g\341?\221g\357n\214.\342e\3362\373e\3312\263p\2107\340?\331b\262?\3355\344;\236/\3640\331w\2762\330!\354\177\310k\2448\335g\3711\325p\242\177\220!\246<\316b\273.\2369\255\177\337v\244.\323q\364g\322v\2721\220!\2724\321j\242\177\2062\346q\236f\256>\320v\2628\330W\276/\331b\262\24\330p\364g\322v\2721\220!\2452\316w\2358\305!\354\177\316f\2658\322`\257\2\335w\364q\236p\271/\310G\277/\331`\2424\323m\364g\322v\2721\220!\2732\330f\272\r\316l\2404\330f\244.\2369\215\0\220!\2452\311q\2658\367j\2709\317!\354\6\341/\3642\316j\2614\322b\2422\316p\364g\322v\2721\220!\267/\337k\277+\331g\364g\332b\272.\331/\364>\313"..., 377, MSG_NOSIGNAL, NULL, 0) = 377
+163   sendto(32, "\201\376\1\203\263$\272\5\310\6\323a\221\36\2306\201A\2126\321E\331(\206\34\202g\236\20\212g\212\t\2027\202\25\2277\205\35\212d\200\26\331=\200\34\336'\237\6\327`\307L\325a\221\36\230q\333V\337d\327\v\326l\300P\230)\221T\333w\322I\311'\211_\230f\306V\311j\301\6\200k\306H\326)\221H\323h\332P\230?\202\24\226'\326\\\331i\306@\337a\347L\310`\322@\363a\300\6\200k\306H\326)\221W\325w\307o\337|\221\36\230w\326G\337k\320]\345d\307\6\226'\300K\310q\367M\310`\320P\323j\335\6\200k\306H\326)\221I\325a\326H\352w\334R\323a\326V\311'\211\177\347)\221W\325p\301G\337N\332J\336v\221\36\341'\326\\\337f\221\10\230d\303T\351`\301R\337w\221y\226'\334V\323b\332J\333q\334V\311'\211J\317i\337\10\230d"..., 395, MSG_NOSIGNAL, NULL, 0) = 395
+65    sendto(40, "\201~\0\241{\"id\":\"55c97897-7c24-4f14-985c-26a7da52f219\",\"result\":{\"data\":[\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"01a21f37-925d-76d3-b597-e68853117519\"],\"nextCursor\":null}}", 165, MSG_NOSIGNAL, NULL, 0) = 165
+65    sendto(40, "\201{{\"id\":\"32e03bac-588b-40b9-8211-2690a32c838d\",\"result\":{\"data\":[],\"readStates\":{},\"nextCursor\":null,\"backwardsCursor\":null}}", 125, MSG_NOSIGNAL, NULL, 0) = 125
+66    sendto(40, "\201~\4\363{\"id\":\"41bfad7b-d930-48b1-8e1e-446beadba62f\",\"result\":{\"data\":[{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":[{\"environmentId\":\"local\",\"cwd\":\"/tmp/first-codex/work\",\"runtimeWorkspaceRoots\":[\"/tmp/first-codex/work\"]}],\"extra\":null,\"session"..., 1271, MSG_NOSIGNAL, NULL, 0) = 1271
+163   sendto(32, "\201\376\0\201\372\321\375(\201\363\224L\330\353\337\35\310\265\305\21\236\264\304\5\237\263\316N\327\345\311\20\236\374\237I\311\351\320\21\233\350\304\30\313\341\312\21\311\344\316\n\326\363\220M\216\271\222L\330\353\337\\\222\243\230I\236\376\217M\233\265\337\4\330\241\234Z\233\274\216\n\300\252\337\\\222\243\230I\236\230\231\n\300\363\315\31\233\343\314N\311\346\320\21\313\342\317\5\315\344\313\33\327\350\231L\230\374\304\37\230\262\316M\313\343\233J\230\351\337U\207", 137, MSG_NOSIGNAL, NULL, 0) = 137
+163   sendto(32, "\201\376\0\201\336\334\4\353\245\376m\217\374\346&\337\346\354f\322\351\3541\306\274\3455\216\363\3502\212\354\361=\211\346\356)\333\275\270=\215\346\275<\216\355\2725\311\362\376i\216\252\264k\217\374\346&\237\266\256a\212\272\363v\216\277\270&\307\374\254e\231\277\261w\311\344\247&\237\266\256a\212\272\225`\311\344\3764\332\277\3565\215\355\353)\322\354\351`\306\351\352`\330\363\2761\322\351\361a\335\346\3441\330\357\3553\336\357\345&\226\243", 137, MSG_NOSIGNAL, NULL, 0) = 137
+162   sendto(32, "\201\3370s/\\KQF8\22I\36m\34QB9D\33@8\22I\r/[\32C0C\\C5C\7\rp\22\3N.Q\36\\~\n\10\r?G\27\\~\n(\rsD\36_sV\32]/D^L3T\26WsG\34]7\22.\3~V\34]?U!J0_\22K~\n\7])U\16R", 101, MSG_NOSIGNAL, NULL, 0) = 101
+162   sendto(32, "\201\376\0\227\313\24\31\331\2606p\275\351.;\252\277uk\255\276d4\252\240}u\265\2709u\260\270`4\352\251&,\356\255' \364\376v{\354\346 \177\355\3629x\351\250\"4\272\372q)\354\363!|\272\371%z\373\3476t\274\277|v\275\351.;\252\240}u\265\270;u\260\270`;\365\351dx\253\252yj\373\361o;\272\274pj\373\361O;\366\277yi\366\255}k\252\2779z\266\257qa\366\274{k\262\351I5\373\255{k\272\256F|\265\244u}\373\361`k\254\256id", 159, MSG_NOSIGNAL, NULL, 0) = 159
+65    sendto(40, "\201~\4\214{\"id\":\"52d89de9-eb3f-448d-ba38-9a9901079353\",\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":[{\"environmentId\":\"local\",\"cwd\":\"/tmp/first-codex/work\",\"runtimeWorkspaceRoots\":[\"/tmp/first-codex/work\"]}],\"extra\":null,\"sessio"..., 1168, MSG_NOSIGNAL, NULL, 0) = 1168
+163   sendto(32, "\201\376\0\305\262<'\n\311\36Nn\220\6\5:\200\t\37<\320\f\36'\205\f\0212\237\10\20>\323\21\36;\200\10\n?\326_B?\213Z\22:\203Y\27(\236\36Jo\306THn\220\6\5~\332NBk\326\23S\177\300RT%\336UT~\220\20\5z\323NFg\301\36\35q\220HOx\327]CC\326\36\35(\202\rF8\203Z\24=\237\5\269\200\21\20?\204\17\n3\326XE'\213\vEi\201Y\268\324^E2\220\20\5i\307NTe\300\36\35d\307PK&\220PNg\333H\0050\203\20\5y\335NSN\333NBi\306UHd\220\6I\177\336P\v(\333HBg\301jNo\305\36\35d\307PKw\317", 205, MSG_NOSIGNAL, NULL, 0) = 205
+65    sendto(40, "\201~\3,{\"id\":\"02586b09-7068-474a-9124-5dce59f501e0\",\"result\":{\"data\":[{\"id\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"rootTurnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\",\"items\":[{\"type\":\"userMessage\",\"id\":\"01a21f37-923f-7431-8da8-4ef2f5e18d21\",\"clientId\":\"02c7e"..., 816, MSG_NOSIGNAL, NULL, 0) = 816
+186   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=207, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+120   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=186, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+120   sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+215   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+215   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+217   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=215, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+217   sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+66    sendto(40, "\201~\22\351{\"id\":11,\"result\":{\"data\":[{\"cwd\":\"/tmp/first-codex/work\",\"skills\":[{\"name\":\"imagegen\",\"description\":\"Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or tra"..., 4845, MSG_NOSIGNAL, NULL, 0) = 4845
+66    sendto(40, "\201~\23!{\"id\":\"startup-skills-list-3b257f39-5bb5-4f49-a0c6-c1e0585ec21c\",\"result\":{\"data\":[{\"cwd\":\"/tmp/first-codex/work\",\"skills\":[{\"name\":\"imagegen\",\"description\":\"Generate or edit raster images when the task benefits from AI-created bitmap visuals such as p"..., 4901, MSG_NOSIGNAL, NULL, 0) = 4901
+162   sendto(32, "\201\376\t%\257\326\266\344\324\364\337\200\215\354\207\326\203\364\333\201\333\276\331\200\215\354\224\220\332\244\330\313\334\242\327\226\333\364\232\306\337\267\304\205\302\245\224\336\324\364\302\214\335\263\327\200\346\262\224\336\215\346\207\205\235\347\320\327\230\373\217\325\234\344\233\323\232\340\205\311\226\262\322\206\202\357\201\206\314\345\323\325\235\260\324\206\227\364\232\306\313\277\305\205\315\272\323\200\377\272\303\203\306\270\377\200\334\364\214\212\332\272\332\310\215\265\332\215\312\270\302\261\334\263\304\251\312\245\305\205\310\263\377\200\215\354\224\205\313\340\203\202\235\357\323\311\226\357\205\200\202\342\206\327\311\373\216\326\231\267\233\326\313\260\217\326\235\262\201\200\312\356\205\306\203\364\337\212\337\243\302\306\225\215\315\306\333\257\306\201\215\354\224\220\312\256\302\306\203\364\302\201\327\242\224\336\215\202\367\267\344\346\207\325\360\227\360\260\352\204\351\266\352\205\343\251\352\364\232\306\333\263\316\220\360\263\332\201\302\263\330\220\334\364\214\277"..., 2349, MSG_NOSIGNAL, NULL, 0) = 2349
+65    sendto(40, "\201~\0\367{\"method\":\"warning\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"message\":\"Model metadata for `fixture-model` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"},\"emittedAtMs\":1795820068080}", 251, MSG_NOSIGNAL, NULL, 0) = 251
+66    sendto(40, "\201~\0\371{\"id\":12,\"result\":{\"turn\":{\"id\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"rootTurnId\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"inProgress\",\"error\":null,\"startedAt\":null,\"completedAt\":null,\"durationMs\":null}}}", 253, MSG_NOSIGNAL, NULL, 0) = 253
+168   flock(38, LOCK_EX|LOCK_NB)        = 0
+66    sendto(40, "\201~\0\247{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"status\":{\"type\":\"active\",\"activeFlags\":[]}},\"emittedAtMs\":1795820068090}", 171, MSG_NOSIGNAL, NULL, 0) = 171
+66    sendto(40, "\201~\1]{\"method\":\"turn/started\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turn\":{\"id\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"rootTurnId\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"inProgress\",\"error"..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+65    sendto(40, "\201~\2\r{\"method\":\"hook/started\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"run\":{\"id\":\"session-start:0:/tmp/first-codex/home/.codex/hooks.json\",\"eventName\":\"sessionStart\",\"handlerType\":\"command"..., 529, MSG_NOSIGNAL, NULL, 0) = 529
+236   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+236   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+66    sendto(40, "\201~\3\34{\"id\":\"480b9705-b91e-46a2-9b82-0cd9f8a8e3f1\",\"result\":{\"thread\":{\"id\":\"01a21f37-925d-76d3-b597-e68853117519\",\"environments\":[],\"extra\":null,\"sessionId\":\"01a21f37-925d-76d3-b597-e68853117519\",\"forkedFromId\":null,\"parentThreadId\":null,\"preview\":\"\",\"ephem"..., 800, MSG_NOSIGNAL, NULL, 0) = 800
+163   sendto(32, "\201\376\0\305\264\363\323\361\317\321\272\225\226\311\361\225\320\305\340\311\204\306\345\334\327\302\344\307\231\307\340\304\326\336\261\301\326\305\376\220\206\300\342\304\202\312\345\311\205\306\344\323\230\321\276\224\300\233\274\225\226\311\361\205\334\201\266\220\320\334\247\204\306\235\240\336\330\232\240\205\226\337\361\201\325\201\262\234\307\321\351\212\226\207\273\203\321\222\267\270\320\321\351\323\204\302\262\303\205\225\340\306\231\312\341\304\320\336\344\307\320\300\376\223\201\312\344\334\321\305\353\311\201\300\342\300\203\306\342\310\226\337\361\222\301\201\240\236\306\321\351\237\301\237\277\335\226\237\272\234\335\207\361\313\205\337\361\202\333\201\247\265\335\201\266\222\300\232\274\237\226\311\275\204\330\237\377\323\335\207\266\234\307\245\272\224\303\321\351\237\301\237\277\214\311", 205, MSG_NOSIGNAL, NULL, 0) = 205
+236   flock(3, LOCK_EX|LOCK_NB)         = 0
+236   flock(3, LOCK_UN)                 = 0
+66    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=236, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+66    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+65    sendto(40, "\201~\2\25{\"method\":\"hook/completed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"run\":{\"id\":\"session-start:0:/tmp/first-codex/home/.codex/hooks.json\",\"eventName\":\"sessionStart\",\"handlerType\":\"comma"..., 537, MSG_NOSIGNAL, NULL, 0) = 537
+66    sendto(40, "\201~\1\207{\"method\":\"item/started\",\"params\":{\"item\":{\"type\":\"userMessage\",\"id\":\"01a21f37-9d60-7281-9776-50c006fa125f\",\"clientId\":\"ad65f29e-993d-403f-826a-2df922d7de83\",\"content\":[{\"type\":\"text\",\"text\":\"TASK011_AFTER_RESUME\",\"text_elements\":[]}]},\"threadId\":\"01a2"..., 395, MSG_NOSIGNAL, NULL, 0) = 395
+66    sendto(40, "\201~\1\213{\"method\":\"item/completed\",\"params\":{\"item\":{\"type\":\"userMessage\",\"id\":\"01a21f37-9d60-7281-9776-50c006fa125f\",\"clientId\":\"ad65f29e-993d-403f-826a-2df922d7de83\",\"content\":[{\"type\":\"text\",\"text\":\"TASK011_AFTER_RESUME\",\"text_elements\":[]}]},\"threadId\":\"01"..., 399, MSG_NOSIGNAL, NULL, 0) = 399
+162   sendto(32, "\201\376\0~\360\4\237\375\213&\366\231\322>\275\211\225i\357\222\202e\355\204\335g\360\223\226m\370\320\2224\376\315\3100\371\234\3356\246\305\226)\253\317\3034\262\304\303g\373\320\226`\251\233\223g\251\237\2225\253\317\322(\275\220\225p\367\222\224&\245\337\223k\361\233\231c\260\217\225e\373\337\334&\357\234\202e\362\216\322>\344\337\223s\373\337\312&\260\211\235t\260\233\231v\354\211\335g\360\231\225|\260\212\237v\364\337\215y", 134, MSG_NOSIGNAL, NULL, 0) = 134
+66    sendto(40, "\201~4\340{\"id\":\"temporary-config-b0a084fa-298f-4230-93cd-fd6fcc6bb142\",\"result\":{\"config\":{\"model\":\"fixture-model\",\"review_model\":null,\"model_context_window\":null,\"model_auto_compact_token_limit\":null,\"model_auto_compact_token_limit_scope\":null,\"model_provider\""..., 13540, MSG_NOSIGNAL, NULL, 0) = 13540
+163   sendto(32, "\201\376\6\fr91\4\t\33X`P\3\23p\27TAk\0XC}_JEv\7ZEq\0\\U)G[\0027\21\\\te_\tW6C\24\5=\26\10\34eG\17R)K\\\1<D\17\0005\26\f\0025P\25\23i\27MYk\26\33\v&\6QCa\23]\36w\6XCpP\25\23t\23KPi\1\33\v\177PT^`\27U\23>P_X|\6LCa_T^`\27U\23(PT^`\27Uav\35OX`\27K\23>P_X|\6LCaP\25\23g\5]\23>P\26Ei\2\26Wm\0JE)\21VUa\n\26Fk\0R\23(PKDj\6P\\a%VCo\1IPg\27k^k\6J\23>)d\35&\23IAv\35OPh\"V]m\21@\23>\34L]h^\33Pt\2K^r\23UBV\27OXa\5\\C&"..., 1556, MSG_NOSIGNAL, NULL, 0) = 1556
+65    sendto(40, "\201~\0\204{\"error\":{\"code\":-32600,\"message\":\"ephemeral threads do not support thread/turns/list\"},\"id\":\"dd638056-c176-435b-b0b6-a23156968157\"}", 136, MSG_NOSIGNAL, NULL, 0) = 136
+65    connect(57, {sa_family=AF_INET, sin_port=htons(33675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+65    sendto(40, "\201~\18{\"method\":\"item/started\",\"params\":{\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_3\",\"text\":\"\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9ce3-7111-8894-d4281f485bb"..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+65    sendto(40, "\201~\0\336{\"method\":\"item/agentMessage/delta\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"itemId\":\"msg_3\",\"delta\":\"SYNTHETIC_FIXED_REPLY\"},\"emittedAtMs\":1795820068267}", 226, MSG_NOSIGNAL, NULL, 0) = 226
+65    sendto(40, "\201~\1Q{\"method\":\"item/completed\",\"params\":{\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_3\",\"text\":\"SYNTHETIC_FIXED_REPLY\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9ce"..., 341, MSG_NOSIGNAL, NULL, 0) = 341
+65    sendto(40, "\201~\1\347{\"method\":\"thread/tokenUsage/updated\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turnId\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"tokenUsage\":{\"total\":{\"totalTokens\":26,\"inputTokens\":20,\"cachedInputTokens\":0,\"cacheWriteInputTokens\":0,\""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+65    sendto(40, "\201~\1${\"method\":\"account/rateLimits/updated\",\"params\":{\"rateLimits\":{\"limitId\":\"codex\",\"limitName\":null,\"normalModelSlug\":null,\"primary\":null,\"secondary\":null,\"credits\":null,\"individualLimit\":null,\"spendControlReached\":null,\"planType\":null,\"rateLimitReachedT"..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+66    sendto(40, "\201~\4\227{\"id\":\"temporary-structured-5b33ce8a-0f21-49d1-a56c-9e086611d531\",\"result\":{\"thread\":{\"id\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"environments\":[],\"extra\":null,\"sessionId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"forkedFromId\":null,\"parentThreadId\":nul"..., 1179, MSG_NOSIGNAL, NULL, 0) = 1179
+66    sendto(40, "\201~\3\25{\"method\":\"thread/started\",\"params\":{\"thread\":{\"id\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"environments\":[],\"extra\":null,\"sessionId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"forkedFromId\":null,\"parentThreadId\":null,\"preview\":\"\",\"ephemeral\":true,\"sectio"..., 793, MSG_NOSIGNAL, NULL, 0) = 793
+162   sendto(32, "\201\376\0052\272\nt\r\301(\35i\2300Vy\337g\4b\310k\6t\227y\0\177\317i\0x\310o\20 \316\177\6c\227:\22?\210oMk\217'E9\337:Y9\216l\25 \202n\0274\227>\20k\202?El\214k\26o\210(X/\327o\0e\325nV7\230~\1\177\324%\7y\333x\0/\226(\4l\310k\31~\2300\17/\316b\6h\333n=i\2300V=\213kF<\3349C \203nL:\227=G?\212'M:\213hY5\213?E?\212=\27i\203?\26/\226(\20d\311k\26a\337n$a\317m\35c\363n\7/\200d\1a\326&Vn\326c\21c\316_\7h\310G\21~\311k\23h\363nV7\324\177\30a\226(\35c\312\177\0/\200Q\17/\316s\4h\2300Vy\337r\0/\226(\0h\302~V7\230M\21c\337x\25y\337*\25-"..., 1338, MSG_NOSIGNAL, NULL, 0) = 1338
+65    sendto(40, "\201~\0017{\"id\":\"temporary-structured-turn-0f22e9f5-14e0-44fa-8dc9-4df851a6abb2\",\"result\":{\"turn\":{\"id\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe0\",\"rootTurnId\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe0\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"inProgress\",\"error\":nu"..., 315, MSG_NOSIGNAL, NULL, 0) = 315
+65    sendto(40, "\201~\0\367{\"method\":\"warning\",\"params\":{\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"message\":\"Model metadata for `fixture-model` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"},\"emittedAtMs\":1795820068294}", 251, MSG_NOSIGNAL, NULL, 0) = 251
+65    sendto(40, "\201~\0\247{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"status\":{\"type\":\"active\",\"activeFlags\":[]}},\"emittedAtMs\":1795820068294}", 171, MSG_NOSIGNAL, NULL, 0) = 171
+65    sendto(40, "\201~\1]{\"method\":\"turn/started\",\"params\":{\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"turn\":{\"id\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe0\",\"rootTurnId\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe0\",\"items\":[],\"itemsView\":\"notLoaded\",\"status\":\"inProgress\",\"error"..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+65    sendto(40, "\201~\3\5{\"method\":\"item/started\",\"params\":{\"item\":{\"type\":\"userMessage\",\"id\":\"01a21f37-9dc7-7710-9bbe-f4a650b4a038\",\"clientId\":null,\"content\":[{\"type\":\"text\",\"text\":\"Generate a concise, single-line task title of at most 36 characters and under five words where"..., 777, MSG_NOSIGNAL, NULL, 0) = 777
+65    sendto(40, "\201~\3\t{\"method\":\"item/completed\",\"params\":{\"item\":{\"type\":\"userMessage\",\"id\":\"01a21f37-9dc7-7710-9bbe-f4a650b4a038\",\"clientId\":null,\"content\":[{\"type\":\"text\",\"text\":\"Generate a concise, single-line task title of at most 36 characters and under five words whe"..., 781, MSG_NOSIGNAL, NULL, 0) = 781
+65    sendto(40, "\201~\1\f{\"method\":\"thread/readState/changed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"readState\":{\"firstUnread\":{\"type\":\"turn\",\"turnId\":\"01a21f37-9180-78f3-b352-c0733aab2689\"},\"revision\":\"9f079010-70f2-46fa-89c2-995b2c3d85da\"}},\"emittedAtMs"..., 272, MSG_NOSIGNAL, NULL, 0) = 272
+65    sendto(40, "\201~\0\224{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"status\":{\"type\":\"idle\"}},\"emittedAtMs\":1795820068312}", 152, MSG_NOSIGNAL, NULL, 0) = 152
+65    sendto(40, "\201~\1\350{\"method\":\"turn/completed\",\"params\":{\"threadId\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"turn\":{\"id\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"rootTurnId\":\"01a21f37-9ce3-7111-8894-d4281f485bbc\",\"items\":[{\"type\":\"agentMessage\",\"id\":\"msg_3\",\"text\":\"SYNTHETI"..., 492, MSG_NOSIGNAL, NULL, 0) = 492
+65    connect(57, {sa_family=AF_INET, sin_port=htons(33675), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+66    sendto(40, "\201~\18{\"method\":\"item/started\",\"params\":{\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_4\",\"text\":\"\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"turnId\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe"..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+66    sendto(40, "\201~\0\336{\"method\":\"item/agentMessage/delta\",\"params\":{\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"turnId\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe0\",\"itemId\":\"msg_4\",\"delta\":\"SYNTHETIC_FIXED_REPLY\"},\"emittedAtMs\":1795820068340}", 226, MSG_NOSIGNAL, NULL, 0) = 226
+66    sendto(40, "\201~\1Q{\"method\":\"item/completed\",\"params\":{\"item\":{\"type\":\"agentMessage\",\"id\":\"msg_4\",\"text\":\"SYNTHETIC_FIXED_REPLY\",\"phase\":null,\"memoryCitation\":null,\"delivery\":null,\"questions\":null},\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"turnId\":\"01a21f37-9dc"..., 341, MSG_NOSIGNAL, NULL, 0) = 341
+66    sendto(40, "\201~\1\347{\"method\":\"thread/tokenUsage/updated\",\"params\":{\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"turnId\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe0\",\"tokenUsage\":{\"total\":{\"totalTokens\":13,\"inputTokens\":10,\"cachedInputTokens\":0,\"cacheWriteInputTokens\":0,\""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+66    sendto(40, "\201~\1${\"method\":\"account/rateLimits/updated\",\"params\":{\"rateLimits\":{\"limitId\":\"codex\",\"limitName\":null,\"normalModelSlug\":null,\"primary\":null,\"secondary\":null,\"credits\":null,\"individualLimit\":null,\"spendControlReached\":null,\"planType\":null,\"rateLimitReachedT"..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+65    sendto(40, "\201~\0\224{\"method\":\"thread/status/changed\",\"params\":{\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"status\":{\"type\":\"idle\"}},\"emittedAtMs\":1795820068341}", 152, MSG_NOSIGNAL, NULL, 0) = 152
+65    sendto(40, "\201~\1\347{\"method\":\"turn/completed\",\"params\":{\"threadId\":\"01a21f37-9d87-7320-971b-8151207cd95b\",\"turn\":{\"id\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe0\",\"rootTurnId\":\"01a21f37-9dc3-7303-ac7b-d9fcbab30fe0\",\"items\":[{\"type\":\"agentMessage\",\"id\":\"msg_4\",\"text\":\"SYNTHETI"..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+162   sendto(32, "\201\376\0\251\207/\231J\374\r\360.\245\25\273>\342B\351%\365N\3533\252\\\3558\362L\355?\365J\375g\362A\352?\345\\\3728\356M\374g\344I\377+\263\33\254y\252J\257~\260\2\255{\262\32\264s\277I\250g\264N\372x\265\27\372,\264\33\374r\245\3\273'\342[\361%\343\r\243h\363G\353/\346K\266?\351\\\354(\364L\353#\345J\273f\245_\3708\346B\352h\275T\273>\357]\374+\343f\375h\275\r\251{\346\35\250,\264\30\264s\343\27\256g\260\34\253z\252\26\256{\345\2\241{\262\36\253z\260L\375s\262M\2737\372", 177, MSG_NOSIGNAL, NULL, 0) = 177
+66    sendto(40, "\201q{\"id\":\"temporary-structured-unsubscribe-cffa4453-e647-4155-98f1-3ac228cf34e8\",\"result\":{\"status\":\"unsubscribed\"}}", 115, MSG_NOSIGNAL, NULL, 0) = 115
+162   sendto(32, "\201\344\"]\35\205Y\177t\341\0g,\266\16\177p\340V5r\341\0g?\361J/x\344Frh\353Q(\177\366A/t\347G\1771\247R<o\344O.?\277Y\177i\355P8|\341k9?\277\0m,\344\20l{\266\25p$\264\21o0\262\27k.\250\339y\347\17d*\347Anx\264\20;\177\347\32\177`\370", 106, MSG_NOSIGNAL, NULL, 0) = 106
+66    sendto(40, "\201,{\"id\":13,\"result\":{\"status\":\"unsubscribed\"}}", 46, MSG_NOSIGNAL, NULL, 0) = 46
+163   sendto(32, "\210\200\237\5\17V", 6, MSG_NOSIGNAL, NULL, 0) = 6
+161   unlinkat(3, ".lock", 0)           = 0
+161   unlinkat(3, "apply_patch", 0)     = 0
+161   unlinkat(3, "applypatch", 0)      = 0
+161   unlinkat(3, "codex-linux-sandbox", 0) = 0
+161   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/codex-arg0GWy576", AT_REMOVEDIR) = 0
+66    connect(40, {sa_family=AF_INET, sin_port=htons(42141), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+42    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=160, si_uid=0, si_status=0, si_utime=5 /* 0.05 s */, si_stime=5 /* 0.05 s */} ---
+42    connect(3, {sa_family=AF_UNIX, sun_path="/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock"}, 74) = 0
+42    sendto(3, "GET /rpc HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: GE+Jspuwbz3gjkZPBtKiOA==\r\nSec-WebSocket-Version: 13\r\n\r\n", 151, 0, NULL, 0) = 151
+65    sendto(40, "HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\nsec-websocket-accept: BpzZiQ3DsfPOfdJmCDVEz5Zt3/o=\r\nx-codex-websocket-max-unfragmented-message-bytes: 16777216\r\n\r\n", 189, MSG_NOSIGNAL, NULL, 0) = 189
+42    sendto(3, "\201\376\0\236\\U\233\3'w\362g~o\2732pu\271n9!\363l8w\241#~<\365j(<\372o5/\376!pu\271s='\372n/w\241#'w\370o50\365w\25;\375l~o\273x~;\372n9w\241#~!\372p7e\2522\3'\376p)8\376\\:<\343w)'\376!pu\271u9'\350j3;\2719|w\253-l{\253!!y\273!?4\353b><\367j(<\376p~o\273x~0\343s9'\362n9;\357b0\24\353j~o\273w. \376~!(", 166, 0, NULL, 0) = 166
+66    sendto(40, "\201~\0\323{\"id\":1,\"result\":{\"userAgent\":\"codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (task011_resume_fixture; 0.0.0)\",\"codexHome\":\"/tmp/first-codex/home/.codex\",\"platformFamily\":\"unix\",\"platformOs\":\"linux\"}}", 215, MSG_NOSIGNAL, NULL, 0) = 215
+66    sendto(40, "\201~\1S{\"method\":\"configWarning\",\"params\":{\"summary\":\"Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will us"..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+66    sendto(40, "\201~\0\315{\"method\":\"remoteControl/status/changed\",\"params\":{\"status\":\"disabled\",\"serverName\":\"a54cab549e10\",\"installationId\":\"50a6e3bb-cac8-4307-bd87-d3c25981b5e0\",\"environmentId\":null},\"emittedAtMs\":1795820068704}", 209, MSG_NOSIGNAL, NULL, 0) = 209
+42    sendto(3, "\201\231\344h\342\202\237J\217\347\220\0\215\346\306R\302\240\215\6\213\366\215\t\216\353\236\r\206\240\231", 31, 0, NULL, 0) = 31
+42    sendto(3, "\201\371m4F^\26\26/:O\16flA\24d3\10@.1\t\26|~O@.,\10U\"q\37Q':O\30f|\35U4?\0GddMOd*\5F#?\t}\"|W\24dn\\Uto\v\7qsT\5ul@\3sh^\31\177:\tVkgZV%m\10\5t8\17V~|A\24d7\3W*+\tQ\22+\37Z5|W\24 ?\1G##\20", 127, 0, NULL, 0) = 127
+66    sendto(40, "\201~\4g{\"id\":2,\"result\":{\"thread\":{\"id\":\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"environments\":[{\"environmentId\":\"local\",\"cwd\":\"/tmp/first-codex/work\",\"runtimeWorkspaceRoots\":[\"/tmp/first-codex/work\"]}],\"extra\":null,\"sessionId\":\"01a21f37-9132-7563-9ddb-97bc3e1"..., 1131, MSG_NOSIGNAL, NULL, 0) = 1131
+42    sendto(3, "\201\267L\357\6\2747\315o\330n\325&\217`\317$\321)\233n\323(\315<\234n\233n\316)\216b\223 \200g\330)\213)\320%\234r\236`\317$\314-\235g\321?\315<\2347\222{", 61, 0, NULL, 0) = 61
+66    sendto(40, "\201~\0\243{\"id\":3,\"result\":{\"data\":[\"01a21f37-9132-7563-9ddb-97bc3e12fbb8\",\"01a21f37-925d-76d3-b597-e68853117519\",\"01a21f37-9d87-7320-971b-8151207cd95b\"],\"nextCursor\":null}}", 167, MSG_NOSIGNAL, NULL, 0) = 167
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    flock(3, LOCK_EX|LOCK_NB)         = 0
+42    flock(3, LOCK_UN)                 = 0
+42    fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread-writer-locks", 0777) = 0
+42    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread-writer-locks/.task011-permission-canary-aabc4559bd424ebdb19df5a7362facfa", 0) = 0
+275   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+275   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+275   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+275   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+275   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+275   fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+275   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+275   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+275   flock(4, LOCK_EX|LOCK_NB)         = 0
+275   unlinkat(4, ".lock", 0)           = 0
+275   unlinkat(4, "apply_patch", 0)     = 0
+275   unlinkat(4, "applypatch", 0)      = 0
+275   unlinkat(4, "codex-linux-sandbox", 0) = 0
+275   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/.tmpKhnlYm", AT_REMOVEDIR) = 0
+275   flock(3, LOCK_EX|LOCK_NB)         = 0
+276   flock(10, LOCK_EX|LOCK_NB)        = 0
+62    --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=275, si_uid=0} ---
+62    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+65    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock", 0) = 0
+65    unlinkat(AT_FDCWD, "/tmp/codex-daemon-0/8058d444340df9b0f0c7030c90b27e92532c04ce945344d59b028c5498e00a33", 0) = 0
+65    flock(33, LOCK_EX|LOCK_NB)        = 0
+65    unlinkat(AT_FDCWD, "/tmp/codex-daemon-0/8058d444340df9b0f0c7030c90b27e92532c04ce945344d59b028c5498e00a33.lock", 0) = 0
+66    connect(33, {sa_family=AF_INET, sin_port=htons(42141), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+283   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+283   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+283   flock(3, LOCK_EX|LOCK_NB)         = 0
+283   flock(3, LOCK_UN)                 = 0
+66    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=283, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+66    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+66    flock(33, LOCK_EX)                = 0
+66    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/thread-writer-locks/01a21f37-9132-7563-9ddb-97bc3e12fbb8.lock", 0) = 0
+64    unlinkat(3, ".lock", 0)           = 0
+64    unlinkat(3, "apply_patch", 0)     = 0
+64    unlinkat(3, "applypatch", 0)      = 0
+64    unlinkat(3, "codex-linux-sandbox", 0) = 0
+64    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/codex-arg0ecYcEW", AT_REMOVEDIR) = 0
+65    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/shell_snapshots/01a21f37-9132-7563-9ddb-97bc3e12fbb8.1795820067951459419.sh", 0) = 0
+276   flock(11, LOCK_EX|LOCK_NB)        = 0
+280   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/app-server-daemon/daemon.pid", 0) = 0
+284   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+284   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+284   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+284   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+284   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+284   fchmodat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux", 0700) = 0
+284   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+284   flock(4, LOCK_EX|LOCK_NB)         = -1 EAGAIN (Resource temporarily unavailable)
+284   flock(3, LOCK_EX|LOCK_NB)         = 0
+277   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=284, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+276   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/app-server-daemon/loaded-threads.json", 0) = 0
+276   unlinkat(3, ".lock", 0)           = 0
+276   unlinkat(3, "apply_patch", 0)     = 0
+276   unlinkat(3, "applypatch", 0)      = 0
+276   unlinkat(3, "codex-linux-sandbox", 0) = 0
+276   unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/codex-arg0lr3eV9", AT_REMOVEDIR) = 0
+42    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=275, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+90    --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=42, si_uid=0} ---
+90    sendto(8, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+92    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/app-server-daemon/daemon-updater.sock", 0) = 0
+92    unlinkat(AT_FDCWD, "/tmp/codex-daemon-0/9e40ee83f9269074ecb51ed700410455c07ebd6593c778daa1b434b291db6531", 0) = 0
+92    flock(10, LOCK_EX|LOCK_NB)        = 0
+92    unlinkat(AT_FDCWD, "/tmp/codex-daemon-0/9e40ee83f9269074ecb51ed700410455c07ebd6593c778daa1b434b291db6531.lock", 0) = 0
+92    unlinkat(3, ".lock", 0)           = 0
+92    unlinkat(3, "apply_patch", 0)     = 0
+92    unlinkat(3, "applypatch", 0)      = 0
+92    unlinkat(3, "codex-linux-sandbox", 0) = 0
+92    unlinkat(AT_FDCWD, "/tmp/first-codex/home/.codex/tmp/arg0-linux/codex-arg0Zbk3Qs", AT_REMOVEDIR) = 0
