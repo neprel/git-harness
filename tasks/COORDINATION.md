@@ -401,3 +401,7 @@ Reviewer `156654a` independently verifies the narrow `da96ada` socket observatio
 ## TASK-014 finite discovery source/evidence review
 
 Checkpoint `e01ccc9` uses exactly four authorized launches. Both nested explicit-loading cases and the reviewer-directory default-absence/normal-quit case pass; the developer-directory default case retains its readiness-oracle/forced-cleanup failure. Manager requested original reviewer source/evidence assessment only, with no fifth launch. All native resources are clear. Lifecycle/admission/live-storage blockers remain; no configuration/product/common acceptance.
+
+## Substantial activation contract proposal
+
+Discovery evidence `e01ccc9` passed source/evidence review with its first-case failure and four-launch limit preserved; no more native launches. Manager submitted proposed `CHANGE-004-activation-ownership` and TASK-022 for independent source/evidence-only assessment of a possible neutral exact-activation contract. Current requirements/common guards stay unchanged. Owner approval is pending and will only be requested for a concrete reviewed decision. TASK-014 and other adapters stay incomplete; no further product/common integration or native loop is authorized by the proposal.

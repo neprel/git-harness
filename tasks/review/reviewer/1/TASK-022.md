@@ -1,0 +1,49 @@
+---
+id: TASK-022
+title: Assess exact activation ownership proposal
+role: manager
+review_role: reviewer
+executor: manager/1
+reviewer: reviewer/1
+priority: 1
+specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-006", "CHANGE-004"]
+depends_on: ["TASK-003", "TASK-009", "TASK-021"]
+---
+
+# Assess exact activation ownership proposal
+
+Manager submits [CHANGE-004](../../../../specs/changes/CHANGE-004-activation-ownership/CHANGE.md)
+for independent source/evidence-only design assessment. This is a substantial
+architecture/semantic decision proposal, not an owner clarification. Current
+specifications and existing common guards remain authoritative.
+
+## Acceptance criteria
+
+- Check the concrete common alive-process guard and exact independently reviewed
+  OpenCode/Pi evidence. Preserve TASK-021's negative inode conclusion.
+- Assess whether the optional three-state contract can be made safe; identify
+  exact missing owner-binding, monotonic revocation and mutation-ordering proof.
+  Do not mistake fixture labels, peer identity or a snapshot for that proof.
+- Explicitly assess allowing registered-view supersession while a separate
+  logical backend remains alive, against current requirements. Do not relax
+  history writer/duplicate-launch safety or claim native inactivity.
+- Record a precise verdict: ready for owner decision, revisions required, or
+  no safe design established. A negative assessment is acceptable.
+- No native launches, product/common edits, current-spec edits, capability
+  advertisement, owner approval or implementation approval in this task.
+
+## Manager assessment
+
+Current evidence is insufficient for implementation. The proposal separates a
+potential neutral contract from the unproved adapter-specific owner binding,
+proof lifetime and mutation behavior. Reviewer must challenge these gaps rather
+than infer them solved. Any owner question must concern a concrete reviewed
+proposal; no approval is requested before this assessment.
+
+## Review
+
+Record assessment here and link focused supporting findings in probes/TASK-022/
+only if needed. Keep existing TASK-014 source/evidence verdict independent.
+Acceptance of this assessment authorizes no implementation. If accepted, move to
+tasks/done/manager/TASK-022.md and adjust link depth; CHANGE-004 remains proposed
+until its own owner/lifecycle conditions are met.
