@@ -319,3 +319,7 @@ Developer checkpoint `8395c5c` preserves final private Claude product `3be4786`,
 ## TASK-013 locked OpenCode arm64 selector, 2026-11-28
 
 Manager checked unchanged2.0.23 lock hash and official root/ARM/x64 metadata SRI/URL/version records plus reported ARM ELF artifact selection. Approved only Linuxaarch64 executable selection; pins/Node/locks/other clients/x64 unchanged. Actual binary hash and mandatory strict-audit/denial preflight precede every native test. Native source/API/plugin behavior still requires independent exact-version proof; no support/common-code authorization. TASK-013 remains active; earlier adapter/policy/native gate blockers remain recorded.
+
+## TASK-013 audit failure and trace payload protection, 2026-11-28
+
+Verified ARM provisioning/preflight/version/help pass, but first native fixed run fails external DNS audit despite two local provider requests. No acceptance. Native Bun sendto tracing exposed a disposable container-only Basic credential; developer redacted uncommitted quoted buffers, preserved original hash/address/failure metadata, and removed container. Further native execution is paused pending synthetic-only proof of metadata-only tracing: no header/body payload capture while complete address/port/fd/child/error evidence, positive trace control and external-attempt rejection remain enforced. No raw-address bypass, audit relaxation, runtime/common change or credential-bearing artifact commit. TASK-013 remains active under these constraints.
