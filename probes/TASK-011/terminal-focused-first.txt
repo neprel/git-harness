@@ -1,0 +1,37 @@
+..F..F.................................................................. [ 80%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_actual_empty_captures[None-wide-restored] ________________
+
+name = 'wide-restored', expected = None
+
+    @pytest.mark.parametrize("name", ["wide-empty", "wide-cleared", "wide-restored"])
+    @pytest.mark.parametrize("expected", [None, ""])
+    def test_actual_empty_captures(name, expected):
+>       assert match_input(snapshot(name), request(expected)) == VisibleInput(SID, "", 21)
+E       AssertionError: assert None == VisibleInput(session_id='01a22414-fe11-7e33-ab7c-721e5f036555', text='', row=21)
+E        +  where None = match_input(Snapshot(text='\n  >_ OpenAI Codex (v0.165.0)\n     /tmp/task011-api/work\n\n  To get started, describe a\n  task or t...20, rows=40, cursor_x=2, cursor_y=21, cursor_visible=True, in_mode=False, input_off=False, dead=False, alternate=False), ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555', launch_director...work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None), timeout=1, expected_input=None))
+E        +    where Snapshot(text='\n  >_ OpenAI Codex (v0.165.0)\n     /tmp/task011-api/work\n\n  To get started, describe a\n  task or t...20, rows=40, cursor_x=2, cursor_y=21, cursor_visible=True, in_mode=False, input_off=False, dead=False, alternate=False) = snapshot('wide-restored')
+E        +    and   ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555', launch_director...work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None), timeout=1, expected_input=None) = request(None)
+E        +  and   VisibleInput(session_id='01a22414-fe11-7e33-ab7c-721e5f036555', text='', row=21) = VisibleInput('01a22414-fe11-7e33-ab7c-721e5f036555', '', 21)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_terminal.py:51: AssertionError
+__________________ test_actual_empty_captures[-wide-restored] __________________
+
+name = 'wide-restored', expected = ''
+
+    @pytest.mark.parametrize("name", ["wide-empty", "wide-cleared", "wide-restored"])
+    @pytest.mark.parametrize("expected", [None, ""])
+    def test_actual_empty_captures(name, expected):
+>       assert match_input(snapshot(name), request(expected)) == VisibleInput(SID, "", 21)
+E       AssertionError: assert None == VisibleInput(session_id='01a22414-fe11-7e33-ab7c-721e5f036555', text='', row=21)
+E        +  where None = match_input(Snapshot(text='\n  >_ OpenAI Codex (v0.165.0)\n     /tmp/task011-api/work\n\n  To get started, describe a\n  task or t...20, rows=40, cursor_x=2, cursor_y=21, cursor_visible=True, in_mode=False, input_off=False, dead=False, alternate=False), ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555', launch_director...i/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None), timeout=1, expected_input=''))
+E        +    where Snapshot(text='\n  >_ OpenAI Codex (v0.165.0)\n     /tmp/task011-api/work\n\n  To get started, describe a\n  task or t...20, rows=40, cursor_x=2, cursor_y=21, cursor_visible=True, in_mode=False, input_off=False, dead=False, alternate=False) = snapshot('wide-restored')
+E        +    and   ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555', launch_director...i/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None), timeout=1, expected_input='') = request('')
+E        +  and   VisibleInput(session_id='01a22414-fe11-7e33-ab7c-721e5f036555', text='', row=21) = VisibleInput('01a22414-fe11-7e33-ab7c-721e5f036555', '', 21)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_terminal.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_codex_terminal.py::test_actual_empty_captures[None-wide-restored]
+FAILED tests/unit/test_codex_terminal.py::test_actual_empty_captures[-wide-restored]
+2 failed, 88 passed in 0.34s

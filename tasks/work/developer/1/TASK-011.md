@@ -534,3 +534,32 @@ explicitstop/gc fallback withoutclaiming automaticlifecycle passed. Private
 expected_input parser/source checkpoint isusefulnext; publicsafe_terminal still
 blockeduntilverified. No firstlaunchpredecessor/newframework/census/defaultmode
 approval/nativecampaign/fulltaskacceptance. Reviewerproductedit/native0.
+
+### Private terminal parser implementation, developer/1
+
+Manager authorized private expected_input parser, no publicsafe_terminal/caps.
+Codex-local terminal.py +retainednative plain/styled fixtures validateexactSID/
+input/style/cursor/geometry; visibleline resultonly, no OS/modal/attachment/native
+runtime authority. Initial88pass2fail testassumedrestoredframe coherent; actual
+composerrow30/metadata21 correctlyunknown, testfixed/notparserrelaxed. Focused95
+pass/100%modulebranches; fullCodex/matrix/packagechecks pending. [Findings](../../../../probes/TASK-011/terminal-parser-findings.md).
+[Freshprocess/oldEnd proposal](../../../../probes/TASK-011/fresh-process-policy.md):
+unchangeddefaults/legacyoneSID, no fresh-targetpredecessorgate; unpairedEndrefuses
+sync/stop mutations, neverunguardeduserstop. No generationprotocol/nativecampaign.
+
+Private parser runtime/test commit18b19e1 frozen:96focusedPASS/100%modulebranches,
+196combinedCodex checks before finalunsupported-SGR control; Ruff158format/build
+pass, fullmacOS/Linuxportable+distribution checks running at exactsource. No
+publicadapter/capability changes or nativeparser execution. Policyproposal linked
+above includesunpairedEnd refusal andno fresh-targetpredecessorgate.
+
+### Private parser verified for component review, developer/1
+
+Runtime/test18b19e1 +testonly78a915a:96terminalPASS/100%modulebranches;197Codexchecks
+PASS. Final1888Mac3.13/1888LinuxARM3.12.12 portablePASS/5native deselections each,
+actualbranches85.3969/85.5450%, no warnings. FirstMac8SQLResourceWarnings traced to
+twoexistingtesthelpers; explicitclosing preservestransactions/runtimebytes, logs
+retained. Ruff158format/workflowlint/build/29distPASS; wheel2da97555/sdist64runtime
+files exact +isolatedinstalledmodulehash/import verified. [Evidence](../../../../probes/TASK-011/terminal-parser-verification.json).
+Allchecks/containersended/native0. Originalreviewer privatecomponent+process/End
+policy assessment requested; task stayswork/no publicadapter orsafe_terminal change.

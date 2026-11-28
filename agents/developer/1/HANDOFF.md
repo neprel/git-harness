@@ -1036,3 +1036,29 @@ Originalreviewer scopedassessment pending/no replayrequested. Objectivecomplete,
 not generalreadyinput/safe_terminal/Corebinding/A-B-A/nativequeue/delivery/writer/
 publiccapability/TASK011 acceptance. Nativeclear; managerintegrationdirection next,
 no newnative/framework/default/productchange authorizedbyresult. Ownerfileskept.
+
+## Current private terminal parser component submitted
+
+Manager authorizedeligibleprivateparser+freshprocess/Endpolicy proposal after
+qualifiednativefooter. Runtime/test18b19e1 addsCodex-local terminal.py,96regressions
+andbyte-identicalretainednativeframes. ProbeRequest.expected_input None/empty or
+exactUnicode visibleline only, strictSGR/plain/coherentcursor/footer/layout;
+unknownhidden/truncated/styles/mode mismatches refuse. VisibleInput result isNOT
+ProbeResult/safe_terminal/modal/attachment/OSownership/activation proof. Adapter
+untouched/allcapsfalse. Actualrestoreframecomposerrow30/cursormeta21 rejected;
+initial88pass2fail expectationmistake preserved, notparserrelaxed.
+
+Finaltestonly78a915a closes2existingCodexSQLtesthelperconnections (actualtracemalloc
+origin96/258); firstfullMac1888+8warnings retained. Corrected197Codexchecks no
+warnings. Final1888Mac3.13/1888LinuxARM3.12.12 pass/5native deselections each,
+branches85.3969/85.5450;96focused/100%modulebranches; Ruff158format/workflowlint/
+build/29dist pass. Wheel2da97555c9e1d3a920c0ddfd8f017670a749df0b2a1b3b9384b2d4277f2341d7
+has64runtimefilesexactsource; isolatedinstalledterminalimport hashmatches. No
+runtimebytechangeafter18b testfix, oldnativeevidence341/63wheel staysqualified.
+
+See terminal-parser-verification.json/findings and fresh-process-policy.md. Policy
+unchangeddefaults/legacyoneSID/no firsttargetpredecessor; unpairedEnd refusesboth
+sync/stop automaticmutations/no unguardeduserstop, manualstop/gc notlifecyclepass.
+Originalreviewer scopedcomponent+policyassessment pending; task stayswork. All
+executorchecks/containersended/native0; no newnative/default/authority/capabilities.
+RootownerAGENTS/LICENSE unstagedpreserved. Currentnativepeeridentities unchanged.
