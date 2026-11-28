@@ -1249,3 +1249,7 @@ negativeproof stillrequired. PrivateCLI/storage receipt mustnotfabricate managed
 backend/PID; oldcontexts valid/newinitrealbinding. [Follow-up](../../../../probes/TASK-013/backend-startup-review/reuse-first-candidate.md).
 Onlypreviewflagcommonchange ifneeded; scopedIO/receipt/negativeproof ownerreview
 pendingrevised007. No code/nativecampaign/approval; checksended/nativeclear.
+
+### Rewritten CHANGE007 document check, developer/1
+
+Readreuse-firstrevisedproposal; existingCLI/readflag/006exception/SAMEreceipt bounds consistent, no materialroute contradiction. Sentmanager/reviewer onepreservationwordingclarification: genericliveprocessuncertainty mustnotreplace existingverifiedlivebackend/activityFalse+deadview or positivelyREVOKED semantics; newcoldnegative branch alone requires positiveendedprocess evidence. Existinglive-sourcecheckpoint also remains. No newcriterion/designartifact/product/nativeimplementation; revisedproposalawaitsownerapproval.
