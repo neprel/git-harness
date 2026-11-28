@@ -1,0 +1,80 @@
+{
+  "source_revision": "190ef283602cf012461030d4b545819bd6073aed",
+  "base_source_with_full_portable_checks": "730b5a10c2ca7ad056d883f4d4c689d19c5f3c88",
+  "base_mac_linux_tests": 1592,
+  "correction_focused_tests": 374,
+  "distribution_checks": 29,
+  "exact_runtime_files": 59,
+  "snapshot": {
+    "source_revision": "190ef283602cf012461030d4b545819bd6073aed",
+    "archive_sha256": "e8278bb413e39f2d68cb27f8b110550534ccf8d6f2eba12230230d25226a080a",
+    "wheel_sha256": "8950b07f9ba7a0ee2b2d18cc295b9621094f321d7acd025e3f7e94c02a718d54",
+    "controller_sha256": "26e3092be50e97e890a8c6b08299829951f9d3834782a2f72fc3e4682e853d11",
+    "script_sha256": "9dbc85fd2bd00e9cffed26052915ab78b8750b64d1421c98f7f09a9849c6ee7e",
+    "child_sha256": "e784bae30036db505ee406e36cbc2b2ef1432ecb4dc81c58741c0ad4361593b8"
+  },
+  "native_driver": {
+    "script_sha256": "9dbc85fd2bd00e9cffed26052915ab78b8750b64d1421c98f7f09a9849c6ee7e",
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+    "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "native_controller": {
+    "forced_tui": false,
+    "cases": [],
+    "initial_v2_enrollment_and_checkpoint": true,
+    "initial_core_exit": 0,
+    "actual_changed_pid_same_saved_origin_prefix_noop": true,
+    "caller_profile_ignored_without_owner_revival": true,
+    "wrong_origins_uncertain_no_start_or_default_files": true,
+    "native_import_candidate_recovered_fresh_process_alias_once": true,
+    "fresh_native_busy_origin_blocks_launch": true,
+    "import_prefix_projection_preserved_after_new_turn": true,
+    "actual_memory_live_read_and_replacement_refusal": true,
+    "infrastructure_inference_delta": 0,
+    "provider_baseline": 2,
+    "provider_after_explicit_new_turn": 3,
+    "result": "passed",
+    "memory_service_stop_exit": 0,
+    "native_service_stop_exit": 0
+  },
+  "provider_requests": 3,
+  "provider_context": {
+    "requests": 3,
+    "new_turn_requests": 1,
+    "unrelated_requests": 2,
+    "new_turn_has_imported_context": true
+  },
+  "provider_rejections": [],
+  "bootstrap": {
+    "first_native_attempt": "failed before controller/TUI/backend/model setup: raw counter imported runtime dependency too early",
+    "exact_first": "first-exact.py",
+    "smoke_first": "failed smoke helper cwd inference; native0/provider0",
+    "smoke_second": "failed smoke overly broad guard on normal file metadata utility; native0/provider0",
+    "smoke_final": {
+      "script_sha256": "c1ac518ddd9261a0865de4682175e84a76e1a5f7b12ef649838f6b619aeea5a2",
+      "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+      "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+      "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+      "mounts": [],
+      "network": "none",
+      "exit": 0,
+      "container_removed": true
+    },
+    "smoke_native_clients": 0,
+    "smoke_provider_requests": 0
+  },
+  "native_import_attempt": {
+    "attempts": 1,
+    "session_id": "ses_b472207846d846cfa568a8c381c80842"
+  },
+  "limits": [
+    "Destination importer and source registry are explicitly fixtures: no product public WRITE acceptance",
+    "No service start from product read/probe/preview/plan",
+    "No absent-backend startup, macOS native, all native routes or full TASK-013/018 acceptance"
+  ]
+}

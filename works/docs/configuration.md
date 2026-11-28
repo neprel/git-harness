@@ -45,7 +45,7 @@ backend remains alive and reports the session inactive. Preview preserves target
 proofs; the resumed native TUI loads prior context and adds a turn under a fresh
 Core activation. Busy backends and live or unknown views with lost endpoints
 still block a new launch. Linux live-backend history checkpoint/repeat and former
-session reads are verified. Native history writes, cold recovery and macOS
+session reads are verified. Native history writes, startup without a matching backend and macOS
 integration remain unfinished.
 Managed bindings retain a noncredential native service-file/effective-database
 origin. History reads and activity checks can reconnect to an already-running

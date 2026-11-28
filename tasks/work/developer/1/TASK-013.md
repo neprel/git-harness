@@ -963,3 +963,7 @@ exact190ef. Final recorded installedstartup smoke0native/0provider, metadata-onl
 Popen/audit/denial/removal inspected. [Assessment](../../../../probes/TASK-013/history-context-review/native-component-round2.md).
 Earliernativebootstrap+2smokefailures preserved; NOT nativeorigin/import result.
 No reviewer native/container/productedit/campaign/acceptance; checksended/nativeclear.
+
+### CHANGE-006 bounded native evidence submitted
+
+Exact190ef installed native oracle passes changedPID managedorigin/wrongcaller no-op/proofpreservation/oldUNKNOWN; actualAPI fixtureimport durablecandidate→freshprocess aliasrecover once; prefix/projection/newturn/busyguard6; actualmemory live/read then replacement refusal. Main+memory stop0/CoreTUI0/provider3/infrastructure0/audit/containerremoved. [Evidence](../../../../probes/TASK-013/history-context/native-findings.md),59exactwheel/29dist,374correctionfocused; earlier1592full stays730b-qualified. Originalreviewer componentassessment requested; all checksended/nativeclear. PublicWRITE staysUnsupported and fullTask013/018/Mac/routes/startupremainopen; firstbootstrap+smoke failures preserved.

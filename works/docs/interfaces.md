@@ -34,7 +34,7 @@ NativeSession.history_context is optional opaque noncredential adapter metadata.
 Common history storage preserves it in verified import candidates and checkpoints,
 with exact candidate equality and unchanged promotion; None stays omitted on disk.
 The owning adapter must verify the actual origin/SID/native prefix, not just
-context equality. A persisted unowned read can reconstruct its captured canonical
+context equality. A persisted read without enrollment can reconstruct its captured canonical
 directory; selected/enrolled reads and new write results retain their exact
 directory checks. Context grants no current owner authority and cannot repair a
 missing selected proof. Old-shaped records remain valid; older binaries can reject
