@@ -258,3 +258,58 @@ Core selection/managed reuse association, A-B-A callback identity, receipt,
 writer inactivity or safe terminal delivery. Separate frame/metadata reads are
 not atomic attestations. TASK011 remains in work, capabilities/defaults unchanged;
 no reviewer native/tmux execution, resource clear.
+
+## Concrete conservative process-scoped integration assessment
+
+Manager requests a useful implementation path without assuming optional004 or a
+universal epoch. A legacy TUI-process owner is a viable conservative candidate;
+current source session.py:644-667 already preserves an exact process/runtime/SID
+registration and refuses another live runtime. It need not implement same-process
+activation replacement to make useful progress. Treat the selected TUI process
+as the registered runtime; do not issue a new label for a different live SID or
+claim a fresh activation merely because focus returns to A. Optional004 would be
+needed only to claim its distinct activation replacement policy and semantics.
+
+Concrete bounded path for the existing private parser checkpoint and subsequent
+manager-coordinated integration:
+
+1. Use actual native TUI PID/birth/executable provenance, fixed target and existing
+   Core launch-child checks where supplied. Fresh empty target needs no predecessor.
+   Existing exact child selection transport is permitted; text alone is not owner
+   proof. Current controlled managed Start ancestry is usable evidence for this
+   sample, but reused-daemon hooks must remain unknown unless association is proved.
+2. Preserve one exact legacy registered owner; capture native origin separately.
+   A different displayed SID makes the terminal route unknown/deferred. A return
+   to the original SID is not permission to manufacture a replacement label or
+   infer an unobserved activation. Fresh-process resume must get its proper new
+   process identity/label under existing guards. No descriptor-only receipt.
+3. Private expected_input parsing can consume the source and saved real frames,
+   reject unsupported geometry/state and compare the entire supported composer
+   representation. Keep safe_terminal false until the actual supported probe and
+   shared pre/post-paste path are verified. Known-draft substring absence, cursor
+   position or Ready alone remain insufficient. This is already delegated private
+   implementation work, not another request for an open-ended probe campaign.
+4. An End without its own immutable original owner must refuse automatic mutation.
+   Reading the current descriptor at End entry does not create that receipt.
+   Preserve the sync-then-stop control flow: sync failure cannot skip the stop
+   attempt, and an unpaired cleanup attempt must refuse rather than call the
+   unguarded explicit-user stop path. Explicit user stop/gc remains available under
+   its existing contract; Core run final sync and history exclusions remain intact.
+
+This is a safe partial-support route under the current unsupported/uncertain
+contracts, not a waiver of lifecycle acceptance. If ordinary End cannot acquire
+its original tuple, document automatic finalization as unsupported for that case;
+manual stop/gc does not establish that automatic lifecycle requirement passed.
+It does avoid unsafe cleanup while implementation proceeds, without a new owner
+API, registry, broker or universal generation requirement. Repeated init and old
+callback tests must evaluate the concrete chosen process-runtime semantics, not
+presume every displayed-view switch is a new registered activation. No first-
+launch predecessor gate or broad client census is introduced.
+
+No mode/default proposal is approved by this assessment. Existing managed mode
+needs its actual TUI/selection association checked; explicit embedded observations
+do not authorize silently changing run. Public safe-terminal, same-process
+replacement and whole TASK011 acceptance remain gated by their exact supported
+behavior. Next useful checkpoint is the authorized private conservative parser
+and concrete process-owner integration source, with unsupported branches explicit.
+No new native campaign, product edit by reviewer or owner request occurred.

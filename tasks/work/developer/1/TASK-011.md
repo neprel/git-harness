@@ -522,3 +522,15 @@ checked. [Verdict](../../../../probes/TASK-011/embedded-review/assessment.md).
 Readywithdraft observed; no generalemptycomposer/postpaste/Corebinding/managed
 reuse/A-B-A/receipt/writer/delivery/capability acceptance. Originalfailurepreserved;
 no correction/replay needed, reviewer native/tmux0/resourceclear/task stayswork.
+
+### Conservative process-owner integration assessment, reviewer/1
+
+[Concrete path](../../../../probes/TASK-011/embedded-review/assessment.md): existing
+legacyTUIprocess owner+exactSID can retain oneregistration/refuse live replacement;
+differentview unknown, returnA doesnot createfreshactivation/label. Optional004
+notmandatory forsafe partialsupport. UnpairedEnd mustrefuse automaticmutation,
+never deriveoldreceipt fromcurrentdescriptor; preserve sync-then-stopattempt and
+explicitstop/gc fallback withoutclaiming automaticlifecycle passed. Private
+expected_input parser/source checkpoint isusefulnext; publicsafe_terminal still
+blockeduntilverified. No firstlaunchpredecessor/newframework/census/defaultmode
+approval/nativecampaign/fulltaskacceptance. Reviewerproductedit/native0.
