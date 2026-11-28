@@ -98,3 +98,11 @@ evidence as well as provider records. Verify new exact source synthetically befo
 native reuse, scan pending artifacts without printing payloads, preserve failed
 controls/redacted initial trace and immutable proof. Reviewer independently checks
 this TASK-018-relevant infrastructure snapshot; no runtime/public capability change.
+
+Manager-approved generic test-foundation35c8e36-v/-s0 passes exact-source full
+synthetic controls (including later-external mixed batches),40 focused/1084
+portable checks and lint/format. No runtime/common guard/capability change.
+Positive precheck must have traffic; version-only command may have none. Provider
+probes require actual loopback trace plus provider evidence. Native2 script is
+prepared with source-verified models-fetch disable; earlier native failure stays
+failed. Notify manager with immutable infrastructure snapshot before reuse.

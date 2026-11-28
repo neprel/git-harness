@@ -1,0 +1,15 @@
+--- a/works/tests/support/native_isolation.py
++++ b/works/tests/support/native_isolation.py
+@@ -153,10 +153,11 @@
+                 strace,
+                 "-f",
+                 "-qq",
++                "-v",
+                 "-e",
+                 "trace=connect,sendto,sendmsg,sendmmsg",
+                 "-s",
+-                "256",
++                "0",
+                 "-o",
+                 str(trace),
+                 "--",

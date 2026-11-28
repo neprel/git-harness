@@ -83,3 +83,27 @@ unchanged external-attempt status. No raw credential-bearing copy is retained.
 Official strace.io manpage was inaccessible through web tool; no documentation
 claim relies on that failed fetch. The effective-option native-tool controls
 above provide the observed semantics.
+
+## Approved generic foundation adoption
+
+Manager approved only effective-v/-s0 with option/first-byte and later-external
+batch regressions; no sanitizer, runtime/common guard or allowlist change.
+Control7 verifies mixed sendmmsg first-loopback/later-external for IPv4/IPv6,
+including actual partial return1; both later destinations remain decoded and
+rejected.25 actual effective invocations are recorded.
+`audit-foundation-options` overlays EXACT new test-foundation module SHA256
+60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950
+and uses a transparent trace-option recorder with NO option override. All
+controls pass on this exact implementation; every actual argv contains exactly
+one-v and one-s0. Synthetic-only, no native client, private container removed.
+Product35c8e36 passes40 focused/1084 portable tests and Ruff/format. Native
+resumption can now use verified no-payload foundation, same audit rules.
+Manager receives independent TASK-018 infrastructure snapshot.
+
+Source-qualified fixture-only offline setting for next native attempt:
+ServerProcess at native release0fd7e282... explicitly maps
+OPENCODE_DISABLE_MODELS_FETCH to ModelsDev.fetch=false. A fresh test profile will
+set it without modifying the binary/catalog or impersonating remote responses.
+Earlier external-DNS failed run remains failed. Next script native-initial2.py
+embeds exact foundation source and requires actual provider-port trace plus
+provider evidence; it is not yet executed at this checkpoint.

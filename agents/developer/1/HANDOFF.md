@@ -358,3 +358,24 @@ and common guards unchanged. No authenticated delivery or safe terminal proof.
 Manager is coordinating next independent adapter after final checkpoint. Do not
 resume broad Claude/Codex lifecycle work without concrete manager investigation
 or approved contract decision; never borrow current owner as stale-hook authority.
+
+## TASK-013 active after Claude boundary, 2026-11-28
+
+Manager assigned OpenCode as sole implementation after0128395c5c. Approved
+existing2.0.23 ARM selector23e4660; all locks/Node22.19/other clients unchanged.
+Actual SRI/ELF/hash371820cf... and image51c96e... verified, no native during setup.
+First actualversion/help pass, fixed run fails externalDNS strict audit despite
+2 localprovider calls; failed trace redacted quoted buffers before commit,
+originalSHA retained, no credentials saved. No public adapter support/caps.
+
+Synthetic controls prove-v/-s0 hides ALL payload bytes but retains complete
+syscall metadata; bothfamily connect/sendto/msg/mmsg/DNS external attempts
+rejected, including later-external partial batches. Missing/empty/malformed
+precheck refuses. Manager-approved testfoundation35c8e36 exactmodule60a77e...
+passes allcontrols with transparent argv recorder,40focused/1084portable/lint.
+Commit infrastructure snapshot and notify manager for independent018 review.
+Native2 pending: source-verified fixture-onlyOPENCODE_DISABLE_MODELS_FETCH=1;
+use no-payload audit before any next native run. Initial failedprivacy controls/
+oracles are explicitly qualified in TASK-013findings. All containers removed
+at checkpoint; rootLICENSE intact.012/011 incomplete with allpubliccaps/common
+guards unchanged;006policy/018 pending.

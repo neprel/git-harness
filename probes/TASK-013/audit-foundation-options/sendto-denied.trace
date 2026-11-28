@@ -1,0 +1,1 @@
+47    sendto(3, ""..., 32, 0, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("198.51.100.1")}, 16) = -1 ENETUNREACH (Network is unreachable)
