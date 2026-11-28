@@ -304,6 +304,8 @@ def inspect_intent(target) -> None:
 def launch_lease(target: Target):
     # Different OS lease from target mutation: the child init hook must be able
     # to acquire the target lock while this parent waits interactively.
+    # mkdir(parents=True) below applies its private mode only to the leaf.
+    target.runtime_directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     lease_target = Target(target.runtime_directory / "launch-lease.json", target.launch_directory)
     with ExitStack() as stack:
         try:

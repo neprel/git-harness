@@ -1,5 +1,7 @@
 """Fail-closed launch planning and local spawn-proof recovery."""
 
+import os
+import stat
 from dataclasses import asdict
 
 import psutil
@@ -21,6 +23,24 @@ from git_harness.session import (
 from tests.support.history_harness import HistoryHarness
 
 pytestmark = pytest.mark.unit
+
+
+def test_new_launch_lease_creates_private_target_runtime_without_chmod(workspace):
+    from git_harness.activation import private_runtime
+
+    target = Target(workspace.work / "fresh.json", workspace.work)
+    previous = os.umask(0o022)
+    try:
+        with launch.launch_lease(target):
+            assert stat.S_IMODE(target.runtime_directory.stat().st_mode) == 0o700
+            private_runtime(target)
+        target.runtime_directory.chmod(0o755)
+        with launch.launch_lease(target):
+            assert stat.S_IMODE(target.runtime_directory.stat().st_mode) == 0o755
+            with pytest.raises(GitHarnessError, match="not private"):
+                private_runtime(target)
+    finally:
+        os.umask(previous)
 
 
 @pytest.fixture
