@@ -602,3 +602,13 @@ registration/new-resume stillneeds objectivepreflight; no capability/lifecycle/
 fulltaskacceptance. Originalreviewer componentassessment requested/task stayswork.
 [Concrete mode/cleanup decision](../../../../probes/TASK-011/codex-mode-cleanup-decision.md)
 preparedfor manager; fixed--no-daemon candidate notapproved/implemented asdefault.
+
+### Private registration/configuration assessment, reviewer/1
+
+a7ba0dc/a51875c scopedprivatecomponentaccepted: isolated71checks/161statements+
+60branches100%/RuffPASS; independent66source-wheel-sdistbytes+hashes/reexecuted
+isolatedwheel coldhook/selectivemerge/bothEndrefusals/no mutationPASS. [Review](../../../../probes/TASK-011/registration-review/review.md).
+RealCorefirsttarget/repeatowner/liveotherSIDrefusal checked. No publicAdapter/
+mode/caps/manualinit/automaticlifecycle/nativehelper acceptance. Actualproduction
+key/installednativehooks pending; managerTWOproof requires exactfixturepreflight.
+No reviewer native/tmux/paidinference; resourceclear/task stayswork.
