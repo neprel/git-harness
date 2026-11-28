@@ -126,3 +126,26 @@ owner decision under the existing change process.
 No product/current-spec edits or native/SIP/socket/network experiment (only public
 source downloads), no new agents/framework/dependency. Task remainswork/incomplete;
 all source checks ended/nativeclear, owner LICENSE/AGENTS/peer changes preserved.
+
+## Developer candidate/view semantics follow-up (fd56095)
+
+Latest concrete candidate is consistent with the bounded source assessment.
+Clarify 'ended view' above: exact positively REVOKED activation can satisfy that
+part even when its TUI process is still live, as under existing view rules. Do
+not unnecessarily require every old TUI OS process to exit. CURRENT/unknown
+still block, and positive revocation alone is never backend inactivity. Known
+backend end plus positive named-origin absent/dead replacement evidence remains
+a separate conjunction; current live replacement uses actual activity checks.
+No generic discover(undefined) or arbitrary-client census shortcut.
+
+A private CLI/storage receipt should describe verified persistent storage/profile
+and prefix/projection, not pretend an actual managed backend was captured when
+only a scoped child ran. Existing managed contexts remain valid; future native
+init must create its own real owner binding. Receipt-version/source-routing
+clarification belongs in revised owner-reviewed scope, without common profile
+fields or fabricated PID. CLI error remains uncertain until independently
+justified absence handling. Existing canonical registration_path is sufficient
+for adapter launch's lookup of validated saved/current/checkpoint context; do
+not weaken selected proof precedence. This confirms the concrete reuse-first
+candidate, not implementation approval. CHANGE007 awaits revision/owner decision;
+no product/native campaign and reviewer checks ended/nativeclear.

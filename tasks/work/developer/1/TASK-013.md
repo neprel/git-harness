@@ -1240,3 +1240,12 @@ migrationwrites and process-ownedactive semantics. No START_BACKEND assumed;
 006temporaryhelper/negative-discovery/preview clarification needed beforerevised007
 approval/code. ColdCLI genericfailure notMissingHistory; no privateDBwriter.
 No product/nativecampaign/fullacceptance; sourcechecksended/nativeclear.
+
+### Reuse-first view/receipt source follow-up, reviewer/1
+
+fd56095 latestcandidate consistent. PositivelyREVOKED oldactivation maycount ended
+withoutforcingTUI OSdeath; CURRENT/unknown block, independentbackend+namedorigin
+negativeproof stillrequired. PrivateCLI/storage receipt mustnotfabricate managed
+backend/PID; oldcontexts valid/newinitrealbinding. [Follow-up](../../../../probes/TASK-013/backend-startup-review/reuse-first-candidate.md).
+Onlypreviewflagcommonchange ifneeded; scopedIO/receipt/negativeproof ownerreview
+pendingrevised007. No code/nativecampaign/approval; checksended/nativeclear.
