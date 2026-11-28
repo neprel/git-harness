@@ -95,6 +95,13 @@ def guard(
             raise failure("uncertain_owner", "native activity proof exceeded its budget")
 
     if data is not None:
+        from .activation import predecessor_enrollment, supported
+        from .session import _proofs
+
+        if supported(adapters.get(data["harness"])):
+            predecessor_enrollment(
+                target, data, _proofs(target).get(_digest(data)), require_verified_legacy=True
+            )
         owner, alive = registered_owner(target, data)
         if alive is True:
             raise failure("live_owner", "target belongs to a live runtime", ExitCode.CONFLICT)

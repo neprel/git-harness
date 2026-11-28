@@ -378,10 +378,28 @@ def read_pair(target):
     return data, entry
 
 
+def predecessor_enrollment(target, data, entry, *, require_verified_legacy=False):
+    """Retained identity can flag lost proof, never reconstruct current authority."""
+    from .session import owner_from_entry
+
+    if data is None:
+        return None
+    enrolled = entry_enrollment(target, data, entry)
+    if enrolled is not None:
+        return enrolled
+    if any(value.owner.agent_id == data["agent_id"] for value in known_enrollments(target)):
+        raise uncertain("registered activation binding is missing; legacy fallback is forbidden")
+    if require_verified_legacy:
+        owner, alive = owner_from_entry(data, entry)
+        if owner is None or alive is None:
+            raise uncertain("predecessor ownership cannot be verified for activation enrollment")
+    return None
+
+
 def binding(target, data) -> Enrollment | None:
     from .session import _digest, _proofs
 
-    return entry_enrollment(target, data, _proofs(target).get(_digest(data)))
+    return predecessor_enrollment(target, data, _proofs(target).get(_digest(data)))
 
 
 def verify(adapter, enrollment: Enrollment, budget: Budget, *, enroll=False) -> ActivationState:
@@ -659,7 +677,7 @@ def _abort(target, intent):
 def _old_guard(target, session, adapter, adapters, budget, previous, entry, agent_id=None):
     from .session import _prepare_registration, process_alive, registered_owner
 
-    old = entry_enrollment(target, previous, entry) if previous is not None else None
+    old = predecessor_enrollment(target, previous, entry, require_verified_legacy=True)
     revoked = False
     if old is not None:
         if session.invocation.key == old.owner.key:
@@ -732,7 +750,9 @@ def _publish(target, intent, adapter, budget, *, invocation=None, session=None, 
     ):
         raise conflict("pending activation belongs to another exact tuple")
     guarded_session = replace(
-        session if session is not None else native_session(target, intent["descriptor"]),
+        session
+        if session is not None
+        else native_session(target, intent["descriptor"], enrollment=enrollment),
         owner=runtime_owner(enrollment),
         invocation=invocation or invocation_from_record(intent["invocation"]),
     )
@@ -802,7 +822,7 @@ def register_locked(target, session, adapter, budget, *, adapters=None):
         if committed is None:
             raise conflict("activation enrollment was retired; new activation required")
         return committed, enrollment
-    existing = entry_enrollment(target, previous, entry) if previous is not None else None
+    existing = predecessor_enrollment(target, previous, entry, require_verified_legacy=True)
     if existing is not None and existing.owner.key == invocation.key:
         if (
             existing.responder != invocation.responder
@@ -834,6 +854,8 @@ def register_locked(target, session, adapter, budget, *, adapters=None):
     session = replace(session, owner=replace(session.owner, runtime_id=uuid.uuid4().hex))
     data = _old_guard(target, session, adapter, adapters, budget, previous, entry)
     used_labels = {item.owner.agent_id for item in ledger}
+    if previous is not None:
+        used_labels.add(previous["agent_id"])
     from .session import _new_id
 
     for _ in range(100):

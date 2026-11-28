@@ -44,6 +44,13 @@ The private runtime directory contains bounded owner-only files (1 MiB each):
   readable. The ledger retains former writer sources and retired token/label
   identities; it is not current-owner or activity proof.
 
+A retained enrollment with a missing selected owner entry blocks legacy
+fallback; the ledger cannot reconstruct that entry. An activation-capable
+predecessor also blocks enrollment or launch when all ownership metadata is
+lost or unprovable, even if its logical probe reports offline. A genuine legacy
+predecessor requires a verified local owner before optional enrollment. Default
+adapters retain their existing legacy behavior without activation history.
+
 Registration serializes Core mutations with the target lock. It fsyncs intent
 before native enrollment, stages the proposed owner entry while retaining prior
 entries, freshly verifies current enrollment and exact predecessor CAS, then

@@ -447,6 +447,7 @@ def register(
         Budget,
         binding,
         intent_path,
+        predecessor_enrollment,
         private_runtime,
         register_locked,
         supported,
@@ -462,6 +463,17 @@ def register(
         private_runtime(target)
     with mutation_lock(target, timeout):
         previous = read_registration(target) if target.path.exists() else None
+        if previous is not None:
+            predecessor_adapter = (adapters or {}).get(previous["harness"])
+            if predecessor_adapter is None and previous["harness"] == adapter.name:
+                predecessor_adapter = adapter
+            if supported(predecessor_adapter):
+                predecessor_enrollment(
+                    target,
+                    previous,
+                    _proofs(target).get(_digest(previous)),
+                    require_verified_legacy=True,
+                )
         if (
             supported(adapter)
             or session.invocation is not None
@@ -476,6 +488,19 @@ def register(
             data, enrollment = register_locked(target, session, adapter, budget, adapters=adapters)
             return RegistrationReceipt(data, enrollment) if return_receipt else data
         data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+        from .activation import known_enrollments
+
+        ledger = known_enrollments(target)
+        if ledger and (previous is None or data["agent_id"] != previous["agent_id"]):
+            used_labels = {value.owner.agent_id for value in ledger}
+            if previous is not None:
+                used_labels.add(previous["agent_id"])
+            for _ in range(100):
+                if data["agent_id"] not in used_labels:
+                    break
+                data["agent_id"] = _new_id(data["agent_id"])
+            else:
+                raise GitHarnessError("id_collision", "could not generate a fresh owner label")
         # Commit proof first, retaining the previous digest until descriptor replace.
         # A failed replace therefore leaves both previous descriptor and proof valid.
         proofs = {}
@@ -487,9 +512,6 @@ def register(
             proof = asdict(session.owner)
             proof["agent_id"] = data["agent_id"]
             proofs[_digest(data)] = {"boot": local_boot(), "owner": proof}
-        from .activation import known_enrollments
-
-        ledger = known_enrollments(target)
         if ledger:
             # This legacy path has no new activation authority, but must not forget old writers.
             retained = _proofs(target)

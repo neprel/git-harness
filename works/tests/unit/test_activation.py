@@ -1315,3 +1315,312 @@ def test_callback_rechecks_worker_after_native_verification_wait(
             )
         assert not removed
     assert child.poll() is None and stage["verifications"] == 2
+
+
+@pytest.mark.parametrize("old_state", [ActivationState.CURRENT, ActivationState.UNKNOWN])
+@pytest.mark.parametrize(
+    "loss", ["entry", "owner-file", "empty-map", "activation-field", "legacy-shape"]
+)
+def test_activation_state_loss_cannot_fall_back_to_logical_offline(
+    activation, monkeypatch, old_state, loss
+):
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.states[old.invocation.key] = old_state
+    calls = []
+    adapter.probe = lambda request: (
+        calls.append(request) or ProbeResult(False, Activity.OFFLINE, "logical offline only")
+    )
+    candidate = native(sid="B")
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, candidate)
+    path = target.runtime_directory / "owners.json"
+    raw = json.loads(path.read_text())
+    if loss == "entry":
+        raw["entries"].pop(session._digest(first))
+        session.atomic_json(path, raw)
+    elif loss == "owner-file":
+        path.unlink()
+    elif loss == "empty-map":
+        session.atomic_json(path, {})
+    elif loss == "activation-field":
+        raw["entries"][session._digest(first)].pop("activation")
+        session.atomic_json(path, raw)
+    else:
+        session.atomic_json(
+            path,
+            {
+                session._digest(first): {
+                    key: value
+                    for key, value in raw["entries"][session._digest(first)].items()
+                    if key != "activation"
+                }
+            },
+        )
+    before = {p: p.read_bytes() for p in target.runtime_directory.iterdir() if p.is_file()}
+    descriptor = target.path.read_bytes()
+    enrolls = [r for op, r in adapter.requests if op == "enroll"]
+    monkeypatch.setattr(
+        session, "_new_id", lambda previous: pytest.fail("lost proof minted a new label")
+    )
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, candidate)
+    assert target.path.read_bytes() == descriptor
+    assert before == {p: p.read_bytes() for p in target.runtime_directory.iterdir() if p.is_file()}
+    assert [r for op, r in adapter.requests if op == "enroll"] == enrolls
+    assert not service.intent_path(target).exists() and not calls
+    assert session.process_alive(old.owner.process) is True
+
+
+def test_recorded_activation_loss_blocks_legacy_adapter_downgrade(activation, fake_harness):
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.states[old.invocation.key] = ActivationState.UNKNOWN
+    path = target.runtime_directory / "owners.json"
+    raw = json.loads(path.read_text())
+    raw["entries"].pop(session._digest(first))
+    session.atomic_json(path, raw)
+    fake_harness.probe = lambda request: ProbeResult(
+        False, Activity.OFFLINE, "not activation revocation"
+    )
+    before = path.read_bytes()
+    new = replace(native(sid="B"), invocation=None)
+    with pytest.raises(GitHarnessError):
+        session.register(target, new, fake_harness, 1)
+    assert session.read_registration(target) == first and path.read_bytes() == before
+    assert not service.intent_path(target).exists()
+
+
+def test_valid_dead_legacy_predecessor_can_adopt_optional_enrollment(
+    activation, processes, fake_harness
+):
+    target, adapter, native = activation
+    old = native()
+    legacy = replace(old, invocation=None)
+    first = session.register(target, legacy, fake_harness, 1)
+    process = psutil.Process(old.owner.process.pid)
+    process.terminate()
+    process.wait(timeout=2)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    candidate = native(
+        sid="B", process=ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    )
+    result = register(target, adapter, candidate)
+    assert result["agent_id"] != first["agent_id"] and result["fake"]["session_id"] == "B"
+    assert service.binding(target, result).owner.key == candidate.invocation.key
+
+
+def test_unproved_legacy_predecessor_blocks_opt_in_even_when_logically_offline(
+    activation, processes, fake_harness, monkeypatch
+):
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    target, adapter, native = activation
+    old = native()
+    first = session.register(target, replace(old, invocation=None), fake_harness, 1)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    candidate = native(
+        sid="B", process=ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    )
+    actual_alive = session.process_alive
+    monkeypatch.setattr(
+        session,
+        "process_alive",
+        lambda identity: None if identity == old.owner.process else actual_alive(identity),
+    )
+    adapter.probe = lambda request: ProbeResult(False, Activity.OFFLINE, "logical offline")
+    before = (target.runtime_directory / "owners.json").read_bytes()
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, candidate)
+    assert session.read_registration(target) == first
+    assert (target.runtime_directory / "owners.json").read_bytes() == before
+    assert not service.intent_path(target).exists()
+
+
+def test_legacy_adapter_without_activation_history_retains_offline_restore(
+    activation, fake_harness
+):
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    target, adapter, native = activation
+    old = replace(native(), invocation=None)
+    first = session.register(target, old, fake_harness, 1)
+    (target.runtime_directory / "owners.json").unlink()
+    fake_harness.probe = lambda request: ProbeResult(
+        False, Activity.OFFLINE, "verified legacy offline"
+    )
+    result = session.register(target, replace(old, session_id="B"), fake_harness, 1)
+    assert result["agent_id"] != first["agent_id"] and result["fake"]["session_id"] == "B"
+    assert service.binding(target, result) is None
+
+
+@pytest.mark.parametrize("loss", ["entry", "owner-file"])
+def test_pending_intent_cannot_repair_missing_current_owner_entry(activation, loss):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    candidate = native(sid="B")
+    adapter.before_enroll = lambda request: setattr(adapter, "bad_ack", True)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, candidate)
+    adapter.before_enroll = None
+    adapter.bad_ack = False
+    frozen = service.intent_path(target).read_bytes()
+    adapter.states[old.invocation.key] = ActivationState.UNKNOWN
+    path = target.runtime_directory / "owners.json"
+    if loss == "entry":
+        raw = json.loads(path.read_text())
+        raw["entries"].pop(session._digest(first))
+        session.atomic_json(path, raw)
+    else:
+        path.unlink()
+    before = path.read_bytes() if path.exists() else None
+    for action in [
+        lambda: register(target, adapter, candidate),
+        lambda: service.recover(target, {"fake": adapter}, 1),
+    ]:
+        with pytest.raises(GitHarnessError):
+            action()
+        assert service.intent_path(target).read_bytes() == frozen
+        assert (path.read_bytes() if path.exists() else None) == before
+        assert session.read_registration(target) == first
+
+
+def test_durable_uncommitted_intent_can_restage_only_its_exact_successor_proof(
+    activation, monkeypatch
+):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    candidate = native(sid="B")
+    write = service._write
+
+    def before_descriptor(path, value):
+        if path == target.path:
+            raise OSError("interrupted before publication")
+        write(path, value)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(service, "_write", before_descriptor)
+        with pytest.raises(OSError):
+            register(target, adapter, candidate)
+    pending = service._read_intent(target)
+    path = target.runtime_directory / "owners.json"
+    raw = json.loads(path.read_text())
+    raw["entries"].pop(pending["descriptor_digest"])
+    session.atomic_json(path, raw)
+    assert session.read_registration(target) == first
+    # The authoritative predecessor entry remains, and exact successor content
+    # comes from the durable intent, never from interpreting the identity ledger.
+    result = service.recover(target, {"fake": adapter}, 2)
+    assert result == pending["descriptor"]
+    assert service.binding(target, result) == service.enrollment_from_record(pending["enrollment"])
+    assert not service.intent_path(target).exists()
+
+
+def test_new_labels_do_not_alias_retained_activation_labels_across_legacy_handoff(
+    activation, processes, fake_harness, monkeypatch
+):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    second = register(target, adapter, native(sid="B"))
+    process = psutil.Process(old.owner.process.pid)
+    process.terminate()
+    process.wait(timeout=2)
+    legacy_child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    legacy_process = ProcessIdentity(
+        legacy_child.pid, psutil.Process(legacy_child.pid).create_time()
+    )
+    legacy = NativeSession(
+        "fake",
+        "C",
+        target.launch_directory,
+        owner=RuntimeOwner("", legacy_process, "legacy-runtime"),
+    )
+    labels = iter([first["agent_id"], second["agent_id"], "clear-otter-c333"])
+    monkeypatch.setattr(session.namer, "generate", lambda **kwargs: next(labels))
+    third = session.register(target, legacy, fake_harness, 1)
+    assert third["agent_id"] == "clear-otter-c333" and service.binding(target, third) is None
+    assert session.register(target, legacy, fake_harness, 1) == third
+    process = psutil.Process(legacy_child.pid)
+    process.terminate()
+    process.wait(timeout=2)
+    next_child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    candidate = native(
+        sid="D",
+        process=ProcessIdentity(next_child.pid, psutil.Process(next_child.pid).create_time()),
+    )
+    labels = iter([first["agent_id"], third["agent_id"], "fresh-otter-d444"])
+    fourth = register(target, adapter, candidate)
+    assert fourth["agent_id"] == "fresh-otter-d444"
+    assert service.binding(target, fourth).owner.key == candidate.invocation.key
+
+
+@pytest.mark.parametrize("loss", ["entry", "owner-file", "empty-map"])
+def test_launch_does_not_substitute_logical_offline_for_lost_activation_binding(activation, loss):
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.history import HistoryStore
+    from git_harness.launch import prepare
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.states[old.invocation.key] = ActivationState.UNKNOWN
+    path = target.runtime_directory / "owners.json"
+    if loss == "entry":
+        raw = json.loads(path.read_text())
+        raw["entries"].pop(session._digest(first))
+        session.atomic_json(path, raw)
+    elif loss == "owner-file":
+        path.unlink()
+    else:
+        session.atomic_json(path, {})
+    probes = []
+    adapter.probe = lambda request: (
+        probes.append(request) or ProbeResult(False, Activity.OFFLINE, "logical offline")
+    )
+    adapter.launch = lambda request: pytest.fail("unverified activation planned a native launch")
+    before = {p: p.read_bytes() for p in target.runtime_directory.iterdir() if p.is_file()}
+    with pytest.raises(GitHarnessError):
+        prepare(
+            target,
+            HistoryStore(target),
+            {"fake": adapter},
+            {},
+            "fake",
+            1,
+            preview=True,
+            warning=lambda m: None,
+        )
+    assert not probes and session.read_registration(target) == first
+    assert before == {p: p.read_bytes() for p in target.runtime_directory.iterdir() if p.is_file()}
+
+
+def test_declared_optional_predecessor_cannot_downgrade_after_complete_metadata_loss(
+    activation, fake_harness
+):
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    (target.runtime_directory / "owners.json").unlink()
+    fake_harness.probe = lambda request: ProbeResult(False, Activity.OFFLINE, "logical offline")
+    candidate = replace(native(sid="B"), invocation=None)
+    with pytest.raises(GitHarnessError):
+        session.register(target, candidate, fake_harness, 1, adapters={"fake": adapter})
+    assert session.read_registration(target) == first
+    assert (
+        not (target.runtime_directory / "owners.json").exists()
+        and not service.intent_path(target).exists()
+    )
