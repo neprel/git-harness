@@ -4,11 +4,33 @@ Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
-Accepted developer tasks: TASK-001, TASK-002, TASK-003, TASK-004, TASK-005, TASK-007, TASK-008, TASK-009, TASK-010, TASK-017 and TASK-019. Administrative TASK-020 and TASK-021 are independently accepted; TASK-021 concludes no safe lease design.
+Only TASK-023 is active implementation. Seven assigned work files do not mean
+seven parallel implementations; other unfinished tasks retain their original
+executor and review history at explicit blocked checkpoints.
 
-TASK-023 (optional neutral activation ownership foundation) is returned to original reviewer/1 after R1 correction: product `fa02ee4`, evidence `656d13f`. Owner-approved CHANGE-004 remains unchanged; no new owner decision is required. TASK-014 remains incomplete at its clean evidence checkpoint; its private codec is independently verified at `e700e83`. TASK-013 stays assigned/incomplete; its qualified peer-probe evidence is independently verified at `faf28c3`, with no public capabilities or common contract approved. TASK-012 is preserved at clean checkpoint `8395c5c`, assigned/incomplete with public capabilities unchanged. TASK-011 remains assigned/incomplete: the writer-inode lifecycle candidate was falsified at `6d93c27`; adapter capabilities and shared guards are unchanged. TASK-021 assessment is accepted at `93831fb` with an independently reproduced negative design conclusion; no adapter or contract is approved. TASK-006 is an incomplete preserved draft awaiting the owner's log-file clarification. TASK-018 remains open for full native/all-route acceptance.
+| Task | Scheduling state | Reason / next step |
+|---|---|---|
+| TASK-023 | Active correction | R2 state-loss guard; return exact correction to reviewer/1 |
+| TASK-006 | Blocked | Owner's own-log overlap policy and remaining watcher verification |
+| TASK-011 | Blocked | Codex activation provenance; inode candidate independently falsified |
+| TASK-012 | Blocked | Claude activation binding and verified admission/safe delivery |
+| TASK-013 | Blocked | TASK-023 acceptance, then concrete native helper-origin/enrollment scope |
+| TASK-014 | Blocked | Foundation/native activation, admission and live leaf/writer proof |
+| TASK-018 | Blocked for final acceptance | Native adapters, all migration routes and final CI gates |
 
-Approved requirements: specs/current/git-harness/ plus owner-approved specs/changes/CHANGE-004-activation-ownership/CHANGE.md in its explicit scope. Completed rename record: specs/archive/CHANGE-002-git-harness/CHANGE.md. TASK-019 is accepted at 21594a2; existing task IDs, dependencies and review histories remain unchanged. The reviewed earlier naming proposal is superseded and archived.
+Review queue is empty while returned TASK-023 is with its executor; it moves to
+review only on corrected submission. New reviewer/1 session is
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087, bootstrapped in the owner-restarted existing
+pane and verified by launch directory/identity. Old reviewer thread
+01a21d03-4eaa-7d81-8922-13e0a74fe2ec is replaced; do not message it.
+
+Accepted developer tasks: TASK-001/002/003/004/005/007/008/009/010/017/019.
+Manager assessments TASK-020/021/022 are accepted with their stated limits;
+TASK-021 rejects the Codex inode candidate. Owner-approved CHANGE-004 permits
+scoped conditional common implementation, not native capability acceptance.
+Approved requirements: specs/current/git-harness/ plus
+specs/changes/CHANGE-004-activation-ownership/CHANGE.md in its explicit scope.
+Preserve all archives and task execution/review history.
 
 ## Workspace and evidence
 
@@ -439,3 +461,5 @@ Owner asked why work stopped. Native status inspection found reviewer systemErro
 ## Owner-restarted reviewer session
 
 Owner restarted reviewer in the same GIT-HARNESS:0.2 pane (%38) and requested a handoff/continuation. Native discovery has not yet exposed the new prompt-only thread; old reviewer thread is replaced and must not receive more messages. Manager prepared a current reviewer handoff preserving historical content and will bootstrap the existing verified role pane once, with literal paste followed by separate Enter. No new session/thread is created; subsequent coordination returns to native messaging after new identity verification. TASK-023 remains with original developer for R2 correction; new reviewer continues reviewer/1 history after corrected submission.
+
+Reviewer bootstrap completed with separate Enter; native discovery verifies the new active thread and developer was notified. Owner asked about multiple work tasks: current scheduling table now separates sole active correction from blocked assigned backlog without moving tasks, changing assignments or inventing review completion.

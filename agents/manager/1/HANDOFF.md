@@ -22,7 +22,7 @@ Role: manager/1. Relative launch directory: agents/manager/1/.
 
 - Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481. Prior manager: 01a21c90-df87-74d2-9c7a-987776f2c652.
 - Developer thread: 01a21d03-3f19-7911-80e5-44e8b2cc77cd. Previous developer: 01a21c90-ef19-7612-a747-b9520f062deb.
-- Reviewer thread: 01a21d03-4eaa-7d81-8922-13e0a74fe2ec. Previous reviewer: 01a21c91-08df-7840-9f1c-123aca6c8794.
+- Reviewer thread: 01a220e2-cf30-7a21-bd3d-cc2b16bdf087 (owner-restarted existing pane). Replaced reviewer: 01a21d03-4eaa-7d81-8922-13e0a74fe2ec; historical reviewer: 01a21c91-08df-7840-9f1c-123aca6c8794.
 
 Rediscover native Codex threads after the folder move or restart. Verify launch roles before messages. IDs may change if the owner restarts agents. Use native codex_tui communication. Do not create agents/threads, inject tmux input or use the product CLI for coordination.
 

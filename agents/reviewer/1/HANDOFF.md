@@ -8,7 +8,8 @@ agents/reviewer/1/. Read root, agents/, reviewer/ and instance AGENTS.md first.
 
 ## Identity and coordination
 
-Your new CODEX_THREAD_ID must be discovered/reported; do not reuse the old
+New CODEX_THREAD_ID: 01a220e2-cf30-7a21-bd3d-cc2b16bdf087, verified by native
+discovery and session identity. Do not reuse the old
 reviewer thread01a21d03-4eaa-7d81-8922-13e0a74fe2ec (failed/replaced).
 Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
