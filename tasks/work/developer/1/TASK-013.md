@@ -1153,3 +1153,16 @@ Exactbf3/wheel08460runtime/capsule2d2f actualnative PASS: realCore-ownedidleA ca
 ### Typed absence/Core restore native evidence submitted
 
 [Qualified findings](../../../../probes/TASK-013/missing-history/restore-findings.md), restore-verification.json/rawrestore-first/ prove exactbf3/60runtime/084wheel/2d2f: realownedidleA deletion→positiveabsence→CLIfreshBrestore/reuse→sameactualCoretarget/nativehelperB context/newturn/proof/prefix/canonical+2; normalbothTUI0/service0/provider3baseline2+new1/infra0/audit/removal. Docs0c18a09 qualify sameharness/runningbackend. ExactpinnedupstreamLICENSE retained with probe source copies; rootownerLICENSE untouched. Originalreviewer boundedsource/evidence requested; allchecksended/nativeclear/taskwork/no full013/018/Mac/startup/differentroute claim.
+
+### Qualified native absence/same-target Core restore assessment, reviewer/1
+
+bf3/docs0c18/evidencea1f5740 scopedcomponent verified/no correction.2d2fcapsule/
+4b02controller+60runtime exact; actualA/B routes/distinctviewPIDs confirmed. Recorded
+realCoreownedidleA checkpoint/deadview→officialDELETE ownSID→typedMissingHistory+
+independentactivity→CLI dryrun/freshBrestore/reuse/proofspreserved→sameCoretarget
+realhelperfreshSID/process/token/context/newturn/native+canonicalprefix/oldUNKNOWN/
+bothTUI0/samebackend/service0/provider3infra0/audit/removal inspected.
+[Assessment/provenance](../../../../probes/TASK-013/missing-history-review/restore-assessment.md).
+NO independentnative/full/buildrepeat; prior212independent/executor1650 sourcequalified.
+Absentbackend/Mac/differentharnessroutes/full013/018 open. Taskwork/incomplete/no
+specsync/archive; checksended/nativeclear/ownerchangespreserved.
