@@ -48,7 +48,9 @@ def hook_edit(request):
                 commands = owned_entries(group["hooks"], (), managed)
                 if commands or not group["hooks"] or set(group) != {"hooks"}:
                     retained.append({**group, "hooks": commands})
-            timeout = duration(DEFAULTS.timeout) if event == "SessionStart" else 3
+            # Pinned HookHandlerConfig timeout deserializes as Option<u64>, not
+            # a JSON floating-point duration (even when mathematically integral).
+            timeout = int(duration(DEFAULTS.timeout)) if event == "SessionStart" else 3
             retained.append(
                 {"hooks": [{"type": "command", "command": command, "timeout": timeout}]}
             )

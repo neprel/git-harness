@@ -93,6 +93,9 @@ def test_unverified_invocation_is_refused(workspace):
 def test_real_cold_installed_hook_quoting_and_end_refusal(workspace):
     req = request(workspace)
     data = json.loads(hook_edit(req).after)
+    for event, expected in (("SessionStart", 15), ("SessionEnd", 3)):
+        timeout = data["hooks"][event][0]["hooks"][0]["timeout"]
+        assert type(timeout) is int and timeout == expected
     command = data["hooks"]["SessionEnd"][0]["hooks"][0]["command"]
     result = subprocess.run(
         ["/bin/sh", "-c", command],
