@@ -128,9 +128,12 @@ def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, ac
     line = f'connect(4, {{sa_family=AF_INET, sin_addr=inet_addr("{address}")}}, 16) = -1 EPERM'
     tracer = workspace.executable(
         "strace",
-        "import pathlib,sys; pathlib.Path(sys.argv[sys.argv.index('-o')+1]).write_text("
-        + repr(line)
-        + ")",
+        "import pathlib,sys\n"
+        "options=sys.argv[1:sys.argv.index('--')]\n"
+        "assert options.count('-s')==1 and options[options.index('-s')+1]=='0'\n"
+        "assert options.count('-v')==1\n"
+        "assert sys.argv[-3:]==['synthetic-client','-s','native-session']\n"
+        "pathlib.Path(sys.argv[sys.argv.index('-o')+1]).write_text(" + repr(line) + ")",
     )
     arguments = dict(
         environment=workspace.environment,
@@ -140,11 +143,16 @@ def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, ac
     )
     if accepted:
         assert (
-            native_isolation.run_audited_client(["synthetic-client"], **arguments).returncode == 0
+            native_isolation.run_audited_client(
+                ["synthetic-client", "-s", "native-session"], **arguments
+            ).returncode
+            == 0
         )
     else:
         with pytest.raises(IsolationUnavailable, match="non-loopback"):
-            native_isolation.run_audited_client(["synthetic-client"], **arguments)
+            native_isolation.run_audited_client(
+                ["synthetic-client", "-s", "native-session"], **arguments
+            )
 
 
 @pytest.mark.parametrize("mode", ["captured", "empty", "wrong-port", "failed-child"])
@@ -217,3 +225,25 @@ def test_loopback_already_up_needs_no_privileged_mutation(monkeypatch, flags):
     monkeypatch.setitem(__import__("sys").modules, "fcntl", SimpleNamespace(ioctl=ioctl))
     native_isolation.enable_loopback()
     assert calls == ([0x8913] if flags else [0x8913, 0x8914])
+
+
+@pytest.mark.parametrize(
+    "external",
+    [
+        'sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("198.51.100.1")',
+        'sa_family=AF_INET6, sin6_port=htons(53), inet_pton(AF_INET6, "2001:db8::1", &sin6_addr)',
+    ],
+)
+def test_sendmmsg_later_external_destination_refuses_even_after_partial_success(external):
+    # Actual -v/-s0 shape: return1 still exposes the second attempted destination.
+    first = 'sa_family=AF_INET, sin_port=htons(12345), sin_addr=inet_addr("127.0.0.1")'
+    trace = (
+        "123 sendmmsg(4, [{msg_hdr={msg_name={"
+        + first
+        + '}, msg_iov=[{iov_base=""..., iov_len=23}]}, msg_len=23}, '
+        "{msg_hdr={msg_name={"
+        + external
+        + '}, msg_iov=[{iov_base=""..., iov_len=23}]}}], 2, 0) = 1'
+    )
+    with pytest.raises(IsolationUnavailable, match="non-loopback"):
+        audit_network(trace)

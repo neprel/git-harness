@@ -153,10 +153,12 @@ def _run_traced(
                 strace,
                 "-f",
                 "-qq",
+                # Decode every destination in message arrays, but never payload bytes.
+                "-v",
                 "-e",
                 "trace=connect,sendto,sendmsg,sendmmsg",
                 "-s",
-                "256",
+                "0",
                 "-o",
                 str(trace),
                 "--",

@@ -106,8 +106,12 @@ The launcher constructs a fresh environment, then enters isolated user, PID
 and network namespaces. It enables only loopback and tests actual child socket
 calls **before** invoking any harness. A PID namespace also bounds detached
 descendants: killing its init process removes the contained processes. Each
-native client runs under `strace -f` for connect/sendto/sendmsg/sendmmsg; attempted
-external IPv4/IPv6/DNS destinations fail even when the kernel rejected them.
+native client runs under `strace -f -v -s 0` for connect/sendto/sendmsg/sendmmsg. Full
+sockaddr/message arrays remain decoded while payload strings are empty. This
+keeps credentials out of trace files without hiding later batch destinations.
+The mandatory positive precheck must capture traffic; a version-only command may
+legitimately have no socket calls. Provider probes require actual loopback
+traffic and provider evidence. Attempted external IPv4/IPv6/DNS destinations fail even when the kernel rejected them.
 Unknown internet-address trace forms fail closed. Missing namespaces, audit
 tools, manifests, binaries or tests are failures, never passed skips.
 
