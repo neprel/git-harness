@@ -52,3 +52,24 @@ Owner's requested cleanup behavior already authorizes the work; no extra owner
 confirmation is required for routine implementation. Preserve prior changes and
 TASK-023 acceptance. Update current specs and archive this substantial CLI scope
 extension after independent task acceptance. No native support claim follows.
+
+## Independent source review, reviewer/1, 2026-11-28
+
+Reviewed exact contract/task revision `db6e085` against FEATURE-001/002/004,
+accepted TASK-023 and existing stop/worker/parser source. Verdict: coherent and
+feasible for scoped implementation; no blocking contract finding. `stop --gc`
+keeps normal targeted stop and automatic callback behavior compatible. The
+owner-requested behavior authorizes implementation; syntax remains the stated
+manager assumption until owner steering. This is source-only review, not task
+acceptance or proof of completed process discovery/cleanup.
+
+Implementation must distinguish omitted --target from explicit --target .; the
+current parser assigns . to both. GC target recovery must also work without a
+valid registration, unlike ordinary resolve_target/stop_workers. These are
+implementation obligations already in this contract, not additional scope.
+Current worker preservation uses saved exact owner/process identity; native
+availability is not a prerequisite for manual cleanup. Unknown classification
+is reported/skipped. Existing PID/birth/command/proof and bounded stop utilities
+provide reusable verification; no new protocol or native experiment is needed.
+Independent implementation review will verify the requested local regressions
+and actual disposable-worker smoke test. LICENSE and product code untouched.

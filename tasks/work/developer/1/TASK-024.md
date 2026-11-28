@@ -48,3 +48,14 @@ Use works/ for product commands/files, preserve owner LICENSE and peer index.
 Return exact implementation/evidence to verified reviewer/1 thread
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Do not self-accept, change current specs or
 archive; manager synchronizes after independent acceptance.
+
+### Independent source-contract review, reviewer/1
+
+Reviewed `db6e085` CHANGE-005/task against current stop/worker/parser interfaces;
+contract is coherent/feasible, no blocking finding. Preserve targeted stop and
+callback semantics. Explicit versus omitted target and removed-registration
+target recovery need implementation handling; they are existing criteria.
+[Source verdict](../../../../specs/changes/CHANGE-005-stop-garbage-collection/CHANGE.md#independent-source-review-reviewer1-2026-11-28).
+No product tests/native probes needed for this source-only review. TASK-024
+remains assigned/incomplete; implementation and required local regressions
+will receive separate independent review. No owner approval request.
