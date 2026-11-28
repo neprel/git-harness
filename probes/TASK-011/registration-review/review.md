@@ -335,3 +335,36 @@ origin boundary and per-run backend shutdown cost. Otherwise the candidate is
 suitable for the existing substantial-change decision workflow, not current
 implementation/native/mode approval. No demonstrated cheaper complete route or
 scope/architecture contradiction found; no generation/census/framework added.
+
+## D1 concrete storage choice comparison — source coordination
+
+Manager requests an explicit choice before presenting owner approval, superseding
+the prior review's deferred field-selection gate. Source comparison favors reuse
+of existing descriptor-keyed owners.json proof storage over adding only a new
+NativeSession target-path field. A target path alone lets an adapter find a file,
+but common native_session/history.identity would still derive the launch cwd
+from the caller's Target, unlike captured optional004 context. That does not solve
+the reference-cwd problem by itself.
+
+Minimum candidate for developer/manager agreement: optional neutral captured
+native context in the existing proof entry, tied to that entry's existing boot,
+owner and descriptor, recording canonical target, harness/SID, actual launch cwd,
+existing endpoints and opaque history_context. Common code validates routing
+fields and reconstructs existing NativeSession values; Codex validates the opaque
+home/version locator. NativeSession interface and owner authority need not gain
+a new target field. This is a small context reuse proposal, not implemented code
+or a new generic registry; exact names/schema are not approved here.
+
+Former-source lookup/retention must be included: after a harness switch the
+codex.socket field may be cleared and no history checkpoint may exist. Existing
+retained_native_sessions handles only optional activation enrollments. The chosen
+storage path must retain/locate the former source context, refuse ambiguity and
+never promote it into the current owner. Current selected-owner authorization
+still comes only from exact current descriptor/proof equality. Missing context
+must remain unknown rather than falling back to today's cwd/home or ledger label.
+
+Both options and this source-level preference were sent through native messages
+to developer/manager. Their final minimal choice and explicit CHANGE008 delta
+remain pending, then need independent source verification before owner decision.
+No source implementation, native execution, field/schema approval or framework
+work is authorized by this comparison.

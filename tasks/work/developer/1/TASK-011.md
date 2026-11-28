@@ -775,3 +775,13 @@ rootchildren notglobaldescendant/writercount. Coldorigin checkpointpersistence
 remainsproofgate/no newfieldsinferred. Manager/reviewer/ownerdecision required
 beforemodeimplementation. Unknownprobecheckpointfinishedbe6587d/frozen/no more
 validators/native; product/public/default unchanged/rootownerfilespreserved.
+
+### D1 concrete storage-choice source coordination, reviewer/1
+
+Managerrequires explicitchoice beforeownerdecision. [Comparison](../../../../probes/TASK-011/registration-review/review.md)
+favors optionalcapturednativecontext inexistingdescriptor-keyed ownerproof: alone
+newNativeSession.targetpath doesn'tfixcommoncaller-derivedcwd. Needtarget/source/
+actualcwd/endpoints/opaquecontext plusformerSIDlookup afterswitchclearscodexsocket
+withoutcheckpoint; no contextcreatescurrentauthority/missingunknown. Native
+sourcecoord sentdev+manager; exactagreedchoice/CHANGE008delta pendingreview.
+No product/native/schemaapproval/newregistry/framework.
