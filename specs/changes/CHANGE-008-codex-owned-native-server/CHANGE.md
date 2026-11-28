@@ -323,3 +323,20 @@ old-proof compatibility, cold/no-checkpoint multi-switch routing and all native
 composition gates. This is the exact limited serialization choice eligible for
 the owner's decision; current requirements and defaults remain unchanged until
 that approval and subsequent implementation acceptance workflow.
+
+### CURRENT FINAL source review — reviewer/1, 2026-11-29
+
+Final verdict: READY FOR OWNER DECISION. Verified current document SHA256
+`ff978c32a69ffc98c5e26a6d8c75304d1aca69ff182200deb131f802e501578e` before this append. The explicit payload
+uses exactly target, descriptor, boot, owner, launch_directory, history_context.
+Here descriptor means the original published descriptor; there is no seventh
+originaldescriptor field. Current-proof-only carry/restoration, former legacy
+routing, no orphan promotion and cleanup independence match the agreed source
+choice. Earlier conditional/undetermined D1 wording is historical and superseded.
+
+The decision scope is the per-run owned native server/TUI launch route, optional
+codex.socket and this limited neutral captured-context reuse. No additional future
+data, registry, common operation or generation framework is needed. Implementation
+source/serialization, existing transaction/owner/writer guards and scoped native
+verification remain required after explicit owner approval. No implementation or
+native execution is authorized by this review.
