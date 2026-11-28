@@ -126,3 +126,37 @@ keys despite its stale docstring saying two; no whole environment/secret capture
 No native/tmux execution by reviewer. No default/mode/public capability/manual
 init, safe delivery, automatic cleanup, same-process activation or whole TASK011
 acceptance. Actual installed-native helper behavior remains the pending proof.
+
+## Installed private helper two-view evidence assessment
+
+Evidence0fd8218 plus artifact-count correction; exact8815/8136/1577/885 bounded
+objective supported. Independently checked all15 raw artifact hashes, report/
+controller/stdout equality, driver capsule/image/isolation/exit/removal, four raw
+hook records and serialized Core owner/descriptor facts. New TUI47/birth28498403
+and resume TUI123/birth28498691 carry the actual canonical production selection
+key plus configured DIR/FILE; direct parent PID/birth/native hash matches each.
+One SID and two distinct Core labels agree across records. Before/after End Core
+file hashes agree in each view; helper stderr contains exactly two sync and two
+stop guard refusals, without startup refusal. Raw user groups are preserved in
+executed hooks and both generated timeouts are integers. Installed configuration
+records exact installed site-packages origin, merge preservation and idempotency
+before the explicit fixture stderr redirection.
+
+Terminal reply markers exist for both views. Each normal exit0/no forced view,
+no managed native, no forced cleanup/remaining native, driver0/container removal
+agree. Four local provider requests/no rejection, required context booleans,
+mandatory external denials/positive child audit pass. Ten Internet-family trace
+records all target127.0.0.1. Runtime source remains8815; driver's source68b475 is
+provisioning provenance, not a conflicting runtime revision.
+
+No correction or native replay needed. Both allowed launches are consumed.
+Original unexecuted float fixture and earlier failures remain preserved. Prefix
+and provider context rely on exact reviewed frozen assertions/hashes; raw rollout
+and provider bodies remain absent. Core hash snapshots/owner records are exported
+observations, not raw on-disk Core files or proof of a public run path. One fixed
+initial turn triggers lazy Start; native repeated same-process init/A-B-A is not
+tested. End refusal is verified safe partial behavior, not automatic lifecycle
+cleanup. Linux ARM exact pinned embedded forms only; no manual init, ordinary
+managed reuse, terminal admission, queue receipt, writer inactivity, public
+capability/default/mode change or whole TASK011 acceptance. Reviewer native0;
+resource clear and no new native scope inferred from this result.
