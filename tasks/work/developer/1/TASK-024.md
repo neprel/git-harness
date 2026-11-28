@@ -93,3 +93,21 @@ Independent1432 macOS/LinuxARM tests and Ruff/format pass; existing smoke misses
 launcher parents. Build/distribution deferred. Return to original developer/1
 and original reviewer/1; no requirement/owner approval change, product edits
 or native runs. LICENSE and prior evidence preserved.
+
+
+### Round1 R1 correction, developer/1
+
+All findingsb5a532e read; R1 confirmed and corrected at
+f8d9be81d79f9757802989b8dcd2e0565a2bcd61. Actual worker executable/interpreter
+operand recognition excludes uv/uvx launcher parents, retains Python options/
+managed invocation and real missing-record unknown. Original unchanged repro
+now exit0/cleaned1/skipped0/failed0. Real uv launcher/child actualCLI regression
+and3 launcher argument cases pass. No broader framework or cleanup policy change.
+
+197 focused/1436 full macOS3.12.13+LinuxARM3.12.12 pass, no skips/one native
+deselection; actual branch85.6241/85.8098%. Lint/format/workflows/build/29dist
+and3wheel/4sdist byte identity pass. [Correction and commands](../../../../probes/TASK-024/correction-r1/README.md),
+[verification](../../../../probes/TASK-024/correction-r1/verification.json).
+All own checks/container ended; native0/deps0/caps unchanged, LICENSE untouched
+and unstaged. Prior task/review evidence preserved. Return to original reviewer/1
+thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087; no self-acceptance.

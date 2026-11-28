@@ -648,3 +648,22 @@ returned; manager prioritizes correction. Updated unverified sources moved back
 outside works/ to probes/TASK-013/registration-draft2/. Only import/Ruff checks
 from prior source checkpoint; no new tested/native/adapter claim. Resume013
 after corrected024 review handoff/manager schedule. LICENSE preserved.
+
+
+## CURRENT: TASK-024 R1 corrected, 2026-11-28
+
+Original reviewerb5a532e returned uv parent falsely recognized as an unrecorded
+worker. Correctionf8d9be81d79f9757802989b8dcd2e0565a2bcd61 restricts recognition
+to actual program/Python operand, preserving ordinary flags/managed code; no
+policy/framework change. Original unchanged repro now exit0 cleaned1/skipped0/
+failed0.197 focused/1436 macOS+LinuxARM full tests pass; actual branch85.6241/
+85.8098%; lint/format/workflows/build/29dist and3wheel/4sdist bytes pass.
+Evidence probes/TASK-024/correction-r1/. All own checks/container ended; native0.
+Owner LICENSE remains untouched/unstaged. Return to original reviewer/1, native
+thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087; independent acceptance pending.
+
+Manager resumed013 after024 first submission, then prioritized024 R1 at safe
+boundary. Updated unverified bridge sources checkpoint6c9be08 remain outside
+works/ in probes/TASK-013/registration-draft2/. No native run yet. Continue only
+clarified minimal registration/lifecycle scope under existing manager schedule;
+review corrections retain priority at a safe separately committed boundary.

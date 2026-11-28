@@ -76,3 +76,22 @@ committed source bytes. [Exact verification](verification.json),
 [full macOS](full-portable.log), [full Linux](linux/full.log),
 [actual worker smoke](actual-worker-smoke.log). All own checks/container ended.
 Owner LICENSE untouched/unstaged; no native support/release acceptance claimed.
+
+
+## R1 launcher correction, 2026-11-28
+
+Reviewb5a532e confirmed a normal uv launcher was mistaken for a second actual
+worker, causing exit5 after successful cleanup. Product
+f8d9be81d79f9757802989b8dcd2e0565a2bcd61 recognizes the actual program or Python
+operand instead of searching launcher argv. Retains interpreter options/managed
+invocations and real unrecorded-worker unknown reporting; no cleanup/CLI change.
+Original unchanged reviewer reproduction now exit0/cleaned1/skipped0/failed0.
+Real uv launcher+worker/actualCLI and3 ordinary launcher argument regressions pass.
+
+197 focused/1436 macOS3.12.13+LinuxARM3.12.12 portable pass, no skips/one native
+deselection; actual branch85.6241/85.8098%. Lint/format/workflows/build/29dist,
+3wheel/4sdist committed source byte matches pass. [Correction and commands](correction-r1/README.md),
+[exact verification](correction-r1/verification.json). Prior review/task evidence
+unchanged. All own checks/container ended; native0/deps0/caps unchanged, LICENSE
+owner modification untouched/unstaged. TASK-013 updated unverified draft checkpoint
+6c9be08 is separate and outside works/; no native run occurred during correction.
