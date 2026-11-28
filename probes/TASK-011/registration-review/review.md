@@ -291,3 +291,47 @@ established. Next source proposal should specify exact commands, config/cwd/home
 startup receipt, finalizer ordering and existing writer/prelaunch checks for owner
 review; avoid further unrelated validators or a broad prompt campaign. Current
 source metadata-only/public unsupported behavior and defaults remain unchanged.
+
+## Concrete owned-server brief follow-up
+
+be6587d source brief provides a practical pre-turn bootstrap: wait for the owned
+TUI to start/resume one loaded direct-input root on the fresh exact peer, validate
+SID/cwd/home/version, register(return_receipt=True), freeze once. This uses an
+existing Core operation, not lazy hook inference, new IPC or a common API. Keep
+ambiguity unknown; no model call/thread creation solely to discover the SID.
+Receipt supplies descriptor/enrollment; construct the exact legacy RuntimeOwner
+from its generated label and the already verified server PID/birth/runtime, then
+retain that tuple without later descriptor repair. The proposed native queue,
+Core child proof, selective config/origin and writer/prelaunch constraints fit
+the source-feasible route already assessed. Actual idle bootstrap, remote config,
+normal/failure signals and queue behavior remain explicit finite proof gates.
+
+One material source-design omission remains before an owner-ready scope: durable
+origin recovery. NativeSession holds history_context, but RegistrationReceipt
+and bare agent.json do not. history._Synchronization.native restores context only
+from an existing HistoryStore entry. In-memory home suffices while supervisor
+lives; if final sync fails or supervisor dies before the first checkpoint, a later
+CLI after server death cannot get the captured home from RPC or bare descriptor.
+Ambient HOME/CODEX_HOME fallback would violate the captured-origin requirement.
+
+Choose an existing persisted checkpoint if the design guarantees it before the
+origin is needed, or a minimal Codex-private durable locator keyed/validated to
+exact canonical target+descriptor/owner/SID and native version/home. Publish it
+before declaring startup usable; if missing/changed/mismatched, return unknown,
+never repair from today's environment. It is history/RPC location only, not
+callback/activation authority; no credentials, generic registry, new common
+field/API or receipt transport needed. Existing private context/proof and atomic
+file practices can be reused. Exact normal/crash readback behavior must be scoped
+in the eventual implementation. This finding traces actual current source data
+loss, not an optional persistence framework.
+
+The brief already identifies bounded SIGTERM drain and checkpoint ordering as
+unproved. State the intended normal/failure order in the refined design and
+preserve failed/forced-drain uncertainty; do not claim sync before or after a
+forced exit proves a final flush. Keep stop attempted on sync failure and retain
+only startup receipt authority. No need to prove every native gate before owner
+chooses implementation, but that choice must explicitly include the durable
+origin boundary and per-run backend shutdown cost. Otherwise the candidate is
+suitable for the existing substantial-change decision workflow, not current
+implementation/native/mode approval. No demonstrated cheaper complete route or
+scope/architecture contradiction found; no generation/census/framework added.

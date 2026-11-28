@@ -750,3 +750,16 @@ queuewithoutforeground andfinallyexactsync/stop/boundednativecleanup. Writer/
 idle-root/config/admission/drain/finalcheckpoint/errors requireactualproof. No
 implementation/native/default/caps/ownerapproval inferred; manager/reviewer source
 assessment before substantialmode ownerdecision. CurrentpublicAdapter unchanged.
+
+### Frozen owned probe and concrete route assessment, reviewer/1
+
+b3fce6f/be6587d scopedprivatecomponentaccepted: isolated39checks/94stmts28branches
+100%/Ruff/68packagebytes+actualisolatedwheelPASS; alwaysUNKNOWN/nosafe_terminal,
+notusableroute/no morevalidators. [Componentreview](../../../../probes/TASK-011/terminal-review/review.md).
+[Concretebriefreview](../../../../probes/TASK-011/registration-review/review.md):
+preturnsoleloadedroot→existingregister(return_receipt=True)/freezeonce feasible.
+MaterialD1: durablecanonicalhome/origin afterserverdeath+firstcheckpointfailure
+absentfrombareCoredescriptor; chooseexistingguaranteedcheckpoint orminimal
+Codexprivate exactdescriptor/owner/SID-bound locator, missingunknown/notauthority.
+Refineintendeddrain/checkpointorder; keepnativegatesfinite. No commonAPI/IPC/
+framework/census/mode/native/capsapproval/ownerrequest byreviewer.

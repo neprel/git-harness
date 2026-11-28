@@ -86,3 +86,21 @@ mode; verify the actual first-init behavior in that specific helper proof. No
 additional broad native campaign is prescribed. Exact helper source/evidence
 review awaits executor submission; specific native proof still needs preflight.
 No public mode/capability or automatic-cleanup exception approved, native0.
+
+## Frozen owned-pane composition component
+
+b3fce6f/evidencebe6587d private component scoped accepted. Independent exact
+snapshot /tmp/git-harness-review-TASK-011-b3fce6f/works with locked uv/Python3.13
+passes39 new tests; all94 statements/28 branches covered, Ruff clean. Tests cover
+read-only stable native/pane/frame checks and actual shared delivery composition
+refusal before load/paste/Enter. Independently checked all68 source/wheel/sdist
+runtime bytes and package hashes, and re-executed the recorded actual isolated
+installed-wheel import/refusal/config/history checks successfully. No parser
+review repeat, native run or full executor2021 Mac/Linux matrix claim.
+
+Source always returns available unknown/Activity.UNKNOWN and never sets safe
+terminal/queue true. Its owned visible-line result is not full composer/modal
+attestation; public adapter remains unchanged. This verifies a frozen private
+refusal component, not a usable delivery path. Manager's stop on further
+unknown-only validators remains in effect. No improvements or new native campaign
+requested; move to the concrete owned-native route decision instead.
