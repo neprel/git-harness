@@ -204,3 +204,28 @@ Manager now conditionally authorizes ONE corrected same-objective observation
 after exact preflight. Current failure assessment does not satisfy that preflight
 or authorize execution of unknown changed bytes. Preserve original evidence;
 no automatic retry. Task/default/product/authority/capabilities stay unchanged.
+
+## Corrected footer fixture exact preflight
+
+Capsule79f6be6090868d7accd216c6521330ef075732c260e7fecd1d7a87481859b80e,
+controllera82f6dd34ff513c82b72d176b4c078e462eda61a84a5b4916de3bba6cfcd248e
+independently checked against retained d0b5/f6ab originals. Controller differs only
+in trailing-blank normalization and independent Start/End SID comparison plus
+main-SID comparison when assigned. Capsule AST differs only in that controller
+text and regenerated gzip representation; decompressed archive is byte-identical
+to exact341 Git archiveb6d718. Wheel6e4 and all63 runtime source files still match.
+Generator otherwise unchanged. Initial comparison rejected the changed gzip
+encoding; comparison of decoded archive bytes resolves that checker discrepancy.
+
+Independent offline exact-statement replay passes actual saved native frame,
+wrong full SID refusal, missing/matching main SID diagnostics, and refusal for
+wrong main SID or different End SID. Independent actual localhost HTTP counter
+stream/nonstream passes1/2 at exact79f6 capsule hash. No native client or tmux run.
+
+No confirmed blocker to manager's conditional ONE corrected same-objective run
+using this exact capsule and explicit885 image, original55/120 bounds and pins.
+Previous whole-path preflight applies unchanged; no timeout/scenario expansion.
+Original failure remains failed. Failure-diagnostic acceptance without a main SID
+does not turn readiness failure or forced cleanup into success. Footer predicate
+remains an observation, not input safety or native owner authority. Execution
+failure cannot authorize another retry; TASK011/default/capabilities unchanged.
