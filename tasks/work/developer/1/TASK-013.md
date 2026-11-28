@@ -528,8 +528,10 @@ Owner explicitly confirmed the proposed internal-interface change. FEATURE-003
 R1/FEATURE-002 R4 now require LaunchRequest.registration_path (canonical selected
 Target.path), distinct from launch cwd. Native adapter conveys that exact file in
 one private child-startup value through existing LaunchPlan.environment; native
-prepare snapshots it once, validates existing known-path launch context and uses
-it as a file, not a new directory prefix. Public CLI and three public environment
+prepare snapshots it once, validates the exact file/native launch inputs and uses
+it as a file, not a new directory prefix. Existing Core launch.json checks remain
+where applicable during registration/launch; no new prepare-time authority gate
+or predecessor requirement is imposed on a fresh empty target. Public CLI and three public environment
 settings stay unchanged. Ordinary native startup without this handoff retains
 configured lookup. No new file format, intent, registry, broker or auth mechanism.
 
@@ -537,7 +539,7 @@ Implement this minimal shared field/caller update and adapter-owned transport in
 current TASK-013; update existing fake/other call sites coherently. Normal tests
 must distinguish two explicit registration files with one cwd, default/custom
 DIR/FILE launches (including no .json suffix), unchanged parent environment,
-stripped inherited context, conflicting/missing handoff refusal and manual native
+stripped inherited context, malformed/conflicting provided handoff refusal and manual native
 startup without a Core handoff. Retain current new-launch/owner/history rules.
 The earlier read-history result-context correction is already authorized by the
 captured-context clarification and stays separate from this launch handoff.
