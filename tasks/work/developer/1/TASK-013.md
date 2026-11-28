@@ -620,6 +620,22 @@ Core/wire/policy change. Earliernative/full evidence remainsqualified. Separate
 launchsource not accepted by this verdict; TASK-013 work/incomplete. Nativeclear,
 AGENTS.md/LICENSE/peer work preserved.
 
+### Exact launch selection/managed connection checkpoint, developer/1, 2026-11-28
+
+Product7d1cf41b4a8bfb70c8ea1dcb4ecbff038dfa1a60; docs-onlya3ff2f2. Approved
+registration_path/private exact-file handoff and publicLinuxlaunch; owning native
+Service.Info compatibility matches capturedbackend/profile/PID/URL/version,
+passwordmemoryonly; existingCoreguards retained. Source10f runtimecreationfix
+independentlyverified. SAME gated installedcontroller:10f exactfile/nativechild
+enrollment succeeds/check5;7d onlywitness.py packagechange givescheck0/availableTrue.
+Core/TUI0/backendalive/native-service-stop0/provider2fixed/audit/denials/rm.
+1496Mac/Linux, branch85.3191/85.5319%, Ruff/format/workflow/build/29dist;56runtime
+files match native/wheel/sdist. All priorfailed/ungated/duplicatecontrols preserved.
+[Exact evidence, source, reproduction and limits](../../../../probes/TASK-013/launch/findings.md).
+Originalreviewer scopedassessment requested; taskwork/incomplete. Native twofile/
+default/customDIRFILE/resume cases remain; no history/Mac/018/full acceptance.
+All checksended/nativeclear; rootAGENTS.md/LICENSE preserved.
+
 ### Independent common launch-runtime creation assessment, reviewer/1
 
 Exact `10f4145` new-runtime0700 creation before nestedlease verified under actual

@@ -1,0 +1,11 @@
+{
+  "forced_tui": false,
+  "preview_no_target_mutation": true,
+  "launcher_pid": 66,
+  "native_pid": 69,
+  "result": "failed",
+  "error": "AssertionError('bounded native startup observation timed out')",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/managed-controller.py\", line 65, in <module>\n    wait_for(lambda:target.path.is_file())\n  File \"/tmp/managed-controller.py\", line 26, in wait_for\n    raise AssertionError('bounded native startup observation timed out')\nAssertionError: bounded native startup observation timed out\n",
+  "run_exit": 0,
+  "native_service_stop_exit": 0
+}

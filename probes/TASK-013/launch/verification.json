@@ -1,0 +1,16 @@
+{
+  "product_revision": "7d1cf41b4a8bfb70c8ea1dcb4ecbff038dfa1a60",
+  "tests_mac": 1496,
+  "tests_linux": 1496,
+  "mac_actual_branch_coverage": 85.31914893617021,
+  "linux_actual_branch_coverage": 85.53191489361703,
+  "matched_wheel_sdist_native_package_files": 56,
+  "gated_control_check_exit": 5,
+  "fixed_check_exit": 0,
+  "same_controller_sha256": "e668d1e2160ef12b5e7be41d9c57db4728ad9c86a82e9459e485e81abaf6766d",
+  "only_runtime_package_delta_control_to_fixed": [
+    "git_harness/harnesses/opencode/witness.py"
+  ],
+  "native_provider_requests": 2,
+  "native_fixed_container_removed": true
+}

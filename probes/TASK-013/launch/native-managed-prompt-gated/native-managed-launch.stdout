@@ -1,0 +1,41 @@
+{
+  "forced_tui": false,
+  "preview_no_target_mutation": true,
+  "launcher_pid": 66,
+  "native_pid": 69,
+  "service": {
+    "pid": 76,
+    "url": "http://127.0.0.1:49374",
+    "version": "2.0.23"
+  },
+  "backend_initial_password_present": false,
+  "native_service_password_present": true,
+  "exact_file_handoff_and_native_parent_verified": true,
+  "public_check_exit": 5,
+  "public_check": {
+    "agent_id": "kickass-pony-67jp",
+    "available": null,
+    "harness": "opencode",
+    "history": {
+      "status": "disabled"
+    },
+    "session_id": "ses_dde191e23ffevq9JKe8i3Kf79p",
+    "status": "unknown",
+    "target": "/tmp/task013/work/one.json",
+    "timers": [],
+    "transports": [
+      {
+        "available": null,
+        "name": "native"
+      }
+    ],
+    "watchers": []
+  },
+  "run_exit": 0,
+  "backend_alive_after_view": true,
+  "result": "failed",
+  "error": "AssertionError(('managed backend public check failed', {'agent_id': 'kickass-pony-67jp', 'available': None, 'harness': 'opencode', 'history': {'status': 'disabled'}, 'session_id': 'ses_dde191e23ffevq9JKe8i3Kf79p', 'status': 'unknown', 'target': '/tmp/task013/work/one.json', 'timers': [], 'transports': [{'available': None, 'name': 'native'}], 'watchers': []}))",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/managed-controller.py\", line 101, in <module>\n    assert checked.returncode==0,('managed backend public check failed',report['public_check'])\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('managed backend public check failed', {'agent_id': 'kickass-pony-67jp', 'available': None, 'harness': 'opencode', 'history': {'status': 'disabled'}, 'session_id': 'ses_dde191e23ffevq9JKe8i3Kf79p', 'status': 'unknown', 'target': '/tmp/task013/work/one.json', 'timers': [], 'transports': [{'available': None, 'name': 'native'}], 'watchers': []})\n",
+  "native_plugin_diagnostics": [],
+  "native_service_stop_exit": 0
+}
