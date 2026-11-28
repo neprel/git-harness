@@ -38,15 +38,13 @@ value with exactly these fields (names proposed, not current requirements):
 version: 1
 mode: "managed"
 service_file: canonical absolute native state registration filename
-data_directory: canonical native Global.data directory
-config_directory: canonical effective native Global.config directory
 database: canonical absolute effective database path, or ":memory:"
 ```
 
 service_file binds the actual native registration file; its parent supplies the
-pinned Global.state directory. The data root preserves
-native data/configuration dependencies; database additionally distinguishes
-OPENCODE_DB and channel behavior. None is a credential. Capture from the verified
+pinned Global.state directory. Effective database distinguishes OPENCODE_DB and
+channel behavior. Data/config roots are not needed by this bounded reconnect
+operation and are not proposed persisted fields. None is a credential. Capture from the verified
 live backend's actual environment, not the caller. Resolve effective roots and
 database with the pinned native rules; reject unresolved/relative origin inputs.
 An in-memory origin is live-only; never map it to a file or claim persistent
@@ -68,8 +66,8 @@ restarted logical writer; activity checks must resolve the same saved origin.
 
 ## Minimum common persistence/plumbing proposal
 
-Add optional opaque `history_context: str | None = None` to NativeSession and
-LaunchRequest; no new harness methods. The adapter owns encoding/validation and
+Add optional opaque `history_context: str | None = None` to NativeSession; no
+new harness methods or LaunchRequest addition for this bounded operation. The adapter owns encoding/validation and
 must return only noncredential context. For OpenCode it serializes the origin
 above plus the captured canonical launch_directory needed to reconstruct a
 former/imported read. The exact adapter wrapper is version1, origin,
@@ -94,29 +92,29 @@ WriteHistoryResult.session supplies context before `record_import_result` writes
 the verified candidate. Immediate readback uses that same NativeSession. Recovery
 loads candidate context into NativeSession before `read(source)` and validates
 projection/content/cursor before completing the existing import. Complete_import
-carries identical context into the checkpoint; future reads and launch planning
-receive it. A known candidate with unverifiable origin remains pending; do not
+carries identical context into the checkpoint; future reads receive it. Saved-profile launch plumbing is a separate decision,
+not part of this bounded proposal. A known candidate with unverifiable origin remains pending; do not
 repeat the native write. The preexisting crash window before a candidate result
 is recorded retains unknown-outcome behavior. Existing owner/current/provenance
 checks remain independent and take precedence over a locator.
 
-Without enabled history, saved enrolled sessions obtain origin from the private
-responder; launch planning can use the existing canonical registration_path and
-known retained references to locate it inside the OpenCode package. For enabled
-history, common launch passes the selected checkpoint's history_context. New
-launch cwd remains the requested cwd; saved context never silently changes it.
-Conflicting native location/selection is reported rather than renamed or repaired.
+Without enabled history, former enrolled sessions can obtain bounded reconnect
+origin from their private responder. Existing selected-binding precedence remains:
+a missing/corrupt selected binding is never repaired from a checkpoint locator.
+No common launch context field is added for a future startup use.
 
 ## Existing CLI startup feasibility and unresolved boundary
 
 Pinned native Global uses XDG roots and OPENCODE_CONFIG_DIR; databasePath also
 honors OPENCODE_DB and channel selection. Existing LaunchPlan.environment can
-copy the current caller environment and set only XDG_STATE_HOME, XDG_DATA_HOME,
-OPENCODE_CONFIG_DIR and absolute OPENCODE_DB to recover those saved roots (derive
-XDG parent only after checking the exact pinned app suffix). No full environment
+copy the current caller environment and set XDG_STATE_HOME, XDG_DATA_HOME,
+OPENCODE_CONFIG_DIR and absolute OPENCODE_DB if a later approved startup operation
+requires verified roots (derive XDG parent only after checking the exact pinned
+app suffix). The bounded origin proposed above intentionally does not reserve
+data/config fields for that future operation. No full environment
 or auth snapshot is necessary for this candidate. Preserve unrelated caller
 variables and never print values. Current native service configuration is read
-fresh from the saved config directory; do not copy its password or env map.
+fresh from a positively established config directory if startup is later designed; do not copy its password or env map.
 
 However, ServiceConfig.options passes its env overlay to Service.ensure, and
 spawnServiceContender merges that overlay after inherited process.env. Thus a
@@ -162,7 +160,7 @@ Official native pin: 0fd7e2829449b052abf0078666669302923d77af. Read directly:
 [default handler](https://github.com/anomalyco/opencode/blob/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/commands/handlers/default.ts).
 Existing selected native-source copies cover server-connection, server-process,
 and client/effect/service. Common gap: history.py record_import_result/recover/
-SessionCheckpoint; base.py existing request/result/LaunchRequest; session.py
+SessionCheckpoint; base.py existing request/result; session.py
 NativeSession. [Prior independent assessment](../cold-origin-review/review.md)
 qualifies the database and import recovery gaps. No native experiment supports
 this proposed schema or cold-start behavior yet.
@@ -197,3 +195,14 @@ separate existing-behavior correction. Private codec and official API import
 already exist; do not duplicate them or enable public write_history until its
 projection/context/recovery path is complete. No extra native campaign, test
 framework or unrelated task is justified while this proposal is reviewed.
+
+## Source-review revision
+
+The original reviewer assessed602c19d and requested separating speculative
+startup config-directory/LaunchRequest additions from the presently demonstrated
+reconnect/import-recovery need. This revision removes persisted data/config roots
+and LaunchRequest context from the proposed subset. Startup discussion remains
+qualified feasibility, not reserved fields or implementation authority. See
+[review](../cold-origin-review/review.md). Candidate equality, prefix-bound
+projection and selected-binding precedence remain required. Owner decision is
+still pending before any schema/interface implementation.
