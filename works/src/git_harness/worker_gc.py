@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,21 +35,34 @@ def worker_arguments(argv):
     """Recognize our executable/module/installed-hook worker entry points."""
     if not argv:
         return None
-    executable = next(
-        (index for index, value in enumerate(argv[:4]) if Path(value).name == "git-harness"), None
-    )
-    if executable is not None:
-        args = argv[executable + 1 :]
-    elif "-m" in argv:
-        index = argv.index("-m")
-        if len(argv) <= index + 1 or argv[index + 1] not in {"git_harness", "git_harness.__main__"}:
+    if Path(argv[0]).name == "git-harness":
+        args = argv[1:]
+    elif re.fullmatch(r"(?:python|pypy)(?:\d+(?:\.\d+)*)?", Path(argv[0]).name):
+        index = 1
+        # Python options precede its one script/module/code operand. Never look
+        # through a different program's argv (for example uv run git-harness).
+        while index < len(argv) and argv[index].startswith("-"):
+            option = argv[index]
+            if option in {"-m", "-c", "-"}:
+                break
+            index += 2 if option in {"-W", "-X"} else 1
+        if index >= len(argv):
             return None
-        args = argv[index + 2 :]
-    elif "-c" in argv:
-        index = argv.index("-c")
-        if len(argv) <= index + 5 or not argv[index + 1].startswith(COMMAND_MARKER + "\n"):
+        if argv[index] == "-m":
+            if len(argv) <= index + 1 or argv[index + 1] not in {
+                "git_harness",
+                "git_harness.__main__",
+            }:
+                return None
+            args = argv[index + 2 :]
+        elif argv[index] == "-c":
+            if len(argv) <= index + 5 or not argv[index + 1].startswith(COMMAND_MARKER + "\n"):
+                return None
+            args = argv[index + 5 :]
+        elif Path(argv[index]).name == "git-harness":
+            args = argv[index + 1 :]
+        else:
             return None
-        args = argv[index + 5 :]
     else:
         return None
     return args if args and args[0] in {"watcher", "timer"} else None

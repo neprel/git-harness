@@ -1,6 +1,7 @@
 """Manual orphan selection and actual owned worker cleanup; no native clients."""
 
 import json
+import shutil
 import sys
 import time
 from dataclasses import replace
@@ -23,13 +24,15 @@ from git_harness.session import (
     register,
 )
 
+UV_EXECUTABLE = shutil.which("uv")
+
 
 @pytest.fixture
 def live_workers(tmp_path, processes, fake_harness, monkeypatch):
     script = tmp_path / "gc-bin" / "git-harness"
     script.parent.mkdir()
     script.write_text(
-        f"import sys;sys.path.insert(0,{str(Path.cwd())!r})\n"
+        f"#!{sys.executable}\nimport sys;sys.path.insert(0,{str(Path.cwd())!r})\n"
         "import json,time,os\nfrom pathlib import Path\n"
         "from git_harness.processes import WorkerSpec,worker,public_invocation\n"
         "from git_harness.session import Target,read_registration,registered_owner\n"
@@ -41,9 +44,10 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         " Path('ready.json').write_text(json.dumps({'id':record.identifier,'kind':record.kind}))\n"
         " time.sleep(60)\n"
     )
+    script.chmod(0o700)
     created = []
 
-    def spawn(name, kind="timer"):
+    def spawn(name, kind="timer", via_uv=False):
         directory = tmp_path / name
         directory.mkdir()
         target = Target(directory / "agent.json", directory)
@@ -54,7 +58,14 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
             "owner-" + name,
         )
         register(target, NativeSession("fake", "A", directory, owner=owner), fake_harness, 1)
-        child = processes.spawn([sys.executable, str(script), kind, "--target", str(target.path)])
+        command = [sys.executable, str(script), kind, "--target", str(target.path)]
+        if via_uv:
+            assert UV_EXECUTABLE, "locked test execution requires uv"
+            processes.workspace.environment.update(
+                UV_PYTHON=sys.executable, UV_OFFLINE="1", UV_NO_PROJECT="1"
+            )
+            command = [UV_EXECUTABLE, "run", *command[1:]]
+        child = processes.spawn(command)
         deadline = time.monotonic() + 5
         while (
             not (directory / "ready.json").exists()
@@ -74,8 +85,9 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         for child in created:
             if child.poll() is None:
                 process = psutil.Process(child.pid)
-                process.info = process.as_dict(attrs=attrs)
-                rows.append(process)
+                for observed in [process, *process.children()]:
+                    observed.info = observed.as_dict(attrs=attrs)
+                    rows.append(observed)
         return iter(rows)
 
     monkeypatch.setattr(gc.psutil, "process_iter", scan)
@@ -301,3 +313,31 @@ def test_gc_cli_counts_quiet_unknown_and_scope(monkeypatch, capsys, tmp_path):
         gc, "collect", lambda *args: gc.Collection(skipped=[("id", "owner is unknown")])
     )
     assert main(["stop", "--gc"]) == 5 and "worker_gc_incomplete" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["/bin/uv", "run", "/bin/git-harness", "timer"],
+        ["/bin/uvx", "git-harness", "watcher"],
+        ["/bin/python", "-m", "uv", "run", "git-harness", "timer"],
+    ],
+)
+def test_launchers_are_not_worker_programs(argv):
+    assert gc.worker_arguments(argv) is None
+
+
+def test_actual_uv_launcher_and_child_cleanup_has_no_bogus_unknown(live_workers, processes):
+    target, native, launcher, record = live_workers("uv-launch", via_uv=True)
+    assert launcher.pid != record.pid
+    target.path.unlink()
+    command = processes.spawn(
+        [sys.executable, "-m", "git_harness", "stop", "--gc", "--target", str(target.path)]
+    )
+    output, error = command.communicate(timeout=8)
+    assert command.returncode == 0, (output, error)
+    assert b"cleaned 1, skipped 0, failed 0" in output
+    assert record.identifier.encode() in output
+    assert not workers.read_workers(target, "timers")
+    launcher.communicate(timeout=3)
+    assert native.poll() is None
