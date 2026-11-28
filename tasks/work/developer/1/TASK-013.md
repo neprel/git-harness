@@ -1032,3 +1032,15 @@ Capsule comparison onlycontrollerdelta;60wheelruntime exactsource, childunchange
 No further definitefixture blocker; coordinatedsingleoracle mayproceed unchanged
 finitebounds. NOT nativepass/publicwriter/Corecrossroute/fulltaskacceptance;
 no product/native/container edit/run, reviewerchecksended/nativeclear.
+
+### Corrected public writer native preflight complete
+
+Originalreviewer1256b12 verifies distinctstores/capturedcwd/keyFILE and frozen29da capsuleonlycontrollerdelta;60runtime exactef991, childunchanged, no furtherdefinite blocker. One coordinated bounded nativeoracle starts now with unchanged pin/foundation/driver/100+120timeouts; no productedit/nativepassclaim until finished. [Preflight](../../../../probes/TASK-013/public-write-review/round2-preflight.md).
+
+### Public writer bounded native oracle passed
+
+Exactef991 installedwheel e071/60runtime/capsule29da passes publicCLI inheritedrealwriter candidate5→freshprocess aliasrecover0 once/reuse0 withwrongcaller;timestamp loss2/defaultunknownmodel untouched; actualreceiving separateFILE/sameimportcwd/SID/process/CURRENT proof; renderedcontext/newturn/providercontext/exactoldprefix/importreceipt/receivingcheckpoint4. TUI0/service-stop0/provider1explicitnewturn/infrastructure0/rejectionsnone/auditdenials/containerremoved. [Raw evidence](../../../../probes/TASK-013/public-write/native-first/report.json); findings/provenance recording and originalreviewer assessment next. Native slotclear/allchecksended. Sourcefixture/separateTUI isnot Core/nativecrossroute/fullTask013/018; remainingmissinghistory/absentstartup/Mac explicit.
+
+### Public writer native evidence submitted
+
+[Qualified findings](../../../../probes/TASK-013/public-write/native-findings.md), native-verification.json and rawnative-first/ record actualpublicCLI realwriter/oncecandidate recovery/receivingTUI defaultunknown/newturn/prefix/lossproof;60runtime exactef991/e071/capsule29da, normalTUI0/service0/provider1/infrastructure0/audit/removal. Docs f755aa9 describe bounded verifiedbehavior without fullroute/startup/Mac claims. Originalreviewer source/evidence assessment requested; taskstayswork/incomplete, no selfacceptance/specsync/archive. Allchecksended/nativeclear; ownerchanges preserved.

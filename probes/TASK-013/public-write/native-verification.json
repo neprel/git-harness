@@ -1,0 +1,60 @@
+{
+  "source_revision": "ef99124e9bdf42dc3c9e9073262338197b9051f7",
+  "archive_sha256": "3f0d0fa09f97b134fe196a76cdb904f0ac00dd2f4eee9c709bc8bf2b40d524de",
+  "wheel_sha256": "e07131055c0c78f539557c718f7a01d14411e4f26ddeb1c2d8c8b955fe2dac1a",
+  "controller_sha256": "eed30a001b0c14dc48d0abb85f0c582447bfc4e895f818239e45715bd22ce8fc",
+  "script_sha256": "29da44a5f8f846f1e9f27e1635c694973fdc253e5710addbebc5e8bbec632472",
+  "child_sha256": "4643685dd265c21afa0c856e59d6684546f53519741ddfddfbf6fe8f1978c553",
+  "runtime_source_files_exact": 60,
+  "native_result": {
+    "forced_tui": false,
+    "cases": [],
+    "public_cli_real_writer_candidate_recovery_once": true,
+    "native_default_unknown_model_preserved": true,
+    "timestamp_loss_count": 2,
+    "infrastructure_provider_requests": 0,
+    "receiving_same_sid_exact_file_cwd_native_proof": true,
+    "rendered_imported_context_then_real_model_turn": true,
+    "old_prefix_and_import_receipt_preserved": true,
+    "receiving_tui_exit": 0,
+    "result": "passed",
+    "native_service_stop_exit": 0
+  },
+  "provider": {
+    "requests": 1,
+    "new_turn_requests": 1,
+    "unrelated_requests": 0,
+    "new_turn_has_imported_context": true
+  },
+  "provider_rejections": [],
+  "pin": {
+    "version": "2.0.23",
+    "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+    "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit": {
+    "child_loopback_connect": "captured"
+  },
+  "driver": {
+    "script_sha256": "29da44a5f8f846f1e9f27e1635c694973fdc253e5710addbebc5e8bbec632472",
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+    "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "qualified_scope": "public CLI real writer/recovery; synthetic source, separate native receiving target; not Core cross-harness/full task",
+  "product_docs_revision": "f755aa9"
+}
