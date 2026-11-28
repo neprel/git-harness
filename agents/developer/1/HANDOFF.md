@@ -477,3 +477,15 @@ fallback collision and both source orders. Evidence history-correction-* and
 TASK-014 findings; no relabeling older native module or native correction replay.
 Returned private component to original reviewer; task remains assigned/incomplete.
 No own checks/containers active. Owner LICENSE remains dirty/preserved.
+
+R1 independently resolved e700e83 with corrected native replay; qualified codec
+subset only. Manager requested remaining map; task/findings now contain it.
+ONE bounded authorized readonly Unix endpoint native run passes, exact script
+34ba93d9e13a94cb5fce5c047393ed6a589590d1bebad24273fc543da3afcc24.
+0700/0600+UID, known TUI SO_PEERCRED PID/UID/GID/birth, exact fixture IDs, two
+reads/two wrong-ID refusals/six bad-frame-timeout controls,10 actual AF_UNIX
+connects,0provider, normal quit0/socket gone/container removed. No authority,
+authenticated Coreowner, reload/reuse/storage/receipt acceptance; no public code
+or capability change. All own checks ended; no further native loop authorized
+at this evidence boundary. Guarded live storage blocked on live leaf/writer
+provenance; coldSDK/getter success insufficient. Preserve owner LICENSE.

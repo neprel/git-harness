@@ -36,10 +36,11 @@ try:
 
   if typed is not None and now-typed_at>.4:
    os.write(master,b'\r');report['actions'].append('submit '+typed);typed=None
-  if typed is None and stage=='first' and (out/'socket.json').exists():
+  if typed is None and stage=='first' and ready((out/'socket.json').exists()):
    descriptor=json.loads((out/'socket.json').read_text());path=Path(descriptor['path'])
    assert descriptor['pid']==pid and stat.S_IMODE(path.parent.stat().st_mode)==0o700
    assert stat.S_IMODE(path.stat().st_mode)==0o600
+   assert path.stat().st_uid==path.parent.stat().st_uid==os.getuid()
    native_birth=Path(f'/proc/{pid}/stat').read_text().rsplit(') ',1)[1].split()[19]
    def query(overrides=None,raw=None,partial=False):
     request={'agent_id':descriptor['agent_id'],'session_id':descriptor['session_id'],'challenge':uuid.uuid4().hex};request.update(overrides or {})

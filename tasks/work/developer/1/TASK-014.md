@@ -192,3 +192,16 @@ bounded experiment is a probe-only current-extension readonly Unix endpoint
 using builtin node:net, exact fixture IDs/kernel peer checks/restrictive modes/
 bounded frames and zero provider calls. Prepared scripts are unverified; no
 public transport, accepted receipt, registration or owner authority follows.
+
+### Bounded readonly Unix foundation result, developer/1
+
+One authorized native-socket-exact.py run passes: current in-extension builtin
+server,0700/0600+UID, exact fixture IDs, known-PID kernel peer/birth checks,
+two reads/two wrong-ID refusals/six malformed-or-timeout controls. Actual trace
+contains10 AF_UNIX controller connects, zero provider calls; normal quit0,
+endpoint gone, container removed. [Exact evidence and qualifications](../../../../probes/TASK-014/findings.md).
+Fixture epoch is not authenticated registered-owner authority. No reload/reuse/
+writer, sender-auth, parent-rmdir or full protocol claim. No product/common/caps
+change and no further native loop. Task/018 stay incomplete; live storage still
+requires live leaf/writer provenance. Submit this immutable qualified evidence
+for manager coordination; no task move/full review submission.

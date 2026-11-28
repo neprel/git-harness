@@ -4,10 +4,11 @@ r=Path(__file__).parent;s=(r/'native-admission-exact.py').read_text();tree=ast.p
 node=next(n for n in tree.body if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Attribute) and n.value.func.attr=='write_text')
 controller=ast.literal_eval(node.value.args[0]);controller=controller.replace('import re,errno,fcntl,','import socket,stat,hashlib,uuid\nimport re,errno,fcntl,')
 a=controller.index('  if typed is None:\n');b=controller.index('  if select.select',a)
-controller=controller[:a]+'''  if typed is None and stage=='first' and (out/'socket.json').exists():
+controller=controller[:a]+'''  if typed is None and stage=='first' and ready((out/'socket.json').exists()):
    descriptor=json.loads((out/'socket.json').read_text());path=Path(descriptor['path'])
    assert descriptor['pid']==pid and stat.S_IMODE(path.parent.stat().st_mode)==0o700
    assert stat.S_IMODE(path.stat().st_mode)==0o600
+   assert path.stat().st_uid==path.parent.stat().st_uid==os.getuid()
    native_birth=Path(f'/proc/{pid}/stat').read_text().rsplit(') ',1)[1].split()[19]
    def query(overrides=None,raw=None,partial=False):
     request={'agent_id':descriptor['agent_id'],'session_id':descriptor['session_id'],'challenge':uuid.uuid4().hex};request.update(overrides or {})

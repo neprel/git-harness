@@ -358,3 +358,47 @@ authentication, Core agent_id, writer exclusivity, reload or replacement authori
 No synthetic current owner label is read by an old callback. Reviewer native
 resource is explicitly clear; one such zero-provider run is the next native
 experiment. Keep existing audit/denial/provenance requirements and fail closed.
+
+## One bounded readonly Unix endpoint result
+
+Manager authorized exactly the scoped current-extension probe.
+`native-socket-exact.py` SHA256
+34ba93d9e13a94cb5fce5c047393ed6a589590d1bebad24273fc543da3afcc24
+PASSES in native-socket/. Reproduce from works/: `uv run --locked python
+../probes/TASK-014/run-native-probe.py native-socket-exact.py UNIQUE_DEST`.
+Prepared draft4f0f154 remains in Git; exact run additionally waits for TUI-ready
+settling and asserts socket/parent UID. No product module overlay is present.
+Image71f4d2/sourcea65334f, exact entry/Node/addon and165 root JS hashes pass.
+No mounts/external network, fresh private HOME/PID namespace and unchanged
+mandatory denial/positive-grandchild audit controls precede native roots.
+
+Real Pi TUI PID56 (controller55) loads own current project extension after normal
+session-only trust UI. In-extension builtin node:net listens under mkdtemp0700
+parent, endpoint0600, both UID checked. Two correct fixture-agent/SID/challenge
+requests get observed, two wrong expected identities get unknown with no native
+readonly call. Kernel SO_PEERCRED PID/UID/GID matches independently spawned TUI;
+/proc native birth remains exact around every request. Six negative cases
+(duplicate keys, malformed JSON, multiple frames,4097 bytes, partial-frame
+700ms timeout, invalid UTF8) yield no response/action. Exactly two readonly
+getter calls occur. Canonical one-LF JSON is a probe framing rule, not a public
+protocol decision. Actual syscall trace has10 AF_UNIX connects from controller55
+to the exact endpoint; this is socket traffic evidence, not a provider-port
+claim. Zero provider requests/rejections. Normal /quit exits0/no force; endpoint
+absence is asserted after quit and own container removed.
+
+Qualification: fixture agent_id is a fresh local epoch, NOT an authenticated
+registered Core owner. Kernel credentials bind this connected endpoint to the
+known process in the private PID namespace, not to logical writer exclusivity
+or sender authorization. No challenge replay attack/authenticated server claim
+beyond exact request echo; no reload/replacement/socket-path swap/reuse,
+cross-UID/macOS or stale callback authority tested. Parent rmdir is attempted
+on owned server-close, but parent removal is not independently asserted.
+No after-quit connect/no-autostart experiment was run; only socket absence was
+asserted and the probe never starts a daemon. Current-instance readonly getter
+success cannot repair the independent reload counterexample. No send/register/
+stop/import/native-session mutation action or product/common/capability edit.
+
+This completes one bounded foundation observation, not full socket/owner or
+TASK-014 acceptance. No further native loop is launched at this boundary.
+Guarded storage remains blocked on live leaf/writer provenance; positive receipt
+and authenticated lifecycle/owner integration remain open as mapped above.
