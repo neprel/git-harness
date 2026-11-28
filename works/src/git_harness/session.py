@@ -200,6 +200,25 @@ def native_session(
     )
 
 
+def retained_native_sessions(
+    target: Target, harness: str | None = None, session_id: str | None = None
+) -> tuple[NativeSession, ...]:
+    """Former-source routing only; never recover selected/current authority."""
+    from .activation import known_enrollments
+
+    return tuple(
+        NativeSession(
+            value.owner.key.harness,
+            value.owner.key.session_id,
+            Path(value.owner.key.launch_directory),
+            enrollment=value,
+        )
+        for value in known_enrollments(target)
+        if (harness is None or value.owner.key.harness == harness)
+        and (session_id is None or value.owner.key.session_id == session_id)
+    )
+
+
 def local_boot() -> str:
     return _os_boot(sys.platform)
 

@@ -34,6 +34,7 @@ from .session import (
     process_alive,
     read_registration,
     registered_owner,
+    retained_native_sessions,
     valid_boot_proof,
 )
 
@@ -84,15 +85,26 @@ def guard(
     if expected_history is not None:
         store.check_pin(expected_history)
     checked = set()
+    referenced_sources = set()
     deadline = time.monotonic() + timeout
 
     def verify(native):
+        reference = (
+            ("enrollment", native.enrollment)
+            if native.enrollment is not None
+            else ("legacy", native.harness, native.session_id)
+        )
+        if reference in checked:
+            return
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise failure("uncertain_owner", "native activity proof exceeded its budget")
         inactive(native, adapters, remaining)
         if time.monotonic() > deadline:
             raise failure("uncertain_owner", "native activity proof exceeded its budget")
+        checked.add(reference)
+        if native.enrollment is not None:
+            referenced_sources.add((native.harness, native.session_id))
 
     if data is not None:
         from .activation import predecessor_enrollment, supported
@@ -108,16 +120,13 @@ def guard(
         native = native_session(target, data, owner)
         # A dead local process does not exclude a reachable native server/writer.
         verify(native)
-        checked.add((native.harness, native.session_id))
+    # Each retained activation can name a separate logical writer, even for one SID.
+    for native in retained_native_sessions(target):
+        verify(native)
     snapshot = store.snapshot() if store is not None else None
     candidates = list(sources)
-    from .activation import known_enrollments
     from .history import SourceIdentity
 
-    candidates.extend(
-        SourceIdentity(value.owner.key.harness, value.owner.key.session_id)
-        for value in known_enrollments(target)
-    )
     if snapshot is not None:
         if snapshot.source is not None:
             candidates.append(snapshot.source)
@@ -130,9 +139,8 @@ def guard(
         candidates.append(SourceIdentity(*destination))
     for source in candidates:
         key = (source.harness, source.session_id)
-        if key not in checked:
+        if key not in referenced_sources:
             verify(NativeSession(*key, target.launch_directory))
-            checked.add(key)
     if store is not None and store.snapshot() != snapshot:
         raise failure(
             "history_changed", "canonical source changed during launch checks", ExitCode.CONFLICT

@@ -58,6 +58,225 @@ def activation(workspace, processes):
     return target, adapter, native
 
 
+@pytest.fixture
+def retained_views(activation):
+    target, adapter, native = activation
+    previous = None
+    enrolled = []
+    for sid in ("A", "B", "A", "C"):
+        if previous is not None:
+            adapter.retire(previous.invocation.key)
+        previous = native(sid=sid)
+        data = register(target, adapter, previous)
+        enrolled.append(service.binding(target, data))
+    return target, adapter, data, enrolled
+
+
+def read_former(store, adapter, data, sid):
+    from git_harness.history import SourceIdentity, SyncRequest, _Synchronization
+
+    with store.preview() as writer:
+        operation = _Synchronization(
+            store,
+            writer,
+            {adapter.name: adapter},
+            {},
+            SyncRequest(2, dry_run=True),
+            data,
+            None,
+            False,
+            None,
+        )
+        return operation.read(SourceIdentity(adapter.name, sid))
+
+
+@pytest.mark.parametrize("wrong_result_context", [False, True])
+def test_former_history_read_retains_exact_context_and_validates_result(
+    retained_views, monkeypatch, wrong_result_context
+):
+    from git_harness.history import HistoryConflict, HistoryStore
+
+    target, adapter, data, enrolled = retained_views
+    alias = Target(target.path, target.launch_directory.parent)
+    seen = []
+    read = adapter.read_history
+
+    def captured(request):
+        seen.append(request.session)
+        result = read(request)
+        return (
+            replace(
+                result, session=replace(result.session, launch_directory=alias.launch_directory)
+            )
+            if wrong_result_context
+            else result
+        )
+
+    monkeypatch.setattr(adapter, "read_history", captured)
+    before = (target.runtime_directory / "owners.json").read_bytes()
+    if wrong_result_context:
+        with pytest.raises(HistoryConflict, match="another session or launch target"):
+            read_former(HistoryStore(alias), adapter, data, "B")
+    else:
+        result = read_former(HistoryStore(alias), adapter, data, "B")
+        assert result.session.enrollment == enrolled[1]
+    assert len(seen) == 1 and seen[0].enrollment == enrolled[1]
+    assert seen[0].launch_directory == target.launch_directory and seen[0].owner is None
+    assert before == (target.runtime_directory / "owners.json").read_bytes()
+    assert session.retained_native_sessions(alias, "another", "B") == ()
+    assert not (target.path.parent / "history").exists()
+
+
+def test_equivalent_reentered_views_have_stable_read_locator(retained_views):
+    from git_harness.history import HistoryStore
+
+    target, adapter, data, enrolled = retained_views
+    first = read_former(HistoryStore(target), adapter, data, "A")
+    assert first.session.enrollment in (enrolled[0], enrolled[2])
+    path = target.runtime_directory / "owners.json"
+    raw = json.loads(path.read_text())
+    raw["enrollments"].reverse()
+    session.atomic_json(path, raw)
+    second = read_former(HistoryStore(target), adapter, data, "A")
+    assert second.session == first.session
+    unreferenced = read_former(HistoryStore(target), adapter, data, "unreferenced")
+    assert unreferenced.session.enrollment is None
+    assert unreferenced.session.launch_directory == target.launch_directory
+
+
+def test_former_read_does_not_equate_distinct_opaque_responders(retained_views, monkeypatch):
+    from git_harness.history import HistoryStore
+
+    target, adapter, data, enrolled = retained_views
+    path = target.runtime_directory / "owners.json"
+    raw = json.loads(path.read_text())
+    reference = next(
+        value
+        for value in raw["enrollments"]
+        if value["transaction_id"] == enrolled[2].transaction_id
+    )
+    reference["responder"]["identity"] = "different-opaque-native-context"
+    session.atomic_json(path, raw)
+    seen = []
+    monkeypatch.setattr(adapter, "read_history", lambda request: seen.append(request))
+    with pytest.raises(GitHarnessError) as error:
+        read_former(HistoryStore(target), adapter, data, "A")
+    assert error.value.code == "uncertain_native_context" and not seen
+
+
+def test_former_read_does_not_choose_between_distinct_native_processes(
+    activation, processes, monkeypatch
+):
+    from git_harness.history import HistoryStore
+
+    target, adapter, native = activation
+    old = native()
+    register(target, adapter, old)
+    process = psutil.Process(old.owner.process.pid)
+    process.terminate()
+    process.wait(timeout=2)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    successor = native(process=identity)
+    register(target, adapter, successor)
+    adapter.retire(successor.invocation.key)
+    data = register(target, adapter, native(sid="C", process=identity))
+    seen = []
+    monkeypatch.setattr(adapter, "read_history", lambda request: seen.append(request))
+    with pytest.raises(GitHarnessError) as error:
+        read_former(HistoryStore(target), adapter, data, "A")
+    assert error.value.code == "uncertain_native_context" and not seen
+
+
+def test_selected_missing_proof_is_not_recovered_from_former_read_references(
+    retained_views, monkeypatch
+):
+    from git_harness.history import HistoryStore
+
+    target, adapter, data, _ = retained_views
+    path = target.runtime_directory / "owners.json"
+    raw = json.loads(path.read_text())
+    raw["entries"].pop(session._digest(data))
+    session.atomic_json(path, raw)
+    before = path.read_bytes()
+    seen = []
+    monkeypatch.setattr(adapter, "read_history", lambda request: seen.append(request))
+    with pytest.raises(GitHarnessError, match="binding is missing"):
+        read_former(HistoryStore(target), adapter, data, "C")
+    assert not seen and path.read_bytes() == before
+
+
+@pytest.mark.parametrize("blocked", [True, None])
+def test_launch_probes_distinct_reentered_references_before_accepting(
+    retained_views, monkeypatch, blocked
+):
+    from git_harness import launch
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    target, adapter, data, enrolled = retained_views
+    seen = []
+
+    def probe(request):
+        seen.append(request.session.enrollment)
+        available = blocked if request.session.enrollment == enrolled[2] else False
+        status = (
+            Activity.UNKNOWN
+            if available is None
+            else (Activity.BUSY if available else Activity.OFFLINE)
+        )
+        return ProbeResult(available, status, "modeled logical writer")
+
+    monkeypatch.setattr(adapter, "probe", probe)
+    monkeypatch.setattr(launch, "registered_owner", lambda *args: (None, False))
+    with pytest.raises(GitHarnessError) as error:
+        launch.guard(target, data, {adapter.name: adapter}, 2)
+    assert error.value.code == ("live_owner" if blocked else "uncertain_owner")
+    assert seen == [enrolled[3], enrolled[0], enrolled[1], enrolled[2]]
+
+
+@pytest.mark.parametrize("elapsed", [0.2, 0.6])
+def test_all_retained_writer_checks_share_one_budget_and_keep_legacy_fallback(
+    retained_views, monkeypatch, elapsed
+):
+    from types import SimpleNamespace
+
+    from git_harness import launch
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.history import SourceIdentity
+
+    target, adapter, data, enrolled = retained_views
+    alias = Target(target.path, target.launch_directory.parent)
+    clock = [0.0]
+    seen = []
+
+    def probe(request):
+        seen.append((request.session, request.timeout))
+        clock[0] += elapsed
+        return ProbeResult(False, Activity.OFFLINE, "modeled logical writer")
+
+    monkeypatch.setattr(adapter, "probe", probe)
+    monkeypatch.setattr(launch, "registered_owner", lambda *args: (None, False))
+    monkeypatch.setattr(launch, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    sources = (SourceIdentity(adapter.name, "unreferenced"),) * 2
+    if elapsed == 0.6:
+        with pytest.raises(GitHarnessError, match="exceeded its budget"):
+            launch.guard(alias, data, {adapter.name: adapter}, 2, sources=sources)
+    else:
+        launch.guard(alias, data, {adapter.name: adapter}, 2, sources=sources)
+        assert [value.enrollment for value, _ in seen] == [
+            enrolled[3],
+            enrolled[0],
+            enrolled[1],
+            enrolled[2],
+            None,
+        ]
+        assert all(value.launch_directory == target.launch_directory for value, _ in seen[:-1])
+        assert seen[-1][0].launch_directory == alias.launch_directory
+    assert [timeout for _, timeout in seen] == pytest.approx(
+        [2 - index * elapsed for index in range(len(seen))]
+    )
+
+
 def register(target, adapter, native):
     return session.register(target, native, adapter, 2, adapters={adapter.name: adapter})
 

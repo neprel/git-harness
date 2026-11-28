@@ -1775,11 +1775,42 @@ class _Synchronization:
         return adapter
 
     def native(self, source: SourceIdentity) -> NativeSession:
-        from .session import NativeSession, native_session, registered_owner
+        from .session import (
+            NativeSession,
+            native_session,
+            registered_owner,
+            retained_native_sessions,
+        )
 
         if self.data is not None and source == self.current:
             owner = registered_owner(self.store.target, self.data)[0]
             return native_session(self.store.target, self.data, owner)
+        retained = retained_native_sessions(self.store.target, source.harness, source.session_id)
+        if retained:
+            contexts = set()
+            for native in retained:
+                enrolled = native.enrollment
+                key = enrolled.owner.key
+                contexts.add(
+                    (
+                        key.target,
+                        key.harness,
+                        key.session_id,
+                        key.launch_directory,
+                        key.boot,
+                        key.namespace,
+                        key.process,
+                        enrolled.responder,
+                    )
+                )
+            if len(contexts) != 1:
+                raise GitHarnessError(
+                    "uncertain_native_context",
+                    "former native history context is ambiguous",
+                    ExitCode.UNCERTAIN,
+                )
+            # Equivalent read locators only; transaction order grants no authority.
+            return min(retained, key=lambda native: native.enrollment.transaction_id)
         return NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
 
     def identity(self, native, source: SourceIdentity, *, launch_directory=None) -> None:
