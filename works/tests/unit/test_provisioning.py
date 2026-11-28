@@ -104,8 +104,11 @@ def test_arm64_keeps_exact_candidates_and_other_clients_unexpanded(tmp_path):
     assert client_executable(tmp_path, "claude", "linux", architecture="aarch64") == (
         tmp_path / "node_modules/@anthropic-ai/claude-code-linux-arm64/claude"
     )
-    for client in ("opencode", "pi"):
-        with pytest.raises(ValueError, match="Codex or Claude only"):
+    assert client_executable(tmp_path, "opencode", "linux", architecture="aarch64") == (
+        tmp_path / "node_modules/@opencode/cli-linux-arm64/bin/opencode"
+    )
+    for client in ("pi",):
+        with pytest.raises(ValueError, match="Codex, Claude or OpenCode only"):
             client_executable(tmp_path, client, "linux", architecture="aarch64")
     with pytest.raises(ValueError, match="architecture"):
         client_executable(tmp_path, "codex", "linux", architecture="unknown")
@@ -119,11 +122,20 @@ def test_arm64_keeps_exact_candidates_and_other_clients_unexpanded(tmp_path):
     assert CLIENTS["claude"][1] == "2.1.295"
 
 
-def test_claude_arm64_installs_unchanged_lock_without_scripts(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    ("client", "version", "suffix"),
+    [
+        ("claude", "2.1.295", "/claude-code-linux-arm64/claude"),
+        ("opencode", "2.0.23", "/cli-linux-arm64/bin/opencode"),
+    ],
+)
+def test_arm64_installs_unchanged_lock_without_scripts(
+    tmp_path, monkeypatch, client, version, suffix
+):
     import subprocess
 
     node = tmp_path / "node"
-    destination = tmp_path / "native-claude"
+    destination = tmp_path / ("native-" + client)
     locks = Path(__file__).parents[1] / "native/locks"
 
     def fake_run(argv, **kwargs):
@@ -131,14 +143,14 @@ def test_claude_arm64_installs_unchanged_lock_without_scripts(tmp_path, monkeypa
         assert "ci" in argv and "--ignore-scripts" in argv
         assert set(kwargs["env"]) == {"HOME", "PATH"}
         assert (destination / "package-lock.json").read_bytes() == (
-            locks / "claude.json"
+            locks / (client + ".json")
         ).read_bytes()
-        executable = client_executable(destination, "claude", "linux", architecture="aarch64")
+        executable = client_executable(destination, client, "linux", architecture="aarch64")
         executable.parent.mkdir(parents=True)
         executable.write_bytes(b"synthetic locked arm64 client")
 
     monkeypatch.setattr(subprocess, "run", fake_run)
-    pin = install_client(node, destination, "claude", locks, architecture="aarch64")
-    assert pin["version"] == "2.1.295"
-    assert pin["lock_sha256"] == sha256(locks / "claude.json")
-    assert pin["executable"].endswith("/claude-code-linux-arm64/claude")
+    pin = install_client(node, destination, client, locks, architecture="aarch64")
+    assert pin["version"] == version
+    assert pin["lock_sha256"] == sha256(locks / (client + ".json"))
+    assert pin["executable"].endswith(suffix)
