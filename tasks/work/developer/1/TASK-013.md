@@ -1266,6 +1266,10 @@ Strict preview flag propagates reads/recovery; scoped actual IO exception only.
 Ready for owner decision, approval pending; no code/native/test campaign or task
 acceptance. Prior findings and owner/peer changes preserved; reviewer nativeclear.
 
+### Owner-approved CHANGE007 implementation source checkpoint
+
+Approvedrevisedreuse-first/ownerclarification read; source e7816038b003ef48b4cdd299ce5157aea5c7a766 adapts upstream CLIpatterns into owncold.py withfullMITnotice/no runtime session-migrate dependency. Existingread/write methods +strictReadHistoryRequest.dry_run propagatedcentralread/recovery; knownnamedbackend absence/deathvsunknown guards preserveviewsemantics; receivingprofile/configoverlay and existingreceipt/cursor/projection kept.313focused pass inclliteral fakeCLI/SQLite metadata/coldcandidate recovery/previewnoinvoke/ownedfakechildtimeout; missingCLI definiteNoWrite4 retained. RUFFpass; fullMac/Linux/build checks running exactsource. No nativeacceptanceyet; originalreviewer sourceassessment beforeboundedcoldoracle. Rootownerchanges preserved, no START_BACKEND/newprofilefields/framework.
+
 ### CHANGE-007 implementation round 1, reviewer/1
 
 Exact e781603 component returned for R1/R2 before native oracle. [Review and
@@ -1275,6 +1279,10 @@ candidate recovery; fixed1s SQLite lock wait exceeds actual0.5s read budget
 (observed~1.15s).163 independent focused checks/Ruff pass but miss these cases.
 No product edits/native execution/task acceptance; nativeclear. Original executor
 and reviewer retained; TASK-013 already remains with developer/1 in work.
+
+### CHANGE007 reviewer R1/R2 and actual-final-read corrections
+
+97f02dc corrects metadata connectionclose/remainingBudget lockwait+progress; WALfixture nowactualjournalmodeWAL. Sharedhistory-read alreadyverifies knowncheckpoint, so pureplan no longerrepeats SQL/WAL refusal for it; no pendingWAL isignored/deleted/nativeDBwritten. Directmetadata committedWAL regression preservesDB/WALbytes. Managerauthorized explicitPRIVATE _read_dry_run override foractualrun finalcanonicalpreview; canonicalSyncRequest.dry_run/store.preview/noimport and allpins/guards stay, publicprint/dryrun/recovery defaultstrict. Existingcallerdisablechannel setting alsohonored.122focused pass includingactualrunfinalread/publicpreviewandWAL/locktests. Immutablee781 control nowreproducesR1planfailure +R2read1.133s>0.5budget; firstcontrolsetup-lockfailure preserved, correctedcontrolGCallowsactualbudgetfailure. FullcorrectedMac/Linux/build running; originalreviewer recheckrequested before anynative. Basee781 full1671 remainsqualifiedtooldsource.
 
 ### CHANGE-007 correction round 2, reviewer/1
 
@@ -1286,6 +1294,18 @@ public previews/recovery default strict. No further source correction before
 bounded native oracle assessment; no native/fullTASK-013 acceptance or taskmove.
 No product changes, all reviewer checks ended/nativeclear; peer changes preserved.
 
+### CHANGE007 private constructor compatibility correction
+
+Full97f02dc Mac/Linux matrix found7 direct-private-constructor TypeErrors and1669
+passes; preserved corrected-mac-full.txt and corrected-linux/.631e098 restores
+default private read intent from SyncRequest.dry_run while retaining the explicit
+actual-final-read override.228 focused checks pass, Ruff/142format pass. Fake-child
+cleanup test now waits for bounded child readiness before exercising _call timeout;
+old .75s startup-dependent failure preserved separately. Product timeout unchanged.
+[Evidence directory](../../../../probes/TASK-013/backend-startup/implementation/)
+contains failed selection/timeout runs and passing constructor-focused-final.txt.
+Full final Mac/Linux/distribution checks running exact631e098; no native run yet.
+
 ### Constructor follow-up and draft cold fixture preflight, reviewer/1
 
 631e098 independently passes218 activation/cold/run/preview/sync checks incldirect
@@ -1294,3 +1314,9 @@ Draftcontroller needs optionalserviceconfig absence handling before mismatchcase
 ([preflight](../../../../probes/TASK-013/backend-startup-review/cold-fixture-draft-preflight.md));
 no production correction/newnative invocation needed. Finalcapsule exactpreflight
 and nativeverification stillpending; no taskacceptance/productedits/native run.
+
+631e098 final Mac1676pass/1deliberatenativedeselection/90.53combined; LinuxARM1676pass,
+85.3493actualbranchcoverage, native0/containerremoved. Exactsourcearchivea4326b64,
+wheel9622ece1. Buildsuccess; workflow/distribution stillrunning. Nativecapsule
+267a60bc/controllerbb25c5ea prepared withsamepins/invoke100/outer120; noexecution.
+Originalreviewer fixturepreflight requested before boundedcoldoracle.

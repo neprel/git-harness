@@ -1,0 +1,18 @@
+{
+  "source": "e7816038b003ef48b4cdd299ce5157aea5c7a766",
+  "only_test_file_replaced": "latest WAL-mode/reviewer regressions",
+  "exit": 1,
+  "expected_failure": true,
+  "native_invocations": 0,
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "pytest",
+    "tests/unit/test_opencode_cold.py::test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once",
+    "tests/unit/test_opencode_cold.py::test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock",
+    "--no-cov",
+    "-q",
+    "--tb=short"
+  ]
+}

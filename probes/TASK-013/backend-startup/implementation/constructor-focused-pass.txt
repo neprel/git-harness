@@ -1,0 +1,119 @@
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+.............F.......................................................... [ 94%]
+............
+ERROR: Coverage failure: total of 48 is less than fail-under=85
+                                                                         [100%]
+=================================== FAILURES ===================================
+_________________ test_deadline_kills_owned_fake_command_group _________________
+
+native = ({'version': 1, 'mode': 'managed', 'service_file': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of.../_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2096/test_deadline_kills_owned_fake0/native-calls.jsonl'))
+workspace = <tests.support.workspace.Workspace object at 0x105614410>
+
+    def test_deadline_kills_owned_fake_command_group(native, workspace):
+        selected, request, control, _ = native
+        atomic_json(control, {"hang": True})
+        with pytest.raises(APIError):
+            cold.transfer(
+                selected,
+                request.launch_directory,
+                dict(request.environment),
+                Budget(0.75),
+                "ses_deadline",
+            )
+>       pid = int((workspace.root / "child-pid").read_text())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_opencode_cold.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2096/test_deadline_kills_owned_fake0/child-pid')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2096/test_deadline_kills_owned_fake0/child-pid'
+
+/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1013: FileNotFoundError
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                                                  Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------------
+src/git_harness/__init__.py                               1      0      0      0   100%
+src/git_harness/__main__.py                               2      2      0      0     0%   3-5
+src/git_harness/activation.py                           547     57    224     45    87%   114, 134, 137, 146, 188, 191, 202, 210, 277, 281, 289, 336, 344, 379-380, 429-431, 437, 450-451, 461-462, 519-521, 546, 551, 553-554, 563, 618, 622, 628, 632, 659, 664, 674, 679, 685, 698, 720->719, 724, 742, 745, 765, 787, 790, 795, 797, 799, 801, 809, 837, 847, 880, 907, 913
+src/git_harness/cli.py                                   54      6     12      1    89%   93-94, 97, 101-103
+src/git_harness/commands/__init__.py                     12      0      0      0   100%
+src/git_harness/commands/base.py                          6      0      0      0   100%
+src/git_harness/commands/check.py                        26      8     12      2    53%   29-41, 44
+src/git_harness/commands/config.py                      133    104     70      0    14%   45-96, 100-127, 131-136, 168-261
+src/git_harness/commands/init.py                         61     14     24      8    69%   63, 65, 67-69, 71->78, 75-77, 91-92, 94-96, 124-125
+src/git_harness/commands/message.py                      27      2      6      3    85%   36, 47, 51->53
+src/git_harness/commands/prime.py                        11      2      0      0    82%   42-43
+src/git_harness/commands/run.py                          31      0      4      0   100%
+src/git_harness/commands/stop.py                         64     41     26      0    26%   57-105, 108-137
+src/git_harness/commands/sync.py                         49      1     14      1    97%   113
+src/git_harness/commands/timer.py                        43     21      8      0    43%   51-95
+src/git_harness/commands/watcher.py                      17      1      0      0    94%   48
+src/git_harness/configuration.py                        162    123     62      0    17%   21-27, 33-37, 41, 45, 49-55, 59-68, 83-91, 95-100, 104, 111-118, 121-141, 146-157, 162-174, 179-215, 220-227
+src/git_harness/defaults.py                              47      2      0      0    96%   60-61
+src/git_harness/delivery.py                              84     17     30     10    75%   49, 77, 81, 84, 101, 107, 115-116, 120, 122, 125-126, 130, 133-136
+src/git_harness/errors.py                                16      1      0      0    94%   25
+src/git_harness/harnesses/__init__.py                     8      0      0      0   100%
+src/git_harness/harnesses/base.py                       141      2      8      2    97%   213, 219
+src/git_harness/harnesses/claude/__init__.py              0      0      0      0   100%
+src/git_harness/harnesses/claude/adapter.py              21      7      0      0    67%   31, 34, 37, 40, 45, 48, 51
+src/git_harness/harnesses/claude/history.py             402    402    208      0     0%   10-646
+src/git_harness/harnesses/claude/metadata.py            103    103     26      0     0%   9-189
+src/git_harness/harnesses/claude/storage.py             226    226     90      0     0%   8-366
+src/git_harness/harnesses/codex/__init__.py               0      0      0      0   100%
+src/git_harness/harnesses/codex/adapter.py               21      6      0      0    71%   31, 37, 40, 45, 48, 51
+src/git_harness/harnesses/codex/history.py              252    252    122      0     0%   10-438
+src/git_harness/harnesses/codex/storage.py              223    223     84      0     0%   8-375
+src/git_harness/harnesses/opencode/__init__.py            0      0      0      0   100%
+src/git_harness/harnesses/opencode/adapter.py            44     14      6      3    66%   50, 62, 65-67, 76, 83, 86-88, 91-93, 96-98, 101-103
+src/git_harness/harnesses/opencode/api.py               199    151     54      1    20%   42-43, 78, 82-83, 89-91, 95-98, 102-104, 109-112, 115-205, 208-215, 218-228, 232-245, 248-263, 267-297, 307-352
+src/git_harness/harnesses/opencode/cold.py              104     16     34     10    78%   50->52, 57->61, 68, 70, 103-106, 108, 116-120, 137, 150, 181, 183
+src/git_harness/harnesses/opencode/configuration.py      26     26     10      0     0%   3-67
+src/git_harness/harnesses/opencode/history.py           345    173    174     34    44%   60, 66, 70-73, 92, 98, 105-106, 112, 114->113, 138-141, 145-150, 154-163, 167-183, 189-191, 219, 224, 230, 232, 235, 237, 245, 248, 252, 256, 262, 290, 319-320, 338-339, 344, 347-361, 372-465, 491, 496-497, 504, 507, 511, 513-514, 524, 528-532, 534, 552, 558-563, 566, 576, 578-629, 631
+src/git_harness/harnesses/opencode/launch.py             47     10     22      9    67%   21, 28->31, 32->72, 41->51, 47-50, 57->62, 60, 62->72, 67-70
+src/git_harness/harnesses/opencode/origin.py            138     78     60      9    37%   21, 24, 29-40, 51, 53->55, 63-66, 68, 73-82, 87-128, 139, 150, 173-178, 186, 188-197, 206-214, 218-220
+src/git_harness/harnesses/opencode/profile.py            35      2     16      2    92%   28, 44
+src/git_harness/harnesses/opencode/read.py               74     36     28      4    43%   42, 66, 68-87, 95-127, 143-145
+src/git_harness/harnesses/opencode/read_context.py       60     14     22      7    70%   29, 37, 44, 47-51, 53, 68, 85-88
+src/git_harness/harnesses/opencode/registration.py      154    154     44      0     0%   8-273
+src/git_harness/harnesses/opencode/send.py               30     30      6      0     0%   8-66
+src/git_harness/harnesses/opencode/witness.py           184    111     78     11    34%   47, 63, 64->68, 76, 82-87, 92-122, 126-204, 208-222, 231, 234, 237, 253, 258, 261-266, 285, 290, 295, 297, 308, 319-361
+src/git_harness/harnesses/opencode/write.py              42      9      6      3    75%   19, 27-28, 39, 41-43, 52-53
+src/git_harness/harnesses/pi/__init__.py                  0      0      0      0   100%
+src/git_harness/harnesses/pi/adapter.py                  21      7      0      0    67%   31, 34, 37, 40, 45, 48, 51
+src/git_harness/harnesses/pi/history.py                 389    389    192      0     0%   10-702
+src/git_harness/history.py                             1438    228    596    157    80%   147, 150-151, 157, 175, 188, 197-198, 205, 211, 218, 221-222, 226-236, 241, 248, 261-262, 271-273, 278, 280-302, 309-310, 318, 324->326, 328-329, 338, 437, 472, 478, 485, 510-519, 521, 528, 555, 558-559, 562, 573, 575-576, 613, 623, 626, 632, 634, 666, 675, 683, 701, 707, 710, 715, 717, 719, 755, 759, 765, 777, 787, 806, 811, 813, 821, 829, 832, 838, 844, 846, 851, 858, 865, 876, 883, 888, 890, 905, 909, 916, 921, 931, 977, 990, 1014, 1017, 1021, 1061-1062, 1069, 1071->1073, 1084, 1086, 1095-1097, 1104, 1112, 1119, 1121, 1127, 1140, 1160, 1164, 1171, 1181->1187, 1184, 1224, 1262, 1269, 1275, 1292, 1302, 1322, 1325, 1337-1338, 1342, 1390, 1392, 1397, 1402, 1408, 1414, 1425, 1441, 1447, 1454-1456, 1458, 1464, 1519, 1552, 1562, 1588, 1602, 1610, 1617, 1619, 1644-1649, 1720, 1728, 1743, 1774-1775, 1783, 1790->exit, 1801, 1805, 1902, 1905, 1909, 1918, 1926, 1936, 1942, 1956, 1962, 1964, 1968, 1970-1971, 2022-2023, 2030, 2034, 2038, 2046, 2050, 2055, 2065, 2074-2079, 2083->2088, 2086, 2145, 2154, 2181, 2223-2224, 2228, 2236, 2242-2243, 2246, 2255, 2305, 2311, 2353, 2359
+src/git_harness/invocation.py                            28     14      4      0    44%   50-64, 68-82
+src/git_harness/launch.py                               260     54    108     19    76%   56, 58, 86, 103, 121, 146->142, 155, 176, 178, 217, 239-240, 242, 252, 258-259, 263, 282-312, 330, 337, 340-346, 358, 434-436, 443-446, 477->486, 484-485, 488-491
+src/git_harness/options.py                               18      5      2      0    65%   13-17
+src/git_harness/processes.py                            505    183    198     47    59%   71->73, 82, 84, 85->80, 123-125, 144->142, 149, 163-164, 185->exit, 193-208, 215-245, 252-275, 285-286, 296, 298, 315, 329-330, 340, 342, 344, 346, 347->359, 358, 364, 366, 373, 377, 382-384, 389, 392-393, 396-399, 433, 454, 465, 470-472, 495, 499, 503-504, 508-518, 521->588, 522->528, 531, 542, 562->568, 589, 601-602, 619-620, 627, 635, 694-696, 708-709, 717-718, 719->767, 721-722, 732-733, 752-753, 757, 759, 762-766, 789-858, 863-864, 867-869, 872-873, 893-925
+src/git_harness/session.py                              517     75    214     44    82%   86, 96, 106-110, 115, 118, 136, 140, 152, 160, 162, 168, 173-175, 245-248, 250, 252-253, 271-272, 323, 325, 336, 338-339, 378-381, 403->400, 405, 417-418, 453, 460, 518, 521, 528-530, 597->599, 604, 646, 670-672, 682-688, 697-698, 708, 712, 722, 736, 744, 747-749, 774, 778, 796, 803, 806, 808, 813, 830-837, 899->901, 912-914, 927
+src/git_harness/timers.py                               179    132     46      0    21%   26-30, 35-48, 53-70, 85-94, 104-112, 126-134, 137-147, 150, 155-156, 159-166, 169-181, 184, 199-204, 207-216, 219-246, 249-255
+src/git_harness/tmux.py                                  99     78     28      0    17%   49-60, 64-75, 81-88, 92-107, 110-133, 142-200
+src/git_harness/validation.py                            62     31     20      5    44%   17, 23, 30, 35, 44-48, 54, 60-65, 69-75, 79-83, 87-100
+src/git_harness/worker_gc.py                            193    159     94      4    13%   36-68, 73-87, 91-127, 133-134, 136, 138, 141-144, 146, 149-150, 152, 157-167, 172-266
+-------------------------------------------------------------------------------------------------
+TOTAL                                                  7981   3802   3092    441    48%
+FAIL Required test coverage of 85% not reached. Total coverage: 48.08%
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_cold.py::test_deadline_kills_owned_fake_command_group
+1 failed, 227 passed in 25.95s

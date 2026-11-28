@@ -1,0 +1,27 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___ test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once ___
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-cold-control-invwadfx/works/tests/unit/test_opencode_cold.py:308: in test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once
+    plan = destination.launch(
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-cold-control-invwadfx/works/src/git_harness/harnesses/opencode/adapter.py:61: in launch
+    return plan(request)
+           ^^^^^^^^^^^^^
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-cold-control-invwadfx/works/src/git_harness/harnesses/opencode/launch.py:68: in plan
+    raise ValueError("native storage needs a verified actual history read")
+E   ValueError: native storage needs a verified actual history read
+_____ test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock ______
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-cold-control-invwadfx/works/tests/unit/test_opencode_cold.py:358: in test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock
+    assert error.value.exit_code == 5 and elapsed < 0.85
+E   AssertionError: assert (<ExitCode.UNCERTAIN: 5> == 5 and 1.1335704582743347 < 0.85)
+E    +  where <ExitCode.UNCERTAIN: 5> = GitHarnessError('OpenCode history context or export is unverified').exit_code
+E    +    where GitHarnessError('OpenCode history context or export is unverified') = <ExceptionInfo GitHarnessError('OpenCode history context or export is unverified') tblen=2>.value
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_cold.py::test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once
+FAILED tests/unit/test_opencode_cold.py::test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock
+2 failed in 2.74s
+warning: `VIRTUAL_ENV=/Users/neprel/W/Dev/N/git-harness/works/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-cold-control-invwadfx/works
+      Built git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-cold-control-invwadfx/works
+Installed 15 packages in 36ms

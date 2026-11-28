@@ -1,0 +1,13 @@
+{
+  "revision": "e7816038b003ef48b4cdd299ce5157aea5c7a766",
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "native_client_invocations": 0,
+  "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+  "source_archive_sha256": "dedca42addc342c4e6987f19bfc46a4d82dc83a2db824157103ae4c703198745",
+  "mounts": [],
+  "network": "none",
+  "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+  "actual_branch_coverage": 85.42746113989638,
+  "result": "passed",
+  "container_removed": true
+}
