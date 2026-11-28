@@ -1,0 +1,16 @@
+[
+  {
+    "path": "codex-rs/tui/src/bottom_pane/chat_composer/composer_layout.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/tui/src/bottom_pane/chat_composer/composer_layout.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "949edcf91699d64956826211c335f9ef84854005",
+    "sha256": "0d481f30e9aaeec083e0b9dbce4b8e0883a012c1fa918e2a49dbeb1cc03e2f07"
+  },
+  {
+    "path": "codex-rs/tui/src/bottom_pane/chat_composer/attachment_state.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/tui/src/bottom_pane/chat_composer/attachment_state.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "8744fe8b0ae72671c22a4447c93964e46bed739c",
+    "sha256": "bffdf490b368bb5d4d5f3ade87fa690d5de02554a80d066b3d7eba32e56f9330"
+  }
+]

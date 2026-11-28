@@ -1168,3 +1168,50 @@ deliveryidlebusy/bareCorehistoryorigin/originalEndreceipt/automaticlifecycle rem
 open. SameTUIrepeatStart syntheticonly/oneactualfixedturnperviewlazyStart. Taskwork/
 noTASK018acceptance/no supportwaiver. Waitmanagernextintegrationdirection; no more
 native/sourceframework/promptcampaign inferred. Allownerfilespreserved/unstaged.
+
+## Current owned probe frozen/verified; source-only mode option awaits assessment
+
+Manager requested privateownedterminal code, thenexplicitlySTOPmorevalidators after
+unknown-onlycomponent; seekusablemanagednativequeue vsnativeinputsignal. Implemented
+b3fce6f92b166ce1aa0795fa50b715f7f3821e9e: probe.py (94stmts28branches),39newmock/
+retainedchecks +96parser135PASS/100%newmodule. Exactnativeprocess/artifact/args/
+cwd/profile +sharedTmuxTransport.foreground/directpanePID/TTY/socket; beforeafter
+metadata/nativefacts +twoidenticalplain/styledcaptures +expected_input parser,
+knownvisibleimage/paste/dialogrefusals. PrivateOwnedSnapshot ONLY, probeUNKNOWN/
+safe_terminalfalse, realsharedsend composition neverloads/pastes/Enter. Source
+remoteimageheightclamp andcenteredbackdrop remainwholecomposer/modal barrier.
+No deliveryprogressclaim/no newnative. ModuleFROZEN/STOPfurthervalidators.
+
+Final2021Mac3.13+2021LinuxARM3.12.12 portablePASS/5nativeexcluded/no warnings;
+branches85.8089/85.9528; Ruff165format/workflows/build29dist/68wheel+sdistbytes exact/
+actualisolatedwheelprivateprobe/refusal/config/historyPASS. Wheel64ec66f63cfee3a029d34986542fef600b8fa7793b70509d42a2367dc3bea866.
+Allchecks/containerended/native0. owned-probe-verification.json/findings sourceof
+truth; originalreviewer scopedsource/portableassessmentrequested/taskstayswork.
+
+Manager's nextdirection SOURCEONLY modealternative(noimplementation/no native):
+existingforegroundLaunchPlan helper supervises ONErun native app-server--listen
+unix://private/control.sock +TUI--remote sameendpoint, actualhome/cwd/Coreselected
+file, nativeRPCqueue ratherthanterminalgate. ConcreteSMALLESToption inEXISTING
+codex-mode-cleanup-decision.md, notnewprocessframework/API. Exactflags/source,
+Core socketfield/childancestryproof/CAS alreadyfit. NativeUnixfirstSIGTERMdrain/
+shutdown_threads sourcepresent; don'tuse--managed-daemon/globaldaemonstop.
+LazyStart cannotregisteridle; candidate supervisor waitssoleloadedroot before
+firstturn, directCore register(return_receipt=True), freezesreturnedoriginalCore
+receipt once; finallyonlyexactexpectedowner/source sync→stop evenonsyncfailure,
+boundedownchildrencleanup. No receiptfromtodayatshutdown. Actualidle-rootunique
+association/config/resume/writerconflicts/admission/drain+finalcheckpoint/order/
+errorcleanup remainproofgates. Sourceonlyuntilmodeownerapproval, noneinferred.
+
+managed-routing-choice.md +managed-routing-source/manifest.json (5officialnewfiles/
+Gitblob+SHA+MITlicenses) show -c hooks implicitmanagedexclusion +TUIallowlistdrops
+hooks evenexplicitremote; --remote connector notensure; daemon Startnoflagsocket,
+from_environment derivesactualCODEXHOMEfixedcontrolpath. Standalone--listen does
+existbutrequiresownednativebackend lifecycleabove. Tool shellpolicy forwards and
+nativeCODEX_THREAD_ID insertedafterpolicy: manualinitcandidateonly, nothookselected
+handoff. Priorqueue wake/busy actualverified andbackendroute needsnoforeground.
+No shellstatehack/homeclone/newservice/processcensus/nativecampaignimplemented.
+
+Nativehelpertwo-viewproof0fd8218/ec7f scoped independentlysupported(no replay),
+exactTWOauthorizationused. AllpublicAdapter/default/caps/common unchanged; own
+rootAGENTS/LICENSE preserveddirty/unstaged. Awaitmanager/reviewer sourceassessment
+andconcreteowner-mode workflow; no more unknownvalidators ornative withoutscope.

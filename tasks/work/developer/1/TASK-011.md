@@ -722,3 +722,31 @@ precheckproposal needed; Remote changesconfig semantics, serverpersistsafterTUI
 disconnect/SIGTERMdrainmustbound. ExistingCorechild/owner/lease/historychecksreuse.
 Substantialroutechange awaitsreviewedownerdecision; no implementation/native/
 mode/capsapproval/newframework. Defaultsunchanged.
+
+### Private owned-pane component frozen and routing source option prepared, developer/1
+
+b3fce6f composes existingBudget/sharedTmuxTransport foreground with exactnative
+PIDbirth/artifact/embeddedargs/cwd/profile, directpanePID/TTY/socket, twoidentical
+plain/styledcaptures andbeforeaftermetadata/nativefacts, acceptedexpected_input
+parser/knownvisibleatomic/dialogrefusals.39new+96parser135checks/all94stmts28branches
+PASS; final2021Mac3.13+2021LinuxARM3.12.12/5nativeexcluded/no warnings/Ruff165format/
+workflows/build29dist/68sourcewheel+sdistbytes+actualisolatedwheelrefusalPASS.
+[Findings](../../../../probes/TASK-011/owned-probe-findings.md), [verification](../../../../probes/TASK-011/owned-probe-verification.json).
+Probe staysUNKNOWN/safe_terminalfalse; sharedsend neverloads/pastes/Enter. Native
+remoteimageheightclipping/centeredbackdrop meansownedvisibleline NOTwholecomposer
+signal. Allchecks/containerended/native0. Per manager STOPfurthervalidators; frozen
+privatecomponentonly/sourceportableassessmentrequested/no usableterminal claim.
+
+[Managed source choice](../../../../probes/TASK-011/managed-routing-choice.md) records
+inlinehooks notforwarded, config_exclusion, explicitremoteconnector versusnative
+managedensure/homefixedsocket, toolCODEX_THREAD_ID versushookenvironment distinction.
+Newpinnedofficialblobs/licenses verified; no newnative/startservice/framework.
+Manager's SOURCEONLYownednativealternative is concreteinexisting
+[mode/cleanup brief](../../../../probes/TASK-011/codex-mode-cleanup-decision.md):
+foregroundLaunchPlan helper +native app-server--listen/privateendpoint +TUI--remote,
+actualhome/cwd/file, no managedglobalstop, existingCore socket/ancestry/CAS, startup
+sole-root/register(return_receipt=True) beforelazyfirstturn thenfreezeoriginaltuple,
+queuewithoutforeground andfinallyexactsync/stop/boundednativecleanup. Writer/
+idle-root/config/admission/drain/finalcheckpoint/errors requireactualproof. No
+implementation/native/default/caps/ownerapproval inferred; manager/reviewer source
+assessment before substantialmode ownerdecision. CurrentpublicAdapter unchanged.
