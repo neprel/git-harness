@@ -181,3 +181,14 @@ strict audit/denial, two fixed provider calls, prefix/SID/cursor and cleanup che
 Qualified private component verified only; full task stays assigned/incomplete.
 Prior reload/admission and all lifecycle/storage/writer/receipt/integration gaps
 remain. Reviewer native resource clear; LICENSE preserved.
+
+### Remaining implementation boundary after qualified component verdict
+
+Independent e700e83 verifies corrected private codec subset and native replay;
+full task stays incomplete. Findings contain a concise acceptance map. Guarded
+live history storage remains blocked by unverified live leaf/exclusive writer
+provenance; cold SDK leaf/file bytes do not establish it. Next source-supported
+bounded experiment is a probe-only current-extension readonly Unix endpoint
+using builtin node:net, exact fixture IDs/kernel peer checks/restrictive modes/
+bounded frames and zero provider calls. Prepared scripts are unverified; no
+public transport, accepted receipt, registration or owner authority follows.

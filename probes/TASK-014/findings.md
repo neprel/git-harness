@@ -325,3 +325,36 @@ resource, with auto-discovered paths recommended for reload. Native initial
 project discovery is observed; nested role no-link, explicit -e and symlink
 behavior remain untested. No nested acceptance/configuration behavior is claimed.
 No product code or native execution accompanies this source-only observation.
+
+## Remaining acceptance map after independent component re-review
+
+Reviewer e700e83 independently resolves R1 at39a821b/0825df7, including corrected
+module native replay. This is private codec subset verification only.
+
+| Acceptance area | Verified boundary | Remaining requirement |
+| --- | --- | --- |
+| Lifecycle/reload | Normal native startup/new/resume/reload/quit observed; negative reload counterexample independently reproduced | Safe owner activation/reload cleanup and logical-writer lifetime authority |
+| Unix socket/owner | No native socket claim yet | In-extension endpoint modes, bounded framing, expected IDs, peer binding, owned close/reuse, authenticated owner contract |
+| Follow-up/admission | Current public void return precedes queue; controlled busy follow-up/literal text observed | Positive correlated receipt, idle/busy failure semantics; never infer accepted from void/global pending |
+| History/resume | Independent private codec plus actual SDK cold leaf/import/print resume | Guarded storage/native metadata, live leaf provenance and exclusive writer safety; common Harness integration |
+| Nested discovery | Pinned source actual-cwd paths/symlink/-e documented; native root discovery | Actual nested no-link/link/explicit-extension observations/config install |
+| Public adapter | Empty capability set/unsupported preserved | All common Harness methods and verified register/check/message/run/stop integration |
+
+Guarded history storage is not the next justified product step: native branch()
+and resetLeaf() can change the live leaf without writing a JSONL record; the
+public cold SDK leaf is not a live-writer witness. No exclusive writer/activation
+proof is established, so filesystem snapshots/getter success cannot authorize
+active import, MissingHistory, owner replacement or cleanup. No common relaxation
+or cold storage facade claiming live safety is proposed.
+
+Next bounded step within existing FEATURE-010/TASK-014 scope: probe-only readonly
+Unix server inside CURRENT native extension, using builtin node:net, no daemon,
+no inference/send/register. Prepared native-socket.py/recorder-socket.ts test
+0700 parent/0600 endpoint, bounded4096-byte canonical LF frames/timeouts, exact
+expected fixture agent/session IDs and caller-observed SO_PEERCRED PID/UID/GID/
+process birth, malformed/foreign requests and normal owned quit. These files are
+UNVERIFIED preparation at this point. This tests a socket foundation, not sender
+authentication, Core agent_id, writer exclusivity, reload or replacement authority.
+No synthetic current owner label is read by an old callback. Reviewer native
+resource is explicitly clear; one such zero-provider run is the next native
+experiment. Keep existing audit/denial/provenance requirements and fail closed.
