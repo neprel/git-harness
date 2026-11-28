@@ -607,3 +607,15 @@ Both unchanged Bun fixtures independently pass; no native/full/build campaign
 needed. Manager/developer notified before new constraints; retain choiceA and
 existing unknown/no-retry semantics, no wirelabel/broker. No task move/new policy/
 product edit; native resourceclear, AGENTS.md/LICENSE and peer work preserved.
+
+### Independent root-family R1 correction assessment, reviewer/1
+
+Exact `edd5338` resolvesa62a9bb: actualviewed unresolved ancestry persists across
+returnA; samefamily resolution preservesreceipt, unrelated resolution retires/
+freshens. Independent actualTS/Bun correctedPASS/old d750FAIL, multiplepending/
+external+helper unknown and unchangedcleanup fixtures pass.214 focused Python
+checks/Ruff/format pass. [Assessment/evidence](../../../../probes/TASK-013/root-family-review/round2/review.md).
+No further scoped correction requested; no native/full/build campaign or new
+Core/wire/policy change. Earliernative/full evidence remainsqualified. Separate
+launchsource not accepted by this verdict; TASK-013 work/incomplete. Nativeclear,
+AGENTS.md/LICENSE/peer work preserved.
