@@ -1122,3 +1122,26 @@ bodies. Normal /quit/root65/22perview/driver120; auditpositive/denial first/clea
 always/no retry. Native executionrequiresoriginalreviewer manifestexactclear.
 Reproductioncommandinobjective; destination native-registration-helper-first
 notcreatedyet. RootownerAGENTS/LICENSE remainunstaged/unmodified bydeveloper.
+
+## Current replacement native exactpreflight pending — old23890 never run
+
+Originalreviewer scopedaccepted history7097+8434/314c; no native/capabilityclaim.
+Sourcecheckcaught privatehookbuilder Starttimeout15.0 versuspinnedHookHandlerConfig
+serdeOption<u64>/JSONinteger. Notifiedpeers HOLDold23890; oldfixturepreserved314c11b
+andfirstmanifest/no nativeattemptspent. Correctedproduct8815d6a02143aa36655419359af1296732cc1a1e
+emitsinteger15 +actualgeneratedparsedStart/End typedregression.160focus/1982Mac3.13+
+1982LinuxARM3.12.12 checksPASS/5native deselections/no warnings; Ruff163format/build
+29dist/67runtimewheel+sdist exact/actualisolatedwheelconfig+coldhelper/historyPASS.
+Allchecks/containerended/native0; hook-timeout-verification.json sourceoftruth.
+
+Replacementmanifest source8815/wheel813678b61979a4c2640ae0dae42fcabbbfd3ebb01fa3681c525146ce604859eb,
+capsule1577cb811fa50b3df65d4c257657e1ba2f98472e23282fc7fcc77be193636c6f,
+controllerbe679172 unchanged/recorder3d82a82c/generatorcbbf52f2/driver0683/image885.
+Managerexplicitlyapprovednewobjective22sview/65saudit/120souter forinstalledguard/
+Corewrites work (priorrecorder-only18/55). No failednativeattempt/newexecution,
+no furtherincrease/retryauthorized. Native-registration-objective.md filename is
+registration-native-objective.md; hasexactreprocommand. TWOexplicitembeddednew+
+resume only, actualproductionkey/Corelabel/Endrefusal; allpublicdefault/caps/common
+unchanged. Originalreviewer correction+exactpreflightrequested; DO NOT execute
+untilspecific1577manifestcleared. Destinationnative-registration-helper-first
+stillabsent. No independentnativeprocess/resourceconflict; rootownerfilespreserved.

@@ -1,0 +1,102 @@
+{
+  "result": "passed",
+  "revision": "8815d6a02143aa36655419359af1296732cc1a1e",
+  "focused_tests": 160,
+  "macOS": {
+    "passed": 1982,
+    "native_deselected": 5,
+    "python": "3.13.0",
+    "actual_branch_coverage": 85.69355774811376
+  },
+  "Linux": {
+    "revision": "8815d6a02143aa36655419359af1296732cc1a1e",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "e60c317cfb7a3721f8a4508f18265c59953fe8b4c4b6ed878a6c12df7fdfdd34",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.80963435867673,
+    "result": "passed",
+    "container_removed": true
+  },
+  "package": {
+    "revision": "8815d6a02143aa36655419359af1296732cc1a1e",
+    "runtime_files_matched_wheel_and_sdist": 67,
+    "wheel_sha256": "813678b61979a4c2640ae0dae42fcabbbfd3ebb01fa3681c525146ce604859eb",
+    "sdist_sha256": "11f0ff04e42348a5b1eeb42621b832900fad1264419f63585e83a5185f7fe290",
+    "installed_wheel_test": {
+      "modules": {
+        "git_harness.harnesses.codex.configuration": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/2lGllUkSVBS7xcGm/lib/python3.13/site-packages/git_harness/harnesses/codex/configuration.py",
+          "sha256": "bd9a4478605cd0342351e185e5f7ff32bd27dfd32e90de2613737bcb6070b6a8"
+        },
+        "git_harness.harnesses.codex.registration": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/2lGllUkSVBS7xcGm/lib/python3.13/site-packages/git_harness/harnesses/codex/registration.py",
+          "sha256": "5eaa9dd91fb1daaf1a84fd04171759b5946bbb0a9843e1883484491c94fa67a2"
+        },
+        "git_harness.harnesses.codex.read_context": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/2lGllUkSVBS7xcGm/lib/python3.13/site-packages/git_harness/harnesses/codex/read_context.py",
+          "sha256": "ecddee87d7a304795ca253049f76874ee71806dd3815ea02ac00bdf127dc4c68"
+        },
+        "git_harness.harnesses.codex.storage": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/2lGllUkSVBS7xcGm/lib/python3.13/site-packages/git_harness/harnesses/codex/storage.py",
+          "sha256": "353f8084b1cedf5ad300f1dcb965162a2217239e42f0ca48a5902b1f4508d453"
+        }
+      },
+      "cold_End_guard_exit": 5,
+      "selective_config_preserved": true,
+      "native_invocations": 0
+    },
+    "argv": [
+      "uv",
+      "run",
+      "--isolated",
+      "--offline",
+      "--no-project",
+      "--with",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+      "python",
+      "-I",
+      "-c",
+      "\nimport hashlib,json,subprocess,tempfile\nfrom pathlib import Path\nfrom git_harness.harnesses.base import ConfigureRequest\nfrom git_harness.harnesses.codex import configuration,registration,read_context,storage\nfrom git_harness.harnesses.base import ReadHistoryRequest,WriteHistoryRequest\nfrom git_harness.history import ProjectionBoundary\nfrom dataclasses import replace\nfrom git_harness.invocation import installed_invocation\nwith tempfile.TemporaryDirectory(prefix=\"task011-wheel-hook-\") as value:\n    work=Path(value)\n    path=work/\".codex/hooks.json\"\n    path.parent.mkdir()\n    path.write_text(json.dumps({\"user_setting\":42,\"hooks\":{\"SessionStart\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"keep-user-command\"}]}]}}))\n    request=ConfigureRequest(work,work,{},installed_invocation())\n    configuration.hook_edit(request).apply()\n    data=json.loads(path.read_text())\n    assert data[\"user_setting\"]==42\n    assert data[\"hooks\"][\"SessionStart\"][0][\"hooks\"][0][\"command\"]==\"keep-user-command\"\n    assert configuration.hook_edit(request).action==\"unchanged\"\n    command=data[\"hooks\"][\"SessionEnd\"][0][\"hooks\"][0][\"command\"]\n    result=subprocess.run([\"/bin/sh\",\"-c\",command],input=b'{\"hook_event_name\":\"SessionEnd\"}',capture_output=True,cwd=work,env={\"HOME\":str(work),\"PATH\":\"/usr/bin:/bin\"},timeout=15)\n    assert result.returncode==5 and result.stdout==b\"\",result\n    assert b\"history sync refused\" in result.stderr and b\"trigger stop refused\" in result.stderr\n    assert not (work/\".harness\").exists()\n    native=storage.materialize(WriteHistoryRequest(work,{\"CODEX_HOME\":str(work/\"codex-home\")},(),ProjectionBoundary(1,0,None),10)).session\n    read=storage.read(ReadHistoryRequest(replace(native,history_path=None),10),{\"CODEX_HOME\":\"relative-wrong\"})\n    assert read.session.history_context==native.history_context\n    assert read_context.home(read.session)==(work/\"codex-home\").resolve()\n    modules={m.__name__:{\"path\":m.__file__,\"sha256\":hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()} for m in (configuration,registration,read_context,storage)}\nprint(json.dumps({\"modules\":modules,\"cold_End_guard_exit\":result.returncode,\"selective_config_preserved\":True,\"native_invocations\":0}))\n"
+    ],
+    "result": "passed"
+  },
+  "build": "passed",
+  "distribution_checks": 29,
+  "Ruff": "passed",
+  "format_files": 163,
+  "native_client_invocations": 0,
+  "native_fixture": {
+    "source_revision": "8815d6a02143aa36655419359af1296732cc1a1e",
+    "archive_sha256": "e60c317cfb7a3721f8a4508f18265c59953fe8b4c4b6ed878a6c12df7fdfdd34",
+    "wheel_sha256": "813678b61979a4c2640ae0dae42fcabbbfd3ebb01fa3681c525146ce604859eb",
+    "controller_sha256": "be679172db4b4f64098fce68f7e268a3373bebc0566d027eed7590b1ac8b87e0",
+    "hook_sha256": "3d82a82c238ca8d12c4da64c459c7365e41b0ebd7b37b541e3e83efb87de4863",
+    "script_sha256": "1577cb811fa50b3df65d4c257657e1ba2f98472e23282fc7fcc77be193636c6f",
+    "image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+    "driver_sha256": "0683fc5c0a9d13bee3150bde4d6b16c967d8a5c4d00bcf71f2f6f81abca9b723",
+    "generator_sha256": "cbbf52f21f6c16068385ea3c693735c0461d87104cafc270332ffadda8a7f621",
+    "native_execution_authorized_only_after_exact_preflight": true,
+    "launches": 2,
+    "native_executed": false,
+    "supersedes_unexecuted_fixture": "314c11b / capsule23890ce9: native integer timeout correction8815d6a"
+  },
+  "explanation": "Pinned HookHandlerConfig timeout Option<u64>/JSON integer, emit15 rather than15.0. No new native attempt.",
+  "files": {
+    "hook-timeout-lint.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "hook-timeout-package-check.txt": "2c54f2ed0d697d7676efca5010e0167d5f879ad8f16653d404309b056006d444",
+    "hook-timeout-macos.xml": "1d545015af075f25ee170fd940f84480b85d3eaff00e98d725208e7dea51a688",
+    "hook-timeout-package-verification.json": "2c54f2ed0d697d7676efca5010e0167d5f879ad8f16653d404309b056006d444",
+    "hook-timeout-distribution.txt": "7bec8820b5cff098b87ea4143addc4cf327acdfc948ccecece5a4d66d2bfb894",
+    "hook-timeout-package-check.py": "60f4e6481c7e5466e3e213016afeac39bc229e58f6e353db14b764f79ed8bbe3",
+    "hook-timeout-macos.txt": "aa9d4908fae432562a530b0e917a31538772685d7526424fe307a62181482b3b",
+    "hook-timeout-format.txt": "27b0eb549ee60b2db607fc774f8030ac1994dcb38c3fd6db8e5ef09861482a03",
+    "hook-timeout-focused.txt": "f79a17a47ff9f37d552de830627a2ebe9defc2dac00d41796de3a5cb21310a2d",
+    "hook-timeout-linux-driver.txt": "073a093e0b1262e3a4eaaaf5bb321a3e3a6682173d78a527c96629d3b4af5536",
+    "hook-timeout-build.txt": "d1cd272859c5526fb9087545a93aec3fac50095f955b491a8c6cbace50e10a57",
+    "hook-timeout-macos-coverage.json": "7f6d2663b1fe5e395f933e929684bf2d8c4caadd32410a4e598b399ae7ebb588"
+  }
+}

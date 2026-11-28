@@ -3,13 +3,16 @@
 Manager authorizes exactly **two** explicit embedded native launches (new, then
 saved-SID resume), after private component acceptance and original reviewer exact
 fixture preflight. Component a7ba0dc/a51875c is independently accepted; history
-origin addition/correction7097e33/8434fb1 has portable/package verification pending
-at preparation time. No native process has executed this fixture yet.
+origin addition/correction7097e33/8434fb1 passed1982Mac/Linux and installed-wheel
+verification. Source-only timeout correction8815d6a emits native integer15; its
+final matrix is recorded separately. Old unexecuted fixture23890ce9 is preserved
+in314c11b and registration-native-preflight-first-manifest.json; no native attempt
+was spent on it. No native process has executed this fixture yet.
 
 ## Exact frozen scope
 
-- Source8434fb110e28beb5154f5f92f8528827898133d1; installed67-runtime-file wheel
-  SHA aeb8d009bd7e892b2c1057113fa2e86364601b16fc3422c32c0425efa1d4a816.
+- Source8815d6a02143aa36655419359af1296732cc1a1e; installed67-runtime-file wheel
+  SHA 813678b61979a4c2640ae0dae42fcabbbfd3ebb01fa3681c525146ce604859eb.
   `registration-native-manifest.json` binds source archive, controller, recorder,
   generator, capsule and unchanged driver hashes.
 - Explicit final image885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6,
@@ -62,3 +65,15 @@ uv run --locked python ../probes/TASK-011/run-native-probe.py native-registratio
 
 Do not execute before original reviewer confirms this exact manifest/capsule.
 No tags, publication, package/pin/default/common changes or additional launches.
+
+## Explicit budget approval for the installed-helper objective
+
+Manager explicitly approved22seconds/view,65seconds/audited controller,120seconds
+outer driver for this new installed-helper/Core objective after reviewer noted the
+prior dummy-recorder observation used18/55. The installed isolated version/source
+guard, Python imports, real Core mutation lock/write, and native helper completion
+add work absent from the old recorder-only observation. This is a new preflight
+budget, not an increase after a failed native attempt. No new objective native
+execution or timeout failure has occurred. Keep these bounds fixed; a failure does
+not authorize an increase, retry or extra launch. Initial source-only float-timeout
+serialization error is corrected before execution; old fixture remains unexecuted.

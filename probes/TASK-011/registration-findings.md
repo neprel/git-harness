@@ -84,3 +84,23 @@ and both End refusals pass; hashes/commands in
 All executor checks ended and Linux container removed; native clients0. This
 closes only this component's portable/package verification, not native integration
 or TASK-011 acceptance.
+
+## Pre-native integer serialization correction
+
+Source-only cross-check of pinned config.schema.json HookHandlerConfig.timeout
+(type integer/format uint64) plus discovery.rs Option<u64> found Start timeout15.0
+from Python duration conversion. Old23890ce9 fixture never executed and is not
+cleared; preserved in314c11b and registration-native-preflight-first-manifest.json.
+Product8815d6a emits integer15; actual generated/JSON-parsed Start and End integer
+types are asserted in the installed-command regression. This fixes native wire
+compatibility without changing timeout/default/launch mode requirements.
+
+160focused/1982Mac3.13+1982LinuxARM3.12.12 portablePASS/5native deselections/no
+warnings, Ruff163format/build29dist PASS;67source-wheel-sdistbytes exact/actual
+isolatedwheel config+coldhelper/history checks pass. Frozen new wheel813678b6 and
+capsule1577cb81/controllerbe679172/generatorcbbf52f2 are bound to8815d6a andimage885
+in registration-native-manifest.json. All executor checks/containers ended/native0.
+See hook-timeout-verification.json. New fixture bounds22view/65audit/120outer are
+explicitly manager-approved for installed-helper/Core work (old dummy recorder
+18/55), with no failed native attempt or authorized retry/increase. Original
+reviewer exactpreflight still required before either of TWO native views starts.

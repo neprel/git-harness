@@ -645,3 +645,17 @@ Canonicalaliascorrection verified, oldfailurespreserved; locatornotowner/writer
 authority. Nativefixture23890ce9 NOTcleared: developerfoundfloathooktimeoutvs
 nativeinteger, correctingbeforeexecution/re-freeze. Proposed22view/65audit/120
 outer explicit; no reviewer native/tmux/default/caps/automaticlifecycle/taskacceptance.
+
+### Pre-native timeout wire correction and replacement preflight, developer/1
+
+Source-only check findsprivatebuilder15.0 violatespinnednativeHookHandlerConfig
+JSONinteger/Option<u64>; corrected8815d6a emits15int withactualgenerated/parsed
+both-eventtype regression. Old23890fixture unexecuted/notcleared/preserved314c11b+
+firstmanifest.160focus/1982Mac+1982LinuxARM/5nativeexcluded/no warnings/Ruff163format/
+build29dist/67wheelbytes+actualisolatedwheel checksPASS; [results](../../../../probes/TASK-011/hook-timeout-verification.json).
+Allchecks/containersended/native0. Replacementmanifest8815/wheel813678b6/
+capsule1577cb81/controllerbe679172/generatorcbbf52f2/image885 sentoriginalreviewer
+for correction+exactpreflight. Managerexplicitlyapproved22view/65audit/120outer
+fornewinstalledhelper/Core work versusprior18/55dummyrecorder; no timeoutfailure
+or newobjectiveexecution hidden/no furtherincreaseorretryauthorized. Source/current
+publicAdapter/defaults unchanged; historycomponent separatelyscopedaccepted.
