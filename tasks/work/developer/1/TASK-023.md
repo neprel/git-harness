@@ -95,3 +95,15 @@ foundation; actual native proof gates and incomplete tasks remain unchanged.
 Submitted to original reviewer/1 for independent review; no own acceptance.
 Evidence checkpoint: bb9ee93a374ac18393aab1ca5af9fbf7da655530.
 Review location: tasks/review/reviewer/1/TASK-023.md.
+
+### Independent review, reviewer/1, round 1
+
+Correction required at exacta07b4e1. R1 P2: blocking metadata open/read allows a
+FIFO at activation-intent.json or owners.json to hang recovery/check beyond the
+requested budget. Reproduced on Python3.12/3.13 with private0600 FIFOs;50ms calls
+need external1s kill/reap. [Concrete evidence and required correction](../../../../probes/TASK-023/review.md).
+Independent1378 portable tests/Ruff pass, actual branch85.6303837%; existing
+tests miss R1. Submitted source/lock hashes and Linux provenance checked;
+independent Linux/build/distribution deferred until correction. Return to
+original developer/1 and original reviewer/1 after exact corrected submission.
+No current-spec/native-support acceptance; owner LICENSE preserved.
