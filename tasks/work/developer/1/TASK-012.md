@@ -141,3 +141,25 @@ fixture-only, with normal native own-key/workspace consent, no injected approval
 state or product/user configuration change. Correct title/main/quit oracle timing
 separately and verify native children/container cleanup. Earlier overall failed
 TUI probe remains failure; no lifecycle/delivery acceptance or new dependency.
+
+Native-tui-proxy295 now completes normal consent, fixed main turn and /exit with
+native exit0/no forced kill; project Start/End identity verified, strict audit and
+container cleanup pass. Successful test bundle uses documented manual mode,
+marketplace-autoinstall disable and approved rejecting proxy (zero proxy requests
+actually observed). This is recorder-level TUI proof, not installed lifecycle or
+generation safety. Dual209/295 reader adds sanitized actual295 out-of-order metadata
+fixture;1016 portable tests pass. Clear/in-process resume/delayed End remain open.
+
+### Administration and activation limits, developer/1, 2026-11-28
+
+Native295 ordinary clear/resume proves same-process A->B->A identity ABA.
+Current guard remains unchanged; native PID/startedAt/name are not an activation
+generation. Strong active/after-exit administration controls find no persistent
+state/process/listener mutation, but a fresh configured-profile query creates
+user-config and backup files despite returning[] with zero model calls. Thus
+unconditional read-only discovery/probe is not established; no public wiring or
+capabilities. See [findings](../../../../probes/TASK-012/findings.md) and retained
+`native-admin-controls295`/`native-admin-fresh295` evidence. Task stays incomplete.
+Current codec c9dd11d passes1016 portable tests, branch87.963%, build/lint and29
+installed checks; rich native295 cold resume passes. Full task/native acceptance
+and safe lifecycle remain open.

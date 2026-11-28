@@ -1,0 +1,5 @@
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=59, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=60, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+62    connect(16, {sa_family=AF_INET, sin_port=htons(39901), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+62    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.295 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: 2142ea41-975e-4340-ad5c-f1e9c34649bd\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 4787, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4787

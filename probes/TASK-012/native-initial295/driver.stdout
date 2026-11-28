@@ -1,0 +1,38 @@
+{
+  "audited_root_invocations": 3,
+  "scope": "version/help and bare-print smoke only; no hooks/delivery claim",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.295",
+    "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+    "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "session_id": "2142ea41-975e-4340-ad5c-f1e9c34649bd",
+  "print": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 1,
+  "transcripts": [
+    "projects/-tmp-first-claude-work/2142ea41-975e-4340-ad5c-f1e9c34649bd.jsonl"
+  ],
+  "result": "passed"
+}

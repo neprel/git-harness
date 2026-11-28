@@ -1,0 +1,104 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:81024fe09cf02ab0a91d75b79f6275bf51fa354185bbfff0ee0025afd7ce0840",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "80eb17705f0571eed4f02a37aefc3b6f8cf3ab8bd565c52a515efc1fe2f90f08"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "80eb17705f0571eed4f02a37aefc3b6f8cf3ab8bd565c52a515efc1fe2f90f08",
+      "mkdir",
+      "-p",
+      "/tmp/lock",
+      "/tmp/home"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-lock-ouohtoly/package.json",
+      "80eb17705f0571eed4f02a37aefc3b6f8cf3ab8bd565c52a515efc1fe2f90f08:/tmp/lock/package.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "--workdir",
+      "/tmp/lock",
+      "80eb17705f0571eed4f02a37aefc3b6f8cf3ab8bd565c52a515efc1fe2f90f08",
+      "env",
+      "-i",
+      "HOME=/tmp/home",
+      "PATH=/opt/native/node-v22.19.0-linux-arm64/bin:/usr/bin:/bin",
+      "/opt/native/node-v22.19.0-linux-arm64/bin/node",
+      "/opt/native/node-v22.19.0-linux-arm64/lib/node_modules/npm/bin/npm-cli.js",
+      "install",
+      "--package-lock-only",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--cache",
+      "/tmp/npm-cache"
+    ],
+    "exit": 0,
+    "stderr": "npm notice\nnpm notice New major version of npm available! 10.9.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "80eb17705f0571eed4f02a37aefc3b6f8cf3ab8bd565c52a515efc1fe2f90f08:/tmp/lock/package-lock.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/claude-2.1.295-generated-lock.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "80eb17705f0571eed4f02a37aefc3b6f8cf3ab8bd565c52a515efc1fe2f90f08"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

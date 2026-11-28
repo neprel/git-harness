@@ -159,3 +159,187 @@ proves only2.1.209; old sources/fixtures/evidence remain unchanged. New candidat
 binary/schema/auth/lifecycle must be verified independently, without injecting
 onboarding/auth state or simulating a new gateway stack without a concrete approved
 protocol/fixture plan. No shared edits or support claim.
+
+## Approved2.1.295 candidate provisioning
+
+Pin/complete integrity lock update9973414 changes only Claude candidate selection,
+its nine-record npm lock and related test/docs expectations. Other clients and
+Node remain unchanged. Generated through existing pinned Node22.19 npm
+--package-lock-only --ignore-scripts in a disposable setup container, zero native
+calls; all nine exact official npm version/URL/SHA512 records verified, complete
+optional graph and unchanged original209 lock retained. New lock SHA256
+3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b.
+37 focused tests/Ruff/format pass; this pin-only step does not claim a new full
+adapter test matrix or change old209 codec evidence.
+
+provision-295-arm64.py uses clean prerequisite91efc293 image (no existing Claude),
+exact9973414 source archive, npm ci ignoring scripts, verified existing Node.
+Actual295 binary ELF64 machine183, SHA256
+cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b.
+Local image43fafc9df937529fceb4d491db95fa74fb5ac4b3b089407f0fd0d9cdd2f70e6c;
+setup disconnected/removed with no client invocation. Separate candidate driver
+reads arm64-295-provision.json, preserving old image/source reports unchanged.
+
+arm64-295-preflight passes mandatory positive child tracing, real external denial
+and external-attempt rejection, zero native calls. native-initial295 then passes
+actual version/help and one fixed bare-print local Messages turn/transcript,
+strict socket audit, zero provider rejection, removed. No hooks or delivery claim.
+
+native-tui-user-gateway295 writes ONLY documented forceLoginMethod=gateway and
+forceLoginGatewayUrl=own local endpoint into the fresh private USER settings, not
+managed/project policy/onboarding/auth stores. No fake remote service or auth
+response. TUI now reaches ordinary theme screen without external activity, zero
+provider/HEAD requests; strict audit succeeds. This is onboarding observation,
+not complete TUI acceptance: controller interrupts and ultimately kills its own
+native PTY child (recorded native exit-9) before removing container. The wrapper
+exits0 for successful observation only. Next normal theme selection observes
+whether native sign-in requires a genuine gateway protocol fixture; no new auth
+stack/dependency is authorized by this observation.
+
+native-tui-theme295 selects the normal default theme through native UI only,
+then observes native custom-API-key confirmation: native detects the explicitly
+supplied local-dummy environment credential and asks whether to use it. No Cloud
+gateway auth exchange has been requested at this stage. Strict audit still passes,
+no provider requests, interrupted/forced native exit recorded honestly. Next step
+is normal explicit confirmation of the OWN test key; do not prewrite approval
+state or implement an unnecessary gateway sign-in stack.
+
+native-tui-complete295 follows native default theme, OWN key confirmation,
+security notice and explicit trust of generated private workspace. Native
+SessionStart recorder executes, root reaches a fixed-provider reply (two requests:
+local title generation consumes the first scripted response, then main turn).
+Overall probe FAILS unchanged audit: native/child attempts external DNS after
+onboarding. Controller also fails its quit oracle because main reply got the
+provider's default marker instead of the first scripted marker; native ultimately
+killed, no normal-exit/End acceptance. All source/trace/UI/provider/hook evidence
+and container removal retained. No gateway auth stack was needed or simulated.
+Pin295 help explicitly calls normal permission mode manual, not default; any
+subsequent fixture selects that documented ordinary mode, never bypassPermissions.
+Test-only repeated fixed replies will cover legitimate title+main ordering.
+
+## Native295 normal TUI and recorder hooks pass
+
+Approved bounded rejecting HTTP(S) proxy route is implemented only in the private
+fixture: every request gets503, no resolution/forwarding/tunnel/TLS disable, local
+model bypass via NO_PROXY, unchanged socket audit and positive/negative controls.
+The successful bundle also selects pinned native permission-mode manual and the
+documented marketplace-autoinstall disable; fixed scripted responses cover both
+title and main model requests. Do not attribute earlier DNS solely to any one
+setting: several fixture controls changed. This successful run has NO proxy
+requests; it does not claim a remote feature was disabled by a rejected request.
+
+native-tui-proxy295 completes normal theme/OWN dummy key/security/generated-folder
+trust UI, one fixed main turn (two local requests including title), then literal
+/exit and separate Enter. Native exit0, no forced kill. Actual project SessionStart
+source=startup and SessionEnd reason=prompt_input_exit both match native UUID/cwd/
+transcript. End additionally carries prompt_id; this alone is not runtime authority.
+Both callbacks expose CLAUDE_CODE_SESSION_ID matching stdin. Start has
+CLAUDE_ENV_FILE under session-env/<SID>/sessionstart-hook-0.sh; End has no env file.
+Parent ancestry records shell -> exact native CLI PID/birth, not a guessed owner.
+
+Native TUI transcript is copied in controller finally (no auth/config files), and
+current private reader recovers exactly original user prompt plus fixed assistant
+reply. Twenty-two native metadata records are omitted content-free, including
+rendered runtime attachments; their privileged context is not canonical content.
+All actual sockets pass strict loopback audit, fixed provider has zero rejections,
+proxy thread stops, container removed. This is native recorder protocol evidence,
+not installed adapter lifecycle/delivery acceptance. Clear, same-ID in-process
+resume, delayed End binding, nested targets and common registration remain unproved.
+
+Source observation of295 bare output found native attachments between user and
+assistant in UUID ancestry, physically written BEFORE their user parent. The first
+research script incorrectly assumed a direct user->assistant edge and aborted before
+changing the product module; its new tests then failed against unchanged209 code
+(history295-focused.log). Corrected ancestry verification walks the full graph.
+A derived295 fixture preserves physical order/UUID links and replaces rendered
+context with a sentinel; manifest records exact source/hash/transformations. Reader
+now explicitly accepts only209 and295 envelopes (including validated attachment
+nodes), with a bumped strict cursor format; writer retains verified209 interchange
+format until native295 cold resume proves it. Unverified intermediate versions and
+old cursor formats refuse.102 focused checks pass;1016 portable tests pass with
+no skips/one native deselection. Native295 rich cold resume is running separately.
+
+## Public native administration metadata investigation
+
+Pinned295 `claude agents --help` explicitly documents --json as a non-TTY array
+of active interactive and background sessions. The initial fresh-empty-home
+agents-json probe still triggers onboarding external reachability and fails audit;
+no unsupported fresh profile is treated as a successful availability check.
+
+native-admin-active295 queries the same documented command AFTER normal private
+TUI onboarding/consent. Actual exit0 returns one interactive row with fields
+pid,cwd,kind,startedAt,sessionId,name,status. PID55/session UUID/cwd match the live
+controlled root; status=idle. Before/after query: local provider request count2,
+hook count1, transcript count1 all unchanged. Thus this exact configured-profile
+read-only command creates no native session/hook/model call. It is an admin
+control process, not headless message delivery. No guessed socket/API used.
+TUI then exits normally with End, unchanged socket audit, no forced kill and
+container removal. Metadata is not yet advertised as product liveness; inspect
+clear/resume/busy and process identity separately. startedAt alone is explicitly
+NOT a runtime-generation witness or authority for an old End.
+
+## Actual clear -> same-ID resume (ABA) under one CLI process
+
+native-phases295 passes three real fixed turns, ordinary /clear, direct /resume
+original-UUID and native /exit0 without forced kill. Four recorder events are
+configured: Start, End, UserPromptSubmit and Stop. Snapshot public admin queries
+at five boundaries have unchanged provider/hook/transcript counts. Root PID55,
+OS birth and native startedAt1795823703891/namework-bc remain constant while
+sessionId changes A03d7af60 -> B88ef9b7e -> A03d7af60. All snapshots say idle.
+Thus the complete observed admin identity tuple returns to its old value (ABA);
+it is NOT a per-activation generation or universal old-owner revocation witness.
+
+Observed lifecycle order:
+Start(startup,A), Submit/Stop(A), End(clear,A), Start(clear,B), Submit/Stop(B),
+End(resume,B), Start(resume,A), Submit/Stop(A), End(prompt_input_exit,A).
+Clear and resume Start fire before the next user turn at this pin. End prompt_id
+is the slash action's ID, DIFFERENT from the prior Submit/Stop turn ID. The resume
+Start shares its triggering action ID with the prior B End; startup/clear Starts
+have no prompt_id. Do not equate these action IDs with immutable old-runtime IDs.
+
+The unchanged common register guard (session.py live_owner branch) rejects a
+new session/runtime while the old owner OS process remains alive. Native clear
+retains that process, so full automatic clear/resume ownership needs a genuine
+neutral-contract decision before common edits. No unsafe alias/timestamp/witness
+or fake dead-process workaround is implemented. Existing guard remains intact,
+adapter capabilities remain empty. Continue independent history/storage and
+source assessment; manager notified of this concrete boundary.
+
+Read-only admin validity is also still under assessment: previous counters prove
+no model/hook/transcript creation, not absence of daemon/service startup or config
+mutation. Manager explicitly requires process/listener/state comparisons plus
+fresh/absent-service fail-closed before product discovery/probe can use it. Native
+phased evidence has not yet provided those stronger query checks; do not advertise
+it as availability support from these observations alone. All phase source/hook/
+provider/UI/trace evidence and container removal are retained.
+
+## Stronger administration controls and fresh-profile counterexample
+
+`native-admin-controls295` and `native-admin-fresh295` complete under the same
+2.1.295 hash, private ARM64 image, strict audit and removal. Active query PID90
+returns the controlled root PID55 with exact OS birth, executable hash, cwd and
+native UUID. Its before/after private-home file hashes/metadata, live processes
+and listeners are unchanged. Native query descendants are runtime threads and
+short-lived Git metadata queries; observed native daemon control connect returns
+ENOENT, with no daemon executable launch. After normal exit, a separately audited
+query returns [] without requests, live children or new listeners. The workspace
+directory mtime alone changes because run_audited_client creates/removes its
+mandatory positive audit temporary directory before invoking the client. This is
+not attributed to the native command; preserve exact raw differences.
+
+The fresh configured-profile control is a COUNTEREXAMPLE to unconditional
+read-only availability: before any ordinary TUI onboarding, documented private
+user gateway settings permit `agents --json` to return []/exit0 with zero model
+requests, but it creates `.claude/.claude.json`, a backup and backup directory.
+No supervisor/live process/listener is added; the state mutation is sufficient to
+rule out calling this command on arbitrary fresh profiles as a read-only probe.
+The prior unconfigured fresh-profile attempt remains an external-audit failure.
+The experiment's overall passed status means its observations/cleanup completed,
+NOT that the command met the read-only availability requirement. No product
+discovery/probe wiring, safe activation-generation claim or capability is added.
+
+Exact current dual209/295 module c9dd11d has1016 portable passes, actual branch
+1520/1728=87.96296%, Ruff/format/build and29 distribution checks. Cold native295
+resume verified rich209 interchange and same-ID prefix plus exactly2 new portable
+messages. Native295 compatible compaction also passes (`native-product-compaction295`); no old
+pre-compaction model-context retention is promised.

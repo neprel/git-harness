@@ -1,0 +1,39 @@
+{
+  "audited_root_invocations": 3,
+  "scope": "native TUI fixed turn and normal exit plus recorder hooks only; no adapter acceptance",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.295",
+    "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+    "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "session_id": "56c33db5-b65d-4e31-828d-e337e0aaf61d",
+  "test_user_gateway_settings": {
+    "forceLoginMethod": "gateway",
+    "forceLoginGatewayUrl": "http://127.0.0.1:35729",
+    "scope": "private user settings only; no auth/onboarding state"
+  },
+  "provider_rejections": [],
+  "provider_requests": 2,
+  "local_head_requests": [],
+  "result": "failed",
+  "error": "IsolationUnavailable('native client attempted non-loopback connection')"
+}

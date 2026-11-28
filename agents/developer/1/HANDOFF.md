@@ -301,3 +301,26 @@ this checkpoint. Root LICENSE untouched; TASK-011 incomplete/unsafe witness reje
 TASK-021 existing reviewer assessment underway, TASK-006 ownlog policy and TASK-018
 remain open. No additional agents/threads, paid inference, publication or common
 native-name branches. Continue TASK-012 after evidence commit.
+
+## TASK-012 current candidate and limits, 2026-11-28
+
+Current native test candidate2.1.295 approved/pinned9973414; preserved209 lock and
+fixtures unchanged. Exact dual-version reader c9dd11d (SHA911aae16...) passes1016
+portable tests, actual branch87.963%, Ruff/format/build and29 installed checks.
+Native295 rich cold resume and compatible compaction both pass exact current
+module, same-ID prefix plus2 new events; writer remains verified209 interchange.
+Compaction physically retains old events but old model context is truncated.
+Normal private TUI consent/start/turn/exit and clear/resume A->B->A pass offline
+recorder probes. Root PID/birth/native startedAt/name remain same across ABA,
+so metadata is not activation-generation authority. Common guard unchanged.
+Active/after-exit agents queries preserve config/session state and add no service;
+fresh configured query creates config+backup despite empty result/no inference.
+Do not wire unconditional read-only availability. Native .key files metadata
+only, never read/use credentials or guessed sockets. Adapter still Unsupported
+with empty capabilities; no task submission/partial acceptance. Manager notified.
+All sources, failed probes, scripts, audit/provider/hook/UI/cleanup evidence in
+probes/TASK-012 and findings.md. Both latest containers removed; no running
+developer probe. Independent storage work remains possible under task scope;
+safe lifecycle/common-contract decision remains unresolved. TASK-021 accepted
+negative at93831fb, Codex inode candidate falsified and no workaround authorized.
+TASK-006/011/018 stay incomplete; root LICENSE remains owner change.

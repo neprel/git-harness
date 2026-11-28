@@ -1,0 +1,168 @@
+{
+  "image": "sha256:81024fe09cf02ab0a91d75b79f6275bf51fa354185bbfff0ee0025afd7ce0840",
+  "native_client_invocations": 0,
+  "version": "2.1.295",
+  "node_version": "22.19.0",
+  "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+  "records": [
+    {
+      "path": "node_modules/@anthropic-ai/claude-code",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "5b08bcfe0bd28ab796d40388a360e8f5b5d5db672376106887972e0715109578",
+      "dist": {
+        "integrity": "sha512-PTdE5NdqwwyCmtbX/0WAuosyip8DkwC6M5mAJv+b9KGuxMFnkTJbc2b3EY6FYdo5ZTWkm6MN8reA9YWWMrLR+g==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.295.tgz"
+      },
+      "os": null,
+      "cpu": null,
+      "libc": null
+    },
+    {
+      "path": "node_modules/@anthropic-ai/claude-code-darwin-arm64",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code-darwin-arm64/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "17d50e6eca3c75188ffc237289b9b0f2ae45ecde07e9ee906c216d4b6ac8883c",
+      "dist": {
+        "integrity": "sha512-qGetxxeqaqHR7Ev5AfTFfYuze0S99d27DV2IuFfjXigY9CKkLUy2jf3cCXjt8y4BAlGyNrqwKmIdrCjwtjAe8g==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.295.tgz"
+      },
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": null
+    },
+    {
+      "path": "node_modules/@anthropic-ai/claude-code-darwin-x64",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code-darwin-x64/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "61a683f567e4a64b7e81b185171753d3252be269a650dd54d59ccc852ba40d7d",
+      "dist": {
+        "integrity": "sha512-tmxIaD+X7GRatzp6yrgB3Gwg9zRmBdZOMf1imwLrISco2eiCBQbillVg5t//xO3F6tpRx/wsYXq/6CmeZx3HgQ==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-x64/-/claude-code-darwin-x64-2.1.295.tgz"
+      },
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": null
+    },
+    {
+      "path": "node_modules/@anthropic-ai/claude-code-linux-arm64",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code-linux-arm64/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "be9893f4a758f10f836fcf072f6b06e9c8773def9bb1cf3b6809967cf67f8f52",
+      "dist": {
+        "integrity": "sha512-JgQigCZCbsTnJQMLBjzeIpx001jlw+QlSR08SsAW7p0hjUR73DczX4NpO2lq/+RPm8w48KhM8DxJqhUmAMV5+Q==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64/-/claude-code-linux-arm64-2.1.295.tgz"
+      },
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "glibc"
+      ]
+    },
+    {
+      "path": "node_modules/@anthropic-ai/claude-code-linux-arm64-musl",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code-linux-arm64-musl/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "e83bdcbe065d8f2ae63a0b33d7ac57c6411c6ee069297d9d6e386c7184ba07c0",
+      "dist": {
+        "integrity": "sha512-ao8kyoHS+XXIu6QieUthb5VilbkEtbCBEzbam97fWF/67vzZrogJX/RiJMhLZbrKX9L5avo7sh+eK6k85BDPlA==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-arm64-musl/-/claude-code-linux-arm64-musl-2.1.295.tgz"
+      },
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": [
+        "musl"
+      ]
+    },
+    {
+      "path": "node_modules/@anthropic-ai/claude-code-linux-x64",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code-linux-x64/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "41ef822f3fd94fadb1342103fae41968aa20e086f0af9a848902e9dff48b1aa9",
+      "dist": {
+        "integrity": "sha512-nC9RZ6ZArEavyAiFdEtGK6/XPhjfE79tP2tCh+PjmRUxSO/6W3IuXv/rmo8c6u2UzHyvgKodRj1z6UcBGlbnyA==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.295.tgz"
+      },
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "glibc"
+      ]
+    },
+    {
+      "path": "node_modules/@anthropic-ai/claude-code-linux-x64-musl",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code-linux-x64-musl/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "95b0b8f3888b91b4b58cc188c63a30c6f3308b72f420b2b67798893584758288",
+      "dist": {
+        "integrity": "sha512-S/cMn4k8uzumMYMPATbx0i14ooSi8cLFr/WMyfFKQc8H/FRMhaZ4rWCmBJnttWP2s93YiU5KsAifYf3324DtFg==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64-musl/-/claude-code-linux-x64-musl-2.1.295.tgz"
+      },
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": [
+        "musl"
+      ]
+    },
+    {
+      "path": "node_modules/@anthropic-ai/claude-code-win32-arm64",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code-win32-arm64/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "6b4c604359f6f3d769d54c84ce44626d69fa786276d6783ebbb98de5830409cf",
+      "dist": {
+        "integrity": "sha512-DOc5gff2KqGH+VPqs7J7D7iurRI0/V2OX8aIZN33bS0lOgU5IuYmWjEDoD9yFQRlOC2ebuD9ks00cYU+yI6/xQ==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-win32-arm64/-/claude-code-win32-arm64-2.1.295.tgz"
+      },
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "libc": null
+    },
+    {
+      "path": "node_modules/@anthropic-ai/claude-code-win32-x64",
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code-win32-x64/2.1.295",
+      "version": "2.1.295",
+      "metadata_sha256": "78709462727b86c81cdb871bbfddd716f161e7ec0c74af8105e064bb215774ea",
+      "dist": {
+        "integrity": "sha512-absbtyFKyhebVBSilCIj/JXVERLjXDAo4ID3nVRwNb52HCXfjd+g+b1THrq6NCNXCVcrpC+skkNfBqqy0N726A==",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code-win32-x64/-/claude-code-win32-x64-2.1.295.tgz"
+      },
+      "os": [
+        "win32"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "libc": null
+    }
+  ],
+  "result": "verified_complete_candidate_lock",
+  "container_removed": true
+}

@@ -1,0 +1,97 @@
+{
+  "pid": 55,
+  "arguments": [
+    "--strict-mcp-config",
+    "--session-id",
+    "d7716eca-3672-4693-b5cb-47db2db3132f",
+    "--model",
+    "claude-haiku-4-5-20251001",
+    "--no-chrome",
+    "--permission-mode",
+    "manual",
+    "TASK012_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "actions": [
+    "normal-default-theme",
+    "select-own-local-api-key-Yes",
+    "confirm-own-local-api-key",
+    "acknowledge-native-security-notes",
+    "select-trust-generated-private-workspace",
+    "confirm-trust-generated-private-workspace",
+    "type-native-exit-command",
+    "submit-native-exit-command"
+  ],
+  "forced_kill": false,
+  "private_client_path_inventory": [
+    {
+      "path": "settings.json",
+      "size": 107
+    },
+    {
+      "path": "history.jsonl",
+      "size": 177
+    },
+    {
+      "path": ".claude.json",
+      "size": 1638
+    },
+    {
+      "path": "backups/.claude.json.backup.1795823423863",
+      "size": 84
+    },
+    {
+      "path": "sessions/55.2beacf5a00a28d1f656222999a5d0ff6b5f30de1d06dacd71cfe12fd10b5c108.key",
+      "size": 109
+    },
+    {
+      "path": "sessions/55.json",
+      "size": 520
+    },
+    {
+      "path": "projects/-tmp-first-claude-work/d7716eca-3672-4693-b5cb-47db2db3132f.jsonl",
+      "size": 231788
+    }
+  ],
+  "native_admin": {
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "58971343994aa530494269e6b68d0ce4bc3149a7dd7e4ccaa6e8cf4450fb0354",
+    "provider_count_before": 2,
+    "provider_count_after": 2,
+    "hook_count_before": 1,
+    "hook_count_after": 1,
+    "native_transcript_count_before": 1,
+    "native_transcript_count_after": 1,
+    "rows": [
+      {
+        "keys": [
+          "cwd",
+          "kind",
+          "name",
+          "pid",
+          "sessionId",
+          "startedAt",
+          "status"
+        ],
+        "values": {
+          "pid": 55,
+          "cwd": "/tmp/first-claude/work",
+          "kind": "interactive",
+          "startedAt": 1795823426580,
+          "sessionId": "d7716eca-3672-4693-b5cb-47db2db3132f",
+          "name": "work-ff",
+          "status": "idle"
+        }
+      }
+    ]
+  },
+  "exit": 0,
+  "normal_quit_submitted": true,
+  "completed_fixed_turn": true,
+  "onboarding_seen": [
+    "key",
+    "security",
+    "theme",
+    "trust-default-no"
+  ]
+}

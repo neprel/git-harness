@@ -1,0 +1,122 @@
+[
+  {
+    "probe": "native-initial2",
+    "sha256": "95cde463a225134b8aba809e505a1d06256ad3ecf66a18ea2e76d50ac2662c26",
+    "versions": [
+      "2.1.209"
+    ],
+    "user_keys": [
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "message",
+      "parentUuid",
+      "permissionMode",
+      "promptId",
+      "promptSource",
+      "sessionId",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "assistant_keys": [
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "message",
+      "parentUuid",
+      "sessionId",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "assistant_message_keys": [
+      "content",
+      "id",
+      "model",
+      "role",
+      "stop_details",
+      "stop_reason",
+      "stop_sequence",
+      "type",
+      "usage"
+    ],
+    "complete_uuid_ancestry": true,
+    "ancestry_types": [
+      "user",
+      "assistant"
+    ],
+    "out_of_physical_order_parents": false,
+    "root_user_text_exact_original": true
+  },
+  {
+    "probe": "native-initial295",
+    "sha256": "6f3f5ad6818af93faffd901d5a657b692ea84aad98e0488e9c85953228ab56fd",
+    "versions": [
+      "2.1.295"
+    ],
+    "user_keys": [
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "message",
+      "parentUuid",
+      "permissionMode",
+      "promptId",
+      "promptSource",
+      "sessionId",
+      "timestamp",
+      "turnOrigin",
+      "turnPosition",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "assistant_keys": [
+      "apiBlockIndex",
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "message",
+      "parentUuid",
+      "perTurnEffort",
+      "requestedModel",
+      "sessionId",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "assistant_message_keys": [
+      "content",
+      "id",
+      "model",
+      "role",
+      "stop_details",
+      "stop_reason",
+      "stop_sequence",
+      "type",
+      "usage"
+    ],
+    "complete_uuid_ancestry": true,
+    "ancestry_types": [
+      "user",
+      "attachment",
+      "attachment",
+      "attachment",
+      "assistant"
+    ],
+    "out_of_physical_order_parents": true,
+    "root_user_text_exact_original": true
+  }
+]
