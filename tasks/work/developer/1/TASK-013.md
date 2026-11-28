@@ -553,3 +553,14 @@ pass, including correct-root alias checkpoint and wrong-result-context refusal.
 [Evidence](../../../../probes/TASK-013/history-context/findings.md). No new fields,
 ledger reconstruction, native/full/build claim. Scoped component originalreviewer;
 root-family and newly owner-approved launch registration_path are separate work.
+
+### Independent shared history read-context assessment, reviewer/1
+
+Exact `1e0ddee` scoped correction verified; no correction requested. Read result
+checks captured NativeSession request, while all new-write/materialization
+identity calls retain strict requested Target context before readback.
+Independent143 activation/synchronization tests/Ruff/format pass under3.13.
+[Assessment and evidence](../../../../probes/TASK-013/history-context-review/review.md).
+No native/full/build repetition/new fields/product edits/task move. Prior
+evidence keeps exact revision qualifiers; TASK-013 incomplete. Launch/rootfamily
+implementation separate; AGENTS.md/LICENSE and peer work preserved.
