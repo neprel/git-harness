@@ -4,8 +4,8 @@ Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
-TASK-011 Codex is the sole active implementation. TASK-006 watcher is submitted
-at2b23aa4 for independent final review. TASK-013 Linux OpenCode
+TASK-011 Codex is the sole active implementation. TASK-006 watcher is accepted
+atbfedb37 (submission2b23aa4). TASK-013 Linux OpenCode
 integration is independently accepted atf2a070c (submission8e5f8e0).
 TASK-023 and TASK-024 are independently accepted. Other assigned tasks are
 unfinished checkpoints, not parallel active implementations.
@@ -14,17 +14,17 @@ unfinished checkpoints, not parallel active implementations.
 |---|---|---|
 | TASK-023 | Accepted0f93f87 | Optional common foundation;1408 independent tests |
 | TASK-024 | Accepted2594f22 | stop --gc interface confirmed by owner; CHANGE-005 archived |
-| TASK-006 | In review | Submission2b23aa4/product10b9bb6;1757 checks and own-log rename |
+| TASK-006 | Acceptedbfedb37 |1757 independent macOS/Linux checks; own-log rename verified |
 | TASK-011 | Active | Resume under current contracts; falsified inode proof remains rejected |
 | TASK-012 | Blocked | Claude activation binding and verified delivery |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
 | TASK-014 | Unfinished checkpoint | Native activation, admission and live leaf/writer proof |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
-Review queue contains TASK-006. Current reviewer thread:
+Review queue is empty after TASK-006 acceptance. Current reviewer thread:
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. The replaced reviewer thread
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
-Accepted developer tasks: TASK-001/002/003/004/005/007/008/009/010/013/017/019/023/024.
+Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/013/017/019/023/024.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
 Current requirements plus approved CHANGE-004 apply; CHANGE-005/006/007 are
 synchronized and archived. CHANGE-004 remains pending its other native task.
@@ -41,8 +41,7 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 1. Preserve TASK-013 acceptance and its Linux-only scope; do not rerun completed
    native scenarios without a concrete reason.
-2. Complete independent TASK-006 review at its frozen submission; prioritize
-   any returned correction at a committed TASK-011 boundary.
+2. Preserve accepted TASK-006 watcher behavior and evidence; no pending corrections.
 3. Complete TASK-011 using verified pinned interfaces and mock APIs. Reuse
    existing reference code and accepted shared services; keep unsupported paths explicit.
 4. Continue remaining adapter/integration/release work by task dependencies.

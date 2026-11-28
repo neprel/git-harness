@@ -95,7 +95,8 @@ Implement TASK-017 immediately after TASK-002. Run TASK-018 as soon as the test 
 
 TASK-023 is independently accepted and supplies the owner-approved CHANGE-004
 common foundation. TASK-013 is independently accepted for Linux OpenCode2.0.23;
-CHANGE-006/007 are synchronized and archived. TASK-006 is active; TASK-014 and
+CHANGE-006/007 are synchronized and archived. TASK-006 is independently accepted;
+TASK-011 is active. TASK-014 and
 other adapters retain their recorded unfinished scope. Native capability claims
 remain limited to actual verified platforms; all-route integration is TASK-015.
 
