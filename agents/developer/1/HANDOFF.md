@@ -1230,3 +1230,14 @@ nativeproofgate/no speculativefields. OriginalCore receipt capturedonce viaretur
 label+verifiedoriginalbackendtuple, nevertoday'slabelatshutdown. ScopeSOURCEONLY;
 reviewerverificationthenownerapproval REQUIRED beforemode/default/nativecomposition
 implementation. Frozenunknownprobe b3fc/be6587d complete; no morevalidators/native.
+
+## CHANGE-008 current review status supersedes earlier D1 readiness wording
+
+Reviewer latestCURRENTverdict: concreteCHANGE-008 is OWNER-DECISION-READY, not
+ownerapproved/implemented/nativeaccepted. EarlierD1 cold/bare origin afterserver
+exit+checkpointfailure remains animplementationproofgate, NOTcurrentblockerto
+presentingownerdecision. Testactualmissingdata beforeaddingfields; minimalCodex
+locatorreviewonlyifnecessary/no genericframework. Manager notifiedofupdatedverdict;
+executorconsistencycheckf2eda98 sourcefacts/gapsunchanged. Privateb3fc/be6587d scoped
+accepted, frozenUNKNOWN/no usableterminalclaim; allchecks/nativecontainersended.
+No furtherimplementation/default/nativecomposition untilownerdecision isrecorded.
