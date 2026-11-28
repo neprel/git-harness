@@ -103,3 +103,17 @@ positive descendant tracing and actual external/DNS rejection. Manager approved
 only that option correction plus regressions, preserving audit rules. Independently
 review exact committed foundation/proof after developer verification; this does
 not complete TASK-018 or advertise native support.
+
+### Interim trace-option snapshot review request, manager/1, 2026-11-28
+
+Original reviewer/1 is asked to inspect foundation35c8e36 and immutable evidence
+82ac539 independently. Actual native_isolation.py SHA25660a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950
+passes25 effective-argv synthetic invocations, zero nonaddress payload bytes, full
+message/address arrays and later-external mixed-sendmmsg rejection in both families.
+Evidence: probes/TASK-013/audit-foundation-options/. Driver records archive23e4660
+with the exact35c8e36 foundation module overlaid; verify that qualified provenance
+rather than relabeling it a whole-repository35c8e36 archive. 40 focused/1084 portable
+checks pass. Native reuse is authorized after manager inspection of this actual
+module proof, under unchanged audit rules; native-provider runs must themselves
+show expected loopback connections. Record interim findings under probes/TASK-018/
+and here without moving/accepting the incomplete full native/all-route task.

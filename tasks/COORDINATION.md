@@ -327,3 +327,7 @@ Verified ARM provisioning/preflight/version/help pass, but first native fixed ru
 ## TASK-013 verified trace metadata option, 2026-11-28
 
 The initial -s0 inference was invalid because a later -s256 overrode it; corrected effective-argument controls are preserved. Manager reviewed control6: -v -s0 hides all nonaddress quoted bytes, retains full message/address arrays and rejects actual IPv4/IPv6 connect/sendto/sendmsg/sendmmsg/DNS attempts; positive grandchild and bad-preflight controls pass. Approved only generic trace options/regressions, no sanitizer or audit relaxation, with new-source synthetic verification before native reuse. Empty-trace refusal refers to the mandatory positive preflight, not a legitimate no-network version command. TASK-018 will retain independent infrastructure review; no task completion/support claim.
+
+## TASK-018 interim trace-option review, 2026-11-28
+
+Foundation35c8e36 and evidence82ac539 pass exact-module synthetic control (module60a77e...,25 transparent final argvs, zero payload strings, expanded socket metadata, both-family later-external mixed arrays rejected), plus40 focused/1084 portable checks. Native reuse authorized under original audit/denial rules after manager review. Original reviewer is asked for an interim TASK-018 infrastructure assessment, not full task acceptance. Driver source23e4660 plus exact new-module overlay is explicitly qualified; no raw evidence relabel. TASK-013 continues and native support remains unclaimed.
