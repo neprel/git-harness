@@ -310,7 +310,7 @@ def test_only_own_log_is_automatically_excluded_and_reported(watcher, background
     if background:
         parent_stdout, stderr = process.communicate(timeout=5)
         assert process.returncode == 0, stderr.decode()
-        assert parent_stdout.decode().count("excluding own log:") == 1
+        assert stderr.decode().count("excluding own log:") == 1
     until(watcher.records)
     other_log.write_text("another log follows ordinary patterns")
     until(lambda: any(value.get("path") == "tasks/other.log" for value in changes(watcher)))
@@ -320,7 +320,35 @@ def test_only_own_log_is_automatically_excluded_and_reported(watcher, background
     assert not any(value.get("path") == "tasks/own.log" for value in changes(watcher))
     stop_workers(watcher.target, 2)
     if not background:
-        stdout, _ = process.communicate(timeout=5)
+        _, stderr = process.communicate(timeout=5)
         assert process.returncode == 0
-        assert stdout.decode().count("excluding own log:") == 1
+        assert stderr.decode().count("excluding own log:") == 1
     assert own_log.read_text().count("excluding own log:") == 1
+
+
+def test_own_open_log_remains_excluded_after_move(watcher):
+    own_log, moved_log = watcher.tasks / "own.log", watcher.tasks / "moved.log"
+    process = watcher.start("--path", "tasks/**/*.log", "--log-file", str(own_log))
+    until(watcher.records)
+    own_log.rename(moved_log)
+    (watcher.tasks / "source.md").write_text("source event writes to the open moved log")
+    until(lambda: any(value.get("path") == "tasks/source.md" for value in changes(watcher)))
+    time.sleep(0.3)
+    assert not any(
+        value.get("path") in {"tasks/own.log", "tasks/moved.log"}
+        or value.get("from") in {"tasks/own.log", "tasks/moved.log"}
+        or value.get("to") in {"tasks/own.log", "tasks/moved.log"}
+        for value in changes(watcher)
+    )
+    assert process.poll() is None
+
+
+def test_quiet_still_reports_own_log_exclusion_once(watcher):
+    log = watcher.tasks / "own.md"
+    process = watcher.start("--quiet", "--log-file", str(log))
+    until(watcher.records)
+    stop_workers(watcher.target, 2)
+    stdout, stderr = process.communicate(timeout=5)
+    assert process.returncode == 0 and stdout == b""
+    assert stderr.decode().count("excluding own log:") == 1
+    assert log.read_text().count("excluding own log:") == 1

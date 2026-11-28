@@ -51,7 +51,7 @@ creating or rewriting records. JSON/verbose output includes metadata. It does no
 assume that a saved PID, native transcript or pane is live. Trigger state does not
 change the native session's separate availability/exit code.
 
-The shared API in processes.py supports timer and the pending watcher command:
+The shared API in processes.py supports timer and watcher commands:
 
 - `WorkerSpec` holds the fixed target, verified RuntimeOwner, kind, normalized
   configuration, observed public command array and optional name.
@@ -73,8 +73,8 @@ The shared API in processes.py supports timer and the pending watcher command:
   existing worker. A failed/timed-out child is reaped within a bounded budget.
   Default stdout/stderr go to the null device; an explicit log appends privately.
 
-[Timer scheduling](timers.md) uses these shared services and bounded availability/
-admission checks. Watcher CLI scheduling remains unsupported until its owning task
-is implemented. These common-core tests use disposable Python workers and synthetic
-owners, not native harnesses or inference. Native integration and Windows runtime
-proof remain unverified; no compatibility claim follows from these services.
+[Timer scheduling](timers.md) and [filesystem watchers](watchers.md) use these
+shared services and bounded availability/admission checks. These common-core
+tests use disposable Python workers and synthetic owners, without inference.
+Their results do not establish compatibility for an unverified native harness
+or Windows runtime; see the documented adapter support.

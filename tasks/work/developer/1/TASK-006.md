@@ -98,3 +98,16 @@ Applyapproved ownlogexact-file exclusion/startupnotice, currentenrollmentbinding
 andworkeradapter arguments. Reverifyactualmacfilesystem+isolatedLinux with mocks,
 no inference/dependencyaddition/framework. Prioritizeanyreturned013correction
 at safecommittedboundary. RootAGENTS/LICENSE preserved.
+
+### Current watcher source and focused verification
+
+28293cc selectiveadaptation passes89focused checks withoutCorechanges. ActualMac
+open-logmove regression thenfails filename-only exclusion; capturedlogidentity
+fix keepssameoutputfile excludedafterrename. Source/test correction passes91
+focused includingactualhidden/moved/ignoredpaths, freshrootrecreationcapture
+boundary, ownlog/otherlogs/foreground/background/quietstartupnotice andcurrent
+enrollmentforwarding. Mandatoryexclusionnotice goesstderr onceperstartup, also
+selectedlog; no defaultlog. See resumed-focused-final.txt/own-log-move-control.txt.
+Lockedpackages/artifacts unchanged, onlyapprovedwatchdogrootminimum>=7.1.1;
+resumed-dependency-bound.json comparesaccepted8e5source exactly. FullMac/Linux/
+packageverification next, notclaimedcomplete. RootAGENTS/LICENSE preserved.

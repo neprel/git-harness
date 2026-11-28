@@ -1,0 +1,27 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_own_open_log_remains_excluded_after_move _________________
+
+watcher = <test_watcher.watcher.<locals>.Watcher object at 0x102a0f2f0>
+
+    def test_own_open_log_remains_excluded_after_move(watcher):
+        own_log, moved_log = watcher.tasks / "own.log", watcher.tasks / "moved.log"
+        process = watcher.start("--path", "tasks/**/*.log", "--log-file", str(own_log))
+        until(watcher.records)
+        own_log.rename(moved_log)
+        (watcher.tasks / "source.md").write_text("source event writes to the open moved log")
+        until(lambda: any(value.get("path") == "tasks/source.md" for value in changes(watcher)))
+        time.sleep(0.3)
+>       assert not any(
+            value.get("path") in {"tasks/own.log", "tasks/moved.log"}
+            or value.get("from") in {"tasks/own.log", "tasks/moved.log"}
+            or value.get("to") in {"tasks/own.log", "tasks/moved.log"}
+            for value in changes(watcher)
+        )
+E       assert not True
+E        +  where True = any(<generator object test_own_open_log_remains_excluded_after_move.<locals>.<genexpr> at 0x1029ecd40>)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_watcher.py:337: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_watcher.py::test_own_open_log_remains_excluded_after_move
+1 failed in 3.07s

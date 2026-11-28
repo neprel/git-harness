@@ -1,0 +1,66 @@
+# Filesystem notifications
+
+Start a watcher from the directory that contains the paths to monitor. The
+registered target can be elsewhere:
+
+```sh
+git-harness watcher --target agents/manager/1 --path "tasks/**/*.md" --path "specs/**" --ignore "tasks/private/**" --message "Inspect changes"
+git-harness watcher --path "tasks/**/*.md" --name task-monitor --background --log-file watcher.log
+git-harness stop --watcher task-monitor
+```
+
+At least one repeatable `--path` is required. Paths/globs are relative to the
+startup working directory unless absolute. Hidden files and directories match;
+`*` stays within one component and `**` spans directories, including zero levels.
+Literal directory paths include their descendants. `--ignore` is repeatable.
+Created, modified, deleted and moved events are enabled by default; `--events`
+selects a comma-separated subset. A known move matches when either endpoint is
+included and not excluded, and reports both paths. Without known continuity,
+create/delete events describe the available endpoint. Startup enumeration is not
+reported as new changes.
+
+A batch waits 10 seconds after its last matching event, with a 60-second maximum
+from its first event. Override these with positive `--debounce` and `--max-wait`
+durations. Identical changes are deduplicated while distinct changes keep their
+order. The limit is 50 distinct changes; overflow replaces the list with
+`rescan: true` and the watched patterns. Native event loss and watch-root
+replacement/recreation also request reconciliation and a rescan. Paths are
+normalized relative to the startup directory when possible, absolute otherwise.
+
+Each notification is one UTF-8 JSON object, without reading file contents:
+
+```json
+{"event":"fs.changed","changes":[{"type":"modified","path":"tasks/T.md"}],"message":"Inspect changes"}
+```
+
+`message` is omitted without `--message`. Overflow uses
+`{"event":"fs.changed","rescan":true,"paths":["tasks/**/*.md"]}`.
+
+Foreground is the default; Ctrl+C stops and cleans up this watcher. `-b` aliases
+`--background`, which returns only after successful initialization and prints the
+worker ID, optional name and actual PID. Equivalent configurations reuse an
+existing worker; display name, log path and foreground/background mode do not
+create another trigger. Different paths or schedules can run independently.
+
+There is no default persistent log. `--log-file` appends terminal output and
+errors, preserving existing contents. Only this watcher's own log is automatically
+excluded; the same open file remains excluded after a move. Other logs follow
+the ordinary path/ignore rules. One startup notice on stderr reports the exclusion,
+including with `--quiet`; detached startup also records it once in the selected
+log. Normal output shows changes, batch counts and send outcomes. `--verbose`
+warns before showing notification payloads; those can contain sensitive paths or
+your supplied message.
+
+The shared worker service checks availability during initialization, every
+30 seconds by default (`--check-interval`), and immediately before delivery. Only
+one bounded pending batch is retained. Busy/waiting sessions defer delivery unless
+the adapter proves a safe queue. The batch resumes after reconnection to the same
+owner. Ten minutes of continuously confirmed unavailability ends the worker;
+`--unavailable-timeout 0` ends immediately, and `never` disables that deadline.
+Unknown availability is not confirmed offline. Registration removal or owner
+change ends the worker. Uncertain admission exits without resending that payload.
+Stop preserves the harness and history; see [worker ownership and cleanup](workers.md).
+
+Filesystem behavior is verified with isolated watchdog processes on macOS and
+Linux, using a synthetic recording adapter. This does not establish compatibility
+for an unverified native harness or Windows filesystem backend.

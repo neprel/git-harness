@@ -1,3 +1,24 @@
+# Current resumed watcher verification
+
+Ownerapproved own-log exclusion supersedes historical pending-policy notes below.
+Manager resumedTASK006 after TASK013 submission; TASK013 was independentlyaccepted
+f2a070c while this independent work continued. Currentimplementation reuses only
+watcher/tests fromaf366d2, retainingcurrentWorkerSession/delivery/activation core.
+Currentenrollment andadapterregistry are forwardedthrough existingworker APIs.
+
+Firstresumed71focused passed;89 afterownlog/default/owner checks;91 afteractual
+open-logmove correction andquietnotice. Filename-only ownlog exclusion failed on
+actualmacOS rename (own-log-move-control.txt). Captureddevice/inode retains the
+sameopenoutputfile afterrename; otherlogs remainwatched. NativeFS/inferencefree
+recordingadapter checks useprivatehomes/processes only. FullMac/Linux/buildpending.
+
+Currentdependency evidence resumed-dependency-bound.json comparesaccepted8e5lock
+tocurrentlock: all16packageversions/artifacts unchanged, onlyrootwatchdogspecifier
+>=6 to>=7.1.1, aspreviouslyjustified/approved for EventsLostEvent support.
+No dependencyaddition/nativeharness/modelinference/userconfig access.
+
+---
+
 # TASK-006 investigation
 
 TASK-008 is independently accepted after correction f817599. TASK-006 is in

@@ -77,6 +77,23 @@ class WatchPaths:
         self.paths = tuple(sorted({normalized_path(value, self.directory) for value in paths}))
         self.ignores = tuple(sorted({normalized_path(value, self.directory) for value in ignores}))
         self.own_log = own_log
+        self.log_identity = None
+
+    def capture_log(self) -> None:
+        if self.own_log is not None:
+            metadata = self.own_log.stat()
+            self.log_identity = metadata.st_dev, metadata.st_ino
+
+    def is_own_log(self, path: Path) -> bool:
+        if path == self.own_log:
+            return True
+        if self.log_identity is not None:
+            try:
+                metadata = path.stat()
+                return (metadata.st_dev, metadata.st_ino) == self.log_identity
+            except OSError:
+                pass
+        return False
 
     def display(self, path: Path) -> str:
         try:
@@ -86,7 +103,7 @@ class WatchPaths:
 
     def includes(self, path: Path) -> bool:
         return (
-            path != self.own_log
+            not self.is_own_log(path)
             and any(glob_matches(pattern, path) for pattern in self.paths)
             and not any(glob_matches(pattern, path) for pattern in self.ignores)
         )
@@ -402,6 +419,9 @@ class WatchRuntime:
 
     def initialize(self) -> None:
         self.session.check()
+        # Shared foreground/background logging opens the selected file before
+        # initialization. Keep excluding that same open file after a rename.
+        self.settings.paths.capture_log()
         self._start_observer(self._signature())
         self.next_check = self.clock() + self.settings.check_interval
         if self.verbose:
@@ -409,9 +429,9 @@ class WatchRuntime:
                 "Verbose payload output can contain sensitive data.",
                 flush=True,
             )
+        if self.settings.paths.own_log is not None:
+            print(f"excluding own log: {self.settings.paths.own_log}", file=sys.stderr, flush=True)
         if not self.quiet:
-            if self.settings.paths.own_log is not None:
-                print(f"excluding own log: {self.settings.paths.own_log}", flush=True)
             print(f"watching {len(self.settings.paths.paths)} patterns", flush=True)
 
     def reconcile(self) -> None:
@@ -552,9 +572,9 @@ class WatcherCommand:
             report = start_background(
                 spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
             )
+            if log_file is not None:
+                print(f"excluding own log: {log_file}", file=sys.stderr, flush=True)
             if not args.quiet:
-                if log_file is not None:
-                    print(f"excluding own log: {log_file}", flush=True)
                 print(
                     f"watchers: {report['id']} {report['record'].get('name', '')} "
                     f"PID {report['record']['pid']}"
