@@ -47,9 +47,14 @@ Core activation. Busy backends and live or unknown views with lost endpoints
 still block a new launch. Linux live-backend history checkpoint/repeat and former
 session reads are verified. Native history writes, cold recovery and macOS
 integration remain unfinished.
-For managed native services, backend API access uses the private native Service.Info
-from the captured backend's own profile, matched to its exact PID, URL and version.
-Its password stays in memory; registration and ownership records contain no credential.
+Managed bindings retain a noncredential native service-file/effective-database
+origin. History reads and activity checks can reconnect to an already-running
+replacement only after its actual process/profile/database and native SID/prefix
+match. In-memory context requires the exact original live instance; older bindings
+without an origin remain live-only. Probe/read/preview do not start a service.
+Messages keep their original backend instance binding. Backend credentials come
+fresh from the verified native process/profile and stay in memory; registration
+and ownership records contain no credential.
 Plugin cleanup attempts sync only for enabled history and then
 captured-owner trigger cleanup even if sync fails. The native host may not await
 plugin cleanup on TUI quit: use explicit `stop` to reconcile triggers and do not

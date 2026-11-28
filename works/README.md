@@ -28,11 +28,14 @@ ARM64 with the installed wheel. Installed first-start `run` is also verified for
 two explicit files sharing a cwd and default/custom names in nested project directories.
 Linux history reads can checkpoint an enrolled session through its captured live
 backend, including a former session after a TUI view switch. An unchanged repeat
-adds no events. Unverified backend origins remain uncertain; a failed export is
+adds no events. New managed bindings retain a noncredential origin and can read
+through an already-running matching replacement service. In-memory history stays
+bound to its original live instance; older bindings retain live-only access.
+Unverified backend origins remain uncertain; a failed export is
 not proof of missing history. Saved-session `run` is verified after normal view
 exit while the captured backend remains alive: the same session loads its prior
 context and accepts a new turn under a fresh Core activation. Native history
-writes and cold recovery are unfinished; macOS native integration and the full acceptance matrix are
+writes and startup without a matching backend are unfinished; macOS native integration and the full acceptance matrix are
 unfinished. See [configuration](docs/configuration.md) for the exact scope and
 TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
 

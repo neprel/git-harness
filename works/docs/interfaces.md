@@ -30,6 +30,16 @@ adapters never import argparse or use CLI exit codes. The test-only FakeHarness
 provides discovery, probe, launch planning, delivery, portable history read/write,
 configuration and an extra option without modifying common code.
 
+NativeSession.history_context is optional opaque noncredential adapter metadata.
+Common history storage preserves it in verified import candidates and checkpoints,
+with exact candidate equality and unchanged promotion; None stays omitted on disk.
+The owning adapter must verify the actual origin/SID/native prefix, not just
+context equality. A persisted unowned read can reconstruct its captured canonical
+directory; selected/enrolled reads and new write results retain their exact
+directory checks. Context grants no current owner authority and cannot repair a
+missing selected proof. Old-shaped records remain valid; older binaries can reject
+records that use the new optional field.
+
 LaunchRequest carries the selected canonical registration_path separately from
 launch_directory, environment and optional session_id. Two registration files can
 share a cwd. Launch planning is read-only. It produces an argument tuple, cwd and environment;
