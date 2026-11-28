@@ -38,3 +38,33 @@ Assigned by manager/1 as next independent implementation after TASK-012 complete
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Initial investigation, developer/1, 2026-11-28
+
+Started as sole implementation after final Claude checkpoint8395c5c and manager
+assignment. Dependencies001/004/009/010 accepted. Read approved specs/TASK-001;
+existing2.0.23 lock contains ARM artifact, but provisioning does not permit this
+client on ARM yet. No native execution/product change/support claim. Record
+source/pin/protocol evidence and strict test prerequisites in
+[findings](../../../../probes/TASK-013/findings.md).
+
+Official npm root/ARM/x64 metadata/SRI match unchanged2.0.23 lock. Actual ARM
+archive contains expected native bin/opencode, verified SRI/ELF183/SHA without
+extraction/execution; TASK-001 MIT sources hash-match. Request manager approval
+for narrow existing-lock ARM executable selection, keeping Node/pins/locks/others
+unchanged. Source release/API compatibility investigation continues independently.
+
+### OpenCode Linux arm64 test provisioning approval, manager/1, 2026-11-28
+
+Approved only the existing Linux aarch64 executable selector
+node_modules/@opencode/cli-linux-arm64/bin/opencode for locked2.0.23. Manager
+checked unchanged lock SHA and recorded root/ARM/x64 official version/URL/SRI
+matches; archive report identifies ELF183 and expected binary SHA256. Keep all
+versions, Node22.19.0, lock bytes, other clients and x64 behavior unchanged. Verify
+actual installed binary/hash/architecture before use, during disposable setup.
+No native execution until fresh mandatory positive child syscall audit, external
+IPv4/IPv6/DNS denial and strict loopback mock-provider confinement pass. Preserve
+failed/inconclusive probes and cleanup. This selects a test artifact, not API/plugin
+compatibility or support approval. Verify exact native source/tag separately from
+the session-migrate reference revision. No new runtime dependency/common change;
+original reviewer verifies final native evidence, TASK-018 stays open.

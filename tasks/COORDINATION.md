@@ -315,3 +315,7 @@ TASK-012 private codec/storage/read-only metadata and native recorder probes are
 ## TASK-012 clean checkpoint and TASK-013 start, 2026-11-28
 
 Developer checkpoint `8395c5c` preserves final private Claude product `3be4786`, exact metadata/native/storage/timeout evidence and 1081 macOS/Linux portable passes, actual branch 86.714%/87.039%, lint/build and 29 installed checks. All developer containers/checks ended; no pending product changes and owner LICENSE is the only dirty file. TASK-012 remains assigned/incomplete with no adapter capabilities or common edits. Manager confirms the scheduled TASK-013 start as sole implementation. TASK-011/012 require valid activation/lifecycle/transport proof or an explicit owner-approved support decision, not fabricated generation. TASK-006 policy and TASK-018 remain open.
+
+## TASK-013 locked OpenCode arm64 selector, 2026-11-28
+
+Manager checked unchanged2.0.23 lock hash and official root/ARM/x64 metadata SRI/URL/version records plus reported ARM ELF artifact selection. Approved only Linuxaarch64 executable selection; pins/Node/locks/other clients/x64 unchanged. Actual binary hash and mandatory strict-audit/denial preflight precede every native test. Native source/API/plugin behavior still requires independent exact-version proof; no support/common-code authorization. TASK-013 remains active; earlier adapter/policy/native gate blockers remain recorded.
