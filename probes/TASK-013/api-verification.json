@@ -1,0 +1,34 @@
+{
+  "product_revision": "b791be68d9583620518d259d5967c9c72195cde8",
+  "api_sha256": "0f08e8e0fe2a8007bc4659250c8bb3e568a743b58910ca0ab25a2a92253db33e",
+  "portable_tests": 1216,
+  "skipped": 0,
+  "native_deselected": 1,
+  "macos_actual_branch_percent": 86.30203291384318,
+  "linux": {
+    "revision": "b791be68d9583620518d259d5967c9c72195cde8",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "source_archive_sha256": "11bdac8bd466ec341f3b3b1dd44509992ed021e17def46389cb628bc4418c2cd",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 86.59244917715392,
+    "result": "passed",
+    "container_removed": true
+  },
+  "native": {
+    "script_sha256": "6d286c350981698f5d519d4affd029353f7c270ef11b1d733a6bf67a84037f97",
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+    "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "distribution_checks": 29,
+  "component_only": true,
+  "public_capabilities": [],
+  "task_complete": false
+}

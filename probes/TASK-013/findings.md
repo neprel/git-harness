@@ -335,3 +335,69 @@ exits0/no force, fixed provider4calls/no rejects, distinct audited child traces,
 strict denials/positive prechecks and container removal pass. Ordinary root
 launch is covered by earlier recorder probes. No automatic target registration
 is implemented or accepted by this discovery evidence.
+
+## Private public-API protocol boundary, developer/1, 2026-11-28
+
+`works/src/git_harness/harnesses/opencode/api.py` is private protocol code;
+public adapter/capabilities remain unsupported/empty. Only an explicit literal
+loopback HTTP origin and positive caller-supplied expected PID are accepted.
+Credentials are explicit constructor inputs with no native credential/config
+reads, URL userinfo, credential repr or response-body diagnostics. Direct
+HTTPConnection avoids proxy environment, redirects, cookies, command invocation,
+service discovery and retries. Requests/responses have a private32MiB bound.
+Each operation shares one caller budget; a timer shuts down its exact owned
+socket at the deadline, including slow-drip headers/body. Timers are cancelled
+and joined before connection close; no socket/background timer is retained.
+
+Version2.0.23/PID/session-location checks surround pinned activity/export/queue/
+import operations. They are consistency checks, NOT OS/socket authentication or
+lifecycle/writer authority. Native activity remains separate from view nonces.
+A queue attempt uses exactly one POST with `{text,delivery:"queue"}` and accepts
+only a matching user/SID/message-ID/time/text/delivery acknowledgement. Any
+unverified result, including later peer change or disconnected/ambiguous POST,
+is uncertain; never retry or fall back. Official import checks settled input,
+uses explicit location, exact prefix readback and existing-ID409 refusal. A
+failure after attempting import can leave an orphan; there is no deletion,
+replacement/retry, projection sidecar, missing-history attestation or full
+storage implementation. Caller must establish trustworthy native peer/owner
+provenance independently; this module cannot turn supplied PID/HTTP JSON into it.
+
+Product `b791be6` has module SHA256
+`0f08e8e0fe2a8007bc4659250c8bb3e568a743b58910ca0ab25a2a92253db33e`.
+It passes72 focused API tests,1216 full portable tests on macOS3.12.13 (zero
+skips/one native deselection), actual branch86.3020%, Ruff/format/build and29
+installed distribution checks. Built wheel's API module bytes match source.
+Tests include invalid/nonlocal endpoints, private credentials, native peer and
+location mismatch, busy/idle, queued matching versus malformed acknowledgements,
+HTTP errors/redirects, request/response bounds, actual disconnects, total deadline
+under slow-drip header bytes, no subprocess launch on refused connection,
+malformed/pending import, conflict/readback ambiguity and no retry.
+
+`native-api` is FAILED: the PTY reported forced cleanup even though native exit
+was0, a race after terminal EIO before waitpid reaping. The original attempted
+kill flag is not hidden. Corrected controller grants only a bounded2s natural
+reap grace before any forced kill. `native-api2` is FAILED due to missing uuid
+import in the probe controller after actual queue/export checks; no transfer
+claim. Both exact scripts and results are preserved.
+
+`native-api3` PASSES exact-module proof. The client reports native busy while an
+actual provider request is held, refuses wrong auth without admission, admits
+queued follow-up in37ms with provider count2->2 until release, then verifies idle
+and4 portable exported events/incremental no-op. Both source TUI views exit
+normally. The same client officially imports10 rich events and7 summary events,
+reads back native messages exactly, refuses duplicate409 without inference,
+resumes each through real TUI and returns2 new user/assistant events. Provider
+context assertions verify repeated text, colliding tool linkage,3 images and
+compaction checkpoint behavior. Backend EOF exits0, then client API read refuses
+connection as unknown without native command/autostart. No unexpected forced
+kill, external attempt or provider reject; all owned containers removed.
+`native-api3-exact.py` hashes to its driver record and embeds API0f08e8 plus
+codeca2c581 and reviewed foundation60a77e over unchanged base23e4660/image51c96e.
+
+Exact committed b791be6 Linux3.12.12/aarch64 check also PASSES1216 tests,
+zero skips/one native deselection, actual branch86.5924% and lint. Portable,
+installed-distribution and native checks have all ended. No developer-owned
+container remains; owner root LICENSE is the only unrelated dirty file.
+`api-verification.json` records this final component boundary; TASK-013 remains
+assigned/incomplete. No safe public integration follows from these private
+consistency/protocol observations without the unresolved authority decisions.

@@ -149,3 +149,11 @@ neutral contract proposal/common/public capability change. Corrected actual
 root-plugin discovery from both nested launch directories passes; failed
 accumulated-row oracle is retained. Findings record source-level origin and
 handoff/platform gaps. Task remains incomplete pending those interfaces.
+
+Private protocol b791be6 adds explicit literal-loopback, no-autostart/retry,
+bounded-budget API activity/queue/export/official fresh import with exact native
+readback. It passes72 focused/1216 macOS portable checks and native-api3 with
+held busy queue, rich/summary import/resume, duplicate409 and closed-server
+unknown/no launch. Earlier fixture failures are retained. This is consistency
+checking, not authenticated peer/activation/writer authority; no projection
+sidecar or missing-history attestation. Linux exact-revision check passes1216 tests, actual branch86.5924%; macOS86.3020%. All owned containers/checks ended. Lifecycle authority, authenticated peer/helper handoff, live-process unknown cleanup and logical-writer exclusion remain unproved; manager scheduling/decision coordination is required before public integration.

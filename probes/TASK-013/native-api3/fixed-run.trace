@@ -1,0 +1,1836 @@
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 210, 0, NULL, 0) = 210
+125   sendto(14, ""..., 308, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 308
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=133, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 234, 0, NULL, 0) = 234
+125   sendto(14, ""..., 277, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 277
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 210, 0, NULL, 0) = 210
+125   sendto(14, ""..., 308, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 308
+135   --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+142   connect(12, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(12, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+142   sendto(12, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+125   sendto(14, ""..., 368, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 368
+146   connect(21, {sa_family=AF_INET, sin_port=htons(1234), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+146   connect(21, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+146   connect(21, {sa_family=AF_INET, sin_port=htons(8000), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(12, ""..., 220, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 220
+125   sendto(14, ""..., 362, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 362
+125   sendto(14, ""..., 18, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 18
+142   connect(15, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   sendto(21, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+142   sendto(15, ""..., 229, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 229
+142   connect(16, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+142   connect(17, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   connect(18, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   connect(19, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   connect(20, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(16, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+125   sendto(22, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+142   sendto(17, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+125   <... sendto resumed>)             = 344
+142   <... sendto resumed>)             = 266
+142   sendto(18, ""..., 222, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 222
+125   sendto(23, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+142   sendto(19, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+142   sendto(20, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   sendto(24, ""..., 365, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 365
+125   sendto(25, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+125   sendto(26, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+142   sendto(15, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(21, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+142   sendto(15, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+125   sendto(21, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+142   sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+142   sendto(16, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+142   sendto(17, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+142   sendto(18, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+142   sendto(19, ""..., 274, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 274
+142   sendto(20, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+142   connect(21, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   connect(22, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(21, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+142   sendto(22, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+142   connect(23, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(23, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+142   connect(24, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(24, ""..., 272, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 272
+142   connect(25, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(25, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+142   connect(26, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+125   sendto(22, ""..., 1197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1197
+142   sendto(26, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+142   connect(27, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+142   sendto(27, ""..., 267, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 267
+125   sendto(24, ""..., 390, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 390
+125   sendto(26, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(27, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+125   sendto(28, ""..., 786, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 786
+125   sendto(29, ""..., 426, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 426
+125   sendto(30, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(32, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(33, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(21, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+125   sendto(23, ""..., 2823, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2823
+125   sendto(25, ""..., 5423, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 5423
+125   sendto(31, ""..., 7064, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 7064
+142   sendto(16, ""..., 421, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 421
+142   sendto(18, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+125   sendto(24, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(22, ""..., 557, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 557
+125   sendto(14, ""..., 495, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 495
+142   sendto(18, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+142   sendto(16, ""..., 258, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 258
+125   sendto(24, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(22, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+142   sendto(18, ""..., 358, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 358
+125   sendto(24, ""..., 125, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125
+142   sendto(18, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+125   sendto(24, ""..., 557, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 557
+142   sendto(18, ""..., 435, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 435
+125   sendto(24, ""..., 421, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 421
+146   connect(34, {sa_family=AF_INET, sin_port=htons(36427), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+146   sendto(34, ""..., 3093, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 3093
+125   sendto(14, ""..., 448, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+146   connect(34, {sa_family=AF_INET, sin_port=htons(36427), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+125   <... sendto resumed>)             = 448
+146   <... connect resumed>)            = -1 EINPROGRESS (Operation now in progress)
+146   sendto(34, ""..., 21789, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 21789
+125   sendto(14, ""..., 1250, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1250
+125   sendto(14, ""..., 552, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 552
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 220, 0, NULL, 0) = 220
+125   sendto(35, ""..., 220, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 220
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(35, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 187, 0, NULL, 0) = 187
+125   sendto(35, ""..., 588, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 588
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 163, 0, NULL, 0) = 163
+125   sendto(35, ""..., 248, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 248
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(35, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 177, 0, NULL, 0) = 177
+125   sendto(35, ""..., 305, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 305
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(35, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 187, 0, NULL, 0) = 187
+125   sendto(35, ""..., 588, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 588
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 247, 0, NULL, 0) = 247
+124   sendto(3, ""..., 53, 0, NULL, 0)  = 53
+125   sendto(35, ""..., 391, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 391
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+125   sendto(14, ""..., 418, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 418
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(35, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+125   sendto(14, ""..., 2811, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2811
+146   connect(34, {sa_family=AF_INET, sin_port=htons(36427), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+146   sendto(34, ""..., 21894, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 21894
+125   sendto(14, ""..., 2487, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2487
+125   sendto(14, ""..., 248, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 248
+142   sendto(18, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+125   sendto(24, ""..., 631, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 631
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+142   sendto(18, ""..., 333, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 333
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+125   sendto(24, ""..., 125, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125
+125   sendto(14, ""..., 256, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 256
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+142   sendto(18, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+125   sendto(24, ""..., 654, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 654
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+135   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+142   sendto(18, ""..., 240, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 240
+125   sendto(24, ""..., 208, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 208
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+161   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=135, si_uid=0} ---
+134   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=135, si_uid=0, si_status=0, si_utime=94 /* 0.94 s */, si_stime=12 /* 0.12 s */} ---
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=134, si_uid=0, si_status=0, si_utime=2 /* 0.02 s */, si_stime=1 /* 0.01 s */} ---
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 220, 0, NULL, 0) = 220
+125   sendto(14, ""..., 169, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 169
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 264, 0, NULL, 0) = 264
+125   sendto(14, ""..., 1830, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1830
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 187, 0, NULL, 0) = 187
+125   sendto(14, ""..., 654, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 654
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 163, 0, NULL, 0) = 163
+125   sendto(14, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 207, 0, NULL, 0) = 207
+125   sendto(14, ""..., 1858, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1858
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 207, 0, NULL, 0) = 207
+125   sendto(14, ""..., 1858, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1858
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 210, 0, NULL, 0) = 210
+125   sendto(14, ""..., 308, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 308
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 244, 0, NULL, 0) = 244
+125   sendto(21, ""..., 626, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 626
+175   --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+182   connect(12, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   sendto(12, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+182   sendto(12, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+125   sendto(14, ""..., 654, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 654
+182   sendto(12, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+125   sendto(14, ""..., 368, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 368
+182   sendto(12, ""..., 220, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 220
+125   sendto(14, ""..., 362, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 362
+125   sendto(14, ""..., 18, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 18
+182   connect(15, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   connect(16, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   sendto(15, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+182   sendto(16, ""..., 273, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 273
+125   sendto(21, ""..., 654, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 654
+125   sendto(22, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+182   sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   sendto(21, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+182   sendto(15, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+182   sendto(16, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+125   sendto(21, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+125   sendto(22, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+182   sendto(15, ""..., 229, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 229
+182   sendto(16, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+182   connect(17, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   connect(19, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   connect(18, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+125   sendto(22, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+182   sendto(17, ""..., 222, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 222
+182   sendto(19, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(23, ""..., 365, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 365
+182   sendto(18, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   sendto(24, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+125   sendto(25, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+182   sendto(15, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(21, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+182   sendto(15, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+182   sendto(15, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+182   sendto(16, ""..., 281, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 281
+182   sendto(17, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+182   sendto(19, ""..., 258, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 258
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(23, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(24, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(22, ""..., 795, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 795
+182   sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   sendto(21, ""..., 1197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1197
+182   sendto(17, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+182   sendto(19, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+182   sendto(16, ""..., 274, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+125   sendto(24, ""..., 390, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+182   <... sendto resumed>)             = 274
+125   <... sendto resumed>)             = 390
+182   sendto(18, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+182   connect(20, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   connect(21, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+125   sendto(25, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+182   <... connect resumed>)            = -1 EINPROGRESS (Operation now in progress)
+125   <... sendto resumed>)             = 242
+125   sendto(23, ""..., 2823, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2823
+125   sendto(22, ""..., 5423, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 5423
+182   connect(22, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   connect(23, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   connect(24, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   connect(25, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   connect(26, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+182   sendto(20, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+125   sendto(26, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+182   sendto(21, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+182   sendto(22, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+182   sendto(23, ""..., 272, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 272
+125   sendto(27, ""..., 786, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 786
+182   sendto(24, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+182   sendto(25, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+182   sendto(26, ""..., 267, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 267
+125   sendto(28, ""..., 426, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 426
+125   sendto(29, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(31, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(32, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(30, ""..., 7064, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 7064
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+175   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+185   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=175, si_uid=0} ---
+174   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=175, si_uid=0, si_status=0, si_utime=72 /* 0.72 s */, si_stime=9 /* 0.09 s */} ---
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=174, si_uid=0, si_status=0, si_utime=2 /* 0.02 s */, si_stime=1 /* 0.01 s */} ---
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 231, 0, NULL, 0) = 231
+124   sendto(3, ""..., 3186, 0, NULL, 0) = 3186
+125   sendto(14, ""..., 525, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 525
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 213, 0, NULL, 0) = 213
+125   sendto(14, ""..., 3372, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 3372
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 270, 0, NULL, 0) = 270
+125   sendto(14, ""..., 3344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 3344
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 231, 0, NULL, 0) = 231
+124   sendto(3, ""..., 3186, 0, NULL, 0) = 3186
+125   sendto(14, ""..., 340, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 340
+195   --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+202   connect(12, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   sendto(12, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+202   sendto(12, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+125   sendto(14, ""..., 525, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 525
+202   sendto(12, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+125   sendto(14, ""..., 368, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 368
+202   sendto(12, ""..., 220, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 220
+125   sendto(14, ""..., 362, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 362
+125   sendto(14, ""..., 18, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 18
+202   connect(15, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   connect(16, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   sendto(15, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+202   sendto(16, ""..., 273, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 273
+125   sendto(21, ""..., 654, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 654
+125   sendto(22, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+202   sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   sendto(21, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+202   sendto(15, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+202   sendto(16, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+125   sendto(21, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+125   sendto(22, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+202   sendto(15, ""..., 229, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 229
+202   sendto(16, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+202   <... sendto resumed>)             = 271
+125   <... sendto resumed>)             = 197
+202   connect(17, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+125   sendto(22, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+202   connect(19, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   connect(22, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   sendto(17, ""..., 222, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 222
+125   sendto(23, ""..., 365, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+202   sendto(19, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+202   sendto(22, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   <... sendto resumed>)             = 365
+125   sendto(24, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+125   sendto(25, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+202   sendto(15, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+202   sendto(16, ""..., 279, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 279
+125   sendto(21, ""..., 525, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 525
+125   sendto(22, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+202   sendto(15, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(21, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+202   sendto(15, ""..., 281, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 281
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+202   sendto(15, ""..., 265, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 265
+202   sendto(16, ""..., 287, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 287
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+202   sendto(15, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+202   sendto(17, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(23, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(22, ""..., 1128, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1128
+202   sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+202   sendto(17, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+125   sendto(21, ""..., 1197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1197
+202   sendto(16, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+202   sendto(19, ""..., 274, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 274
+202   sendto(22, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+202   connect(18, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   connect(20, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+125   sendto(22, ""..., 390, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 390
+202   connect(21, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   connect(23, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   connect(24, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   connect(25, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+202   connect(26, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+125   sendto(25, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+202   sendto(18, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+202   sendto(20, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+202   sendto(21, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+202   sendto(23, ""..., 272, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 272
+202   sendto(24, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+202   sendto(25, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+202   sendto(26, ""..., 267, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 267
+125   sendto(23, ""..., 2823, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2823
+125   sendto(26, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+125   sendto(27, ""..., 786, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 786
+125   sendto(28, ""..., 426, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 426
+125   sendto(29, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(31, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(32, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(24, ""..., 5423, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 5423
+125   sendto(30, ""..., 7064, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 7064
+202   sendto(15, ""..., 364, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 364
+125   sendto(21, ""..., 125, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125
+125   sendto(14, ""..., 345, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 345
+202   sendto(15, ""..., 442, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 442
+125   sendto(21, ""..., 428, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 428
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+202   sendto(15, ""..., 298, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 298
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+146   connect(33, {sa_family=AF_INET, sin_port=htons(36427), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+125   sendto(14, ""..., 462, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+146   sendto(33, ""..., 23379, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+125   <... sendto resumed>)             = 462
+146   <... sendto resumed>)             = 23379
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+125   sendto(21, ""..., 337, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 337
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+125   sendto(14, ""..., 1289, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1289
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+125   sendto(14, ""..., 2813, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2813
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+202   sendto(15, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+125   sendto(21, ""..., 634, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 634
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+202   sendto(15, ""..., 339, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 339
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+125   sendto(21, ""..., 125, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125
+125   sendto(14, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+202   sendto(15, ""..., 281, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 281
+202   sendto(16, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+202   <... sendto resumed>)             = 259
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+202   sendto(22, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+202   sendto(17, ""..., 258, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 258
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+195   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+202   sendto(18, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+125   sendto(22, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+202   <... sendto resumed>)             = 259
+125   <... sendto resumed>)             = 197
+125   sendto(25, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(23, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(26, ""..., 657, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 657
+125   sendto(21, ""..., 795, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 795
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+205   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=195, si_uid=0} ---
+194   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=195, si_uid=0, si_status=0, si_utime=86 /* 0.86 s */, si_stime=11 /* 0.11 s */} ---
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=194, si_uid=0, si_status=0, si_utime=2 /* 0.02 s */, si_stime=1 /* 0.01 s */} ---
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 270, 0, NULL, 0) = 270
+125   sendto(14, ""..., 4279, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4279
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 213, 0, NULL, 0) = 213
+125   sendto(14, ""..., 4307, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4307
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 231, 0, NULL, 0) = 231
+124   sendto(3, ""..., 2518, 0, NULL, 0) = 2518
+125   sendto(14, ""..., 525, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 525
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 213, 0, NULL, 0) = 213
+125   sendto(14, ""..., 2704, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2704
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 270, 0, NULL, 0) = 270
+125   sendto(14, ""..., 2676, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2676
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 231, 0, NULL, 0) = 231
+124   sendto(3, ""..., 2518, 0, NULL, 0) = 2518
+125   sendto(14, ""..., 340, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 340
+219   --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+226   connect(12, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   sendto(12, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+226   sendto(12, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+125   sendto(14, ""..., 525, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 525
+226   sendto(12, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+125   sendto(14, ""..., 368, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 368
+226   sendto(12, ""..., 220, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 220
+125   sendto(14, ""..., 362, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 362
+125   sendto(14, ""..., 18, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 18
+226   connect(15, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   connect(16, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   connect(17, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   connect(18, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   sendto(15, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+226   sendto(16, ""..., 279, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 279
+125   sendto(21, ""..., 657, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 657
+226   sendto(17, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+226   sendto(18, ""..., 273, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 273
+125   sendto(22, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+125   sendto(23, ""..., 654, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 654
+125   sendto(24, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+226   sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   sendto(21, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+226   sendto(15, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+226   sendto(16, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+125   sendto(21, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+125   sendto(22, ""..., 253, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 253
+226   sendto(15, ""..., 229, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 229
+226   sendto(16, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+226   sendto(17, ""..., 222, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 222
+226   sendto(18, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+226   connect(19, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+125   sendto(22, ""..., 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+226   sendto(19, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+125   sendto(23, ""..., 365, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 365
+125   sendto(24, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+125   sendto(25, ""..., 943, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 943
+226   sendto(15, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+226   sendto(16, ""..., 279, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 279
+125   sendto(21, ""..., 525, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 525
+125   sendto(22, ""..., 236, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 236
+226   sendto(15, ""..., 219, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 219
+125   sendto(21, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+226   sendto(15, ""..., 281, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 281
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+226   sendto(15, ""..., 265, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 265
+226   sendto(16, ""..., 287, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 287
+226   sendto(17, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+226   sendto(18, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+226   <... sendto resumed>)             = 264
+125   <... sendto resumed>)             = 197
+125   sendto(23, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(24, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(22, ""..., 1106, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1106
+226   sendto(15, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+226   sendto(17, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+226   sendto(18, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+226   sendto(16, ""..., 274, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 274
+226   sendto(19, ""..., 266, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 266
+226   connect(20, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+125   sendto(21, ""..., 1197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+226   <... connect resumed>)            = -1 EINPROGRESS (Operation now in progress)
+125   <... sendto resumed>)             = 1197
+226   connect(21, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   connect(22, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   connect(23, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   connect(25, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   connect(24, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+125   sendto(24, ""..., 390, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+226   <... connect resumed>)            = -1 EINPROGRESS (Operation now in progress)
+125   <... sendto resumed>)             = 390
+226   connect(26, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+226   sendto(20, ""..., 275, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 275
+226   sendto(21, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+226   sendto(22, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+226   sendto(23, ""..., 272, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 272
+125   sendto(25, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+226   sendto(25, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+226   sendto(24, ""..., 268, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 268
+226   sendto(26, ""..., 267, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 267
+125   sendto(26, ""..., 271, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 271
+125   sendto(27, ""..., 786, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 786
+125   sendto(28, ""..., 426, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 426
+125   sendto(29, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(31, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(32, ""..., 242, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 242
+125   sendto(23, ""..., 2823, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2823
+125   sendto(22, ""..., 5423, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 5423
+125   sendto(30, ""..., 7064, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 7064
+226   sendto(15, ""..., 364, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 364
+125   sendto(21, ""..., 125, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125
+125   sendto(14, ""..., 345, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 345
+226   sendto(15, ""..., 445, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 445
+125   sendto(21, ""..., 431, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 431
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+226   sendto(15, ""..., 298, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 298
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   sendto(14, ""..., 464, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 464
+146   connect(33, {sa_family=AF_INET, sin_port=htons(36427), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+146   <... connect resumed>)            = -1 EINPROGRESS (Operation now in progress)
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   sendto(21, ""..., 337, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 337
+125   sendto(14, ""..., 1288, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   <... sendto resumed>)             = 1288
+146   sendto(33, ""..., 22286, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 22286
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   sendto(14, ""..., 2813, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 2813
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+226   sendto(15, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   sendto(21, ""..., 634, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 634
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+226   sendto(15, ""..., 339, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 339
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   sendto(21, ""..., 125, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125
+125   sendto(14, ""..., 269, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 269
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+226   sendto(15, ""..., 281, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 281
+226   sendto(18, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 259
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+226   sendto(19, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+226   sendto(20, ""..., 258, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 258
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   sendto(24, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(25, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(26, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   sendto(21, ""..., 795, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 795
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+226   sendto(18, ""..., 287, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 287
+226   sendto(19, ""..., 265, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 265
+226   sendto(20, ""..., 270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 270
+226   sendto(15, ""..., 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+125   sendto(25, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(26, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(21, ""..., 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+125   sendto(24, ""..., 1384, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1384
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+226   sendto(19, ""..., 259, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+226   <... sendto resumed>)             = 259
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+125   sendto(25, ""..., 657, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 657
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+219   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+229   --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=219, si_uid=0} ---
+218   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=219, si_uid=0, si_status=0, si_utime=85 /* 0.85 s */, si_stime=12 /* 0.12 s */} ---
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=218, si_uid=0, si_status=0, si_utime=2 /* 0.02 s */, si_stime=1 /* 0.01 s */} ---
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 270, 0, NULL, 0) = 270
+125   sendto(14, ""..., 3614, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 3614
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 213, 0, NULL, 0) = 213
+125   sendto(14, ""..., 3642, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 3642
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+124   sendto(3, ""..., 153, 0, NULL, 0) = 153
+125   sendto(14, ""..., 336, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 336
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=125, si_uid=0, si_status=0, si_utime=151 /* 1.51 s */, si_stime=18 /* 0.18 s */} ---
+124   connect(3, {sa_family=AF_INET, sin_port=htons(51107), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
