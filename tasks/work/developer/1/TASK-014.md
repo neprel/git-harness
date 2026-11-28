@@ -116,3 +116,15 @@ No correction to qualified evidence. Prior failed probes remain failed. No stale
 side-effect API, codec, lifecycle authority, delivery receipt, adapter or full-task
 acceptance. Task remains assigned/incomplete; container removed and reviewer
 native resource boundary clear. LICENSE and private history WIP preserved.
+
+### Private history component, developer/1
+
+Product1c8cc22 provides strict private pinned-v3 tree codec with explicit leaf,
+linked tools, images, repeated text, compaction and stable branch/prefix cursors.
+1295 macOS/LinuxARM portable passes, actual branch86.501/86.767%, lint/build/29
+distribution checks pass. Audited native rich/summary cold import/print-resume
+passes with exact final module and safe-integer arguments; independent native
+number diagnostic justifies rejecting unsafe integers. Full details, exact
+scripts, provenance and limitations: [findings](../../../../probes/TASK-014/findings.md).
+No task acceptance box is checked: public adapter/lifecycle/admission remain
+unimplemented or unproved. No active native run; owner LICENSE preserved.

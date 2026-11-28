@@ -1,0 +1,82 @@
+..........................F.......................................       [100%]
+=================================== FAILURES ===================================
+_________________ test_invalid_native_records_fail_closed[sid] _________________
+
+records = [{'type': 'session', 'version': 3, 'id': '33333333-3333-4333-8333-333333333333', 'timestamp': '2026-08-18T12:00:00Z', ...Z', ...}, {'type': 'session_info', 'id': '00000005', 'parentId': '00000004', 'timestamp': '2026-08-18T12:00:03Z', ...}]
+change = 'sid'
+
+    @pytest.mark.parametrize(
+        "change",
+        [
+            "version",
+            "sid",
+            "cwd",
+            "parent-session",
+            "parent",
+            "duplicate",
+            "future-entry",
+            "time",
+            "time-zone",
+            "message-clock",
+            "message-role",
+            "assistant-block",
+            "bad-image",
+            "bad-reasoning",
+            "tool-args",
+            "tool-name",
+            "result-name",
+            "result-error",
+            "result-content",
+            "orphan-result",
+        ],
+    )
+    def test_invalid_native_records_fail_closed(records, change):
+        leaf = "00000005"
+        if change == "version":
+            records[0]["version"] = True
+        elif change == "sid":
+            records[0]["id"] = TARGET
+        elif change == "cwd":
+            records[0]["cwd"] = "relative"
+        elif change == "parent-session":
+            records[0]["parentSession"] = "/foreign"
+        elif change == "parent":
+            records[1]["parentId"] = "ffffffff"
+        elif change == "duplicate":
+            records[2]["id"] = records[1]["id"]
+        elif change == "future-entry":
+            records[1]["type"] = "future"
+        elif change == "time":
+            records[1]["timestamp"] = "invalid"
+        elif change == "time-zone":
+            records[1]["timestamp"] = "2026-01-01T00:00:00"
+        elif change == "message-clock":
+            records[1]["message"]["timestamp"] = True
+        elif change == "message-role":
+            records[1]["message"]["role"] = []
+        elif change == "assistant-block":
+            records[2]["message"]["content"][0]["type"] = {}
+        elif change == "bad-image":
+            records[1]["message"]["content"][1]["data"] = "invalid-base64"
+        elif change == "bad-reasoning":
+            records[2]["message"]["content"].insert(0, {"type": "thinking", "thinking": 4})
+        elif change == "tool-args":
+            records[2]["message"]["content"][1]["arguments"] = "bad"
+        elif change == "tool-name":
+            records[2]["message"]["content"][1]["name"] = "\0"
+        elif change == "result-name":
+            records[3]["message"]["toolName"] = "different"
+        elif change == "result-error":
+            records[3]["message"]["isError"] = 1
+        elif change == "result-content":
+            records[3]["message"]["content"] = "not-block-array"
+        elif change == "orphan-result":
+            records[3]["message"]["toolCallId"] = "unknown"
+>       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_history.py:290: Failed
+=========================== short test summary info ============================
+FAILED tests/unit/test_pi_history.py::test_invalid_native_records_fail_closed[sid]
+1 failed, 65 passed in 2.00s

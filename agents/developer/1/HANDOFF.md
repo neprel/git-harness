@@ -445,3 +445,18 @@ do not move it to review/done or self-approve. Manager also received checkpoint
 and next-boundary request. All owned work/containers ended; only owner LICENSE
 dirty. Await reviewer findings/manager next scope or scheduling; no further
 native experiment or new task implementation has started.
+
+## TASK-014 private history checkpoint, 2026-11-28
+
+TASK-013 peer-bound evidence independently verified faf28c3, no adapter acceptance.
+Pi negative reload diagnostic independently verified69512dc; old readonly getter
+not revoked across reload, no authority. Current sole task TASK-014 is incomplete.
+Private codec product1c8cc22 SHA611b5d20911909335186c40c650eb3615856713855a369644bdabc3b5f181158
+passes1295 macOS/LinuxARM portable tests (actual branch86.501/86.767%), lint/build/29
+distribution checks and audited native rich/summary cold resume with exact final
+module overlay on original image71f4d2/sourcea65334f. See probes/TASK-014/findings.md
+for immutable scripts/earlier fixture provenance and unsafe-JSON-number native
+counterexample. No public capabilities/common edits/task acceptance. No native
+run/container active. Next authorized work: bounded current-instance receipt/
+socket observations; never equate public void send with accepted, never test
+stale side-effect APIs. Root LICENSE remains owner-modified; do not stage it.

@@ -181,3 +181,61 @@ proposal/common/public capability is implemented. Original reviewer/1 is asked
 to independently inspect/replay/attempt falsification before any integration.
 Private Pi history code is a separate UNVERIFIED working draft, not part of this
 native image or diagnostic checkpoint's claims.
+
+## Private history component checkpoint 1c8cc22
+
+Private package codec `works/src/git_harness/harnesses/pi/history.py` SHA256
+611b5d20911909335186c40c650eb3615856713855a369644bdabc3b5f181158 is committed
+at1c8cc2205205e2dd98d40dbb292f90b27702d9cc. MIT upstream adaptation notices
+are retained. It strictly decodes pinned0.80.6/v3 JSONL with an explicit verified
+leaf, selected parent lineage, complete linked tool pairs and stable raw-prefix/
+branch cursors. It preserves repeated text, inline images and selected compaction
+archive history, and reports omitted private/context metadata. It refuses
+divergent prefixes/branches, malformed graphs, foreign sessions and ambiguous
+input. Incomplete tool origins withhold the selected tail. Serialization creates
+fresh linked native IDs in memory; no active-file write/storage/liveness or
+public adapter integration is implemented. Explicit leaf=None means empty branch,
+not an inferred native file tail. Live leaf moves can occur without file writes.
+
+Latest macOS Python3.12.13 verification:78 focused tests;1295 full portable
+passes, zero skips, one deliberate native deselection; actual branch coverage
+86.50088809946715%. Ruff check/format, uv build and29 installed distribution
+checks pass (`history-safe-number-*`). Wheel module bytes match611b5d.
+`history-linux-verify.py HEAD` archived exact1c8cc22 source and independently
+passes1295 portable checks/Ruff under LinuxARM Python3.12.12, actual branch
+86.76731793960924%; no native invocations, no mounts/network; image/source archive
+and container removal are in `history-linux/report.json`. Earlier intermediate
+logs are retained and do not represent the final module.
+
+`native-history-hardened-exact.py` SHA256
+2c51ef175c7bf22fc9949a9d0f8128c07640e85d0a926d265365e595cd432822
+passes with exact611b5d module overlay on image71f4d2/base sourcea65334f, not
+a rebuilt latest-tree image. Run from works/: `uv run --locked python
+../probes/TASK-014/run-native-probe.py native-history-hardened-exact.py UNIQUE_DEST
+--python /workspace/works/.venv/bin/python`. Native public SessionManager SDK
+opens generated cold histories and supplies actual leaf/branch; reads preserve
+those file bytes and cause no model call in this fixture. Actual print resumes
+rich9-event and summary7-event histories; each keeps native prefix/SID and yields
+exactly2 new events with repeat-cursor0. Fixed provider sees repeated text,3
+images, distinct colliding-source tool pairs and summary context boundary.
+Both ±9007199254740991 argument values survive actual SDK/provider unchanged.
+Two fixed provider requests/no rejects, actual port38099 syscall correlation,
+mandatory real denial/positive grandchild checks and all165 root JS hashes pass.
+No user/native shared state, no mounts/external network, own container removed.
+
+Original `native-history-exact.py` SHA256
+3b2743571459b300546d92af614c072c59d5418ef503c772f02e1d2e15cc2b88
+proves the earlier fceed824 module. Sanitized rich/summary fixtures and manifests
+retain that provenance, not a retroactive611b5d label. Header cwd normalization
+and exact native SDK cold leaf are recorded. `native-number-diagnostic-exact.py`
+SHA2561389fb492fec41e0f53badbef3a9bb07454892d0c19f74908710a3cc8f8c540c
+uses that original module to demonstrate native SDK rounding9007199254740993
+to9007199254740992 without changing tested file bytes or adding inference calls.
+The final codec therefore rejects integers outside the JavaScript safe range
+in tool arguments on decode and serialize; this is a qualified compatible
+subset, not universal numeric/history support. All original raw results remain
+unchanged.
+
+This is a verified private component, not TASK-014 acceptance. Reload authority,
+positive per-request admission, lifecycle mutation, socket/nested integration
+and full Harness methods remain open. Public Pi capabilities remain empty.

@@ -1,0 +1,165 @@
+{
+  "scope": "private codec and native SDK/cold print resume only; no lifecycle/receipt/adapter acceptance",
+  "native_root_commands": [
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--version"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--help"
+    ],
+    [
+      "/opt/native/node-v22.19.0-linux-arm64/bin/node",
+      "--input-type=module",
+      "-e",
+      "import {SessionManager} from \"file:///opt/native/pi/node_modules/%40earendil-works/pi-coding-agent/dist/index.js\";const s=SessionManager.open(process.argv[1]);console.log(JSON.stringify({id:s.getSessionId(),leaf:s.getLeafId(),branch:s.getBranch().map(e=>e.id)}))",
+      "/tmp/task014/work/imported-rich.jsonl"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--offline",
+      "--print",
+      "--provider",
+      "fixture",
+      "--model",
+      "test",
+      "--session",
+      "/tmp/task014/work/imported-rich.jsonl",
+      "TASK014_CODEC_RICH_CONTINUATION"
+    ],
+    [
+      "/opt/native/node-v22.19.0-linux-arm64/bin/node",
+      "--input-type=module",
+      "-e",
+      "import {SessionManager} from \"file:///opt/native/pi/node_modules/%40earendil-works/pi-coding-agent/dist/index.js\";const s=SessionManager.open(process.argv[1]);console.log(JSON.stringify({id:s.getSessionId(),leaf:s.getLeafId(),branch:s.getBranch().map(e=>e.id)}))",
+      "/tmp/task014/work/imported-rich.jsonl"
+    ],
+    [
+      "/opt/native/node-v22.19.0-linux-arm64/bin/node",
+      "--input-type=module",
+      "-e",
+      "import {SessionManager} from \"file:///opt/native/pi/node_modules/%40earendil-works/pi-coding-agent/dist/index.js\";const s=SessionManager.open(process.argv[1]);console.log(JSON.stringify({id:s.getSessionId(),leaf:s.getLeafId(),branch:s.getBranch().map(e=>e.id)}))",
+      "/tmp/task014/work/imported-summary.jsonl"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--offline",
+      "--print",
+      "--provider",
+      "fixture",
+      "--model",
+      "test",
+      "--session",
+      "/tmp/task014/work/imported-summary.jsonl",
+      "TASK014_CODEC_SUMMARY_CONTINUATION"
+    ],
+    [
+      "/opt/native/node-v22.19.0-linux-arm64/bin/node",
+      "--input-type=module",
+      "-e",
+      "import {SessionManager} from \"file:///opt/native/pi/node_modules/%40earendil-works/pi-coding-agent/dist/index.js\";const s=SessionManager.open(process.argv[1]);console.log(JSON.stringify({id:s.getSessionId(),leaf:s.getLeafId(),branch:s.getBranch().map(e=>e.id)}))",
+      "/tmp/task014/work/imported-summary.jsonl"
+    ]
+  ],
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "verified_root_js_modules": 165,
+  "module_manifest_sha256": "5ef7f7d98bef370f4221c1559da76a514161c75c9d1a5a9730efd075d62bbd6c",
+  "codec_sha256": "fceed824558784a5c7657eb497556191cb2953045bc55c3ac8ffa4e5c0527e6f",
+  "client": {
+    "version": "0.80.6",
+    "executable": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+    "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+    "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "entry_kind": "node_javascript",
+    "node_elf_machine": 183,
+    "optional_arm_addon": {
+      "path": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-linux-arm64-gnu/clipboard.linux-arm64-gnu.node",
+      "sha256": "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf",
+      "elf_machine": 183
+    }
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "provider_port": 34501,
+  "history_cases": [
+    {
+      "name": "rich",
+      "session_id": "91cca4ac-a760-468e-9525-486be599dae7",
+      "source_events": 9,
+      "imported_events": 9,
+      "delta_events": 2,
+      "native_prefix_unchanged": true,
+      "sdk_reads_no_inference_or_file_mutation": true,
+      "provider_context_verified": true,
+      "losses": [
+        {
+          "reason": "pi.added_model_usage_metadata",
+          "count": 4
+        },
+        {
+          "reason": "pi.renamed_tool_identity",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "summary",
+      "session_id": "1a870923-0e5f-4121-a812-c202fab8c9c1",
+      "source_events": 7,
+      "imported_events": 7,
+      "delta_events": 2,
+      "native_prefix_unchanged": true,
+      "sdk_reads_no_inference_or_file_mutation": true,
+      "provider_context_verified": true,
+      "losses": [
+        {
+          "reason": "pi.added_model_usage_metadata",
+          "count": 3
+        },
+        {
+          "reason": "pi.compaction_boundary_normalized",
+          "count": 1
+        },
+        {
+          "reason": "pi.renamed_tool_identity",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "sdk-rich-before": {
+    "exit": 0
+  },
+  "resume-rich": {
+    "exit": 0
+  },
+  "sdk-rich-after": {
+    "exit": 0
+  },
+  "sdk-summary-before": {
+    "exit": 0
+  },
+  "resume-summary": {
+    "exit": 0
+  },
+  "sdk-summary-after": {
+    "exit": 0
+  },
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "result": "passed"
+}
