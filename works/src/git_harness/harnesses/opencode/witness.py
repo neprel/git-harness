@@ -239,14 +239,16 @@ class WitnessAdapter(Adapter):
     def probe(self, request):
         unknown = ProbeResult(None, Activity.UNKNOWN, "native backend or binding is unverified")
         try:
+            from . import origin, read_context
+
             budget = Budget(request.timeout)
             enrolled = request.session.enrollment
-            if enrolled is None and request.session.history_context is not None:
-                from . import origin, read_context
-
-                context = read_context.parse(
-                    request.session.history_context, request.session.session_id
-                )
+            context = (
+                read_context.parse(request.session.history_context, request.session.session_id)
+                if request.session.history_context is not None
+                else None
+            )
+            if enrolled is None and context is not None:
                 if request.session.harness != "opencode":
                     return unknown
                 client, backend = origin.connect(context.origin, instance=context.instance)
@@ -275,6 +277,11 @@ class WitnessAdapter(Adapter):
                 != (key.session_id, key.launch_directory, key.harness)
             ):
                 return unknown
+            if context is not None and (
+                context.launch_directory != request.session.launch_directory
+                or (value["version"] == 2 and context.origin != value["origin"])
+            ):
+                return unknown
             alive = process_alive(backend)
             if alive is False and value["version"] == 1:
                 # v1 has no persistent origin with which to exclude a restarted
@@ -285,6 +292,8 @@ class WitnessAdapter(Adapter):
             from .read_context import enrolled_client
 
             client, backend = enrolled_client(enrolled)
+            if context is not None and context.instance is not None and context.instance != backend:
+                return unknown
             busy = client.busy(key.session_id, request.session.launch_directory, budget.remaining())
             if process_alive(backend) is not True:
                 return unknown
@@ -292,6 +301,8 @@ class WitnessAdapter(Adapter):
                 from .origin import recheck
 
                 recheck(value["origin"], backend, client)
+            elif context is not None:
+                origin.recheck(context.origin, backend, client)
             if busy:
                 return ProbeResult(
                     True, Activity.BUSY, "native backend has an active drain", safe_queue=True

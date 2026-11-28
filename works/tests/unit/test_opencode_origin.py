@@ -116,6 +116,63 @@ def test_in_memory_opaque_context_reuses_exact_backend_boot_and_namespace(manage
         read_context.parse(json.dumps(value), "ses_fixture")
 
 
+@pytest.mark.parametrize("saved", ["same", "birth", "pid"])
+@pytest.mark.parametrize("operation", ["read", "probe"])
+def test_enrolled_memory_read_and_activity_require_saved_exact_instance(
+    managed, monkeypatch, saved, operation
+):
+    from git_harness.errors import GitHarnessError
+    from git_harness.harnesses.base import ProbeRequest
+    from git_harness.harnesses.opencode import read, read_context, witness
+    from tests.unit.test_opencode_api import history_request, server
+
+    backend, environment, state, _, _, _, info = managed
+    environment["OPENCODE_DB"] = ":memory:"
+    with server() as (api_state, client):
+        info["url"] = client.endpoint.url
+        atomic_json(state / "service.json", info)
+        selected = origin.capture(backend, client.endpoint.url)
+        request = history_request()
+        old = request.session.enrollment
+        metadata = json.loads(old.responder.identity)
+        metadata.update(
+            version=2, origin=selected, backend=asdict(backend), url=client.endpoint.url
+        )
+        enrolled = replace(old, responder=replace(old.responder, identity=json.dumps(metadata)))
+        instance = backend
+        if saved == "birth":
+            instance = replace(backend, created_at=backend.created_at + 1)
+        elif saved == "pid":
+            instance = replace(backend, pid=backend.pid + 1)
+        context = read_context.encode(selected, request.session.launch_directory, backend=instance)
+        request = replace(
+            request, session=replace(request.session, enrollment=enrolled, history_context=context)
+        )
+        monkeypatch.setattr(read, "native_client", lambda captured: (client, backend))
+        monkeypatch.setattr(read_context, "enrolled_client", lambda captured: (client, backend))
+        if saved == "same":
+            if operation == "read":
+                result = read.read(request)
+                assert result.events and result.session.history_context == context
+            else:
+                assert (
+                    witness.WitnessAdapter().probe(ProbeRequest(request.session, 1)).available
+                    is False
+                )
+            assert api_state["requests"]
+        else:
+            if operation == "read":
+                with pytest.raises(GitHarnessError) as error:
+                    read.read(request)
+                assert error.value.exit_code == 5
+            else:
+                assert (
+                    witness.WitnessAdapter().probe(ProbeRequest(request.session, 1)).available
+                    is None
+                )
+            assert not api_state["requests"]
+
+
 @pytest.mark.parametrize(
     "change", ["database", "mode", "version", "pid", "url", "missing", "ambiguous"]
 )

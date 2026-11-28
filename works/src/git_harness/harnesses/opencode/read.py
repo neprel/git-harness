@@ -51,6 +51,8 @@ def read(request):
             client, backend = origin.connect(context.origin, instance=context.instance)
         else:
             raise ValueError("native history has no saved context")
+        if context is not None and context.instance is not None and context.instance != backend:
+            raise ValueError("native in-memory instance differs")
         prefix = (
             {"imported_cursor": context.imported_cursor}
             if context and context.imported_cursor
