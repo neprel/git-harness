@@ -160,3 +160,61 @@ cleanup. Linux ARM exact pinned embedded forms only; no manual init, ordinary
 managed reuse, terminal admission, queue receipt, writer inactivity, public
 capability/default/mode change or whole TASK011 acceptance. Reviewer native0;
 resource clear and no new native scope inferred from this result.
+
+## Usable route assessment after conservative probe boundary
+
+Manager asks for a concrete choice, not more private validators. A probe that
+always returns unknown/safe_terminal=false is an honest guard but does not make
+a usable terminal route. The accepted visible-line parser and full-SID footer
+cannot observe every attachment/modal/hidden composer state; those gaps remain
+material for shared terminal Enter admission. Do not expand the parser or repeat
+prompt observations without a specific existing native signal to qualify.
+
+Pinned source supplies a concrete limit on the managed override suggestion:
+`tui/src/app_server_session.rs:1968-2049` builds thread config overrides from an
+explicit SessionFlags allowlist. It forwards shell_environment_policy/features
+and listed permissions/model options, but not hooks. Therefore a presumed
+`-c hooks...command=...selectedFILE` is not established as an ordinary TUI's
+per-thread override reaching a reused daemon. `hooks/src/registry.rs:78-99`
+snapshots std::env from the executing process and preserves it on reconfiguration.
+`hooks/src/engine/discovery.rs:156-219` loads JSON/TOML hooks from configuration
+layers with initially empty handler-specific env. These are useful project/local
+hook sources; they do not by themselves carry two different Core-selected files
+sharing one cwd. Writing shared hook config for each launch would not be a proven
+per-thread selection channel. shell_environment_policy forwarding is not proof
+that hook execution receives a caller-specific routing value.
+
+The requirements do NOT impose foreground TUI association on every native route:
+FEATURE007 permits verified reachable backend-directed queue, and FEATURE003
+R2 requires exact ownership/liveness/admission/receipt rather than an empty TUI
+composer. A verified legacy daemon process/birth plus exact logical SID can be a
+candidate native owner if discovery proves actual invocation, fixed target and
+backend association. Its probe/send can use exact peer/home/version/SID/status
+and native receipt, without a TUI pane or modal parser. Writer exclusion still
+needs backend evidence. Same-ID backend reload/replacement while that daemon
+survives remains unknown if its runtime continuity cannot be established; refuse
+unsupported replacement/automatic callbacks rather than invent a universal epoch.
+End must retain its original tuple or refuse, independently of transport.
+
+TUI association IS needed when claiming a terminal recipient, consuming a Core
+TUI child handoff as ownership, or deriving per-launch selection from that TUI's
+environment. A backend-directed queue does not turn a stale daemon snapshot into
+a later launch's selectedFILE. Current evidence proves direct-TUI selection only
+for explicit embedded forms, where native local queue is unsupported. The mode
+proposal cannot be advertised as a complete solution: choosing embedded alone
+still leaves no verified usable delivery route and no paired End cleanup.
+
+Smallest useful next source checkpoint: a concrete managed discovery/registration
+candidate using actual verified daemon invocation plus per-thread SID and an
+existing independently sourced fixed target (ordinary configured local/default
+lookup may be a narrower candidate). Reuse installed metadata/native queue and
+existing Core services; leave arbitrary Core-selected-file launches unsupported
+until a specific real per-thread channel is demonstrated. This is a candidate
+for manager scope assessment, not permission to guess a channel, bypass handoff
+or enable a capability. Public run/custom-target acceptance cannot be inferred
+from a narrower manually/configured managed route. No cheaper already-established
+complete route is present; no additional native run/default/framework authorized.
+No owner mode choice is necessary merely to assess that concrete source path.
+If a required feature is to be removed rather than implemented, its precise
+requirement change belongs in the existing owner approval workflow; unknown
+private validators cannot substitute for it.

@@ -698,3 +698,15 @@ No correction/replay needed/TWOallowanceconsumed. Frozenprefix/providerbody
 assertionsqualified/rawCorefilesnotexported/lazyStartfixedturn/repeatinit
 syntheticonly. Endrefusal notautomaticcleanup; no publicrun/default/mode/caps/
 queue/terminal/writer/manualinit/taskacceptance. Reviewer native0/resourceclear.
+
+### Usable native-route source assessment, reviewer/1
+
+[Assessment](../../../../probes/TASK-011/registration-review/review.md): alwaysunknown
+terminalprobe addsnousableroute. PinnedTUIsessionoverrideallowlist excludes hooks;
+registry keepsdaemonenvsnapshot. Perlaunchhookcommand selectedFILE override not
+established; cwdlocalconfig nottwo distinctfiles/samecwd channel. Verifieddaemon
+process+logicalSID candidate mayuse backendqueue withoutforeground/composer, but
+stillneedsnativeinvocation/fixedtarget/backendassociation/receipt. TUIproofneeded
+forterminal/CoreTUIhandoff, notallnativequeue. Smallestsourcecandidate managed
+actualhook+SID+independentlysourcedconfiguredtarget, arbitraryCoreselectedlaunch
+unsupporteduntilrealchannelproven. No mode/default/framework/native/capsapproval.
