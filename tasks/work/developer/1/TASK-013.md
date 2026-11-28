@@ -1265,3 +1265,13 @@ receiving routing, original contexts and prefix recovery remain; no fake PID.
 Strict preview flag propagates reads/recovery; scoped actual IO exception only.
 Ready for owner decision, approval pending; no code/native/test campaign or task
 acceptance. Prior findings and owner/peer changes preserved; reviewer nativeclear.
+
+### CHANGE-007 implementation round 1, reviewer/1
+
+Exact e781603 component returned for R1/R2 before native oracle. [Review and
+reproduction](../../../../probes/TASK-013/backend-startup-review/implementation-round1/review.md):
+WAL-mode metadata creates sidecars that pure launch then refuses after successful
+candidate recovery; fixed1s SQLite lock wait exceeds actual0.5s read budget
+(observed~1.15s).163 independent focused checks/Ruff pass but miss these cases.
+No product edits/native execution/task acceptance; nativeclear. Original executor
+and reviewer retained; TASK-013 already remains with developer/1 in work.
