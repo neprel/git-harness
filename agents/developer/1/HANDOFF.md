@@ -613,3 +613,26 @@ no tests/TS/native proof). Public adapter/plugin/common/caps unchanged. Old
 source-only97c9dba plan superseded by TASK-013 clarified scope. GC source-only
 assessment uses existing process worker proof/records, psutil PID/birth/cmdline
 and held-lease checks; manager decides CLI/scope. Do not expand auth research.
+
+
+## CURRENT: TASK-024 manual GC verified submission, 2026-11-28
+
+Owner requested system-wide manual orphan worker cleanup; manager assigned024/
+CHANGE005 and paused native013. Source-contractfbf43b0 coherent; compatible
+stop --gc assumption implemented atb8df1438ab76b032b910ab09755ce4c71b1a2761.
+Explicit versus omitted target tracked, conventional targets recovered without
+registration, current-user process discovery and existing workerproof/record/
+PID/birth/argv/lease checks reused. Collect orphan/ended/restarted/removed owners;
+current/unknown preserved; shared bounded SIGTERM wait, positive zombie exit,
+counts/IDs/incomplete failure. Targeted/hook stop remains unchanged.
+
+193 focused/1432 full macOS3.12.13+LinuxARM3.12.12 pass, actual branch85.5705/
+85.7569%; separate actual CLI removed-registration worker smoke passes. Lint/
+format/workflows/build/29dist and3wheel/4sdist bytes match final source. Evidence
+probes/TASK-024/findings.md and verification.json. All own checks/container ended;
+native0/no newdeps/protocol/caps. Root LICENSE owner modification untouched.
+
+Return task to original reviewer/1 thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087,
+pending independent acceptance. Do not self-accept or edit current specs/archive.
+TASK-013 source drafts remain unverified/paused outside works/ at099412f until
+manager resumes the clarified minimal native scope. Other blocked backlog remains.

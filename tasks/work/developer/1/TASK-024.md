@@ -59,3 +59,23 @@ target recovery need implementation handling; they are existing criteria.
 No product tests/native probes needed for this source-only review. TASK-024
 remains assigned/incomplete; implementation and required local regressions
 will receive separate independent review. No owner approval request.
+
+
+### Verified execution, developer/1
+
+Implemented at b8df1438ab76b032b910ab09755ce4c71b1a2761. Dependencies003/005/023
+verified in done/. Source-contractfbf43b0 read. Compatible stop --gc interface
+uses explicit-target tracking and actual current-user worker discovery, existing
+proof/record/PID/birth/argv/lease checks, orphan selection without registration
+or native socket, shared graceful deadline and current/unknown preservation.
+Ordinary targeted/hook stop unchanged. No daemon/registry/auth/dependency change.
+
+193 focused/1432 full macOS3.12.13+LinuxARM3.12.12 pass, no skips/one native
+deselection. Standalone actual CLI removed-registration worker smoke passes;
+current/native/unrelated processes preserved in routine regressions. Actual
+branch85.5705/85.7569%; lint/format/workflows/build/29dist and3wheel/4sdist exact
+source comparisons pass. [Results, commands, qualifications](../../../../probes/TASK-024/findings.md),
+[exact verification](../../../../probes/TASK-024/verification.json). All own
+checks/container ended; native clients0, root LICENSE owner modification untouched
+and unstaged. Return to original reviewer/1 for independent acceptance; no own
+acceptance or current-spec/archive change. TASK-013 remains paused at099412f.
