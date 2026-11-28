@@ -1218,3 +1218,7 @@ alone doesn'tprovewriterinactivity orremove firstguard. Recommendmanager/owner
 compare reuse-firststandalone+scopedrunordering vs007 beforedecision; no hidden
 constraintbypass/newframework/nativecampaign/productedit. CHANGE007unapproved;
 checksended/nativeclear/ownerchangespreserved.
+
+### Owner-steered session-migrate orchestration reread
+
+[Existing startupassessment corrected/appended](../../../../probes/TASK-013/backend-startup/source-findings.md). Officialcurrentmain==pinfefb7190 via gitlsremote; API403 fallback/rawcommitfiles+MIT/provenance retained in session-migrate-reread/. conversion.py load182/export1907/import1883/install1415/sessionIDs1856 alreadyprovides officialscoped--standalone coldI/O/regularfile/reexport; catalog2919 read-onlymetadata only. NativeStandalone stdinlease/scopedchild differspersistentmanagedensure/config.env. Priorabsoluteclaim newcommonphase necessary retracted pendingcomparison. Minimalcandidate reusewithinexistingread/write+normalnativelaunch; exact006 addedmanaged-only/readrestriction, previewnativeinitwrites, independentoldwriteravailability need scopedclarification/proof. No START_BACKEND assumed/newframework/productedit/nativecampaign; proposed007 underreassessment/ownerunapproved.
