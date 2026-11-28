@@ -79,3 +79,6 @@ source comparisons pass. [Results, commands, qualifications](../../../../probes/
 checks/container ended; native clients0, root LICENSE owner modification untouched
 and unstaged. Return to original reviewer/1 for independent acceptance; no own
 acceptance or current-spec/archive change. TASK-013 remains paused at099412f.
+
+Evidence checkpoint8615f969622c5cd3e136f726dc84063681e04088.
+Review location: tasks/review/reviewer/1/TASK-024.md.

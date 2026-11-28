@@ -636,3 +636,6 @@ Return task to original reviewer/1 thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087,
 pending independent acceptance. Do not self-accept or edit current specs/archive.
 TASK-013 source drafts remain unverified/paused outside works/ at099412f until
 manager resumes the clarified minimal native scope. Other blocked backlog remains.
+
+Evidence checkpoint8615f969622c5cd3e136f726dc84063681e04088.
+Review location: tasks/review/reviewer/1/TASK-024.md.
