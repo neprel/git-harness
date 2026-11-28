@@ -92,3 +92,14 @@ with unchanged Node/client versions. Empty audit is not evidence of confinement;
 verify actual loopback capture and denied external paths before native execution.
 Keep hosted x64 gates intact, preserve earlier evidence, and independently verify
 new infrastructure/platform limits before claiming native compatibility.
+
+### Trace payload protection correction, manager/1, 2026-11-28
+
+TASK-013 found network send buffers can expose disposable native Basic auth in
+strace artifacts. Redacted uncommitted original trace retains its hash/connections/
+failure status. Synthetic control6 verifies effective -v -s0 suppresses every
+nonaddress quoted byte and preserves expanded IPv4/IPv6 message/address arrays,
+positive descendant tracing and actual external/DNS rejection. Manager approved
+only that option correction plus regressions, preserving audit rules. Independently
+review exact committed foundation/proof after developer verification; this does
+not complete TASK-018 or advertise native support.

@@ -80,3 +80,21 @@ external attempts bothfamilies/UDP/DNS and missing/empty/malformed evidence refu
 All control containers removed, artifact credential scan passes.
 [Findings](../../../../probes/TASK-013/findings.md) distinguish invalid early
 oracles and final proof. Generic foundation adoption awaits manager review.
+
+### Metadata-only trace option approval, manager/1, 2026-11-28
+
+Manager inspected synthetic control6 report, effective argv (21 invocations),
+allowed traces and control source at the actual strace hash. Approved the narrow
+generic test-foundation change to effective -v -s0, with no sanitizer or audit-rule
+relaxation. It suppresses all nonaddress quoted bytes while expanding full
+sendmsg/sendmmsg arrays. Retain address/port/fd/length/error/PID metadata, positive
+grandchild control, actual IPv4/IPv6/UDP/DNS denial and external-attempt rejection.
+Add meaningful regression assertions, including mixed message arrays with a later
+external destination, payload first-byte absence, and exact option precedence.
+Missing/empty/malformed controls here test the positive preflight; do not claim
+that a legitimate zero-network version command must itself have a nonempty trace.
+Native operations with provider traffic still need observed native loopback trace
+evidence as well as provider records. Verify new exact source synthetically before
+native reuse, scan pending artifacts without printing payloads, preserve failed
+controls/redacted initial trace and immutable proof. Reviewer independently checks
+this TASK-018-relevant infrastructure snapshot; no runtime/public capability change.
