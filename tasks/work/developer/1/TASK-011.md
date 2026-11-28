@@ -354,3 +354,15 @@ Rawrollout/providerbodies notexported; exactfrozenassertions+hashes/contextboole
 qualified. Rawhooks/terminal/controller/trace present. No Core/default/authority/
 delivery/sameprocessgeneration/capability claim. Nativeclear/originalreviewer
 scoped evidenceassessment requested; no extra nativeattempt. Task011 incomplete.
+
+### Explicit embedded evidence assessment, reviewer/1
+
+Evidence249c4f3/exact2115a081 independentlyassessed:12 artifacthashes, raw4hooks/
+2distinctTUIbirths+nativeparenthash+ownallowlistedenv, controllercopies, terminal
+markers, localtrace/provider4/isolation/childaudit/normalexit/rm agree.
+[Verdict and reproducible checker](../../../../probes/TASK-011/embedded-review/assessment.md).
+Missingrawrollout/providerbodies remain explicit frozen-oracle limits; no correction
+or replay required for this scope. FreshTUI candidate needs concrete approved
+mode/currentSID-safeprobe/sameprocesspolicy/oldhook/delivery assessment; no
+universalgeneration/allclient requirement added. No product/default/capability/
+authority/fulltaskacceptance; task stayswork, nativeclear/no reviewerlaunch.
