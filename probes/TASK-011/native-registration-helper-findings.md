@@ -36,7 +36,7 @@ No retry, extra native launch, mode/default/common/public capability change.
 
 Raw evidence: native-registration-helper-first/ controller/hooks/user-before and
 executed hook JSON/helper stderr/terminal bytes/network trace/report/driver commands.
-verification.json binds all17 raw evidence file hashes and exact source/artifacts.
+verification.json binds all15 raw evidence file hashes and exact source/artifacts.
 Driver.source68b475 is the provisioning source identifier retained by the shared
 runner; actual product source8815d6a/archivee60c is explicitly bound inside report
 and verification. Do not relabel the old driver field as runtime product source.
