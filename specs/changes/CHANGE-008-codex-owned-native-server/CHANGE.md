@@ -105,12 +105,25 @@ descriptor-keyed owners.json proof with an optional bounded native_contexts map;
 do not add another registry, private-origin file or NativeSession target field.
 
 The map associated with the currently selected descriptor proof has at most one
-saved-SID slot per harness. Capture canonical registration target, harness/SID,
-actual native launch directory, existing opaque history_context, needed existing
-native endpoints and the originating descriptor/RuntimeOwner/boot binding. Reuse
-existing identity fields rather than inventing another ownership token. Exact
-serialized shape is checked against these required data before implementation;
-no additional profile/configuration fields are reserved for future use.
+saved-SID slot per harness. Each slot contains exactly the existing data below:
+
+```
+native_contexts[harness] = {
+    target: canonical registration file,
+    descriptor: original published Core descriptor,
+    boot: original Core boot proof,
+    owner: original RuntimeOwner,
+    launch_directory: actual canonical native cwd,
+    history_context: existing opaque adapter-owned value
+}
+```
+
+H/SID, Core label and endpoints come from the original descriptor; do not duplicate
+them in separate fields or invent a new ownership token. Slot harness and SID must
+match its saved harness record in the current descriptor, and original owner/boot
+must agree with its captured Core binding. No transcript or credentials and no
+additional profile/configuration fields are reserved for future use. This is
+private proof metadata; the public descriptor addition remains only codex.socket.
 
 Capture under the existing registration lock and proof-before-descriptor
 publication boundary. Carry former slots only from the previously CURRENT exact
