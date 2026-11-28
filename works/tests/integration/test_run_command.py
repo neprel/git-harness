@@ -233,9 +233,25 @@ def test_launch_lease_blocks_concurrent_attempt_and_allows_child_init(context):
         running = executor.submit(invoke, target, "--harness", "alpha")
         wait_for(a.capture)
         assert target.path.exists()  # Init acquired its own target mutation lease.
+        assert not (target.runtime_directory / "launch.json").exists()
         assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 6
         assert running.result(timeout=4) == 0
     assert len(a.requests) == 1
+
+
+def test_native_exit_keeps_replacement_launch_intent_and_status(context):
+    from git_harness.session import atomic_json
+
+    target, a, _ = context
+    a.settings.update(duration=0.4, exit=17)
+    with ThreadPoolExecutor(1) as executor:
+        running = executor.submit(invoke, target, "--harness", "alpha")
+        wait_for(a.capture)
+        path = target.runtime_directory / "launch.json"
+        atomic_json(path, {"version": 1, "child": None, "foreign": True})
+        before = path.read_bytes()
+        assert running.result(timeout=4) == 17
+    assert path.read_bytes() == before
 
 
 def test_missing_integration_warns_once_without_bounding_child_lifetime(context, capsys):

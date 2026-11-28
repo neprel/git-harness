@@ -417,7 +417,9 @@ def process_descends(identity: ProcessIdentity, ancestor: ProcessIdentity) -> bo
         return False
 
 
-def _launch_handoff(target: Target, previous: dict, session: NativeSession) -> bool:
+def _launch_handoff(
+    target: Target, previous: dict | None, session: NativeSession, *, expected=None
+) -> bool:
     """Local launch evidence gates a fresh old-adapter probe, never replaces it."""
     path = target.runtime_directory / "launch.json"
     if session.owner is None or not path.is_file() or path.is_symlink():
@@ -425,11 +427,12 @@ def _launch_handoff(target: Target, previous: dict, session: NativeSession) -> b
     try:
         value = _read_json(path)
         if (
-            type(value["version"]) is not int
+            (expected is not None and value != expected)
+            or type(value["version"]) is not int
             or value["version"] != 1
             or not valid_boot_proof(value["boot"])
             or value["boot"] != local_boot()
-            or value["previous"] != _digest(previous)
+            or value["previous"] != (_digest(previous) if previous is not None else None)
             or value["harness"] != session.harness
             or value["session_id"] not in (None, session.session_id)
         ):
@@ -456,6 +459,73 @@ def _launch_handoff(target: Target, previous: dict, session: NativeSession) -> b
             return False
         return process_descends(session.owner.process, child)
     except (KeyError, ValueError, TypeError, OSError, psutil.Error, GitHarnessError):
+        return False
+
+
+def _capture_launch_intent(target, previous, native):
+    from .activation import _private_read
+
+    try:
+        value = _private_read(target.runtime_directory / "launch.json")
+        if set(value) != {
+            "version",
+            "boot",
+            "parent",
+            "child",
+            "previous",
+            "harness",
+            "session_id",
+        }:
+            return None
+        return value if _launch_handoff(target, previous, native, expected=value) else None
+    except (OSError, ValueError, TypeError, GitHarnessError):
+        return None
+
+
+def _remove_launch_intent(target, expected) -> bool:
+    """Caller holds target lock. Never unlink another or unverified spawn record."""
+    from .activation import _private_read
+    from .history import _fsync_directory
+
+    path = target.runtime_directory / "launch.json"
+    try:
+        if _private_read(path) != expected:
+            return False
+    except FileNotFoundError:
+        return False
+    path.unlink()
+    _fsync_directory(path.parent)
+    return True
+
+
+def _complete_launch_intent(target, previous, native, data, captured, enrollment=None) -> bool:
+    """Retire an exact successful spawn synchronously with its published proof."""
+    from .activation import binding, runtime_owner
+
+    if captured is None or data == previous or native.owner is None:
+        return False
+    try:
+        if (
+            read_registration(target) != data
+            or data["harness"] != native.harness
+            or data[native.harness]["session_id"] != native.session_id
+            or not _launch_handoff(target, previous, native, expected=captured)
+        ):
+            return False
+        owner, alive = registered_owner(target, data)
+        if alive is not True or owner is None or owner.process != native.owner.process:
+            return False
+        bound = binding(target, data)
+        if enrollment is not None and bound != enrollment:
+            return False
+        expected_owner = (
+            runtime_owner(bound)
+            if bound is not None
+            else RuntimeOwner(data["agent_id"], native.owner.process, native.owner.runtime_id)
+        )
+        return owner == expected_owner and _remove_launch_intent(target, captured)
+    except (OSError, ValueError, TypeError, KeyError, GitHarnessError):
+        # Registration is already published; failed acknowledgment remains unresolved.
         return False
 
 
@@ -502,6 +572,7 @@ def register(
                     _proofs(target).get(_digest(previous)),
                     require_verified_legacy=True,
                 )
+        launch_intent = _capture_launch_intent(target, previous, session)
         if (
             supported(adapter)
             or session.invocation is not None
@@ -514,6 +585,7 @@ def register(
             )
         ):
             data, enrollment = register_locked(target, session, adapter, budget, adapters=adapters)
+            _complete_launch_intent(target, previous, session, data, launch_intent, enrollment)
             return RegistrationReceipt(data, enrollment) if return_receipt else data
         data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
         from .activation import known_enrollments
@@ -556,6 +628,7 @@ def register(
             atomic_json(target.runtime_directory / "owners.json", proofs)
         target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         atomic_json(target.path, data)
+        _complete_launch_intent(target, previous, session, data, launch_intent)
         return RegistrationReceipt(data, None) if return_receipt else data
 
 

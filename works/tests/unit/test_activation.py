@@ -4,7 +4,7 @@ import io
 import json
 import sys
 import uuid
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import psutil
@@ -279,6 +279,143 @@ def test_all_retained_writer_checks_share_one_budget_and_keep_legacy_fallback(
 
 def register(target, adapter, native):
     return session.register(target, native, adapter, 2, adapters={adapter.name: adapter})
+
+
+def spawn_intent(target, current):
+    target.runtime_directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    parent = psutil.Process()
+    value = {
+        "version": 1,
+        "boot": session.local_boot(),
+        "previous": None,
+        "harness": current.harness,
+        "session_id": None,
+        "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
+        "child": asdict(current.owner.process),
+    }
+    session.atomic_json(target.runtime_directory / "launch.json", value)
+    return value
+
+
+def test_completed_launch_retires_before_immediate_view_replacement(activation):
+    target, adapter, native = activation
+    first = native()
+    spawn_intent(target, first)
+    before = register(target, adapter, first)
+    # No parent poll occurs between these two native callbacks.
+    adapter.retire(first.invocation.key)
+    successor = native(sid="B")
+    after = register(target, adapter, successor)
+    assert not (target.runtime_directory / "launch.json").exists()
+    assert after["agent_id"] != before["agent_id"]
+    assert service.binding(target, after).owner.key == successor.invocation.key
+    assert session.process_alive(first.owner.process) is True
+
+
+def test_core_owned_child_can_replace_view_before_parent_poll(activation, monkeypatch, workspace):
+    from git_harness.harnesses.base import LaunchPlan
+    from git_harness.history import HistoryStore
+    from git_harness.launch import interactive
+
+    target, adapter, _ = activation
+    program = Path(__file__).parents[1] / "support" / "activation_run_program.py"
+    environment = {
+        **workspace.environment,
+        "PYTHONPATH": str(Path(session.__file__).parents[1]),
+    }
+    monkeypatch.setattr(
+        adapter,
+        "launch",
+        lambda request: LaunchPlan(
+            (sys.executable, str(program), str(target.path)),
+            request.launch_directory,
+            environment,
+        ),
+    )
+    assert (
+        interactive(
+            target,
+            HistoryStore(target),
+            {adapter.name: adapter},
+            environment,
+            adapter.name,
+            2,
+            warning=lambda _: None,
+        )
+        == 17
+    )
+    data = session.read_registration(target)
+    assert data[adapter.name]["session_id"] == "B"
+    assert not (target.runtime_directory / "launch.json").exists()
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "boot",
+        "parent",
+        "child",
+        "unknown-child",
+        "harness",
+        "sid",
+        "previous",
+        "extra",
+        "unrelated",
+    ],
+)
+def test_registration_keeps_unverified_spawn_intent(activation, processes, mode):
+    target, adapter, native = activation
+    current = native()
+    intent = spawn_intent(target, current)
+    if mode in {"parent", "child"}:
+        intent[mode]["created_at"] += 1
+    elif mode == "unknown-child":
+        intent["child"] = None
+    elif mode == "sid":
+        intent["session_id"] = "unrelated"
+    elif mode == "previous":
+        intent["previous"] = "unrelated"
+    elif mode == "extra":
+        intent["unknown"] = True
+    elif mode == "unrelated":
+        child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+        intent["child"] = asdict(
+            ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+        )
+    else:
+        intent[mode] = "unrelated"
+    path = target.runtime_directory / "launch.json"
+    session.atomic_json(path, intent)
+    before = path.read_bytes()
+    data = register(target, adapter, current)
+    assert service.binding(target, data).owner.key == current.invocation.key
+    assert path.read_bytes() == before
+
+
+def test_launch_intent_replaced_during_enrollment_is_not_consumed(activation):
+    target, adapter, native = activation
+    current = native()
+    intent = spawn_intent(target, current)
+    path = target.runtime_directory / "launch.json"
+
+    def replace_intent(_):
+        session.atomic_json(path, {**intent, "session_id": "foreign"})
+
+    adapter.before_enroll = replace_intent
+    register(target, adapter, current)
+    assert json.loads(path.read_text()) == {**intent, "session_id": "foreign"}
+
+
+def test_incomplete_enrollment_keeps_exact_spawn_intent(activation):
+    target, adapter, native = activation
+    current = native()
+    spawn_intent(target, current)
+    path = target.runtime_directory / "launch.json"
+    before = path.read_bytes()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert not target.path.exists() and path.read_bytes() == before
 
 
 @pytest.mark.parametrize("folder,filename", [(".harness", "agent.json"), ("state", "session")])

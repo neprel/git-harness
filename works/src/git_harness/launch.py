@@ -25,8 +25,10 @@ from .processes import ProcessIdentity
 from .session import (
     NativeSession,
     Target,
+    _complete_launch_intent,
     _digest,
     _read_json,
+    _remove_launch_intent,
     atomic_json,
     local_boot,
     mutation_lock,
@@ -444,7 +446,16 @@ def interactive(
             try:
                 if not registered:
                     try:
-                        registered = initialized(target, data, prepared, identity)
+                        with mutation_lock(target, 0):
+                            registered = initialized(target, data, prepared, identity)
+                            if registered:
+                                published = registration(target)
+                                native = native_session(
+                                    target, published, registered_owner(target, published)[0]
+                                )
+                                _complete_launch_intent(
+                                    target, data, native, published, intent, native.enrollment
+                                )
                     except (GitHarnessError, OSError):
                         registered = False
                 code = child.poll()
@@ -462,8 +473,12 @@ def interactive(
                     # The foreground child's lifetime is independent of the init budget.
                     if identity is not None:
                         try:
-                            intent_path(target).unlink(missing_ok=True)
-                        except OSError:
+                            with mutation_lock(target, 0):
+                                removed = _remove_launch_intent(target, intent)
+                                path = intent_path(target)
+                                if not removed and (path.exists() or path.is_symlink()):
+                                    warning("completed launch proof could not be removed")
+                        except (OSError, ValueError, GitHarnessError):
                             warning("completed launch proof could not be removed")
                     return code if code >= 0 else 128 - code
                 time.sleep(0.01)
