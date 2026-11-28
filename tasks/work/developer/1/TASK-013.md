@@ -675,3 +675,15 @@ Samegatedcontroller/witness-only control delta and56wheel sources verified.
 Native twofile/default/custom/resume/history/Mac/fulltask remainseparate; failed
 controls preservequalifiers. All reviewer checks ended/native slotreleased.
 No product/spec edit or taskmove; AGENTS.md/LICENSE/peer work preserved.
+
+### Independent remaining first-start evidence / guidance review, reviewer/1
+
+Evidence85fab0a/archivea3(runtime7d)/guidance1fdb5d8 assessed; no correction to
+qualified claims. Four installed firststart cases, exactfile/cwd/check/message/
+export/normalexit controls and56package bytes checked against exact capsules.
+Firstsecond product identical; isolatedGitboundary/controller-only correction
+verified; firstnonGitnestedfailure preserved. Conditionallocalcwdconfig guidance
+matches pinnednative source, no Gitprerequisite.4 independent configtests/
+Ruff/format pass; no new native/fullcampaign. [Assessment](../../../../probes/TASK-013/launch-cases-review/review.md).
+Resume5/nospawn remains unmet acceptance item, no savedresumesupport inferred.
+TASK013 work/incomplete, nativeclear; AGENTS.md/LICENSE/peer work preserved.
