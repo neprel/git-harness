@@ -52,15 +52,15 @@ try:
    self.send_error(503,'offline fixture: no upstream route')
  proxy=ThreadingHTTPServer(('127.0.0.1',0),RejectProxy);proxy_thread=threading.Thread(target=proxy.serve_forever);proxy_thread.start()
  env.update(HTTPS_PROXY=f'http://127.0.0.1:{proxy.server_port}',HTTP_PROXY=f'http://127.0.0.1:{proxy.server_port}',NO_PROXY='127.0.0.1,localhost,::1')
- original_chat=Handler._chat;counter_lock=threading.Lock()
+ original_responses=Handler._responses;counter_lock=threading.Lock()
  (out/'api-provider-count.json').write_text('{"requests":0}\n')
- def counted_chat(self,request,step,sequence):
+ def counted_responses(self,request,step,sequence):
   with counter_lock:
    fd,name=tempfile.mkstemp(dir=out,prefix='.api-count-')
    with os.fdopen(fd,'w') as stream:json.dump({'requests':len(self.server.requests)},stream)
    os.replace(name,out/'api-provider-count.json')
-  return original_chat(self,request,step,sequence)
- Handler._chat=counted_chat
+  return original_responses(self,request,step,sequence)
+ Handler._responses=counted_responses
  with offline_provider(steps=(Step(text='TASK011_RPC_FIXED_REPLY'),)*8) as provider:
   config=Path(env['CODEX_HOME'])/'config.toml'
   config.write_text('model = "fixture-model"\nmodel_provider = "fixture"\n'

@@ -55,3 +55,32 @@ Use native-resumed-api.py and a fresh resumed-api-native-second evidence directo
 explicit image51 above. Existing55s invoke/120s outer/isolation/audit and fixed
 local mocks remain. This proves only installed readonly metadata if successful;
 lifecycle authority, delivery and full TASK-011 acceptance remain open.
+
+## Corrected-image native result and counter correction
+
+`resumed-api-native-second/` preserves exact dacace27 execution, one audited root,
+mandatory denial/child audit/artifact checks passed, private setup0. Native fixed
+turn completed and parent provider recorded2 actual local requests/no rejections.
+Controller timed out waiting for its JSON counter (still0) before ANY product RPC:
+the capsule instrumented Handler._chat but wire_api is Responses. Controller then
+forced TUI cleanup; native daemon stop0 and exact owned updater cleanup completed;
+driver exit1/container removed. No product API result is claimed. Exact failed
+capsule remains in9f4a04e/3a4d52f; no evidence or failure is overwritten.
+
+The corrected generator instruments Handler._responses; unchanged controller and
+source/wheel/timeouts/scenario. `resumed-api-provider-counter-smoke.py` extracts
+that exact function from the frozen capsule AST and makes actual local HTTP
+Responses requests, nonstreaming then streaming. Both body checks and counter
+increments1/2 equal actual provider requests. Smoke JSON records corrected capsule
+hash0fff7599. No native client. First smoke launch had a test-support import path
+error before HTTP; preserved as first.txt, corrected script explicitly adds works
+cwd for importing tests.support.
+
+Remaining completion path cross-check: native-second reached the fixed-reply/done
+terminal marker, while prior qualified API2 controller uses the same rollout
+session_id, UDS peer, read/loaded metadata. Product unit tests cover actual local
+UDS framing and four expected RPC methods. The installed native client path must
+still demonstrate exact four methods, unchanged provider count, normal quit/daemon
+stop and exported trace/controller evidence. These are assertions of the unchanged
+controller, not passed native outcomes. Original reviewer must assess the entire
+readiness/RPC/export/cleanup path before manager-authorized ONE same-scope retry.

@@ -275,3 +275,14 @@ Guardedsmoke63installedhashes/fourlockdeps/native0/socket0/exit0/rm verified.
 First3esetupfailure/preclient0 andsmokefailures remainqualified. Onlyboundedsetup
 diagnostics changed; no blocker for manager-approvedONEsameobjective retry using
 explicit51image. No reviewer nativeexec/authority/caps/taskacceptance; nativeclear.
+
+### Corrected-image observation and fixture counter, developer/1
+
+Exactdacace27/51 run reached fixedmock reply/done/provider2, then fixture counter
+readiness failed before product RPC (hooked Chat handler; native uses Responses).
+Preservednative-second exit1/forcedTUI, daemonstop0/exactupdatercleanup/rm/audit.
+Counter-only corrected capsule0fff7599 instruments actualResponses. Exactfunction
+localHTTP streaming/nonstreaming smokePASS counts1/2 matchrequests, native0.
+Findings above link failures/reproduction. Product341/controller7636 unchanged;
+originalreviewer assesses whole remainingreadiness/RPC/export/cleanup before ONE
+manager-authorized sameboundedretry. No API success/authority/capability claim.

@@ -1,0 +1,1 @@
+First local smoke invocation exited1 before HTTP/native execution: ModuleNotFoundError: No module named tests. Script launch directory was probes rather than works sys.path; corrected smoke adds explicit works cwd for test support import. No product/native capsule change from this import fix.

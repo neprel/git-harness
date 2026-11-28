@@ -1,0 +1,15 @@
+{
+  "forced_tui": true,
+  "api_sha256": "fbed51f19a371eef1ef15df421f99b276df0dee25b828c74cd052327ce975513",
+  "result": "failed",
+  "error": "AssertionError('bounded native API fixture observation timed out')",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/resumed-api-controller.py\", line 53, in <module>\n    wait_for(lambda:provider_count()>=2)\n  File \"/tmp/resumed-api-controller.py\", line 31, in wait_for\n    raise AssertionError('bounded native API fixture observation timed out')\nAssertionError: bounded native API fixture observation timed out\n",
+  "daemon_stop_exit": 0,
+  "owned_native_cleanup": [
+    {
+      "pid": 93,
+      "created_at": 1795898560.61,
+      "terminated": true
+    }
+  ]
+}
