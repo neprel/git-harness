@@ -258,6 +258,14 @@ no retry. View revocation cannot authorize history import/write or launch.
 
 ## D3: Native state lifetime and initial support boundary
 
+Owner clarified OpenCode root-family behavior in FEATURE-009 R1: viewing a
+verified descendant preserves the main/root activation and Core label, and
+messages still address that root. Only a verified switch to another root (or
+existing end/unknown conditions) changes eligibility. No child is independently
+enrolled. The adapter's effective activation scope follows that verified root;
+all exact-binding, never-reused-token and unknown-state rules remain. No new
+Core field or protocol is introduced.
+
 Native state must give each activation a never-reused token. States are current
 then irrevocably retired. An enrolled retired binding can answer revoked while
 its trusted responder/state exists; it can never become current again. Lost

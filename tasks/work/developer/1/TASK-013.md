@@ -24,6 +24,7 @@ Implement TUI plugin lifecycle, API transport and official history transfer.
 - [ ] Queue behavior and no implicit service launch verified.
 - [ ] Native import/export and resume tested.
 - [ ] TUI cleanup and nested discovery documented.
+- [ ] Viewing a verified child preserves the root registration/ID/triggers and messages address the root; unrelated root switches still retire the old activation.
 
 - [ ] Implement all common Harness methods in works/src/git_harness/harnesses/opencode/adapter.py; keep plugin.ts and native history conversion in that package.
 
@@ -489,3 +490,20 @@ Firstnative timerfixture timeout remainsfailed; Linux one manual-stop failure
 unreproduced6isolated/finalfullpass, no stop relaxation/causeclaim. Childpolicyheld
 withmanager; no root-onlyfilter. Return scopedcomponent originalreviewer; taskwork/
 incomplete, no run/history/Mac/018/fulltask acceptance.
+
+### Owner clarification: preserve main session while viewing subagents
+
+Owner agreed to retain the main/root registration. FEATURE-009 R1 now defines
+root-family eligibility: no separate child registration, same root label/token/
+triggers across verified descendant views, messages target root, unrelated root
+switches use existing retirement/new-owner behavior. Unknown ancestry stays
+unknown; do not guess that a viewed SID is root. Apply inside OpenCode only,
+without new common fields/protocol or a blanket unapproved root-only filter.
+
+Pinned SDK data.session.root is a method following cached parentID metadata,
+not a boolean flag; root(sid)==sid alone does not prove root when metadata is
+missing. Use actual verified metadata with existing native APIs. Normal tests
+cover root→child→root stability, background child events, root-directed delivery,
+unrelated root switch and incomplete metadata. Preserve the current SEND
+checkpoint for its independent review; implement this clarification separately
+within current TASK-013 and coordinate native resources with reviewer/1.
