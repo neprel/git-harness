@@ -405,3 +405,7 @@ Checkpoint `e01ccc9` uses exactly four authorized launches. Both nested explicit
 ## Substantial activation contract proposal
 
 Discovery evidence `e01ccc9` passed source/evidence review with its first-case failure and four-launch limit preserved; no more native launches. Manager submitted proposed `CHANGE-004-activation-ownership` and TASK-022 for independent source/evidence-only assessment of a possible neutral exact-activation contract. Current requirements/common guards stay unchanged. Owner approval is pending and will only be requested for a concrete reviewed decision. TASK-014 and other adapters stay incomplete; no further product/common integration or native loop is authorized by the proposal.
+
+## CHANGE-004 blocking review and revision
+
+TASK-022 negative assessment `ef40046` identifies D1-D4: final Core enrollment, mutation/crash/trigger ordering, monotonic proof lifetime, and explicit live-backend semantics. Its accepted assessment does not approve the proposal. CHANGE-004 remains pending, revised with a concrete enrollment/intent/snapshot model and a narrow same-process policy for source-only re-review. No current-spec/common/product/native changes or owner implementation approval. The original unsafe proposal and review remain in Git/task history.
