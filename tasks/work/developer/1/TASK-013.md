@@ -1285,3 +1285,12 @@ Actual-final-read private override keeps canonical preview/noimport/pins/guards;
 public previews/recovery default strict. No further source correction before
 bounded native oracle assessment; no native/fullTASK-013 acceptance or taskmove.
 No product changes, all reviewer checks ended/nativeclear; peer changes preserved.
+
+### Constructor follow-up and draft cold fixture preflight, reviewer/1
+
+631e098 independently passes218 activation/cold/run/preview/sync checks incldirect
+privateconstructor calls; Ruffpass. [Follow-up verdict](../../../../probes/TASK-013/backend-startup-review/implementation-round2/review.md).
+Draftcontroller needs optionalserviceconfig absence handling before mismatchcase
+([preflight](../../../../probes/TASK-013/backend-startup-review/cold-fixture-draft-preflight.md));
+no production correction/newnative invocation needed. Finalcapsule exactpreflight
+and nativeverification stillpending; no taskacceptance/productedits/native run.

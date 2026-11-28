@@ -48,3 +48,15 @@ spec sync/archive by reviewer. All reviewer checks ended; native resource clear.
 Owner LICENSE/AGENTS and peer task/evidence changes preserved. Native oracle must
 still prove the selected stopped-backend -> cold read/import -> ordinary Core
 run route, helper cleanup, preview noninitialization and actual context/new turn.
+
+## Constructor compatibility follow-up,631e098
+
+Independently checked exact631e098 archive in a fresh snapshot. The private
+constructor's omitted read intent now derives request.dry_run, consistent with
+synchronize's existing default; the explicit actual-final-read override remains.
+218 independent activation/cold/run/preview/sync checks pass in22.75s, including
+the direct constructor callers omitted by the earlier focused selection. Ruff
+check/format pass both changed files. The test-only bounded child-readiness
+handshake exercises the same timeout/group cleanup without relying on interpreter
+startup within0.75s; runtime budgets are unchanged. No further correction to this
+tiny follow-up requested. Native behavior and full-task acceptance remain pending.
