@@ -1,6 +1,6 @@
 # Missing native history: pinned source assessment (no implementation)
 
-Approved existing FEATURE-003 history recovery and FEATURE-002 saved-session run require distinguishing confirmed native absence from unavailable/unknown context. Public writer component is independently assessed; this is a separate next boundary. No product change or native run in this assessment. Missing service/backend remains unknown, never absence; absent-backend startup remains a separate unresolved requirement.
+Approved existing FEATURE-005 history recovery and FEATURE-002 saved-session run require distinguishing confirmed native absence from unavailable/unknown context. Public writer component is independently assessed; this is a separate next boundary. No product change or native run in this assessment. Missing service/backend remains unknown, never absence; absent-backend startup remains a separate unresolved requirement.
 
 Pinned official source0fd7e2829449b052abf0078666669302923d77af (OpenCode2.0.23), existing native-source tree plus six narrowly fetched files. source-manifest.json records original URLs/SHA256/Git blob SHA1; each fetched byte string matches its blob in the previously recorded exact commit tree. No newer native schema/behavior assumed.
 

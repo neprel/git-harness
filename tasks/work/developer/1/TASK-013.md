@@ -1088,3 +1088,7 @@ requirements inspected. [Preflight](../../../../probes/TASK-013/missing-history-
 Prior wording no-create clarified as unknownSID/userhistory, not authorizedowned
 positivefixture setup. NO nativeexecution/parser/supportacceptance; wire mustbe
 reviewed before implementation. Sourcechecksended/nativeclear/ownerchangespreserved.
+
+### Missing-history wire preflight complete
+
+Originalreviewer893fc10 exactsource chain/observer signatures/no definitefixture blocker; controlleraf1cdcaf/capsule5fe ef991/e071 unchanged. Sourcefinding trace corrected toFEATURE005. Coordinated managerauthorized readonlyunknownSID get/export+independentactivity observation starts now; explicitownedemptyDBpositivecontrol only,0provider/noTUI/no productparser. Returnwire forreview beforeimplementation.
