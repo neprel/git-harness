@@ -333,3 +333,12 @@ and final native reader probe scripts preserved against driver hashes. No
 public adapter wiring or safe-generation/prompt/cleanup authority. Manager
 confirmed guarded Claude history storage next; keep all native logic in package,
 only fresh files, readback proof and no unknown-ID missing-history invention.
+
+Claude guarded storage86f7eab is independently verified private component:
+28 focused/1081 macOS+Linux portable passes, branch figures under TASK-012
+storage evidence, build/lint and29 installed checks. Actual295 rich and summary
+resume pass exact history911aae...+storaged587dc... modules, exclusive0600
+readback/projection and prefix+2 delta. All containers removed. No public
+adapter/capability/common change, task incomplete. Lifecycle delayed callback
+timeout is the next native investigation; clear/resume ABA remains unresolved
+and cannot borrow current owner or weaken alive-owner guard.
