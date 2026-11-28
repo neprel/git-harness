@@ -433,3 +433,13 @@ Ruff/format and unchanged original reproduction pass; three ordinary directory
 regressions added. [Evidence](../../../../probes/TASK-013/references-correction/findings.md).
 Prior1449 full/29 distribution results stay qualified at3c8a108b; no native or
 public support claim. Return exact correction to original reviewer, taskwork.
+
+### Independent shared-reference R1 correction, reviewer/1
+
+Exact `508f999` resolves91bea32 R1: existing directory classification and original
+read/create=True reproduction verified.179 independent session/activation/GC
+tests and Ruff/format pass under3.13. [Review/evidence](../../../../probes/TASK-013/references-review/round2/review.md).
+No further scoped correction requested; previous full/native evidence retains
+its exact revision qualifiers. No new native/full/build campaign/product edit.
+TASK-013 stayswork/incomplete; public/native capability acceptance separate.
+AGENTS.md/LICENSE and peer changes preserved.
