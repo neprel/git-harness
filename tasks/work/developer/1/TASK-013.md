@@ -400,3 +400,16 @@ Environment DIR/FILE values; keep defaults centralized. Cover configured names
 including FILE without .json and explicit file references under different caller
 conventions. This clarifies existing FEATURE-001 R6/FEATURE-002 R1, not new public
 parameters or a separate process/artifact.
+
+### Shared reference correction checkpoint, developer/1, 2026-11-28
+
+Owner-approved configured target/from correction implemented at code3c8a108b;
+documentation-only65ae30e2. Exact descriptor-bound captured context now survives
+canonical directory/file/symlink references; strict new launch/invocation guard
+remains. Missing proof remains unknown without ledger repair. Shared configured
+completion/worker/GC paths covered, including FILE without JSON suffix.
+1449 portable tests pass on macOS/LinuxARM; Ruff/format/workflow/build and29
+installed distribution checks pass. No native runs/new capabilities. See
+[reproducible evidence](../../../../probes/TASK-013/references/findings.md).
+Return scoped component to original reviewer for normal source assessment;
+TASK-013 remains work/incomplete with native acceptance still outstanding.
