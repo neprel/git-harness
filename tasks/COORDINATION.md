@@ -431,3 +431,7 @@ Reviewer return `4386ce5` reproduces blocking private FIFO intent/proof reads be
 ## TASK-023 corrected bounded metadata re-review
 
 Developer returned product `fa02ee4`/evidence `656d13f` to original reviewer: nonblocking/type-checked metadata reads, five real-I/O regressions, original FIFO reproduction without forced kill,1383 macOS/Linux ARM tests,123 focused checks and distribution verification reported. All executor checks/containers ended; prior failures preserved. Foundation acceptance remains pending; native integration still awaits acceptance and concrete scope.
+
+## Reviewer session failure recovered and R2 correction coordination
+
+Owner asked why work stopped. Native status inspection found reviewer systemError before its saved round2 findings were committed/delivered; manager missed the failed session. Existing review records prove R1 fixed and identify R2 owner-entry state loss falling through the weaker legacy gate. Manager resumed the existing reviewer to finalize the already saved report, notified original developer to prioritize the approved-scope R2 correction, and kept all evidence/task history. No new owner approval, thread, native experiment or common-contract relaxation is required.
