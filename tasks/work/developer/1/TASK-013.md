@@ -771,3 +771,7 @@ audit/denial/removal inspected; NO independentnative replay/full/build claim.
 Executor1513full applies1fad only;239independentretirement remainsseparate.
 Cold/write/importrecovery/resume/Mac/allroutes/fulltask open. TASKwork/incomplete;
 all reviewerchecksended/nativeclear; owner/peerchanges preserved.
+
+### Cold-origin/import-context source proposal for coordination
+
+[Concrete proposal](../../../../probes/TASK-013/former-context/cold-origin-proposal.md) identifies exact noncredential private origin, v1 compatibility, optional common opaque candidate/checkpoint/launch plumbing, prefix-bound import projection receipt, :memory: and native startup/overlay constraints, approved requirement trace and separate remaining gaps. No product/interface/schema edit. Absent-backend startup remains unresolved; proposed bounded reconnect is not full TASK-013 acceptance. Independent existing-interface normal-resume source assessment can proceed without changing observed unknown5 until proof supports a correction. Manager/reviewer source assessment requested before owner decision.
