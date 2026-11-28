@@ -4,6 +4,8 @@ Native discovery stays in adapters. A descriptor is portable; local process proo
 is deliberately separate and never establishes native reachability by itself.
 """
 
+from __future__ import annotations
+
 import hashlib
 import json
 import math
@@ -30,6 +32,7 @@ from .processes import ProcessIdentity
 from .validation import endpoint_url, nonempty
 
 if TYPE_CHECKING:
+    from .activation import ActivationInvocation, Enrollment
     from .harnesses.base import Harness
 
 
@@ -48,6 +51,14 @@ class NativeSession:
     endpoints: Mapping[str, str] = field(default_factory=dict)
     history_path: Path | None = None
     owner: RuntimeOwner | None = None
+    invocation: ActivationInvocation | None = None
+    enrollment: Enrollment | None = None
+
+
+@dataclass(frozen=True)
+class RegistrationReceipt:
+    descriptor: dict
+    enrollment: Enrollment | None
 
 
 @dataclass(frozen=True)
@@ -121,7 +132,10 @@ def _read_json(path: Path) -> dict:
 
 
 def read_registration(target: Target) -> dict:
-    data = _read_json(target.path)
+    return validate_registration(_read_json(target.path))
+
+
+def validate_registration(data: dict) -> dict:
     try:
         for key in ("agent_id", "harness"):
             nonempty(data[key])
@@ -145,12 +159,26 @@ def read_registration(target: Target) -> dict:
     return data
 
 
-def native_session(target: Target, data: dict, owner: RuntimeOwner | None = None) -> NativeSession:
+_UNREAD = object()
+
+
+def native_session(
+    target: Target, data: dict, owner: RuntimeOwner | None = None, *, enrollment=_UNREAD
+) -> NativeSession:
+    if enrollment is _UNREAD:
+        from .activation import binding
+
+        enrollment = binding(target, data)
     record = data[data["harness"]]
     endpoints = {key: value for key, value in record.items() if key != "session_id"}
     endpoints.update({f"tmux_{k}": v for k, v in data.get("tmux", {}).items()})
     return NativeSession(
-        data["harness"], record["session_id"], target.launch_directory, endpoints, owner=owner
+        data["harness"],
+        record["session_id"],
+        target.launch_directory,
+        endpoints,
+        owner=owner,
+        enrollment=enrollment,
     )
 
 
@@ -218,11 +246,41 @@ def _proofs(target: Target) -> dict:
     path = target.runtime_directory / "owners.json"
     if not path.exists():
         return {}
-    return _read_json(path)
+    if path.stat().st_size > 1024 * 1024:
+        from .activation import uncertain
+
+        raise uncertain("local ownership file exceeded its size limit")
+    raw = _read_json(path)
+    if "version" in raw or "entries" in raw:
+        from .activation import _private_read, known_enrollments, uncertain
+
+        try:
+            raw = _private_read(path)
+            if (
+                set(raw) != {"version", "entries", "enrollments"}
+                or type(raw["version"]) is not int
+                or raw["version"] != 1
+                or not isinstance(raw["entries"], dict)
+                or any(
+                    not isinstance(key, str)
+                    or re.fullmatch(r"[0-9a-f]{64}", key) is None
+                    or not isinstance(value, dict)
+                    for key, value in raw["entries"].items()
+                )
+            ):
+                raise ValueError
+            known_enrollments(target)
+            return raw["entries"]
+        except (OSError, ValueError, TypeError) as error:
+            raise uncertain("local ownership file schema is unverified") from error
+    return raw
 
 
 def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, bool | None]:
-    proof = _proofs(target).get(_digest(data))
+    return owner_from_entry(data, _proofs(target).get(_digest(data)))
+
+
+def owner_from_entry(data, proof):
     if proof is None:
         return None, None
     try:
@@ -257,6 +315,9 @@ def atomic_json(path: Path, data: dict) -> None:
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(name, path)
+        from .history import _fsync_directory
+
+        _fsync_directory(path.parent)
     finally:
         Path(name).unlink(missing_ok=True)
 
@@ -369,126 +430,48 @@ def _launch_handoff(target: Target, previous: dict, session: NativeSession) -> b
 def register(
     target: Target,
     session: NativeSession,
-    adapter: "Harness",
+    adapter: Harness,
     timeout: float,
     *,
-    adapters: Mapping[str, "Harness"] | None = None,
-) -> dict:
+    adapters: Mapping[str, Harness] | None = None,
+    return_receipt: bool = False,
+) -> dict | RegistrationReceipt:
     """Publish a descriptor only with verified current or explicit native identity."""
-    from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
-
     nonempty(session.session_id)
     nonempty(session.harness)
+    from .activation import (
+        Budget,
+        binding,
+        intent_path,
+        private_runtime,
+        register_locked,
+        supported,
+    )
+
+    budget = Budget(timeout)
+    if (
+        supported(adapter)
+        or session.invocation is not None
+        or intent_path(target).exists()
+        or intent_path(target).is_symlink()
+    ):
+        private_runtime(target)
     with mutation_lock(target, timeout):
-        # A hook can wait behind another mutation. Verify after lock acquisition,
-        # rather than admitting evidence that became stale while waiting.
-        if session.owner is not None and (
-            not session.owner.runtime_id or process_alive(session.owner.process) is not True
-        ):
-            raise GitHarnessError(
-                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
-            )
         previous = read_registration(target) if target.path.exists() else None
-        same = False
-        if previous:
-            old_owner, alive = registered_owner(target, previous)
-            same = (
-                alive is True
-                and old_owner is not None
-                and session.owner is not None
-                and old_owner.process == session.owner.process
-                and old_owner.runtime_id == session.owner.runtime_id
-                and previous["harness"] == session.harness
-                and previous[session.harness]["session_id"] == session.session_id
+        if (
+            supported(adapter)
+            or session.invocation is not None
+            or intent_path(target).exists()
+            or intent_path(target).is_symlink()
+            or (
+                previous is not None
+                and binding(target, previous) is not None
+                and registered_owner(target, previous)[1] is not False
             )
-            if not same:
-                if alive is True:
-                    raise GitHarnessError(
-                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
-                    )
-                handoff = False
-                intent = target.runtime_directory / "launch.json"
-                if intent.exists() or intent.is_symlink():
-                    handoff = _launch_handoff(target, previous, session)
-                    if not handoff:
-                        raise GitHarnessError(
-                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
-                        )
-                if alive is None or handoff:
-                    # A dead local process does not exclude a native server.
-                    # Every valid run handoff needs a fresh native probe too.
-                    # A restored cross-harness descriptor requires an exact live
-                    # run handoff, then fresh old-session proof via its own adapter.
-                    old_adapter = adapter
-                    if previous["harness"] != adapter.name:
-                        old_adapter = (adapters or {}).get(previous["harness"])
-                        if (
-                            old_adapter is None
-                            or old_adapter.name != previous["harness"]
-                            or not handoff
-                        ):
-                            raise GitHarnessError(
-                                "uncertain_owner",
-                                "previous runtime is unverified",
-                                ExitCode.UNCERTAIN,
-                            )
-                    try:
-                        probe = old_adapter.probe(
-                            ProbeRequest(native_session(target, previous), timeout)
-                        )
-                    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
-                        raise GitHarnessError(
-                            "uncertain_owner",
-                            "previous native runtime probe failed",
-                            ExitCode.UNCERTAIN,
-                        ) from exc
-                    if (
-                        isinstance(probe, Unsupported)
-                        or not isinstance(probe, ProbeResult)
-                        or probe.available is None
-                    ):
-                        raise GitHarnessError(
-                            "uncertain_owner", "previous runtime is unverified", ExitCode.UNCERTAIN
-                        )
-                    if probe.available is not False:
-                        raise GitHarnessError(
-                            "live_owner", "target has a reachable native session", ExitCode.CONFLICT
-                        )
-                    if read_registration(target) != previous or (
-                        handoff
-                        and (
-                            not _launch_handoff(target, previous, session)
-                            or registered_owner(target, previous)[1] is True
-                        )
-                    ):
-                        raise GitHarnessError(
-                            "owner_changed",
-                            "launch handoff changed during verification",
-                            ExitCode.CONFLICT,
-                        )
-        data = dict(previous or {})
-        data["agent_id"] = (
-            previous["agent_id"] if same else _new_id(previous["agent_id"] if previous else None)
-        )
-        data["harness"] = session.harness
-        # All endpoint fields describe a runtime, unlike native session IDs.
-        for key, record in tuple(data.items()):
-            if isinstance(record, dict):
-                if key == "tmux":
-                    del data[key]
-                else:
-                    data[key] = {"session_id": record["session_id"]}
-        record = {"session_id": session.session_id}
-        for key in ("socket", "url"):
-            if key in session.endpoints:
-                record[key] = nonempty(session.endpoints[key])
-                if key == "url":
-                    endpoint_url(record[key])
-        data[session.harness] = record
-        if "tmux_pane_id" in session.endpoints:
-            data["tmux"] = {"pane_id": nonempty(session.endpoints["tmux_pane_id"])}
-            if "tmux_socket" in session.endpoints:
-                data["tmux"]["socket"] = nonempty(session.endpoints["tmux_socket"])
+        ):
+            data, enrollment = register_locked(target, session, adapter, budget, adapters=adapters)
+            return RegistrationReceipt(data, enrollment) if return_receipt else data
+        data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
         # Commit proof first, retaining the previous digest until descriptor replace.
         # A failed replace therefore leaves both previous descriptor and proof valid.
         proofs = {}
@@ -500,15 +483,144 @@ def register(
             proof = asdict(session.owner)
             proof["agent_id"] = data["agent_id"]
             proofs[_digest(data)] = {"boot": local_boot(), "owner": proof}
+        from .activation import known_enrollments
+
+        ledger = known_enrollments(target)
+        if ledger:
+            # This legacy path has no new activation authority, but must not forget old writers.
+            retained = _proofs(target)
+            retained.update(proofs)
+            proofs = {
+                "version": 1,
+                "entries": retained,
+                "enrollments": [asdict(value) for value in ledger],
+            }
         atomic_json(target.runtime_directory / "owners.json", proofs)
         target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         atomic_json(target.path, data)
-        return data
+        return RegistrationReceipt(data, None) if return_receipt else data
+
+
+def _prepare_registration(
+    target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+):
+    from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+
+    # A hook can wait behind another mutation. Verify after lock acquisition,
+    # rather than admitting evidence that became stale while waiting.
+    if session.owner is not None and (
+        not session.owner.runtime_id or process_alive(session.owner.process) is not True
+    ):
+        raise GitHarnessError(
+            "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+        )
+    previous = read_registration(target) if target.path.exists() else None
+    same = False
+    if previous:
+        old_owner, alive = registered_owner(target, previous)
+        same = (
+            alive is True
+            and old_owner is not None
+            and session.owner is not None
+            and old_owner.process == session.owner.process
+            and old_owner.runtime_id == session.owner.runtime_id
+            and previous["harness"] == session.harness
+            and previous[session.harness]["session_id"] == session.session_id
+        )
+        if not same:
+            if alive is True and not revoked_replacement:
+                raise GitHarnessError(
+                    "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                )
+            handoff = False
+            intent = target.runtime_directory / "launch.json"
+            if intent.exists() or intent.is_symlink():
+                handoff = _launch_handoff(target, previous, session)
+                if not handoff:
+                    raise GitHarnessError(
+                        "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                    )
+            if alive is None or handoff:
+                # A dead local process does not exclude a native server.
+                # Every valid run handoff needs a fresh native probe too.
+                # A restored cross-harness descriptor requires an exact live
+                # run handoff, then fresh old-session proof via its own adapter.
+                old_adapter = adapter
+                if previous["harness"] != adapter.name:
+                    old_adapter = (adapters or {}).get(previous["harness"])
+                    if (
+                        old_adapter is None
+                        or old_adapter.name != previous["harness"]
+                        or not handoff
+                    ):
+                        raise GitHarnessError(
+                            "uncertain_owner",
+                            "previous runtime is unverified",
+                            ExitCode.UNCERTAIN,
+                        )
+                try:
+                    probe = old_adapter.probe(
+                        ProbeRequest(native_session(target, previous), timeout)
+                    )
+                except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+                    raise GitHarnessError(
+                        "uncertain_owner",
+                        "previous native runtime probe failed",
+                        ExitCode.UNCERTAIN,
+                    ) from exc
+                if (
+                    isinstance(probe, Unsupported)
+                    or not isinstance(probe, ProbeResult)
+                    or probe.available is None
+                ):
+                    raise GitHarnessError(
+                        "uncertain_owner", "previous runtime is unverified", ExitCode.UNCERTAIN
+                    )
+                if probe.available is not False:
+                    raise GitHarnessError(
+                        "live_owner", "target has a reachable native session", ExitCode.CONFLICT
+                    )
+                if read_registration(target) != previous or (
+                    handoff
+                    and (
+                        not _launch_handoff(target, previous, session)
+                        or registered_owner(target, previous)[1] is True
+                    )
+                ):
+                    raise GitHarnessError(
+                        "owner_changed",
+                        "launch handoff changed during verification",
+                        ExitCode.CONFLICT,
+                    )
+    data = dict(previous or {})
+    data["agent_id"] = agent_id or (
+        previous["agent_id"] if same else _new_id(previous["agent_id"] if previous else None)
+    )
+    data["harness"] = session.harness
+    # All endpoint fields describe a runtime, unlike native session IDs.
+    for key, record in tuple(data.items()):
+        if isinstance(record, dict):
+            if key == "tmux":
+                del data[key]
+            else:
+                data[key] = {"session_id": record["session_id"]}
+    record = {"session_id": session.session_id}
+    for key in ("socket", "url"):
+        if key in session.endpoints:
+            record[key] = nonempty(session.endpoints[key])
+            if key == "url":
+                endpoint_url(record[key])
+    data[session.harness] = record
+    if "tmux_pane_id" in session.endpoints:
+        data["tmux"] = {"pane_id": nonempty(session.endpoints["tmux_pane_id"])}
+        if "tmux_socket" in session.endpoints:
+            data["tmux"]["socket"] = nonempty(session.endpoints["tmux_socket"])
+    return data, previous
 
 
 def discover_session(
     target: Target,
-    adapters: Mapping[str, "Harness"],
+    adapters: Mapping[str, Harness],
     environment: Mapping[str, str],
     *,
     harness: str | None = None,
@@ -575,7 +687,13 @@ def discover_session(
         if no_tmux:
             merged = {k: v for k, v in merged.items() if not k.startswith("tmux_")}
         return NativeSession(
-            native.harness, native.session_id, target.launch_directory, merged, owner=native.owner
+            native.harness,
+            native.session_id,
+            target.launch_directory,
+            merged,
+            owner=native.owner,
+            invocation=native.invocation,
+            enrollment=native.enrollment,
         )
     if selected and session_id and not hook:
         return NativeSession(
@@ -591,27 +709,91 @@ def discover_session(
 
 def check_registration(
     target: Target,
-    adapters: Mapping[str, "Harness"],
+    adapters: Mapping[str, Harness],
     timeout: float,
     environment: Environment | None = None,
 ) -> dict:
     """Read only. Neither a saved descriptor nor OS proof establishes reachability."""
-    from .harnesses.base import Activity, ProbeRequest, Unsupported
+    from .activation import (
+        ActivationState,
+        Budget,
+        _pair_equal,
+        entry_enrollment,
+        read_pair,
+        supported,
+        verify,
+    )
+    from .harnesses.base import Activity, ProbeRequest, ProbeResult
     from .history import HistoryStore
     from .processes import read_workers
 
-    data = read_registration(target)
-    owner, _ = registered_owner(target, data)
-    native = native_session(target, data, owner)
-    adapter = adapters.get(native.harness)
-    result = adapter.probe(ProbeRequest(native, timeout)) if adapter else None
+    budget = Budget(timeout)
+    last = None
     available, status = None, Activity.UNKNOWN
-    if result is not None and not isinstance(result, Unsupported):
-        available, status = result.available, result.status
+    for _attempt in range(2):
+        descriptor_captured = False
+        try:
+            budget.remaining()
+            data = read_registration(target)
+            last = data
+            descriptor_captured = True
+            entry = _proofs(target).get(_digest(data))
+            enrollment = entry_enrollment(target, data, entry)
+            owner, _ = owner_from_entry(data, entry)
+            native = native_session(target, data, owner, enrollment=enrollment)
+            adapter = adapters.get(native.harness)
+            state = verify(adapter, enrollment, budget) if enrollment is not None else None
+            if enrollment is None and supported(adapter):
+                available, status = None, Activity.UNKNOWN
+            elif enrollment is not None and state != ActivationState.CURRENT:
+                available, status = (
+                    (False, Activity.OFFLINE)
+                    if state == ActivationState.REVOKED
+                    else (None, Activity.UNKNOWN)
+                )
+            else:
+                result = (
+                    adapter.probe(ProbeRequest(native, budget.remaining())) if adapter else None
+                )
+                available, status = None, Activity.UNKNOWN
+                if (
+                    isinstance(result, ProbeResult)
+                    and isinstance(result.status, Activity)
+                    and (result.available is None or type(result.available) is bool)
+                ):
+                    available, status = result.available, result.status
+            budget.remaining()
+            after = read_pair(target)
+            if after[0] is not None:
+                last = after[0]
+            budget.remaining()
+            if _pair_equal((data, entry), after):
+                break
+            available, status = None, Activity.UNKNOWN
+        except FileNotFoundError:
+            available, status = None, Activity.UNKNOWN
+        except GitHarnessError as error:
+            if error.code == "invalid_registration" and not descriptor_captured:
+                raise
+            available, status = None, Activity.UNKNOWN
+            break
+        except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+            available, status = None, Activity.UNKNOWN
+            break
+    else:
+        available, status = None, Activity.UNKNOWN
+    if last is None:
+        raise GitHarnessError(
+            "uncertain_snapshot", "no complete valid registration snapshot", ExitCode.UNCERTAIN
+        )
+    data = last
+    native = native_session(target, data, enrollment=None)
+    if available is None:
+        status = Activity.UNKNOWN
     transports = [{"name": "native", "available": available}]
     if "tmux" in data:
         transports.append({"name": "tmux", "available": None})
-    return {
+    report = {
         "target": str(target.path),
         "agent_id": data["agent_id"],
         "harness": native.harness,
@@ -623,3 +805,8 @@ def check_registration(
         "timers": read_workers(target, "timers"),
         "history": HistoryStore(target, environment).status(),
     }
+
+    if time.monotonic() > budget.deadline:
+        report.update(available=None, status=str(Activity.UNKNOWN))
+        report["transports"][0]["available"] = None
+    return report

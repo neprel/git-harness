@@ -76,6 +76,9 @@ def guard(
     sources=(),
     expected_history=None,
 ) -> None:
+    from .activation import require_settled
+
+    require_settled(target)
     if registration(target) != data:
         raise failure("owner_changed", "target registration changed", ExitCode.CONFLICT)
     if expected_history is not None:
@@ -101,6 +104,13 @@ def guard(
         checked.add((native.harness, native.session_id))
     snapshot = store.snapshot() if store is not None else None
     candidates = list(sources)
+    from .activation import known_enrollments
+    from .history import SourceIdentity
+
+    candidates.extend(
+        SourceIdentity(value.owner.key.harness, value.owner.key.session_id)
+        for value in known_enrollments(target)
+    )
     if snapshot is not None:
         if snapshot.source is not None:
             candidates.append(snapshot.source)

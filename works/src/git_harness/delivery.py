@@ -9,6 +9,7 @@ from .errors import ExitCode
 from .session import RuntimeOwner, Target
 
 if TYPE_CHECKING:
+    from .activation import Enrollment
     from .harnesses.base import Harness
     from .tmux import TmuxTransport
 
@@ -59,6 +60,7 @@ def deliver(
     timeout: float,
     *,
     expected_owner: RuntimeOwner | None = None,
+    expected_enrollment: "Enrollment | None" = None,
     fallback: "TmuxTransport | None" = None,
 ) -> DeliveryResult:
     """Serialize against registration changes; never retry uncertain admission."""
@@ -81,11 +83,29 @@ def deliver(
         if adapter is None:
             return DeliveryResult(DeliveryStatus.UNSUPPORTED, "selected harness is unsupported")
         native = native_session(target, data, owner)
+        if (
+            expected_enrollment is not None
+            and native.enrollment != expected_enrollment
+            or expected_owner is not None
+            and native.enrollment is not None
+            and expected_enrollment is None
+        ):
+            return DeliveryResult(
+                DeliveryStatus.UNCERTAIN, "expected activation binding is missing or changed"
+            )
 
         def verify(expected_input: str | None = None):
             current = read_registration(target)
             actual, live = registered_owner(target, current)
             if current != data or actual != owner or live is not True:
+                return None
+            from .activation import require_current
+            from .errors import GitHarnessError
+
+            try:
+                if require_current(target, current, adapter, timeout) != native.enrollment:
+                    return None
+            except GitHarnessError:
                 return None
             result = adapter.probe(ProbeRequest(native, timeout, expected_input))
             return None if isinstance(result, Unsupported) else result

@@ -27,6 +27,8 @@ class Capabilities:
     tested_versions: tuple[str, ...] = ()
     # Verified session/runtime variables owned by this adapter, never auth/config.
     identity_environment: tuple[str, ...] = ()
+    # Optional neutral enrollment contract; native proof remains adapter-owned.
+    activation_ownership: bool = False
 
 
 @dataclass(frozen=True)

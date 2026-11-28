@@ -34,6 +34,7 @@ from .defaults import Environment
 from .errors import ExitCode, GitHarnessError
 
 if TYPE_CHECKING:
+    from .activation import Enrollment
     from .harnesses.base import Harness
     from .session import NativeSession, RuntimeOwner, Target
 
@@ -1629,6 +1630,7 @@ class SyncRequest:
     expected_owner: RuntimeOwner | None = None
     expected_source: SourceIdentity | None = None
     require_owner: bool = False
+    expected_enrollment: Enrollment | None = None
 
 
 @dataclass(frozen=True)
@@ -1676,7 +1678,9 @@ class SyncResult:
         }
 
 
-def _sync_guard(store: HistoryStore, data: dict | None, request: SyncRequest) -> None:
+def _sync_guard(
+    store: HistoryStore, data: dict | None, request: SyncRequest, adapters=None
+) -> None:
     from .session import read_registration, registered_owner
 
     actual = read_registration(store.target) if store.target.path.exists() else None
@@ -1693,6 +1697,21 @@ def _sync_guard(store: HistoryStore, data: dict | None, request: SyncRequest) ->
         current = SourceIdentity(actual["harness"], actual[actual["harness"]]["session_id"])
         if request.expected_source != current or not expected.agent_id:
             raise HistoryConflict("synchronization hook has no exact current owner")
+        from .activation import ActivationState, Budget, binding, runtime_owner, verify
+
+        enrolled = binding(store.target, actual)
+        if enrolled is not None:
+            if (
+                request.expected_enrollment != enrolled
+                or runtime_owner(enrolled) != expected
+                or verify(
+                    (adapters or {}).get(actual["harness"]), enrolled, Budget(request.timeout)
+                )
+                not in (ActivationState.CURRENT, ActivationState.REVOKED)
+            ):
+                raise HistoryConflict("synchronization callback has no exact enrolled binding")
+        elif request.expected_enrollment is not None:
+            raise HistoryConflict("synchronization callback binding is absent")
 
 
 class _Synchronization:
@@ -1743,7 +1762,7 @@ class _Synchronization:
                 self.warning(message)
 
     def guard(self) -> None:
-        _sync_guard(self.store, self.data, self.request)
+        _sync_guard(self.store, self.data, self.request, self.adapters)
 
     def adapter(self, harness: str):
         adapter = self.adapters.get(harness)
@@ -2037,6 +2056,15 @@ class _Synchronization:
         )
 
     def materialize(self, previous: SourceIdentity | None):
+        from .activation import require_settled
+
+        require_settled(self.store.target)
+        if self.request.expected_enrollment is not None:
+            raise GitHarnessError(
+                "unsupported",
+                "activation cleanup does not authorize native history materialization",
+                ExitCode.UNSUPPORTED,
+            )
         import subprocess
 
         from .harnesses.base import Unsupported, WriteHistoryRequest, WriteHistoryResult
@@ -2223,14 +2251,14 @@ def synchronize(
             "disabled",
             history_pin=pin,
         )
-    _sync_guard(store, data, request)
+    _sync_guard(store, data, request, adapters)
     context = (
         store.preview()
         if request.dry_run
         else store.writer(
             create=request.enable,
             timeout=request.timeout,
-            guard=lambda: _sync_guard(store, data, request),
+            guard=lambda: _sync_guard(store, data, request, adapters),
         )
     )
     with context as writer:

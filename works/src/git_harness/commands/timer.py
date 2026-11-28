@@ -4,6 +4,7 @@ import sys
 from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
+from ..activation import binding
 from ..defaults import DEFAULTS
 from ..errors import ExitCode, GitHarnessError
 from ..harnesses import HARNESSES
@@ -52,7 +53,8 @@ class TimerCommand:
         settings = settings_from_args(args)
         log_file = (args.launch_directory / args.log_file).absolute() if args.log_file else None
         target = resolve_target(args.target, args.launch_directory, args.environment)
-        owner, alive = registered_owner(target, read_registration(target))
+        data = read_registration(target)
+        owner, alive = registered_owner(target, data)
         if owner is None or alive is not True:
             raise GitHarnessError(
                 "owner_changed", "timer runtime ownership is unverified", ExitCode.CONFLICT
@@ -65,6 +67,7 @@ class TimerCommand:
             settings.configuration(),
             public_invocation(invocation),
             args.name,
+            enrollment=binding(target, data),
         )
         if args.background:
             child = tuple(value for value in invocation[1:] if value not in {"-b", "--background"})
@@ -86,6 +89,7 @@ class TimerCommand:
             timeout=args.timeout,
             bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
             quiet=args.quiet,
+            adapters=HARNESSES,
             log_file=log_file if args.worker_bootstrap is None else None,
         )
         return ExitCode.SUCCESS

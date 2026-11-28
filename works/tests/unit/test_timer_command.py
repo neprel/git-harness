@@ -54,7 +54,13 @@ def test_foreground_defaults_and_explicit_worker_options(command_target, workspa
         "unavailable_timeout": 600,
         "timeout": 15,
     }
-    assert kwargs == {"timeout": 15, "bootstrap": None, "quiet": False, "log_file": None}
+    assert kwargs == {
+        "timeout": 15,
+        "bootstrap": None,
+        "quiet": False,
+        "log_file": None,
+        "adapters": HARNESSES,
+    }
     assert (
         main(
             [

@@ -31,6 +31,7 @@ import psutil
 from .errors import ExitCode, GitHarnessError
 
 if TYPE_CHECKING:
+    from .activation import Enrollment
     from .harnesses.base import Harness, ProbeResult
     from .session import RuntimeOwner, Target
 
@@ -49,6 +50,7 @@ class WorkerSpec:
     configuration: Mapping
     command: tuple[str, ...]
     name: str | None = None
+    enrollment: Enrollment | None = None
 
 
 @dataclass(frozen=True)
@@ -97,6 +99,8 @@ def _fingerprint(spec: WorkerSpec) -> str:
         "kind": spec.kind,
         "configuration": configuration,
     }
+    if spec.enrollment is not None:
+        value["enrollment"] = asdict(spec.enrollment)
     return hashlib.sha256(
         json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
@@ -149,8 +153,13 @@ def worker_is_current(spec: WorkerSpec) -> bool:
     from .session import read_registration, registered_owner
 
     try:
-        owner, live = registered_owner(spec.target, read_registration(spec.target))
-        return owner == spec.owner and live is True
+        from .activation import binding
+
+        data = read_registration(spec.target)
+        owner, live = registered_owner(spec.target, data)
+        return (
+            owner == spec.owner and live is True and binding(spec.target, data) == spec.enrollment
+        )
     except (OSError, GitHarnessError):
         return False
 
@@ -219,10 +228,13 @@ class WorkerSession:
                 "unsupported", "trigger harness is unsupported", ExitCode.UNSUPPORTED
             )
         try:
+            from .activation import require_current
+
+            require_current(self.spec.target, data, adapter, self.timeout)
             state = adapter.probe(
                 ProbeRequest(native_session(self.spec.target, data, owner), self.timeout)
             )
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, subprocess.SubprocessError, GitHarnessError):
             state = ProbeResult(None, Activity.UNKNOWN, "availability check failed")
         self._current()
         if isinstance(state, Unsupported):
@@ -240,7 +252,12 @@ class WorkerSession:
         if state.available is not True or (state.status != Activity.IDLE and not state.safe_queue):
             return DeliveryResult(DeliveryStatus.DEFERRED, "session cannot safely accept input")
         result = deliver(
-            self.spec.target, message, self.adapters, self.timeout, expected_owner=self.spec.owner
+            self.spec.target,
+            message,
+            self.adapters,
+            self.timeout,
+            expected_owner=self.spec.owner,
+            expected_enrollment=self.spec.enrollment,
         )
         self._current()
         if result.status == DeliveryStatus.UNCERTAIN:
@@ -327,6 +344,17 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
             return "stale"
         if proof.get("state") != "running":
             return "unknown"
+        if "enrollment" in proof:
+            from .activation import enrollment_from_record, runtime_owner
+
+            enrolled = enrollment_from_record(proof["enrollment"])
+            if (
+                enrolled.owner.key.target != str(target.path)
+                or enrolled.owner.key.launch_directory != str(target.launch_directory)
+                or asdict(runtime_owner(enrolled)) != proof["owner"]
+                or enrolled.owner.agent_id != record.agent_id
+            ):
+                return "unknown"
         process = psutil.Process(record.pid)
         if process.create_time() != record.created_at or process.status() in {
             psutil.STATUS_ZOMBIE,
@@ -366,7 +394,7 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
             os.close(descriptor)
     except psutil.NoSuchProcess:
         return "stale"
-    except (OSError, psutil.Error, KeyError, TypeError, GitHarnessError):
+    except (OSError, psutil.Error, KeyError, TypeError, ValueError, GitHarnessError):
         return "unknown"
 
 
@@ -410,6 +438,8 @@ def worker(
     initialize: Callable[[], None],
     timeout: float = 15,
     bootstrap: Path | None = None,
+    *,
+    adapters: Mapping[str, Harness] | None = None,
 ) -> Iterator[tuple[WorkerRecord, bool]]:
     """Acquire and initialize before publishing; duplicate=True means do not run.
 
@@ -455,6 +485,15 @@ def worker(
                 raise GitHarnessError(
                     "owner_changed", "worker runtime ownership is unverified", ExitCode.CONFLICT
                 )
+            from .activation import require_current
+
+            if (
+                require_current(spec.target, data, (adapters or {}).get(data["harness"]), timeout)
+                != spec.enrollment
+            ):
+                raise GitHarnessError(
+                    "owner_changed", "worker lacks exact captured enrollment", ExitCode.CONFLICT
+                )
             if os.getpid() == owner.process.pid:
                 raise GitHarnessError(
                     "invalid_worker", "the harness process cannot register as a trigger"
@@ -493,6 +532,17 @@ def worker(
                         "ownership changed during worker initialization",
                         ExitCode.CONFLICT,
                     )
+                if (
+                    require_current(
+                        spec.target, current, (adapters or {}).get(current["harness"]), timeout
+                    )
+                    != spec.enrollment
+                ):
+                    raise GitHarnessError(
+                        "owner_changed",
+                        "worker enrollment changed during initialization",
+                        ExitCode.CONFLICT,
+                    )
                 process = psutil.Process()
                 record = WorkerRecord(
                     _unique_identifier(spec.target, spec.kind),
@@ -524,6 +574,11 @@ def worker(
                         "argv": process.cmdline(),
                         "fingerprint": fingerprint,
                         "owner": asdict(owner),
+                        **(
+                            {"enrollment": asdict(spec.enrollment)}
+                            if spec.enrollment is not None
+                            else {}
+                        ),
                     },
                 )
                 proof_published = True
@@ -591,9 +646,18 @@ def stop_workers(
     agent_id: str | None = None,
     session_id: str | None = None,
     expected_owner: RuntimeOwner | None = None,
+    expected_enrollment: Enrollment | None = None,
+    adapters: Mapping[str, Harness] | None = None,
 ) -> list[str]:
+    from .activation import ActivationState, Budget, binding, conflict, runtime_owner, verify
     from .session import mutation_lock, read_registration, registered_owner
 
+    budget = Budget(timeout)
+    if expected_enrollment is not None:
+        captured = runtime_owner(expected_enrollment)
+        if expected_owner is not None and captured != expected_owner:
+            raise conflict("callback owner disagrees with immutable enrollment")
+        expected_owner = captured
     stopped = []
     failures = []
     deadline = time.monotonic() + timeout
@@ -608,6 +672,22 @@ def stop_workers(
             raise GitHarnessError(
                 "owner_changed", "expected runtime no longer owns target", ExitCode.CONFLICT
             )
+        enrolled = binding(target, data)
+
+        def callback_proof():
+            if expected_owner is None:
+                return
+            if enrolled is not None:
+                if enrolled != expected_enrollment or verify(
+                    (adapters or {}).get(data["harness"]), enrolled, budget
+                ) not in (ActivationState.CURRENT, ActivationState.REVOKED):
+                    raise conflict("callback has no exact current or revoked captured enrollment")
+                if read_registration(target) != data or binding(target, data) != enrolled:
+                    raise conflict("callback binding changed during verification")
+            elif expected_enrollment is not None:
+                raise conflict("callback enrollment is absent")
+
+        callback_proof()
         selection = []
         for kind, selector in (("watchers", watcher), ("timers", timer)):
             if (watcher is not None or timer is not None) and selector is None:
@@ -620,7 +700,9 @@ def stop_workers(
                 failures.append(report["id"])
                 continue
             record = _record(report, kind)
-            if agent_id is not None and record.agent_id != agent_id:
+            if (agent_id is not None and record.agent_id != agent_id) or (
+                expected_owner is not None and record.agent_id != expected_owner.agent_id
+            ):
                 continue
             status = worker_status(target, record)
             if status == "unknown":
@@ -641,6 +723,13 @@ def stop_workers(
                     ):
                         failures.append(record.identifier)
                         continue
+                    callback_proof()
+                    if expected_enrollment is not None and proof.get("enrollment") != asdict(
+                        expected_enrollment
+                    ):
+                        raise conflict("callback worker enrollment differs from captured binding")
+                    if expected_owner is not None and proof.get("owner") != asdict(expected_owner):
+                        raise conflict("callback worker is not owned by its captured runtime")
                     process.terminate()  # psutil rechecks PID reuse before signaling.
                     process.wait(timeout=max(0, deadline - time.monotonic()))
                 except psutil.NoSuchProcess:
@@ -766,6 +855,7 @@ def run_foreground(
     log_file: Path | None = None,
     bootstrap: Path | None = None,
     quiet: bool = False,
+    adapters: Mapping[str, Harness] | None = None,
 ) -> WorkerRecord:
     """Run one initialized worker; Ctrl+C and caller exceptions release its lease.
 
@@ -780,7 +870,10 @@ def run_foreground(
             stack.enter_context(redirect_stdout(_Tee(sys.stdout, log)))
             stack.enter_context(redirect_stderr(_Tee(sys.stderr, log)))
         try:
-            with worker(spec, initialize, timeout, bootstrap) as (record, duplicate):
+            with worker(spec, initialize, timeout, bootstrap, adapters=adapters) as (
+                record,
+                duplicate,
+            ):
                 if not quiet:
                     print(
                         f"{spec.kind}: {record.identifier} {record.name or ''} PID {record.pid} "

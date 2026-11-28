@@ -1,0 +1,1229 @@
+"""Neutral exact-binding state, CAS, crash, snapshot and callback races."""
+
+import json
+import sys
+import uuid
+from dataclasses import replace
+from pathlib import Path
+
+import psutil
+import pytest
+
+from git_harness import activation as service
+from git_harness import session
+from git_harness.activation import (
+    ActivationInvocation,
+    ActivationKey,
+    ActivationState,
+    ResponderIdentity,
+)
+from git_harness.errors import GitHarnessError
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner, Target
+from tests.support.activation_harness import ActivationHarness
+
+
+@pytest.fixture
+def activation(workspace, processes):
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    process = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    target = Target(workspace.work / "agent.json", workspace.work)
+    adapter = ActivationHarness()
+
+    def native(token=None, sid="A", process=process):
+        key = ActivationKey(
+            str(target.path),
+            str(target.launch_directory),
+            adapter.name,
+            sid,
+            session.local_boot(),
+            service.namespace(),
+            process,
+            token or uuid.uuid4().hex,
+        )
+        responder = ResponderIdentity(
+            process, key.boot, key.namespace, "independent-test-responder"
+        )
+        invocation = ActivationInvocation(key, responder, uuid.uuid4().hex)
+        adapter.add(invocation)
+        return NativeSession(
+            adapter.name,
+            sid,
+            workspace.work,
+            owner=RuntimeOwner("", process, "native-placeholder"),
+            invocation=invocation,
+        )
+
+    return target, adapter, native
+
+
+def register(target, adapter, native):
+    return session.register(target, native, adapter, 2, adapters={adapter.name: adapter})
+
+
+def test_final_enrollment_and_repeated_init_preserve_committed_tuple(activation):
+    target, adapter, native = activation
+    current = native()
+    data = register(target, adapter, current)
+    enrolled = service.binding(target, data)
+    assert enrolled.owner.agent_id == data["agent_id"]
+    assert enrolled.owner.runtime_id != current.owner.runtime_id
+    assert enrolled.owner.key == current.invocation.key
+    assert not service.intent_path(target).exists()
+    assert register(target, adapter, current) == data
+    assert len([r for op, r in adapter.requests if op == "enroll"]) == 1
+    assert len({r.challenge for _, r in adapter.requests}) == len(adapter.requests)
+    assert service.known_enrollments(target) == (enrolled,)
+    assert (target.runtime_directory / "owners.json").stat().st_mode & 0o077 == 0
+
+
+@pytest.mark.parametrize("state", [ActivationState.CURRENT, ActivationState.UNKNOWN])
+def test_same_process_other_activation_requires_positive_old_revocation(activation, state):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    new = native(sid="B")
+    adapter.states[old.invocation.key] = state
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, new)
+    assert session.read_registration(target) == first
+    assert not service.intent_path(target).exists()
+
+
+def test_revocation_allows_exact_same_process_fresh_label_and_retains_writers(activation):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    second = register(target, adapter, native(sid="B"))
+    assert second["agent_id"] != first["agent_id"]
+    assert {e.owner.key.session_id for e in service.known_enrollments(target)} == {"A", "B"}
+    assert service.binding(target, first).owner.agent_id == first["agent_id"]
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, old)
+
+
+def test_unproved_and_manual_enrollment_refused_before_intent(activation):
+    target, adapter, native = activation
+    current = native()
+    for value in [
+        replace(current, invocation=None),
+        replace(current, invocation=replace(current.invocation, invocation_id="forged")),
+    ]:
+        with pytest.raises(GitHarnessError):
+            register(target, adapter, value)
+        assert not target.path.exists() and not service.intent_path(target).exists()
+
+
+def test_ambiguous_ack_retains_one_exact_intent_and_retry_reuses_it(activation):
+    target, adapter, native = activation
+    current = native()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    pending = service._read_intent(target)
+    assert pending is not None and not target.path.exists()
+    enrolled = service.enrollment_from_record(pending["enrollment"])
+    adapter.bad_ack = False
+    data = register(target, adapter, current)
+    assert service.binding(target, data) == enrolled
+    assert len({request.enrollment for op, request in adapter.requests if op == "enroll"}) == 1
+
+
+def test_unknown_intent_cannot_be_reassigned_to_new_native_sid(activation):
+    target, adapter, native = activation
+    current = native()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    before = service.intent_path(target).read_bytes()
+    adapter.bad_ack = False
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, native(sid="other"))
+    assert service.intent_path(target).read_bytes() == before
+
+
+@pytest.mark.parametrize("boundary", ["intent", "proofs", "descriptor", "committed", "unlink"])
+def test_crash_each_durable_boundary_recovers_one_enrollment(activation, monkeypatch, boundary):
+    target, adapter, native = activation
+    current = native()
+    original_write, original_unlink = service._write, Path.unlink
+    crashed = False
+
+    def write(path, value):
+        nonlocal crashed
+        original_write(path, value)
+        reached = (
+            "proofs"
+            if path.name == "owners.json"
+            else "descriptor"
+            if path == target.path
+            else "committed"
+            if value.get("phase") == "committed"
+            else "intent"
+        )
+        if reached == boundary and not crashed:
+            crashed = True
+            raise OSError("simulated process loss after durable boundary")
+
+    def unlink(path, *args, **kwargs):
+        nonlocal crashed
+        original_unlink(path, *args, **kwargs)
+        if path == service.intent_path(target) and boundary == "unlink" and not crashed:
+            crashed = True
+            raise OSError("simulated loss after intent unlink")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(service, "_write", write)
+        patch.setattr(Path, "unlink", unlink)
+        with pytest.raises(OSError):
+            register(target, adapter, current)
+    assert crashed
+    pending = service._read_intent(target)
+    expected = (
+        service.enrollment_from_record(pending["enrollment"])
+        if pending
+        else service.binding(target, session.read_registration(target))
+    )
+    result = register(target, adapter, current)
+    assert service.binding(target, result) == expected
+    assert not service.intent_path(target).exists()
+    assert {r.enrollment for op, r in adapter.requests if op == "enroll"} == {expected}
+
+
+def test_lost_commit_reply_recognized_without_current_native_view(activation, monkeypatch):
+    target, adapter, native = activation
+    current = native()
+    original = service._retire_committed
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            service, "_retire_committed", lambda *a: (_ for _ in ()).throw(OSError("lost reply"))
+        )
+        with pytest.raises(OSError):
+            register(target, adapter, current)
+    expected = session.read_registration(target)
+    adapter.states[current.invocation.key] = ActivationState.UNKNOWN
+    assert service.recover(target, {adapter.name: adapter}, 2) == expected
+    assert not service.intent_path(target).exists()
+    assert len([r for op, r in adapter.requests if op == "enroll"]) == 1
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert original is not None
+
+
+def test_recovery_never_bootstraps_ambiguous_or_absent_enrollment(activation, monkeypatch):
+    target, adapter, native = activation
+    current = native()
+    original = service._write
+
+    def persist_then_crash(path, value):
+        original(path, value)
+        raise OSError("before native enrollment")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(service, "_write", persist_then_crash)
+        with pytest.raises(OSError):
+            register(target, adapter, current)
+    before = service.intent_path(target).read_bytes()
+    with pytest.raises(GitHarnessError):
+        service.recover(target, {adapter.name: adapter}, 2)
+    assert service.intent_path(target).read_bytes() == before
+    assert not target.path.exists()
+    assert not [r for op, r in adapter.requests if op == "enroll"]
+    assert register(target, adapter, current)["agent_id"]
+
+
+def test_replayed_challenge_cannot_authorize_next_verification(activation):
+    target, adapter, native = activation
+    current = native()
+    register(target, adapter, current)
+    adapter.replay = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+
+
+@pytest.mark.parametrize("mutation", ["descriptor", "predecessor_proof", "staged_proof"])
+def test_intent_cas_rejects_foreign_pair_without_repair(activation, mutation):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    current = native(sid="B")
+
+    def corrupt(request):
+        if mutation == "descriptor":
+            session.atomic_json(target.path, {**first, "agent_id": "foreign"})
+        else:
+            raw = json.loads((target.runtime_directory / "owners.json").read_text())
+            digest = session._digest(first)
+            if mutation == "predecessor_proof":
+                raw["entries"][digest]["owner"]["runtime_id"] = "foreign"
+            else:
+                pending = service._read_intent(target)
+                raw["entries"][pending["descriptor_digest"]] = {"foreign": "proof"}
+            session.atomic_json(target.runtime_directory / "owners.json", raw)
+        adapter.before_enroll = None
+
+    adapter.before_enroll = corrupt
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert service.intent_path(target).exists()
+    frozen = (
+        target.path.read_bytes(),
+        (target.runtime_directory / "owners.json").read_bytes(),
+        service.intent_path(target).read_bytes(),
+    )
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert frozen == (
+        target.path.read_bytes(),
+        (target.runtime_directory / "owners.json").read_bytes(),
+        service.intent_path(target).read_bytes(),
+    )
+
+
+def test_staging_unrelated_owner_entry_does_not_break_exact_entry_cas(activation):
+    target, adapter, native = activation
+    old = native()
+    register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+
+    def add_unrelated(request):
+        raw = json.loads((target.runtime_directory / "owners.json").read_text())
+        raw["entries"]["a" * 64] = {"unrelated": "staged"}
+        session.atomic_json(target.runtime_directory / "owners.json", raw)
+        adapter.before_enroll = None
+
+    adapter.before_enroll = add_unrelated
+    new = register(target, adapter, native(sid="B"))
+    assert service.binding(target, new).owner.key.session_id == "B"
+    assert session._proofs(target)["a" * 64] == {"unrelated": "staged"}
+
+
+def test_transition_after_proof_staging_prevents_descriptor_publication(activation):
+    target, adapter, native = activation
+    current = native()
+    verifications = 0
+
+    def retire_at_final(request):
+        nonlocal verifications
+        verifications += 1
+        if verifications == 2:
+            adapter.retire(current.invocation.key)
+
+    adapter.before_verify = retire_at_final
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert not target.path.exists()
+    pending = service._read_intent(target)
+    assert pending["descriptor_digest"] in session._proofs(target)
+    adapter.before_verify = None
+    service.recover(target, {adapter.name: adapter}, 2)
+    assert not service.intent_path(target).exists()
+    assert pending["descriptor_digest"] not in session._proofs(target)
+    assert service.known_enrollments(target)[0].owner.key == current.invocation.key
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+
+
+def test_exact_dead_uncommitted_native_can_abort_without_native_response(activation, processes):
+    target, adapter, native = activation
+    current = native()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    process = psutil.Process(current.owner.process.pid)
+    process.terminate()
+    process.wait(timeout=2)
+    assert service.recover(target, {adapter.name: adapter}, 2) is None
+    assert not target.path.exists() and not service.intent_path(target).exists()
+    assert service.known_enrollments(target)[0].owner.key == current.invocation.key
+
+
+@pytest.mark.parametrize("status", ["running", "unknown"])
+def test_revoked_predecessor_with_live_or_uncertain_triggers_blocks_init(
+    activation, monkeypatch, status
+):
+    from git_harness import processes
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    monkeypatch.setattr(processes, "read_workers", lambda *a: [{"status": status}])
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, native(sid="B"))
+    assert session.read_registration(target) == first and not service.intent_path(target).exists()
+
+
+def test_distinct_live_process_not_authorized_by_old_revocation(activation, processes):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, native(sid="B", process=identity))
+    assert session.read_registration(target) == first
+
+
+def test_native_transition_after_observation_is_not_continuing_availability(
+    activation, monkeypatch
+):
+    target, adapter, native = activation
+    current = native()
+    write = service._write
+
+    def publish_then_retire(path, value):
+        if path == target.path:
+            adapter.retire(current.invocation.key)
+        write(path, value)
+
+    monkeypatch.setattr(service, "_write", publish_then_retire)
+    data = register(target, adapter, current)
+    assert session.read_registration(target) == data
+    report = session.check_registration(target, {adapter.name: adapter}, 1)
+    assert report["available"] is False and report["status"] == "offline"
+
+
+def test_check_is_read_only_and_unknown_does_not_repair_pending_intent(activation):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    adapter.before_enroll = lambda request: setattr(adapter, "bad_ack", True)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, native(sid="B"))
+    assert service.intent_path(target).exists()
+    before = {p: p.read_bytes() for p in target.path.parent.rglob("*") if p.is_file()}
+    report = session.check_registration(target, {adapter.name: adapter}, 1)
+    assert report["agent_id"] == first["agent_id"] and report["available"] is None
+    after = {p: p.read_bytes() for p in target.path.parent.rglob("*") if p.is_file()}
+    assert before == after
+
+
+def test_check_discards_native_result_when_matching_owner_entry_changes_twice(activation):
+    target, adapter, native = activation
+    current = native()
+    data = register(target, adapter, current)
+    calls = 0
+
+    def change_proof(request):
+        nonlocal calls
+        calls += 1
+        raw = json.loads((target.runtime_directory / "owners.json").read_text())
+        proof = raw["entries"][session._digest(data)]
+        proof["owner"]["runtime_id"] = f"changed-{calls}"
+        proof["activation"]["enrollment"]["owner"]["runtime_id"] = f"changed-{calls}"
+        session.atomic_json(target.runtime_directory / "owners.json", raw)
+
+    adapter.before_verify = change_proof
+    report = session.check_registration(target, {adapter.name: adapter}, 1)
+    assert report["agent_id"] == data["agent_id"] and report["available"] is None
+    assert report["status"] == "unknown" and calls == 2
+
+
+def test_no_valid_snapshot_has_distinct_uncertain_error(activation, monkeypatch):
+    target, adapter, native = activation
+    register(target, adapter, native())
+    monkeypatch.setattr(
+        session, "read_registration", lambda *a: (_ for _ in ()).throw(FileNotFoundError())
+    )
+    with pytest.raises(GitHarnessError) as error:
+        session.check_registration(target, {adapter.name: adapter}, 1)
+    assert error.value.code == "uncertain_snapshot" and error.value.exit_code == 5
+
+
+def test_stale_callback_cannot_stop_or_borrow_new_same_sid_owner(activation, monkeypatch):
+    from git_harness import processes
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    frozen = service.binding(target, first)
+    adapter.retire(old.invocation.key)
+    new = register(target, adapter, native())
+    latest = service.binding(target, new)
+    monkeypatch.setattr(
+        processes, "read_workers", lambda *a: pytest.fail("stale callback enumerated workers")
+    )
+    for owner in [service.runtime_owner(frozen), service.runtime_owner(latest)]:
+        with pytest.raises(GitHarnessError):
+            processes.stop_workers(
+                target,
+                1,
+                expected_owner=owner,
+                expected_enrollment=frozen,
+                adapters={adapter.name: adapter},
+            )
+    # A callback without an immutable binding cannot substitute today's RuntimeOwner either.
+    with pytest.raises(GitHarnessError):
+        processes.stop_workers(
+            target,
+            1,
+            expected_owner=service.runtime_owner(latest),
+            adapters={adapter.name: adapter},
+        )
+    assert session.read_registration(target) == new
+
+
+def test_manual_stop_verified_worker_survives_unknown_native_endpoint(
+    activation, processes, monkeypatch
+):
+    from dataclasses import asdict
+
+    from git_harness import processes as workers
+
+    target, adapter, native = activation
+    current = native()
+    data = register(target, adapter, current)
+    enrollment = service.binding(target, data)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    live = psutil.Process(child.pid)
+    record = workers.WorkerRecord(
+        uuid.uuid4().hex,
+        "timers",
+        child.pid,
+        live.create_time(),
+        data["agent_id"],
+        str(target.launch_directory),
+        ("git-harness", "timer"),
+    )
+    proof = {
+        "argv": live.cmdline(),
+        "owner": asdict(service.runtime_owner(enrollment)),
+        "enrollment": asdict(enrollment),
+    }
+    removed = []
+    monkeypatch.setattr(
+        workers,
+        "read_workers",
+        lambda t, k: (
+            [{"id": record.identifier, "status": "running", **record.public()}]
+            if k == "timers"
+            else []
+        ),
+    )
+    monkeypatch.setattr(workers, "worker_status", lambda *a: "running")
+    monkeypatch.setattr(workers, "_load", lambda *a: proof)
+    monkeypatch.setattr(workers, "_remove", lambda t, r: removed.append(r.identifier))
+    adapter.states[current.invocation.key] = ActivationState.UNKNOWN
+    with pytest.raises(GitHarnessError):
+        workers.stop_workers(
+            target, 1, expected_enrollment=enrollment, adapters={adapter.name: adapter}
+        )
+    assert child.poll() is None and not removed
+    native_checks = len(adapter.requests)
+    assert workers.stop_workers(
+        target, 2, timer=record.identifier, adapters={adapter.name: adapter}
+    ) == [record.identifier]
+    assert len(adapter.requests) == native_checks and removed == [record.identifier]
+    assert session.process_alive(current.owner.process) is True
+
+
+def test_trigger_initialization_transition_cannot_publish_worker(activation):
+    from git_harness.processes import WorkerSpec, worker
+
+    target, adapter, native = activation
+    current = native()
+    data = register(target, adapter, current)
+    spec = WorkerSpec(
+        target,
+        "timers",
+        service.runtime_owner(service.binding(target, data)),
+        {"every": 60},
+        ("git-harness", "timer", "--every", "1m"),
+        enrollment=service.binding(target, data),
+    )
+    with (
+        pytest.raises(GitHarnessError),
+        worker(
+            spec, lambda: adapter.retire(current.invocation.key), adapters={adapter.name: adapter}
+        ),
+    ):
+        pytest.fail("revoked initialization entered run phase")
+    assert not list(target.path.parent.glob("timers/*.pid"))
+    assert not list((target.runtime_directory / "workers").glob("*.json"))
+
+
+def test_native_transition_after_worker_observation_still_blocks_owner_replacement(activation):
+    from git_harness.processes import WorkerSpec, read_workers, worker
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    spec = WorkerSpec(
+        target,
+        "timers",
+        service.runtime_owner(service.binding(target, first)),
+        {"every": 60},
+        ("git-harness", "timer", "--every", "1m"),
+        enrollment=service.binding(target, first),
+    )
+    with worker(spec, lambda: None, adapters={adapter.name: adapter}) as (record, duplicate):
+        assert not duplicate and read_workers(target, "timers")[0]["status"] == "running"
+        adapter.retire(old.invocation.key)
+        candidate = native(sid="B")
+        with pytest.raises(GitHarnessError):
+            register(target, adapter, candidate)
+        assert session.read_registration(target) == first
+    assert register(target, adapter, candidate)["agent_id"] != first["agent_id"]
+
+
+def test_check_uses_one_total_budget_not_one_per_attempt(activation, fake_clock, monkeypatch):
+    target, adapter, native = activation
+    data = register(target, adapter, native())
+    monkeypatch.setattr(service.time, "monotonic", fake_clock.monotonic)
+    adapter.before_verify = lambda request: fake_clock.advance(2)
+    before = len(adapter.requests)
+    result = session.check_registration(target, {adapter.name: adapter}, 1)
+    assert result["agent_id"] == data["agent_id"] and result["available"] is None
+    assert len(adapter.requests) == before + 1
+
+
+def test_check_without_complete_snapshot_writes_only_uncertain_error(
+    activation, monkeypatch, capsys
+):
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+
+    target, adapter, native = activation
+    register(target, adapter, native())
+    monkeypatch.setitem(HARNESSES, adapter.name, adapter)
+    monkeypatch.setattr(
+        session, "read_registration", lambda *a: (_ for _ in ()).throw(FileNotFoundError())
+    )
+    assert main(["check", "--target", str(target.path), "--json"]) == 5
+    captured = capsys.readouterr()
+    assert captured.out == "" and captured.err.startswith("uncertain_snapshot:")
+
+
+@pytest.mark.parametrize("quiet", [False, True])
+def test_enrollment_helper_reply_contains_exact_committed_transaction(
+    activation, monkeypatch, capsys, quiet
+):
+    import io
+
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import DiscoverResult
+
+    target, adapter, native = activation
+    current = native()
+    monkeypatch.setitem(HARNESSES, adapter.name, adapter)
+    monkeypatch.setattr(
+        adapter, "discover", lambda request: DiscoverResult(current, ("verified origin",))
+    )
+    monkeypatch.setattr(sys, "stdin", io.StringIO("{}"))
+    assert (
+        main(
+            [
+                "init",
+                "--target",
+                str(target.path),
+                "--harness",
+                adapter.name,
+                "--hook",
+                adapter.name,
+                "--no-tmux",
+                *(["--quiet"] if quiet else []),
+            ]
+        )
+        == 0
+    )
+    result = json.loads(capsys.readouterr().out)
+    committed = service.binding(target, result["descriptor"])
+    assert service.enrollment_from_record(result["enrollment"]) == committed
+    assert result["invocation_id"] == current.invocation.invocation_id
+
+
+@pytest.mark.parametrize("corrupt", [b"{", b'{"version":2}', b'{"version":1,"version":1}', b"[]"])
+def test_malformed_intent_is_retained_without_repair(activation, corrupt):
+    target, adapter, native = activation
+    current = native()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    service.intent_path(target).write_bytes(corrupt)
+    adapter.bad_ack = False
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert service.intent_path(target).read_bytes() == corrupt and not target.path.exists()
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "foreign-target",
+        "foreign-launch",
+        "foreign-boot",
+        "foreign-namespace",
+        "wrong-process",
+        "wrong-responder",
+    ],
+)
+def test_invocation_fields_are_bound_before_authorization_or_enrollment(activation, change):
+    target, adapter, native = activation
+    current = native()
+    invocation = current.invocation
+    if change == "wrong-responder":
+        responder = replace(invocation.responder, namespace="foreign")
+        invocation = replace(invocation, responder=responder)
+    else:
+        values = {
+            "foreign-target": {"target": str(target.path.parent / "other.json")},
+            "foreign-launch": {"launch_directory": str(target.launch_directory.parent)},
+            "foreign-boot": {"boot": "os-boot-v1:" + "a" * 64},
+            "foreign-namespace": {"namespace": "foreign"},
+            "wrong-process": {"process": ProcessIdentity(current.owner.process.pid, 0)},
+        }
+        invocation = replace(invocation, key=replace(invocation.key, **values[change]))
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, replace(current, invocation=invocation))
+    assert not adapter.enrollments and not service.intent_path(target).exists()
+
+
+def test_native_authorizer_failure_and_foreign_challenge_do_not_create_intent(activation):
+    from git_harness.activation import InvocationResult
+
+    target, adapter, native = activation
+    current = native()
+    adapter.authorize_activation = lambda request: InvocationResult(
+        request.invocation, "replayed", True
+    )
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert not service.intent_path(target).exists()
+    adapter.authorize_activation = lambda request: (_ for _ in ()).throw(OSError())
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert not adapter.enrollments
+
+
+def test_capacity_exhaustion_refuses_before_native_enrollment(activation, monkeypatch):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    calls = len([r for op, r in adapter.requests if op == "enroll"])
+    monkeypatch.setattr(
+        service, "MAX_FILE", (target.runtime_directory / "owners.json").stat().st_size + 100
+    )
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, native(sid="B"))
+    assert session.read_registration(target) == first
+    assert len([r for op, r in adapter.requests if op == "enroll"]) == calls
+    assert not service.intent_path(target).exists()
+
+
+def test_reused_activation_token_cannot_enroll_under_another_sid(activation):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, native(token=old.invocation.key.token, sid="B"))
+    assert session.read_registration(target) == first
+
+
+@pytest.mark.parametrize("mutation", ["malformed", "public", "version", "mismatched-proof"])
+def test_uncertain_owner_proof_returns_captured_descriptor_without_native_result(
+    activation, mutation
+):
+    target, adapter, native = activation
+    data = register(target, adapter, native())
+    path = target.runtime_directory / "owners.json"
+    if mutation == "malformed":
+        path.write_bytes(b"{")
+    elif mutation == "public":
+        path.chmod(0o644)
+    else:
+        raw = json.loads(path.read_text())
+        if mutation == "version":
+            raw["version"] = 2
+        else:
+            raw["entries"][session._digest(data)]["activation"]["enrollment"]["owner"][
+                "agent_id"
+            ] = "foreign"
+        session.atomic_json(path, raw)
+    before = len(adapter.requests)
+    report = session.check_registration(target, {adapter.name: adapter}, 1)
+    assert report["agent_id"] == data["agent_id"] and report["available"] is None
+    assert report["status"] == "unknown" and len(adapter.requests) == before
+
+
+def test_stable_malformed_descriptor_keeps_existing_validation_error(activation):
+    target, adapter, native = activation
+    register(target, adapter, native())
+    target.path.write_bytes(b"{")
+    with pytest.raises(GitHarnessError) as error:
+        session.check_registration(target, {adapter.name: adapter}, 1)
+    assert error.value.code == "invalid_registration" and error.value.exit_code == 2
+
+
+@pytest.mark.parametrize("phase", ["aborted", "proof-removal", "retired-unlink"])
+def test_terminal_abort_crash_recovery_preserves_predecessor_and_retired_identity(
+    activation, monkeypatch, phase
+):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    new = native(sid="B")
+    adapter.before_enroll = lambda request: setattr(adapter, "bad_ack", True)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, new)
+    pending = service._read_intent(target)
+    assert pending is not None
+    adapter.before_enroll = None
+    adapter.bad_ack = False
+    adapter.retire(new.invocation.key)
+    write, unlink = service._write, Path.unlink
+
+    def fail_write(path, value):
+        write(path, value)
+        if (phase == "aborted" and value.get("phase") == "aborted") or (
+            phase == "proof-removal" and path.name == "owners.json"
+        ):
+            raise OSError("interrupted terminal abort")
+
+    def fail_unlink(path, *args, **kwargs):
+        unlink(path, *args, **kwargs)
+        if phase == "retired-unlink" and path == service.intent_path(target):
+            raise OSError("interrupted abort retirement")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(service, "_write", fail_write)
+        patch.setattr(Path, "unlink", fail_unlink)
+        with pytest.raises(OSError):
+            service.recover(target, {adapter.name: adapter}, 2)
+    assert session.read_registration(target) == first
+    service.recover(target, {adapter.name: adapter}, 2)
+    assert not service.intent_path(target).exists()
+    assert pending["descriptor_digest"] not in session._proofs(target)
+    assert any(e.owner.key == new.invocation.key for e in service.known_enrollments(target))
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, new)
+
+
+def test_launch_guard_does_not_treat_old_view_revocation_as_writer_inactivity(activation):
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.launch import guard
+
+    target, adapter, native = activation
+    old = native()
+    register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    new = register(target, adapter, native(sid="B"))
+    # Retain both native backends even after their frontend OS process becomes unavailable.
+    original_owner = session.registered_owner
+    seen = []
+    from unittest.mock import patch
+
+    def backend_probe(request):
+        seen.append(request.session.session_id)
+        return ProbeResult(
+            request.session.session_id == "A",
+            Activity.BUSY if request.session.session_id == "A" else Activity.OFFLINE,
+            "logical backend",
+        )
+
+    adapter.probe = backend_probe
+    with (
+        patch("git_harness.launch.registered_owner", lambda *a: (None, False)),
+        pytest.raises(GitHarnessError) as error,
+    ):
+        guard(target, new, {adapter.name: adapter}, 2)
+    assert error.value.code == "live_owner" and seen == ["B", "A"]
+    assert original_owner(target, new)[1] is True
+
+
+def test_check_retries_one_changed_pair_and_reports_only_new_binding(activation):
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    new = native(sid="B")
+    published = []
+
+    def switch(request):
+        adapter.before_verify = None
+        adapter.retire(old.invocation.key)
+        published.append(register(target, adapter, new))
+
+    adapter.before_verify = switch
+    seen = []
+
+    def activity(request):
+        seen.append(request.session.enrollment)
+        return ProbeResult(True, Activity.BUSY, "current exact binding")
+
+    adapter.probe = activity
+    report = session.check_registration(target, {adapter.name: adapter}, 2)
+    assert published and report["agent_id"] == published[0]["agent_id"] != first["agent_id"]
+    assert (
+        report["session_id"] == "B" and report["status"] == "busy" and report["available"] is True
+    )
+    assert seen == [service.binding(target, published[0])]
+
+
+@pytest.mark.parametrize("state", [ActivationState.CURRENT, ActivationState.REVOKED])
+def test_matching_captured_callback_may_stop_only_its_verified_worker(
+    activation, processes, monkeypatch, state
+):
+    from dataclasses import asdict
+
+    from git_harness import processes as workers
+
+    target, adapter, native = activation
+    current = native()
+    data = register(target, adapter, current)
+    enrolled = service.binding(target, data)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    live = psutil.Process(child.pid)
+    owned = workers.WorkerRecord(
+        uuid.uuid4().hex,
+        "timers",
+        child.pid,
+        live.create_time(),
+        data["agent_id"],
+        str(target.launch_directory),
+        ("git-harness", "timer"),
+    )
+    foreign = replace(owned, identifier=uuid.uuid4().hex, agent_id="different-owner")
+    reports = [{"id": r.identifier, "status": "running", **r.public()} for r in [foreign, owned]]
+    removed = []
+    monkeypatch.setattr(workers, "read_workers", lambda t, k: reports if k == "timers" else [])
+    monkeypatch.setattr(workers, "worker_status", lambda *a: "running")
+    monkeypatch.setattr(
+        workers,
+        "_load",
+        lambda path: {
+            "argv": live.cmdline(),
+            "owner": asdict(service.runtime_owner(enrolled)),
+            "enrollment": asdict(enrolled),
+        },
+    )
+    monkeypatch.setattr(workers, "_remove", lambda t, r: removed.append(r.identifier))
+    adapter.states[current.invocation.key] = state
+    assert workers.stop_workers(
+        target, 2, expected_enrollment=enrolled, adapters={adapter.name: adapter}
+    ) == [owned.identifier]
+    assert removed == [owned.identifier] and session.process_alive(current.owner.process) is True
+
+
+def test_user_stop_does_not_retire_unknown_activation_or_release_pending_intent(activation):
+    from git_harness.processes import stop_workers
+
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    candidate = native(sid="B")
+    adapter.before_enroll = lambda request: setattr(adapter, "bad_ack", True)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, candidate)
+    adapter.before_enroll = None
+    adapter.bad_ack = False
+    adapter.states[candidate.invocation.key] = ActivationState.UNKNOWN
+    before = service.intent_path(target).read_bytes()
+    assert stop_workers(target, 1, adapters={adapter.name: adapter}) == []
+    with pytest.raises(GitHarnessError):
+        service.recover(target, {adapter.name: adapter}, 1)
+    assert (
+        service.intent_path(target).read_bytes() == before
+        and session.read_registration(target) == first
+    )
+
+
+def test_enrollment_ack_must_match_complete_owner_responder_transaction(activation):
+    target, adapter, native = activation
+    current = native()
+    original = adapter.enroll_activation
+
+    def forged(request):
+        result = original(request)
+        wrong = replace(
+            request.enrollment, responder=replace(request.enrollment.responder, identity="forged")
+        )
+        return replace(result, enrollment=wrong)
+
+    adapter.enroll_activation = forged
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert not target.path.exists() and service.intent_path(target).exists()
+
+
+def test_symlink_intent_and_nonprivate_file_never_authorize_repair(activation):
+    target, adapter, native = activation
+    current = native()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    path = service.intent_path(target)
+    raw = path.read_bytes()
+    path.chmod(0o644)
+    adapter.bad_ack = False
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert path.read_bytes() == raw
+    saved = path.with_name("foreign-intent.json")
+    path.rename(saved)
+    path.symlink_to(saved)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert path.is_symlink() and saved.read_bytes() == raw and not target.path.exists()
+
+
+def test_pending_endpoint_change_cannot_retarget_existing_transaction(activation):
+    target, adapter, native = activation
+    current = native()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    raw = service.intent_path(target).read_bytes()
+    adapter.bad_ack = False
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, replace(current, endpoints={"socket": "/foreign"}))
+    assert service.intent_path(target).read_bytes() == raw and not target.path.exists()
+
+
+def test_optional_capability_does_not_override_legacy_live_owner_guard(activation, fake_harness):
+    target, adapter, native = activation
+    old = native()
+    legacy = replace(old, invocation=None)
+    first = session.register(target, legacy, fake_harness, 1)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, native(sid="B"))
+    assert session.read_registration(target) == first
+
+
+def test_builtin_adapters_do_not_advertise_enrollment_from_contract_tests():
+    from git_harness.harnesses import HARNESSES
+
+    assert all(not service.supported(adapter) for adapter in HARNESSES.values())
+
+
+def test_positive_retired_abort_needs_no_guess_about_predecessor_current_state(activation):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    new = native(sid="B")
+    adapter.before_enroll = lambda request: setattr(adapter, "bad_ack", True)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, new)
+    assert service.intent_path(target).exists()
+    adapter.before_enroll = None
+    adapter.bad_ack = False
+    adapter.states[old.invocation.key] = ActivationState.UNKNOWN
+    adapter.retire(new.invocation.key)
+    service.recover(target, {adapter.name: adapter}, 1)
+    assert session.read_registration(target) == first and not service.intent_path(target).exists()
+
+
+def test_uncommitted_enrollment_blocks_native_launch_even_without_descriptor(activation):
+    from git_harness.history import HistoryStore
+    from git_harness.launch import prepare
+
+    target, adapter, native = activation
+    current = native()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert not target.path.exists() and service.intent_path(target).exists()
+    adapter.bad_ack = False
+    with pytest.raises(GitHarnessError) as error:
+        prepare(
+            target,
+            HistoryStore(target),
+            {adapter.name: adapter},
+            {},
+            adapter.name,
+            1,
+            preview=True,
+            warning=lambda m: None,
+        )
+    assert error.value.code == "uncertain_owner"
+    assert not target.path.exists() and service.intent_path(target).exists()
+
+
+def test_hook_history_guard_requires_frozen_binding_and_fresh_native_verification(activation):
+    from git_harness.history import (
+        HistoryConflict,
+        HistoryStore,
+        SourceIdentity,
+        SyncRequest,
+        _sync_guard,
+    )
+
+    target, adapter, native = activation
+    current = native()
+    data = register(target, adapter, current)
+    enrolled = service.binding(target, data)
+    request = SyncRequest(
+        1,
+        expected_owner=service.runtime_owner(enrolled),
+        expected_source=SourceIdentity("fake", "A"),
+        require_owner=True,
+    )
+    with pytest.raises(HistoryConflict):
+        _sync_guard(HistoryStore(target), data, request, {"fake": adapter})
+    request = replace(request, expected_enrollment=enrolled)
+    _sync_guard(HistoryStore(target), data, request, {"fake": adapter})
+    adapter.states[current.invocation.key] = ActivationState.UNKNOWN
+    with pytest.raises(HistoryConflict):
+        _sync_guard(HistoryStore(target), data, request, {"fake": adapter})
+
+
+def test_native_callback_cannot_replace_pending_intent_during_enrollment(activation):
+    target, adapter, native = activation
+    current = native()
+    foreign = []
+
+    def swap_intent(request):
+        raw = service._read_intent(target)
+        raw["invocation"]["invocation_id"] = "foreign-invocation"
+        session.atomic_json(service.intent_path(target), raw)
+        foreign.append(service.intent_path(target).read_bytes())
+
+    adapter.before_enroll = swap_intent
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert not target.path.exists()
+    assert service.intent_path(target).read_bytes() == foreign[0]
+    assert not (target.runtime_directory / "owners.json").exists()
+
+
+@pytest.mark.parametrize("kind", ["public-directory", "symlink-directory"])
+def test_unsafe_existing_runtime_is_refused_without_chmod_or_write(activation, kind):
+    target, adapter, native = activation
+    current = native()
+    path = target.runtime_directory
+    if kind == "public-directory":
+        path.mkdir(mode=0o755)
+        with pytest.raises(GitHarnessError):
+            register(target, adapter, current)
+        assert path.stat().st_mode & 0o777 == 0o755
+        assert not list(path.iterdir())
+    else:
+        actual = path.with_name("foreign-runtime")
+        actual.mkdir(mode=0o700)
+        path.symlink_to(actual)
+        with pytest.raises(GitHarnessError):
+            register(target, adapter, current)
+        assert path.is_symlink() and not list(actual.iterdir())
+    assert not target.path.exists() and not adapter.enrollments
+
+
+def test_overdeep_private_intent_is_unknown_and_retained(activation):
+    target, adapter, native = activation
+    current = native()
+    adapter.bad_ack = True
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    raw = b'{"deep":' + b"[" * 2000 + b"0" + b"]" * 2000 + b"}"
+    service.intent_path(target).write_bytes(raw)
+    adapter.bad_ack = False
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, current)
+    assert service.intent_path(target).read_bytes() == raw and not target.path.exists()
+
+
+def test_trigger_and_delivery_retain_full_enrollment_not_only_os_owner(activation):
+    from dataclasses import asdict
+
+    from git_harness.delivery import DeliveryStatus, deliver
+    from git_harness.processes import WorkerSession, WorkerSpec, worker_is_current
+
+    target, adapter, native = activation
+    data = register(target, adapter, native())
+    enrolled = service.binding(target, data)
+    spec = WorkerSpec(
+        target,
+        "timers",
+        service.runtime_owner(enrolled),
+        {"every": 60},
+        ("git-harness", "timer"),
+        enrollment=enrolled,
+    )
+    assert worker_is_current(spec)
+    assert (
+        deliver(target, "hello", {"fake": adapter}, 1, expected_owner=spec.owner).status
+        == DeliveryStatus.UNCERTAIN
+    )
+    assert not adapter.sent
+    raw = json.loads((target.runtime_directory / "owners.json").read_text())
+    altered = replace(enrolled, responder=replace(enrolled.responder, identity="foreign"))
+    raw["entries"][session._digest(data)]["activation"]["enrollment"] = asdict(altered)
+    session.atomic_json(target.runtime_directory / "owners.json", raw)
+    assert not worker_is_current(spec)
+    with pytest.raises(GitHarnessError):
+        WorkerSession(spec, {"fake": adapter}, 1, 600).send("unchanged")
+    assert (
+        deliver(
+            target,
+            "unchanged",
+            {"fake": adapter},
+            1,
+            expected_owner=spec.owner,
+            expected_enrollment=enrolled,
+        ).status
+        == DeliveryStatus.UNCERTAIN
+    )
+    assert not adapter.sent
+
+
+def test_new_responder_identity_cannot_bypass_same_process_reload_exclusion(activation):
+    target, adapter, native = activation
+    old = native()
+    first = register(target, adapter, old)
+    adapter.retire(old.invocation.key)
+    new = native(sid="B")
+    changed = replace(
+        new.invocation, responder=replace(new.invocation.responder, identity="new-responder-state")
+    )
+    adapter.invocations.add(changed)
+    with pytest.raises(GitHarnessError):
+        register(target, adapter, replace(new, invocation=changed))
+    assert session.read_registration(target) == first and not service.intent_path(target).exists()
+
+
+def test_helper_reply_does_not_reread_a_later_owner_entry(activation, monkeypatch, capsys):
+    import io
+    from dataclasses import asdict
+
+    from git_harness.cli import main
+    from git_harness.commands import init
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import DiscoverResult
+
+    target, adapter, native = activation
+    current = native()
+    frozen = []
+    original = init.register
+
+    def late_change(*args, **kwargs):
+        receipt = original(*args, **kwargs)
+        frozen.append(receipt.enrollment)
+        raw = json.loads((target.runtime_directory / "owners.json").read_text())
+        entry = raw["entries"][session._digest(receipt.descriptor)]
+        changed = replace(
+            receipt.enrollment, responder=replace(receipt.enrollment.responder, identity="later")
+        )
+        entry["activation"]["enrollment"] = asdict(changed)
+        session.atomic_json(target.runtime_directory / "owners.json", raw)
+        return receipt
+
+    monkeypatch.setattr(init, "register", late_change)
+    monkeypatch.setitem(HARNESSES, adapter.name, adapter)
+    monkeypatch.setattr(
+        adapter, "discover", lambda request: DiscoverResult(current, ("verified origin",))
+    )
+    monkeypatch.setattr(sys, "stdin", io.StringIO("{}"))
+    assert main(["init", "--target", str(target.path), "--hook", adapter.name, "--no-tmux"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert service.enrollment_from_record(result["enrollment"]) == frozen[0]
+    assert service.binding(target, result["descriptor"]) != frozen[0]

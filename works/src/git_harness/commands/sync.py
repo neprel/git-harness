@@ -50,7 +50,7 @@ class SyncCommand:
         target = resolve_target(args.target, args.launch_directory, args.environment)
         store = HistoryStore(target, args.environment)
         environment = dict(os.environ)
-        expected_owner = expected_source = None
+        expected_owner = expected_source = expected_enrollment = None
         if args.hook and (store.index_path.exists() or store.journal.exists()):
             try:
                 payload = json.load(sys.stdin)
@@ -72,6 +72,7 @@ class SyncCommand:
                     "uncertain_owner", "sync hook lacks an expected agent label", ExitCode.UNCERTAIN
                 )
             expected_owner = native.owner
+            expected_enrollment = native.enrollment
             expected_source = SourceIdentity(native.harness, native.session_id)
         result = synchronize(
             store,
@@ -86,6 +87,7 @@ class SyncCommand:
                 expected_owner,
                 expected_source,
                 require_owner=bool(args.hook),
+                expected_enrollment=expected_enrollment,
             ),
             warning=lambda message: print(f"warning: {message}", file=sys.stderr),
         )
