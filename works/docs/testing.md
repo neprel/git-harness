@@ -93,11 +93,12 @@ under a new private destination; provisioning executes no harness. Existing
 destinations are refused, including partial attempts. Native execution verifies
 the lock/binary hashes and versions again under confinement.
 
-Native Linux arm64 provisioning is available for Codex, Claude and OpenCode, using the same
+Native Linux arm64 provisioning selects all four locked candidates, using the same
 Node/client versions and a separately verified official Node archive. Claude uses
 its already locked glibc optional package without postinstall scripts. OpenCode
-selects its already locked glibc ARM executable directly. Pi remains Linux x86_64
-only. Candidate provisioning is not native support.
+selects its already locked glibc ARM executable directly. Pi selects its existing
+Node entry through `.bin/pi`, with Node22.19.0 and dependency locks unchanged.
+Artifact selection does not establish native compatibility or adapter support.
 Before any native client, the audit must capture a real synthetic grandchild
 loopback connection; missing or empty capture refuses execution. The local amd64
 emulation route failed this control and is not used for native verification.

@@ -96,7 +96,7 @@ def test_native_install_uses_lock_ci_without_hooks_or_user_environment(tmp_path,
         client_executable(destination, "codex", "darwin")
 
 
-def test_arm64_keeps_exact_candidates_and_other_clients_unexpanded(tmp_path):
+def test_arm64_keeps_exact_locked_candidates_and_refuses_unknown_clients(tmp_path):
     assert client_executable(tmp_path, "codex", "linux", architecture="aarch64") == (
         tmp_path
         / "node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
@@ -107,9 +107,11 @@ def test_arm64_keeps_exact_candidates_and_other_clients_unexpanded(tmp_path):
     assert client_executable(tmp_path, "opencode", "linux", architecture="aarch64") == (
         tmp_path / "node_modules/@opencode/cli-linux-arm64/bin/opencode"
     )
-    for client in ("pi",):
-        with pytest.raises(ValueError, match="Codex, Claude or OpenCode only"):
-            client_executable(tmp_path, client, "linux", architecture="aarch64")
+    assert client_executable(tmp_path, "pi", "linux", architecture="aarch64") == (
+        tmp_path / "node_modules/.bin/pi"
+    )
+    with pytest.raises(ValueError, match="only"):
+        client_executable(tmp_path, "unknown-client", "linux", architecture="aarch64")
     with pytest.raises(ValueError, match="architecture"):
         client_executable(tmp_path, "codex", "linux", architecture="unknown")
     from tests.support.provisioning import NODE_ARCHIVES
@@ -127,6 +129,7 @@ def test_arm64_keeps_exact_candidates_and_other_clients_unexpanded(tmp_path):
     [
         ("claude", "2.1.295", "/claude-code-linux-arm64/claude"),
         ("opencode", "2.0.23", "/cli-linux-arm64/bin/opencode"),
+        ("pi", "0.80.6", "/pi-coding-agent/dist/cli.js"),
     ],
 )
 def test_arm64_installs_unchanged_lock_without_scripts(
@@ -147,7 +150,13 @@ def test_arm64_installs_unchanged_lock_without_scripts(
         ).read_bytes()
         executable = client_executable(destination, client, "linux", architecture="aarch64")
         executable.parent.mkdir(parents=True)
-        executable.write_bytes(b"synthetic locked arm64 client")
+        if client == "pi":
+            entry = destination / "node_modules/@earendil-works/pi-coding-agent/dist/cli.js"
+            entry.parent.mkdir(parents=True)
+            entry.write_bytes(b"synthetic locked arm64 client")
+            executable.symlink_to("../@earendil-works/pi-coding-agent/dist/cli.js")
+        else:
+            executable.write_bytes(b"synthetic locked arm64 client")
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     pin = install_client(node, destination, client, locks, architecture="aarch64")
