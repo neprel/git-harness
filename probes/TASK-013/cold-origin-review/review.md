@@ -104,3 +104,93 @@ Additional pinned primary sources inspected directly:
 Requirements: FEATURE-005 R4/R5/R7, FEATURE-009 R1/R2 and approved CHANGE-004.
 No tests/build needed for this source-only assessment; live-bound read verification
 is separate. Owner AGENTS.md/LICENSE and developer's uncommitted draft preserved.
+
+## Concrete proposal assessment (602c19d)
+
+Source-only follow-up requested by manager/1 and developer/1. Assessed
+former-context/cold-origin-proposal.md at602c19d against existing source and
+pinned native sources. No product/schema/interface edits or native experiment.
+
+Result: bounded reconnect plus durable import/read-context proposal has no
+identified material conflict with FEATURE-005 R4/R5/R7, FEATURE-009 R1/R2 or
+CHANGE-004 D4, subject to the boundaries below. It is ready for a **scoped owner
+decision**, not implementation authorization or proof of feasibility of all
+cold-start behavior. Do not describe this as completing cold recovery/resume.
+
+### Concrete subset for decision
+
+1. Versioned adapter-private origin for managed persistent history; retain exact
+   native service-file locator and effective database identity with mode. Capture
+   from the positively verified backend, obtain replacement credentials fresh,
+   and compare actual replacement UID/process birth/version/URL/profile/database
+   before and after official API read under the existing deadline. `:memory:`
+   remains live-instance-only. No inferred origin for old records.
+2. Private responder v2 with exact v1 live behavior preserved. Common code keeps
+   it opaque; no new enrollment authority or changed CURRENT/cleanup semantics.
+3. Optional opaque history_context through NativeSession, pending candidate and
+   checkpoint, preserving it across initial readback, recovery and completion.
+   Harness/SID stay separate. Include adapter-bound import-prefix cursor and
+   projection receipt so a later read can prove its projection. This addresses
+   an actual missing input to current recover/read/verify_import, not a new
+   migration mechanism. Malformed provided context cannot become absent/default.
+   Old absent fields remain None and continue current behavior; new fields are
+   not readable by the existing strict old binary. Omit absent fields on disk
+   for old-shaped records; establish the exact parser/version compatibility in
+   the approved design rather than claiming downgrade support.
+4. Reconnect only to an already-running, verified matching managed replacement.
+   No implicit ensure/start from probe, read, preview or planning. No backend
+   death-as-no-writer rule. Public native writes remain gated on complete
+   projection/recovery/activity behavior and actual verification, not merely
+   adding context fields.
+
+### Keep implementation scope explicit
+
+The proposed data_directory can distinguish the native data profile when an
+absolute OPENCODE_DB lies outside it. A concrete read/profile validation can
+justify retaining that value; effective database identity must not be replaced
+by data-directory equality. The config_directory and LaunchRequest extension
+are not demonstrated necessities for **read-only reconnect/candidate recovery**:
+replacement credentials come from service_file and actual process origin is
+queried, not reconstructed by spawning. They are justified candidate inputs to
+saved-profile launch only if that launch subset is included and demonstrated.
+Recommend deciding these launch additions separately, or explicitly listing
+and proving their present operation, rather than reserving fields for future
+cold startup. This is scope advice, not a new acceptance criterion or a defect
+in existing product. Do not encode unnecessary full native configuration/env.
+
+An import receipt needs the exact SID/origin plus imported cursor/boundary;
+it must validate the native prefix even after later turns, return the original
+projection only for that verified prefix, and preserve loss accounting. Current
+complete_import already persists imported_cursor/projection separately. Reuse
+those existing concepts rather than introducing another projection store or
+proof protocol. Candidate-context equality and promotion into the existing
+checkpoint must preserve exactly the same native locator; never retry an
+unknown write. The pre-candidate crash window correctly remains unresolved.
+
+Context routing must preserve current exact registration/proof precedence.
+An optional saved checkpoint or retained origin is a read/launch locator, not
+a way to repair a malformed selected binding or pick a different SID/profile.
+An adapter can prove read-origin equivalence; adding v2 alone does not change
+generic ambiguity handling or authorize selecting one context by recency.
+
+### Startup facts and limit verified against primary source
+
+The pinned native service-contender merges its env overlay after process.env;
+PtyHandoff.environment preserves that overlay except its owned handoff key.
+ServiceConfig.options supplies config env. Thus the draft's warning about
+contradictory overlay is correct. Native default handler resolves/starts the
+service before its session-existence lookup, and a missing --session can become
+a freshly created session on first prompt. CLI invocation success is not a
+resume oracle. Shared run currently probes/syncs before spawn; persistence does
+not supply a no-running-backend read route. Absent-backend startup remains open,
+not an approved hidden mutation in read or dry-run. Normal live-backend resume5
+is a separate observed problem and can be source-assessed independently.
+
+Primary sources checked at0fd7e2829449b052abf0078666669302923d77af:
+[service contender](https://github.com/anomalyco/opencode/blob/0fd7e2829449b052abf0078666669302923d77af/packages/client/src/service-contender.ts),
+[PTY env](https://github.com/anomalyco/opencode/blob/0fd7e2829449b052abf0078666669302923d77af/packages/client/src/pty-handoff.ts),
+[default handler](https://github.com/anomalyco/opencode/blob/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/commands/handlers/default.ts),
+plus service-config/global-roots/database-path previously cited. No runtime
+feasibility claim follows from this source review. Owner decision/manager change
+coordination precede implementation of substantial persisted/interface changes.
+TASK-013 remains work/incomplete; reviewer native slot clear and checks ended.

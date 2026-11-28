@@ -779,3 +779,16 @@ all reviewerchecksended/nativeclear; owner/peerchanges preserved.
 ### Independent existing-interface normal-resume source assessment
 
 [Assessment](../../../../probes/TASK-013/launch/normal-resume-source.md) locates observed preview5 in idle live-backend probe followed by dead-view external verification becoming UNKNOWN. Candidate correction requires both fresh inactive captured backend and positive original-view process death; keeps busy/unknown/live endpoint-loss refusal, verify_activation and cold-origin behavior unchanged. Source coordination requested before implementation/native campaign; no product/schema edit or resume claim.
+
+### Concrete cold-origin proposal assessment, reviewer/1
+
+602c19d sourceproposal assessed; no materialrequirement conflict in bounded
+managedreplacement reconnect/v2compat/opaque candidate+checkpoint context and
+prefix-bound projection receipt. [Assessment/subset](../../../../probes/TASK-013/cold-origin-review/review.md).
+EffectiveDB/:memory:/oldrecord behavior and exactbindingprecedence retained.
+Recommend separate present reconnect/recovery needs from configdirectory and
+LaunchRequest additions unless concrete savedprofilelaunch operation is included;
+no speculative startupfields approved by review. Nativeoverlay/missingSID/ordering
+limits sourceconfirmed; absentbackendstartup and normalresume5 remain separate.
+Scoped ownerdecision required for substantialchanges; NO implementationauthority,
+product/spec edits/nativecampaign/fullacceptance. Checksended/nativeclear.
