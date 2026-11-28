@@ -11,6 +11,7 @@ import json
 import math
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -122,13 +123,21 @@ def _object(pairs):
 
 
 def _read_json(path: Path) -> dict:
+    # Keep public descriptor parsing semantics, but never wait for a FIFO writer
+    # before discovering that the opened object is not a regular JSON file.
+    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
     try:
-        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_object)
+        if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+            raise ValueError("expected regular JSON file")
+        with os.fdopen(descriptor, "r", encoding="utf-8", closefd=False) as stream:
+            data = json.load(stream, object_pairs_hook=_object)
         if not isinstance(data, dict):
             raise ValueError("expected JSON object")
         return data
     except (ValueError, UnicodeError) as exc:
         raise invalid("file must contain an unambiguous UTF-8 JSON object") from exc
+    finally:
+        os.close(descriptor)
 
 
 def read_registration(target: Target) -> dict:
@@ -246,16 +255,11 @@ def _proofs(target: Target) -> dict:
     path = target.runtime_directory / "owners.json"
     if not path.exists():
         return {}
-    if path.stat().st_size > 1024 * 1024:
-        from .activation import uncertain
+    from .activation import _private_read, known_enrollments, uncertain
 
-        raise uncertain("local ownership file exceeded its size limit")
-    raw = _read_json(path)
-    if "version" in raw or "entries" in raw:
-        from .activation import _private_read, known_enrollments, uncertain
-
-        try:
-            raw = _private_read(path)
+    try:
+        raw = _private_read(path, private=None)
+        if "version" in raw or "entries" in raw:
             if (
                 set(raw) != {"version", "entries", "enrollments"}
                 or type(raw["version"]) is not int
@@ -271,9 +275,9 @@ def _proofs(target: Target) -> dict:
                 raise ValueError
             known_enrollments(target)
             return raw["entries"]
-        except (OSError, ValueError, TypeError) as error:
-            raise uncertain("local ownership file schema is unverified") from error
-    return raw
+        return raw
+    except (OSError, ValueError, TypeError) as error:
+        raise uncertain("local ownership file schema is unverified") from error
 
 
 def registered_owner(target: Target, data: dict) -> tuple[RuntimeOwner | None, bool | None]:

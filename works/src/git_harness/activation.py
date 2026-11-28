@@ -259,21 +259,22 @@ def private_runtime(target) -> None:
         raise uncertain("activation runtime directory is not private and owned") from error
 
 
-def _private_read(path: Path) -> dict:
+def _private_read(path: Path, *, private: bool | None = True) -> dict:
+    """Bound one regular-file descriptor before parsing.
+
+    None preserves legacy plain-map permissions while enforcing privacy for a
+    versioned ownership envelope. Nonblocking open rejects FIFOs without waiting
+    for a writer; fstat validates the opened object, not a racy path precheck.
+    """
     from .session import _object
 
-    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    descriptor = os.open(
+        path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    )
     try:
         info = os.fstat(descriptor)
-        if (
-            not stat.S_ISREG(info.st_mode)
-            or info.st_size > MAX_FILE
-            or (
-                os.name != "nt"
-                and (info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077)
-            )
-        ):
-            raise ValueError("activation data must be a bounded private local file")
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_FILE:
+            raise ValueError("activation data must be a bounded regular file")
         with os.fdopen(descriptor, "rb", closefd=False) as stream:
             raw = stream.read(MAX_FILE + 1)
         if len(raw) > MAX_FILE:
@@ -288,6 +289,15 @@ def _private_read(path: Path) -> dict:
             raise ValueError("activation JSON nesting exceeds parser limits") from error
         if not isinstance(value, dict):
             raise ValueError("activation file must be an object")
+        needs_private = private is True or (
+            private is None and ("version" in value or "entries" in value)
+        )
+        if (
+            needs_private
+            and os.name != "nt"
+            and (info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077)
+        ):
+            raise ValueError("activation data must be private and owned")
         return value
     finally:
         os.close(descriptor)
@@ -490,7 +500,7 @@ def known_enrollments(target) -> tuple[Enrollment, ...]:
     if not path.exists():
         return ()
     try:
-        raw = _private_read(path)
+        raw = _private_read(path, private=None)
         if "version" not in raw:
             return ()
         if (
