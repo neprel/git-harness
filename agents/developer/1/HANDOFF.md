@@ -419,3 +419,12 @@ remain open. Manager received clean f8cbd6e boundary and scheduling request for
 eligible TASK-014 or a concrete authority investigation. Await manager scheduling
 before another implementation; no native/portable/build work is active and all
 owned containers are removed. Owner root LICENSE remains dirty and untouched.
+
+Manager requested source-only Unix peer feasibility before scheduling TASK-014.
+Checkpoint2342092 / probes/TASK-013/peer-feasibility.md answers: existing HTTP
+witness runs inside real native TUI Plugin.setup/Bun.serve (Python is client).
+Exact source SDK declares builtin Bun.listen Unix listener, no new dependency/
+daemon. Pinned binary AF_UNIX and SO_PEERCRED/TUI binding remain unexecuted;
+manager will scope a bounded peer-bound/immutable helper-ack experiment if useful.
+No native experiment is authorized by the feasibility report itself. Remain at
+private component boundary and await manager scope; all common/caps unchanged.
