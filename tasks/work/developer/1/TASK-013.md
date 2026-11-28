@@ -543,3 +543,13 @@ The earlier read-history result-context correction is already authorized by the
 captured-context clarification and stays separate from this launch handoff.
 Independent review remains required; no further owner confirmation is needed
 for these specified implementation choices.
+
+### Existing history read context correction, developer/1, 2026-11-28
+
+Approved shared reference rule follow-through at1e0ddee27a9dacab4b1ccb291946c4d44805d113:
+read identity compares exact captured NativeSession request; new materialize/import
+checks retain strict requested Target context.143 activation/sync cases/Ruff/format
+pass, including correct-root alias checkpoint and wrong-result-context refusal.
+[Evidence](../../../../probes/TASK-013/history-context/findings.md). No new fields,
+ledger reconstruction, native/full/build claim. Scoped component originalreviewer;
+root-family and newly owner-approved launch registration_path are separate work.
