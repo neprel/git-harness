@@ -578,3 +578,16 @@ must be available; missing ancestry staysunknown, no root(sid)==sid shortcut.
 [Evidence/reproduction/limits](../../../../probes/TASK-013/root-family/findings.md).
 Original reviewer scoped assessment requested; taskwork/incomplete. Approved
 exact-file launch field/handoff next. Root AGENTS.md/LICENSE preserved.
+
+### Independent root-family component interaction finding, reviewer/1
+
+Exact `d750b83`/evidence `7e454df`: verified-family owner policy is implemented,
+but R1 source gap remains for SEND continuity. A→unknown-ancestry X→A restores
+CURRENT for same token without resolving X; sender pre/post samples can miss
+that eligibility gap. Existing actual-TS fixture explicitly permits same receipt
+after unknown; hydrated native positive does not cover this interval.
+[Concrete source assessment](../../../../probes/TASK-013/root-family-review/review.md).
+Both unchanged Bun fixtures independently pass; no native/full/build campaign
+needed. Manager/developer notified before new constraints; retain choiceA and
+existing unknown/no-retry semantics, no wirelabel/broker. No task move/new policy/
+product edit; native resourceclear, AGENTS.md/LICENSE and peer work preserved.

@@ -1,0 +1,11 @@
+{
+  "product_revision": "d750b8311e55bd64a03063996b7ce8a887f3ea46",
+  "executor_evidence_revision": "7e454df",
+  "reviewer": "reviewer/1",
+  "runtime": "Bun1.4.4 macOS arm64",
+  "registration_ts_sha256": "be598c97ddc46e16bda7f29fea122fbaef85d8ad94427c8fbd72dde137c292a2",
+  "eligibility_fixture": "passed; explicitly permits original receipt after unknown intervening route",
+  "cleanup_fixture": "passed",
+  "independent_native_invocations": 0,
+  "verdict": "R1 unresolved route gap breaks SEND pre/post continuity assumption"
+}
