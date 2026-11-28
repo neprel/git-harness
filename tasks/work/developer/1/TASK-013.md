@@ -1187,3 +1187,13 @@ Macmetadata notnativepeer/auditproof. No product/nativeedit/run/campaign; slotcl
 ### Proposed startup contract checked by developer/1
 
 Read [CHANGE007 proposal](../../../../specs/changes/CHANGE-007-run-backend-startup/CHANGE.md) against sourceordering/nativeprofile findings; no concrete contradiction in proposedphase/request/result found. Two pinnedsource details sentmanager for interpretation: officialService.ensure contains nativecontender/retrylogic, so no-retry mustmean no repeat of uncertain officialoperation, not reimplementingitsinternals; nativeServiceConfig.disabled makesnormalTUI chooseStandalone while officialservice.start stillensuresmanaged, so selectedmode/routing checks must accountforit beforestartup. These clarify existingnativeprofile/mode/no-unknown-retry constraints, no newpublicfield/framework/acceptancecriterion. Proposal remainsunapproved; no product/nativecampaign authorized.
+
+### CHANGE-007 concrete document verification, reviewer/1
+
+Verified boundedoptionalactualrun startup contract/order/profile/retainedwriter
+bounds against f4fd60b. No materialblocker; reviewrecord in CHANGE007. Existing
+live/unknownowner+intent refusal beforemutation, Service.ensure incumbent recovery
+notcreate-only proof, effectiveenvprecheck/postactualorigin/CAS/allguards remain
+implementation verification obligations. Readyownerdecision ONLY; proposed/
+approvalpending, no implementationauthority/native/fulltaskacceptance. No product
+edit/nativecampaign; ownerAGENTS/LICENSE/peerhistory preserved.
