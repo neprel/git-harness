@@ -521,3 +521,25 @@ Prior failures remain qualified; no root-cause claim for prior isolated Linux
 stop failure. Component only; childpolicy/run/history/reload/Mac/allroute/full
 TASK-013/018 remain open. All review checks ended/native slotreleased.
 No product/spec edit; AGENTS.md/LICENSE preserved.
+
+### Owner-approved canonical launch target handoff
+
+Owner explicitly confirmed the proposed internal-interface change. FEATURE-003
+R1/FEATURE-002 R4 now require LaunchRequest.registration_path (canonical selected
+Target.path), distinct from launch cwd. Native adapter conveys that exact file in
+one private child-startup value through existing LaunchPlan.environment; native
+prepare snapshots it once, validates existing known-path launch context and uses
+it as a file, not a new directory prefix. Public CLI and three public environment
+settings stay unchanged. Ordinary native startup without this handoff retains
+configured lookup. No new file format, intent, registry, broker or auth mechanism.
+
+Implement this minimal shared field/caller update and adapter-owned transport in
+current TASK-013; update existing fake/other call sites coherently. Normal tests
+must distinguish two explicit registration files with one cwd, default/custom
+DIR/FILE launches (including no .json suffix), unchanged parent environment,
+stripped inherited context, conflicting/missing handoff refusal and manual native
+startup without a Core handoff. Retain current new-launch/owner/history rules.
+The earlier read-history result-context correction is already authorized by the
+captured-context clarification and stays separate from this launch handoff.
+Independent review remains required; no further owner confirmation is needed
+for these specified implementation choices.
