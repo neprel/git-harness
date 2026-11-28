@@ -15,7 +15,7 @@ adapts `formats/codex.py` from the same revision. It uses typed portable content
 one canonical message plane per native history mode, validated prefix cursors
 and completed tool pairs; it does not deduplicate messages by text or copy
 private reasoning/runtime context. Its `storage.py` uses the same upstream
-`jsonl.py` patterns for private, durable, exclusive fresh-file publication. The native Claude codec in
+`jsonl.py` patterns for private, durable, exclusive fresh-file publication. The Claude storage module uses those same exclusive-publication patterns. The native Claude codec in
 `src/git_harness/harnesses/claude/history.py` adapts `formats/claude.py` from the
 same revision, with typed portable content, exact source identity, UUID graph
 selection, completed tools and strict physical-prefix/branch validation. It
