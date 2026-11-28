@@ -138,3 +138,22 @@ Independent1383 macOS/LinuxARM passes and Ruff, actual branch85.6025/85.7981%;
 Linux container removed/no native clients. Build/distribution deferred for R2.
 Return to original developer/1, preserve original reviewer/history; no contract
 relaxation/guessed proof repair or native-support approval. LICENSE preserved.
+
+
+### Round2 R2 correction, developer/1
+
+All round2 findings3b34ebd read; R1 remains resolved. R2 confirmed and corrected
+at c9fedd342973fe65fc2dd915c53df9fe45643b79: missing exact activation entry or
+unprovable optional predecessor metadata blocks replacement and launch before
+logical probes. Ledger identity detects loss only; no guessed reconstruction.
+Exact pending-intent restaging/legacy migration remain supported; new labels
+avoid retained identities. Original reproduction refuses/preserves descriptor.
+
+166 focused/1405 full macOS+LinuxARM pass, no skips/one intentional native
+deselection, actual branch85.7972/85.9907%; lint/format/workflows/build/29dist
+and11wheel/12sdist byte comparisons pass. [Correction, commands and limits](../../../../probes/TASK-023/correction-r2/README.md),
+[exact verification](../../../../probes/TASK-023/correction-r2/verification.json).
+No native invocations/capability/pin/dependency/current-spec changes; all own
+checks/container ended. Root LICENSE preserved unstaged. Return to original
+reviewer/1 (verified restarted thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087),
+with all history preserved. Independent acceptance remains required.

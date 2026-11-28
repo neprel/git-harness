@@ -203,3 +203,27 @@ integration/proof, pins/dependencies/current-spec edits or Root LICENSE changes.
 All executor checks/containers ended; TASK-013 source planning remains paused
 for review corrections and native integration still requires foundation
 acceptance plus a separately concrete scope.
+
+
+## Round2 R2 correction, 2026-11-28
+
+Reviewer3b34ebd R2 confirmed and corrected in product
+c9fedd342973fe65fc2dd915c53df9fe45643b79. Missing activation ownership no longer
+falls through to logical-offline replacement. Retained identity only detects
+loss; it cannot reconstruct authority. Optional predecessors with wholly lost
+metadata block registration/launch; verified legacy paths and ordinary default
+legacy restore remain supported. Exact pending-intent recovery remains intact.
+New labels exclude all retained enrollment labels and the predecessor label.
+
+Original reproduction now refuses without changing descriptor. Twenty-two added
+cases;166 focused/1405 full macOS3.12.13 and actual LinuxARM3.12.12 pass, no skips,
+one deliberate native deselection. Branch85.7972%/85.9907%; Ruff/format/workflow
+lint/build/29 installed checks pass. Eleven wheel modules and twelve sdist
+source/doc files match exact source bytes. All own checks/container ended; no
+native invocations, pins/dependencies/capability/current-spec changes. LICENSE
+owner modification preserved unstaged.
+
+[Correction, commands and limits](correction-r2/README.md),
+[exact source/image/artifact verification](correction-r2/verification.json).
+Prior review failures and all evidence remain unchanged. Return to original
+reviewer/1; neutral foundation acceptance does not grant native support.

@@ -545,3 +545,28 @@ Correction evidence checkpoint656d13f2980ea604f94189f4bba601dade73e94e. Native
 integration remains paused pending independent acceptance/concrete manager scope.
 TASK-013 source-only next-bridge plan97c9dba is recorded; helper-origin proof is
 still the first native gate, with no implementation/native loop authorized now.
+
+
+## CURRENT: TASK-023 R2 corrected submission, 2026-11-28
+
+Reviewer owner-restarted existing pane; NEW verified reviewer/1 thread is
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Old01a21d03-4eaa-7d81-8922-13e0a74fe2ec
+is replaced/systemError; do not send there. Developer thread/launch and manager
+thread remain the resumed checkout identities above. Native list_threads
+verifies all current role directories. No new agents/threads created.
+
+Formal R2 review3b34ebd returned missing selected ownership downgrade. Corrected
+productc9fedd342973fe65fc2dd915c53df9fe45643b79 blocks missing/unprovable optional
+predecessors, uses retained identity as negative evidence only, preserves exact
+intent recovery and genuine legacy paths, and avoids retained label aliases.
+Original reproduction refuses/preserves descriptor.166 focused/1405 full
+macOS3.12.13+LinuxARM3.12.12 pass; actual branch85.7972/85.9907%; lint/format/
+workflows/build/29dist and11wheel/12sdist byte comparisons pass. Exact evidence:
+probes/TASK-023/correction-r2/ and findings.md. All own checks/container ended;
+root LICENSE owner modification untouched/unstaged. Native invocation count0.
+
+Return corrected task to reviewer/1 review queue for independent acceptance.
+Do not self-accept, enable built-in capability, or resume native integration
+before acceptance plus concrete manager scope. TASK-006/011/012/013/014/018
+retain assigned blocked checkpoints in tasks/COORDINATION.md; no other eligible
+implementation exists. TASK-013 source-only plan97c9dba remains planning only.
