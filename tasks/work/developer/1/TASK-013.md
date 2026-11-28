@@ -7,7 +7,7 @@ developer: developer/1
 reviewer: reviewer/1
 priority: 1
 specs: ["git-harness/FEATURE-009", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006"]
-depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010"]
+depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-023"]
 ---
 
 # Implement OpenCode adapter
@@ -226,3 +226,49 @@ gates; existing server-peer witness alone does not establish them. Durable
 route/recovery/resource/trigger gates and quit-ordering limitation are explicit.
 No native run/product/common/config/capability change now. TASK-023 corrections
 take priority; implementation waits for its acceptance and concrete manager scope.
+
+## Next gated native enrollment scope after TASK-023 acceptance
+
+Manager coordinated the new common-foundation dependency with developer/1.
+This scope becomes executable ONLY when TASK-023 is independently accepted in
+done/. Until then, source-only preparation is allowed and review corrections
+take priority. Owner-approved CHANGE-004 already authorizes this conditional
+integration investigation; no additional owner confirmation for routine choices.
+
+Use one pinned OpenCode2.0.23 Linux ARM TUI launch in the established disposable
+fixture, accepted exact Core bytes and existing strict audit/denial controls.
+Zero inference/provider requests, no queue/send/history mutations. Preserve
+normal native trust, fixed provider, positive traced-child preflight, version/
+image/source/module identity, finite resources and cleanup evidence.
+
+1. Prove actual invocation origin first using the real trusted native closure's
+   fixed-code ephemeral helper and privately inherited duplex channel/per-child
+   grant from source plan97c9dba. Independently verify real process/birth/boot/
+   namespace/UID/code/channel identity and native responder; copied PID/hash/
+   JSON/fixture IDs alone are insufficient. No bearer grant in argv, environment,
+   descriptor, intent or persistent invocation_id. State trusted-plugin/process
+   assumptions explicitly; do not imply general cross-UID/platform security.
+2. Before any Core label publication, refuse a manually launched same-argument
+   helper, copied/replayed invocation, forged parent/channel, wrong responder/
+   code, and mixed target/activation/owner. A failed origin gate ends the probe
+   with no guessed authority, descriptor publication or registration repair.
+3. Only after that gate, use the ACTUAL accepted Core registration API through
+   a private adapter/fixture (no global registry or public capability change).
+   Verify actual generated final agent_id/runtime/full key/transaction enrollment
+   in the native closure, exact durable intent/commit and RegistrationReceipt.
+   The real owned helper reply must bind its captured route and final tuple,
+   never today's descriptor. Repeated init must keep the same enrolled label.
+4. Keep a stable trusted responder and bounded helper/connection/frame/state
+   caps with absolute total deadlines. All native closure enrollment is through
+   its owned channel, not the general readonly witness endpoint. Retired state
+   never revives; lost state/reload/endpoint remains unknown. Preserve independent
+   backend/writer activity and old-trigger exclusion.
+
+Limit to one TUI and at most twelve owned helper invocations in this scope; stop
+on the first invalid authority hypothesis. Do not add route/crash/quit-order
+loops to force success. End at an immutable evidence checkpoint for independent
+review; full transition/crash/trigger/native-support proof needs a subsequent
+concrete scope. Reap owned helpers and quit normally; preserve any forced cleanup
+as failed/qualified evidence. No automatic quit-stop, installed user integration,
+manual-init support or native capability claim follows from this experiment.
+No private probe logic may weaken common Core checks to make the fixture pass.

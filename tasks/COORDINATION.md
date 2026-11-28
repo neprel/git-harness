@@ -10,7 +10,7 @@ executor and review history at explicit blocked checkpoints.
 
 | Task | Scheduling state | Reason / next step |
 |---|---|---|
-| TASK-023 | Active correction | R2 state-loss guard; return exact correction to reviewer/1 |
+| TASK-023 | Independent review | Corrected c9fedd3/evidence44a7ba3 submitted bdb811e to restarted reviewer |
 | TASK-006 | Blocked | Owner's own-log overlap policy and remaining watcher verification |
 | TASK-011 | Blocked | Codex activation provenance; inode candidate independently falsified |
 | TASK-012 | Blocked | Claude activation binding and verified admission/safe delivery |
@@ -463,3 +463,7 @@ Owner asked why work stopped. Native status inspection found reviewer systemErro
 Owner restarted reviewer in the same GIT-HARNESS:0.2 pane (%38) and requested a handoff/continuation. Native discovery has not yet exposed the new prompt-only thread; old reviewer thread is replaced and must not receive more messages. Manager prepared a current reviewer handoff preserving historical content and will bootstrap the existing verified role pane once, with literal paste followed by separate Enter. No new session/thread is created; subsequent coordination returns to native messaging after new identity verification. TASK-023 remains with original developer for R2 correction; new reviewer continues reviewer/1 history after corrected submission.
 
 Reviewer bootstrap completed with separate Enter; native discovery verifies the new active thread and developer was notified. Owner asked about multiple work tasks: current scheduling table now separates sole active correction from blocked assigned backlog without moving tasks, changing assignments or inventing review completion.
+
+## TASK-023 R2 review and prepared TASK-013 dependency
+
+Corrected product `c9fedd3`/evidence `44a7ba3` submitted `bdb811e`; restarted reviewer is active on independent re-review. Developer reports1405 macOS/Linux ARM checks and166 focused regressions. Manager coordinated and recorded TASK-013 dependency on TASK-023, with one gated private native helper-origin/actual-Core enrollment experiment executable only after foundation acceptance. No extra owner permission is needed under approved CHANGE-004; no native launch/capability or common-check relaxation before that gate. All current native resources are clear.
