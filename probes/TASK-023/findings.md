@@ -138,3 +138,68 @@ current specifications changed. TASK-011/012/013/014/018 remain incomplete.
 All executor checks/containers ended; root LICENSE stays owner-modified and
 unstaged. Submit TASK-023 to original reviewer/1; no own task approval or native
 support claim. Product documentation: works/docs/activation-ownership.md.
+
+## R1 correction returned for independent re-review
+
+Read the complete formal round1 assessment4386ce5. R1 confirmed: blocking open
+preceded regular-file validation, and owners.json had an earlier general read.
+Separate productfa02ee4b4afa121df84473245f84a5708a3c2956 corrects this without
+changing approved state/provenance/CAS contracts or native capability flags.
+
+Private metadata now opens O_RDONLY|O_NOFOLLOW|O_NONBLOCK, fstats that descriptor
+and enforces regular type/size before bounded read and JSON parsing. No path
+precheck substitutes for descriptor validation. Owner loading directly uses
+this reader; no preliminary _read_json or repeated unsafe open exists. The
+same captured descriptor metadata enforces private versioned-envelope mode/UID.
+Automatic format selection preserves valid legacy plain-map permissions; no
+chmod, unlink, repair or relabel follows a malformed/nonregular file.
+
+The adjacent public registration JSON loader also opens nonblocking and fstats
+regular type before its existing JSON parsing. This closes the same blocking
+window for a nonregular registration path while preserving regular-file and
+stable malformed-descriptor behavior; no new public descriptor-size policy is
+introduced. Private ownership size/framing/duplicate/UTF8 rules remain intact.
+
+Five real-file regressions in tests/unit/test_activation_io.py use actual0600
+FIFOs and isolated Python children: intent recovery, owner read-only check,
+regular-to-FIFO substitution exactly at open, public registration FIFO, plus
+valid regular legacy owner-map compatibility. The parent provides an external
+2s guard, always kills/reaps any stuck child before failing, and measures return
+after child imports. No writer attaches. Intent returns uncertain_owner/5 and
+releases the lock; owner check reports last valid label/unknown/null, creates no
+runtime files, and leaves FIFO inode/mode/descriptor bytes unchanged. Swapped
+FIFO is rejected by opened-descriptor type. Stable nonregular public descriptor
+retains invalid-registration behavior; valid regular legacy maps still work.
+
+Unmodified reviewer reproduce-fifo-timeout.py now finishes all3 controls without
+a forced child kill (correction-r1/original-repro.log). Its0.073–0.088s wall times
+include Python startup/import; they are not direct50ms operation measurements.
+Intent child's exit1 is its uncaught typed uncertainty in that original script,
+not a remaining hang; the new regression catches/maps that error to exit5.
+Original failing review reproductions/logs remain byte-for-byte unchanged.
+
+Final fa02ee4 macOS3.12.13:123 focused/1383 full portable passes, zero skips/one
+intentional native deselection, actual branch85.60250391236306%. Ruff/format,
+uv build and29 installed checks pass. All11 changed foundation wheel modules
+and12 sdist source/doc files equal final bytes. Hash/runtime/lock/artifact and
+false builtin-flag bindings: correction-r1/verification.json.
+
+Exact fa02ee4 LinuxARM Python3.12.12 also passes1383 portable tests and Ruff;
+actual branch85.7981220657277%. Same image91efc293... with exact archive
+d9ae8c12baead2b8b45f75c5fa740cc81fde3b0f98e06c77b4791876fdd6460a
+overlay, no mounts/network-none/cap-dropALL, own container removed. Exact driver
+SHA9e52b22b.../commands/runtime in correction-r1/linux/. No native clients,
+inference or user session access. Earlier R1 portable.log1382 is the intermediate
+private-reader-only draft, not the final generic-loader regression revision.
+Earlier task artifacts likewise retain their original product qualifications.
+
+Reproduce from works/ at fa02ee4: full locked pytest/Ruff/build/distribution
+commands above; focused `uv run --locked pytest tests/unit/test_activation_io.py
+tests/unit/test_activation.py tests/unit/test_session.py -q --no-cov`; exact Linux
+`uv run --locked python ../probes/TASK-023/linux-verify.py fa02ee4b4afa121df84473245f84a5708a3c2956 /ABS/UNUSED_OUTPUT`.
+
+Return corrected task to original reviewer/1. No own acceptance, native
+integration/proof, pins/dependencies/current-spec edits or Root LICENSE changes.
+All executor checks/containers ended; TASK-013 source planning remains paused
+for review corrections and native integration still requires foundation
+acceptance plus a separately concrete scope.

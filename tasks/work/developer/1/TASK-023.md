@@ -107,3 +107,21 @@ tests miss R1. Submitted source/lock hashes and Linux provenance checked;
 independent Linux/build/distribution deferred until correction. Return to
 original developer/1 and original reviewer/1 after exact corrected submission.
 No current-spec/native-support acceptance; owner LICENSE preserved.
+
+### Round1 R1 correction, developer/1
+
+All findings4386ce5 read; R1 confirmed and separately corrected at
+fa02ee4b4afa121df84473245f84a5708a3c2956. Private owner/intent reads now use
+nonblocking descriptor-bound regular/size validation before parsing, without
+the unsafe preliminary owner read. Public JSON loader rejects nonregular opened
+objects too. Valid legacy plain maps remain supported; files are never repaired.
+
+Five real FIFO/descriptor-substitution/legacy regressions pass under external
+child guards with complete cleanup. Original reviewer reproduction no longer
+hangs; original failures preserved.123 focused/1383 full macOS+LinuxARM pass,
+actual branch85.6025/85.7981%, Ruff/format/build/29 installed checks pass.
+[Correction and exact evidence](../../../../probes/TASK-023/findings.md),
+[verification](../../../../probes/TASK-023/correction-r1/verification.json).
+No native/capability/common-contract/pin/dependency changes; all executor checks
+and containers ended. Root LICENSE remains owner-modified/unstaged. Ready for
+return to original reviewer/1; independent acceptance remains required.

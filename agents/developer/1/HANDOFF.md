@@ -526,3 +526,21 @@ Correct confirmed findings and return to same reviewer. Do not self-accept or
 resume native integrations until independent foundation acceptance and separately
 concrete manager scope. TASK-006/011/012/013/014/018 remain incomplete under their
 prior policy/proof gates; never treat model tests as native support evidence.
+
+## TASK-023 R1 corrected checkpoint, 2026-11-28
+
+Original reviewer round1 returned task at4386ce5 for blocking FIFO owner/intent
+reads. All findings read/confirmed; separate productfa02ee4 corrects nonblocking
+descriptor-bound regular/size checks and removes preliminary unsafe owner read;
+public registration loader rejects nonregular opened objects as well. Legacy
+regular maps preserved.5 real-file/FIFO/substitution regressions +123 focused/
+1383 full macOS/LinuxARM pass; branch85.6025/85.7981%, lint/format/build/29dist,
+11wheel source modules/12sdist source-doc byte equality pass. Exact evidence
+probes/TASK-023/correction-r1/. Original failures/history remain untouched.
+
+No own checks/containers/native runs active. Product caps/interfaces/approved
+contract/pins/deps unchanged. Root LICENSE owner modification stays unstaged.
+Task is ready to return from work/developer/1 to ORIGINAL reviewer/1. Native
+integration remains paused pending independent acceptance/concrete manager scope.
+TASK-013 source-only next-bridge plan97c9dba is recorded; helper-origin proof is
+still the first native gate, with no implementation/native loop authorized now.
