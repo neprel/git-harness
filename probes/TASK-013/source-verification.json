@@ -1,0 +1,47 @@
+{
+  "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+  "native_client_invocations": 0,
+  "metadata": {
+    "@opencode/cli": {
+      "url": "https://registry.npmjs.org/@opencode%2fcli/2.0.23",
+      "sha256": "d31b2a8ded3d8a6fddbf8e90a54169c65cd4a74f0de32517177f3c0d04ae8676",
+      "version": "2.0.23",
+      "resolved": "https://registry.npmjs.org/@opencode/cli/-/cli-2.0.23.tgz",
+      "integrity": "sha512-/a6FNuG/LN2GmYmsBrFucWlIJjN4LARCqT9j1jT4Vi2Dx9MereLAMnAqSY0ldGEUo55PKYOGM4rztW2rZpHAoQ==",
+      "repository": {
+        "url": "git+https://github.com/anomalyco/opencode.git",
+        "type": "git"
+      },
+      "gitHead": null,
+      "engines": null
+    },
+    "@opencode/cli-linux-arm64": {
+      "url": "https://registry.npmjs.org/@opencode%2fcli-linux-arm64/2.0.23",
+      "sha256": "a90c02dd2d1179d8aaa2776b0a2a8dd5e29425d48e6356bc585d875d861bbd17",
+      "version": "2.0.23",
+      "resolved": "https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-2.0.23.tgz",
+      "integrity": "sha512-kuLDSOpFFGCdCS/fdaHZ2yMqXsP4jwYfS0yV4ilYxaB7c0PJ84eY1b/bl2N9JXELXU13I2OFDI+NWzXhyXrxOQ==",
+      "repository": {
+        "url": "git+https://github.com/anomalyco/opencode.git",
+        "type": "git"
+      },
+      "gitHead": null,
+      "engines": null
+    },
+    "@opencode/cli-linux-x64": {
+      "url": "https://registry.npmjs.org/@opencode%2fcli-linux-x64/2.0.23",
+      "sha256": "e0e5e549da8130f3e272e50e714819e1fd68b4b1834dae4839622bcfe31f1447",
+      "version": "2.0.23",
+      "resolved": "https://registry.npmjs.org/@opencode/cli-linux-x64/-/cli-linux-x64-2.0.23.tgz",
+      "integrity": "sha512-5CQisdKXLDXVjUZYF1ROqIH/HS5YUwo4SjEBJ3DndATJL2vFgbvN0pqZQkKQqBjUrZ19jNXDHvp+LP/uGIECAQ==",
+      "repository": {
+        "url": "git+https://github.com/anomalyco/opencode.git",
+        "type": "git"
+      },
+      "gitHead": null,
+      "engines": null
+    }
+  },
+  "source_revision": "fefb719088dc0157b16f071065daa30434a0b980",
+  "result": "metadata_and_source_verified"
+}

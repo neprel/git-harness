@@ -1,0 +1,8 @@
+{
+  "commit": "0fd7e2829449b052abf0078666669302923d77af",
+  "release": "https://github.com/anomalyco/opencode/releases/tag/v2.0.23",
+  "tree_url": "https://api.github.com/repos/anomalyco/opencode/git/trees/0fd7e2829449b052abf0078666669302923d77af?recursive=1",
+  "tree_sha256": "157de6edbf86ce3bcea63df1a9e01916dc080064be7bb4bbaf73750d9e9de156",
+  "paths": 8649,
+  "native_client_invocations": 0
+}

@@ -1,0 +1,179 @@
+{
+  "commit": "0fd7e2829449b052abf0078666669302923d77af",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/LICENSE",
+      "git_blob": "6439474beed8e0271df9862eff97ffd70ec2464c",
+      "sha256": "625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b"
+    },
+    {
+      "path": "packages/cli/src/commands/handlers/session/export.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/commands/handlers/session/export.ts",
+      "git_blob": "4cf2be2a760db24811a95ff8366ff2b09621c19f",
+      "sha256": "d26111f138c87a1b42c29166e26374e7d5fdc8d486d40ebfca453008b43eed83"
+    },
+    {
+      "path": "packages/cli/src/commands/handlers/session/import.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/commands/handlers/session/import.ts",
+      "git_blob": "59a7b62fef57a3e90debe5297f46849093c1e502",
+      "sha256": "85efea7895832852186ef9fce6476580e9898eeb3de4da9666e7868b4b0b9450"
+    },
+    {
+      "path": "packages/cli/src/config/schema.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/config/schema.ts",
+      "git_blob": "5c9adac7b9cfbb689d119c6c72b044f43f658264",
+      "sha256": "1c0b3eba21a8f5174cb75c807ab2c8eabaaaafef56afd4764c1762a490072064"
+    },
+    {
+      "path": "packages/cli/src/env.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/env.ts",
+      "git_blob": "45340c1e0c29c915fd3b14c5cf90341a85956248",
+      "sha256": "04055e533068daff42c6373266042de7b30831e367e5617837c474828fac53db"
+    },
+    {
+      "path": "packages/cli/src/server-process.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/server-process.ts",
+      "git_blob": "48c036c48bbb2e04d3a3ded26cd2a178b6f26da0",
+      "sha256": "c7a191fc620a9ae6193b79015b3df3c0aed984c3d851214f8d1093cfaa1d9599"
+    },
+    {
+      "path": "packages/cli/src/services/server-connection.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/services/server-connection.ts",
+      "git_blob": "db0d07ce2b751d8f79933e5e5368b6ba45dda183",
+      "sha256": "9ab1863048e60f427d5e27daff8536fb888b8c261d2e89d9bfb937f60b785dd7"
+    },
+    {
+      "path": "packages/cli/src/services/standalone.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/services/standalone.ts",
+      "git_blob": "ba7d9f87965f6430caf62d10a0c6df0926a873c5",
+      "sha256": "6cb84355aaddef02a53913049ff394fa180d6167ce629d97bd4f967d0a8d2d91"
+    },
+    {
+      "path": "packages/client/src/effect/service.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/client/src/effect/service.ts",
+      "git_blob": "bb398712047047a313916ac3df0f45c85d633bae",
+      "sha256": "7a4ef2173d0ab086dc45352af5474246e0778bb76be4a2d5e429d9248c599dcb"
+    },
+    {
+      "path": "packages/client/src/promise/service.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/client/src/promise/service.ts",
+      "git_blob": "5d48bd4ccc106f96a2d134c707593cb51e5a9e66",
+      "sha256": "56cca28e5bcaef7fb20e89badee1e9d846ef381e566ee3671d198b98f76c5f59"
+    },
+    {
+      "path": "packages/client/src/service.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/client/src/service.ts",
+      "git_blob": "78d4b9a60eb0ee02a2631d336957b1725e2e1859",
+      "sha256": "d8818849fcb4e25cb83043b227329c7529ab36a7ddfb2bee844b310d833b3b7b"
+    },
+    {
+      "path": "packages/console/core/script/black-transfer.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/console/core/script/black-transfer.ts",
+      "git_blob": "e962ba5d3613551bb3fe1386c6801ea8434328a9",
+      "sha256": "b35286647f421bef3b166cb01fcdf4f5ca191039d7631a3c383ba60f605e15ae"
+    },
+    {
+      "path": "packages/core/src/session/transfer.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/core/src/session/transfer.ts",
+      "git_blob": "ba7c296fd5096b981810e8f1f3a13ebcc66cdb89",
+      "sha256": "6d67dd0bd0aa4be6826c20bfee8fa6a6f71b83b373c61046793e2e0f7d8233c9"
+    },
+    {
+      "path": "packages/plugin/package.json",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/plugin/package.json",
+      "git_blob": "2ac30e6497596c02daa6016186bccbaabed77c9c",
+      "sha256": "9be208ea9bcb61cef76331a16607c22145723cd506740b8dcc217e36b24b58f7"
+    },
+    {
+      "path": "packages/plugin/src/tui/context.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/plugin/src/tui/context.ts",
+      "git_blob": "fe641b39d5e9977af82de7f9eca049d69e0070dd",
+      "sha256": "db984caa696e830185dfd99493e94acbda3aa4ced50b19c3aafdaeeb4db442fa"
+    },
+    {
+      "path": "packages/plugin/src/tui/index.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/plugin/src/tui/index.ts",
+      "git_blob": "8772be00e88826ca00b76fb0f85aa94493d9612d",
+      "sha256": "408f62097ff4d37f96f3b521c26116d1184ad6dc57bb0d8b60e6ff73bf123fdb"
+    },
+    {
+      "path": "packages/plugin/src/tui/plugin.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/plugin/src/tui/plugin.ts",
+      "git_blob": "2ab1e4faad0714e736c5d74dfd54a6919f081b4c",
+      "sha256": "34424871acb4237b19e687388c6b0425c6987a7be34bf39a9362375ac9c1d395"
+    },
+    {
+      "path": "packages/schema/src/session-transfer.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/schema/src/session-transfer.ts",
+      "git_blob": "d06e6f634420eecafa44e6cfa6d8dc7cc9f16719",
+      "sha256": "b7de525457c97b02afbd03604a1fcd82adb65c75ccfa39686c8746a005638f5a"
+    },
+    {
+      "path": "packages/tui/src/config/index.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/config/index.tsx",
+      "git_blob": "e78f69f20de8727a0e94dee442797bd0b08cb01f",
+      "sha256": "b656131c8347159e2bf2e6f17052ff5bd165b33aed813843b01e06053ae00136"
+    },
+    {
+      "path": "packages/tui/src/context/route.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/context/route.tsx",
+      "git_blob": "ec22baa256c102238af23d60d6d3a7ca446f1019",
+      "sha256": "efeccf3fa2dbd06adaec9642343b16f9f5681e54276a6ed1a1d4ab6811b4de64"
+    },
+    {
+      "path": "packages/tui/src/mini/runtime.lifecycle.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/mini/runtime.lifecycle.ts",
+      "git_blob": "6a103bc8ddfacab50dfff935b15f3ae7678e6f09",
+      "sha256": "0d98ed40996c0938ca0c162c5ed8fa20fb74498614f6257751e99c35092b181c"
+    },
+    {
+      "path": "packages/tui/src/plugin/api.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/plugin/api.tsx",
+      "git_blob": "35a4eac6e563e94a307f45d0fb91599cf2f0b1aa",
+      "sha256": "8e836be5f9178a6759dd36d9c68475a02e844ea039e6d1595d73f622bd63dbe5"
+    },
+    {
+      "path": "packages/tui/src/plugin/context.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/plugin/context.tsx",
+      "git_blob": "31c4f4cea0b0873c3f34bc86b3cd104c2c47682d",
+      "sha256": "ff9d0c67c2ac50770d921b2c04a1d68576c4698d462f66d59f5de977c4867d1c"
+    },
+    {
+      "path": "packages/tui/src/plugin/discovery.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/plugin/discovery.ts",
+      "git_blob": "9116a3e556a1b55d60072919a2abd49f970e0ff4",
+      "sha256": "f9ac8e13612ccbde75ae9b98dcbdc5dbe3b2545a49503518b0bfd84ab397b082"
+    },
+    {
+      "path": "packages/tui/src/plugin/runtime-plugin-support.bun.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/plugin/runtime-plugin-support.bun.ts",
+      "git_blob": "e1d7ae2cfa8deab129be2a03d4583f922fa8ca97",
+      "sha256": "03449a1ee408bf17d52e1defb15d61d4639ed5e31f6e4290e29f9831449c6a37"
+    },
+    {
+      "path": "packages/tui/src/plugin/source.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/plugin/source.ts",
+      "git_blob": "b3089a2450174b05ec30ca6cdf74ff8331c260cb",
+      "sha256": "07db2e0aa28c3e8b9ce94b43c59efde3439744f51a65cc58ea4fab7142e8a4c5"
+    },
+    {
+      "path": "packages/tui/src/util/config-directories.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/util/config-directories.ts",
+      "git_blob": "da61a3451dc5bba7f3dd127d43a5d3b59eed3de3",
+      "sha256": "1f07781505ede057d968b3f684a34a59e0fc74ed45efa9a71c52da77926190f9"
+    },
+    {
+      "path": "packages/tui/test/app-lifecycle.test.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/test/app-lifecycle.test.tsx",
+      "git_blob": "f958b8c3d929155cc34fb68284a534b30f051eec",
+      "sha256": "80b6449146696aa6a7ddbea4b0145e96cc0ccac6251060deaa858395b44a87f0"
+    },
+    {
+      "path": "packages/tui/test/plugin-discovery.test.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/test/plugin-discovery.test.ts",
+      "git_blob": "709fe1d3106b905290adde4da08882bbecc66ae7",
+      "sha256": "559f3044e328706b28cec4534a320535c4293201330902db68c587bfc4d03353"
+    }
+  ]
+}

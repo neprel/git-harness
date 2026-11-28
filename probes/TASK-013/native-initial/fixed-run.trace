@@ -1,0 +1,39 @@
+139   connect(15, {sa_family=AF_INET, sin_port=htons(41831), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+139   sendto(15, "<PAYLOAD-REMOVED>", 315, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 315
+131   sendto(14, "<PAYLOAD-REMOVED>", 344, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 344
+139   sendto(15, "<PAYLOAD-REMOVED>", 410, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 410
+137   sendto(21, [{nlmsg_len=20, nlmsg_type=RTM_GETADDR, nlmsg_flags=NLM_F_REQUEST|NLM_F_DUMP, nlmsg_seq=1795826223, nlmsg_pid=0}, {ifa_family=AF_UNSPEC, ...}], 20, 0, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 20
+137   connect(21, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+137   connect(21, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+137   connect(21, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+137   connect(21, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+143   connect(21, {sa_family=AF_INET, sin_port=htons(1234), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+143   connect(21, {sa_family=AF_INET, sin_port=htons(11434), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+143   connect(21, {sa_family=AF_INET, sin_port=htons(8000), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+131   sendto(14, "<PAYLOAD-REMOVED>", 541, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 541
+139   sendto(15, "<PAYLOAD-REMOVED>", 264, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 264
+131   sendto(14, "<PAYLOAD-REMOVED>", 362, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 362
+131   sendto(14, "<PAYLOAD-REMOVED>", 18, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 18
+139   connect(16, {sa_family=AF_INET, sin_port=htons(41831), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+139   sendto(16, "<PAYLOAD-REMOVED>", 402, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 402
+131   sendto(21, "<PAYLOAD-REMOVED>", 125, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125
+139   sendto(16, "<PAYLOAD-REMOVED>", 467, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 467
+131   sendto(21, "<PAYLOAD-REMOVED>", 409, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 409
+139   sendto(16, "<PAYLOAD-REMOVED>", 308, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 308
+139   connect(17, {sa_family=AF_INET, sin_port=htons(41831), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+139   sendto(17, "<PAYLOAD-REMOVED>", 302, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 302
+143   connect(22, {sa_family=AF_INET, sin_port=htons(46621), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+143   sendto(22, "<PAYLOAD-REMOVED>", 3093, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 3093
+131   sendto(14, "<PAYLOAD-REMOVED>", 1797, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1797
+143   connect(22, {sa_family=AF_INET, sin_port=htons(46621), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+131   sendto(21, "<PAYLOAD-REMOVED>", 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+143   sendto(22, "<PAYLOAD-REMOVED>", 21789, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 21789
+131   sendto(23, "<PAYLOAD-REMOVED>", 197, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 197
+139   sendto(16, "<PAYLOAD-REMOVED>", 335, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 335
+131   sendto(14, "<PAYLOAD-REMOVED>", 1250, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1250
+131   sendto(21, "<PAYLOAD-REMOVED>", 125, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125
+139   sendto(16, "<PAYLOAD-REMOVED>", 326, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 326
+131   sendto(21, "<PAYLOAD-REMOVED>", 1081, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 1081
+131   sendto(14, "<PAYLOAD-REMOVED>", 3270, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 3270
+137   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=124, si_uid=0} ---
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=131, si_uid=0, si_status=130, si_utime=79 /* 0.79 s */, si_stime=9 /* 0.09 s */} ---

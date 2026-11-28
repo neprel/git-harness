@@ -1,0 +1,23 @@
+{
+  "result": "verified_without_extraction_or_execution",
+  "version": "2.0.23",
+  "url": "https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-2.0.23.tgz",
+  "integrity": "sha512-kuLDSOpFFGCdCS/fdaHZ2yMqXsP4jwYfS0yV4ilYxaB7c0PJ84eY1b/bl2N9JXELXU13I2OFDI+NWzXhyXrxOQ==",
+  "archive_bytes": 89087866,
+  "member": "package/bin/opencode",
+  "binary_bytes": 199412008,
+  "executable_sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+  "elf_machine": 183,
+  "members": [
+    {
+      "path": "package/package.json",
+      "size": 240,
+      "type": "0"
+    },
+    {
+      "path": "package/bin/opencode",
+      "size": 199412008,
+      "type": "0"
+    }
+  ]
+}

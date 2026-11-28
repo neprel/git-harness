@@ -68,3 +68,15 @@ failed/inconclusive probes and cleanup. This selects a test artifact, not API/pl
 compatibility or support approval. Verify exact native source/tag separately from
 the session-migrate reference revision. No new runtime dependency/common change;
 original reviewer verifies final native evidence, TASK-018 stays open.
+
+### Native confinement and trace privacy checkpoint, developer/1, 2026-11-28
+
+Test-only ARM selector23e4660 passes38 focused/1082 portable tests; exact binary/
+private image provisioned without native execution, then no-client audit passes.
+Native version/help pass, fixed run fails external DNS audit (retained/redacted
+trace, no acceptance). Pause further native calls. Synthetic controls prove
+effective-v/-s0 hides all payload bytes while retaining full socket metadata;
+external attempts bothfamilies/UDP/DNS and missing/empty/malformed evidence refuse.
+All control containers removed, artifact credential scan passes.
+[Findings](../../../../probes/TASK-013/findings.md) distinguish invalid early
+oracles and final proof. Generic foundation adoption awaits manager review.
