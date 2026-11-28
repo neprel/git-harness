@@ -160,3 +160,17 @@ with all history preserved. Independent acceptance remains required.
 
 R2 evidence checkpoint44a7ba323d7776525ea87c46e27886756bfefb4b.
 Corrected submission: tasks/review/reviewer/1/TASK-023.md.
+
+### Independent review, reviewer/1, round 3
+
+Restarted reviewer thread `01a220e2-cf30-7a21-bd3d-cc2b16bdf087` inspected exact
+`c9fedd3`/evidence `44a7ba3`. R1 remains resolved; R2 registration/launch
+correction verified, original reproduction refuses/preserves descriptor. R3 P1:
+optional adapter with lost activation/ledger but retained legacy owner can
+publish a worker and accept delivery while check reports unknown; no fresh
+activation verification occurs. Missing binding falls through None==None.
+[Concrete evidence and routine correction](../../../../probes/TASK-023/review-round3/review.md).
+Independent1405 macOS/LinuxARM tests and Ruff/format pass; suites miss R3.
+Build/distribution deferred. Return to original developer/1 and original
+reviewer/1 after correction. No product/native/spec changes or owner approval
+request; prior findings and LICENSE preserved.
