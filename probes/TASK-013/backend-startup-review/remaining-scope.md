@@ -38,3 +38,34 @@ acceptance of an unsubmitted complete task or a requirement change.
 Also correct the specific stale configuration.md statements identified in
 native-assessment.md; README/history already describe the new bounded cold path.
 No runtime dependency, new profile fields, inference or public operation is needed.
+
+## Authorized promotion source coordination
+
+Manager authorized smallest promotion, developer proposed --suite adapter and
+acceptance_nodes(include_routes=False), with defaultTrue retaining strict release
+acceptance. Existing acceptance helper requires12 case entries plus3 incoming
+routes, so a separate explicit adapter selection avoids inventing TASK-015 as an
+adapter prerequisite. Proposal is consistent with that existing test-only contract;
+keep normal acceptance/release path strict and verify missing routes still fail.
+No other client or route may be marked complete. No runtime API is affected.
+
+Map OpenCode cases to actual promoted native tests, reusing assessed controllers
+for plugin loading/registration/check/nested lifecycle, root-family retirement,
+idle/busy delivery, cleanup and run/history continuity. History has no separate
+CASES key today: the run_resume test mapping may include the actual verified
+official import/export/cold resume cases; no need to expand global case schemas.
+Several keys may point to the same test when that test actually verifies each
+behavior. Document shell discover unsupported separately from verified native
+project-plugin discovery; do not fake Harness.discover support.
+
+Promoted tests must exercise the current tested product/wheel, not silently run
+a frozen old product archive or read a passing report as their oracle. Keep the
+existing manifest/hash/provisioning/isolation/audit/mock provider preconditions.
+No new framework, campaign, client pin/dependency or paid/real endpoint is needed.
+Source checkpoint and focused dispatch/manifest tests can establish this limited
+adaptation before deciding if any concrete native replay gap remains.
+
+07f7b59 correctly updates stale configuration statements and separates Mac/native
+routes from this Linux acceptance scope. Its executor map is not self-acceptance.
+Cold evidence assessment is complete at713e09e; update the pending map entry when
+preparing full submission. No further cold native proof is requested.
