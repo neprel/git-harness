@@ -1,34 +1,13 @@
-# TASK-013 existing history read context
+# CHANGE-006 common opaque history-context checkpoint
 
-Product1e0ddee27a9dacab4b1ccb291946c4d44805d113 follows the already approved
-FEATURE-002 R1 exact existing-context rule and manager coordination. It corrects
-the remaining history consumer: selected native_session now has captured launch
-context, while file-alias Target.launch_directory remains prospective new-launch
-context. Read result identity must match the exact NativeSession REQUEST.
+Product `cb58947fd284ec4ae146853e02a683887096731b`. Approved scope: CHANGE-006-native-history-context. Native origin/v2/import proof is not yet implemented or accepted here.
 
-_Synchronization.read now captures that request once and validates the returned
-session against its launch_directory. The private identity helper defaults to
-the requested Target context for materialization/new-import validation; those
-callers and owner/proof/cursor/history guards remain unchanged. No new public
-field, wire shape, native capability or inferred ledger context.
+Optional NativeSession.history_context and SessionCheckpoint.history_context carry noncredential opaque adapter data. Absent context staysNone and is omitted on disk. Exact checkpoint/candidate parsers explicitly accept the optional string, reject malformed provided values, and preserve old shapes. Known candidate equality, completion and post-index pending retirement require the same context. A verified result promotes it unchanged to the checkpoint; later read/checkpoint keeps it. No public setting, LaunchRequest addition, native parsing in common code or separate store.
 
-143 activation/synchronization checks pass on macOS Python3.12.13, Ruff/format
-pass. Two new ordinary enrolled-registration cases exercise a real file alias:
-correct captured-root read checkpoints, and a result claiming the caller's
-prospective file-parent context is rejected. Existing materialization/readback
-regressions stay in the focused suite. The first test oracle used an empty fake
-history and expected checkpoint instead of no_history; the fixture now supplies
-one source event. No runtime workaround or requirement change.
+Read context resolves only after current descriptor-keyed proof validation. The existing former-context ambiguity guard remains. For a persisted candidate/checkpoint without enrollment and outside selected-source resolution, the owning adapter can reconstruct and validate its captured canonical absolute launch directory; common code checks exact harness/SID and context roundtrip and then carries the validated result to projection/activity checks. Selected/enrolled reads retain exact expected cwd; new WriteHistoryResult still must use requested target cwd. Context equality alone is not native verification; the owning reader must verify actual origin/SID/prefix.
 
-From works/:
+260 focused history/store/recovery/synchronization/activation tests pass. Full macOS Python3.12.13:1552 passed/one deliberate native deselection/no skips; coverage90.79%combined. See mac-full.log. Ruff passed on changed files; Exactcb58947 immutable LinuxARM Python3.12.12 verification also passes1552tests/Ruff; branch85.8432%, networknone/no mounts and disposable container removed. See linux/report.json and verification.json. This archive excludes the later uncommitted native origin draft. No new build/distribution/native history assertion is made for this checkpoint.
 
-```
-uv run --locked pytest tests/unit/test_activation.py tests/integration/test_synchronization.py -q --no-cov
-uv run --locked ruff check src tests scripts
-uv run --locked ruff format --check src tests scripts
-```
+Tests cover old-shape omission, context attachment and unchanged repetition, malformed provided context, changed-candidate refusal, exact promotion/post-index crash cleanup and mismatch preservation; real common candidate recovery from an alias with exactly one synthetic native write; persisted checkpoint reuse, changed context/relative captured cwd/missing projection/active importer refusal; new-write and selected-source cwd strictness; and selected missing proof with saved context cannot route to an adapter. These neutral file-backed harness tests are not native compatibility proof.
 
-No native/full/build repetition for this minimal neutral read validation. Earlier
-SEND/native/full/package results remain at their exact b4 snapshot. Task013 stays
-work/incomplete, launch target interface and root-family implementation are
-separate owner-authorized work. Root AGENTS.md/LICENSE preserved.
+Reproduce from works/: `uv run --locked pytest`; focused selection test_history_store/history_preview/integration_history_recovery/synchronization/unit_activation. Native v2 origin/context implementation, actual restarted managed process and interrupted fresh import remain required. No owner approval is pending for the bounded CHANGE-006 implementation, but absent-backend startup/Mac/fullTASK013/TASK018 remain outside this checkpoint. Owner AGENTS.md/LICENSE untouched.

@@ -872,3 +872,11 @@ newwrite/launch targetcwd strict; no selectedproofrepair/contextfallback. Preser
 candidate context through verify_import/inactive_import without aliascwd recheck.
 Focused alias/negative/projection/writer tests needed; no approval of unsubmitted
 productdraft, no product/spec edit/nativecampaign. Checksended/nativeclear.
+
+### CHANGE-006 common context implementation checkpoint
+
+Productcb58947 adds optional opaque NativeSession/checkpoint/candidate persistence, exact equality/promotion/recovery and narrowly scoped alias read-context roundtrip; selected/enrolled/newwrite cwd and selected proof precedence remain strict.260 focused/1552 full macOS checks pass; immutable Linux check in progress. [Evidence](../../../../probes/TASK-013/history-context/findings.md). Native v2/origin/actual restart/import proof still to implement; no fullchange/task claim. Native slotclear.
+
+### CHANGE-006 common checkpoint submitted for scoped assessment
+
+Exactcb58947 now has1552 macOS/Linux checks passing (260focused), strictcontext/alias/newwrite/selectedproof regressions and Ruff. Immutable Linux archive excludes subsequent ownpackage origin draft; containerremoved/nativeinvocations0. [Evidence](../../../../probes/TASK-013/history-context/findings.md). Originalreviewer scoped commonassessment requested; nativeorigin/v2/restart/import implementation remains independent/unverified, no fullchange/task claim.
