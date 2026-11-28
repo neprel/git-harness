@@ -1005,3 +1005,15 @@ First exactcc8e Linux run preserved:1613pass/1 stale capability-contract failure
 ### Corrected public writer Linux checks and native fixture
 
 Exactef991 Linux full1614pass/1native deselection/90.98combined85.80branch/lint/0native/containerremoved. Firstcc8e stalecontract failure preserved. Verification updated in public-write/; product wheel60files still exactcc8e (testonlycorrection)/29dist pass. Prepared ordinaryCLI child with inherited realwriter, observedAPIonce, controlledreadback interruption; actualnative receivingFILE same importedcwd/SID/process/proof before newturn/defaultunknownmodel verification. Probe compile/F821 pass; originalreviewer correction/fixture preflight requested before native. No fulltask/route/startup claim.
+
+### Public writer R1 closure/native fixture preflight, reviewer/1
+
+Exactef99124 Linuxcontract correction verified(actualtestLinuxselection pass);
+executor1614Linux/lint/sourcearchivehash inspected, no independentLinuxrun.
+[Assessment](../../../../probes/TASK-013/public-write-review/round2-preflight.md).
+Nativefixture blocker: source.json/receiving.json sameparent sharehistory/index,
+so receiving firstsync cannot be new4event checkpoint. Fixtureonly: separate
+receivingstorageparent while nativecwd staysimportedcwd; assert indexpathsdiffer
+and exactcapturedFILE/cwd/proof. No productstoragelayout/registry/guardchange.
+RemainingCLI writer/readinterrupt/observer/nativeSID/defaultmodel/newturn flow
+assessed; nativeoracle pendingcorrection. Checksended/nativeclear/no acceptance.
