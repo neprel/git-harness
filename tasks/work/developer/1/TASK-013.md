@@ -1066,3 +1066,14 @@ Managerrequested next exactabsence investigation. [Pinnedsource findings](../../
 ### Missing-history native wire observation preparation
 
 Managerauthorizes bounded existingfixture wire observation only: generatedunknownSID get/export+independentactivity underexactorigin/PID/version/budget,0provider/no productedit; reviewsource+wire before typedMissingHistory implementation. Prepared missing-history/wire-controller.py/generate-wire.py, frozen native-absence-wire.py exactef991 archive/wheel. Explicit ownedemptyfixture session initializesDB/positivebefore-after reads; no TUI/delete/restore yet. Compile/F821 pass; originalreviewer fixturecheck requested, no nativewire claim.
+
+### Missing native history source coordination, reviewer/1
+
+4e00b66 chain/6pinnedblobs independentlyverified; no concreteexistingcontract
+contradiction. [Assessment](../../../../probes/TASK-013/missing-history-review/source-assessment.md).
+Exacttypedabsence may mapexistingMissingHistory only after actualwire+PID/version/
+OS/origin/deadline checks; generic404 remainsunknown and activitymap independent
+busyfirst/liveunknown guards preserved. Managerauthorized smallreadonlygeneratedSID
+wireobservation beforeparser/code; no new commonfields/startup/ownerpolicy.
+Minortrace: historyrecoveryFEATURE005. No product/nativeedit/run/acceptance;
+sourcechecksended/nativeclear, priorqualifiers/ownerchanges intact.
