@@ -76,6 +76,18 @@ def peer_identity(connection):
     return pid, uid
 
 
+def native_client(enrolled):
+    """Read auth only from the captured live backend, never the calling shell."""
+    value, backend = reference(enrolled)
+    if process_alive(backend) is not True:
+        raise APIError("bound native backend is unverified")
+    process = psutil.Process(backend.pid)
+    if process.uids().real != os.getuid() or process.create_time() != backend.created_at:
+        raise APIError("bound native backend changed")
+    password = process.environ().get("OPENCODE_PASSWORD")
+    return Client(Endpoint(value["url"], password=password), backend.pid), backend
+
+
 def exchange(request):
     budget = Budget(request.timeout)
     enrolled = request.enrollment
@@ -213,18 +225,14 @@ class WitnessAdapter(Adapter):
                 return ProbeResult(False, Activity.OFFLINE, "bound native backend exited")
             if alive is not True:
                 return unknown
-            process = psutil.Process(backend.pid)
-            if process.uids().real != os.getuid() or process.create_time() != backend.created_at:
-                return unknown
-            # Read only this captured local backend's native auth configuration.
-            # Never copy the caller's environment into another target or persist it.
-            password = process.environ().get("OPENCODE_PASSWORD")
-            client = Client(Endpoint(value["url"], password=password), backend.pid)
+            client, backend = native_client(enrolled)
             busy = client.busy(key.session_id, request.session.launch_directory, budget.remaining())
             if process_alive(backend) is not True:
                 return unknown
             if busy:
-                return ProbeResult(True, Activity.BUSY, "native backend has an active drain")
+                return ProbeResult(
+                    True, Activity.BUSY, "native backend has an active drain", safe_queue=True
+                )
             view = verify(EnrollmentRequest(enrolled, uuid.uuid4().hex, budget.remaining()))
             if view.state == ActivationState.CURRENT:
                 return ProbeResult(True, Activity.IDLE, "native view current and backend inactive")

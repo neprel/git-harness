@@ -114,7 +114,9 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
     if name == "opencode" and sys.platform == "linux":
         from git_harness.harnesses.base import Capability
 
-        assert adapter.capabilities.supported == frozenset({Capability.PROBE, Capability.CONFIGURE})
+        assert adapter.capabilities.supported == frozenset(
+            {Capability.PROBE, Capability.CONFIGURE, Capability.SEND}
+        )
         assert adapter.capabilities.activation_ownership
     else:
         assert adapter.capabilities == Capabilities()
@@ -130,7 +132,7 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
         "configure": ConfigureRequest(tmp_path, tmp_path, {}, ("git-harness",)),
     }
     for method, request in requests.items():
-        if name == "opencode" and method in {"probe", "configure"}:
+        if name == "opencode" and method in {"probe", "configure", "send"}:
             continue  # Implemented below the unchanged capability gate; tested separately.
         result = getattr(adapter, method)(request)
         assert isinstance(result, Unsupported)

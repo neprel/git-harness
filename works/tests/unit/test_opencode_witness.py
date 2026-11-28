@@ -12,6 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import psutil
+import pytest
 
 from git_harness.activation import (
     ActivationKey,
@@ -22,7 +23,7 @@ from git_harness.activation import (
     ResponderIdentity,
     namespace,
 )
-from git_harness.harnesses.base import Activity, ProbeRequest
+from git_harness.harnesses.base import Activity, ProbeRequest, SendRequest
 from git_harness.harnesses.opencode import witness as service
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, local_boot
@@ -196,3 +197,119 @@ def test_dead_or_unknown_backend_does_not_read_caller_auth(workspace, monkeypatc
         assert (
             service.verify(EnrollmentRequest(legacy, "fresh", 1)).state == ActivationState.UNKNOWN
         )
+
+
+@pytest.mark.parametrize(
+    "after",
+    [
+        "current",
+        "revoked",
+        "unknown",
+        "missing-endpoint",
+        "ambiguous-receipt",
+        "backend-ended",
+        "request-error",
+    ],
+)
+def test_send_has_one_real_boundary_attempt_and_fresh_post_view(workspace, monkeypatch, after):
+    from git_harness.delivery import DeliveryResult, DeliveryStatus
+    from git_harness.harnesses.opencode import send as operation
+    from git_harness.harnesses.opencode.adapter import Adapter
+    from git_harness.session import RuntimeOwner
+
+    with native_witness(workspace, monkeypatch) as (enrolled, state):
+        attempts = []
+        process = SimpleNamespace(
+            create_time=lambda: enrolled.owner.key.process.created_at,
+            uids=lambda: SimpleNamespace(real=os.getuid()),
+            environ=lambda: {"OPENCODE_PASSWORD": "backend-only"},
+        )
+        monkeypatch.setattr(
+            service, "psutil", SimpleNamespace(Process=lambda pid: process, Error=psutil.Error)
+        )
+
+        class Client:
+            def __init__(self, endpoint, pid):
+                assert endpoint.password == "backend-only"
+
+            def queue(self, sid, cwd, text, timeout):
+                attempts.append((sid, cwd, text))
+                if after == "request-error":
+                    raise service.APIError("native response unavailable")
+                if after == "backend-ended":
+                    monkeypatch.setattr(operation, "process_alive", lambda backend: False)
+                if after in {"revoked", "unknown"}:
+                    state["value"] = after
+                if after == "missing-endpoint":
+                    Path(json.loads(enrolled.responder.identity)["endpoint"]).unlink()
+                return DeliveryResult(
+                    DeliveryStatus.UNCERTAIN
+                    if after == "ambiguous-receipt"
+                    else DeliveryStatus.ACCEPTED,
+                    "native result",
+                    "native",
+                )
+
+        monkeypatch.setattr(service, "Client", Client)
+        owner = RuntimeOwner(
+            enrolled.owner.agent_id, enrolled.owner.key.process, enrolled.owner.runtime_id
+        )
+        native = NativeSession(
+            "opencode",
+            enrolled.owner.key.session_id,
+            workspace.work,
+            owner=owner,
+            enrollment=enrolled,
+        )
+        text = "Unicode 世界\nquotes ' and $(data)\n"
+        result = Adapter().send(SendRequest(native, text, 1, owner))
+        assert result.status == (
+            DeliveryStatus.ACCEPTED if after == "current" else DeliveryStatus.UNCERTAIN
+        )
+        assert attempts == [(native.session_id, workspace.work, text)]
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["owner", "matching-foreign-owner", "session", "launch", "binding", "unknown", "revoked"],
+)
+def test_send_refuses_unverified_context_before_api_attempt(workspace, monkeypatch, change):
+    from git_harness.delivery import DeliveryStatus
+    from git_harness.harnesses.opencode import send as operation
+    from git_harness.harnesses.opencode.adapter import Adapter
+    from git_harness.session import RuntimeOwner
+
+    with native_witness(workspace, monkeypatch) as (enrolled, state):
+        attempts = []
+        client = SimpleNamespace(queue=lambda *args: attempts.append(args))
+        monkeypatch.setattr(
+            operation, "native_client", lambda captured: (client, captured.owner.key.process)
+        )
+        owner = RuntimeOwner(
+            enrolled.owner.agent_id, enrolled.owner.key.process, enrolled.owner.runtime_id
+        )
+        native = NativeSession(
+            "opencode",
+            enrolled.owner.key.session_id,
+            workspace.work,
+            owner=owner,
+            enrollment=enrolled,
+        )
+        if change == "owner":
+            native = replace(native, owner=replace(owner, runtime_id="another"))
+        elif change == "matching-foreign-owner":
+            owner = replace(owner, runtime_id="another")
+            native = replace(native, owner=owner)
+        elif change == "session":
+            native = replace(native, session_id="ses_another")
+        elif change == "launch":
+            native = replace(native, launch_directory=workspace.work.parent)
+        elif change == "binding":
+            native = replace(native, enrollment=None)
+        else:
+            state["value"] = change
+        assert (
+            Adapter().send(SendRequest(native, "not admitted", 1, owner)).status
+            == DeliveryStatus.UNCERTAIN
+        )
+        assert not attempts

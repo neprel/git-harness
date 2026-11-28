@@ -28,7 +28,7 @@ from ..base import (
 class Adapter:
     name = "opencode"
     capabilities = Capabilities(
-        frozenset({Capability.PROBE, Capability.CONFIGURE})
+        frozenset({Capability.PROBE, Capability.CONFIGURE, Capability.SEND})
         if sys.platform == "linux"
         else frozenset(),
         ("2.0.23",) if sys.platform == "linux" else (),
@@ -47,7 +47,9 @@ class Adapter:
         return Unsupported(Capability.LAUNCH, "opencode launch is not implemented")
 
     def send(self, request: SendRequest) -> DeliveryResult | Unsupported:
-        return Unsupported(Capability.SEND, "opencode send is not implemented")
+        from .send import send
+
+        return send(request)
 
     def read_history(
         self, request: ReadHistoryRequest
