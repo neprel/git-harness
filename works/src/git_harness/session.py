@@ -84,16 +84,25 @@ def resolve_target(
     if not source.is_absolute():
         source = launch_directory / source
     source = source.resolve()
-    if source.is_dir():
+    if source.is_file():
+        return Target(source, source.parent)
+    if source.name == environment.session_file or source.suffix.lower() == ".json":
+        if create and (
+            source.exists() or not source.parent.is_dir() or source.suffix.lower() != ".json"
+        ):
+            raise invalid("registration destination requires an existing parent directory")
+        return Target(source, source.parent)
+    if source.is_dir() or not source.exists():
         candidates = (
             source / environment.session_file,
-            source / environment.session_dir / environment.session_file,
+            (source if source.name == environment.session_dir else source / environment.session_dir)
+            / environment.session_file,
         )
         path = next((p for p in candidates if p.is_file()), None)
         if path is None:
-            if not create:
-                raise invalid("target has no registration file")
             path = candidates[-1]
+            if create and not source.is_dir():
+                raise invalid("target launch directory must exist")
             if path.exists():
                 raise invalid("registration destination is not a regular file")
         path = path.resolve()
@@ -103,13 +112,6 @@ def resolve_target(
             raise invalid("ambiguous registration layout; use an explicit file target")
         launch = path.parent.parent if path.parent.name == environment.session_dir else path.parent
         return Target(path, launch)
-    if source.is_file() or (
-        create
-        and not source.exists()
-        and source.suffix.lower() == ".json"
-        and source.parent.is_dir()
-    ):
-        return Target(source, source.parent)
     raise invalid("target must be an existing directory or a regular registration file")
 
 
@@ -141,7 +143,10 @@ def _read_json(path: Path) -> dict:
 
 
 def read_registration(target: Target) -> dict:
-    return validate_registration(_read_json(target.path))
+    try:
+        return validate_registration(_read_json(target.path))
+    except FileNotFoundError as error:
+        raise invalid("target has no registration file") from error
 
 
 def validate_registration(data: dict) -> dict:
@@ -184,7 +189,9 @@ def native_session(
     return NativeSession(
         data["harness"],
         record["session_id"],
-        target.launch_directory,
+        Path(enrollment.owner.key.launch_directory)
+        if enrollment is not None
+        else target.launch_directory,
         endpoints,
         owner=owner,
         enrollment=enrollment,
@@ -748,7 +755,7 @@ def check_registration(
         ActivationState,
         Budget,
         _pair_equal,
-        entry_enrollment,
+        captured_enrollment,
         read_pair,
         supported,
         verify,
@@ -768,7 +775,7 @@ def check_registration(
             last = data
             descriptor_captured = True
             entry = _proofs(target).get(_digest(data))
-            enrollment = entry_enrollment(target, data, entry)
+            enrollment = captured_enrollment(target, data, entry)
             owner, _ = owner_from_entry(data, entry)
             native = native_session(target, data, owner, enrollment=enrollment)
             adapter = adapters.get(native.harness)

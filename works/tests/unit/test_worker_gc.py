@@ -222,6 +222,19 @@ def test_target_recovery_custom_layout_and_explicit_default(tmp_path):
     assert parser.parse_args(["stop", "--gc", "--target=."]).target_explicit
 
 
+def test_removed_custom_nonjson_registration_and_directory_alias_recovery(tmp_path):
+    env = Environment.from_environ({"GIT_HARNESS_DIR": "state", "GIT_HARNESS_FILE": "record"})
+    runtime = tmp_path / "state/.record.runtime"
+    runtime.mkdir(parents=True)
+    expected = tmp_path / "state/record"
+    for value in (".", "state", "state/record"):
+        assert gc.target_without_registration(value, tmp_path, env).path == expected
+    # Preserve the prior bounded recovery of a removed direct registration.
+    runtime.rmdir()
+    (tmp_path / ".record.runtime").mkdir()
+    assert gc.target_without_registration(".", tmp_path, env).path == tmp_path / "record"
+
+
 @pytest.mark.parametrize("option", ["--hook", "--agent-id", "--session", "--watcher", "--timer"])
 def test_gc_rejects_selectors(option, capsys):
     value = "opencode" if option == "--hook" else "selected"

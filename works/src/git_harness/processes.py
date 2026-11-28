@@ -348,9 +348,10 @@ def worker_status(target: Target, record: WorkerRecord) -> str:
             from .activation import enrollment_from_record, runtime_owner
 
             enrolled = enrollment_from_record(proof["enrollment"])
+            # The worker proof captures its native context. Caller spelling can
+            # locate the same file with a different prospective launch directory.
             if (
                 enrolled.owner.key.target != str(target.path)
-                or enrolled.owner.key.launch_directory != str(target.launch_directory)
                 or asdict(runtime_owner(enrolled)) != proof["owner"]
                 or enrolled.owner.agent_id != record.agent_id
             ):

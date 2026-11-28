@@ -1,5 +1,6 @@
 """Neutral exact-binding state, CAS, crash, snapshot and callback races."""
 
+import io
 import json
 import sys
 import uuid
@@ -61,6 +62,117 @@ def register(target, adapter, native):
     return session.register(target, native, adapter, 2, adapters={adapter.name: adapter})
 
 
+@pytest.mark.parametrize("folder,filename", [(".harness", "agent.json"), ("state", "session")])
+def test_existing_registration_aliases_keep_captured_context_and_worker_proof(
+    activation, monkeypatch, folder, filename
+):
+    from git_harness import processes as workers
+    from git_harness import worker_gc
+    from git_harness.cli import main
+    from git_harness.defaults import Environment
+    from git_harness.delivery import DeliveryStatus, deliver, message_payload
+    from git_harness.harnesses import HARNESSES
+
+    original, adapter, native = activation
+    target = Target(original.path.parent / folder / filename, original.launch_directory)
+    current = native()
+    invocation = replace(
+        current.invocation, key=replace(current.invocation.key, target=str(target.path))
+    )
+    adapter.add(invocation)
+    data = register(target, adapter, replace(current, invocation=invocation))
+    enrolled = service.binding(target, data)
+    environment = Environment.from_environ(
+        {"GIT_HARNESS_DIR": folder, "GIT_HARNESS_FILE": filename}
+    )
+    alias = target.path.parent.parent / "registration-link"
+    alias.symlink_to(target.path)
+    references = [target.path.parent.parent, target.path.parent, target.path, alias]
+    monkeypatch.setitem(HARNESSES, adapter.name, adapter)
+    monkeypatch.setenv("GIT_HARNESS_DIR", folder)
+    monkeypatch.setenv("GIT_HARNESS_FILE", filename)
+    monkeypatch.setattr(sys, "stdin", io.StringIO(""))
+    sender = original.path.parent / "sender" / folder / filename
+    sender.parent.mkdir(parents=True)
+    session.atomic_json(
+        sender, {"agent_id": "offline", "harness": "fake", "fake": {"session_id": "offline"}}
+    )
+    assert (
+        main(["message", "--target", str(target.path), "--from", str(sender.parent), "request"])
+        == 0
+    )
+    envelope = json.loads(adapter.sent[-1])
+    assert envelope == {"from": str(sender), "message": "request"}
+    assert (
+        main(
+            [
+                "message",
+                "--target",
+                str(target.path.parent),
+                "--from",
+                str(original.launch_directory),
+                "reply",
+            ]
+        )
+        == 0
+    )
+    reply = json.loads(adapter.sent[-1])
+    assert reply["from"] == str(target.path)
+    assert main(["message", "--target", reply["from"], "absolute-file reply"]) == 0
+    spec = workers.WorkerSpec(
+        target,
+        "timers",
+        service.runtime_owner(enrolled),
+        {"every": 60},
+        ("git-harness", "timer"),
+        enrollment=enrolled,
+    )
+    before = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
+    with workers.worker(spec, lambda: None, adapters={adapter.name: adapter}) as (record, _):
+        for reference in references:
+            found = session.resolve_target(str(reference), original.launch_directory, environment)
+            assert service.binding(found, data) == enrolled
+            assert session.native_session(found, data).launch_directory == original.launch_directory
+            assert (
+                session.check_registration(found, {adapter.name: adapter}, 2)["available"] is True
+            )
+            assert workers.worker_status(found, record) == "running"
+            proof = workers._load(workers._proof_path(found, record.identifier))
+            assert worker_gc.orphan(found, record, proof) is False
+            assert workers.worker_is_current(replace(spec, target=found))
+            assert (
+                deliver(found, "reply", {adapter.name: adapter}, 2).status
+                == DeliveryStatus.ACCEPTED
+            )
+            assert json.loads(message_payload("reply", found))["from"] == str(target.path)
+        assert before == (
+            target.path.read_bytes(),
+            (target.runtime_directory / "owners.json").read_bytes(),
+        )
+    explicit = session.resolve_target(str(target.path), original.launch_directory, environment)
+    assert (
+        explicit.launch_directory == target.path.parent
+    )  # Prospective new launch remains distinct.
+    entry = session._proofs(target)[session._digest(data)]
+    with pytest.raises(GitHarnessError):
+        service.entry_enrollment(explicit, data, entry)  # Strict tuple guard remains unchanged.
+    adapter.states[enrolled.owner.key] = ActivationState.UNKNOWN
+    for reference in references:
+        found = session.resolve_target(str(reference), original.launch_directory, environment)
+        assert session.check_registration(found, {adapter.name: adapter}, 2)["available"] is None
+        assert deliver(found, "reply", {adapter.name: adapter}, 2).status != DeliveryStatus.ACCEPTED
+    # Retained identities cannot reconstruct a missing exact descriptor proof, through any alias.
+    proof_path = target.runtime_directory / "owners.json"
+    proof = json.loads(proof_path.read_text())
+    proof["entries"].pop(session._digest(data))
+    session.atomic_json(proof_path, proof)
+    for reference in references:
+        found = session.resolve_target(str(reference), original.launch_directory, environment)
+        assert session.check_registration(found, {adapter.name: adapter}, 2)["available"] is None
+        with pytest.raises(GitHarnessError, match="binding is missing"):
+            service.binding(found, data)
+
+
 def test_final_enrollment_and_repeated_init_preserve_committed_tuple(activation):
     target, adapter, native = activation
     current = native()
@@ -75,6 +187,36 @@ def test_final_enrollment_and_repeated_init_preserve_committed_tuple(activation)
     assert len({r.challenge for _, r in adapter.requests}) == len(adapter.requests)
     assert service.known_enrollments(target) == (enrolled,)
     assert (target.runtime_directory / "owners.json").stat().st_mode & 0o077 == 0
+
+
+def test_successor_launch_context_is_distinct_from_captured_predecessor(activation):
+    target, adapter, native = activation
+    current = native()
+    first = register(target, adapter, current)
+    old = service.binding(target, first)
+    successor_target = Target(target.path, target.launch_directory.parent)
+    successor = native(sid="B")
+    invocation = replace(
+        successor.invocation,
+        key=replace(
+            successor.invocation.key, launch_directory=str(successor_target.launch_directory)
+        ),
+    )
+    adapter.add(invocation)
+    successor = replace(
+        successor, launch_directory=successor_target.launch_directory, invocation=invocation
+    )
+    adapter.retire(old.owner.key)
+    second = register(successor_target, adapter, successor)
+    assert service.binding(target, first) == old
+    assert service.binding(target, second).owner.key.launch_directory == str(
+        successor_target.launch_directory
+    )
+    assert session.native_session(target, first).launch_directory == target.launch_directory
+    assert (
+        session.native_session(target, second).launch_directory == successor_target.launch_directory
+    )
+    assert not service.intent_path(target).exists()
 
 
 @pytest.mark.parametrize("state", [ActivationState.CURRENT, ActivationState.UNKNOWN])

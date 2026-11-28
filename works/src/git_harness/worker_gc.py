@@ -70,22 +70,21 @@ def worker_arguments(argv):
 
 def target_without_registration(value, cwd, environment):
     """Recover only conventional locations, never recursively search disk."""
-    try:
-        return resolve_target(value, cwd, environment)
-    except GitHarnessError:
-        source = (cwd / value).resolve()
-        if source.is_dir():
-            candidates = [
-                source / environment.session_file,
-                source / environment.session_dir / environment.session_file,
-            ]
-            found = [p for p in candidates if (p.parent / f".{p.name}.runtime").is_dir()]
-            if len(found) != 1:
-                raise
+    selected = resolve_target(value, cwd, environment)
+    if selected.path.exists():
+        return selected
+    source = (cwd / value).resolve()
+    if source.is_dir() and source.name != environment.session_dir:
+        candidates = [
+            source / environment.session_file,
+            source / environment.session_dir / environment.session_file,
+        ]
+        found = [p for p in candidates if (p.parent / f".{p.name}.runtime").is_dir()]
+        if len(found) > 1:
+            raise GitHarnessError("ambiguous_target", "multiple removed registration locations")
+        if found:
             return Target(found[0], source)
-        if source.suffix.lower() == ".json" and source.parent.is_dir():
-            return Target(source, source.parent)
-        raise
+    return selected
 
 
 def discover_targets(deadline, result, scope=None, candidates=None):

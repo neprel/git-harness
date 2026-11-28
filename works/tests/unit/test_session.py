@@ -83,15 +83,54 @@ def test_target_creation_and_missing_targets(workspace):
     assert not target.path.parent.exists()
     explicit = service.resolve_target("new.json", workspace.work, env, create=True)
     assert explicit.path == workspace.work / "new.json"
-    for path in (".", "absent", "new.json", "missing/a.json"):
-        with pytest.raises(GitHarnessError):
-            service.resolve_target(path, workspace.work, env)
+    for path, suffix in (
+        (".", ".harness/agent.json"),
+        ("absent", "absent/.harness/agent.json"),
+        ("new.json", "new.json"),
+        ("missing/a.json", "missing/a.json"),
+        (".harness", ".harness/agent.json"),
+        ("agent.json", "agent.json"),
+    ):
+        completed = service.resolve_target(path, workspace.work, env)
+        assert completed.path == workspace.work / suffix
+        assert not completed.path.exists()
+        with pytest.raises(GitHarnessError, match="no registration"):
+            service.read_registration(completed)
     for path in ("absent", "missing/a.json"):
         with pytest.raises(GitHarnessError):
             service.resolve_target(path, workspace.work, env, create=True)
     (workspace.work / ".harness/agent.json").mkdir(parents=True)
     with pytest.raises(GitHarnessError):
         service.resolve_target(".", workspace.work, env, create=True)
+
+
+def test_configured_completion_is_bounded_and_frozen_without_creation(workspace):
+    settings = {"GIT_HARNESS_DIR": "state", "GIT_HARNESS_FILE": "record"}
+    env = Environment.from_environ(settings)
+    settings.update(GIT_HARNESS_DIR="other", GIT_HARNESS_FILE="different")
+    for value, result in (
+        (".", "state/record"),
+        ("state", "state/record"),
+        ("record", "record"),
+        ("absent/state", "absent/state/record"),
+        ("absent/record", "absent/record"),
+        ("absent/explicit.json", "absent/explicit.json"),
+        ("absent", "absent/state/record"),
+    ):
+        assert service.resolve_target(value, workspace.work, env).path == workspace.work / result
+    assert list(workspace.work.iterdir()) == []
+    with pytest.raises(GitHarnessError):
+        service.resolve_target("record", workspace.work, env, create=True)
+    assert service.resolve_target(".", workspace.work, env, create=True).path == (
+        workspace.work / "state/record"
+    )
+    # A first selected invalid file must not fall through to the nested registration.
+    write(workspace.work / "state/record", descriptor())
+    (workspace.work / "record").write_text("invalid")
+    target = service.resolve_target(".", workspace.work, env)
+    assert target.path == workspace.work / "record"
+    with pytest.raises(GitHarnessError):
+        service.read_registration(target)
 
 
 @pytest.mark.parametrize(

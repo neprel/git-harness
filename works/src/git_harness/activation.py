@@ -368,13 +368,27 @@ def runtime_owner(enrollment):
     )
 
 
+def captured_enrollment(target, data, entry):
+    """Validate this descriptor's captured context, independent of reference spelling."""
+    from .session import Target
+
+    if entry is None or "activation" not in entry:
+        return None
+    try:
+        enrolled = enrollment_from_record(entry["activation"]["enrollment"])
+    except (KeyError, ValueError, TypeError, AttributeError) as error:
+        raise uncertain("activation ownership proof is malformed or mismatched") from error
+    captured = Target(target.path, Path(enrolled.owner.key.launch_directory))
+    return entry_enrollment(captured, data, entry)
+
+
 def read_pair(target):
     from .session import _digest, _proofs, read_registration
 
     data = read_registration(target) if target.path.exists() else None
     entry = _proofs(target).get(_digest(data)) if data is not None else None
     if entry is not None:
-        entry_enrollment(target, data, entry)
+        captured_enrollment(target, data, entry)
     return data, entry
 
 
@@ -384,7 +398,7 @@ def predecessor_enrollment(target, data, entry, *, require_verified_legacy=False
 
     if data is None:
         return None
-    enrolled = entry_enrollment(target, data, entry)
+    enrolled = captured_enrollment(target, data, entry)
     if enrolled is not None:
         return enrolled
     if any(value.owner.agent_id == data["agent_id"] for value in known_enrollments(target)):
@@ -532,9 +546,7 @@ def known_enrollments(target) -> tuple[Enrollment, ...]:
             raise ValueError
         entries = tuple(enrollment_from_record(value) for value in raw["enrollments"])
         if len({entry.transaction_id for entry in entries}) != len(entries) or any(
-            entry.owner.key.target != str(target.path)
-            or entry.owner.key.launch_directory != str(target.launch_directory)
-            for entry in entries
+            entry.owner.key.target != str(target.path) for entry in entries
         ):
             raise ValueError
         return entries
@@ -611,7 +623,7 @@ def _read_intent(target):
         validate_registration(value["descriptor"])
         if value["predecessor"] is not None:
             validate_registration(value["predecessor"])
-            entry_enrollment(target, value["predecessor"], value["predecessor_proof"])
+            captured_enrollment(target, value["predecessor"], value["predecessor_proof"])
         if entry_enrollment(target, value["descriptor"], value["proof"]) != enrollment:
             raise ValueError
         for field in ("predecessor", "predecessor_proof", "descriptor", "proof"):
