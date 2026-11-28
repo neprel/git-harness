@@ -1,0 +1,6 @@
+{
+  "source_revision": "1fdb5d846c65578b7bee529f4b6545350eafc8cf",
+  "origin_assertion": "old archive src verified before pytest",
+  "exit": 1,
+  "expected": "new retained-context regressions fail; old selected-proof guard remains intact"
+}

@@ -620,6 +620,20 @@ Core/wire/policy change. Earliernative/full evidence remainsqualified. Separate
 launchsource not accepted by this verdict; TASK-013 work/incomplete. Nativeclear,
 AGENTS.md/LICENSE/peer work preserved.
 
+### Former-source context reuse checkpoint, developer/1, 2026-11-28
+
+Approved D4 source follow-through3ebeac7bf07dac4f6413d0bbf888ec364edd06b5:
+former read preserves exact genericcapturedcontext; equivalent repeatedview refs
+use stable readlocator, distinctcontexts uncertain. Launch checks every distinct
+retainedenrollment within originaldeadline; barelegacy onlyunreferenced. Selected
+proof first/strict/no ledgerrepair; no nativeparser/newfields/schema/newwritechange.
+183focused/1506MacLinux pass, branch85.3814/85.5932%, Ruff/format/workflow/build/
+29dist/56packagebytes match. Precedingimmutable1fdb control8FAIL/2preservationPASS.
+[Evidence/reproduction/limits](../../../../probes/TASK-013/former-context/findings.md).
+Return scopedcomponent originalreviewer; no newnativecampaign/capability acceptance.
+Taskwork/incomplete; history adapters/resume/backend-profile lifetime still open.
+All checksended/nativeclear; rootAGENTS.md/LICENSE preserved.
+
 ### Remaining first-start launch cases/guidance, developer/1, 2026-11-28
 
 Exacta3ff2f2 runtimebytes7d: fourinstalledpublicruns PASS twoexplicitfiles/samecwd,
