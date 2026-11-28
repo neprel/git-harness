@@ -82,3 +82,14 @@ acceptance or current-spec/archive change. TASK-013 remains paused at099412f.
 
 Evidence checkpoint8615f969622c5cd3e136f726dc84063681e04088.
 Review location: tasks/review/reviewer/1/TASK-024.md.
+
+### Independent review, reviewer/1, round 1
+
+Correction required at `b8df143`/evidence `8615f96`: R1 P2 normal uv launcher
+is misclassified as an actual worker. Separate real CLI cleanup stops the real
+worker/removes its record but returns exit5 for the launcher's nonexistent
+worker record. [Concrete reproduction and review](../../../../probes/TASK-024/review/review.md).
+Independent1432 macOS/LinuxARM tests and Ruff/format pass; existing smoke misses
+launcher parents. Build/distribution deferred. Return to original developer/1
+and original reviewer/1; no requirement/owner approval change, product edits
+or native runs. LICENSE and prior evidence preserved.

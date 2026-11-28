@@ -1,0 +1,30 @@
+{
+  "product_revision": "b8df1438ab76b032b910ab09755ce4c71b1a2761",
+  "evidence_revision": "8615f969622c5cd3e136f726dc84063681e04088",
+  "reviewer": "reviewer/1",
+  "macos_python": "3.13.0",
+  "macos_portable_passes": 1432,
+  "macos_actual_branch_coverage": 85.57046979865771,
+  "linux": {
+    "revision": "b8df1438ab76b032b910ab09755ce4c71b1a2761",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "0194c4a33b1d39d447d0d59da2750195e473ad6cd082e5c4872c98ed4cf999b4",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.75689783743475,
+    "result": "passed",
+    "container_removed": true
+  },
+  "source_sha256": {
+    "works/README.md": "8d273c8c530b7b8cd5f907f477302d32cac0a48de46cc76f83334955220a15da",
+    "works/src/git_harness/cli.py": "0fc8f8866920d332e52c5c6fa42126ab981be565cc96f9988590c16fb3c389cf",
+    "works/src/git_harness/commands/stop.py": "66bcc57e722da5871357291a0afc57627054a9365ce577cc3252ece9aecb7369",
+    "works/src/git_harness/worker_gc.py": "cfa96caec05bf7755ec493a43bc4c2e232c263d098266ecaffb54d5a2e6242ee",
+    "works/tests/unit/test_worker_gc.py": "3605b9a3e2b8a546a355cdbb59a28d7565bd166366a116acc4d548675fd42966"
+  },
+  "native_client_invocations": 0,
+  "verdict": "correction required"
+}
