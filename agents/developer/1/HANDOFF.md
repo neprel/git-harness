@@ -754,3 +754,29 @@ field, broker or contract. Public Linux flags currentlyPROBE/CONFIGURE only;
 macOS/ordinary discovery/SEND/run/history remain unsupported. TASK-018/fullmatrix
 open,006 queued with own-log policy approved. No new agents/threads, inference,
 publishing or owner LICENSE/AGENTS edits.
+
+## Current SEND checkpoint, 2026-11-28
+
+Public wiring42e71ab independently verified70ac72d, native resources released.
+Current SEND code21d8e586 + lifecycle/env correctionb4a45d715ba03c03c0bfb839f87ada48b6197832;
+docs-onlydb2d6cf3.1471 Mac/Linux pass,102focused,29dist/55 runtime source files
+match native/wheel/sdist. Native second SEND run passes idleCLI0, busyqueue0
+(held fixed provider count1→1,0.319s), controlled actual receipt then actual home
+retirement→commanduncertain5/ONEAPIattempt, officialexport3exactinputs once including
+offlineFROM/Unicode. Actual1h owned timer is stopped/removed onretire; target/proof
+bytes unchanged. TUI0/backendalive/server0/provider3fixed/nopaid/audit/denials/rm.
+Evidence probes/TASK-013/send/findings.md; first timerfixture timeout preserved
+failed/exact, corrected continuousTTYdrain second fixture passes unchangedproduct.
+One prior Linux manual-stop-valid failure remains unexplained;3x2isolated exact21
+and finalfullpass, no stopcode or timeout changes. Root LICENSE/AGENTS preserved.
+
+All executor checks/containers ended, nativeCLEAR; original reviewer scoped
+assessment next. Do not stop task at componentcheckpoint. Continue current013
+run/history/remaining native acceptance as authorized, prioritize confirmedfindings.
+Child policy is HELD with manager/source reviewer: no root-only filter/constraint,
+new childpolicy docs or experiments. Manager candidate policy is keeping root
+registration while viewing child of same root versus alternative noeligibleview;
+actual SDK root semantics/availability and owner policy need resolution. Continue
+other independent work. Native Linuxcapabilities nowPROBE/CONFIGURE/SEND only;
+no run/history/Mac/fullTask013/018 acceptance. No new public/native auth fields,
+broker, dependency, agents/threads, paid inference or publication.

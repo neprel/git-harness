@@ -472,3 +472,20 @@ Shutdown sync-before-stop ordering verified by ordinary tests only; no native
 quit-await/history success claim. TASK-013 remainswork/incomplete; SEND/history/
 run/reload/race/macOS/all-route acceptance remains separate. All reviewer checks
 ended; native slot released. No product/spec changes; AGENTS.md/LICENSE preserved.
+
+### Native SEND and retained lifecycle checkpoint, developer/1, 2026-11-28
+
+Productb4a45d715ba03c03c0bfb839f87ada48b6197832, docs-onlydb2d6cf3. ExistingAPI queue
+is bracketed by exact pre/post CURRENT proof underCorelock; real receipt required,
+postloss/retirement ambiguous→uncertain/no retry. Receipt-created callbacks retain
+oldowner afterhome; ownretirement cleanup serialized before successorinit; native
+env frozen. No new wire fields/broker/contract/dependency.
+Installednative secondrun passes idle/busy CLI0, controlled actual postreceipt
+home→revoked→command5/oneAPIattempt, officialexport3inputs once/FROMUnicode;
+retiredownreal1h timercleaned, bytesunchanged, TUI/server0/provider3fixed/no paid
+inference/audit/denials/rm.1471 Mac/Linux,102focused,29dist/55sourcehashes match.
+[Exact evidence, failures, reproduction and limits](../../../../probes/TASK-013/send/findings.md).
+Firstnative timerfixture timeout remainsfailed; Linux one manual-stop failure
+unreproduced6isolated/finalfullpass, no stop relaxation/causeclaim. Childpolicyheld
+withmanager; no root-onlyfilter. Return scopedcomponent originalreviewer; taskwork/
+incomplete, no run/history/Mac/018/fulltask acceptance.
