@@ -107,3 +107,37 @@ The one-line delta and plan qualification remove a mock default-model dependency
 no product default-model support is inferred. Controller/generator unchanged.
 No new source/preflight blocker or native execution; earlier child hash is
 historical and the capsule must record this latest child.
+
+## Bootstrap-only correction preflight (a0b72ec)
+
+Inspected corrected generator/raw-counter/startup-smoke/generate-smoke and final
+bootstrap-smoke-third evidence. No further bootstrap source blocker identified.
+The raw fixture import of product atomic_json was replaced with stdlib unique
+mkstemp/write/os.replace and a lock around the observed request sequence; final
+counter count is compared with actual provider.requests. This is fixture-only.
+
+Independently ran exact counter under /usr/bin/python3 -I from snapshot works/,
+with generator copied unchanged into a fresh temporary folder (no upstream
+artifact overwrite). Runtime/product/namer/psutil import prohibition passes;
+11 concurrent synthetic calls/atomic JSON reads pass,9 relevant and2 unrelated.
+Only io/os/tempfile/threading/time imported. No native client/provider/model call.
+
+Independently decoded first-failed, corrected-native and successful-smoke capsules:
+source archive, wheel, controller, recovery child and TS observer are byte-equal
+across all three. Archive equals exact190ef git; all59 wheel runtime sources
+match exact190ef. Wheel8950b07f9ba7a0ee2b2d18cc295b9621094f321d7acd025e3f7e94c02a718d54.
+The original controller26e3092b/childe784bae3 and finite native timeouts stay fixed.
+Changed fixture counter/bootstrap smoke does not alter product proof conditions.
+
+Inspected smoke driver/report/startup guard: final smoke executes raw stdlib
+counter and installed imports/fixture class definitions/missing-context refusals,
+not native operations. Popen allows only `file -b` on that installed Python for
+croniter/platform metadata, refusing native spawn. Final recorded0nativecalls/
+0providerrequests, audit-positive/denial controls, no mounts/networknone and
+container removal support dependency/bootstrap readiness only. First native
+bootstrap failure and two smoke-only cwd/overbroad-guard failures remain preserved;
+none is a product defect or native restart/import result.
+
+No reviewer container/native replay, product edit, new campaign or compatibility
+acceptance. Corrected bounded oracle may proceed under existing coordination;
+actual native completion remains unverified. Reviewer checks ended/nativeclear.

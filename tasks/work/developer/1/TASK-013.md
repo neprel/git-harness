@@ -953,3 +953,13 @@ Exact190ef first capsule failed before installedcontroller/TUI/backend/model set
 ### Exact-image no-client bootstrap smoke complete
 
 [Evidence](../../../../probes/TASK-013/history-context/bootstrap-findings.md): stdlibatomic counter correction passes raw/concurrent check and fullcapsule Python/installeddependency/controller+child startup in exactimage;0nativeclients/0provider requests/containerremoved. Two smoke-only path/overbroadguard failures preserved. Product190/wheel/source unchanged; originalreviewer fixturecheck requested before corrected bounded nativeoracle, no nativeorigin/import claim.
+
+### CHANGE-006 bootstrap-only fixture correction preflight, reviewer/1
+
+a0b72ec correctedbootstrap assessed/no further blocker. Independently reproduced
+rawstdlib11concurrentcountercalls withruntimeimportban. First/corrected/smoke
+capsules source/wheel/controller/child/observer byteequal;59wheelruntime sources
+exact190ef. Final recorded installedstartup smoke0native/0provider, metadata-only
+Popen/audit/denial/removal inspected. [Assessment](../../../../probes/TASK-013/history-context-review/native-component-round2.md).
+Earliernativebootstrap+2smokefailures preserved; NOT nativeorigin/import result.
+No reviewer native/container/productedit/campaign/acceptance; checksended/nativeclear.
