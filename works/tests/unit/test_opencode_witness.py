@@ -140,6 +140,7 @@ def test_view_and_backend_activity_remain_separate(workspace, monkeypatch):
             create_time=lambda: enrolled.owner.key.process.created_at,
             uids=lambda: SimpleNamespace(real=os.getuid()),
             environ=lambda: {"OPENCODE_PASSWORD": "backend-only"},
+            cmdline=lambda: ["opencode", "serve", "--stdio"],
         )
         monkeypatch.setattr(
             service, "psutil", SimpleNamespace(Process=lambda pid: process, Error=psutil.Error)
@@ -223,6 +224,7 @@ def test_send_has_one_real_boundary_attempt_and_fresh_post_view(workspace, monke
             create_time=lambda: enrolled.owner.key.process.created_at,
             uids=lambda: SimpleNamespace(real=os.getuid()),
             environ=lambda: {"OPENCODE_PASSWORD": "backend-only"},
+            cmdline=lambda: ["opencode", "serve", "--stdio"],
         )
         monkeypatch.setattr(
             service, "psutil", SimpleNamespace(Process=lambda pid: process, Error=psutil.Error)
@@ -313,3 +315,55 @@ def test_send_refuses_unverified_context_before_api_attempt(workspace, monkeypat
             == DeliveryStatus.UNCERTAIN
         )
         assert not attempts
+
+
+@pytest.mark.parametrize("profile", ["xdg", "home"])
+@pytest.mark.parametrize("change", [None, "pid", "url", "version", "missing", "permissions"])
+def test_managed_connection_uses_only_bound_backend_profile(
+    workspace, monkeypatch, profile, change
+):
+    with native_witness(workspace, monkeypatch) as (enrolled, _):
+        reference, backend = service.reference(enrolled)
+        native_home = workspace.root / "backend-home"
+        state = workspace.root / "backend-state"
+        environment = {"HOME": str(native_home), "OPENCODE_PASSWORD": "ignored-in-managed-mode"}
+        if profile == "xdg":
+            environment["XDG_STATE_HOME"] = str(state)
+        else:
+            state = native_home / ".local/state"
+        path = state / "opencode/service.json"
+        path.parent.mkdir(parents=True)
+        info = {
+            "pid": backend.pid,
+            "url": reference["url"],
+            "version": "2.0.23",
+            "password": "managed-backend-only",
+        }
+        if change in {"pid", "url", "version"}:
+            info[change] = {
+                "pid": backend.pid + 1,
+                "url": "http://127.0.0.1:1",
+                "version": "other",
+            }[change]
+        if change != "missing":
+            path.write_text(json.dumps(info))
+            path.chmod(0o644 if change == "permissions" else 0o600)
+        process = SimpleNamespace(
+            create_time=lambda: backend.created_at,
+            uids=lambda: SimpleNamespace(real=os.getuid()),
+            environ=lambda: environment,
+            cmdline=lambda: ["opencode", "serve", "--service"],
+        )
+        monkeypatch.setattr(
+            service, "psutil", SimpleNamespace(Process=lambda pid: process, Error=psutil.Error)
+        )
+        monkeypatch.setenv("XDG_STATE_HOME", str(workspace.root / "unrelated-caller"))
+        monkeypatch.setenv("OPENCODE_PASSWORD", "unrelated-caller")
+        if change:
+            with pytest.raises((ValueError, OSError, service.APIError)):
+                service.native_client(enrolled)
+        else:
+            client, captured = service.native_client(enrolled)
+            assert captured == backend
+            assert client.endpoint.password == "managed-backend-only"
+            assert "managed-backend-only" not in repr(client.endpoint)

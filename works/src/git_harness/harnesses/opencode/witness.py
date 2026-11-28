@@ -2,7 +2,8 @@
 
 The native-owned helper alone enrolls. This client neither changes native state
 nor starts services. Responder metadata contains process/endpoint references,
-never credentials; backend auth is read only from that verified local process.
+never credentials; backend auth is read only from that verified local process
+or its native managed-service connection file.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ from ...activation import (
     EnrollmentRequest,
     InvocationResult,
     VerifyResult,
+    _private_read,
     enrollment_from_record,
     namespace,
 )
@@ -34,6 +36,7 @@ from ...session import _object, local_boot, process_alive
 from ..base import Activity, ProbeResult
 from .adapter import Adapter
 from .api import APIError, Client, Endpoint
+from .history import VERSION
 
 MAX_FRAME = 65536
 
@@ -84,7 +87,30 @@ def native_client(enrolled):
     process = psutil.Process(backend.pid)
     if process.uids().real != os.getuid() or process.create_time() != backend.created_at:
         raise APIError("bound native backend changed")
-    password = process.environ().get("OPENCODE_PASSWORD")
+    environment = process.environ()
+    arguments = process.cmdline()
+    if len(arguments) >= 3 and arguments[1] == "serve" and "--service" in arguments[2:]:
+        state = environment.get("XDG_STATE_HOME")
+        if not state:
+            home = environment.get("HOME")
+            if not home or not Path(home).is_absolute():
+                raise APIError("bound native profile is unverified")
+            state = str(Path(home) / ".local/state")
+        if not Path(state).is_absolute():
+            raise APIError("bound native profile is unverified")
+        info = _private_read(Path(state) / "opencode/service.json")
+        if (
+            type(info.get("pid")) is not int
+            or info["pid"] != backend.pid
+            or info.get("version") != VERSION
+            or info.get("url") != value["url"]
+            or not isinstance(info.get("password"), str)
+            or not info["password"]
+        ):
+            raise APIError("bound native service connection is unverified")
+        password = info["password"]
+    else:
+        password = environment.get("OPENCODE_PASSWORD", environment.get("OPENCODE_SERVER_PASSWORD"))
     return Client(Endpoint(value["url"], password=password), backend.pid), backend
 
 
