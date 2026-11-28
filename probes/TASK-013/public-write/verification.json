@@ -1,0 +1,17 @@
+{
+  "source": "cc8e2fcfc61fe642afedd93481d7d0c73d4f1aac",
+  "mac_python": "Python 3.12.13",
+  "mac_tests": 1614,
+  "native_deselected": 1,
+  "coverage_combined": 90.80889220997571,
+  "coverage_branch": 85.66176470588235,
+  "ruff": "passed",
+  "format_files": 138,
+  "workflow_lint": "passed",
+  "build": "wheel and sdist passed",
+  "distribution_checks": 29,
+  "wheel_sha256": "e07131055c0c78f539557c718f7a01d14411e4f26ddeb1c2d8c8b955fe2dac1a",
+  "exact_runtime_files": 60,
+  "native_execution": "not yet run",
+  "status": "source checkpoint submitted; full task open"
+}

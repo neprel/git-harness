@@ -981,3 +981,7 @@ sourcequalified. Fixtureimport is NOT publicwriter/nativecrossroute acceptance.
 Publicwrite/defaultmodel/receivingTUI/missinghistory/absentbackend/Mac/full013/018
 remainopen; taskwork/incomplete/no specsync/archive. Checksended/nativeclear;
 owner/peerchanges preserved.
+
+### Public writer source checkpoint
+
+cc8e2fc publicWRITE delegates existing codec/API/read-context; fresh requested running managed origin only, one freshID/import/readback, no startup/retry/fallback. Ordinary CLI mockHTTP materialization/loss/reuse/prefixconflict/knowncandidate recovery/no-write cleanup/unknownintent refusal verified.1614Mac90.81%/Ruff138format/workflows/build/29dist pass;60runtime wheel exact. [Evidence](../../../../probes/TASK-013/public-write/findings.md), verification.json and native-plan.md. Linux exactsource check running; originalreviewer source/plan requested before native oracle. No native publicwriter/defaultmodel/receivingTUI or fulltask claim; missinghistory/absentstartup/Mac/routes open. Ownerchanges preserved.
