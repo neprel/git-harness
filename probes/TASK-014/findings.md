@@ -113,3 +113,45 @@ is not an approved TUI transport. Until an actual supported admission point is
 proved, no successful-call/await-void test may return accepted, retry or fall back
 from an ambiguous native attempt. Native fixture probes may verify the delay/
 error boundaries and stale-instance guards without claiming receipt support.
+
+## Actual lifecycle counterexample: reload does not revoke the old Pi API
+
+`native-lifecycle` is FAILED: normal project-trust prompt was not answered, no
+extension event/provider call occurred, bounded controller force-killed its own
+TUI. No lifecycle claim follows. Exact script c4efec9f... retained separately.
+
+`native-lifecycle2` answers only the generated workspace's REAL native dialog:
+two down-arrow actions select 'Trust (this session only)', the controller checks
+that visible selection, then Enter confirms. No trust file/flag/policy response
+is injected. Real extension loads; same TUI PID56/birth21287825 runs native
+startup A -> new B -> resume A -> reload A -> quit. Four factory epochs and
+start reasons startup/new/resume/reload differ; all current getter calls work.
+Shutdown reasons new/resume/reload/quit are actually observed. Two fixed model
+requests, no provider rejects; TUI exits0/no force and container is removed.
+
+The overall probe is **FAILED**, because the hypothesized per-extension stale
+oracle is false across reload. Genuine old handlers freeze their original
+ID/file/epoch before waiting on a gate (gate contains no identity). After A2,
+old A1 and B `pi.getSessionName()` calls throw the native stale error. After A3
+reload, the old A2 API **does not throw**, despite a new factory epoch/start and
+observed old shutdown. This is not an error-string classification issue:
+nativeGuardThrew=false and nativeGuardStale=false. All gates actually released.
+No send/stop/register/writer-death action is inferred from any result.
+
+Exact source explains the boundary: AgentSession.dispose invalidates its runner,
+whereas AgentSession.reload at line2544 emits old shutdown, reloads resources
+and builds the new runtime without invalidating the old runner first. The
+read-only getter therefore cannot alone attest old extension generation across
+all lifecycle transitions. Native error wording/docs mentioning reload do not
+override the counterexample. It may reflect continued AgentSession/backend
+lifetime; it is not authority for replacing/cleaning a newer extension owner.
+No claim is made that a delayed old send was executed or safely admitted.
+
+The negative run retains full mandatory child audit/denial/positive controls;
+all165 root JS digests still match. It fails before the outer final explicit
+provider-port correlation assertion, which remains unexecuted for this run.
+Provider records and loopback syscall metadata are present; do not relabel the
+whole native run as passing acceptance. Exact scriptccfe49e8... and raw outputs
+are retained. This is a concrete limitation, not a reason to relax shared guards
+or rewrite a native runtime. Continue independent private history/admission
+investigation; public Pi capabilities remain empty.

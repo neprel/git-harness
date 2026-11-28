@@ -76,3 +76,10 @@ acceptance). New-image audit preflight and native-initial version/help/fixed
 print pass, one local provider/no rejects, strict child audit/denials and cleanup.
 No TUI/extension/receipt/resume support claim. Source additionally shows active
 branch leaf can move without bytes; private history must use a verified leaf.
+
+Actual consent-driven TUI lifecycle2 reaches A->B->A->reload->quit normally, but
+FAILS the stale-instance hypothesis: old A1/B getters throw after replacement;
+old A2 getter remains callable after reload/new factory. Exact source reload
+omits old-runner invalidate. Keep this counterexample and original trust-wait
+failure; no lifecycle authority/support claim or shared guard relaxation.
+Findings specify unexecuted final provider-port assertion and all other limits.
