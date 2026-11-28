@@ -73,3 +73,15 @@ Original accepted negative assessment remains unchanged; task stays done and
 CHANGE-004 proposed. No native/code/current-spec edit or owner/implementation
 approval. Policy-only approval, if considered, must grant no implementation
 authority. LICENSE preserved.
+
+### Source-only re-review, reviewer/1, round 3
+
+Reviewed0c9242f plus final proof-entry/no-descriptor clarificationscfdc94a.
+Prior blockers are resolved at design level; narrow policy and conditional
+neutral contract are ready for explicit owner decision. [Readiness assessment](../../../probes/TASK-022/round3.md).
+No owner/implementation/native-support approval is granted. Adapter provenance,
+actual enrollment/recovery/races/resource limits remain mandatory implementation
+and support proof gates. Existing current specs/guards, TASK-021 rejection and
+all earlier qualified/negative verdicts stand. Original TASK-022 assessment
+remains done; CHANGE-004 stays proposed pending owner. No native/code/current-spec
+changes. LICENSE preserved.
