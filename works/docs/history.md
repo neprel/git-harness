@@ -2,8 +2,18 @@
 
 `history.py` provides shared storage for adapter orchestration. It does not parse
 native transcripts. `sync` and `run` share its synchronization operations. All
-built-in native adapters remain unsupported pending native implementation and
-independent verification; synthetic tests establish only the common contract.
+native compatibility requires adapter-specific verification; synthetic tests
+establish only the common contract. Linux OpenCode 2.0.23 reads and fresh imports
+have bounded installed-wheel evidence; full native route acceptance remains open.
+
+OpenCode imports require an already-running verified managed service in the
+requested profile. They create a fresh session through its official API, verify
+the actual native prefix and retain a noncredential origin/prefix/projection
+receipt. Timestamp additions and other transformations are reported as losses.
+A known returned candidate can recover without another write; an unknown import
+outcome stays pending and is not retried. Reads, previews and imports do not start
+a service. Installed public CLI import/recovery and receiving TUI continuation
+are verified with a synthetic source, not a native cross-harness Core migration.
 
 History is opt-in. Explicit `sync` (without `--dry-run`) or
 `HistoryStore.enable()` / `writer(create=True)` creates

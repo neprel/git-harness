@@ -45,8 +45,12 @@ backend remains alive and reports the session inactive. Preview preserves target
 proofs; the resumed native TUI loads prior context and adds a turn under a fresh
 Core activation. Busy backends and live or unknown views with lost endpoints
 still block a new launch. Linux live-backend history checkpoint/repeat and former
-session reads are verified. Native history writes, startup without a matching backend and macOS
-integration remain unfinished.
+session reads are verified. Linux imports create a fresh native session on a
+verified running managed service through the official import API and exact
+readback. Installed public CLI import, interrupted candidate recovery and a
+receiving native TUI with prior context plus one new turn are verified with a
+synthetic source. This is not a native cross-harness Core migration result.
+Startup without a matching backend and macOS integration remain unfinished.
 Managed bindings retain a noncredential native service-file/effective-database
 origin. History reads and activity checks can reconnect to an already-running
 replacement only after its actual process/profile/database and native SID/prefix

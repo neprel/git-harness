@@ -35,7 +35,11 @@ Unverified backend origins remain uncertain; a failed export is
 not proof of missing history. Saved-session `run` is verified after normal view
 exit while the captured backend remains alive: the same session loads its prior
 context and accepts a new turn under a fresh Core activation. Native history
-writes and startup without a matching backend are unfinished; macOS native integration and the full acceptance matrix are
+imports use a fresh session on a verified running managed service, with exact
+readback, projection/loss accounting and durable candidate recovery. Installed
+CLI import/recovery and a receiving native TUI with prior context plus a new turn
+are verified with a synthetic source; this does not establish a native cross-harness
+Core migration. Startup without a matching backend, macOS native integration and the full acceptance matrix are
 unfinished. See [configuration](docs/configuration.md) for the exact scope and
 TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
 
