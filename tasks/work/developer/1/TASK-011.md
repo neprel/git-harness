@@ -308,3 +308,14 @@ isolation/positivechildaudit/finaltrace pass. [Raw result and immutable hashes](
 Failures preserved; privatecomponent only, no lifecycle/delivery/capability/task
 acceptance. Originalreviewer scoped evidenceassessment requested; nativeclear.
 Nextsourceassessment: [explicit embedded route and limits](../../../../probes/TASK-011/resumed-embedded-source-assessment.md), no newdefault/nativeexecution.
+
+### Installed readonly RPC actual evidence assessment, reviewer/1
+
+Evidence1fd8b16/product341/sourcecapsule0fff/wheel6e4 independentlyassessed
+([verdict](../../../../probes/TASK-011/api-review/native-assessment.md)): exact
+artifact/APIhashes/crossrecords/fourmetadata methods/realpeer+SIDcwd+loadedidle
+root metadata/provider2-RPCdelta0/TUI0/daemon0/ownedupdater/audit/rm agree.
+No correction/replay needed for boundedprivateLinuxread-onlyclient observation.
+No activation/exclusivity/delivery/publiccaps/fulltaskacceptance; prior preclient
+bootstrap andpreRPCcounter failures preserved. No reviewer nativeexec/productedit,
+resourceclear. Future approvedprocess-route observations remainseparatepreflight.
