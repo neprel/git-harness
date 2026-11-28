@@ -428,3 +428,20 @@ daemon. Pinned binary AF_UNIX and SO_PEERCRED/TUI binding remain unexecuted;
 manager will scope a bounded peer-bound/immutable helper-ack experiment if useful.
 No native experiment is authorized by the feasibility report itself. Remain at
 private component boundary and await manager scope; all common/caps unchanged.
+
+## Scoped peer experiment awaiting independent assessment
+
+Manager scope91f2193 supersedes the prior wait for experiment authorization.
+Probe-only snapshot b433be6 is complete; see probes/TASK-013/peer-bound/findings.md.
+Exact native Unix listener/SO_PEERCRED TUI identity and immutable helper old-witness
+acks pass defined ABA/reload/concurrent/death/frame controls, with full audit and
+cleanup. Wrong-process forgery is configured but refused before frames; replay
+is validator-only with actual ack data. These qualifications remain mandatory.
+No public/common/registration integration or exclusive writer authority follows.
+
+Original reviewer/1 received b433be6 per manager request for independent EVIDENCE
+assessment before any proposed integration. TASK-013 remains assigned/incomplete;
+do not move it to review/done or self-approve. Manager also received checkpoint
+and next-boundary request. All owned work/containers ended; only owner LICENSE
+dirty. Await reviewer findings/manager next scope or scheduling; no further
+native experiment or new task implementation has started.
