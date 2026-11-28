@@ -163,3 +163,20 @@ capabilities. See [findings](../../../../probes/TASK-012/findings.md) and retain
 Current codec c9dd11d passes1016 portable tests, branch87.963%, build/lint and29
 installed checks; rich native295 cold resume passes. Full task/native acceptance
 and safe lifecycle remain open.
+
+### Private read-only metadata component, developer/1, 2026-11-28
+
+Private reader0a45770 verifies exact-pin LinuxARM native-published PID metadata
+without starting clients/services or reading credential keys/sockets. Unknown/
+missing/stale/foreign yields unknown; no generation/delivery/cleanup authority.
+37 focused/1053 macOS portable passes and exact final native six-phase idle/busy
+proof pass; Linux/build/distribution checks remain in progress. Adapter unchanged,
+no public capability or task acceptance. [Findings](../../../../probes/TASK-012/findings.md).
+
+Final metadata0a45770 checks complete:1053 portable passes on macOS3.12.13 and
+Linux3.12.12, no skips/one native deselection. Actual branch87.4146%/87.7563%;
+Ruff/format, wheel/sdist and29 clean installed checks pass. Native final module
+bf7a1b... passes six-phase real-client proof; exact prior/final scripts are both
+preserved by verified driver SHA. Linux has no client execution/mount/network and
+container removal confirmed. No task submission/capability/common change.
+Manager confirms guarded history storage is the next independent component.

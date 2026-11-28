@@ -1,0 +1,457 @@
+{
+  "native-admin-controls295": {
+    "active": {
+      "trace": "native-admin-controls295/print.trace",
+      "query_pid": 90,
+      "descendants": [
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "executables": [
+        "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+        "/usr/bin/git",
+        "/usr/bin/git"
+      ],
+      "mutation_metadata": [
+        {
+          "pid": 96,
+          "call": "openat(AT_FDCWD, \"/dev/null\", O_RDWR) = 3"
+        },
+        {
+          "pid": 97,
+          "call": "openat(AT_FDCWD, \"/dev/null\", O_RDWR) = 3"
+        }
+      ],
+      "connects": [
+        {
+          "pid": 90,
+          "call": "connect(9, {sa_family=AF_UNIX, sun_path=\"/tmp/cc-daemon-0/246ffef6/control.sock\"}, 110) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exit_group": [
+        {
+          "pid": 96,
+          "call": "exit_group(128)                   = ?"
+        },
+        {
+          "pid": 97,
+          "call": "exit_group(128)                   = ?"
+        },
+        {
+          "pid": 90,
+          "call": "exit_group(0)                     = ?"
+        }
+      ]
+    },
+    "after_exit": {
+      "trace": "native-admin-controls295/agents-after-exit.trace",
+      "query_pid": 109,
+      "descendants": [
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "executables": [
+        "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+        "/usr/bin/git"
+      ],
+      "mutation_metadata": [
+        {
+          "pid": 115,
+          "call": "openat(AT_FDCWD, \"/dev/null\", O_RDWR) = 3"
+        }
+      ],
+      "connects": [
+        {
+          "pid": 109,
+          "call": "connect(9, {sa_family=AF_UNIX, sun_path=\"/tmp/cc-daemon-0/246ffef6/control.sock\"}, 110) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exit_group": [
+        {
+          "pid": 115,
+          "call": "exit_group(128)                   = ?"
+        },
+        {
+          "pid": 109,
+          "call": "exit_group(0)                     = ?"
+        }
+      ]
+    },
+    "active_difference": {
+      "changed_paths": [],
+      "new_live_processes": [],
+      "new_listeners": [],
+      "removed_listeners": []
+    },
+    "after_exit_difference": {
+      "changed_paths": [
+        "work"
+      ],
+      "new_live_processes": [],
+      "new_listeners": [],
+      "removed_listeners": []
+    },
+    "note": "Root invocation positive audit creates/removes temporary directory under work; preserve that mtime difference."
+  },
+  "native-admin-fresh295": {
+    "active": {
+      "trace": "native-admin-fresh295/print.trace",
+      "query_pid": 105,
+      "descendants": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "executables": [
+        "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+        "/usr/bin/git",
+        "/usr/bin/git"
+      ],
+      "mutation_metadata": [
+        {
+          "pid": 111,
+          "call": "openat(AT_FDCWD, \"/dev/null\", O_RDWR)             = 3"
+        },
+        {
+          "pid": 112,
+          "call": "openat(AT_FDCWD, \"/dev/null\", O_RDWR) = 3"
+        }
+      ],
+      "connects": [
+        {
+          "pid": 105,
+          "call": "connect(9, {sa_family=AF_UNIX, sun_path=\"/tmp/cc-daemon-0/246ffef6/control.sock\"}, 110) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exit_group": [
+        {
+          "pid": 111,
+          "call": "exit_group(128)                   = ?"
+        },
+        {
+          "pid": 112,
+          "call": "exit_group(128)                   = ?"
+        },
+        {
+          "pid": 105,
+          "call": "exit_group(0)                     = ?"
+        }
+      ]
+    },
+    "after_exit": {
+      "trace": "native-admin-fresh295/agents-after-exit.trace",
+      "query_pid": 124,
+      "descendants": [
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "executables": [
+        "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+        "/usr/bin/git"
+      ],
+      "mutation_metadata": [
+        {
+          "pid": 130,
+          "call": "openat(AT_FDCWD, \"/dev/null\", O_RDWR) = 3"
+        }
+      ],
+      "connects": [
+        {
+          "pid": 124,
+          "call": "connect(9, {sa_family=AF_UNIX, sun_path=\"/tmp/cc-daemon-0/246ffef6/control.sock\"}, 110) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exit_group": [
+        {
+          "pid": 130,
+          "call": "exit_group(128)                   = ?"
+        },
+        {
+          "pid": 124,
+          "call": "exit_group(0)                     = ?"
+        }
+      ]
+    },
+    "active_difference": {
+      "changed_paths": [],
+      "new_live_processes": [],
+      "new_listeners": [],
+      "removed_listeners": []
+    },
+    "after_exit_difference": {
+      "changed_paths": [
+        "work"
+      ],
+      "new_live_processes": [],
+      "new_listeners": [],
+      "removed_listeners": []
+    },
+    "note": "Root invocation positive audit creates/removes temporary directory under work; preserve that mtime difference.",
+    "fresh": {
+      "trace": "native-admin-fresh295/agents-fresh-configured.trace",
+      "query_pid": 54,
+      "descendants": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "executables": [
+        "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude"
+      ],
+      "mutation_metadata": [
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 58,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "openat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.b85e6d2455b3\", O_WRONLY|O_CREAT|O_EXCL|O_LARGEFILE|O_CLOEXEC, 0600) = 9"
+        },
+        {
+          "pid": 59,
+          "call": "renameat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.b85e6d2455b3\", AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json\") = 0"
+        },
+        {
+          "pid": 58,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 58,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", 0777) = 0"
+        },
+        {
+          "pid": 58,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/backups\", 0777) = 0"
+        },
+        {
+          "pid": 58,
+          "call": "openat(AT_FDCWD, \"/tmp/first-claude/home/.claude/backups/.claude.json.backup.1795824490505\", O_WRONLY|O_CREAT|O_LARGEFILE|O_CLOEXEC, 0600) = 10"
+        },
+        {
+          "pid": 58,
+          "call": "fchmod(10, 0100600)               = 0"
+        },
+        {
+          "pid": 58,
+          "call": "openat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.cb743101b75f\", O_WRONLY|O_CREAT|O_EXCL|O_LARGEFILE|O_CLOEXEC, 0600) = 9"
+        },
+        {
+          "pid": 58,
+          "call": "fchmod(9, 0100600)                = 0"
+        },
+        {
+          "pid": 59,
+          "call": "renameat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.cb743101b75f\", AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json\") = 0"
+        },
+        {
+          "pid": 58,
+          "call": "unlinkat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", AT_REMOVEDIR) = 0"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", 0777) = 0"
+        },
+        {
+          "pid": 58,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/backups\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "openat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.31441028f3e9\", O_WRONLY|O_CREAT|O_EXCL|O_LARGEFILE|O_CLOEXEC, 0600) = 9"
+        },
+        {
+          "pid": 59,
+          "call": "fchmod(9, 0100600)                = 0"
+        },
+        {
+          "pid": 59,
+          "call": "renameat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.31441028f3e9\", AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json\") = 0"
+        },
+        {
+          "pid": 58,
+          "call": "unlinkat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", AT_REMOVEDIR) = 0"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", 0777) = 0"
+        },
+        {
+          "pid": 58,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/backups\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "openat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.3e044baad5a9\", O_WRONLY|O_CREAT|O_EXCL|O_LARGEFILE|O_CLOEXEC, 0600) = 9"
+        },
+        {
+          "pid": 58,
+          "call": "fchmod(9, 0100600)                = 0"
+        },
+        {
+          "pid": 59,
+          "call": "renameat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.3e044baad5a9\", AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json\") = 0"
+        },
+        {
+          "pid": 58,
+          "call": "unlinkat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", AT_REMOVEDIR) = 0"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", 0777) = 0"
+        },
+        {
+          "pid": 58,
+          "call": "unlinkat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", AT_REMOVEDIR) = 0"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", 0777) = 0"
+        },
+        {
+          "pid": 58,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/backups\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 58,
+          "call": "openat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.6c0af0cef34b\", O_WRONLY|O_CREAT|O_EXCL|O_LARGEFILE|O_CLOEXEC, 0600) = 9"
+        },
+        {
+          "pid": 58,
+          "call": "fchmod(9, 0100600)                = 0"
+        },
+        {
+          "pid": 58,
+          "call": "renameat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.6c0af0cef34b\", AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json\") = 0"
+        },
+        {
+          "pid": 59,
+          "call": "unlinkat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", AT_REMOVEDIR) = 0"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", 0777) = 0"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/backups\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "openat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.e6e40c030194\", O_WRONLY|O_CREAT|O_EXCL|O_LARGEFILE|O_CLOEXEC, 0600) = 9"
+        },
+        {
+          "pid": 58,
+          "call": "fchmod(9, 0100600)                = 0"
+        },
+        {
+          "pid": 59,
+          "call": "renameat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.e6e40c030194\", AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json\") = 0"
+        },
+        {
+          "pid": 59,
+          "call": "unlinkat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", AT_REMOVEDIR) = 0"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", 0777) = 0"
+        },
+        {
+          "pid": 59,
+          "call": "mkdirat(AT_FDCWD, \"/tmp/first-claude/home/.claude/backups\", 0777) = -1 EEXIST (File exists)"
+        },
+        {
+          "pid": 58,
+          "call": "openat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.b2c2b1c86e1e\", O_WRONLY|O_CREAT|O_EXCL|O_LARGEFILE|O_CLOEXEC, 0600) = 9"
+        },
+        {
+          "pid": 59,
+          "call": "fchmod(9, 0100600)                = 0"
+        },
+        {
+          "pid": 59,
+          "call": "renameat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.tmp.54.b2c2b1c86e1e\", AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json\") = 0"
+        },
+        {
+          "pid": 58,
+          "call": "unlinkat(AT_FDCWD, \"/tmp/first-claude/home/.claude/.claude.json.lock\", AT_REMOVEDIR) = 0"
+        }
+      ],
+      "connects": [
+        {
+          "pid": 54,
+          "call": "connect(9, {sa_family=AF_UNIX, sun_path=\"/tmp/cc-daemon-0/246ffef6/control.sock\"}, 110) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exit_group": [
+        {
+          "pid": 54,
+          "call": "exit_group(0)                     = ?"
+        }
+      ]
+    },
+    "fresh_difference": {
+      "changed_paths": [
+        "home/.claude",
+        "home/.claude/.claude.json",
+        "home/.claude/backups",
+        "home/.claude/backups/.claude.json.backup.1795824490505",
+        "work"
+      ],
+      "new_live_processes": [],
+      "new_listeners": [],
+      "removed_listeners": []
+    }
+  }
+}

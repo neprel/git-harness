@@ -324,3 +324,12 @@ developer probe. Independent storage work remains possible under task scope;
 safe lifecycle/common-contract decision remains unresolved. TASK-021 accepted
 negative at93831fb, Codex inode candidate falsified and no workaround authorized.
 TASK-006/011/018 stay incomplete; root LICENSE remains owner change.
+
+Private Claude metadata0a45770 now passes1053 portable tests on macOS/Linux,
+actual branch87.4146%/87.7563%, lint/format/build and29 distribution checks.
+Final native module bf7a1b... verifies six idle/busy/clear/resume observations;
+all developer containers removed. Entire evidence under TASK-012; both original
+and final native reader probe scripts preserved against driver hashes. No
+public adapter wiring or safe-generation/prompt/cleanup authority. Manager
+confirmed guarded Claude history storage next; keep all native logic in package,
+only fresh files, readback proof and no unknown-ID missing-history invention.

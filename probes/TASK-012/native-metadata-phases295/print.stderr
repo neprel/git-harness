@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/pty-controller.py", line 94, in <module>
+    current=snapshot('busy-held-second-turn')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pty-controller.py", line 63, in snapshot
+    assert before==after and before_hooks==after_hooks and record['transcript_counts'][0]==record['transcript_counts'][1]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,1082 @@
+{
+  "pid": 56,
+  "arguments": [
+    "--strict-mcp-config",
+    "--session-id",
+    "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+    "--model",
+    "claude-haiku-4-5-20251001",
+    "--no-chrome",
+    "--permission-mode",
+    "manual",
+    "TASK012_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "actions": [
+    "normal-default-theme",
+    "select-own-local-api-key-Yes",
+    "confirm-own-local-api-key",
+    "acknowledge-native-security-notes",
+    "select-trust-generated-private-workspace",
+    "confirm-trust-generated-private-workspace",
+    "type-clear",
+    "submit-phase-command",
+    "type-second-prompt",
+    "submit-phase-command",
+    "type-resume-original-id",
+    "submit-phase-command",
+    "type-third-prompt",
+    "submit-phase-command",
+    "type-exit",
+    "submit-phase-command"
+  ],
+  "forced_kill": false,
+  "phases": {
+    "after-first-turn": {
+      "exit": 0,
+      "stderr": "",
+      "provider_counts": [
+        2,
+        2
+      ],
+      "hook_counts": [
+        3,
+        3
+      ],
+      "transcript_counts": [
+        1,
+        1
+      ],
+      "hooks": [
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "startup",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_FIRST_SYNTHETIC_PROMPT"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        }
+      ],
+      "rows": [
+        {
+          "pid": 56,
+          "cwd": "/tmp/first-claude/work",
+          "kind": "interactive",
+          "startedAt": 1795824978764,
+          "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "name": "work-b5",
+          "status": "idle"
+        }
+      ],
+      "native_process_start_ticks": "20470082",
+      "published": {
+        "fields": {
+          "pid": "int",
+          "sessionId": "str",
+          "cwd": "str",
+          "startedAt": "int",
+          "procStart": "str",
+          "version": "str",
+          "peerProtocol": "int",
+          "peerFeatures": "list",
+          "kind": "str",
+          "entrypoint": "str",
+          "pidDomain": "str",
+          "messagingSocketPath": "str",
+          "name": "str",
+          "nameSource": "str",
+          "nameSince": "int",
+          "status": "str",
+          "updatedAt": "int",
+          "statusUpdatedAt": "int"
+        },
+        "values": {
+          "pid": 56,
+          "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "cwd": "/tmp/first-claude/work",
+          "startedAt": 1795824978764,
+          "procStart": "20470082",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli",
+          "pidDomain": "linux::pid:[4026532622]",
+          "name": "work-b5",
+          "status": "idle"
+        },
+        "sha256": "985794f3a6e302d8f1121219924a6920b4a6f48f20796cbf58273af05589f85e"
+      },
+      "os_executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+      "os_cwd": "/tmp/first-claude/work",
+      "product_observation": {
+        "pid": 56,
+        "procStart": "20470082",
+        "pidDomain": "linux::pid:[4026532622]",
+        "executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+        "cwd": "/tmp/first-claude/work",
+        "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+        "status": "idle"
+      },
+      "private_client_paths": [
+        "settings.json",
+        "history.jsonl",
+        ".claude.json",
+        "backups/.claude.json.backup.1795824976059",
+        "sessions/56.e2e8e5836afe57b1599f5166c07f7c00244439b263b0be7685c8068224dac130.key",
+        "sessions/56.json",
+        "projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl"
+      ]
+    },
+    "after-clear-before-turn": {
+      "exit": 0,
+      "stderr": "",
+      "provider_counts": [
+        2,
+        2
+      ],
+      "hook_counts": [
+        5,
+        5
+      ],
+      "transcript_counts": [
+        2,
+        2
+      ],
+      "hooks": [
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "startup",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_FIRST_SYNTHETIC_PROMPT"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "d386d58c-441a-4a0a-927c-9d96dda94ea9",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "clear"
+        }
+      ],
+      "rows": [
+        {
+          "pid": 56,
+          "cwd": "/tmp/first-claude/work",
+          "kind": "interactive",
+          "startedAt": 1795824978764,
+          "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "name": "work-b5",
+          "status": "idle"
+        }
+      ],
+      "native_process_start_ticks": "20470082",
+      "published": {
+        "fields": {
+          "pid": "int",
+          "sessionId": "str",
+          "cwd": "str",
+          "startedAt": "int",
+          "procStart": "str",
+          "version": "str",
+          "peerProtocol": "int",
+          "peerFeatures": "list",
+          "kind": "str",
+          "entrypoint": "str",
+          "pidDomain": "str",
+          "messagingSocketPath": "str",
+          "name": "str",
+          "nameSource": "str",
+          "nameSince": "int",
+          "status": "str",
+          "updatedAt": "int",
+          "statusUpdatedAt": "int"
+        },
+        "values": {
+          "pid": 56,
+          "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "cwd": "/tmp/first-claude/work",
+          "startedAt": 1795824978764,
+          "procStart": "20470082",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli",
+          "pidDomain": "linux::pid:[4026532622]",
+          "name": "work-b5",
+          "status": "idle"
+        },
+        "sha256": "dd3ae688794bb43742bc63eb01de7bd7fc93e6188ea8f2bc8ef461d7ef24b9ef"
+      },
+      "os_executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+      "os_cwd": "/tmp/first-claude/work",
+      "product_observation": {
+        "pid": 56,
+        "procStart": "20470082",
+        "pidDomain": "linux::pid:[4026532622]",
+        "executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+        "cwd": "/tmp/first-claude/work",
+        "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+        "status": "idle"
+      },
+      "private_client_paths": [
+        "settings.json",
+        "history.jsonl",
+        ".claude.json",
+        "backups/.claude.json.backup.1795824976059",
+        "sessions/56.e2e8e5836afe57b1599f5166c07f7c00244439b263b0be7685c8068224dac130.key",
+        "sessions/56.json",
+        "projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+        "projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl"
+      ]
+    },
+    "busy-held-second-turn": {
+      "exit": 0,
+      "stderr": "",
+      "provider_counts": [
+        4,
+        4
+      ],
+      "hook_counts": [
+        6,
+        6
+      ],
+      "transcript_counts": [
+        2,
+        2
+      ],
+      "hooks": [
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "startup",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_FIRST_SYNTHETIC_PROMPT"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "d386d58c-441a-4a0a-927c-9d96dda94ea9",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_AFTER_CLEAR"
+        }
+      ],
+      "rows": [
+        {
+          "pid": 56,
+          "cwd": "/tmp/first-claude/work",
+          "kind": "interactive",
+          "startedAt": 1795824978764,
+          "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "name": "work-b5",
+          "status": "busy"
+        }
+      ],
+      "native_process_start_ticks": "20470082",
+      "published": {
+        "fields": {
+          "pid": "int",
+          "sessionId": "str",
+          "cwd": "str",
+          "startedAt": "int",
+          "procStart": "str",
+          "version": "str",
+          "peerProtocol": "int",
+          "peerFeatures": "list",
+          "kind": "str",
+          "entrypoint": "str",
+          "pidDomain": "str",
+          "messagingSocketPath": "str",
+          "name": "str",
+          "nameSource": "str",
+          "nameSince": "int",
+          "status": "str",
+          "updatedAt": "int",
+          "statusUpdatedAt": "int"
+        },
+        "values": {
+          "pid": 56,
+          "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "cwd": "/tmp/first-claude/work",
+          "startedAt": 1795824978764,
+          "procStart": "20470082",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli",
+          "pidDomain": "linux::pid:[4026532622]",
+          "name": "work-b5",
+          "status": "busy"
+        },
+        "sha256": "83161bf71b35f948b5bb20d46dee9fd08c9f31303f338b00781b467080a71176"
+      },
+      "os_executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+      "os_cwd": "/tmp/first-claude/work",
+      "product_observation": {
+        "pid": 56,
+        "procStart": "20470082",
+        "pidDomain": "linux::pid:[4026532622]",
+        "executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+        "cwd": "/tmp/first-claude/work",
+        "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+        "status": "busy"
+      },
+      "private_client_paths": [
+        "settings.json",
+        "history.jsonl",
+        ".claude.json",
+        "backups/.claude.json.backup.1795824976059",
+        "sessions/56.e2e8e5836afe57b1599f5166c07f7c00244439b263b0be7685c8068224dac130.key",
+        "sessions/56.json",
+        "projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+        "projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl"
+      ]
+    },
+    "after-second-turn": {
+      "exit": 0,
+      "stderr": "",
+      "provider_counts": [
+        4,
+        4
+      ],
+      "hook_counts": [
+        7,
+        7
+      ],
+      "transcript_counts": [
+        2,
+        2
+      ],
+      "hooks": [
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "startup",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_FIRST_SYNTHETIC_PROMPT"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "d386d58c-441a-4a0a-927c-9d96dda94ea9",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_AFTER_CLEAR"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        }
+      ],
+      "rows": [
+        {
+          "pid": 56,
+          "cwd": "/tmp/first-claude/work",
+          "kind": "interactive",
+          "startedAt": 1795824978764,
+          "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "name": "work-b5",
+          "status": "idle"
+        }
+      ],
+      "native_process_start_ticks": "20470082",
+      "published": {
+        "fields": {
+          "pid": "int",
+          "sessionId": "str",
+          "cwd": "str",
+          "startedAt": "int",
+          "procStart": "str",
+          "version": "str",
+          "peerProtocol": "int",
+          "peerFeatures": "list",
+          "kind": "str",
+          "entrypoint": "str",
+          "pidDomain": "str",
+          "messagingSocketPath": "str",
+          "name": "str",
+          "nameSource": "str",
+          "nameSince": "int",
+          "status": "str",
+          "updatedAt": "int",
+          "statusUpdatedAt": "int"
+        },
+        "values": {
+          "pid": 56,
+          "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "cwd": "/tmp/first-claude/work",
+          "startedAt": 1795824978764,
+          "procStart": "20470082",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli",
+          "pidDomain": "linux::pid:[4026532622]",
+          "name": "work-b5",
+          "status": "idle"
+        },
+        "sha256": "3f4060a450bb48928fab2be04a4831b881e7172112c5077e46f6d2469fe8f43c"
+      },
+      "os_executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+      "os_cwd": "/tmp/first-claude/work",
+      "product_observation": {
+        "pid": 56,
+        "procStart": "20470082",
+        "pidDomain": "linux::pid:[4026532622]",
+        "executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+        "cwd": "/tmp/first-claude/work",
+        "sessionId": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+        "status": "idle"
+      },
+      "private_client_paths": [
+        "settings.json",
+        "history.jsonl",
+        ".claude.json",
+        "backups/.claude.json.backup.1795824976059",
+        "sessions/56.e2e8e5836afe57b1599f5166c07f7c00244439b263b0be7685c8068224dac130.key",
+        "sessions/56.json",
+        "projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+        "projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl"
+      ]
+    },
+    "after-resume-before-turn": {
+      "exit": 0,
+      "stderr": "",
+      "provider_counts": [
+        4,
+        4
+      ],
+      "hook_counts": [
+        9,
+        9
+      ],
+      "transcript_counts": [
+        2,
+        2
+      ],
+      "hooks": [
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "startup",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_FIRST_SYNTHETIC_PROMPT"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "d386d58c-441a-4a0a-927c-9d96dda94ea9",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_AFTER_CLEAR"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "2d6f7f19-7a2d-4793-9400-bcec2a715dd2",
+          "hook_event_name": "SessionEnd",
+          "reason": "resume"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "2d6f7f19-7a2d-4793-9400-bcec2a715dd2",
+          "hook_event_name": "SessionStart",
+          "source": "resume",
+          "model": "claude-haiku-4-5-20251001",
+          "seconds_since_last_response": 6,
+          "context_tokens": 13,
+          "prompt_cache_likely_expired": false,
+          "estimated_cache_write_usd": 0
+        }
+      ],
+      "rows": [
+        {
+          "pid": 56,
+          "cwd": "/tmp/first-claude/work",
+          "kind": "interactive",
+          "startedAt": 1795824978764,
+          "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "name": "work-b5",
+          "status": "idle"
+        }
+      ],
+      "native_process_start_ticks": "20470082",
+      "published": {
+        "fields": {
+          "pid": "int",
+          "sessionId": "str",
+          "cwd": "str",
+          "startedAt": "int",
+          "procStart": "str",
+          "version": "str",
+          "peerProtocol": "int",
+          "peerFeatures": "list",
+          "kind": "str",
+          "entrypoint": "str",
+          "pidDomain": "str",
+          "messagingSocketPath": "str",
+          "name": "str",
+          "nameSource": "str",
+          "nameSince": "int",
+          "status": "str",
+          "updatedAt": "int",
+          "statusUpdatedAt": "int"
+        },
+        "values": {
+          "pid": 56,
+          "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "cwd": "/tmp/first-claude/work",
+          "startedAt": 1795824978764,
+          "procStart": "20470082",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli",
+          "pidDomain": "linux::pid:[4026532622]",
+          "name": "work-b5",
+          "status": "idle"
+        },
+        "sha256": "0cd6d8c36dfabab09733946f06521a2b34aaa3b0f73cc1fa24d8a72ef4e44943"
+      },
+      "os_executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+      "os_cwd": "/tmp/first-claude/work",
+      "product_observation": {
+        "pid": 56,
+        "procStart": "20470082",
+        "pidDomain": "linux::pid:[4026532622]",
+        "executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+        "cwd": "/tmp/first-claude/work",
+        "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+        "status": "idle"
+      },
+      "private_client_paths": [
+        "settings.json",
+        "history.jsonl",
+        ".claude.json",
+        "backups/.claude.json.backup.1795824976059",
+        "sessions/56.e2e8e5836afe57b1599f5166c07f7c00244439b263b0be7685c8068224dac130.key",
+        "sessions/56.json",
+        "projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+        "projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl"
+      ]
+    },
+    "after-third-turn": {
+      "exit": 0,
+      "stderr": "",
+      "provider_counts": [
+        5,
+        5
+      ],
+      "hook_counts": [
+        11,
+        11
+      ],
+      "transcript_counts": [
+        2,
+        2
+      ],
+      "hooks": [
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "startup",
+          "model": "claude-haiku-4-5-20251001"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_FIRST_SYNTHETIC_PROMPT"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "d386d58c-441a-4a0a-927c-9d96dda94ea9",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "hook_event_name": "SessionStart",
+          "source": "clear"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_AFTER_CLEAR"
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        },
+        {
+          "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "2d6f7f19-7a2d-4793-9400-bcec2a715dd2",
+          "hook_event_name": "SessionEnd",
+          "reason": "resume"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "2d6f7f19-7a2d-4793-9400-bcec2a715dd2",
+          "hook_event_name": "SessionStart",
+          "source": "resume",
+          "model": "claude-haiku-4-5-20251001",
+          "seconds_since_last_response": 6,
+          "context_tokens": 13,
+          "prompt_cache_likely_expired": false,
+          "estimated_cache_write_usd": 0
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "69664a79-4d95-4921-8456-fb24996c9115",
+          "permission_mode": "default",
+          "hook_event_name": "UserPromptSubmit",
+          "prompt": "TASK012_AFTER_RESUME"
+        },
+        {
+          "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+          "cwd": "/tmp/first-claude/work",
+          "prompt_id": "69664a79-4d95-4921-8456-fb24996c9115",
+          "permission_mode": "default",
+          "hook_event_name": "Stop",
+          "stop_hook_active": false,
+          "last_assistant_message": "TASK012_FIXED_REPLY",
+          "background_tasks": [],
+          "session_crons": []
+        }
+      ],
+      "rows": [
+        {
+          "pid": 56,
+          "cwd": "/tmp/first-claude/work",
+          "kind": "interactive",
+          "startedAt": 1795824978764,
+          "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "name": "work-b5",
+          "status": "idle"
+        }
+      ],
+      "native_process_start_ticks": "20470082",
+      "published": {
+        "fields": {
+          "pid": "int",
+          "sessionId": "str",
+          "cwd": "str",
+          "startedAt": "int",
+          "procStart": "str",
+          "version": "str",
+          "peerProtocol": "int",
+          "peerFeatures": "list",
+          "kind": "str",
+          "entrypoint": "str",
+          "pidDomain": "str",
+          "messagingSocketPath": "str",
+          "name": "str",
+          "nameSource": "str",
+          "nameSince": "int",
+          "status": "str",
+          "updatedAt": "int",
+          "statusUpdatedAt": "int"
+        },
+        "values": {
+          "pid": 56,
+          "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+          "cwd": "/tmp/first-claude/work",
+          "startedAt": 1795824978764,
+          "procStart": "20470082",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli",
+          "pidDomain": "linux::pid:[4026532622]",
+          "name": "work-b5",
+          "status": "idle"
+        },
+        "sha256": "e3099a30276927860f9cab93d6f335ca0a19ba822033fc5abebc1eedb7268e67"
+      },
+      "os_executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+      "os_cwd": "/tmp/first-claude/work",
+      "product_observation": {
+        "pid": 56,
+        "procStart": "20470082",
+        "pidDomain": "linux::pid:[4026532622]",
+        "executable_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+        "cwd": "/tmp/first-claude/work",
+        "sessionId": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+        "status": "idle"
+      },
+      "private_client_paths": [
+        "settings.json",
+        "history.jsonl",
+        ".claude.json",
+        "backups/.claude.json.backup.1795824976059",
+        "sessions/56.e2e8e5836afe57b1599f5166c07f7c00244439b263b0be7685c8068224dac130.key",
+        "sessions/56.json",
+        "projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+        "projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl"
+      ]
+    }
+  },
+  "exit": 0,
+  "normal_quit_submitted": true,
+  "completed_fixed_turn": true,
+  "onboarding_seen": [
+    "key",
+    "security",
+    "theme",
+    "trust-default-no"
+  ],
+  "stage": "exiting",
+  "clear_session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+  "completed_turns": [
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "uuid": "e69eb4da-4477-41ee-a83e-e29e4e124f41"
+    },
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "uuid": "e32a5ce0-f572-430c-b601-d2c85b24e532"
+    },
+    {
+      "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+      "uuid": "bd77f9d6-dba1-4289-b972-999d896d7954"
+    }
+  ],
+  "hooks_after_exit": [
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "hook_event_name": "SessionStart",
+      "source": "startup",
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+      "permission_mode": "default",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "TASK012_FIRST_SYNTHETIC_PROMPT"
+    },
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "6b8cb767-97bc-4825-b8a6-01c019a74036",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "TASK012_FIXED_REPLY",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "d386d58c-441a-4a0a-927c-9d96dda94ea9",
+      "hook_event_name": "SessionEnd",
+      "reason": "clear"
+    },
+    {
+      "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "hook_event_name": "SessionStart",
+      "source": "clear"
+    },
+    {
+      "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+      "permission_mode": "default",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "TASK012_AFTER_CLEAR"
+    },
+    {
+      "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "6e7f8125-1696-4d16-bfb2-579c1e0c4e82",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "TASK012_FIXED_REPLY",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    {
+      "session_id": "6152a688-8431-4ecc-8e4d-d0ba91bad3b3",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6152a688-8431-4ecc-8e4d-d0ba91bad3b3.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "2d6f7f19-7a2d-4793-9400-bcec2a715dd2",
+      "hook_event_name": "SessionEnd",
+      "reason": "resume"
+    },
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "2d6f7f19-7a2d-4793-9400-bcec2a715dd2",
+      "hook_event_name": "SessionStart",
+      "source": "resume",
+      "model": "claude-haiku-4-5-20251001",
+      "seconds_since_last_response": 6,
+      "context_tokens": 13,
+      "prompt_cache_likely_expired": false,
+      "estimated_cache_write_usd": 0
+    },
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "69664a79-4d95-4921-8456-fb24996c9115",
+      "permission_mode": "default",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "TASK012_AFTER_RESUME"
+    },
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "69664a79-4d95-4921-8456-fb24996c9115",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "TASK012_FIXED_REPLY",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    {
+      "session_id": "e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/e5d708c7-865e-46f7-8dbd-0b45c3f4f4e2.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "d15dcd0b-324d-4dcb-84fa-8bbf63ca8e2e",
+      "hook_event_name": "SessionEnd",
+      "reason": "prompt_input_exit"
+    }
+  ]
+}

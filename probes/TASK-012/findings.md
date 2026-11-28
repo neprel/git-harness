@@ -343,3 +343,58 @@ Exact current dual209/295 module c9dd11d has1016 portable passes, actual branch
 resume verified rich209 interchange and same-ID prefix plus exactly2 new portable
 messages. Native295 compatible compaction also passes (`native-product-compaction295`); no old
 pre-compaction model-context retention is promised.
+
+## Read-only native-published session metadata investigation
+
+Manager directed investigation of observed native file/API sources, with the
+command restricted to a test oracle. `native-metadata295` reads the actual
+`sessions/PID.json` that the native command opens, bounded to64KiB with
+O_NOFOLLOW/O_NONBLOCK and regular-file/stability checks. Only field names/types
+and an allowlist of public identity/status values are retained. Native `.key`
+files are never read; messagingSocketPath is not retained or used. Idle file's
+seven public fields exactly match the native administration row. Native-published
+additional procStart/version/pidDomain fields need OS validation and phase tests
+before any product use. This is private research only.
+
+The first metadata phase/busy probe FAILS its counter assertion and forces native
+cleanup (driver still removes container). It held the auxiliary title request,
+allowing the main turn to finish and Stop to fire during the query. Its busy label
+is invalid: both file/command were idle. Do not treat it as successful busy or
+read-only proof. The second probe holds only the tools-bearing main model request
+matching the synthetic new prompt, preserving this failed attempt unchanged.
+
+`native-metadata-phases2-295` corrects the title/main distinction and PASSES all
+normal phases/exit with no forced kill. Five boundary snapshots are idle; the
+held tools-bearing main request is busy in BOTH native file and command.
+procStart exactly equals /proc/PID/stat start ticks at all six observations;
+pidDomain includes the actual Linux PID namespace. These process values remain
+unchanged through A->B->A and still do not identify a runtime activation.
+
+Private package reader `metadata.py` (product0a45770, SHA256
+bf7a1b694bf99c3ae67d3212407c032932b5822cb56c53bf0bfd68de6cede372)
+recognizes ONLY the independently observed295 LinuxARM executable digest. It
+never executes a command or reads keys/sockets. It opens the protected native
+home/sessions directories by descriptor, reads bounded regular metadata without
+following symlinks, matches PID/birth/namespace/binary/cwd/UUID/version and repeats
+file/process/path checks. Unknown/stale/foreign/changed/missing means unknown,
+never dead. Status is observational idle/busy, never prompt/delivery/cleanup proof.
+Native published extra fields are neither required nor exposed.
+
+37 focused tests include foreign PID/SID/version/cwd/domain/birth, malformed/
+duplicate/oversized metadata, FIFO/directory/symlink/unprotected roots, changed
+file/process and replaced session directory. Initial fixture used an already
+created autouse-home name; corrected to its own generated native-profile path.
+Actual final reader passes `native-product-metadata2-295`: all six phase/busy
+observations, exact executable/hash, strict audit, normal exit and removal. The
+prior module probe also passed; the final adds directory replacement refusal.
+MacOS portable suite1053 passes/no skips/one native deselection; Linux portable
+verification/build/distribution are separately in progress. Public adapter methods
+and capabilities remain unchanged. No task submission or lifecycle acceptance.
+
+Final metadata0a45770 checks complete:1053 portable passes on macOS3.12.13 and
+Linux3.12.12, no skips/one native deselection. Actual branch87.4146%/87.7563%;
+Ruff/format, wheel/sdist and29 clean installed checks pass. Native final module
+bf7a1b... passes six-phase real-client proof; exact prior/final scripts are both
+preserved by verified driver SHA. Linux has no client execution/mount/network and
+container removal confirmed. No task submission/capability/common change.
+Manager confirms guarded history storage is the next independent component.
