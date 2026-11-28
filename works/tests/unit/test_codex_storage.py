@@ -5,6 +5,7 @@ import json
 import os
 import sqlite3
 import sys
+from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -93,7 +94,7 @@ def test_append_validates_original_import_prefix_and_does_not_repeat_projection(
 
 def index_row(home, native, path=None, cwd=None, version="0.165.0"):
     database = home / "state_5.sqlite"
-    with sqlite3.connect(database) as connection:
+    with closing(sqlite3.connect(database)) as connection, connection:
         connection.execute(
             "CREATE TABLE threads(id TEXT PRIMARY KEY, rollout_path TEXT, "
             "cwd TEXT, cli_version TEXT)"
@@ -255,7 +256,7 @@ def test_changed_native_index_refuses_stale_rollout_snapshot(tmp_path, monkeypat
 
     def advanced(*args, **kwargs):
         result = original_decode(*args, **kwargs)
-        with sqlite3.connect(database) as connection:
+        with closing(sqlite3.connect(database)) as connection, connection:
             connection.execute(
                 "UPDATE threads SET rollout_path=? WHERE id=?",
                 (str(tmp_path / "replacement.jsonl"), native.session_id),
