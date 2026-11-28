@@ -125,6 +125,7 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
                 Capability.SEND,
                 Capability.LAUNCH,
                 Capability.READ_HISTORY,
+                Capability.WRITE_HISTORY,
             }
         )
         assert adapter.capabilities.activation_ownership
@@ -146,8 +147,12 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
         "configure": ConfigureRequest(tmp_path, tmp_path, {}, ("git-harness",)),
     }
     for method, request in requests.items():
-        if name == "opencode" and method in {"launch", "read_history"} and sys.platform == "linux":
-            continue  # Linux launch selection has dedicated unit/native checks.
+        if (
+            name == "opencode"
+            and method in {"launch", "read_history", "write_history"}
+            and sys.platform == "linux"
+        ):
+            continue  # Linux launch/history paths have dedicated checks.
         if name == "opencode" and method in {"probe", "configure", "send"}:
             continue  # Implemented below the unchanged capability gate; tested separately.
         result = getattr(adapter, method)(request)
