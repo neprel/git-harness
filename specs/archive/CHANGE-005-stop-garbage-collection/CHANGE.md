@@ -1,6 +1,6 @@
 # CHANGE-005: Manual cleanup of orphan watcher and timer processes
 
-Status: owner-requested behavior; implementation and independent acceptance pending.
+Status: completed; owner confirmed the --gc interface, TASK-024 accepted at2594f22, current specifications synchronized.
 Task: TASK-024. Date: 2026-11-28. Manager: manager/1.
 
 ## Owner requirement
@@ -12,11 +12,9 @@ This is a one-shot local CLI operation, not a daemon or central registry.
 
 ## Interface and behavior
 
-Manager selects `stop --gc` as the compatible entry point; targeted stop keeps
-its existing behavior. Owner's interface preference was requested separately;
-this choice is an explicit implementation assumption, not inferred consent.
-If the owner selects plain stop instead, adjust the interface without redesigning
-the process cleanup. Add --gc to FEATURE-001's stop options after acceptance.
+Owner explicitly agreed to audit point1: preserve targeted stop and use
+`stop --gc` for system-wide cleanup. This resolves the earlier manager interface
+assumption; the source-review history below remains unchanged.
 
 Enumerate current-user processes and recognize actual Git Harness watcher/timer
 workers from their command/working directory and existing worker records/proof.
@@ -73,3 +71,12 @@ is reported/skipped. Existing PID/birth/command/proof and bounded stop utilities
 provide reusable verification; no new protocol or native experiment is needed.
 Independent implementation review will verify the requested local regressions
 and actual disposable-worker smoke test. LICENSE and product code untouched.
+
+## Completion and archival
+
+Owner confirmed interface point1 with “1. согласен”. Implementation `f8d9be8`,
+evidence `f8863d9`, independently accepted TASK-024 at `2594f22`:1436 macOS/Linux
+checks, actual uv/worker cleanup and distribution checks pass. Manager synced
+FEATURE-001/002/004 and archived this change. Earlier assumptions/findings and
+approval history remain preserved. No watcher log policy was inferred from that
+approval; it was separately confirmed by the owner afterwards.

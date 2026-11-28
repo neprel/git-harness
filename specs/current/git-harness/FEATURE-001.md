@@ -15,7 +15,7 @@ Support `uvx git-harness`, `uv tool install git-harness`, `git-harness` and `git
 
 ## R2 - CLI contract
 
-All target commands accept `--target PATH` (default `.`), `--timeout DURATION` (15s per transport operation unless stated otherwise), `--verbose/-v`, `--quiet/-q`, `--help/-h`. Reject conflicting verbosity flags. Root accepts `--version` and `--help`; each command has help. Duration syntax: positive number with ms, s, m or h; allow zero and `never` only for unavailability timeout. Reject invalid or negative values. Options are parsed as data, not shell source.
+All target commands accept `--target PATH` (default `.`, except system-wide `stop --gc` when omitted), `--timeout DURATION` (15s per transport operation unless stated otherwise), `--verbose/-v`, `--quiet/-q`, `--help/-h`. Reject conflicting verbosity flags. Root accepts `--version` and `--help`; each command has help. Duration syntax: positive number with ms, s, m or h; allow zero and `never` only for unavailability timeout. Reject invalid or negative values. Options are parsed as data, not shell source.
 
 | Command | Additional parameters | Result |
 |---|---|---|
@@ -24,7 +24,7 @@ All target commands accept `--target PATH` (default `.`), `--timeout DURATION` (
 | init | --harness H, --session ID, --claude-socket PATH, --opencode-url URL, --pi-socket PATH, --tmux-pane ID, --tmux-socket PATH, --no-tmux, internal --hook H | Register current or explicitly identified session; print target and agent ID |
 | check | --json | Read-only session, transport, trigger and history report |
 | run | --harness H (saved if absent), --print | Start or resume interactive harness; print mode does not write or launch |
-| stop | --agent-id ID, --session ID, --watcher SELECTOR, --timer SELECTOR, --timeout DURATION (5s), internal --hook H | Stop owned triggers and clean temporary resources; preserve history |
+| stop | --gc, --agent-id ID, --session ID, --watcher SELECTOR, --timer SELECTOR, --timeout DURATION (5s), internal --hook H | Stop target triggers or collect system-wide orphan workers with --gc; preserve history |
 | sync | --harness H (current), --session ID, --dry-run, --json, internal --hook H | Checkpoint history and prepare requested native session |
 | message | optional positional MESSAGE (stdin if absent), --from PATH (absent) | Submit one message and exit |
 | watcher | --path GLOB (repeatable, required), --ignore GLOB (repeatable), --events TYPES (all), --debounce 10s, --max-wait 60s, --message TEXT | Monitor and send filesystem batches |
@@ -59,9 +59,11 @@ Use the following defaults when the user omits an option. An absent value is not
 
 | Scope | Parameter | Default if omitted |
 |---|---|---|
-| init, check, run, stop, sync, message, watcher, timer | --target | `.` |
+| init, check, run, stop without --gc, sync, message, watcher, timer | --target | `.` |
+| stop --gc | --target | absent: all recognized current-user workers; explicit PATH restricts to that target |
 | Same target commands except stop | --timeout | `15s` per transport operation |
-| stop | --timeout | `5s` graceful termination budget |
+| stop | --timeout | `5s` graceful termination budget; one shared budget for --gc |
+| stop | --gc | false; targeted stop |
 | All commands | --verbose, --quiet | false; mutually exclusive |
 | Root and command help | --help | false; print help and exit 0 if set |
 | Root | --version | false; print package version and exit 0 if set |

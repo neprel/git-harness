@@ -23,6 +23,7 @@ Implement watchdog patterns, batching, event payloads and availability lifecycle
 - [ ] Hidden paths, moves and exclusions work.
 - [ ] Debounce/max-wait and overflow are bounded.
 - [ ] Background and foreground modes work.
+- [ ] Own --log-file is automatically excluded with startup notice; other logs remain subject to normal patterns.
 - [ ] Offline/owner change and uncertain delivery handled safely.
 
 - [ ] Implement watcher in works/src/git_harness/commands/watcher.py; reuse works/src/git_harness/delivery.py and works/src/git_harness/processes.py.
@@ -30,6 +31,15 @@ Implement watchdog patterns, batching, event payloads and availability lifecycle
 - [ ] Test watcher defaults and explicit overrides from FEATURE-001 R6.
 
 - [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+
+## Current owner clarification
+
+Owner agreed to automatic exclusion of only the watcher's own --log-file, with
+startup notice, as now stated in FEATURE-004 R1. Other logs follow normal rules.
+This resolves the policy blocker; historical pending/unsupported statements
+below are superseded. Remaining work is adapting the preserved draft to current
+shared services and completing its required verification/review. No separate
+specification change is needed for this explicit minor clarification.
 
 ## Execution
 

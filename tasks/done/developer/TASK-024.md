@@ -13,7 +13,7 @@ depends_on: ["TASK-003", "TASK-005", "TASK-023"]
 # Implement manual cleanup of orphan watchers and timers
 
 Owner requested system-wide one-shot cleanup through stop. Follow the concise
-[CHANGE-005 contract](../../../specs/changes/CHANGE-005-stop-garbage-collection/CHANGE.md).
+[CHANGE-005 contract](../../../specs/archive/CHANGE-005-stop-garbage-collection/CHANGE.md).
 Manager's compatible CLI assumption is stop --gc; owner may still steer syntax.
 Keep discovery/cleanup independent of that small parser choice.
 
@@ -55,7 +55,7 @@ Reviewed `db6e085` CHANGE-005/task against current stop/worker/parser interfaces
 contract is coherent/feasible, no blocking finding. Preserve targeted stop and
 callback semantics. Explicit versus omitted target and removed-registration
 target recovery need implementation handling; they are existing criteria.
-[Source verdict](../../../specs/changes/CHANGE-005-stop-garbage-collection/CHANGE.md#independent-source-review-reviewer1-2026-11-28).
+[Source verdict](../../../specs/archive/CHANGE-005-stop-garbage-collection/CHANGE.md#independent-source-review-reviewer1-2026-11-28).
 No product tests/native probes needed for this source-only review. TASK-024
 remains assigned/incomplete; implementation and required local regressions
 will receive separate independent review. No owner approval request.

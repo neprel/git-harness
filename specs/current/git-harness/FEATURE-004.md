@@ -10,6 +10,8 @@ Watch repeatable path/glob patterns from launch directory, including hidden dire
 
 Other change objects have type and path. Optional message omitted if absent. Overflow example: {"event":"fs.changed","rescan":true,"paths":["tasks/**/*.md"]}. Preserve UTF-8. Send one JSON object per notification.
 
+When --log-file is set, automatically exclude only this watcher's own log file from its watched events, including when it matches an inclusion pattern. Report that exclusion once at startup. Other log files follow the ordinary inclusion/ignore rules. Without --log-file there is no automatic log exclusion.
+
 ## R2 - Timer
 
 Exactly one of --cron (five fields) and --every. Use croniter and timezone-aware local or explicit IANA timezone; reject invalid zones. Interval uses monotonic elapsed time. First tick occurs after interval or next cron match, not immediately. Do not replay missed ticks. Document and test DST behavior; avoid duplicate delivery of the same scheduled instant. No timer.idle event.
@@ -33,3 +35,5 @@ Store under watchers/ or timers/ beside agent.json. Filename is full UUID4 hex +
 ```
 
 Omit name if absent. created_at is psutil process creation time, not record creation time. Store public invocation argument array (not shell string); do not invent unavailable launcher arguments. Keep records out of Git. Do not execute recorded command automatically. Verify PID plus creation time and worker identity before termination; stale/reused PID is never signaled. Gracefully terminate with bounded wait. Remove record only after confirmed worker exit or stale identity; preserve on uncertain inspection. Check lists IDs, names, PID, running/stale/unknown; verbose/JSON includes metadata. Stop supports exact UUID or unambiguous prefix, or exact name (all matches); document precedence and reject ambiguous identifier/name collisions.
+
+Manual collection of old worker processes, including removed/restarted registrations, follows FEATURE-002 R5 (`stop --gc`).

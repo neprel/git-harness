@@ -1,25 +1,17 @@
 # Git Harness manager handoff
 
-Status: RESUMED after the physical folder move. Owner said “start from handoff” from the renamed checkout on 2026-11-27. TASK-019 is independently accepted. TASK-003 is independently accepted; TASK-004 is independently accepted and TASK-005 is assigned to developer/1. TASK-020 artifact naming migration is independently accepted at f2c8aa8; original task numbers now use TASK prefixes and corresponding probes/TASK-NNN paths. TASK-005 is independently accepted at 37701d8, including reproduced macOS and Docker Linux evidence. TASK-008 is independently accepted at 1bfd16a; TASK-006 is an incomplete preserved draft (af366d2/evidence72adc56, restored product999d462), awaiting own-log policy and remaining refinements; TASK-009 is independently accepted at 2beae6d (final de3c022); TASK-010 is independently accepted at f47fc50 (ea062d8). TASK-007 is independently accepted at5ff9e3a (final04a3b94). TASK-011 Codex remains incomplete; inode lease candidate falsified6d93c27 and independent negative assessment accepted93831fb; no common contract authorized. TASK-012 Claude is preserved incomplete at clean8395c5c (private product3be4786), no public capabilities. TASK-013 OpenCode remains incomplete at clean peer-probe checkpoint b433be6, independently verified as qualified evidence at faf28c3 without adapter/common authority acceptance. TASK-014 Pi is current implementation; Pi ARM selector c06b332 approved and reviewer native resource boundary cleared. See tasks/COORDINATION.md for the current queue. Use repository-relative paths.
+## Current implementation state
 
-Locked uv sync and entry point relocation checks passed. See tasks/COORDINATION.md for current communication and delivery state. Earlier stop instructions below are historical and superseded by owner continuation.
-
-## Current approved implementation boundary
-
-TASK-023 accepted0f93f87 (productd87f564),1408 independent macOS/Linux tests;
-all three findings closed. Owner subsequently clarified manual stop as system GC
-for old watcher/timers. TASK-024 is sole active implementation, concise CHANGE-005
-records the requested behavior. Compatible syntax assumption stop --gc preserves
-targeted stop; owner preference question is optional, syntax may still be steered.
-Reuse psutil/existing worker records/proof; no daemon/registry/auth framework.
-Missing registration can be cleaned with valid worker proof; entirely missing
-worker evidence is unknown/skipped. Reviewer checks contract/implementation.
-TASK-013 unverified bridge drafts are preserved outside product in
-probes/TASK-013/registration-draft at099412f; no native launch/capability claim.
-CHANGE-004 remains approved/in progress until related native tasks are accepted.
-Owner explicitly requires simple specified local behavior; no expanded threat
-models/security campaigns. Preserve all earlier failures/review history.
-TASK-006 still awaits the owner's own-log overlap policy; do not infer an answer.
+TASK-013 is the active minimal native integration. Private product bridge
+`e0130eb` has initial portable verification; actual native registration is not
+accepted yet. TASK-023 accepted0f93f87; TASK-024 accepted2594f22. Owner confirmed
+stop --gc with targeted stop retained; CHANGE-005 is synchronized and archived.
+Owner also confirmed automatic exclusion of the watcher's own log with startup
+notice. TASK-006 policy blocker is resolved; draft adaptation/testing remains.
+CHANGE-004 stays approved/in progress until related native tasks are accepted.
+Both current peers confirmed full reading of updated root AGENTS.md. Owner
+AGENTS.md/LICENSE changes remain unstaged. Earlier status/pause text below is
+historical; current task and coordination records reflect the resumed work.
 
 ## Identity and communication
 

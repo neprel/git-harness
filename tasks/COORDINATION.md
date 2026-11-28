@@ -4,35 +4,27 @@ Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
-TASK-023 is independently accepted. TASK-024 is submitted for independent
-review at fa78199; TASK-013 minimal native integration is the sole active
-implementation, resumed from its preserved source checkpoint. Other unfinished files retain original executor and review history;
-they are not parallel active implementations.
+TASK-013 minimal native integration is the sole active implementation.
+TASK-023 and TASK-024 are independently accepted. Other assigned tasks are
+unfinished checkpoints, not parallel active implementations.
 
-| Task | Scheduling state | Reason / next step |
+| Task | State | Next step |
 |---|---|---|
-| TASK-023 | Accepted | Reviewer0f93f87; R1/R2/R3 closed;1408 independent macOS/Linux checks |
-| TASK-024 | Independent re-review | Corrected f8d9be8/evidencef8863d9; actual uv cleanup exit0 |
-| TASK-006 | Blocked | Owner's own-log overlap policy and remaining watcher verification |
-| TASK-011 | Blocked | Codex activation provenance; inode candidate independently falsified |
-| TASK-012 | Blocked | Claude activation binding and verified admission/safe delivery |
-| TASK-013 | Active implementation | Minimal bridge resumed;024 findings priority at safe boundary |
-| TASK-014 | Blocked | Foundation/native activation, admission and live leaf/writer proof |
-| TASK-018 | Blocked for final acceptance | Native adapters, all migration routes and final CI gates |
+| TASK-023 | Accepted0f93f87 | Optional common foundation;1408 independent tests |
+| TASK-024 | Accepted2594f22 | stop --gc interface confirmed by owner; CHANGE-005 archived |
+| TASK-006 | Eligible, queued | Own-log policy resolved; adapt draft and complete verification |
+| TASK-011 | Blocked | Codex activation provenance; inode candidate falsified |
+| TASK-012 | Blocked | Claude activation binding and verified delivery |
+| TASK-013 | Active | Actual minimal plugin/Core registration lifecycle verification |
+| TASK-014 | Unfinished checkpoint | Native activation, admission and live leaf/writer proof |
+| TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
-Review queue is empty while returned TASK-023 is with its executor; it moves to
-review only on corrected submission. New reviewer/1 session is
-01a220e2-cf30-7a21-bd3d-cc2b16bdf087, bootstrapped in the owner-restarted existing
-pane and verified by launch directory/identity. Old reviewer thread
-01a21d03-4eaa-7d81-8922-13e0a74fe2ec is replaced; do not message it.
-
-Accepted developer tasks: TASK-001/002/003/004/005/007/008/009/010/017/019/023.
-Manager assessments TASK-020/021/022 are accepted with their stated limits;
-TASK-021 rejects the Codex inode candidate. Owner-approved CHANGE-004 permits
-scoped conditional common implementation, not native capability acceptance.
-Approved requirements: specs/current/git-harness/ plus
-specs/changes/CHANGE-004-activation-ownership/CHANGE.md in its explicit scope.
-Preserve all archives and task execution/review history.
+Review queue currently empty after TASK-024 acceptance. Current reviewer thread:
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087. The replaced reviewer thread
+01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
+Accepted developer tasks: TASK-001/002/003/004/005/007/008/009/010/017/019/023/024.
+Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
+Current requirements plus approved CHANGE-004 apply; CHANGE-005 is synchronized.
 
 ## Workspace and evidence
 
@@ -40,12 +32,10 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 ## Next work
 
-1. TASK-019 is completed and independently accepted.
-2. Physical folder move is complete. Owner said “start from handoff” from the renamed checkout on 2026-11-27.
-3. TASK-003 is accepted. TASK-004 is accepted; TASK-005 implementation continues; TASK-018 remains open for its native gates.
-4. Then follow the existing dependency graph through TASK-016.
-
-A dependency is satisfied only in done/. Keep one developer implementation at a time in this checkout. Concurrent review tests require an isolated exact-revision checkout. Wake idle agents through native Codex messaging when eligible work exists.
+1. Complete and verify TASK-013 within its approved scope.
+2. Resume eligible TASK-006 under the confirmed own-log behavior when it is next
+   under the current assignment or if independent work is needed for a blocker.
+3. Continue remaining adapter/integration/release work by task dependencies.
 
 ## Verification and release
 
@@ -495,3 +485,7 @@ Reviewer returned TASK-024 at `b5a532e`: normal uv launcher is mistaken for anot
 ## TASK-024 launcher correction re-review
 
 Developer returned product `f8d9be8`/evidence `f8863d9` to original reviewer:197 focused/1436 macOS/Linux ARM checks pass, original uv reproduction cleans1/skips0/fails0/exit0 and actual uv CLI regression passes. Packaging checks pass and executor containers ended. Developer resumes already authorized minimal TASK-013 scope from separate source checkpoint `6c9be08`; any further cleanup finding retains priority.
+
+## Owner decisions and editorial synchronization
+
+Owner confirmed audit point1 (targeted stop plus stop --gc), separately confirmed automatic own-log exclusion, and approved editorial removal of obsolete pauses/statuses. Manager synced FEATURE-001/002/004, archived accepted CHANGE-005, corrected maintained task links and current scheduling view, and resolved TASK-006's policy blocker. Historical task/review/coordination entries remain unchanged; no runtime code or root AGENTS.md/LICENSE edits are included. Both current peers confirmed full updated-root reading; no copied principles or extra audit artifacts were created.

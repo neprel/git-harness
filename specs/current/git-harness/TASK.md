@@ -93,14 +93,11 @@ Verify native contracts first. Define both common interfaces and all ten command
 
 Implement TASK-017 immediately after TASK-002. Run TASK-018 as soon as the test foundation is available; complete its native matrix as adapters become available. TASK-016 requires TASK-015 and TASK-018. Do not publish during implementation.
 
-Owner ordered TASK-019 before resuming TASK-003. After rename acceptance, all agents stop with handoffs for the owner's physical folder rename. Resume only on owner instruction. Existing task IDs and dependency metadata are unchanged. TASK-018 remains open for its full native gates.
+TASK-023 is independently accepted and supplies the owner-approved CHANGE-004
+common foundation. TASK-013 is the current native integration; TASK-014 and
+other adapters retain their recorded unfinished scope. Native capability claims
+still depend on their actual acceptance requirements.
 
-Owner approved CHANGE-004 after independent TASK-022 design assessment. TASK-023
-implements the optional common foundation first; existing adapters retain their
-current behavior/capabilities until separately scoped native integration proves
-the new contract. TASK-013/TASK-014 remain incomplete at preserved checkpoints.
-This planning graph does not itself advertise native support or archive a change.
-
-Owner requested manual system-wide stop cleanup. TASK-024 implements CHANGE-005
-using existing worker/process utilities; TASK-013 native bridge stays at its
-source checkpoint while cleanup is prioritized.
+TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
+is in FEATURE-004 and TASK-006; that policy blocker is resolved. Remaining task
+dependencies in this graph and task metadata are unchanged.
