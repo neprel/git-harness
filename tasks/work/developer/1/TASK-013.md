@@ -424,3 +424,12 @@ Independent176 focused tests/Ruff pass; suites miss these ordinary directory
 cases. No new requirement/native run/product edit or task move. Small resolver
 correction returns to original reviewer/1; TASK-013 remains work/incomplete.
 AGENTS.md/LICENSE and peer changes preserved.
+
+### Shared reference R1 correction, developer/1, 2026-11-28
+
+Reviewer91bea32 directory classification fixed at508f999aba4f840b8b2056c553c891c7713449ac.
+Existing directory type precedes absent filename inference.179 focused checks,
+Ruff/format and unchanged original reproduction pass; three ordinary directory
+regressions added. [Evidence](../../../../probes/TASK-013/references-correction/findings.md).
+Prior1449 full/29 distribution results stay qualified at3c8a108b; no native or
+public support claim. Return exact correction to original reviewer, taskwork.
