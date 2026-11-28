@@ -1,0 +1,131 @@
+{
+  "scope": "current-instance void-return admission counterexample only; no receipt/authority acceptance",
+  "native_root_commands": [
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--version"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--help"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--offline",
+      "--provider",
+      "fixture",
+      "--model",
+      "test",
+      "TASK014_FIRST_SYNTHETIC_PROMPT"
+    ]
+  ],
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "verified_root_js_modules": 165,
+  "module_manifest_sha256": "5ef7f7d98bef370f4221c1559da76a514161c75c9d1a5a9730efd075d62bbd6c",
+  "client": {
+    "version": "0.80.6",
+    "executable": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+    "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+    "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "entry_kind": "node_javascript",
+    "node_elf_machine": 183,
+    "optional_arm_addon": {
+      "path": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-linux-arm64-gnu/clipboard.linux-arm64-gnu.node",
+      "sha256": "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf",
+      "elf_machine": 183
+    }
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "provider_port": 43361,
+  "fixed-print": {
+    "exit": 0
+  },
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "native_tui": {
+    "pid": 56,
+    "arguments": [
+      "--offline",
+      "--provider",
+      "fixture",
+      "--model",
+      "test",
+      "TASK014_FIRST_SYNTHETIC_PROMPT"
+    ],
+    "forced_kill": false,
+    "actions": [
+      "select-native-session-only-trust-for-generated-workspace",
+      "confirm-native-session-only-trust",
+      "type /quit",
+      "submit /quit"
+    ],
+    "exit": 0,
+    "stage": "quit",
+    "events": [
+      {
+        "kind": "start",
+        "epoch": "91fe54d8-95e7-4f44-ba16-c17d38330913",
+        "pid": 56,
+        "sessionID": "01a22028-7a10-7dd9-92df-6278a8b03a9d"
+      },
+      {
+        "kind": "input-held",
+        "epoch": "91fe54d8-95e7-4f44-ba16-c17d38330913",
+        "pid": 56,
+        "source": "extension",
+        "pending": false
+      },
+      {
+        "kind": "send-return",
+        "epoch": "91fe54d8-95e7-4f44-ba16-c17d38330913",
+        "pid": 56,
+        "returnUndefined": true,
+        "pending": false,
+        "idle": false,
+        "status": "uncertain"
+      },
+      {
+        "kind": "input-released",
+        "epoch": "91fe54d8-95e7-4f44-ba16-c17d38330913",
+        "pid": 56,
+        "pending": false
+      },
+      {
+        "kind": "pending-observed",
+        "epoch": "91fe54d8-95e7-4f44-ba16-c17d38330913",
+        "pid": 56
+      },
+      {
+        "kind": "agent-end",
+        "epoch": "91fe54d8-95e7-4f44-ba16-c17d38330913",
+        "pid": 56,
+        "pending": false,
+        "sessionID": "01a22028-7a10-7dd9-92df-6278a8b03a9d"
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "91fe54d8-95e7-4f44-ba16-c17d38330913",
+        "pid": 56,
+        "reason": "quit"
+      }
+    ],
+    "captured_bytes": 45680
+  },
+  "void_return_before_actual_queue_confirmed": true,
+  "fixture_followup_and_literal_command_verified": true,
+  "result": "passed"
+}

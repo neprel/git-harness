@@ -460,3 +460,11 @@ counterexample. No public capabilities/common edits/task acceptance. No native
 run/container active. Next authorized work: bounded current-instance receipt/
 socket observations; never equate public void send with accepted, never test
 stale side-effect APIs. Root LICENSE remains owner-modified; do not stage it.
+
+Native admission diagnostic final scriptcef6a923... passes. Current public send
+returns undefined before held normal input hook reaches queue; pending=false at
+return, pending=true only after hook release, second fixed request only after
+first release, slash text literal. This cannot be accepted receipt. Exact scripts
+and failed/inherited-label provenance in TASK-014 findings. Both own containers
+removed; reviewer now may use native resource for component replay. No socket or
+lifecycle acceptance. Public capabilities unchanged; owner LICENSE preserved.

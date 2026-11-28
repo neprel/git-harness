@@ -1,0 +1,74 @@
+{
+  "pid": 56,
+  "arguments": [
+    "--offline",
+    "--provider",
+    "fixture",
+    "--model",
+    "test",
+    "TASK014_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "forced_kill": false,
+  "actions": [
+    "select-native-session-only-trust-for-generated-workspace",
+    "confirm-native-session-only-trust",
+    "type /quit",
+    "submit /quit"
+  ],
+  "exit": 0,
+  "stage": "quit",
+  "events": [
+    {
+      "kind": "start",
+      "epoch": "ae3e8a62-e8a7-49c3-b444-9d2da06f68d3",
+      "pid": 56,
+      "sessionID": "01a22028-1ac8-7b8b-8c3a-9931157e21bd"
+    },
+    {
+      "kind": "input-held",
+      "epoch": "ae3e8a62-e8a7-49c3-b444-9d2da06f68d3",
+      "pid": 56,
+      "source": "extension",
+      "pending": false
+    },
+    {
+      "kind": "send-return",
+      "epoch": "ae3e8a62-e8a7-49c3-b444-9d2da06f68d3",
+      "pid": 56,
+      "returnUndefined": true,
+      "pending": false,
+      "idle": false,
+      "status": "uncertain"
+    },
+    {
+      "kind": "input-released",
+      "epoch": "ae3e8a62-e8a7-49c3-b444-9d2da06f68d3",
+      "pid": 56,
+      "pending": false
+    },
+    {
+      "kind": "pending-observed",
+      "epoch": "ae3e8a62-e8a7-49c3-b444-9d2da06f68d3",
+      "pid": 56
+    },
+    {
+      "kind": "pending-observed",
+      "epoch": "ae3e8a62-e8a7-49c3-b444-9d2da06f68d3",
+      "pid": 56
+    },
+    {
+      "kind": "agent-end",
+      "epoch": "ae3e8a62-e8a7-49c3-b444-9d2da06f68d3",
+      "pid": 56,
+      "pending": false,
+      "sessionID": "01a22028-1ac8-7b8b-8c3a-9931157e21bd"
+    },
+    {
+      "kind": "shutdown",
+      "epoch": "ae3e8a62-e8a7-49c3-b444-9d2da06f68d3",
+      "pid": 56,
+      "reason": "quit"
+    }
+  ],
+  "captured_bytes": 45680
+}

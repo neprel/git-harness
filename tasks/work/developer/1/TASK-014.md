@@ -134,3 +134,11 @@ Manager requests original reviewer independent component assessment of product
 and evidence provenance. Coordinate native replay with developer's bounded
 current-instance admission observation; no concurrent native runs. Component
 review cannot accept the full adapter or establish activation/writer authority.
+
+Current-instance audited native admission diagnostic passes: public void return
+precedes real queue insertion while a normal async input hook holds the message.
+After release, busy follow-up runs after first turn with literal slash text.
+This verifies a controlled native observation, not a general accepted receipt.
+Exact final script/results and initial descriptive-label correction retained in
+findings; two fixed calls, normal quit, all audit/provenance/cleanup checks pass.
+No native work remains active; no stale send, product/common or capability edit.
