@@ -6,7 +6,9 @@ import json
 import socket
 import threading
 import time
+import uuid
 from contextlib import contextmanager, suppress
+from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -17,6 +19,105 @@ from git_harness.harnesses.opencode import api
 from git_harness.harnesses.opencode.api import APIError, Client, Endpoint
 from git_harness.harnesses.opencode.history import VERSION
 from git_harness.history import HistoryConflict
+
+
+def history_request():
+    from git_harness.activation import (
+        ActivationKey,
+        BoundOwner,
+        Enrollment,
+        ResponderIdentity,
+        namespace,
+    )
+    from git_harness.harnesses.base import ReadHistoryRequest
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession, local_boot
+
+    process = ProcessIdentity(1111, 1.0)
+    key = ActivationKey(
+        "/fixture/agent.json",
+        str(CWD),
+        "opencode",
+        SID,
+        local_boot(),
+        namespace(),
+        process,
+        "fixture-native-token",
+    )
+    enrolled = Enrollment(
+        str(uuid.uuid4()),
+        BoundOwner(key, "fixture-owner", "fixture-runtime"),
+        ResponderIdentity(process, key.boot, key.namespace, "fixture-native-context"),
+    )
+    return ReadHistoryRequest(NativeSession("opencode", SID, CWD, enrollment=enrolled), 2)
+
+
+def test_bound_history_read_uses_real_export_prefix_and_propagates_conflict(monkeypatch):
+    from types import SimpleNamespace
+
+    from git_harness.harnesses.opencode import adapter
+    from git_harness.harnesses.opencode import read as operation
+
+    request = history_request()
+    with server() as (state, client):
+        monkeypatch.setattr(operation, "native_client", lambda enrolled: (client, "backend-proof"))
+        monkeypatch.setattr(operation, "process_alive", lambda backend: backend == "backend-proof")
+        monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="linux"))
+        first = adapter.Adapter().read_history(request)
+        assert first.session == request.session and first.events and first.losses
+        again = operation.read(replace(request, cursor=first.cursor))
+        assert again.events == () and again.cursor == first.cursor
+        changed = copy.deepcopy(PAYLOAD)
+        changed["messages"][0]["text"] += " changed"
+        state["overrides"][("GET", "/api/experimental/session/" + SID + "/export")] = (
+            200,
+            {"data": changed},
+        )
+        with pytest.raises(HistoryConflict, match="prefix changed"):
+            operation.read(replace(request, cursor=first.cursor))
+        assert all(method == "GET" for method, *_ in state["requests"])
+
+
+@pytest.mark.parametrize("change", ["missing", "sid", "cwd", "harness"])
+def test_history_read_unknown_context_never_borrows_endpoint_or_calls_api(monkeypatch, change):
+    from git_harness.errors import GitHarnessError
+    from git_harness.harnesses.opencode import read as operation
+
+    request = history_request()
+    native = request.session
+    native = replace(
+        native,
+        **{
+            "missing": {"enrollment": None},
+            "sid": {"session_id": "ses_other"},
+            "cwd": {"launch_directory": Path("/elsewhere")},
+            "harness": {"harness": "other"},
+        }[change],
+    )
+    calls = []
+    monkeypatch.setattr(operation, "native_client", lambda enrolled: calls.append(enrolled))
+    with pytest.raises(GitHarnessError) as error:
+        operation.read(replace(request, session=native))
+    assert error.value.exit_code == 5 and not calls
+
+
+@pytest.mark.parametrize("failure", ["http404", "backend-gone"])
+def test_history_read_does_not_attest_missing_from_unverified_export(monkeypatch, failure):
+    from git_harness.errors import GitHarnessError
+    from git_harness.harnesses.opencode import read as operation
+
+    with server() as (state, client):
+        monkeypatch.setattr(operation, "native_client", lambda enrolled: (client, "backend-proof"))
+        monkeypatch.setattr(operation, "process_alive", lambda backend: failure != "backend-gone")
+        if failure == "http404":
+            state["overrides"][("GET", "/api/experimental/session/" + SID + "/export")] = (
+                404,
+                {"error": "not found"},
+            )
+        with pytest.raises(GitHarnessError) as error:
+            operation.read(history_request())
+        assert error.value.exit_code == 5
+
 
 CWD = Path("/fixture/work")
 PAYLOAD = json.loads(

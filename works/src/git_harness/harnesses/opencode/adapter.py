@@ -29,7 +29,15 @@ from .launch import REGISTRATION
 class Adapter:
     name = "opencode"
     capabilities = Capabilities(
-        frozenset({Capability.PROBE, Capability.CONFIGURE, Capability.SEND, Capability.LAUNCH})
+        frozenset(
+            {
+                Capability.PROBE,
+                Capability.CONFIGURE,
+                Capability.SEND,
+                Capability.LAUNCH,
+                Capability.READ_HISTORY,
+            }
+        )
         if sys.platform == "linux"
         else frozenset(),
         ("2.0.23",) if sys.platform == "linux" else (),
@@ -60,6 +68,10 @@ class Adapter:
     def read_history(
         self, request: ReadHistoryRequest
     ) -> ReadHistoryResult | MissingHistory | Unsupported:
+        if sys.platform == "linux":
+            from .read import read
+
+            return read(request)
         return Unsupported(Capability.READ_HISTORY, "opencode read_history is not implemented")
 
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported:
