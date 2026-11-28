@@ -359,3 +359,7 @@ Source-only feasibility `2342092` confirms the witness listener is in the real T
 ## TASK-013 checkpoint and TASK-014 assignment
 
 TASK-013 scoped probe checkpoint `b433be6` is submitted to original reviewer/1 for independent evidence assessment, not adapter acceptance. Developer reports real native Unix peer/immutable-witness controls passing with explicit replay/wrong-peer qualifications and remaining authority limits. TASK-014 is now assigned to developer/1 with reviewer/1; its four dependencies are accepted. Keep one implementation active and prioritize returned findings at a safe boundary. Source/contract checks precede any separately verified ARM selector or native execution. TASK-011/012/013 remain incomplete with public capabilities unchanged.
+
+## TASK-014 ARM provisioning boundary
+
+Manager reviewed source checkpoint `36e13e3` and matching unchanged lock/JS entry hashes and approved Pi-only aarch64 `.bin/pi` test provisioning for existing0.80.6/Node22.19.0. No pin/dependency/common change or support claim. Native experiments wait for the original reviewer's TASK-013 resource boundary. The asynchronous void delivery/admission gap stays open; source/private history work may proceed.

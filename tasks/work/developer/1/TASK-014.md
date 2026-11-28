@@ -54,3 +54,17 @@ sendUserMessage discards async admission result; do not equate return with
 accepted queueing. Native lifecycle/delivery/history/nesting remain unproved.
 [Findings](../../../../probes/TASK-014/findings.md) link exact sources/manifests.
 No concurrent native experiments while reviewer/1 replays TASK-013.
+
+### Manager: narrow Linux ARM selector approval
+
+Source checkpoint `36e13e3` and arm-candidate manifest reviewed. Current lock
+SHA256 `abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db`
+and JS entry `af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca`
+match. Permit Pi-only Linux aarch64 provisioning via existing `.bin/pi` for
+0.80.6 with unchanged Node22.19.0, lock, dependencies and other selectors.
+Verify provisioned entry/addon hashes and actual native version before claims.
+Native experiments wait until reviewer releases the TASK-013 native resource
+boundary; source/private history work may continue meanwhile. All prior
+isolation/audit requirements remain. A void sendUserMessage return is not an
+admission acknowledgement. This approval adds no runtime support claim or common
+contract authority.
