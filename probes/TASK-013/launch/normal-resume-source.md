@@ -52,3 +52,7 @@ view exit/backend alive, read-only preview unchanged, second actual Core.run
 same SID/fresh label/activation, loaded old context and one new fixed turn,
 old callback refusal, normal exits/service stop/audit/provider accounting. Do
 not repeat full live-read or cold/import campaigns. No native slot is held.
+
+## Independent source coordination result
+
+Original reviewer source assessment in [launch-review/review.md](../launch-review/review.md) found the bounded conjunction consistent with existing requirements. Pinned protocol session.active describes foreground Session drains owned by that native process and absent sessions as inactive; server handler returns exactly session.active mapped to running. Client.busy validates own native PID/version and exact SID/location around that response. This supports the existing captured-backend activity result without treating a lost socket, view revocation or backend death as inactivity. Required implementation order is busy-first, original exact process death only after inactive response and still-live backend check, deadline/postidentity and all former-source guards unchanged. No product change or new native proof is recorded here.

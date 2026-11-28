@@ -803,3 +803,7 @@ staysunknown, busyblocks, verify_activationunchanged; no backenddeathshortcut or
 arbitraryexternalclient claim. Existingguards/allretainedwriters remain.
 Genericmatrix and single scopednative resumeoracle needed before supportclaim.
 No product/spec edits/nativecampaign/acceptance; sourcechecksended/nativeclear.
+
+### Recovery proposal coordination boundary
+
+Manager proposal [CHANGE-006](../../../../specs/changes/CHANGE-006-native-history-context/CHANGE.md) now owns pending private origin/common opaque recovery design. It is not implementation-authorized. Approved live-reader scope remains separate. Original reviewer source assessment supports bounded normal-resume inactive-backend plus exact dead-original-view correction within existing interfaces; implementation/native verification remains to do under manager coordination.
