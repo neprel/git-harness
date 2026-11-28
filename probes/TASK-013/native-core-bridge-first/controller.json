@@ -1,0 +1,15 @@
+{
+  "forced_tui": true,
+  "forced_server": false,
+  "backend_pid": 45,
+  "backend_url": "http://127.0.0.1:57711",
+  "sessions": [
+    "ses_ddee219cbffe2vb52aH9IJ4HHZ",
+    "ses_ddee219c4ffexWiR7IW8tpkr3Y"
+  ],
+  "tui_pid": 53,
+  "result": "failed",
+  "error": "AssertionError([{'event': 'setup', 'pid': 53, 'version': '2.0.23', 'location': {'directory': '/tmp/task013/work', 'project': {'id': '32d87291988f0ae7eac77265c26add64fff5f30d', 'directory': '/tmp/task013/work', 'canonical': '/tmp/task013/work'}}}, {'event': 'activation', 'pid': 53, 'version': '2.0.23', 'target': '/tmp/task013/work/.harness/agent.json', 'launch_directory': '/tmp/task013/work', 'setup': 'df861a43-aad4-4be7-9146-ddc0522843ef', 'token': 'f3e969eb-bcc9-4f52-967f-c6dc146427bd', 'session_id': 'ses_ddee219cbffe2vb52aH9IJ4HHZ'}, {'event': 'refused', 'pid': 53, 'version': '2.0.23', 'operation': 'init', 'reason': 'Error: OpenCode helper did not complete'}])",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/core-controller.py\", line 32, in <module>\n    assert not (any(row['event']=='refused' for row in events) and not any(row['event']=='init' for row in events)),events\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [{'event': 'setup', 'pid': 53, 'version': '2.0.23', 'location': {'directory': '/tmp/task013/work', 'project': {'id': '32d87291988f0ae7eac77265c26add64fff5f30d', 'directory': '/tmp/task013/work', 'canonical': '/tmp/task013/work'}}}, {'event': 'activation', 'pid': 53, 'version': '2.0.23', 'target': '/tmp/task013/work/.harness/agent.json', 'launch_directory': '/tmp/task013/work', 'setup': 'df861a43-aad4-4be7-9146-ddc0522843ef', 'token': 'f3e969eb-bcc9-4f52-967f-c6dc146427bd', 'session_id': 'ses_ddee219cbffe2vb52aH9IJ4HHZ'}, {'event': 'refused', 'pid': 53, 'version': '2.0.23', 'operation': 'init', 'reason': 'Error: OpenCode helper did not complete'}]\n",
+  "server_exit": 0
+}

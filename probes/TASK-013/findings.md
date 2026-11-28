@@ -483,3 +483,19 @@ explicit user stop/reconcile remains necessary until teardown ordering is proved
 Existing logical backend PID/session and writer/busy guards remain independent,
 even when an interactive activation is positively retired. No native run, test,
 product edit or new approval inference accompanies this source plan.
+
+
+## Minimal real TUI/Core registration component, 2026-11-28
+
+Scoped private bridge3ecf991 (initiale0130eb) passes actual pinned2.0.23/LinuxARM
+Core enrollment, exact repeat receipt/label, native A→B revocation/new label and
+captured old cleanup refusal. Zero inference/provider calls; native TUI0, backend
+alive after view then server0, audit/denial and owned cleanup pass. Three earlier
+failed runs retained; actual Bun socketpair observation corrected FIFO-only draft.
+1441 macOS/Linux portable pass, branch85.6410/85.8242%, lint/build/29dist and
+all packaged source bytes match the native-tested revision.
+[Exact methods, failures, commands and limits](core-bridge/findings.md),
+[verification](core-bridge/verification.json). Private component only: public
+caps/config/registry/common source unchanged; TASK-013 remains incomplete with
+external availability/delivery/history/lifecycle gates unclaimed. All own
+checks/container ended; owner AGENTS/LICENSE edits preserved.

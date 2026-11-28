@@ -286,3 +286,23 @@ returned; manager prioritizes correction. Updated unverified sources moved back
 outside works/ to probes/TASK-013/registration-draft2/. Only import/Ruff checks
 from prior source checkpoint; no new tested/native/adapter claim. Resume013
 after corrected024 review handoff/manager schedule. LICENSE preserved.
+
+
+### Minimal native Core registration component checkpoint
+
+Product3ecf99147b76645e62d68ece486be2b77ec40802 uses actual native TUI route/
+context and owned bounded helper streams to enroll final Core labels/receipt.
+Pinned2.0.23/LinuxARM verifies register, repeat preserving label, same-process
+A→B only after old revocation, and captured old cleanup refusing newer owner.
+Zero provider calls; normal TUI0/backend retained then server0, audit/denial and
+container cleanup pass. Earlier failures retained; actual Bun socketpairs
+required the routine FIFO/socket stream fix. No auth framework/common change.
+
+1441 macOS/Linux portable pass, actual branch85.6410/85.8242%; lint/format/
+workflows/build/29dist and all package source bytes match the native-tested
+revision. [Evidence, commands and qualified limits](../../../../probes/TASK-013/core-bridge/findings.md),
+[verification](../../../../probes/TASK-013/core-bridge/verification.json).
+All own checks/container ended; owner AGENTS/LICENSE edits preserved. Request
+original reviewer/1's component assessment, not full-task acceptance. Task stays
+assigned/incomplete; public registry/caps/config, external check/send, native
+writer/recovery/reload/automatic quit gates remain unclaimed.

@@ -670,3 +670,28 @@ review corrections retain priority at a safe separately committed boundary.
 
 R1 evidence checkpointf8863d9ea98778403e4e0f342faa2aeb07fedc46.
 Review location: tasks/review/reviewer/1/TASK-024.md.
+
+
+## CURRENT: TASK-013 private native Core bridge checkpoint
+
+TASK-024 independently accepted2594f22; owner confirmed stop --gc and manager
+synchronized/archived005. Owner006 own-log exclusion policy now approved/queued;
+keep013 active until complete/real blocker, no arbitrary switch. Entire current
+root AGENTS read and acknowledged to manager; owner AGENTS/LICENSE untouched.
+
+Private bridge product3ecf991 (initiale0130eb) passed real pinned OpenCode2.0.23
+ARM Core enrollment/repeat/same-process route switch/captured old cleanup refusal.
+Native provider0; TUI0, backend remains then server0; audit/denial/cleanup pass.
+Three earlier failures retained; first wrong Python env, then diagnostic proved
+Bun's owned stdio is S_IFSOCK49152, now supported by same bounded frame reader.
+Native passing evidence probes/TASK-013/native-core-bridge-stream-fix/, readable
+producer and final1441 macOS/Linux/29dist/exact package source proof under
+probes/TASK-013/core-bridge/. Branch85.6410/85.8242%. All own checks/containers
+ended. No public cap/config/registry/common changes.
+
+Original reviewer thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087 is requested to assess
+this qualified private component; task stays work/developer/1/TASK-013.md and is
+incomplete. Helper channel only spans its own invocation; public external
+availability/send/config, writer/recovery/reload/automatic-quit support remain
+unclaimed. Review and manager scheduling determine next concrete native/public
+integration boundary; avoid additional native runs while reviewer uses resource.
