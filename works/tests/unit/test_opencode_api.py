@@ -227,8 +227,8 @@ SID = PAYLOAD["info"]["id"]
 
 
 @contextmanager
-def server():
-    state = {"requests": [], "overrides": {}, "info_count": 0}
+def server(*, accept_imports=False):
+    state = {"requests": [], "overrides": {}, "info_count": 0, "sessions": {SID: PAYLOAD}}
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -254,14 +254,29 @@ def server():
             elif self.path == "/api/info":
                 state["info_count"] += 1
                 data = {"version": VERSION, "pid": 5151}
-            elif self.path == "/api/session/" + SID:
-                data = {"data": copy.deepcopy(PAYLOAD["info"])}
             elif self.path == "/api/session/active":
                 data = {"data": {SID: {"type": "running"}} if state.get("busy") else {}}
-            elif self.path == "/api/experimental/session/" + SID + "/export":
-                data = {"data": copy.deepcopy(PAYLOAD)}
             elif self.path == "/api/experimental/session/import":
-                data = {"data": {"id": SID}}
+                imported = body["info"]["id"] if accept_imports else SID
+                if accept_imports and imported in state["sessions"]:
+                    status, data = 409, {}
+                else:
+                    if accept_imports:
+                        state["sessions"][imported] = {
+                            "info": copy.deepcopy(body["info"]),
+                            "messages": copy.deepcopy(body["messages"]),
+                        }
+                    data = {"data": {"id": imported}}
+            elif self.path.startswith("/api/experimental/session/") and self.path.endswith(
+                "/export"
+            ):
+                value = state["sessions"].get(self.path.split("/")[-2])
+                status, data = (200, {"data": copy.deepcopy(value)}) if value else (404, {})
+            elif (
+                self.path.startswith("/api/session/")
+                and self.path.split("/")[-1] in state["sessions"]
+            ):
+                data = {"data": copy.deepcopy(state["sessions"][self.path.split("/")[-1]]["info"])}
             elif self.path == "/api/session/" + SID + "/prompt":
                 data = {
                     "data": {

@@ -36,6 +36,7 @@ class Adapter:
                 Capability.SEND,
                 Capability.LAUNCH,
                 Capability.READ_HISTORY,
+                Capability.WRITE_HISTORY,
             }
         )
         if sys.platform == "linux"
@@ -75,6 +76,10 @@ class Adapter:
         return Unsupported(Capability.READ_HISTORY, "opencode read_history is not implemented")
 
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported:
+        if sys.platform == "linux":
+            from .write import write
+
+            return write(request)
         return Unsupported(Capability.WRITE_HISTORY, "opencode write_history is not implemented")
 
     def configure(self, request: ConfigureRequest) -> ConfigureResult | Unsupported:

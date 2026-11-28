@@ -159,6 +159,21 @@ def connect(value, *, instance=None):
     ), backend
 
 
+def destination(environment):
+    """Resolve only the requested existing native profile for a fresh import."""
+    path = _root(environment, "XDG_STATE_HOME", ".local/state") / "service.json"
+    info = _private_read(path)
+    if type(info.get("pid")) is not int or info["pid"] <= 0:
+        raise APIError("native destination process is unverified")
+    process = psutil.Process(info["pid"])
+    backend = ProcessIdentity(process.pid, process.create_time())
+    selected, _ = inspect(backend)
+    if selected is None or selected["service_file"] != str(path):
+        raise APIError("native destination profile differs")
+    client, backend = connect(selected, instance=backend)
+    return selected, client, backend
+
+
 def recheck(value, backend, client):
     actual, info = inspect(backend, client.endpoint.url)
     if actual != validate(value) or info["pid"] != backend.pid:

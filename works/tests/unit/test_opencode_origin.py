@@ -67,6 +67,34 @@ def test_origin_captures_actual_database_and_fresh_native_connection(managed, mo
     assert opened[0].read_bytes().startswith(b"isolated metadata")
 
 
+def test_fresh_destination_uses_requested_service_and_actual_native_origin(managed):
+    backend, environment, _, _, _, _, info = managed
+    selected, client, actual = origin.destination(environment)
+    assert actual == backend and selected == origin.capture(backend, info["url"])
+    assert client.endpoint.password == "fixture-password"
+
+
+@pytest.mark.parametrize("change", ["absent", "relative", "different-profile", "stdio"])
+def test_fresh_destination_never_starts_service_or_falls_back_to_another_profile(managed, change):
+    _, environment, state, _, _, arguments, info = managed
+    requested = dict(environment)
+    if change == "absent":
+        requested["XDG_STATE_HOME"] = str(state.parent / "absent")
+    elif change == "relative":
+        requested["XDG_STATE_HOME"] = "relative"
+    elif change == "different-profile":
+        other = state.parent / "other" / "opencode"
+        other.mkdir(parents=True)
+        atomic_json(other / "service.json", info)
+        requested["XDG_STATE_HOME"] = str(other.parent)
+    else:
+        arguments[:] = ["opencode", "serve", "--stdio"]
+    before = (state / "service.json").read_bytes()
+    with pytest.raises((APIError, ValueError, OSError)):
+        origin.destination(requested)
+    assert (state / "service.json").read_bytes() == before
+
+
 @pytest.mark.parametrize(
     "mode", ["channel", "absolute-override", "relative-override", "disabled-channel"]
 )
