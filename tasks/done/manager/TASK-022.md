@@ -12,7 +12,7 @@ depends_on: ["TASK-003", "TASK-009", "TASK-021"]
 
 # Assess exact activation ownership proposal
 
-Manager submits [CHANGE-004](../../../../specs/changes/CHANGE-004-activation-ownership/CHANGE.md)
+Manager submits [CHANGE-004](../../../specs/changes/CHANGE-004-activation-ownership/CHANGE.md)
 for independent source/evidence-only design assessment. This is a substantial
 architecture/semantic decision proposal, not an owner clarification. Current
 specifications and existing common guards remain authoritative.
@@ -47,3 +47,16 @@ only if needed. Keep existing TASK-014 source/evidence verdict independent.
 Acceptance of this assessment authorizes no implementation. If accepted, move to
 tasks/done/manager/TASK-022.md and adjust link depth; CHANGE-004 remains proposed
 until its own owner/lifecycle conditions are met.
+
+### Independent assessment, reviewer/1, 2026-11-28
+
+Assessment completed and accepted with negative design conclusion. Exact6b98061
+proposal requires revisions; no safe implementable contract is established and
+it is not ready for owner implementation approval. Blocking points: actual Core
+label/owner enrollment, native-vs-Core mutation linearization/crash ordering,
+monotonic revocation/proof lifetime, and explicit live-backend semantic exception
+to FEATURE-002 R3. Current evidence is correctly qualified but does not solve
+these points. [Concrete source/evidence findings](../../../probes/TASK-022/review.md).
+No native launch/product/common/current-spec edit, support or owner approval.
+CHANGE-004 stays proposed; existing guard and TASK-021 inode rejection stand.
+Completing TASK-022 authorizes no implementation. LICENSE preserved.
