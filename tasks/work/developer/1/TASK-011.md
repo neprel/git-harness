@@ -563,3 +563,14 @@ retained. Ruff158format/workflowlint/build/29distPASS; wheel2da97555/sdist64runt
 files exact +isolatedinstalledmodulehash/import verified. [Evidence](../../../../probes/TASK-011/terminal-parser-verification.json).
 Allchecks/containersended/native0. Originalreviewer privatecomponent+process/End
 policy assessment requested; task stayswork/no publicadapter orsafe_terminal change.
+
+### Private terminal component and process policy assessment, reviewer/1
+
+18b19e1/runtime+78a915a/test correction independentlyaccepted withinprivate
+presentation-only boundary. Isolated3.13:197Codex testspass (subsetwholecoverage
+floor exit1 qualified),96terminalchecks/all115statements56branches covered/Ruff
+PASS.12nativeframes byteexact/64wheelruntimebytes match. [Review](../../../../probes/TASK-011/terminal-review/review.md).
+Freshprocesspolicy agrees conservativeoneSID/no firsttargetpredecessor/unpaired
+Endrefusal+stopattempt/no unguardedfallback; automaticlifecycle remainsopen. No
+publicsafe_terminal/caps/mode/hookprotocol/taskacceptance; no reviewer native/
+tmux/paidinference, resourceclear. Earlierfailures/findings preserved.
