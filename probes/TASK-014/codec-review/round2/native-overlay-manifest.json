@@ -1,0 +1,7 @@
+{
+  "product": "39a821b",
+  "base_script_evidence": "50d6fff",
+  "codec_sha256": "b69f32cec05ccd6c7b42b46522434429236bd78fa120e912aa40e3e1912d3291",
+  "script_sha256": "51f3bf4e161bc2fd396aff9ae534b02c062de65e0aa4a8740b71d1874b28d3cc",
+  "changes": "only private product codec overlay and declared hash; native client/fixture/audit unchanged"
+}

@@ -168,3 +168,16 @@ No native39a821b replay claimed; original native module labels stay unchanged.
 Return this private component to original reviewer/1 without moving incomplete
 TASK-014. Admission616d7de remains separate; no product/native run active and all
 own containers removed. Public capabilities/common authority remain unchanged.
+
+### Independent private codec re-review, reviewer/1, round 2
+
+R1 resolved at product39a821b/evidence0825df7. Literal IDs are reserved globally
+before generated/fallback allocation; original repro and both-order/fallback
+regressions pass. Independent1297 macOS portable checks, actual branch86.536758%,
+Ruff/build/29 installed distribution checks and wheel-module equality pass.
+Independent exact39a821b-module native rich/summary cold SDK/resume replay passes
+strict audit/denial, two fixed provider calls, prefix/SID/cursor and cleanup checks.
+[Component verdict and raw evidence](../../../../probes/TASK-014/codec-review/round2/review.md).
+Qualified private component verified only; full task stays assigned/incomplete.
+Prior reload/admission and all lifecycle/storage/writer/receipt/integration gaps
+remain. Reviewer native resource clear; LICENSE preserved.
