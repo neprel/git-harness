@@ -1327,3 +1327,11 @@ Reviewer preliminary fixture issue corrected: optional serviceconfig preserves
 originalabsence/bytes acrossownedmismatchcase. Regenerated finalcapsule7ac6ccf6/
 controller643a1bce, originalsource/wheel unchanged. No nativeexecution; final
 immutable reviewerpreflight pending.
+
+### Frozen cold native fixture preflight, reviewer/1
+
+Checkpoint1f0b142 capsule7ac6ccf6/controller643a1bce verified vs631e098 exactarchive
+and62wheelruntimefiles; embeddedchild/observer/source match. [Preflight](../../../../probes/TASK-013/backend-startup-review/cold-fixture-preflight.md).
+Optionalconfigabsence corrected, synthetic-source preview explicitlyregistered.
+No source/fixtureblocker for alreadycoordinated singleboundednative run after
+completed checks; nativeclear. Preflight only, no nativeexecution/fulltaskacceptance.
