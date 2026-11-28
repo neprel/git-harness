@@ -1,0 +1,32 @@
+{
+  "session_get": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "_tag": "SessionNotFoundError",
+      "sessionID": "ses_13376e1cd3a244748099d8c6627f8f3c",
+      "message": "Session not found: ses_13376e1cd3a244748099d8c6627f8f3c"
+    }
+  },
+  "session_export": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "_tag": "SessionNotFoundError",
+      "sessionID": "ses_13376e1cd3a244748099d8c6627f8f3c",
+      "message": "Session not found: ses_13376e1cd3a244748099d8c6627f8f3c"
+    }
+  },
+  "active": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "data": {}
+    }
+  },
+  "verified_origin_before_after": true,
+  "positive_empty_session_read_before_after": true,
+  "unknown_sid": "ses_13376e1cd3a244748099d8c6627f8f3c",
+  "result": "passed",
+  "native_service_stop_exit": 0
+}

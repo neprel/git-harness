@@ -1092,3 +1092,7 @@ reviewed before implementation. Sourcechecksended/nativeclear/ownerchangespreser
 ### Missing-history wire preflight complete
 
 Originalreviewer893fc10 exactsource chain/observer signatures/no definitefixture blocker; controlleraf1cdcaf/capsule5fe ef991/e071 unchanged. Sourcefinding trace corrected toFEATURE005. Coordinated managerauthorized readonlyunknownSID get/export+independentactivity observation starts now; explicitownedemptyDBpositivecontrol only,0provider/noTUI/no productparser. Returnwire forreview beforeimplementation.
+
+### Actual missing-history wire observation submitted
+
+[Wirefindings](../../../../probes/TASK-013/missing-history/wire-findings.md): exactef991/e07160files/capsule5fe observation PASS. UnknownSID get/export bothtyped404 object _tagSessionNotFoundError/sessionIDexact/messageexact(no wrapper); independentactive200empty. Existingemptyread+PID/version/originbeforeafter verified.0provider/noTUI/service-stop0/auditdenials/containerremoved. Rawwire-first/ preserved; nativeclear/allchecksended. Originalreviewer source+wire assessment requested before privateparser; no implementation/missinghistory/fulltask claim yet.
