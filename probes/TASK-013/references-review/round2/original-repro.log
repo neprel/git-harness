@@ -1,0 +1,7 @@
+{"existing_directory": "project.json", "configured_file": "agent.json", "expected_regular_file": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/reference-dir-9yo25sfn/project.json/.harness/agent.json", "False": {"resolved": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/reference-dir-9yo25sfn/project.json/.harness/agent.json", "selected_existing_regular_file": true}, "True": {"resolved": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/reference-dir-9yo25sfn/project.json/.harness/agent.json", "selected_existing_regular_file": true}}
+{"existing_directory": "1", "configured_file": "1", "expected_regular_file": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/reference-dir-9yo25sfn/1/.harness/1", "False": {"resolved": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/reference-dir-9yo25sfn/1/.harness/1", "selected_existing_regular_file": true}, "True": {"resolved": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/reference-dir-9yo25sfn/1/.harness/1", "selected_existing_regular_file": true}}
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/git-harness-review-TASK-013-references-r1/works
+      Built git-harness @ file:///private/tmp/git-harness-review-TASK-013-references-r1/works
+Installed 15 packages in 17ms
