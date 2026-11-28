@@ -81,3 +81,21 @@ Retain the3 passing original-case results and failed first run; no repeat of tho
 3 cases/new scenario/timeout increase or broad campaign is justified. Targeted
 replay is subject to manager coordination. Reviewer has made no product edits or
 native execution; slot is clear. Full task remains unaccepted.
+
+## Exact test-only correction preflight,cf5b591
+
+Verified exactdiff from815: only test_opencode.py and testing.md changed under
+works/, runtime/controller/assertions remain unchanged. Native state uses a short
+TempDir/native Workspace; evidence uses pytest tmp_path/opencode-evidence outside
+the observed Workspace. This restores the original no-initialization comparison
+boundary and retains diagnostics until pytest temporary retention ends. A nonzero
+controller now emits full stdout/stderr using pytest.fail(pytrace=False).
+
+Updated isolated815 archive with exactly those two Git blobs (all other product
+files identical tocf5) and independently reran44 dispatch/isolation checks:PASS,
+5 nativecollect, Ruffcheck/formatPASS. No native execution. No source correction
+blocks the already manager-coordinated ONE failed-cold-case replay. Preserve the
+three815 passes and failed first run, retain the new pytest evidence before the
+disposable container is removed, and keep existing pin/mock/audit/timeouts. No
+whole-suite rerun/new scenario or runtime change is needed. The exact first failed
+line remains unknown and the correction remains runtime-unverified until replay.

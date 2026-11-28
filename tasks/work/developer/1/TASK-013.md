@@ -1428,3 +1428,12 @@ Correctedtest-only evidenceout to pytestretained tmp_path outside shortnative
 Workspace; pytest.fail emits fullcontrollerstdout/trace onfailure. Originalreviewer
 preflight beforeONEfailedcoldcase repeat alreadycoordinated bymanager; no rerun
 ofthreepasses. Same631runtime/pins/bounds/localmock, no paidinference.
+
+### Promoted cold fixture correction preflight, reviewer/1
+
+cf5b591 testonlydiff verified: nativeWorkspace separate from retainedpytest
+evidence, fullfailureoutput; runtime/controllers/assertions unchanged.44independent
+checks/5nativecollect/Ruffpass. [Review](../../../../probes/TASK-013/native-promotion-review/review.md).
+No sourceblocker for managercoordinated ONEfailedcoldcase replay; retainnewpytest
+evidencebeforecontainerremoval and3priorpasses/firstfailure. No replaybyreviewer,
+nativeclear; exactoldfailureline remainsunknown/fulltaskunaccepted.
