@@ -41,6 +41,8 @@ For each of Codex, Claude, OpenCode and Pi, verify discovery, config installatio
 
 Optional local smoke tests may use installed OpenCode and Pi on macOS and an explicitly configured local model. Run them only on request, with no cloud fallback. They are not required for CI or release and must not access the user's real history. No test may spend paid inference tokens.
 
+Local Linux verification may run in disposable Docker containers. Record the source revision, image identity, CPU architecture, commands and results. Apply the same isolation and audit requirements as other tests. This local evidence does not replace the required hosted CI runs.
+
 ## R8 - GitHub Actions CI
 
 Use free standard GitHub-hosted runners for the public repository. Add `.github/workflows/ci.yml` at the repository root. Run product steps from `works/`; resolve cache, report, script and distribution paths from that directory. Run on pull_request, push to the default branch and workflow_dispatch. Use ubuntu-latest and macos-latest for the default portable suite. Test Python 3.11, 3.12 and 3.13 on each. Test any additional Python version advertised as supported before release. Windows is not a release requirement.

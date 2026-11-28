@@ -335,3 +335,7 @@ Foundation35c8e36 and evidence82ac539 pass exact-module synthetic control (modul
 ## TASK-018 interim audit-option review verified, 2026-11-28
 
 Original reviewer verdict `e3a6304` independently verifies foundation35c8e36/evidence82ac539,40 focused tests and exact-script Linux arm64 replay. Module overlay/provenance,25 effective option calls, payload suppression/full socket arrays and all negative/positive controls pass; no correction requested. Report: `probes/TASK-018/audit-options-review/review.md`. This closes only the infrastructure snapshot review; full TASK-018/native/hosted/all-route acceptance remains open. TASK-013 standalone native2.0.23 fixed-loopback probe passes with observed provider trace and source-verified models-fetch disable; TUI/plugin/queue/lifecycle work remains in progress with no capability claim.
+
+## Owner clarification: local Linux verification
+
+The owner permits Docker for Linux verification. FEATURE-011 now states this directly, including reproducible image/architecture/source evidence and unchanged isolation, audit and hosted CI requirements. This minor clarification uses the current specification and Git/review history; no separate change document is needed.
