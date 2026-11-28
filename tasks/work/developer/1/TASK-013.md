@@ -880,3 +880,15 @@ Productcb58947 adds optional opaque NativeSession/checkpoint/candidate persisten
 ### CHANGE-006 common checkpoint submitted for scoped assessment
 
 Exactcb58947 now has1552 macOS/Linux checks passing (260focused), strictcontext/alias/newwrite/selectedproof regressions and Ruff. Immutable Linux archive excludes subsequent ownpackage origin draft; containerremoved/nativeinvocations0. [Evidence](../../../../probes/TASK-013/history-context/findings.md). Originalreviewer scoped commonassessment requested; nativeorigin/v2/restart/import implementation remains independent/unverified, no fullchange/task claim.
+
+### Independent CHANGE-006 common persistence checkpoint, reviewer/1
+
+Exactcb58947 verified/no correction for opaquecommoncomponent.1552 independent
+Mac3.13 tests/1deliberatenativedeselection/8resourcewarnings pass;90.79%combined,
+Ruff/format5files pass. Candidate exactcontext/promotion/postindexrecovery,
+aliasread/reuse once, selected/enrolled/newwrite strictcwd/proofprecedence and
+projection/activity checks verified. ExactLinuxarchive hash matches; Linuxresults
+inspected/notrerun. [Assessment/coverage](../../../../probes/TASK-013/history-context-review/common-persistence.md).
+Uncommittednativeorigin draft excluded. Nativev2/restartedorigin/importreceipt/
+interruption proof and fullCHANGE006/TASK013 remainopen; no native/build/distclaim
+or taskmove. Checksended/nativeclear; owner/peerchanges preserved.
