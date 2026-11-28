@@ -785,3 +785,13 @@ actualcwd/endpoints/opaquecontext plusformerSIDlookup afterswitchclearscodexsock
 withoutcheckpoint; no contextcreatescurrentauthority/missingunknown. Native
 sourcecoord sentdev+manager; exactagreedchoice/CHANGE008delta pendingreview.
 No product/native/schemaapproval/newregistry/framework.
+
+### D1 coordinated source choice B, reviewer/1
+
+Dev/revieweragree boundednative_contexts onCURRENTdescriptorproof, perharness
+savedSID slot withtarget/originaldescriptor+bootowner/actualcwd/opaquecontext;
+endpointsderivedoriginaldescriptor. BuildwithfinalCorelabel, carryonlyprior
+CURRENTslots/prunechangedSID/no globalhistoricalororphanpromotion. Restore
+existingNativeSession/cwd/context; historylegacybranch/no Noneoverwrite/known
+conflictunknown. Explicituserstopunchanged/no newNativeSessionfield/authority.
+ManagerexactCHANGE008delta pendingverification, no implementation/nativeapproval.

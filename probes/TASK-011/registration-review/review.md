@@ -368,3 +368,29 @@ to developer/manager. Their final minimal choice and explicit CHANGE008 delta
 remain pending, then need independent source verification before owner decision.
 No source implementation, native execution, field/schema approval or framework
 work is authorized by this comparison.
+
+### D1 coordinated concrete choice B
+
+Developer source proposal and reviewer agree on bounded native_contexts attached
+to the CURRENT descriptor's proof entry, one saved-SID slot per harness. Each slot
+binds canonical target, original descriptor and its boot/owner, actual native cwd
+and opaque history_context. Derive source/SID/endpoints from that original
+descriptor. Build the selected slot with the final Core label before the existing
+proof-then-descriptor publication. Carry slots only from the prior CURRENT entry,
+pruning when its saved SID changes; never scan historical/uncommitted proof entries
+to guess a missing context. This preserves former-source location through three
+or more harness switches without a checkpoint or surviving public socket field.
+No NativeSession target field, separate registry or new owner authority needed.
+
+Source plumbing must reconstruct native_session and retained_native_sessions from
+validated slots. history.native needs an explicit legacy-context branch instead
+of dereferencing enrollment keys/transaction IDs, must not replace a known native
+context with checkpoint None, and must refuse conflicting known contexts. Current
+history.read compares result to expected.launch_directory, so restoring captured
+cwd upstream fits the existing read contract. Context does not add a precondition
+to explicit user stop or revive a current owner; selected authority remains the
+exact current owner proof. Missing/mismatch/ambiguity stays unknown.
+
+Agreement was sent to manager/developer natively. Manager's exact CHANGE008 schema
+and retention/validation delta still needs source verification before owner
+presentation; this choice itself grants no implementation/native approval.
