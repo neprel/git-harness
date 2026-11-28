@@ -58,3 +58,34 @@ No additional definite source/type blocker recorded at this preflight. Native
 execution/support remains unverified until storage correction and actual proof.
 No reviewer native/full/build repeat, product/spec edit or new campaign. All
 checks ended/nativeclear; owner AGENTS.md/LICENSE and peer changes preserved.
+
+## Layout correction verified (a5dbedd)
+
+Fixture-only correction resolves the preflight blocker. Receiving registration
+now uses root/receiving-store/receiving.json with its own existing parent, while
+actual native TUI cwd stays imported launch. Exact product HistoryStore objects
+independently confirm different index paths. Controller asserts that before
+receiving launch, then verifies exact registered key.target/cwd and native_session
+restoration after explicit-file lookup resolves the different storage parent.
+No product storage/registry/guard edit is introduced.
+
+Controller SHAeed30a001b0c14dc48d0abb85f0c582447bfc4e895f818239e45715bd22ce8fc;
+child4643685dd265c21afa0c856e59d6684546f53519741ddfddfbf6fe8f1978c553.
+Compile-in-memory/F821 pass for controller/child/generator; exactef991 product
+signature checks pass (native_session data/ReadHistoryRequest/Client.export and
+opaque NativeSession field). Independently decoded unexecuted b474 capsule and
+corrected current capsule: all statements excluding embedded controller are
+identical. Corrected source archive equals exactef991; all60 wheel runtime files
+match exact source. Capsule29da44a5/wheele0713105/child remain recorded exact;
+no timeout/native assertion relaxation. Original unexecuted capsule remains in
+Git history, not a failed experiment.
+
+Ordinary CLI child inherits real writer and observes/delegates import unchanged;
+only first readback interruption is fixture-controlled. No fixture model args
+enter serializer. Real receiving --session/CURRENT/capturedcwd/newturn/provider
+context/native prefix/receipt checks and bounded normal cleanup remain. No
+additional definite preflight source/type blocker found. This is readiness to
+run the already-coordinated single bounded oracle, not guaranteed native pass,
+public-writer compatibility or Core native cross-harness acceptance. No reviewer
+native/container/full/build repeat. All checks ended/nativeclear; task remains
+work/incomplete and owner/peer changes preserved.
