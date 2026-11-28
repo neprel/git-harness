@@ -1204,3 +1204,17 @@ Latestdocument nativeinternalensure vsCoreuncertainretry and ServiceConfig.disab
 standalonemode clauses verified vs2a6e9be/pinnedsource. No scopechange/materialblocker;
 review appendedChange record. Readyownerdecisiononly/proposed/approvalpending;
 no implementation/nativeacceptance/productedit/campaign, ownerchangespreserved.
+
+### Owner-requested session-migrate reuse reassessment, reviewer/1
+
+Currentmain==pinnedfefb719 independentlyverified. [Concrete functions/reassessment](../../../../probes/TASK-013/backend-startup-review/upstream-reassessment.md)
++originalMITsources manifest recorded. conversion.py alreadyorchestrates official
+--standalone export/privatefile/import/readback; nativecoldreopen test exists.
+Priorstartupassessment incomplete: managedsetup notonlyofficialroute/007 API not
+provennecessary. DBcatalog readonlymetadata only, notofflinehistorywriter.
+Probe/send nostart anddryrunnomutation originalrequirements; read/plan nostart
+explicitapproved006 designchoice; guard ordering implementationchoice. CLIreuse
+alone doesn'tprovewriterinactivity orremove firstguard. Recommendmanager/owner
+compare reuse-firststandalone+scopedrunordering vs007 beforedecision; no hidden
+constraintbypass/newframework/nativecampaign/productedit. CHANGE007unapproved;
+checksended/nativeclear/ownerchangespreserved.
