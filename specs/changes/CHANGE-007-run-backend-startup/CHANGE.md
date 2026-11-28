@@ -1,6 +1,6 @@
 # CHANGE-007: Reuse scoped native CLI for cold history
 
-Status: revised proposal; owner approval pending. No implementation authorization.
+Status: owner-approved revised reuse-first scope; implementation and acceptance pending.
 Manager: manager/1. Reviewer: reviewer/1. Related work: TASK-013.
 Date: 2026-11-28.
 
@@ -13,8 +13,12 @@ Independent reinspection found an existing route: pinned/current session-migrate
 fefb719 uses official session export/import --standalone with a temporary scoped
 backend. A new common startup operation is not established as necessary.
 
-Reuse conversion.py load_opencode_session, install_opencode_artifact and their
-export/import helpers, preserving required MIT notices. They export to a regular
+Adapt applicable code, ideas and verified approaches from conversion.py
+load_opencode_session, install_opencode_artifact and their export/import helpers
+into Git Harness's own adapter, preserving required MIT notices. Do not depend on,
+import or invoke session-migrate at runtime; do not require its installation.
+The adapted implementation invokes the native OpenCode CLI. The reference
+helpers export to a regular
 private file, import the public transfer bundle and verify with official export.
 For OpenCode the reference reads SQLite session metadata only; it does not read
 message tables or write the shared database directly. Existing adapted codecs
@@ -98,6 +102,15 @@ specifications and archive with the same CHANGE-007 identifier. Approval of this
 revised proposal, not the superseded START_BACKEND design, is required first.
 
 ## Review and approval record
+
+Owner clarified that reuse means adapting code, ideas and verified approaches,
+not using session-migrate as an internal runtime component. Owner then explicitly
+approved the revised reuse-first CHANGE-007 with “подтверждаю” in manager/1's
+thread on 2026-11-28. This authorizes the revised scope above, including the
+bounded temporary CLI history operation and strict preview handling; it does
+not authorize the superseded START_BACKEND interface. Implementation and
+independent acceptance remain required. Earlier pending/review statements below
+record their historical state and do not override this approval.
 
 The reuse-first candidate has independent source assessment linked above. This
 revised document awaits reviewer verification and owner approval. The owner's
