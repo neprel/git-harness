@@ -409,3 +409,5 @@ Discovery evidence `e01ccc9` passed source/evidence review with its first-case f
 ## CHANGE-004 blocking review and revision
 
 TASK-022 negative assessment `ef40046` identifies D1-D4: final Core enrollment, mutation/crash/trigger ordering, monotonic proof lifetime, and explicit live-backend semantics. Its accepted assessment does not approve the proposal. CHANGE-004 remains pending, revised with a concrete enrollment/intent/snapshot model and a narrow same-process policy for source-only re-review. No current-spec/common/product/native changes or owner implementation approval. The original unsafe proposal and review remain in Git/task history.
+
+CHANGE-004 round2 verdict `23450e0` required explicit-user stop preservation, exact intent compare-and-publish/recovery/retirement, and bounded read-only check semantics. Manager revised those contract points for further source-only review. Current behavior and guards remain unchanged; no implementation/native authorization or owner approval.

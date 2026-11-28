@@ -114,10 +114,11 @@ Registration holds the existing canonical target mutation lock throughout:
 5. Return success only for the committed tuple. Bound native state can become
    revoked after the observation point, just as an OS process can exit after a
    liveness check. Publication is a snapshot, not a continuing availability grant.
-   Every later check/send/stop must independently verify its exact binding.
+   Later native availability and automatic actions must independently verify
+   their exact binding. Explicit user trigger stop is separately preserved below.
 
-The target lock orders Core descriptor readers/writers and trigger registration;
-it does NOT freeze native transitions. Registration linearizes its native
+The target lock serializes Core mutations and trigger registration; current
+read-only check does not take that lock. Neither path freezes native transitions. Registration linearizes its native
 observation at step4 within the operation. Later native transitions may leave a
 stale descriptor, but cannot authorize actions: all actionable consumers must
 reverify the exact BoundOwner. A caller must not infer present availability from
@@ -130,20 +131,109 @@ refuse. A new activation's competing init waits for the Core lock and must prove
 the published predecessor revoked. No captured old callback can act on that new
 label. Do not accept cached current proofs for later mutations.
 
-On crash before enrollment, the intent can be resumed only after fresh exact
-verification. After enrollment but before descriptor commit, recover the SAME
-intent/label or remain blocked. After commit but before helper acknowledgement,
-recover by exact descriptor/enrollment equality, not by minting another owner.
-Retain uncertain intents; at most one per target. Do not remove active native
-paths or unknown bindings to force recovery. Reconcile death through existing
-verified OS-death rules. Cancellation must not turn unknown into revoked.
+### Durable intent compare-and-publish and recovery
 
-Stop compares the captured BoundOwner with the descriptor under the Core lock,
-then verifies current or positively revoked exact enrollment as appropriate for
-cleanup. It signals only exact old-owned worker PID/birth records. A delayed
-callback after replacement fails owner comparison and signals nothing. Trigger
-registration under the same lock prevents stop/start races. Registration's
-step2 avoids a new-owner publication before old trigger cleanup is complete.
+Intent schema version1 contains: canonical target/launch identity; local boot,
+namespace and process identity; harness/SID/activation; fresh transaction ID;
+exact BoundOwner and responder identity; predecessor descriptor digest (or
+explicit absent sentinel) AND predecessor owner-proof digest; complete proposed
+descriptor digest/content and proposed proof digest/content; and terminal phase.
+Equality includes transaction, target, responder and the full owner tuple. Local
+proof/intent files have owner-only permissions, finite size and no credentials.
+
+Under the target lock EVERY retry first compares current descriptor/proof with:
+(a) the exact predecessor pair, or (b) the exact proposed successor pair bound
+to that transaction. Any other pair conflicts without modifying data, native
+IDs/endpoints, pending tuple or label. Partial/malformed/foreign intent state
+is uncertain; never repair it by guessing. A changed native SID is not permission
+to reassign an existing intent.
+
+The two-file commit is not a multi-file or native transaction. Persist/fsync the
+intent first, then atomically replace owners.json retaining the predecessor's
+proof plus the proposed successor proof. Finally atomically replace agent.json;
+THAT descriptor replacement is the durable publication point. Directory fsyncs
+and the existing boot/digest discipline must be included. Enrollment verification
+immediately before publication is the native observation point, not an assertion
+of multi-file atomicity. No native acknowledgement is itself descriptor commit.
+
+| Durable state after interruption | Recovery under target lock |
+|---|---|
+| Intent, predecessor descriptor/proof, no successor proof | Verify/resume SAME enrollment; current required before publish; unknown blocks |
+| Intent, predecessor descriptor, predecessor+successor proofs | Enrollment may have succeeded; same tuple verification before descriptor CAS; unknown blocks |
+| Intent and exact successor descriptor/proof | Commit recognized even if helper reply/phase write was lost; no second enrollment/label |
+| Exact committed successor, intent already removed | Repeated init fast path below; ordinary later activation uses a fresh intent only after normal guards |
+| Any descriptor/proof outside predecessor/successor pairs | Conflict/uncertain; do not overwrite or retire another transaction |
+
+For the SAME activation with an already committed descriptor/enrollment, repeated
+init freshly verifies that exact existing binding and returns its existing label;
+it creates no new enrollment. Duplicate enroll requests with identical tuple
+are idempotent. Each acknowledgement must match a fresh request challenge as well
+as transaction/tuple; replayed response bytes cannot authorize a new request.
+Retired/unknown existing bindings cannot make repeated init report current.
+
+An exact committed successor proves intent completion from durable descriptor
+and proof, without needing a lost helper reply or a still-current native view.
+Mark committed durably, then retire/unlink the intent with directory fsync only
+while the same successor pair remains. Keep sufficient committed enrollment
+identity in the owner proof for future verification/repeated init. A crash before
+or after unlink is idempotent: a reappearing intent recognizes that same commit.
+Retirement is local mutation recovery, never a side effect of read-only verify.
+
+An uncommitted enrolled activation that is positively retired (or whose exact OS
+process is verified dead) can be aborted ONLY while the exact predecessor pair
+remains. Persist an aborted phase, remove only the uncommitted successor proof
+while retaining predecessor proof, then retire the intent with fsync. Each step
+is idempotent for that exact transaction. A fresh transaction never reuses its
+token/label. Native state remains retired; local abort does not reactivate it.
+Unknown native state or uncertain death retains the one intent and blocks; user
+stop of triggers alone cannot justify abort. Do not remove native paths/state to
+force recovery. Logical writer exclusions remain independent of process death.
+
+### Automatic cleanup versus explicit user stop
+
+Automatic callbacks use the captured exact BoundOwner, compare it with the
+current descriptor under the target lock, and verify that exact enrollment as
+current or positively revoked for cleanup. They signal only that owner's
+verified worker PID/birth records. A delayed callback after replacement fails
+owner comparison and signals nothing. Native uncertainty cannot give a callback
+new authority or a newer label.
+
+Explicit user `stop` retains FEATURE-002 R5's existing target/selector and verified
+worker contract. It does NOT need native endpoint availability or an activation
+response to stop a positively verified selected worker. It remains usable when
+native proof is unknown. It neither establishes activation revocation nor allows
+same-process replacement on that basis. Existing record/owner rechecks before
+signaling still apply; this is not permission to kill an unverified process.
+
+Neither caller class gains native socket/path deletion authority. Preserve the
+existing rule permitting only verified-obsolete runtime metadata cleanup and
+never deleting an active socket; unknown is insufficient. Native integration
+cleanup of its own endpoint remains separately scoped and proved.
+
+### Read-only check and trigger creation
+
+Check creates/opens no mutation lock or runtime file and repairs no intent. Use
+at most TWO coherent snapshot attempts within its one total budget: read a
+complete descriptor and matching owner proof, obtain an exact-binding native
+result, then re-read both descriptor and matching proof and compare their
+digests. A changed pair discards the native result and permits one retry. Do not
+combine a new label with an old native response. A stable pair can report the
+bounded observation, never a continuing availability guarantee.
+
+If both attempts change or the budget/proof is uncertain, report available:null,
+status:unknown and exit5 for the last complete captured descriptor with native
+availability unknown; do not attach a native result from another pair. Existing
+stable malformed-descriptor validation errors remain unchanged. Worker/history
+fields are separate bounded diagnostic snapshots, not authorization under the
+reported native binding. They must not infer native activity or repair files.
+
+Trigger creation holds the target lock, re-reads exact descriptor/owner and
+verifies its current native binding before publishing/starting an owned worker.
+That is its activation observation point. A later native transition can make the
+worker stale; EVERY delivery still needs fresh exact expected-owner checking,
+and unknown/refusal never admits a message. The registration old-trigger barrier
+requires cleanup before a later owner can supersede it. Explicit user stop can
+clean verified workers during native uncertainty without revoking activation.
 
 Delivery is excluded from this contract's authority extension. A future native
 send must bind actual admission to the exact owner at a defined native operation
@@ -196,3 +286,10 @@ and archive after all related implementation tasks are independently accepted.
   completion/recovery and read-only snapshot consistency need clarification.
   Findings: `probes/TASK-022/round2.md`. No owner or implementation approval;
   original assessment remains preserved and this change remains proposed.
+
+## Review history
+
+TASK-022 initial assessment ef40046 rejected the incomplete original model.
+Round2 23450e0 required R2.1 explicit-user stop preservation, R2.2 complete intent
+CAS/retirement rules and R2.3 read-only snapshot semantics. This revision
+addresses those requirements for another source-only review; no approval implied.
