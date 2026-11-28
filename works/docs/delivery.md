@@ -21,6 +21,17 @@ ownership/availability returns uncertain; obsolete/offline owners return
 unavailable. Idle input or an explicitly safe native queue is required. The
 adapter receives expected ownership and must recheck it when admitting input.
 
+On Linux, the OpenCode 2.0.23 integration submits one native queued follow-up to
+the exact captured session ID. Fresh checks of the same immutable current view
+bracket the bounded native API call while Core holds the target lock. It validates
+the real native admission receipt and preserves text/optional sender envelopes.
+Native view retirement is monotonic: a lost, retired or changed post-check makes
+the result uncertain, even when the request reached the native queue. Do not
+retry an uncertain result. No Core label or extra authentication field is added
+to the native request. Busy queue admission does not imply model processing or
+wakeup. The installed Linux ARM64 test verifies idle/busy receipts, a real
+post-receipt retirement returning uncertain, and exactly-once native inputs.
+
 Native delivery has priority. Accepted, deferred, and uncertain results are final;
 there is no retry or tmux fallback after possible admission. Only definite native
 unavailable/unsupported results may reach fallback. No harness is launched,

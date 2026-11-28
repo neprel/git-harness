@@ -28,11 +28,16 @@ The client must be 2.0.23 and retain its normal plugin trust requirements.
 
 Public checks verify the captured native view and independent backend activity.
 Shell `init` cannot reconstruct the plugin's owned enrollment channel from a
-manual session ID. Native send/run/history and macOS integration remain
+manual session ID. Native queued send is also verified on Linux ARM64, including
+idle/busy admission and uncertainty when the view retires after the actual receipt.
+Native run/history and macOS integration remain
 unsupported. Plugin cleanup attempts sync only for enabled history and then
 captured-owner trigger cleanup even if sync fails. The native host may not await
 plugin cleanup on TUI quit: use explicit `stop` to reconcile triggers and do not
-depend on shutdown sync for durability. A surviving backend does not establish
+depend on shutdown sync for durability. Retirement serializes cleanup of that
+activation's owned triggers before a successor init. Cleanup callbacks capture
+actual enrolled receipts; helpers keep the native startup environment snapshot.
+A surviving backend does not establish
 that an exited view is still current; such checks remain unknown.
 
 ## Selection, plans and ownership
