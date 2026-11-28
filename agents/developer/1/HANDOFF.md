@@ -342,3 +342,19 @@ readback/projection and prefix+2 delta. All containers removed. No public
 adapter/capability/common change, task incomplete. Lifecycle delayed callback
 timeout is the next native investigation; clear/resume ABA remains unresolved
 and cannot borrow current owner or weaken alive-owner guard.
+
+## Final TASK-012 safe boundary, 2026-11-28
+
+Product3be4786: private metadata error uses MetadataUnknown, no CLI exit-code
+coupling; final SHA8503447565010ce7d5b4abee821988aed290a5e560f8bb366189b671f6d3dc18.
+1081 portable passes macOS3.12.13/Linux3.12.12, branch86.714%/87.039%, lint/format/
+build and29 installed checks. Final six-phase/busy native module proof passes.
+Native End timeout3s kills8s delayed recorder and same-group grandchild; no late
+work, End-to-clearStart3.026s. Bounded causal proof only, not callback activation
+authority/escaped-child/parent-death/macOS guarantee. Full evidence TASK-012.
+All developer containers removed, no running checks/pending product edits; owner
+LICENSE untouched. Task stays assigned/incomplete and public Claude methods/caps
+and common guards unchanged. No authenticated delivery or safe terminal proof.
+Manager is coordinating next independent adapter after final checkpoint. Do not
+resume broad Claude/Codex lifecycle work without concrete manager investigation
+or approved contract decision; never borrow current owner as stale-hook authority.

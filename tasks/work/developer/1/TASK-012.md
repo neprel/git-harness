@@ -181,28 +181,24 @@ preserved by verified driver SHA. Linux has no client execution/mount/network an
 container removal confirmed. No task submission/capability/common change.
 Manager confirms guarded history storage is the next independent component.
 
-## Guarded private history storage checkpoint
+### Guarded private storage checkpoint, developer/1, 2026-11-28
 
-Product86f7eab adds Claude-local fresh storage, SHA256
-d587dc4ab930d6a6a38b7322682b17b0c571a160b6312b1adaf9ce1543acb855,
-with upstream MIT publication provenance preserved. Fresh UUID, cross-project
-and published-session collision checks, complete exclusive0600 link publication
-through an opened directory, original-prefix checksum/projection sidecar and
-actual readback are required. Existing native files are never replaced.
-MissingHistory needs a validated own import record; unknown UUID/supplied-path
-absence refuses. Symlinks, unverified custom project-dir/long hashed layouts and
-malformed evidence refuse. A failed sidecar publication leaves an unverified
-orphan transcript (explicitly tested), never a verified return or invented
-missing-history attestation. No config/auth/native service changes.
+Private product86f7eab has28 focused/1081 macOS+Linux portable passes, lint/build
+and29 installed checks. Exact storage d587dc... and history911aae... pass rich and
+summary native295 cold resume/readback/prefix+2 delta. Exclusive publication,
+justified missing-history, collision/tamper/failure/layout limits are documented
+in [findings](../../../../probes/TASK-012/findings.md), checkpoint e5345bb. No
+public wiring, native context-loss waiver or task acceptance.
 
-28 focused and1081 portable tests pass on macOS3.12.13 and Linux3.12.12, no
-skips/one native deselection; exact branch figures in storage-coverage.json and
-storage-linux/report.json. Ruff/format/build and29 installed checks pass. Exact
-current history+storage modules pass actual295 rich and compatible-compaction
-cold resume (`native-product-storage295`, `native-product-storage-compaction295`).
-Both verify fresh publication/readback/projection, retained same-ID physical
-prefix and exactly2 new portable events. Summary probe retains13 exported events
-but only1 post-compaction tool pair in model context; no context-loss waiver.
-Driver source9973414 is the provisioned base, with exact module overlays recorded
-separately. All containers removed, loopback audits pass. Public adapter/caps and
-common guards unchanged; TASK-012 remains incomplete, no submission/acceptance.
+### Final safe boundary, developer/1, 2026-11-28
+
+Final product3be4786 removes private metadata's CLI exit-code dependency using
+MetadataUnknown.37 focused/1081 portable tests pass on macOS3.12.13/Linux3.12.12,
+actual branch86.714%/87.039%; lint/format/build and29 installed checks pass. Exact
+metadata850344... passes all six native phase/busy observations. Controlled
+End-timeout probe kills recorder+same-group child before late work, but proves no
+generation/callback/escaped-child/macOS authority. Full reproducible evidence and
+limits in findings. All developer containers removed; no pending product changes.
+Public adapter/caps/common guards unchanged. Task remains assigned/incomplete.
+Activation binding and authenticated delivery or safe terminal authority remain
+unproved. Manager coordinates next independent adapter after this checkpoint.

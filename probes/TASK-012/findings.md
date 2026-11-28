@@ -424,3 +424,53 @@ but only1 post-compaction tool pair in model context; no context-loss waiver.
 Driver source9973414 is the provisioned base, with exact module overlays recorded
 separately. All containers removed, loopback audits pass. Public adapter/caps and
 common guards unchanged; TASK-012 remains incomplete, no submission/acceptance.
+
+## Native End timeout and remaining lifecycle boundary
+
+`native-end-timeout295` passes ordinary clear/resume/exit with a native End hook
+timeout3s, a delayed8s recorder and its same-group synthetic child. Recorded parent
+PID103/grandchild104 share process group102. End-clear to Start-clear is3.0262s.
+Neither late marker appears, and no same-birth live grandchild remains. Native
+exit0/no observer kill, strict audit and container removal pass. This proves the
+controlled same-group timeout only; it does not prove escaped-child, parent-death,
+macOS, callback activation binding or old-proof revocation. No new authority is
+implemented. Clear/resume still retains OS process and native identity ABA.
+
+A final boundary read found the private metadata error factory imported CLI
+ExitCode, contrary to FEATURE-003. It is replaced with a private MetadataUnknown
+exception; future adapter code must map observations internally. No public
+capabilities/common lifecycle guard changes.37 focused tests pass after correction;
+full/native/cross-platform checks are repeated for exact final module. Earlier
+metadata native source snapshots are preserved unchanged, and new probe has a
+distinct filename. TASK-012 stays incomplete; manager requested to coordinate
+next independent assignment or concrete further lifecycle investigation once
+this final checkpoint is clean.
+
+Reproduce final native checks from `works/` using unique new destination names:
+
+```sh
+uv run --locked python ../probes/TASK-012/run-candidate-probe.py native-product-metadata-boundary295.py rerun-metadata --python /workspace/works/.venv/bin/python
+uv run --locked python ../probes/TASK-012/run-candidate-probe.py native-product-storage295.py rerun-storage --python /workspace/works/.venv/bin/python
+uv run --locked python ../probes/TASK-012/run-candidate-probe.py native-product-storage-compaction295.py rerun-summary --python /workspace/works/.venv/bin/python
+uv run --locked python ../probes/TASK-012/run-candidate-probe.py native-end-timeout295.py rerun-timeout
+```
+
+Driver refuses an existing destination and always removes its private container.
+Use recorded295 provision manifest/image; verify image provenance before a new
+setup. The scripts embed exact private module source and record its SHA separately
+from provision-base9973414. They do not exercise installed public adapter methods.
+For the earliest reader probe, use `native-product-metadata295-first-source.py`;
+for final pre-exception-refactor reader use `native-product-metadata2-295-source.py`.
+Both source SHA values were reconstructed/checked against original driver records,
+so their prior runtime evidence remains reproducible despite generator evolution.
+
+Final safe boundary: product3be4786, metadata SHA256
+8503447565010ce7d5b4abee821988aed290a5e560f8bb366189b671f6d3dc18.
+1081 portable passes on macOS3.12.13/Linux3.12.12, no skips/one deliberate native
+deselection; actual branch86.7137%/87.0390%, Ruff/format/build/29 installed checks
+pass. Final native metadata six-phase proof passes; unchanged history/storage
+remain at separately verified hashes. All owned native/portable containers are
+removed, no running developer verification and no pending product changes.
+TASK-012 remains assigned/incomplete: public methods/caps/common guard unchanged,
+activation binding and authenticated delivery or safe terminal proof unestablished.
+Manager prepares next independent adapter after this immutable boundary.
