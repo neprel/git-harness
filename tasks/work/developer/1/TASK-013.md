@@ -816,3 +816,7 @@ subset; review recorded in its Review/approval section. No future data/configroo
 or LaunchRequest fields. Runtimeproof remainsrequired; absentbackendstartup,
 normalresume and fulltask separate. Proposed/ownerpending; reviewer verification
 is NOT ownerapproval or implementationauthority. No product/native changes.
+
+### Normal saved-resume activity correction submitted
+
+Product `3a86674` implements manager/reviewer coordinated existing-interface conjunction only.357 focused checks/Ruff/format pass; immutable olda184 control2 expectedfail/8 preservationpass. [Evidence](../../../../probes/TASK-013/launch/normal-resume-source.md). Original reviewer focused assessment requested before one same-SID native resume oracle; no public resume acceptance yet. Owner separately approved bounded CHANGE-006; implement it after this correction checkpoint/review, with no absent-backend startup or LaunchRequest extension.
