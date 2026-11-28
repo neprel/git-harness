@@ -825,3 +825,22 @@ resume; explicitfixture-only source forimportcandidate/recovery, notcrossharness
 acceptance. Samepinnedimage/client/foundation/audit/invoke100/outer120 unchanged.
 Do not run until finalpreflight response. Source of truthTASK013 stayswork.
 OwnerrootAGENTS/LICENSE dirty unstaged; preserve. No newagents/threads/paid/publish.
+
+## Cold native proof completed and submitted
+
+Finalpreflight accepted a3098ac. Singleexact frozen capsule7ac6ccf6 PASS against
+source631e098/wheel9622; evidence/docs fbb2a39. backend-startup/implementation/
+findings.md+verification.json+native-first/. Coldpreview noinit/noCLI, actualcold
+export no persistentservice/helper, wrongprofile prehelper refusal, exactlyone
+realcoldimport interruptedcandidate->preview5->freshaliasrecover0/SAMEreceipt.
+ActualordinaryCore sameSID freshPID/token/label ->normalnative replacementstartup
+->oldcontext/newturn/nativeprefix/canonical+2/oldUNKNOWN. BothTUI0/serviceStop0,
+provider3(initial2+new1)/infra0/rejections0, mandatoryaudit/denials/containerremoved.
+No realcredentials/subscriptions/paidtokens; fixedlocalmock only.
+
+Allownchecks ended/nativeCLEAR. Originalreviewer actualboundedassessment pending,
+no furthercampaign or rerun authorized by this checkpoint alone. TASK013 stays
+work/fullincomplete; next nativeDarwin boundary needs verifiedpeeridentity and
+mandatoryisolation/childaudit feasibility, not guessedconstants orguardrelaxation.
+Differentharness routes alsoopen. Manager notified nextscope coordination needed,
+not jumping TASK006. OwnerrootAGENTS/LICENSE unstagedpreserved.
