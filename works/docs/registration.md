@@ -19,6 +19,15 @@ same way. A direct file target uses its parent, even when that file is inside
 the configured session directory. A directory layout that resolves outside those conventions is
 ambiguous; use an explicit file target. Symlink file aliases share one lock.
 
+When no candidate exists, lookup still completes the configured directory and
+filename. A path ending in the configured directory appends only the filename;
+an explicit configured filename or `.json` path stays unchanged. Completion
+creates nothing. Commands that need a registration reject a missing file.
+The launch rules above apply to new discovery or launch. Existing runtimes keep
+their exact descriptor-bound captured launch context across directory, file and
+symlink references. Missing ownership proof stays unknown; retained enrollment
+identities do not repair it.
+
 `agent.json` contains the current harness, its native ID, all previously used
 native IDs and an animal name with a four-character alphanumeric suffix from
 unique-namer. The same verified runtime retains its agent ID. A new runtime

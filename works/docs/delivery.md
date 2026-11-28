@@ -5,7 +5,8 @@ including Unicode and trailing newlines. Empty input, NUL, and simultaneous
 argument plus stdin data return exit 2. Text is data, never shell source.
 
 `message --from SENDER --target RECIPIENT TEXT` first validates the sender
-registration using the usual target conventions. A sender can be offline.
+registration using the same configured path completion as the recipient.
+Completion does not create a sender registration. A sender can be offline.
 Delivery receives a JSON object with exactly `from` (the absolute resolved sender
 file) and `message` (the original text). Both transports receive the same serialized
 envelope. The absolute `from` value can be used as a reply's `--target` from
