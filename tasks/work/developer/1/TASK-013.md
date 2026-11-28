@@ -1109,3 +1109,19 @@ still queriesactive busyfirst and retains liveunknown/v1/memory/proof rules.
 No nativeMissingHistory/restore supportaccepted yet; implementation/regressions
 review before ownedfixtureabsenceoracle. No product/nativeedit/run/checksremaining;
 slotclear/ownerchangespreserved/fulltasks open.
+
+### Typed missing-history source checkpoint
+
+bf3a47f adapter-private exactobservedreadonlyDTO/status/SID recognition +posthealth; reader existingOS/origin/deadline→existingMissingHistory. GenericwrongDTO/status/path/write/delivery remainunknown; Client.busy stillqueriesindependentactive afterrowabsence; witnessview/v1/memorylogicunchanged.250focused +39 latestabsence/CLI regressions pass includingbusy/liveunknown/revoked/dead/v1dead, slow/large errors, postorigin/deadline, canonicalrestore/reusewithoutduplicates. Ruff/139format pass. FullMac/Linux/build checks running exactbf3; originalreviewer sourceassessment before ownednativeabsence/restore oracle. No full/nativeMissingHistoryclaim yet.
+
+### Typed missing-history implementation source assessment, reviewer/1
+
+Exactbf3a47f scopedsource verified/no correction.212 distinct independentMac3.13
+focused tests(177existingpaths+35absence) /Ruff/format4files pass. ExactobservedDTO/
+readonlypath/status/SID, posthealth/OS/origin/deadline→existingMissingHistory;
+independentactive busyfirst, unchangedwitness/liveunknown/v1/memory/proof rules,
+queue noPOST and canonicalrestore/reuse verified.
+[Assessment](../../../../probes/TASK-013/missing-history-review/implementation.md).
+No reviewerfull/Linux/build/nativecampaign; executorfullchecks separate. Actual
+ownedabsence/freshrestore/Core sameharnessrun oracle pendingfixturepreflight;
+no native/fulltaskacceptance/taskmove/specsync. Checksended/nativeclear/ownerchangesintact.
