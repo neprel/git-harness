@@ -540,7 +540,8 @@ probes/TASK-023/correction-r1/. Original failures/history remain untouched.
 
 No own checks/containers/native runs active. Product caps/interfaces/approved
 contract/pins/deps unchanged. Root LICENSE owner modification stays unstaged.
-Task is ready to return from work/developer/1 to ORIGINAL reviewer/1. Native
+Task returned to ORIGINAL reviewer/1 at tasks/review/reviewer/1/TASK-023.md.
+Correction evidence checkpoint656d13f2980ea604f94189f4bba601dade73e94e. Native
 integration remains paused pending independent acceptance/concrete manager scope.
 TASK-013 source-only next-bridge plan97c9dba is recorded; helper-origin proof is
 still the first native gate, with no implementation/native loop authorized now.

@@ -123,5 +123,5 @@ actual branch85.6025/85.7981%, Ruff/format/build/29 installed checks pass.
 [Correction and exact evidence](../../../../probes/TASK-023/findings.md),
 [verification](../../../../probes/TASK-023/correction-r1/verification.json).
 No native/capability/common-contract/pin/dependency changes; all executor checks
-and containers ended. Root LICENSE remains owner-modified/unstaged. Ready for
-return to original reviewer/1; independent acceptance remains required.
+and containers ended. Root LICENSE remains owner-modified/unstaged. Returned to original reviewer/1; independent acceptance remains required.
+Correction evidence checkpoint: 656d13f2980ea604f94189f4bba601dade73e94e.
