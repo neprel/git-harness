@@ -244,3 +244,13 @@ resumed-api-controller.py/generate-resumed-api.py/native-resumed-api.py; same
 0.165/3e1fb03dimage/metadataauditfoundation, existingnativeTUI baseline thenonly
 4readonlywiremethods/providercountdelta0/normalquit/owneddaemonupdatercleanup.
 No extraqueue/scenarios/capabilities; originalreviewer exactpreflightpending.
+
+### Installed readonly RPC native fixture preflight, reviewer/1
+
+ca55f5f/capsulefc73c2fa/controller7636b28b verified vs341archive+63wheelruntime
+files. [Preflight](../../../../probes/TASK-011/api-review/native-preflight.md).
+No source/fixture blocker for manager-approvedONEreadonlyproductobservation;
+explicit--image3e1fb03d required(defaultdriveroldera8b9). Samepins/mock/audit/
+55s-invoke/120s-outer/normalquit/ownedcleanup, fourmetadatawiremethods+RPCprovider
+delta0 assertions; no activation/delivery/fulltaskclaim. Reviewer no nativeexec,
+nativeclear; submit actualimmutableevidence afterward.
