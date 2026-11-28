@@ -1,0 +1,15 @@
+{
+  "source_revision": "190ef283602cf012461030d4b545819bd6073aed",
+  "capsule_sha256": "9dbc85fd2bd00e9cffed26052915ab78b8750b64d1421c98f7f09a9849c6ee7e",
+  "runtime_files_exact_source_wheel_report": 59,
+  "controller_sha256": "26e3092be50e97e890a8c6b08299829951f9d3834782a2f72fc3e4682e853d11",
+  "child_sha256": "e784bae30036db505ee406e36cbc2b2ef1432ecb4dc81c58741c0ad4361593b8",
+  "child_outputs": {
+    "import": 5,
+    "recover": 0,
+    "checkpoint": 0
+  },
+  "fresh_process_basis": "unchanged embedded controller subprocess.run isolated Python plus per-mode results; audit is network metadata only",
+  "independent_native_replay": false,
+  "native_report_result": "passed"
+}

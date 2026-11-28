@@ -141,3 +141,64 @@ none is a product defect or native restart/import result.
 No reviewer container/native replay, product edit, new campaign or compatibility
 acceptance. Corrected bounded oracle may proceed under existing coordination;
 actual native completion remains unverified. Reviewer checks ended/nativeclear.
+
+## Qualified bounded native evidence assessment (ec12dc5)
+
+Exact product190ef28/docs4469913/evidenceec12dc5 assessed; no correction requested
+to the bounded managed replacement/opaque candidate-recovery component. This is
+source/evidence review, not an independent native replay. Prior independent374
+focused R1 checks and common1552 full checks remain separately source-qualified;
+base1592 full/ordinary Bun evidence remains730b-qualified. No repeat full/build/
+Linux campaign was run for this assessment.
+
+[Independent final provenance](native-oracle-provenance.json): actual driver
+capsule SHA9dbc85fd2bd00e9cffed26052915ab78b8750b64d1421c98f7f09a9849c6ee7e
+matches frozen script/snapshot; all59 installed Python/TS runtime hashes match
+exact190ef source and wheel8950b07f. Controller26e3092b/childe784bae3 are the
+preflighted unchanged versions; prior bootstrap assessment independently checked
+same archive/wheel/controller/child/observer across first/smoke/final capsules.
+No product or native timeout/lock relaxation follows from fixture bootstrap fixes.
+
+Inspected recorded native-second controller/report/driver, per-child results,
+provider counters, original source flow and docs. Actual installed public Core
+run/checkpoint captures privatev2 origin, normal exit0 leaves backend alive.
+Explicit native service stop/start changes PID/birth; wrong-caller public sync
+returns no-op with same SID/prefix/descriptor/owner/index and old activationUNKNOWN.
+Wrong service/database origin refuses5 without creating those files/defaults.
+This is a bounded already-running replacement lookup, not product cold startup.
+
+Actual private product API/codec destination import through ImportFixture
+persists the common verified candidate then fails first readback5. The unchanged
+controller invokes separate isolated Python subprocesses; per-mode outputs show
+import5/recover0/checkpoint0. Fresh-process alias recovery uses identical persisted
+origin/cursor/projection, canonical/source contents stay unchanged and exactly one
+native write attempt remains. Network audit contains metadata, not execve proof;
+fresh-process basis is the frozen subprocess invocation plus per-mode outcomes.
+Source is explicitly synthetic HistoryHarness with copied portable native events,
+and destination write override is a fixture. Public write_history staysUnsupported;
+this is not public CLI writer or a complete native cross-harness migration route.
+
+A real explicit queue input on the imported native SID carries imported context
+to the mock provider. While response is held, actual origin probe is busy and
+shared launch guard refuses6 with unchanged proofs/index. After release, common
+checkpoint appends exactly two events, retains original canonical prefix and
+imported prefix/projection context, with import count1. Separate native memory
+profile reads its live empty session, then official replacement changes PID and
+old instance read5/probeUNKNOWN. Main and memory service-stop0, no forcedTUI,
+containerremoved. Provider3 total (baseline2, explicit newturn1), unrelated delta0,
+no rejections; only boolean/counters retained, not request/credential contents.
+Pinned2.0.23 binary/source/image/driver/audit positive child control, external
+IPv4/IPv6/DNS denial and networknone/no mounts preserved in reports.
+
+Docs qualify noncredential origin, old v1 live-only, memory exact-instance,
+SEND instance binding and opaque context authority/cwd boundaries. No material
+scope overstatement identified. Failed raw bootstrap and two zero-client smoke
+controls remain preserved without native success claims. Executor29dist/59wheel
+are exact190-qualified; only provenance was independently checked here.
+
+This verifies the stated bounded component, not fullTASK013/TASK018 or native
+writer/default-model/receivingTUI/allroutes/absent-backend startup/macOS. No task
+move/current-spec synchronization/CHANGE-006 archive performed by reviewer.
+Related final acceptance and remaining task work remain with existing workflow.
+All reviewer checks ended/nativeclear; no product/spec edits and owner AGENTS.md/
+LICENSE/peer changes preserved.
