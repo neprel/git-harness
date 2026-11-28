@@ -931,3 +931,13 @@ reviewerchecksended/nativeclear; no product/spec edit, owner/peerchanges preserv
 ### CHANGE-006 bounded native fixture preparation
 
 R1 source190ef28 independentlyverified; [oracle plan](../../../../probes/TASK-013/history-context/native-plan.md) and controller/child prepared for reviewer preflight before run. Actual managed restart, wrong-caller reads, typedfixture nativeimport/candidate freshprocess alias recovery, prefix/newturn/busyguard, actual memory replacement refusal planned. PublicWRITE staysUnsupported; no run/acceptance claimed yet, nativeclear.
+
+### CHANGE-006 bounded native oracle preflight, reviewer/1
+
+26dd788 plan/controller/child/generator sourcepreflight complete; no definite
+remainingtype/callflow blocker. In-memorycompile/F821 and exact190ef product
+signature/dataclass checks pass. [Preflight/hashes](../../../../probes/TASK-013/history-context-review/native-component-round2.md).
+Freshprocess aliascandidate recovery is realcommon+actualprivateAPI destination;
+sourcefixture synthetic/publicwriteUnsupported explicitlyqualified. Restart/
+busy/newturn/prefix/memory/cleanup/capsule checks inspected. NO nativeexecution/
+guaranteedpass/full006/013 acceptance/productedit; finiteexistingtimeouts/slotclear.

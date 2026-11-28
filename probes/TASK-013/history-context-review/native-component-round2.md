@@ -53,3 +53,48 @@ allows the already-coordinated bounded native proof to proceed, not a full
 change/task acceptance or new campaign. No absent-backend startup, macOS native
 or all-route inference. No task move/spec sync/archive. Reviewer checks ended/
 nativeclear; no product/spec edits; owner AGENTS.md/LICENSE/peer work preserved.
+
+## Bounded native oracle preflight (26dd788)
+
+Requested controller/type/flow/cleanup preflight only; no native execution.
+Inspected native-plan.md, native-controller.py, recovery-child.py and generate.py.
+Hashes: controller26e3092be50e97e890a8c6b08299829951f9d3834782a2f72fc3e4682e853d11;
+childfd9b9765c51ad4937a1f0644058481447b9fe9da268fdfab0cbf0a488ac6d46b;
+generatord8f14bdc84fbbd1ef578a71def694a4a1662261b484b030e8e7669efc7df10c9.
+
+No definite remaining fixture type/call-flow blocker found. All three compile
+in memory and pass Ruff F821; imports/introspection at exact190ef confirm
+NativeSession/SessionCheckpoint history_context, WriteHistoryResult shape,
+SyncResult.public, serialize(timestamp), Client.export(imported_cursor),
+read_context.encode(backend/imported_cursor/projection) and guard(store).
+
+Actual restart segment uses official service stop/start, asserts changed native
+PID/birth, wrong-caller public sync no-op, same old enrollment/proof/index bytes
+and unknown old activation. Wrong supplied origins fail and create no files.
+ImportFixture calls product serialize/import/recheck/context helpers, then raises
+only at first readback after common candidate persistence. A distinct Python
+process in recover mode cannot invoke its writer (assertion); parent verifies
+persisted context, one-attempt record, removed intent, same canonical events and
+untouched synthetic source. Alias fallback cwd is intentionally different.
+Native busy response is held with bounded owned release; common guard must refuse6
+and preserve proofs/index, then finally releases. Subsequent actual new turn must
+appear with imported context at provider, and common checkpoint adds only2 events
+while preserving prefix/context/import count. Separate explicit memory profile
+starts/stops its own service and verifies exact old-instance refusal after restart.
+
+Success/failure cleanup uses bounded normal TUI exit, releases held provider on
+all controller paths and stops both owned native service profiles. Full service
+info/password/provider payload is not written by the controller or child; provider
+evidence is counters/boolean. Capsule generation requires exact source/runtime
+wheel equality before run. Keep exact190ef capsule/hash and finite original
+timeouts; source preflight does not guarantee real native completion.
+
+The source side of import is explicitly synthetic file-backed HistoryHarness
+with copied native portable events; only the destination uses actual product
+private native API/codec. This can verify common candidate recovery against an
+actual native destination; it cannot establish public write_history or a complete
+native migration route. Those remain Unsupported/unaccepted. Product performs
+no implicit native startup; fixture service operations are explicit setup.
+No new requirement, product edit, full campaign or acceptance follows from this
+preflight. The already-coordinated single bounded native oracle may proceed.
+Reviewer source checks ended/nativeclear; owner/peer changes preserved.
