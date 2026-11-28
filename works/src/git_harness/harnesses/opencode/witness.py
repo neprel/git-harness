@@ -259,6 +259,13 @@ class WitnessAdapter(Adapter):
                 return ProbeResult(
                     True, Activity.BUSY, "native backend has an active drain", safe_queue=True
                 )
+            if process_alive(key.process) is False:
+                # Exact view death plus fresh backend inactivity; never infer
+                # this from endpoint loss or from view retirement alone.
+                budget.remaining()
+                return ProbeResult(
+                    False, Activity.OFFLINE, "native view exited and backend inactive"
+                )
             view = verify(EnrollmentRequest(enrolled, uuid.uuid4().hex, budget.remaining()))
             if view.state == ActivationState.CURRENT:
                 return ProbeResult(True, Activity.IDLE, "native view current and backend inactive")

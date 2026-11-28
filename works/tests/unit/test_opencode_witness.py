@@ -3,6 +3,7 @@
 import json
 import os
 import socket
+import sys
 import tempfile
 import threading
 import uuid
@@ -198,6 +199,108 @@ def test_dead_or_unknown_backend_does_not_read_caller_auth(workspace, monkeypatc
         assert (
             service.verify(EnrollmentRequest(legacy, "fresh", 1)).state == ActivationState.UNKNOWN
         )
+
+
+@pytest.mark.parametrize("busy", [False, True])
+@pytest.mark.parametrize("view", ["dead", "reused", "unknown", "live"])
+def test_activity_checks_exact_view_death_only_after_backend_inactivity(
+    workspace, processes, monkeypatch, busy, view
+):
+    with native_witness(workspace, monkeypatch) as (enrolled, _):
+        child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+        identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+        if view == "dead":
+            child.terminate()
+            child.wait(timeout=2)
+        elif view == "reused":
+            identity = replace(identity, created_at=identity.created_at - 1)
+        key = replace(enrolled.owner.key, process=identity)
+        enrolled = replace(
+            enrolled,
+            owner=replace(enrolled.owner, key=key),
+            responder=replace(enrolled.responder, process=identity),
+        )
+        backend = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        calls = []
+
+        class Client:
+            def busy(self, sid, cwd, timeout):
+                assert sid == key.session_id and cwd == workspace.work and timeout > 0
+                calls.append("activity")
+                return busy
+
+        monkeypatch.setattr(service, "native_client", lambda reference: (Client(), backend))
+        original_alive = service.process_alive
+        if view == "unknown":
+            monkeypatch.setattr(
+                service,
+                "process_alive",
+                lambda process: None if process == identity else original_alive(process),
+            )
+
+        # An unavailable live/unknown view cannot be inferred revoked.
+        def unavailable(request):
+            calls.append("view")
+            return service.VerifyResult()
+
+        original_verify = service.verify
+        monkeypatch.setattr(service, "verify", unavailable)
+        request = ProbeRequest(
+            NativeSession("opencode", key.session_id, workspace.work, enrollment=enrolled), 1
+        )
+        result = service.WitnessAdapter().probe(request)
+        assert result.available is (True if busy else False if view in {"dead", "reused"} else None)
+        assert calls == (
+            ["activity", "view"] if not busy and view in {"unknown", "live"} else ["activity"]
+        )
+        assert (
+            original_verify(EnrollmentRequest(enrolled, "fresh", 1)).state
+            == ActivationState.UNKNOWN
+        )
+
+
+@pytest.mark.parametrize("change", ["backend-exited", "deadline"])
+def test_dead_view_still_requires_live_backend_and_remaining_deadline(
+    workspace, processes, monkeypatch, change
+):
+    import time
+
+    with native_witness(workspace, monkeypatch) as (enrolled, _):
+        children = [
+            processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"]) for _ in range(2)
+        ]
+        identities = [
+            ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+            for child in children
+        ]
+        children[0].terminate()
+        children[0].wait(timeout=2)
+        key = replace(enrolled.owner.key, process=identities[0])
+        metadata = json.loads(enrolled.responder.identity)
+        metadata["backend"] = asdict(identities[1])
+        enrolled = replace(
+            enrolled,
+            owner=replace(enrolled.owner, key=key),
+            responder=replace(
+                enrolled.responder, process=identities[0], identity=json.dumps(metadata)
+            ),
+        )
+
+        class Client:
+            def busy(self, sid, cwd, timeout):
+                if change == "backend-exited":
+                    children[1].terminate()
+                    children[1].wait(timeout=2)
+                else:
+                    time.sleep(0.03)
+                return False
+
+        monkeypatch.setattr(service, "native_client", lambda reference: (Client(), identities[1]))
+        request = ProbeRequest(
+            NativeSession("opencode", key.session_id, workspace.work, enrollment=enrolled),
+            0.01 if change == "deadline" else 1,
+        )
+        assert service.WitnessAdapter().probe(request).available is None
 
 
 @pytest.mark.parametrize(
