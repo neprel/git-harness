@@ -1062,3 +1062,7 @@ Taskwork/incomplete/no specsync/archive; checksended/nativeclear/ownerchangespre
 ### Missing-history source assessment
 
 Managerrequested next exactabsence investigation. [Pinnedsource findings](../../../../probes/TASK-013/missing-history/source-findings.md) trace export→typedSessionNotFound→exactID DBlookup;6newsourceblobs match exact0fd7tree. Generic404 notabsence; wiretag/envelope stillunverified. Proposed adapter-private typedabsence+existinginfo/OS/origin/deadline→existingMissingHistory, independentactualactivity stillrequired; no commonfields/startup inference. No product/nativechange; coordinate minimalapproach beforecode.
+
+### Missing-history native wire observation preparation
+
+Managerauthorizes bounded existingfixture wire observation only: generatedunknownSID get/export+independentactivity underexactorigin/PID/version/budget,0provider/no productedit; reviewsource+wire before typedMissingHistory implementation. Prepared missing-history/wire-controller.py/generate-wire.py, frozen native-absence-wire.py exactef991 archive/wheel. Explicit ownedemptyfixture session initializesDB/positivebefore-after reads; no TUI/delete/restore yet. Compile/F821 pass; originalreviewer fixturecheck requested, no nativewire claim.
