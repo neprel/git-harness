@@ -1,0 +1,55 @@
+# Promoted native tests: source and dispatch review
+
+Reviewer/1. Exact815a4d6; runtime source unchanged from independently reviewed
+631e098 (git diff under works/src empty). Result: no confirmed source/dispatch
+correction requested. Native execution of this new assembly remains unverified.
+
+Independent fresh exact-archive snapshot checks from works/:44 CI/release/native
+isolation checks pass,5 native tests collect without execution (four adapter cases
+plus existing pinned-version test), Ruff check/format pass9 changed Python files.
+No native binary/provider/container invoked by reviewer.
+
+Existing --suite adapter selects all12 case mappings and deduplicates to four
+actual native tests. include_routes defaultsTrue; normal --suite acceptance still
+requires all incoming routes. Missing OpenCode routes fail and other clients stay
+incomplete, verified by manifest/dispatch regressions. Release workflow selection
+is not changed. No fake route is added or version check used as adapter acceptance.
+
+Promoted controllers perform actual current product operations: package path is
+passed from the invoking Python environment and asserted in each controller/child;
+no frozen old product archive or passing report is executed. Native pin, lock and
+Node hashes are checked; fresh per-test HOME/XDG/work roots, provider config and
+explicit local dummy key are supplied without inherited account variables. Existing
+run_audited_client checks child network denial/positive syscall audit, traces all
+native descendants and cleans its process group. Controllers retain normal TUI/
+server shutdown assertions and forced cleanup refusal. Provider is fixed loopback
+only, rejects unexpected requests, with held-response/send and cold context
+counters adapted into the wrapper. Probe artifacts remain unchanged.
+
+Coverage comes from actual controllers: root-family native plugin discovery and
+root/descendant/unrelated retirement; configured ordinary Core launches with
+exact file/default/custom/nested targets/check/message; actual idle/busy queued
+receipt and post-receipt retirement/timer cleanup; official cold import/export,
+preview/candidate recovery and same-SID Core continuation with a new turn.
+Shell Harness.discover remains explicitly unsupported, not falsely advertised.
+Those assertions support the existing case map; history remains in run_resume
+without a new global schema. Source inspection found no paid/native endpoint or
+new runtime interface/framework.
+
+## Minimum remaining verification
+
+The controllers' behavior has prior exact native evidence, but the promoted
+wrapper/per-test paths/fixture environment/provider dispatch and current-package
+assembly have never been executed together. Portable dispatch/collection cannot
+establish that runnable native deliverable. Recommend ONE bounded execution of
+the four already-verified scenarios through the promoted adapter selection in the
+existing pinned isolated environment. No new scenario, platform, client, route or
+inference campaign is needed. Preserve existing timeout/cleanup budgets; investigate
+only a concrete failure if the assembly does not complete. Manager coordinates
+that limited validation before execution; reviewer native slot is clear.
+
+When that adaptation run and exact final portable/package checks pass, prepare
+full TASK-013 submission with its own reconciled checklist and existing evidence
+map. No Darwin or all-route/hosted completion prerequisite is added. Full acceptance
+still requires original reviewer verification of that submitted exact state; this
+source/dispatch assessment does not itself move the task or sync/archive specs.
