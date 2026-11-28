@@ -277,3 +277,38 @@ inherited reload-diagnostic scope string; its bytes/results are preserved with
 `native-admission-initial-exact.py` SHA5b935096234fd2bd9cdebcfa1a60c79d57ae9cb5f99b91792797bd336efc9431.
 The separate final run corrects only that descriptive scope string; it does not
 retroactively relabel initial evidence. Both own containers were removed.
+
+## Review R1 correction, product39a821b
+
+Formal reviewer finding2d47234 identifies valid literal native IDs colliding with
+generated source-scoped names. Confirmed; correction committed separately at
+39a821b66967f02e1f1128bd97255d613ef94aef. Module SHA256
+b69f32cec05ccd6c7b42b46522434429236bd78fa120e912aa40e3e1912d3291.
+All unique valid literal names are reserved before allocation. Generated names
+are assigned deterministically in input order and must be unused across the
+whole namespace, with bounded-length numeric fallback when necessary. Call and
+result retain the same allocated name; existing per-event rename loss accounting
+compares final name with original ID. No decoder/common/public contract change.
+
+Regression holds four concurrent source-scoped tool pairs open, covering both
+literal-before/after source order, the exact generated-versus-literal collision
+and an additional literal first-fallback collision. It verifies four distinct
+IDs, exact result links, max64-byte ASCII names and decode roundtrip with
+arguments/result content retained.80 focused tests pass. The original reviewer's
+unchanged exact repro now emits3 unique IDs and own decode accepts; output is
+history-correction-repro.log. All prior failure evidence remains unchanged.
+
+MacOS Python3.12.13:1297 portable passes, one deliberate native deselection,
+actual branch86.53675819309123%; Ruff check/format, uv build and29 installed
+distribution checks pass (history-correction-*). Product source remained fixed
+during all checks. No native rerun is claimed for39a821b; earlier exact native
+artifacts bind their original modules and are not relabeled. This correction
+needs independent component re-review, not full TASK-014 acceptance.
+
+Exact39a821b LinuxARM Python3.12.12 verification also passes1297 portable
+tests/Ruff, actual branch86.80248007085916%. Reproduce from works/: `uv run
+--locked python ../probes/TASK-014/history-correction-linux-verify.py
+39a821b66967f02e1f1128bd97255d613ef94aef` (fresh evidence destination required).
+Image91efc293/source archive4c7b271d..., no network/mounts/native invocations;
+container removed. Exact commands/runtime/source hashes in
+history-correction-linux/report.json and commands.json.

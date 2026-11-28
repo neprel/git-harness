@@ -468,3 +468,12 @@ first release, slash text literal. This cannot be accepted receipt. Exact script
 and failed/inherited-label provenance in TASK-014 findings. Both own containers
 removed; reviewer now may use native resource for component replay. No socket or
 lifecycle acceptance. Public capabilities unchanged; owner LICENSE preserved.
+
+Independent codec R1 finding2d47234 corrected at39a821b; generated names now
+share a unique namespace with all preserved native IDs.80 focused/1297 macOS
+and LinuxARM portable passes; branch86.537/86.802%, Ruff/format/build/29 installed
+checks pass. Original exact repro now roundtrips; regression includes first
+fallback collision and both source orders. Evidence history-correction-* and
+TASK-014 findings; no relabeling older native module or native correction replay.
+Returned private component to original reviewer; task remains assigned/incomplete.
+No own checks/containers active. Owner LICENSE remains dirty/preserved.

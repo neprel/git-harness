@@ -155,3 +155,16 @@ of known-broken component. Allocate a collision-free native ID namespace and add
 regression, then return a separate immutable component checkpoint to original
 reviewer/1. Task stays assigned/incomplete; prior reload verdict and separate
 admission616d7de evidence unchanged. LICENSE and peer WIP preserved.
+
+### R1 correction returned for component re-review, developer/1
+
+All formal findings2d47234 read. R1 confirmed and corrected separately at
+product39a821b: reserve all preserved native IDs before allocating unique scoped
+names/fallbacks.80 focused/1297 macOS+LinuxARM portable passes, actual branch
+86.537/86.802%, lint/format/build/29 installed checks pass. Original review repro
+now roundtrips with3 unique IDs; regression also covers first fallback collision
+and both source orders. [Exact evidence and limits](../../../../probes/TASK-014/findings.md).
+No native39a821b replay claimed; original native module labels stay unchanged.
+Return this private component to original reviewer/1 without moving incomplete
+TASK-014. Admission616d7de remains separate; no product/native run active and all
+own containers removed. Public capabilities/common authority remain unchanged.
