@@ -1062,3 +1062,30 @@ sync/stop automaticmutations/no unguardeduserstop, manualstop/gc notlifecyclepas
 Originalreviewer scopedcomponent+policyassessment pending; task stayswork. All
 executorchecks/containersended/native0; no newnative/default/authority/capabilities.
 RootownerAGENTS/LICENSE unstagedpreserved. Currentnativepeeridentities unchanged.
+
+## Current private process registration component verified
+
+Scopedparser/policy accepted3b85b28. Latestmanager directedconcreteprivateembedded
+process/selection/Core/config/history implementation, no newnative/default/common.
+Runtime/tests a7ba0dc addsprivateCodex registration.py+configuration.py, notpublic
+Adapter. Exact LinuxARMnativeb32 directparent/PIDbirth/uid/cmdline/cwd/profile +
+boundedrolloutSID/version/sourcecli root; onlyexplicitno-daemon new/resumeforms,
+no manageddaemon/manualCODEX_THREAD_ID support. ExistingCore firsttarget requires
+no predecessor; repeatedsameSIDlabelkept/liveotherSIDrefused. ExactcanonicalCore
+file copiedinchildenv, comparednativeparent; badhandoffno fallback; defaultDIR/FILE
+actualnestedcwd. PrivatePython selectivehookedit/installedguard; no trust/feature/
+mode/display edits. End syncguardthenstopguard bothrefuse no pairedoldreceipt,
+no descriptor/historyworker mutation/unguardedstop. Allpubliccaps stillfalse.
+
+71focused/allnewmodulestatements+branches; frozen1959Mac3.13/1959LinuxARM3.12.12
+portablePASS/5native deselections/no warnings. Ruff162format/workflows/build/29dist
+PASS. Wheel5c2d5d4e15f0befec0b60cd968a7d07c4457b4ef6850d0b8f2f7cfa53bed5f78,
+66runtimefilesexactwheel+sdist; actualisolatedwheelhookedit/idempotency/coldguard
+and End bothrefusals PASS. Allchecks/containersended/native0. See registration-
+verification.json/findings/package-check.py. Componentoriginalreviewerassessment
+requested; actualnativeproductionhelper/key/Coreintegration stillunproved/taskwork.
+Modecleanupdecision.md (actualfilename codex-mode-cleanup-decision.md) concretefixed
+--no-daemon candidate/queuecost/terminal+Endgates; notapproval/defaultimplementation.
+Reviewer sourcedecisionassessment agreesretaincurrentdefaults andcontinueprivate
+separablework. Native remainsgateduntilmanager/objectiveexactpreflight.
+OwnerrootAGENTS/LICENSE unstagedpreserved. Currentpeeridentitiesunchanged.

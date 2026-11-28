@@ -1,0 +1,7 @@
+{
+  "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/protocol/src/shell_environment.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+  "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+  "path": "codex-rs/protocol/src/shell_environment.rs",
+  "git_blob": "0c6c515c416d3829122e8037a3b9c49c1a581608",
+  "sha256": "1f55f0f5319c1f0255f0f961523debef5cf7a8f34a75705a9b36e1b84dde591f"
+}

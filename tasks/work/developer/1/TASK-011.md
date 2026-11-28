@@ -585,3 +585,20 @@ closeswholepath; metadata/footer remainusefulseparatefacts. Unpairedrefusal safe
 partialbehavior, explicitstop/gc notautomaticlifecyclepass. Actualinstalledhelper/
 selection/config/new-resume+lazyStart behavior need scopedproof/preflight; no
 newframework/broadpromptcampaign/nativeexec/mode/caps/cleanupwaiver approval.
+
+### Private embedded process registration component verified, developer/1
+
+Frozenproduct/test `a7ba0dc`: privateexactnativeparent/rollout discovery +existing
+Core firsttarget/sameSID registration/liveotherSID refusal, exactselectedfile child
+snapshot, Python selectivehookbuilder/existinginstalledguard; publicAdapter stays
+unsupported/defaultmodeunchanged. UnpairedEnd attemptssyncguardthenstopguard and
+refusesboth/no historyworker services/currentdescriptor substitution. [Traceability/limits](../../../../probes/TASK-011/registration-findings.md).
+71focused/allnewmodulestatements+branches;1959Mac3.13/1959LinuxARM3.12.12 checks
+PASS/5native deselections/no warnings; Ruff162format/workflows/build/29dist PASS.
+66runtimewheel+sdistbytes exact; realisolatedinstalledwheel selectiveconfig and
+coldhelperguards PASS. [Exactresults](../../../../probes/TASK-011/registration-verification.json).
+Allchecks/containersended/native0. Actualnativeproductionhelper/key/discovery/
+registration/new-resume stillneeds objectivepreflight; no capability/lifecycle/
+fulltaskacceptance. Originalreviewer componentassessment requested/task stayswork.
+[Concrete mode/cleanup decision](../../../../probes/TASK-011/codex-mode-cleanup-decision.md)
+preparedfor manager; fixed--no-daemon candidate notapproved/implemented asdefault.
