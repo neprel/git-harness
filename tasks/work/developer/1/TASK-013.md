@@ -581,6 +581,20 @@ must be available; missing ancestry staysunknown, no root(sid)==sid shortcut.
 Original reviewer scoped assessment requested; taskwork/incomplete. Approved
 exact-file launch field/handoff next. Root AGENTS.md/LICENSE preserved.
 
+### Root-family R1 correction, developer/1, 2026-11-28
+
+Confirmed a62a9bb corrected atedd5338b0181d7c6e73706c1dc83f5d116a83876:
+actually viewed unresolved ancestry survives returnA; only verified samefamily
+resolution restores originalCURRENT; verified unrelated interval retires old
+activation before freshA. No common/wirefield/policy change. ActualTS fixture
+originald750 fails/correctedpasses, multiplepending/ownhelper/external witness
+and retained cleanup regressions pass;214 focusedPython/Ruff/format pass.
+[Evidence/reproduction](../../../../probes/TASK-013/root-family-r1/findings.md).
+No newnative/full/build claim; original evidence retains exact qualifiers.
+Return scopedcorrection to originalreviewer; taskwork/incomplete/native slotclear.
+Independent launch field/selection checkpoint4b5a1ef has50 focusedtests; public
+LAUNCH remainsdisabled pending wiring/nativeverification. RootLICENSE preserved.
+
 ### Independent root-family component interaction finding, reviewer/1
 
 Exact `d750b83`/evidence `7e454df`: verified-family owner policy is implemented,
