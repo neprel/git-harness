@@ -42,3 +42,15 @@ Record commit, test commands, results and limitations.
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+### Initial source/contract checkpoint, developer/1
+
+Read assignment/specs and verified accepted dependencies. Official0.80.6 npm
+root/SRI/Node entry, exact gitHead source and six existing dependency metadata
+records match unchanged lock; optional ARM addon is SRI/ELF183 verified without
+installation/execution. Proposed existing .bin/pi ARM selector needs manager
+approval. Source shows native stale-extension guards, but public void
+sendUserMessage discards async admission result; do not equate return with
+accepted queueing. Native lifecycle/delivery/history/nesting remain unproved.
+[Findings](../../../../probes/TASK-014/findings.md) link exact sources/manifests.
+No concurrent native experiments while reviewer/1 replays TASK-013.
