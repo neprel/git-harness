@@ -330,3 +330,15 @@ foundation/pins/55invoke120outer unchanged. ActualLinux recorderallowlist smoke0
 rm/native0 and localResponses stream/nonstream distinctreply smokePASS; host/proc
 smokefailure preserved. No nativeembedded execution yet; originalreviewer exact
 preflight requested. No product/defaultmode/authority/capabilities changes.
+
+### Two explicit embedded observations preflight, reviewer/1
+
+a2d2bca/capsule2115a081/controller3244083e/recorder0a6e2fc9 exact341archive+63
+wheelruntimefiles verified. [Preflight](../../../../probes/TASK-011/embedded-review/preflight.md).
+Fulltrust/readiness/allowlistedhook+parent/prefix/provider/normalquit/export/
+cleanup flow inspected, actualHTTP frozennew/resume Responses helperPASS and
+Linuxrecordersmokehash/allowlist/parent/rm checked. No confirmedblocker for
+managerauthorized atmostTWOexplicitno-daemon new/sameSIDresume observations,
+explicit51/same18view-55invoke-120outer/pins/mock/audit. Hypothesesnotnativeproof;
+no productdefault/authority/delivery/caps/fulltaskacceptance. Nativeclear/no reviewer
+nativeexec; failurecannotauthorizeextra launches.
