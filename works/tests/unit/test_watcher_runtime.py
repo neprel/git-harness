@@ -353,3 +353,40 @@ def test_directory_changes_during_snapshot_request_rescan_and_use_valid_ancestor
     signature = runtime._signature()
     assert signature[0][0] == workspace.work
     assert runtime.pending.take(10).rescan
+
+
+def test_open_log_move_is_filtered_but_other_log_changes_are_delivered(
+    workspace, fake_clock, capsys
+):
+    own_log, moved_log = workspace.work / "own.log", workspace.work / "moved.log"
+    own_log.write_text("preserved output")
+    settings = WatchSettings(
+        WatchPaths(workspace.work, ("*.log",), own_log=own_log),
+        DEFAULTS.events,
+        10,
+        60,
+        30,
+        600,
+        15,
+    )
+    runtime = WatchRuntime(
+        settings, Session(), observer_factory=Observer, clock=fake_clock.monotonic
+    )
+    runtime.initialize()
+    assert capsys.readouterr().err.count("excluding own log:") == 1
+    try:
+        own_log.rename(moved_log)
+        runtime.handler.dispatch(FileMovedEvent(str(own_log), str(moved_log)))
+        runtime.handler.dispatch(FileModifiedEvent(str(moved_log)))
+        runtime.handler.dispatch(FileModifiedEvent(str(workspace.work / "other.log")))
+        fake_clock.advance(10)
+        runtime.tick()
+        assert runtime.session.sent == [
+            {
+                "event": "fs.changed",
+                "changes": [{"type": "modified", "path": "other.log"}],
+            }
+        ]
+        assert "excluding own log:" not in capsys.readouterr().err
+    finally:
+        runtime.stop()
