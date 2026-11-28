@@ -740,3 +740,16 @@ verified. No product/spec edit/nativecampaign/fullacceptance; ownerchanges intac
 ### Completed launch-intent correction submitted for focused assessment
 
 Product `a184b55` retires only the exact positively completed spawn intent synchronously under the target lock, with parent fallback and exact child-exit CAS cleanup.239 focused launch/handoff/activation checks and Ruff/format pass; immutable old-source control has4 expected failures/11 preservation passes. [Evidence](../../../../probes/TASK-013/launch-retirement/findings.md). No new native/full campaign claimed; request original reviewer assessment before one same-controller live-read native repeat. TASK-013 stays work/incomplete.
+
+### Independent completed launch-retirement correction, reviewer/1
+
+Exacta184b55 verified/no correction: synchronous exactcompletedintent retirement
+under targetlock; exactpublishedruntime/enrollment/childassociation, parentfallback
+and sameintent exitCAS preserve unknown/mismatch/duplicate/nativeexit behavior.
+239 independentMac3.13 focusedtests/Ruff/format pass. Independently repeated
+immutable1fad4b6 oldcontrol:4expectedfailures/11preservationpasses, including
+actualCorechild immediateA-to-B and replacementintent exit protection.
+[Assessment/evidence](../../../../probes/TASK-013/launch-retirement-review/correction.md).
+All reviewerchecks ended/nativeclear; no native/Linux/full/buildclaim or taskmove.
+TASK013 stayswork/incomplete; owner/peerchanges preserved. Native live-read repeat
+is separate, not inferred accepted from this generic correction.
