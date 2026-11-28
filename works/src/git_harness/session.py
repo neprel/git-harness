@@ -86,7 +86,9 @@ def resolve_target(
     source = source.resolve()
     if source.is_file():
         return Target(source, source.parent)
-    if source.name == environment.session_file or source.suffix.lower() == ".json":
+    if not source.is_dir() and (
+        source.name == environment.session_file or source.suffix.lower() == ".json"
+    ):
         if create and (
             source.exists() or not source.parent.is_dir() or source.suffix.lower() != ".json"
         ):

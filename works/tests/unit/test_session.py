@@ -134,6 +134,34 @@ def test_configured_completion_is_bounded_and_frozen_without_creation(workspace)
 
 
 @pytest.mark.parametrize(
+    "directory,folder,filename",
+    [
+        ("project.json", ".harness", "agent.json"),
+        ("1", ".harness", "1"),
+        ("state", "state", "state"),
+    ],
+)
+def test_existing_directory_precedes_filename_inference(workspace, directory, folder, filename):
+    env = Environment.from_environ({"GIT_HARNESS_DIR": folder, "GIT_HARNESS_FILE": filename})
+    launch = workspace.work / directory
+    launch.mkdir()
+    expected = launch / filename if directory == folder else launch / folder / filename
+    for create in (False, True):
+        assert (
+            service.resolve_target(str(launch), workspace.work, env, create=create).path == expected
+        )
+    write(expected, descriptor())
+    for create in (False, True):
+        found = service.resolve_target(str(launch), workspace.work, env, create=create)
+        assert found.path == expected and service.read_registration(found) == descriptor()
+    if directory != folder:
+        direct = launch / filename
+        write(direct, descriptor(identifier="first-file"))
+        found = service.resolve_target(str(launch), workspace.work, env)
+        assert found.path == direct and service.read_registration(found)["agent_id"] == "first-file"
+
+
+@pytest.mark.parametrize(
     "raw",
     [
         "[]",
