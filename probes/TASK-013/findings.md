@@ -107,3 +107,101 @@ set it without modifying the binary/catalog or impersonating remote responses.
 Earlier external-DNS failed run remains failed. Next script native-initial2.py
 embeds exact foundation source and requires actual provider-port trace plus
 provider evidence; it is not yet executed at this checkpoint.
+
+`native-initial2` PASSES on exact zero-payload foundation60a77e... plus verified
+fixture-only OPENCODE_DISABLE_MODELS_FETCH=1. Exact2.0.23 version/five help
+commands pass; standalone run exits0 with fixed response, two provider requests
+(title/main, not two turns), zero rejections. Actual provider-port loopback trace
+is asserted; full child audit/external denial passes and container is removed.
+This is only fresh isolated non-TUI fixed-turn evidence. Earlier failed DNS
+probe remains failed; no plugin/lifecycle/queue/history/API safety acceptance.
+
+## First local TUI recorder
+
+A local generator broad replacement initially touched its embedded controller;
+AST validation refused before container/native execution (setup-failure record).
+Corrected recorder uses ONLY public Plugin.define, Solid route reactivity,
+server.info and session.execution.succeeded. Actual2.0.23 auto-discovers project
+.opencode/plugins/git-harness/tui.ts without global cli.json or injected trust.
+It records setup/home->session/success/cleanup-begin/cleanup-end, exact launch
+cwd and TUI PID125/birth, distinct backend PID132/version/loopbackURL.
+OPENCODE_SESSION_ID is absent in this observation, so no manual discovery claim.
+Setup nonce equals cleanup closure nonce, but no runtime authority is claimed.
+
+`native-tui-recorder2` completes native fixed turn and normal /exit0 without
+forced kill, BUT FAILS external-DNS audit; keep overall failed status. Two title/
+main provider requests/no rejects, no support acceptance; container removed.
+Exact release updater.ts456 independently supports
+OPENCODE_DISABLE_AUTOUPDATE=1 to skip update checks. Next fresh fixture uses this
+source-verified flag with prior model-fetch disable, unchanged denial/audit.
+No external proxy/allowlist, auth/trust bypass or binary changes.
+
+Independent reviewer accepted interim audit-option snapshot e3a6304 with no
+correction: exact module35c8e36,40focused and actual25call replay. FullTASK-018
+remains open and no native/support acceptance is implied.
+
+## Passing local lifecycle, persistent backend and queued API
+
+`native-tui-recorder-offline` passes with both source-verified test-only fetch
+controls. Actual local plugin setup, home->native-session route, completed fixed
+turn and cleanup-begin/end occur; /exit0, no forced kill, no external attempts,
+provider-port trace+2 title/main calls, clean removal.
+
+`native-server-views` passes: explicitly started own serve--stdio backend PID125/
+OSbirth20724144, valid own dummy auth and wrong-auth401. No-service HTTP request
+fails without a native command; read-only info/session calls do not add provider
+requests. First TUI PID134/setup nonce44a65347... exits/cleans normally while
+backend+session stay alive. Second same-ID replay TUI PID154/noncebd42673f...
+loads prior reply with zero new model calls, captures its own cleanup nonce.
+Backend stays alive through both exits; stdin EOF stops it0 without force.
+These are view/backend distinctions, NOT activation-generation authority.
+
+`native-busy-queue` passes exact public2.0.23 API contract: holds tools-bearing
+main model request; active-session API reports running. POST documented prompt
+endpoint with delivery=queue returns matching session/admissionID in5.25ms.
+Provider count2->2 before release; after release the queued follow-up completes.
+Official public export contains two user/assistant pairs plus native idle record
+(5 native records, not5 conversation events). Replay-only second TUI adds no
+model calls. Same backend/birth survives views; clean EOF0, strict audit and
+container removal. No headless sender, guessed socket/body/path or autostart
+probe. No runtime/common guard/public adapter or capability changes.
+
+`native-phases` first attempt FAILS overall: normal A->home(/new)->B occurs
+under one TUI PID/birth with distinct recorder activation UUIDs, but public test
+return command is absent from native slash completion. Controller times out and
+kills native TUI; no A->B->A/delayed callback proof, no lifecycle acceptance.
+Four fixed title/main requests/no rejects, strict audit still passes; container
+removed. Inspect exact keymap implementation before correcting the test command.
+No authority/lease files, registration/stop calls or common edits are implemented.
+
+## Official transfer and extension closure ABA observation
+
+`native-transfer` passes official public export/import (no database access). It
+clones only actual settled synthetic text/idle messages, freshens session and
+message IDs using schema-verified prefixes, imports at explicit own location,
+and verifies exact message readback. Duplicate import returns409 with unchanged
+source/destination messages. Import/export make no model request (source report's
+numeric no_model_calls_for_import_export=3 is the unchanged BASELINE counter,
+not3 calls). A real TUI resumes imported ID, continues with source+queued+new
+text verified in actual provider context, retains5-message prefix and appends3
+native records (new user/assistant/idle). Native exit/backendEOF0, strict audit
+and removal pass. This is native transfer protocol proof, not canonical codec.
+
+`native-phases2` also fails custom slash return exposure despite palette flag,
+forces cleanup and has no ABA claim. Pinned native setup-keymap fixture uses a
+global layer/binding; the optional test command path is not product behavior.
+Corrected `native-phases3` uses documented public router.navigate triggered by
+actual second-session success, plus native /new and normal /exit. It PASSES
+one TUI OS process/birth A->home->B->A,3 unique extension-owned activation UUIDs.
+The genuine old route handler freezes its old value before waiting; after A
+reenters, released old callback carries oldA token0ba532c4... while current A
+has token0b06362b... (same native SID). OldB token is also separate. Normal
+cleanup/exit0,4 fixed title/main calls, strict audit/removal pass.
+
+This demonstrates a trusted extension closure seam unavailable to the prior
+CLI hook recorders. It does NOT establish a durable lease, authenticated external
+attestation, hot-reload continuity, parent-death handling, callback cancellation,
+concurrent-view exclusion or a safe common contract. Test code writes only
+observations: no lease/owner publication, register/stop calls or common edits.
+Manager coordinates any next concrete design/investigation and owner decision.
+Private codec/history work can proceed independently inside OpenCode package.

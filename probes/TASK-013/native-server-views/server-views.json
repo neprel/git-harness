@@ -1,0 +1,231 @@
+{
+  "native_child_commands": [
+    "explicit serve --stdio",
+    "TUI --server --prompt",
+    "TUI --server --session (replay only)"
+  ],
+  "force_server_termination": false,
+  "absent_endpoint": "connection refused, no native command used",
+  "server": {
+    "pid": 125,
+    "birth": "20724144",
+    "url": "http://127.0.0.1:58149"
+  },
+  "invalid_auth_refused": true,
+  "pre_view_probe_provider_counts": [
+    0,
+    0
+  ],
+  "first_view": {
+    "pid": 134,
+    "arguments": [
+      "--server",
+      "http://127.0.0.1:58149",
+      "--prompt",
+      "TASK013_FIRST_SYNTHETIC_PROMPT"
+    ],
+    "forced_kill": false,
+    "actions": [
+      "type-native-exit",
+      "submit-native-exit"
+    ],
+    "exit": 0,
+    "events": [
+      {
+        "kind": "setup",
+        "nonce": "44a65347-da70-4541-98ad-13cd40a1db50",
+        "pid": 134,
+        "birth": "20724165",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1272320180",
+        "location": {
+          "directory": "/tmp/task013/work",
+          "project": {
+            "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+            "directory": "/tmp/task013/work",
+            "canonical": "/tmp/task013/work"
+          }
+        },
+        "nativeSessionEnvironment": null
+      },
+      {
+        "kind": "server-info",
+        "nonce": "44a65347-da70-4541-98ad-13cd40a1db50",
+        "pid": 134,
+        "birth": "20724165",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1273588307",
+        "server": {
+          "pid": 125,
+          "version": "2.0.23",
+          "urls": [
+            "http://127.0.0.1:58149"
+          ]
+        }
+      },
+      {
+        "kind": "route",
+        "nonce": "44a65347-da70-4541-98ad-13cd40a1db50",
+        "pid": 134,
+        "birth": "20724165",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1273776356",
+        "route": {
+          "type": "home"
+        }
+      },
+      {
+        "kind": "route",
+        "nonce": "44a65347-da70-4541-98ad-13cd40a1db50",
+        "pid": 134,
+        "birth": "20724165",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1382853641",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de056b50affeg9LwehK5sHZZk1"
+        }
+      },
+      {
+        "kind": "succeeded",
+        "nonce": "44a65347-da70-4541-98ad-13cd40a1db50",
+        "pid": 134,
+        "birth": "20724165",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1541046941",
+        "sessionID": "ses_de056b50affeg9LwehK5sHZZk1"
+      },
+      {
+        "kind": "cleanup-begin",
+        "nonce": "44a65347-da70-4541-98ad-13cd40a1db50",
+        "pid": 134,
+        "birth": "20724165",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "2059550715",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de056b50affeg9LwehK5sHZZk1"
+        }
+      },
+      {
+        "kind": "cleanup-end",
+        "nonce": "44a65347-da70-4541-98ad-13cd40a1db50",
+        "pid": 134,
+        "birth": "20724165",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "2059692679"
+      }
+    ],
+    "captured_bytes": 23614
+  },
+  "after_first_exit": {
+    "backend_still_alive": true,
+    "server_pid": 125,
+    "session_id": "ses_de056b50affeg9LwehK5sHZZk1",
+    "provider_counts": [
+      2,
+      2
+    ]
+  },
+  "second_view": {
+    "pid": 154,
+    "arguments": [
+      "--server",
+      "http://127.0.0.1:58149",
+      "--session",
+      "ses_de056b50affeg9LwehK5sHZZk1"
+    ],
+    "forced_kill": false,
+    "actions": [
+      "type-native-exit",
+      "submit-native-exit"
+    ],
+    "exit": 0,
+    "events": [
+      {
+        "kind": "setup",
+        "nonce": "bd42673f-8e0f-4dfa-9cd9-85c3a891ceea",
+        "pid": 154,
+        "birth": "20724382",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1190338429",
+        "location": {
+          "directory": "/tmp/task013/work",
+          "project": {
+            "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+            "directory": "/tmp/task013/work",
+            "canonical": "/tmp/task013/work"
+          }
+        },
+        "nativeSessionEnvironment": null
+      },
+      {
+        "kind": "server-info",
+        "nonce": "bd42673f-8e0f-4dfa-9cd9-85c3a891ceea",
+        "pid": 154,
+        "birth": "20724382",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1191528137",
+        "server": {
+          "pid": 125,
+          "version": "2.0.23",
+          "urls": [
+            "http://127.0.0.1:58149"
+          ]
+        }
+      },
+      {
+        "kind": "route",
+        "nonce": "bd42673f-8e0f-4dfa-9cd9-85c3a891ceea",
+        "pid": 154,
+        "birth": "20724382",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1191745936",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de056b50affeg9LwehK5sHZZk1"
+        }
+      },
+      {
+        "kind": "cleanup-begin",
+        "nonce": "bd42673f-8e0f-4dfa-9cd9-85c3a891ceea",
+        "pid": 154,
+        "birth": "20724382",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1768615883",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de056b50affeg9LwehK5sHZZk1"
+        }
+      },
+      {
+        "kind": "cleanup-end",
+        "nonce": "bd42673f-8e0f-4dfa-9cd9-85c3a891ceea",
+        "pid": 154,
+        "birth": "20724382",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1768789015"
+      }
+    ],
+    "captured_bytes": 16326
+  },
+  "after_second_exit": {
+    "same_backend_alive": true,
+    "same_session_id": "ses_de056b50affeg9LwehK5sHZZk1",
+    "provider_count_unchanged": true
+  },
+  "result": "passed",
+  "server_exit": 0
+}

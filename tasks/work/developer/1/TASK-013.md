@@ -106,3 +106,22 @@ Positive precheck must have traffic; version-only command may have none. Provide
 probes require actual loopback trace plus provider evidence. Native2 script is
 prepared with source-verified models-fetch disable; earlier native failure stays
 failed. Notify manager with immutable infrastructure snapshot before reuse.
+
+Native-initial2 now passes exact-pin help/version and fresh standalone fixed
+turn, strict no-payload full child audit, actual provider-port trace/two auxiliary+
+main requests/no rejects and container removal. Source-verified catalog-fetch
+disable is fixture-only. No TUI/plugin/queue/lifecycle/history acceptance yet.
+
+Recorder TUI, explicit persistent-backend/two-view same-ID replay, and busy
+HTTP queued-follow-up probes now pass with actual local provider/socket proof.
+View cleanup differs from backend shutdown; replay adds no inference; queue
+admission while held adds no model call and follow-up completes after release.
+Native public export retained. Exact scope/limits in findings; no activation
+authority, public adapter wiring or task acceptance.
+
+Official transfer protocol probe passes fresh-ID import/readback, conflict409
+without replacement, same-ID real TUI continuation/prefix and provider context.
+Corrected recorder-only A->B->A phase probe passes with distinct frozen extension
+callback UUIDs across same-native-ID reentry. Earlier optional-command failures
+stay failed. Closure observation is not durable revocation/attestation; no common
+change or public adapter capability. Findings document remaining proof gaps.

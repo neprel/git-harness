@@ -1,0 +1,155 @@
+{
+  "audited_root_invocations": 7,
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "scope": "native version/help and completed fixed run only; no TUI/ownership/delivery acceptance",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.0.23",
+    "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+    "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "run-help": {
+    "exit": 0
+  },
+  "serve-help": {
+    "exit": 0
+  },
+  "session-help": {
+    "exit": 0
+  },
+  "api-help": {
+    "exit": 0
+  },
+  "fixed-run": {
+    "exit": 0
+  },
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "native_tui": {
+    "pid": 125,
+    "arguments": [
+      "--standalone",
+      "--prompt",
+      "TASK013_FIRST_SYNTHETIC_PROMPT"
+    ],
+    "forced_kill": false,
+    "actions": [
+      "type-native-exit",
+      "submit-native-exit"
+    ],
+    "exit": 0,
+    "events": [
+      {
+        "kind": "setup",
+        "nonce": "4c8ee58c-94a0-4e4b-881a-32b00467ec6f",
+        "pid": 125,
+        "birth": "20707128",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1362772673",
+        "location": {
+          "directory": "/tmp/task013/work",
+          "project": {
+            "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+            "directory": "/tmp/task013/work",
+            "canonical": "/tmp/task013/work"
+          }
+        },
+        "nativeSessionEnvironment": null
+      },
+      {
+        "kind": "server-info",
+        "nonce": "4c8ee58c-94a0-4e4b-881a-32b00467ec6f",
+        "pid": 125,
+        "birth": "20707128",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1364266862",
+        "server": {
+          "pid": 132,
+          "version": "2.0.23",
+          "urls": [
+            "http://127.0.0.1:44337"
+          ]
+        }
+      },
+      {
+        "kind": "route",
+        "nonce": "4c8ee58c-94a0-4e4b-881a-32b00467ec6f",
+        "pid": 125,
+        "birth": "20707128",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1364478580",
+        "route": {
+          "type": "home"
+        }
+      },
+      {
+        "kind": "route",
+        "nonce": "4c8ee58c-94a0-4e4b-881a-32b00467ec6f",
+        "pid": 125,
+        "birth": "20707128",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1463952847",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de0594e4dffeRKmzCuv7jpmgVk"
+        }
+      },
+      {
+        "kind": "succeeded",
+        "nonce": "4c8ee58c-94a0-4e4b-881a-32b00467ec6f",
+        "pid": 125,
+        "birth": "20707128",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "1645743146",
+        "sessionID": "ses_de0594e4dffeRKmzCuv7jpmgVk"
+      },
+      {
+        "kind": "cleanup-begin",
+        "nonce": "4c8ee58c-94a0-4e4b-881a-32b00467ec6f",
+        "pid": 125,
+        "birth": "20707128",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "2163782579",
+        "route": {
+          "type": "session",
+          "sessionID": "ses_de0594e4dffeRKmzCuv7jpmgVk"
+        }
+      },
+      {
+        "kind": "cleanup-end",
+        "nonce": "4c8ee58c-94a0-4e4b-881a-32b00467ec6f",
+        "pid": 125,
+        "birth": "20707128",
+        "cwd": "/tmp/task013/work",
+        "version": "2.0.23",
+        "monotonic": "2163964003"
+      }
+    ],
+    "captured_bytes": 23875
+  },
+  "result": "passed"
+}

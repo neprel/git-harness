@@ -6,6 +6,15 @@ wanted=['LICENSE','packages/plugin/package.json','packages/plugin/src/tui/contex
 wanted += ['packages/cli/src/env.ts','packages/cli/src/services/standalone.ts','packages/client/src/effect/service.ts','packages/client/src/promise/service.ts','packages/client/src/service.ts','packages/tui/src/mini/runtime.lifecycle.ts','packages/tui/test/app-lifecycle.test.tsx']
 wanted += ['packages/core/src/models-dev.ts','packages/core/src/plugin/models-dev.ts','packages/core/src/plugin/warming.ts','packages/core/src/config/plugin/provider.ts','packages/core/src/config/discovery.ts']
 wanted += ['packages/cli/src/commands/handlers/serve.ts','packages/cli/src/node/index.ts','packages/server/src/options.ts','packages/server/src/server-info.ts','packages/server/src/handlers/session.ts','packages/server/src/handlers/config.ts']
+wanted += ['packages/server/src/handlers/server.ts','packages/plugin/src/source.bun.ts','packages/tui/src/app.tsx']
+wanted += ['packages/plugin/src/source.ts','packages/plugin/src/source.package.ts','packages/plugin/src/host.ts','packages/tui/src/context/runtime.tsx','packages/tui/src/context/exit.tsx']
+wanted += ['packages/schema/src/config.ts','packages/schema/src/config/model.ts','packages/core/src/config/normalize.ts','packages/tui/src/config/keybind.ts']
+wanted += ['packages/cli/src/services/update-preflight.tsx','packages/cli/src/services/updater.ts','packages/tui/src/plugin/structure.ts']
+wanted += ['packages/protocol/src/groups/session.ts','packages/protocol/src/groups/server.ts']
+wanted += ['packages/schema/src/prompt-input.ts','packages/schema/src/session-inbox.ts']
+wanted += ['packages/schema/src/identifier.ts','packages/schema/src/session-message.ts']
+wanted += ['packages/tui/src/context/keymap.tsx']
+wanted += ['packages/tui/test/fixture/plugin/setup-keymap/tui.tsx','packages/tui/test/plugin-keymap.test.tsx','packages/tui/src/context/interactivity.tsx']
 wanted += [p for p in entries if ('transfer' in p and p.startswith('packages/'))]
 source=out/'native-source';source.mkdir(exist_ok=True)
 def fetch(path):

@@ -379,3 +379,19 @@ use no-payload audit before any next native run. Initial failedprivacy controls/
 oracles are explicitly qualified in TASK-013findings. All containers removed
 at checkpoint; rootLICENSE intact.012/011 incomplete with allpubliccaps/common
 guards unchanged;006policy/018 pending.
+
+TASK-013 subsequent native proofs: native-initial2 and offline local TUI recorder
+pass sourceverified model-fetch/update disables; first externalfailures retained.
+Explicitbackend/two TUI views prove cleanup vs backendalive and same-ID replay
+without model calls. Busy publicAPIqueue admits held-model followup without early
+request, completes afterrelease; official export includes4conversation+idle.
+Native-transfer passes official fresh import/readback/collision409 and real
+continued TUI, retained5messageprefix+3new, providercontext verified.
+Native-phases3 proves sameTUI process A->B->A with3 unique trustedextension
+activationUUIDs and genuinely frozen delayedoldcallback oldtoken retained after
+A reentry. No durablelease/attestation/common guard authority claimed; all code
+is recorder/protocol probes. Earlier customslash setup2failures retained;
+corrected uses public native router API. All containers removed. Next independent
+work: conservative private OpenCode2.0.23 canonical codec with MIT provenance,
+while manager coordinates any concrete closure/neutral-contract investigation.
+Publicadapter/caps remain unchanged, no task submission/acceptance.
