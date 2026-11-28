@@ -620,6 +620,22 @@ Core/wire/policy change. Earliernative/full evidence remainsqualified. Separate
 launchsource not accepted by this verdict; TASK-013 work/incomplete. Nativeclear,
 AGENTS.md/LICENSE/peer work preserved.
 
+### Remaining first-start launch cases/guidance, developer/1, 2026-11-28
+
+Exacta3ff2f2 runtimebytes7d: fourinstalledpublicruns PASS twoexplicitfiles/samecwd,
+nesteddefault/nestedcustomstate/record. Exactfile/nativePID/cwd, strippedinherited
+selection/unchangedparentenv, no previewmutation, check0/Coremessageonce/export
+each; firstfile/proof preserved;4CoreTUI0/backendalive/native-service-stop0/
+provider12fixed/audit/denials/rm.56runtimebytes match. FirstnonGitnesteddiscovery
+failure retained with2positiveRootcases; sourceclassifies native projectboundary,
+not blanketGitprereq. Owningconditionalconfigguidance1fdb5d8 has4focused/Ruff/format
+pass; no newnative/full claim forwarning-onlychange. Resume-preview5/unknown/no
+spawn afterviewexit/backendalive remains observation; existingguards unchanged.
+[Evidence/source/reproduction/limits](../../../../probes/TASK-013/launch/cases-findings.md).
+Return scopedcomponent originalreviewer; taskwork/incomplete/nativeclear. History
+former-reference context reuse is next coordinated source step; no newinterface/
+schema/current-authority inference. RootAGENTS.md/LICENSE preserved.
+
 ### Exact launch selection/managed connection checkpoint, developer/1, 2026-11-28
 
 Product7d1cf41b4a8bfb70c8ea1dcb4ecbff038dfa1a60; docs-onlya3ff2f2. Approved

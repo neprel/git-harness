@@ -1,0 +1,14 @@
+{
+  "source_revision": "a3ff2f271868a35e93832e33d0cb4868b7d7feb7",
+  "native_cases": 4,
+  "cases_result": "passed",
+  "provider_requests": 12,
+  "provider_rejections": [],
+  "resume_preview_exit": 5,
+  "resume_spawned": false,
+  "native_service_stop_exit": 0,
+  "container_removed": true,
+  "package_source_files_matched": 56,
+  "first_partial_failure_preserved": true,
+  "product_source_changed_between_first_second": false
+}

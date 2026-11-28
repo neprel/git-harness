@@ -1,0 +1,66 @@
+{
+  "forced_tui": false,
+  "cases": [
+    {
+      "label": "first-explicit",
+      "target": "/tmp/task013/work/one.json",
+      "cwd": "/tmp/task013/work",
+      "native_pid": 71,
+      "launcher_pid": 68,
+      "session_id": "ses_dde08b5fbffeXw1jE8zgBJnjb5",
+      "agent_id": "apathetic-badger-c9i6",
+      "backend_pid": 78,
+      "run_exit": 0,
+      "backend_alive_after_view": true,
+      "result": "passed"
+    },
+    {
+      "label": "second-explicit",
+      "target": "/tmp/task013/work/two.json",
+      "cwd": "/tmp/task013/work",
+      "native_pid": 185,
+      "launcher_pid": 182,
+      "session_id": "ses_dde08a4b4ffedy2XsVkS6XY6Id",
+      "agent_id": "tangible-bee-iknu",
+      "backend_pid": 78,
+      "run_exit": 0,
+      "backend_alive_after_view": true,
+      "result": "passed"
+    },
+    {
+      "label": "default-directory",
+      "target": "/tmp/task013/work/agents/default/1/.harness/agent.json",
+      "cwd": "/tmp/task013/work/agents/default/1",
+      "native_pid": 268,
+      "launcher_pid": 265,
+      "session_id": "ses_dde089336ffeh2q0VNIJ9Dw5dD",
+      "agent_id": "sharp-haddock-7m3x",
+      "backend_pid": 78,
+      "run_exit": 0,
+      "backend_alive_after_view": true,
+      "result": "passed"
+    },
+    {
+      "label": "custom-directory",
+      "target": "/tmp/task013/work/agents/custom/1/state/record",
+      "cwd": "/tmp/task013/work/agents/custom/1",
+      "native_pid": 364,
+      "launcher_pid": 361,
+      "session_id": "ses_dde08813fffe1lmywyIWmvajIU",
+      "agent_id": "novel-tanager-zjrs",
+      "backend_pid": 78,
+      "run_exit": 0,
+      "backend_alive_after_view": true,
+      "result": "passed"
+    }
+  ],
+  "native_project_boundary": "isolated Git root; same discovery fixture as earlier accepted public wiring",
+  "resume_preview_observation": {
+    "exit": 5,
+    "stdout": "",
+    "stderr": "uncertain_owner: native activity is unknown\n",
+    "spawned": false
+  },
+  "result": "passed",
+  "native_service_stop_exit": 0
+}
