@@ -871,3 +871,32 @@ Macnativeclaim/fullreleaseacceptance. No newnativecampaign whilefullreviewpendin
 prioritizeconfirmedreviewfindings. RootownerAGENTS/LICENSE remainunstaged. No
 newagents/threads/paidinference/publication/current-specsync. Usecurrentnative
 manager/reviewer threadIDs above; nextscope coordinatedbymanager.
+
+## TASK013 accepted; TASK006 submitted
+
+TASK013 independentlyacceptedf2a070c atsource8e5f8e0, nowdone/developer; manager
+synced/archivedapprovedCHANGE006/007 andcurrent specs. Noaccepted013replayneeded.
+ManagerresumedTASK006 soleactive fromexistingqueue, approvedownlogpolicy current.
+Selectiveaf366d2 watcher/testreuse, nooldCoreoverwrite: processes/delivery/
+activation remainbyteidenticalaccepted13. Currentenrollment/adapters passedinto
+sharedworker gate. Approvedwatchdogminimum>=7.1.1 rootmetadataonly; all16locked
+versions/artifacts unchanged.
+
+TASK006 nowtasks/review/reviewer/1/TASK-006.md, originalreviewer pending. Runtime
+source10b9bb65c80047633e8af0711cdc9d178e8b0588;1757Mac/Linux portablepass/5native
+deselected, actualbranches85.4012/85.5247%,92focused; Ruff154format/workflowlint/
+build/29dist pass. Finalwheelbc126fb0 matches62runtime files. Evidence
+probes/TASK-006/{findings.md,resumed-verification.json,resumed-linux/}. Actual
+macFSEvents/Linuxinotify/privateworkers useonlysyntheticrecordingadapter/no
+inference/nativeharness. Foreground/background/cwd/duplicate, hidden/moves/ignore,
+rootrecreationfreshboundary, boundedbatch/rescan/unavailability/ownerchange/
+uncertainonce andownlog/otherlogs covered.
+
+Ownconfiguredlogfile isexcluded; actualopen-logrename controlfailedbefore
+retaineddevice/inodefix, originalfailurepreserved. Samefileafterrename remains
+excluded; unrelatedlogs normal. Startupnoticeonceonstderr/logincludingquiet.
+No defaultlog. Allchecksended/Linuxcontainerremoved; no native resourceinuse.
+Prioritizeanyreturned006corrections. Awaitmanager nextscope coordination;TASK018/
+otherunfinishedadapters remainopen. NoWindows/nativeclaim added, no newagents/
+threads/dependencies/paidinference/publish/current-specchanges bydeveloper. Owner
+rootAGENTS/LICENSE dirtyunstagedpreserved. Currentnativepeeridentities unchanged.

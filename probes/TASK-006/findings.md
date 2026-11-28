@@ -6,11 +6,11 @@ f2a070c while this independent work continued. Currentimplementation reuses only
 watcher/tests fromaf366d2, retainingcurrentWorkerSession/delivery/activation core.
 Currentenrollment andadapterregistry are forwardedthrough existingworker APIs.
 
-Firstresumed71focused passed;89 afterownlog/default/owner checks;91 afteractual
-open-logmove correction andquietnotice. Filename-only ownlog exclusion failed on
+Firstresumed71focused passed;89 afterownlog/default/owner checks;92 afteractual
+open-logmove correction, quietnotice andpaired own/other-log regression. Filename-only ownlog exclusion failed on
 actualmacOS rename (own-log-move-control.txt). Captureddevice/inode retains the
 sameopenoutputfile afterrename; otherlogs remainwatched. NativeFS/inferencefree
-recordingadapter checks useprivatehomes/processes only. FullMac/Linux/buildpending.
+recordingadapter checks useprivatehomes/processes only. Full verification at10b9bb65c80047633e8af0711cdc9d178e8b0588 passed:1757 portable tests on macOS3.12.13 and Docker Linux ARM3.12.12, five deliberate native deselections; actual branch85.4012%/85.5247%, combined90.60% on host.92 focused tests, Ruff/154format, workflowlint/build/29distribution checks pass. [Exact source/artifact evidence](resumed-verification.json) and resumed-linux/ bind runtime/image/commands/removal. Finalwheel bc126fb0 matches all62 runtime source files. No native harness/inference invocation; shared processes.py/delivery.py/activation.py unchanged from accepted13.
 
 Currentdependency evidence resumed-dependency-bound.json comparesaccepted8e5lock
 tocurrentlock: all16packageversions/artifacts unchanged, onlyrootwatchdogspecifier
@@ -95,3 +95,26 @@ root-recreation test by taking a capture-count boundary immediately before root
 recreation; its current predicate can observe a previous rescan. Do not treat this
 preserved draft or its unsupported overlap branch as a complete watcher release.
 TASK-018 remains open; no native harness, inference, publication or Windows claim.
+
+## Reproduce the resumed implementation
+
+Run from works/ at source10b9bb65c80047633e8af0711cdc9d178e8b0588:
+
+    uv run --locked pytest
+    uv run --locked pytest tests/unit/test_watcher_batches.py tests/unit/test_watcher_options.py tests/unit/test_watcher_runtime.py tests/unit/test_watcher_command.py tests/unit/test_worker_session.py tests/integration/test_watcher.py --no-cov -q
+    uv run --locked ruff check src tests scripts
+    uv run --locked ruff format --check src tests scripts
+    uv run --locked python scripts/lint_workflows.py
+    uv build
+    uv run --locked python scripts/verify_distribution.py
+    uv run --locked python ../probes/TASK-023/linux-verify.py 10b9bb65c80047633e8af0711cdc9d178e8b0588 ABS_UNUSED_DEST
+
+The Linux portable driver retains image91efc293/no mounts/networknone/removed,
+no native clients. Actual watcher subprocess checks use onlyprivate recording
+adapters/homes/processes andwatchdogFSEvents/inotify events. Hidden/moves/ignore,
+rootrecreation afterfreshcaptureboundary, overflow/busy/unknown/offline/ownerchange,
+uncertainadmissiononce, foregroundCtrlC/backgroundduplicate/cwd/logappend andonly-
+own-logmove exclusion are covered. Fixed-time unit checks cover default10s/60s/
+30s/10m/50changes andexplicitoverrides. These checks do not establishWindows or
+new nativeharness support. Original647 draftresults andfailedown-logmovecontrol
+remainqualified historical evidence; no regressionfailure is hidden.
