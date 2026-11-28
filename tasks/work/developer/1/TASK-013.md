@@ -1226,3 +1226,17 @@ checksended/nativeclear/ownerchangespreserved.
 ### Concrete reuse-first candidate for pending007 rewrite
 
 Existingstartupassessment now specifies firstguard via EACH exactknown view/backend +namedmanagedregistry missing/dead-vs-unknown classification (native discoverundefinedalone insufficient), then existingread/write scopedCLI reuse with prefix/receipt/commoncandidate; normalforegroundnative startup. No universalclientcensus/newoperation. CLIorigin receipt mustverify selectedpersistentstore and versionprivatecontext withoutfabricatedbackend; genericCLIerrornotmissing. Preview ifnativeinitwrites requiresonly optional ReadHistoryRequest.dry_run propagatedexistingSyncRequest, coldpreview5/actualreadscoped; no hiddenpermissionflags. HistorydisabledsavedSID canuseadapterread-onlymetadata/registration_path+proof. Ownerreview stillneeded for006 scopedreader/knownoffline/privatecontext bounds; no implementation/nativecampaign. See [exactcandidate](../../../../probes/TASK-013/backend-startup/source-findings.md).
+
+### Concrete reuse-first cold IO candidate, reviewer/1
+
+[Candidate/necessary decisions](../../../../probes/TASK-013/backend-startup-review/reuse-first-candidate.md)
+resolves firstguard through EACHknownwriter process+exactnamedorigin discovery,
+not helper's ownemptymap/allclientcensus. Positiveended+absent/deadregisteredreplacement
+can be scopedoffline; malformed/unknown/live remainguards, v1/memory unchanged.
+Existingread/write upstreamCLI reuse with exactDB/receivingprofile+receiptfallback;
+strictpreview via defaultedReadHistoryRequest.dry_run propagatedexistingSyncRequest,
+OR explicitowneradoptionupstream nativeinitpolicy. Native5blobs verifymkdir/WAL/
+migrationwrites and process-ownedactive semantics. No START_BACKEND assumed;
+006temporaryhelper/negative-discovery/preview clarification needed beforerevised007
+approval/code. ColdCLI genericfailure notMissingHistory; no privateDBwriter.
+No product/nativecampaign/fullacceptance; sourcechecksended/nativeclear.
