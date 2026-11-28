@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "node": {
+    "version": "22.19.0",
+    "directory": "/opt/native/node-v22.19.0-linux-arm64",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  },
+  "clients": {
+    "codex": {
+      "version": "0.165.0",
+      "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+      "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+      "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+    },
+    "pi": {
+      "version": "0.80.6",
+      "executable": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+      "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+      "platform": "linux",
+      "architecture": "aarch64",
+      "entry_kind": "node_javascript",
+      "node_elf_machine": 183,
+      "optional_arm_addon": {
+        "path": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-linux-arm64-gnu/clipboard.linux-arm64-gnu.node",
+        "sha256": "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf",
+        "elf_machine": 183
+      }
+    }
+  }
+}

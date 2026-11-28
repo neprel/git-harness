@@ -68,3 +68,11 @@ boundary; source/private history work may continue meanwhile. All prior
 isolation/audit requirements remain. A void sendUserMessage return is not an
 admission acknowledgement. This approval adds no runtime support claim or common
 contract authority.
+
+Selector a65334f passes41 focused/1217 portable tests and lint/format. Actual
+installed JS/Node/addon hashes verify in private image71f4d2; setup executes no
+coding client. Reviewerfaf28c3 clears native resource boundary (no013 integration
+acceptance). New-image audit preflight and native-initial version/help/fixed
+print pass, one local provider/no rejects, strict child audit/denials and cleanup.
+No TUI/extension/receipt/resume support claim. Source additionally shows active
+branch leaf can move without bytes; private history must use a verified leaf.

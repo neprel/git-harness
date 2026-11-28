@@ -1,8 +1,9 @@
 # Pi exact-pin investigation
 
 Developer/1, TASK-014, 2026-11-28. Assigned after TASK-013 probe boundary b433be6.
-Accepted dependencies001/004/009/010 verified. Source/metadata only so far; no
-Pi install/execution, product/selector/lock/pin/dependency/common/capability edit.
+Accepted dependencies001/004/009/010 verified. Initial36e13e3 was source/metadata only. Subsequent approved selector, provisioning
+and initial native evidence are recorded below; no lock/pin/dependency/common or
+public capability change.
 Respect reviewer/1's request for no concurrent native experiments during its
 independent TASK-013 replay. Earlier adapters remain incomplete and unsupported.
 
@@ -61,3 +62,54 @@ explicit link/-e instructions remain open. SessionManager exposes exact ID/file
 and a version3 JSONL tree; active-branch selection/native resume and writer
 ownership are not verified yet. Reuse pinned session-migrate code with its MIT
 notice, preserve branches and report unsupported/native-private content losses.
+
+## Approved selector, provisioning and initial native checkpoint
+
+Manager c06b332 approved only the existing Pi .bin/pi Linux ARM test selector.
+Product a65334f adds that selection plus test/documentation changes; client0.80.6,
+Node22.19.0, lock bytes, dependencies and other selectors stay unchanged.41
+focused checks and1217 portable tests pass (zero skips/one native deselection),
+Ruff/format pass. Test-only selector changes do not affect packaged product code;
+previous product branch/distribution results remain qualified to their revision.
+
+Clean prerequisite image91efc2 plus exact sourcea65334f is provisioned with
+npm ci --ignore-scripts. Actual installed CLIaf302f23, Node binary digest/ELF183
+and locked clipboard ARM addon digest/ELF183 verify before image creation. Image
+71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50;
+setup invokes NO coding client, has no host mounts, disconnects bridge and
+removes setup container. Exact report/commands/manifest are retained.
+
+Reviewerfaf28c3 independently qualified TASK-013's peer evidence with no correction
+and cleared its native resource boundary. That is not TASK-013 integration/task
+acceptance; its gaps/capabilities remain unchanged.
+
+Fresh arm64-preflight passes actual external IPv4/IPv6/DNS denials, traced
+loopback grandchild and intentional audit-rejection controls without any native
+client. Then native-initial PASSES actual version0.80.6, help and a fresh completed
+fixed print turn, one local provider request/no rejects and actual provider-port
+trace. Source-verified PI_OFFLINE/PI_SKIP_VERSION_CHECK are fixture-only. Own
+models.json uses a documented local provider/dummy key. All165 root packaged JS
+module hashes match the verified tar source before/after each command. The only
+native transcript is generated synthetic v3 header/model/thinking-level controls
+plus user/assistant records. No TUI/extension/lifecycle/receipt/history-resume
+support is claimed. All owned containers are removed; no inference resources
+beyond the fixed mock provider are used.
+
+## Additional source boundaries to test
+
+SessionManager.branch/resetLeaf can change the active leaf in memory WITHOUT
+appending bytes. A live file's last record cannot identify its selected branch.
+The private codec will require an explicit verified leaf input (or a qualified
+cold-resume/own-import leaf), preserve graph identity and refuse divergent cursor
+lineage; do not silently borrow physical-tail selection for a live session.
+
+Concrete receipt options remain limited: ordinary pi.sendUserMessage is void
+and does not expose its async result. Input/agent events and hasPendingMessages
+are global observations, not a uniquely correlated native receipt. Fresh
+replacement-context sendUserMessage returns a promise but exists only after an
+actual session replacement; replacing/resuming merely to deliver is forbidden.
+The underlying SDK AgentSession has an async method, but private internal access
+is not an approved TUI transport. Until an actual supported admission point is
+proved, no successful-call/await-void test may return accepted, retry or fall back
+from an ambiguous native attempt. Native fixture probes may verify the delay/
+error boundaries and stale-instance guards without claiming receipt support.
