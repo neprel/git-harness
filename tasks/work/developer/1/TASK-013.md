@@ -900,3 +900,14 @@ Product730b5a1 implements privatev2 managedorigin andv1livecompat, actualeffecti
 ### Native-origin checkpoint verification complete for source review
 
 Exact730b5a1 has1592Mac/Linux checks passing,29distribution checks and59exactwheel sources. Immutable Linux nativeinvocations0/containerremoved; ordinary TS fixtures only. [Evidence](../../../../probes/TASK-013/history-context/native-component-findings.md). All executorchecks ended/nativeclear; no restarted-native/import/fullchange acceptance yet.
+
+### CHANGE-006 native component round1, reviewer/1 — correction required
+
+Exact730b5a1 enrolled read parses but ignores saved :memory: context.instance;
+differentbackendbirth context accepted/returned with currentenrollment export.
+Real-loopback API/codec + modeled nativeconnection/origin repro confirms it.
+[Finding/repro](../../../../probes/TASK-013/history-context-review/native-component-round1.md).
+368 independentMac3.13 focused checks pass but miss enrolledmemory combination.
+Originaldeveloper corrects exactinstance validation/regression before nativeoracle;
+no new interface/policy/campaign needed. No component/native/fullCHANGE006/013
+acceptance or taskmove. Reviewerchecksended/nativeclear; owner/peerchanges intact.
