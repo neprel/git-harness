@@ -663,7 +663,14 @@ def stop_workers(
     deadline = time.monotonic() + timeout
     with mutation_lock(target, timeout):
         data = read_registration(target)
-        owner, _ = registered_owner(target, data)
+        try:
+            owner, _ = registered_owner(target, data)
+        except (OSError, GitHarnessError):
+            if expected_owner is not None:
+                raise
+            # Explicit user stop is authorized by verified worker records, not
+            # the availability or integrity of native activation proof.
+            owner = None
         if (
             (agent_id is not None and agent_id != data["agent_id"])
             or (session_id is not None and session_id != data[data["harness"]]["session_id"])
@@ -672,7 +679,7 @@ def stop_workers(
             raise GitHarnessError(
                 "owner_changed", "expected runtime no longer owns target", ExitCode.CONFLICT
             )
-        enrolled = binding(target, data)
+        enrolled = binding(target, data) if expected_owner is not None else None
 
         def callback_proof():
             if expected_owner is None:
@@ -724,6 +731,25 @@ def stop_workers(
                         failures.append(record.identifier)
                         continue
                     callback_proof()
+                    if expected_enrollment is not None:
+                        # Native verification can wait while a worker closes its lease.
+                        # Never signal from the worker snapshot captured before that wait.
+                        fresh_status = worker_status(target, record)
+                        if fresh_status == "stale":
+                            _remove(target, record)
+                            stopped.append(record.identifier)
+                            continue
+                        if fresh_status != "running":
+                            failures.append(record.identifier)
+                            continue
+                        proof = _load(_proof_path(target, record.identifier))
+                        if (
+                            process.create_time() != record.created_at
+                            or process.cmdline() != proof["argv"]
+                            or time.monotonic() >= deadline
+                        ):
+                            failures.append(record.identifier)
+                            continue
                     if expected_enrollment is not None and proof.get("enrollment") != asdict(
                         expected_enrollment
                     ):

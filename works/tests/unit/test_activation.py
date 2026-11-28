@@ -468,8 +468,9 @@ def test_stale_callback_cannot_stop_or_borrow_new_same_sid_owner(activation, mon
     assert session.read_registration(target) == new
 
 
+@pytest.mark.parametrize("local_proof", ["valid", "malformed"])
 def test_manual_stop_verified_worker_survives_unknown_native_endpoint(
-    activation, processes, monkeypatch
+    activation, processes, monkeypatch, local_proof
 ):
     from dataclasses import asdict
 
@@ -509,6 +510,8 @@ def test_manual_stop_verified_worker_survives_unknown_native_endpoint(
     monkeypatch.setattr(workers, "_load", lambda *a: proof)
     monkeypatch.setattr(workers, "_remove", lambda t, r: removed.append(r.identifier))
     adapter.states[current.invocation.key] = ActivationState.UNKNOWN
+    if local_proof == "malformed":
+        (target.runtime_directory / "owners.json").write_bytes(b"{")
     with pytest.raises(GitHarnessError):
         workers.stop_workers(
             target, 1, expected_enrollment=enrollment, adapters={adapter.name: adapter}
@@ -1249,3 +1252,66 @@ def test_legacy_successor_cannot_overflow_retained_activation_proofs(
     with pytest.raises(GitHarnessError):
         session.register(target, legacy, fake_harness, 1)
     assert session.read_registration(target) == first and path.read_bytes() == before
+
+
+@pytest.mark.parametrize("after_wait", ["stale", "unknown"])
+def test_callback_rechecks_worker_after_native_verification_wait(
+    activation, processes, monkeypatch, after_wait
+):
+    from dataclasses import asdict
+
+    from git_harness import processes as workers
+
+    target, adapter, native = activation
+    current = native()
+    data = register(target, adapter, current)
+    enrolled = service.binding(target, data)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    live = psutil.Process(child.pid)
+    record = workers.WorkerRecord(
+        uuid.uuid4().hex,
+        "timers",
+        child.pid,
+        live.create_time(),
+        data["agent_id"],
+        str(target.launch_directory),
+        ("git-harness", "timer"),
+    )
+    proof = {
+        "argv": live.cmdline(),
+        "owner": asdict(service.runtime_owner(enrolled)),
+        "enrollment": asdict(enrolled),
+    }
+    stage = {"status": "running", "verifications": 0}
+    removed = []
+
+    def transition(request):
+        stage["verifications"] += 1
+        if stage["verifications"] == 2:
+            stage["status"] = after_wait
+
+    adapter.before_verify = transition
+    monkeypatch.setattr(
+        workers,
+        "read_workers",
+        lambda t, k: (
+            [{"id": record.identifier, "status": "running", **record.public()}]
+            if k == "timers"
+            else []
+        ),
+    )
+    monkeypatch.setattr(workers, "worker_status", lambda *a: stage["status"])
+    monkeypatch.setattr(workers, "_load", lambda path: proof)
+    monkeypatch.setattr(workers, "_remove", lambda t, r: removed.append(r.identifier))
+    if after_wait == "stale":
+        assert workers.stop_workers(
+            target, 2, expected_enrollment=enrolled, adapters={"fake": adapter}
+        ) == [record.identifier]
+        assert removed == [record.identifier]
+    else:
+        with pytest.raises(GitHarnessError):
+            workers.stop_workers(
+                target, 2, expected_enrollment=enrolled, adapters={"fake": adapter}
+            )
+        assert not removed
+    assert child.poll() is None and stage["verifications"] == 2
