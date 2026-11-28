@@ -115,3 +115,14 @@ preflight therefore remains pending. This is not a rejection of the source
 candidate or authorization to install dependencies/change images or use host
 tmux. Source findings do not authorize product display-setting changes, message
 submission, capability claims or a broader prompt campaign. No native run occurred.
+
+### Isolated tmux prerequisite result
+
+Metadata script hash matches driver ae59a39b; inspected script only searches
+/usr/local/bin:/usr/bin:/bin and lists /tmp/tmux-* without executing a client.
+Raw report finds no tmux in that path and no matching entries. Image51 driver
+records exit0/network-none/no mounts/container removal. This supports the stated
+bounded absence, not an exhaustive filesystem search. Exact native preflight
+remains pending. No host tmux fallback or infrastructure addition is authorized
+by this review; the manager can coordinate the minimum test-only option already
+recorded in footer-tmux-metadata-findings.md. No replay is needed for metadata.
