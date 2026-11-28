@@ -6,7 +6,7 @@ review_role: reviewer
 developer: developer/1
 reviewer: reviewer/1
 priority: 1
-specs: ["git-harness/FEATURE-009", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006"]
+specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-009", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006"]
 depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-023"]
 ---
 
@@ -320,3 +320,21 @@ quit-cleanup/history-writer/reload/race/platform acceptance. Task stays assigned
 and incomplete; original failures and native limits preserved. Reviewer checks
 and container ended; developer native resource released. AGENTS.md/LICENSE
 and peer work untouched.
+
+### Owner clarification: smart target/from references
+
+Owner requested bounded completion of omitted .harness/agent.json for target
+and from paths, including absent candidates. Current FEATURE-002 R1/FEATURE-003
+now define completion, explicit-file preservation, configured names and normal
+missing-registration errors without side effects. Apply the reviewed existing-
+registration context interpretation: canonical file aliases inspect the exact
+validated captured runtime context, without changing NEW discovery/launch rules
+or recovering positive ownership from retained ledgers. This resolves the
+reported file-alias ambiguity; no new fields/protocol are authorized.
+
+Implement this shared reference-resolution correction within current TASK-013,
+with ordinary regressions for directory/file aliases, from-based replies,
+configured names, missing paths, current/unknown exact proof and unchanged new-
+launch semantics. Include worker/GC consumers where their same-file lookup is
+affected; do not simply remove launch checks globally. Reviewer's normal source
+assessment remains required before acceptance. No new task/change artifact.

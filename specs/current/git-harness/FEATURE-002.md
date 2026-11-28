@@ -2,7 +2,21 @@
 
 ## R1 - Target and environment
 
-Resolve relative paths from the command launch directory. Default target is `.`. Use the first existing regular file: target itself, target/agent.json, target/.harness/agent.json. If the first file is invalid, fail; do not use a lower-priority file. Environment variables `GIT_HARNESS_DIR` (default `.harness`) and `GIT_HARNESS_FILE` (default `agent.json`) replace those names. Each must be a non-empty single path component other than `.` or `..`; reject separators. Explicit file targets take precedence. `init` creates the configured nested file for an existing directory, or an explicit nonexisting JSON file. Other commands do not invent targets; `run` can start a new harness in an existing directory. Canonicalize aliases for locking. For conventional registrations the launch directory is the parent of the configured session directory; for direct file targets use its parent. Reject ambiguous custom layouts rather than guessing. Auxiliary directories are siblings of the registration file. Long-running processes fix the target path and environment at startup.
+Resolve relative --target and --from paths from the command launch directory. Default target is `.`. Both use the same bounded registration-path completion. Use the first existing regular file: PATH itself, PATH/agent.json, PATH/.harness/agent.json. If the selected file is invalid, fail; do not use a lower-priority file. Environment variables GIT_HARNESS_DIR (default .harness) and GIT_HARNESS_FILE (default agent.json) replace those names. Each must be a non-empty single component other than . or ..; reject separators.
+
+If the registration suffix is omitted and no candidate exists, complete the supplied directory path with the configured DIR/FILE rather than requiring the registration to exist before computing its path. If PATH already denotes the configured registration directory, append only FILE. An existing explicit file, a supplied configured filename, or an explicitly supplied JSON file remains a file path even if absent; do not append DIR/FILE again. Other absent inputs are directory prefixes. Do not search ancestors or arbitrary directories. Apply the same completion to an omitted/default target when target lookup is required; stop --gc without explicit --target retains its approved system-wide scope.
+
+With default names, examples are:
+
+| Supplied path | Registration lookup/completion |
+|---|---|
+| /project/agent | existing /project/agent/agent.json first, otherwise /project/agent/.harness/agent.json |
+| /project/agent/.harness | /project/agent/.harness/agent.json |
+| /project/agent/.harness/agent.json | unchanged |
+
+Path completion alone creates no directories, registration, owner identity or harness process. Commands requiring a registration still fail if the completed file is missing. --from must identify a valid sender registration, without requiring a live sender. init retains its allowed creation in an existing directory or an explicit nonexisting JSON file; run may start a new harness in an existing launch directory. Completion does not authorize mkdir or automatic init during check/message.
+
+Canonicalize aliases for locking and existing-registration identity. For operations on an existing runtime, the same canonical registration file retains its exact validated captured native launch context regardless of path spelling; never infer it from retained ledger entries or repair missing proof. Missing/unprovable context remains unknown. For new runtime discovery/launch, retain the existing rules: conventional nested registrations launch from the parent of DIR, direct file targets from the file's parent. Keep predecessor runtime inspection in its captured context separate from any requested successor launch context. Reject ambiguous custom launch layouts rather than guessing. Auxiliary directories are siblings of the registration file. Long-running processes fix target path and environment at startup.
 
 ## R2 - agent.json
 

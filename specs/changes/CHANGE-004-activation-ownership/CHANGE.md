@@ -64,6 +64,14 @@ reviewed safe contract is eligible for the first two; neither advertises support
 
 ## D1: Typed binding and enrollment candidate
 
+Owner clarified shared target/from path completion in FEATURE-002 R1. Existing
+runtime inspection locates the same canonical registration and consumes only its
+exact descriptor-keyed validated captured context; caller path spelling does not
+rewrite that runtime's launch identity. Missing proof stays unknown, not repaired
+from a ledger. New runtime discovery/launch retains its requested launch rules;
+predecessor context is separate. This clarifies reference resolution, without a
+new persisted field or weaker owner/tuple verification.
+
 Use an optional harness-neutral adapter contract; common code knows no native
 client name, path or protocol. Unsupported adapters retain current behavior.
 
