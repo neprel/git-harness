@@ -6,14 +6,19 @@ Locked uv sync and entry point relocation checks passed. See tasks/COORDINATION.
 
 ## Current approved implementation boundary
 
-Owner approved reviewed CHANGE-004 policy and conditional contract with
-“confirm, go”. Independent readiness: e7d6fae; reviewed revisions0c9242f/cfdc94a.
-TASK-023 is assigned to developer/1 for the neutral common foundation, reviewed
-by reviewer/1. Prior approval pause is superseded for this scope. Native
-integration/provenance/recovery/race/resource proof gates remain mandatory;
-no native capability or adapter task is accepted by this approval. TASK-014
-private codec is independently verified at e700e83; socket/discovery evidence
-is qualified only. Keep native capabilities unchanged until actual proof.
+TASK-023 accepted0f93f87 (productd87f564),1408 independent macOS/Linux tests;
+all three findings closed. Owner subsequently clarified manual stop as system GC
+for old watcher/timers. TASK-024 is sole active implementation, concise CHANGE-005
+records the requested behavior. Compatible syntax assumption stop --gc preserves
+targeted stop; owner preference question is optional, syntax may still be steered.
+Reuse psutil/existing worker records/proof; no daemon/registry/auth framework.
+Missing registration can be cleaned with valid worker proof; entirely missing
+worker evidence is unknown/skipped. Reviewer checks contract/implementation.
+TASK-013 unverified bridge drafts are preserved outside product in
+probes/TASK-013/registration-draft at099412f; no native launch/capability claim.
+CHANGE-004 remains approved/in progress until related native tasks are accepted.
+Owner explicitly requires simple specified local behavior; no expanded threat
+models/security campaigns. Preserve all earlier failures/review history.
 TASK-006 still awaits the owner's own-log overlap policy; do not infer an answer.
 
 ## Identity and communication

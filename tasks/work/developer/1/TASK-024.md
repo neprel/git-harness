@@ -23,6 +23,9 @@ Keep discovery/cleanup independent of that small parser choice.
   reusing psutil and existing worker records/proof; no central registry/daemon.
 - Clean old owners/restarted sessions/removed registrations without requiring a
   current agent.json or available native socket. Preserve current-session work.
+- A removed agent.json with valid worker record/proof is an orphan-cleanup case.
+  Entirely missing/unreadable worker evidence is unknown and skipped; command
+  name alone cannot distinguish an old worker from a current one.
 - Recheck PID+birth+our worker command before signaling; graceful bounded wait,
   confirmed-exit/stale record cleanup, unknown/failure report without guessing.
 - Keep explicit target scope and ordinary targeted stop compatible; --gc without
