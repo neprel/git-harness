@@ -30,8 +30,8 @@ tasks/done/manager/TASK-021.md. These are repository-relative references.
 ## Revision after TASK-022 negative assessment
 
 Original proposal6b98061 was not implementable. TASK-022's accepted negative
-assessment and D1-D4 findings remain authoritative history. This revision is a
-concrete candidate for another source-only review, not an approved contract.
+assessment and D1-D4 findings remain authoritative history. This revision subsequently passed source-only review and received owner approval
+as recorded below; earlier rejected versions remain in Git and review history.
 No native adapter currently implements it. Read-only three-state attestation
 alone is insufficient; enrollment and recovery ordering are also required.
 
@@ -281,10 +281,11 @@ Preserve bounded total deadlines, connections, framing, private permissions and
 safe cleanup. Do not patch native clients or bypass trust/auth. Required native
 tests retain existing positive audit, network denial and no-inference rules.
 
-Current FEATURE-002/003/005/006 and shared guards remain authoritative. This
-change stays pending until independent review and explicit owner decision.
-Only explicit owner approval permits scoped implementation. Sync current specs
-and archive after all related implementation tasks are independently accepted.
+Current FEATURE-002/003/005/006 plus this owner-approved change define the
+requirements in its explicit scope. TASK-023 may implement that scope; existing
+behavior remains required for adapters without the verified optional capability.
+Sync current specs and archive after all related implementation tasks are
+independently accepted.
 
 ## Independent review history
 
@@ -321,5 +322,5 @@ or waiver of provenance, enrollment, recovery, race or resource proof gates.
 
 Manager assigns TASK-023 for the neutral common foundation first. Native
 integration resumes under TASK-013/TASK-014 after foundation acceptance and
-separate concrete scopes. Historical pending-approval wording above describes
-the proposal/review lifecycle; this explicit approval supersedes that status.
+separate concrete scopes. Earlier negative/pending assessments describe the proposal review lifecycle;
+this explicit approval is the current authorization status.
