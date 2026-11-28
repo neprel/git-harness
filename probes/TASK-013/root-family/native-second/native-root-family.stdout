@@ -1,0 +1,28 @@
+{
+  "forced_tui": false,
+  "forced_server": false,
+  "backend_url": "http://127.0.0.1:42767",
+  "sessions": {
+    "root_a": "ses_dde32bcb9ffehp55crzBqbwyEe",
+    "root_b": "ses_dde32bcb0ffeoSZNzAnLJt2Szs",
+    "child": "ses_dde32bcabffeti13dXIXkaRjH7",
+    "grandchild": "ses_dde32bca8ffeEBvFA7X0CVybuq"
+  },
+  "tui_pid": 72,
+  "backend_pid": 64,
+  "preserved_timer": "6cae4caeb04542a4a2af4bd589d3497c",
+  "background_child_not_registered": "ses_dde32ad22ffe7DceCfesORzlXd",
+  "root_delivery_texts": [
+    "ROOT_FAMILY_INITIAL_GRANDCHILD \u4e16\u754c",
+    "ROOT_FAMILY_CHILD_DELIVERY"
+  ],
+  "children_have_no_user_input": true,
+  "unrelated_root_new_owner_and_old_timer_clean": true,
+  "root_child_root_same_binding_trigger_endpoints": true,
+  "initial_viewed_grandchild_registered_root": true,
+  "retired_root_reentry_fresh_owner": true,
+  "tui_exit": 0,
+  "backend_alive_after_view": true,
+  "result": "passed",
+  "server_exit": 0
+}

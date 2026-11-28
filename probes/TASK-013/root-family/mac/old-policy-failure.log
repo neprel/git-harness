@@ -1,0 +1,21 @@
+104 |   }, { target: directory + "/agent.json", launchDirectory: directory, helper: ["synthetic"],
+105 |     observe(event: string, value: any) { events.push({ event, value }) },
+106 |   })
+107 |   await bridge.settled()
+108 |   const first = events.find((item) => item.event === "init")!.value
+109 |   assert.equal(first.activation.session_id, "A") // Initially viewed child never owns registration.
+               ^
+AssertionError: Expected values to be strictly equal:
+
+'child' !== 'A'
+
+ generatedMessage: true,
+     actual: "child",
+   expected: "A",
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /Users/neprel/W/Dev/N/git-harness/probes/TASK-013/root-family/eligibility.ts:109:10
+
+Bun v1.4.4 (macOS arm64)

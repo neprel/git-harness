@@ -1,0 +1,19 @@
+{
+  "forced_tui": true,
+  "forced_server": false,
+  "backend_url": "http://127.0.0.1:55013",
+  "sessions": {
+    "root_a": "ses_dde33bbabffe7kRriX0Y8GGpLr",
+    "root_b": "ses_dde33bba1ffeESFtrAXh6l4hAI",
+    "child": "ses_dde33bb9dffeamLVElYwgIsMaO",
+    "grandchild": "ses_dde33bb99ffeoKEPpmPHliVlQ7"
+  },
+  "tui_pid": 72,
+  "backend_pid": 64,
+  "preserved_timer": "efb8be04ab3e426fa5ef7074ab14f72f",
+  "background_child_not_registered": "ses_dde33acc2ffegQp2lOP4JHYctI",
+  "result": "failed",
+  "error": "HistoryConflict('OpenCode branch or subagent history is not verified')",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/family-controller.py\", line 128, in <module>\n    exercise(url,(a,b,c,d),target,env);exercised=True\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/family-controller.py\", line 75, in exercise\n    snapshot=api.export(sid,Path.cwd(),5)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/task013-installed/lib/python3.12/site-packages/git_harness/harnesses/opencode/api.py\", line 217, in export\n    snapshot = decode(\n               ^^^^^^^\n  File \"/tmp/task013-installed/lib/python3.12/site-packages/git_harness/harnesses/opencode/history.py\", line 237, in decode\n    raise HistoryConflict(\"OpenCode branch or subagent history is not verified\")\ngit_harness.history.HistoryConflict: OpenCode branch or subagent history is not verified\n",
+  "server_exit": 0
+}

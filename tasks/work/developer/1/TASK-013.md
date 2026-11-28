@@ -564,3 +564,17 @@ Independent143 activation/synchronization tests/Ruff/format pass under3.13.
 No native/full/build repetition/new fields/product edits/task move. Prior
 evidence keeps exact revision qualifiers; TASK-013 incomplete. Launch/rootfamily
 implementation separate; AGENTS.md/LICENSE and peer work preserved.
+
+### Root-family component checkpoint, developer/1, 2026-11-28
+
+Productd750b8311e55bd64a03063996b7ce8a887f3ea46 applies approved root-family rule.
+Actual installed native initialgrandchild→root binding; descendant/background
+views preserve bytes/enrollment/endpoint/real1h timer;2 public messages rootonce;
+unrelatedroot retires timer/newowner; returningroot freshtoken. Normal TUI/server0,
+2fixed provider calls/audit/denials/rm. First fixture child-history decoder refusal
+preservedfailed; second raw native export observation passes without productchange.
+1473Mac/Linux, Ruff/format/build/29dist,55sourcefiles match. SDK ancestor metadata
+must be available; missing ancestry staysunknown, no root(sid)==sid shortcut.
+[Evidence/reproduction/limits](../../../../probes/TASK-013/root-family/findings.md).
+Original reviewer scoped assessment requested; taskwork/incomplete. Approved
+exact-file launch field/handoff next. Root AGENTS.md/LICENSE preserved.
