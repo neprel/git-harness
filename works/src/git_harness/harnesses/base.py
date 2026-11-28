@@ -83,6 +83,7 @@ class ProbeResult:
 @dataclass(frozen=True)
 class LaunchRequest:
     launch_directory: Path
+    registration_path: Path
     environment: Mapping[str, str]
     session_id: str | None = None
 

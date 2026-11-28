@@ -221,7 +221,9 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         return data, PreparedLaunch(selected, None, None, True, revision, result.history_pin)
     try:
         cleaned = clean_environment(adapters, environment)
-        plan = adapter.launch(LaunchRequest(target.launch_directory, cleaned, session_id))
+        plan = adapter.launch(
+            LaunchRequest(target.launch_directory, target.path, cleaned, session_id)
+        )
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
         raise failure("launch_unavailable", "native launch plan could not be prepared") from error
     if isinstance(plan, Unsupported):

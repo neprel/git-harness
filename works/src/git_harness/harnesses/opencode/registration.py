@@ -45,11 +45,14 @@ def prepare():
     """Resolve once in the native launch cwd with the native startup environment."""
     from ...defaults import DEFAULTS, Environment
     from ...session import resolve_target
+    from .launch import REGISTRATION, selected_file
 
     launch = Path.cwd().resolve()
-    target = resolve_target(
-        DEFAULTS.target, launch, Environment.from_environ(os.environ), create=True
-    )
+    environment = Environment.from_environ(os.environ)
+    if REGISTRATION in os.environ:
+        target = Target(selected_file(os.environ[REGISTRATION]), launch)
+    else:
+        target = resolve_target(DEFAULTS.target, launch, environment, create=True)
     print(json.dumps({"target": str(target.path), "launch_directory": str(launch)}))
     return 0
 

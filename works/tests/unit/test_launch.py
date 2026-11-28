@@ -42,6 +42,34 @@ def prepare(context):
     )
 
 
+def test_shared_planning_passes_selected_file_separately_from_cwd(workspace):
+    adapter = HistoryHarness("alpha", workspace.root / "native")
+    requests = []
+
+    def planned(request):
+        requests.append(request)
+        return LaunchPlan(("native",), request.launch_directory, request.environment)
+
+    adapter.launch = planned
+    for name in ("one.json", "two.json"):
+        target = Target(workspace.work / name, workspace.work)
+        launch.prepare(
+            target,
+            HistoryStore(target),
+            {adapter.name: adapter},
+            {},
+            adapter.name,
+            1,
+            preview=True,
+            warning=lambda _: None,
+        )
+    assert [request.registration_path for request in requests] == [
+        workspace.work / "one.json",
+        workspace.work / "two.json",
+    ]
+    assert all(request.launch_directory == workspace.work for request in requests)
+
+
 @pytest.mark.parametrize(
     "state,code",
     [

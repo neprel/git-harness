@@ -57,7 +57,11 @@ class FakeFlow:
         assert discovered.evidence == ("fake evidence",)
         native = discovered.session
         assert adapter.probe(ProbeRequest(native, 2)).available is True
-        planned = adapter.launch(LaunchRequest(args.launch_directory, {}, native.session_id))
+        planned = adapter.launch(
+            LaunchRequest(
+                args.launch_directory, args.launch_directory / "target.json", {}, native.session_id
+            )
+        )
         assert planned.argv == ("fake-executable", "--session", "native-A")
         assert planned.cwd == args.launch_directory
         owner = RuntimeOwner("fox-a123", ProcessIdentity(123, 100.0), "runtime-token")
@@ -119,13 +123,17 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
         )
         assert adapter.capabilities.activation_ownership
     else:
-        assert adapter.capabilities == Capabilities()
+        assert adapter.capabilities == Capabilities(
+            identity_environment=("_GIT_HARNESS_OPENCODE_REGISTRATION",)
+            if name == "opencode"
+            else ()
+        )
     native = NativeSession(name, "synthetic", tmp_path)
     owner = RuntimeOwner("fox-a123", ProcessIdentity(123, 100.0), "runtime-token")
     requests = {
         "discover": DiscoverRequest(tmp_path, {}),
         "probe": ProbeRequest(native, 1),
-        "launch": LaunchRequest(tmp_path, {}),
+        "launch": LaunchRequest(tmp_path, tmp_path / "target.json", {}),
         "send": SendRequest(native, "hello", 1, owner),
         "read_history": ReadHistoryRequest(native, 1),
         "write_history": WriteHistoryRequest(tmp_path, {}, (), ProjectionBoundary(0, 0, None), 1),

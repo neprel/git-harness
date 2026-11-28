@@ -23,6 +23,7 @@ from ..base import (
     WriteHistoryRequest,
     WriteHistoryResult,
 )
+from .launch import REGISTRATION
 
 
 class Adapter:
@@ -32,6 +33,7 @@ class Adapter:
         if sys.platform == "linux"
         else frozenset(),
         ("2.0.23",) if sys.platform == "linux" else (),
+        identity_environment=(REGISTRATION,),
         activation_ownership=sys.platform == "linux",
     )
 
