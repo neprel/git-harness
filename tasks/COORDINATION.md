@@ -381,3 +381,7 @@ Independent verdict `69512dc` confirms the exact Pi negative diagnostic and comp
 ## TASK-014 private codec component review
 
 Product `1c8cc22`/evidence `50d6fff` submitted for original reviewer component source/portable/evidence assessment. Developer reports1295 macOS/Linux ARM passes plus audited rich/summary resume; public adapter/lifecycle/admission remain unclaimed. Developer may continue previously authorized current-instance admission observation, with native replay scheduling coordinated between peers. No concurrent native runs or full-task acceptance.
+
+## TASK-014 codec correction coordination
+
+Reviewer reproduced a deterministic generated/preserved native tool-ID collision in `1c8cc22`; formal component findings/repro are pending. Manager notified developer to finish/clean up the current admission observation at a safe boundary, preserve its evidence separately, then prioritize formal codec corrections and return to the original reviewer. No task move or component/full-task acceptance.
