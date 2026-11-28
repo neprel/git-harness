@@ -339,3 +339,15 @@ Original reviewer verdict `e3a6304` independently verifies foundation35c8e36/evi
 ## Owner clarification: local Linux verification
 
 The owner permits Docker for Linux verification. FEATURE-011 now states this directly, including reproducible image/architecture/source evidence and unchanged isolation, audit and hosted CI requirements. This minor clarification uses the current specification and Git/review history; no separate change document is needed.
+
+### Independent review, reviewer/1, 2026-11-28
+
+Accepted exact documentation revision `67117a813b72b1020bbb294057a298382c53b83d`.
+The added FEATURE-011 R7 paragraph permits disposable Docker for local Linux
+verification, requires source/image/architecture/command/result evidence, and
+retains existing isolation/audit and hosted CI requirements. R8/R9 and all native
+acceptance gates are unchanged. This is consistent with the owner clarification
+reported by manager/1 and the root AGENTS.md minor-clarification workflow; no
+separate CHANGE is required. Documentation-only inspection; no product test or
+native execution needed. No TASK-018 acceptance or new support claim. LICENSE and
+peer work preserved.
