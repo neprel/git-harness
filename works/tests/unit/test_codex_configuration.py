@@ -1,0 +1,127 @@
+"""Selective native hook edits and real isolated installed helper guard."""
+
+import json
+import subprocess
+from dataclasses import replace
+
+import pytest
+
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import ConfigureRequest
+from git_harness.harnesses.codex.configuration import hook_edit
+from git_harness.invocation import installed_invocation
+
+pytestmark = pytest.mark.unit
+
+
+def request(workspace):
+    return ConfigureRequest(
+        workspace.work, workspace.work, workspace.environment, installed_invocation()
+    )
+
+
+def test_selective_merge_preserves_user_commands_groups_events_settings_and_mode(workspace):
+    req = request(workspace)
+    path = workspace.work / ".codex/hooks.json"
+    path.parent.mkdir()
+    user = {"matcher": "resume", "hooks": [{"type": "command", "command": "user-hook"}]}
+    original = {
+        "setting": {"keep": True},
+        "hooks": {"SessionStart": [user], "OtherEvent": [{"leave": "unchanged"}]},
+    }
+    path.write_text(json.dumps(original))
+    path.chmod(0o640)
+    edit = hook_edit(req)
+    assert json.loads(path.read_text()) == original
+    edit.apply()
+    merged = json.loads(path.read_text())
+    assert merged["setting"] == original["setting"]
+    assert merged["hooks"]["SessionStart"][0] == user
+    assert merged["hooks"]["OtherEvent"] == original["hooks"]["OtherEvent"]
+    assert path.stat().st_mode & 0o777 == 0o640
+    assert hook_edit(req).action == "unchanged"
+    assert not (workspace.work / ".codex/config.toml").exists()
+    # Even if a user has combined our command with theirs, retain their group.
+    managed = merged["hooks"]["SessionStart"].pop()
+    merged["hooks"]["SessionStart"][0]["hooks"].extend(managed["hooks"])
+    path.write_text(json.dumps(merged))
+    hook_edit(req).apply()
+    result = json.loads(path.read_text())
+    assert result["hooks"]["SessionStart"][0] == user
+    assert len(result["hooks"]["SessionStart"]) == 2
+
+
+def test_owned_command_removal_preserves_other_group_settings(workspace):
+    req = request(workspace)
+    edit = hook_edit(req)
+    data = json.loads(edit.after)
+    data["hooks"]["SessionStart"][0]["matcher"] = "startup"
+    edit.path.parent.mkdir()
+    edit.path.write_text(json.dumps(data))
+    hook_edit(req).apply()
+    result = json.loads(edit.path.read_text())
+    assert result["hooks"]["SessionStart"][0] == {"matcher": "startup", "hooks": []}
+    assert hook_edit(req).action == "unchanged"
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        [],
+        {"hooks": []},
+        {"hooks": {"SessionStart": {}}},
+        {"hooks": {"SessionEnd": [None]}},
+        {"hooks": {"SessionStart": [{"hooks": {}}]}},
+    ],
+)
+def test_malformed_user_configuration_is_preserved(workspace, data):
+    req = request(workspace)
+    path = workspace.work / ".codex/hooks.json"
+    path.parent.mkdir()
+    before = json.dumps(data)
+    path.write_text(before)
+    with pytest.raises(GitHarnessError):
+        hook_edit(req)
+    assert path.read_text() == before
+
+
+def test_unverified_invocation_is_refused(workspace):
+    with pytest.raises(GitHarnessError):
+        hook_edit(replace(request(workspace), executable=("git-harness",)))
+
+
+def test_real_cold_installed_hook_quoting_and_end_refusal(workspace):
+    req = request(workspace)
+    data = json.loads(hook_edit(req).after)
+    command = data["hooks"]["SessionEnd"][0]["hooks"][0]["command"]
+    result = subprocess.run(
+        ["/bin/sh", "-c", command],
+        input=b'{"hook_event_name":"SessionEnd"}',
+        cwd=workspace.work,
+        capture_output=True,
+        timeout=15,
+        env=workspace.environment,
+    )
+    assert result.returncode == 5, result.stderr
+    assert result.stdout == b""
+    assert b"history sync refused" in result.stderr
+    assert b"trigger stop refused" in result.stderr
+    assert not (workspace.work / ".harness").exists()
+
+
+def test_changed_installed_origin_is_refused_before_hook_dispatch(workspace):
+    req = request(workspace)
+    executable = (*req.executable[:7], "0" * 64)
+    data = json.loads(hook_edit(replace(req, executable=executable)).after)
+    command = data["hooks"]["SessionEnd"][0]["hooks"][0]["command"]
+    result = subprocess.run(
+        ["/bin/sh", "-c", command],
+        input=b'{"hook_event_name":"SessionEnd"}',
+        cwd=workspace.work,
+        capture_output=True,
+        timeout=15,
+        env=workspace.environment,
+    )
+    assert result.returncode == 4
+    assert b"installation_changed" in result.stderr
+    assert b"trigger stop refused" not in result.stderr
