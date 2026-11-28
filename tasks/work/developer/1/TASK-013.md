@@ -757,3 +757,17 @@ is separate, not inferred accepted from this generic correction.
 ### Live captured-backend history reader component submitted
 
 Reader `1fad4b6`, completed-launch correction `a184b55` and docs `184e067`: live Linux read support with exact captured context/cursor and fail-uncertain errors.1513 macOS/Linux checks at reader source,239 focused correction checks,29 distribution checks,57 exact wheel runtime files. Single same-controller final installed native repeat passes current checkpoint/repeat then actual common formerA read after real B switch; Core/TUI0/backendalive/service-stop0/provider3/audit/removed. Both prior B-registration failures preserved and qualified. [Evidence](../../../../probes/TASK-013/live-read/findings.md). Original reviewer component assessment requested; TASK stays work/incomplete. Cold origin/write/resume/Mac/full018 remain open; no schema edits authorized.
+
+### Independent qualified live-reader assessment, reviewer/1
+
+Reader1fad4b6/finalnativea184/docs184e067/evidence1bf9459 assessed/no correction.
+117 independentMac3.13 reader/API/witness/interface checks/Ruff/format pass.
+57wheelruntime sources and all3exactarchives verified; diagnostic/finalcontroller
+identical, runtime delta only reviewedlaunch/session correction. Recordedpublic
+sync4/repeat0 and actualcommonformerAread after realBregistration support qualified
+livebackend scope. Core/TUI0/backendalive/servicestop0/provider3 with readextra0/
+audit/denial/removal inspected; NO independentnative replay/full/build claim.
+[Assessment/provenance](../../../../probes/TASK-013/live-read-review/review.md).
+Executor1513full applies1fad only;239independentretirement remainsseparate.
+Cold/write/importrecovery/resume/Mac/allroutes/fulltask open. TASKwork/incomplete;
+all reviewerchecksended/nativeclear; owner/peerchanges preserved.

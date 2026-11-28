@@ -1,0 +1,14 @@
+{
+  "final_revision": "a184b55e9a9fcc6b1093a1920af2fe7b929364b3",
+  "archive_sha256": "93dfeeda2861e5d7a06c944344fca56cf053c8328d6d7ee671038a9bc90d00de",
+  "wheel_sha256": "3196aeeed44a9664dbec710e83e67fe656827d4d916bc0f5b0e1486375fff22b",
+  "runtime_files_verified": 57,
+  "diagnostic_and_final_controller_body_identical": true,
+  "runtime_delta": [
+    "git_harness/launch.py",
+    "git_harness/session.py"
+  ],
+  "all_three_archives_match_exact_git": true,
+  "script_sha256": "f24156d78478ef7b64748c7af02a38b5544ae96e7c619a3208a43672740409e9",
+  "independent_native_replay": false
+}
