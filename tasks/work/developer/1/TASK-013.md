@@ -164,3 +164,29 @@ builtin Unix Bun.listen without a new dependency/daemon. Exact binary AF_UNIX,
 SO_PEERCRED TUI binding and immutable helper acknowledgement are unverified;
 no native control started. [Report](../../../../probes/TASK-013/peer-feasibility.md)
 bounds next experiment and retains unknown/reload/logical-writer limitations.
+
+## Manager scope: peer-bound control
+
+Source-only checkpoint `2342092` supports one private Linux ARM experiment; see
+[feasibility](../../../../probes/TASK-013/peer-feasibility.md). Use the exact
+pinned native binary in the existing isolated Docker fixture. The real TUI
+plugin must own a private pathname AF_UNIX listener (0700 parent, 0600 socket),
+using existing runtime APIs, no dependency or helper daemon. Preserve mandatory
+positive child audit, external denials, fixed provider and normal native consent.
+
+Verify actual bind/accept/close and kernel SO_PEERCRED against independently
+expected native TUI PID, UID, OS birth, namespace and executable hash; recheck
+identity around each bounded exchange. Require immutable expected view/token/SID
+in requests and helper acknowledgements. Capture old callback values before any
+gate; never obtain their owner identity from a newer descriptor or current label.
+Test same-process A-B-A, plugin reload, concurrent views, abrupt death, a wrong
+process listener returning forged current, unknown tokens, mismatched/replayed
+acknowledgements and malformed/oversized/timed-out frames. A replay must not
+authorize a different activation. Endpoint loss remains unknown. Record explicit
+limits if a case cannot be proved. Separate native logical backend writer/busy
+state from view revocation throughout. Remove owned sockets/processes/containers.
+
+This scope permits probe artifacts only. Do not implement registration, stop,
+lease replacement, common contract changes or public capabilities. Do not claim
+exclusive writer authority or macOS support. Submit an immutable evidence
+checkpoint for independent review before any proposed product integration.

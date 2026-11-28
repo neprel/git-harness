@@ -351,3 +351,7 @@ reported by manager/1 and the root AGENTS.md minor-clarification workflow; no
 separate CHANGE is required. Documentation-only inspection; no product test or
 native execution needed. No TASK-018 acceptance or new support claim. LICENSE and
 peer work preserved.
+
+## TASK-013 peer-bound experiment scope
+
+Source-only feasibility `2342092` confirms the witness listener is in the real TUI plugin and builtin Unix listening is a candidate. Manager authorized one isolated Linux ARM kernel-peer/exact-witness/immutable-ack probe, bounded by the TASK-013 scope. Actual native Unix support and authority remain unproved. No common/product capability or owner-replacement change is authorized; independent evidence review precedes integration decisions.
