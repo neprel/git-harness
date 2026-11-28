@@ -94,3 +94,24 @@ unsupported/unknown for the affected paths. Ordinary configuration merge and
 native history work remain separable existing-scope candidates for the manager.
 No owner mode decision is needed merely to record this result. No product edits,
 native execution, new approval request or TASK011 acceptance occurred.
+
+## Active-input source candidate, preliminary review
+
+The16 active-input-source-manifest.json SHA256 and Git blob hashes independently
+match the retained source bytes. Source status_surfaces.rs:816 exposes the full
+ChatWidget.thread_id in statusline;963-965 truncates the terminal-title version
+to32 characters;1013 onward derives Ready from run-state buckets, separately from
+composer emptiness (bottom_pane/chat_composer.rs:1161). The feasibility document
+correctly distinguishes these surfaces. Full visible footer ID is a plausible
+bounded observation target, not a complete safe-terminal probe. Hidden/truncated
+ID is unknown; Ready with an unsubmitted draft must not pass an empty-input check.
+
+Manager scope is ONE private native observation after exact fixture preflight
+and isolated tmux availability metadata: full SID/native-process match, adequate
+and narrow widths, a known unsent Unicode draft without Enter, no provider-call
+increase for draft/edit operations, and normal owned cleanup. No frozen controller
+or tmux availability metadata is submitted at this review checkpoint; execution
+preflight therefore remains pending. This is not a rejection of the source
+candidate or authorization to install dependencies/change images or use host
+tmux. Source findings do not authorize product display-setting changes, message
+submission, capability claims or a broader prompt campaign. No native run occurred.

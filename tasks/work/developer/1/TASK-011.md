@@ -401,3 +401,11 @@ Officialpinnedfiles Gitblob/SHA256 verified, licensesretained; no product/native
 default changes. Corrected priorproposal scope: foregroundSID/composer isterminal
 route requirement, not universalnativequeue requirement. ManagedTUI/Corehook
 association andsameTUIA-B-A oldcallback stillopen; no registry/framework proposed.
+
+### Active-input source candidate preliminary review, reviewer/1
+
+Retained16source SHA256/Gitblob hashes independentlymatch. FullstatuslineSID
+candidate supported; titletruncated/Readyinsufficient correctlyqualified.
+[Assessment](../../../../probes/TASK-011/embedded-review/assessment.md).
+ManagerONEprivateobservation exactpreflight pending frozenfixture+isolatedtmux
+availabilitymetadata; no nativeexec/productedit/dependency/default/capabilityclaim.
