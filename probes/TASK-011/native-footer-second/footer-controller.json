@@ -1,0 +1,379 @@
+{
+  "native_tui_launches": 1,
+  "commands": [
+    {
+      "argv": [
+        "-V"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "new-session",
+        "-d",
+        "-s",
+        "task011-footer",
+        "-x",
+        "120",
+        "-y",
+        "40",
+        "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "--no-alt-screen",
+        "TASK011_FOOTER_PROMPT"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "set-window-option",
+        "-t",
+        "%0",
+        "remain-on-exit",
+        "on"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "send-keys",
+        "-t",
+        "%0",
+        "-l",
+        "--",
+        "2"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "send-keys",
+        "-t",
+        "%0",
+        "Enter"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "send-keys",
+        "-t",
+        "%0",
+        "-l",
+        "--",
+        "TASK011_UNSENT_\u03a9_\u4f60\u597d"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "send-keys",
+        "-t",
+        "%0",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace",
+        "BSpace"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "resize-window",
+        "-t",
+        "task011-footer",
+        "-x",
+        "28",
+        "-y",
+        "40"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "resize-window",
+        "-t",
+        "task011-footer",
+        "-x",
+        "120",
+        "-y",
+        "40"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "send-keys",
+        "-t",
+        "%0",
+        "-l",
+        "--",
+        "/quit"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "send-keys",
+        "-t",
+        "%0",
+        "Enter"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "kill-server"
+      ],
+      "exit": 0
+    }
+  ],
+  "query_count": 95,
+  "forced_tui": false,
+  "no_safe_terminal_claim": true,
+  "tui": {
+    "pid": 48,
+    "created_at": 1795901681.34,
+    "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+    "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+  },
+  "tmux_server_pid": 47,
+  "pane": "%0",
+  "normal_native_fixture_trust": true,
+  "session_id": "01a22414-fe11-7e33-ab7c-721e5f036555",
+  "startup_hook_reference": {
+    "payload": {
+      "session_id": "01a22414-fe11-7e33-ab7c-721e5f036555",
+      "cwd": "/tmp/task011-api/work",
+      "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T21-34-45-01a22414-fe11-7e33-ab7c-721e5f036555.jsonl",
+      "hook_event_name": "SessionStart",
+      "source": "startup"
+    },
+    "ancestors": [
+      {
+        "pid": 100,
+        "ppid": 48,
+        "start_ticks": "28140825",
+        "executable": "/tmp/task011-api/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+        "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+      },
+      {
+        "pid": 48,
+        "ppid": 47,
+        "start_ticks": "28140634",
+        "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+      },
+      {
+        "pid": 47,
+        "ppid": 1,
+        "start_ticks": "28140633",
+        "executable": "/usr/bin/tmux",
+        "sha256": "39d32aa901e277eea6eb447eeab472c0cc850ef783711ed26ce3ffee4e3f9011"
+      },
+      {
+        "pid": 1,
+        "ppid": 0,
+        "start_ticks": "28140540",
+        "executable": "/usr/sbin/docker-init",
+        "sha256": "1acca8c1b9f66bfa655b0d224d6f061aa4c57b99f2f30c92fe777d33309edd7a"
+      }
+    ],
+    "environment": {
+      "TASK011_DUMMY_SENTINEL": "TASK011_FOOTER_ENV",
+      "TASK011_SELECTED_TARGET": "/tmp/task011-api/work/footer-selected.json"
+    },
+    "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+    "monotonic_ns": 281410679091142
+  },
+  "provider_baseline": 2,
+  "snapshots": {
+    "wide-empty": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "2",
+      "cursor_y": "21",
+      "cursor_flag": "1",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "wide-unsent-draft": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "23",
+      "cursor_y": "21",
+      "cursor_flag": "1",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "wide-cleared": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "2",
+      "cursor_y": "21",
+      "cursor_flag": "1",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "narrow": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "2",
+      "cursor_y": "30",
+      "cursor_flag": "1",
+      "pane_width": "28",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "wide-restored": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "2",
+      "cursor_y": "21",
+      "cursor_flag": "1",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "final": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "0",
+      "cursor_y": "39",
+      "cursor_flag": "0",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "1",
+      "alternate_on": "0"
+    }
+  },
+  "known_unicode_draft_visible": true,
+  "ready_label_present_with_nonempty_draft": true,
+  "candidate_nonempty_refusal": "known draft is present; no empty-input or safe-terminal attestation",
+  "narrow_classification": "unknown: exact full SID+Ready footer not observable",
+  "unsent_draft_and_resize_provider_delta": 0,
+  "tui_exit": 0,
+  "result": "passed",
+  "daemon_stop_exit": 0,
+  "owned_native_cleanup": [
+    {
+      "pid": 140,
+      "created_at": 1795901684.16,
+      "terminated": true
+    }
+  ],
+  "hook_records": [
+    {
+      "payload": {
+        "session_id": "01a22414-fe11-7e33-ab7c-721e5f036555",
+        "cwd": "/tmp/task011-api/work",
+        "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T21-34-45-01a22414-fe11-7e33-ab7c-721e5f036555.jsonl",
+        "hook_event_name": "SessionStart",
+        "source": "startup"
+      },
+      "ancestors": [
+        {
+          "pid": 100,
+          "ppid": 48,
+          "start_ticks": "28140825",
+          "executable": "/tmp/task011-api/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+          "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+        },
+        {
+          "pid": 48,
+          "ppid": 47,
+          "start_ticks": "28140634",
+          "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+          "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+        },
+        {
+          "pid": 47,
+          "ppid": 1,
+          "start_ticks": "28140633",
+          "executable": "/usr/bin/tmux",
+          "sha256": "39d32aa901e277eea6eb447eeab472c0cc850ef783711ed26ce3ffee4e3f9011"
+        },
+        {
+          "pid": 1,
+          "ppid": 0,
+          "start_ticks": "28140540",
+          "executable": "/usr/sbin/docker-init",
+          "sha256": "1acca8c1b9f66bfa655b0d224d6f061aa4c57b99f2f30c92fe777d33309edd7a"
+        }
+      ],
+      "environment": {
+        "TASK011_DUMMY_SENTINEL": "TASK011_FOOTER_ENV",
+        "TASK011_SELECTED_TARGET": "/tmp/task011-api/work/footer-selected.json"
+      },
+      "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+      "monotonic_ns": 281410679091142
+    },
+    {
+      "payload": {
+        "session_id": "01a22414-fe11-7e33-ab7c-721e5f036555",
+        "cwd": "/tmp/task011-api/work",
+        "transcript_path": "/tmp/task011-api/home/.codex/sessions/2026/11/28/rollout-2026-11-28T21-34-45-01a22414-fe11-7e33-ab7c-721e5f036555.jsonl",
+        "hook_event_name": "SessionEnd",
+        "reason": "other"
+      },
+      "ancestors": [
+        {
+          "pid": 100,
+          "ppid": 1,
+          "start_ticks": "28140825",
+          "executable": "/tmp/task011-api/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+          "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+        },
+        {
+          "pid": 1,
+          "ppid": 0,
+          "start_ticks": "28140540",
+          "executable": "/usr/sbin/docker-init",
+          "sha256": "1acca8c1b9f66bfa655b0d224d6f061aa4c57b99f2f30c92fe777d33309edd7a"
+        }
+      ],
+      "environment": {
+        "TASK011_DUMMY_SENTINEL": "TASK011_FOOTER_ENV",
+        "TASK011_SELECTED_TARGET": "/tmp/task011-api/work/footer-selected.json"
+      },
+      "boot_id": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+      "monotonic_ns": 281412329639585
+    }
+  ],
+  "cleanup_hook_sid": "01a22414-fe11-7e33-ab7c-721e5f036555",
+  "tmux_server_exited": true
+}

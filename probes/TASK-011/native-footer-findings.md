@@ -56,3 +56,8 @@ interface is absent. It still does not prove active-generation callback identity
 empty composer, safe terminal admission, Core selected-file association, native
 writer inactivity, delivery or TASK011 acceptance. The agreed draft/narrow/normal
 completion objective remains unverified. No product/default/capability changed.
+
+
+Corrected manager-authorized observation is separate: native-footer-second-findings.md
+records exact79f6/a82/885 successful same objective afterb2b14d5 preflight. Original
+failure above and native-footer-first artifacts remain unchanged and failed.

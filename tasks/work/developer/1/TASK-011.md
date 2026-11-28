@@ -500,3 +500,15 @@ No confirmedblocker to managerconditionalONEcorrectedsameobjective exact79f6/
 explicit885/same55-120bounds. Originalfailurepreserved/noautorerun/timeoutincrease/
 newscenario/product/default/input-safety/authority/capability/taskacceptance.
 Native/tmux0 byreviewer/resourceclear.
+
+### Corrected frozen footer objective passed, developer/1
+
+Afterb2b14d5 exactpreflight ONE79f6/a82/885 ordinaryTUI passes: fullnativeSID+Ready
+wide, knownUNSENTUnicode visible whileReady persists,19normalBSpaceclear, narrow28
+truncatedSID→unknown, restore120fullSID; noEnterduringdraft/providerbaseline2→2.
+NativeTUI0/daemon0/no forced/exactownedupdater/tmuxserverpidfdexit/rm/isolation/
+positivechildaudit/trace pass. [Result/limits](../../../../probes/TASK-011/native-footer-second-findings.md), [artifact hashes and saved-data replay](../../../../probes/TASK-011/native-footer-second/verification.json).
+Rawplain/styledframes/cursorTTYmetadata/nativeSIDmetadata/hooks/controller/trace
+present. Firstfailure preserved. Observationonly/no generalemptycomposer/safeinput/
+Corebinding/generation/delivery/capability/taskacceptance. Nativeclear; original
+reviewer scopedassessment requested/no replay, managernextintegrationdirection.

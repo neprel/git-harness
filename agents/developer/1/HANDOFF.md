@@ -1020,3 +1020,19 @@ recordactualfailure and0native offline replay (originalfalse, trimtrailblank
 candidatefullSIDtrue/wrongfullSIDfalse). Frozenfixtureunchanged/no autorerun;
 manager/originalreviewer scopedassessment pending. No nativecurrentlyrunning,
 no product/default/capabilities change; no furtherattempt authorizedbyfailure.
+
+## Current corrected footer objective passed
+
+Manager authorizedONLYtrimblankgeometry+unsetSIDdiagnostic fixes; preservedfirst
+exactcontroller/capsule/manifest/fixture. Corrected588cc1b capsule79f6be60/controller
+a82f6dd3 preflightb2b14d5. ONEsameobjective native-footer-second PASS onfinal885/
+source341/wheel6e4/pins/foundation/55-120 unchanged. FullSID+Ready wide; UNsentΩ你好
+draft visible whileReady stilltrue/cursor2→23,19BSpaceclear/cursor2; width28truncated
+SID unknown→restore120fullSID. NoEnterduringdraft, providerbaseline2/final2/delta0.
+TUI0/daemon0/no forced/exactupdater140/tmux47pidfdexit/rm/audit. Rawplain+styledall
+frames/cursorTTY/nativeofficialmetadata/hooks/controller/trace andhashverification
+retained. Originalfailedd0b5/f6ab untouched. See native-footer-second-findings.md.
+Originalreviewer scopedassessment pending/no replayrequested. Objectivecomplete,
+not generalreadyinput/safe_terminal/Corebinding/A-B-A/nativequeue/delivery/writer/
+publiccapability/TASK011 acceptance. Nativeclear; managerintegrationdirection next,
+no newnative/framework/default/productchange authorizedbyresult. Ownerfileskept.
