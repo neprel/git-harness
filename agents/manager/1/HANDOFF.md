@@ -4,6 +4,18 @@ Status: RESUMED after the physical folder move. Owner said “start from handoff
 
 Locked uv sync and entry point relocation checks passed. See tasks/COORDINATION.md for current communication and delivery state. Earlier stop instructions below are historical and superseded by owner continuation.
 
+## Current owner decision boundary
+
+CHANGE-004 activation ownership is proposed, with independent design readiness
+verdict e7d6fae after TASK-022 negative assessments/revisions. Owner decision is
+pending; no substantial-change implementation is approved. Proposal specifies
+a narrow same-process activation supersession policy, neutral enrollment/intent/
+snapshot contract and mandatory native proof gates. TASK-014 private codec is
+independently verified at e700e83; socket/discovery evidence is qualified only.
+No native run remains active. Keep current common guards and public capabilities
+unchanged until explicit owner approval and separately scoped implementation.
+TASK-006 still awaits the owner's own-log overlap policy; do not infer an answer.
+
 ## Identity and communication
 
 Role: manager/1. Relative launch directory: agents/manager/1/.
