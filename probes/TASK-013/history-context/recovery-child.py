@@ -34,7 +34,7 @@ class ImportFixture(Adapter):
         assert selected['service_file']==str((Path(os.environ['XDG_STATE_HOME'])/'opencode/service.json').resolve())
         client,backend=origin.connect(selected)
         self.fresh='ses_'+uuid.uuid4().hex
-        payload,losses=serialize(request.events,self.fresh,request.launch_directory,timestamp='2026-11-28T00:00:00Z')
+        payload,losses=serialize(request.events,self.fresh,request.launch_directory,timestamp='2026-11-28T00:00:00Z',provider_id='fixture',model_id='test')
         record.write_text(json.dumps({'attempts':1,'session_id':self.fresh})+'\n')
         snapshot=client.import_history(payload,request.launch_directory,request.timeout)
         origin.recheck(selected,backend,client)
