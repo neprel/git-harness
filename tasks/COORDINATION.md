@@ -4,17 +4,18 @@ Manager: manager/1. Updated: 2026-11-28.
 
 ## Current work
 
-Only TASK-023 is active implementation. Seven assigned work files do not mean
-seven parallel implementations; other unfinished tasks retain their original
-executor and review history at explicit blocked checkpoints.
+TASK-023 is independently accepted. Owner has clarified manual system-wide
+stop cleanup; developer is assessing simple reuse at a clean TASK-013 source
+checkpoint. Other unfinished files retain original executor and review history;
+they are not parallel active implementations.
 
 | Task | Scheduling state | Reason / next step |
 |---|---|---|
-| TASK-023 | Independent review | Corrected c9fedd3/evidence44a7ba3 submitted bdb811e to restarted reviewer |
+| TASK-023 | Accepted | Reviewer0f93f87; R1/R2/R3 closed;1408 independent macOS/Linux checks |
 | TASK-006 | Blocked | Owner's own-log overlap policy and remaining watcher verification |
 | TASK-011 | Blocked | Codex activation provenance; inode candidate independently falsified |
 | TASK-012 | Blocked | Claude activation binding and verified admission/safe delivery |
-| TASK-013 | Blocked | TASK-023 acceptance, then concrete native helper-origin/enrollment scope |
+| TASK-013 | Source checkpoint | Foundation accepted; minimal native bridge scope ready; new stop-GC requirement prioritized |
 | TASK-014 | Blocked | Foundation/native activation, admission and live leaf/writer proof |
 | TASK-018 | Blocked for final acceptance | Native adapters, all migration routes and final CI gates |
 
@@ -24,7 +25,7 @@ review only on corrected submission. New reviewer/1 session is
 pane and verified by launch directory/identity. Old reviewer thread
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is replaced; do not message it.
 
-Accepted developer tasks: TASK-001/002/003/004/005/007/008/009/010/017/019.
+Accepted developer tasks: TASK-001/002/003/004/005/007/008/009/010/017/019/023.
 Manager assessments TASK-020/021/022 are accepted with their stated limits;
 TASK-021 rejects the Codex inode candidate. Owner-approved CHANGE-004 permits
 scoped conditional common implementation, not native capability acceptance.
@@ -473,3 +474,7 @@ Corrected product `c9fedd3`/evidence `44a7ba3` submitted `bdb811e`; restarted re
 Owner reports reviewer stopped again and directs a simple harness-interaction implementation without overengineering. Manager checked actual pane %38: platform content warning stopped the review, not a project approval requirement. Saved round3 functional evidence shows missing ownership binding yields unknown check but permits worker start/message delivery without current activation verification. Existing reviewer was asked to finalize this concrete finding and stop exploratory expansion; developer notified to apply the required binding consistently with a focused regression. Root engineering instructions now record owner's scope clarification directly, without another change document. Required ownership/timeouts/uncertainty/history behavior remains; no broader authentication infrastructure or threat model is added.
 
 TASK-013 future scope is simplified to the actual native plugin-to-Core bridge and normal lifecycle/regression acceptance, using existing native APIs/owned pipes and approved contract. The prior expanded origin-probe plan is preserved in Git and superseded by owner's scope clarification. No new broker/credential store/auth framework or hostile-code research; actual native context/immutable owner binding and required uncertainty/history protections still apply.
+
+## TASK-023 acceptance and owner stop-cleanup clarification
+
+Reviewer accepted TASK-023 at `0f93f87` (product `d87f564`):1408 independent macOS/Linux ARM checks and distribution verification, all three findings closed, no native capability acceptance. Owner clarified manual stop as system-wide garbage collection of our old watcher/timer processes from inactive/restarted sessions. Existing stop handles a selected target and still reads its registration first; manager is clarifying public invocation choice while assessing reuse of worker proofs/process enumeration. No background daemon/central registry or extra authentication work. Developer was notified at the clean TASK-013 source-only boundary; no native launch underway.
