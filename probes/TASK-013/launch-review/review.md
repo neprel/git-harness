@@ -186,3 +186,37 @@ new turn/fresh activation/label, stale callback refusal and normal lifecycle.
 TASK-013 remains assigned/incomplete; CHANGE-006 is separately owner-approved,
 not implemented/accepted by this check. Reviewer checks ended/native slot clear;
 no product/spec edits and AGENTS.md/LICENSE/peer changes preserved.
+
+## Saved-resume controller preflight after two fixture failures
+
+Developer requested source/type/flow inspection before another bounded repeat.
+Controller inspected SHA256
+`47803253cc10c90049eb38aa705ea22b20ac78059d75de1ef06fc274fdcfa620`.
+This is a preflight only, not native execution or resume acceptance.
+
+No further definite assertion/API type error identified. Verified against exact
+3a86674 imports that ActivationKey has `token`, EnrollmentRequest/state and
+EventKind/Role names exist, stop_workers accepts expected_enrollment/adapters,
+and Client.export accepts the cursor used. Compiled source in memory without
+executing it. The earlier `view_token` attribute is absent. Inspected remaining
+message/export prefix checks, timer schedule/start/read/stop and stale cleanup
+against product signatures/behavior; first timer tick is one hour, not immediate.
+The generated provider hook separately requires the resumed request to contain
+both original and appended text, rather than treating rendered text alone as a
+resume oracle. Exact old/new descriptor SID/label/token and view process checks
+precede append; after append, exact original SID's official export must contain
+the ordered old/new messages and preserved original prefix. Native status and
+service cleanup remain bounded/unforced on success. Existing failure capsules
+must stay preserved and cannot establish new-turn/stale-cleanup success.
+
+The corrected readiness uses actual session route plus old rendered context and
+Build under the existing timeout, rather than home-screen placeholder. Its route
+predicate currently accepts any session; subsequent same-SID descriptor and exact
+SID exported appended-turn assertions prevent that alone from causing a false
+resume pass. A direct matching SID route assertion would be clearer, but is not
+a newly required product check or evidence of a product defect.
+
+Source preflight does not guarantee a pass in the real native client. No timeout
+relaxation, product change, extra campaign or inferred support. The already
+coordinated bounded fixture repeat remains separate from CHANGE-006. All source
+checks ended; reviewer holds no native slot.

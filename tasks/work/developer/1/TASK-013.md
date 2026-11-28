@@ -831,3 +831,17 @@ verify_activation unchanged. [Assessment/control](../../../../probes/TASK-013/la
 No native/full/Linux/buildclaim; single coordinated actualsavedresume oracle
 stillneeded. TASKwork/incomplete; CHANGE006 separate. Checksended/nativeclear;
 no product/spec edit, owner/peerchanges preserved.
+
+### Normal-resume native fixture failures preserved
+
+Exact3a866 native first run passed initialexit0/livebackend/preview0, then fixture incorrectly waited home-only prompt on resumed screen. Fixture-only readiness repeat reached same-SID resumed session/new descriptor, then failed on controller's nonexistent ActivationKey.view_token attribute (actual field token). Both exact capsules/results preserved under launch/normal-resume-{first,second}-exact.py and native-normal-resume[-second]/; unforcedcleanup/service-stop0/containersremoved. No newturn/stalecleanup/fullresume claim. Controller token field corrected locally and remaining attributes checked against actual types; request coordinated fixture assessment before any further native repeat. Product unchanged/nativeclear.
+
+### Native saved-resume controller preflight, reviewer/1
+
+After two preserved fixturefailures, inspected correctedcontroller SHA47803253
+source/types/remainingflow against exact3a86674: token/cleanup/export signatures,
+orderedprefix/newturn, providercontext, freshbinding and timerstalecleanup controls.
+No further definiteAPI/assertionerror found; in-memorycompile/importintrospection
+passes. [Preflight](../../../../probes/TASK-013/launch-review/review.md).
+NOT nativeexecution/resumeacceptance; priorfailures remainpartial, no productedit/
+timeoutrelaxation/campaign. Reviewerchecksended/nativeclear; CHANGE006 separate.
