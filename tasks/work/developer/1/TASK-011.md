@@ -409,3 +409,11 @@ candidate supported; titletruncated/Readyinsufficient correctlyqualified.
 [Assessment](../../../../probes/TASK-011/embedded-review/assessment.md).
 ManagerONEprivateobservation exactpreflight pending frozenfixture+isolatedtmux
 availabilitymetadata; no nativeexec/productedit/dependency/default/capabilityclaim.
+
+### Footer observation tmux prerequisite, developer/1
+
+Manager authorized one boundedfooter/unsentdraft observation after metadata+
+exactpreflight. Metadata-only fresh51image has NOtmux executable inknownPATH;
+no tmux/nativeinvocation/socketentry, driver0/networknone/no mounts/rm. [Boundary and minimuminfrastructure option](../../../../probes/TASK-011/footer-tmux-metadata-findings.md).
+No nativeobservation/newpackage/imagebuild/product/default/config change.
+Manager notified before any test-only infrastructure addition; nativeclear.

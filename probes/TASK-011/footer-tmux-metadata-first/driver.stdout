@@ -1,0 +1,7 @@
+{
+  "scope": "isolated image file metadata only",
+  "native_invocations": 0,
+  "tmux_invocations": 0,
+  "tmux": null,
+  "tmp_tmux_entries": []
+}

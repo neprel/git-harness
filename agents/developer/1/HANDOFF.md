@@ -975,3 +975,15 @@ A-B-A stillopen. Document proposes exactlyoneprivateTUIrendering/dummyunsentdraf
 observation only aftermanagercoordination/exactpreflight; no native runauthorized
 by sourcefinding. Existingisolatedtmux availability/audit needed, no hosttmux/new
 packageassumption. Manager assessment pending; resourcesclear/rootfilespreserved.
+
+## Footer observation infrastructure boundary
+
+Manager authorized exactlyONE nativefooter/fullSID+knownUNSENTUnicode draft
+observation after metadata andoriginalreviewerexactpreflight. Firstaccepted51
+metadata check findsNOtmux executable underknownPATH/no /tmp/tmux-*; native0/
+tmux0/driver0/no mounts/networknone/rm. Evidence footer-tmux-metadata-first/,
+script ae59a39b; findings explains minimumtest-only derivativeimage option,
+not approved or built. No hosttmux fallback/newpackage/default/productchange.
+Reportto manager before infrastructureaddition. Observation notexecuted; native
+clear. Narrow sourcecheckpointaad4da6 verified16sourceblobs; rootlisting filename
+collisionclarified separately withrootrecapture/sameimmutableblobs. Ownerfileskept.

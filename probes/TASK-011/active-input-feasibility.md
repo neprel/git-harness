@@ -126,3 +126,10 @@ settings during config. A reviewed supported terminal route would use the existi
 TmuxTransport foreground/process/pane checks and pre/post-paste verify callback,
 not a harness-specific tmux implementation or common API addition. Existing
 private metadata/history/config work remains separable within its approved scope.
+
+Directory provenance clarification: active-input-root-directory.json lists tui/src;
+active-input-tui-directory.json lists its tui/ child. The first local root listing
+used the same filename as that child and was overwritten during collection before
+commit. Root listing was recaptured at the same immutable commit and its top-level
+blob IDs rechecked against the source manifest. No source bytes or conclusions
+changed; the child listing remains unchanged.
