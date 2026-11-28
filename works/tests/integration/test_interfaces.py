@@ -1,5 +1,6 @@
 """Test-only fake harness, exercised through the public typed interfaces."""
 
+import sys
 from argparse import ArgumentParser, Namespace
 from dataclasses import replace
 from importlib import resources
@@ -110,7 +111,13 @@ def test_new_command_and_harness_need_only_explicit_registry_entries(monkeypatch
 def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
     adapter = HARNESSES[name]
     assert isinstance(adapter, Harness)
-    assert adapter.capabilities == Capabilities()
+    if name == "opencode" and sys.platform == "linux":
+        from git_harness.harnesses.base import Capability
+
+        assert adapter.capabilities.supported == frozenset({Capability.PROBE, Capability.CONFIGURE})
+        assert adapter.capabilities.activation_ownership
+    else:
+        assert adapter.capabilities == Capabilities()
     native = NativeSession(name, "synthetic", tmp_path)
     owner = RuntimeOwner("fox-a123", ProcessIdentity(123, 100.0), "runtime-token")
     requests = {
@@ -123,6 +130,8 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
         "configure": ConfigureRequest(tmp_path, tmp_path, {}, ("git-harness",)),
     }
     for method, request in requests.items():
+        if name == "opencode" and method in {"probe", "configure"}:
+            continue  # Implemented below the unchanged capability gate; tested separately.
         result = getattr(adapter, method)(request)
         assert isinstance(result, Unsupported)
         assert result.capability == method and "not implemented" in result.reason
@@ -130,10 +139,9 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
 
 @pytest.mark.parametrize("name,resource", [("opencode", "plugin.ts"), ("pi", "extension.ts")])
 def test_resources_are_package_relative_without_claiming_functionality(name, resource):
-    assert (
-        "Reserved"
-        in resources.files(f"git_harness.harnesses.{name}").joinpath(resource).read_text()
-    )
+    assert ("managed-opencode:v1" if name == "opencode" else "Reserved") in resources.files(
+        f"git_harness.harnesses.{name}"
+    ).joinpath(resource).read_text()
 
 
 def test_portable_tool_image_summary_values_have_explicit_content_types():

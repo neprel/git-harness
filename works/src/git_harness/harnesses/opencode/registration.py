@@ -38,6 +38,19 @@ from .api import Endpoint
 MAX_FRAME = 65536
 
 
+def prepare():
+    """Resolve once in the native launch cwd with the native startup environment."""
+    from ...defaults import DEFAULTS, Environment
+    from ...session import resolve_target
+
+    launch = Path.cwd().resolve()
+    target = resolve_target(
+        DEFAULTS.target, launch, Environment.from_environ(os.environ), create=True
+    )
+    print(json.dumps({"target": str(target.path), "launch_directory": str(launch)}))
+    return 0
+
+
 def _pairs(pairs):
     result = {}
     for key, value in pairs:
