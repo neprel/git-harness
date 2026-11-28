@@ -112,8 +112,10 @@ try:
     report['public_cli_real_writer_candidate_recovery_once']=True
     report['native_default_unknown_model_preserved']=True
     report['timestamp_loss_count']=2;report['infrastructure_provider_requests']=0
-    # Separate FILE, same exact imported native launch directory.
-    receiving=Target(launch/'receiving.json',launch)
+    # Separate storage parent, same exact imported native launch directory.
+    receiving_parent=root/'receiving-store';receiving_parent.mkdir()
+    receiving=Target(receiving_parent/'receiving.json',launch)
+    assert HistoryStore(receiving).index_path!=store.index_path
     env={**base,REGISTRATION:str(receiving.path)}
     pid,master=pty.fork()
     if pid==0:
@@ -126,6 +128,11 @@ try:
     assert data['harness']=='opencode' and data['opencode']['session_id']==sid
     assert enrolled.owner.key.process.pid==pid and enrolled.owner.key.launch_directory==str(launch)
     assert enrolled.owner.key.target==str(receiving.path)
+    from git_harness.session import native_session,resolve_target
+    from git_harness.defaults import Environment
+    selected_receiving=resolve_target(str(receiving.path),root,Environment.from_environ(base))
+    assert selected_receiving.launch_directory==receiving_parent
+    assert native_session(selected_receiving,data).launch_directory==launch
     assert verify(EnrollmentRequest(enrolled,'receiving-public-import',3)).state==ActivationState.CURRENT
     assert count()==0
     text='PUBLIC_WRITE_NEW_TURN'

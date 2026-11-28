@@ -1017,3 +1017,7 @@ receivingstorageparent while nativecwd staysimportedcwd; assert indexpathsdiffer
 and exactcapturedFILE/cwd/proof. No productstoragelayout/registry/guardchange.
 RemainingCLI writer/readinterrupt/observer/nativeSID/defaultmodel/newturn flow
 assessed; nativeoracle pendingcorrection. Checksended/nativeclear/no acceptance.
+
+### Public writer fixture storage correction
+
+Originalreviewer closes ef991 LinuxR1; nativepreflight finds fixture source/receiving files sameparent shareHistoryStore. Corrected receiver separateexisting receiving-store parent with actualimportednativecwd unchanged. Assert unequalindexes, exactkeyFILE/cwd, selectedFILE capturedcwdrestore. [Preflight](../../../../probes/TASK-013/public-write-review/round2-preflight.md). Initial b474/a424 frozen capsule unexecuted; corrected29da/controller eed30 uses sameef991/archive/wheel/child. Compile/exactimports/storeassertions pass; originalreviewer recheck before native. No product/storage/registry/guard change/fullclaim.
