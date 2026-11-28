@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from dataclasses import replace
+from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -84,6 +85,9 @@ def test_first_target_and_repeated_start_use_real_core_without_predecessor(start
     before = dict(request.environment)
     discovered = bridge.discover_start(request).session
     assert discovered.history_path == startup.rollout
+    from git_harness.harnesses.codex import read_context
+
+    assert read_context.home(discovered) == Path(startup.environment["CODEX_HOME"])
     assert discovered.owner.process.pid == os.getpid()
     target = Target(request.launch_directory / ".harness/agent.json", request.launch_directory)
     assert not target.path.exists()

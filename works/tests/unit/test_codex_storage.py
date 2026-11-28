@@ -390,3 +390,107 @@ def test_explicit_empty_codex_home_does_not_read_the_default_home(tmp_path):
     with pytest.raises(HistoryConflict):
         storage.native_home({"CODEX_HOME": "", "HOME": str(tmp_path / "private-home")})
     assert not (tmp_path / "private-home").exists()
+
+
+def test_captured_history_home_survives_environment_change_without_supplied_path(tmp_path):
+    from git_harness.harnesses.codex import read_context
+
+    source = request(tmp_path)
+    result = storage.materialize(source)
+    native = result.session
+    assert read_context.home(native) == storage.native_home(source.environment)
+    no_path = replace(native, history_path=None)
+    # A first read has captured this storage choice. Subsequent reads do not
+    # inspect even malformed ambient selectors, much less fall back to them.
+    read = storage.read(ReadHistoryRequest(no_path, 10), {"CODEX_HOME": "relative-and-wrong"})
+    assert read.session.history_path == native.history_path
+    assert read.session.history_context == native.history_context
+    assert read.projection == source.projection
+    assert len(read.events) == len(source.events)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("version", True),
+        ("version", 2),
+        ("client_version", "0.144.4"),
+        ("harness", "other"),
+        ("session_id", str(uuid4())),
+        ("launch_directory", "/other"),
+        ("home", "relative"),
+        ("home", "/tmp/../not-canonical"),
+        ("home", "\x00"),
+    ],
+)
+def test_bad_captured_origin_never_uses_valid_ambient_home(tmp_path, field, value):
+    native = storage.materialize(request(tmp_path)).session
+    context = json.loads(native.history_context)
+    context[field] = value
+    native = replace(native, history_context=json.dumps(context))
+    with pytest.raises(HistoryConflict):
+        storage.read(ReadHistoryRequest(native, 10), request(tmp_path).environment)
+
+
+@pytest.mark.parametrize("context", ["null", "[]", "{}", "not json", '{"version":1,"version":1}'])
+def test_malformed_origin_refuses_without_fallback(tmp_path, context):
+    native = storage.materialize(request(tmp_path)).session
+    with pytest.raises(HistoryConflict):
+        storage.read(
+            ReadHistoryRequest(replace(native, history_context=context), 10),
+            request(tmp_path).environment,
+        )
+
+
+def test_context_is_bound_to_original_source_and_cwd_not_runtime_authority(tmp_path):
+    native = storage.materialize(request(tmp_path)).session
+    assert native.owner is None and native.enrollment is None
+    for changed in (
+        replace(native, session_id=str(uuid4())),
+        replace(native, launch_directory=tmp_path / "other"),
+    ):
+        with pytest.raises(HistoryConflict):
+            storage.read(ReadHistoryRequest(changed, 10), request(tmp_path).environment)
+
+
+def test_missing_captured_origin_does_not_search_other_home(tmp_path):
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    # Rename the captured store out of the way; an unrelated valid home does not
+    # repair its missing import/index evidence.
+    captured = storage.native_home(source.environment)
+    captured.rename(captured.with_name("moved-away"))
+    environment = {"CODEX_HOME": str(tmp_path / "different-home")}
+    with pytest.raises(HistoryConflict):
+        storage.read(ReadHistoryRequest(replace(native, history_path=None), 10), environment)
+
+
+def test_context_home_alias_change_is_not_silently_followed(tmp_path):
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    captured = storage.native_home(source.environment)
+    moved = captured.with_name("moved-away")
+    captured.rename(moved)
+    captured.symlink_to(moved, target_is_directory=True)
+    with pytest.raises(HistoryConflict):
+        storage.read(ReadHistoryRequest(native, 10), source.environment)
+
+
+def test_context_encoder_refuses_another_harness_and_relative_launch(tmp_path):
+    from git_harness.harnesses.codex import read_context
+
+    native = storage.materialize(request(tmp_path)).session
+    with pytest.raises(HistoryConflict):
+        read_context.encode(replace(native, harness="other"), tmp_path)
+    with pytest.raises(HistoryConflict):
+        read_context.encode(replace(native, launch_directory=Path("relative")), tmp_path)
+
+
+@pytest.mark.parametrize("context", [1, b"{}", {}])
+def test_nonstring_context_is_not_an_ambient_read_request(tmp_path, context):
+    native = storage.materialize(request(tmp_path)).session
+    with pytest.raises(HistoryConflict):
+        storage.read(
+            ReadHistoryRequest(replace(native, history_context=context), 10),
+            request(tmp_path).environment,
+        )

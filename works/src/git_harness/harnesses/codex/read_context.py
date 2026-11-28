@@ -1,0 +1,54 @@
+"""Opaque native history location, bound to one SID/cwd/version, not runtime authority."""
+
+import json
+from pathlib import Path
+
+from ...history import HistoryConflict
+from .history import VERSION, _json, session_id
+
+
+def _path(value):
+    if not isinstance(value, str) or not value or "\0" in value:
+        raise HistoryConflict("Codex history origin has an invalid path")
+    path = Path(value)
+    if not path.is_absolute() or str(path.resolve()) != value:
+        raise HistoryConflict("Codex history origin path is not canonical")
+    return path
+
+
+def encode(native, home):
+    if native.harness != "codex":
+        raise HistoryConflict("Codex history origin identifies another harness")
+    record = {
+        "version": 1,
+        "harness": "codex",
+        "client_version": VERSION,
+        "session_id": session_id(native.session_id),
+        "launch_directory": str(_path(str(native.launch_directory))),
+        "home": str(_path(str(home))),
+    }
+    return json.dumps(record, sort_keys=True, separators=(",", ":"))
+
+
+def home(native):
+    """A known origin takes precedence. Malformed context never falls back to ambient HOME."""
+    try:
+        if not isinstance(native.history_context, str):
+            raise HistoryConflict("Codex history origin must be an opaque string")
+        record = _json(native.history_context)
+        if (
+            not isinstance(record, dict)
+            or set(record)
+            != {"version", "harness", "client_version", "session_id", "launch_directory", "home"}
+            or type(record["version"]) is not int
+            or record["version"] != 1
+            or record["harness"] != native.harness
+            or native.harness != "codex"
+            or record["client_version"] != VERSION
+            or session_id(record["session_id"]) != native.session_id
+            or _path(record["launch_directory"]) != native.launch_directory
+        ):
+            raise HistoryConflict("Codex history origin differs from the selected source")
+        return _path(record["home"])
+    except (OSError, ValueError, TypeError, RuntimeError) as error:
+        raise HistoryConflict("Codex history origin cannot be verified") from error

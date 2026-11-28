@@ -26,6 +26,7 @@ from pathlib import Path
 from ...history import HistoryConflict, ProjectionBoundary
 from ...session import NativeSession
 from ..base import MissingHistory, ReadHistoryResult, WriteHistoryResult
+from . import read_context
 from .history import VERSION, _json, decode, serialize, session_id
 
 
@@ -244,10 +245,14 @@ def read(request, environment):
     if native.harness != "codex":
         raise HistoryConflict("Codex history request identifies another harness")
     session_id(native.session_id)
-    home = native_home(environment)
+    home = (
+        read_context.home(native)
+        if native.history_context is not None
+        else native_home(environment)
+    )
     evidence = _sidecar(home, native.session_id)
     path = _locate(native, home, evidence, deadline)
-    resolved = replace(native, history_path=path)
+    resolved = replace(native, history_path=path, history_context=read_context.encode(native, home))
     try:
         with _regular_file(path) as stream:
             before = os.fstat(stream.fileno())

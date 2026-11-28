@@ -8,6 +8,7 @@ import hashlib
 import os
 import platform
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import psutil
@@ -18,6 +19,7 @@ from ...processes import ProcessIdentity
 from ...session import NativeSession, RuntimeOwner, Target, process_alive, register, resolve_target
 from ...validation import duration
 from ..base import DiscoverRequest, DiscoverResult
+from . import read_context
 from .adapter import Adapter
 from .history import VERSION, _json, session_id
 from .storage import _regular_file, _rollout_path, native_home
@@ -197,10 +199,11 @@ def _discover(request):
         selected_file(environment[REGISTRATION])
     if _snapshot(parent) != snapshot or process_alive(identity) is not True:
         raise uncertain()
+    native = NativeSession(
+        "codex", sid, cwd, history_path=path, owner=RuntimeOwner("", identity, "codex:" + sid)
+    )
     return DiscoverResult(
-        NativeSession(
-            "codex", sid, cwd, history_path=path, owner=RuntimeOwner("", identity, "codex:" + sid)
-        ),
+        replace(native, history_context=read_context.encode(native, home)),
         ("verified embedded TUI parent", "native rollout root", "fixed process/SID owner"),
     )
 
