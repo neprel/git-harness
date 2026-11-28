@@ -1170,3 +1170,16 @@ specsync/archive; checksended/nativeclear/ownerchangespreserved.
 ### Absent-backend startup source-only blocker assessment
 
 [Assessment](../../../../probes/TASK-013/backend-startup/source-findings.md)/source-manifest.json trace officialsessionexport→ServerConnection→ensure/start (notoffline), explicitservice.start officialmutation, nativeconfig env/profile implications. Coreguard/synchronize precedeAdapter.launch in sharedactual/previewprepare; no existingpureoperation starts onlyactualrun beforechecks. Minimumneed actual-run-only adapter-owned phase beforefirstnativeguard/read, ordinarypoststart proofs beforeTUI; sharedordering/interface decision requires scopedreview/ownerprocessifsubstantial. No productedit/unsupportedmissingbackend inference/newfield/registry. Macmetadataonly: lockedDarwinbinaryexists, Linuxpeercred gates/missingPythonpeerPID and mandatoryLinuxstraceaudit blockverifiedMaccampaign. No native/platformcall. Manager/reviewercoordination requested; TASK013work/incomplete, absentstartup/Mac/differentroutes/full018 remainopen.
+
+### Absent-backend startup ordering source assessment, reviewer/1
+
+5e74184 orderinggap/source4blobs verified; no existingoffline/currentinterface
+solution found. [Minimum candidate/alternatives/risks](../../../../probes/TASK-013/backend-startup-review/assessment.md):
+optionalactualrun START_BACKEND request reusesLaunchRequest+typedreferences+timeout,
+resultsetupackonly; selectedproof/lease/CAS beforemutation, allordinaryguards/read/
+prefixchecks afterward beforeTUI. Preview/read/probe/sync unchanged. Nativecaller+
+ServiceConfigoverlay mustmatch knownservicefile/DB BEFOREstart; poststartactual
+originproof; no speculativefields/unrelatedretainedprofilestart/guardbypass.
+Differentprofile/v1/absent-startup fullrequirements remainopen; substantialcommon
+operation/order needsmanager/ownerchangeprocess, not yetimplementationauthorized.
+Macmetadata notnativepeer/auditproof. No product/nativeedit/run/campaign; slotclear.
