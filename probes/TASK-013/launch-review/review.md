@@ -153,3 +153,36 @@ These native files belong to the existing selected-source evidence. No new
 native campaign or new owner policy is needed for this existing-behavior
 correction; substantial cold-origin proposal remains a separate owner decision.
 All reviewer source checks ended; native slot clear.
+
+## Normal saved resume: focused correction verification
+
+Exact product `3a86674a10825723d3feefa5687223c4cc1df582` independently assessed
+from isolated git archive; no correction requested. The seven-line addition
+follows fresh same-backend SID/cwd/activity validation, post-query backend
+PID/birth recheck and busy-first return. Only `process_alive(key.process) is False`
+and remaining budget allow the new offline result. Unknown/live witness paths
+and verify_activation remain unchanged. No backend-origin, persistence or
+CHANGE-006 implementation is introduced by this correction.
+
+357 independent macOS Python3.13 focused checks pass in17.29s. Command from exact
+snapshot works/: `uv run --locked --python 3.13 pytest tests/unit/test_opencode_witness.py tests/unit/test_opencode_api.py tests/unit/test_launch.py tests/unit/test_activation.py tests/integration/test_run_command.py tests/integration/test_launch_handoff.py --no-cov -q`.
+Changed witness source/test pass Ruff and format. Existing live endpoint-loss,
+CURRENT/REVOKED, send, handoff, duplicate-launch and all-retained guard cases in
+the selection pass. New matrix uses an actually exited child and actual process
+birth comparison; backend-exit during query and exhausted deadline remain unknown.
+
+Independently repeated immutablea184 control with only the changed witness test
+overlaid, explicit oldsrc PYTHONPATH and pre-pytest import-origin assertion:
+[Full old control](normal-resume-old-control.log) has exactly2 expected failures
+(dead/reused original view + inactive backend incorrectly unknown),8 preservation
+passes in1.22s. Both those cases pass in corrected source; busy/unknown/live and
+backend-change/deadline controls are preserved. No native source edits or mock
+replacement of the new branch itself were used.
+
+This verifies the focused activity correction only. No new native/full/Linux/
+build campaign ran. The already-coordinated single actual same-SID saved-resume
+oracle remains needed before a resume support claim: loaded previous context,
+new turn/fresh activation/label, stale callback refusal and normal lifecycle.
+TASK-013 remains assigned/incomplete; CHANGE-006 is separately owner-approved,
+not implemented/accepted by this check. Reviewer checks ended/native slot clear;
+no product/spec edits and AGENTS.md/LICENSE/peer changes preserved.

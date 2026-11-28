@@ -820,3 +820,14 @@ is NOT ownerapproval or implementationauthority. No product/native changes.
 ### Normal saved-resume activity correction submitted
 
 Product `3a86674` implements manager/reviewer coordinated existing-interface conjunction only.357 focused checks/Ruff/format pass; immutable olda184 control2 expectedfail/8 preservationpass. [Evidence](../../../../probes/TASK-013/launch/normal-resume-source.md). Original reviewer focused assessment requested before one same-SID native resume oracle; no public resume acceptance yet. Owner separately approved bounded CHANGE-006; implement it after this correction checkpoint/review, with no absent-backend startup or LaunchRequest extension.
+
+### Independent normal-resume activity correction, reviewer/1
+
+Exact3a86674 focusedverified/no correction.357 independentMac3.13 focusedchecks/
+Ruff/format pass; independently repeated immutablea184 control2expectedfailures
+(dead/reusedview idlebackend)/8preservationpasses. Busyfirst/postbackendidentity/
+positivedeath/deadline conjunction checked; unknown/liveendpointloss and
+verify_activation unchanged. [Assessment/control](../../../../probes/TASK-013/launch-review/review.md).
+No native/full/Linux/buildclaim; single coordinated actualsavedresume oracle
+stillneeded. TASKwork/incomplete; CHANGE006 separate. Checksended/nativeclear;
+no product/spec edit, owner/peerchanges preserved.
