@@ -1,0 +1,94 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-023/review-round3/reproduce-action-downgrade.py"
+    ],
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-023/reproduce-missing-owner-entry.py"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-023/reproduce-fifo-timeout.py"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/lint_workflows.py"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "build"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/verify_distribution.py"
+    ],
+    "exit": 0,
+    "expected": 0
+  }
+]

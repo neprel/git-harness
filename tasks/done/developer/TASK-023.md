@@ -15,7 +15,7 @@ depends_on: ["TASK-003", "TASK-004", "TASK-005", "TASK-009", "TASK-022"]
 ## Authorization and objective
 
 Owner approved reviewed CHANGE-004 with “confirm, go”. Implement the neutral
-shared foundation in works/ under the [approved contract](../../../../specs/changes/CHANGE-004-activation-ownership/CHANGE.md).
+shared foundation in works/ under the [approved contract](../../../specs/changes/CHANGE-004-activation-ownership/CHANGE.md).
 TASK-022 original negative assessments/revisions/readiness are preserved.
 One active implementation. TASK-011/012/013/014 remain incomplete at preserved
 checkpoints; they are not dependencies of this neutral foundation.
@@ -84,9 +84,9 @@ Legacy/default native capabilities remain unchanged and unsupported.
 1378 portable tests pass on macOS3.12.13 and Docker LinuxARM3.12.12; no skips,
 one deliberate native deselection. Actual branch85.6304%/85.8262%; Ruff/format,
 build and29 installed checks pass.106 focused tests pass. Wheel11 modules and
-sdist12 source/doc files match exact final bytes. [Evidence, commands and qualified limits](../../../../probes/TASK-023/findings.md),
-[verification](../../../../probes/TASK-023/verification.json),
-[product contract](../../../../works/docs/activation-ownership.md).
+sdist12 source/doc files match exact final bytes. [Evidence, commands and qualified limits](../../../probes/TASK-023/findings.md),
+[verification](../../../probes/TASK-023/verification.json),
+[product contract](../../../works/docs/activation-ownership.md).
 
 No native client/inference/user session access, dependency/pin/current-spec or
 built-in capability changes. All executor checks/containers ended. Root LICENSE
@@ -101,7 +101,7 @@ Review location: tasks/review/reviewer/1/TASK-023.md.
 Correction required at exacta07b4e1. R1 P2: blocking metadata open/read allows a
 FIFO at activation-intent.json or owners.json to hang recovery/check beyond the
 requested budget. Reproduced on Python3.12/3.13 with private0600 FIFOs;50ms calls
-need external1s kill/reap. [Concrete evidence and required correction](../../../../probes/TASK-023/review.md).
+need external1s kill/reap. [Concrete evidence and required correction](../../../probes/TASK-023/review.md).
 Independent1378 portable tests/Ruff pass, actual branch85.6303837%; existing
 tests miss R1. Submitted source/lock hashes and Linux provenance checked;
 independent Linux/build/distribution deferred until correction. Return to
@@ -120,8 +120,8 @@ Five real FIFO/descriptor-substitution/legacy regressions pass under external
 child guards with complete cleanup. Original reviewer reproduction no longer
 hangs; original failures preserved.123 focused/1383 full macOS+LinuxARM pass,
 actual branch85.6025/85.7981%, Ruff/format/build/29 installed checks pass.
-[Correction and exact evidence](../../../../probes/TASK-023/findings.md),
-[verification](../../../../probes/TASK-023/correction-r1/verification.json).
+[Correction and exact evidence](../../../probes/TASK-023/findings.md),
+[verification](../../../probes/TASK-023/correction-r1/verification.json).
 No native/capability/common-contract/pin/dependency changes; all executor checks
 and containers ended. Root LICENSE remains owner-modified/unstaged. Returned to original reviewer/1; independent acceptance remains required.
 Correction evidence checkpoint: 656d13f2980ea604f94189f4bba601dade73e94e.
@@ -133,7 +133,7 @@ and original reproduction pass without kills. New R2 P1 requires correction:
 missing current activation entry downgrades to legacy logical-offline guard,
 allowing B/new label while same process's retained A enrollment remains unknown.
 Intact-entry control correctly refuses; removing only that entry makes it pass.
-[Concrete reproduction and independent results](../../../../probes/TASK-023/review-round2/review.md).
+[Concrete reproduction and independent results](../../../probes/TASK-023/review-round2/review.md).
 Independent1383 macOS/LinuxARM passes and Ruff, actual branch85.6025/85.7981%;
 Linux container removed/no native clients. Build/distribution deferred for R2.
 Return to original developer/1, preserve original reviewer/history; no contract
@@ -151,8 +151,8 @@ avoid retained identities. Original reproduction refuses/preserves descriptor.
 
 166 focused/1405 full macOS+LinuxARM pass, no skips/one intentional native
 deselection, actual branch85.7972/85.9907%; lint/format/workflows/build/29dist
-and11wheel/12sdist byte comparisons pass. [Correction, commands and limits](../../../../probes/TASK-023/correction-r2/README.md),
-[exact verification](../../../../probes/TASK-023/correction-r2/verification.json).
+and11wheel/12sdist byte comparisons pass. [Correction, commands and limits](../../../probes/TASK-023/correction-r2/README.md),
+[exact verification](../../../probes/TASK-023/correction-r2/verification.json).
 No native invocations/capability/pin/dependency/current-spec changes; all own
 checks/container ended. Root LICENSE preserved unstaged. Return to original
 reviewer/1 (verified restarted thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087),
@@ -169,7 +169,7 @@ correction verified, original reproduction refuses/preserves descriptor. R3 P1:
 optional adapter with lost activation/ledger but retained legacy owner can
 publish a worker and accept delivery while check reports unknown; no fresh
 activation verification occurs. Missing binding falls through None==None.
-[Concrete evidence and routine correction](../../../../probes/TASK-023/review-round3/review.md).
+[Concrete evidence and routine correction](../../../probes/TASK-023/review-round3/review.md).
 Independent1405 macOS/LinuxARM tests and Ruff/format pass; suites miss R3.
 Build/distribution deferred. Return to original developer/1 and original
 reviewer/1 after correction. No product/native/spec changes or owner approval
@@ -187,11 +187,24 @@ stops with typed worker refusal; regressions separately verify delivery.
 
 151 focused/1408 full macOS3.12.13+LinuxARM3.12.12 pass; no skips/one intentional
 native deselection, branch85.8469/86.0402%. Lint/format/workflows/build/29dist,
-11wheel/12sdist exact byte comparisons pass. [Correction, commands and limits](../../../../probes/TASK-023/correction-r3/README.md),
-[exact verification](../../../../probes/TASK-023/correction-r3/verification.json).
+11wheel/12sdist exact byte comparisons pass. [Correction, commands and limits](../../../probes/TASK-023/correction-r3/README.md),
+[exact verification](../../../probes/TASK-023/correction-r3/verification.json).
 All own checks/container ended; native0/no caps/pins/deps/current-spec changes.
 Owner LICENSE untouched/unstaged; original evidence preserved. Return to original
 reviewer/1 thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087, pending independent review.
 
 R3 evidence checkpointc17a74f414f872059d00940e36683a89f2a6be68.
 Corrected submission: tasks/review/reviewer/1/TASK-023.md.
+
+### Independent acceptance, reviewer/1, round 4
+
+Accepted exact `d87f5644b6f6529267c44810bf2019c545954fe7` / evidence `c17a74f`.
+Reviewer thread `01a220e2-cf30-7a21-bd3d-cc2b16bdf087`. R1/R2 remain fixed;
+R3 required-binding guard and worker/delivery loss regressions verified. Original
+reproductions now refuse safely; supported legacy and explicit user stop pass.
+Independent1408 macOS3.13/LinuxARM3.12 portable tests, Ruff/format/workflow lint,
+build/29 distribution checks and11wheel/12sdist source-byte comparisons pass.
+[Acceptance, criteria and evidence](../../../probes/TASK-023/review-round4/review.md).
+Only the neutral foundation is accepted; native adapters, admission/provenance/
+platform proof and TASK-018 remain incomplete. No native run/product/spec edit;
+owner LICENSE preserved. All earlier findings and history retained.
