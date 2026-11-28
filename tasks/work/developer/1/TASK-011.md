@@ -612,3 +612,25 @@ RealCorefirsttarget/repeatowner/liveotherSIDrefusal checked. No publicAdapter/
 mode/caps/manualinit/automaticlifecycle/nativehelper acceptance. Actualproduction
 key/installednativehooks pending; managerTWOproof requires exactfixturepreflight.
 No reviewer native/tmux/paidinference; resourceclear/task stayswork.
+
+### Captured history origin component verified and native fixture prepared, developer/1
+
+Product7097e33 corrected8434fb1 capturescanonicalhome/SID/cwd/version inexisting
+history_context onimport/read/verifieddiscovery; knownorigin winsambient changes,
+badcontext refuses/no fallback/no ownerauthority. Macinstalled /var aliasregression
+found/fixed withrealaliasregression; separatecorrectedproduct/testoraclealias
+failure preserved. [Findings/limits](../../../../probes/TASK-011/history-origin-findings.md).
+Final160focus/1982Mac3.13+1982LinuxARM3.12.12 portablePASS/5native deselections/
+no warnings; Ruff163format/workflows/build29dist/67runtimewheel+sdist exact/
+actualisolatedwheelchangedhomehistory+config/coldEndguardsPASS. [Verification](../../../../probes/TASK-011/history-origin-verification.json).
+Allchecks/containersended/native0/publicAdapterunchanged/bareCoreorigin integration
+stillgate. Originalreviewer scopedhistorycomponentassessment requested/taskwork.
+
+Manager's exactlyTWO explicitembeddedinstalledhelper nativeproof prepared on8434/
+aeb8wheel/image885. [Objective](../../../../probes/TASK-011/registration-native-objective.md),
+[exactmanifest](../../../../probes/TASK-011/registration-native-manifest.json) binds
+capsule23890ce9/controllerbe679172/recorder3d82a82c/generatore7c2324e/driver0683fc5c.
+ExistingCoretargetresolve/privateLaunchRequesthandoff, realnativeparent/key/Core
+PIDbirth+label/newprocesssavedSID, selectiveinstalledhooks, normalquit/audit/End
+bothrefusals+unchangedCorebytes. No nativeexecution beforeoriginalreviewer exact
+preflight; no publicdefault/caps/tmux/nativequeue/automaticlifecycle claim.

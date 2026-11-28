@@ -1089,3 +1089,36 @@ Modecleanupdecision.md (actualfilename codex-mode-cleanup-decision.md) concretef
 Reviewer sourcedecisionassessment agreesretaincurrentdefaults andcontinueprivate
 separablework. Native remainsgateduntilmanager/objectiveexactpreflight.
 OwnerrootAGENTS/LICENSE unstagedpreserved. Currentpeeridentitiesunchanged.
+
+## Current history origin verified; two-helper native exactpreflight pending
+
+Originalreviewer acceptedprivatea7ba0dc component, review registration-review/.
+Manager nowauthorizes EXACTLYTWO explicitembedded installedhelper new/resume
+observations, ONLYafteroriginalreviewer exactfixturepreflight. No newownerpermission
+needed/no executionyet. Existingpins/image885/driver0683 remain; no publicmode/
+caps/nativequeue/tmux/newframework/automaticlifecycle claim. RepeatedsameTUIStart
+remains syntheticqualified, no extraactualcallbacks/launches.
+
+Independenthistoryorigin product7097e33/correction8434fb110e28beb5154f5f92f8528827898133d1:
+read_context.py existingopaquecontext canonicalhome+SID/cwd/version, captureonread/
+import/verifieddiscovery, savedorigin overridesambient andbadcontext nofallback.
+BareCoredescriptor losesdiscoveryoptionalcontext; actualpublicrouting stillgate,
+no locator-asruntimeauthority. InitialactualMacwheel /var alias regressionfixed
+bycanonicalcapture/resolvedcallercompare+regression; secondscriptassertionalias
+error fixed no runtimechange; bothfailedlogs retained. Final160focused/1982Mac3.13+
+1982LinuxARM3.12.12 portablePASS/5native deselections/no warnings; Ruff163format/
+workflows/build29dist/67runtimewheel+sdist exact/actualisolatedwheelhistorychanged
+home+config/coldEndguardsPASS. Allchecks/containersended/native0. See history-origin-
+verification.json/findings/package-check.py. Componentreviewrequested/taskstayswork.
+Wheel aeb8d009bd7e892b2c1057113fa2e86364601b16fc3422c32c0425efa1d4a816.
+
+Preparedregistration-native-objective.md +manifest source8434/capsule23890ce96475f5/
+controllerbe679172/recorder3d82a82c/generatore7c2324e/driver0683fc5c/final885. Existing
+Core resolve_target→LaunchRequest→privateproductionkey; exactactualCoreownerlabel/
+newprocesssavedSID andEndbothguardrefusals+unchangedbytes. InstalledPythonbuilder
+HOME/.codex/hooks.json preservesuserrecorder/idempotency; testonlyhelperstderr
+redirection. Actualnativeparentproductionkeys onlyrecorder; no secrets/provider
+bodies. Normal /quit/root65/22perview/driver120; auditpositive/denial first/cleanup
+always/no retry. Native executionrequiresoriginalreviewer manifestexactclear.
+Reproductioncommandinobjective; destination native-registration-helper-first
+notcreatedyet. RootownerAGENTS/LICENSE remainunstaged/unmodified bydeveloper.

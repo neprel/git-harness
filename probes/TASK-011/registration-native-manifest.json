@@ -1,0 +1,14 @@
+{
+  "source_revision": "8434fb110e28beb5154f5f92f8528827898133d1",
+  "archive_sha256": "0328291a9bbf7c1e5cd866d30b166778d6fd7051103cae35e0832f1e2c67649b",
+  "wheel_sha256": "aeb8d009bd7e892b2c1057113fa2e86364601b16fc3422c32c0425efa1d4a816",
+  "controller_sha256": "be679172db4b4f64098fce68f7e268a3373bebc0566d027eed7590b1ac8b87e0",
+  "hook_sha256": "3d82a82c238ca8d12c4da64c459c7365e41b0ebd7b37b541e3e83efb87de4863",
+  "script_sha256": "23890ce96475f500ad9c108e1bcf19c8c940ecd84bab91d28a65c6a8f2ac96f1",
+  "image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+  "driver_sha256": "0683fc5c0a9d13bee3150bde4d6b16c967d8a5c4d00bcf71f2f6f81abca9b723",
+  "generator_sha256": "e7c2324ec74602bbfb79a25d11ed412c0785325bc2575dabe35dc917a9b340b3",
+  "native_execution_authorized_only_after_exact_preflight": true,
+  "launches": 2,
+  "native_executed": false
+}

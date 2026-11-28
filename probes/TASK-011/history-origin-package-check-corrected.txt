@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-011/history-origin-package-check.py", line 56, in <module>
+    assert completed.returncode == 0, completed.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Installed 7 packages in 9ms
+Traceback (most recent call last):
+  File "<string>", line 29, in <module>
+    assert read_context.home(read.session)==work/"codex-home"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
