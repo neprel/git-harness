@@ -1,0 +1,157 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-history-n_mkw025/source.tar",
+      "fdded308b6cfbaf71f6157cfd58099bfde458970",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "2deea8f7d9dfabcb3e20db0a2efca5cd7fda96bfa35a85f18374940826c4f7ec"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-history-n_mkw025/source.tar",
+      "2deea8f7d9dfabcb3e20db0a2efca5cd7fda96bfa35a85f18374940826c4f7ec:/tmp/source.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "2deea8f7d9dfabcb3e20db0a2efca5cd7fda96bfa35a85f18374940826c4f7ec",
+      "tar",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "2deea8f7d9dfabcb3e20db0a2efca5cd7fda96bfa35a85f18374940826c4f7ec"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "2deea8f7d9dfabcb3e20db0a2efca5cd7fda96bfa35a85f18374940826c4f7ec",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "2deea8f7d9dfabcb3e20db0a2efca5cd7fda96bfa35a85f18374940826c4f7ec",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "--junitxml=/tmp/junit.xml"
+    ],
+    "exit": 1,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "2deea8f7d9dfabcb3e20db0a2efca5cd7fda96bfa35a85f18374940826c4f7ec"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

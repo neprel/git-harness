@@ -724,3 +724,33 @@ coordinated approval. Current native proof uses normal directory target.
 Owner AGENTS/LICENSE preserved;006 remains approved nextqueued, no scope jump.
 Request original reviewer01a220e2-cf30-7a21-bd3d-cc2b16bdf087 component assessment,
 keep own native paused while they replay; current013 source work may continue.
+
+## Current TASK-013 checkpoint, 2026-11-28
+
+Current developer thread01a21d03-3f19-7911-80e5-44e8b2cc77cd, manager
+01a21d03-2e07-7d80-91ac-a4ee0cfc3481, verified current reviewer
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Old reviewer01a21d03-4eaa is replaced;
+never message it. Owner root AGENTS.md/LICENSE remain unstaged dirty.
+
+TASK-013 sole active work, incomplete in tasks/work/developer/1/TASK-013.md.
+Reference correction508f999 independently resolvedc2a36a6, preserving strict
+new invocation context and exact descriptor-bound captured inspection. Helper
+endpoint-loss correction51b352f independently resolved0a30abe. Current public
+registration/config/probe checkpoint42e71ab:1457 Mac/Linux passes,29 dist,54
+packagefiles exact nativewheel/source. Installed native final3TUIs/9checks,
+regular/nested/customnames, provider0/all exits0/audit/cleanup pass. Evidence
+probes/TASK-013/public-wiring/findings.md. First native fixture import failure
+preserved failed; second873524d5 pass distinct from final42e71ab. All executor
+checks and containers ended; native resource clear; original reviewer component
+assessment next. No task move or full acceptance.
+
+Continue current013 toward actual public SEND and later launch/history/native
+acceptance; do not stop at private/component checkpoints or jump006 prematurely.
+Manager/reviewer clarified exactSID+actual receipt with fresh same immutable
+CURRENT proof immediately before/after bounded nativecall underCoretargetlock
+is sufficient when native retirement is monotonic. Changed/lost postproof or
+ambiguousreceipt yieldsUNCERTAIN/no retry/fallback. No new Corelabel nativewire
+field, broker or contract. Public Linux flags currentlyPROBE/CONFIGURE only;
+macOS/ordinary discovery/SEND/run/history remain unsupported. TASK-018/fullmatrix
+open,006 queued with own-log policy approved. No new agents/threads, inference,
+publishing or owner LICENSE/AGENTS edits.

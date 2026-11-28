@@ -443,3 +443,19 @@ No further scoped correction requested; previous full/native evidence retains
 its exact revision qualifiers. No new native/full/build campaign/product edit.
 TASK-013 stayswork/incomplete; public/native capability acceptance separate.
 AGENTS.md/LICENSE and peer changes preserved.
+
+### Installed public registration/probe checkpoint, developer/1, 2026-11-28
+
+Product42e71ab56cc5415d98b438f04505b0320caf0923 wires owning-package config/resources
+and fresh public probe on Linux2.0.23. Actual installed wheel: three regular/nested
+TUIs, custom non-JSON FILE, nine alias checks0, normal exits/backend alive, deadview
+unknown5, explicitstop0/server0/provider0; exact final audit/denial/cleanup pass.
+Required captured sync-before-stop attempt has ordinary failure-order regression;
+no native quit-await/history durability claim.1457 Mac/Linux tests, actualbranch
+85.3615/85.5762%, lint/workflow/build/29dist;54 packagefiles matchwheel/sdist/native.
+[Evidence/reproduction/limits](../../../../probes/TASK-013/public-wiring/findings.md).
+First fixture-import native failure remains failed;873524d5 pass stays separate.
+Original reviewer assesses scoped component. Task remains incomplete/work; no
+SEND/run/history/macOS/full native acceptance. Next approved native SEND work
+uses exact SID/actual receipt with fresh pre/post immutable current proof under
+Corelock; no new public fields, native auth payload or broker required.
