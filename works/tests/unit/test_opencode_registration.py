@@ -20,10 +20,17 @@ def bridge(workspace, processes, monkeypatch):
     child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
     process = psutil.Process(child.pid)
     parent = SimpleNamespace(
-        pid=child.pid, create_time=process.create_time, exe=lambda: "/opt/opencode"
+        pid=child.pid,
+        create_time=process.create_time,
+        exe=lambda: "/opt/opencode",
+        uids=lambda: SimpleNamespace(real=os.getuid()),
     )
     monkeypatch.setattr(
-        service, "psutil", SimpleNamespace(Process=lambda: SimpleNamespace(parent=lambda: parent))
+        service,
+        "psutil",
+        SimpleNamespace(
+            Process=lambda pid=None: parent if pid else SimpleNamespace(parent=lambda: parent)
+        ),
     )
     monkeypatch.setattr(service, "sys", SimpleNamespace(platform="linux"))
     context = {
@@ -33,6 +40,9 @@ def bridge(workspace, processes, monkeypatch):
         "session_id": "A",
         "token": "token-A",
         "setup": "setup-A",
+        "endpoint": "/tmp/synthetic-view.sock",
+        "backend_pid": child.pid,
+        "url": "http://127.0.0.1:12345",
     }
 
     class NativeState:

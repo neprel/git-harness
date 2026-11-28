@@ -33,6 +33,7 @@ from ...activation import (
 from ...processes import ProcessIdentity, stop_workers
 from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
 from .adapter import Adapter
+from .api import Endpoint
 
 MAX_FRAME = 65536
 
@@ -170,8 +171,23 @@ def run(pipe):
         process,
         context["token"],
     )
+    backend = psutil.Process(context["backend_pid"])
+    if Path(backend.exe()).name != "opencode" or backend.uids().real != os.getuid():
+        raise uncertain("OpenCode backend process is unverified")
+    Endpoint(context["url"])
+    identity = json.dumps(
+        {
+            "version": 1,
+            "setup": context["setup"],
+            "endpoint": context["endpoint"],
+            "backend": asdict(ProcessIdentity(backend.pid, backend.create_time())),
+            "url": context["url"],
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    )
     invocation = ActivationInvocation(
-        key, ResponderIdentity(process, key.boot, key.namespace, context["setup"]), uuid.uuid4().hex
+        key, ResponderIdentity(process, key.boot, key.namespace, identity), uuid.uuid4().hex
     )
     adapter = RegistrationAdapter(pipe, invocation)
     if start["operation"] == "init":
@@ -179,6 +195,7 @@ def run(pipe):
             "opencode",
             key.session_id,
             target.launch_directory,
+            endpoints={"url": context["url"]},
             owner=RuntimeOwner("", process, "native-pending"),
             invocation=invocation,
         )
