@@ -99,3 +99,15 @@ three815 passes and failed first run, retain the new pytest evidence before the
 disposable container is removed, and keep existing pin/mock/audit/timeouts. No
 whole-suite rerun/new scenario or runtime change is needed. The exact first failed
 line remains unknown and the correction remains runtime-unverified until replay.
+
+### Targeted cold capsule verification
+
+Independently decoded native-cold-test-recheck.py capsule58e161bc011507f0e47be1694cf2f8dc78bc412769ba4c330c327d80ad9ad7e9.
+Archive22b19484 equals git archivecf5b591 works/.github workflows byte-for-byte;
+wheel9622ece1 matches all62 current runtime blobs. Script selects exactly
+tests/native/test_opencode.py::test_cold_history_and_core_resume and retains
+100s invoke/120s driver bounds, same foundation/positive audit/mock/pin behavior.
+It exports pytest stdout/stderr/JUnit and retained cold-case evidence before rm.
+No replay of the three passing cases or runtime mutation is embedded. No additional
+source blocker; original developer may execute the already manager-coordinated
+single failed-case validation. Reviewer checks ended/native clear; no native run.
