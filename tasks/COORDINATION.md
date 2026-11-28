@@ -331,3 +331,7 @@ The initial -s0 inference was invalid because a later -s256 overrode it; correct
 ## TASK-018 interim trace-option review, 2026-11-28
 
 Foundation35c8e36 and evidence82ac539 pass exact-module synthetic control (module60a77e...,25 transparent final argvs, zero payload strings, expanded socket metadata, both-family later-external mixed arrays rejected), plus40 focused/1084 portable checks. Native reuse authorized under original audit/denial rules after manager review. Original reviewer is asked for an interim TASK-018 infrastructure assessment, not full task acceptance. Driver source23e4660 plus exact new-module overlay is explicitly qualified; no raw evidence relabel. TASK-013 continues and native support remains unclaimed.
+
+## TASK-018 interim audit-option review verified, 2026-11-28
+
+Original reviewer verdict `e3a6304` independently verifies foundation35c8e36/evidence82ac539,40 focused tests and exact-script Linux arm64 replay. Module overlay/provenance,25 effective option calls, payload suppression/full socket arrays and all negative/positive controls pass; no correction requested. Report: `probes/TASK-018/audit-options-review/review.md`. This closes only the infrastructure snapshot review; full TASK-018/native/hosted/all-route acceptance remains open. TASK-013 standalone native2.0.23 fixed-loopback probe passes with observed provider trace and source-verified models-fetch disable; TUI/plugin/queue/lifecycle work remains in progress with no capability claim.
