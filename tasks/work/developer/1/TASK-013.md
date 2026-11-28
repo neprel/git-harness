@@ -945,3 +945,11 @@ guaranteedpass/full006/013 acceptance/productedit; finiteexistingtimeouts/slotcl
 ### Bounded native fixture preflight complete
 
 Originalreviewer verified corrected190ef source and controller/child signatures/callflow; latest explicit fixture/test-model childdelta assessed. R1wheel rebuilt,59runtime files match190ef;29distribution checks pass, capsule compiles and snapshot hashes match. Prepared exactcapsule native-history-context.py; no actual native run yet. Single coordinated oracle next; no publicWRITE/fullchange claim.
+
+### CHANGE-006 first native capsule bootstrap failure
+
+Exact190ef first capsule failed before installedcontroller/TUI/backend/model setup: raw imagePython imported product session.atomic_json for a probe counter before dependencies were installed, raising missingnamer. Only nativeversion/isolation/auditcontrols executed; no runtime/restart/import claim. [Failed artifact](../../../../probes/TASK-013/history-context/native-first/report.json), first-exact.py/first-snapshot.json preserved; containerremoved/nativeclear. Replace only fixture counter with stdlib atomicwrite and test that bootstrap boundary before coordinatedrepeat; product unchanged.
+
+### Exact-image no-client bootstrap smoke complete
+
+[Evidence](../../../../probes/TASK-013/history-context/bootstrap-findings.md): stdlibatomic counter correction passes raw/concurrent check and fullcapsule Python/installeddependency/controller+child startup in exactimage;0nativeclients/0provider requests/containerremoved. Two smoke-only path/overbroadguard failures preserved. Product190/wheel/source unchanged; originalreviewer fixturecheck requested before corrected bounded nativeoracle, no nativeorigin/import claim.

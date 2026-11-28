@@ -25,16 +25,26 @@ prefix=prefix.replace('from tests.support.offline_provider import offline_provid
 hook=r""" original_chat=Handler._chat
  context_seen=[]
  new_turns=[]
- from git_harness.session import atomic_json
+ import os,tempfile,threading
+ counter_lock=threading.Lock()
+ def counter_record(path,value):
+  descriptor,name=tempfile.mkstemp(prefix='.'+path.name+'.',dir=path.parent)
+  try:
+   with os.fdopen(descriptor,'w') as stream:json.dump(value,stream)
+   os.replace(name,path)
+  finally:
+   try:os.unlink(name)
+   except FileNotFoundError:pass
  def counted_chat(self,request,step,sequence):
   encoded=json.dumps(request)
   relevant='ORIGIN_CONTEXT_NEW_TURN' in encoded
-  context_seen.append(relevant and 'ORIGIN_CONTEXT_INPUT' in encoded)
-  new_turns.append(relevant)
-  atomic_json(out/'provider-count.json',{'requests':len(self.server.requests),'new_turn_requests':sum(new_turns),'unrelated_requests':len(self.server.requests)-sum(new_turns),'new_turn_has_imported_context':any(context_seen)})
+  with counter_lock:
+   context_seen.append(relevant and 'ORIGIN_CONTEXT_INPUT' in encoded)
+   new_turns.append(relevant)
+   counter_record(out/'provider-count.json',{'requests':len(new_turns),'new_turn_requests':sum(new_turns),'unrelated_requests':len(new_turns)-sum(new_turns),'new_turn_has_imported_context':any(context_seen)})
   if relevant:
    import time
-   atomic_json(out/'provider-busy.json',{'held_fixed_turn':True})
+   counter_record(out/'provider-busy.json',{'held_fixed_turn':True})
    deadline=time.monotonic()+12
    while not Path('/tmp/context-release').exists() and time.monotonic()<deadline:time.sleep(.02)
    assert Path('/tmp/context-release').exists(),'owned fixed-response release missing'
@@ -55,6 +65,7 @@ script+=r'''
   report['wheel_sha256']=WHEEL_SHA
   result=invoke('native-history-context',[str(installed/'bin/python'),'-I','/tmp/context-controller.py',client],timeout=100)
   report['provider_context']=json.loads((out/'provider-count.json').read_text())
+  assert report['provider_context']['requests']==len(provider.requests)
   report['provider_requests']=len(provider.requests);report['provider_rejections']=provider.rejections;provider.assert_clean()
   assert 3 <= len(provider.requests) <= 8
   report['controller']=json.loads((out/'controller.json').read_text())
