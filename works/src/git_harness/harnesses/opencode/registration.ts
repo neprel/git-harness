@@ -163,7 +163,7 @@ export function registration(context: Plugin.Context, options: Options) {
               view!.enrollment = frozen(enrollment)
             const exact = recognized && same(view!.enrollment, enrollment)
             reply = { challenge: request.challenge, enrollment,
-              state: exact ? (isCurrent(view!) ? "current" : "revoked") : "unknown" }
+              state: exact && endpointCurrent() ? (isCurrent(view!) ? "current" : "revoked") : "unknown" }
           } else throw Error("unknown OpenCode helper request")
           child.stdin.write(JSON.stringify(reply) + "\n")
           await child.stdin.flush()
