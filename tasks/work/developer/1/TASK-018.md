@@ -117,3 +117,14 @@ checks pass. Native reuse is authorized after manager inspection of this actual
 module proof, under unchanged audit rules; native-provider runs must themselves
 show expected loopback connections. Record interim findings under probes/TASK-018/
 and here without moving/accepting the incomplete full native/all-route task.
+
+### Interim audit-option verdict, reviewer/1, 2026-11-28
+
+Verified foundation35c8e36/evidence82ac539; no correction requested. Independent
+40 focused tests and exact-script Linux arm64 replay pass. Exact module overlay
+hash/provenance and25 effective -v/-s0 invocations verified. Payload bytes remain
+hidden while full message arrays, actual external/DNS rejection, mixed-batch
+later-external rejection and positive-preflight failure checks remain effective.
+[Independent findings and raw replay](../../../../probes/TASK-018/audit-options-review/review.md).
+Task remains assigned/open: no full native/hosted/all-route acceptance or adapter
+support claim. No native client or paid inference used; container removed.
