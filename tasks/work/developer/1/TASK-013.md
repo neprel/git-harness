@@ -736,3 +736,7 @@ exactintent/childassociation/publishedproof under targetlock, no mismatchbypass;
 parentpoll-only approach must address immediateA-to-B race. Unknown/duplicate/
 nativeexit protections preserved. Genericrepro/correction not yet independently
 verified. No product/spec edit/nativecampaign/fullacceptance; ownerchanges intact.
+
+### Completed launch-intent correction submitted for focused assessment
+
+Product `a184b55` retires only the exact positively completed spawn intent synchronously under the target lock, with parent fallback and exact child-exit CAS cleanup.239 focused launch/handoff/activation checks and Ruff/format pass; immutable old-source control has4 expected failures/11 preservation passes. [Evidence](../../../../probes/TASK-013/launch-retirement/findings.md). No new native/full campaign claimed; request original reviewer assessment before one same-controller live-read native repeat. TASK-013 stays work/incomplete.
