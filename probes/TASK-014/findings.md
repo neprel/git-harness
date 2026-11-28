@@ -312,3 +312,16 @@ tests/Ruff, actual branch86.80248007085916%. Reproduce from works/: `uv run
 Image91efc293/source archive4c7b271d..., no network/mounts/native invocations;
 container removed. Exact commands/runtime/source hashes in
 history-correction-linux/report.json and commands.json.
+
+## Remaining discovery source boundary
+
+While original reviewer owns corrected-component native replay, source-only
+discovery inspection is recorded in discovery-source.json with exact0.80.6 file
+hashes. Actual resource-loader delegates package resolution; package-manager
+uses cwd/.pi for project extensions and project-trust gating. Its ancestor skill
+search is separate and does not prove ancestor extension loading. Loader accepts
+symlink extension entries, and docs describe explicit -e as a temporary CLI
+resource, with auto-discovered paths recommended for reload. Native initial
+project discovery is observed; nested role no-link, explicit -e and symlink
+behavior remain untested. No nested acceptance/configuration behavior is claimed.
+No product code or native execution accompanies this source-only observation.
