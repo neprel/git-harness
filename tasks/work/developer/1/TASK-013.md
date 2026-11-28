@@ -1166,3 +1166,7 @@ bothTUI0/samebackend/service0/provider3infra0/audit/removal inspected.
 NO independentnative/full/buildrepeat; prior212independent/executor1650 sourcequalified.
 Absentbackend/Mac/differentharnessroutes/full013/018 open. Taskwork/incomplete/no
 specsync/archive; checksended/nativeclear/ownerchangespreserved.
+
+### Absent-backend startup source-only blocker assessment
+
+[Assessment](../../../../probes/TASK-013/backend-startup/source-findings.md)/source-manifest.json trace officialsessionexport→ServerConnection→ensure/start (notoffline), explicitservice.start officialmutation, nativeconfig env/profile implications. Coreguard/synchronize precedeAdapter.launch in sharedactual/previewprepare; no existingpureoperation starts onlyactualrun beforechecks. Minimumneed actual-run-only adapter-owned phase beforefirstnativeguard/read, ordinarypoststart proofs beforeTUI; sharedordering/interface decision requires scopedreview/ownerprocessifsubstantial. No productedit/unsupportedmissingbackend inference/newfield/registry. Macmetadataonly: lockedDarwinbinaryexists, Linuxpeercred gates/missingPythonpeerPID and mandatoryLinuxstraceaudit blockverifiedMaccampaign. No native/platformcall. Manager/reviewercoordination requested; TASK013work/incomplete, absentstartup/Mac/differentroutes/full018 remainopen.
