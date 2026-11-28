@@ -574,3 +574,14 @@ Freshprocesspolicy agrees conservativeoneSID/no firsttargetpredecessor/unpaired
 Endrefusal+stopattempt/no unguardedfallback; automaticlifecycle remainsopen. No
 publicsafe_terminal/caps/mode/hookprotocol/taskacceptance; no reviewer native/
 tmux/paidinference, resourceclear. Earlierfailures/findings preserved.
+
+### Mode/cleanup decision source assessment, reviewer/1
+
+[Assessment](../../../../probes/TASK-011/terminal-review/review.md) inspectsprivate
+a7ba0dc withoutcomponentacceptance pendingexecutor submission. Decisionbrief
+accuratelytrades fixedno-daemon versusqueue/terminal/End gaps; retaincurrent
+default recommendation consistent. No cheaperalreadyverifiedmanagedassociation
+closeswholepath; metadata/footer remainusefulseparatefacts. Unpairedrefusal safe
+partialbehavior, explicitstop/gc notautomaticlifecyclepass. Actualinstalledhelper/
+selection/config/new-resume+lazyStart behavior need scopedproof/preflight; no
+newframework/broadpromptcampaign/nativeexec/mode/caps/cleanupwaiver approval.

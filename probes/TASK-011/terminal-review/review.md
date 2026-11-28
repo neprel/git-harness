@@ -49,3 +49,40 @@ existing config/history/owner boundaries under manager scope. Public terminal
 admission needs independently verified native process/SID, whole supported input
 state and existing shared pre/post-paste checks. No new framework or broad native
 campaign is required or authorized by this review. Prior findings remain intact.
+
+## Mode/cleanup decision source assessment
+
+Manager requested source assessment of codex-mode-cleanup-decision.md alongside
+private a7ba0dc before its executor verification submission. No full component
+verdict is issued here. Private configuration.py/registration.py are inspected;
+public adapter remains unchanged. Candidate recognizes only pinned Linux ARM
+explicit no-daemon new/resume forms, directly verifies native parent and rollout,
+uses existing register, and unpaired End deterministically refuses both guards.
+It does not already implement the proposed fixed launch argument.
+
+The decision brief accurately describes the material trade: a fixed no-daemon
+argument would avoid the unproved reused-daemon association, but remove ordinary
+local native queue and leave terminal admission and automatic End pairing open.
+It is a substantial launch-behavior choice, not native support acceptance. Its
+present recommendation to retain defaults is consistent with current authority;
+there is no need to ask the owner merely to continue private/config/history work.
+If a later mode proposal is presented, preserve these costs explicitly in the
+substantial-change workflow. A mode decision cannot silently waive automatic
+lifecycle acceptance or enable safe_terminal from visible-line parsing.
+
+No cheaper already-verified native association closes the whole route: managed
+readonly backend metadata is useful but not invoking-TUI/Core selection proof;
+current footer identifies the displayed SID, not a historical End receipt. This
+is a statement about established evidence, not universal interface absence.
+Leaving unpaired cleanup unsupported/refused is the cheapest safe behavior now;
+explicit stop/gc remains available but does not complete the missing automatic
+lifecycle requirement. Continue separable implementation, rather than making a
+new generation framework or repeating parser/prompt observations.
+
+Before public integration the actual helper must be checked at its installed
+invocation, normal native config discovery/trust, selected-file transport and
+new/resume behavior. The known lazy Start timing is not solved merely by changing
+mode; verify the actual first-init behavior in that specific helper proof. No
+additional broad native campaign is prescribed. Exact helper source/evidence
+review awaits executor submission; specific native proof still needs preflight.
+No public mode/capability or automatic-cleanup exception approved, native0.
