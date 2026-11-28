@@ -451,6 +451,8 @@ def verify(adapter, enrollment: Enrollment, budget: Budget, *, enroll=False) -> 
 
 def require_current(target, data, adapter, timeout):
     enrollment = binding(target, data)
+    if enrollment is None and supported(adapter):
+        raise uncertain("required activation binding is missing")
     if (
         enrollment is not None
         and verify(adapter, enrollment, Budget(timeout)) != ActivationState.CURRENT

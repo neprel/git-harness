@@ -1624,3 +1624,49 @@ def test_declared_optional_predecessor_cannot_downgrade_after_complete_metadata_
         not (target.runtime_directory / "owners.json").exists()
         and not service.intent_path(target).exists()
     )
+
+
+@pytest.mark.parametrize("loss", ["legacy-shape", "owner-file", "empty-map"])
+def test_missing_required_binding_blocks_workers_and_delivery(activation, loss):
+    from git_harness.delivery import DeliveryStatus, deliver
+    from git_harness.processes import WorkerSpec, read_workers, worker
+
+    target, adapter, native = activation
+    current = native()
+    data = register(target, adapter, current)
+    adapter.states[current.invocation.key] = ActivationState.UNKNOWN
+    path = target.runtime_directory / "owners.json"
+    raw = json.loads(path.read_text())
+    owner, alive = session.registered_owner(target, data)
+    assert alive is True
+    if loss == "legacy-shape":
+        entry = raw["entries"][session._digest(data)]
+        session.atomic_json(
+            path, {session._digest(data): {k: v for k, v in entry.items() if k != "activation"}}
+        )
+    elif loss == "owner-file":
+        path.unlink()
+    else:
+        session.atomic_json(path, {})
+    before = target.path.read_bytes(), path.read_bytes() if path.exists() else None
+    assert session.check_registration(target, {"fake": adapter}, 1)["available"] is None
+    requests = len(adapter.requests)
+    spec = WorkerSpec(
+        target,
+        "timers",
+        owner,
+        {"every": 60},
+        ("git-harness", "timer", "--every", "1m"),
+    )
+    initialized = []
+    with (
+        pytest.raises(GitHarnessError),
+        worker(spec, lambda: initialized.append(True), adapters={"fake": adapter}),
+    ):
+        pytest.fail("missing activation binding published a worker")
+    assert not initialized and not read_workers(target, "timers")
+    assert (
+        deliver(target, "state-loss-test", {"fake": adapter}, 1).status == DeliveryStatus.UNCERTAIN
+    )
+    assert not adapter.sent and len(adapter.requests) == requests
+    assert before == (target.path.read_bytes(), path.read_bytes() if path.exists() else None)
