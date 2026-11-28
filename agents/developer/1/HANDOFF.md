@@ -796,3 +796,32 @@ Current next boundary is source-only absent-backend startup assessment5e74184434
 ## Owner-steered startup reassessment supersedes generic-phase necessity
 
 CHANGE-007 remains UNAPPROVED and is under manager revision/reassessment. Owner explicitly required rereading session-migrate. Current official main==pinfefb7190 (gitlsremote, APIrate403fallback). conversion.py already provides scoped --standalone cold export/import/reexport/coldresume with stdio child lease/cleanup; original blanket claim newSTART_BACKEND necessary was incomplete and retracted. Sourcecopies/MIT/provenance session-migrate-reread/, concretecandidate appended existing backend-startup/source-findings.md at9ca19/fd560/49b78, reviewer backend-startup-review/reuse-first-candidate.md. Next proposed007 rewrite should favor same existing read/write methods + normalnativeforegroundlifecycle, FIRSTguard negative classification only exactknown ended/revoked view/backend plus positively missing/dead namedmanagedreplacement (not collapseddiscoverundefined, not temporaryhelperactivity, no all-client census). Preserve allknownrefs/currentunknown/v1/memory bounds. Strictpreview needs ReadHistoryRequest.dry_run propagatedexistingSyncRequest; native scopedinitialization mkdir/WAL/migrations is not universally no-change. Prefer SAME existing opaque origin/cwd/cursor/projection receipt shape with verified CLI/receivingprofile+actualstorage provenance, no newfields/kind necessary yet. GenericCLIerror notMissingHistory; coldabsence needspositiveprovenproof. Manager willrewrite007 then seekownerdecision; no productcode/nativecampaign authorized. Earlier verifiedbf3/publicwriter/1650/native sameCore restore remain unchanged. RootownerAGENTS/LICENSE preserved/nativeclear.
+
+## Approved reuse-first CHANGE007 corrected source and pending native oracle
+
+Owner explicitly approved revised CHANGE007 (подтверждаю), superseding earlier
+unapproved/START_BACKEND notes above. Implemented own adapter scoped native CLI
+reuse, no runtime session-migrate dependency, existingopaque receipt/read/write,
+strict ReadHistoryRequest.dry_run, per-known-reference negativebackend proof.
+Sourcee781603 corrected97f02dc after reviewer R1WAL/R2budget; source631e098 adds
+private constructor default deriving SyncRequest.dry_run. Manager authorized
+PRIVATE actual-final-read override while canonical preview/noimport remains.
+No new public flags/startoperation/profilefields/framework.
+
+631e098 final1676 Mac/LinuxARM pass, Mac90.53combined/Linux85.3493actualbranch,
+228focused, Ruff142format/workflow/build/29dist pass. Exact62runtime files wheel
+9622ece1/sourcearchivea4326b64; implementation/verification.json. Prior97 full
+7ctorfailures and e781 oldcontrol R1/R2 fail preserved in implementation/.
+Test-only cleanup readiness nowfinite5s then .05s measuredcommandtimeout;
+productiontimeouts unchanged. Component correction independently sourcechecked
+by originalreviewer, TASK013/full018 remain incomplete.
+
+Evidence/fixturefreeze1f0b142: backend-startup/implementation/{native-controller.py,
+cold-child.py,generate-native.py,native-manifest.json}; root native-cold-history.py
+capsule7ac6ccf6/controller643a1bce exact631wheel. Originalreviewer finalimmutable
+preflight pending. No CHANGE007 nativeexecution yet; native resource CLEAR.
+Allownportable/package checks complete. Fivecoldsteps then actualsameSID Core
+resume; explicitfixture-only source forimportcandidate/recovery, notcrossharness
+acceptance. Samepinnedimage/client/foundation/audit/invoke100/outer120 unchanged.
+Do not run until finalpreflight response. Source of truthTASK013 stayswork.
+OwnerrootAGENTS/LICENSE dirty unstaged; preserve. No newagents/threads/paid/publish.
