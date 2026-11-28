@@ -145,6 +145,9 @@ and new launch/write target context remain strict. Source reads use captured cwd
 independently of caller path spelling. Preserve old absent-context proof behavior;
 new extended private proofs need not be readable by older strict binaries. Preserve
 optional activation proof/rollback data when updating this existing proof store.
+Origin validation is not a new precondition for owner_from_entry, registered_owner,
+explicit user stop or stop --gc. Those operations retain their existing owner and
+worker identity requirements independently of optional history-origin metadata.
 
 The legacy one-SID-per-live-owner rule stays. Different live SID replacement
 remains refused; returning to a SID is not a fresh optional activation epoch.
