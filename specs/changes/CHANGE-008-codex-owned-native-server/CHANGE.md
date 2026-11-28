@@ -54,13 +54,15 @@ Direct user-native launches retain their own native mode and documented support.
 
 ## Registration and native delivery
 
-Register before the first user/model turn. On the fresh owned endpoint, verify
+Support idle registration without requiring a first user/model turn. On the fresh owned endpoint, verify
 native executable, process birth, peer, version/home and exactly one loaded
 direct-input root with expected cwd and requested SID on resume. Ambiguity refuses;
-do not create another thread or send an initialization prompt to manufacture ID.
+do not create a throwaway thread or send an initialization prompt to manufacture ID.
 Call the existing registration service and capture its returned original receipt
 once. Existing native SessionStart may remain idempotent; its lazy timing is not
 the bootstrap proof. A fresh process/resume gets the normal new owner label.
+This is not a promised atomic input barrier against a user typing immediately;
+do not invent a terminal relay merely to enforce such a barrier.
 
 Explicitly permit optional codex.socket in the current registration schema for
 this verified native Unix endpoint, using the existing Core socket persistence.
@@ -93,8 +95,43 @@ Reuse accepted native history/storage code, captured home and existing opaque
 history_context/prefix receipts. An RPC endpoint is not proof that a native file
 has no other writer; keep required known-writer checks and native writer locking.
 Do not add a global process census or infer origin from unrelated caller settings.
-If a necessary cold/bare-descriptor origin input cannot be recovered with existing
-context, identify the exact missing data before adding any persisted fields.
+
+## Durable origin using existing ownership proof
+
+Without enabled history, or after first/final checkpoint failure, the public
+descriptor and current RuntimeOwner do not retain the captured native home or
+launch cwd. Looking at the later caller's HOME is not recovery. Extend the existing
+descriptor-keyed owners.json proof with an optional bounded native_contexts map;
+do not add another registry, private-origin file or NativeSession target field.
+
+The map associated with the currently selected descriptor proof has at most one
+saved-SID slot per harness. Capture canonical registration target, harness/SID,
+actual native launch directory, existing opaque history_context, needed existing
+native endpoints and the originating descriptor/RuntimeOwner/boot binding. Reuse
+existing identity fields rather than inventing another ownership token. Exact
+serialized shape is checked against these required data before implementation;
+no additional profile/configuration fields are reserved for future use.
+
+Capture under the existing registration lock and proof-before-descriptor
+publication boundary. Carry former slots only from the previously CURRENT exact
+descriptor proof and only while their SID matches the saved public harness record.
+Never promote an unpublished orphan proof by scanning old records for a SID.
+Replacing a saved SID still requires existing old-writer checks; this metadata
+does not remove still-required enrollment, checkpoint or writer evidence.
+
+Restore current NativeSession cwd/context only from its exact validated descriptor
+proof. For former saved SIDs, retained_native_sessions supplies the validated
+captured slot, including after harness switching clears an obsolete socket and
+when no history index exists. Shared history must preserve captured non-null
+context rather than overwrite it with an absent checkpoint. The common layer
+validates generic identity/canonical paths but never parses native history_context.
+
+Missing, mismatched or disagreeing required context is unknown, with no ambient
+home fallback or current-owner repair. Existing selected enrollment validation
+and new launch/write target context remain strict. Source reads use captured cwd
+independently of caller path spelling. Preserve old absent-context proof behavior;
+new extended private proofs need not be readable by older strict binaries. Preserve
+optional activation proof/rollback data when updating this existing proof store.
 
 The legacy one-SID-per-live-owner rule stays. Different live SID replacement
 remains refused; returning to a SID is not a fresh optional activation epoch.
@@ -113,6 +150,11 @@ the existing pinned isolated Linux mock-provider foundation to verify:
   new turn whose fixed provider request includes the earlier context.
 - Original-receipt cleanup, changed/newer owner refusal, sync-failure-to-stop
   behavior, normal native drain and bounded startup/error/interrupt cleanup.
+- Disabled history and failed checkpoints still preserve exact origin after
+  server death and harness switches; wrong caller home/alias cannot redirect it.
+  Missing/invalid selected proof and unpublished orphan context cannot be repaired
+  from retained metadata. Verify old proof compatibility and existing activation
+  transaction preservation, including registration interruption boundaries.
 - Existing portable/build/package gates, installed resources/config preservation
   and promoted reusable native tests for supported behavior.
 
