@@ -32,6 +32,29 @@ Implement TUI plugin lifecycle, API transport and official history transfer.
 
 - [ ] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
 
+## Current executor acceptance map
+
+This is an execution map for independent review, not self-acceptance. Historical
+component records below retain their original source/failure qualifications.
+
+| Criterion | Verified implementation/evidence | Remaining scope |
+|---|---|---|
+| Resumed session and exact target | [Launch](../../../../probes/TASK-013/launch/findings.md), [normal resume](../../../../probes/TASK-013/launch/normal-resume-findings.md), [cold Core resume](../../../../probes/TASK-013/backend-startup/implementation/findings.md) | Cold component assessment pending. |
+| Queue, no probe/send service launch | [Installed idle/busy/retired receipt checks](../../../../probes/TASK-013/send/findings.md), [independent review](../../../../probes/TASK-013/send-review/review.md) | No new gap identified by executor. |
+| Native import/export and resume | [Public import recovery](../../../../probes/TASK-013/public-write/findings.md), [native absence restore](../../../../probes/TASK-013/missing-history/restore-findings.md), [cold export/import/resume](../../../../probes/TASK-013/backend-startup/implementation/findings.md) | Actual different-harness routes belong to TASK-015; not claimed here. |
+| Cleanup and nested discovery | [Public wiring](../../../../probes/TASK-013/public-wiring/findings.md), [nested/default/custom launch cases](../../../../probes/TASK-013/launch/cases-findings.md), [send retirement](../../../../probes/TASK-013/send/findings.md) | Native TUI quit may not await callback; explicit stop/reconcile limitation documented. |
+| Root/child policy and unrelated root retirement | [Native root family](../../../../probes/TASK-013/root-family/findings.md), [corrected unresolved ancestry](../../../../probes/TASK-013/root-family-r1/findings.md), [independent correction review](../../../../probes/TASK-013/root-family-review/round2/review.md) | No new gap identified by executor. |
+| Harness methods and package boundary | Linux capabilities PROBE/CONFIGURE/SEND/LAUNCH/READ_HISTORY/WRITE_HISTORY; adapter-local native logic, exact62 runtime source/wheel checks | Shell discovery without owned plugin channel is explicitly unsupported; macOS native capability is not advertised. |
+| Unit/synthetic regressions | Final631e0981676 Mac/Linux tests, branch floor met, lint/build/29distribution checks; [verification](../../../../probes/TASK-013/backend-startup/implementation/verification.json) | No required portable skip; one deliberate native deselection. |
+| Pinned native acceptance tests | Actual installed pinned lifecycle/delivery/history oracles above use local mock provider and verified isolation | Reusable works/tests/native acceptance nodes are not yet promoted: acceptance.json clients is empty, only pinned-version test exists. Coordinate this task criterion with TASK-018 before full submission. |
+
+FEATURE-011 R7/R8 requires macOS native verification before advertising that
+support; optional local smoke is not a Linux task acceptance prerequisite.
+macOS remains an explicit unsupported/local verification gate, without waiving
+support or release requirements. TASK-015 owns all-route integration and depends
+on this task; all-route completion is not an invented dependency of TASK-013.
+No paid inference or user credentials/configuration are used in any native proof.
+
 ## Execution
 
 Assigned by manager/1 as next independent implementation after TASK-012 completes current error-boundary/final verification and commits an immutable clean evidence checkpoint. Dependencies TASK-001/TASK-004/TASK-009/TASK-010 are accepted; TASK-011/TASK-012 remain incomplete and are not dependencies. Keep one implementation active. Verify exact pinned OpenCode v2 CLI/plugin/API and public source against TASK-001 evidence; do not confuse legacy opencode-ai schema or observed newer installed client with the pin. Keep native logic/plugin/resources/history inside its package, preserve license provenance and use official export/import (no direct database writes). Prove active route, resume/session switch, actual dispose/cleanup versus server remaining alive, nested discovery, bounded queued delivery and no service launch during probe/send. Use private pinned-client mock-provider fixtures with mandatory positive child syscall audit, external denial and cleanup; no user state, inference, trust bypass or guessed socket/path/body. Full native evidence and unsupported boundaries remain explicit. Any verified extension-owned runtime generation contract requires concrete evidence and manager coordination before common edits; do not reuse falsified inode authority, timestamp identity or current-owner callback guesses. Record probes/TASK-013/ and submit original reviewer/1 only after criteria verified. TASK-006 policy/TASK-018 stay open; preserve owner LICENSE and prior adapter checkpoints.

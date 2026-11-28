@@ -50,7 +50,14 @@ verified running managed service through the official import API and exact
 readback. Installed public CLI import, interrupted candidate recovery and a
 receiving native TUI with prior context plus one new turn are verified with a
 synthetic source. This is not a native cross-harness Core migration result.
-Startup without a matching backend and macOS integration remain unfinished.
+After normal backend stop, installed Core run is verified to resume the same SID
+and context, then accept a new turn under a fresh activation. Actual cold history
+uses bounded native standalone CLI helpers for the exact saved persistent database
+only after known backends and named replacements are positively absent or ended.
+The ordinary foreground client starts its normal replacement managed service.
+Cold import and interrupted candidate recovery are verified with a synthetic
+source; native cross-harness routes remain separate work. macOS native support
+is not advertised and retains its local verification gate.
 On the verified running backend, the exact native session-not-found response
 can attest missing history after health/origin checks. Public sync restores a
 validated canonical copy to a fresh SID, and repeat sync reuses it. Core same-harness
@@ -61,7 +68,10 @@ Managed bindings retain a noncredential native service-file/effective-database
 origin. History reads and activity checks can reconnect to an already-running
 replacement only after its actual process/profile/database and native SID/prefix
 match. In-memory context requires the exact original live instance; older bindings
-without an origin remain live-only. Probe/read/preview do not start a service.
+without an origin remain live-only. Probe and send do not start a service.
+Strict previews refuse required cold initialization before invoking the CLI;
+actual cold history leaves no persistent managed service or scoped helper.
+Conflicting receiving profile/database settings remain uncertain.
 Messages keep their original backend instance binding. Backend credentials come
 fresh from the verified native process/profile and stay in memory; registration
 and ownership records contain no credential.
