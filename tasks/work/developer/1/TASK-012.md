@@ -769,3 +769,13 @@ unchanged81 runtime/wheel/driver/probe/wire/image, attempts0/removal0).
 The newly approved second Core case is NOT STARTED (actual attempts0). Cleared
 27fa263 snapshot remains preserved; first failed2c34751 is the only actual Core
 case so far. Request original-reviewer minimal DELTA clearance, no new scope.
+
+### Minimal helper-membership delta clearance, reviewer/1
+
+7aee3b4/readinessda1db reviewedONLYdelta vs27fa/faaf: helperPIDmustalreadybeobserved
+Coretree member/exactbirth beforetrack; foreign400/null twofocusedfakesPASS.
+ControllerGit/compile/SHAb1b35c22 verified; Native0rawGit/commands0/runtime81/rm0,
+source-wheel-image-driver-probe-wire unchanged. [Record](../../../../probes/TASK-012/owned-native-review/review.md).
+Same existingmanagerconditional ONEcase2views/1USER+1knownTITLE/2modelcalls/1fresh
+1htimer/85+<=5TOTAL90/103/115 clearedforEXACTnewcontroller. No broadrecheck/native
+byreviewer/newscope/budget/cap/taskaccept. Oldsnapshot/failure preserved/importOPEN.

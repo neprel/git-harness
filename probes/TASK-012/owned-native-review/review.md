@@ -165,3 +165,24 @@ inference. Return ANY outcome/raw/capture omissions/exits/timer/copy-before-rm
 truthfully. No automatic retry, model/view/budget increase, product/capability/
 whole-task/import-success claim. Prior failure init outcome remains unknown;
 reviewer native/Docker0. Basic import inactivity still required and OPEN.
+
+## Minimal membership delta cleared:7aee3b4/readinessda1db7f
+
+Reviewed only the controller guard delta from accepted27fa263: runtime-text helper
+PID must already be in the observed owned-tree map with the exact captured birth
+before track can add/refresh it. Unobserved PID/null birth cannot widen cleanup.
+Owner-to-pane proof and all existing public observations/input/waits stay intact.
+Independent two focused regressions (foreign birth400/null) PASS; previous full
+preflight/fakes remain applicable. No broad recheck/native campaign.
+
+Changed controller matches committed7aee3b4, compiles, SHAb1b35c22. Native0 readiness
+raw Git bytes/commands0/runtime81/rm0 verified; runtime/sourcec1/wheel11a449/image456/
+driver9bd50/probe3d46/wirebb1c/support archive unchanged. Readiness attempts0 and
+executor's unstarted second-case record preserved; no native execution by reviewer.
+
+Exact delta accepted for the SAME existing manager-conditional ONEcase scope:
+2Coreviews/1USER+1knownTITLE=2model calls/ONEfresh1htimer/85work+<=5cleanup total90/
+103audit/115exec. Priorfaaf8 source snapshot preserved but superseded for actual
+execution by this new controller. No product/scope/budget/protocol/authority change,
+no retry or capability/task/import acceptance. Return any actual raw outcome with
+truthful capture/cleanup and copy-before-rm. Basic import inactivity remains OPEN.
