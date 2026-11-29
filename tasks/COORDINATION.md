@@ -22,6 +22,14 @@ owner approval is pending, so the current four-harness matrix is unchanged.
 TASK-014 remains the sole active implementation. Existing acceptance/archives and
 review history remain intact. No product changes or native experiments in this audit.
 
+## TASK-014 titled-parent corrected single execution
+
+Result-r1 failed registration before any model call; evidence/cleanup preserved.
+Reviewer accepted private startup correction2eda79b and exact9477dc4 wheel preflight
+(42fakes/7hashes/91files). Manager authorizes one fresh result-r2 invocation with
+wheel9f282fef, unchanged two-TUI/max3MAIN/zeroAUX/one3600s timer/private Linux Docker
+scope. No automatic retry, additional feature or native acceptance claim.
+
 ## TASK-014 corrected-package single execution
 
 Initial case stopped before any Pi/model invocation: private verifier sorted Path
