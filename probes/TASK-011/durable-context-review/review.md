@@ -61,3 +61,27 @@ help/version only in fresh private Linux Docker, no owner-home mounts/state and
 local mock APIs only. This review ran no Codex/Claude native client at all; macOS
 work above is portable/fake only. Root AGENTS.md/LICENSE and peer source edits
 remain untouched. Both independent test runs and the Linux container are finished.
+
+## R1 corrected re-review
+
+Product92af425/evidenced35e44c independently closes R1. Scoped durable-context
+component accepted; earlier finding and failed reproduction above remain preserved.
+The only runtime change compares the slot boot with the matching retained
+enrollment's exact key.boot before attaching context. The source adds no field,
+token, locator or authority mechanism and leaves worker-stop behavior unchanged.
+
+Independent exact snapshot /tmp/git-harness-review-TASK-011-92af425/works:
+locked uv/Python3.13; native_contexts, activation, activation_io, session, launch
+and the original byte-identical reviewer reproduction:241 pass in4.61s. The
+original repro now passes, as does the new product regression including explicit
+and original-receipt stop independence. Ruff on changed session/test files passes.
+All tests use synthetic/literal Python processes; Codex/Claude native0, owner
+home/config untouched and all test children exited.
+
+Per the manager's focused gate for this two-line runtime correction, no full
+matrix or distribution rebuild repeated. The independently passing2046 Mac/Linux
+matrix and package bytes above remain specifically b6a3cd4; they are not relabeled
+as92af425 or as verification of the unrelated live RPC draft. Public adapter,
+wrapper/native queue/native composition/default support and whole TASK011 remain
+unaccepted. Future native checks require source review and exact preflight in
+fresh private Linux Docker only, without owner-home mounts or paid inference.

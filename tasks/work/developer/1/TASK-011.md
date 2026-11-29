@@ -903,3 +903,14 @@ RuffPASS; durable-context-R1 logs/findings updated. Prior2046matrix/package rema
 b6aqualified; permanagerfocusedgate sufficient narrowfix. No newfield/token/
 framework/native, Codexqueue draftexcludedfromcorrection. Returnoriginalreviewer;
 continueapprovedsupervisor/queue workaftercheckpoint. LinuxDockerONLYnativepolicy.
+
+### Durable context R1 re-review, reviewer/1
+
+92af425/d35e44c independentlyclosesR1; scoped durablecontextcomponentaccepted.
+Exactexistingboot comparison addedbefore retainedenrollment attach, no newfields/
+authority. Isolated3.13:241nativecontexts/activation/activationIO/session/launch/
+originalbyteexactreviewerrepro checksPASS4.61s/RuffPASS. [Verdict](../../../../probes/TASK-011/durable-context-review/review.md).
+Originalfailurepreserved; prior2046Mac/Linux+package evidence remainsb6a3only,
+notrelabeledcorrectedsource/RPCdraft. Reviewer nativeCodexClaude0/portablefakes
+only/allchildrenended; nativeLinuxDockerpolicyapplied. No wrapper/queue/native
+composition/default/caps/fulltaskacceptance.
