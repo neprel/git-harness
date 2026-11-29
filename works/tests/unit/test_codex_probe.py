@@ -75,7 +75,6 @@ def owned(workspace, monkeypatch):
         "0",
         "0",
         "0",
-        "1",
         "/dev/tty-test",
         native.endpoints["tmux_socket"],
     ]

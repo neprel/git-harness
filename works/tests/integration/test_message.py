@@ -222,7 +222,11 @@ def test_stateful_tmux_prompt_verifies_expected_pasted_input(
         if operation == "load-buffer":
             buffer.append(data)
         elif operation == "paste-buffer":
-            prompt["text"] = buffer[-1]
+            assert "-r" in arguments and "-p" not in arguments
+            assert buffer[-1].startswith("\x1b[200~") and buffer[-1].endswith("\x1b[201~")
+            # The synthetic receiving composer consumes the framing protocol;
+            # its editable input contains the original message only.
+            prompt["text"] = buffer[-1][6:-6]
             if transition == "malformed":
                 recipient.path.write_text("{")
             elif transition == "unrelated-input":
