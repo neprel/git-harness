@@ -1,0 +1,28 @@
+{
+  "native_harness_invocations": 0,
+  "literal_python_children": 1,
+  "tty": "/dev/pts/0",
+  "inside": {
+    "inside_tcgetpgrp": 34,
+    "inside_pgrp": 34
+  },
+  "child_pid": 34,
+  "child_birth": 1795964420.06,
+  "child_terminal": "/dev/pts/0",
+  "observer_terminal": null,
+  "child_pgrp": 34,
+  "observer_tcgetpgrp_error": {
+    "errno": 25,
+    "name": "ENOTTY"
+  },
+  "proc_stat": {
+    "pgrp": 34,
+    "session": 34,
+    "tty_nr": 34816,
+    "tpgid": 34,
+    "start_ticks": "34414506"
+  },
+  "actual_common_foreground": false,
+  "result": "observed_not_native_acceptance",
+  "literal_child_reaped": true
+}

@@ -824,3 +824,14 @@ all other predicates pass. Child reaped/containerremoved/networknone/no mounts.
 Propose Linux known-PID proc-stat foreground proof preserving device/group/birth/
 ancestry/stability checks; no public API/dependency/harness branch or guard relaxation.
 Source implementation/review and new native scope must precede further acceptance.
+
+### Common foreground OS defect qualified, reviewer/1
+
+bb414b3 source/rawGit verified; independentprivateDocker/literalPython child34
+confirmsinsidepgrp=tcgetpgrp=proc tpgid34, outsideobserver ENOTTY25/common_foreground
+False despiteactualforeground. PrimaryLinuxAPI/proc docs checked. [Review/raw](../../../../probes/TASK-012/foreground-review/review.md).
+SufficientgenericLinux blocker, NOTproofalllaterClaude predicatespass. Manager
+minimalgenericPID/device/group/birth/ancestry/stability sourcefixscope appropriate;
+no unknown=&gt;safe, harnessbranch/API/deps/census/epoch. Needconcretesource/tests/OS
+review beforeanynativecase; no productedit/nativeharness byreviewer; literalchild/
+containerremoved. Priorfailures/import/task/capsOPEN.
