@@ -394,3 +394,16 @@ whole task remains assigned/incomplete. Accepted TASK-004 history unchanged.
 Manager approved [private composer source plan](../../../../probes/TASK-012/claude-composer-source-plan.md)
 for narrow existing-fixture implementation only; public safety/receipt binding
 and native common-path acceptance remain required. No new native scope yet.
+
+### Generic tmux component independently accepted, reviewer/1
+
+ACCEPTa8a749f/812989e submission1d6e9a6 scopedgenericfix under003R3.
+[Review](../../../../probes/TASK-012/tmux-component-review/review.md).
+Explicitoneframe/-rNO-p/7realfields; actualowner/foreground/pane/idle/safecomposer/
+originalexactpostpaste/separateEnter/uncertainty/noretry/cleanup preserved.
+Independent87Mac+87offlineLinuxARM composition/Ruff/182format/29exactartifact
+checks PASS;73runtime Git/wheeladc7/sdistf2ac equal. Executor2233+2233 logs/full
+85.9905%Linuxbranches checked; subsetcoverage diagnostic only. Owncontainer
+removed/native0. Initial14fixturefailures preserved; noCodexproduct/capchange.
+LinkedTASK004history untouched; TASK012 identity/composer/lifecycle/delivery/
+history still pending. No native campaign/supportclaim cleared here.
