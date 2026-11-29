@@ -890,3 +890,15 @@ sourceB/noop/normalquit/fullcursor/postquitnoop, no inventedhookack.
 [Review/raw](../../../../probes/TASK-014/native-preflight-review/reconcile-B-review.md).
 Manager separateONEsameBresume/zeroHTTP/no newturn/timer/newSID/Areplay required.
 No nativeexecution/capability/wholeacceptance/taskmove; reviewer product/native0.
+
+
+### Same-B actual reconciliation accepted, reviewer/1
+
+PASS exacta8d817b actualresult: independenthash/runtime/input/parity checks;
+canonicalA4prefix+exact2B/sourceB/revision2, live/postquitnoops,2278B/1839A bytes
+unchanged,0HTTP/inetports, normalquit/reap/noForce/ownerended/socketgone/fullcursor.
+No observedfinalizerwarn/no inventedhookack; export/removal verified.
+[Review](../../../../probes/TASK-014/native-preflight-review/reconcile-B-result-review.md).
+Actualremaining reconciliation/finalizerstate accepted; publiccapability/docs/
+currentruntime reusableacceptance packaging/finaltaskreview stillpending.
+No native/model replay merelyforpromotion; allpriorfailures preserved.
