@@ -129,3 +129,39 @@ no broad tracing framework, credential reads, authority changes or product
 registration guess is justified. Return new exact freeze for separate review and
 manager coordination before any further execution. Same finite scope, no automatic
 retry. Basic import/capabilities/task acceptance remain open; reviewer native0.
+
+## Publication-wait exact preflight accepted:27fa263/readinessc6cd6fb
+
+The startup fixture error is corrected narrowly: unpublished selected descriptor
+or exact dead predecessor waits only with this pane's captured parent/birth,
+current boot/harness/requested SID/predecessor digest and live descendant launch
+child. Corrupt/foreign/malformed/dead/unknown evidence is fatal. Pending permits
+waiting only; readiness still requires actual public probe/current owner-to-pane
+ancestry and exact socket/pane. No registration or ProbeResult is synthesized.
+15s init/12s empty cap remains; work85/cleanup<=5 absolute90/audit103/exec115.
+Early-failure cleanup now also stops at began+5, retaining truthful uncertainty.
+
+Bounded read-only diagnostics select this target's descriptor/owners/launch and
+known-PID native session files only, plus directory stat/PID birth facts. Each
+opened regular canonical file records at most64KiB raw/base64/SHA/inode/UID/mode.
+Missing is recorded as an observation, not inactivity; bad/incomplete capture
+fails. No auth/config/key store or process/directory census. Raw per-file captures
+are observations, not atomic multi-file snapshots or admission authority. Cleanup
+captures pane text/dead status before signals within remaining budget.
+
+Independent44 source/driver checks PASS. Additional reviewer exact frozen wait
+check uses real temporary descriptor publication and synthetic unit owner/view:
+missing pending -> one0.15s sleep -> published view, no readiness before publication.
+Native facts are fake unit values only, no native subprocess. Existing failure
+repro remains frozen atc3 and raw2c34751 unchanged. All resource SHA/Git/compile,
+source support archive and new Native0readiness raw Git/commands0/runtime81/rm0
+verified. Controller02c51f2d, provider3d46/driver9bd50/wirebb1c unchanged.
+
+No further preflight defect found. Clearance ONLY manager's NEW single conditional
+same TWOCoreviews/ONEUSER+ONEknownTITLE=2model calls/ONEfreshnonfiring1htimer case,
+actualpublicsourcec1/wheel11a449/image456/privateLinuxARM/mocks/audit-denials.
+85work+<=5cleanup TOTAL90/audit103/exec115; no newpermissionmode/hostnative/paid
+inference. Return ANY outcome/raw/capture omissions/exits/timer/copy-before-rm
+truthfully. No automatic retry, model/view/budget increase, product/capability/
+whole-task/import-success claim. Prior failure init outcome remains unknown;
+reviewer native/Docker0. Basic import inactivity still required and OPEN.
