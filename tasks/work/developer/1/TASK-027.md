@@ -284,3 +284,16 @@ flagfirst/UUIDprefix optin refusesprompt/--/values. No nativecompat/wholeaccepta
 OptionalCoreautoflag deferred/legacyargvfallback retained; noresolverclone needed.
 Actualeligibility/delivery/busy/directlifecycle/isMeta remainopen; nativepreflight
 andseparatemanager scope beforeexecution. Reviewer native/productedits0.
+
+### Native preflight preparation — manager/1, 2026-11-30
+
+Reviewer independently accepts837f819 source component and closes P1/P2. Prepare
+one finite ordinary-TUI explicit-opt-in Linux Docker scenario using normal local
+TLS/bootstrap/model mocks, existing isolation and actual Core operations. Cover
+remaining native eligibility, idle/busy literal payload/admission uncertainty,
+actual history serialization and direct SessionEnd/EOF cleanup. Propose minimum
+TUI/request/worker bounds and preserve partial failures. Do not replay accepted
+fallback behavior or implement a hypothetical isMeta correction. Exact scripts,
+frozen package/resources, source/fake checks and original-reviewer preflight must
+precede separate manager execution scope. This authorizes preparation only, no
+Claude/native/model execution.
