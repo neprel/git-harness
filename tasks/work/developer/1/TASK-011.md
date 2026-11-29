@@ -1668,3 +1668,11 @@ import-provider-verification.json/buildgates/rawlogs. Sourceoriginalreviewpendin
 managerauthorizesONEconditional same4TUIviews6USER12HTTP/95-103-120/27inside95
 plus1scopedconfigbackend actualCwrite0TUI/thread/HTTP, aftersourceaccept+new73
 installedwheel/capsule/bootstrap preflight. NoactualNativeyet/newcapsfixtureprep.
+
+New73fileproviderfull SOURCEfreeze prepared owned-core-provider-preflight.md/
+capsule/newcontroller. Same4TUI6USER12HTTP/95-103-120/27; 1scopedconfigbackend
+actualCwrite observedtestonlyPopen PID/birth/argv/exit0/knownGone/noHTTP; real
+product unchanged, no RPC/result substitution. Alloldhelpers ASTsame/8observation
+fakes +19negative6+6protocol PASS. RealNative0Dockerbootstrap PTH73bytes/health/
+14SHA/copy0/rmPASS. Needoriginalreviewer ea531bd sourceaccept +EXACTnewfreeze
+preflightbeforeONEconditionalfull; noactualNativeyet/alloldfailurespreserved.
