@@ -1635,3 +1635,17 @@ pre-runresume limitation. B:actualhistorywrite temporarynativeconfigbackend
 (perFEATURE005R5) thenrestorereferenceproviderparam/header, butmanagercurrently
 excludesnewbackend. Needscopechoice/requirementsinterpretation, no codechange
 or nativeclearanceyet; no duplicateconfigresolver/hardcode/sourceprovider.
+
+### Imported provider alternatives source assessment, reviewer/1
+
+7ebe6ab12pinnedsourceSHA/Gitblobs andupstreamcodecproviderarg/header verified.
+[Assessment](../../../../probes/TASK-011/import-provider-review.md).
+Manager-selectedB fits currentFEATURE005R5 actualhistory scopedCLI permission;
+priorinvestigative no-backendboundary superseded. Aownedlaunch-only workaround
+insufficientforordinarynativeimportresume-at-publication contract. Bsource/fake
+implementation mayresolveexactdestination via nativeconfig/read, restoreprovider
+headerNEWimport only, reuseboundedownbackend/peer/cleanup inexistingwritebudget.
+No Pythonlayeredresolver/source-or-fixtureguess/configrewrite/preview/probestart/
+newpublicfields/deps/daemon. Concretecandidate source/fakes thennewwheel/exact
+nativepreflight required; no reviewerimplementation/nativeacceptance here.
+Reviewer nativeDocker0/Cdefectstillpending/old8faunknown/task008open.
