@@ -1202,3 +1202,15 @@ Later cases not reached. Forced known-process cleanup, no remaining known native
 container removed; audit/denial/provider checks complete. Raw state export omitted
 by fixture, recorded as limitation. No normalflush/runtime acceptance/retry.
 Return to manager/originalreviewer at fixed resource boundary before next native.
+
+### First ordinary Core native evidence assessment, reviewer/1
+
+8fc504f failedrun independently source/evidence assessed;14artifacthashes and
+copiedsubtreeauditPASS. [Assessment](../../../../probes/TASK-011/owned-core-evidence-review/review.md).
+OneactualCore/bootstrap/FD/config/timer/check+2nativeacks consistent. Ordinal2
+holdmissedactualBUSYrequest3; whole-requestmarkers cannotclassifylastuser/native
+continuation/purpose. Extra request remains unresolved; raw native/Core/provider
+state omitted/unrecoverable.4forcedcleanup/knownnativeempty/containerremoved;
+no gracefulflush/finalization. Remaining cases NOTREACHED, no productbusydefect
+or task/nativecomposition acceptance. Source-onlydiagnosis next; NOreplay,
+weakenedpredicate/timeoutincrease/newscenario. Reviewer native0/ownerstateuntouched.

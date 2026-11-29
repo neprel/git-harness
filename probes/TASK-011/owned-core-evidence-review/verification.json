@@ -1,0 +1,16 @@
+{
+  "submission": "8fc504f",
+  "artifact_hashes_verified": 14,
+  "copied_subtree_audit": "passed",
+  "controller_matches_outer_report": true,
+  "views": 1,
+  "native_queue_ack_commands": 2,
+  "provider_requests": 3,
+  "ordinal2_contains_busy": false,
+  "ordinal3_contains_busy": true,
+  "forced_cleanup": 4,
+  "remaining_known_native": [],
+  "container_removed": true,
+  "native_invocations_by_reviewer": 0,
+  "native_state_export": "absent; unrecoverable after container removal"
+}
