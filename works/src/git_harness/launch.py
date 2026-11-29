@@ -49,7 +49,13 @@ def registration(target: Target):
     return read_registration(target) if target.path.exists() else None
 
 
-def inactive(native: NativeSession, adapters: Mapping[str, Harness], timeout: float) -> None:
+def inactive(
+    native: NativeSession,
+    adapters: Mapping[str, Harness],
+    timeout: float,
+    *,
+    registration_path: Path | None = None,
+) -> None:
     """An adapter must establish inactivity; a transcript is never that proof."""
     adapter = adapters.get(native.harness)
     if adapter is None:
@@ -57,7 +63,7 @@ def inactive(native: NativeSession, adapters: Mapping[str, Harness], timeout: fl
     if adapter.name != native.harness:
         raise failure("invalid_launch", "adapter registry identity disagrees", ExitCode.CONFLICT)
     try:
-        result = adapter.probe(ProbeRequest(native, timeout))
+        result = adapter.probe(ProbeRequest(native, timeout, registration_path=registration_path))
     except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
         raise failure("uncertain_owner", "native activity could not be verified") from error
     if isinstance(result, Unsupported) or not isinstance(result, ProbeResult):
@@ -101,7 +107,7 @@ def guard(
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise failure("uncertain_owner", "native activity proof exceeded its budget")
-        inactive(native, adapters, remaining)
+        inactive(native, adapters, remaining, registration_path=target.path)
         if time.monotonic() > deadline:
             raise failure("uncertain_owner", "native activity proof exceeded its budget")
         checked.add(reference)

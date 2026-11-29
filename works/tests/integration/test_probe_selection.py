@@ -1,0 +1,141 @@
+"""Approved CHANGE-009 selection forwarding through real generic Core paths."""
+
+import os
+from dataclasses import asdict, fields
+
+import psutil
+import pytest
+
+from git_harness.defaults import Environment
+from git_harness.delivery import DeliveryStatus, deliver
+from git_harness.harnesses.base import ProbeRequest, WriteHistoryRequest
+from git_harness.history import (
+    EventKind,
+    HistoryStore,
+    MessageContent,
+    PortableEvent,
+    Provenance,
+    Role,
+    SyncRequest,
+    synchronize,
+)
+from git_harness.launch import guard
+from git_harness.processes import ProcessIdentity, WorkerSession, WorkerSpec
+from git_harness.session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    check_registration,
+    read_registration,
+    register,
+    registered_owner,
+    resolve_target,
+)
+from tests.support.history_harness import HistoryHarness
+
+pytestmark = pytest.mark.integration
+
+
+class SelectedHarness(HistoryHarness):
+    def __init__(self, name, root, expected):
+        super().__init__(name, root)
+        self.expected = expected
+        self.probes = []
+
+    def probe(self, request):
+        assert request.registration_path == self.expected
+        self.probes.append(request)
+        return super().probe(request)
+
+
+def test_default_and_third_positional_input_remain_compatible(workspace):
+    native = NativeSession("fake", "A", workspace.work)
+    old = ProbeRequest(native, 2, "literal input")
+    assert old == ProbeRequest(native, 2, expected_input="literal input", registration_path=None)
+    assert asdict(old)["expected_input"] == "literal input"
+    assert asdict(old)["registration_path"] is None
+    selected = ProbeRequest(native, 2, "literal input", workspace.work / "custom.json")
+    assert (
+        selected != old and asdict(selected)["registration_path"] == workspace.work / "custom.json"
+    )
+    assert [field.name for field in fields(WriteHistoryRequest)] == [
+        "launch_directory",
+        "environment",
+        "events",
+        "projection",
+        "timeout",
+        "dry_run",
+    ]
+
+
+def test_session_replacement_check_launch_and_import_receive_exact_custom_file(workspace):
+    target = Target(workspace.work / "custom.json", workspace.work)
+    alpha = SelectedHarness("alpha", workspace.root / "native", target.path)
+    beta = SelectedHarness("beta", workspace.root / "native", target.path)
+    alpha.create(
+        "A",
+        (
+            PortableEvent(
+                "event",
+                Provenance("alpha", "A", 0),
+                EventKind.MESSAGE,
+                MessageContent("ordered prefix"),
+                Role.USER,
+            ),
+        ),
+    )
+    adapters = {"alpha": alpha, "beta": beta}
+    native = NativeSession("alpha", "A", workspace.work)
+    register(target, native, alpha, 2)
+    # No owner proof: replacement must actually probe its predecessor.
+    register(target, native, alpha, 2)
+    assert len(alpha.probes) == 1
+    check_registration(target, adapters, 2)
+    assert len(alpha.probes) == 2
+    guard(target, read_registration(target), adapters, 2)
+    assert len(alpha.probes) == 3
+    result = synchronize(
+        HistoryStore(target),
+        adapters,
+        workspace.environment,
+        SyncRequest(2, harness="beta", enable=True),
+    )
+    assert result.target_session_id is not None and len(beta.probes) == 1
+    assert beta.probes[0].session.owner is None
+    assert not (workspace.work / ".harness/agent.json").exists()
+
+
+def test_delivery_and_worker_keep_two_same_cwd_custom_targets_distinct(workspace):
+    adapter = SelectedHarness("alpha", workspace.root / "native", None)
+    process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    for filename, sid in [("one.json", "A"), ("two.json", "B")]:
+        target = Target(workspace.work / filename, workspace.work)
+        adapter.expected = target.path
+        owner = RuntimeOwner("", process, "synthetic-" + sid)
+        register(target, NativeSession("alpha", sid, workspace.work, owner=owner), adapter, 2)
+        owner = registered_owner(target, read_registration(target))[0]
+        adapter.active.add(sid)
+        result = deliver(target, "literal", {"alpha": adapter}, 2, expected_owner=owner)
+        assert result.status is DeliveryStatus.ACCEPTED
+        spec = WorkerSpec(target, "timers", owner, {}, ("synthetic-worker",))
+        assert WorkerSession(spec, {"alpha": adapter}, 2, None).check().available is True
+    assert [request.registration_path.name for request in adapter.probes] == [
+        "one.json",
+        "one.json",
+        "two.json",
+        "two.json",
+    ]
+
+
+def test_resolved_alias_forwarding_uses_canonical_selected_file(workspace):
+    original = workspace.work / "selected.json"
+    target = Target(original, workspace.work)
+    adapter = SelectedHarness("alpha", workspace.root / "native", original)
+    register(target, NativeSession("alpha", "A", workspace.work), adapter, 2)
+    alias = workspace.work / "alias.json"
+    alias.symlink_to(original)
+    selected = resolve_target(
+        str(alias), workspace.work, Environment.from_environ(workspace.environment)
+    )
+    check_registration(selected, {"alpha": adapter}, 2)
+    assert adapter.probes[-1].registration_path == original

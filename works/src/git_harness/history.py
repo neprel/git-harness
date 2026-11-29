@@ -2040,7 +2040,9 @@ class _Synchronization:
 
         self.guard()
         try:
-            state = self.adapter(native.harness).probe(ProbeRequest(native, self.request.timeout))
+            state = self.adapter(native.harness).probe(
+                ProbeRequest(native, self.request.timeout, registration_path=self.store.target.path)
+            )
         except (OSError, ValueError, TypeError, subprocess.SubprocessError) as error:
             raise GitHarnessError(
                 "native_import_uncertain",

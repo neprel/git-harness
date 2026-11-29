@@ -40,6 +40,16 @@ directory checks. Context grants no current owner authority and cannot repair a
 missing selected proof. Old-shaped records remain valid; older binaries can reject
 records that use the new optional field.
 
+ProbeRequest has optional registration_path after expected_input, defaulting to
+None. Core forwards its already selected canonical Target.path through session,
+delivery, worker, launch and import-activity checks. It does not complete a suffix
+again or infer a target from the cwd. Existing constructors retain their meaning;
+dataclass equality and asdict include the additional field. Other adapters may
+ignore it. A harness uses this path only to select independently validated
+pending/checkpoint/owner records; it is not ownership or inactivity evidence.
+Internal calls with no selected target retain None. Ambiguous Pi associations
+remain unknown, including a foreign file sharing the canonical history directory.
+
 LaunchRequest carries the selected canonical registration_path separately from
 launch_directory, environment and optional session_id. Two registration files can
 share a cwd. Launch planning is read-only. It produces an argument tuple, cwd and environment;

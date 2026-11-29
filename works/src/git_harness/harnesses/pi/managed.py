@@ -10,7 +10,7 @@ from ...activation import Budget
 from ...defaults import DEFAULTS, Environment
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
-from ...history import HistoryConflict
+from ...history import HistoryConflict, _boundary
 from ...session import (
     Target,
     native_session,
@@ -21,7 +21,7 @@ from ...session import (
 )
 from ...validation import duration
 from ..base import Activity, Capability, DiscoverResult, ProbeResult, ReadHistoryResult, Unsupported
-from . import configuration, history, native, protocol, read_context
+from . import activity, configuration, history, native, protocol, read_context, storage
 from .adapter import Adapter
 
 
@@ -94,14 +94,25 @@ def live_read(request):
         _stamp(before) == _stamp(after) == _stamp(selected) == _stamp(path.stat())
     ):
         raise HistoryConflict("Pi native branch or file changed while reading")
+    raw = b"".join(chunks)
+    imported = storage.prefix(session, raw)
     result = history.decode(
-        b"".join(chunks),
+        raw,
         session.session_id,
         session.launch_directory,
         native_version=first["client_version"],
         leaf_id=first["leaf_id"],
         cursor=request.cursor,
     )
+    if imported is not None:
+        history.decode(
+            raw,
+            session.session_id,
+            session.launch_directory,
+            native_version=first["client_version"],
+            leaf_id=first["leaf_id"],
+            cursor=imported.cursor,
+        )
     final = current(session, budget)
     if any(first[key] != final[key] for key in stable_fields) or _stamp(path.stat()) != _stamp(
         before
@@ -109,7 +120,11 @@ def live_read(request):
         raise HistoryConflict("Pi native branch or file changed during decoding")
     budget.remaining()
     return ReadHistoryResult(
-        replace(session, history_path=path), result.events, result.cursor, result.losses
+        replace(session, history_path=path),
+        result.events,
+        result.cursor,
+        result.losses,
+        _boundary(read_context.decode(session)["import"]["projection"]) if imported else None,
     )
 
 
@@ -117,8 +132,16 @@ class ManagedAdapter(Adapter):
     """Source candidate only; public registry/capabilities remain unsupported."""
 
     def probe(self, request):
+        selected = None
         try:
-            value = current(request.session, Budget(request.timeout))
+            budget = Budget(request.timeout)
+            if not native.supported_platform():
+                raise HistoryConflict("Pi native writer platform is unverified")
+            if request.registration_path is not None:
+                selected = activity.select(request)
+            value = current(request.session, budget)
+            if selected is not None:
+                selected.unchanged()
             return ProbeResult(
                 True,
                 Activity.IDLE if value["idle"] and not value["pending"] else Activity.BUSY,
@@ -134,10 +157,28 @@ class ManagedAdapter(Adapter):
             GitHarnessError,
             protocol.ProtocolError,
         ):
-            # Dead owner/socket alone does not resolve known replacement writers.
-            return ProbeResult(
-                None, Activity.UNKNOWN, "Pi current view or known writer is unverified"
-            )
+            try:
+                if selected is None:
+                    raise HistoryConflict("Pi known writer selection is missing")
+                active = activity.known_activity(request, selected, budget, current)
+                return ProbeResult(
+                    active,
+                    Activity.BUSY if active else Activity.OFFLINE,
+                    "Pi independently checked exact selected known writer references",
+                )
+            except (
+                OSError,
+                ValueError,
+                TypeError,
+                KeyError,
+                RuntimeError,
+                GitHarnessError,
+                psutil.Error,
+                protocol.ProtocolError,
+            ):
+                return ProbeResult(
+                    None, Activity.UNKNOWN, "Pi current view or known writer is unverified"
+                )
 
     def send(self, request):
         if request.session.owner != request.expected_owner:
@@ -163,7 +204,21 @@ class ManagedAdapter(Adapter):
         )
 
     def read_history(self, request):
+        if request.session.owner is None:
+            return storage.read_import(request)
+        if process_alive(
+            request.session.owner.process
+        ) is False and "import" in read_context.decode(request.session):
+            result = storage.read_import(
+                replace(request, session=replace(request.session, owner=None))
+            )
+            return replace(
+                result, session=replace(request.session, history_path=result.session.history_path)
+            )
         return live_read(request)
+
+    def write_history(self, request):
+        return storage.materialize(request)
 
     def launch(self, request):
         from .launch import plan

@@ -232,7 +232,11 @@ class WorkerSession:
 
             require_current(self.spec.target, data, adapter, self.timeout)
             state = adapter.probe(
-                ProbeRequest(native_session(self.spec.target, data, owner), self.timeout)
+                ProbeRequest(
+                    native_session(self.spec.target, data, owner),
+                    self.timeout,
+                    registration_path=self.spec.target.path,
+                )
             )
         except (OSError, subprocess.SubprocessError, GitHarnessError):
             state = ProbeResult(None, Activity.UNKNOWN, "availability check failed")

@@ -107,7 +107,9 @@ def deliver(
                     return None
             except GitHarnessError:
                 return None
-            result = adapter.probe(ProbeRequest(native, timeout, expected_input))
+            result = adapter.probe(
+                ProbeRequest(native, timeout, expected_input, registration_path=target.path)
+            )
             return None if isinstance(result, Unsupported) else result
 
         try:

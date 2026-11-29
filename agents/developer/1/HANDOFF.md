@@ -8,6 +8,19 @@ Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native messaging verified. Bootstrap STOP
 below historical. No new agents/threads/tmux input coordination.
 
+LATEST: TASK025 accepted37beb40/manager9f05239, done/developer/TASK-025.md;
+no corrections. TASK014 soleactive. Owner-approvedCHANGE0099fafb41 probe-only
+optionalregistration_path +genericCoreforwarding nowdrafted/tested; no writefield.
+probes/TASK-014/projection-selection-source.md records199focusedpass, private
+file-onlypublication/prefixreceipt inexistingopaquecontext, truthfulISOformatloss
+fix, allknown-writer checks. Shared-parenthistoryassociation gap hasconcretefailed
+test; draftclampsforeign/missingselectorunknown andfreshimportpending/no repeat.
+Originalreviewer/manager assessingminimalexistingroute/possible009extension;
+no extensionapprovedyet/newstore/scan/native. Priorfull2513 beforelatestsource;
+newfull/package pending. Ownerrequirescurrentproductmetadata1.0.0 atnextsafe
+packagingcheckpoint (pyproject/__version__/uvlockproject/READMEonly), separate
+clearcommit; preservehistoric0.1nativeevidence/wrongversionfixtures. No publishing.
+
 Priority TASK025 corrected at5abbd3a and submitted originalreviewer: task now
 tasks/review/reviewer/1/TASK-025.md; probes/TASK-025/findings.md full evidence.
 Two Claude HistoryStore sites normalize capturedmapping with Environment;

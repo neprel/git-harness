@@ -59,6 +59,8 @@ class ProbeRequest:
     # Terminal prompt proof: None means empty; after paste, require exactly this
     # input and no unrelated partial text. Never submit or modify input in probe.
     expected_input: str | None = None
+    # Exact selected Core file; a read locator, never native ownership proof.
+    registration_path: Path | None = None
 
 
 class Activity(StrEnum):

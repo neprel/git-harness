@@ -424,6 +424,32 @@ def test_projection_repeated_text_is_not_merged_and_precision_loss_is_counted(re
     )
 
 
+@pytest.mark.parametrize(
+    "timestamp",
+    [
+        "2026-01-01T00:00:00Z",
+        "2026-01-01T03:00:00+03:00",
+        "2026-01-01T00:00:00.000000Z",
+    ],
+)
+def test_projection_reports_normalized_iso_spelling_without_precision_loss(records, timestamp):
+    event = replace(read(records).events[0], timestamp=timestamp)
+    projected = serialize([event], TARGET, Path(records[0]["cwd"]))
+    result = decode(
+        projected.data,
+        TARGET,
+        Path(records[0]["cwd"]),
+        native_version=VERSION,
+        leaf_id=projected.leaf_id,
+    )
+    assert result.events[0].timestamp == "2026-01-01T00:00:00.000Z"
+    assert result.events[0].content == event.content
+    assert {loss.reason: loss.count for loss in projected.losses}.get(
+        "pi.timestamp_format_normalized"
+    ) == 1
+    assert not any(loss.reason == "pi.timestamp_millisecond_precision" for loss in projected.losses)
+
+
 def test_actual_pinned_native_print_fixture_and_cold_selected_leaf():
     folder = Path(__file__).parents[1] / "fixtures/pi-0.80.6"
     data = (folder / "actual-print.jsonl").read_bytes()

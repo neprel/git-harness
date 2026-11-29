@@ -1,9 +1,11 @@
 """Captured Pi file/profile origin; never cleanup or writer-inactivity authority."""
 
+import hashlib
 import json
+from dataclasses import asdict
 from pathlib import Path
 
-from ...history import HistoryConflict
+from ...history import HistoryConflict, _boundary
 from .history import VERSION, _load, session_id
 
 
@@ -60,7 +62,7 @@ def decode(native):
         value = _load(native.history_context.encode("utf-8"))
         if (
             not isinstance(value, dict)
-            or set(value)
+            or set(value) - {"import"}
             != {
                 "version",
                 "harness",
@@ -82,6 +84,22 @@ def decode(native):
             raise HistoryConflict("Pi captured origin differs from requested native identity")
         for name in ("launch_directory", "agent_directory", "session_file", "session_directory"):
             value[name] = path(value[name])
+        if "import" in value:
+            imported = value["import"]
+            if (
+                not isinstance(imported, dict)
+                or set(imported) != {"projection", "byte_offset", "prefix_sha256", "leaf_id"}
+                or type(imported["byte_offset"]) is not int
+                or not 0 < imported["byte_offset"] <= 256 * 1024**2
+                or not isinstance(imported["prefix_sha256"], str)
+                or len(imported["prefix_sha256"]) != 64
+                or any(c not in "0123456789abcdef" for c in imported["prefix_sha256"])
+                or not isinstance(imported["leaf_id"], str)
+                or len(imported["leaf_id"]) != 8
+                or any(c not in "0123456789abcdef" for c in imported["leaf_id"])
+            ):
+                raise HistoryConflict("Pi imported native prefix receipt is malformed")
+            _boundary(imported["projection"])
         if value["session_file"].parent != value["session_directory"] or (
             native.history_path is not None and native.history_path != value["session_file"]
         ):
@@ -89,3 +107,15 @@ def decode(native):
         return value
     except (ValueError, TypeError, KeyError, OSError, RuntimeError) as error:
         raise HistoryConflict("Pi captured native origin cannot be verified") from error
+
+
+def with_import(native, projected, projection):
+    """Existing opaque Core context carries this immutable projection receipt."""
+    value = _load(native.history_context.encode())
+    value["import"] = {
+        "projection": asdict(_boundary(asdict(projection))),
+        "byte_offset": len(projected.data),
+        "prefix_sha256": hashlib.sha256(projected.data).hexdigest(),
+        "leaf_id": projected.leaf_id,
+    }
+    return json.dumps(value, separators=(",", ":"), sort_keys=True)

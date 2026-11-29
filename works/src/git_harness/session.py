@@ -861,7 +861,9 @@ def _prepare_registration(
                         )
                 try:
                     probe = old_adapter.probe(
-                        ProbeRequest(native_session(target, previous), timeout)
+                        ProbeRequest(
+                            native_session(target, previous), timeout, registration_path=target.path
+                        )
                     )
                 except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
                     raise GitHarnessError(
@@ -1056,7 +1058,11 @@ def check_registration(
                 )
             else:
                 result = (
-                    adapter.probe(ProbeRequest(native, budget.remaining())) if adapter else None
+                    adapter.probe(
+                        ProbeRequest(native, budget.remaining(), registration_path=target.path)
+                    )
+                    if adapter
+                    else None
                 )
                 available, status = None, Activity.UNKNOWN
                 if (

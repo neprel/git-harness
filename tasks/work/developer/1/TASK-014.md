@@ -6,7 +6,7 @@ review_role: reviewer
 developer: developer/1
 reviewer: reviewer/1
 priority: 1
-specs: ["git-harness/FEATURE-010", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006"]
+specs: ["git-harness/FEATURE-010", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006", "CHANGE-009"]
 depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010"]
 ---
 
@@ -331,3 +331,32 @@ SDK/helper run additionally rejects changed origin and kills stalled ownedhelper
 at5024ms; allfakes/Pi0/model0. Public adapter/caps remain unsupported, native scope
 absent. Details/current limits in installed-bridge-source.md. No commonAPI change;
 manager preparing owner review of possible optionalProbeRequest target selector.
+
+TASK025 correction5abbd3a/evidencea0d6d3e submitted originalreviewer. Resume
+independentPi source only. Next file-only projection publication can carry its
+immutable native prefix/hash/leaf/boundary receipt in existing opaque
+history_context and Core's existing pending/checkpoint records, avoiding a new
+sidecar/store. Registration must preserve a matching import context from its
+exact selected target. Activity remains unknown without independently verified
+known-writer selection; no commonAPI or selector-dependent code before owner
+decision on proposedCHANGE009. No native execution authorized.
+
+Owner approvedCHANGE0099fafb41; generic optionalProbeRequest registration_path and
+knownTarget forwarding implemented as draft, four realCore constructor/selection
+tests pass. No writeinterface change. File-only receipt usesexistingopaquecontext.
+Association testing exposed a shared-history-layout gap: different filenames in
+oneparent sharepending/checkpoints, so checkpointmatchalone let an absentforeign
+selector reportoffline. [Concrete failure and remaining association question](../../../../probes/TASK-014/shared-history-selection.md).
+Keepmissing/ambiguous selectors unknown; no native/publicsupport claim. Native
+Core transition fixtures also hit intact cross-harness handoff guards; fixtures
+must establish actual handoff/endedsource rather than bypass common policy.
+
+Projection/approved009source checkpoint199 focused pass; no commonwrite selector,
+newstore/protocol/nativecapability. Wrong/ambiguous ownerlessselector is nowunknown;
+freshimport stayspending, repeatneverrepublishes. Actual known-writer Core proof+
+positiveendedprocess permits samecandidate recovery in fakes. Privateprefixreceipt
+usesexistingopaquecontext only. Commonimport exposed uncountedISOtimestamp spelling
+normalization; codec now reports truthfulcounter, three spellings regressions pass.
+[Current source, limitations and evidence](../../../../probes/TASK-014/projection-selection-source.md).
+Fullportable/package gates pending; owner requested1.0.0 metadata at nextpackaging
+checkpoint. TASK025 independentlyaccepted37beb40/manager9f05239, no corrections.

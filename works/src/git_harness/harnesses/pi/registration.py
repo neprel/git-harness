@@ -16,7 +16,7 @@ from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...processes import ProcessIdentity, stop_workers
 from ...session import NativeSession, RuntimeOwner, Target, register, resolve_target
-from . import native, protocol, read_context
+from . import activity, native, protocol, read_context, storage
 from .history import _load
 
 
@@ -37,6 +37,43 @@ def target_for(context, environment):
     if target.launch_directory != launch:
         raise ValueError("Pi Core target launch directory differs")
     return target
+
+
+def captured_origin(target, session, budget):
+    """Preserve this exact target's existing import receipt, never another SID."""
+    store = HistoryStore(target, Environment.from_environ(os.environ))
+    pin = store.pin()
+    snapshot, pending = store.snapshot(), store._pending()
+    entry = (
+        snapshot.sessions.get(SourceIdentity("pi", session.session_id).key) if snapshot else None
+    )
+    candidate = pending.get("candidate") if pending else None
+    contexts = set()
+    if entry is not None and entry.history_context is not None:
+        contexts.add(entry.history_context)
+    if (
+        candidate is not None
+        and candidate["source"]
+        == {
+            "harness": "pi",
+            "session_id": session.session_id,
+        }
+        and candidate.get("history_context") is not None
+    ):
+        contexts.add(candidate["history_context"])
+    if len(contexts) > 1:
+        raise ValueError("Pi selected import/checkpoint origins disagree")
+    if contexts:
+        captured = replace(session, history_context=contexts.pop())
+        if activity.origin(captured) != activity.origin(session):
+            raise ValueError("Pi native SDK origin differs from selected captured history")
+        if "import" in read_context.decode(captured):
+            raw = native.raw_file(captured.history_path, 256 * 1024**2)
+            storage.prefix(captured, raw)
+        session = captured
+    store.check_pin(pin)
+    budget.remaining()
+    return session
 
 
 def registration(context, endpoint, target, identity, budget, adapters):
@@ -66,6 +103,7 @@ def registration(context, endpoint, target, identity, budget, adapters):
             session_dir=context["session_directory"],
         ),
     )
+    session = captured_origin(target, session, budget)
     committed = register(
         target,
         session,

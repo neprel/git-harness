@@ -526,6 +526,13 @@ def serialize(
         _milliseconds(milliseconds)
         counts["pi.added_timestamp"] += event.timestamp is None
         counts["pi.timestamp_millisecond_precision"] += bool(clock.microsecond % 1000)
+        if (
+            event.timestamp is not None
+            and event.kind != EventKind.COMPACTION
+            and not clock.microsecond % 1000
+            and _milliseconds(milliseconds) != value
+        ):
+            counts["pi.timestamp_format_normalized"] += 1
         stamps.append((value, milliseconds))
     calls, results = {}, {}
 
