@@ -1,0 +1,42 @@
+{
+  "revision": "0eb63d5",
+  "SHA_Git_files": 394,
+  "audit_network": "passed",
+  "HTTP_attempts": 13,
+  "stored_bodies": 12,
+  "ceiling_breach": true,
+  "C_config_child_clean_no_HTTP": true,
+  "C_imported_provider": "fixture",
+  "C_actual_classifier_rejects": true,
+  "only_changing_thread_source_to_user_passes_all_other_terms": true,
+  "prior_context_pairs": {
+    "TASK011_CORE_IDLE": true,
+    "TASK011_CORE_BUSY": true,
+    "TASK011_CORE_QUEUED": true,
+    "TASK011_CORE_UNCERTAIN": true,
+    "TASK011_CORE_RESUME": true
+  },
+  "C_turn_not_completed": true,
+  "forced_cleanup": [
+    {
+      "pid": 349,
+      "created_at": 1795949301.23
+    },
+    {
+      "pid": 369,
+      "created_at": 1795949301.44
+    },
+    {
+      "pid": 427,
+      "created_at": 1795949302.93
+    },
+    {
+      "pid": 345,
+      "created_at": 1795949299.16
+    }
+  ],
+  "known_remaining": [],
+  "exports_complete": 3,
+  "copy_container_cleanup": true,
+  "reviewer_native_Docker": 0
+}

@@ -1733,3 +1733,18 @@ Cassistant0/forcedcleanup349369427345/knownremaining[]/all3exportscomplete/
 auditdenials/copy0/rmPASS; noCnormalfinalizer/prefixproof. Result/findings/raw
 SHA owned-core-provider-*. ProposeSOURCEonly exactimportedCoptional-source
 fixturecase +stopfirstunknown, no product/config/budget/capchange/retryyet.
+
+### Native provider run qualified, reviewer/1
+
+0eb63d5:394 raw SHA/Git files verified, copied trace network audit passes;
+three exports/copy/container cleanup verified. Metadata child325 exits0/gone/
+noHTTP; header destinationprovider fixture. Actual C loaded direct root/SID FD/
+timer and request07 five prior USER/reply pairs verified. Only adding nested
+thread_source=user in an offline copy makes request pass existing classifier;
+actual omitted field is sole classifier miss. No product change authorized.
+[Qualified review](../../../../probes/TASK-011/owned-core-provider-review/review.md).
+Overall FAILED:13 actual HTTP>12,12 stored bodies/13th unstored limit rejection,
+C0assistant, forced349/369/427/345, knownremaining[]. No Cnormalfinalizer/prefix
+or task008accept. Manager source-only narrow imported-C optional-source and
+first-unknown fail-stop assessment may proceed; require pinned flow/fakes/new
+bootstrap/exact preflight before any coordinated native run. Reviewer native0.
