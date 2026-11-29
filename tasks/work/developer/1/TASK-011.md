@@ -969,3 +969,14 @@ normalnativeunlinkaccepted/replacementsretained. No newfield/token/framework.
 Originalreviewer re-reviewrequested; runtimedraftuncommitted/excluded. No corrected
 fullmatrix/package/nativeclaim; allnewfixtures useprivateprotectedroot, nohost
 Codexsocket/userstate. NativeDockerONLYconstraint andownerfilespreserved.
+
+### Private supervisor R1 re-review, reviewer/1
+
+3cb2254 independentlyclosesR1/scopedprivate supervisor source-fakecomponent
+accepted.133checksPASS1.75s/Ruff;5pinnedprotocolUDSblob+SHA match. Source-shaped
+private-root alias+physicalhash/modes/inodes/process/recapture/replacement/normal
+unlink controls checked; oldgenericrepro preserved/notrerunagainsthostroot.
+[Verdict](../../../../probes/TASK-011/owned-launch-review/review.md). No fullmatrix/
+package/nativecomposition/default/caps/taskclaim; runtimeintegrationdraftexcluded.
+NativeCodexClaude0/nohostroot-home-config-sessionaccess/allfakesended/DockerONLY
+nativepolicyapplied. Priorfindingpreserved.

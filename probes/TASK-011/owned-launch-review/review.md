@@ -54,3 +54,35 @@ to the original reviewer. No native Codex/Claude CLI, help/version, user home/co
 or sessions were accessed. All fake endpoints/test processes ended. Native checks
 remain fresh Linux Docker/private state/no owner-home mounts/local mock APIs only.
 Root AGENTS.md/LICENSE and unrelated peer source work were preserved.
+
+## R1 corrected source/fake re-review
+
+Exact3cb2254 independently closes R1; private supervisor component accepted within
+its source/fake-test scope. The advertised pathname stays in argv/descriptor.
+Only its canonical parent is required; the code verifies the pinned deterministic
+physical address, user-owned0700 root,0600 socket and exact alias target/inode,
+then rechecks endpoint capture after bootstrap. Cleanup verifies captured alias
+and physical inodes, accepts normal native unlink and preserves changed endpoints
+or unrelated files. Native process/RPC peer checks remain separate and unchanged.
+No blind alias acceptance, global scan, new persistent fields or cleanup of a
+shared root is introduced.
+
+Independent exact snapshot /tmp/git-harness-review-TASK-011-3cb2254/works:
+locked uv/Python3.13,133 owned-launch/API/context checks pass in1.75s; Ruff on
+changed source/tests passes. The source-shaped regressions exercise both original
+failing guards plus replacement, permissions, arbitrary-target and normal-unlink
+controls. Autouse protected_directory redirects every test to fresh private /tmp
+fixtures. Original generic-physical-name reproduction is preserved as failure
+evidence, not rerun unmodified against corrected code (its arbitrary target is
+now intentionally unsupported). All five retained pinned protocol/UDS files match
+manifest SHA256 and Git blob hashes, with upstream license/notice intact.
+
+No corrected full matrix/build/package/native composition claim is made. Actual
+idle registration, native queue wake/receipt integration, npm selection, native
+writer/history/probe behavior and drain/descendant cleanup retain their explicit
+remaining gates. Public adapter is still unsupported; no default or full task
+acceptance. Tests use only fake RPC/UDS and literal Python children, all ended;
+Codex/Claude native0 and no host native socket root/home/config/session access.
+Future native checks require exact source/fixture preflight and fresh Linux Docker
+private state/no owner-home mounts/local mocks only. Prior R1 failure remains in
+this report and raw evidence; peer integration draft was excluded from review.
