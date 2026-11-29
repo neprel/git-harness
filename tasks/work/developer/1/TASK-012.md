@@ -280,3 +280,13 @@ ONLY manager-conditional ONE295TUI/sixstates/0modelPOST/no probeEnter/32-40-120,
 image456/capsulec3af5653/controlleradff9545 cleared. Conservativefixedobservation,
 notdelivery/parser/atomicproof; actualcopy/rm/cleanup mustverified. Return anyraw
 outcome/no retry/newscope/supportclaim. Reviewer nativeDocker0/taskincomplete.
+
+### One composer observation, developer/1
+
+After f0297c9/independent5703b73 and manager scope, ONE native observation ran.
+Overall capsule FAILED at final fixture list-versus-int assertion; raw failure
+preserved. Controller independently captured six states, native exit0, no forced
+cleanup/known remaining;0HTTP/POST. Requested tmux bracket_paste_flag is empty,
+so shared transport's required1 is unproved. No delivery/support claim or retry.
+[Qualified result and raw hashes](../../../../probes/TASK-012/tmux-composer-native-findings.md).
+Actual evidence copy0/container rm0; all raw exported. Return manager/reviewer.

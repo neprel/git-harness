@@ -1835,3 +1835,10 @@ conservativeprobeabsence/exactexit guards and actualresultcontract; knownprivate
 childPIDbirthcleanup checked.9fakesPASS; intermediatefakeASTselectorfailurekept.
 Same456image/Native0ready/6states0POST32-40-120. No actualnativeuntilsuccessor
 exactreview clears it and manager's ONEconditional scope applies. Product unchanged.
+
+TASK012 ONEactualcomposer observation afterf029/5703b73 DONE; overall capsule
+FAILED finalfixture comparesprovider_rejections LIST[] toint0. Keepfailedstatus;
+controller6states/nativeexit0/no forced/knownremaining[]/HTTP[]/copy0/rm0 are raw
+qualifiedfacts. Bracket_paste_flag EMPTYallstates, not sharedgate1; no safe
+fallback/delivery claim. probes/TASK-012/tmux-composer-native-findings.md +rawSHA12.
+No retry/newscope/productedits authorized; reportoriginalreviewer+manager.
