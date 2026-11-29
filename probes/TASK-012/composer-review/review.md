@@ -69,3 +69,32 @@ adff9545. Preserve ordinary private consent, all HTTP attempts, raw screens/meta
 audit and truthful normal/forced cleanup. Inspect actual evidence-copy/rm command
 statuses, not just driver flags. Stop on any outcome, no automatic retry/budget
 increase or product/support claim. Reviewer native/Docker0; task remains open.
+
+## Native evidence qualified: 6dc9a53, overall failed
+
+Independent offline assessment verifies all12 raw SHA entries against committed
+Git bytes, exact executed c3af5653 capsule/image456eb1, copied trace audit and actual
+evidence-copy/container-rm command exit0. Native controller observed six named
+states, exit status0, forced_cleanup false, known_remaining[]. Exact SID/PID/birth
+metadata agrees across states. Raw actions/screens show ASCII and multiline paste,
+cleared input and separate /exit Enter. All valid provider HTTP records[], provider
+requests0/rejections[], proxy[], normal SessionStart/SessionEnd. These support the
+finite rendered-screen observation and known cleanup only; no terminal admission,
+atomic ownership/approval barrier, Channels or lifecycle/adapter acceptance.
+
+Overall capsule FAILED, driver1. Independently execute the exact late parent
+assertion against actual raw report: provider_rejections is [] and [] == 0 is
+false. Preflight5703b73 missed this later assertion; its parent-contract fakes
+covered only the earlier onboarding schema. This review gap is recorded plainly.
+No source correction or native rerun is needed to preserve/qualify the observations;
+do not relabel the original capsule as passing. A later source-only fixture
+correction can compare the actual list shape and cover the full final predicate.
+
+Every snapshot's requested bracket_paste_flag is an empty string. Keep that value
+unchanged; it is not proof that paste delimiters were enabled or used. Successful
+unsent multiline rendering is a separate observation. The shared transport requires
+verified paste state; this evidence does not satisfy it. Any field-contract
+investigation should begin from source/version/documented tmux behavior before
+changing common code or proposing another native scenario. No new run, budget,
+product/support change or task acceptance is authorized by this assessment.
+Reviewer native/Docker0. Original failures/owner files/peer changes preserved.

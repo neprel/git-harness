@@ -1,0 +1,15 @@
+{
+  "revision": "6dc9a53",
+  "raw_SHA_Git_files": 12,
+  "capsule_failed": true,
+  "exact_late_assertion_reproduced": true,
+  "controller_observed_six": true,
+  "native_exit0": true,
+  "forced_cleanup": false,
+  "known_remaining": [],
+  "HTTP": [],
+  "all_bracket_paste_fields_empty": true,
+  "copied_trace_audit": "passed",
+  "copy_rm_exit0": true,
+  "reviewer_native_Docker": 0
+}

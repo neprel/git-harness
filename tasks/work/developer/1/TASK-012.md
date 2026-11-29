@@ -290,3 +290,14 @@ cleanup/known remaining;0HTTP/POST. Requested tmux bracket_paste_flag is empty,
 so shared transport's required1 is unproved. No delivery/support claim or retry.
 [Qualified result and raw hashes](../../../../probes/TASK-012/tmux-composer-native-findings.md).
 Actual evidence copy0/container rm0; all raw exported. Return manager/reviewer.
+
+### Composer native evidence qualified, reviewer/1
+
+6dc9a53:12rawSHA/Git/exactcapsule/image verified; copied trace audit andactualcopy/
+rm0 pass. Sixscreens/nativeSID-PID-birth/normalexit0/forcedfalse/knownremaining[]/
+HTTP[] supported. OverallFAILED driver1 preserved: exactlateparentlist[]==0
+assert independentlyfails; preflight missedthislatercheck, onboardingfakes didnot
+cover it. [Assessment](../../../../probes/TASK-012/composer-review/review.md).
+Allpasteflag fields EMPTY; no enabledpaste/safeadmission/adapterclaim. Source-only
+field-contract investigation before anycommonchange/newnative; no rerun authorized.
+Taskincomplete/reviewer nativeDocker0; owner files/originalfailures preserved.
