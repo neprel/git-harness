@@ -32,7 +32,9 @@ def test_extension_is_rendered_selectively_and_repeated_install_is_readonly(conf
     before = raw, path.stat().st_mtime_ns
     configuration.configure(configuration_request)
     assert (path.read_bytes(), path.stat().st_mtime_ns) == before
-    assert any("unverified" in warning for warning in result.warnings)
+    assert any(
+        "Linux ARM 0.80.6" in warning and "uncertain" in warning for warning in result.warnings
+    )
 
 
 def test_dry_run_does_not_install_or_replace_user_code(configuration_request):
