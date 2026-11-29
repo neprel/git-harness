@@ -1175,3 +1175,17 @@ prefix/normalfinalizer. Max1main+1knowntitle, no extraordinary pair/timer/source
 server/ownership or registry patch.79fakes/Ruff/format/native0 exact82 installed
 origin/parity/removal pass. FINALstage exactresources in import-installed-native0-final.
 Original reviewer exactpreflight and fresh manager ONEscope required; no nativeyet.
+
+
+### Import-only exact native preflight accepted, reviewer/1
+
+Exact0d3c74c PASSafterSOURCE2c450df.79 independentfakes/publiccommonseedpending
+admission/reuse+strictorderedcontext/driverfailurechecks pass. Unmodifieddriver
+Native0 verifies82installedorigin/bytes/smoke/networknone/noMounts/removal/native0.
+[Review/fullpins](../../../../probes/TASK-012/import-native-review/review.md).
+ManagerONEconditionalIMPORT-onlycase conditionsmet: e1/wheel45be/image456,
+ONEimportedTUI/ONEnewUSER+atmost1knownTITLE/max2fixedcalls/85+atmost5TOTAL90/
+audit103exec115. File-onlyAfixture/publicwriteB+commonrecovery/SAMEBreuse/native
+loadorderedcontext/newturn/prefix+2/normaloriginalfinalizer/postexitreuse. No
+ordinarypair/timer/sourcebackend/factpatch; returnANYoutcome/noautomaticretry.
+R1nativeviability/fulltask/capsOPEN until independentactualevidence assessment.
