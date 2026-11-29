@@ -1419,3 +1419,16 @@ capture. [Result](../../../../probes/TASK-011/startup-capture-result.json).
 Original8fa/97ec refusal remains UNKNOWN, not explained/fixed; no secondlaunch.
 Allrawfinallyexports/copy0/containerremoved/auditdenialPASS. Returnevidence
 originalreviewer/manager, no fullcomposition/runtime/capability/TASK acceptance.
+
+### Startup capture not-reproduced evidence accepted, reviewer/1
+
+9b24ed8 qualifieddiagnostic accepted:1startup0USER0HTTP/initializednormalCore0,
+actualexceptionsEMPTY/healthseparate; old8fa causeSTILLunknown/no fix/raceclaim.
+[Assessment](../../../../probes/TASK-011/startup-exception-review/evidence/review.md).
+253SHA/Gitbytes/3exports/copiedtraceaudit/currentproofslot verified;55/78known
+gone/no forced/traceTUI-backend-helper-Core0/copy0/rm. Reviewer nativeDocker0.
+Manager-approved nextSOURCEfullcomposition retainsexactobserver/truthfulhelperexit;
+same4views6USER/HTTP12(6MAIN+<=6TITLE)/95-103-120/pins/no productguardchange.
+Newexactfreeze/bootstrap72bytes/fakes/finallyexports/originalreviewer preflight
+stillrequired beforeONEconditionalfullrun. No startuprepeat/automaticretry,
+runtime/task/008completion acceptance; remainingnativecasesstaypending.
