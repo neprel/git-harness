@@ -668,3 +668,34 @@ timer, c1/11a449/image456/controllerfde0/probe3d46/driver9bd50 cleared.
 Work85+cleanup5 total90/audit103/exec115; boundedfinallyCPbeforeRM anyoutcome;
 actualpublicregistry/no nativefactpatch/ordinaryconsent. No newpermissionmode/
 retry/nativebudget/product/caps/taskclaim; unknownimport remainsOPEN. Reviewer0.
+
+### Exact native scope cleared and starting
+
+Reviewer04cd299 clears correctedc3f5af4/readinessd087b7e, R1/R2/R3 closed.
+Manager confirms execute ONE exact scope: two Core views, one USER plus one known
+TITLE (2fixed mock calls), one fresh nonfiring1h timer, c1 source/wheel11a44900/
+image456eb1b/controllerfde0/probe3d46/driver9bd50. Pre-execution hashes rechecked.
+Total controller90/audit103/exec115; no retry/extra scope. Result returns original
+reviewer regardless of outcome. Basic import inactivity/capabilities/task stay open.
+
+The first driver invocation omitted --execute-native and truthfully completed
+staging only (native-owned-core295/driver.json, attempts0/removal0). This is not a
+native result or replay. Preserve it; execute the authorized ONE actual case with
+explicit flag into native-owned-core295-run. No model/native budget was consumed.
+
+### First actual installed/Core case failed before registration
+
+Exact cleared fixture executed ONCE into native-owned-core295-run; FAILED.
+Fresh ordinary default manual prompt observed at3.2738s, then fixture's first
+read_registration hit unpublished target (GitHarnessError caused FileNotFoundError)
+and aborted. No owner/probe view verified. Timer/message/resume/clear not reached;
+model requests0/HTTP0. Forced cleanup0.5732s/knownremaining[], audit+denial pass,
+export0 then removal0. Native init success/failure beyond that moment is unknown.
+[Findings and limits](../../../../probes/TASK-012/native-owned-core295-findings.md),
+[raw hashes](../../../../probes/TASK-012/native-owned-core295-run-manifest.json).
+Native session/Core metadata snapshots were not captured before this gap and are
+unavailable after removal. Preserve raw failure; no automatic retry. Prepare
+bounded startup-wait and readonly known-PID/selected-proof capture fixes/fakes,
+then return original reviewer/manager before another scope. Capabilities/task/import
+inactivity remain unaccepted. Stage-only invocation without execution flag is
+separately preserved truthfully (attempts0), not relabeled as a native run.

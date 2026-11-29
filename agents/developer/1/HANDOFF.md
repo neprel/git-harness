@@ -20,19 +20,22 @@ parity,29dist+8 public installed checks pass (public-bridge-verification.json).
 Private presentationb46cb2b accepted3cd3a9c, supervisor3153833 accepted953ea0b,
 generic tmuxa8a749f/812989e accepted0dd3354. Earlier source20c7586 remains history.
 
-Finite installed/Core fixturec3f5af4 corrects original preflight return8547e4f:
-creation-only tmux server startup, mandatory export on every exec outcome before
-rm, partial output/status preservation, total90s controller (85protocol+5cleanup),
-103audit/115exec unchanged.29 offline fakes pass. Exact wheel11a44900/image456eb1b
-stage owned-installed-native0-r1 passes81 runtime bytes/native0/rm0. Prior e492a23
-and original failed-preflight evidence are retained. Manager CONDITIONALLY permits
-ONE actual run after original reviewer clears this corrected exact freeze: fresh
-Core start/one USER plus one proven TITLE (2fixed calls), common message/busy and
-unsent refusal, ONE nonfiring1h public timer and original finalizer stop, cold Core
-resume/clear different-SID refusal/exit. No raw-buffer syscall/approval/race claim.
-Objective and command source: probes/TASK-012/owned-native-objective-draft.md and
-run-owned-native.py. Do NOT execute --execute-native before exact reviewer clearance.
-No native client has executed in this fixture yet. Original reviewer thread above.
+Finite installed/Core fixturec3f5af4 cleared04cd299 and manager's ONE scope
+executed ONCE: native-owned-core295-run FAILED at first ordinary default/manual
+prompt (3.2738s): registration not yet published, fixture did not catch the Core
+GitHarnessError wrapping FileNotFoundError. No owner/probe view, timer, message,
+resume or clear reached; HTTP/model0. Forced cleanup0.5732s/knownremaining[],
+audit+denial pass, export0/removal0. No normal-exit/support claim. Native metadata
+was not snapshotted before the gap and cannot be recovered; do not reconstruct it.
+Raw failure and SHA manifest preserved; see native-owned-core295-findings.md.
+Prior native-owned-core295/ was an accidental stage-only invocation (flag omitted),
+attempts0/rm0, not a native run. Scope is consumed; NO AUTO RETRY. Next authorized
+source work: bounded startup wait for absent registration/dead prior owner using
+actual probes, and bounded readonly known-PID/selected Core metadata snapshots,
+with focused fakes then original-reviewer/new manager coordination. Total90s
+(85work+5cleanup)/103audit/115exec bounds must not increase. Existing public timer
+1h/one turn+known title objective stays unverified. No native execution approval
+is outstanding after the failed case.
 
 R1 basic common import inactivity remains OPEN in TASK-012, not TASK-015. Fresh
 projection has owner=None and probe unknown; common sync safely leaves import
