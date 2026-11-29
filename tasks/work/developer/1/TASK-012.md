@@ -1189,3 +1189,10 @@ audit103exec115. File-onlyAfixture/publicwriteB+commonrecovery/SAMEBreuse/native
 loadorderedcontext/newturn/prefix+2/normaloriginalfinalizer/postexitreuse. No
 ordinarypair/timer/sourcebackend/factpatch; returnANYoutcome/noautomaticretry.
 R1nativeviability/fulltask/capsOPEN until independentactualevidence assessment.
+
+### One native IMPORT-only case cleared
+
+SOURCE2c450df/exactpreflight9546de0 accept frozen0d3c74c; manager conditional ONE
+import-only scope satisfied. Final driver/resources rehashed before execution.
+Run ONCE native-imported-core295 with explicit --execute-native, unchanged finite
+oneTUI/oneUSER/optionaltitle/bounds. Any outcome returns original reviewer; no retry.
