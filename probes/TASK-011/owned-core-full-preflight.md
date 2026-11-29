@@ -151,3 +151,10 @@ BEFORErm and nonzero failure verified. No Docker/native called in smokes.
 All72runtime byte equality/compile/Ruff pass (long embeddedliteral E501 and
 post-Docker-guard imports E402 excluded). Product portable/build checks already
 complete, no native boundary in use. Exact original reviewer preflight next.
+
+Preparation follow-up: semantic busy-entry marker now uses pendingfile+atomic
+replace, just like provider counter/root publication. This avoids the controller
+seeing an empty/partial created marker before JSON write completes. Same payload,
+condition, busy hold and all budgets; exact callbackHTTP/SSE smoke rerunPASS.
+No native/controller/protocol/product change. Updated generator/capsule hashes
+only; original50a2977 retained.

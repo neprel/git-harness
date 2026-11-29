@@ -77,7 +77,7 @@ try:
     state[kind].append(recognized)
     temporary=out/'provider-state.pending';temporary.write_text(json.dumps(state));temporary.replace(out/'provider-state.json')
    if kind=='main' and recognized['marker']=='TASK011_CORE_BUSY':
-    (out/'busy-provider-entered.json').write_text(json.dumps(recognized))
+    busy_pending=out/'busy-provider-entered.pending';busy_pending.write_text(json.dumps(recognized));busy_pending.replace(out/'busy-provider-entered.json')
     deadline=time.monotonic()+12
     while not (out/'release-busy-provider').exists() and time.monotonic()<deadline:time.sleep(.02)
     assert (out/'release-busy-provider').exists(),'fixture semantic busy hold exceeded12s'

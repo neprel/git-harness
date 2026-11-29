@@ -1316,3 +1316,8 @@ unchanged. Bdifferentindex/cwd, A/Cintendedsharedcanonical snapshot import.
 Allrawfinallyexports/R1driver retained.19shape negatives/exact6+6HTTP-SSE/
 HistoryStoreBcorruptionisolation/6driverfakes PASS, native0/Docker0. Frozen72
 runtimebytes/compile/RuffPASS. No product/nativefeature change, no fullrun yet.
+
+Fullfixture preparation follow-up: busy-entry JSON publication uses atomic
+pendingfile replacement to avoid partial marker reads. Same semantic predicate
+and budgets; exact frozen callbackHTTP/SSE smoke PASS/native0. Updated
+generator/capsule digest returned for exact preflight;50a source retained.
