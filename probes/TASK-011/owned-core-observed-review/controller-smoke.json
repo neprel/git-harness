@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "actual_constructor_cases": [
+    {
+      "existing_cleanup_completed_at": 1.0,
+      "observed_Core_exit": 5,
+      "secondary_NoSuchProcess_escaped": false
+    },
+    {
+      "existing_cleanup_completed_at": 25.0,
+      "observed_Core_exit": 5,
+      "secondary_NoSuchProcess_escaped": false
+    }
+  ],
+  "startup_observation": 27,
+  "unchanged_controller_total": 95
+}

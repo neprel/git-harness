@@ -25,3 +25,39 @@ uv run --locked python ../probes/TASK-011/owned-core-observed-review/repro-liven
 Only AST/Python fakes run, with no actual subprocess, Core, Docker or native
 client. Original captured failure/evidence remain unchanged. Remaining whole
 source/bootstrap/mock checks continue independently; no native clearance yet.
+
+## Other exact source/bootstrap checks completed
+
+No additional blocking finding identified. Exact652dd34 isolated snapshot at
+/tmp/git-harness-review-TASK-011-observed-652dd34/works:
+
+- static-bootstrap.json verifies all8filehashes/compilation, exact embedded
+  controller/exporter/protocol/observer, exact dba archive/wheel72 runtime bytes.
+  Bootstrap equals identical native prefix with full invocation block removed;
+  AST0native calls. All14 recorded bootstrap artifacts match SHA and exact Git
+  bytes. Real installed.pth/Python-I product72/caught5 health is separate/removed,
+  provider0/copy0/containerremoved. Reviewer does not execute Docker/native.
+- Independent exact callback19negative DTO+6MAIN6TITLE HTTP/SSE, semanticBUSY and
+  real HistoryStore A=C/B-isolated smoke passes (protocol-smoke.json). No change
+  to protocol35d68cdc/exporter8911bc9d/driver e952e95e; their earlier independent
+  full preflight/failure-path checks remain applicable to unchanged bytes.
+- Exact current constructor fake NoSuchProcess cases at1s/25s and inventory
+  disappearance pass (controller-smoke.json). They do not cover the separately
+  reproduced R1 False/None outcomes. Observer smoke independently proves capture
+  after the existing finally cleanup, original caught5 unchanged and bounded
+  fields/export-failure behavior (observer-smoke.json/stderr); observer80422086
+  itself unchanged.
+
+Whole source diff from reviewed2a full fixture adds only installed observer/health,
+constructor/inventory disappearance handling, actual exception retention, and
+manager-approved27 startup observation capped by unchanged95/103/120. Original
+parent/birth/native argv/peer/root/SIDFD/receipt positive predicates, current MAIN
+classification/BUSY/pending/uncertainty/completion, B isolation/A-C shared import,
+late-owner/history/cleanup guards and4views/6USER/12HTTP scope remain. No product
+source/config/pin change or specific historical startup cause is claimed. Real
+bootstrap setup health does not substitute for actual original refusal capture.
+
+R1 is the only preflight blocker. Developer acknowledged and is preparing the
+bounded fixture-only correction; exact corrected freeze/reproduction verification
+still required before the manager's ONE conditional full execution. No native
+resource was used and no repeat/new scenario or wider budget is authorized.
