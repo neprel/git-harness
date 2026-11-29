@@ -1,0 +1,29 @@
+{
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "mounts": [],
+  "network": "none",
+  "native_invocations": 0,
+  "container_removed": true,
+  "commands": [
+    [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--memory",
+      "256m",
+      "--env",
+      "HOME=/tmp/task011-private",
+      "--entrypoint",
+      "/usr/local/bin/python",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "\nimport fcntl,json,os,pathlib,subprocess,sys,tempfile\nwith tempfile.TemporaryDirectory(prefix='task011-fdinfo-') as value:\n root=pathlib.Path(value);coord=root/'.coordination.lock';sid=root/'sid.lock';coord.touch()\n childcode=\"\"\"import fcntl,json,os,sys,threading\nf=open(sys.argv[1],'w+'); release=threading.Event()\ndef worker():\n fcntl.flock(f,fcntl.LOCK_EX); print(json.dumps({'pid':os.getpid(),'fd':f.fileno(),'tid':threading.get_native_id()}),flush=True);release.wait();fcntl.flock(f,fcntl.LOCK_UN)\nt=threading.Thread(target=worker);t.start();sys.stdin.readline();release.set();t.join();print('unlocked',flush=True);sys.stdin.readline()\n\"\"\"\n child=subprocess.Popen([sys.executable,'-c',childcode,str(sid)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)\n try:\n  state=json.loads(child.stdout.readline())\n  with coord.open('rb') as c:\n   fcntl.flock(c,fcntl.LOCK_EX|fcntl.LOCK_NB)\n   with sid.open('rb') as s:\n    st=os.fstat(s.fileno()); raw=pathlib.Path(f\"/proc/{state['pid']}/fdinfo/{state['fd']}\").read_text()\n    locks=[x for x in raw.splitlines() if x.startswith('lock:')]\n    assert len(locks)==1\n    fields=locks[0].split();assert fields[2:5]==['FLOCK','ADVISORY','WRITE'];assert int(fields[5])==state['pid'];assert fields[7:]==['0','EOF']\n    major,minor,inode=fields[6].split(':');assert (int(major,16),int(minor,16),int(inode))==(os.major(st.st_dev),os.minor(st.st_dev),st.st_ino)\n    try:fcntl.flock(s,fcntl.LOCK_EX|fcntl.LOCK_NB)\n    except BlockingIOError:pass\n    else:raise AssertionError('SID unexpectedly unlocked')\n    child.stdin.write('unlock\\n');child.stdin.flush();assert child.stdout.readline().strip()=='unlocked'\n    after=pathlib.Path(f\"/proc/{state['pid']}/fdinfo/{state['fd']}\").read_text();assert not any(x.startswith('lock:') for x in after.splitlines())\n    print(json.dumps({'result':'passed','native_invocations':0,'candidate':state,'lock_record':locks[0],'same_device_inode':True,'unlocked_record_absent':True,'only_known_child_fdinfo_read':True}))\n finally:\n  child.stdin.write('exit\\n');child.stdin.flush();child.wait(timeout=3)\n"
+    ]
+  ]
+}

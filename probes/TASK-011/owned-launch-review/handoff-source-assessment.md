@@ -55,3 +55,51 @@ cold-probe active refusal. This belongs in the finite composition acceptance
 scope, not an extra prompt campaign. Source code and exact Linux Docker fixture
 still need review/preflight. Public adapter/default/capabilities/task acceptance
 remain unchanged; no native Codex/Claude or owner state access occurred.
+
+## Precise positive candidate lock attribution follow-up
+
+Developer's added pinned trace closes the publication ordering question but also
+finds the relevant store-mode countercase: loaded/direct metadata is input policy,
+and an InMemory store can retain rollout-path metadata. Therefore the original
+conditional local-writer assumption cannot be replaced by metadata/path alone.
+The proposed positive known-candidate fdinfo check is a necessary narrow way to
+establish actual Local writer ownership for this one registration, within the
+approved same-SID handoff scope. No exception is approved on weaker metadata.
+
+Exact proposed condition is source-feasible: hold the existing home coordination
+flock without create/unlink; open/fstat the exact captured-home SID lock, observe
+it held, and match that same device/inode in the positively identified candidate's
+own Linux /proc/PID/fdinfo as exclusive advisory FLOCK, exact process PID and full
+0..EOF range. Use only that candidate PID with its birth/executable/peer/root/
+endpoint checks before/after. No /proc/locks scan, all-process search, PID exclusion,
+new saved witness or generation identity. Existing total deadline bounds reads;
+unavailable/malformed/stale/unlocked/wrong-device-or-inode evidence is unknown.
+Coordination prevents normal pinned create/remove/close races while inspecting;
+process death and candidate changes still refuse. Do not turn this snapshot into
+a lease for later IO or current-owner/callback authority.
+
+Independent portable Linux Docker experiment: fdinfo-literal.py and log/driver
+create a fresh fake lock namespace and one known literal Python child. A worker
+thread tid8 acquires FLOCK in candidate PID7; its own fdinfo records FLOCK ADVISORY
+WRITE7, matching major/minor/inode and0..EOF, while a separate readonly nonblocking
+lock attempt is busy. After unlock the record is absent. It reads only that
+known child's specified FD, never global lock/process state. Image91ef, no mounts,
+network-none/cap-drop-ALL/privateHOME, child normal exit/container removed,
+nativeCodex/Claude0. This validates kernel record shape, not native attribution.
+Kernel /proc documentation and Linux man-pages describe the underlying per-FD
+surface: https://docs.kernel.org/filesystems/proc.html and
+https://man7.org/linux/man-pages/man5/proc_pid_fdinfo.5.html .
+
+The pinned native guard takes coordination before acquiring and before dropping/
+removing the SID lock (writer_lock.rs acquire and WriterLockGuard::drop). Match
+native process/FD facts and exact source paths; an InMemory or readonly root
+without the candidate's own exclusive SID lock must fail. Countercases include
+another candidate/another writer, wrong inode/device/PID/range/type, unlocked or
+vanishing FD, home/cwd/SID/peer/process change and alive/unknown predecessor.
+Retain all real Core handoff/CAS/other writer checks. Ordinary public probe,
+history and prelaunch stay strict; this is registration-local only.
+
+No additional owner decision/framework is needed for this precise implementation
+detail. Concrete code and tests still need independent review before an exact
+finite Linux Docker native fixture. No native experiment/default/capability or
+whole-task acceptance is authorized by this source assessment.
