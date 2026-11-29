@@ -1,0 +1,65 @@
+{
+  "listAllLiveSessions": {
+    "occurrences": 6,
+    "offsets": [
+      215630937,
+      221029901,
+      221030010,
+      225207023,
+      225216161,
+      229317911
+    ],
+    "first_contexts": [
+      "\",{dropped:e.length-r.length,chain_length:e.length});return r}async function _9r({storageV5:e,forkSession:n,onNewestRunningInBackground:r}){let s=R7r(void 0,e),h,y=new Set;try{let{listAllLiveSessions:S}=await import(\"/$bunfs/root/chunk-9gd61095.js\"),{ownPidDomain:w}=await import(\"/$bunfs/root/chunk-1ay2bmm1.js\"),[D,G]=await Promise.all([S(e,{rejectUnreadable:!0}),w()]);if(D.every((q)=>q.kind===\"interactive\"||q.kind&&q.sessionI",
+      "[resume] job state unreadable: ${l(s)}`,{level:\"warn\"});else c(s);return!1}}async function y1e(e,n){let o=n?.rejectUnreadable?await(await import(\"/$bunfs/root/chunk-9gd61095.js\")).listAllLiveSessions(void 0,{rejectUnreadable:!0}):await import(\"/$bunfs/root/chunk-9gd61095.js\").then((r)=>r.listAllLiveSessions()).catch(()=>[]),s=e.toLowerCase(),i=[];for(let r of o){if(r.sessionId?.toLowerCase()!==s||r.pid===process.pid||!r.kind)c",
+      "rejectUnreadable?await(await import(\"/$bunfs/root/chunk-9gd61095.js\")).listAllLiveSessions(void 0,{rejectUnreadable:!0}):await import(\"/$bunfs/root/chunk-9gd61095.js\").then((r)=>r.listAllLiveSessions()).catch(()=>[]),s=e.toLowerCase(),i=[];for(let r of o){if(r.sessionId?.toLowerCase()!==s||r.pid===process.pid||!r.kind)continue;if(r.kind===\"interactive\"&&r.parkedJobId!==void 0)continue;i.push({kind:r.kind,jobId:r.jobId,pid:r.pi",
+      "ate)-Xi(R.state))}var Hu=120000,ju=2000,Xm=500,Zm=30000;var Gu=30000,eg=15;function tg(){return{listJobs:r4n,listAliveDaemonJobs:(h)=>RLt(h),adoptRosterOrphans:(h,k,R)=>Vno(h,k,R),listAllLiveSessions:(h)=>l7(h),listRemoteSessions:()=>uu(),interruptRemoteSession:(h)=>import(\"/$bunfs/root/chunk-ehgnmgzv.js\").then((k)=>k.interruptRemoteSession(h)),archiveRemoteSession:(h)=>import(\"/$bunfs/root/chunk-ehgnmgzv.js\").then((k)=>k.arch",
+      "has(Z.id))W.add(Z.id)}this.#m(\"deleteRefusals\",(Z)=>$i(Z,W));for(let Z of this.#S)if(!W.has(Z))this.#S.delete(Z)}Tu(this.#I,new Set(v.flatMap((V)=>Yi(V.state))))}};#M=()=>{this.#e.listAllLiveSessions(this.#n).then((h)=>{let k=new Map,R=new Map;for(let C of h){if(C.kind===\"interactive\"&&C.pid!==process.pid&&C.sessionId&&C.parkedJobId===void 0)R.set(C.sessionId,C.pid);if(!C.status)continue;if(C.sessionId)k.set(C.sessionId,C.stat"
+    ]
+  },
+  "ownPidDomain": {
+    "occurrences": 2,
+    "offsets": [
+      215631008,
+      229283053
+    ],
+    "first_contexts": [
+      "ction _9r({storageV5:e,forkSession:n,onNewestRunningInBackground:r}){let s=R7r(void 0,e),h,y=new Set;try{let{listAllLiveSessions:S}=await import(\"/$bunfs/root/chunk-9gd61095.js\"),{ownPidDomain:w}=await import(\"/$bunfs/root/chunk-1ay2bmm1.js\"),[D,G]=await Promise.all([S(e,{rejectUnreadable:!0}),w()]);if(D.every((q)=>q.kind===\"interactive\"||q.kind&&q.sessionId)){h=new Set;for(let q of D){if(q.kind===\"interactive\"||!q.sessionId)c",
+      "wsxxaz.js\";import\"/$bunfs/root/chunk-vt9tmkh4.js\";import\"/$bunfs/root/chunk-dwvmr2nk.js\";import\"/$bunfs/root/chunk-7zg68xh5.js\";import\"/$bunfs/root/chunk-nckzf3tw.js\";export{BT as ownPidDomain,Qde as ownPidSpace,sUe as processIdentity};\n\u0000// @bun @bytecode\n// Claude Code is a Beta product per Anthropic's Commercial Terms of Service.\n// By using Claude Code, you agree that all code acceptance or rejection decisions you make,\n// "
+    ]
+  },
+  "kind:\"headless\"": {
+    "occurrences": 0,
+    "offsets": [],
+    "first_contexts": []
+  },
+  "kind:\"sdk\"": {
+    "occurrences": 7,
+    "offsets": [
+      214819676,
+      233371686,
+      233374855,
+      233375872,
+      233376725,
+      233377519,
+      233378245
+    ],
+    "first_contexts": [
+      "n\")return{kind:\"task-notification\"};if(r)return{kind:\"scheduled-trigger\"};switch(h){case\"typed\":case\"queued\":case\"suggestion_accepted\":return{kind:\"unclassified\"};case\"sdk\":return{kind:\"sdk\"};case\"system\":return{kind:\"unclassified\"}}}function err(e){if(!e)return{kind:\"unclassified\"};let{kind:n,subkind:r}=e;switch(n){case\"human\":return{kind:\"bridge\"};case\"task-notification\":return{kind:r!==void 0&&gMe(r)?r:\"task-notification\"};",
+      "als:async(ee)=>(await pbe(n.region))(ee)}};return new D({region:n.region,endpoint:H,requestHandler:b,maxAttempts:1,...F,...h&&{credentials:h.countTokensCredentials()}})})();return{kind:\"sdk\",name:n.name,provider:\"bedrock\",region:n.region,client:m,...n.guardrail&&{guardrail:!0},...h&&{assumeRole:h},...c&&{invalidateAuth:()=>{let D=k$e(n.region);if(D)y=void 0;return D}},countTokens:async(D,H)=>{let F=OS(D);if(!F||t)return null;i",
+      "RER_TOKEN_BEDROCK;a.unset(\"AWS_BEARER_TOKEN_BEDROCK\");try{f=new o({...u,...c,providerChainResolver:i9(n.region)})}finally{if(h!==void 0)a.set(\"AWS_BEARER_TOKEN_BEDROCK\",h)}}return{kind:\"sdk\",name:n.name,provider:\"mantle\",client:f,...d&&{invalidateAuth:()=>k$e(n.region)}}}case\"anthropicAws\":{let{AnthropicAws:o}=await import(\"/$bunfs/root/chunk-nnwgs0d7.js\"),s={awsRegion:n.region,workspaceId:n.workspace_id,baseURL:n.base_url??`h",
+      "viderChainResolver:i9(n.region)})}finally{if(d!==void 0)process.env.ANTHROPIC_AWS_API_KEY=d}}let c=!n.auth.api_key&&!n.auth.aws_access_key_id&&!n.auth.aws_secret_access_key;return{kind:\"sdk\",name:n.name,provider:\"anthropicAws\",client:u,...c&&{invalidateAuth:()=>k$e(n.region)}}}case\"anthropicGoogleCloud\":{let{AnthropicGoogleCloud:o}=await import(\"/$bunfs/root/chunk-p3e3mrdf.js\"),s=n.auth.access_token,u={};for(let[d,f]of Object.",
+      "ogleAuth=new d({scopes:[\"https://www.googleapis.com/auth/cloud-platform\"],projectId:n.project_id,...n.auth.service_account_json&&{keyFilename:n.auth.service_account_json}})}return{kind:\"sdk\",name:n.name,provider:\"anthropicGoogleCloud\",client:new o(c)}}case\"vertex\":{let{AnthropicVertex:o}=await import(\"/$bunfs/root/chunk-v151v5n3.js\"),s={region:n.region,projectId:n.project_id,...n.base_url&&{baseURL:n.base_url},defaultHeaders:{"
+    ]
+  },
+  "session metadata": {
+    "occurrences": 0,
+    "offsets": [],
+    "first_contexts": []
+  },
+  "publishSession": {
+    "occurrences": 0,
+    "offsets": [],
+    "first_contexts": []
+  }
+}

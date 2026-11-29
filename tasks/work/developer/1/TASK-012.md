@@ -1080,3 +1080,14 @@ cleanup.02041/copy0BEFORErm0/audit-denials pass. [Independent scoped acceptance]
 Accept bounded ordinary LinuxARMClaude2.1.295 Coreobjective ONLY. Fourfailedbundles
 immutable; R1freshimport/publiccaps/fullTASK012/018/routesOPEN. No reviewer native
 replay/productedit/taskmove. Next work is source-backed remainingimportscope audit.
+
+### Bounded remaining import boundary
+
+[Follow-up](../../../../probes/TASK-012/import-inactivity-bounded-followup.md)
+corrects earlier ALLwriter framing to approved known-reference rules (no arbitrary
+client census). Concrete gap is ownerless fresh candidate probe requires owned
+scope and returnsunknown, so commoninactive_import cannotpromote. Existing
+publication l7 list is not separatewriterlock proof; retain actualknownwriter
+checks. Alternatives: source-supported narrow fresh-import branch with positive
+backend observation, or honest unresolved boundary. No commonpolicy/store/API/
+productchange, nativeexecution or expanded universalproof requirement.
