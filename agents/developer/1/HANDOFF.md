@@ -33,8 +33,9 @@ attempts0/rm0, not a native run. Scope is consumed; NO AUTO RETRY. Source correc
 publication/dead exact predecessor wait; malformed/foreign/dead helper errors stay
 fatal.44 offline fakes pass. Selected Core/known-PID raw snapshots exclude auth
 and retain failures; cleanup capped5s even on early failure. Product unchanged.
-See owned-native-publication-correction.md; corrected freeze/readiness/original
-review and new manager scope are next. Total90s
+See owned-native-publication-correction.md; corrected freeze27fa263 and native-zero readiness owned-installed-native0-publication
+(controller02c51f2d,81exact/native0/rm0) are complete. Original review and NEW
+manager scope are next; consumed prior scope grants no replay. Total90s
 (85work+5cleanup)/103audit/115exec bounds must not increase. Existing public timer
 1h/one turn+known title objective stays unverified. No native execution approval
 is outstanding after the failed case.

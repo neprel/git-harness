@@ -726,3 +726,10 @@ Cleanup is also at most5s from early failure, within original total90s; no budge
 increase.44 offline fakes pass. Product source/caps unchanged.
 [Correction and precise limits](../../../../probes/TASK-012/owned-native-publication-correction.md).
 Freeze/readiness/original review precede any newly coordinated case; no auto retry.
+
+Publication correction27fa263 native-zero staging passes: controller02c51f2d,
+unchanged driver9bd50/probe3d46/wirebb1c/c1source/11a449wheel/image456/support4252;
+all81 installed runtime files match, attempts0, no mounts/networknone/removal0.
+[Readiness](../../../../probes/TASK-012/owned-installed-native0-publication/driver.json).
+Resubmit original reviewer for exact corrected source/preflight; no actual native
+execution authority follows from this staging result or from consumed04cd299 scope.

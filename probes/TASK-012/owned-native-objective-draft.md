@@ -137,3 +137,17 @@ unknown onboarding, 3 expired/128 live cleanup identities, clipped server cleanu
 timeout and wrong-owner/live-timer refusals have focused fakes. Initial10 driver
 fake failures (test imported argv from absent module attribute) are preserved
 and corrected to use sys.argv. No additional native invocation or budget increase.
+
+## CURRENT publication correction27fa263
+
+First actual case failed2c34751, independently qualified9ecfbc8; it is not replayed.
+[Correction](owned-native-publication-correction.md) now gates startup pending on
+this exact Core launch/live helper, refuses malformed/foreign/dead proof and uses
+actual public probe/owner-to-pane checks. Selective bounded readonly Core/known-PID
+raw snapshots and pre-signal pane output/dead status retain missing/failed evidence.
+No auth/config store or global census.44 offline checks pass. Native-zero staging
+owned-installed-native0-publication verifies the same81 wheel files and removal0.
+Controller SHA02c51f2d; other cleared probe/driver/wire/source/wheel/image unchanged.
+Product15s init/12s empty wait and existing85work+5cleanup/90total,103audit/115exec,
+2fixed calls/one1h fresh timer remain. Original reviewer and a NEW manager scope
+must precede any additional actual case; previous ONE scope is consumed.
