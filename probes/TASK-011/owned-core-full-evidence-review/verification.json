@@ -1,0 +1,33 @@
+{
+  "submission": "8faef64",
+  "artifact_SHA_and_Git_blobs_verified": 253,
+  "all_three_export_manifests_verified": true,
+  "copied_trace_audit": "passed",
+  "raw_controller_matches_outer": true,
+  "views": 1,
+  "user_messages_HTTP": 0,
+  "observed_native_identities": [
+    {
+      "pid": 53,
+      "created_at": 1795942469.37
+    },
+    {
+      "pid": 72,
+      "created_at": 1795942469.58
+    }
+  ],
+  "verified_registration_owner_SID_FD": false,
+  "known_remaining": [],
+  "controller_forced_cleanup": [],
+  "underlying_private_exception": "not recorded; unknown",
+  "observer_error": "psutil.NoSuchProcess(pid=51, msg='process PID not found')",
+  "raw_DB_counts_on_private_readonly_copies": {
+    "logs": 0,
+    "threads": 0
+  },
+  "native_rollouts": 0,
+  "evidence_copy_exit": 0,
+  "container_removed": true,
+  "reviewer_native_Docker_invocations": 0,
+  "summary_correction": "known_native has TWO partial identities, not empty; no validated root/owner/writer proof"
+}

@@ -1352,3 +1352,16 @@ Reporting correction after reviewer raw check: initial knownNative-empty prose
 was wrong; actual preserved controller array has two child identities53/72.
 Only maintained prose/qualification corrected, raw253filesunchanged/GitSHAexact.
 Underlying startup refusal remains unknown; no product/native rerun/change.
+
+### Full startup failure independently assessed, reviewer/1
+
+8faef64+97ecd20 qualifiedFAILED-run evidence accepted/reportcorrectionclosed.
+[Assessment](../../../../probes/TASK-011/owned-core-full-evidence-review/review.md).
+253hashes/Gitbytes/3exportmanifests/copiedtraceauditPASS; independentprivate
+readonlyDBcopies logs0/threads0/no rollout. Primarygenerichelper/Core5 precedes
+observerNoSuchProcess; actualcaughtreason/RPC unknown. TWOpartialknownchildIDs
+53/72 correctlyretained (initialempty-summaryerrorclosed, rawbytesunchanged).
+Remainingknownempty/controllerforcednone/containerremoved isnot normalflush/
+verifiedowner/SIDFD/fullcensus.0USER/HTTP, alllatergatesunreached. No productcause
+inferred/task/runtime/capacceptance. Source/fake-only investigation/no native
+replay/timeoutincrease. Reviewer nativeDocker0/ownerstateuntouched.
