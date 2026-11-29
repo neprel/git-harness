@@ -1,0 +1,228 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "812989e"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-tmux-qmgpzkbt/source.tar",
+      "812989e214b276ece9842093b9d1b75347c948b8",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-tmux-qmgpzkbt/source.tar",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8:/tmp/source.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8",
+      "tar",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "--junitxml=/tmp/junit.xml"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/coverage.json"
+    ],
+    "exit": 0,
+    "stderr": "Wrote JSON report to /tmp/coverage.json\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8:/tmp/junit.xml",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/tmux-product-linux-corrected/junit.xml"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8:/tmp/coverage.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/tmux-product-linux-corrected/coverage.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "fbec51c8cb88e5f84401cb2c40fa915d0d34a404a15fb7cb346bea200f9fbcd8"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

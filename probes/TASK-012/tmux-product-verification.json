@@ -1,0 +1,38 @@
+{
+  "product_revision": "812989e214b276ece9842093b9d1b75347c948b8",
+  "runtime_revision": "a8a749f0258d9e68622b5775dcf8d607ed3f4524",
+  "native_product_invocations": 0,
+  "macos": {
+    "runtime": "3.13.0 (main, Oct 16 2024, 08:05:40) [Clang 18.1.8 ]",
+    "platform": "macOS-15.7.5-arm64-arm-64bit-Mach-O",
+    "tests_passed": 2233,
+    "native_deselected": 6,
+    "actual_branch_coverage": 85.80508474576271
+  },
+  "linux": {
+    "revision": "812989e214b276ece9842093b9d1b75347c948b8",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "source_archive_sha256": "004ab799280ccacfdde64d600fc40257c356bc689f2298699461ef957905a129",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.99046610169492,
+    "result": "passed",
+    "container_removed": true
+  },
+  "focused_composition_passed": 87,
+  "ruff_files_formatted": 182,
+  "distribution_checks": 29,
+  "runtime_files_source_wheel_sdist_equal": 73,
+  "artifacts": {
+    "git_harness-0.1.0-py3-none-any.whl": "adc7ae9e3254dee906fc133c7575030eb148370e88d48b49a4883ed68abc0418",
+    "git_harness-0.1.0.tar.gz": "f2ac4cab274ae1f1d8bf786d6098c119c63877f61ee90f046ced309567aaec18"
+  },
+  "old_failures_retained": [
+    "tmux-product-full.log",
+    "tmux-product-linux/full.log",
+    "tmux-product-focused.log"
+  ],
+  "scope": "generic framing source/tests; no native delivery/capability claim"
+}

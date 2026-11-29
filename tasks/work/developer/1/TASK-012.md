@@ -378,3 +378,19 @@ hooks/exit0/forcedfalse/knownremaining[]/HTTP[] verified. [Review](../../../../p
 No modealias/atomicity/approval-busy/owner-race/Core-delivery/capability/taskclaim.
 Sourcechoice+receiver evidence caninformmanager's minimalsharedmechanismscope;
 no product/nativecampaignclearance here. Original6dcFAILED preserved/reviewer0.
+
+### Generic tmux correction component, developer/1
+
+Manager-authorized linked TASK-004 defect corrected at runtimea8a749f/final tests
+812989e: explicit one-buffer raw framing removes imaginary-field/-p dependence,
+keeps owner/foreground/idle/original exact-input/separate Enter/uncertainty rules.
+No Claude-specific common branch or capability change. [Component findings](../../../../probes/TASK-012/tmux-product-findings.md)
+and verification.json:24/87 focused;2233 portable each Mac3.13/Linux3.12,
+actual branches85.8051%/85.9905%, Ruff182/workflows/build29dist/exact73runtime
+package bytes pass. Initial14 obsolete fixture failures on both platforms retained
+and corrected; no product native replay. Request original-reviewer component review;
+whole task remains assigned/incomplete. Accepted TASK-004 history unchanged.
+
+Manager approved [private composer source plan](../../../../probes/TASK-012/claude-composer-source-plan.md)
+for narrow existing-fixture implementation only; public safety/receipt binding
+and native common-path acceptance remain required. No new native scope yet.

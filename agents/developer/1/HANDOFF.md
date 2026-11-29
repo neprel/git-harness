@@ -1864,3 +1864,13 @@ copy0beforerm0. probes/TASK-012/tmux-explicit-native-findings.md +12rawSHA.
 FeasibilityONLY; noatomicity/approval/busy/race/fullCore/delivery/common/capsclaim.
 Return originalreviewer thenmanager concreteimplementationscope; no extranative.
 Old6dc conditionalattempt staysFAILEDqualified2e0b1c1, allsource/raw preserved.
+
+TASK012 GENERICtmux component readyfororiginalreview runtimea8a749f/tests812989e.
+Oneexplicitframe/-rNO-p/7realmetadatafields, allactualowner/idle/exacttext/Enter/
+uncertaintyguards kept; noClaudecommonbranch/caps.24/87focused;2233Mac3.13+2233
+Linux3.12PASS/actualbranches85.8051/85.9905%, Ruff182/build29dist/exact73runtime
+source-wheel-sdist PASS. Initial14fixturefailuresbothOS preserved/corrected; no
+newnative. probes/TASK-012/tmux-product-findings.md/verification.json. Whole012open.
+Managerapprovedprivatecomposer sourceplan/fixtures only aftergenericreviewpriority;
+need actualruntimeassociation+immutablefirstEndreceipt beforepublicsafeTerminal.
+No newestlookup/tokenregistry/universal004/extra receiver-onlynative. Ownerfilespreserved.
