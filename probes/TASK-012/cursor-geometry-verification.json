@@ -1,0 +1,19 @@
+{
+  "source_revision": "b89b6c18d87b2aaa90b1683adf6e5e0d7cc55238",
+  "wheel_sha256": "3079e68d44e23be0a56b8d71b3be4b7f4ce83b1820604d88e2e8f2761f4871db",
+  "sdist_sha256": "50b7760b73b2fd4457d6c452cbb62694e339daa9b0af2d91614c897dcd67451c",
+  "runtime_files_exact_source_wheel_sdist": 81,
+  "focused_passed": 62,
+  "new_cases": 20,
+  "native_client_invocations": 0,
+  "mac_actual_branch_coverage": 85.61643835616438,
+  "linux_actual_branch_coverage": 85.76864535768645,
+  "mac_tests": 2385,
+  "linux_tests": 2385,
+  "native_deselected_each": 6,
+  "distribution_checks": 29,
+  "public_clean_wheel_checks": 8,
+  "ruff_check": "pass",
+  "format": "pass",
+  "workflows": "pass"
+}

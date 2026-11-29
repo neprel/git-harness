@@ -938,3 +938,21 @@ pass/export0 before rm0. [Review/raw qualification](../../../../probes/TASK-012/
 FAILED fullcase; prior failures/task/R1import/caps preserved. Manager minimal
 known0/1 cursor-visibility source scope consistent with003/008; correction/tests/
 portable/package review still required before any new concrete native scope.
+
+### Cursor geometry source correction prepared
+
+Manager authorized minimal known0/1 physical cursor drawing source correction;
+third failure independently qualified4da60b8. Productb89b6c1 preserves exact input/
+position/native/owner/stability checks and validates geometry/coordinates.20 new
+cases,62 focused pass; initial focused global-coverage failure retained honestly.
+[Plan and verification scope](../../../../probes/TASK-012/cursor-geometry-plan.md).
+Full portable/package gates running before original SOURCE review. No native
+execution scope or capability/import/task acceptance inferred.
+
+Cursor correctionb89b6c1 full gates pass:2385 each Mac3.13/offlineLinuxARM3.12,
+6native deselected each, actual branches85.6164%/85.7686%; Ruff/format/workflows,
+build29distribution+8 public clean-wheel checks pass. All81 source/wheel/sdist
+runtime files exact; wheel3079e68d. [Verification](../../../../probes/TASK-012/cursor-geometry-verification.json).
+Request original reviewer exact SOURCE correction assessment, native0. No later
+native guard/finalization/import/capability acceptance. Updated finite fixture
+preparation follows independently; no native execution scope remains.

@@ -85,6 +85,12 @@ No native scope remains; original reviewer evidence assessment next. Currentguar
 unchanged, laterpredicates/import/task/capsOPEN. Earlier prepared/preflight status
 above is historical; conditional scope is consumed.
 
+Minimal cursor drawing correctionb89b6c1 prepared under manager scope, physical
+flag0/1 known, strict geometry/coords and other guards unchanged.62focused20new;
+2385each Mac3.13/offlineLinux3.12/85+branches;29dist+8publicwheel/81exact pass,
+wheel3079e68d/sdist50b7760b. cursor-geometry-verification.json/plan document scope.
+Original SOURCE review requested; no native execution until review/freshscope.
+
 ## Historical handoff records
 
 Owner requires STOP after TASK-019 acceptance while the physical checkout is renamed. Do not resume TASK-003 or other implementation until owner supplies the new location and continuation instruction. Use repository-relative paths; do not rename this checkout yourself.
