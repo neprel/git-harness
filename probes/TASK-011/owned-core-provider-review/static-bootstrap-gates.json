@@ -1,0 +1,30 @@
+{
+  "freeze": "1de8cc6",
+  "metadata": {
+    "source_revision": "ea531bda7b3c1994000ea0b3bc96c72f2f8fbf5e",
+    "archive_sha256": "ab7e8379f397fd8d0aaee4c66e74b514e2cfadba200878fcdea5a462d27193c6",
+    "wheel_sha256": "5ecc9dd6418c71438fdcd4951a1609d6f6ae43dc9e72ad2ca05be9e786e4c69e",
+    "runtime_files": 73,
+    "controller_sha256": "b604202fcc0e2b852092cee0a8d94f6347405768143af07290e7e33a182685ef",
+    "exporter_sha256": "8911bc9dc6dcaac71790f3f4d1e469235920eb0389b86192f447fe7290fb6ab8",
+    "protocol_sha256": "35d68cdcbaa67adc667f49aaf9f5b8418820831914a85c7563f543ded6c3a137",
+    "observer_sha256": "80422086658de9bc5af400b664b02c26e548edc8f7ae8b1962aef793f0686ff6",
+    "generator_sha256": "841162d18b14825714dcdd82ad914823acba63ec1ebb4a9510e87f1aa36fca65",
+    "driver_sha256": "e952e95e37572cd9dbedd7fc6084f97f5afc53565a47447880aa342421ac06f9",
+    "script_sha256": "dc0567ff6332315c40a6bcf2d3189963aad78b67b09a44b5cb692e7fa998cfd2",
+    "bootstrap_script_sha256": "2b61562adcf541b01336a9ba97764388d306741b7f37f11962aeabd59b8ba7b9"
+  },
+  "eight_hashes_compile": true,
+  "source_archive_wheel_sdist73_exact": true,
+  "four_embedded_components_exact": true,
+  "installed12module_report_hashes_match": true,
+  "bootstrap_exact_prefix_without_native_block": true,
+  "bootstrap_SHA_Git_verified": 14,
+  "real_installed73_pth_health_separate_removed": true,
+  "bootstrap_provider0_copy0_container_removed": true,
+  "executor_logs": "2223Mac+2223Linux/5native excluded each",
+  "executor_raw_branch_percentage_recomputed": 85.99046610169492,
+  "reviewer_fullmatrix_repeated": false,
+  "reviewer_native_Docker": 0,
+  "R1_HTTP_counter_blindspot_still_requires_correction": true
+}

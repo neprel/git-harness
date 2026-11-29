@@ -1707,3 +1707,18 @@ control+8observer/19negative6+6callbackPASS/native0. Initialnamespaceimport
 failurelogkept/fixedworks syspath. NewNative0Dockerbootstrap-r1 PTH73bytes/
 health/HTTP[]/15SHA/copy0/rmPASS, currentbootstraphash matchesexecuteddriver.
 NeedoriginalreviewerEXACTR1clearance; noNative/productchange/newscenario/budget.
+
+### Corrected provider preflight accepted, reviewer/1
+
+12e513b R1 closed: independent real GET boundary/control, eight observer cases,
+unchanged protocol 19 negatives/6+6 callbacks pass. Eight capsule hashes, source/
+wheel 73 exact Git files, bootstrap native-block removal and all 15 raw SHA/Git
+files verified. Installed PTH/health separation, HTTP empty, isolation/copy/removal
+verified. Independent exact-artifact distribution 29 checks pass; prior full
+2223+2223 logs/85.990466% branch evidence checked, source acceptance6645116 stands.
+[Review and evidence](../../../../probes/TASK-011/owned-core-provider-review/review.md).
+ONE manager-conditional fresh coherent full run cleared for ea531bd/5ecc9dd6,
+capsule a6c10b7a/controller ed83f85d, same4views/6USER/12HTTP/95-103-120/27inside95
+plus one C-write-only metadata backend0TUI/thread/HTTP. No retry/new scope.
+Return actual raw/cleanup evidence; imported-C native behavior/task/008 remain
+unaccepted. Reviewer nativeDocker0, prior findings preserved, owner files untouched.
