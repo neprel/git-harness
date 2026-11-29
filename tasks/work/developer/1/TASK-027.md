@@ -119,3 +119,16 @@ DirectSessionEnd-MCPordering/pairing unresolved; EOFnotquit. isMeta persistence
 riskunconfirmed/no codecchange. Nextboundedprobes portableMCP/identity/config/
 uncertainty/TLS proof, productimplementation onlyaftermangerscope; exactnative
 preflight+separatemanager authorization later.012/025preserved;no native/modelscope.
+
+### Bounded portable prototype — manager/1, 2026-11-30
+
+Reviewer8925500 source assessment accepts normal local TLS/bootstrap mocks and
+same-child MCP/HTTP design within FEATURE-008. Authorize a bounded probe prototype
+using existing test support and Python stdlib: MCP initialize/initialized and
+channel frames, verified-parent/target binding, selective config, definite-no-write
+fallback versus post-write uncertainty, and minimal canonical-host TLS fixture.
+No dependency/framework, product capability claim, Claude/native/model execution
+or host/account change. Reuse existing isolation/provider machinery. Keep direct
+SessionEnd/EOF ordering and actual isMeta serialization unresolved until proved;
+no speculative history change. Submit concrete portable results/design to original
+reviewer before coordinated product/native phase.
