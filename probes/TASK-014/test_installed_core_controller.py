@@ -3,7 +3,10 @@
 import ast
 import contextlib
 import importlib
+import importlib.util
+import json
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -100,3 +103,43 @@ def test_all_exact_scripts_compile_without_executing_native_entrypoints():
     ):
         path = Path(__file__).with_name(name)
         compile(path.read_text(), str(path), "exec")
+
+
+def test_launcher_removes_owned_container_after_evidence_export_timeout(tmp_path, monkeypatch):
+    source = Path(__file__).with_name("run-installed-core-native.py")
+    spec = importlib.util.spec_from_file_location("fixture_native_launcher", source)
+    launcher = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(launcher)
+    work = tmp_path / "works"
+    artifacts = work / "dist/task014-final-source"
+    artifacts.mkdir(parents=True)
+    (artifacts / "fixture.whl").write_bytes(b"not installed: fake Docker transport")
+    (work / "pyproject.toml").write_text("fixture")
+    probe = tmp_path / "probes/TASK-014"
+    probe.mkdir(parents=True)
+    for name in ("installed-core-controller.py", "installed-core-native.py"):
+        (probe / name).write_text("not executed")
+    calls = []
+
+    def fake_run(argv, **options):
+        calls.append(argv)
+        if argv[:2] == ["docker", "create"]:
+            output = "owned-fixture-container\n"
+        elif argv[:2] == ["docker", "inspect"]:
+            output = json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}])
+        elif argv[:2] == ["docker", "cp"] and ":/evidence/." in argv[2]:
+            raise subprocess.TimeoutExpired(argv, 30)
+        else:
+            output = ""
+        return subprocess.CompletedProcess(argv, 0, output, "")
+
+    monkeypatch.chdir(work)
+    monkeypatch.setattr(sys, "argv", [str(source), "fake-result", "--execute"])
+    monkeypatch.setattr(
+        launcher.subprocess, "check_output", lambda *args, **kwargs: "works/pyproject.toml\n"
+    )
+    monkeypatch.setattr(launcher.subprocess, "run", fake_run)
+    assert launcher.main() == 1  # An export timeout cannot produce acceptance.
+    report = json.loads((probe / "fake-result/driver.json").read_text())
+    assert report["container_removed"] and "evidence_export_error" in report
+    assert ["docker", "rm", "--force", "owned-fixture-container"] in calls

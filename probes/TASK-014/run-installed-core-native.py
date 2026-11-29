@@ -144,14 +144,22 @@ def main():
         if container:
             # Export even after timeout/failure before removing the only private
             # container. The inner audit owns its children; outer removal is final.
-            exported = run(
-                ["docker", "cp", container + ":/evidence/.", str(destination)], check=False
-            )
-            report["evidence_export_exit"] = exported.returncode
-            removed = run(["docker", "rm", "--force", container], check=False)
-            report["container_removed"] = removed.returncode == 0
-            left = run(["docker", "ps", "-aq", "--no-trunc", "--filter", "id=" + container])
-            assert not left.stdout.strip()
+            try:
+                exported = run(
+                    ["docker", "cp", container + ":/evidence/.", str(destination)], check=False
+                )
+                report["evidence_export_exit"] = exported.returncode
+            except Exception as error:
+                report["evidence_export_error"] = repr(error)
+            finally:
+                try:
+                    removed = run(["docker", "rm", "--force", container], check=False)
+                    left = run(["docker", "ps", "-aq", "--no-trunc", "--filter", "id=" + container])
+                    report["container_removed"] = (
+                        removed.returncode == 0 and not left.stdout.strip()
+                    )
+                except Exception as error:
+                    report["cleanup_error"] = repr(error)
         (destination / "driver.json").write_text(json.dumps(report, indent=2) + "\n")
         (destination / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
     print(json.dumps(report, indent=2))

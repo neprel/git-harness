@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import shutil
 import sys
 import time
@@ -150,6 +151,8 @@ try:
             provider.assert_clean()
             trace = (OUT / "installed-core.trace").read_text()
             assert "127.0.0.1" in trace and f"htons({provider.server_port})" in trace
+            ports = re.findall(r"sin6?_port=htons\((\d+)\)", trace)
+            assert ports and set(ports) == {str(provider.server_port)}
             native.client_files(node, entry)
             report.update(
                 result="passed",
@@ -172,10 +175,13 @@ finally:
         # Generated project only: canonical/runtime/worker state, no HOME/auth
         # store. Native session artifacts are copied only from this private
         # fixture profile, never from a host or user profile.
-        shutil.copytree(workspace.work, OUT / "project-final", dirs_exist_ok=True)
-        sessions = Path(env["PI_CODING_AGENT_DIR"]) / "sessions"
-        if sessions.is_dir():
-            shutil.copytree(sessions, OUT / "native-sessions-final", dirs_exist_ok=True)
+        try:
+            shutil.copytree(workspace.work, OUT / "project-final", dirs_exist_ok=True)
+            sessions = Path(env["PI_CODING_AGENT_DIR"]) / "sessions"
+            if sessions.is_dir():
+                shutil.copytree(sessions, OUT / "native-sessions-final", dirs_exist_ok=True)
+        except Exception as error:
+            report.update(result="failed", evidence_export_error=repr(error))
     (OUT / "report.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))
 raise SystemExit(0 if report.get("result") == "passed" else 1)

@@ -91,7 +91,10 @@ stores. PTY controller touches only its own children and generated project.
 Export partial reports, both PTY transcripts, all provider requests/rejections,
 exact canonical/native prefix/suffix metadata, process identities, before/after
 owner/socket/worker records, exit status and complete traces before container
-removal on every path. Try bounded normal quit first; forced cleanup marks the
+removal on every path. Export timeout cannot skip removal; inner export failure
+also persists a failed report. The complete native trace must name only the
+exact loopback model port. Try bounded normal quit first when the captured owned native view is positively
+idle; unknown/unsafe view uses owned-group cleanup and marks the
 native lifecycle oracle failed. Kill/reap only owned leftovers, stop provider,
 export evidence, remove container in finally, and confirm removal. Never retry an
 uncertain send or silently rerun a failed case. Reviewer evaluates all qualified
@@ -110,10 +113,11 @@ Source-only check from works/:
 uv run --locked pytest -q --no-cov ../probes/TASK-014/test_installed_core_controller.py
 ```
 
-Nine checks pass in controller-source-fake-final.log. They run private Python
+Ten checks pass in controller-source-fake-cleanup-final.log. They run private Python
 PTYs only, verify separate submission/normal exit and failed-case reap, parse all
 actual Core command arguments, and compile all exact entrypoints without running
-their bodies. Initial failed fixture log remains: missing test namespace imports
+their bodies. A fake Docker transport additionally verifies an evidence-export
+timeout still removes/rechecks the owned container and cannot pass. Initial failed fixture log remains: missing test namespace imports
 and invalid bare duration strings; CLI durations corrected to 5s/3600s. No Node,
 Pi, SDK or provider is executed by these checks.
 

@@ -2,6 +2,13 @@
 
 ## CURRENT — 2026-11-29
 
+Preflight revision after8ea25a2: exact modelport-only trace check, export timeout
+cannot skip container removal, inner partialexport error retains failedreport.
+Sourcefake10passes incl fakeDocker exporttimeout cleanup; updatedfrozenhashes.
+No native/client execution, no productchange/newfullgates needed. Submit amendment
+originalreviewer+manager; wait exactpreflight+singleexecution scope before launch.
+
+
 LATEST finalsource dbe827e: M1 independently CLOSED originalreviewer.2568Mac+
 2568offlineLinuxARM installedwheel/8nativeexcluded each; truebranches85.2093023/
 85.3488372,29distribution/45cleanwheel/91exactfiles/Ruff224 pass. Trace final-source-

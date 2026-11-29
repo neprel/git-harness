@@ -33,6 +33,12 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+Preflight amendment:10sourcefake checks now include fake Docker export-timeout
+cleanup; exact model-port audit and partial-report export guarded. Updated hashes
+and concrete scripts resubmitted originalreviewer; no native execution/other
+source changes.9check prior snapshot remains historical. Finalsource gates unchanged.
+
+
 LATEST finalsource dbe827e M1 independently CLOSED.2568Mac+2568offlineLinuxARM
 installedwheel/8nativeexcluded each; actualbranches85.2093023/85.3488372,
 29distribution/45cleanwheel/91exact source-wheel-sdist/Ruff pass.
