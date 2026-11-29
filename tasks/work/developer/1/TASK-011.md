@@ -1071,3 +1071,15 @@ ordinaryprobe unchanged/busy; no newcommonfield/token/generation/census.
 First112PASS1FAIL fixtureleaseordercorrected/no guardweakened. AllPythonfakesended/
 native0. Prior2148matrixonly010cc5c; newfullmatrix/build/nativeproofpending.
 Originalreviewer sourceassessmentrequestedbeforeexactboundedDockerpreflight.
+
+### Registration-only successor component assessment, reviewer/1
+
+a2f225c scopedsource/fakecomponentaccepted. Independent245Mac+245LinuxARM
+focusedchecks/RuffPASS; Linuxrealknownchildfdinfo. [Review](../../../../probes/TASK-011/owned-handoff-review/review.md).
+Exactdeadold/currentproof/Coreintentbeforeafter/newpeer-root-origin+exclusiveSID
+FLOCK/PID/devino/FDstat/range/deadline+cap checked; registrationlocalonly, generic
+probe/CAS/writerrefs/receiptfinalizer unchanged. FirstLinuxexporterwholecoverage
+floorerrorafter245PASS preserved; subsetexportcorrected/freshportablecontainer
+pass/rm/native0. No fullmatrix/build/package/nativeCore.launch.run/composition/
+publiccaps/default/taskclaim; exactinstallednativefixturepreflight stillrequired.
+Allfakesprivate/ended/nohostnativeorownerstate/DockerONLYnativepolicyapplied.
