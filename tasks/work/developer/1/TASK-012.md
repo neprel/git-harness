@@ -1249,3 +1249,16 @@ Failure qualified1a994f9, exactdelta c305e38 accepted27690d2. Manager conditiona
 ONEsame-import scope met. Rehashed finaldriver/resources before execution. Run
 ONCE native-imported-core295-sid --execute-native, unchanged oneTUI/user/bounds.
 Return any outcome originalreviewer; no automatic retry or ordinary replay.
+
+### IMPORT-only actual installed/Core case passed
+
+ONE clearedc305 run passes PUBLICwriteB/probeoffline/commonpendingadmission+SAMEreuse,
+ONEimportedBTUI/capturedhome/ownerlessactivecandidateNOTFalse/receivingMAIN exact
+orderedpriorUSER+ASSISTANT+newUnicode/commonmessage0/fixedreply. Common sync2->4
+canonicalevents preservesfirst2 and1061nativebytes exactprefix of233670bytes.
+NormaloriginalnativeCore0/known[]/forcedFalse/postexitSAMEreuse;1modelHTTPonly/
+auditdenials/observererrors[]/copy0BEFORErm0.27screens28metadata48rawhashes8frame
+hashes verified; actualnative/canonicalbeforeafter exported. [Qualified findings](../../../../probes/TASK-012/native-imported-core295-sid-findings.md).
+Original reviewer evidence acceptance requested; no native scope/retry remains.
+FixtureA is explicitfile-onlycanonicalseed/no sourceowner or all-route claim.
+Fulltask/caps await reusableimportgate/docs/finalpackage review;015routes/018open.
