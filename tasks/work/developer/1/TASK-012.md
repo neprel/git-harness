@@ -1018,3 +1018,16 @@ screen,60 fixturefakes pass/Ruff/format. No product/observer/driver/probe/wire
 change or native invocation. [Exact source delta/preflight](../../../../probes/TASK-012/resume-oracle-preflight.md).
 Original reviewer failure qualification+exact delta clearance condition manager's
 ONE coherent same-case scope; no automatic retry, extraUI/model/time.
+
+
+### Corrected cursor native case qualified, reviewer/1
+
+Exact1ffb3e9 overallFAILED;18manifestGit/SHA+90rawhashes/40screens/6internal
+probes verified. Freshactualcheck/timer/unsentdefer/commonUnicode message/busydefer/
+HTTP2exact title+main/checkpoint2events/normalCore0/originaltimer cleanup/prefix
+pass. ColdsameSID/newlabel/capturedhome+actualsafeidle reached. Retained native
+screen adds two-space continuation; literalPAYLOAD assertion demonstrablyfalse,
+originalbareAssertionError has no trace. Latercanonical/clear/resumefinalizer
+unverified. Forcedcleanup.50477s/known[]/copy0before rm0. [Qualified review](../../../../probes/TASK-012/cursor-review/review.md).
+Minimal testoracle sourcecorrection/regression scope appropriate; exactdelta
+review stillrequired. Fullcase/import/caps/taskOPEN; no reviewer native replay.
