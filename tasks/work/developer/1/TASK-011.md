@@ -1610,3 +1610,18 @@ auditdenials/copy0/rm/forced[]/knownremaining[]. Result/findings/rawSHA in
 owned-core-zero-turn-*; managerauthorizessource/fakeonly cause/proposal, NOretry.
 Importedmeta lacksprovider; originalAproviderfixture; pinnedmergepersistedresume
 253ff overwritesprovidermetadata. No productchange/fixclaimyet; old8faunknown.
+
+### Same-SID resume evidence accepted / native import defect remains, reviewer/1
+
+f7041f6 qualifiedFAILED evidence accepted;353SHA/Gitbytes/3exports/copiedaudit
+verified. [Assessment](../../../../probes/TASK-011/owned-core-zero-turn-evidence-review/review.md).
+A/Bpass; resumeAsameSID/newprocess-label/capturedhome/writerFD/lateoriginalreceipt
+refusal+timer-descriptor-canonicalpreserved/normal0. DecodedA10events preserves8;
+actualresumedMAINbody4priorUSER-replies independentlyverified (outercheckunreached).
+FreshCwrite/read10events+sealedprefix verifiedONLYlocalprojection; nativeTUI
+resume failsblankprovider32600/Core5, noCregistration/turn/finalizer. HeaderC
+missingprovider/DBempty vsAfixture; pinnedpersistedoverride sourceSHA verified.
+ManagerSOURCE/FAKEinvestigationonly forconcretenativedestination-metadata proposal;
+no guessedprovider/configrewrite/duplicateresolver/newbackend/implementation/
+nativeuntilcoordinatedcandidate+preflight. Forcednone/knownremainingempty/copy0/rm
+notCnormalflush/census. Reviewer nativeDocker0/old8faunknown; task008remainopen.

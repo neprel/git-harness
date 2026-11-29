@@ -1,0 +1,64 @@
+{
+  "submission": "f7041f6",
+  "artifact_SHA_Git_verified": 353,
+  "three_export_manifests_verified": true,
+  "copied_trace_audit": "passed",
+  "sameSID_resume_new_owner_process": true,
+  "actual_resume_metadata_before_inference_writerFD": true,
+  "late_original_receipt_refused_timer_descriptor_canonical_preserved_assertions": true,
+  "resume_native10_events_matches_saved_selected_and_initial8": true,
+  "resume_body_previous4_users_replies_independently_verified": true,
+  "canonical_event_count": 10,
+  "MAIN_TITLE_unknown": [
+    5,
+    1,
+    0
+  ],
+  "B_exact_context_absence_refused": true,
+  "C_fresh_import10_events_prefix_receipt_valid": true,
+  "originalA_model_provider": "fixture",
+  "importC_model_provider_present": false,
+  "native_DB_provider_rows": [
+    [
+      "01a226c6-53a5-7e71-b99d-7a3880213cd9",
+      "fixture"
+    ],
+    [
+      "33800717-9fb5-46b1-b74e-5016a100846b",
+      ""
+    ]
+  ],
+  "native_C_error": "Model provider `` not found (code -32600)",
+  "C_private_exception": {
+    "pid": 336,
+    "ppid": 334,
+    "monotonic_ns": 326609338824206,
+    "exception_type": "APIError",
+    "message": "Codex native child exited before registration",
+    "stages": [
+      {
+        "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+        "function": "main",
+        "line": 329
+      },
+      {
+        "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+        "function": "run",
+        "line": 237
+      },
+      {
+        "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+        "function": "_bootstrap",
+        "line": 118
+      }
+    ]
+  },
+  "source_merge_persisted_metadata_SHA_Git_verified": true,
+  "C_registration_turn_context_finalizer": "not reached",
+  "forced_cleanup": [],
+  "known_remaining": [],
+  "copy_exit": 0,
+  "container_removed": true,
+  "reviewer_native_Docker": 0,
+  "old8fa_cause": "still unknown"
+}
