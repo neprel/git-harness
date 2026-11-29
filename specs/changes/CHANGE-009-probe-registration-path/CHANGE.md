@@ -1,6 +1,6 @@
 # CHANGE-009: Pass the selected registration file to activity probes
 
-Status: proposed; independent review and owner approval pending. Do not implement.
+Status: proposed; independent review passed, owner approval pending. Do not implement.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-014.
 Date: 2026-11-29.
 
@@ -72,3 +72,32 @@ and the separately assigned Claude bug correction; no common interface edits.
 ## Review and owner decision
 
 Pending. No implementation authorization or owner approval is recorded.
+
+
+### Independent source review, reviewer/1, 2026-11-29
+
+PASS for proposal completeness, consistency and feasibility. Ready for owner
+decision; this review does not authorize implementation.
+
+The trailing defaulted field preserves the existing third positional
+expected_input argument. Equality/asdict changes are identified and must be
+checked. Source call sites in launch, history, delivery, workers and session
+operations already have the selected Target or can retain None when it is
+unavailable. Generic forwarding is the precise common-contract exception;
+FEATURE-003 documentation must record it after approval. No Pi-name branch or
+write-interface/persistent-context expansion is needed.
+
+Guard-only composition cannot give a standalone ownerless probe its exact
+selection. The proposed association check prevents an unrelated empty custom
+file sharing the cwd from authorizing inactivity. The selector supplies no
+caller authority: pending/checkpoint/owner association, native origin and each
+required known writer remain independently validated. Missing selection or
+unresolved association stays unknown; supplied and captured owned paths must
+agree. Canonical selection must not be completed or inferred a second time.
+
+Verification covers constructor compatibility, actual known-target call sites,
+custom-file isolation/aliases, mismatches, recovery/reuse and other adapters.
+The proposal preserves approved owner/writer/input/timeout protections and does
+not impose a universal writer census or activation requirement. No blocking
+specification conflict found. No product edits, tests or native checks were
+performed for this document review. Owner decision remains pending below.
