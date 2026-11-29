@@ -450,3 +450,15 @@ cleanup authority. No new backend/store/common finalizer/API/epoch requirement.
 Preserve actual current SID/owner/foreground/input, live replacement refusal and
 no revival of a known-retired owner. Source/fakes/original review before capability
 or native scope; update current plans without rewriting historical review records.
+
+### Private presentation component accepted, reviewer/1
+
+ACCEPTb46cb2b/evidenced6d3ce7 scoped NativeView only. [Review](../../../../probes/TASK-012/composer-component-review/review.md).
+Independent103Mac+103offlineLinuxARM/30retainedfixtureprovenance checks/Ruff/
+186format/29distribution PASS;75runtime Git/wheel4e43/sdist808d equal.18rawscreen
+bytes/selectors/SHA andcandidateAST verified; full2275+2275 logs/actualbranches
+85.8570/86.0410% checked. Owncontainerremoved/native0/no productedits.
+Exactvisiblelayout+readonlyOS/native/profile/pane composition; unknownfactsrefuse.
+No safe_terminal/Coreenrollment/activation/delivery/caps/taskauthority. Current
+624ec63legacyclarification applies; no universalmissedEndproof prerequisite.
+Originalreceipt/helper integration remains nextmanager-scopedwork; wholeTASKopen.

@@ -1,0 +1,13 @@
+{
+  "revision": "b46cb2b",
+  "runtime75_exact_source_wheel_sdist": true,
+  "artifacts": {
+    "git_harness-0.1.0-py3-none-any.whl": "4e4302215875510a38f308e364f36ac4a31f9bb7753d44ad15b58303529acf36",
+    "git_harness-0.1.0.tar.gz": "808dffac9fdc163cb5a806d1b95408bf1197b3880d1bc82de0efdc2ae8534f48"
+  },
+  "matcher_candidate_AST_same": true,
+  "fixture_product_candidate_bytes_same": true,
+  "records": 18,
+  "capabilities_not_changed": true,
+  "native_invocations": 0
+}
