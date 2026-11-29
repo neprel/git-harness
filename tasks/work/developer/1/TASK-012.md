@@ -1229,3 +1229,16 @@ fixed beforelaunch, missingcandidate/prior descriptor refused. All otherproofgua
 unchanged.86fakes incl7actualSHA-bound regressions/Ruff/format pass; native0/no new
 container, product82/pins unchanged. Exact original failurequalification+delta
 clearance condition manager's ONEsameIMPORT-only scope. No automatic execution.
+
+
+### Imported launch SID oracle delta accepted, reviewer/1
+
+Exactc305e38 PASS afterfailurequalification1a994f9.86 independentfakes including7
+actualSHAlaunch checks; baseordinarypreviousSID/None unchanged, importedexpectedB
+fixedfromPUBLICwrite+commonadmission BEFORElaunch. Otherproof/owner/inputguards
+unchanged. Onlybase3b0b1592/import7defd479 controllerbindings change; allotherpins
+match9546de0. [Exactdelta review/pins](../../../../probes/TASK-012/import-native-review/sid-delta/review.md).
+ManagerONEconditionalSAMEimportcase conditionsmet:1B TUI/1newUSER+<=1knownTITLE/
+max2fixedcalls/85+<=5TOTAL90/audit103exec115/e1wheel45beimage456. ReturnANYoutcome,
+exportsBEFORErm/noautomaticretry/ordinaryreplay. NoNative0/fullproductrepeat
+needed; reviewer native0. Importnative/fulltask/capsOPEN untilactualassessment.
