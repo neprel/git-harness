@@ -169,3 +169,62 @@ def test_former_backend_survives_b_registration_and_reload(
         )
     with pytest.raises(GitHarnessError, match="activity is unknown"):
         inactive(former, {"pi": adapter}, 2, registration_path=target.path)
+
+
+def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
+    scope, processes, workspace
+):
+    from git_harness.harnesses.base import MissingHistory, ProbeRequest
+    from git_harness.harnesses.pi import read_context
+    from git_harness.session import local_boot
+
+    session, value, file, calls = scope
+    adapter = HARNESSES["pi"]
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    session = replace(session, owner=replace(session.owner, process=identity))
+    session = replace(
+        session, history_context=read_context.with_backend(session, identity, local_boot())
+    )
+    value["pid"] = child.pid
+    target = Target(workspace.work / "selected.json", workspace.work)
+    data = register(target, session, adapter, 2)
+    session = native_session(target, data, registered_owner(target, data)[0])
+    store = HistoryStore(target)
+    synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
+    checkpoint = store.snapshot().sessions[SourceIdentity("pi", session.session_id).key]
+    original = file.read_bytes()
+    child.terminate()
+    child.wait(timeout=2)
+    observed = len(calls)
+    former = replace(session, owner=None)
+    assert (
+        adapter.read_history(ReadHistoryRequest(former, 2, checkpoint.cursor)).cursor
+        == checkpoint.cursor
+    )
+    preserved = file.with_suffix(".preserved")
+    file.rename(preserved)  # Keep fixture bytes; emulate a missing exact native source.
+    assert isinstance(
+        adapter.read_history(ReadHistoryRequest(session, 2, checkpoint.cursor)), MissingHistory
+    )
+    assert isinstance(
+        adapter.read_history(ReadHistoryRequest(former, 2, checkpoint.cursor)), MissingHistory
+    )
+    result = synchronize(
+        store, {"pi": adapter}, workspace.environment, SyncRequest(2, harness="pi")
+    )
+    assert result.target_session_id != session.session_id
+    snapshot = store.snapshot()
+    imported = snapshot.sessions[SourceIdentity("pi", result.target_session_id).key]
+    receiving = replace(
+        former, session_id=result.target_session_id, history_context=imported.history_context
+    )
+    receiving_file = read_context.decode(receiving)["session_file"]
+    assert receiving_file != file and receiving_file.is_file()
+    assert (
+        adapter.probe(ProbeRequest(receiving, 2, registration_path=target.path)).available is False
+    )
+    again = synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, harness="pi"))
+    assert again.target_session_id == result.target_session_id
+    assert not file.exists() and preserved.read_bytes() == original
+    assert len(calls) == observed  # Cold restore does not query or launch native SDK.

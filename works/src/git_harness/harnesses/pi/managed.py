@@ -20,7 +20,15 @@ from ...session import (
     resolve_target,
 )
 from ...validation import duration
-from ..base import Activity, Capability, DiscoverResult, ProbeResult, ReadHistoryResult, Unsupported
+from ..base import (
+    Activity,
+    Capability,
+    DiscoverResult,
+    MissingHistory,
+    ProbeResult,
+    ReadHistoryResult,
+    Unsupported,
+)
 from . import activity, configuration, history, native, protocol, read_context, storage
 from .adapter import Adapter
 
@@ -205,11 +213,12 @@ class ManagedAdapter(Adapter):
 
     def read_history(self, request):
         try:
+            ended = storage.ended(request.session)
+            if ended and request.cursor is not None:
+                return storage.read_checkpoint(request)
             if request.session.owner is None:
                 return storage.read_import(request)
-            if process_alive(request.session.owner.process) is False:
-                if request.cursor is not None:
-                    return storage.read_checkpoint(request)
+            if ended:
                 if "import" not in read_context.decode(request.session):
                     raise HistoryConflict("Pi ended view has no explicit known branch checkpoint")
                 result = storage.read_import(
@@ -220,6 +229,10 @@ class ManagedAdapter(Adapter):
                     session=replace(request.session, history_path=result.session.history_path),
                 )
             return live_read(request)
+        except FileNotFoundError as error:
+            if storage.ended(request.session):
+                return MissingHistory(request.session)
+            raise HistoryConflict("Pi native absence has no ended captured backend") from error
         except protocol.ProtocolError as error:
             raise HistoryConflict("Pi native branch/endpoint cannot be verified") from error
 

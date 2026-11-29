@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 
 from ...activation import Budget
 from ...history import HistoryConflict, _boundary
-from ...session import NativeSession, process_alive
+from ...session import NativeSession, local_boot, process_alive
 from ..base import ReadHistoryResult, WriteHistoryResult
 from . import history, native, read_context
 
@@ -87,11 +87,21 @@ def read_import(request):
     )
 
 
+def ended(session):
+    origin = read_context.decode(session)
+    if session.owner is not None:
+        return process_alive(session.owner.process) is False
+    backend = origin.get("backend")
+    return backend is not None and (
+        backend["boot"] != local_boot() or process_alive(backend["process"]) is False
+    )
+
+
 def read_checkpoint(request):
     """Ended view's exact known checkpoint; no replacement-inactivity claim."""
     budget = Budget(request.timeout)
     session, cursor = request.session, request.cursor
-    if session.owner is None or process_alive(session.owner.process) is not False or cursor is None:
+    if not ended(session) or cursor is None:
         raise HistoryConflict("Pi cold read needs an ended owner and explicit checkpoint")
     origin = read_context.decode(session)
     path = origin["session_file"]
@@ -116,7 +126,7 @@ def read_checkpoint(request):
             leaf_id=cursor.branch_head,
             cursor=imported.cursor,
         )
-    if process_alive(session.owner.process) is not False:
+    if not ended(session):
         raise HistoryConflict("Pi ended native view lifetime became unverified")
     budget.remaining()
     return ReadHistoryResult(

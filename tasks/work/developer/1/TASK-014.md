@@ -33,6 +33,16 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+LATEST public7d4cec4 composition passes2564Mac+2564offlineLinuxARM installedwheel
+portable checks/8nativeexcluded; actualbranch85.2188Mac/85.358473Linux (see exact report),
+29distribution/44cleanwheel/91exact source-wheel-sdist. Source component4cac2d9
+independently accepted by originalreviewer. These gates PRE-date the next minimal
+missing-source correction: [trace/regression](../../../../probes/TASK-014/missing-source.md).
+Public caps remain empty; originalreviewer source correction/preflight pending,
+no native execution. Missing-source focused112pass incl realCore restore/reuse;
+submitted source component originalreviewer. TASK014 remains assigned and incomplete.
+
+
 CURRENT source correction: manager approved minimal optional native parent process/
 boot reference in existing opaque Pi context after reviewer confirmed former-A
 proof loss. No common contract/store change. Exact configured-root/local-link TUI
@@ -420,3 +430,28 @@ remain unknown; stable sameSID savedcontext preserved. [Review/raw](../../../../
 No commonwritefield/store/census/new native/productedit byreviewer. Sourcecomponent
 only; fullcohort/package/publiccomposition/nativeacceptance pending. Taskremains
 assigned/incomplete withoriginal executor/reviewer/history andpeerchanges preserved.
+
+
+### Missing-native/restore source guidance, reviewer/1
+
+FEATURE005R5 requires explicit restore when exact native history is missing and
+canonical history is valid. Current raw_file FileNotFound escapes read_checkpoint/
+read_import into common unavailable/uncertain, so no MissingHistory restore path.
+Minimal correction is a narrow exact captured-file absence attestation with
+positively ended known writer evidence; preserve SID/version/cwd/profile/path,
+cursor/prefix and current-known-replacement guards. Do not blanket-catch absence
+from live/unpersisted or unknown-origin reads as MissingHistory.
+
+Former source after proof loss can use existing approved private backend reference
+for ended-writer cold read, without fabricating NativeSession.owner or a new API.
+Existing file must still match the exact saved checkpoint/leaf; unknown/malformed/
+live backend, permission/origin change or prefix mismatch stays unresolved.
+File-absence result is not activity/registration authority; common checks remain.
+
+Proposed two sequential native TUIs with at most3 fixed requests is consistent
+with ordinary/reload/exit then005 canonical restore/newSID/native receiving-context
+proof. Fixture-only removal is after verified A exit and preserved canonical copy;
+not a product deletion feature. NewB priorcontext/newturn/prefix/readback/reuse/
+normalfinalizer must be verified without fabricating delivery receipt. Exact
+source/fakes/driver budget/originalreviewer+manager preflight remains pending;
+this source guidance authorizes no native execution. No tests/product edits made.

@@ -233,3 +233,14 @@ def test_native_read_protocol_uncertainty_becomes_common_history_conflict(scope,
     monkeypatch.setattr(protocol, "exchange", unavailable)
     with pytest.raises(HistoryConflict, match="branch/endpoint"):
         managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+
+
+@pytest.mark.parametrize("alive", [True, None])
+def test_missing_transcript_with_live_or_unresolved_owner_is_not_missing_history(
+    scope, monkeypatch, alive
+):
+    session, _, file, _ = scope
+    file.unlink()
+    monkeypatch.setattr(managed.storage, "process_alive", lambda _: alive)
+    with pytest.raises(HistoryConflict):
+        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))

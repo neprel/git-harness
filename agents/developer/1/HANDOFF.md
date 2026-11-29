@@ -2,6 +2,18 @@
 
 ## CURRENT — 2026-11-29
 
+LATEST public7d4cec4 actual registry source now implemented, caps still empty.
+2564Mac+2564LinuxARM installedwheel pass/8native excluded; truebranches85.218808/
+85.358473;29distribution/44cleanwheel/91exact files. These gates PRE-date next
+MissingHistory fix:112focused pass, realCore A ended/missing transcript ->freshB
+and repeatreuse, former ownerless exact cold read via approved backendref. Trace
+missing-source.md. No native yet. Need originalreviewer source verdict, final
+cohort/package and exact finite driver preflight before launch. Draft objective
+2sequentialTUIs <=3fixedMAIN: existingconfiguredA idle/busy uncertain send/reload/
+quit; preserve fixtureA transcript offline, Core canonicalrestore freshB, Core
+interactive resumeB proves importedcontext+newturn. Noextra interface/scope.
+
+
 LATEST: manager approved private optional backend process+boot capture after
 reviewer confirmed former-A loss. Implemented only existing Pi opaque context,
 validated and preserved on sameSID resume, no new commonAPI/store. Exact cwd-local
