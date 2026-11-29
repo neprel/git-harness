@@ -1521,3 +1521,15 @@ config change. [Source/guards/tests](../../../../probes/TASK-011/startup-readine
 Focused193checksPASS4.82s/native0; originalruntime notLoaded stillunknown.
 Freeze for originalreviewer, then fullportable/build/package; prior6317wheel/
 2195matrix NOTnewsource. No furthernative/acceptance before exactnewpreflight.
+
+### Startup readiness scoped correction accepted, reviewer/1
+
+9e81c95 source/portablecomponent accepted. Independent185Mac+185offlineLinuxARM
+launch/runtime/API/handoff checks/RuffPASS; captured5daDTO nowNone/notready,
+7adversarialcasesrefuse; lateridle/active stillrequired.
+[Review](../../../../probes/TASK-011/startup-readiness-review/review.md).
+API/probe/send/handoff/bootstrap sourceunchanged; Nonehandoffstillrefuses;
+existingbudget/identity/peer/root/writer/receipt/CAS guards retained. No inference/
+feature/config/dependency/interfacechange. Portablecontainerremoved/native0/
+ownerstateuntouched. Correctedfullmatrix/build/package/nativeexactpreflight and
+actualcomposition remainpending; olddba6317notrelabelled/no taskcap008acceptance.

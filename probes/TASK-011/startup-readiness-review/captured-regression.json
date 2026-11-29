@@ -1,0 +1,32 @@
+{
+  "revision": "9e81c95",
+  "captured5da_DTO_returns_no_ready_candidate": true,
+  "idle_active_still_return_verified_row": true,
+  "seven_adversarial_ineligible_status_or_root_cases_refuse": [
+    {
+      "loaded": false
+    },
+    {
+      "direct_input": false
+    },
+    {
+      "parent_id": "other"
+    },
+    {
+      "ephemeral": true
+    },
+    {
+      "active_flags": [
+        "unknown"
+      ]
+    },
+    {
+      "status": "unknown"
+    },
+    {
+      "status": "systemError"
+    }
+  ],
+  "api_probe_send_handoff_bootstrap_source_unchanged": true,
+  "reviewer_native_Docker_Core": 0
+}
