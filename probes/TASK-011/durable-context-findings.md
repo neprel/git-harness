@@ -68,3 +68,22 @@ approved native supervisor, before-turn root discovery, queue admission and
 original-receipt finalizer are the next implementation scope. They require their
 own installed source and exact bounded native preflight; this checkpoint does not
 relabel earlier8815 native helper evidence as execution of the new common code.
+
+## Reviewer R1 correction
+
+Reviewer independently found that retained enrolled context matched RuntimeOwner
+and cwd but omitted exact boot. RuntimeOwner has no boot field, so another valid
+boot could attach. Corrected by comparing the existing slot.boot with the exact
+enrollment.owner.key.boot before attachment; mismatch refuses. No new token,
+field, protocol or authority predicate is introduced. Added the independently
+modeled enrolled→other-harness transition, wrong-valid-boot control and unchanged
+explicit/original-receipt worker cleanup checks.
+
+235relevant registration/activation/launch/context checks PASS, plus the reviewer's
+original repro_boot_mismatch.py copied byte-for-byte into a temporary pytest module:
+1PASS (removed after run). Focused Ruff PASS. Logs durable-context-R1-*.txt retain
+results. This is the manager-requested narrow correction gate; earlier2046 full
+matrix/package evidence stays explicitly b6a3cd4, not relabeled as corrected-source
+verification. Mac runs are portable/fake only; native Codex/Claude0 and all literal
+Python children exited. Unrelated in-progress Codex RPC queue draft is not included
+in the correction commit; no full-suite claim is made for that draft.

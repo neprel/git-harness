@@ -1314,3 +1314,18 @@ pytest only isolated fakes/no such access. Applies allcurrent/futurework. Manage
 requiresreceipt confirmation; executiontaskrecord updated before nativeack.
 Current b6a contextcheckpoint2046Mac/Linux isportable/fake-only; native0. Approved
 supervisor/queue implementationcontinues; exactnativepreflight later Dockeronly.
+
+## Context R1 correction returned; queue draft remains in progress
+
+ReviewerR1: retainedenrolledcontext RuntimeOwner+cwd didn'tcompareslotboot with
+native.enrollment.owner.key.boot. Narrowexistingfieldcheck addedbeforeattach,
+wrongvalidboot refuses. +regression(reviewerpatternenrolledFake→otherharness after
+Pythonprocessdeath), originwrongbootdoesnotblockexplicit/receiptedstop.235focused
+CorePASS +byteexactoriginalreviewerrepro1PASS/RuffPASS, durable-context-R1-*.txt.
+Prior2046full/package sourceb6a staysqualified; managerexplicitfocusedsufficesfor
+smallfix. Correctioncommit latestparent session.py+test_native_contexts only.
+API.py privatequeue draftUNCOMMITTED/separate; source-onlyowned-server-source/ holds
+pinnedprotocolv2mod/turn/shared Gitblobs+MITlicenses. Native0/currentMacfakesonly.
+Needreturnsameoriginalreviewer(priority), thencontinueapprovedqueue/supervisorcode;
+no newpermissionneeded. UsernativeCodex/ClaudeLinuxDockerONLY nohostversion/help/
+ownerhomesorconfigaccess/mounts remainsmandatory. Allfocusedhelpersended/resourcesclear.

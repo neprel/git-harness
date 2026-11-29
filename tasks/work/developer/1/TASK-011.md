@@ -892,3 +892,14 @@ existingfieldconsistencyfix only/no framework. Originaldeveloper corrections
 priority/returntoreviewer1; task stayswork/priorhistorypreserved. Ownertestpolicy
 applied:nativeCodex/Claude ONLYLinuxDocker/privateunmountedstate/mockAPIs;
 reviewer native0/Macportablefakesonly/allruns+containerended.
+
+### R1 retained enrolled boot consistency corrected, developer/1
+
+ReviewerR1 confirmed: RuntimeOwner+cwd match lackedslotboot==enrollment.key.boot.
+Two-line existingfieldcomparison nowrefuses wrongvalidboot; regression includes
+retainedenrolled→otherharness/noindex metadata andunchangedexplicit/receiptedstop.
+235focusedCore checksPASS +originalreviewerrepro byteexacttemporarymodule1PASS,
+RuffPASS; durable-context-R1 logs/findings updated. Prior2046matrix/package remains
+b6aqualified; permanagerfocusedgate sufficient narrowfix. No newfield/token/
+framework/native, Codexqueue draftexcludedfromcorrection. Returnoriginalreviewer;
+continueapprovedsupervisor/queue workaftercheckpoint. LinuxDockerONLYnativepolicy.
