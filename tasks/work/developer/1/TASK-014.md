@@ -585,3 +585,13 @@ source fails new nested-cli regression; actual retained npm package validates
 without JSexecution. [Review/raw](../../../../probes/TASK-014/native-preflight-review/module-order-review.md).
 New wheel/frozenpreflight still pending; failed setup immutable/authorization
 consumed. No new nativeclearance/capability/wholeacceptance/taskmove.
+
+
+### Replacement frozen preflight accepted, reviewer/1
+
+PASS exactf402c5e/newwheel1863b120... after acceptedf54961b source; independent
+42source/fakes,7frozenhashes,91exactGit/wheel/sdist runtime files pass. Controller/
+entry/P1-P3 unchanged; launcher/test onlyselectnewartifactdir. Originalfailedbundle
+unchanged. [Review/raw](../../../../probes/TASK-014/native-preflight-review/replacement-review.md).
+Manager separateONEexistingfinitecase scope required; previousauthorization
+consumed. No native/capability/taskacceptance or lifecyclemove; reviewer native0.
