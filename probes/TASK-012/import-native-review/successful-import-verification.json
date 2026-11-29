@@ -1,0 +1,21 @@
+{
+  "evidence_revision": "e915981",
+  "manifest_files": 22,
+  "metadata_rows": 28,
+  "raw_hashes": 48,
+  "frame_hashes": 8,
+  "screens": 27,
+  "native_prefix_bytes": 1061,
+  "native_after_bytes": 233670,
+  "canonical_before": 2,
+  "canonical_after": 4,
+  "ordered_prior_and_new_receiving_provider_request": true,
+  "HTTP_calls": 1,
+  "normal_import_Core_exit": 0,
+  "forced_cleanup": false,
+  "cleanup_seconds": 0.008852660015691072,
+  "common_post_finalizer_sameB_reuse": true,
+  "R1_finite_native_viability": "accepted",
+  "whole_task": "awaits final source/package/capability review",
+  "reviewer_native_invocations": 0
+}

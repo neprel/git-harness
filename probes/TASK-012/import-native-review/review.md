@@ -69,3 +69,38 @@ current registration after the fact. Add actual retained proof/matchingB/wrongSI
 and otherfield refusal regressions. No skip/patch of product facts, API/policy/
 model/UI/time/objective changes. Exact source/fakes/binding review and manager
 fresh same-import scope still required; no automatic retry. FullTASK012/caps open.
+
+## R1 finite native import viability accepted
+
+Exact successfule915981/c305bindings:22 manifest files SHA/Git verified plus48raw
+hashes/28metadata/27screens/8internalframehashes. All source/wheel/image/driver/
+controller/observer/wire/support pins match accepted27690d2. ONE importedB native
+view; sourceA remains explicit file-only canonical fixture, not native/allroute
+transfer. Actual PUBLICwriteB/probeinactive/commonrecover+SAMEreuse pass. Captured
+home in raw ownercontext matches original despite wrong callerhome. OwnerlessB
+while native runs returnsUNKNOWN, never inactive; its transcript has already
+extended, so this actual case proves conservative post-extension behavior, not
+an isolated native live-record positive branch (portable tests cover that branch).
+
+Actual ownedinput verified before publiccommon tmux message. ONE strict provider
+MAIN contains exact ordered priorUSER/ASSISTANT and new Unicode/multiline payload;
+no title needed/modelHTTP1/proxy0/no rejection. Independent actual providerbody
+comparison proves native loaded imported context, not just TUI presence. Exported
+canonicalBefore2 and After4 parse with value-identical first2records and exact new
+USER+fixedASSISTANT. NativeBefore1061bytes is byte-for-byte prefix of NativeAfter
+233670bytes. Both exports hash/Git verified. Source control flow additionally
+checks final sourceSID B/prefix and normal original finalizer. Actual common post
+normalexit sync returns reuse/SAMEB without another projection.
+
+Native/Coreimportexit0, driver/audited/controller0, forcedFalse/known[], cleanup
+.00885266s/no budget exhaustion. Positive child syscall and IPv4IPv6DNS denials,
+final audit pass; exportcopy0 precedesrm0/containerremoved. No extra nativeview/
+turn/model/ordinaryreplay or reviewer nativeinvocation/productedit.
+
+Accept prior R1 finite native load/addturn/prefix/reuse/finalization boundary.
+Source refused-ownerless finding now closed by accepted implementation2c450df and
+this actual evidence. Preserve first failed import8aacb34 plus four ordinaryfailed
+bundles immutable. FullTASK012 still needs submitted final current-runtime gate/
+capability/docs/package review, no taskmove or capability edit by reviewer.
+TASK015allroutes/TASK018hosted/allOS acceptance not implied; pinnedLinuxARMClaude
+2.1.295 scope only. No further completed native loop requested or authorized.

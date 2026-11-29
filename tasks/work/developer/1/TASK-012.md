@@ -1262,3 +1262,17 @@ hashes verified; actualnative/canonicalbeforeafter exported. [Qualified findings
 Original reviewer evidence acceptance requested; no native scope/retry remains.
 FixtureA is explicitfile-onlycanonicalseed/no sourceowner or all-route claim.
 Fulltask/caps await reusableimportgate/docs/finalpackage review;015routes/018open.
+
+
+### R1 finite native import viability accepted, reviewer/1
+
+Exacte915981/c305bindings independently verified:22manifestGit/SHA+48raw+8frame
+hashes/28metadata27screens. PUBLICwriteB/offline/commonrecover+SAMEreuse; actual
+ONEBTUI/capturedhome/ownerlessduringnativeUnknownnotFalse; providerMAIN exactordered
+priorUSER+ASSISTANT+newUnicode,1HTTP/model/no title/proxy/rejection. Exportedcanonical
+2->4 exactfirst2/new2 and native1061-byte prefix of233670-byteafter verified.
+NormalCoreimport0/forcedFalse/known[]/.00885/postexitSAMEBreuse/audit-denials/
+copy0BEFORErm0 pass. [Independent acceptance](../../../../probes/TASK-012/import-native-review/review.md).
+R1 SOURCE+finite nativeviability boundary CLOSED. FullTASK012 stillinwork pending
+final currentruntimegate/caps/docs/package submission/review; allroute015/018/allOS
+notimplied. Failedimport+fourordinaryfailures preserved; no reviewer native/replay.
