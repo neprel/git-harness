@@ -1,0 +1,12 @@
+unformatted: File would be reformatted
+   --> tests/unit/test_codex_native_gate.py:107:1
+    |
+106 |         child = SimpleNamespace(pid=55, poll=lambda: 0)
+107 +
+108 |         def original(*args, **kwargs):
+109 |             return child
+110 +
+111 |         processes = SimpleNamespace(Popen=original)
+    |
+
+1 file would be reformatted, 181 files already formatted

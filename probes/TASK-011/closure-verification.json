@@ -1,0 +1,215 @@
+{
+  "final_revision": "fd01feb",
+  "closure_source_revision": "aa88a8e",
+  "runtime_files_byte_identical_between_closure_revisions": 73,
+  "runtime_changes_from_native_evidence_ea531bd": [
+    "works/src/git_harness/harnesses/codex/adapter.py",
+    "works/src/git_harness/harnesses/codex/configuration.py"
+  ],
+  "public_adapter_method_AST_unchanged_from_native_evidence": true,
+  "macos": {
+    "revision": "aa88a8e",
+    "passed": 2232,
+    "native_deselected": 6,
+    "seconds": 75.28,
+    "log": "closure-macos.txt"
+  },
+  "linux": {
+    "revision": "fd01feb61582e018053a39aa5cbb4f77f88b5724",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "source_archive_sha256": "329074762a5ff73665d987dae22f1e8055fd27e617cca5c4d2e6acf9b151dc8e",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.99046610169492,
+    "result": "passed",
+    "container_removed": true,
+    "passed": 2232,
+    "native_deselected": 6,
+    "seconds": 77.04,
+    "log": "closure-linux-corrected/full.log"
+  },
+  "corrected_tests": "fd changes one inherited-capabilities expectation; 38 relevant Mac tests pass1.24s; earlier format-only7d adds2blanklines",
+  "retained_failures": [
+    "closure-linux/full.log:2231PASS1obsoleteassertFAIL",
+    "closure-format-initial.txt:2blanklines",
+    "closure-bindings-initial.txt:fakechecker macOS noncanonical temp root expectation; corrected checker only"
+  ],
+  "build_gates": {
+    "source_revision": "fd01feb",
+    "native_invocations": 0,
+    "commands": [
+      {
+        "name": "lint",
+        "argv": [
+          "uv",
+          "run",
+          "--locked",
+          "ruff",
+          "check",
+          "src",
+          "tests",
+          "scripts"
+        ],
+        "exit": 0,
+        "seconds": 0.083,
+        "log": "closure-lint.txt"
+      },
+      {
+        "name": "format",
+        "argv": [
+          "uv",
+          "run",
+          "--locked",
+          "ruff",
+          "format",
+          "--check",
+          "src",
+          "tests",
+          "scripts"
+        ],
+        "exit": 0,
+        "seconds": 0.023,
+        "log": "closure-format.txt"
+      },
+      {
+        "name": "workflows",
+        "argv": [
+          "uv",
+          "run",
+          "--locked",
+          "python",
+          "scripts/lint_workflows.py"
+        ],
+        "exit": 0,
+        "seconds": 12.825,
+        "log": "closure-workflows.txt"
+      },
+      {
+        "name": "build",
+        "argv": [
+          "uv",
+          "build"
+        ],
+        "exit": 0,
+        "seconds": 0.646,
+        "log": "closure-build.txt"
+      },
+      {
+        "name": "distribution",
+        "argv": [
+          "uv",
+          "run",
+          "--locked",
+          "python",
+          "scripts/verify_distribution.py"
+        ],
+        "exit": 0,
+        "seconds": 38.123,
+        "log": "closure-distribution.txt"
+      },
+      {
+        "name": "package",
+        "argv": [
+          "uv",
+          "run",
+          "--locked",
+          "python",
+          "../probes/TASK-011/closure-package-check.py",
+          "fd01feb"
+        ],
+        "exit": 0,
+        "seconds": 1.355,
+        "log": "closure-package.txt"
+      }
+    ]
+  },
+  "package": {
+    "revision": "fd01feb",
+    "runtime_files_matched_wheel_and_sdist": 73,
+    "wheel_sha256": "2ae9e56dc8c21dc8adb2e7976c85a138b2838f87c221db97ace9f7c4366ef495",
+    "sdist_sha256": "a8a2e63a7a64bec0c7f8e1fe7e40f192d46868d18490871fcd6195797ad1e157",
+    "installed_wheel_test": {
+      "modules": {
+        "git_harness.harnesses.codex.adapter": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/adapter.py",
+          "sha256": "7ac1e1cac8f11b9ca56d72ccd38c5f66c72f6a60fb3892770c71078efb45705e"
+        },
+        "git_harness.harnesses.codex.configuration": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/configuration.py",
+          "sha256": "5dc99f7ea3f79b266e779c7278cf9b791efd72877490c9317a809f7c39d52f4e"
+        },
+        "git_harness.harnesses.codex.registration": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/registration.py",
+          "sha256": "5eaa9dd91fb1daaf1a84fd04171759b5946bbb0a9843e1883484491c94fa67a2"
+        },
+        "git_harness.harnesses.codex.read_context": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/read_context.py",
+          "sha256": "ecddee87d7a304795ca253049f76874ee71806dd3815ea02ac00bdf127dc4c68"
+        },
+        "git_harness.harnesses.codex.storage": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/storage.py",
+          "sha256": "aa6b3e304d38291e53da3ac012d6edf093d8947cd435dd4aba8697e5f8f6deea"
+        },
+        "git_harness.harnesses.codex.probe": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/probe.py",
+          "sha256": "9faa2c51e742f17cb69ac090a6651d9f93295c995e9226805090343249d6ae4f"
+        },
+        "git_harness.harnesses.codex.owned": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/owned.py",
+          "sha256": "1fec7d897c71d7770600b1f16f32ebe4bf92c084b1ad5404bbb6226e5b5b4217"
+        },
+        "git_harness.harnesses.codex.runtime": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/runtime.py",
+          "sha256": "0a7381d5260c0ab47bf0f9ff5677f42ab698f28132acc3b830da424ccd0b99ec"
+        },
+        "git_harness.harnesses.codex.launch": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/launch.py",
+          "sha256": "8220bae9ee21e7926c941c7b83f8057a2624e567aa56e500e97644ca49b13b40"
+        },
+        "git_harness.harnesses.codex.handoff": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/handoff.py",
+          "sha256": "40b1a88c0f13f8d1439db7a7a973090e17e5ef76e14fe24eabb5ca4e50a6a23e"
+        },
+        "git_harness.harnesses.codex.import_config": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/harnesses/codex/import_config.py",
+          "sha256": "bc017cd53b9acbbeb7df3a824cdaac2452309c769d0ff008182af66786543071"
+        },
+        "git_harness.session": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/6O4duQeni50sAz6Z/lib/python3.13/site-packages/git_harness/session.py",
+          "sha256": "1439ad4dcb29d1821777b85f6708fd4d8d5c0a4316b6e9c959a9680b8b8e2581"
+        }
+      },
+      "cold_End_guard_exit": 5,
+      "selective_config_preserved": true,
+      "native_invocations": 0
+    },
+    "argv": [
+      "uv",
+      "run",
+      "--isolated",
+      "--offline",
+      "--no-project",
+      "--with",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+      "python",
+      "-I",
+      "-c",
+      "\nimport hashlib,json,subprocess,tempfile\nfrom pathlib import Path\nfrom git_harness.harnesses.base import ConfigureRequest\nfrom git_harness.harnesses.codex import adapter,configuration,registration,read_context,storage,probe,owned,runtime,launch,handoff,import_config\nfrom git_harness.harnesses.base import ReadHistoryRequest,WriteHistoryRequest,ProbeRequest\nfrom git_harness.history import ProjectionBoundary\nfrom dataclasses import replace\nfrom types import SimpleNamespace\nimport os,psutil\nfrom git_harness import session\nfrom git_harness.harnesses.base import Capabilities\nfrom git_harness.processes import ProcessIdentity\nfrom git_harness.invocation import installed_invocation\nwith tempfile.TemporaryDirectory(prefix=\"task011-wheel-hook-\") as value:\n    work=Path(value)\n    path=work/\".codex/hooks.json\"\n    path.parent.mkdir()\n    path.write_text(json.dumps({\"user_setting\":42,\"hooks\":{\"SessionStart\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"keep-user-command\"}]}]}}))\n    request=ConfigureRequest(work,work,{},installed_invocation())\n    configuration.hook_edit(request).apply()\n    data=json.loads(path.read_text())\n    assert data[\"user_setting\"]==42\n    assert data[\"hooks\"][\"SessionStart\"][0][\"hooks\"][0][\"command\"]==\"keep-user-command\"\n    assert configuration.hook_edit(request).action==\"unchanged\"\n    command=data[\"hooks\"][\"SessionEnd\"][0][\"hooks\"][0][\"command\"]\n    result=subprocess.run([\"/bin/sh\",\"-c\",command],input=b'{\"hook_event_name\":\"SessionEnd\"}',capture_output=True,cwd=work,env={\"HOME\":str(work),\"PATH\":\"/usr/bin:/bin\"},timeout=15)\n    assert result.returncode==5 and result.stdout==b\"\",result\n    assert b\"history sync refused\" in result.stderr and b\"trigger stop refused\" in result.stderr\n    assert not (work/\".harness\").exists()\n    import_config.provider=lambda *args: \"installed-smoke-provider\"\n    native=storage.materialize(WriteHistoryRequest(work,{\"CODEX_HOME\":str(work/\"codex-home\")},(),ProjectionBoundary(1,0,None),10)).session\n    read=storage.read(ReadHistoryRequest(replace(native,history_path=None),10),{\"CODEX_HOME\":\"relative-wrong\"})\n    assert read.session.history_context==native.history_context\n    assert read_context.home(read.session)==(work/\"codex-home\").resolve()\n    target=session.Target((work/\"selected.json\").resolve(),work.resolve())\n    owner=session.RuntimeOwner(\"\",ProcessIdentity(os.getpid(),psutil.Process().create_time()),\"installed-context-test\")\n    native=replace(native,owner=owner)\n    data=session.register(target,native,SimpleNamespace(name=\"codex\",capabilities=Capabilities()),2)\n    restored=session.native_session(session.Target(target.path,work/\"wrong-hint\"),data)\n    assert restored.history_context==native.history_context\n    assert restored.launch_directory==work.resolve()\n    assert set(session._proofs(target)[session._digest(data)][\"native_contexts\"][\"codex\"])=={\"target\",\"descriptor\",\"boot\",\"owner\",\"launch_directory\",\"history_context\"}\n    assert not probe.probe(ProbeRequest(native,1)).safe_terminal\n    adapter.supported_platform=lambda:True\n    configured=adapter.Adapter().configure(request)\n    assert configured.changes[0].action==\"unchanged\"\n    import platform,sys\n    native_platform=sys.platform==\"linux\" and platform.machine()==\"aarch64\"\n    assert adapter.Adapter.capabilities.tested_versions == ((\"0.165.0\",) if native_platform else ())\n    plan=adapter.Adapter().launch(__import__(\"git_harness.harnesses.base\",fromlist=[\"LaunchRequest\"]).LaunchRequest(work,target.path,{}))\n    assert plan.argv[-3:]==(str(target.path),str(work.resolve()),\"\")\n    assert plan.environment[registration.REGISTRATION]==str(target.path)\n    refused=subprocess.run(plan.argv[:-3],capture_output=True,cwd=work,env={\"HOME\":str(work),\"PATH\":\"/usr/bin:/bin\"},timeout=15)\n    assert refused.returncode==5 and refused.stdout==b\"\",refused\n    assert b\"Codex owned launch refused or failed\" in refused.stderr\n    fake=SimpleNamespace(name=\"codex\",discover=lambda request:__import__(\"git_harness.harnesses.base\",fromlist=[\"DiscoverResult\"]).DiscoverResult(native,(\"synthetic native identity\",)))\n    discovered=session.discover_session(target,{\"codex\":fake},{},harness=\"codex\")\n    assert discovered.history_path==native.history_path\n    assert discovered.history_context==native.history_context\n    assert adapter.Adapter().probe(ProbeRequest(replace(native,history_context=None),1)).available is None\n    modules={m.__name__:{\"path\":m.__file__,\"sha256\":hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()} for m in (adapter,configuration,registration,read_context,storage,probe,owned,runtime,launch,handoff,import_config,session)}\nprint(json.dumps({\"modules\":modules,\"cold_End_guard_exit\":result.returncode,\"selective_config_preserved\":True,\"native_invocations\":0}))\n"
+    ],
+    "result": "passed"
+  },
+  "distribution_checks": 29,
+  "distribution_policy": "existing sdist excludes tests/scripts; reusable test and MIT license tracked in repository, no packaging policy change",
+  "native_evidence": {
+    "product_revision": "ea531bd",
+    "wheel_sha256": "5ecc9dd6418c71438fdcd4951a1609d6f6ae43dc9e72ad2ca05be9e786e4c69e",
+    "result_commit": "8f1c09e",
+    "independent_evidence_acceptance": "10bfed6",
+    "scope": "Codex0.165.0 exact LinuxARM pinned build;6USER8HTTP4views0/5/0/0"
+  },
+  "promotion": "closure-promotion-parity.json +closure-bindings.txt; current package, no frozen pass/archive; no native replay",
+  "native_invocations_after_promotion": 0,
+  "acceptance": "executor verification only; wholeTASK originalreviewer acceptance pending; TASK018/routes/hosted/008archive unclaimed"
+}

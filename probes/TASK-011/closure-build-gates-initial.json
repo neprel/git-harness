@@ -1,0 +1,39 @@
+{
+  "source_revision": "aa88a8e",
+  "native_invocations": 0,
+  "commands": [
+    {
+      "name": "lint",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "exit": 0,
+      "seconds": 0.063,
+      "log": "closure-lint.txt"
+    },
+    {
+      "name": "format",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "exit": 1,
+      "seconds": 0.061,
+      "log": "closure-format.txt"
+    }
+  ]
+}

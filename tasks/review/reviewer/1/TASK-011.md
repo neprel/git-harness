@@ -23,16 +23,16 @@ FEATURE-011 R7. Never invoke or modify host-installed Codex/local instance state
 
 ## Acceptance criteria
 
-- [ ] Exact version tests demonstrate supported lifecycle and native resume.
-- [ ] Idle wake and busy queue behavior tested; limitations recorded.
-- [ ] Delayed exit cannot stop newer owner.
-- [ ] Reference license notices retained.
+- [x] Exact version tests demonstrate supported lifecycle and native resume.
+- [x] Idle wake and busy queue behavior tested; limitations recorded.
+- [x] Delayed exit cannot stop newer owner.
+- [x] Reference license notices retained.
 
-- [ ] Implement all common Harness methods in works/src/git_harness/harnesses/codex/adapter.py; construct hook entries in Python and selectively merge the user's hooks.json. Keep native history conversion in that package. Do not ship a JSON template.
+- [x] Implement all common Harness methods in works/src/git_harness/harnesses/codex/adapter.py; construct hook entries in Python and selectively merge the user's hooks.json. Keep native history conversion in that package. Do not ship a JSON template.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
-- [ ] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
+- [x] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
 
 ## Execution
 
@@ -1823,3 +1823,33 @@ publicmetadata(notCONFIGURE-only), no runtimechange; relevantfocusedrerun.
 Format-only7d531f4 added2blanklines/AAASTsame; package73/12modules/29dist
 2ae9wheel PASS, initialformatfailurekept. NeedcorrectedLinuxfull/currentSdist
 gatesbeforewholeTaskreview. NoNativeReplay; source10bf evidence unchanged.
+
+### Whole-task executor submission, developer/1
+
+Product/runtime fixes through ea531bd; final scoped capability/docs/native-gate
+closure aa88a8e, format-only7d531f4 and test-onlyfd01feb. All criteria above are
+executor-verified, NOT independently accepted by this checkbox update.
+
+[Final verification](../../../../probes/TASK-011/closure-verification.json):2232Mac
+passes75.28s/2232correctedLinuxARM passes77.04s,6native deselections each;
+Linuxactualbranches85.990466%. MacAA runtime73files are byte-identical tofinalfd;
+38relevantMac tests covertestexpectation correction. Lint/format/workflows/build/
+29distribution/73source-wheel-sdist/12installedmodule smoke pass. Exactfinalwheel
+2ae9e56d/sdist a8a2e63a. PriorLinuxobsoleteassert/format/fakecanonicalpath failures
+preserved and corrected; no package inclusion policy changes.
+
+[Actual native full composition](../../../../probes/TASK-011/owned-core-imported-result.json)
+at8f1c09e independently qualified10bfed6: exactea/5ecc runtimeLinuxARM0.165,
+4views0/5/0/0,6USER8HTTP, Cnativecontext/newpair/prefix/canonical12/normalfinalizer,
+metadata0HTTP, noforcedcleanup. Finalruntime methods/guards unchanged except
+capability metadata/configwarning; reusable CURRENT-environment test/helper AST
+parity and source-binding dryrun documented in closure-promotion-parity.json and
+closure-bindings.txt. Reusable entrypoint not natively replayed solelyforpromotion,
+as manager directed; privateexception capture explicitly notinstalled there.
+
+Submitted atomically to originalreviewer/1 for WHOLETASKreview. ReviewLinuxARM
+scope only; Macnative/otherbuilds/arbitrarymanagedassociation/terminalfallback,
+Claude/Pi/12routes/hostedrelease gates remain unsupported or separate work.
+TASK018/CHANGE008 synchronization/archive notcompleted here. Alloriginalfailed
+runs, actual13>12breach andunknownold8fa reason retained. No moreNative loops,
+paidresources/publication/rootAGENTS/LICENSE changes.

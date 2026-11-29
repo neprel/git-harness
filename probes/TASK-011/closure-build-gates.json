@@ -1,0 +1,89 @@
+{
+  "source_revision": "fd01feb",
+  "native_invocations": 0,
+  "commands": [
+    {
+      "name": "lint",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "exit": 0,
+      "seconds": 0.083,
+      "log": "closure-lint.txt"
+    },
+    {
+      "name": "format",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "exit": 0,
+      "seconds": 0.023,
+      "log": "closure-format.txt"
+    },
+    {
+      "name": "workflows",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "scripts/lint_workflows.py"
+      ],
+      "exit": 0,
+      "seconds": 12.825,
+      "log": "closure-workflows.txt"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "uv",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 0.646,
+      "log": "closure-build.txt"
+    },
+    {
+      "name": "distribution",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "scripts/verify_distribution.py"
+      ],
+      "exit": 0,
+      "seconds": 38.123,
+      "log": "closure-distribution.txt"
+    },
+    {
+      "name": "package",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "../probes/TASK-011/closure-package-check.py",
+        "fd01feb"
+      ],
+      "exit": 0,
+      "seconds": 1.355,
+      "log": "closure-package.txt"
+    }
+  ]
+}

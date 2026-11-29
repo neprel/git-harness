@@ -1,0 +1,95 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-011/check-closure-bindings.py", line 43, in <module>
+    try:capsule.exercise(NS(config=NS(getoption=lambda name:manifest if name=='--native-manifest' else 'codex')),Monkey(),root/'evidence',root/'workspace')
+        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/neprel/W/Dev/N/git-harness/works/tests/native/codex/capsule.py", line 350, in exercise
+    assert report["result"] == "passed", json.dumps(report, indent=2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {
+  "package": "/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/__init__.py",
+  "runtime_environment": "current Python package; installed-wheel provenance is a separate package gate",
+  "audited_root_invocations": 1,
+  "native_views_limit": 4,
+  "main_requests_limit": 6,
+  "auxiliary_title_limit": 6,
+  "HTTP_requests_limit": 12,
+  "controller_budget_seconds": 95,
+  "audit_budget_seconds": 103,
+  "outer_driver_budget_seconds": 120,
+  "private_exception_capture": "not installed; controller/PTY diagnostics retained",
+  "isolation": {
+    "synthetic": "not native isolation evidence"
+  },
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "client": {
+    "version": "0.165.0",
+    "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "audit_control": {
+    "synthetic": "no native audit claim"
+  },
+  "public_configuration": {
+    "argv": [
+      "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+      "-I",
+      "-m",
+      "git_harness",
+      "config",
+      "--harness",
+      "codex",
+      "--config-dir",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-port-bindings-7rqg8e8f/workspace/home"
+    ],
+    "exit": 0,
+    "stdout": "synthetic current config-only call",
+    "stderr": ""
+  },
+  "whole_configuration_preserved_by_Core_config": true,
+  "provider_requests": 0,
+  "provider_rejections": [],
+  "result": "failed",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/neprel/W/Dev/N/git-harness/works/tests/native/codex/capsule.py\", line 259, in exercise\n    result = run_audited_client(\n        [sys.executable, \"-I\", str(SUPPORT / \"controller.py\"), client],\n    ...<4 lines>...\n        timeout=103,\n    )\n  File \"/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-011/check-closure-bindings.py\", line 35, in boundary\n    assert env['GIT_HARNESS_NATIVE_SUPPORT']==str(capsule.SUPPORT) and env['GIT_HARNESS_NATIVE_MANIFEST']==str(manifest)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "recognized_requests": {
+    "main": [],
+    "title": [],
+    "unknown": []
+  },
+  "native_provider_HTTP_attempts": [],
+  "provider_final_export": [],
+  "final_state_export": {
+    "files": [
+      {
+        "root": "native",
+        "path": "config.toml",
+        "mode": 420,
+        "size": 500,
+        "result": "copied",
+        "copied_size": 500,
+        "sha256": "10fc0beeec9bb93c64349ce2171cd20e22edd9c94962a2a57e745f779943641e"
+      },
+      {
+        "root": "native",
+        "path": "hooks.json",
+        "mode": 420,
+        "size": 3535,
+        "result": "copied",
+        "copied_size": 3535,
+        "sha256": "98b790b9d7475c6299a41dee7ef067e55895690df1fa097cb4b6a89b49429de9"
+      }
+    ],
+    "copied_bytes": 4035,
+    "complete_regular_files": true,
+    "atomic_snapshot": false
+  },
+  "proxy_requests": []
+}
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-011/check-closure-bindings.py", line 44, in <module>
+    except AssertionError as e:assert 'NativeBoundaryReached' in str(e)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
