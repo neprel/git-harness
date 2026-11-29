@@ -88,3 +88,23 @@ uv run --locked python ../probes/TASK-011/run-owned-core-full.py native-owned-co
 No owner confirmation needed for this already coordinated scope, but no native
 before originalreviewer exactclearance. No task/runtime/defaultsupport claim
 from source/preflight or historical partial evidence. Root LICENSE untouched.
+
+## R1 tri-state helper observation correction
+
+Reviewer f5afb05 exact652 snapshot found False/None process_alive caused an
+immediate assertion while original Core5/capture still pending. Original
+reproduction/source is preserved in owned-core-observed-review. Corrected
+fixture records nonpositive liveness as unverified observation and keeps polling
+Core within27/95. Proof still needs positive identity/birth/liveness before+after
+parent check; accepting a registered view additionally needs current positive
+helper liveness and previously verified proof. None/False never supplies authority.
+No product or budget changes. Six exact constructor fakecases(NoSuch,False,None
+at1s/25s) preserve originalCore5/no secondary assertion and prove no positive
+proof accepted. Pump disappearance and after-finally observer fake still pass.
+
+Corrected bootstrap-only rerun under NEW destination owned-core-observed-
+bootstrap-r1 verifies exact new frozen prefix/controller bytes with no Native
+launchcall; installed.PTH/Python-I/72productbytes/healthPASS,copy0/rm/native0.
+Original652bootstrap/source/raw remain unchanged. New hashes in capsuleJSON;
+observer/protocol/exporter/driver/product unchanged. Exact originalreviewer
+R1re-preflight required before one actualfullrun.

@@ -145,18 +145,35 @@ class View:
                     if proof.get("child") is not None:
                         assert proof["parent"] == asdict(self.core)
                         helper = ProcessIdentity(**proof["child"])
-                        try:
-                            assert psutil.Process(helper.pid).ppid() == self.pid
-                            assert process_alive(helper) is True
-                            self.proof = proof
-                        except psutil.NoSuchProcess:
-                            self.state["helper_disappeared_during_observation"] = proof
+                        live = process_alive(helper)
+                        if live is True:
+                            try:
+                                assert psutil.Process(helper.pid).ppid() == self.pid
+                                after = process_alive(helper)
+                                if after is True:
+                                    self.proof = proof
+                                else:
+                                    self.state["helper_liveness_unverified"] = {
+                                        "intent": proof,
+                                        "alive": after,
+                                    }
+                            except psutil.NoSuchProcess:
+                                self.state["helper_disappeared_during_observation"] = proof
+                        else:
+                            self.state["helper_liveness_unverified"] = {
+                                "intent": proof,
+                                "alive": live,
+                            }
                 except (FileNotFoundError, json.JSONDecodeError):
                     pass
             if target.path.exists():
                 data = read_registration(target)
                 owner, alive = registered_owner(target, data)
-                if owner and alive is True:
+                helper_current = (
+                    self.proof is not None
+                    and process_alive(ProcessIdentity(**self.proof["child"])) is True
+                )
+                if owner and alive is True and helper_current:
                     self.data, self.owner = data, owner
                     self.native = native_session(target, data, owner)
                     if expected_sid is None or self.native.session_id == expected_sid:

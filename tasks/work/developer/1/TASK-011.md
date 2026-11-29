@@ -1462,3 +1462,13 @@ finally/NoSuch1s25s fakesPASS. [Review](../../../../probes/TASK-011/owned-core-o
 No additionalblocker; R1False/None helperliveness stillrequirescorrectedfreeze.
 Alloriginalguards/4views6USER12HTTP/95-103-120/productbytes unchanged;27observation
 manager-approvedinside95. Reviewer nativeDocker0; no executionclearanceyet.
+
+### Observed full fixture R1 corrected, developer/1
+
+Review f5afb05: nonpositive process_alive asserted before originalCoreexit.
+Fixture now records False/None, waits originalCore5 within27/95; proof/view
+still require positive live identity/parent/birth/currenthelper. Six exactfakes
+NoSuch/False/None x1s25sPASS/no proofaccepted. Corrected native0 LinuxARM
+bootstrap-r1 verifies.PTH/72productbytes/health/copy0/rm. Observer/protocol/
+product/guards/budgets unchanged. Return correctedfreeze originalreviewer;
+no actualobserved-full native execution or clearance yet.

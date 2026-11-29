@@ -20,7 +20,9 @@ source = Path(__file__).with_name("owned-core-observed-controller.py").read_text
 parsed = ast.parse(source)
 view = next(node for node in parsed.body if isinstance(node, ast.ClassDef) and node.name == "View")
 results = []
-for end_time in (1.0, 25.0):
+for end_time, liveness in [
+    (when, state) for when in (1.0, 25.0) for state in ("gone", False, None)
+]:
     with tempfile.TemporaryDirectory(prefix="task011-observed-constructor-") as temporary:
         root = Path(temporary)
         runtime = root / "runtime"
@@ -50,8 +52,15 @@ for end_time in (1.0, 25.0):
             "remaining": lambda cap, clock=clock: min(cap, 95 - clock[0]),
             "json": json,
             "ProcessIdentity": Identity,
-            "psutil": SimpleNamespace(Process=gone, NoSuchProcess=psutil.NoSuchProcess),
-            "process_alive": lambda process: True,
+            "psutil": SimpleNamespace(
+                Process=gone
+                if liveness == "gone"
+                else lambda pid: SimpleNamespace(ppid=lambda: 111),
+                NoSuchProcess=psutil.NoSuchProcess,
+            ),
+            "process_alive": lambda process, liveness=liveness: (
+                True if liveness == "gone" else liveness
+            ),
             "os": SimpleNamespace(environ={}, waitstatus_to_exitcode=lambda status: status >> 8),
         }
         exec(
@@ -78,7 +87,14 @@ for end_time in (1.0, 25.0):
             assert "Core exited 5 before registration" in str(error), str(error)
         else:
             raise AssertionError("failed startup accepted")
-        assert instance.state["helper_disappeared_during_observation"] == intent
+        assert instance.proof is None, "nonpositive helper must never grant a proof"
+        if liveness == "gone":
+            assert instance.state["helper_disappeared_during_observation"] == intent
+        else:
+            assert instance.state["helper_liveness_unverified"] == {
+                "intent": intent,
+                "alive": liveness,
+            }
         assert clock[0] == end_time and clock[0] < 27 and 95 - clock[0] > 0
         # Same disappearance between process_alive and the read-only child inventory.
         instance.proof = intent
@@ -88,12 +104,15 @@ for end_time in (1.0, 25.0):
         scope["os"].waitpid = lambda pid, flags: (pid, 5 << 8)
         actual_pump(instance)
         assert instance.status == 5 << 8
-        assert instance.state["helper_disappeared_in_inventory"] == intent["child"]
+        if liveness == "gone":
+            assert instance.state["helper_disappeared_in_inventory"] == intent["child"]
         results.append(
             {
                 "existing_cleanup_completed_at": end_time,
                 "observed_Core_exit": 5,
                 "secondary_NoSuchProcess_escaped": False,
+                "helper_liveness": liveness,
+                "positive_proof_accepted": False,
             }
         )
 print(

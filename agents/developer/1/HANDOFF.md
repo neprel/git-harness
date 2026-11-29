@@ -1596,3 +1596,11 @@ RealLinuxARMDockerBOOTSTRAPONLY Native0passesPTH/72bytes/health; allraw/source
 hashes kept,copy0/rm. Exact19neg6+6HTTPprotocol/HistoryA=C!=B/fakeCore5at1s25s
 pump/observerafterfinally0nativePASS. Needexactreviewerpreflight thenONEfull
 newobservedcapsule only; anyfailurecapturedreason/rawreturn/no retry.
+
+ObservedfullpreflightR1f5afb05: process_aliveFalse/None immediateassertion
+maskedCoreexit. Fixturecorrectedto recordunverified/pollwithin27/95, positive
+identity+parent+birth+livebeforeafterstillmandatoryproof/currenthelperforview.
+SixexactfakecasesNoSuch/False/Nonex1s25sPASS/noproofaccepted. NewNative0
+LinuxARMbootstrap-r1PASSexactprefix/PTH/72bytes/health/copy0/rm; old652
+bootstrap/sourceimmutable. Needoriginalreviewer R1repreflightbeforeONEactual
+observed-fullrun; product/guards/observer/protocol/budgetsUNCHANGED.
