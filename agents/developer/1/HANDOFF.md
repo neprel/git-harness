@@ -13,7 +13,9 @@ Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Current reviewer thread: 01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
 
 TASK-012 current product: generic tmux correctiona8a749f/812989e independently
-accepted0dd3354; private presentationb46cb2b awaits component review. Existing
+accepted0dd3354; private presentationb46cb2b accepted3cd3a9c and one-child
+supervisor3153833 accepted953ea0b. Installed integration source/fakes are now
+in progress; see probes/TASK-012/owned-integration-plan.md. Existing
 codec/storage/metadata checkpoint3be4786 evidence remains valid within its limits.
 Use current FEATURE-008 and applicable approved CHANGE-004. Source/fakes first;
 coordinate a concrete bounded native objective before execution. Native Claude

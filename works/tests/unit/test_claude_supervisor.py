@@ -122,6 +122,13 @@ def run(owned, resumed=False):
     )
 
 
+def test_unverified_custom_project_layout_refuses_before_spawning(owned):
+    owned.env["CLAUDE_CODE_PROJECT_DIR_NAME"] = "custom"
+    with pytest.raises(supervisor.OwnedUnknown, match="project layouts"):
+        run(owned)
+    assert owned.calls == []
+
+
 @pytest.mark.parametrize("resumed,option", [(False, "--session-id"), (True, "--resume")])
 def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
     assert run(owned, resumed) == 0

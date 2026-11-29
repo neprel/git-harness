@@ -494,3 +494,14 @@ Git/wheel513b/sdistcb06 equal, executor2309+2309 fullbranches85.9041/86.0865 che
 One realliteralPythonstand-in child reaped before sync/stop(nativefacts synthetic).
 Owncontainerended/native0/no productedits. Installedentry/LaunchPlan/publicprobe/
 actualfreshstartup-resume-finalization remain nextmanager-scopedwork; taskopen.
+
+### Installed owned-run integration source candidate, developer/1
+
+Per manager's continued scope, private LaunchPlan/guarded helper and managed
+discovery/probe/config/history methods now compose accepted components. Public
+adapter stays unselected/unsupported. No common API/store/backend or new epoch.
+[Plan and verification scope](../../../../probes/TASK-012/owned-integration-plan.md).
+45 focused fakes pass, including real common registration/delivery with simulated
+receiver and captured history origin; initial fixture failures and subset coverage
+misconfiguration retained. Whole suites/clean installed wheel checks follow.
+No native run/support claim; task remains assigned work.

@@ -1,0 +1,96 @@
+"""Selective Python hook generation and installed no-authority callback protocol."""
+
+import json
+import shlex
+import subprocess
+from dataclasses import replace
+
+import pytest
+
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import ConfigureRequest
+from git_harness.harnesses.claude import configuration, hooks
+from git_harness.invocation import installed_invocation
+
+pytestmark = pytest.mark.unit
+SID = "10000000-0000-4000-8000-000000000000"
+
+
+def request(workspace):
+    return ConfigureRequest(
+        workspace.work, workspace.work, workspace.environment, installed_invocation()
+    )
+
+
+def test_selective_merge_idempotence_and_managed_upgrade(workspace):
+    req = request(workspace)
+    path = workspace.work / ".claude/settings.json"
+    path.parent.mkdir()
+    user = {"type": "command", "command": "user-owned-command"}
+    old = {"type": "command", "command": configuration.MARKER + "old-installed-path"}
+    original = {
+        "model": "user-choice",
+        "hooks": {"Other": [1], "SessionStart": [{"matcher": "startup", "hooks": [old, user]}]},
+    }
+    path.write_text(json.dumps(original))
+    configuration.configure(req)
+    data = json.loads(path.read_text())
+    assert data["model"] == "user-choice" and data["hooks"]["Other"] == [1]
+    assert data["hooks"]["SessionStart"][0] == {"matcher": "startup", "hooks": [user]}
+    assert len(data["hooks"]["SessionStart"]) == 2
+    before = path.read_bytes(), path.stat().st_mtime_ns
+    configuration.configure(req)
+    assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+    assert "direct native" in " ".join(configuration.configure(req).warnings).lower()
+
+
+def test_dry_run_and_invalid_json_preserve_files(workspace):
+    req = request(workspace)
+    path = workspace.work / ".claude/settings.json"
+    configuration.configure(replace(req, dry_run=True))
+    assert not path.exists()
+    path.parent.mkdir()
+    path.write_text("{")
+    with pytest.raises((GitHarnessError, ValueError)):
+        configuration.configure(req)
+    assert path.read_text() == "{"
+
+
+def test_installed_end_hook_cannot_adopt_or_modify_newer_registration(workspace):
+    req = request(workspace)
+    configuration.configure(req)
+    data = json.loads((workspace.work / ".claude/settings.json").read_text())
+    command = data["hooks"]["SessionEnd"][-1]["hooks"][0]["command"]
+    target = workspace.work / "agent.json"
+    target.write_text('{"agent_id":"newer","harness":"claude","claude":{"session_id":"new"}}')
+    before = target.read_bytes()
+    result = subprocess.run(
+        shlex.split(command)[1:],
+        input=json.dumps(
+            {
+                "hook_event_name": "SessionEnd",
+                "session_id": SID,
+                "cwd": str(workspace.work),
+                "reason": "resume",
+            }
+        ),
+        env=workspace.environment,
+        cwd=workspace.work,
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert result.returncode == 0 and result.stdout == "" and target.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {},
+        {"hook_event_name": "Other"},
+        {"hook_event_name": "SessionEnd", "session_id": "bad", "cwd": "/tmp"},
+    ],
+)
+def test_unverified_hook_input_refuses_without_authority(payload):
+    with pytest.raises((GitHarnessError, ValueError)):
+        hooks.handle(json.dumps(payload).encode())

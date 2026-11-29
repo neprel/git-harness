@@ -1,0 +1,49 @@
+F...FF......                                                             [100%]
+=================================== FAILURES ===================================
+_________ test_new_plan_fixes_selected_file_and_owns_one_requested_sid _________
+
+launch_request = LaunchRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/py..._f0/home/.pi/agent', 'CLAUDE_CODE_SESSION_ID': 'stale', '_GIT_HARNESS_CLAUDE_REGISTRATION': '/stale'}, session_id=None)
+
+    def test_new_plan_fixes_selected_file_and_owns_one_requested_sid(launch_request):
+        plan = launch.plan(launch_request)
+        assert plan.cwd == launch_request.launch_directory
+>       assert plan.environment[launch.REGISTRATION] == str(launch_launch_request.registration_path)
+                                                            ^^^^^^^^^^^^^^^^^^^^^
+E       NameError: name 'launch_launch_request' is not defined
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_launch.py:36: NameError
+________ test_helper_main_preserves_exact_scope_and_candidate_registry _________
+
+launch_request = LaunchRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/py...xa0/home/.pi/agent', 'CLAUDE_CODE_SESSION_ID': 'stale', '_GIT_HARNESS_CLAUDE_REGISTRATION': '/stale'}, session_id=None)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1039f07c0>
+
+    def test_helper_main_preserves_exact_scope_and_candidate_registry(launch_request, monkeypatch):
+>       monkeypatch.setenv(launch.REGISTRATION, str(launch_launch_request.registration_path))
+                                                    ^^^^^^^^^^^^^^^^^^^^^
+E       NameError: name 'launch_launch_request' is not defined
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_launch.py:77: NameError
+____________ test_custom_project_layout_and_target_directory_refuse ____________
+
+launch_request = LaunchRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/py...nd0/home/.pi/agent', 'CLAUDE_CODE_SESSION_ID': 'stale', '_GIT_HARNESS_CLAUDE_REGISTRATION': '/stale'}, session_id=None)
+
+    def test_custom_project_layout_and_target_directory_refuse(launch_request):
+        with pytest.raises(supervisor.OwnedUnknown):
+            launch.plan(
+                replace(
+>                   request,
+                    ^^^^^^^
+                    environment={
+                        **launch_request.environment,
+                        "CLAUDE_CODE_PROJECT_DIR_NAME": "custom",
+                    },
+                )
+            )
+E           NameError: name 'request' is not defined
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_launch.py:104: NameError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_launch.py::test_new_plan_fixes_selected_file_and_owns_one_requested_sid
+FAILED tests/unit/test_claude_launch.py::test_helper_main_preserves_exact_scope_and_candidate_registry
+FAILED tests/unit/test_claude_launch.py::test_custom_project_layout_and_target_directory_refuse
+3 failed, 9 passed in 3.74s

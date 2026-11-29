@@ -1,0 +1,76 @@
+F........F.FF.                                                           [100%]
+=================================== FAILURES ===================================
+_____ test_managed_exact_input_permission_depends_on_entire_owned_context ______
+
+owned = namespace(request=ProbeRequest(session=NativeSession(harness='claude', session_id='10000000-0000-4000-8000-00000000000...e/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2239/test_managed_exact_input_permi0/work')))
+
+    def test_managed_exact_input_permission_depends_on_entire_owned_context(owned):
+        state = managed.probe(owned.request)
+>       assert state.available is True and state.status == Activity.IDLE and state.safe_terminal
+E       AssertionError: assert (None is True)
+E        +  where None = ProbeResult(available=None, status=<Activity.UNKNOWN: 'unknown'>, reason='Claude owned context is unverified', safe_queue=False, safe_terminal=False).available
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_managed.py:90: AssertionError
+____________ test_busy_and_unknown_metadata_do_not_capture_or_enter ____________
+
+owned = namespace(request=ProbeRequest(session=NativeSession(harness='claude', session_id='10000000-0000-4000-8000-00000000000...e/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2239/test_busy_and_unknown_metadata0/work')))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1058b9470>
+
+    def test_busy_and_unknown_metadata_do_not_capture_or_enter(owned, monkeypatch):
+        monkeypatch.setattr(
+            managed.metadata, "observe", lambda *args: replace(owned.state, status="busy")
+        )
+        state = managed.probe(owned.request)
+>       assert state.status == Activity.BUSY and state.available and not state.safe_terminal
+E       AssertionError: assert (<Activity.UNKNOWN: 'unknown'> == <Activity.BUSY: 'busy'>
+E         
+E         - busy
+E         + unknown)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_managed.py:138: AssertionError
+__ test_same_requested_sid_return_keeps_original_legacy_scope_not_a_new_epoch __
+
+owned = namespace(request=ProbeRequest(session=NativeSession(harness='claude', session_id='10000000-0000-4000-8000-00000000000...e/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2239/test_same_requested_sid_return0/work')))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105877860>
+
+    def test_same_requested_sid_return_keeps_original_legacy_scope_not_a_new_epoch(owned, monkeypatch):
+        def other(*args):
+            raise MetadataUnknown("current native SID differs")
+    
+        monkeypatch.setattr(managed.metadata, "observe", other)
+        assert not managed.probe(owned.request).safe_terminal
+        monkeypatch.setattr(managed.metadata, "observe", lambda *args: owned.state)
+>       assert managed.probe(owned.request).safe_terminal
+E       assert False
+E        +  where False = ProbeResult(available=None, status=<Activity.UNKNOWN: 'unknown'>, reason='Claude owned context is unverified', safe_queue=False, safe_terminal=False).safe_terminal
+E        +    where ProbeResult(available=None, status=<Activity.UNKNOWN: 'unknown'>, reason='Claude owned context is unverified', safe_queue=False, safe_terminal=False) = <function probe at 0x10589f600>(ProbeRequest(session=NativeSession(harness='claude', session_id='10000000-0000-4000-8000-000000000000', launch_directo...quested_sid_return0/work/agent.json","version":1}'), invocation=None, enrollment=None), timeout=5, expected_input=None))
+E        +      where <function probe at 0x10589f600> = managed.probe
+E        +      and   ProbeRequest(session=NativeSession(harness='claude', session_id='10000000-0000-4000-8000-000000000000', launch_directo...quested_sid_return0/work/agent.json","version":1}'), invocation=None, enrollment=None), timeout=5, expected_input=None) = namespace(request=ProbeRequest(session=NativeSession(harness='claude', session_id='10000000-0000-4000-8000-00000000000...e/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2239/test_same_requested_sid_return0/work'))).request
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_managed.py:162: AssertionError
+________ test_existing_owned_discovery_requires_actual_native_ancestry _________
+
+owned = namespace(request=ProbeRequest(session=NativeSession(harness='claude', session_id='10000000-0000-4000-8000-00000000000...e/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2239/test_existing_owned_discovery_0/work')))
+
+    def test_existing_owned_discovery_requires_actual_native_ancestry(owned):
+        request = DiscoverRequest(
+            owned.native.launch_directory,
+            owned.env,
+            hook_payload={
+                "hook_event_name": "SessionStart",
+                "session_id": SID,
+                "cwd": str(owned.native.launch_directory),
+            },
+        )
+        result = managed.ManagedAdapter().discover(request)
+>       assert not isinstance(result, Unsupported) and result.session.owner == owned.owner
+E       AssertionError: assert (not True)
+E        +  where True = isinstance(Unsupported(capability=<Capability.DISCOVER: 'discover'>, reason='Claude discovery requires an existing owned run'), Unsupported)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_managed.py:177: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_managed.py::test_managed_exact_input_permission_depends_on_entire_owned_context
+FAILED tests/unit/test_claude_managed.py::test_busy_and_unknown_metadata_do_not_capture_or_enter
+FAILED tests/unit/test_claude_managed.py::test_same_requested_sid_return_keeps_original_legacy_scope_not_a_new_epoch
+FAILED tests/unit/test_claude_managed.py::test_existing_owned_discovery_requires_actual_native_ancestry
+4 failed, 10 passed in 0.25s

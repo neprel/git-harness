@@ -127,6 +127,8 @@ def supervise(
     if not cwd.is_dir() or not target.path.is_absolute() or target.path.resolve() != target.path:
         raise OwnedUnknown("Claude selected target or cwd is unverified")
     environment = dict(environment)
+    if "CLAUDE_CODE_PROJECT_DIR_NAME" in environment:
+        raise OwnedUnknown("custom Claude project layouts are not verified")
     home = native_home(environment)
     executable = verify_client(client, budget.remaining())
     helper_process = _process()
