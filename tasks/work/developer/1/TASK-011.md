@@ -1784,3 +1784,19 @@ canonical12, normalCore0/finalsync/originalworkerstop/endpoints gone PASS.
 All3exports/auditdenials/copy0/rmPASS. Raw/result/findings/SHA owned-core-imported-*.
 Submitoriginalreviewer qualifiedevidence; task/caps/008/018 NOTaccepted, no more
 native loops authorized. Prior13breach preserved/old8faunknown.
+
+### Full finite native composition evidence accepted, reviewer/1
+
+8f1c09e: independent367rawSHA/Git bytes/exact9a9capsule/5eccwheel, copied trace
+network audit,3completeexports/driver0/copy0/rm verified. Four normal Core exits
+0/5/0/0/originalworkerstop; A idle/BUSYqueue/realUNCERTAINoneattempt+bothpending,
+Bisolatedfailedsync/Aunchanged, resumedAsameSID/newowner/capturedhome/oldreceipt
+refusal and actual4priorpairs verified. Cmetadata328exit0/gone/noHTTP/headerfixture,
+freshverifiednativeC actual5priorpairs+onecompletedUSER/reply/idleemptyqueue,
+sealednativeprefixunchanged+append, canonical12 exact6pairs and normalfinalizer
+verified.6MAIN2TITLE=8actualHTTP/no unknown; forced/knownremaining/privateexc[].
+[Qualified independent review](../../../../probes/TASK-011/owned-core-provider-review/review.md)
+and reproducible offlinecheck/native-pass.json. No replay/reviewer nativeDocker0.
+ExactfiniteLinuxARM/mock composition accepted as evidence; task/capabilities/
+reusablegates/hosted/other routes/008closure still require manager-coordinated
+remaining work. No further native loop; prior13breach/old8faunknown preserved.

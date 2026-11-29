@@ -145,3 +145,46 @@ Purpose: completed C reply/context, preserved prefix and normal finalization.
 Return any outcome with all actual attempts/raw/cleanup; no automatic retry,
 cap increase or new scenario. Prior13>12 failure remains immutable. Native/task/
 CHANGE008 acceptance still pending. Reviewer native/Docker0.
+
+## Whole finite native composition accepted as evidence: 8f1c09e
+
+Independent offline check-native-pass.py verifies all367 raw SHA manifest entries
+against committed Git bytes, exact executed cleared capsule9a9de3c1/wheel5ecc,
+and reruns the copied syscall trace audit. Three complete exports, isolated
+network-none/no-mount driver, exit0/copy0/container removal are verified. No
+native replay. The checker initially lacked the tests import path; fixed its
+explicit works path before evidence processing, then passed twice (second pass
+adds exact canonical marker counts). No native product/fixture edits occurred.
+
+The exact four-view composition finishes expected Core exits0/5/0/0 with loaded
+root/native writer FD and original worker stopped for each. A idle wake, real
+BUSY queue plus independent lost-response UNCERTAIN one attempt/two actual pending
+items, completion/checkpoint and cold captured home qualify. B isolated failed
+sync exits5 with original worker cleanup/A unchanged; zero-turn absence is retained,
+not claimed persisted cold history. Resume A retains SID with distinct owner,
+refuses late old receipt while preserving successor, and actual receiving model
+body contains prior four completed USER/reply pairs.
+
+C actual metadata child328 exits0/knownGone/no providerHTTP. New native header
+provider fixture and public imported cursor seal match actual prefix. C starts as
+fresh ordinary native resume with verified root/SID FD/timer; actual model body
+loads five previous completed USER/reply pairs. New IMPORTED user and assistant
+occur exactly once, probe returns IDLE and queue empty. Normal Core0/original
+worker/native endpoint cleanup and final checkpoint occur. Independent raw native
+prefix length/hash verification proves unchanged sealed prefix plus later append.
+Final canonical contains exactly six USER/six expected ASSISTANT messages, each
+marker once. Frozen assertions also preserve original A native bytes/descriptor.
+
+Six MAIN plus two strict TITLE bodies produce eight actual HTTP attempts, no
+unknown/rejection, within twelve. Forced cleanup[], known remaining[], private
+exceptions[]. Known process observations are not a global process census; exports
+are qualified non-atomic snapshots. Local literal mocks establish finite pinned
+Linux ARM behavior, not real model quality or another OS/client version.
+
+The previously failing imported-C native resume/context/completion/prefix/normal
+finalizer scenario is now verified for this exact candidate. This accepts the
+whole authorized composition as evidence, not full TASK-011 completion, advertised
+capabilities, reusable native gate/hosted coverage, other migration routes or
+CHANGE-008 synchronization/archive. Manager may prepare remaining source-only
+closure work; no more native loops needed or authorized here. Original13>12
+failure and missing original8fa cause remain preserved. Reviewer native/Docker0.
