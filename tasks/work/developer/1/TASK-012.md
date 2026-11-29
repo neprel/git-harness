@@ -481,3 +481,16 @@ Ruff190/workflows/build29dist/exact77runtime source-wheel-sdist pass. No native
 run, public capability, installed entry/LaunchPlan wiring or new store/backend.
 Request original-reviewer SOURCE component assessment. Next priority is concrete
 installed LaunchPlan/helper/probe integration, not more private-only observability.
+
+### Private supervisor/origin component accepted, reviewer/1
+
+ACCEPT3153833 scopedprivate source. [Review](../../../../probes/TASK-012/owned-component-review/review.md).
+Originalreturnedlabel/knownchild/source receipt capturedonceinmemory; exact
+expectedowner sync then stopfinally afterchildexit, no latestdescriptor/store/
+backend/commonfinalizer. Startupbudget separatefrominteractive lifetime; missing
+receiptnoadoption. Canonicalcapturedorigin refusesmixed/relative/callerfallback.
+Independent34Mac+34offlineLinuxARM/Ruff190format/29distribution PASS;77runtime
+Git/wheel513b/sdistcb06 equal, executor2309+2309 fullbranches85.9041/86.0865 checked.
+One realliteralPythonstand-in child reaped before sync/stop(nativefacts synthetic).
+Owncontainerended/native0/no productedits. Installedentry/LaunchPlan/publicprobe/
+actualfreshstartup-resume-finalization remain nextmanager-scopedwork; taskopen.

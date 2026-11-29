@@ -1,0 +1,9 @@
+{
+  "revision": "3153833",
+  "runtime77_exact_source_wheel_sdist": true,
+  "artifacts": {
+    "git_harness-0.1.0-py3-none-any.whl": "513bb990d2869e392a8e28f854774a3a37ee44896d3e60d9c771259352ee80af",
+    "git_harness-0.1.0.tar.gz": "cb0629d014dc6fc7e2f588255c4f37a7b2b2842b7bebbfb28ab83085e7264fbd"
+  },
+  "native_invocations": 0
+}
