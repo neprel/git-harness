@@ -812,3 +812,15 @@ specificinnerguardcause established. [Review](../../../../probes/TASK-012/owned-
 No timer/check/message/resume/clear/HTTP; forced0.4687s/known[] NOTnormalfinalizer.
 Source/literalPython-OS narrowing only, no fabricatedfacts/guardrelax/native retry.
 Task/caps/importinactivityOPEN, previousfailureimmutable/reviewer native0.
+
+### Confirmed common foreground observer defect
+
+Authorized literal Python/OS diagnosis (no native client/model) reproduces outside
+observer tcgetpgrp ENOTTY25 on a verified foreground PTY; actual installed common
+_foreground returnsFalse while child-side query and kernel pgrp/tpgid agree.
+This is a sufficient pre-composer blocker for the outside-probe path, not a claim
+all other predicates pass. Child reaped/containerremoved/networknone/no mounts.
+[Evidence and minimal correction proposal](../../../../probes/TASK-012/foreground-os-findings.md).
+Propose Linux known-PID proc-stat foreground proof preserving device/group/birth/
+ancestry/stability checks; no public API/dependency/harness branch or guard relaxation.
+Source implementation/review and new native scope must precede further acceptance.

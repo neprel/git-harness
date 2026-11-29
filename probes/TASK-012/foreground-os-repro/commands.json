@@ -1,0 +1,109 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "75ac96e179c6671c6dcfd5c644ca79c18fed1bfa1c6fc741e8b628ec99f4562b"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "75ac96e179c6671c6dcfd5c644ca79c18fed1bfa1c6fc741e8b628ec99f4562b"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+      "75ac96e179c6671c6dcfd5c644ca79c18fed1bfa1c6fc741e8b628ec99f4562b:/tmp/git_harness-0.1.0-py3-none-any.whl"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/foreground-os-repro.py",
+      "75ac96e179c6671c6dcfd5c644ca79c18fed1bfa1c6fc741e8b628ec99f4562b:/tmp/foreground-os-repro.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "75ac96e179c6671c6dcfd5c644ca79c18fed1bfa1c6fc741e8b628ec99f4562b",
+      "env",
+      "-i",
+      "HOME=/tmp/os-repro",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "uv",
+      "--no-config",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-0.1.0-py3-none-any.whl"
+    ],
+    "exit": 0,
+    "stderr": "Resolved 1 package in 1ms\nPrepared 1 package in 4ms\nUninstalled 1 package in 0.64ms\nInstalled 1 package in 2ms\n - git-harness==0.1.0 (from file:///workspace/works)\n + git-harness==0.1.0 (from file:///tmp/git_harness-0.1.0-py3-none-any.whl)\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "75ac96e179c6671c6dcfd5c644ca79c18fed1bfa1c6fc741e8b628ec99f4562b",
+      "env",
+      "-i",
+      "HOME=/tmp/os-repro",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-B",
+      "/tmp/foreground-os-repro.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "75ac96e179c6671c6dcfd5c644ca79c18fed1bfa1c6fc741e8b628ec99f4562b"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]
