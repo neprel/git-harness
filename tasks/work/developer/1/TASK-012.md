@@ -890,3 +890,16 @@ removal. No native client invoked. [Exact preflight and hashes](../../../../prob
 links the frozen fixture resources and unchanged finite case bounds. Request
 original reviewer exact preflight; fresh manager ONE-case scope still required.
 No cursor guard/result/registry/native fact change. Import/task/caps remain open.
+
+
+### Observer source and installed preflight accepted, reviewer/1
+
+Exact1631340 independently inspected;53 frozen synthetic tests and unchanged
+installed driver Native0 staging pass,81 installed bytes/origins exact; native0/
+networknone/no mounts/containerremoved. [Review and pins](../../../../probes/TASK-012/observer-review/review.md).
+No product edits/guard changes/results or nativefacts patched. Manager ONE
+conditional same ordinary Core case scope now has its required exact preflight;
+execute only frozen resources/wheel276/image456/2views/1USER+1TITLE2calls/1fresh1h
+timer/85+atmost5TOTAL90/audit103/exec115, preserve any outcome/no automatic retry.
+Neither staging nor source review proves actual native visibility/delivery. Both
+failed cases/R1 import inactivity/publiccaps/fullTASK012 remain open.
