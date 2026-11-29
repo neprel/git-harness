@@ -144,3 +144,15 @@ corrected. No product/dependency/native/model/account changes or support claim.
 Actual parent inspection, ingress, lifecycle ordering and transcript persistence
 remain unproved. Original reviewer source/portable assessment requested before
 product/native phase; task remains assigned and incomplete. TASK-018 stays open.
+
+
+## Portable checkpoint review — reviewer/1
+
+PASS exactab1c32b bounded3bacfe5probe: independent26cases/Ruffcheck-format.
+[Review/raw/nextboundary](../../../../probes/TASK-027/portable-review/review.md).
+RealPythonstdio+Corefake-routing+verifiedTLS demonstrated, injectedidentity remains
+fake/nativebootstrap-unproved. Recommendmanager-scoped smallClaude-only product
+child/realparent/boundedingress/configupgrade+receipt-preservingpublication and
+portableCoretests; no commonAPI/schema/deps oractualsupportclaim. Sourceprototype
+isnot completeproductionframer. DirectSessionEnd/EOF pairing+isMeta persistence
+stillopen/no codecfix. No newnative/modelscope/taskacceptance;012/025preserved.
