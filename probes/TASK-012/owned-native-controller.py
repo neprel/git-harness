@@ -1,8 +1,12 @@
 """Finite actual installed Core scenario. Never patches adapters or native facts."""
 
+import base64
+import hashlib
 import json
+import math
 import os
 import shlex
+import stat
 import subprocess
 import sys
 import time
@@ -10,11 +14,23 @@ from pathlib import Path
 
 import psutil
 
+from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
+from git_harness.harnesses.claude.storage import _regular_file
 from git_harness.history import HistoryStore
-from git_harness.processes import read_workers
-from git_harness.session import Target, native_session, read_registration, registered_owner
+from git_harness.processes import ProcessIdentity, read_workers
+from git_harness.session import (
+    Target,
+    _digest,
+    _read_json,
+    local_boot,
+    native_session,
+    process_alive,
+    process_descends,
+    read_registration,
+    registered_owner,
+)
 
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 UNSENT = "TASK012_UNSENT"
@@ -41,6 +57,10 @@ class Scenario:
         self.home = Path(os.environ["CLAUDE_CONFIG_DIR"])
         self.socket = None
         self.known = {}
+        self.previous = None
+        self.previous_owner = None
+        self.pane = None
+        self.launch_started = self.started
         self.state = {
             "scope": "one fresh Core turn, one cold resume/clear, original finalization",
             "actions": [],
@@ -69,14 +89,93 @@ class Scenario:
             raise RuntimeError("private tmux operation failed: " + result.stderr)
         return result.stdout
 
-    def track(self, pid):
+    def track(self, pid, expected_birth=None):
         process = psutil.Process(pid)
         birth = process.create_time()
+        if expected_birth is not None and birth != expected_birth:
+            raise RuntimeError("owned fixture process birth changed")
         if pid in self.known and self.known[pid] != birth:
             raise RuntimeError("known test PID reused")
         if pid not in self.known and len(self.known) >= 256:
             raise RuntimeError("owned fixture identity bound exceeded")
         self.known[pid] = birth
+
+    def capture_metadata(self, until):
+        paths = [
+            ("registration", self.target.path),
+            ("owners", self.target.runtime_directory / "owners.json"),
+            ("launch", self.target.runtime_directory / "launch.json"),
+        ]
+        paths += [
+            ("native-pid-" + str(pid), self.home / "sessions" / (str(pid) + ".json"))
+            for pid in self.known
+        ]
+        row = {
+            "phase": getattr(self, "phase", None),
+            "elapsed": time.monotonic() - self.started,
+            "processes": [],
+            "files": [],
+        }
+        for directory in (self.home, self.home / "sessions"):
+            if time.monotonic() >= until:
+                row["incomplete"] = True
+                break
+            entry = {"path": str(directory)}
+            try:
+                info = directory.lstat()
+                entry.update(
+                    uid=info.st_uid,
+                    mode=stat.S_IMODE(info.st_mode),
+                    device=info.st_dev,
+                    inode=info.st_ino,
+                )
+            except FileNotFoundError:
+                entry["absent"] = True
+            except OSError as error:
+                entry["error"] = type(error).__name__
+                row["capture_error"] = True
+            row.setdefault("directories", []).append(entry)
+        for pid, birth in self.known.items():
+            if time.monotonic() >= until:
+                row["incomplete"] = True
+                break
+            row["processes"].append(
+                {"pid": pid, "created_at": birth, "same_birth": same_process(pid, birth)}
+            )
+        for kind, path in paths:
+            if time.monotonic() >= until:
+                row["incomplete"] = True
+                break
+            item = {"kind": kind, "path": str(path)}
+            try:
+                if path.resolve() != path or path.is_symlink():
+                    raise ValueError("snapshot path is not canonical")
+                with _regular_file(path) as stream:
+                    info = os.fstat(stream.fileno())
+                    raw = stream.read(65537)
+                item.update(
+                    uid=info.st_uid,
+                    mode=stat.S_IMODE(info.st_mode),
+                    device=info.st_dev,
+                    inode=info.st_ino,
+                    mtime_ns=info.st_mtime_ns,
+                )
+                if len(raw) > 65536:
+                    raise ValueError("snapshot exceeds finite bound")
+                item.update(
+                    sha256=hashlib.sha256(raw).hexdigest(),
+                    raw_base64=base64.b64encode(raw).decode(),
+                )
+            except FileNotFoundError:
+                item["absent"] = True  # Observation only; never an inactivity attestation.
+            except (OSError, ValueError, GitHarnessError) as error:
+                item["error"] = type(error).__name__
+                row["capture_error"] = True
+            row["files"].append(item)
+        with (self.output / "owned-metadata.jsonl").open("a") as stream:
+            stream.write(json.dumps(row) + "\n")
+        if row.get("incomplete") or row.get("capture_error"):
+            raise RuntimeError("bounded selected metadata capture is incomplete")
 
     def screen(self):
         fields = (
@@ -96,6 +195,7 @@ class Scenario:
             "fields": fields,
             "text": self.tmux("capture-pane", "-p", "-t", "%0"),
         }
+        self.pane = int(fields[0])
         for pid in (int(fields[0]), int(fields[7])):
             try:
                 self.track(pid)
@@ -109,6 +209,7 @@ class Scenario:
                 pass
         with (self.output / "owned-screens.jsonl").open("a") as stream:
             stream.write(json.dumps(row) + "\n")
+        self.capture_metadata(min(self.deadline, time.monotonic() + 0.5))
         return row
 
     def keys(self, label, *keys):
@@ -150,7 +251,11 @@ class Scenario:
         data = read_registration(self.target)
         owner, alive = registered_owner(self.target, data)
         assert owner is not None and alive is True
+        assert self.pane in self.known
+        assert process_descends(owner.process, ProcessIdentity(self.pane, self.known[self.pane]))
         native = native_session(self.target, data, owner)
+        assert native.endpoints.get("tmux_socket") == self.socket
+        assert native.endpoints.get("tmux_pane_id") == "%0"
         before = [
             (p, p.read_bytes(), p.stat().st_mtime_ns)
             for p in (self.target.path, self.target.runtime_directory / "owners.json")
@@ -170,27 +275,95 @@ class Scenario:
                 "session_id": native.session_id,
             }
         )
-        self.track(owner.process.pid)
-        self.track(json.loads(owner.runtime_id[len("claude-owned-v1:") :])["helper"]["pid"])
+        self.track(owner.process.pid, owner.process.created_at)
+        helper = json.loads(owner.runtime_id[len("claude-owned-v1:") :])["helper"]
+        self.track(helper["pid"], helper["created_at"])
         return native, state
 
-    def wait_empty(self, seconds=12):
-        end = time.monotonic() + seconds
+    def pending_launch(self):
+        try:
+            intent = _read_json(self.target.runtime_directory / "launch.json")
+        except FileNotFoundError:
+            if self.target.path.is_file():
+                return False  # Publication raced the read; require an actual public view.
+            raise RuntimeError("missing registration has no verified Core launch") from None
+        assert self.pane in self.known
+        expected = {"pid": self.pane, "created_at": self.known[self.pane]}
+        if (
+            set(intent)
+            != {"version", "boot", "parent", "child", "previous", "harness", "session_id"}
+            or type(intent.get("version")) is not int
+            or intent["version"] != 1
+            or intent.get("boot") != local_boot()
+            or intent.get("parent") != expected
+            or intent.get("harness") != "claude"
+            or intent.get("session_id")
+            != (self.previous["claude"]["session_id"] if self.previous else None)
+            or intent.get("previous") != (_digest(self.previous) if self.previous else None)
+        ):
+            raise RuntimeError("Core launch proof differs from this fixture launch")
+        child = intent.get("child")
+        if not isinstance(child, dict) or set(child) != {"pid", "created_at"}:
+            raise RuntimeError("Core helper identity is not verified")
+        if (
+            type(child["pid"]) is not int
+            or child["pid"] <= 0
+            or type(child["created_at"]) not in {int, float}
+            or not math.isfinite(child["created_at"])
+            or child["created_at"] <= 0
+        ):
+            raise RuntimeError("Core helper identity is malformed")
+        identity = ProcessIdentity(**child)
+        parent = ProcessIdentity(**expected)
+        if (
+            identity == parent
+            or process_alive(identity) is not True
+            or not process_descends(identity, parent)
+        ):
+            raise RuntimeError("Core helper ended or changed before publication")
+        self.track(identity.pid, identity.created_at)
+        return True
+
+    def startup_pending(self):
+        try:
+            data = read_registration(self.target)
+        except GitHarnessError as error:
+            if not isinstance(error.__cause__, FileNotFoundError):
+                raise
+            self.state["startup_pending_error"] = {
+                "code": error.code,
+                "message": str(error),
+                "cause": type(error.__cause__).__name__,
+            }
+            return self.pending_launch()
+        owner, alive = registered_owner(self.target, data)
+        if data == self.previous and owner == self.previous_owner and alive is False:
+            return self.pending_launch()
+        if owner is None or alive is not True:
+            raise RuntimeError("published registration owner is unverified")
+        return False
+
+    def wait_empty(self, seconds=12, startup=False):
+        end = min(self.deadline, time.monotonic() + seconds)
+        if startup:
+            end = min(end, self.launch_started + 15)
         while time.monotonic() < end:
             self.remaining(1)
-            self.screen()
-            try:
-                native, state = self.view()
-                if state.available is True and state.safe_terminal:
-                    return native
-            except (OSError, ValueError):
-                pass
-            time.sleep(0.15)
+            row = self.screen()
+            if row["fields"][1] == "1":
+                raise RuntimeError("actual Core/helper exited before verified input")
+            if startup and self.startup_pending():
+                time.sleep(min(0.15, max(0, end - time.monotonic())))
+                continue
+            native, state = self.view()
+            if state.available is True and state.safe_terminal:
+                return native
+            time.sleep(min(0.15, max(0, end - time.monotonic())))
         raise TimeoutError("actual public probe did not confirm exact empty input")
 
     def onboard(self):
         done = set()
-        end = time.monotonic() + 23
+        end = min(self.deadline, self.launch_started + 15)
         while time.monotonic() < end:
             row = self.screen()
             compact = "".join(row["text"].split())
@@ -217,7 +390,7 @@ class Scenario:
                 self.keys("confirm-generated-workspace-trust", "Enter")
                 done.add("trust")
             elif "?forshortcuts" in compact:
-                return self.wait_empty()
+                return self.wait_empty(startup=True)
             if row["fields"][1] == "1":
                 raise RuntimeError("Core launch ended before ordinary startup")
             time.sleep(0.15)
@@ -225,6 +398,14 @@ class Scenario:
 
     def launch(self, phase, resume=False):
         self.phase = phase
+        self.launch_started = time.monotonic()
+        try:
+            self.previous = read_registration(self.target)
+            self.previous_owner = registered_owner(self.target, self.previous)[0]
+        except GitHarnessError as error:
+            if not isinstance(error.__cause__, FileNotFoundError):
+                raise
+            self.previous = self.previous_owner = None
         self.socket = "/tmp/task012-owned-" + phase + ".sock"
         args = [
             sys.executable,
@@ -429,9 +610,47 @@ class Scenario:
             return remaining
 
         began = time.monotonic()
+        until_cleanup = min(self.cleanup_deadline, began + 5)
+        try:
+            self.capture_metadata(min(until_cleanup, time.monotonic() + 0.5))
+        except (OSError, RuntimeError) as error:
+            self.state["cleanup_capture_error"] = str(error)
+            self.state["result"] = "failed"
         if self.socket:
             self.state["forced_cleanup"] = True
-            left = self.cleanup_deadline - time.monotonic()
+            left = until_cleanup - time.monotonic()
+            if left > 0:
+                try:
+                    for label, args in (
+                        (
+                            "fields",
+                            [
+                                "display-message",
+                                "-p",
+                                "-t",
+                                "%0",
+                                "#{pane_pid}\t#{pane_dead}\t#{pane_dead_status}",
+                            ],
+                        ),
+                        ("text", ["capture-pane", "-p", "-t", "%0"]),
+                    ):
+                        left = until_cleanup - time.monotonic()
+                        if left <= 0:
+                            break
+                        observed = subprocess.run(
+                            ["tmux", "-N", "-S", self.socket, *args],
+                            capture_output=True,
+                            text=True,
+                            timeout=min(0.5, left),
+                        )
+                        self.state.setdefault("cleanup_observation", {})[label] = {
+                            "exit": observed.returncode,
+                            "stdout": observed.stdout,
+                            "stderr": observed.stderr,
+                        }
+                except (OSError, subprocess.TimeoutExpired) as error:
+                    self.state["cleanup_observation_error"] = type(error).__name__
+                left = until_cleanup - time.monotonic()
             if left > 0:
                 try:
                     result = subprocess.run(
@@ -443,10 +662,10 @@ class Scenario:
                     self.state["cleanup_tmux_exit"] = result.returncode
                 except (OSError, subprocess.TimeoutExpired) as error:
                     self.state["cleanup_tmux_error"] = type(error).__name__
-        remaining = settle(min(self.cleanup_deadline, time.monotonic() + 0.5))
+        remaining = settle(min(until_cleanup, time.monotonic() + 0.5))
         for operation in ("terminate", "kill"):
             for pid, birth in remaining:
-                if time.monotonic() >= self.cleanup_deadline:
+                if time.monotonic() >= until_cleanup:
                     break
                 try:
                     process = psutil.Process(pid)
@@ -460,9 +679,7 @@ class Scenario:
                         {"pid": pid, "error": "AccessDenied"}
                     )
             until = (
-                self.cleanup_deadline
-                if operation == "kill"
-                else min(self.cleanup_deadline, time.monotonic() + 0.5)
+                until_cleanup if operation == "kill" else min(until_cleanup, time.monotonic() + 0.5)
             )
             remaining = settle(until)
         self.state["known_remaining"] = [pid for pid, _ in remaining]
@@ -471,7 +688,7 @@ class Scenario:
         ]
         self.state["cleanup_elapsed_seconds"] = time.monotonic() - began
         self.state["cleanup_budget_exhausted"] = (
-            bool(remaining) and time.monotonic() >= self.cleanup_deadline
+            bool(remaining) and time.monotonic() >= until_cleanup
         )
         if self.state["forced_cleanup"] or remaining:
             self.state["result"] = "failed"

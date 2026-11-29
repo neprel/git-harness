@@ -29,10 +29,12 @@ audit+denial pass, export0/removal0. No normal-exit/support claim. Native metada
 was not snapshotted before the gap and cannot be recovered; do not reconstruct it.
 Raw failure and SHA manifest preserved; see native-owned-core295-findings.md.
 Prior native-owned-core295/ was an accidental stage-only invocation (flag omitted),
-attempts0/rm0, not a native run. Scope is consumed; NO AUTO RETRY. Next authorized
-source work: bounded startup wait for absent registration/dead prior owner using
-actual probes, and bounded readonly known-PID/selected Core metadata snapshots,
-with focused fakes then original-reviewer/new manager coordination. Total90s
+attempts0/rm0, not a native run. Scope is consumed; NO AUTO RETRY. Source correction prepared: verified current Core launch/helper gates missing
+publication/dead exact predecessor wait; malformed/foreign/dead helper errors stay
+fatal.44 offline fakes pass. Selected Core/known-PID raw snapshots exclude auth
+and retain failures; cleanup capped5s even on early failure. Product unchanged.
+See owned-native-publication-correction.md; corrected freeze/readiness/original
+review and new manager scope are next. Total90s
 (85work+5cleanup)/103audit/115exec bounds must not increase. Existing public timer
 1h/one turn+known title objective stays unverified. No native execution approval
 is outstanding after the failed case.

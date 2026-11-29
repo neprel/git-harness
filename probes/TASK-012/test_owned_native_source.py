@@ -199,6 +199,8 @@ def test_expired_cleanup_server_timeout_cannot_extend_budget(tmp_path, monkeypat
     clock[0] = 89.8
 
     def run(argv, **kwargs):
+        if argv[-1] != "kill-server":
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
         clock[0] += kwargs["timeout"]
         raise controller.subprocess.TimeoutExpired(argv, kwargs["timeout"])
 
@@ -238,3 +240,167 @@ def test_a_live_timer_cannot_be_reported_as_stopped(tmp_path, monkeypatch):
     with pytest.raises(AssertionError):
         scenario.verify_timer_stopped({"pid": 500, "created_at": 100})
     assert "fresh_timer_stopped_by_normal_finalizer" not in scenario.state
+
+
+@pytest.fixture
+def publication(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "native-home"))
+    scenario = controller.Scenario()
+    scenario.target = controller.Target(tmp_path / "agent.json", tmp_path)
+    scenario.output = tmp_path
+    scenario.pane = 500
+    scenario.known = {500: 100}
+    scenario.phase = "synthetic"
+    scenario.previous = None
+    path = scenario.target.runtime_directory / "launch.json"
+    path.parent.mkdir(parents=True)
+    intent = {
+        "version": 1,
+        "boot": controller.local_boot(),
+        "parent": {"pid": 500, "created_at": 100},
+        "child": {"pid": 600, "created_at": 200},
+        "previous": None,
+        "harness": "claude",
+        "session_id": None,
+    }
+    path.write_text(json.dumps(intent))
+    monkeypatch.setattr(controller, "process_alive", lambda identity: True)
+    monkeypatch.setattr(controller, "process_descends", lambda *args: True)
+    tracked = []
+    monkeypatch.setattr(scenario, "track", lambda *args: tracked.append(args))
+    return scenario, path, intent, tracked
+
+
+def test_real_missing_registration_waits_only_with_verified_live_own_helper(publication):
+    scenario, path, intent, tracked = publication
+    assert scenario.startup_pending() is True
+    assert tracked == [(600, 200)] and scenario.state["views"] == []
+    assert not scenario.target.path.exists()  # No init or fabricated publication.
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "dead-helper",
+        "unknown-helper",
+        "foreign-parent",
+        "foreign-boot",
+        "foreign-previous",
+        "malformed-child",
+        "unpublished-child",
+        "version-bool",
+    ],
+)
+def test_pending_wait_never_masks_dead_unknown_foreign_or_malformed_proof(
+    publication, monkeypatch, change
+):
+    scenario, path, intent, tracked = publication
+    if change in {"dead-helper", "unknown-helper"}:
+        monkeypatch.setattr(
+            controller, "process_alive", lambda identity: False if change == "dead-helper" else None
+        )
+    elif change == "foreign-parent":
+        intent["parent"]["pid"] = 501
+    elif change == "foreign-boot":
+        intent["boot"] = "foreign-boot"
+    elif change == "foreign-previous":
+        intent["previous"] = "a" * 64
+    elif change == "malformed-child":
+        intent["child"]["pid"] = True
+    elif change == "unpublished-child":
+        intent["child"] = None
+    else:
+        intent["version"] = True
+    path.write_text(json.dumps(intent))
+    with pytest.raises(RuntimeError):
+        scenario.startup_pending()
+    assert tracked == [] and scenario.state["actions"] == []
+
+
+def test_cold_start_waits_for_dead_exact_predecessor_not_other_owner(publication, monkeypatch):
+    scenario, path, intent, tracked = publication
+    previous = {
+        "agent_id": "original",
+        "harness": "claude",
+        "claude": {"session_id": "10000000-0000-4000-8000-000000000000"},
+    }
+    scenario.previous = previous
+    scenario.previous_owner = SimpleNamespace(agent_id="original")
+    scenario.target.path.write_text(json.dumps(previous))
+    intent["previous"] = controller._digest(previous)
+    intent["session_id"] = previous["claude"]["session_id"]
+    path.write_text(json.dumps(intent))
+    monkeypatch.setattr(
+        controller, "registered_owner", lambda *args: (scenario.previous_owner, False)
+    )
+    assert scenario.startup_pending() is True and tracked == [(600, 200)]
+    scenario.target.path.write_text(json.dumps({**previous, "agent_id": "foreign"}))
+    with pytest.raises(RuntimeError, match="owner is unverified"):
+        scenario.startup_pending()
+
+
+def test_corrupt_registration_is_not_treated_as_missing(publication):
+    scenario, path, intent, tracked = publication
+    scenario.target.path.write_text("{")
+    with pytest.raises(controller.GitHarnessError):
+        scenario.startup_pending()
+    assert tracked == []
+
+
+def test_core_death_stops_wait_before_probe_or_timer(publication, monkeypatch):
+    scenario, path, intent, tracked = publication
+    monkeypatch.setattr(scenario, "screen", lambda: {"fields": ["500", "1", "1"]})
+    with pytest.raises(RuntimeError, match="Core/helper exited"):
+        scenario.wait_empty(startup=True)
+    assert tracked == [] and scenario.state["cli"] == []
+
+
+def test_selected_snapshot_preserves_raw_metadata_and_excludes_auth_stores(
+    publication, monkeypatch
+):
+    scenario, path, intent, tracked = publication
+    scenario.home.mkdir()
+    (scenario.home / ".credentials.json").write_text("UNREAD_AUTH_SENTINEL")
+    sessions = scenario.home / "sessions"
+    sessions.mkdir()
+    raw = b'{"pid":500,"sessionId":"synthetic","procStart":"fixture"}'
+    (sessions / "500.json").write_bytes(raw)
+    monkeypatch.setattr(controller, "same_process", lambda *args: True)
+    scenario.capture_metadata(controller.time.monotonic() + 1)
+    text = (scenario.output / "owned-metadata.jsonl").read_text()
+    assert "UNREAD_AUTH_SENTINEL" not in text and ".credentials.json" not in text
+    row = json.loads(text)
+    item = next(x for x in row["files"] if x["kind"] == "native-pid-500")
+    assert controller.base64.b64decode(item["raw_base64"]) == raw
+    assert item["sha256"] == hashlib.sha256(raw).hexdigest()
+    assert row["processes"] == [{"pid": 500, "created_at": 100, "same_birth": True}]
+    assert scenario.state["views"] == []  # Snapshot supplies no probe or authority.
+
+
+def test_snapshot_refuses_symlink_without_reading_its_contents(publication, monkeypatch):
+    scenario, path, intent, tracked = publication
+    secret = scenario.output / "not-selected"
+    secret.write_text("UNREAD_AUTH_SENTINEL")
+    scenario.target.path.symlink_to(secret)
+    monkeypatch.setattr(controller, "same_process", lambda *args: False)
+    with pytest.raises(RuntimeError, match="capture is incomplete"):
+        scenario.capture_metadata(controller.time.monotonic() + 1)
+    assert "UNREAD_AUTH_SENTINEL" not in (scenario.output / "owned-metadata.jsonl").read_text()
+
+
+def test_early_failure_cleanup_reserves_at_most_five_seconds(publication, monkeypatch):
+    scenario, path, intent, tracked = publication
+    clock = [scenario.started + 3]
+    monkeypatch.setattr(controller.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(
+        controller.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds)
+    )
+    monkeypatch.setattr(controller, "same_process", lambda *args: None)
+
+    def inaccessible(pid):
+        raise psutil.AccessDenied(pid)
+
+    monkeypatch.setattr(controller.psutil, "Process", inaccessible)
+    scenario.cleanup()
+    assert clock[0] <= scenario.started + 8 and scenario.state["cleanup_elapsed_seconds"] <= 5
+    assert scenario.state["result"] == "failed" and scenario.state["known_remaining"] == [500]

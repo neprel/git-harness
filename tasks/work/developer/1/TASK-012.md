@@ -712,3 +712,17 @@ Stage-onlyaccidentalflagomissionattempts0 preservedseparate. Preflightmissedstar
 publicationwait; source-onlyboundedmissing/deadpredecessor wait +readonlyknownPID/
 selectedproof snapshotfakes/newfreeze beforeanymanager-coordinatedrun. No replay/
 productguess/caps/task/importaccept; reviewer native0/oldfailureimmutable.
+
+### Startup-publication source correction
+
+Original reviewer qualified failed case9ecfbc8; no product init conclusion. Source
+wait now requires actual Core launch proof/live child before treating missing
+registration or exact dead predecessor as pending; invalid/foreign/dead/unknown
+proof errors remain fatal. Actual public probes/owner ancestry/endpoints required.
+Small read-only selected Core/known-PID snapshots retain raw bounded bytes and OS
+birth metadata before cleanup, exclude auth/config stores, and preserve failure
+if capture is incomplete. Actual pane output/dead status is captured before signals.
+Cleanup is also at most5s from early failure, within original total90s; no budget
+increase.44 offline fakes pass. Product source/caps unchanged.
+[Correction and precise limits](../../../../probes/TASK-012/owned-native-publication-correction.md).
+Freeze/readiness/original review precede any newly coordinated case; no auto retry.
