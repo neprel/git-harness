@@ -1,0 +1,7 @@
+{
+  "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+  "path": "codex-rs/app-server-transport/src/transport/unix_socket.rs",
+  "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/app-server-transport/src/transport/unix_socket.rs",
+  "git_blob": "10fc9067969c93f02b1cf2826a3b9dffeae1a2de",
+  "sha256": "a2ff08a28cb52c8a11895bb4cff41401180fb0efd0491984b77af381e7efafe3"
+}

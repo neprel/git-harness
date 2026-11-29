@@ -945,3 +945,15 @@ home+cwd. 123targetedPASS(44new+53API+26contexts)/Ruff169format/workflowsPASS.
 No nativeclient/provider execution, nofullmatrix/build/composition acceptance.
 Originalreviewer sourcecomponentassessmentrequested. Continueapprovedprivate
 probe/send/history+nativewriter checks; exactDockerfixture preflight remainslater.
+
+### Private supervisor R1 review, reviewer/1
+
+bc6161c source/fakecomponentcorrectionrequired. PinnedUnixtransportadvertises
+--listen pathname asrendezvoussymlink toprotectedsocket; owned.server.resolve
+canonical-equality +launch.endpoint_identity.lstatS_ISSOCK bothrejectactualshape
+beforeTUI/register. IndependentportableactualUDS+alias2casesFAIL; sourceGitblob/
+SHA/license+repro/log in [review](../../../../probes/TASK-011/owned-launch-review/review.md).
+123existingchecksPASS1.87s/RuffPASS missshape. Narrowknownalias/verifiedphysical
+identity+cleanup correction, noblindsymlinkaccept/global scan/framework; return
+originalreviewer/correctionspriority. No nativeCLI/hoststate/Macnativecalls;
+allfakesended/task stayswork/publiccaps/default/nativecompositionunaccepted.
