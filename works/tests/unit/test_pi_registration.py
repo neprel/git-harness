@@ -113,6 +113,7 @@ def test_finalization_uses_original_owner_and_stops_even_after_failed_sync(
     seen = []
 
     def sync(store, adapters, env, request):
+        assert store.environment.history_max_size > 0
         seen.append(("sync", request))
         raise ValueError("synthetic read failure")
 

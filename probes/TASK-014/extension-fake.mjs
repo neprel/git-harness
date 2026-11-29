@@ -7,12 +7,12 @@ import factory from './extension-candidate.mts'
 const sid = '10000000-0000-4000-8000-000000000000'
 mkdirSync('/tmp/fake-project', { recursive: true })
 mkdirSync('/tmp/fake-profile/sessions/known', { recursive: true })
-let idle = true, pending = false
+let idle = true, pending = false, sessionDirectory = '/tmp/fake-profile/sessions/known'
 const context = { cwd: '/tmp/fake-project',
   isIdle: () => idle, hasPendingMessages: () => pending,
   sessionManager: { getSessionId: () => sid,
     getSessionFile: () => '/tmp/fake-profile/sessions/known/native.jsonl',
-    getSessionDir: () => '/tmp/fake-profile/sessions/known', getLeafId: () => '1234abcd' } }
+    getSessionDir: () => sessionDirectory, getLeafId: () => '1234abcd' } }
 function fake() {
   const callbacks = {}, messages = []
   const pi = { on: (name, handler) => { callbacks[name] = handler },
@@ -57,6 +57,11 @@ const busy = await exchange(endpoint, { ...request, operation: 'send', message: 
 assert.equal(busy.status, 'uncertain')
 assert.equal(busy.native.idle, false)
 assert.equal(first.messages.length, 2)
+mkdirSync('/tmp/changed-session-directory')
+sessionDirectory = '/tmp/changed-session-directory'
+assert.equal((await exchange(endpoint, { ...request, operation: 'send', message: 'wrong origin' })).status, 'unknown')
+assert.equal(first.messages.length, 2)
+sessionDirectory = '/tmp/fake-profile/sessions/known'
 assert.equal(await exchange(endpoint, null, '{"version":1,"version":1}\n'), null)
 assert.equal(await exchange(endpoint, null, JSON.stringify(request) + '\n' + JSON.stringify(request) + '\n'), null)
 assert.equal(await exchange(endpoint, null, 'x'.repeat(65537)), null)
@@ -71,9 +76,22 @@ assert.notEqual(endpoint, originalEndpoint)
 assert.deepEqual(JSON.parse(readFileSync('/tmp/fake-receipt.json')).owner, receipt.owner)
 await second.callbacks.session_shutdown({ reason: 'quit' }, context)
 assert.equal(existsSync(endpoint), false)
-const modes = readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line).mode)
+let modes = readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line).mode)
 assert.deepEqual(modes, ['prepare', 'register', 'prepare', 'register', 'finalize'])
 assert.equal(second.messages.length, 0)
+process.env.GH_PI_FAKE_TIMEOUT = 'register'
+const timed = fake()
+const started = Date.now()
+await timed.callbacks.session_start({ reason: 'startup' }, context)
+const elapsed = Date.now() - started
+assert.ok(elapsed >= 4900 && elapsed < 7500)
+delete process.env.GH_PI_FAKE_TIMEOUT
+const last = readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line)).at(-1)
+assert.equal(last.mode, 'register')
+assert.equal(existsSync(last.value.socket), false)
+await timed.callbacks.session_shutdown({ reason: 'quit' }, context)
+modes = readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line).mode)
+assert.deepEqual(modes, ['prepare', 'register', 'prepare', 'register', 'finalize', 'prepare', 'register'])
 writeFileSync('/tmp/fake-result.json', JSON.stringify({ source_fakes: 'pass', sdk: 'synthetic', core: 'synthetic', pi_launches: 0, model_calls: 0,
-  sends: first.messages.length, modes, native_claim: false }, null, 2) + '\n')
+  sends: first.messages.length, modes, helper_timeout_ms: elapsed, native_claim: false }, null, 2) + '\n')
 console.log('extension source/fakes passed; no Pi, real SDK, Core or model execution')

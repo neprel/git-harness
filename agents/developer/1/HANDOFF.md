@@ -27,6 +27,17 @@ drafted; sameSIDCorelabel/differentSIDlive refusal/originalcleanup sourcefakes.
 Remaining actualManagedAdapter launch/probe/history/knownwriters composition;
 allTASK014criteria still incomplete. No new native scope approved.
 
+Latest private live/ordinarylaunch source now2508portable/8nativeexcluded PASS,
+93focused/Ruff/format223/build11Pi exact sourcewheel/sdist. Actualbranches
+3556/4180=85.0717703; combined90.3776 notbranch. Evidence installed-bridge-source.md
+and installed-source-portable-r1.log/live-source-distributions.json. Private
+ManagedAdapter added, publicAdapter stillallUnsupported/capsempty. Latest TSfake
+originbinding/helper5024mskill PASS; no realSDK/Pi/model. Cold/import target/writer
+question in writer-interface-question.md; manager preparing ownerCHANGE009review,
+no commonAPI edit authorized. Manager also preparing priorityTASK025 for confirmed
+Claude rawdictHistoryStore finalappend bug; no Claude edit here. Safe Pi checkpoint
+before corrections; preserve rootownerAGENTS/LICENSE. FullTask014 remainsunsubmitted.
+
 TASK-012 ACCEPTED by originalreviewer393a61a; accepted task is now
 tasks/done/developer/TASK-012.md, with done-location evidence links repaired685f651.
 Allcriteria/R1/R2 independently closed; sourcec8f219a/submissionac56088 retained.

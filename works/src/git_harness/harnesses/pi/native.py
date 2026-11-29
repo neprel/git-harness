@@ -82,6 +82,18 @@ def snapshot(parent):
 REGISTRATION = "_GIT_HARNESS_PI_REGISTRATION"
 
 
+def supported_platform():
+    return platform.system() == "Linux" and platform.machine() == "aarch64"
+
+
+def client_files(executable, entry):
+    if hashlib.sha256(raw_file(executable, 200 * 1024 * 1024)).hexdigest() != NODE_SHA256:
+        raise ValueError("Pi native Node build differs")
+    if hashlib.sha256(raw_file(entry, 4 * 1024 * 1024)).hexdigest() != ENTRY_SHA256:
+        raise ValueError("Pi native CLI build differs")
+    package(entry)
+
+
 def validate_context(value):
     if not isinstance(value, dict) or set(value) != {
         "client_version",
@@ -119,7 +131,7 @@ def validate_context(value):
 
 def verify(value, extension):
     validate_context(value)
-    if platform.system() != "Linux" or platform.machine() != "aarch64":
+    if not supported_platform():
         raise ValueError("Pi native parent is verified on Linux ARM only")
     parent = psutil.Process(os.getppid())
     captured = snapshot(parent)
@@ -136,11 +148,7 @@ def verify(value, extension):
     ):
         raise ValueError("Pi native parent identity differs")
     entry = Path(arguments[1]).resolve()
-    if hashlib.sha256(raw_file(executable, 200 * 1024 * 1024)).hexdigest() != NODE_SHA256:
-        raise ValueError("Pi native Node build differs")
-    if hashlib.sha256(raw_file(entry, 4 * 1024 * 1024)).hexdigest() != ENTRY_SHA256:
-        raise ValueError("Pi native CLI build differs")
-    package(entry)
+    client_files(executable, entry)
     # This bridge supports the explicit extension route. Default root discovery
     # has separate qualified evidence, not authority for an arbitrary nested cwd.
     extensions = [

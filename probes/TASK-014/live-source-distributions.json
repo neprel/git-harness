@@ -1,0 +1,57 @@
+{
+  "scope": "source-only; no native support claim",
+  "pi_package_files": [
+    {
+      "path": "git_harness/harnesses/pi/__init__.py",
+      "sha256": "4bc00258912ba89d1cfcbfb60f82f0eecbc7a0cf0b8f39fb69d1c32415558241"
+    },
+    {
+      "path": "git_harness/harnesses/pi/adapter.py",
+      "sha256": "5760bc1c23501b013ccd1ea523938c97738595d32d41a8a64c1878a8eb469747"
+    },
+    {
+      "path": "git_harness/harnesses/pi/configuration.py",
+      "sha256": "81ba3b2c26cfe787c4a48711e729f14ff78f7aa24ef6ea80b2fb6f0c0cf8b13d"
+    },
+    {
+      "path": "git_harness/harnesses/pi/extension.ts",
+      "sha256": "c0ebcec82b88fcc40574f7b27d1347615b8f816a0112464f7011af89115d0630"
+    },
+    {
+      "path": "git_harness/harnesses/pi/history.py",
+      "sha256": "b69f32cec05ccd6c7b42b46522434429236bd78fa120e912aa40e3e1912d3291"
+    },
+    {
+      "path": "git_harness/harnesses/pi/launch.py",
+      "sha256": "f36e0b41b33a4b237f045b2abc925f0688df8263f2ffb2fc0c13260e5eb90fa8"
+    },
+    {
+      "path": "git_harness/harnesses/pi/managed.py",
+      "sha256": "c6c2133309d8c8801400311a2bdcf8884c415831cc68477a217a35558b9a9fed"
+    },
+    {
+      "path": "git_harness/harnesses/pi/native.py",
+      "sha256": "bad0f8350424acca946b3dc2a8b70f1d49f2fd4c28984b625aaf056dcb9fbcf1"
+    },
+    {
+      "path": "git_harness/harnesses/pi/protocol.py",
+      "sha256": "08bba688bc8427ec69fc31b3b77fe9691a10d5a4fb8e861f742a318dace219bf"
+    },
+    {
+      "path": "git_harness/harnesses/pi/read_context.py",
+      "sha256": "f3f1dfaa2829ce7d97aa0934497bfa62c2aa1306562e77b19e471ef57132d722"
+    },
+    {
+      "path": "git_harness/harnesses/pi/registration.py",
+      "sha256": "c4ebec782fba71658d539fbc467458369e98052b9e94befa76ee760984630b5c"
+    }
+  ],
+  "wheel": {
+    "path": "dist/task014-source/git_harness-0.1.0-py3-none-any.whl",
+    "sha256": "d52af80a558c2e1f50e29be35cbd9bf96a4a73de2c48a3158332393afee8002a"
+  },
+  "sdist": {
+    "path": "dist/task014-source/git_harness-0.1.0.tar.gz",
+    "sha256": "151abe1236b0b74df9f078ec852315b4907c17de5632e105af3e79b8a283f1a4"
+  }
+}

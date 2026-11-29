@@ -315,3 +315,19 @@ original-owner sync/stop guards and truthful uncertain void-send behavior are
 source/fake results. [Evidence and remaining work](../../../../probes/TASK-014/installed-bridge-source.md).
 Full launch/probe/history composition and native integration remain incomplete;
 no acceptance criterion or native scope is claimed.
+
+Cold/import writer attribution has a concrete interface question: Pi has an
+in-process SessionManager writer but no source-identified native SID lock/PID
+registry; WriteHistoryRequest lacks the exact selected Core target for known
+replacement lookup. Do not guess default DIR/FILE or declare sealed projection
+inactive by itself. [Source question](../../../../probes/TASK-014/writer-interface-question.md)
+sent to manager; independent live probe/read/ordinary launch source continues.
+
+Private live/probe/read/ordinarylaunch source now passes93focused checks and full
+2508portable/8nativeexcluded, actualbranches3556/4180=85.07177%; Ruff/format223 and
+offlinebuild11exactPi source/wheel/sdist matches pass. Original resource-marker
+failure corrected/retested, original failed log retained. Latest TS synthetic
+SDK/helper run additionally rejects changed origin and kills stalled ownedhelper
+at5024ms; allfakes/Pi0/model0. Public adapter/caps remain unsupported, native scope
+absent. Details/current limits in installed-bridge-source.md. No commonAPI change;
+manager preparing owner review of possible optionalProbeRequest target selector.

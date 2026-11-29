@@ -162,9 +162,10 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
 
 @pytest.mark.parametrize("name,resource", [("opencode", "plugin.ts"), ("pi", "extension.ts")])
 def test_resources_are_package_relative_without_claiming_functionality(name, resource):
-    assert ("managed-opencode:v1" if name == "opencode" else "Reserved") in resources.files(
-        f"git_harness.harnesses.{name}"
-    ).joinpath(resource).read_text()
+    assert (
+        f"managed-{name}:v1"
+        in resources.files(f"git_harness.harnesses.{name}").joinpath(resource).read_text()
+    )
 
 
 def test_portable_tool_image_summary_values_have_explicit_content_types():

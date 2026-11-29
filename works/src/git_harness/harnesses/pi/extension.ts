@@ -41,7 +41,10 @@ function invoke(mode: "prepare" | "register" | "finalize", value: any, cwd: stri
   return new Promise((accept, reject) => {
     const child = spawn(helper[0], [...helper.slice(1), mode], { cwd, env: { ...process.env }, stdio: ["pipe", "pipe", "pipe"] })
     let output = Buffer.alloc(0), errors = Buffer.alloc(0)
-    const timer = setTimeout(() => child.kill(), HELPER_MS)
+    const timer = setTimeout(() => {
+      child.kill("SIGKILL")
+      reject(Error("installed Core helper deadline expired"))
+    }, HELPER_MS)
     child.on("error", reject)
     child.stdout.on("data", chunk => { output = Buffer.concat([output, chunk]); if (output.length > MAX_FRAME) child.kill() })
     child.stderr.on("data", chunk => { errors = Buffer.concat([errors, chunk]); if (errors.length > MAX_FRAME) child.kill() })
@@ -91,7 +94,10 @@ export default function (pi: ExtensionAPI) {
     const base = Object.fromEntries(Object.entries(request).filter(([key]) => key !== "message"))
     let native = snapshot(scope)
     let status = !scope.active ? "revoked" : "unknown"
-    if (scope.owner && same(request.owner, scope.owner) && request.session_id === scope.sid && native) {
+    const origin = scope.receipt?.context
+    const bound = native && origin && ["agent_directory", "session_directory", "session_file", "launch_directory"]
+      .every(key => (native as any)[key] === origin[key])
+    if (scope.owner && same(request.owner, scope.owner) && request.session_id === scope.sid && native && bound) {
       if (request.operation === "probe") status = "current"
       else if (!scope.closing) {
         // The public API discards its asynchronous Promise. Never invent acceptance.

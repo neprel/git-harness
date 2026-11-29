@@ -130,7 +130,7 @@ def finalize(receipt, identity, environment, budget, adapters):
     clean = True
     try:
         synchronize(
-            HistoryStore(target, environment),
+            HistoryStore(target, Environment.from_environ(environment)),
             adapters,
             environment,
             SyncRequest(

@@ -2,12 +2,13 @@
 import hashlib
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 root = Path.cwd().parent
 probe = root / 'probes/TASK-014'
-destination = probe / 'extension-fake-result'
+destination = probe / (sys.argv[1] if len(sys.argv) == 2 else 'extension-fake-result')
 destination.mkdir()
 image = 'sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50'
 commands = []

@@ -1,12 +1,16 @@
 """Synthetic Core reply for extension-only Node checks. Never imports Git Harness."""
 import json
+import os
 import sys
+import time
 from pathlib import Path
 
 mode = sys.argv[1]
 value = json.load(sys.stdin)
 with Path('/tmp/fake-helper-calls.jsonl').open('a') as stream:
     stream.write(json.dumps({'mode': mode, 'value': value}) + '\n')
+if os.environ.get('GH_PI_FAKE_TIMEOUT') == mode:
+    time.sleep(60)  # Owned child must be killed by the extension's finite timer.
 if mode == 'prepare':
     result = {'target': '/tmp/fake-project/agent.json', 'launch_directory': '/tmp/fake-project'}
 elif mode == 'register':
