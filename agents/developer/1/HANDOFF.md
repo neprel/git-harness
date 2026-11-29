@@ -2,6 +2,18 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 nowsoleactive, SOURCE-ONLY assignment after014acceptance.
+Source-only initialphase: probes/TASK-027/source-findings.md and reproducible
+inspect-pinned-source.py. OfficialMCPstdio channel/explicitinteractiveoptin/noack/
+queuednotifications checked; exact2.1.295 cfb9dcbinary readONLY fromunstarted
+retainedimage, offsets/hashes/no proprietarysource retained/nativeinvocations0/
+allcontainersremoved. NativeMCPspawn injectsSID; mustcrosscheckexistingparent
+metadata. Pinnedrollout+eligibility gates make fixedmockbootstrap unresolved;
+no forcedflags/auth/policy/cache edits. Candidate oneNative-ownedMCPchild/normal
+selectiveconfig/Pythonstdlib/no commoninterfacechange, ingress/binding needs
+manager+originalreviewer assessment BEFOREimplementation. Accepted012/025untouched.
+
+
 TASK014 independently ACCEPTED434aad5, atomicallymoved tasks/done/developer/
 TASK-014.md. Exactsubmissionc5b61e8/productabb68c5/algorithms8942c82; reviewer
 2654Mac+2654offlineLinuxARM installedwheel/9nativeexcluded, truebranches85.2900/

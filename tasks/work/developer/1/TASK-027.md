@@ -66,3 +66,16 @@ or start native/model tests in this phase. Report concrete design/interface or
 new dependency needs to manager before implementation. Reuse existing machinery;
 no generic broker/daemon/auth framework. This closes the owner's explicit primary
 delivery requirement, preserving accepted fallback/history.
+
+## Source-only findings — developer/1, 2026-11-30
+
+Source-only initialphase: probes/TASK-027/source-findings.md and reproducible
+inspect-pinned-source.py. OfficialMCPstdio channel/explicitinteractiveoptin/noack/
+queuednotifications checked; exact2.1.295 cfb9dcbinary readONLY fromunstarted
+retainedimage, offsets/hashes/no proprietarysource retained/nativeinvocations0/
+allcontainersremoved. NativeMCPspawn injectsSID; mustcrosscheckexistingparent
+metadata. Pinnedrollout+eligibility gates make fixedmockbootstrap unresolved;
+no forcedflags/auth/policy/cache edits. Candidate oneNative-ownedMCPchild/normal
+selectiveconfig/Pythonstdlib/no commoninterfacechange, ingress/binding needs
+manager+originalreviewer assessment BEFOREimplementation. Accepted012/025untouched.
+
