@@ -1196,3 +1196,14 @@ SOURCE2c450df/exactpreflight9546de0 accept frozen0d3c74c; manager conditional ON
 import-only scope satisfied. Final driver/resources rehashed before execution.
 Run ONCE native-imported-core295 with explicit --execute-native, unchanged finite
 oneTUI/oneUSER/optionaltitle/bounds. Any outcome returns original reviewer; no retry.
+
+### First IMPORT-only actual case failed at fixture proof expectation
+
+ONEcleared0d3c74c run: PUBLICBoffline, commonrecover+SAMEreuse pass, nativeTUIshows
+importedpriorcontext; HTTP/model0. Fixture pending_launch expectsSIDNone with no
+previousregistration, while actualcommonmapped launch correctly requestsB.
+[Qualified raw findings](../../../../probes/TASK-012/native-imported-core295-findings.md).
+Raw parent/helper/birth/boot/previousnull/requestedB retained; no ownedprobe/newturn/
+normalfinalizer acceptance. Forcedcleanup.63981s/known[]/copy0BEFORErm0. Propose
+minimal expectedSID fixtureaccessor+regressions, all otherproofguardspreserved.
+No native scope/retry remains; originalreviewer qualification+managercoordination.

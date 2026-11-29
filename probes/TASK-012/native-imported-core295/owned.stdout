@@ -1,0 +1,131 @@
+{
+  "scope": "one imported TUI, common pending import admission/reuse and one turn",
+  "actions": [
+    {
+      "phase": "import",
+      "label": "normal-theme",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "select-private-dummy-key",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "confirm-private-dummy-key",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "normal-security-notes",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "select-generated-workspace-trust",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "confirm-generated-workspace-trust",
+      "keys": [
+        "Enter"
+      ]
+    }
+  ],
+  "cli": [
+    {
+      "argv": [
+        "sync",
+        "--harness",
+        "claude",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": true, \"direction\": \"recover\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 1, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [], \"source_session_id\": \"f9ac3b82-9af3-46a9-a965-ff02d3270eed\", \"target_harness\": \"claude\", \"target_session_id\": \"bbfbb2b6-b531-4df2-8739-120fb61af07a\", \"warnings\": [\"Recovered a verified native import without repeating its native write.\"], \"would_materialize\": false}\n",
+      "stderr": "warning: Recovered a verified native import without repeating its native write.\n"
+    },
+    {
+      "argv": [
+        "sync",
+        "--harness",
+        "claude",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": false, \"direction\": \"reuse\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 1, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [], \"source_session_id\": \"f9ac3b82-9af3-46a9-a965-ff02d3270eed\", \"target_harness\": \"claude\", \"target_session_id\": \"bbfbb2b6-b531-4df2-8739-120fb61af07a\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": ""
+    }
+  ],
+  "views": [],
+  "forced_cleanup": true,
+  "fixture_seed": {
+    "source_sid": "f9ac3b82-9af3-46a9-a965-ff02d3270eed",
+    "source_owned": false,
+    "canonical_events": 2,
+    "pending_sid": "bbfbb2b6-b531-4df2-8739-120fb61af07a",
+    "method": "file-only source/checkpoint; public write_history pending candidate"
+  },
+  "candidate_before_launch": {
+    "available": false,
+    "status": "offline",
+    "reason": "Claude sealed fresh projection has no known writer at observation"
+  },
+  "import_admitted_and_reused": true,
+  "startup_pending_error": {
+    "code": "invalid_registration",
+    "message": "target has no registration file",
+    "cause": "FileNotFoundError"
+  },
+  "result": "failed",
+  "error": "RuntimeError('Core launch proof differs from this fixture launch')",
+  "cleanup_observation": {
+    "fields": {
+      "exit": 0,
+      "stdout": "69\t0\t\n",
+      "stderr": ""
+    },
+    "text": {
+      "exit": 0,
+      "stdout": "\n \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.295\n\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing\n \u259d\u259d   \u259d\u259d   /tmp/task012-owned/work\n\n\n\u276f TASK012_IMPORTED_CONTEXT_\u4e16\u754c\n\n\u25cf TASK012_IMPORTED_PRIOR_REPLY\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                     tmux detected \u00b7 scroll with PgUp/PgDn \u00b7 or add 'set -g mouse on' to ~/.tmux.conf for wheel scroll\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f8 manual mode on \u00b7 ? for shortcuts \u00b7 \u2190 for agents\n",
+      "stderr": ""
+    }
+  },
+  "cleanup_tmux_exit": 0,
+  "known_remaining": [],
+  "known_processes": [
+    {
+      "pid": 69,
+      "created_at": 1795968622.37
+    },
+    {
+      "pid": 68,
+      "created_at": 1795968622.36
+    },
+    {
+      "pid": 84,
+      "created_at": 1795968623.19
+    },
+    {
+      "pid": 90,
+      "created_at": 1795968623.68
+    },
+    {
+      "pid": 125,
+      "created_at": 1795968625.53
+    }
+  ],
+  "cleanup_elapsed_seconds": 0.6398069779970683,
+  "cleanup_budget_exhausted": false
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "actual installed public Core; imported context and one user turn/optional title, common admission/reuse and normal finalization",
+  "audited_root_invocations": 1,
+  "native_foreground_limit": 1,
+  "installed_origin": "/workspace/works/.venv/lib/python3.12/site-packages/git_harness/__init__.py",
+  "runtime_files_match_exact_wheel": 82,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.295",
+    "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+    "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "configuration_preserved_user_entries": true,
+  "audited_exit": 1,
+  "provider_requests": 0,
+  "provider_rejections": [],
+  "classified_requests": [],
+  "result": "failed",
+  "error": "AssertionError()",
+  "all_http": [],
+  "proxy_requests": [],
+  "proxy_thread_stopped": true
+}
