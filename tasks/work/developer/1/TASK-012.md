@@ -319,3 +319,10 @@ fakesPASS including actualcorrectedfooter/raw0 +3negative; offlinebinding separa
 original6dcFAILED rawbyteunchanged. [Review](../../../../probes/TASK-012/composer-review/review.md).
 No safeadmission/replacementmodeoracle/native replay/product/capability/taskaccept.
 Reviewer native0; manager scopes next work.
+
+Manager clarified the nonexistent format is not a new product requirement.
+[Minimal source choice](../../../../probes/TASK-012/tmux-source-choice.md) traces
+FEATURE-003 R3/008 R1 and proposes explicit standard bracket framing in one
+literal buffer with tmux -r; pinned tmux source proves byte preservation. Native
+receiver handling is NOT proved by conditional-p observation. No common change,
+new protocol claim or native run; send source option for manager/reviewer scope.
