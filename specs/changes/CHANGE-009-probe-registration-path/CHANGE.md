@@ -4,7 +4,15 @@ Status: owner-approved for the exact probe-selector delta; implementation and in
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-014.
 Date: 2026-11-29.
 
-## Proposed refinement R1 — additional owner approval pending
+## Historical proposed refinement R1 — withdrawn after owner clarification
+
+Owner clarified on2026-11-29 that each target folder has ONE registration using
+the configured GIT_HARNESS_DIR/GIT_HARNESS_FILE. The multiple-files-in-one-folder
+scenario used to justify R1 is outside the supported model. Manager withdraws
+this additional approval request. The proposed WriteHistoryRequest field is NOT
+authorized or implemented; preserve the proposal and its review as history.
+Reassess the existing Probe-only route in the corrected single-registration
+model before proposing any further change. Do not hardcode example names.
 
 The approved ProbeRequest field remains authorized. Implementation tests found
 that two registration files with one parent share history/index.json. Matching a
@@ -58,9 +66,10 @@ original owner approval and historical review below.
 
 Pi's SDK writer has no verified native session lock or native PID publication.
 Core already checks known retained writers for the selected target, but an
-ownerless fresh-import probe receives no exact target selector. Different
-registration files can share a cwd; deriving the target from cwd or configured
-defaults can inspect the wrong registration. Missing selection must remain
+ownerless fresh-import probe receives no exact target selector. The directory and filename are configured values, and an explicit target or
+captured launch context must retain the actual selected canonical file rather
+than guess a fixed default from cwd. There is one configured registration per
+target folder under the owner clarification. Missing selection must remain
 unknown rather than being treated as inactivity.
 
 Source question: probes/TASK-014/writer-interface-question.md. Independent source
@@ -109,8 +118,8 @@ writer census, dependency or universal activation requirement is proposed.
 ## Verification and lifecycle
 
 Verify constructor compatibility and changed serialization/equality consumers;
-all common call sites with known targets; two custom files sharing cwd; canonical
-aliases; absent/foreign/mismatched selectors; pending recovery/reuse; and unchanged
+all common call sites with known targets; configured directory/filename overrides;
+canonical aliases; absent/foreign/mismatched selectors; pending recovery/reuse; and unchanged
 Codex/Claude/OpenCode behavior. Run portable/package checks and independent review
 before a separately scoped Pi native case. This change grants no native support.
 

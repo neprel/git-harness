@@ -2,6 +2,13 @@
 
 ## R1 - Target and environment
 
+Each target folder has one registration at its configured DIR/FILE. Agent instances
+use separate target folders, not several agents-*.json registrations in one folder.
+Both names come from GIT_HARNESS_DIR and GIT_HARNESS_FILE with the defaults in
+FEATURE-001 R6; example names are not constants. Keep explicit file targeting
+and canonical aliases under the lookup rules below; no wildcard registration
+search is introduced by this model.
+
 Resolve relative --target and --from paths from the command launch directory. Default target is `.`. Both use the same bounded registration-path completion. Let DIR be the validated GIT_HARNESS_DIR value and FILE the validated GIT_HARNESS_FILE value, using the shared defaults in FEATURE-001 R6 only when unset. Use the first existing regular file: PATH itself, PATH/FILE, PATH/DIR/FILE. If the selected file is invalid, fail; do not use a lower-priority file. DIR and FILE must each be a non-empty single component other than . or ..; reject separators. Do not hardcode their default values in lookup, sender routing, native integration, worker cleanup or runtime ownership checks.
 
 If the registration suffix is omitted and no candidate exists, complete the supplied directory path with the configured DIR/FILE rather than requiring the registration to exist before computing its path. If PATH already denotes the configured registration directory, append only FILE. An existing explicit file, a supplied configured filename, or an explicitly supplied JSON file remains a file path even if absent; do not append DIR/FILE again. Other absent inputs are directory prefixes. Do not search ancestors or arbitrary directories. Apply the same completion to an omitted/default target when target lookup is required; stop --gc without explicit --target retains its approved system-wide scope.

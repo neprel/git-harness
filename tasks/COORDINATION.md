@@ -6,8 +6,9 @@ Manager: manager/1. Updated: 2026-11-29.
 
 TASK-014 Pi is the sole active implementation. Owner approved CHANGE-009's
 optional exact registration-path probe selector on2026-11-29; implementation and
-independent acceptance are pending. Its reviewed R1 creation-origin/write-selector
-refinement awaits additional owner approval; base Probe-only approval stands.
+independent acceptance are pending. Owner clarified one configured registration
+per target folder; R1 based on multiple sibling files is withdrawn and not
+authorized. Base Probe-only approval stands; names use GIT_HARNESS_DIR/FILE.
 TASK-025 Claude shutdown-history correction
 is independently accepted at37beb40, preserving TASK-012 acceptance history.
 TASK-012 Claude is accepted
