@@ -1,0 +1,7 @@
+{
+  "source": "20c7586",
+  "uncaught_type": "OwnedUnknown",
+  "reason": "Claude executable is not the verified native build",
+  "materialization_side_effect": false,
+  "native_invocations": 0
+}

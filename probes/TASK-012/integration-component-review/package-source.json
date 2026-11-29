@@ -1,0 +1,13 @@
+{
+  "revision": "20c7586",
+  "runtime81_exact_source_wheel_sdist": true,
+  "artifacts": {
+    "git_harness-0.1.0-py3-none-any.whl": "2b50a48eb23401179ca54e1eb8a126cf93e238d35c5f47169a1d785e481c961d",
+    "git_harness-0.1.0.tar.gz": "c92706957885314f6d998f342334aa102a1a2cd86a2e99b817d0921c914ae19c"
+  },
+  "executor_full_branches": {
+    "owned-integration-coverage.json": 85.5397148676171,
+    "owned-integration-linux/coverage.json": 85.71792260692465
+  },
+  "native_invocations": 0
+}

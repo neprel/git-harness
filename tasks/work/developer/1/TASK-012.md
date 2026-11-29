@@ -540,3 +540,11 @@ platform/build. Correct the public candidate to return Unsupported before writin
 Fresh owned lifecycle/delivery/resume can proceed independently through review.
 [Draft finite objective](../../../../probes/TASK-012/owned-native-objective-draft.md)
 is planning only; no native execution authority.
+
+Current20c source review also confirms developer-found unhandledOwnedUnknown
+fromwrite_history staticbuildcheck; independently reproduced withliteralbadbinary,
+no native/materialization. ReturnexistingUnsupported WRITE_HISTORY beforeeffects
+andtestcomposition inpublicbridge. Other63+63/29dist+8wheelchecks completePASS.
+[Details](../../../../probes/TASK-012/integration-component-review/review.md).
+No currentpublic/nativeclearance; freshimportscopeclassification remainsmanager
+coordination, notallTASK015routesrequirement. Originalexecutorretainswork/taskopen.

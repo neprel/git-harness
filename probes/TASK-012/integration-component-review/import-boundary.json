@@ -1,0 +1,8 @@
+{
+  "verified_write": true,
+  "owner": null,
+  "probe_available": null,
+  "reason": "Claude owned context is unverified",
+  "native_invocations": 0,
+  "common_inactive_import_error": "native import activity is unknown"
+}
