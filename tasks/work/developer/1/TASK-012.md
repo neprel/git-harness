@@ -1097,3 +1097,18 @@ plus bounded stable native sameSID publication/currentknownreference snapshot:
 live=>active, malformed/unknown=>unknown, no known replacement=>knownabsence for
 neverstartedcandidate. No sidecar-alonefalse/cache/globalcensus/newstore/API/common
 relaxation. See bounded follow-up concrete decision; await assessment before code.
+
+
+### Remaining fresh-import source scope decision, reviewer/1
+
+FiniteCore accepted6787599; R1 remains exactownerlessfreshcandidate probeUnknown
+at commoninactive_import. Reviewed005R4/R5/008 plus materialize/read/probe/common
+history/launchguard and334f7a5. [SOURCE scope decision](../../../../probes/TASK-012/import-scope-review.md).
+Approve narrowsealedfreshprojection branch combining exactorigin/sidecar/fullprefix
+with boundednativepublishedmatchingSID+knownreplacement snapshot; live=>active,
+unresolved=>unknown, exactknownabsence=>inactive atobservation. Not sidecaralone/
+absentPIDalone/cachedpostextension. Preserveallknownrefs/common/ownedguards.
+UniversalALLwriter publication/census/lock is not approvedcriterion; no actual
+supportedknownconcurrency case requiringit identified. Concreteimplementation/tests/
+review stillrequired; no newnative/genericpolicy/store/API/ownerapproval request.
+R1/publiccaps/fullTASK012 OPEN pending actualcommonimport/readback/reuse/viability.
