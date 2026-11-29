@@ -1,9 +1,9 @@
 {
   "installed-core-controller.py": "eec6e81b6c80fd38d7299c06e7755f2e0f04e87b88fff31d93b0c9c745745f49",
   "installed-core-native.py": "10f7b10558bf12b9d5ce39850f50ca5eb125c8f2614e7a27866564f374dff326",
-  "run-installed-core-native.py": "1a7397e4c0b677f8547e19639231737b0be5ef104c4c32f680f4fcbaafff121a",
-  "test_installed_core_controller.py": "4e3806d0a16ee755b25e2e032e8c4ed1f2ea7898ecf8b37773a9db777ff19481",
-  "git_harness-1.0.0-py3-none-any.whl": "1863b120313e6f98503ad9abdeeaafd5642243a4e97b3a88ebfa641da931bec3",
+  "run-installed-core-native.py": "5dfa6a56193fcd732aabd80a11d15d609273d7ea562674587dcce53fda5f08ef",
+  "test_installed_core_controller.py": "7bbbd76c223e58bd66e0cbc82aa2ac76f5dca1146238c25d1a25972e0b46a846",
+  "git_harness-1.0.0-py3-none-any.whl": "9f282fef5d6a2136de0fbdaab72d87f0d87ef07a1e65af7e34182f192d46aa69",
   ".gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
-  "git_harness-1.0.0.tar.gz": "fd3ac0fafdd836f0fd39e9505a0d733f06bb02315f998aa736951ae3c6d1d5e4"
+  "git_harness-1.0.0.tar.gz": "5a256fbeeb63cf9888229c25d67979df7a7d6e46f013c52d4956a3a560514f09"
 }

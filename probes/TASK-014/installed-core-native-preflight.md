@@ -104,19 +104,26 @@ failures and remaining capability limits before any public capability change.
 
 ## Concrete preflight package
 
-Current revision follows the consumed setup-only attempt preserved in
-installed-core-native-result. All165pinned-image JS bytes matched; f54961b fixes
-only the private verifier's relative-string ordering, with no pin/native changes.
-Originalreviewer accepted that source correction; module-order-verification.md
-records rebuilt exact artifacts. Current wheel directory is
-works/dist/task014-module-order. The old reviewed wheel/failure remain unchanged.
-A separate exact preflight and manager ONEscope are required before this revision.
+CURRENT product2eda79b startup-parent source correction independently PASS.
+The second consumed attempt result-r1 reached A trust/extension but no Core
+registration and0provider calls; its generic failure remains immutable. The
+corrected private SDK entry/selected-resource/mode(tui) frame and redacted helper
+stage are source-qualified, not a uniquely runtime-attested retrospective cause.
+startup-parent-verification.md binds the rebuilt wheel and gates. Entry/controller
+P1-P3 code is unchanged; launcher/test artifact directory and frozen hashes update.
+Fresh proposed destination result-r2 needs exactreview and a new manager ONEscope.
 
+
+Historical first setup failure and accepted f54961b ordering correction are
+preserved in installed-core-native-result and module-order-verification.md.
+Current wheel input is works/dist/task014-startup-parent; earlier wheels and
+both failed bundles remain unchanged. No prior execution authorization carries
+forward to this revision.
 
 Controller: installed-core-controller.py. Container entry: installed-core-native.py.
 Host launcher: run-installed-core-native.py, with an explicit --execute guard.
-Exact hashes: installed-core-preflight-hashes.json. Product source f54961b includes
-accepted M1 correction; module-order verification covers actual source/wheel bytes.
+Exact hashes: installed-core-preflight-hashes.json. Product source2eda79b includes
+accepted M1 correction; startup-parent verification covers actual source/wheel bytes.
 
 Source-only check from works/:
 
@@ -124,7 +131,7 @@ Source-only check from works/:
 uv run --locked pytest -q --no-cov ../probes/TASK-014/test_installed_core_controller.py
 ```
 
-Forty-two checks pass in controller-preflight-corrected-final.log. They run private Python
+Forty-two current checks pass in startup-parent-controller-source.log. They run private Python
 PTYs only, verify separate submission/normal exit and failed-case reap, parse all
 actual Core command arguments, and compile all exact entrypoints without running
 their bodies. Additional checks reject the reviewer's reversed one-user substring case,
@@ -144,14 +151,14 @@ then the container rechecks active driver hashes. Unknown MAIN/AUX shape/order
 is rejected before a fixed response, not treated as receiving context. Canonical
 values and B suffix/source are checked before and after normal finalization.
 
-Final source cohort:2568Mac3.13+2568offlineLinuxARM3.12 installedwheel/8native
-excluded each; actual branches85.2093023/85.3488372,29distribution/45cleanwheel/
-91exact source-wheel-sdist files. See module-order-verification.md.
+Final source cohort:2593Mac3.13+2593offlineLinuxARM3.12 installedwheel/8native
+excluded each; actual branches85.2599814/85.3992572,29distribution/45cleanwheel/
+91exact source-wheel-sdist files. See startup-parent-verification.md.
 
 After exact original-reviewer preflight and manager scope only, one invocation:
 
 ```sh
-uv run --locked python ../probes/TASK-014/run-installed-core-native.py installed-core-native-result-r1 --execute
+uv run --locked python ../probes/TASK-014/run-installed-core-native.py installed-core-native-result-r2 --execute
 ```
 
 Destination must not exist. No automatic rerun. Any reviewer correction changes

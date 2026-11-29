@@ -33,6 +33,16 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+LATEST2eda79b startupsource independently PASS.2593Mac+2593offlineLinuxARM
+installedwheel/8nativeexcluded each, actualbranches85.2599814/85.3992572,
+29distribution/45cleanwheel/91exactfiles/Ruff226+42driverfakes pass. Newartifacts
+in dist/task014-startup-parent; trace startup-parent-verification.md. Launcher/
+testinputpath+frozenhashes updated only; P1-P3 driveroracles unchanged. Exact
+preflight originalreviewer then newmanagerONEscope needed for proposedfresh
+installed-core-native-result-r2. No realnative rerun yet. Bothfailedbundles,
+oldartifacts/pins/caps intact;014 remainsassigned/incomplete,018 open.
+
+
 LATEST authorized startup-source correction: privateclient_entry/explicitresource
 bool/SDKmode(tui) frame; actualkernelPID/birth/UID/Node/CLI/165/resource/cwd/profile/
 SID/socket/receipt remain. Originalargv crosscheckedwhenpresent; titledpi alone
