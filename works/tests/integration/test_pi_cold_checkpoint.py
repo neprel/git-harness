@@ -228,3 +228,121 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
     assert again.target_session_id == result.target_session_id
     assert not file.exists() and preserved.read_bytes() == original
     assert len(calls) == observed  # Cold restore does not query or launch native SDK.
+
+
+@pytest.mark.parametrize("registered_turn", [False, True])
+def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
+    scope, workspace, processes, monkeypatch, registered_turn
+):
+    from dataclasses import replace
+    from pathlib import Path
+
+    import psutil
+
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.pi import read_context
+    from git_harness.history import (
+        HistoryConflict,
+        HistoryStore,
+        SourceIdentity,
+        SyncRequest,
+        synchronize,
+    )
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import NativeSession, Target, local_boot, register
+
+    session, value, file, calls = scope
+    monkeypatch.chdir(workspace.work)
+    for key, value_env in workspace.environment.items():
+        monkeypatch.setenv(key, value_env)
+    selected = workspace.work / "selected"
+    selected.mkdir()
+    target = Target(selected / "agent.json", workspace.work)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    session = replace(session, owner=replace(session.owner, process=identity))
+    session = replace(
+        session, history_context=read_context.with_backend(session, identity, local_boot())
+    )
+    value["pid"] = child.pid
+    adapter = HARNESSES["pi"]
+    register(target, session, adapter, 2)
+    store = HistoryStore(target)
+    synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
+    child.terminate()
+    child.wait(timeout=2)
+    file.rename(file.with_suffix(".preserved"))
+    observed = len(calls)
+    command = ["sync", "--harness", "pi", "--target", str(target.path), "--timeout", "5s"]
+    assert main(command) == 0
+    snapshot = store.snapshot()
+    checkpoint = next(v for v in snapshot.sessions.values() if v.import_id is not None)
+    sid = checkpoint.source.session_id
+    assert sid != session.session_id
+    origin = json.loads(checkpoint.history_context)
+    receiving = NativeSession(
+        "pi", sid, Path(origin["launch_directory"]), history_context=checkpoint.history_context
+    )
+    prefix = read_context.decode(receiving)["session_file"]
+    assert receiving.launch_directory == selected != session.launch_directory
+    assert prefix.is_file()
+    with pytest.raises(HistoryConflict):
+        read_context.decode(
+            replace(session, session_id=sid, history_context=checkpoint.history_context)
+        )
+    index = store.index_path.read_bytes()
+    assert main(command) == 0
+    assert store.index_path.read_bytes() == index
+    assert store.snapshot().sessions[SourceIdentity("pi", sid).key] == checkpoint
+    assert len(calls) == observed
+    if not registered_turn:
+        return
+    # Simulate only SDK replies/native file records, then use actual Core register
+    # and sync. The original A backend and checkpoint stay unchanged.
+    receiving = replace(
+        receiving,
+        endpoints=scope[0].endpoints,
+        owner=replace(scope[0].owner, runtime_id="pi:" + sid),
+    )
+    leaf = checkpoint.cursor.branch_head
+    with prefix.open("ab") as stream:
+        for ident, role, text in [
+            ("bbbb0001", "user", "restored new turn"),
+            ("bbbb0002", "assistant", "restored reply"),
+        ]:
+            record = {
+                "type": "message",
+                "id": ident,
+                "parentId": leaf,
+                "timestamp": "2026-01-02T00:00:00.000Z",
+                "message": {
+                    "role": role,
+                    "content": [{"type": "text", "text": text}],
+                    "timestamp": 1767312000000,
+                },
+            }
+            if role == "assistant":
+                record["message"].update(
+                    stopReason="stop", api="openai-completions", provider="mock", model="mock"
+                )
+            stream.write(json.dumps(record).encode() + b"\n")
+            leaf = ident
+    value.update(
+        session_id=sid,
+        pid=receiving.owner.process.pid,
+        launch_directory=str(receiving.launch_directory),
+        agent_directory=str(read_context.decode(receiving)["agent_directory"]),
+        session_directory=str(prefix.parent),
+        session_file=str(prefix),
+        leaf_id=leaf,
+    )
+    register(target, receiving, adapter, 2)
+    assert main(command) == 0
+    settled = store.snapshot()
+    assert settled.events[: len(snapshot.events)] == snapshot.events
+    assert [event.content.text for event in settled.events[len(snapshot.events) :]] == [
+        "restored new turn",
+        "restored reply",
+    ]
+    assert settled.source == SourceIdentity("pi", sid)

@@ -176,14 +176,23 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
                 "id": ident,
                 "parentId": leaf,
                 "timestamp": "2026-01-02T00:00:00.000Z",
-                "message": {"role": role, "content": text, "timestamp": 1767312000000},
+                "message": {
+                    "role": role,
+                    "content": [{"type": "text", "text": text}],
+                    "timestamp": 1767312000000,
+                },
             }
+            if role == "assistant":
+                record["message"].update(
+                    stopReason="stop", api="openai-completions", provider="mock", model="mock"
+                )
             stream.write(json.dumps(record).encode() + b"\n")
             leaf = ident
     value.update(
         session_id=sid,
         pid=receiving.owner.process.pid,
         launch_directory=str(receiving.launch_directory),
+        agent_directory=str(read_context.decode(receiving)["agent_directory"]),
         session_directory=str(prefix.parent),
         session_file=str(prefix),
         leaf_id=leaf,

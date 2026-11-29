@@ -212,6 +212,7 @@ class ManagedAdapter(Adapter):
         )
 
     def read_history(self, request):
+        request = replace(request, session=read_context.read_locator(request.session))
         try:
             ended = storage.ended(request.session)
             if ended and request.cursor is not None:

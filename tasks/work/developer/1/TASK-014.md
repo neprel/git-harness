@@ -33,6 +33,14 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+MinimumPi-only formerread correction implemented: read_locator only ownerless/
+unrouted/unenrolled/noinvocation/noexplicitpath -> capturedcanonicalcwd then
+unchangedstrictdecode. Boundoperations/othermethods/backend/cursor/prefix/
+absence/allwriters unchanged.135focusedpass incl reusableproductCore distinctcwd
+restore/registerB/newturn and23contextnegatives. Trace probes/TASK-014/former-
+origin-correction.md. Exactsource originalreviewer next; no fullcohorts/package/
+native yet, oldpreflighthash historical pendingrebuild/refreeze.014incomplete.
+
 Source-only realCore reproduction87874e7 confirms afterBregister/newturn formerA
 fallbackcwdselected disagrees with savedAwork context; controlpasses/registered
 case red6. probes/TASK-014/remaining-b-origin-diagnosis.md maps005R4/R5/R7;

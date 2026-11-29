@@ -3,7 +3,7 @@
 import hashlib
 import json
 import math
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from ...history import HistoryConflict, _boundary
@@ -56,6 +56,26 @@ def encode(native, *, agent_dir, session_file, session_dir):
     if path(value["session_file"]).parent != path(value["session_directory"]):
         raise HistoryConflict("Pi file differs from captured session directory")
     return json.dumps(value, separators=(",", ":"), sort_keys=True)
+
+
+def read_locator(native):
+    """Resolve only an unbound former-read locator; confer no runtime authority."""
+    if (
+        native.owner is not None
+        or native.endpoints
+        or native.enrollment is not None
+        or native.invocation is not None
+        or native.history_path is not None
+        or native.history_context is None
+    ):
+        return native
+    try:
+        value = _load(native.history_context.encode("utf-8"))
+        captured = replace(native, launch_directory=path(value["launch_directory"]))
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise HistoryConflict("Pi former read origin cannot be verified") from error
+    decode(captured)
+    return captured
 
 
 def decode(native):
