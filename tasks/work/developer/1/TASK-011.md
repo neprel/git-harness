@@ -1179,3 +1179,14 @@ known native SIDFD/idle+busy queue/response-loss uncertainty/final sync+original
 worker cleanup/cold origin/public import setup. Compiled+Ruff preparation only,
 native0. Original reviewer source preflight required before this single execution;
 no replay of exhausted registration campaign or new runtime support claim.
+
+### Ordinary Core finite native preflight, reviewer/1
+
+bd68595 exact capsule/controller/generator/driver source preflight passes.
+[Assessment](../../../../probes/TASK-011/owned-core-preflight-review.md).
+Decoded archive/exact wheel72runtimefiles/controller equality and all frozen
+hashes/compilation independently verified without executing capsule/native.
+Single coordinated Linux Docker run may proceed: max4Coreviews/6localturns,
+95/103/120s bounds, unchanged pin/image/privateunmountedhomes/audit/cleanup.
+Return evidence after any result; no automatic replay. Native0 during review;
+no runtime/task/capability/CHANGE-008 completion acceptance. Prior findings remain.
