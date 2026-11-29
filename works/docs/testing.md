@@ -215,3 +215,33 @@ The partial native manifest continues to reject native messaging admission,
 busy queue, nested layout and incoming migration routes. Explicit individual
 Claude tests cover their supported scopes without silently satisfying those
 separate release requirements.
+
+
+## Pi adapter acceptance
+
+`tests/native/test_pi.py` and `tests/native/pi/` promote the accepted TASK-014
+oracles to the current Python package. They do not execute a frozen product,
+old wheel or passing report. Runtime path and all91Python/TypeScript resources
+are checked again in the controller. Installed-wheel/sdist parity is a separate
+distribution gate. The suite refuses non-Linux/aarch64/private-Docker environments
+before native client lookup, then uses the existing provisioning and syscall
+audit foundation, private profiles and dummy local credentials.
+
+Invoke `scripts/run_native.py --manifest /path/manifest.json --client pi --suite adapter`
+through uv inside the private provisioned Linux ARM container. Native tests remain
+explicit opt-in and are excluded from portable runs. This one composition uses
+two sequential interactive TUIs, exactly three fixed MAIN responses, zero AUX
+requests and one3600s timer. It covers selective configuration, actual owner/check,
+wrong-owner refusal, idle/busy uncertain delivery, same-SID reload/timer preservation,
+normal shutdown, missing-source restore/reuse, nested explicit loading and Core
+B resume with ordered prior context, exact canonical suffix/source/no-op/finalizer.
+PTY input waits for new actual echo; unknown input gets no Enter/retyping. Owned
+work/cleanup/audit budgets are125/15/150s; partial reports, TTY, native/canonical
+files and provider/audit diagnostics are retained on failure.
+
+The current-runtime port was source/fake and collection checked without repeating
+accepted native/model runs solely for promotion. Original qualified evidence is
+tracked at [TASK-014](../../probes/TASK-014/final-acceptance-map.md), including the
+failed partial attempts and subsequent accepted reconciliation. Its version/OS
+boundaries remain explicit. Pi adapter case registration does not register
+cross-harness routes or close TASK-018 release/hosted verification.

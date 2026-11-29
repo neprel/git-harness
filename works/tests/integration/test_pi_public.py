@@ -1,5 +1,6 @@
 """Public registry composition with private files and synthetic SDK; no native CLI."""
 
+import platform
 from dataclasses import replace
 
 import pytest
@@ -32,7 +33,9 @@ def test_public_probe_read_and_uncertain_send_use_existing_view(scope):
     result = adapter.send(SendRequest(session, "literal /hello 世界\nline", 2, session.owner))
     assert result.status is DeliveryStatus.UNCERTAIN
     assert sum(call[1] == "send" for call in calls) == 1
-    assert not adapter.capabilities.supported and not adapter.capabilities.tested_versions
+    assert bool(adapter.capabilities.supported) == (
+        platform.system() == "Linux" and platform.machine() == "aarch64"
+    )
 
 
 def test_public_configuration_and_launch_plan_are_concrete(candidate, workspace):

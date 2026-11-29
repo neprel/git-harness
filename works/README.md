@@ -70,7 +70,7 @@ captured profile, original receipt, clear and fresh-import boundaries.
 | Codex |0.165.0, Linux aarch64 | Owned native idle wake/busy queue |
 | Claude |2.1.295 glibc, Linux aarch64 | Owned idle safe tmux; busy refusal |
 | OpenCode |2.0.23, Linux aarch64 | Configured owned native queue |
-| Pi |0.80.6 candidate | Public integration unverified |
+| Pi |0.80.6, Linux aarch64 | Existing TUI idle/busy follow-up; always uncertain admission (exit5) |
 
 These scopes do not establish support on other platforms/builds, all migration
 routes or hosted release acceptance. Native test fixtures provision Node22.19.0.

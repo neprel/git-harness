@@ -1,8 +1,9 @@
-"""Public Pi interface; runtime capabilities await pinned native acceptance."""
+"""Verified Linux ARM Pi operations; native submission remains uncertain."""
 
 from ...delivery import DeliveryResult
 from ..base import (
     Capabilities,
+    Capability,
     ConfigureRequest,
     ConfigureResult,
     DiscoverRequest,
@@ -20,11 +21,17 @@ from ..base import (
     WriteHistoryRequest,
     WriteHistoryResult,
 )
+from . import native
+from .history import VERSION
 
 
 class Adapter:
     name = "pi"
-    capabilities = Capabilities(identity_environment=("_GIT_HARNESS_PI_REGISTRATION",))
+    capabilities = Capabilities(
+        frozenset(Capability) if native.supported_platform() else frozenset(),
+        tested_versions=(VERSION,) if native.supported_platform() else (),
+        identity_environment=(native.REGISTRATION,),
+    )
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
         from .managed import ManagedAdapter

@@ -223,3 +223,30 @@ Common messages use verified safe tmux input at an ordinary idle manual-mode
 120x40 composer, preserving Unicode and multiline text. An unsent input, busy
 state, unsupported layout, changed owner or uncertain paste/submission defers or
 fails. This does not bypass a native approval prompt or invoke headless Claude.
+
+
+## Pi0.80.6 on Linux ARM
+
+`git-harness config --harness pi` installs the owned project-local
+`.pi/extensions/git-harness.ts` without replacing unrelated native settings.
+Configure the project root. Pi default extension discovery is tied to the actual
+launch directory; arbitrary ancestor inheritance is not verified. For a nested
+role directory, use native explicit loading, for example
+`pi -e /absolute/project/.pi/extensions/git-harness.ts`. Core `run` supplies an
+explicit verified extension and the exact selected registration file. Native
+project trust stays manual. No symlink or Windows/macOS socket support is claimed.
+
+The installed helper verifies the pinned Node22.19.0/Pi0.80.6 Linux aarch64 build,
+actual native process and selected owner before registration. Ordinary configured
+interactive Pi and Core foreground run are supported; RPC/headless sessions and
+caller-supplied endpoints are not verified attachments. The extension publishes
+a bounded Unix socket with restrictive permissions. Probe and message operate
+on that existing TUI and never start a replacement conversation.
+
+Same-SID reload preserves the Core owner and timer while replacing the extension
+endpoint; the retired endpoint cannot act. Normal quit attempts final sync and
+stops workers bound to its original receipt within the hook budget. Shutdown
+sync is best effort; incomplete cleanup remains visible as a diagnostic. A stale
+receipt cannot clean a successor. Native sends always remain uncertain; see
+[delivery](delivery.md). These qualified operations do not establish every
+cross-harness route or release-matrix acceptance.

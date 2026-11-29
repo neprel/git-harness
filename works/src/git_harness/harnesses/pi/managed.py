@@ -1,4 +1,4 @@
-"""Private installed Pi composition, pending native verification and promotion."""
+"""Pinned Pi composition with existing-view delivery and captured native history."""
 
 import os
 import stat
@@ -137,7 +137,7 @@ def live_read(request):
 
 
 class ManagedAdapter(Adapter):
-    """Source candidate only; public registry/capabilities remain unsupported."""
+    """Native operations for the verified Linux ARM Pi build."""
 
     def probe(self, request):
         selected = None

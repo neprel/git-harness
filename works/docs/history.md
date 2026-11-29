@@ -188,3 +188,29 @@ ordered prior context, a new turn, unchanged imported prefix and original-owner
 normal finalization are verified with a file-only canonical fixture. That fixture
 is not a running source harness or proof of the twelve migration routes. Native
 metadata omissions and projection transformations remain explicit loss counters.
+
+
+## Pi captured tree history
+
+Pi0.80.6 Linux aarch64 reads its native version3 JSONL tree at the active SDK
+branch. A live view must attest SID, file, profile, launch directory and leaf;
+physical tail order alone cannot identify the active branch. Captured origins
+and import-prefix receipts stay unchanged across registration and reload. An
+ownerless former read may recover its canonical directory from fully validated
+saved context; this grants no live-owner, cleanup, launch or delivery authority.
+All known writers still require independent activity checks.
+
+Fresh imports create a new native session, preserve canonical originals and
+report native metadata/content transformations. Validated canonical history can
+restore an absent ended source to a fresh Pi SID; repeat sync reuses it. Receiving
+Pi loaded the imported prior conversation and added a turn, which Core reconciled
+as exactly two new events with B provenance while preserving the canonical and
+native prefixes. Rich/tool and compaction conversions have separate qualified
+fixtures and explicit loss accounting; no unchanged token-cost or universal
+context-restoration promise is made.
+
+An ended view can read only its exact saved full checkpoint/known branch. An
+unsaved native tail cannot be cold-resumed through Core by guessing its leaf or
+repairing its cursor. Resume that same native session normally with its configured
+extension to obtain a fresh SDK view before sync. Other versions/platforms,
+unsupported record types, mismatched prefixes and unknown writers remain guarded.

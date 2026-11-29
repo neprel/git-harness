@@ -137,7 +137,12 @@ def test_adapter_nodes_do_not_satisfy_cross_harness_release_acceptance():
     ]
     with pytest.raises(ValueError, match="route:claude->codex"):
         acceptance_nodes("codex")
-    for client in ("claude", "pi"):
+    assert acceptance_nodes("pi", include_routes=False) == [
+        "tests/native/test_pi.py::test_owned_core_composition"
+    ]
+    with pytest.raises(ValueError, match="route:codex->pi"):
+        acceptance_nodes("pi")
+    for client in ("claude",):
         with pytest.raises(ValueError, match="incomplete"):
             acceptance_nodes(client, include_routes=False)
 

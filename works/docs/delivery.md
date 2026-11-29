@@ -73,3 +73,16 @@ accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Admission is
 not proof of wake, processing, or task completion. Built-in adapters still have
 no verified native discovery/probe/send or safe-terminal support; no native
 wake/queue behavior or compatibility is claimed by these synthetic tests.
+
+
+## Pi native follow-up
+
+Pi0.80.6 on verified Linux aarch64 submits literal user text to the registered
+interactive TUI through its installed extension and `sendUserMessage` follow-up.
+Idle and busy delivery, Unicode/multiline text and leading slash text were
+verified with fixed local responses. The native API discards the asynchronous
+admission result. Therefore SEND is supported but returns UNCERTAIN (CLI exit5)
+even when a reply later appears. Do not retry or use tmux after this possible
+submission. This is not a positive admission acknowledgement. No safe-terminal
+attestation is provided, and other platforms or unverified native views fail
+closed. `check` observes the current native identity/activity without inference.
