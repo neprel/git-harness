@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-011/check-owned-core-provider-http.py", line 12, in <module>
+    from tests.support.offline_provider import Handler, offline_provider
+ModuleNotFoundError: No module named 'tests'

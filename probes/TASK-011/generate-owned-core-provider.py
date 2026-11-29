@@ -77,7 +77,7 @@ report={'source_revision':SOURCE_REVISION,'archive_sha256':ARCHIVE_SHA,'wheel_sh
 proxy=None;proxy_thread=None;proxy_requests=[];workspace=None;provider=None
 exporter=runpy.run_path('/tmp/owned-core-export.py')
 protocol=runpy.run_path('/tmp/owned-core-full-protocol.py')
-state={'main':[],'title':[],'unknown':[]};state_lock=threading.Lock()
+state={'main':[],'title':[],'unknown':[]};state_lock=threading.Lock();http_attempts=[]
 try:
  enable_loopback();report['isolation']=verify_isolation()
  foundation=Path('/workspace/works/tests/support/native_isolation.py')
@@ -117,6 +117,16 @@ try:
    self.send_error(503,'offline fixture: no upstream route')
  proxy=ThreadingHTTPServer(('127.0.0.1',0),RejectProxy);proxy_thread=threading.Thread(target=proxy.serve_forever);proxy_thread.start()
  env.update(HTTPS_PROXY=f'http://127.0.0.1:{proxy.server_port}',HTTP_PROXY=f'http://127.0.0.1:{proxy.server_port}',NO_PROXY='127.0.0.1,localhost,::1')
+ original_parse=Handler.parse_request
+ def parse_request(self):
+  ok=original_parse(self)
+  if ok:
+   with state_lock:
+    http_attempts.append({'method':self.command,'path':self.path})
+    pending=out/'provider-http.pending';pending.write_text(json.dumps(http_attempts,indent=2)+'\n');pending.replace(out/'provider-http.json')
+  return ok
+ Handler.parse_request=parse_request
+ (out/'provider-http.json').write_text('[]\n')
  original_responses=Handler._responses
  def response(self,request,step,sequence):
   destination=out/'provider-live';destination.mkdir(exist_ok=True)
@@ -192,6 +202,7 @@ try:
   assert report['controller']['private_exceptions']==[], 'no unplanned private launch exception allowed for a passing full composition'
   assert len(state['main'])==6 and len(state['title'])<=6 and not state['unknown']
   assert report['provider_requests']==len(state['main'])+len(state['title'])<=12
+  assert len(http_attempts)<=12
   report['recognized_requests']=state
   def has_text(body,role,text):
    return any(item.get('role')==role and any(block.get('text')==text for block in item.get('content',[]) if isinstance(block,dict)) for item in body['input'] if isinstance(item,dict))
@@ -211,6 +222,7 @@ except Exception as error:
 finally:
  (out/'release-busy-provider').touch()
  report['recognized_requests']=state
+ report['native_provider_HTTP_attempts']=http_attempts
  try:
   if provider is not None:
    report['provider_final_export']=exporter['export_provider_requests'](provider.requests,out/'provider-final')

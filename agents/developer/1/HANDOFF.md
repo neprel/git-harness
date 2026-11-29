@@ -1700,3 +1700,12 @@ product unchanged, no RPC/result substitution. Alloldhelpers ASTsame/8observatio
 fakes +19negative6+6protocol PASS. RealNative0Dockerbootstrap PTH73bytes/health/
 14SHA/copy0/rmPASS. Needoriginalreviewer ea531bd sourceaccept +EXACTnewfreeze
 preflightbeforeONEconditionalfull; noactualNativeyet/alloldfailurespreserved.
+
+Providerfixture1de R1db49511: classifiedcountermissedGETmodels. Sourceea
+accepted6645116 unchanged. Correctedparse_request recordsALLvalidHTTPmethods
+method/path atomicfile+finallylist; Cwritecounterusesit/global12actualHTTPgate.
+RealGET200 regression nowpreventsfalsezeroHTTPclaim/oldmodelcounter0; noGET
+control+8observer/19negative6+6callbackPASS/native0. Initialnamespaceimport
+failurelogkept/fixedworks syspath. NewNative0Dockerbootstrap-r1 PTH73bytes/
+health/HTTP[]/15SHA/copy0/rmPASS, currentbootstraphash matchesexecuteddriver.
+NeedoriginalreviewerEXACTR1clearance; noNative/productchange/newscenario/budget.

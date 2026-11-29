@@ -58,3 +58,38 @@ Return allpositive/negative/raw/cleanup evidence tooriginalreviewer. NoA-only
 repeat, source/providerhardcode, duplicateconfigresolver, userconfig rewrite,
 new publicfield/dependency/daemon, or permissionrequest. OwnerAGENTS/LICENSE
 preserved; task staysassigned until independentlyverified completion.
+
+
+## R1: count every parsed HTTP method at the real mock boundary
+
+Original1de8cc6 preflight rejecteddb49511: oldclassified counter missed real
+GET/models. Originalrepro/report and original14-file bootstrap stayimmutable.
+No product/native execution at that failedfreeze. Sourceea531bd independently
+accepted6645116; unchanged73wheel/fullgates0f30c63 still apply.
+
+Generator now reuses accepted startupcapture Handler.parse_request observation:
+call originalparser, record valid method/path ONLY under existingstateLock, save
+provider-http.json by atomicpendingreplace. No headers/auth/body/config dump,
+new endpoint/response or provider/protocolbehavior change. Controller Cwrite
+compares this all-method counter, notclassifiedMAIN/TITLE. Classified semantics
+stayunchanged; existing12HTTP ceiling now also checks actualall-method total.
+Globalraw method list saved finally onfailure/success. No addedGET/native scenario;
+the realGET is an isolated Pythonmock regression only.
+
+ExactrealGETregression executes AST-extracted new parser +controller counter+
+write_import aroundreal literal-loopback GET/models andfakePopen: GET200 isnow
+recorded while oldmodelcounter remains0, so zeroHTTP claimrefuses; noGET control
+returns SAMEoriginalresult. OriginalPopen restored inbothcases. Native/Docker/
+actualsubprocess0. Initialchecker importtests namespace failed before HTTP;
+fixedonlyexplicitworks sys.path and retained importfailurelog. FinalrealGET
+checkPASS,8observerfakes/19negative6+6callbackPASS.
+
+New Native0LinuxARM bootstrap-r1 uses currentEXACTprefix/parser/controller and
+73installedbytes/.pth/health checks, allHTTPattempts[]/provider0/copy0/rm/no mounts/
+networknone PASS.15rawfiles (newprovider-http.json) hashmanifest preserved and
+mustmatchGit. A laternative-block-only guard spelling change left bootstrap
+bytes IDENTICAL; verified currentbootstrap file+capsulehash==executedR1driver,
+no needless rerun. New capsulehashes supersede1de forpreflight only; oldraw and
+R1repro remainpreserved. Same4TUI6USER12HTTP/95-103-120/27 +oneactualwriteconfig
+backend/noTUI-thread-providerHTTP, same pins/observer/exports/cleanup. NeedEXACT
+originalreviewer R1clearance before ONEmanagerconditionalfull, noautomaticretry.

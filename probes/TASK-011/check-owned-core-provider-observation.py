@@ -40,7 +40,7 @@ for mode in ['success', 'no_child', 'two_children', 'alive', 'nonzero_exit', 'un
     def identity(pid):
         if mode == 'unknown_identity': raise psutil.NoSuchProcess(pid)
         return ProcessIdentity(pid, 25.0)
-    scope = {'import_config': NS(subprocess=processes), 'report': report, 'http_count': lambda: counts[0],
+    scope = {'import_config': NS(subprocess=processes), 'report': report, 'http_count': lambda: counts[0], 'provider_http_count': lambda: counts[0],
              'identity': identity, 'asdict': asdict, 'psutil': psutil, 'ADAPTER': NS(write_history=write),
              'ProcessIdentity': ProcessIdentity, 'process_alive': lambda x: mode == 'alive', 'CLIENT': Path('/opt/native/codex')}
     exec(code, scope)

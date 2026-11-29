@@ -111,6 +111,12 @@ def request_count():
     return len(provider_state()["main"])
 
 
+
+def provider_http_count():
+    path = OUT / "provider-http.json"
+    return len(json.loads(path.read_text())) if path.exists() else 0
+
+
 def http_count():
     return sum(len(provider_state()[kind]) for kind in ("main", "title", "unknown"))
 
@@ -364,7 +370,7 @@ def write_import(request):
     """Observe the real history-config child without replacing its result/guards."""
     original = import_config.subprocess.Popen
     created = []
-    before = http_count()
+    before = provider_http_count()
 
     def observe(argv, **kwargs):
         child = original(argv, **kwargs)
@@ -395,7 +401,7 @@ def write_import(request):
     assert row["argv"][:3] == [str(CLIENT), "app-server", "--listen"]
     assert len(row["argv"]) == 4 and row["argv"][3].startswith("unix:///tmp/gh-codex-import-")
     assert row["exit"] == 0 and row["known_gone"]
-    assert http_count() == before
+    assert provider_http_count() == before
     report["native_import_config_no_provider_HTTP"] = True
     return result
 
