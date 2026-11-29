@@ -1207,3 +1207,16 @@ Raw parent/helper/birth/boot/previousnull/requestedB retained; no ownedprobe/new
 normalfinalizer acceptance. Forcedcleanup.63981s/known[]/copy0BEFORErm0. Propose
 minimal expectedSID fixtureaccessor+regressions, all otherproofguardspreserved.
 No native scope/retry remains; originalreviewer qualification+managercoordination.
+
+
+### First import-only failure qualified, reviewer/1
+
+Exact8aacb34/count4b2f1b3:15manifestGit/SHA+15rawhashes/16metadata15screens verified;
+publicBoffline/commonrecover+SAMEreuse pass, nativepriorcontext visible. Actual
+launchintentSIDB/previousnull vs basefixtureexpectedNone is sufficienttestoracle
+blocker; otherproofguards preserved, no productdefectinferred. Ownedviews/model0;
+newturn/prefixafter/normalfinalizer unverified. Forcedcleanup.63981/known[]/copy0
+BEFORErm0/auditdenials pass. [Qualification/raw](../../../../probes/TASK-012/import-native-review/review.md).
+Minimaltest-only expectedSIDaccessor fixedfromPUBLICwritten+admittedB scope
+appropriate; ordinarypreviousSID/None unchanged. Need exactdelta/fakes/bindings+
+freshmanagerONEimportscope. OverallFAILED/no automaticretry/taskcapsOPEN.
