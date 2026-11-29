@@ -30,7 +30,6 @@ _FORMAT = "\t".join(
         "pane_dead",
         "pane_in_mode",
         "pane_input_off",
-        "bracket_paste_flag",
         "pane_tty",
         "socket_path",
     )
@@ -116,15 +115,14 @@ class TmuxTransport:
             .strip()
             .split("\t")
         )
-        if len(fields) != 8:
+        if len(fields) != 7:
             return None
-        actual, pid, dead, mode, disabled, bracketed, tty, actual_socket = fields
+        actual, pid, dead, mode, disabled, tty, actual_socket = fields
         if (
             actual != pane
             or dead != "0"
             or mode != "0"
             or disabled != "0"
-            or bracketed != "1"
             or Path(actual_socket).resolve() != Path(socket).resolve()
             or not pid.isdecimal()
             or not self._foreground(native, int(pid), tty)
@@ -168,13 +166,18 @@ class TmuxTransport:
                     DeliveryStatus.DEFERRED, "safe foreground pane is unverified", "tmux"
                 )
             loaded = True
-            self._run(socket, ["load-buffer", "-b", buffer, "-"], timeout, message)
+            # tmux's -p inserts delimiters only when its internal screen mode
+            # requests them; there is no bracket_paste_flag format to query.
+            # Frame once explicitly, preserving the original text for the
+            # adapter's exact-input check before the separate Enter operation.
+            framed = "\x1b[200~" + message + "\x1b[201~"
+            self._run(socket, ["load-buffer", "-b", buffer, "-"], timeout, framed)
             if not safe():
                 return DeliveryResult(
                     DeliveryStatus.DEFERRED, "pane or input state changed", "tmux"
                 )
             attempted = True
-            self._run(socket, ["paste-buffer", "-p", "-r", "-b", buffer, "-t", pane], timeout)
+            self._run(socket, ["paste-buffer", "-r", "-b", buffer, "-t", pane], timeout)
             if not safe(message):
                 return DeliveryResult(
                     DeliveryStatus.UNCERTAIN, "text pasted; submission unverified", "tmux"

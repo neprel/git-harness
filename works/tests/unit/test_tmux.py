@@ -27,7 +27,7 @@ def transport(workspace, monkeypatch):
         if args[0] == "display-message":
             if args[-1] == "#{socket_path}":
                 return "/custom/socket\n"
-            return "%7\t123\t0\t0\t0\t1\t/dev/tty-test\t/custom/socket\n"
+            return "%7\t123\t0\t0\t0\t/dev/tty-test\t/custom/socket\n"
         return ""
 
     monkeypatch.setattr(transport, "_run", run)
@@ -48,11 +48,54 @@ def test_multiline_literal_buffer_custom_socket_and_submission(workspace, transp
     assert result.status == DeliveryStatus.ACCEPTED
     assert all(socket == "/custom/socket" for socket, _, _ in calls)
     load = next(call for call in calls if call[1][0] == "load-buffer")
-    assert load[2] == message
+    assert load[2] == "\x1b[200~" + message + "\x1b[201~"
     paste = next(call for call in calls if call[1][0] == "paste-buffer")
-    assert "-p" in paste[1] and "-r" in paste[1]
+    assert "-p" not in paste[1] and "-r" in paste[1]
     assert [c[1][0] for c in calls].count("display-message") == 3
     assert calls[-2][1] == ["send-keys", "-t", "%7", "Enter"]
+    assert calls[-1][1][0] == "delete-buffer"
+
+
+def test_explicit_frame_still_verifies_original_input_before_enter(workspace, transport):
+    tmux, calls = transport
+    message = "ASCII\n世界\tend\n"
+    expected = []
+
+    def verify(value=None):
+        expected.append(value)
+        return state()
+
+    assert tmux.send(native(workspace), message, 1, verify).status == DeliveryStatus.ACCEPTED
+    assert expected == [None, None, message]
+    operations = [args[0] for _, args, _ in calls]
+    assert operations.index("paste-buffer") < operations.index("send-keys")
+    load = next(data for _, args, data in calls if args[0] == "load-buffer")
+    assert load.encode("utf8") == b"\x1b[200~" + message.encode("utf8") + b"\x1b[201~"
+
+
+def test_extra_input_after_framed_paste_prevents_enter(workspace, transport, monkeypatch):
+    tmux, calls = transport
+    message = "世界\nsecond line"
+    input_text = [""]
+    original = tmux._run
+
+    def run(socket, args, timeout, data=None, **kwargs):
+        result = original(socket, args, timeout, data)
+        if args[0] == "paste-buffer":
+            input_text[0] = message + "unexpected"
+        return result
+
+    def verify(expected=None):
+        return ProbeResult(
+            True,
+            Activity.IDLE,
+            "exact input check",
+            safe_terminal=input_text[0] == (expected or ""),
+        )
+
+    monkeypatch.setattr(tmux, "_run", run)
+    assert tmux.send(native(workspace), message, 1, verify).status == DeliveryStatus.UNCERTAIN
+    assert not any(args[0] == "send-keys" for _, args, _ in calls)
     assert calls[-1][1][0] == "delete-buffer"
 
 
@@ -96,11 +139,11 @@ def test_state_changes_no_enter(workspace, transport, change_at, expected):
 
 @pytest.mark.parametrize(
     "field,value",
-    [(0, "%8"), (1, "bad"), (2, "1"), (3, "1"), (4, "1"), (5, "0"), (7, "/another/socket")],
+    [(0, "%8"), (1, "bad"), (2, "1"), (3, "1"), (4, "1"), (6, "/another/socket")],
 )
 def test_reused_dead_unsafe_or_wrong_socket_pane(workspace, transport, monkeypatch, field, value):
     tmux, calls = transport
-    fields = ["%7", "123", "0", "0", "0", "1", "/dev/tty-test", "/custom/socket"]
+    fields = ["%7", "123", "0", "0", "0", "/dev/tty-test", "/custom/socket"]
     fields[field] = value
     monkeypatch.setattr(tmux, "_run", lambda *a, **k: "\t".join(fields))
     assert tmux.send(native(workspace), "hello", 1, state).status == DeliveryStatus.DEFERRED

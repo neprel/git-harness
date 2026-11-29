@@ -39,7 +39,8 @@ resumed, or changed for delivery. Native timeout/transport errors return uncerta
 
 Tmux fallback requires the saved pane and explicit server socket, a live native
 owner, matching process ancestry, matching controlling terminal and foreground
-process group, no dead pane/copy mode/disabled input, and bracketed-paste mode.
+process group, and no dead pane/copy mode/disabled input. The receiving harness
+must be verified to accept standard bracketed-paste framing.
 The adapter must separately attest `ProbeResult.safe_terminal` at a verified idle
 text prompt, with no approval or unrelated partial input. It defaults to false. A safe
 native queue is not proof of a safe terminal prompt. Discovery reads TMUX_PANE
@@ -52,7 +53,9 @@ a private named buffer, immediately before literal bracketed paste, and before
 submission. Before paste, ProbeRequest.expected_input is None (empty input).
 After paste, it is the exact full pasted text; safe_terminal must verify that
 known text and exclude unrelated input or approval state. Probe itself never
-changes or submits input. It preserves newlines with `paste-buffer -p -r`. Control characters
+changes or submits input. It stores explicit bracketed-paste delimiters with the
+text in one buffer and preserves newlines with `paste-buffer -r`. This avoids
+depending on tmux's conditional `-p` insertion or an unexported mode field. Control characters
 that could terminate bracketed paste or act as terminal keys cause deferral.
 A changed/approval state prevents Enter. Expected configuration/ownership errors
 after possible paste return uncertain (exit 5), while configuration errors before
