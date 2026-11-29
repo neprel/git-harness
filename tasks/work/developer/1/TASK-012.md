@@ -1045,3 +1045,11 @@ Purposepreviouslyunreached clearSIDrefusal+normalresumefinalizer; retainexactpay
 canonicalprefix/owners/stages/exportBEFORErm. ANYoutcome returns/noautomaticretry.
 No newNative0/fullproductrepeat needed for unchangedbindings; reviewer native0.
 Allfailures/R1import/caps/fulltaskstayOPEN.
+
+### One coherent corrected-oracle case cleared
+
+Original failure qualifiede9d1f56, exactoraclepreflightedc2e96 acceptsad6194a60fakes.
+Manager conditional ONE samecase scope satisfied. Exact bindings rehashed before
+execution. Run once into native-owned-core295-resume-oracle with --execute-native,
+remaining clear/refusal/normalresume finalizer objectives and coherent preceding
+fresh path unchanged. Return any outcome to reviewer; no automatic retry.
