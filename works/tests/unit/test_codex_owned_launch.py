@@ -1,0 +1,583 @@
+"""Private supervisor checks use Python/fake RPC only, never native clients."""
+
+import os
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+
+import psutil
+import pytest
+
+from git_harness.activation import Budget
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import LaunchRequest
+from git_harness.harnesses.codex import api, launch, owned, read_context, registration
+from git_harness.history import HistoryStore
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner, Target, register
+from tests.support.fake_harness import FakeHarness
+
+SID = "01900000-0000-7000-8000-000000000001"
+OTHER = "01900000-0000-7000-8000-000000000002"
+
+
+def identity():
+    process = psutil.Process()
+    return ProcessIdentity(process.pid, process.create_time())
+
+
+def row(cwd, **changes):
+    return replace(
+        api.Thread(SID, cwd.resolve(), None, "idle", (), True, True, None, False), **changes
+    )
+
+
+@pytest.mark.parametrize(
+    "ids,changes,requested",
+    [
+        ((SID, OTHER), {}, None),
+        ((SID, SID), {}, None),
+        ((SID,), {}, OTHER),
+        ((SID,), {"loaded": False}, None),
+        ((SID,), {"direct_input": False}, None),
+        ((SID,), {"parent_id": OTHER}, None),
+        ((SID,), {"ephemeral": True}, None),
+        ((SID,), {"status": "notLoaded"}, None),
+    ],
+)
+def test_bootstrap_refuses_ambiguous_or_unsuitable_native_root(workspace, ids, changes, requested):
+    client = SimpleNamespace(loaded=lambda: ids, thread=lambda sid, cwd: row(cwd, **changes))
+    with pytest.raises(api.APIError):
+        owned.root(client, workspace.work, requested)
+
+
+def test_idle_root_does_not_require_history_file_prompt_or_turn(workspace):
+    calls = []
+
+    def thread(sid, cwd):
+        calls.append(sid)
+        return row(cwd)
+
+    client = SimpleNamespace(loaded=lambda: (), thread=thread)
+    assert owned.root(client, workspace.work) is None
+    assert not calls
+    client.loaded = lambda: (SID,)
+    result = owned.root(client, workspace.work, SID)
+    native = owned.native(
+        result,
+        workspace.work / "control.sock",
+        identity(),
+        Path(workspace.environment["CODEX_HOME"]),
+    )
+    assert native.history_path is None and native.owner.agent_id == ""
+    assert read_context.home(native) == Path(workspace.environment["CODEX_HOME"])
+    assert calls == [SID]
+
+
+@pytest.mark.parametrize("change", ["identity", "uid", "arguments", "cwd", "home", "selected"])
+def test_standalone_server_process_context_is_exact(workspace, monkeypatch, change):
+    selected, endpoint, cwd = (
+        workspace.work / "chosen.json",
+        workspace.work / "control.sock",
+        workspace.work,
+    )
+    binary = workspace.bin / "fake-native"
+    process_identity = identity()
+    env = {**workspace.environment, registration.REGISTRATION: str(selected)}
+    facts = [
+        process_identity,
+        os.getuid(),
+        binary,
+        (str(binary), "app-server", "--listen", "unix://" + str(endpoint)),
+        cwd.resolve(),
+        env,
+    ]
+    if change == "identity":
+        facts[0] = ProcessIdentity(process_identity.pid, process_identity.created_at + 1)
+    elif change == "uid":
+        facts[1] += 1
+    elif change == "arguments":
+        facts[3] += ("--managed-daemon",)
+    elif change == "cwd":
+        facts[4] = workspace.root
+    elif change == "home":
+        facts[5] = {**env, "CODEX_HOME": str(workspace.root)}
+    else:
+        facts[5] = {**env, registration.REGISTRATION: str(workspace.work / "other.json")}
+    monkeypatch.setattr(registration, "_snapshot", lambda process: tuple(facts))
+    monkeypatch.setattr(owned, "executable", lambda *args: pytest.fail("facts fail before hashing"))
+    with pytest.raises(api.APIError):
+        owned.server(
+            process_identity, endpoint, cwd, Path(env["CODEX_HOME"]), Budget(1), selected=selected
+        )
+
+
+def test_standalone_server_facts_are_rechecked_after_executable_verification(
+    workspace, monkeypatch
+):
+    endpoint = workspace.work / "control.sock"
+    binary = workspace.bin / "fake-native"
+    facts = (
+        identity(),
+        os.getuid(),
+        binary,
+        (str(binary), "app-server", "--listen", "unix://" + str(endpoint)),
+        workspace.work.resolve(),
+        workspace.environment,
+    )
+    observations = iter([facts, (*facts[:-1], {**facts[-1], "CODEX_HOME": str(workspace.root)})])
+    monkeypatch.setattr(registration, "_snapshot", lambda process: next(observations))
+    monkeypatch.setattr(owned, "executable", lambda *args: binary)
+    with pytest.raises(api.APIError, match="changed"):
+        owned.server(
+            identity(),
+            endpoint,
+            workspace.work,
+            Path(workspace.environment["CODEX_HOME"]),
+            Budget(1),
+        )
+
+
+def test_hash_verification_reads_bytes_without_executing_native(workspace, monkeypatch):
+    fake = workspace.executable("codex", "raise AssertionError('never execute')")
+    monkeypatch.setattr(registration, "_supported_platform", lambda: True)
+    with pytest.raises(api.APIError, match="executable is unverified"):
+        owned.executable(fake, Budget(1))
+
+
+class Child:
+    def __init__(self, pid, events, kind):
+        self.pid, self.events, self.kind = pid, events, kind
+        self.returncode = None
+        self.interrupted = False
+
+    def poll(self):
+        return self.returncode
+
+    def wait(self, timeout):
+        if self.returncode is not None:
+            return self.returncode
+        if self.kind == "tui" and not self.interrupted:
+            self.interrupted = True
+            raise KeyboardInterrupt
+        self.events.append(self.kind + "-exit")
+        self.returncode = 0
+        return 0
+
+    def terminate(self):
+        self.events.append(self.kind + "-term")
+        self.returncode = 0
+
+    def kill(self):
+        self.events.append(self.kind + "-kill")
+        self.returncode = -9
+
+
+@pytest.fixture
+def supervisor(workspace, monkeypatch):
+    events, children, argv = [], [], []
+    endpoint_holder = []
+    binary = workspace.executable("codex", "raise AssertionError('must not execute')")
+    selected = workspace.work / "selected.json"
+    environment = {**workspace.environment, registration.REGISTRATION: str(selected)}
+    monkeypatch.setattr(owned, "executable", lambda path, budget: binary)
+    monkeypatch.setattr(owned, "server", lambda *args, **kwargs: events.append("verify-server"))
+    monkeypatch.setattr(launch, "_identity", lambda child: identity())
+
+    class Client:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            events.append("rpc-close")
+
+        def loaded(self):
+            return (SID,)
+
+        def thread(self, sid, cwd):
+            return row(cwd)
+
+    def ready(backend, identity, endpoint, home, budget):
+        endpoint_holder.append(endpoint)
+        with socket.socket(socket.AF_UNIX) as sock:
+            sock.bind(str(endpoint))
+        events.append("rpc-ready")
+        return Client()
+
+    monkeypatch.setattr(launch, "_wait_ready", ready)
+
+    def spawn(arguments, **kwargs):
+        kind = "server" if len(children) == 0 else "tui"
+        argv.append((arguments, kwargs))
+        events.append(kind + "-spawn")
+        child = Child(len(children) + 100, events, kind)
+        children.append(child)
+        return child
+
+    monkeypatch.setattr(launch.subprocess, "Popen", spawn)
+
+    def enroll(target, native, adapter, timeout, **kwargs):
+        events.append("register")
+        assert kwargs["return_receipt"] is True
+        assert native.owner.process == identity()
+        assert native.endpoints["socket"] == str(endpoint_holder[0])
+        return SimpleNamespace(descriptor={"agent_id": "captured-original"}, enrollment=None)
+
+    monkeypatch.setattr(launch, "register", enroll)
+    receipts = []
+
+    def finalize(receipt, *args):
+        events.append("finalize")
+        receipts.append(receipt)
+        return True
+
+    monkeypatch.setattr(launch, "finalize", finalize)
+    return SimpleNamespace(
+        events=events,
+        children=children,
+        argv=argv,
+        environment=environment,
+        target=Target(selected, workspace.work),
+        receipts=receipts,
+        endpoint=endpoint_holder,
+    )
+
+
+def test_supervisor_exact_two_children_idle_receipt_and_drain_before_sync(supervisor, workspace):
+    state = supervisor
+    assert (
+        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()}) == 0
+    )
+    assert state.events == [
+        "server-spawn",
+        "verify-server",
+        "rpc-ready",
+        "tui-spawn",
+        "verify-server",
+        "register",
+        "rpc-close",
+        "tui-exit",
+        "server-term",
+        "finalize",
+    ]
+    server, tui = state.argv
+    assert server[0][1:] == ("app-server", "--listen", "unix://" + str(state.endpoint[0]))
+    assert tui[0][1:] == ("--remote", "unix://" + str(state.endpoint[0]))
+    assert server[1]["start_new_session"] is True
+    assert all(server[1][key] == subprocess.DEVNULL for key in ("stdin", "stdout", "stderr"))
+    assert "stdout" not in tui[1] and "start_new_session" not in tui[1]
+    assert state.receipts[0].owner.agent_id == "captured-original"
+    assert not state.endpoint[0].parent.exists()
+
+
+@pytest.mark.parametrize("failure", ["ready", "tui_spawn", "root", "register"])
+def test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt(
+    supervisor, workspace, monkeypatch, failure
+):
+    state = supervisor
+
+    def fail(*args, **kwargs):
+        raise api.APIError("startup failed")
+
+    if failure == "ready":
+        monkeypatch.setattr(launch, "_wait_ready", fail)
+    elif failure == "root":
+        monkeypatch.setattr(owned, "root", fail)
+    elif failure == "register":
+        monkeypatch.setattr(launch, "register", fail)
+    else:
+        original = launch.subprocess.Popen
+        monkeypatch.setattr(
+            launch.subprocess,
+            "Popen",
+            lambda *args, **kwargs: fail() if state.children else original(*args, **kwargs),
+        )
+    with pytest.raises(api.APIError):
+        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()})
+    assert all(child.poll() is not None for child in state.children)
+    assert not state.receipts and "server-term" in state.events
+
+
+def test_forced_native_shutdown_is_uncertain_even_when_final_sync_succeeds(
+    supervisor, workspace, monkeypatch
+):
+    state = supervisor
+    original = Child.wait
+
+    def wait(child, timeout):
+        if child.kind == "server" and child.returncode != -9:
+            raise subprocess.TimeoutExpired("fake server", timeout)
+        return original(child, timeout)
+
+    monkeypatch.setattr(Child, "wait", wait)
+    assert (
+        launch.run(state.target, workspace.work, state.environment, SID, {"codex": object()}) == 5
+    )
+    assert state.argv[1][0][-2:] == ("resume", SID)
+    assert state.events.index("server-kill") < state.events.index("finalize")
+    assert len(state.receipts) == 1
+
+
+def test_receipted_stop_runs_after_sync_failure_without_current_owner_lookup(
+    workspace, monkeypatch
+):
+    target = Target(workspace.work / "selected.json", workspace.work)
+    receipt = launch.Receipt(target, SID, RuntimeOwner("original", identity(), "codex:" + SID))
+    calls = []
+
+    def sync(store, adapters, environment, request):
+        calls.append(("sync", request))
+        raise GitHarnessError("test", "sync failed")
+
+    def stop(target, timeout, **kwargs):
+        calls.append(("stop", kwargs))
+        assert kwargs["expected_owner"] == receipt.owner
+        assert kwargs["agent_id"] == "original" and kwargs["session_id"] == SID
+
+    monkeypatch.setattr(launch, "synchronize", sync)
+    monkeypatch.setattr(launch, "stop_workers", stop)
+    assert launch.finalize(receipt, {}, workspace.environment) is False
+    assert [call[0] for call in calls] == ["sync", "stop"]
+    assert calls[0][1].require_owner is True
+    assert calls[0][1].expected_source.session_id == SID
+    assert calls[0][1].expected_owner == receipt.owner
+
+
+def test_changed_owner_finalizer_refuses_and_preserves_new_descriptor(workspace, monkeypatch):
+    adapter = FakeHarness()
+    adapter.name = "codex"
+    target = Target(workspace.work / "selected.json", workspace.work)
+    native = NativeSession(
+        "codex", SID, workspace.work, owner=RuntimeOwner("", identity(), "codex:" + SID)
+    )
+    original = register(target, native, adapter, 1)
+    receipt = launch.Receipt(target, SID, replace(native.owner, agent_id=original["agent_id"]))
+    # Simulate a later committed owner without looking it up in the finalizer.
+    newer = {**original, "agent_id": "newer-owner"}
+    from git_harness.session import atomic_json
+
+    atomic_json(target.path, newer)
+    before = target.path.read_bytes()
+    assert launch.finalize(receipt, {"codex": adapter}, workspace.environment) is False
+    assert target.path.read_bytes() == before
+
+
+def test_endpoint_cleanup_does_not_remove_a_replacement_or_unrelated_files(workspace):
+    directory = Path(tempfile.mkdtemp(prefix="gh-owned-test-", dir="/tmp")).resolve()
+    endpoint = directory / "control.sock"
+    with socket.socket(socket.AF_UNIX) as sock:
+        sock.bind(str(endpoint))
+        with pytest.raises(api.APIError, match="changed"):
+            launch._cleanup_endpoint(directory, endpoint, (0, 0))
+        assert endpoint.exists()
+        expected = launch._endpoint_identity(endpoint)
+        unrelated = directory / "keep"
+        unrelated.write_text("keep")
+        with pytest.raises(OSError):
+            launch._cleanup_endpoint(directory, endpoint, expected)
+        assert unrelated.read_text() == "keep"
+        unrelated.unlink()
+    directory.rmdir()
+
+
+def test_real_python_child_forced_cleanup_is_bounded(processes):
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            "import signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); "
+            "print('ready',flush=True); time.sleep(60)",
+        ]
+    )
+    assert child.stdout.readline().strip() == b"ready"
+    started = time.monotonic()
+    assert launch._stop(child, 0.2) is False
+    assert child.poll() is not None and time.monotonic() - started < 1
+
+
+def test_cleanup_masks_interrupts_only_during_bounded_finally():
+    before = {signum: signal.getsignal(signum) for signum in (signal.SIGINT, signal.SIGTERM)}
+    with launch._cleanup_signals():
+        assert all(signal.getsignal(signum) == signal.SIG_IGN for signum in before)
+    assert all(signal.getsignal(signum) == handler for signum, handler in before.items())
+
+
+def test_resume_plan_uses_captured_home_cwd_and_canonical_file(workspace, monkeypatch):
+    target = Target(workspace.work / "selected.json", workspace.work)
+    cwd = workspace.work / "native-cwd"
+    cwd.mkdir()
+    native = NativeSession(
+        "codex", SID, cwd.resolve(), owner=RuntimeOwner("", identity(), "codex:" + SID)
+    )
+    native = replace(
+        native,
+        history_context=read_context.encode(native, Path(workspace.environment["CODEX_HOME"])),
+    )
+    adapter = FakeHarness()
+    adapter.name = "codex"
+    register(target, native, adapter, 1)
+    environment = {**workspace.environment, "CODEX_HOME": str(workspace.root / "wrong-home")}
+    result = launch.plan(LaunchRequest(workspace.work, target.path, environment, SID))
+    assert result.cwd == workspace.work
+    assert result.environment["CODEX_HOME"] == workspace.environment["CODEX_HOME"]
+    assert result.environment[registration.REGISTRATION] == str(target.path)
+    assert result.argv[-3:] == (str(target.path), str(cwd.resolve()), SID)
+    assert "from git_harness.harnesses.codex.launch import main" in result.argv[4]
+    assert "from git_harness.cli import main" not in result.argv[4]
+    assert "_GIT_HARNESS_CODEX_REGISTRATION" not in environment
+    assert not HistoryStore(target).index_path.exists()
+
+
+def test_resume_without_captured_origin_refuses_ambient_home(workspace):
+    request = LaunchRequest(
+        workspace.work, workspace.work / "selected.json", workspace.environment, SID
+    )
+    with pytest.raises(api.APIError, match="origin"):
+        launch.plan(request)
+
+
+def test_bootstrap_wait_has_one_total_budget_without_starting_thread(workspace):
+    calls = []
+    client = SimpleNamespace(loaded=lambda: calls.append("loaded") or ())
+    running = SimpleNamespace(poll=lambda: None)
+    started = time.monotonic()
+    with pytest.raises(GitHarnessError, match="time budget"):
+        launch._bootstrap(client, running, running, workspace.work, SID, Budget(0.02))
+    assert calls and set(calls) == {"loaded"}
+    assert time.monotonic() - started < 0.2
+
+
+def test_bootstrap_child_exit_is_not_idle_registration(workspace):
+    ended = SimpleNamespace(poll=lambda: 0)
+    with pytest.raises(api.APIError, match="before registration"):
+        launch._bootstrap(None, ended, ended, workspace.work, SID, Budget(1))
+
+
+def test_startup_connection_retries_only_not_yet_listening(workspace, monkeypatch):
+    calls = []
+    token = object()
+
+    def client(*args):
+        calls.append(args)
+        if len(calls) == 1:
+            raise FileNotFoundError
+        return token
+
+    monkeypatch.setattr(launch.api, "Client", client)
+    assert (
+        launch._wait_ready(
+            SimpleNamespace(poll=lambda: None),
+            identity(),
+            workspace.work / "private.sock",
+            workspace.work,
+            Budget(1),
+        )
+        is token
+    )
+    assert len(calls) == 2 and calls[1][-1] < calls[0][-1]
+
+    def wrong_peer(*args):
+        raise api.APIError("peer differs")
+
+    monkeypatch.setattr(launch.api, "Client", wrong_peer)
+    with pytest.raises(api.APIError, match="peer differs"):
+        launch._wait_ready(
+            SimpleNamespace(poll=lambda: None),
+            identity(),
+            workspace.work / "private.sock",
+            workspace.work,
+            Budget(1),
+        )
+
+
+def test_backend_and_finalizer_cleanup_still_run_if_tui_cleanup_raises(
+    supervisor, workspace, monkeypatch
+):
+    state = supervisor
+    original = launch._stop
+
+    def stop(child, timeout):
+        if child.kind == "tui":
+            state.events.append("tui-stop-error")
+            raise OSError("test cleanup failure")
+        return original(child, timeout)
+
+    monkeypatch.setattr(launch, "_stop", stop)
+    with pytest.raises(OSError):
+        launch.run(state.target, workspace.work, state.environment, None, {"codex": object()})
+    assert (
+        state.events.index("tui-stop-error")
+        < state.events.index("server-term")
+        < state.events.index("finalize")
+    )
+    assert all(child.poll() is not None for child in state.children)
+    assert not state.endpoint[0].parent.exists()
+
+
+@pytest.mark.parametrize(
+    "exception,code", [(KeyboardInterrupt, 130), (launch._Termination, 143), (OSError, 5)]
+)
+def test_installed_helper_signal_and_failure_status_restores_handler(
+    workspace, monkeypatch, exception, code
+):
+    selected = workspace.work / "selected.json"
+    monkeypatch.setenv(registration.REGISTRATION, str(selected))
+    before = signal.getsignal(signal.SIGTERM)
+
+    def fail(*args):
+        raise exception
+
+    monkeypatch.setattr(launch, "run", fail)
+    assert launch.main([str(selected), str(workspace.work), ""]) == code
+    assert signal.getsignal(signal.SIGTERM) == before
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        [],
+        ["relative", "/tmp", ""],
+        ["/tmp/selected.json", "relative", ""],
+        ["/tmp/selected.json", "/tmp", ""],
+    ],
+)
+def test_installed_helper_rejects_bad_selection_without_spawning(monkeypatch, arguments):
+    monkeypatch.setattr(launch, "run", lambda *args: pytest.fail("must not spawn"))
+    assert launch.main(arguments) == 5
+
+
+def test_new_plan_preserves_environment_and_selects_no_native_mode_until_helper(workspace):
+    environment = dict(workspace.environment)
+    selected = workspace.work / "specific.json"
+    result = launch.plan(LaunchRequest(workspace.work, selected, environment))
+    assert result.argv[-3:] == (str(selected), str(workspace.work), "")
+    assert result.environment == {**environment, registration.REGISTRATION: str(selected)}
+    assert environment == workspace.environment
+    assert not selected.exists()
+
+
+def test_server_unknown_process_refuses_before_reading_its_environment(monkeypatch, workspace):
+    monkeypatch.setattr(owned, "process_alive", lambda owner: None)
+    monkeypatch.setattr(registration, "_snapshot", lambda *args: pytest.fail("unknown process"))
+    with pytest.raises(api.APIError, match="not current"):
+        owned.server(
+            identity(), workspace.work / "private.sock", workspace.work, workspace.work, Budget(1)
+        )
+
+
+def test_executable_platform_and_permission_refusal_never_executes(workspace, monkeypatch):
+    fake = workspace.executable("codex", "raise AssertionError('never execute')")
+    monkeypatch.setattr(registration, "_supported_platform", lambda: False)
+    with pytest.raises(api.APIError, match="platform"):
+        owned.executable(fake, Budget(1))
+    monkeypatch.setattr(registration, "_supported_platform", lambda: True)
+    fake.chmod(0o600)
+    with pytest.raises(api.APIError, match="unavailable"):
+        owned.executable(fake, Budget(1))

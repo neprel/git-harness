@@ -934,3 +934,14 @@ submissionreceipt/postattemptuncertain-no-retry checked. Admissiononly/callerCor
 ownerbinding required; no nativewake/composition/publiccaps/taskacceptance. No
 fullmatrix/packageclaim/newframework/nativeCodexClaude0/ownerstateuntouched;
 DockerONLYnativepolicyapplied/allfakesended.
+
+### Private owned native supervisor source checkpoint, developer/1
+
+CHANGE008 privatehelper +standaloneprocess/root guards implemented, publicadapter
+unchanged. FrozenoriginalCore receipt, boundedownedchildren/finalsync→alwaysstop,
+no currentlabel lookup orglobaldaemon; isolatedguardedLaunchPlan/capturedresume
+home+cwd. 123targetedPASS(44new+53API+26contexts)/Ruff169format/workflowsPASS.
+[Source behavior, failed fixtures, limitations and reproduction](../../../../probes/TASK-011/owned-launch-findings.md).
+No nativeclient/provider execution, nofullmatrix/build/composition acceptance.
+Originalreviewer sourcecomponentassessmentrequested. Continueapprovedprivate
+probe/send/history+nativewriter checks; exactDockerfixture preflight remainslater.

@@ -1329,3 +1329,19 @@ pinnedprotocolv2mod/turn/shared Gitblobs+MITlicenses. Native0/currentMacfakesonl
 Needreturnsameoriginalreviewer(priority), thencontinueapprovedqueue/supervisorcode;
 no newpermissionneeded. UsernativeCodex/ClaudeLinuxDockerONLY nohostversion/help/
 ownerhomesorconfigaccess/mounts remainsmandatory. Allfocusedhelpersended/resourcesclear.
+
+## Current supervisor private source checkpoint
+
+R1durablecontext92af425/d35e44c independentlyaccepted985ab62. Queuec582ff2 scoped
+acceptedoriginalreviewer (owned-api-review/review.md):53tests, exactpinnedprotocol/
+oneattempt/echoedreceipt; nonativewake/composition/capabilityclaim. Newprivate
+codex/owned.py andlaunch.py implementCHANGE008 process/root/guardedhelper +frozen
+startupCore receipt/boundednativechildren/drainbeforefinalsync/alwaysguardedstop.
+Publicadapter stillUnsupported; helpernotwiredtocaps. 44newisolatedfake/Python
+checks+53API+26contexts=123PASS; Ruff169format/workflowlintPASS. Failedfirst2fixture
+cases retained/fixed withactualshortprivateUnixsockets, no runtimeguardloosened.
+owned-launch-findings.md givesexactbehavior/limitations/reproduction. Native0/
+nohostuserstate. DirectpinnednativebinaryPATHonlycurrently; nativewriter/probe/
+send/history/npmrouting unresolved, continueapprovedimplementation afteroriginal
+reviewer sourcecheckpoint. No nativecomposition untilexactboundedDockerpreflight.
+No newpermissionrequired. OwnerdirtyrootAGENTS/LICENSE remainunstagedpreserved.

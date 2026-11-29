@@ -1,0 +1,345 @@
+"""Private foreground supervisor for one native server and its remote TUI.
+
+Not selected by the public adapter until native composition has been verified.
+No backend is launched by metadata checks or message delivery.
+"""
+
+import os
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+from contextlib import contextmanager
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+import psutil
+
+from ...activation import Budget
+from ...defaults import DEFAULTS
+from ...errors import ExitCode, GitHarnessError
+from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
+from ...invocation import GUARD, installed_invocation
+from ...processes import ProcessIdentity, stop_workers
+from ...session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    register,
+    retained_native_sessions,
+)
+from ...validation import duration
+from ..base import LaunchPlan
+from . import api, owned, read_context, registration, storage
+from .configuration import DISPATCH
+from .history import _json, session_id
+
+
+@dataclass(frozen=True)
+class Receipt:
+    target: Target
+    session_id: str
+    owner: RuntimeOwner
+
+
+def _route(request):
+    environment = registration.launch_environment(request)
+    cwd = request.launch_directory.resolve()
+    if request.session_id is None:
+        return cwd, environment
+    sid = session_id(request.session_id)
+    target = Target(request.registration_path, request.launch_directory)
+    captured = [
+        native
+        for native in retained_native_sessions(target, "codex", sid)
+        if native.history_context is not None
+    ]
+    snapshot = HistoryStore(target).snapshot()
+    entry = snapshot.sessions.get(SourceIdentity("codex", sid).key) if snapshot else None
+    if entry is not None and entry.history_context is not None:
+        value = _json(entry.history_context)
+        if not isinstance(value, dict):
+            raise api.APIError("Codex saved launch origin is unverified")
+        # Parse only this adapter's existing opaque context; home() validates its
+        # complete schema and SID/cwd/version before it can route any native IO.
+        saved_cwd = read_context._path(value.get("launch_directory"))
+        captured.append(
+            NativeSession("codex", sid, saved_cwd, history_context=entry.history_context)
+        )
+    origins = {
+        (native.launch_directory.resolve(), read_context.home(native)) for native in captured
+    }
+    if len(origins) != 1:
+        raise api.APIError("Codex saved launch origin is missing or disagrees")
+    cwd, home = origins.pop()
+    return cwd, {**environment, "CODEX_HOME": str(home)}
+
+
+def plan(request):
+    cwd, environment = _route(request)
+    invocation = installed_invocation()
+    script = GUARD.replace(
+        DISPATCH,
+        "from git_harness.harnesses.codex.launch import main\nraise SystemExit(main(sys.argv[4:]))",
+    )
+    argv = (
+        *invocation[:4],
+        script,
+        *invocation[5:],
+        str(registration.selected_file(str(request.registration_path))),
+        str(cwd),
+        request.session_id or "",
+    )
+    # Core owns the outer cwd; the captured native cwd is an explicit helper arg.
+    return LaunchPlan(argv, request.launch_directory, environment)
+
+
+def _identity(child):
+    process = psutil.Process(child.pid)
+    return ProcessIdentity(child.pid, process.create_time())
+
+
+def _wait_ready(child, identity, endpoint, home, budget):
+    while True:
+        if child.poll() is not None:
+            raise api.APIError("Codex owned server exited during startup")
+        try:
+            return api.Client(endpoint, identity, home, budget.remaining())
+        except (FileNotFoundError, ConnectionRefusedError):
+            time.sleep(min(0.02, budget.remaining()))
+
+
+def _bootstrap(client, tui, backend, cwd, requested, budget):
+    while True:
+        budget.remaining()
+        if tui.poll() is not None or backend.poll() is not None:
+            raise api.APIError("Codex native child exited before registration")
+        row = owned.root(client, cwd, requested)
+        if row is not None:
+            return row
+        time.sleep(min(0.02, budget.remaining()))
+
+
+def _stop(child, timeout):
+    """Signal only our unreaped child. Forced exit is not a flushed checkpoint."""
+    if child is None:
+        return True
+    forced = False
+    deadline = time.monotonic() + timeout
+    if child.poll() is None:
+        child.terminate()
+    try:
+        child.wait(timeout=timeout * 0.8)
+    except subprocess.TimeoutExpired:
+        forced = True
+        child.kill()
+        try:
+            child.wait(timeout=max(0, deadline - time.monotonic()))
+        except subprocess.TimeoutExpired:
+            return False
+    return not forced
+
+
+def _endpoint_identity(endpoint):
+    value = endpoint.lstat()
+    if not stat.S_ISSOCK(value.st_mode) or value.st_uid != os.getuid():
+        raise api.APIError("Codex private endpoint is unverified")
+    return value.st_dev, value.st_ino
+
+
+def _cleanup_endpoint(directory, endpoint, identity):
+    try:
+        current = _endpoint_identity(endpoint)
+    except FileNotFoundError:
+        current = None
+    if current is not None:
+        if identity is None or current != identity:
+            raise api.APIError("Codex private endpoint changed; cleanup refused")
+        endpoint.unlink()
+    # Never recursively remove native/user files if the private directory changed.
+    directory.rmdir()
+
+
+def finalize(receipt, adapters, environment):
+    """Only startup-captured authority; stop still runs after failed final sync."""
+    succeeded = True
+    try:
+        synchronize(
+            HistoryStore(receipt.target),
+            adapters,
+            environment,
+            SyncRequest(
+                duration(DEFAULTS.timeout),
+                enable=False,
+                expected_owner=receipt.owner,
+                expected_source=SourceIdentity("codex", receipt.session_id),
+                require_owner=True,
+            ),
+        )
+    except (GitHarnessError, OSError, ValueError, RuntimeError):
+        succeeded = False
+        print("git-harness: Codex final history sync failed", file=sys.stderr)
+    finally:
+        try:
+            stop_workers(
+                receipt.target,
+                duration(DEFAULTS.stop_timeout),
+                agent_id=receipt.owner.agent_id,
+                session_id=receipt.session_id,
+                expected_owner=receipt.owner,
+                adapters=adapters,
+            )
+        except (GitHarnessError, OSError, ValueError, RuntimeError):
+            succeeded = False
+            print("git-harness: Codex original-owner worker stop failed", file=sys.stderr)
+    return succeeded
+
+
+@contextmanager
+def _cleanup_signals():
+    saved = {signum: signal.getsignal(signum) for signum in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        for signum in saved:
+            signal.signal(signum, signal.SIG_IGN)
+        yield
+    finally:
+        for signum, handler in saved.items():
+            signal.signal(signum, handler)
+
+
+def run(target, cwd, environment, requested, adapters):
+    """Startup bounded; native interactive lifetime unbounded; cleanup bounded."""
+    budget = Budget(duration(DEFAULTS.timeout))
+    candidate = shutil.which("codex", path=environment.get("PATH", ""))
+    if candidate is None:
+        raise api.APIError("Codex native executable is unavailable")
+    binary = owned.executable(candidate, budget)
+    home = storage.native_home(environment)
+    directory = Path(tempfile.mkdtemp(prefix="gh-codex-", dir="/tmp")).resolve()
+    endpoint = directory / "control.sock"
+    backend = tui = receipt = endpoint_identity = None
+    code, clean = int(ExitCode.UNCERTAIN), True
+    try:
+        backend = subprocess.Popen(
+            (str(binary), "app-server", "--listen", "unix://" + str(endpoint)),
+            cwd=cwd,
+            env=dict(environment),
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+            close_fds=True,
+        )
+        identity = _identity(backend)
+        owned.server(identity, endpoint, cwd, home, budget, selected=target.path)
+        with _wait_ready(backend, identity, endpoint, home, budget) as client:
+            endpoint_identity = _endpoint_identity(endpoint)
+            argv = (str(binary), "--remote", "unix://" + str(endpoint))
+            if requested is not None:
+                argv += ("resume", session_id(requested))
+            tui = subprocess.Popen(argv, cwd=cwd, env=dict(environment), close_fds=True)
+            row = _bootstrap(client, tui, backend, cwd, requested, budget)
+            owned.server(identity, endpoint, cwd, home, budget, selected=target.path)
+            native = owned.native(row, endpoint, identity, home)
+            registered = register(
+                target,
+                native,
+                adapters["codex"],
+                budget.remaining(),
+                adapters=adapters,
+                return_receipt=True,
+            )
+            if registered.enrollment is not None:
+                raise api.APIError("Codex owned mode has no optional activation contract")
+            receipt = Receipt(
+                target,
+                row.session_id,
+                replace(native.owner, agent_id=registered.descriptor["agent_id"]),
+            )
+        while True:
+            try:
+                if backend.poll() is not None and tui.poll() is None:
+                    raise api.APIError("Codex owned backend exited before its TUI")
+                code = tui.wait(timeout=0.1)
+                break
+            except subprocess.TimeoutExpired:
+                continue
+            except KeyboardInterrupt:
+                # Both inherited terminal processes receive native Ctrl+C. Do not
+                # tear down the backend when the user merely cancels a turn.
+                continue
+        code = code if code >= 0 else 128 - code
+    finally:
+        with _cleanup_signals():
+            # Native graceful shutdown flushes threads before the final history read.
+            # A forced/failed shutdown is explicitly uncertain, even if sync can read.
+            try:
+                clean = _stop(tui, duration(DEFAULTS.stop_timeout)) and clean
+            finally:
+                try:
+                    clean = _stop(backend, duration(DEFAULTS.stop_timeout)) and clean
+                    if backend is not None and backend.returncode != 0:
+                        clean = False
+                finally:
+                    try:
+                        if receipt is not None:
+                            clean = finalize(receipt, adapters, environment) and clean
+                    finally:
+                        if all(
+                            child is None or child.poll() is not None for child in (tui, backend)
+                        ):
+                            try:
+                                _cleanup_endpoint(directory, endpoint, endpoint_identity)
+                            except (OSError, api.APIError):
+                                clean = False
+                        else:
+                            clean = False
+            if not clean:
+                print("git-harness: Codex shutdown is uncertain", file=sys.stderr)
+    return code if clean else int(ExitCode.UNCERTAIN)
+
+
+class _Termination(BaseException):
+    pass
+
+
+def main(arguments=None):
+    """Installed private helper. No current descriptor lookup during finalization."""
+    previous = signal.getsignal(signal.SIGTERM)
+
+    def terminate(signum, frame):
+        raise _Termination
+
+    signal.signal(signal.SIGTERM, terminate)
+    try:
+        arguments = sys.argv[1:] if arguments is None else arguments
+        if len(arguments) != 3:
+            raise api.APIError("Codex private launch arguments differ")
+        selected, directory, requested = arguments
+        path = registration.selected_file(selected)
+        cwd = Path(directory)
+        if not cwd.is_absolute() or cwd.resolve() != cwd:
+            raise api.APIError("Codex private launch directory differs")
+        if os.environ.get(registration.REGISTRATION) != str(path):
+            raise api.APIError("Codex selected-file context differs")
+        from .. import HARNESSES
+
+        return run(
+            Target(path, cwd),
+            cwd,
+            dict(os.environ),
+            session_id(requested) if requested else None,
+            HARNESSES,
+        )
+    except KeyboardInterrupt:
+        return 130
+    except _Termination:
+        return 143
+    except (GitHarnessError, api.APIError, OSError, ValueError, RuntimeError, psutil.Error):
+        print("git-harness: Codex owned launch refused or failed", file=sys.stderr)
+        return int(ExitCode.UNCERTAIN)
+    finally:
+        signal.signal(signal.SIGTERM, previous)
