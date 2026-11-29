@@ -1,0 +1,57 @@
+---
+id: TASK-026
+title: Implement Antigravity CLI interactive-session adapter
+role: developer
+review_role: reviewer
+developer: null
+reviewer: null
+priority: 1
+specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006", "git-harness/FEATURE-011"]
+depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
+---
+
+# Implement Antigravity CLI interactive-session adapter
+
+## Authorization and objective
+
+PLANNED ONLY. Do not start implementation until owner approval of CHANGE-010 and
+manager assignment. Specification preparation is not implementation approval.
+Pi TASK-014 remains active. Proposed requirements:
+[CHANGE-010](../../../../specs/changes/CHANGE-010-antigravity-cli/CHANGE.md) and
+[FEATURE-012](../../../../specs/changes/CHANGE-010-antigravity-cli/FEATURE-012.md).
+
+Implement `antigravity` for real existing interactive `agy` sessions in tmux and
+ordinary terminal windows. Use works/ for product code/commands and
+probes/TASK-026/ for reproducible evidence. No replacement ACP/headless session
+or new agent launch during message/check.
+
+## Acceptance criteria
+
+- [ ] Verify and pin the actual standalone CLI/artifact, existing-session
+  identity/control, hook timing/shutdown, history format/import and mock endpoint
+  mechanisms. Report concrete unavailable interfaces before scope expansion.
+- [ ] Implement the existing Harness methods in harnesses/antigravity/adapter.py;
+  keep native config/lifecycle/history/transport resources inside that package.
+  Add only generic registration/choice data required for the fifth harness.
+- [ ] Installed config preserves user hooks/settings and configured GIT DIR/FILE.
+  Register a user-launched existing TUI; check/message/--from, watcher/timer,
+  sync/run/resume/stop composition reaches that exact conversation. Verify both
+  tmux and ordinary-terminal delivery; no new conversation for message.
+- [ ] Verify idle wake, busy behavior and refusal of unsafe terminal submission
+  during partial input/approval, without rejecting a verified safe native queue.
+  Verify immutable original-owner cleanup and uncertainty/no retry. Do not equate loop Stop with
+  native exit without proof or make optional activation ownership universal.
+- [ ] Verify actual native export/import/readback/recovery/reuse and receiving
+  ordered prior context plus a completed new turn. Preserve exact native and
+  canonical prefixes; readable transcript alone does not prove native import.
+- [ ] Add isolated portable tests and current-runtime pinned native acceptance
+  using local fixed mocks/private Linux Docker, no user instances or paid model
+  resources. Run normal build/package checks and preserve reference licenses.
+- [ ] Document exact platform/version/mode support, setup and limitations; submit
+  to the original reviewer. TASK-015 owns the eight new cross-harness routes and
+  full twenty-route matrix; TASK-018 owns hosted gates, not adapter acceptance.
+
+## Execution and review
+
+Record execution, limitations and independent findings here after assignment.
+Existing task IDs, accepted evidence and archive history remain unchanged.
