@@ -2,140 +2,91 @@
 
 ## CURRENT — 2026-11-29
 
-TASK-012 Claude is the sole active implementation, resumed by manager/1 after
-TASK-011 independent acceptance cb2ca37 and specification sync347dfa7.
-TASK-003 is already accepted. Historical bootstrap/rename STOP instructions below
-are superseded. Native communication was verified again with manager/1.
+Identity developer/1, launch /Users/neprel/W/Dev/N/git-harness/agents/developer/1.
+Current thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified native thread
+01a21d03-2e07-7d80-91ac-a4ee0cfc3481; original reviewer restarted verified thread
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native communication verified; bootstrap STOP
+below is historical. No new agents/threads or tmux coordination injection.
 
-Launch path: agents/developer/1/ in /Users/neprel/W/Dev/N/git-harness.
-Developer thread: 01a21d03-3f19-7911-80e5-44e8b2cc77cd.
-Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
-Current reviewer thread: 01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
+TASK-012 Claude is sole implementation, stays tasks/work/developer/1/TASK-012.md.
+TASK-003 accepted; TASK-018 open. Follow current FEATURE-008/003/005/006, approved
+optional CHANGE-004 and legacy clarification624ec63 (universal no-missed-End/ABA
+proof is not prerequisite). One owned child/requestedSID/original in-memoryreceipt
+controls guarded sync then stop at actual child OS exit. Unpaired End has no
+cleanup authority. Current owner/profile/SID/foreground/exactinput guards remain.
 
-TASK-012 current product: public Claude bridgec1c595d is source-accepted50b8390.
-All actual methods delegate existing managed components; installed helper uses
-actual HARNESSES. Runtime support/test versions remain unadvertised, own identity
-environment is declared.2339 each Mac3.13/offline LinuxARM3.12,81 runtime artifact
-parity,29dist+8 public installed checks pass (public-bridge-verification.json).
-Private presentationb46cb2b accepted3cd3a9c, supervisor3153833 accepted953ea0b,
-generic tmuxa8a749f/812989e accepted0dd3354. Earlier source20c7586 remains history.
+Current product sourcee1f7e752abe6dd19b030bbbceecc90903678bfc7; SOURCE accepted
+2c450df.82 exact source/wheel/sdist runtime files; current wheel45be345d591945a91898aa95be26684e59d8a2dc4a2553402957f0d13e14c14d,
+sdist28d03805d3ce1b4d5f2ac1064abd6a15cbf781ab965004451825de7d03fe4bd5.
+2412 each Mac3.13/offlineLinux3.12,7native excluded, actualbranches85.5528/85.7035,
+44focused/Ruff/format/workflows/build29dist+8public cleanwheel pass. Evidence
+import-activity-verification.json/implementation.md. Publiccaps/testversions empty
+pending native import acceptance/final composition; do not advertise WRITE_HISTORY.
 
-Actual Core cases: first2c34751 failed at early missing publication (qualified
-9ecfbc8), preserved. Second exactb1b35/aabfdae executed ONCE into
-native-owned-core295-publication, FAILED after successful registration.15 actual
-public views availableTrue/unknown/safeFalse (owned input cannot compare exactly).
-Cached startup_pending_error is historical, not final cause. Raw Core/owners/
-knownPID metadata retained;30screens/HTTP-model0/no timer/message/resume/clear.
-Lastscreen14.5301s; forcedcleanup0.4687s/knownremaining[], export0 before rm0;
-no normal helper/native exit observed. Offline matcher accepts last3 raw prompts,
-so unresolved cause is an earlier OS/foreground/geometry/stability observation.
-Do not guess or relax guards. See native-owned-core295-publication-findings.md
-and raw manifest. Original reviewer assessment needed. No native execution scope
-is outstanding after this second failed case; no automatic retry. Product/public
-caps unchanged. Next source diagnosis may use raw/literal Python OS reproduction,
-with no Claude/model invocation or broader framework. Basic import still open.
+Accepted components: publicbridgec1c595d/50b8390; generic explicit tmuxa8a749f+
+812989e/0dd3354; presentationb46cb2b/3cd3a9c; supervisor3153833/953ea0b; common
+Linux foreground4268859/7587ead (knownPID/proc/device/pgrp proof outside receiver
+TTY); cursor geometryb89b6c1/5df263f (known0/1 drawingflag, strictgeometrycoords).
+Originalreceipt/nativeguards unchanged. Four early actual ordinaryCore failures
+remain immutable. Latest full finite ordinary actualcase1c271c4 independently
+accepted6787599: freshUnicode/commondelivery/unsentbusyrefusal/exact2models/sync2/
+normalfreshCore0/timerfinalizer/prefix/coldsameSIDnewlabelcapturedhome/clearnewSID/
+oldSIDrefusal5/normalresumeCore0/sourceprefix. No forcedcleanup, known[], copy0
+before rm0. Do not repeat ordinary native case. Reusable current-runtime ordinary
+gate80f9efa SOURCE accepted80c9b4d, partialmanifest/docs leave nativeadmission/
+busyqueue/nested/routes/import open; promoted gate itself not native-replayed.
 
-Common Linux foreground defect bb414b3 independently verified86c0db6: observer
-outside recipient TTY gets ENOTTY; actual old common foregroundFalse while literal
-child/kernel foregroundTrue. Manager SOURCE implementation authorized. Minimal
-known-PID proc-stat/device/pgrp/tpgid/birth/ancestry/stability correction prepared;
-source4268859:126 focused and2365 Mac+2365 offline LinuxARM pass;81 source/
-wheel27611ebb/sdist parity/29dist+8 public installed checks pass. New installed
-literalPTY foregroundTrue vs oldFalse, observerioctl stillENOTTY25. No native
-client. See foreground-product-verification.json; original reviewer SOURCE
-correction assessment next. No additional
-Claude/model scope. See foreground-product-plan.md. Runtime capabilities empty;
-no claim all later Claude geometry/visibility/stability predicates pass.
+R1 fresh import SOURCE refusal closed2c450df after design8eed8e3: ownerless branch
+validates captured origin/layout/sidecar/SEALED FULLprefix plus two stable protected
+native publication snapshots and knownmatchingSID PID/birth/domain/cwd/pin checks.
+Live=>active; malformed/foreign/changed/unknown=>unknown; exactknownabsence=>offline
+at observation only. No cache after extension, sidecar-aloneFalse, census, native
+probe/list command, store/API/commonpolicy/ownedguard change. Existing common
+retained/current/checkpoint references are still checked separately.
 
-R1 basic common import inactivity remains OPEN in TASK-012, not TASK-015. Fresh
-projection has owner=None and probe unknown; common sync safely leaves import
-unresolved. Sidecar/collision/missing PID/hash is not inactivity proof. Static
-unverified build now returns Unsupported before materialization (R2closed).
-See import-inactivity-source-assessment.md and public-bridge-review/review.md.
-Static pinned blob extraction in native-publication-static is native0/container
-never started; no complete publication/lifetime guarantee is established yet.
+REMAINING nativeIMPORT proof: fixture0d3c74c preflight9546de0; manager ONEscope used
+ONCE in native-imported-core295, FAILED8aacb34/count4b2f1b3, independentlyqualified
+1a994f9. PUBLICwriteB/offline/commonrecover+SAMEreuse pass; actualTUIshowsimported
+priorcontext. No modelHTTP/ownedviews/newturn/normalfinalizer reached. Basefixture
+wrongly expected launchSIDNone when no previousdescriptor, despite actualcommon
+mapped B requested. Rawparent69/helper84/birth/boot/harness/previousnull/SIDB retained;
+16metadata15screens15rawhashes. Forcedcleanup.63981known[]/copy0beforerm0.
+See native-imported-core295-findings.md; no product defect inferred/no automaticretry.
 
-Use current FEATURE-008 and applicable approved CHANGE-004. Current legacy
-clarification624ec63: optional004 remains optional; universal no-missed-End/ABA
-proof is not a legacy prerequisite. One owned Claude child/requested SID/original
-in-memory returned receipt controls guarded sync then stop at owned child exit.
-Unpaired End has no authority; no newest-label adoption/store/backend/common API.
-Preserve actual current SID/owner/foreground/input and no known-retired revival.
-Native Claude ONLY in fresh private unmounted Linux Docker with mandatory positive
-child syscall audit and IPv4/IPv6/DNS denial/local mocks. Never host help/version,
-owner profiles or paid inference. No new agents/threads. TASK-018 stays open.
-Preserve owner AGENTS.md and root LICENSE; never stage them.
+CURRENT exact SOURCEdelta c305e38 under originalreviewer preflight:
+import-launch-sid-correction.md/bindings.json. Basegetter preservesordinary
+previousSID-or-None; ImportedScenario expected B fixed from actualPUBLICwrite+
+commonadmission BEFORElaunch, refusesmissingcandidate/previousdescriptor. Other
+boot/parent/helper/birth/previous/harness guards unchanged.86fakes/Ruffformat pass,
+7actualrawSHA regression cases. Initial mutableboot fake failure retained/fixed.
+No product/fullsuite/Native0 repeat; SOURCEbindings explicitly link prior82 installed
+Native0. Manager approves ONEconditional SAMEIMPORT-only case AFTERoriginal
+failure qualification+EXACTdelta clearance. NO execution until that clearance.
 
-Common foreground correction4268859/evidencea503f35 is now independently
-accepted7587ead. Minimal test-only observer source is prepared for exact original
-reviewer preflight; see probes/TASK-012/owned-probe-observer-preflight.md.
-53 source/driver/observer fakes pass. owned-installed-native0-observer verifies81
-exact installed runtime files and synthetic observer smoke; native attempts0,
-container removed. Driver now pins source426/wheel276; observer outside product.
-No native scope is cleared yet. Same finite two views/one USER+one TITLE/two calls,
-one fresh1h timer/85+<=5TOTAL90/audit103/exec115. Cursor guard unchanged.
+Current driver run-import-native.py38b054c8, basecontroller3b0b1592,
+importcontroller7defd479, importprobe797e0a1d, observer067ec8a5, wirebc06f797,
+support5cea7d4e/sourcee1/wheel45be/image456. Native2.1.295 ARMglibc binarycfb9dc13,
+Node22.19 unchanged. One importedB TUI/ONEnewUSER+<=1knownTITLE/max2fixedcalls,
+85protocol+<=5cleanupTOTAL90/audit103exec115. Explicitfile-only sourceA/canonical
+checkpoint fixture(no ownedsource/nativeprocess), PUBLICwriteB+pendingcandidate,
+actualcommonCLI recover/admit/readback/reuse; actualCore capturedhome despitewrong
+ambientprofile; ownerlessBnotFalse whileactive; orderedreceivingpriorcontext/new
+reply; native/canonicalprefix+2; normaloriginalfinalizer/postexitreuse. No ordinary
+pair/timer/receiverloop, newsourcebackend/registry/nativefact/resultpatch.
 
-Third actualCorecase native-owned-core295-observer executed ONCE after exact
-b834398 preflight/manager scope. FAILED readiness timeout after successfulregister:
-14 publicunknown/safeFalse, all14foregroundTrue, rawgeometry120/40/2/37/cursorflag0
-returnsNone before internalcapture. Observererrors[]. No model/HTTP/timer/message/
-resume/clear; forcedcleanup.48751s/known[]/copy0 before rm0.29screens/30metadata/
-61verifiedraw hashes retained. See native-owned-core295-observer-findings.md.
-No native scope remains; original reviewer evidence assessment next. Currentguard
-unchanged, laterpredicates/import/task/capsOPEN. Earlier prepared/preflight status
-above is historical; conditional scope is consumed.
+Native Claude/Codex ONLY fresh private UNMOUNTED LinuxARM Docker, fixedmock,
+positivechildsyscallaudit+IPv4IPv6DNSdenial, ordinaryconsent/rejectingproxy. Never
+host native help/version/profile/history/auth, paid inference or auth/trust bypass.
+Image sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a.
+Driver default Native0; actual needs explicit --execute-native + fresh unique
+outputdirectory. Always export partial /evidence BEFORE rm; preserve ANY outcome,
+qualified omissions/knownPIDcleanup; no automatic retry. No current native running.
 
-Minimal cursor drawing correctionb89b6c1 prepared under manager scope, physical
-flag0/1 known, strict geometry/coords and other guards unchanged.62focused20new;
-2385each Mac3.13/offlineLinux3.12/85+branches;29dist+8publicwheel/81exact pass,
-wheel3079e68d/sdist50b7760b. cursor-geometry-verification.json/plan document scope.
-Original SOURCE review requested; no native execution until review/freshscope.
-
-Correctedcursor SOURCE accepted5df263f, fixture54a0138. ONE actualcase
-native-owned-core295-cursor FAILED after coldresume. Fresh publicsafeidle/unsent&busy
-refusal/Unicodecommonmessage/exact2models/sync2events/normalCore0/timerstop/prefix
-verified. SameSIDcoldresume/newlabel/originalhome/nativepayloadreply/safeTrue reached,
-then bareassertion beforeclear. Literal multiline payload in nativepane is false
-because continuation indent2; concrete fixtureoracle defect, no recordedtraceback.
-41metadata/90rawhashesverified; resumedforcedcleanup.50477s/known[]/copy0beforerm0.
-See native-owned-core295-cursor-findings.md. Originalreviewer qualification next;
-propose only testoracle fix. No native scope remains. Import/fulltask/capsOPEN.
-
-Latest actualCore native-owned-core295-resume-oracle PASSED finitecase after
-ad6194a/edc2e96 +managerONEscope. Freshdelivery/unsentbusyrefusals/2fixedrequests/
-sync2events/normalfreshCore0/timerstop/prefix, coldresume sameSID/newlabel/original
-home/native+canonicalhistory, cleardifferentSID/oldSIDunknownrefusal5/originallabel,
-normalresumeCore0/prefixsourceSID all pass. No forcedcleanup/known[]/copy0before
-rm0; auditdenials pass/observererrors[]/48screens49metadata109rawverified.
-See native-owned-core295-resume-oracle-findings.md. Originalreviewer assessment
-next; no native scope remains. Four earlierfailedbundles remainunchanged.
-R1freshimport inactivity/fulltask/capabilities/TASK018 remainOPEN.
-
-Ordinary current-runtime gate80f9efa source accepted80c9b4d; finiteactualcase
-1c271c4 evidence independentlyaccepted6787599. No more ordinarynative replay.
-Sourcechoice8eed8e3+manager approves minimal freshimport known-reference probe.
-Implemented producte1f7e75: sealedFULLprefix/capturedhome/sidecar plus repeated
-protectednativepublication snapshots/knownPIDbirth checks; liveactive, uncertainty
-unknown, exactknownabsenceinactiveatobservation. No newstore/API/commonpolicy/
-census/native.44focused incl actualcommonCLI promotion/reuse/uncertain/recoverSAME
-candidate pass.2412eachMac3.13/offlineLinux3.12,7nativedeselected,85+branches,
-Ruff/format/build29dist+8cleanwheel/82exactruntimefiles pass. Currentwheel45be345d,
-sdist28d03805. import-activity-implementation.md/verification.json contain evidence.
-Original SOURCE assessment requested; freshnativeimport/resume still needs concrete
-scope after sourceacceptance. Publiccaps empty/fulltaskR1nativeproof/018OPEN.
-
-CURRENT remaining native scope SOURCE: boundedfreshimport e1f7e75 accepted2c450df.
-FiniteIMPORT-only fixture0d3c74c submittedoriginalreviewer for exactpreflight:
-import-native-objective.md. Explicitfile-only sourceA/canonicalcheckpoint seed,
-PUBLICwriteHistoryB+pendingcandidate, actualcommonCLI recover/admit/readback/reuse,
-ONEimportedBTUI/newUSER+atmost1knowntitle(max2fixedcalls), orderedpriorcontext/newreply,
-prefix/normaloriginalfinalizer/postexitreuse. No sourceowner/server/registryfacts
-patch, ordinarypair/timer/nativeyet.79fakes/Ruffformat/FINALNative0stage82exact
-installedorigin/removal pass. Driver38b054c8/importprobe797e0a1d/importcontroller
-ec9ba56a/baseb638e3ee/observer067e/wirebc06f797, support5cea7d4e/sourcee1/wheel45be/
-image456.85protocol+<=5cleanupTOTAL90/audit103exec115. Exactreview+managerONEscope
-needed; no native execution authorized yet. Prior stages native0 truth preserved.
-Task remainswork/caps empty/fulltask015routes018open. No more ordinarynative loops.
+Owner root AGENTS.md/LICENSE are modified UNSTAGED: preserve, never stage. Explicit
+git add paths only. Product commands from works/ using uv; no publish/push/merge/
+tag or current-spec changes. Probes in probes/TASK-012. Only generated __pycache__
+may remain untracked. Update task before native peer notification. Do not move
+whole task to review until all criteria and final native import/composition verified.
 
 ## Historical handoff records
 
