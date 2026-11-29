@@ -2,6 +2,33 @@
 
 ## CURRENT — 2026-11-29
 
+LATEST originalreviewer acceptsqualifiedA observations in partial-A-review.md;
+overallr2 stillFAIL atdriver0.4echo. Managerauthorizes prepareonlyremaining1B/
+1fixedMAIN3/zeroAUX/no timer usingunchangedexportedA/samepaths. New remaining-b-
+preflight.md +3drivers+frozenfixture/hash prepared,43sourcefakepass. Exactcopied
+Coremetadata/nativebytes checked; actualCore mustproveoldAended—no proof/index/
+context rewrite. BCore restore/reuse/run/orderedcontext+exact2suffix/finalizer.
+Quit waitsboundednewactualecho; unknowngetsnoEnter/retyping. Product2eda79b/
+wheel9f282fef2593bothcohorts unchanged. Originalreviewer exactpreflight then new
+managerONEscope required; no B/native launch yet. Preserve allfailedbundles.
+
+
+ONE result-r2 invocation endedFAIL at controller /quit echoassert afterreload;
+not whole-case pass. ActualA registered,2exactfixedMAIN requests/no rejections,
+Core idle/busy messagesUNCERTAIN asrequired, canonical4events, sameowner/SID/
+newendpoint+timer preserved acrossreload. Firstquit typing echo notobserved;
+cleanup laternormalquit exit0/reaped/no forcedkill. Bnotlaunched/thirdcallunused.
+Evidence result-r2 exported/containerremoved; no autoretry. AssesspartialA and
+remainingB objective with originalreviewer; scopeconsumed/caps stillunclaimed.
+
+
+NOW exact9477dc4 titled-startup preflight independently PASS; manager explicitly
+ONE fresh result-r2 invocation authorized, exact9f282fef wheel/2eda79b source.
+Frozen2sequentialinteractiveTUIs/max3fixedMAIN/zeroAUX/one3600timer/privateLinux
+Docker; no auto-rerun/host/paid/additionalNative. Both priorfailedbundles intact.
+Exportsuccess/partialfailure+cleanup then originalreviewer; no caps/task acceptance.
+
+
 LATEST2eda79b startupsource independently PASS.2593Mac+2593offlineLinuxARM
 installedwheel/8nativeexcluded each, actualbranches85.2599814/85.3992572,
 29distribution/45cleanwheel/91exactfiles/Ruff226+42driverfakes pass. Newartifacts
