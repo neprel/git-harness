@@ -103,9 +103,8 @@ def main(argv=None):
         if os.environ.get(REGISTRATION) != str(target):
             raise supervisor.OwnedUnknown("Claude helper target selection changed")
         from .. import HARNESSES
-        from .managed import ManagedAdapter
 
-        adapters = {**HARNESSES, "claude": ManagedAdapter()}
+        adapters = HARNESSES
         return supervisor.supervise(
             Target(target, cwd),
             cwd,

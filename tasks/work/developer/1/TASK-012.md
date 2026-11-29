@@ -556,3 +556,17 @@ publication/readback, but collision scanisnotliveinactivity; existingmetadata
 provesknowninteractivePID only. No retainedcompletepublicationordering forother
 supportedwriters established. Do not deriveFalsefromsidecar/missingPID alone.
 No newstore/census/API/epoch proposed. Freshownedpath work remainsindependent.
+
+### Reviewed source correction and public method bridge
+
+Original reviewer assessment400f42e/04c7f2c confirms63Mac/63Linux and package gates,
+but does not clear source20c7586 for public/native promotion because the private
+static verifier exception escapes. Corrected candidate returns Unsupported before
+materialization. Real common CLI regression exits4 and aborts import cleanly.
+Public Adapter now delegates to existing managed operations, with empty advertised
+support and only its two identity variables declared. Installed helper uses the
+actual HARNESSES registry, without substitution.54 focused checks pass, including
+actual public configure/history/delivery and common unknown-import regression.
+[Inactivity source assessment](../../../../probes/TASK-012/import-inactivity-source-assessment.md)
+records exact missing publication guarantee and bounded alternatives; no new
+native run/negative absence claim/backend/API. Full candidate gates follow.

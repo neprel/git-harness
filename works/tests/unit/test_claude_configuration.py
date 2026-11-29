@@ -10,6 +10,7 @@ import pytest
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import ConfigureRequest
 from git_harness.harnesses.claude import configuration, hooks
+from git_harness.harnesses.claude.adapter import Adapter
 from git_harness.invocation import installed_invocation
 
 pytestmark = pytest.mark.unit
@@ -33,32 +34,32 @@ def test_selective_merge_idempotence_and_managed_upgrade(workspace):
         "hooks": {"Other": [1], "SessionStart": [{"matcher": "startup", "hooks": [old, user]}]},
     }
     path.write_text(json.dumps(original))
-    configuration.configure(req)
+    Adapter().configure(req)
     data = json.loads(path.read_text())
     assert data["model"] == "user-choice" and data["hooks"]["Other"] == [1]
     assert data["hooks"]["SessionStart"][0] == {"matcher": "startup", "hooks": [user]}
     assert len(data["hooks"]["SessionStart"]) == 2
     before = path.read_bytes(), path.stat().st_mtime_ns
-    configuration.configure(req)
+    Adapter().configure(req)
     assert (path.read_bytes(), path.stat().st_mtime_ns) == before
-    assert "direct native" in " ".join(configuration.configure(req).warnings).lower()
+    assert "direct native" in " ".join(Adapter().configure(req).warnings).lower()
 
 
 def test_dry_run_and_invalid_json_preserve_files(workspace):
     req = request(workspace)
     path = workspace.work / ".claude/settings.json"
-    configuration.configure(replace(req, dry_run=True))
+    Adapter().configure(replace(req, dry_run=True))
     assert not path.exists()
     path.parent.mkdir()
     path.write_text("{")
     with pytest.raises((GitHarnessError, ValueError)):
-        configuration.configure(req)
+        Adapter().configure(req)
     assert path.read_text() == "{"
 
 
 def test_installed_end_hook_cannot_adopt_or_modify_newer_registration(workspace):
     req = request(workspace)
-    configuration.configure(req)
+    Adapter().configure(req)
     data = json.loads((workspace.work / ".claude/settings.json").read_text())
     command = data["hooks"]["SessionEnd"][-1]["hooks"][0]["command"]
     target = workspace.work / "agent.json"

@@ -10,6 +10,7 @@ import pytest
 
 from git_harness.harnesses.base import Activity, DiscoverRequest, ProbeRequest, Unsupported
 from git_harness.harnesses.claude import launch, managed, read_context, supervisor
+from git_harness.harnesses.claude.adapter import Adapter
 from git_harness.harnesses.claude.composer import VisibleInput
 from git_harness.harnesses.claude.metadata import MetadataUnknown, Observation
 from git_harness.harnesses.claude.observation import NativeView
@@ -173,17 +174,15 @@ def test_existing_owned_discovery_requires_actual_native_ancestry(owned):
             "cwd": str(owned.native.launch_directory),
         },
     )
-    result = managed.ManagedAdapter().discover(request)
+    result = Adapter().discover(request)
     assert not isinstance(result, Unsupported) and result.session.owner == owned.owner
     assert isinstance(
-        managed.ManagedAdapter().discover(
+        Adapter().discover(
             replace(request, hook_payload={**request.hook_payload, "hook_event_name": "SessionEnd"})
         ),
         Unsupported,
     )
-    assert isinstance(
-        managed.ManagedAdapter().discover(replace(request, session_id="other")), Unsupported
-    )
+    assert isinstance(Adapter().discover(replace(request, session_id="other")), Unsupported)
 
 
 def test_context_cannot_be_mixed_with_another_sid_or_history_profile(owned):
@@ -203,7 +202,7 @@ def test_common_registration_delivery_uses_original_scope_and_exact_paste(owned,
     monkeypatch.setattr(session, "process_alive", lambda identity: True)
     for name in ("read_registration", "registered_owner", "native_session"):
         monkeypatch.setattr(managed, name, getattr(session, name))
-    adapter = managed.ManagedAdapter()
+    adapter = Adapter()
     native = replace(
         owned.native, endpoints={"tmux_socket": "/private/socket", "tmux_pane_id": "%7"}
     )
@@ -279,7 +278,7 @@ def test_history_wrapper_preserves_captured_origin_without_caller_profile(worksp
         ProjectionBoundary(1, 1, event.event_id),
         5,
     )
-    adapter = managed.ManagedAdapter()
+    adapter = Adapter()
     written = adapter.write_history(request)
     captured = read_context.home(written.session)
     monkeypatch.setenv("CLAUDE_CONFIG_DIR", "/wrong-sender-home")

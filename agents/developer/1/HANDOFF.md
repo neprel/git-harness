@@ -19,7 +19,11 @@ frozen20c7586;2338 Mac+2338 offline LinuxARM/81 runtime artifact parity/
 29 distribution+8 new installed checks pass. Original reviewer source review
 is next; reviewer found ownerless-import inactivity remains unknown in common
 inactive_import. Keep this limitation in TASK-012; no transcript/sidecar liveness
-claim. Public bridge must catch static OwnedUnknown before write. No native
+claim. Public bridge now catches static OwnedUnknown before write; actual public methods
+delegate to existing managed components and installed helper uses actual registry.
+54 focused checks pass; new whole/package gates pending. Source assessment
+probes/TASK-012/import-inactivity-source-assessment.md records missing complete
+publication/lifetime guarantee; no new inactive proof is claimed. No native
 authorization outstanding. See probes/TASK-012/
 owned-integration-plan.md and owned-integration-verification.json. Existing
 codec/storage/metadata checkpoint3be4786 evidence remains valid within its limits.

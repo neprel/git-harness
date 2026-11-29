@@ -238,7 +238,12 @@ class ManagedAdapter(Adapter):
         client = shutil.which("claude", path=request.environment.get("PATH", ""))
         if client is None:
             return Unsupported(Capability.WRITE_HISTORY, "Claude verified executable is missing")
-        supervisor.verify_client(client, budget.remaining())
+        try:
+            supervisor.verify_client(client, budget.remaining())
+        except supervisor.OwnedUnknown:
+            return Unsupported(
+                Capability.WRITE_HISTORY, "Claude executable or platform is unverified"
+            )
         result = storage.materialize(replace(request, timeout=budget.remaining()))
         native = replace(
             result.session,

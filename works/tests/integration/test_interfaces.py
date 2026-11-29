@@ -111,7 +111,7 @@ def test_new_command_and_harness_need_only_explicit_registry_entries(monkeypatch
     assert (Path.cwd() / ".gitignore").is_file()
 
 
-@pytest.mark.parametrize("name", ["claude", "opencode", "pi"])
+@pytest.mark.parametrize("name", ["opencode", "pi"])
 def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
     adapter = HARNESSES[name]
     assert isinstance(adapter, Harness)

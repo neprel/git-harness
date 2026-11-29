@@ -1,9 +1,8 @@
-"""claude adapter boundary. No native capabilities are verified in this foundation."""
+"""Claude installed operations candidate; runtime support awaits native verification."""
 
 from ...delivery import DeliveryResult
 from ..base import (
     Capabilities,
-    Capability,
     ConfigureRequest,
     ConfigureResult,
     DiscoverRequest,
@@ -21,34 +20,49 @@ from ..base import (
     WriteHistoryRequest,
     WriteHistoryResult,
 )
+from .launch import IDENTITY_ENVIRONMENT
 
 
 class Adapter:
     name = "claude"
-    capabilities = Capabilities()
+    capabilities = Capabilities(identity_environment=IDENTITY_ENVIRONMENT)
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
-        return Unsupported(Capability.DISCOVER, "claude discover is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().discover(request)
 
     def probe(self, request: ProbeRequest) -> ProbeResult | Unsupported:
-        return Unsupported(Capability.PROBE, "claude probe is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().probe(request)
 
     def launch(self, request: LaunchRequest) -> LaunchPlan | Unsupported:
-        return Unsupported(Capability.LAUNCH, "claude launch is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().launch(request)
 
     def send(self, request: SendRequest) -> DeliveryResult | Unsupported:
-        return Unsupported(Capability.SEND, "claude send is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().send(request)
 
     def read_history(
         self, request: ReadHistoryRequest
     ) -> ReadHistoryResult | MissingHistory | Unsupported:
-        return Unsupported(Capability.READ_HISTORY, "claude read_history is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().read_history(request)
 
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported:
-        return Unsupported(Capability.WRITE_HISTORY, "claude write_history is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().write_history(request)
 
     def configure(self, request: ConfigureRequest) -> ConfigureResult | Unsupported:
-        return Unsupported(Capability.CONFIGURE, "claude configure is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().configure(request)
 
     def configure_options(self) -> tuple[Option, ...]:
         return (
