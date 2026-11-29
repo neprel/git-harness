@@ -406,3 +406,50 @@ def test_enrolled_context_uses_its_exact_owner_and_cwd(sources, activation):
     assert len(restored) == 1 and restored[0].history_context == "opaque-enrolled-origin"
     assert restored[0].enrollment == binding.binding(target, data)
     assert session.native_session(target, data).history_context == "opaque-enrolled-origin"
+
+
+def test_retained_enrollment_refuses_context_from_another_valid_boot(activation, processes):
+    from git_harness import activation as binding
+
+    target, adapter, make_native = activation
+    native = replace(make_native(), history_context="original-enrolled-origin")
+    session.register(target, native, adapter, 2)
+    process = psutil.Process(native.owner.process.pid)
+    process.terminate()
+    process.wait(timeout=3)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    other = Adapter("other")
+    current = session.register(
+        target,
+        NativeSession(
+            "other",
+            "OTHER",
+            target.launch_directory,
+            owner=RuntimeOwner("", identity, "other-runtime"),
+        ),
+        other,
+        2,
+        adapters={adapter.name: adapter, other.name: other},
+    )
+    entries = session._proofs(target)
+    slot = entries[session._digest(current)]["native_contexts"][adapter.name]
+    assert slot["boot"] == native.invocation.key.boot
+    slot["boot"] = "os-boot-v1:" + (
+        "0" * 64 if native.invocation.key.boot[-64:] != "0" * 64 else "1" * 64
+    )
+    assert session.valid_boot_proof(slot["boot"])
+    session.atomic_json(
+        target.runtime_directory / "owners.json",
+        {
+            "version": 1,
+            "entries": entries,
+            "enrollments": [asdict(e) for e in binding.known_enrollments(target)],
+        },
+    )
+    with pytest.raises(GitHarnessError, match="boot differs"):
+        session.retained_native_sessions(target, adapter.name, native.session_id)
+    assert stop_workers(target, 1) == []
+    assert (
+        stop_workers(target, 1, expected_owner=session.registered_owner(target, current)[0]) == []
+    )

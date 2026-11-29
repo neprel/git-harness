@@ -255,6 +255,8 @@ def retained_native_sessions(
                 from .activation import runtime_owner
 
                 if runtime_owner(native.enrollment) == _context_owner(saved, context["owner"]):
+                    if context["boot"] != native.enrollment.owner.key.boot:
+                        raise invalid("captured native boot differs from retained enrollment")
                     if str(native.launch_directory) != context["launch_directory"]:
                         raise invalid("captured native directory differs from retained enrollment")
                     result[result.index(native)] = dataclass_replace(
