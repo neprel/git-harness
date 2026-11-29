@@ -2,12 +2,11 @@
 
 ## Current implementation state
 
-Priority TASK-025 fixes confirmed Claude supervisor HistoryStore(raw_mapping)
-construction: append accesses Environment.history_max_size and can raise
-AttributeError. Accepted native cases pre-synced and do not cover this suffix.
-Developer verified/submitted the fix with real common append regression; it is
-with the original reviewer. Returned corrections have priority; no native replay.
-Preserve TASK-012 acceptance/history.
+TASK-025 independently accepted at37beb40 (product5abbd3a): Claude supervisor
+and saved-route HistoryStore construction normalize the captured Environment.
+Real common finalizer regression proves unsynced suffix append, configured size
+limit, prefix/idempotency/error stop and original receipt; no native replay.
+TASK-012 acceptance and all historical evidence remain preserved.
 TASK-014 is active. Owner explicitly approved independently reviewed CHANGE-009
 on2026-11-29 (“подтверждаю”): optional ProbeRequest.registration_path after
 expected_input, default None, generic exact canonical Target forwarding only.
