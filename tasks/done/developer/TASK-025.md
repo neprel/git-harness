@@ -63,6 +63,20 @@ native-read error/actual stop, stale receipt refusal and real saved snapshot.
 actualbranches3558/4180=85.1196172%, Ruff/format224/workflows/build/29distribution
 checks pass.89exactsource/wheel/sdist files and5clean-wheel regressions pass.
 No native replay/inference; priorTASK012 evidence/rootownerfiles preserved.
-[Reproduction, commands and qualified evidence](../../../../probes/TASK-025/findings.md).
+[Reproduction, commands and qualified evidence](../../../probes/TASK-025/findings.md).
 Submitted to original reviewer/1; not self-approved. TASK014 checkpointacb3cba
 remains unfinished; proposedCHANGE009 is not implementation authorization.
+
+
+### Independent acceptance, reviewer/1
+
+ACCEPT product5abbd3a. Reproducedbeforefix2fail/3pass; realappendAttributeError and
+invalidsavedroute environment confirmed. Independent2513Macportable/8nativeexcluded,
+32offlineLinuxARMfocused,5cleanwheel regressions/29distribution/89exactGit-wheel-
+sdist pass; actualbranches3558/4180=85.1196%. Ruff224format pass; unchangedworkflow
+source/priorindependentlint andexecutorcheck verified. [Review/raw](../../../probes/TASK-025/reviewer/review.md).
+TwoexistingEnvironment.from_environ conversions fixcapturedsize semantics while
+rawmapping/originalreceipt/stopfinally guards remain. Actualrealstore/sync/codec
+unsyncedsuffix/prefix/rotation/repeat/disabled/error/staleowner/savedroute checked.
+No reviewer productedit/native/modelreplay. Move tasks/done/developer/; preserve
+TASK012history,ownerAGENTS/LICENSE,unfinishedPi/CHANGE009separate scope.

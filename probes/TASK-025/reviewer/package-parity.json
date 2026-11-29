@@ -1,0 +1,9 @@
+{
+  "revision": "5abbd3adb72a20ca40e2e1143214bc5ca1576b36",
+  "runtime_files_exact_Git_wheel_sdist": 89,
+  "artifact_sha256": {
+    "git_harness-0.1.0-py3-none-any.whl": "66cdf592189a7a9db706d6a3e390526cd6250620c73e331412c41f11dbc8bf12",
+    "git_harness-0.1.0.tar.gz": "7de2a93d6d0ca90e498f42c200abdadfd43f59afe7004319b76aa46350c1e7e8"
+  },
+  "reviewer_native_invocations": 0
+}
