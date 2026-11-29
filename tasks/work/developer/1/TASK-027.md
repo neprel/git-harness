@@ -106,3 +106,16 @@ ordinarySessionEnd pairing/order needsverification. Actualchanneltranscript meta
 serialization also unverified (currentcodec skipsisMeta)—no codecchangeassumed.
 Originalreviewer/manager assessment before productcode; no deps/commonAPIchanged.
 
+
+
+## Bootstrap/binding source assessment — reviewer/1
+
+Exact8925500 normalmockcandidate source-supported; pinnedPOST/feature/policyparsers
+independentlychecked inUNSTARTEDimage,0native. OfficialcustomCA supportsminimal
+privatecanonicalTLSfixture withverification/normalresponses, notrealentitlement
+orproductnetworkconstraint. [Assessment](../../../../probes/TASK-027/bootstrap-binding-assessment-review.md).
+Samechildstdio+localHTTP/parentmetadata/ownedreceipt planfits008/no commonAPIgap.
+DirectSessionEnd-MCPordering/pairing unresolved; EOFnotquit. isMeta persistence
+riskunconfirmed/no codecchange. Nextboundedprobes portableMCP/identity/config/
+uncertainty/TLS proof, productimplementation onlyaftermangerscope; exactnative
+preflight+separatemanager authorization later.012/025preserved;no native/modelscope.
