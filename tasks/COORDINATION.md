@@ -17,7 +17,7 @@ unfinished checkpoints, not parallel active implementations.
 | TASK-024 | Accepted2594f22 | stop --gc interface confirmed by owner; CHANGE-005 archived |
 | TASK-006 | Acceptedbfedb37 |1757 independent macOS/Linux checks; own-log rename verified |
 | TASK-011 | Accepted cb2ca37 | Full composition, reusable tests and final package verified; CHANGE-008 synchronized and archived |
-| TASK-012 | Active | Resume existing private components; complete verified lifecycle, delivery and native history acceptance |
+| TASK-012 | Final closure | Ordinary Core and IMPORT-only native evidence independently accepted; finalize current tests, documented Linux ARM 2.1.295 support and package for whole-task review |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
 | TASK-014 | Unfinished checkpoint | Native activation, admission and live leaf/writer proof |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
