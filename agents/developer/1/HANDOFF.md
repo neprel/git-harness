@@ -2,6 +2,17 @@
 
 ## CURRENT — 2026-11-29
 
+LATEST nativepreflight P1-P3 corrected:42sourcefake pass. Nonblocking bounded
+reap, per-view failure isolation/partialTTY/report, primary/export timeout streams,
+actual captured timer PIDbirth end;125swork+15scleanup/150saudit/180souterexec.
+Exact ordered3MAIN bodies checked beforefixedreplies, no substringoracle; exact
+canonicalprefix/B2suffix/source and normalfinalizer. Installedsitepackages/loaded
+modulepaths/all91wheelbytes +frozenactive resources verified beforeclients.
+Trace installed-core-preflight-corrections.md. Return exactfrozenrevision original
+reviewer; Native stillnotcleared, no paid/client/SDK execution. Productdbe827e/
+2568bothcohorts/package evidence unchanged; no repeating completed cases.
+
+
 Preflight revision after8ea25a2: exact modelport-only trace check, export timeout
 cannot skip container removal, inner partialexport error retains failedreport.
 Sourcefake10passes incl fakeDocker exporttimeout cleanup; updatedfrozenhashes.

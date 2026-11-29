@@ -77,9 +77,11 @@ Exactly two TUI roots, at most three successful fixed MAIN requests, zero AUX,
 zero external/provider-auth calls. Provider rejects an unexpected route, malformed
 request or fourth request; any rejection is failure. One provider instance and
 three fixed text steps, no tools/retries. One never-firing timer. No extra native
-version/help/print/SDK loops. Total inner experiment deadline 150 seconds; each
-registration/reload/readiness phase 20 seconds, each Core operation 5 seconds,
-each native normal exit 10 seconds. Outer container deadline 180 seconds.
+version/help/print/SDK loops. Controller work deadline125seconds, separate shared cleanup15seconds; each
+registration/reload/readiness phase 20 seconds, each Core operation5seconds capped by the remaining phase budget,
+each native normal exit 10 seconds. Audited client timeout150seconds; outer Docker execution180seconds. Setup
+commands/git30seconds each, offline install60seconds, evidence export30seconds,
+removal and removal check30seconds each. These bounds are separate and explicit.
 
 Reuse private Docker network-none/no mounts, resource/PID limits, no-new-privileges,
 positive strace child audit and actual child IPv4/IPv6/DNS denial checks. Enable
@@ -113,13 +115,25 @@ Source-only check from works/:
 uv run --locked pytest -q --no-cov ../probes/TASK-014/test_installed_core_controller.py
 ```
 
-Ten checks pass in controller-source-fake-cleanup-final.log. They run private Python
+Forty-two checks pass in controller-preflight-corrected-final.log. They run private Python
 PTYs only, verify separate submission/normal exit and failed-case reap, parse all
 actual Core command arguments, and compile all exact entrypoints without running
-their bodies. A fake Docker transport additionally verifies an evidence-export
-timeout still removes/rechecks the owned container and cannot pass. Initial failed fixture log remains: missing test namespace imports
+their bodies. Additional checks reject the reviewer's reversed one-user substring case,
+wrong roles/newlines/duplicate/AUX bodies, changed canonical prefix/order/source,
+and changed installed resource/origin/wheel/metadata. Mocked non-reaping/error
+cases retain partialTTY/report and never use blocking wait. Captured timer process
+must be positively ended independently of worker records. Fake Docker primary
+and export timeouts preserve both partial streams/timeout commands and still
+remove/recheck the owned container without replacing the primary failure. Initial failed fixture log remains: missing test namespace imports
 and invalid bare duration strings; CLI durations corrected to 5s/3600s. No Node,
 Pi, SDK or provider is executed by these checks.
+
+P1-P3 corrections are traced in installed-core-preflight-corrections.md. Native
+entry verifies site-packages origin, loaded package paths and all91runtime bytes
+against the frozen wheel before any client. Host validates frozen resources,
+then the container rechecks active driver hashes. Unknown MAIN/AUX shape/order
+is rejected before a fixed response, not treated as receiving context. Canonical
+values and B suffix/source are checked before and after normal finalization.
 
 Final source cohort:2568Mac3.13+2568offlineLinuxARM3.12 installedwheel/8native
 excluded each; actual branches85.2093023/85.3488372,29distribution/45cleanwheel/

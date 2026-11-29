@@ -33,6 +33,17 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+LATEST nativepreflight P1-P3 corrected:42sourcefake pass. Nonblocking bounded
+reap, per-view failure isolation/partialTTY/report, primary/export timeout streams,
+actual captured timer PIDbirth end;125swork+15scleanup/150saudit/180souterexec.
+Exact ordered3MAIN bodies checked beforefixedreplies, no substringoracle; exact
+canonicalprefix/B2suffix/source and normalfinalizer. Installedsitepackages/loaded
+modulepaths/all91wheelbytes +frozenactive resources verified beforeclients.
+Trace installed-core-preflight-corrections.md. Return exactfrozenrevision original
+reviewer; Native stillnotcleared, no paid/client/SDK execution. Productdbe827e/
+2568bothcohorts/package evidence unchanged; no repeating completed cases.
+
+
 Preflight amendment:10sourcefake checks now include fake Docker export-timeout
 cleanup; exact model-port audit and partial-report export guarded. Updated hashes
 and concrete scripts resubmitted originalreviewer; no native execution/other

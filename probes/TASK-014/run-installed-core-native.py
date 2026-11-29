@@ -24,6 +24,11 @@ def main():
     assert destination.parent == probe and not destination.exists()
     destination.mkdir()
     (wheel,) = (product / "dist/task014-final-source").glob("*.whl")
+    frozen_file = probe / "installed-core-preflight-hashes.json"
+    frozen = json.loads(frozen_file.read_text())
+    for name, expected in frozen.items():
+        path = probe / name if name.endswith(".py") else wheel.parent / name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
     scripts = ("installed-core-controller.py", "installed-core-native.py")
     report = {
         "image": IMAGE,
@@ -32,12 +37,24 @@ def main():
             name: hashlib.sha256((probe / name).read_bytes()).hexdigest() for name in scripts
         },
         "launcher_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "frozen_manifest": frozen,
     }
     commands = []
     container = None
 
     def run(argv, timeout=30, check=True):
-        result = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        try:
+            result = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired as error:
+
+            def partial(value):
+                return value.decode(errors="replace") if isinstance(value, bytes) else value or ""
+
+            ordinal = len(commands)
+            (destination / f"timeout-{ordinal}.stdout").write_text(partial(error.stdout))
+            (destination / f"timeout-{ordinal}.stderr").write_text(partial(error.stderr))
+            commands.append({"argv": argv, "timeout": timeout, "partial_ordinal": ordinal})
+            raise
         commands.append({"argv": argv, "exit": result.returncode})
         if check and result.returncode:
             raise RuntimeError(result.stdout + result.stderr)
@@ -48,7 +65,10 @@ def main():
             archive = Path(temporary) / "source.tar"
             with tarfile.open(archive, "w") as tar:
                 tracked = subprocess.check_output(
-                    ["git", "ls-files", "works", ".github/workflows"], cwd=root, text=True
+                    ["git", "ls-files", "works", ".github/workflows"],
+                    cwd=root,
+                    text=True,
+                    timeout=30,
                 ).splitlines()
                 for name in tracked:
                     if (root / name).is_file():
@@ -103,6 +123,7 @@ def main():
             run(["docker", "cp", str(wheel), container + ":/tmp/" + wheel.name])
             for name in scripts:
                 run(["docker", "cp", str(probe / name), container + ":/tmp/" + name])
+            run(["docker", "cp", str(frozen_file), container + ":/tmp/" + frozen_file.name])
             installed = run(
                 [
                     "docker",
@@ -131,6 +152,8 @@ def main():
                     "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
                     "/workspace/works/.venv/bin/python",
                     "/tmp/installed-core-native.py",
+                    "/tmp/" + wheel.name,
+                    "/tmp/" + frozen_file.name,
                 ],
                 timeout=180,
                 check=False,

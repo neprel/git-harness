@@ -22,9 +22,15 @@ from git_harness.defaults import Environment
 from git_harness.delivery import DeliveryStatus, deliver
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.pi import native, read_context
-from git_harness.history import HistoryStore, SourceIdentity
-from git_harness.processes import read_workers
-from git_harness.session import native_session, read_registration, registered_owner, resolve_target
+from git_harness.history import EventKind, HistoryStore, SourceIdentity
+from git_harness.processes import ProcessIdentity, read_workers, stop_workers
+from git_harness.session import (
+    native_session,
+    process_alive,
+    read_registration,
+    registered_owner,
+    resolve_target,
+)
 
 OUT = Path("/evidence")
 SEED = "TASK014_INSTALLED_SEED 世界\nsecond line"
@@ -34,11 +40,49 @@ env = dict(os.environ)
 target = resolve_target(".", Path.cwd(), Environment.from_environ(env), create=True)
 store = HistoryStore(target, Environment.from_environ(env))
 report = {"actions": [], "views": [], "forced_kill": False}
-deadline = time.monotonic() + 150
+deadline = time.monotonic() + 125
+cleanup_deadline = None
+
+
+def phase_end():
+    return cleanup_deadline if cleanup_deadline is not None else deadline
+
+
+def budget(maximum):
+    remaining = phase_end() - time.monotonic()
+    if remaining <= 0:
+        raise TimeoutError("finite work/cleanup budget exhausted")
+    return min(maximum, remaining)
+
+
+def ended_timer(identity):
+    until = min(phase_end(), time.monotonic() + 3)
+    while time.monotonic() < until:
+        if process_alive(identity) is False:
+            return True
+        time.sleep(0.01)
+    return False
+
+
+def verify_history(before, after, sid):
+    assert after.events[: len(before.events)] == before.events
+    suffix = after.events[len(before.events) :]
+    assert len(suffix) == 2
+    assert [(str(event.role), event.content.text) for event in suffix] == [
+        ("user", NEW),
+        ("assistant", "TASK014_INSTALLED_REPLY_3"),
+    ]
+    assert all(
+        event.kind is EventKind.MESSAGE
+        and event.provenance.harness == "pi"
+        and event.provenance.session_id == sid
+        for event in suffix
+    )
+    assert after.source == SourceIdentity("pi", sid)
 
 
 def core(*arguments, expected=0):
-    result = subprocess.run(
+    result = run_process(
         [
             sys.executable,
             "-I",
@@ -53,7 +97,7 @@ def core(*arguments, expected=0):
         input="",
         capture_output=True,
         text=True,
-        timeout=7,
+        timeout=budget(5),
     )
     report["actions"].append(
         {
@@ -67,8 +111,23 @@ def core(*arguments, expected=0):
     return result.stdout
 
 
+def run_process(argv, **options):
+    try:
+        return subprocess.run(argv, **options)
+    except subprocess.TimeoutExpired as error:
+
+        def partial(value):
+            return value.decode(errors="replace") if isinstance(value, bytes) else value or ""
+
+        report["actions"].append(
+            {"timed_out": argv, "stdout": partial(error.stdout), "stderr": partial(error.stderr)}
+        )
+        raise
+
+
 class View:
     def __init__(self, name, argv):
+        budget(1)
         self.name, self.output, self.status = name, bytearray(), None
         self.trust_at, self.trusted = None, False
         self.pid, self.master = pty.fork()
@@ -79,7 +138,7 @@ class View:
         report["views"].append(self.record)
 
     def pump(self):
-        assert time.monotonic() < deadline, "total experiment deadline"
+        budget(1)
         if select.select([self.master], [], [], 0.02)[0]:
             try:
                 chunk = os.read(self.master, 65536)
@@ -112,7 +171,7 @@ class View:
                 self.status = status
 
     def wait(self, predicate, seconds=20):
-        until = min(deadline, time.monotonic() + seconds)
+        until = min(phase_end(), time.monotonic() + seconds)
         while time.monotonic() < until:
             self.pump()
             result = predicate()
@@ -135,30 +194,43 @@ class View:
 
     def quit(self):
         self.command("/quit")
-        until = min(deadline, time.monotonic() + 10)
+        until = min(phase_end(), time.monotonic() + 10)
         while self.status is None and time.monotonic() < until:
             self.pump()
         assert self.status is not None and os.waitstatus_to_exitcode(self.status) == 0
         self.record["normal_exit"] = True
 
     def close(self):
-        if self.status is None and "idle" in globals():
+        try:
+            if self.status is None and "idle" in globals():
+                try:
+                    observed = idle()
+                    if observed and observed[0].owner.process.pid == self.record.get("native_pid"):
+                        self.quit()
+                except Exception as error:
+                    self.record["cleanup_quit_error"] = repr(error)
+            if self.status is None:
+                report.update(result="failed", forced_kill=True)
+                # pty.fork created this unreaped child as its own session/group.
+                # Include only that owned group, including the foreground launcher.
+                with suppress(ProcessLookupError):
+                    os.killpg(self.pid, signal.SIGKILL)
+                until = min(phase_end(), time.monotonic() + 2)
+                while self.status is None and time.monotonic() < until:
+                    waited, status = os.waitpid(self.pid, os.WNOHANG)
+                    if waited:
+                        self.status = status
+                    else:
+                        time.sleep(0.01)
+                self.record["unreaped"] = self.status is None
+            self.record["exit"] = (
+                os.waitstatus_to_exitcode(self.status) if self.status is not None else None
+            )
+        finally:
             try:
-                observed = idle()
-                if observed and observed[0].owner.process.pid == self.record.get("native_pid"):
-                    self.quit()
-            except Exception as error:
-                self.record["cleanup_quit_error"] = repr(error)
-        if self.status is None:
-            report["forced_kill"] = True
-            # pty.fork created this unreaped child as its own session/group.
-            # Include only that owned group, including the foreground launcher.
-            with suppress(ProcessLookupError):
-                os.killpg(self.pid, signal.SIGKILL)
-            _, self.status = os.waitpid(self.pid, 0)
-        self.record["exit"] = os.waitstatus_to_exitcode(self.status)
-        (OUT / (self.name + "-tui.bin")).write_bytes(self.output)
-        os.close(self.master)
+                (OUT / (self.name + "-tui.bin")).write_bytes(self.output)
+            finally:
+                os.close(self.master)
 
 
 def state():
@@ -171,7 +243,7 @@ def state():
     if owner is None or alive is not True:
         return None
     session = native_session(target, data, owner)
-    result = HARNESSES["pi"].probe(ProbeRequest(session, 2, registration_path=target.path))
+    result = HARNESSES["pi"].probe(ProbeRequest(session, budget(2), registration_path=target.path))
     return (session, result) if result.available is True else None
 
 
@@ -192,7 +264,7 @@ try:
     original_endpoint = Path(initial.endpoints["socket"])
     wrong = replace(initial.owner, agent_id="different-owner")
     assert (
-        deliver(target, SEED, HARNESSES, 5, expected_owner=wrong).status
+        deliver(target, SEED, HARNESSES, budget(5), expected_owner=wrong).status
         is DeliveryStatus.UNAVAILABLE
     )
     core("message", SEED, expected=5)
@@ -200,7 +272,7 @@ try:
     busy = state()
     assert busy and busy[1].status == "busy" and busy[1].safe_queue
     # Leading slash is provided on stdin, preserving its literal spelling.
-    result = subprocess.run(
+    result = run_process(
         [
             sys.executable,
             "-I",
@@ -215,7 +287,7 @@ try:
         input=FOLLOWUP,
         text=True,
         capture_output=True,
-        timeout=7,
+        timeout=budget(5),
     )
     report["actions"].append({"busy-send-exit": result.returncode, "stderr": result.stderr})
     assert result.returncode == 5 and "uncertain" in result.stderr
@@ -233,6 +305,7 @@ try:
     workers = read_workers(target, "timers")
     assert len(workers) == 1 and workers[0]["status"] == "running"
     report["timer_before_reload"] = workers
+    timer_identity = ProcessIdentity(workers[0]["pid"], workers[0]["created_at"])
     a.command("/reload")
     reloaded, _ = a.wait(
         lambda: value if (value := idle()) and value[0].endpoints != initial.endpoints else None
@@ -244,7 +317,10 @@ try:
     a.quit()
     assert not Path(reloaded.endpoints["socket"]).exists()
     assert not any(worker["status"] == "running" for worker in read_workers(target, "timers"))
+    assert ended_timer(timer_identity), "captured timer PID/birth has not positively ended"
+    report["timer_process_ended"] = True
     snapshot = store.snapshot()
+    (OUT / "canonical-A.json").write_text(json.dumps(asdict(snapshot), default=str, indent=2))
     checkpoint_a = snapshot.sessions[SourceIdentity("pi", initial.session_id).key]
     file_a = read_context.decode(initial)["session_file"]
     raw_a = file_a.read_bytes()
@@ -292,8 +368,18 @@ try:
     settled = store.snapshot()
     core("sync", "--json")
     assert store.snapshot().revision == settled.revision
-    assert len(settled.events) == len(snapshot.events) + 2
+    verify_history(snapshot, settled, sid_b)
+    (OUT / "canonical-B-before-quit.json").write_text(
+        json.dumps(asdict(settled), default=str, indent=2)
+    )
     b.quit()
+    final = store.snapshot()
+    assert final.events == settled.events and final.source == SourceIdentity("pi", sid_b)
+    assert prefix_path.read_bytes().startswith(prefix)
+    assert file_a.with_suffix(".preserved").read_bytes() == raw_a
+    (OUT / "canonical-B-finalized.json").write_text(
+        json.dumps(asdict(final), default=str, indent=2)
+    )
     assert not Path(receiving.endpoints["socket"]).exists()
     (OUT / "B-native.jsonl").write_bytes(prefix_path.read_bytes())
     report.update(
@@ -311,7 +397,19 @@ except Exception as error:
 
     report.update(result="failed", error=repr(error), traceback=traceback.format_exc())
 finally:
+    cleanup_deadline = time.monotonic() + 15
     for view in reversed(views):
-        view.close()
+        try:
+            view.close()
+        except Exception as error:
+            report.update(result="failed")
+            view.record["cleanup_error"] = repr(error)
+    if "timer_identity" in globals() and process_alive(timer_identity) is not False:
+        try:
+            report["timer_failure_cleanup"] = stop_workers(
+                target, budget(3), timer=workers[0]["id"], agent_id=initial.owner.agent_id
+            )
+        except Exception as error:
+            report["timer_cleanup_error"] = repr(error)
     (OUT / "controller.json").write_text(json.dumps(report, indent=2, default=str) + "\n")
 raise SystemExit(0 if report.get("result") == "passed" and not report["forced_kill"] else 1)

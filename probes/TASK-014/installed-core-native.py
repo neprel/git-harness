@@ -31,8 +31,87 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def conversation(body):
+    assert isinstance(body, dict) and body.get("model") == "test" and body.get("stream") is True
+    assert isinstance(body.get("messages"), list)
+    result = []
+    for message in body["messages"]:
+        assert isinstance(message, dict)
+        role = message.get("role")
+        if role == "system":
+            continue
+        assert role in {"user", "assistant"}
+        content = message.get("content")
+        if isinstance(content, list):
+            assert content and all(
+                isinstance(part, dict)
+                and part.get("type") == "text"
+                and isinstance(part.get("text"), str)
+                for part in content
+            )
+            content = "".join(part["text"] for part in content)
+        assert isinstance(content, str)
+        result.append((role, content))
+    return result
+
+
+def verify_main(body, sequence):
+    expected = [
+        ("user", "TASK014_INSTALLED_SEED 世界\nsecond line"),
+        ("assistant", "TASK014_INSTALLED_REPLY_1"),
+        ("user", "/gh-literal TASK014_INSTALLED_FOLLOWUP"),
+        ("assistant", "TASK014_INSTALLED_REPLY_2"),
+        ("user", "TASK014_RESTORED_NEW_TURN"),
+    ]
+    assert sequence in {1, 2, 3}
+    assert conversation(body) == expected[: 2 * sequence - 1], (
+        "unexpected ordered MAIN conversation"
+    )
+
+
+def attest_install(wheel, expected_hash):
+    import zipfile
+    from importlib.metadata import distribution
+
+    import git_harness
+
+    assert digest(wheel) == expected_hash
+    dist = distribution("git-harness")
+    assert dist.version == "1.0.0"
+    installed = Path(dist.locate_file("git_harness/__init__.py")).resolve()
+    assert "site-packages" in installed.parts
+    assert Path(git_harness.__file__).resolve() == installed
+    root = installed.parent
+    loaded = {
+        name: str(Path(module.__file__).resolve())
+        for name, module in sys.modules.items()
+        if (name == "git_harness" or name.startswith("git_harness."))
+        and getattr(module, "__file__", None)
+    }
+    assert all(Path(path).is_relative_to(root) for path in loaded.values())
+    records = {}
+    with zipfile.ZipFile(wheel) as archive:
+        for name in archive.namelist():
+            if name.startswith("git_harness/") and name.endswith((".py", ".ts")):
+                raw = archive.read(name)
+                assert Path(dist.locate_file(name)).read_bytes() == raw, name
+                records[name] = hashlib.sha256(raw).hexdigest()
+    assert len(records) == 91
+    return {
+        "origin": str(installed),
+        "wheel_sha256": expected_hash,
+        "runtime_files": records,
+        "loaded": loaded,
+    }
+
+
 try:
     assert __version__ == "1.0.0"
+    wheel = Path(sys.argv[1])
+    frozen = json.loads(Path(sys.argv[2]).read_text())
+    for name in ("installed-core-native.py", "installed-core-controller.py"):
+        assert digest(Path("/tmp") / name) == frozen[name]
+    report["installed"] = attest_install(wheel, frozen[wheel.name])
     enable_loopback()
     report["isolation"] = verify_isolation()
     manifest = json.loads(Path("/opt/native/manifest.json").read_text())
@@ -83,6 +162,13 @@ try:
     original_chat = Handler._chat
 
     def fixed_chat(handler, request, step, sequence):
+        try:
+            assert handler.path == "/v1/chat/completions"
+            verify_main(request, sequence)
+        except (AssertionError, KeyError, TypeError) as error:
+            handler.reject(400, "unexpected_MAIN_or_AUX")
+            report["request_oracle_error"] = repr(error)
+            return
         # Test provider transport gate only: no native extension instrumentation.
         (OUT / "provider-count").write_text(str(sequence))
         if sequence == 1:
@@ -125,7 +211,7 @@ try:
                 cwd=workspace.work,
                 trace=OUT / "installed-core.trace",
                 strace="/usr/bin/strace",
-                timeout=160,
+                timeout=150,
             )
             (OUT / "controller.stdout").write_bytes(result.stdout)
             (OUT / "controller.stderr").write_bytes(result.stderr)
@@ -137,17 +223,8 @@ try:
             )
             assert len(provider.requests) == 3
             assert all(path == "/v1/chat/completions" for path, _ in provider.requests)
-            request2 = json.dumps(provider.requests[1][1], ensure_ascii=False)
-            request3 = json.dumps(provider.requests[2][1], ensure_ascii=False)
-            assert "/gh-literal TASK014_INSTALLED_FOLLOWUP" in request2
-            for text in (
-                "TASK014_INSTALLED_SEED 世界",
-                "/gh-literal TASK014_INSTALLED_FOLLOWUP",
-                "TASK014_INSTALLED_REPLY_1",
-                "TASK014_INSTALLED_REPLY_2",
-                "TASK014_RESTORED_NEW_TURN",
-            ):
-                assert text in request3
+            for sequence, (_, body) in enumerate(provider.requests, 1):
+                verify_main(body, sequence)
             provider.assert_clean()
             trace = (OUT / "installed-core.trace").read_text()
             assert "127.0.0.1" in trace and f"htons({provider.server_port})" in trace
