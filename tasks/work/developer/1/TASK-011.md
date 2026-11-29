@@ -1271,3 +1271,16 @@ ONEmanager-authorized diagnosticexecution mayproceed:1Coreview/1CLIidle/MAX3loca
 HTTP/45controller55audit80exec, exactpins/privateunmountedLinuxDocker/audit/
 finallyexport. Return evidence on anyresult; no automaticrepeat/fullreplay.
 Reviewer nativeDocker0; no runtime/task/capability/requestpurpose acceptance.
+
+### One-view request-purpose diagnostic passed, developer/1
+
+Exacte0f8e3e after83fb7cc:1Core/1CLIuser/2localHTTP within1/1/3 bound. Complete
+new actualrequest1 selectedSID/sourceuser/LASTuserexactmarker; actualrequest2
+differentSID/source thread_title/titleprefix+strictschema. Old8fc request2still
+unrecoverable; no retrospectiveattribution. Actualselectedroot exactoneUSER+
+completedASSISTANT/rootIDLE/emptyqueue; normalCore0/originaltimer+nativechildren/
+endpoints gone/noforcedcleanup. Historydisabled, no enabledcheckpoint claim.
+[Result/limits](../../../../probes/TASK-011/owned-core-diagnostic-result.json).
+282 raw evidencefiles/completefinallyexports/evidencecopy0/containerremoved,
+audit/denial/mockchecksPASS. Returnevidence originalreviewer; no native replay,
+fullcomposition/runtime/task/capability acceptance.

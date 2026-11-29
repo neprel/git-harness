@@ -1,0 +1,36 @@
+[
+  {
+    "event_id": "evt-fe0a76bdea3cee7af738c6be17b6e7bcdd86a7bf031103af822fa423c00f3cb3",
+    "provenance": {
+      "harness": "codex",
+      "session_id": "01a22670-ae4f-7603-a944-44da649ca527",
+      "record_index": 8,
+      "block_index": 0
+    },
+    "kind": "message",
+    "content": {
+      "text": "TASK011_DIAGNOSTIC_IDLE",
+      "images": []
+    },
+    "role": "user",
+    "timestamp": "2026-11-29T08:34:11.600Z",
+    "version": 1
+  },
+  {
+    "event_id": "evt-9664f8098efee7b18829f10177676974f09d067370e1aae22b9b3f8ad4492c8d",
+    "provenance": {
+      "harness": "codex",
+      "session_id": "01a22670-ae4f-7603-a944-44da649ca527",
+      "record_index": 9,
+      "block_index": 0
+    },
+    "kind": "message",
+    "content": {
+      "text": "TASK011_DIAGNOSTIC_REPLY",
+      "images": []
+    },
+    "role": "assistant",
+    "timestamp": "2026-11-29T08:34:11.675Z",
+    "version": 1
+  }
+]
