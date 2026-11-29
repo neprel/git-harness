@@ -4,10 +4,11 @@ Manager: manager/1. Updated: 2026-11-29.
 
 ## Current work
 
-TASK-025 Claude shutdown-history correction takes priority at developer/1's safe
-Pi checkpoint. TASK-014 remains assigned; its common probe selector awaits
-CHANGE-009 review/owner approval, while independent Pi source work can continue
-after the correction is verified/submitted. TASK-012 Claude is accepted
+TASK-014 Pi is the sole active implementation. Owner approved CHANGE-009's
+optional exact registration-path probe selector on2026-11-29; implementation and
+independent acceptance are pending. TASK-025 Claude shutdown-history correction
+is verified/submitted and with the original reviewer; returned corrections take
+priority at a safe Pi boundary. TASK-012 Claude is accepted
 at393a61a for Linux aarch64 Claude2.1.295. TASK-011 Codex is accepted
 at cb2ca37 for Linux aarch64 Codex0.165.0. TASK-006 watcher is accepted
 atbfedb37 (submission2b23aa4). TASK-013 Linux OpenCode
@@ -23,8 +24,8 @@ unfinished checkpoints, not parallel active implementations.
 | TASK-011 | Accepted cb2ca37 | Full composition, reusable tests and final package verified; CHANGE-008 synchronized and archived |
 | TASK-012 | Accepted393a61a | Ordinary and import Core paths, current tests and final package verified for Linux ARM2.1.295 |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
-| TASK-014 | Assigned checkpoint | Independent Pi integration continues after priority correction; proposed probe context CHANGE-009 is not authorized yet |
-| TASK-025 | Priority correction | Normalize captured Claude history Environment; regression must append an unsynced suffix through actual common finalization |
+| TASK-014 | Active | Implement owner-approved CHANGE-009 selection context and Pi integration; no unsupported native claims |
+| TASK-025 | In review | Verified correction and actual unsynced-suffix append regression submitted to original reviewer |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
 TASK-011 and TASK-012 are in done/developer after final independent acceptance. Current reviewer thread:
@@ -32,7 +33,7 @@ TASK-011 and TASK-012 are in done/developer after final independent acceptance. 
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
 Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/012/013/017/019/023/024.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
-Current requirements plus approved CHANGE-004 apply; CHANGE-005/006/007/008 are
+Current requirements plus approved CHANGE-004/009 apply; CHANGE-005/006/007/008 are
 synchronized and archived. CHANGE-004 remains pending its other native task.
 Owner approved CHANGE-008 on2026-11-29: Codex run owns native app-server+TUI,
 native queue/original-receipt finalization and bounded captured origin in existing

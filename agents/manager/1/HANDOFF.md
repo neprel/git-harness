@@ -5,13 +5,16 @@
 Priority TASK-025 fixes confirmed Claude supervisor HistoryStore(raw_mapping)
 construction: append accesses Environment.history_max_size and can raise
 AttributeError. Accepted native cases pre-synced and do not cover this suffix.
-Developer takes the fix at a safe Pi checkpoint, with real common append
-regression; no native replay. Preserve TASK-012 acceptance/history.
-TASK-014 common cold/import context question is pending CHANGE-009: optional
-ProbeRequest.registration_path after expected_input, default None. Proposal only,
-review and owner approval required before common interface edits. No default/cwd
-lookup, new store, census or caller-fact authority. Independent Pi source remains
-eligible after the priority fix is verified/submitted. No new agents/threads.
+Developer verified/submitted the fix with real common append regression; it is
+with the original reviewer. Returned corrections have priority; no native replay.
+Preserve TASK-012 acceptance/history.
+TASK-014 is active. Owner explicitly approved independently reviewed CHANGE-009
+on2026-11-29 (“подтверждаю”): optional ProbeRequest.registration_path after
+expected_input, default None, generic exact canonical Target forwarding only.
+Implementation is authorized within that delta; source/package/independent
+review and separately scoped native verification remain required. No default/cwd
+lookup, new store, census or caller-fact authority. Current spec sync/archive
+follows related task acceptance. No new agents/threads.
 
 
 TASK-011 Codex is independently accepted at cb2ca37; submission4650f51,

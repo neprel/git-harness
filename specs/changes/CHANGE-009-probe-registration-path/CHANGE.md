@@ -71,7 +71,14 @@ and the separately assigned Claude bug correction; no common interface edits.
 
 ## Review and owner decision
 
-Pending. No implementation authorization or owner approval is recorded.
+Owner approved the independently reviewed proposal in manager/1's thread on
+2026-11-29, replying “подтверждаю” after the concise explanation of the optional
+ProbeRequest.registration_path field. This authorizes the exact interface delta
+and generic forwarding described above for TASK-014. It does not authorize new
+CLI options, storage, native support claims or changes to writer/owner policy.
+Current specifications are synchronized and the change archived only after
+related implementation and independent acceptance. Earlier pending statements
+in the review below preserve their historical state.
 
 
 ### Independent source review, reviewer/1, 2026-11-29
