@@ -592,3 +592,17 @@ Independent72Mac+72offlineLinuxARM/Ruff198format/29dist+8publicwheelchecksPASS;
 85.5906/85.7434 checked. Owncontainerended/native0/ownerfilesuntouched.
 CLIconfigremainscap-gated; wheelconfigproof actualpublicAPI only. Nextnativecase
 requiresconcreteactualpublicsource/preflight; no native/capability/wholeacceptance.
+
+### Public bridge accepted and finite native source prepared
+
+Reviewer accepted correction/public bridgec1c595d at50b8390, with72 relevant
+Mac/72Linux/29distribution+8actual public clean-wheel checks. R2 static-error
+integration closed; R1 basic import inactivity remains open in TASK-012.
+[Review](../../../../probes/TASK-012/public-bridge-review/review.md).
+Executable fixture source now targets actual installed Core/public methods for
+fresh startup, one turn/title auxiliary, common exact message and busy/unsent
+refusal, cold resume, clear different-SID refusal and original finalization.
+No registry/native fact substitution; config setup is actual public API because
+CLI config remains capability-gated.13 source fakes pass; initial failures kept.
+[Objective](../../../../probes/TASK-012/owned-native-objective-draft.md).
+Native-zero staging follows; actual execution needs exact preflight/ONE scope.

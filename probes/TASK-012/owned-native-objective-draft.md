@@ -1,8 +1,8 @@
 # Next installed/Core native objective (draft, not execution authority)
 
-TASK-012 developer/1. Source20c7586/evidence6bec092 are under original review.
-Manager then requires the public Adapter bridge, real installed public registry,
-unchanged advertised runtime support until proof, and final source/package gates.
+TASK-012 developer/1. Public bridgec1c595d/evidenceb52c347 was accepted50b8390 for fixture preparation.
+Actual public Adapter methods and actual installed registry are used; runtime
+support remains unadvertised. Whole/package gates pass at the frozen source.
 No adapter/registry/native facts may be monkeypatched in this native case.
 
 Proposed finite case: one fresh common `git-harness run --harness claude` and one
@@ -17,10 +17,21 @@ loopback mock provider only, private HOME/config/cwd and ordinary onboarding.
 Use normal private user gateway settings and dummy local API key, as previously
 verified. Keep unrelated fixture settings/hooks and configure via actual public
 Adapter from the installed wheel. No auth/trust/onboarding state is prepopulated.
-The current composer source only recognizes manual-mode footer. Proposed fixture
-permissions.defaultMode=manual is a native observation to be verified in this
-case, not an established fact or a product default. Stop if the exact ordinary
-manual-mode screen is absent; do not add flags or bypass permission checks.
+The current composer source only recognizes the retained ordinary manual-mode
+footer. Reuse the retained gateway/model/default configuration without a new
+permission setting; require that exact screen before any model submission.
+Current official [permission documentation](https://code.claude.com/docs/en/permission-modes.md)
+describes manual fallback when auto is unavailable, but this is not proof of the
+pinned client's actual default mode. Failure to observe the retained screen stops
+the finite case. Normal onboarding/trust remain mandatory.
+
+Retained native-tui-complete295/provider-requests.json proves TWO model requests
+for ONE user turn: a title-generation auxiliary request and the main turn. Frozen
+owned-native-wire-fixture.json records source SHA/model/path/exact title template.
+Use exactly one fixed response for each validated shape, in either arrival order;
+reject duplicates, unknown payloads/protocols/models/HTTP and extra calls. Main
+response may wait a bounded interval for a real busy-message refusal. Cold resume
+and clear generate no extra user/model turn. Preserve all HTTP and rejection logs.
 
 Fresh phase:
 - Launch actual installed common CLI in private tmux120x40 with status off.
@@ -35,8 +46,8 @@ Fresh phase:
 - Actual common message submits one fixed Unicode/multiline payload ending ASCII.
   Use the real common TmuxTransport. Record its operations, exact buffered bytes,
   receiver rendering and one Enter without replacing its behavior or result.
-- Local provider returns one fixed text response; assert the exact user payload in
-  the received request, exactly one expected request, and native history SID/text.
+- Local provider returns fixed title and text responses; assert the exact user payload in
+  the received request, exactly one title plus one main request, and native history SID/text.
   A bounded mock response delay permits a real common busy-message refusal check.
 - Enable history with actual common sync after the fixed response is saved. Capture
   the canonical prefix before exit; this does not replace finalizer work.
@@ -54,7 +65,7 @@ Cold resume phase:
 - Native /exit; helper finalizes only its original requested SID/receipt. Verify
   resulting history, worker states and normal exits; no known process remains.
 
-Bounds/failure policy: finite fixed model budget1, two foreground native children,
+Bounds/failure policy: finite fixed model budget2 (ONE user turn plus ONE proven title auxiliary), two foreground native children,
 no retries/extra objectives, no print/version/help invocations, fixed overall wall
 budget to be frozen with executable source. Preserve each failed assertion/raw
 trace/screen/request/exit. Failure stops the sequence; cleanup can signal only
@@ -65,3 +76,32 @@ This draft is not a support claim. Executable fixture/source fakes, exact wheel/
 script hashes and original-reviewer preflight must precede manager's concrete
 ONE-case execution scope. Review may reduce this objective if a fixture premise
 needs a smaller honest gate; never substitute synthetic/native observer success.
+
+## Executable source candidate
+
+owned-native-controller.py invokes actual installed `python -I -B -m git_harness`
+run/check/message/sync. Public probe is called read-only through actual HARNESSES.
+Normal CLI config is still capability-gated; fixture setup invokes the actual
+public Adapter.configure API (as the accepted clean-wheel check does), preserving
+a native user setting and user hook. It does not claim CLI config acceptance.
+No private adapter registry or synthetic native facts are supplied.
+
+owned-native-probe.py installs no code, validates exact81 wheel runtime files,
+source-bound provider templates, client SHA and positive audit/denial before the
+one audited controller root. There are at most two native foreground children.
+Budget: controller90s, audited root103s, outer exec115s, one title and one main
+fixed response. A nine-second bounded main-response gate permits busy refusal;
+unknown HTTP/model/shape/duplicate expires the case without another model action.
+
+run-owned-native.py stages exact wheel11a44900 offline/no dependencies, copies
+frozen c1c595d test support and source-hashed fixture files into image456eb1b,
+with networknone/no mounts. Default staging invokes no native client. Actual
+execution additionally requires explicit --execute-native, exact original-reviewer
+preflight and manager's ONE-case scope. Evidence copy must succeed before removal;
+copy/remove exits are recorded truthfully.
+
+13 source fakes pass. The initial3 failures are retained: the first main-request
+matcher assumed two blocks rather than the retained eight, and two controller
+fakes omitted their private CLAUDE_CONFIG_DIR. Corrected source derives known
+context prefixes from the retained request and compares the exact last payload;
+private fake environment is now explicit. No native run was used to fix these.
