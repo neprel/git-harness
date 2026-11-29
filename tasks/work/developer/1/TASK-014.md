@@ -635,3 +635,14 @@ includesRPC; use officialctx.mode==tui for existinginteractiveTUI requirement.
 [Assessment/sources](../../../../probes/TASK-014/native-preflight-review/startup-parent-assessment.md).
 No commoncontract/store/newauthority; exactsource/fakes andnewinstalledpreflight
 required before managerconsiders anothercase. No nativeclearance/acceptance.
+
+
+### Private startup source correction accepted, reviewer/1
+
+PASS exact2eda79b component; independent112focusedchecks pass. Minimal entry/
+selectedresource/SDKtui facts retain actualkernelparent/birth/pins/cwd/profile/
+session/socket/receipt andfixedredacteddiagnostics. SyntheticNode evidence hashes
+match reviewedTS/helper; qualifiedFakeSDK/FakeCore, no actualPiacceptance.
+[Review/raw](../../../../probes/TASK-014/native-preflight-review/startup-parent-correction-review.md).
+Newwheel/package/frozenpreflight pending; managerseparateONEscope required.
+Bothrealfailedbundles preserved; no reviewer product/native edits/taskmove.
