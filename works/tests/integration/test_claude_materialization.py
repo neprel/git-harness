@@ -6,7 +6,7 @@ import pytest
 
 from git_harness.cli import main
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.claude import supervisor
+from git_harness.harnesses.claude import storage, supervisor
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -56,11 +56,28 @@ def test_public_sync_unverified_build_aborts_import_without_native_write(incomin
     assert not (home / ".git-harness-imports").exists() and not (home / "projects").exists()
 
 
-def test_common_import_stays_unresolved_when_native_inactivity_is_unknown(
-    incoming, monkeypatch, capsys
-):
+@pytest.fixture
+def uncertain_import(incoming, monkeypatch):
     target, home = incoming
-    # Only the static binary check is faked. No native process is started.
+    original = storage.materialize
+    calls = []
+
+    def publish_then_change(request):
+        result = original(request)
+        calls.append(result.session.session_id)
+        (home / "sessions").mkdir(mode=0o700)
+        (home / "sessions/123.json").write_text("{")
+        return result
+
+    monkeypatch.setattr(storage, "materialize", publish_then_change)
+    return target, home, calls
+
+
+def test_common_import_stays_unresolved_when_native_inactivity_is_unknown(
+    uncertain_import, monkeypatch, capsys
+):
+    target, home, calls = uncertain_import
+    # Inject a malformed native record after real materialization. No client runs.
     monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
     assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 5
     assert "native import activity is unknown" in capsys.readouterr().err
@@ -68,5 +85,41 @@ def test_common_import_stays_unresolved_when_native_inactivity_is_unknown(
     assert store.import_path.exists() and store.snapshot().pending_import
     assert len(list((home / ".git-harness-imports").glob("*.json"))) == 1
     assert len(list((home / "projects").glob("*/*.jsonl"))) == 1
+    assert len(calls) == 1
     assert not HARNESSES["claude"].capabilities.supported
     assert HARNESSES["claude"].capabilities.tested_versions == ()
+
+
+def test_fresh_common_import_promotes_and_reuses_verified_projection(incoming, monkeypatch, capsys):
+    target, home = incoming
+    monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
+    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 0
+    capsys.readouterr()
+    store = HistoryStore(target)
+    assert not store.import_path.exists() and not store.snapshot().pending_import
+    files = list((home / "projects").glob("*/*.jsonl"))
+    assert len(files) == 1
+    original = files[0].read_bytes()
+    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 0
+    assert list((home / "projects").glob("*/*.jsonl")) == files
+    assert files[0].read_bytes() == original
+
+
+def test_unknown_import_recovers_same_candidate_after_known_absence(
+    uncertain_import, monkeypatch, capsys
+):
+    target, home, calls = uncertain_import
+    monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
+    bad = home / "sessions/123.json"
+    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 5
+    capsys.readouterr()
+    files = list((home / "projects").glob("*/*.jsonl"))
+    assert len(files) == 1
+    before = files[0].read_bytes()
+    bad.unlink()
+    assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 0
+    store = HistoryStore(target)
+    assert not store.import_path.exists() and not store.snapshot().pending_import
+    assert list((home / "projects").glob("*/*.jsonl")) == files
+    assert files[0].read_bytes() == before
+    assert len(calls) == 1

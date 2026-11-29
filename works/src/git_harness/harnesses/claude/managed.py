@@ -25,7 +25,7 @@ from ...session import (
 )
 from ...validation import duration
 from ..base import Activity, Capabilities, Capability, DiscoverResult, ProbeResult, Unsupported
-from . import launch, metadata, observation, read_context, storage, supervisor
+from . import import_activity, launch, metadata, observation, read_context, storage, supervisor
 from .adapter import Adapter
 from .history import _json, session_id
 
@@ -149,6 +149,15 @@ def probe(request, transport=None):
     try:
         budget = Budget(request.timeout)
         native = request.session
+        if native.owner is None:
+            active = import_activity.active(replace(request, timeout=budget.remaining()))
+            return ProbeResult(
+                active,
+                Activity.BUSY if active else Activity.OFFLINE,
+                "Claude fresh projection has a known writer"
+                if active
+                else "Claude sealed fresh projection has no known writer at observation",
+            )
         value = scope(native)
         alive = process_alive(value["child"])
         if value["boot"] != local_boot() or alive is False:
