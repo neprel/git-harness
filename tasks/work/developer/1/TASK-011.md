@@ -864,3 +864,15 @@ proof/alias/codec checksPASS. [Exactverification](../../../../probes/TASK-011/du
 Allchecks/containerended/native0. Originalreviewer checkpointassessment requested;
 continueapprovedsupervisor/queue/originalreceipt code, correctionspriority. Native
 compositionstillrequiresreview/exactboundedpreflight, no paidinference.
+
+### Owner native-test isolation constraint applied immediately, developer/1
+
+Manager directs native Codex AND Claude testing exclusively in fresh Linux Docker
+homes/config/state/workspaces with pinned provisioned clients and local mock
+OpenAI/Anthropic endpoints. Host-installed Codex/Claude execution is prohibited,
+including version/help; owner local homes/config/sessions must not be touched or
+mounted into containers. No subscriptions or real tokens. Portable macOS pytest
+is permitted only with isolated fakes and none of those accesses. This applies to
+all current/future work, including CHANGE-008. Existing current implementation
+checks are portable/fake-only; native composition has not started. Constraint
+recorded before acknowledgement; no host native test is planned or authorized.

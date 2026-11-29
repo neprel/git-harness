@@ -1303,3 +1303,14 @@ Originalreviewer contextcheckpointassessmentrequested; nexteligiblework approved
 privateownednative supervisor/queue/rootdiscovery/finalizer implementation (NOT
 anotherpermission question). PriorNativeTWO8815helperproof distinct/notnewcodeproof.
 PreserveownerAGENTS/LICENSE dirtyunstaged. Currentpeersnativeidentitiesunchanged.
+
+## OWNER CONSTRAINT — effective for all native Codex/Claude checks
+
+Native Codex AND Claude tests ONLY fresh Linux Docker private HOME/config/state/
+workspace, pinned clients and local mock OpenAI/Anthropic, no real subscriptions/
+tokens. NEVER execute host-installed Codex/Claude, even --version/--help. NEVER
+access owner local homes/config/sessions or mount them into Docker. Portable macOS
+pytest only isolated fakes/no such access. Applies allcurrent/futurework. Manager
+requiresreceipt confirmation; executiontaskrecord updated before nativeack.
+Current b6a contextcheckpoint2046Mac/Linux isportable/fake-only; native0. Approved
+supervisor/queue implementationcontinues; exactnativepreflight later Dockeronly.
