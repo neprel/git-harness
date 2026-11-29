@@ -33,6 +33,13 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+Source-only realCore reproduction87874e7 confirms afterBregister/newturn formerA
+fallbackcwdselected disagrees with savedAwork context; controlpasses/registered
+case red6. probes/TASK-014/remaining-b-origin-diagnosis.md maps005R4/R5/R7;
+commonread alreadypermitscaptured_directory. ProposedPi-only ownerless/unbound
+formerreadlocator normalization underexistingstrictcontext/backend/cursor guards;
+originalreviewer/manager assessmentpending, no productcorrection/native yet.
+
 ONE remaining-b-native-result-r1 FAILED at postturnCore sync originmismatch.
 ActualB launched/currentidentity +1exactMAIN3/0rejections +UNCERTAIN message;
 nativeimport1449prefix preserved/newturn2278. Canonicalstill4/sourceA: no sync/
@@ -784,3 +791,14 @@ Reproduce formerA fallbackdirectory mismatch withactualCore distinctdirs+Bregist
 existingcommoncaptured-directory contract may support narrowPi readlocator fix.
 No commoninterface/store/guardwaiver/metadataedit justified. No newnative/model
 scope orwholeacceptance; retainfailedbundle andcompletedA/Bobservations.
+
+
+### Former-origin correction source assessment, reviewer/1
+
+Exact87874e7 independently reproduces1controlPASS/1registeredBturnFAIL6.
+FEATURE005R4/R5/R7 +existingcommoncaptured_directory permit minimumPi-only
+ownerless/unrouted formerread locator fromvalidated unchangedcapturedorigin.
+[Assessment/raw](../../../../probes/TASK-014/native-preflight-review/former-origin-assessment.md).
+No commonAPI/store/schema/guardwaiver needed. Retainstrictbound/live/current and
+allwriter/backend/cursor/prefix/absence checks. Exactimplementation/sourcefakes
+return forreview; no newnative/model scope orwholeacceptance.

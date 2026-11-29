@@ -1,0 +1,146 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/git-harness-review-TASK-014-origin-repro/works
+      Built git-harness @ file:///private/tmp/git-harness-review-TASK-014-origin-repro/works
+Installed 15 packages in 17ms
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__ test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver[True] __
+
+core_scope = ((NativeSession(harness='pi', session_id='11111111-1111-4111-8111-111111111111', launch_directory=PosixPath('/private/..., <tests.support.workspace.Workspace object at 0x104263c50>, <tests.support.workspace.Processes object at 0x104263d90>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103c93360>
+registered_turn = True
+
+    @pytest.mark.parametrize("registered_turn", [False, True])
+    def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
+        core_scope, monkeypatch, registered_turn
+    ):
+        from dataclasses import replace
+    
+        import psutil
+    
+        from git_harness.cli import main
+        from git_harness.harnesses import HARNESSES
+        from git_harness.harnesses.pi import read_context
+        from git_harness.history import (
+            HistoryConflict,
+            HistoryStore,
+            SourceIdentity,
+            SyncRequest,
+            synchronize,
+        )
+        from git_harness.processes import ProcessIdentity
+        from git_harness.session import Target, local_boot, register
+    
+        scope, workspace, processes = core_scope
+        session, value, file, calls = scope
+        monkeypatch.chdir(workspace.work)
+        for key, value_env in workspace.environment.items():
+            monkeypatch.setenv(key, value_env)
+        selected = workspace.work / "selected"
+        selected.mkdir()
+        target = Target(selected / "agent.json", workspace.work)
+        child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+        identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+        session = replace(session, owner=replace(session.owner, process=identity))
+        session = replace(
+            session, history_context=read_context.with_backend(session, identity, local_boot())
+        )
+        value["pid"] = child.pid
+        adapter = HARNESSES["pi"]
+        register(target, session, adapter, 2)
+        store = HistoryStore(target)
+        synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
+        child.terminate()
+        child.wait(timeout=2)
+        file.rename(file.with_suffix(".preserved"))
+        observed = len(calls)
+        command = ["sync", "--harness", "pi", "--target", str(target.path), "--timeout", "5s"]
+        assert main(command) == 0
+        snapshot = store.snapshot()
+        checkpoint = next(v for v in snapshot.sessions.values() if v.import_id is not None)
+        sid = checkpoint.source.session_id
+        assert sid != session.session_id
+        receiving, prefix = driver_b_identity(sid, checkpoint.history_context)
+        assert receiving.launch_directory == selected != session.launch_directory
+        assert prefix.is_file()
+        with pytest.raises(HistoryConflict):
+            read_context.decode(
+                replace(session, session_id=sid, history_context=checkpoint.history_context)
+            )
+        index = store.index_path.read_bytes()
+        assert main(command) == 0
+        assert store.index_path.read_bytes() == index
+        assert store.snapshot().sessions[SourceIdentity("pi", sid).key] == checkpoint
+        assert len(calls) == observed
+        if not registered_turn:
+            return
+        # Simulate only SDK replies/native file records, then use actual Core register
+        # and sync. The original A backend and checkpoint stay unchanged.
+        receiving = replace(
+            receiving,
+            endpoints=scope[0].endpoints,
+            owner=replace(scope[0].owner, runtime_id="pi:" + sid),
+        )
+        leaf = checkpoint.cursor.branch_head
+        with prefix.open("ab") as stream:
+            for ident, role, text in [
+                ("bbbb0001", "user", "restored new turn"),
+                ("bbbb0002", "assistant", "restored reply"),
+            ]:
+                record = {
+                    "type": "message",
+                    "id": ident,
+                    "parentId": leaf,
+                    "timestamp": "2026-01-02T00:00:00.000Z",
+                    "message": {"role": role, "content": text, "timestamp": 1767312000000},
+                }
+                stream.write(json.dumps(record).encode() + b"\n")
+                leaf = ident
+        value.update(
+            session_id=sid,
+            pid=receiving.owner.process.pid,
+            launch_directory=str(receiving.launch_directory),
+            session_directory=str(prefix.parent),
+            session_file=str(prefix),
+            leaf_id=leaf,
+        )
+        register(target, receiving, adapter, 2)
+        observed_origins = []
+        actual_decode = read_context.decode
+    
+        def traced_decode(native):
+            context = json.loads(native.history_context)
+            observed_origins.append(
+                (native.session_id, str(native.launch_directory), context["launch_directory"])
+            )
+            return actual_decode(native)
+    
+        monkeypatch.setattr(read_context, "decode", traced_decode)
+>       assert main(command) == 0, observed_origins
+E       AssertionError: [('11111111-1111-4111-8111-111111111111', '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/p...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2426/test_actual_core_explicit_file1/work')]
+E       assert <ExitCode.CONFLICT: 6> == 0
+E        +  where <ExitCode.CONFLICT: 6> = <function main at 0x103f7e840>(['sync', '--harness', 'pi', '--target', '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2426/test_actual_core_explicit_file1/work/selected/agent.json', '--timeout', ...])
+
+/private/tmp/git-harness-review-TASK-014-origin-repro/probes/TASK-014/test_remaining_b_source.py:203: AssertionError
+----------------------------- Captured stdout call -----------------------------
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2426/test_actual_core_explicit_file1/work/selected/agent.json: restore pi/11111111-1111-4111-8111-111111111111 -> pi/18caaf9a-92fc-4e08-8d57-e2eba16cbe33; revision 1, added 0
+source omissions/transformations: pi.flattened_content=4, pi.native_context_entry=1, pi.native_metadata=25, pi.qualified_tool_identity=4
+projection omissions/transformations: pi.added_model_usage_metadata=3, pi.renamed_tool_identity=2
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2426/test_actual_core_explicit_file1/work/selected/agent.json: reuse pi/11111111-1111-4111-8111-111111111111 -> pi/18caaf9a-92fc-4e08-8d57-e2eba16cbe33; revision 1, added 0
+source omissions/transformations: pi.flattened_content=4, pi.native_context_entry=1, pi.native_metadata=25, pi.qualified_tool_identity=4
+projection omissions/transformations: pi.added_model_usage_metadata=3, pi.renamed_tool_identity=2
+----------------------------- Captured stderr call -----------------------------
+warning: Native history is missing; restoration requires validated canonical history.
+warning: Destination projection reports losses; canonical originals remain available.
+warning: Native history is missing; restoration requires validated canonical history.
+history_conflict: Pi captured origin differs from requested native identity
+=============================== warnings summary ===============================
+probes/TASK-014/test_remaining_b_source.py::test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver[False]
+  /private/tmp/git-harness-review-TASK-014-origin-repro/works/tests/unit/test_pi_managed.py:19: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../probes/TASK-014/test_remaining_b_source.py::test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver[True]
+1 failed, 1 passed, 45 deselected, 1 warning in 0.55s
