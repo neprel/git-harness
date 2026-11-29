@@ -22,6 +22,9 @@ index.json contains version, canonical revision, active source harness/session, 
 
 Preserve optional opaque history_context in pending native import candidates and
 session checkpoints, including readback, interruption recovery and promotion.
+A checkpoint with absent context must not erase a validated captured non-null
+context; disagreeing known contexts stay unknown. Common code preserves native
+context without parsing it and checks every required retained writer.
 Absent context remains None and is omitted on disk; malformed provided context
 must not fall back to caller defaults. Old strict binaries need not read extended
 records. Bind imported context to the existing native-prefix cursor/projection

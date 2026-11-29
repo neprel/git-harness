@@ -4,7 +4,8 @@ Manager: manager/1. Updated: 2026-11-29.
 
 ## Current work
 
-TASK-011 Codex is the sole active implementation. TASK-006 watcher is accepted
+TASK-012 Claude is the sole active implementation. TASK-011 Codex is accepted
+at cb2ca37 for Linux aarch64 Codex0.165.0. TASK-006 watcher is accepted
 atbfedb37 (submission2b23aa4). TASK-013 Linux OpenCode
 integration is independently accepted atf2a070c (submission8e5f8e0).
 TASK-023 and TASK-024 are independently accepted. Other assigned tasks are
@@ -15,23 +16,22 @@ unfinished checkpoints, not parallel active implementations.
 | TASK-023 | Accepted0f93f87 | Optional common foundation;1408 independent tests |
 | TASK-024 | Accepted2594f22 | stop --gc interface confirmed by owner; CHANGE-005 archived |
 | TASK-006 | Acceptedbfedb37 |1757 independent macOS/Linux checks; own-log rename verified |
-| TASK-011 | Active; native evidence under review | Full Linux ARM composition passed in 8f1c09e; reconcile reusable tests, documentation and verified capabilities before task acceptance |
-| TASK-012 | Blocked | Claude activation binding and verified delivery |
+| TASK-011 | Accepted cb2ca37 | Full composition, reusable tests and final package verified; CHANGE-008 synchronized and archived |
+| TASK-012 | Active | Resume existing private components; complete verified lifecycle, delivery and native history acceptance |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
 | TASK-014 | Unfinished checkpoint | Native activation, admission and live leaf/writer proof |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
-TASK-011 remains in work while its full native evidence is independently assessed;
-the developer is preparing task closure. Current reviewer thread:
+TASK-011 is in done/developer after final independent acceptance. Current reviewer thread:
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. The replaced reviewer thread
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
-Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/013/017/019/023/024.
+Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/013/017/019/023/024.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
-Current requirements plus approved CHANGE-004/008 apply; CHANGE-005/006/007 are
+Current requirements plus approved CHANGE-004 apply; CHANGE-005/006/007/008 are
 synchronized and archived. CHANGE-004 remains pending its other native task.
 Owner approved CHANGE-008 on2026-11-29: Codex run owns native app-server+TUI,
 native queue/original-receipt finalization and bounded captured origin in existing
-descriptor-keyed proof. TASK-011 implements and verifies it; no new common
+descriptor-keyed proof. TASK-011 implements and verifies it and is independently accepted; no new common
 startup operation or framework. Native/model tests use local mocks only.
 CHANGE-007 adapts source code and approaches from session-migrate into Git
 Harness; it adds no session-migrate runtime dependency. Native inference is
@@ -47,8 +47,9 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 1. Preserve TASK-013 acceptance and its Linux-only scope; do not rerun completed
    native scenarios without a concrete reason.
 2. Preserve accepted TASK-006 watcher behavior and evidence; no pending corrections.
-3. Complete TASK-011 using verified pinned interfaces and mock APIs. Reuse
+3. Complete TASK-012 using verified pinned Claude interfaces and mock APIs. Reuse
    existing reference code and accepted shared services; keep unsupported paths explicit.
+   Preserve TASK-011 acceptance; no completed native replays without a new finding.
 4. Continue remaining adapter/integration/release work by task dependencies.
 
 ## Verification and release

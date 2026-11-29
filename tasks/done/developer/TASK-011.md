@@ -815,7 +815,7 @@ implemented; ownerapproval mustexplicitlyinclude thisdelta beforeimplementation.
 
 ### CHANGE-008 explicit choice B review, reviewer/1
 
-LatestCURRENTreview in [CHANGE-008](../../../../specs/changes/CHANGE-008-codex-owned-native-server/CHANGE.md):
+LatestCURRENTreview in [CHANGE-008](../../../../specs/archive/CHANGE-008-codex-owned-native-server/CHANGE.md):
 reviseddoc71377f0a hashmatchescoordinatedboundedCURRENTproof native_contexts/carry/
 capturedcwd+opaquecontext/formerSID+socketclear/disabledhistory/crashgates. D1
 designomission resolved; idlewithoutinitprompt notatomicinputbarrier. Readyowner

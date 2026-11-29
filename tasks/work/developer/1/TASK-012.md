@@ -205,3 +205,24 @@ limits in findings. All developer containers removed; no pending product changes
 Public adapter/caps/common guards unchanged. Task remains assigned/incomplete.
 Activation binding and authenticated delivery or safe terminal authority remain
 unproved. Manager coordinates next independent adapter after this checkpoint.
+
+### Resumed after TASK-011 acceptance, manager/1, 2026-11-29
+
+TASK-011 is independently accepted at cb2ca37. Resume TASK-012 as the sole active
+implementation from existing codec/storage/metadata checkpoints. All recorded
+dependencies are accepted; this scheduling decision adds no dependency. Read
+current FEATURE-008 and applicable approved CHANGE-004, inspect prior native
+findings and current pinned sources before choosing the simplest verified
+lifecycle/delivery route. Preserve existing user configuration and native-origin,
+ownership, uncertainty and history contracts. Do not import Codex-specific
+mechanisms into the common core or require optional activation universally.
+
+All native Claude execution, including help/version, stays inside fresh Linux
+Docker with private unmounted homes/configuration/state and fixed local mocks;
+no host instance access or real subscriptions. Source/fake work may proceed now.
+Coordinate a concrete bounded native objective and existing isolation evidence
+before native execution. Report a material requirement/interface conflict before
+expanding scope. Reuse accepted components and reference code; no repeated
+completed investigations or new process/artifact requirements. Return findings
+to the original reviewer. TASK-014/018 remain unfinished checkpoints; TASK-015
+routes and release work remain separate.

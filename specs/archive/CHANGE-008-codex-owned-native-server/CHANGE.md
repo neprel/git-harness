@@ -1,8 +1,19 @@
 # CHANGE-008: Own native Codex server and TUI for each run
 
-Status: owner-approved for scoped implementation; implementation and acceptance pending.
+Status: completed; TASK-011 independently accepted and current specifications synchronized.
 Manager: manager/1. Reviewer: reviewer/1.
 Related work: TASK-011. Date: 2026-11-29.
+
+## Completion record — manager/1, 2026-11-29
+
+TASK-011 was independently accepted at cb2ca37 after final review of submission
+4650f51/product fd01feb. Full pinned Linux ARM native composition 8f1c09e was
+independently accepted as evidence at 10bfed6; final portable/package verification
+and qualifications are in probes/TASK-011/final-review/review.md. Synchronization
+updates FEATURE-002/005/007 and the implementation plan. Native compatibility
+remains limited to documented Codex0.165.0 Linux aarch64; hosted CI, other
+platforms and cross-harness routes are not accepted here. All earlier reviews,
+approvals and failed evidence remain preserved below and in Git/task records.
 
 ## Problem and source basis
 

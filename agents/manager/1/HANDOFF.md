@@ -2,19 +2,22 @@
 
 ## Current implementation state
 
-TASK-011 Codex is active. Full Linux ARM composition evidence 8f1c09e reports
-PASS and is with the original reviewer: four views, six USER messages, eight
-local mock HTTP requests, including imported-context continuation and normal
-cleanup. Whole-task acceptance and capability claims remain pending closure
-tests/documentation and independent review. No native replay without a concrete
-new finding; preserve all earlier failures and the unexplained old 8fa refusal.
+TASK-011 Codex is independently accepted at cb2ca37; submission4650f51,
+productfd01feb. Full native evidence8f1c09e is accepted10bfed6; final review in
+probes/TASK-011/final-review/review.md verifies2232Mac/2232Linux portable tests,
+29distribution checks and current reusable gate. Pinned0.165.0 Linux aarch64
+scope only, no hosted/all-route acceptance. CHANGE-008 synchronized and archived;
+all failed history including old8fa unknown/13HTTP breach preserved. TASK-012
+Claude resumes as sole active implementation from existing checkpoints; native
+Claude/Codex stay Linux Docker only. No completed native replay without findings.
 TASK-006 watcher is accepted atbfedb37
 (submission2b23aa4/product10b9bb6), with1757 independent macOS/Linux tests and
 29 distribution checks; real filesystem/background/own-log rename verified.
 Owner approved CHANGE-008 on2026-11-29 after current independent source review:
 Codex per-run owned native app-server+remote TUI, native queue, startup-captured
 receipt finalization, optional codex.socket and exact six-field captured context
-slots in current descriptor-keyed proof. Implementation/acceptance pending.
+slots in current descriptor-keyed proof. Implementation is accepted and the
+change is synchronized and archived.
 Developer/reviewer are to resume scoped work; no new framework or adapter method,
 no runtime session-migrate dependency, all inference replaced by local mocks.
 Owner restriction2026-11-29: native Codex/Claude verification only in Linux

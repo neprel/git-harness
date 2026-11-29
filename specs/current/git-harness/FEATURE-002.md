@@ -36,7 +36,31 @@ UTF-8 JSON object. Preserve native IDs for all previously used harnesses. Exampl
 }
 ```
 
-Required: agent_id, harness and the selected harness object with nonempty session_id. Each used harness has session_id. Optional claude.socket, pi.socket, opencode.url, tmux.pane_id (required if tmux object exists), tmux.socket. Omit unused objects and unavailable optional fields. `harness` is current or latest used, not a liveness flag. No top-level session_id, transport array or state.json. Store no credentials. Generate agent_id via unique-namer with animal category and four alphanumeric suffix characters; retry a detected collision. It is a registration label, not a security token. Preserve it for repeated init in the same live runtime; replace on new runtime or harness change. Use verified OS/runtime identity to distinguish resumed instances; an ownership guard must distinguish two processes even with the same native ID. A small private local ownership record or lock is permitted if necessary; do not track it in Git. Document the concrete proof and test it.
+Required: agent_id, harness and the selected harness object with nonempty session_id. Each used harness has session_id. Optional codex.socket, claude.socket, pi.socket, opencode.url, tmux.pane_id (required if tmux object exists), tmux.socket. Omit unused objects and unavailable optional fields. `harness` is current or latest used, not a liveness flag. No top-level session_id, transport array or state.json. Store no credentials. Generate agent_id via unique-namer with animal category and four alphanumeric suffix characters; retry a detected collision. It is a registration label, not a security token. Preserve it for repeated init in the same live runtime; replace on new runtime or harness change. Use verified OS/runtime identity to distinguish resumed instances; an ownership guard must distinguish two processes even with the same native ID. A small private local ownership record or lock is permitted if necessary; do not track it in Git. Document the concrete proof and test it.
+
+### Captured native origin
+
+The current descriptor-keyed owners.json proof may contain a bounded
+native_contexts map, with at most one saved-SID slot per harness. Each slot has
+exactly target, descriptor, boot, owner, launch_directory and history_context.
+Target is the canonical registration file; descriptor is the original published
+Core descriptor. Derive harness SID, label and endpoints from that descriptor.
+Require the slot SID to match the current descriptor's saved harness record,
+and original boot/owner to agree with the captured Core binding. Store no
+credentials, transcript or additional configuration fields.
+
+Capture under the existing registration lock before descriptor publication.
+Carry slots only from the previously current exact proof while their saved SIDs
+still match. Never scan historical/orphan proofs to promote a SID. Preserve
+existing optional activation seals, publication/rollback and old-writer checks.
+Restore current cwd/context only from its exact validated proof; hydrate former
+saved sessions from their validated slots, including without a history index or
+after obsolete endpoints are cleared. Context cannot enroll or revive an owner,
+repair a missing selected proof or authorize a stale callback. Missing,
+mismatched or conflicting required context stays unknown, without caller-home
+fallback. Old absent-context proofs retain their behavior; older strict binaries
+need not understand the extended proof. Owner lookup, explicit stop, stop --gc
+and original-receipt worker stop remain independent of optional origin validity.
 
 ## R3 - init
 
@@ -44,7 +68,7 @@ Discover only verified current session information from hook payload, extension,
 
 ## R4 - run
 
-Use saved harness if --harness is absent. If no saved session exists, require a harness and start new. For a saved session, resume it. If switching with history continuity enabled, call sync before launch; use the returned native ID. Do not silently fall back to a new session on failure. Refuse a confirmed duplicate or uncertain live owner. Serialize launch attempts until registration or launch failure. Run interactively in target directory with inherited terminal I/O. --print prints the planned launch or migration steps without mutation. Do not manage tmux layout. First-start native hooks or extension call init; report missing integration. Strip unrelated inherited harness identity variables before launching another harness.
+Use saved harness if --harness is absent. If no saved session exists, require a harness and start new. For a saved session, resume it. If switching with history continuity enabled, call sync before launch; use the returned native ID. Do not silently fall back to a new session on failure. Refuse a confirmed duplicate or uncertain live owner. Serialize launch attempts until registration or launch failure. Run interactively in target directory with inherited terminal I/O. --print prints the planned launch or migration steps without mutation. Do not manage tmux layout. First-start native hooks, extensions or the verified owning run helper call init; report missing integration. Strip unrelated inherited harness identity variables before launching another harness.
 
 The selected canonical registration file is passed to the adapter through LaunchRequest.registration_path, separately from launch_directory. A managed startup integration must register that exact file for a Core run, including an explicit file target or configured names, rather than rediscovering the default target from cwd alone. Keep existing launch evidence/owner validation and public environment settings unchanged.
 

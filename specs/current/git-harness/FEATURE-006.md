@@ -19,7 +19,7 @@ Print concise Markdown (target <=200 words) with init, check, run, stop, message
 
 ## R3 - Lifecycle
 
-Integrations use deterministic commands only. Startup/resume calls init with verified native ID, fixed launch target and owner evidence; shutdown calls sync if enabled, then stop even if sync fails. Respect native timeout; do not depend on shutdown sync for data durability. Use a guard that identifies the specific runtime, including same-ID resume. Repeated hooks must not replace a live registration or stop a newer owner. Distinguish compaction, reload, fork, session switch and actual exit; document verified behavior per harness. Do not register subagents or other conversations accidentally. On crash, run and init reconcile. Hook stdout must conform to native protocol; diagnostics go to stderr.
+Integrations use deterministic commands only. Codex owned foreground startup/finalization follows FEATURE-007 R1; direct native hooks retain their documented limits. Startup/resume calls init with verified native ID, fixed launch target and owner evidence; shutdown calls sync if enabled, then stop even if sync fails. Respect native timeout; do not depend on shutdown sync for data durability. Use a guard that identifies the specific runtime, including same-ID resume. Repeated hooks must not replace a live registration or stop a newer owner. Distinguish compaction, reload, fork, session switch and actual exit; document verified behavior per harness. Do not register subagents or other conversations accidentally. On crash, run and init reconcile. Hook stdout must conform to native protocol; diagnostics go to stderr.
 
 ## R4 - Nested and regular projects
 
