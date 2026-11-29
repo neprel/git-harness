@@ -39,7 +39,11 @@ Common Linux foreground defect bb414b3 independently verified86c0db6: observer
 outside recipient TTY gets ENOTTY; actual old common foregroundFalse while literal
 child/kernel foregroundTrue. Manager SOURCE implementation authorized. Minimal
 known-PID proc-stat/device/pgrp/tpgid/birth/ancestry/stability correction prepared;
-126 focused tests pass, full portable/package/literal OS gates next. No additional
+source4268859:126 focused and2365 Mac+2365 offline LinuxARM pass;81 source/
+wheel27611ebb/sdist parity/29dist+8 public installed checks pass. New installed
+literalPTY foregroundTrue vs oldFalse, observerioctl stillENOTTY25. No native
+client. See foreground-product-verification.json; original reviewer SOURCE
+correction assessment next. No additional
 Claude/model scope. See foreground-product-plan.md. Runtime capabilities empty;
 no claim all later Claude geometry/visibility/stability predicates pass.
 

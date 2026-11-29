@@ -1,0 +1,10 @@
+{
+  "native_client_invocations": 0,
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+  "source_revision": "4268859",
+  "wheel_sha256": "27611ebb2acb9aa750f8c8966529cb8e2e5e7cd377da196332b501ebc186ea26",
+  "mounts": [],
+  "network": "none",
+  "result": "literal_OS_candidate_passed",
+  "container_removed": true
+}

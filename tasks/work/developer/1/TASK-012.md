@@ -846,3 +846,14 @@ requirements or timeout change; non-Linux stays conservative.126 focused tests p
 with26 new meaningful refusal/parser cases. [Plan](../../../../probes/TASK-012/foreground-product-plan.md).
 Full portable/package/literal OS checks and original review follow before any new
 native scope. Prior Task004/failures remain unchanged; no later Claude guard claim.
+
+Foreground source4268859 gates complete:2365 each Mac3.13/offline LinuxARM3.12,
+six native deselections each, actual branches/package SHA in
+[verification](../../../../probes/TASK-012/foreground-product-verification.json).
+Ruff199/format/workflows/build29distribution+8 public clean-wheel checks pass;
+all81 runtime source/wheel/sdist bytes exact. New installed wheel's literal PTY
+probe now returns commonforegroundTrue, outside ioctl still ENOTTY25, child-side
+and kernel groups agree; no native harness/model, child/container removed.
+[Actual OS proof](../../../../probes/TASK-012/foreground-os-candidate/result.json).
+Request original reviewer common SOURCE correction assessment. Public Claude
+caps/import inactivity/later visibility and native full Core outcomes remain open.
