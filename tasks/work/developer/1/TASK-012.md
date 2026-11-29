@@ -857,3 +857,16 @@ and kernel groups agree; no native harness/model, child/container removed.
 [Actual OS proof](../../../../probes/TASK-012/foreground-os-candidate/result.json).
 Request original reviewer common SOURCE correction assessment. Public Claude
 caps/import inactivity/later visibility and native full Core outcomes remain open.
+
+
+### Common foreground source component accepted, reviewer/1
+
+Exact4268859/evidencea503f35 independently verified:50 focused Mac+50 offline
+LinuxARM tests,26 new cases, exact81 source/wheel/sdist runtime bytes,29distribution
+and8 clean public-wheel checks pass. Executor2365 each/6native excluded and actual
+branch85.6091%/85.7614% evidence checked. Independent installed literal PTY child33
+has kernel/inside foreground33, outside ioctlENOTTY25, actual commonforegroundTrue;
+child/containerremoved/native0. [Review and raw evidence](../../../../probes/TASK-012/foreground-review/review.md).
+Accept minimal common source correction only. Later Claude visibility/native Core
+outcomes and R1fresh-import inactivity remain open; both failed runs/caps/task
+history preserved. No new native clearance or product edits by reviewer.
