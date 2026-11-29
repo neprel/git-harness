@@ -1,0 +1,37 @@
+.........................................F.                              [100%]
+=================================== FAILURES ===================================
+____ test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[False] ____
+
+native_checks = {'__name__': 'test_reconcile_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x101b4cd70>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2439/test_qualified_A_fixture_copie0')
+tamper = False
+
+    @pytest.mark.parametrize("tamper", [False, True])
+    def test_qualified_A_fixture_copies_exact_metadata_and_native_bytes(
+        native_checks, tmp_path, tamper
+    ):
+        archive = Path(__file__).parents[2] / "works/dist/task014-reconcile-b-fixture/source-B.tar"
+        fixture = tmp_path / "fixture"
+        fixture.mkdir()
+        with tarfile.open(archive) as source:
+            source.extractall(fixture, filter="data")
+        manifest = json.loads((fixture / "source-files.json").read_text())
+        metadata = fixture / "project-final/selected/agent.json"
+        if tamper:
+            metadata.write_bytes(metadata.read_bytes() + b" ")
+            with pytest.raises(AssertionError):
+                native_checks["copy_fixture"](
+                    fixture, tmp_path / "work", tmp_path / "profile", manifest
+                )
+        else:
+            copied = native_checks["copy_fixture"](
+                fixture, tmp_path / "work", tmp_path / "profile", manifest
+            )
+>           assert len(copied) == 12
+E           AssertionError: assert 15 == 12
+E            +  where 15 = len({'native-sessions-final/--tmp-task014-installed-work--/2026-11-29T20-49-10-992Z_01a22911-a14f-73b6-9a01-05d1ead7d9c5.p...inal/selected/.agent.json.runtime/.gitignore': 'cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b', ...})
+
+../probes/TASK-014/test_reconcile_b_source.py:533: AssertionError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-014/test_reconcile_b_source.py::test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[False]
+1 failed, 42 passed in 1.35s

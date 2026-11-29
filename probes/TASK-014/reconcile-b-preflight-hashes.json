@@ -1,0 +1,10 @@
+{
+  "reconcile-b-controller.py": "5b88babf45f473fa2ac64b44b7ab3731c150263c41160aa8a7cf20ae37692496",
+  "reconcile-b-native.py": "4a9987a3fe96654c8f8ed5185e9fad3e3ea3ce6c9be91dde9bf5bb94541ec156",
+  "run-reconcile-b-native.py": "aa52bbb154ac00b4cd8f3b3477a92c9eecfca9267711395b370d753fe5b7883a",
+  "test_reconcile_b_source.py": "17f9e32006ae0c57b0174a10deda6294f7e00ce0e3932154e906d090a3579f18",
+  "reconcile-b-fixture-files.json": "e749cc27bcaa785a026a9537ebdd1fdd5acda921567e9e8e8291fc9b844d3059",
+  "git_harness-1.0.0-py3-none-any.whl": "3b31fbbde763eb378d7bf66ed03ff158abb32ecf1ab8255c18422cdf2c996ca7",
+  "git_harness-1.0.0.tar.gz": "42cddfb2de57ee2d81d98267298f91273765c7f0b54f2d970ea874eed85ad422",
+  "source-B.tar": "393f11571e4c4c5e78d67796f0090d78e3251756df74ce9523007f2466fe4906"
+}

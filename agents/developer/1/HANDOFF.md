@@ -2,6 +2,15 @@
 
 ## CURRENT — 2026-11-29
 
+ConcretezeroHTTP sameB preflight prepared: probes/TASK-014/reconcile-b-preflight.md.
+Rebuiltwheel3b31/product8942c82/full2617both;20unchangedBfixturefiles/15copiedsamepaths,
+normalconfigure regeneratedinstalledextensiononly.1ordinary SAMEB --session2278
+resume/0HTTP/no message/newturn/timer/newSID/Areplay; strict1449cursor/Corelaunch
+refusal preserved. ActualSDK ->Core exactcanonicalprefix+2/sourceB/noop ->normal
+quit/fullcursor/ownerended/socketgone/postquitnoop/warningsretained.44source/fakes/
+Ruffpass;8frozenhashes/source-Barchive393f1157. Originalreviewer exactpreflight
+thennewmanagerONEscope required; no newnative/model execution yet.
+
 Formerorigin8942c82 source independently PASS.2617Mac+2617offlineLinuxARM
 installedwheel/8native excluded each; truebranches85.2900232/85.4292343;29dist/
 47cleanwheel/91exactfiles/Ruff224 pass. New dist/task014-former-origin wheel

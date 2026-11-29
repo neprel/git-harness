@@ -1,0 +1,27 @@
+{
+  "source": "remaining-b-native-result-r1",
+  "qualified": "B receiving/newturn accepted; overall source failed postturnsync",
+  "canonical_launch_directory": "/tmp/task014-installed/work",
+  "files": {
+    "A-native-preserved.jsonl": "5d6d6e60891b5f8f13abd52b00f7784c2559c7a2dbc3abd5ff8aec11bcb221be",
+    "B-import-prefix.jsonl": "c232f553597f3d6ab5ad8c3427f0e6f9cf64f34373493a630a4c8fa037d1a0a9",
+    "controller.json": "0ea1248fe2e6d0d82474f4631d63623ffe02c23d294ba8c6a66794f4496daeff",
+    "native-sessions-final/--tmp-task014-installed-work--/2026-11-29T20-49-10-992Z_01a22911-a14f-73b6-9a01-05d1ead7d9c5.preserved": "5d6d6e60891b5f8f13abd52b00f7784c2559c7a2dbc3abd5ff8aec11bcb221be",
+    "native-sessions-final/--tmp-task014-installed-work-selected--/2026-11-29T21-23-48-671Z_25522511-ed26-4057-9c2e-a22fd55627f9.jsonl": "6ffc241092101fde32d660e09b5bad9e13bd7b57650bf313f5b3cb291d2cf94b",
+    "project-final/.pi/extensions/git-harness.ts": "f7d47a192da746090adda646b7857acc6416067deeecd5ed41b9f913f0dd852d",
+    "project-final/selected/.agent.json.runtime/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+    "project-final/selected/.agent.json.runtime/.launch-lease.json.runtime/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+    "project-final/selected/.agent.json.runtime/.launch-lease.json.runtime/mutation.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project-final/selected/.agent.json.runtime/mutation.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project-final/selected/.agent.json.runtime/owners.json": "d195dca132ea4b97054481fc47cdb876d03ade5c5e72945bccd72a77662dc79d",
+    "project-final/selected/.agent.json.runtime/worker-611ab924acb7929e0f2b46fe2501aaabe3490dd521655bffa24d20f75f01acc1.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project-final/selected/agent.json": "7843334eed21f36d1ff150a2fa2821cad1eea41f8f52ab7052fe782fb8bec0f8",
+    "project-final/selected/history/.index.json.runtime/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+    "project-final/selected/history/.index.json.runtime/mutation.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "project-final/selected/history/2026-11-29.001.jsonl": "4ed917a534307be24e0c4b7020c723af228e90286482026eb9c24aec26a38779",
+    "project-final/selected/history/index.json": "202e3b24fce288f97cd4f852f5a0a5dbe7080e5d3bf2d1c2859dbbec5dad00ff",
+    "project-final/selected/timers/.gitignore": "d9448e6e3d14ff281dc0b84e6bb18328a9f8dfc6e5e9db7691d1c3a40800b461",
+    "provider-rejections.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "provider-requests.json": "97d124993bfd5e1d17717871b289e75ed25d1fa6c574c87be0124fbc9cc9aaad"
+  }
+}
