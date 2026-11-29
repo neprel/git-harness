@@ -1031,3 +1031,17 @@ originalbareAssertionError has no trace. Latercanonical/clear/resumefinalizer
 unverified. Forcedcleanup.50477s/known[]/copy0before rm0. [Qualified review](../../../../probes/TASK-012/cursor-review/review.md).
 Minimal testoracle sourcecorrection/regression scope appropriate; exactdelta
 review stillrequired. Fullcase/import/caps/taskOPEN; no reviewer native replay.
+
+
+### Resumed screen oracle delta preflight accepted, reviewer/1
+
+Exactad6194a PASS after failedevidence qualificatione9d1f56.60independentfrozen
+fakes incl7 actualsaved-screen regressions; exactfullrenderedlines/fullreply,
+no payload/canonicalnormalization. Controllerb638e3ee only changedbinding;
+othersunchanged from54a0138. [Review/pins](../../../../probes/TASK-012/resume-oracle-review/review.md).
+Managerconditional ONEcoherentSAMECorecase conditionsmet:2views/1USER+1TITLE2calls/
+1fresh1htimer/85+atmost5TOTAL90/audit103/exec115/sourceb89/wheel3079/image456.
+Purposepreviouslyunreached clearSIDrefusal+normalresumefinalizer; retainexactpayload/
+canonicalprefix/owners/stages/exportBEFORErm. ANYoutcome returns/noautomaticretry.
+No newNative0/fullproductrepeat needed for unchangedbindings; reviewer native0.
+Allfailures/R1import/caps/fulltaskstayOPEN.
