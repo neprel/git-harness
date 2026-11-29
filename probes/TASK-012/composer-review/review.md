@@ -141,3 +141,30 @@ case is cleared here. Manager may scope focused source/fakes of this candidate;
 any receiver experiment needs a distinct concrete finite objective and preflight.
 No new parser/framework/daemon/version campaign or optional activation requirement
 is justified. Current task/caps unchanged; no checks/native processes were run.
+
+## Explicit receiver observation preflight accepted:e452063
+
+Independently verified six bound SHA/Git files, compilation, exact embedded
+controller and unchanged parent invoke/HTTP/HEAD AST against28e3814. One audited
+invoke only; image456eb1/driver/Native0 script unchanged. Existing prerequisite
+checks remain applicable; actual native execution repeats positive audit/denials.
+
+Independent16 source fakes pass. Each fixed input is wrapped in one explicit
+standard bracket frame, load-buffer/save-buffer equality is checked and raw UTF8
+hex/SHA saved before one paste-buffer -r -d without-p. Wrong stored bytes refuse
+before paste; ESC payload refuses before tmux. Fixed exact rows and cursor end
+must agree after paste; clear residue/nonexact exit/POST/remaining child refuse.
+Actual parent result contract and full corrected final predicate are exercised,
+including unchanged failed original report and nonzero negative observations.
+Source mechanism matches retained3.3a behavior; receiver handling remains the
+question to observe. This proves neither atomicity nor product safe admission.
+
+Clearance ONLY manager-conditional ONE fresh295 TUI/six states/two explicit fixed
+frames/zero modelPOST/no probe Enter/no clear-resume. Same32controller40audit120
+outer/image456/nativecfb9/Node pins. Frozen capsule7f62c8f7/controller31c3c4af.
+Preserve ordinary generated-workspace/key consent, raw frame hex/screens/cursor/
+metadata/all HTTP and known PID-birth cleanup; check actual copy-before-rm statuses.
+No automatic retry, added native scenario, budget/common guard/product change or
+support claim. Stop and return any outcome. Prior6dc failure remains unchanged;
+reviewer native/Docker0. Task incomplete pending independently verified required
+interfaces and manager-coordinated implementation.

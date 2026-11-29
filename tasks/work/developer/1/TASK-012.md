@@ -347,3 +347,14 @@ functions AST unchanged, controller embedding exact. Frozen proposal:
 `probes/TASK-012/tmux-explicit-preflight.md` and source-binding.json. No common
 implementation, new native run or support claim; original-reviewer preflight and
 manager's concrete ONE scope still required before executing this new objective.
+
+### Explicit receiver observation exact preflight, reviewer/1
+
+e452063 accepted scopedpreflight:6SHA/Git+compile/embedding exact; parentaudited
+invoke/HTTP/HEAD unchanged, oneinvoke/Native0image-driver same.16independentfakes
+PASS exactframe/readback/-rNO-p/ESC/wrongbuffer/cursor/clear/exit/parent/fullfooter.
+[Review](../../../../probes/TASK-012/composer-review/review.md).
+ONLY manager-conditional ONEfresh295/sixstates/twoexplicitframes/0modelPOST/
+no probeEnter/32-40-120/image456/capsule7f62c8f7/controller31c3c4af cleared.
+Returnanyrawoutcome/copy-rmcleanup/no retry/newscope/commonproduct/supportclaim.
+Receiverbehavior notyetproved; prior6dcFAILED preserved/reviewer native0.
