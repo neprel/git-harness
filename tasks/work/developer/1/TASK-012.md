@@ -269,3 +269,14 @@ Known private native/server PID-birth cleanup is observed and remaining/unknown
 children fail. Nine source-policy/actual-parent-contract fakes pass; intermediate
 fake-selector failure retained. Same image/Native0/six states/zeroPOST/32-40-120;
 no product edits or native execution. Return new source freeze to original reviewer.
+
+### Corrected composer preflight accepted, reviewer/1
+
+f0297c9 R1/R2 closed: nine independent fixedprobe/POST/failedclear/lateprobe/
+nonexactexit/parentcontract/remainingchild fakesPASS.10boundSHA/Git+compile and
+embeddedcontroller exact; HTTP/HEAD/auditedinvoke ASTsame, Native0driver/image
+unchanged. [Review](../../../../probes/TASK-012/composer-review/review.md).
+ONLY manager-conditional ONE295TUI/sixstates/0modelPOST/no probeEnter/32-40-120,
+image456/capsulec3af5653/controlleradff9545 cleared. Conservativefixedobservation,
+notdelivery/parser/atomicproof; actualcopy/rm/cleanup mustverified. Return anyraw
+outcome/no retry/newscope/supportclaim. Reviewer nativeDocker0/taskincomplete.

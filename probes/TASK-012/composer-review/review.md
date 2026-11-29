@@ -38,3 +38,34 @@ copy/rm statuses in commands; preserve them in future assessment. Source-only
 correction/new binding required before the already conditional single run. Same
 six snapshots/0POST/one TUI/32-40-120 scope; no new scenario/product/capabilities/
 owner approval required. Reviewer native/Docker0; owner files untouched.
+
+## Corrected preflight accepted: f0297c9
+
+R1/R2 closed. Exact source checks now require probe absence after each clear and
+again before exit; an exact rendered /exit line is required before Enter. Failure
+stops the finite case without recovery typing or submission. Parent consumes the
+actual controller result/native_exit_status/native_exit_observed/forced_cleanup/
+known_remaining fields and rejects failed states. This is a conservative fixed
+probe policy, not a general composer parser, atomic barrier or delivery proof.
+
+Independent nine fakes pass: normal six snapshots; POST refusal; uncleared ASCII;
+uncleared multiline and late marker; nonexact exit; actual parent success/failure
+contract; remaining known child refusal. Controller captures private native/tmux
+PID birth identities, checks cleanup within the same32s deadline and refuses live/
+unknown remainder. No new native scenario/process census is introduced.
+
+All10 source-binding hashes match f0297c9 Git bytes; Python compilation and exact
+embedded controller verified. HTTP recorder/HEAD/audited invocation AST unchanged,
+Native0 script/driver/selected456eb1 image unchanged; previous Native0/audit/denial/
+copy/rm evidence remains applicable without repeating it. Existing raw failures
+remain unchanged. Original R1 reproducer now reads exact7d50417 Git source into a
+private temporary fake harness so it remains reproducible after the correction;
+its only actual child commands are two read-only Git calls, no native subprocess.
+
+Clearance ONLY for manager-conditional ONE2.1.295 TUI/six named states/zero model
+POST/no probe text Enter/no clear-resume replay; controller32/audit40/outer120,
+image456eb1/nativecfb9dc13/Node pins unchanged. Actual capsulec3af5653/controller
+adff9545. Preserve ordinary private consent, all HTTP attempts, raw screens/metadata,
+audit and truthful normal/forced cleanup. Inspect actual evidence-copy/rm command
+statuses, not just driver flags. Stop on any outcome, no automatic retry/budget
+increase or product/support claim. Reviewer native/Docker0; task remains open.
