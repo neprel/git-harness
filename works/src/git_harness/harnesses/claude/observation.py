@@ -53,9 +53,17 @@ def _geometry(transport, pane, socket, budget):
         socket, ["display-message", "-p", "-t", pane, _GEOMETRY], budget.remaining()
     )
     values = raw.rstrip("\n").split("\t")
-    if len(values) != 5 or values[-1] != "1":
+    if (
+        len(values) != 5
+        or values[-1] not in {"0", "1"}
+        or any(not value.isascii() or not value.isdecimal() for value in values[:4])
+    ):
         return None
-    return tuple(int(value) for value in values[:4])
+    width, height, x, y = (int(value) for value in values[:4])
+    if width <= 0 or height <= 0 or not (0 <= x < width and 0 <= y < height):
+        return None
+    # Cursor drawing can be disabled while its position still identifies input.
+    return width, height, x, y
 
 
 def capture_visible(request, transport=None):

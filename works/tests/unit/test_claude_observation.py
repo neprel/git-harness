@@ -133,6 +133,56 @@ def test_unverified_native_or_composer_is_unknown(view, monkeypatch, reason):
     elif reason == "harness":
         request = replace(request, session=replace(request.session, harness="other"))
     else:
-        view.transport.geometries[0] = "120\t40\t2\t37\t0\n"
+        view.transport.geometries[0] = "120\t40\t2\t37\tunknown\n"
     assert observation.capture_visible(request, view.transport) is None
     assert all(call[0] in {"display-message", "capture-pane"} for call in view.transport.calls)
+
+
+@pytest.mark.parametrize("flags", [("0", "0"), ("0", "1"), ("1", "0")])
+def test_cursor_drawing_does_not_change_exact_input_position(view, flags):
+    # Retained actual Core probe:120x40, position2/37, cursor_flag0.
+    view.transport.geometries = [f"120\t40\t2\t37\t{flag}\n" for flag in flags]
+    result = observation.capture_visible(view.request, view.transport)
+    assert result is not None and result.visible.text == ""
+    assert len(view.reads) == 2
+    assert len(view.transport.calls) == 4
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "120\t40\t2\t37\t2\n",
+        "120\t40\t2\t37\t\n",
+        "120\t40\t2\t37\n",
+        "120\t40\t2\t37\t0\textra\n",
+        "0\t40\t0\t37\t0\n",
+        "120\t0\t2\t0\t0\n",
+        "120\t40\t120\t37\t0\n",
+        "120\t40\t2\t40\t0\n",
+        "120\t40\t-1\t37\t0\n",
+        "120\t40\t2\t-1\t0\n",
+        "120\t40\t+2\t37\t0\n",
+        "120\t40\t 2\t37\t0\n",
+        "120\t40\t２\t37\t0\n",
+    ],
+)
+def test_malformed_or_out_of_bounds_geometry_is_unknown(view, raw):
+    view.transport.geometries[0] = raw
+    assert observation.capture_visible(view.request, view.transport) is None
+    assert not any(call[0] == "capture-pane" for call in view.transport.calls)
+
+
+@pytest.mark.parametrize("change", ["screen", "coordinates", "layout", "busy"])
+def test_hidden_cursor_still_requires_exact_stable_idle_composer(view, monkeypatch, change):
+    view.transport.geometries = ["120\t40\t2\t37\t0\n"] * 2
+    if change == "screen":
+        view.transport.frames[1] += "changed"
+    elif change == "coordinates":
+        view.transport.geometries[1] = "120\t40\t3\t37\t0\n"
+    elif change == "layout":
+        view.transport.frames = ["arbitrary shell\n"] * 2
+    else:
+        monkeypatch.setattr(
+            observation, "observe", lambda *args: replace(view.metadata, status="busy")
+        )
+    assert observation.capture_visible(view.request, view.transport) is None
