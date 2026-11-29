@@ -1659,3 +1659,12 @@ no lookup.263focused7.31s+56storage1.69s(overlap)PASS/native0/RuffPASS. Initial
 4fixturepathfail258pass retained, canonical/tmp correction. Details/evidence
 import-provider-implementation.md/focusedlogs. Needexactsourceoriginalreviewer
 thenfullMac/Linux/build/new73filewheel; old9e/e543 NOTnewproduct. No Nativeyet.
+
+Providercandidateea531bd fullMac2223PASS75.18s/Linux2223PASS81.01s,5native
+deselectedeach/Linuxbranches85.990466%; lint/format/workflow/build29dist +73
+exactGit-source/wheel/sdist +installed12module smokePASS(nativeproviderlookup
+explicitlysynthetic, NOTnative). Newwheel5ecc9dd6/sdist9e56a9be. Evidence
+import-provider-verification.json/buildgates/rawlogs. Sourceoriginalreviewpending;
+managerauthorizesONEconditional same4TUIviews6USER12HTTP/95-103-120/27inside95
+plus1scopedconfigbackend actualCwrite0TUI/thread/HTTP, aftersourceaccept+new73
+installedwheel/capsule/bootstrap preflight. NoactualNativeyet/newcapsfixtureprep.
