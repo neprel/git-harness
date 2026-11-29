@@ -1676,3 +1676,15 @@ product unchanged, no RPC/result substitution. Alloldhelpers ASTsame/8observatio
 fakes +19negative6+6protocol PASS. RealNative0Dockerbootstrap PTH73bytes/health/
 14SHA/copy0/rmPASS. Needoriginalreviewer ea531bd sourceaccept +EXACTnewfreeze
 preflightbeforeONEconditionalfull; noactualNativeyet/alloldfailurespreserved.
+
+### Native destination provider component accepted, reviewer/1
+
+ea531bd scopedsource/portable accepted; independent327Mac+327offlineLinuxARM
+API/codec/storage/helper/launch/runtime/handoff/adapter/context checks/RuffPASS.
+[Review](../../../../probes/TASK-011/import-provider-component-review/review.md).
+Nativeconfig/read destinationfield/verifieddefault, newheader beforepublication;
+actualwrite-only boundedownbackend/query-cleanup inexistingdeadline, force/error
+refusespublication; librarythread andpreview/read/collision no-start covered.
+Foreground/probe/send/handoff/authority/deps/commonAPI unchanged. Portablechild
+fixturesreaped/containerremoved/native0/ownerstateuntouched. Neednew73package/
+exactfixturepreflight/nativeCresume/context/prefix/finalizer; no taskcap008accept.
