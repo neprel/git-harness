@@ -988,3 +988,10 @@ Manager ONEconditional sameCore scope conditions met: b89/wheel3079/image456,
 2views/1USER+1knownTITLE2calls/1fresh1htimer/85+atmost5TOTAL90/audit103/exec115,
 unchangedaudit-denials/publicCore/nativefacts/exportbeforeRemoval; returnANYoutcome
 withoutautomaticretry. No laternative successclaim/import/caps/taskacceptance.
+
+### One corrected-cursor Core case cleared
+
+SOURCE accepted5df263f, exact fixture preflight54a0138; manager conditional ONE
+same-case scope now satisfied. Exact staged driver/resources rehashed before
+execution. Run once into native-owned-core295-cursor with explicit --execute-native;
+all objectives/budgets unchanged. Return any outcome to original reviewer, no retry.
