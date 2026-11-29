@@ -104,10 +104,19 @@ failures and remaining capability limits before any public capability change.
 
 ## Concrete preflight package
 
+Current revision follows the consumed setup-only attempt preserved in
+installed-core-native-result. All165pinned-image JS bytes matched; f54961b fixes
+only the private verifier's relative-string ordering, with no pin/native changes.
+Originalreviewer accepted that source correction; module-order-verification.md
+records rebuilt exact artifacts. Current wheel directory is
+works/dist/task014-module-order. The old reviewed wheel/failure remain unchanged.
+A separate exact preflight and manager ONEscope are required before this revision.
+
+
 Controller: installed-core-controller.py. Container entry: installed-core-native.py.
 Host launcher: run-installed-core-native.py, with an explicit --execute guard.
-Exact hashes: installed-core-preflight-hashes.json. Product source dbe827e includes
-accepted M1 correction; final-source verification covers actual source/wheel bytes.
+Exact hashes: installed-core-preflight-hashes.json. Product source f54961b includes
+accepted M1 correction; module-order verification covers actual source/wheel bytes.
 
 Source-only check from works/:
 
@@ -137,12 +146,12 @@ values and B suffix/source are checked before and after normal finalization.
 
 Final source cohort:2568Mac3.13+2568offlineLinuxARM3.12 installedwheel/8native
 excluded each; actual branches85.2093023/85.3488372,29distribution/45cleanwheel/
-91exact source-wheel-sdist files. See final-source-verification.md.
+91exact source-wheel-sdist files. See module-order-verification.md.
 
 After exact original-reviewer preflight and manager scope only, one invocation:
 
 ```sh
-uv run --locked python ../probes/TASK-014/run-installed-core-native.py installed-core-native-result --execute
+uv run --locked python ../probes/TASK-014/run-installed-core-native.py installed-core-native-result-r1 --execute
 ```
 
 Destination must not exist. No automatic rerun. Any reviewer correction changes

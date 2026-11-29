@@ -123,7 +123,7 @@ def test_launcher_removes_owned_container_after_evidence_export_timeout(
     launcher = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(launcher)
     work = tmp_path / "works"
-    artifacts = work / "dist/task014-final-source"
+    artifacts = work / "dist/task014-module-order"
     artifacts.mkdir(parents=True)
     (artifacts / "fixture.whl").write_bytes(b"not installed: fake Docker transport")
     (work / "pyproject.toml").write_text("fixture")
@@ -291,7 +291,7 @@ def test_wrong_main_is_rejected_before_any_fixed_response(native_checks, tmp_pat
 def installed_fixture(native_checks, tmp_path, monkeypatch):
     from importlib import metadata
 
-    source = Path(__file__).parents[2] / "works/dist/task014-final-source"
+    source = Path(__file__).parents[2] / "works/dist/task014-module-order"
     wheel = next(source.glob("*.whl"))
     site = tmp_path / "site-packages"
     with zipfile.ZipFile(wheel) as archive:

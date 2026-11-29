@@ -23,7 +23,7 @@ def main():
     destination = probe / args.destination
     assert destination.parent == probe and not destination.exists()
     destination.mkdir()
-    (wheel,) = (product / "dist/task014-final-source").glob("*.whl")
+    (wheel,) = (product / "dist/task014-module-order").glob("*.whl")
     frozen_file = probe / "installed-core-preflight-hashes.json"
     frozen = json.loads(frozen_file.read_text())
     for name, expected in frozen.items():

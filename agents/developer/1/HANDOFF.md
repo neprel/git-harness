@@ -2,6 +2,16 @@
 
 ## CURRENT — 2026-11-29
 
+LATEST f54961b module-order source correction independently PASS.2568Mac+
+2568offlineLinuxARM installedrebuiltwheel/8nativeexcluded; actualbranches
+85.2093023/85.3488372,29distribution/45cleanwheel/91exactfiles and42driverfakes
+pass. Newartifacts dist/task014-module-order; frozenhashes updated, launcher/test
+inputpath updated only, same593abca P1-P3 oracles. Trace module-order-verification.
+Fresh Native destination installed-core-native-result-r1 proposed; exactpreflight
+originalreviewer then separate managerONEscope required. No rerun yet; oldfailed
+setupbundle/artifacts untouched; nativepins/deps/caps unchanged.014stillassigned.
+
+
 CONFIRMED setupfailurecause: staticunstartedimagecopy all165JS hashes exactly
 matchretainedmanifest. Expectedaggregate sortsrelativeSTRINGS, privateverifier
 sortedPathcomponents (cli/args.js beforecli.js). Minimumsortkeyfix authorized;
