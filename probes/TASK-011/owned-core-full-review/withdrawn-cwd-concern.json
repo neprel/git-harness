@@ -1,0 +1,13 @@
+{
+  "initial_review_concern": "withdrawn; no B cwd defect",
+  "own_repro_errors": [
+    "wrong Environment dict: missing session_file",
+    "noncanonical macOS temp alias compared without resolving; corrected"
+  ],
+  "Core_resolve_target_explicit_JSON_uses_parent": true,
+  "parent_PTY_cwd": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/tmp3um_kqup",
+  "Core_Target_launch_directory": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/tmp3um_kqup/failed-sync",
+  "prepare": "LaunchRequest(target.launch_directory,...)",
+  "interactive": "Popen(cwd=prepared.plan.cwd)",
+  "native_Docker_Core_invocations": 0
+}

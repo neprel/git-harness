@@ -1321,3 +1321,17 @@ Fullfixture preparation follow-up: busy-entry JSON publication uses atomic
 pendingfile replacement to avoid partial marker reads. Same semantic predicate
 and budgets; exact frozen callbackHTTP/SSE smoke PASS/native0. Updated
 generator/capsule digest returned for exact preflight;50a source retained.
+
+### Corrected full fixture exact preflight passes, reviewer/1
+
+50a2977+2a506d3 exactisolatedsnapshot sourcepreflightPASS;
+[Assessment](../../../../probes/TASK-011/owned-core-full-review/review.md).
+6filehashes/embeddedarchive-controller-exporter-protocol/72wheelbytes/compile/
+8upstreamtitleblobsPASS. Independent19negativeDTO+6MAIN6TITLEHTTP/SSE/semanticBUSY/
+HistoryStoreA=C/Bisolation and6R1driverfailurecasesPASS; nativeDocker0.
+Initialreviewer Bcwdconcern withdrawn: explicitJSONtarget=>parent/Corelaunchcwd;
+ownwrongEnvironment/macalias mistakes recorded, no defect/change required.
+ONEmanager-authorized execution cleared:4views/6USER/HTTP12=6MAIN+<=6TITLE,
+95controller103audit120exec/exactpins/privateunmountedLinuxDocker/audit/finally
+exports/copybeforerm. Return evidence anyresult; NOautomaticrepeat/newscenario.
+No productchanges/runtime/task/CHANGE-008completion acceptance from preflight.
