@@ -1688,3 +1688,13 @@ refusespublication; librarythread andpreview/read/collision no-start covered.
 Foreground/probe/send/handoff/authority/deps/commonAPI unchanged. Portablechild
 fixturesreaped/containerremoved/native0/ownerstateuntouched. Neednew73package/
 exactfixturepreflight/nativeCresume/context/prefix/finalizer; no taskcap008accept.
+
+### Provider helper fixture HTTP observation correction required, reviewer/1
+
+1de8cc6 preflightR1: newmetadata0HTTP assertioncountsMAIN/TITLE/unknown callbacks,
+butrealmockGET/models bypassescounters. ExactAST+real literalGET200(fakePopen)
+returnsoriginalresult/flagnoHTTPtrue/count0 despite1HTTP; nativeDocker0.
+[Finding](../../../../probes/TASK-011/owned-core-provider-review/review.md).
+CaptureallproviderHTTPmethods atmockboundary anduseforCwriteabsence; realGET
+regression/correctedfreeze beforeclearance. NoactualproductHTTPclaim/productedit/
+newscenario/budgetincrease. Sourceea531bdaccept6645116 unchanged. Othercheckscontinue.
