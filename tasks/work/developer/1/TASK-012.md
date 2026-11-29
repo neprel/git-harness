@@ -505,3 +505,14 @@ adapter stays unselected/unsupported. No common API/store/backend or new epoch.
 receiver and captured history origin; initial fixture failures and subset coverage
 misconfiguration retained. Whole suites/clean installed wheel checks follow.
 No native run/support claim; task remains assigned work.
+
+Installed source20c7586 verification complete:2338 portable tests each on Mac3.13
+and offline LinuxARM3.12, six native deselections each, actual branches
+85.5397/85.7179%; Ruff197/format/workflows/build29distribution pass.81 runtime
+files match source/wheel2b50a48e/sdistc9270695. Eight extra clean-wheel checks
+exercise selective/idempotent config and actual guarded Start/End/invalid-mode
+helper; no native client.
+[Verification](../../../../probes/TASK-012/owned-integration-verification.json).
+Request original-reviewer SOURCE integration assessment before coordinated native
+Core startup/common exact message/resume/finalization. No task/capability/native
+acceptance; preserve prior failed evidence and owner files.

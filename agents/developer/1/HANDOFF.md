@@ -15,7 +15,10 @@ Current reviewer thread: 01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
 TASK-012 current product: generic tmux correctiona8a749f/812989e independently
 accepted0dd3354; private presentationb46cb2b accepted3cd3a9c and one-child
 supervisor3153833 accepted953ea0b. Installed integration source/fakes are now
-in progress; see probes/TASK-012/owned-integration-plan.md. Existing
+frozen20c7586;2338 Mac+2338 offline LinuxARM/81 runtime artifact parity/
+29 distribution+8 new installed checks pass. Original reviewer source review
+is next; no native authorization outstanding. See probes/TASK-012/
+owned-integration-plan.md and owned-integration-verification.json. Existing
 codec/storage/metadata checkpoint3be4786 evidence remains valid within its limits.
 Use current FEATURE-008 and applicable approved CHANGE-004. Source/fakes first;
 coordinate a concrete bounded native objective before execution. Native Claude
