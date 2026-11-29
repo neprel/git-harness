@@ -1095,3 +1095,15 @@ After original reviewer verdict, manager directs full Core-facing Adapter candid
 wiring. Only previously verified CONFIGURE capability may be declared under exact
 supported platform; runtime capabilities/tested_versions stay unadvertised until
 ordinary Core/native verification. No new owner permission is needed.
+
+### Valid different-boot handoff source coordination, reviewer/1
+
+[Condition](../../../../probes/TASK-011/owned-launch-review/handoff-source-assessment.md):
+F002R6/008 permitsvaliddifferentboot CURRENTproof+selectedslot asoldOSinstance
+ended, registered_owner(None,False)/native.ownerNone unchanged; no metadata
+authority/logicalwriterabsence/oldPIDlivenessorsignaling. Snapshot/recheckold
+boot+owner+slot (notjustNone/data); missinginvalid/samebootuncertain refuses.
+NewcandidateFD/peer/root/origin/Corehandoff/CAS/allwriters unchanged. Unit/source
+correctionpending/no rebootcampaign/ownerdecision. Separatemanagerapproved
+discover_session existinghistoryfields preservation reviewedwhenexactsubmitted;
+no newfields/API/guards relaxed.

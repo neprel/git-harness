@@ -103,3 +103,44 @@ No additional owner decision/framework is needed for this precise implementation
 detail. Concrete code and tests still need independent review before an exact
 finite Linux Docker native fixture. No native experiment/default/capability or
 whole-task acceptance is authorized by this source assessment.
+
+## Valid different-boot predecessor source coordination
+
+Manager requests source assessment before a unit-level correction. FEATURE002 R6
+states restored descriptors are not live registrations; current owner_from_entry
+returns(None,False) for valid boot proof different from local_boot, without
+resurrecting its RuntimeOwner. The same-boot registration exception currently
+requires native.owner and therefore cannot handle this valid historical context
+after the new same-SID writer is loaded.
+
+A narrow alternative old-instance-ended condition fits existing requirements:
+validate the exact CURRENT selected descriptor proof and its selected six-key
+context slot, valid historical boot unequal to current local_boot, original
+owner/label/source/target/cwd/opaque origin binding, and registered_owner(None,False).
+This proves only that old OS instance is not current, not absence of another
+logical writer. Keep native.owner=None and do not install the historical tuple
+as current owner/enrollment or callback authority. Do not inspect or signal the
+stored old PID; raw PID/birth values may coincide across boots.
+
+Capture/recheck the historical boot, original owner and selected slot with the
+same descriptor/handoff before and after candidate proof; comparing only unchanged
+descriptor and current None owner would miss a changed historical binding.
+Missing proof/slot, invalid/unsupported boot, mismatched fields, orphan/former-only
+context and same-boot uncertain owner remain unknown. Existing same-boot dead
+owner path remains exact. New candidate process/peer/root/home/cwd/native exclusive
+FD attribution and real Core child/intent/CAS/all writer checks are unchanged.
+No generic registered_owner semantics, publication predicate, new API/token or
+process census change needed.
+
+Portable source/unit cases should cover valid old boot, raw old PID/birth reuse,
+missing/malformed/current-boot uncertainty, changed historical proof/slot, wrong
+origin and candidate proof failure. No native reboot campaign or extra owner
+decision is needed for this implementation detail. Exact corrected source still
+requires independent review; no actual cross-boot native support is inferred.
+
+Separately, manager authorizes preserving existing history_path/history_context
+when common discover_session reconstructs a validated NativeSession. This is a
+minimal generic existing-field preservation fix, not another field/API or native
+branch. Upcoming source review must retain owner/cwd/session/first-target and
+predecessor checks and exercise actual discovery/init propagation. It is not
+implemented or accepted by this source-coordination note.
