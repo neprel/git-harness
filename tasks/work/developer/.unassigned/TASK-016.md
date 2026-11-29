@@ -20,6 +20,8 @@ Finalize documentation, compatibility table, licenses, build and install tests. 
 
 ## Acceptance criteria
 
+- [ ] Use the owner-approved 1.0.x series: initial release 1.0.0, matching package metadata, --version, distribution filenames and release examples.
+
 - [ ] All release gates pass or blockers explicitly reported.
 - [ ] Wheel includes executable plugins/extensions and license notices. No JSON hook templates.
 - [ ] PyPI name checked; clean install verified.

@@ -2,6 +2,10 @@
 
 ## Current implementation state
 
+Owner release-version clarification2026-11-29: use1.0.x, firstrelease1.0.0.
+Current specifications and TASK-016 are updated; developer is to align maintained
+package metadata/examples at a safe checkpoint. Preserve historical evidence.
+
 TASK-025 independently accepted at37beb40 (product5abbd3a): Claude supervisor
 and saved-route HistoryStore construction normalize the captured Environment.
 Real common finalizer regression proves unsynced suffix append, configured size

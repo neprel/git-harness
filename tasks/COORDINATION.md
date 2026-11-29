@@ -60,6 +60,10 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 ## Verification and release
 
+Owner clarification2026-11-29: release numbering is 1.0.x, beginning with1.0.0.
+FEATURE-001/PUBLISHING/TASK-016 reflect this; current package metadata follows at
+the next safe packaging checkpoint. Historical versioned evidence is unchanged.
+
 Owner restriction2026-11-29: native Codex and Claude checks use Linux Docker only,
 with private container HOME/config/state and local mock APIs. Do not invoke the
 owner's host clients or access/mount local instance configuration/history. See

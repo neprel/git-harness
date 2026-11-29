@@ -27,18 +27,20 @@ Select Add. Make sure the values match the workflow exactly. A pending publisher
 
 ## 3. First release and subsequent releases
 
+Use the owner-approved 1.0.x release series, beginning with 1.0.0.
+
 1. Verify the release commit, test reports, compatibility claims, license notices and package version in `works/pyproject.toml`.
 2. Confirm that the commit is on the protected default branch. Obtain owner approval before creating a tag.
-3. For version 0.1.0, the owner (or an explicitly authorized release operator) can run:
+3. For version 1.0.0, the owner (or an explicitly authorized release operator) can run:
 
 ```bash
-git tag -a v0.1.0 -m "Release 0.1.0"
-git push origin v0.1.0
+git tag -a v1.0.0 -m "Release 1.0.0"
+git push origin v1.0.0
 ```
 
 4. Open Actions and select the release workflow. Wait for the test and build jobs to pass. Inspect the distribution artifact. Review the `pypi` deployment and approve it only if the release is correct.
 5. The publish job obtains a short-lived credential through GitHub OIDC. It uploads the tested wheel and sdist using the PyPA publishing action. The first successful publication activates the pending publisher.
-6. Verify the release on PyPI. Test installation in a clean environment with `uvx git-harness@0.1.0 --help` and `uvx git-harness@0.1.0 prime`.
+6. Verify the release on PyPI. Test installation in a clean environment with `uvx git-harness@1.0.0 --help` and `uvx git-harness@1.0.0 prime`.
 
 If a release fails, inspect the workflow before retrying. PyPI does not permit replacement of an existing distribution filename. If a partial upload has occurred, do not use a blanket skip-existing policy. Resolve the release state explicitly; a new version may be necessary. Never delete or overwrite a version automatically.
 

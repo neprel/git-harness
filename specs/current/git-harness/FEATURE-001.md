@@ -4,6 +4,10 @@
 
 Use Python >=3.11, uv, `works/pyproject.toml` and a `works/src/` layout. Distribution and executable: `git-harness`; import package: `git_harness`. Provide a console entry point and `python -m git_harness`. Use watchdog, croniter, unique-namer and psutil. Use the standard library for other operations unless a new dependency is approved. Use session-migrate source as a reference, not a required runtime dependency by default. Keep `works/uv.lock` for reproducible development. Use a standard PEP 517 build backend. Build a wheel and source distribution.
 
+Release numbering uses the 1.0.x series. Prepare the first release as 1.0.0;
+subsequent patch releases use 1.0.1, 1.0.2 and so on. Keep package metadata,
+reported version, distribution names and release examples consistent.
+
 The console entry point is:
 
 ```toml
