@@ -13,7 +13,7 @@ from pathlib import Path
 import psutil
 
 from ...activation import Budget
-from ...defaults import DEFAULTS
+from ...defaults import DEFAULTS, Environment
 from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...processes import ProcessIdentity, stop_workers
@@ -81,7 +81,7 @@ def finalize(receipt, adapters, environment):
     clean = True
     try:
         synchronize(
-            HistoryStore(receipt.target, environment),
+            HistoryStore(receipt.target, Environment.from_environ(environment)),
             adapters,
             environment,
             SyncRequest(

@@ -5,6 +5,7 @@ import shutil
 import sys
 import uuid
 
+from ...defaults import Environment
 from ...errors import GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity
 from ...invocation import GUARD, installed_invocation
@@ -51,7 +52,7 @@ def route(request):
         for native in retained_native_sessions(selected, "claude", sid)
         if native.history_context is not None
     ]
-    snapshot = HistoryStore(selected, environment).snapshot()
+    snapshot = HistoryStore(selected, Environment.from_environ(environment)).snapshot()
     entry = snapshot.sessions.get(SourceIdentity("claude", sid).key) if snapshot else None
     if entry is not None and entry.history_context is not None:
         value = _json(entry.history_context)
