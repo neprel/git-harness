@@ -1468,3 +1468,9 @@ idlewithoutinitturn/nativeFDwriter/idlebusyqueue/resume/context/originalreceipt
 cleanup. No direct-registeronly substitute. NativeCodex/Claude ONLYfreshLinux
 Docker/privateunmountedHOMEconfig/mockAPIs/nohostCLIorownerstate; rootownerAGENTS/
 LICENSE remainunstageddirty. No newpermissionneeded forapprovedsourcework.
+
+Candidate full checks complete:2195Mac/2195 corrected Linux ARM,build/29dist/72
+source-wheel-sdist files/installedsmoke PASS. candidate-verification.json links
+exactlogs; original staleCONFIGUREassertLinuxfailure preserved. Native0. Need
+exact finite ordinaryCore installed-wheel nativefixture/preflight, notprivate
+register-only replay. Manager06f3scopedreviewclear confirms proceedafterfreeze.

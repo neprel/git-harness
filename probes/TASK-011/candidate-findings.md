@@ -85,3 +85,18 @@ receipt cleanup are still required. No package publication/capability/task
 acceptance or native execution is claimed here. Native tests ONLY fresh Linux
 Docker/private unmounted home/config/state/workspace, pinned clients/local mocks;
 never host Codex/Claude/help/version or owner native state.
+
+## Frozen full candidate verification
+
+Product3fb58ec and test correctiondba5eaf:2195 macOS3.13 checks PASS72.40s,
+2195 offline Docker Linux ARM3.12.12 checks PASS73.18s;5 native deselected each.
+Linux actual branch coverage86.034%, RuffPASS, no mounts/network none, container
+removed. Original Linux2194PASS/1 stale capability assertion failure retained;
+only the exact approved CONFIGURE expectation changed. Build and29 distribution
+checks pass. All72 runtime files match source/wheel/sdist; isolated installed
+wheel smoke passes, including11 module digests, selective merge, cold End refusal,
+codec/context, candidate routing and bad-args guard without native execution.
+Reproduction is in the captured command logs and candidate-package-check.py;
+see candidate-verification.json and candidate-package-verification.json.
+Native0. Ordinary Core/native composition remains pending, no runtime support
+or task acceptance. Source/product unchanged after3fb58ec.

@@ -82,5 +82,33 @@
     "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
     "git_blob": "13f7dbe72bb96d4e6ac405b22f89a91ffa3d0727",
     "sha256": "74c64b92942218d1493481b4795603a9873783b8e537520538a4937f9b8cf716"
+  },
+  {
+    "path": "codex-rs/app-server/src/request_processors/thread_queue_processor.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server/src/request_processors/thread_queue_processor.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "a2f5b5ad680f7b2aab373ad09383100a3d0251dc",
+    "sha256": "4270d4b8560862e854ff960eb161590f8d57da947976da821e035072bc39ec77"
+  },
+  {
+    "path": "codex-rs/app-server/src/extensions.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server/src/extensions.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "e4f43ca88d1f5ebf1170550d6f0eda7e437c8363",
+    "sha256": "5c09b6461a84326d44a90f5eded64c3dba767d24fd82159d48a9d9f7dc862e91"
+  },
+  {
+    "path": "codex-rs/ext/queue/src/lib.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/ext/queue/src/lib.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "47fa50459533bac84a4c17dd96fb10eb684655d5",
+    "sha256": "faa932b001c7adcf8466898bdd22b751d5302edcce0c4510eb90c38817542451"
+  },
+  {
+    "path": "codex-rs/ext/queue/src/service.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/ext/queue/src/service.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "06aeb63b4cacccf562ee91897bafbcf962bd978c",
+    "sha256": "110253b6c2b74de1ad8610b347ac331479d4f09873a1c8f9793a6921438d6ae1"
   }
 ]

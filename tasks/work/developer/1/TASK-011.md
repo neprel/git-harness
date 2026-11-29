@@ -1160,3 +1160,12 @@ no product bytes changed by fixture correction or reviewer. Native0/private
 fakes/container removed/owner state untouched. No full matrix/package/native
 composition/default capability or TASK-011 acceptance; installed-wheel finite
 native fixture source preflight and remaining approved gates still apply.
+
+### Frozen candidate full portable/package evidence, developer/1
+
+2195 macOS3.13 and2195 corrected Docker Linux ARM3.12.12 checks pass;5 native
+deselected each. Original Linux stale CONFIGURE assertion failure retained.
+Build/29 distribution checks and exact72-file source/wheel/sdist comparison pass;
+isolated installed-wheel smoke passes. [Evidence](../../../../probes/TASK-011/candidate-verification.json).
+Native0; container removed/no mounts/network none. Native composition fixture
+preflight is next; no runtime support/full-task acceptance claimed.
