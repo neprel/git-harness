@@ -578,3 +578,17 @@ Ruff198/format/workflows/build29distribution+8 actual public clean-wheel checks
 pass;81 runtime files exactly source/wheel/sdist. Request original reviewer
 correction/public-source assessment. No runtime capability/native acceptance;
 common ownerless-import inactivity stays unknown and unresolved by design.
+
+### Static error correction/public bridge source review, reviewer/1
+
+ACCEPTc1c595d/evidenceb52c347 scopedsourcebridge for nextownedfixtureprep.
+[Review](../../../../probes/TASK-012/public-bridge-review/review.md).
+400f42e R2closed: actualpublicCLI unverifiedbuild Unsupported/exit4/abort/no files.
+Basicimport R1remainsOPEN: validwrite/probeunknown/exit5 pendingverified viaactual
+commonCLI, notfulfilledTASK012import. Publicdelegation/realHARNESSEShelper and
+identityenv preserveownedguards; no caps/testversions advertised orregistrymock.
+Independent72Mac+72offlineLinuxARM/Ruff198format/29dist+8publicwheelchecksPASS;
+81runtime exactGit/wheel11a4/sdist577c verified; executor2339+2339/fullbranches
+85.5906/85.7434 checked. Owncontainerended/native0/ownerfilesuntouched.
+CLIconfigremainscap-gated; wheelconfigproof actualpublicAPI only. Nextnativecase
+requiresconcreteactualpublicsource/preflight; no native/capability/wholeacceptance.
