@@ -1,0 +1,16 @@
+{
+  "capsule-final/core/.gitignore": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad",
+  "capsule-final/core/AGENTS.md": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93",
+  "capsule-final/manifest.json": "9df52ca275181bc06143c5d8aab0376ff31386129ff62d00b30ea26f0e02dd32",
+  "capsule-final/native/config.toml": "69bbbf9d3f0c3ea96f0975b78ddfaa649e17cb872397c5654401c661eef0281e",
+  "capsule-final/native/hooks.json": "5dec8fd9e16821ce2eec6907b991d17395fa1980663a5699c44b10185fa6ce45",
+  "commands.json": "f20eb6803df75b863e915d37b13b58b6be6bb0c8a3b256939b87f733429232d4",
+  "driver.json": "12d19fcd20ea053fa8f8faa2c89817c12c155192c4455a2f85904fdf14ff3d9f",
+  "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "driver.stdout": "ba57834604fd1d9f87291009b28a0137e323bc7b76b4b69932be6207799ef463",
+  "executed-hooks.json": "5dec8fd9e16821ce2eec6907b991d17395fa1980663a5699c44b10185fa6ce45",
+  "observer-bootstrap-exception.jsonl": "65f014e412223e05722e4f0fa305e97c073e1f2909d27a846dc460afea89c520",
+  "provider-final/manifest.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "release-busy-provider": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "report.json": "ba57834604fd1d9f87291009b28a0137e323bc7b76b4b69932be6207799ef463"
+}

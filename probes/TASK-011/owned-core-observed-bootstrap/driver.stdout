@@ -1,0 +1,141 @@
+{
+  "source_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+  "archive_sha256": "98c722f5e002ddb963c4119422bc166900f00d715ce78b710f80a4d1c86b9138",
+  "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+  "audited_root_invocations": 0,
+  "native_views_limit": 4,
+  "main_requests_limit": 6,
+  "auxiliary_title_limit": 6,
+  "HTTP_requests_limit": 12,
+  "controller_budget_seconds": 95,
+  "audit_budget_seconds": 103,
+  "outer_driver_budget_seconds": 120,
+  "objective": "source-only prepared full composition; external exact preflight and coordination required before execution",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "client": {
+    "version": "0.165.0",
+    "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "offline_setup": [
+    {
+      "argv": [
+        "uv",
+        "venv",
+        "--offline",
+        "--python",
+        "/workspace/works/.venv/bin/python",
+        "/tmp/task011-installed"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.12 interpreter at: .venv/bin/python\nCreating virtual environment at: /tmp/task011-installed\n"
+    },
+    {
+      "argv": [
+        "uv",
+        "pip",
+        "install",
+        "--offline",
+        "--no-deps",
+        "--python",
+        "/tmp/task011-installed/bin/python",
+        "/tmp/git_harness-0.1.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.12.12 environment at: /tmp/task011-installed\nResolved 1 package in 0.82ms\nPrepared 1 package in 3ms\nInstalled 1 package in 1ms\n + git-harness==0.1.0 (from file:///tmp/git_harness-0.1.0-py3-none-any.whl)\n"
+    }
+  ],
+  "observer_install": {
+    "module": "/tmp/task011-installed/lib/python3.12/site-packages/task011_startup_observer.py",
+    "sha256": "80422086658de9bc5af400b664b02c26e548edc8f7ae8b1962aef793f0686ff6",
+    "pth": "import task011_startup_observer,sysconfig; task011_startup_observer.install('/evidence/startup-exceptions',sysconfig.get_path('purelib')+'/git_harness/harnesses/codex/launch.py')\n"
+  },
+  "public_configuration": {
+    "argv": [
+      "/tmp/task011-installed/bin/python",
+      "-I",
+      "-m",
+      "git_harness",
+      "config",
+      "--harness",
+      "codex",
+      "--config-dir",
+      "/tmp/task011-owned/home"
+    ],
+    "exit": 0,
+    "stdout": "create: /tmp/task011-owned/work/AGENTS.md\ncreate: /tmp/task011-owned/work/.gitignore\nupdate: /tmp/task011-owned/home/.codex/hooks.json; Codex 0.165.0 hooks\n",
+    "stderr": "warning: Hooks use installed git-harness 0.1.0 via /tmp/task011-installed/bin/python; rerun config after an upgrade. Native trust/approval is still required; no trust was granted.\nwarning: Native hooks require the native hooks feature and normal project trust.\nwarning: Hook registration is verified for the pinned Linux ARM explicit embedded TUI only.\nwarning: Direct native sessions require git-harness stop for trigger cleanup.\nwarning: Git Harness run integration is a native verification candidate; runtime support is not yet advertised.\n"
+  },
+  "whole_configuration_preserved_by_Core_config": true,
+  "observer_bootstrap": {
+    "exit": 0,
+    "stdout": "{\"installed_origin\": \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/__init__.py\", \"observer_origin\": \"/tmp/task011-installed/lib/python3.12/site-packages/task011_startup_observer.py\", \"product_files_exact\": 72, \"automatic_pth_trace\": true, \"synthetic_caught_exit\": 5, \"native_invocations\": 0}\n",
+    "stderr": ""
+  },
+  "bootstrap_health_record_archived_and_removed_from_actual_capture": true,
+  "bootstrap_only_no_native": true,
+  "result": "passed",
+  "recognized_requests": {
+    "main": [],
+    "title": [],
+    "unknown": []
+  },
+  "provider_final_export": [],
+  "final_state_export": {
+    "files": [
+      {
+        "root": "core",
+        "path": ".gitignore",
+        "mode": 384,
+        "size": 221,
+        "result": "copied",
+        "copied_size": 221,
+        "sha256": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad"
+      },
+      {
+        "root": "core",
+        "path": "AGENTS.md",
+        "mode": 384,
+        "size": 375,
+        "result": "copied",
+        "copied_size": 375,
+        "sha256": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93"
+      },
+      {
+        "root": "native",
+        "path": "config.toml",
+        "mode": 438,
+        "size": 500,
+        "result": "copied",
+        "copied_size": 500,
+        "sha256": "69bbbf9d3f0c3ea96f0975b78ddfaa649e17cb872397c5654401c661eef0281e"
+      },
+      {
+        "root": "native",
+        "path": "hooks.json",
+        "mode": 438,
+        "size": 3505,
+        "result": "copied",
+        "copied_size": 3505,
+        "sha256": "5dec8fd9e16821ce2eec6907b991d17395fa1980663a5699c44b10185fa6ce45"
+      }
+    ],
+    "copied_bytes": 4601,
+    "complete_regular_files": true,
+    "atomic_snapshot": false
+  },
+  "proxy_requests": []
+}

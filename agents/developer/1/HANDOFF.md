@@ -1584,3 +1584,15 @@ becauseNOrefusal; healthfake recordseparate/72productbytesexact. Nativeknown
 PASS. OLD8fa/97ec reasonSTILLUNKNOWN, no productfix/acceptance/no repeat.
 Needoriginalreviewer source/evidence assessment+managernextscope; no fullrun
 authorizedbythisnotreproduction. PreserveallrawandrootownerAGENTS/LICENSE.
+
+Manager approvesnext remainingFULLwith EXACTobserver804+truthfuldeadhelper,
+4views6USERHTTP<=12/95-103-120, ONEconditional afternewexactreviewerpreflight.
+Capture9b24qualifiedacceptedca989e3 old8fa causeSTILLunknown/notfixed.
+owned-core-observed-preflight.md/controller/generator/nativecapsule+Bootstrap.
+NativefullNOTRUN. Managerexplicit27perviewstartupobservationinside95total
+allows15+2x5cleanup beforemainexceptioncapture; producttimeoutsunchanged.
+Ctorppid/inventoryNoSuch caughtasobservation, preservesCore5/noauthorityrelaxed.
+RealLinuxARMDockerBOOTSTRAPONLY Native0passesPTH/72bytes/health; allraw/source
+hashes kept,copy0/rm. Exact19neg6+6HTTPprotocol/HistoryA=C!=B/fakeCore5at1s25s
+pump/observerafterfinally0nativePASS. Needexactreviewerpreflight thenONEfull
+newobservedcapsule only; anyfailurecapturedreason/rawreturn/no retry.

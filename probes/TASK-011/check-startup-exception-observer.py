@@ -4,6 +4,7 @@ import json
 import runpy
 import sys
 import tempfile
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -103,6 +104,23 @@ with tempfile.TemporaryDirectory(prefix="task011-exception-observer-") as tempor
     assert len(values) == 2 and values[-1]["stages"][-1]["function"] == "thread"
     assert "secret" not in values[-1]["stages"][-1]["root_fields"]
     assert "MUST_NOT_CAPTURE" not in (out / "exceptions.jsonl").read_text()
+    delayed = {"time": time, "cleanup_done_ns": 0}
+    exec(
+        compile(
+            'def run():\n    global cleanup_done_ns\n    try:\n        raise ValueError("synthetic after existing cleanup")\n    finally:\n        cleanup_done_ns=time.monotonic_ns()\ndef main():\n    try:\n        run()\n    except ValueError:\n        return 5\n',
+            str(origin),
+            "exec",
+        ),
+        delayed,
+    )
+    try:
+        observer["install"](out, origin)
+        assert delayed["main"]() == 5
+    finally:
+        sys.settrace(before)
+    captured = json.loads((out / "exceptions.jsonl").read_text().splitlines()[-1])
+    assert captured["message"] == "synthetic after existing cleanup"
+    assert captured["monotonic_ns"] >= delayed["cleanup_done_ns"] > 0
     # Broken export must still leave original caught exception and return5 unchanged.
     bad = root / "not-directory"
     bad.write_text("fixture")
@@ -119,6 +137,7 @@ with tempfile.TemporaryDirectory(prefix="task011-exception-observer-") as tempor
                 "Docker_invocations": 0,
                 "original_exception_caught_and_exit5_unchanged": True,
                 "actual_failing_source_stage_captured": True,
+                "original_reason_captured_after_existing_finally_cleanup": True,
                 "bounded_root_DTO_only": True,
                 "unrelated_locals_not_recorded": True,
                 "success_and_other_module_ignored": True,

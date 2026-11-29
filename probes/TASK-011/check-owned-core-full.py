@@ -106,7 +106,9 @@ assert recognize(body, root)["marker"] == "TASK011_CORE_IDLE"
 body["input"][-1]["content"][0]["text"] = "unknown current"
 refuses(body)
 
-parsed = ast.parse((folder / "native-owned-core-full.py").read_text())
+capsule_name = sys.argv[1] if len(sys.argv) > 1 else "native-owned-core-full.py"
+assert capsule_name in {"native-owned-core-full.py", "native-owned-core-observed.py"}
+parsed = ast.parse((folder / capsule_name).read_text())
 callback = next(
     node
     for node in ast.walk(parsed)
@@ -231,9 +233,7 @@ with tempfile.TemporaryDirectory(prefix="task011-full-source-smoke-") as tempora
                 "valid_title_JSON": True,
                 "duplicate_rejected_with_raw_JSON": True,
                 "B_failed_index_isolated_A_C_share": True,
-                "capsule_sha256": hashlib.sha256(
-                    (folder / "native-owned-core-full.py").read_bytes()
-                ).hexdigest(),
+                "capsule_sha256": hashlib.sha256((folder / capsule_name).read_bytes()).hexdigest(),
             },
             indent=2,
         )

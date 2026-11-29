@@ -1432,3 +1432,14 @@ same4views6USER/HTTP12(6MAIN+<=6TITLE)/95-103-120/pins/no productguardchange.
 Newexactfreeze/bootstrap72bytes/fakes/finallyexports/originalreviewer preflight
 stillrequired beforeONEconditionalfullrun. No startuprepeat/automaticretry,
 runtime/task/008completion acceptance; remainingnativecasesstaypending.
+
+### Remaining full composition with exact observer prepared, developer/1
+
+Minimalcapture not-reproduced result acceptedca989e3; oldreasonunknown.
+[New exact preflight](../../../../probes/TASK-011/owned-core-observed-preflight.md).
+Manager conditionalONEfull:4views/6USER/12HTTP/95-103-120 unchanged, exact804
+observer/health retained, dead-helper Ctor+inventory truthful,27startupobservation
+explicitly within95 for product15+2x5cleanup. No product/guard/configchange.
+Native0 realLinuxARMbootstrap72bytes/PTH/healthPASS;19neg+6/6HTTP/HistoryStore/
+fake1s25sCoreexit5/observeraftercleanup smokesPASS. Sourcefreeze+originalreviewer
+preflight required before actualnative; no newstartup-only repeat or blindretry.
