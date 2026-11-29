@@ -613,3 +613,24 @@ no mounts, zero native execution attempts, actual container removal exit0.
 [Stage report](../../../../probes/TASK-012/owned-installed-native0/driver.json).
 Request original reviewer exact finite native preflight for the frozen driver,
 controller, provider classifier and wire provenance. No native execution yet.
+
+Manager found a fixture driver failure path before native execution: a timed-out
+Docker exec reached removal without evidence export. Native execution is held.
+Correct the driver to capture partial output and attempt bounded export in its
+mandatory finally path before removal, preserving primary/export/cleanup failures.
+Add driver fakes for success, native failure, exec timeout, copy failure/timeout,
+and removal failure. Manager conditionally approves the existing two-view,
+one-user-plus-one-title scope only after original reviewer clears the corrected
+exact freeze. Execution/model budgets remain unchanged; no native run occurred.
+
+### Installed/Core fixture preflight return, reviewer/1
+
+e492a23/f2671aa NOTcleared. R1freshnew-session uses-N which3.3a forbidsserver
+startup; R2manager-found exec-timeout skipsevidencecopybeforeRM confirmed;
+R3cleanupignores90sdeadline (exactfake90-&gt;97 with3PIDs). [Review/repro](../../../../probes/TASK-012/owned-native-review/review.md).
+13oldfakesPASS butomitthesepaths; resource/driver/sourcearchive/wireSHA/Git,
+Native0installed81/remove0 verified. Correctfixturecreation/finallyexport/bounded
+cleanup+meaningfulfakes/newfreeze. Rawcommonbuffer/realworkerstop notobservedby
+currentcase; qualifyclaims orcoordinate minimalexistingcheck. Same2views/1USER+
+1knownTITLE/2modelcalls/90-103-115; no extraNative/product/budget/ownerapproval.
+Productsource50b8390 stands/importinactivitystillopen/reviewer nativeDocker0.
