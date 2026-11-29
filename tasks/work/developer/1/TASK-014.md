@@ -292,3 +292,14 @@ return/pending, unknown admission not retried. Ordinary sameSIDreload may preser
 legacyowner; no unproved differentSIDlive replacement. Liveleaf/knownwriter safety
 separate. No newbackend/store/API/dependency/native execution/capability claim.
 Concretefinite integrated native objective requires originalpreflight+manager scope.
+
+### Private bounded RPC source implementation
+
+Added Pi-local protocol client only; public capabilities remain empty.22 focused
+portable checks pass with real local AF_UNIX framing and synthetic Pi identity:
+exact owner/SID/challenge, kernel credential decoding, restrictive path modes,
+changed-path refusal/no deletion, finite EOF/framing/size/deadline, literal Unicode
+payload and no accepted result after void-style mutation. Linux exercises actual
+SO_PEERCRED; Mac fakes only unavailable PID credentials. No Pi/native/inference
+invocation or component acceptance claimed. Source/fakes continue into installed
+extension/Core receipt bridge under approved resumption plan; no native scope yet.
