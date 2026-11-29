@@ -1242,3 +1242,10 @@ ManagerONEconditionalSAMEimportcase conditionsmet:1B TUI/1newUSER+<=1knownTITLE/
 max2fixedcalls/85+<=5TOTAL90/audit103exec115/e1wheel45beimage456. ReturnANYoutcome,
 exportsBEFORErm/noautomaticretry/ordinaryreplay. NoNative0/fullproductrepeat
 needed; reviewer native0. Importnative/fulltask/capsOPEN untilactualassessment.
+
+### One corrected-SID IMPORT-only case cleared
+
+Failure qualified1a994f9, exactdelta c305e38 accepted27690d2. Manager conditional
+ONEsame-import scope met. Rehashed finaldriver/resources before execution. Run
+ONCE native-imported-core295-sid --execute-native, unchanged oneTUI/user/bounds.
+Return any outcome originalreviewer; no automatic retry or ordinary replay.
