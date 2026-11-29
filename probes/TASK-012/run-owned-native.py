@@ -9,8 +9,8 @@ import zipfile
 from pathlib import Path
 
 IMAGE = "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a"
-REVISION = "42688593bc07ae345ad691c1839d4d52d7aa2c94"
-WHEEL_SHA = "27611ebb2acb9aa750f8c8966529cb8e2e5e7cd377da196332b501ebc186ea26"
+REVISION = "b89b6c18d87b2aaa90b1683adf6e5e0d7cc55238"
+WHEEL_SHA = "3079e68d44e23be0a56b8d71b3be4b7f4ce83b1820604d88e2e8f2761f4871db"
 PYTHON = "/workspace/works/.venv/bin/python"
 
 
@@ -185,7 +185,7 @@ def main():
                     "raw=chr(9).join(['120','40','2','37','0'])+chr(10)",
                     "def synthetic():",
                     " assert _geometry(N(_run=lambda *a:raw),'%0','/synthetic',",
-                    "N(remaining=lambda:1)) is None",
+                    "N(remaining=lambda:1)) == (120,40,2,37)",
                     " return sentinel",
                     "assert m.observe(synthetic,record,p) is sentinel and not record['errors']",
                     "assert record['events'][0]['stage']=='geometry'",

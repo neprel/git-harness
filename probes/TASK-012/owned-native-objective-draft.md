@@ -159,3 +159,11 @@ source4268859 (common correction accepted7587ead), wheel27611ebb and the
 [test-only observer preflight](owned-probe-observer-preflight.md).53 fakes and
 owned-installed-native0-observer stage pass with native attempts0. All case
 objectives/bounds remain unchanged. No additional native execution cleared.
+
+## Current cursor correction fixture
+
+Third observer case4aa9c2c failed at cursor drawing flag0, qualified4da60b8.
+Next SAME Core fixture pins sourceb89b6c1/wheel3079e68d; only driver pins and
+synthetic checker expectation change. [Exact preflight](cursor-owned-fixture-preflight.md).
+Controller/observer/probe/wire, full objectives/budgets unchanged. Native-zero
+stage passes. Requires SOURCE acceptance/exact preflight/fresh manager scope.

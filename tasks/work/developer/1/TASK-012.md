@@ -956,3 +956,11 @@ runtime files exact; wheel3079e68d. [Verification](../../../../probes/TASK-012/c
 Request original reviewer exact SOURCE correction assessment, native0. No later
 native guard/finalization/import/capability acceptance. Updated finite fixture
 preparation follows independently; no native execution scope remains.
+
+### Next same Core fixture staged without native execution
+
+Only driver source/wheel pins and synthetic geometry-result expectation changed;
+controller/observer/probe/wire unchanged.53 fakes/Ruff/format pass; exact81 installed
+runtime/origin smoke, nativeattempts0/containerremoved. [Exact fixture preflight](../../../../probes/TASK-012/cursor-owned-fixture-preflight.md).
+SOURCE acceptance plus exact original preflight and fresh manager ONE-case scope
+are still required. No extra native objective/time/model/UI or automatic retry.

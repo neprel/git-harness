@@ -37,14 +37,14 @@ def test_internal_actual_geometry_flag_and_original_result_are_preserved():
     sentinel = object()
 
     def call():
-        assert geometry() is None
+        assert geometry() == (120, 40, 2, 37)
         return sentinel
 
     assert observer.observe(call, record, ROOT) is sentinel
     assert sys.getprofile() is previous
     assert record["errors"] == []
     assert record["events"] == [
-        {"stage": "geometry", "raw": "120\t40\t2\t37\t0\n", "returned": None}
+        {"stage": "geometry", "raw": "120\t40\t2\t37\t0\n", "returned": [120, 40, 2, 37]}
     ]
 
 
