@@ -425,3 +425,15 @@ reuse. Cross-process snapshot storage is a candidate, not implemented; a missing
 retired marker cannot prove current activation across ABA. Manager must coordinate
 that genuine remaining admission gap before retirement/interface/storage expansion.
 Whole task remains incomplete; no additional native scope requested by this note.
+
+### Receipt alternative/legacy scope audit, reviewer/1
+
+[Source assessment](../../../../probes/TASK-012/composer-review/receipt-source-assessment.md):
+no universal missedEnd/ABAabsence proof beforeANYsafe_terminal required bylegacy
+contract; optional004 staysoptional. PreserveactualcurrentSID/owner/foreground/
+input checks, conservative live replacement and no knownretiredowner revival.
+Prefer assessing one-owned-Claude-child foregroundhelper with in-memory original
+receipt/existingLaunchPlan-Coreproof, actualnative requestedSIDmetadata, guarded
+sync-then-stop atchildexit; unpairedEndnoauthority. No extra store/backend/common
+finalizer needed for this cleanupcandidate. Directhooks/sameprocessswitch limits
+remain. Sourcechoice only; no product/policy/native/capability authorization.
