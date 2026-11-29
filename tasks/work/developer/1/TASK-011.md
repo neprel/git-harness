@@ -1260,3 +1260,14 @@ explicit/nonzero. Six fake-subprocess regressions PASS/Docker0/native0. Native
 45/audit55/exec80 unchanged. Originalfailure/source kept. Corrected driverSHA
 only in capsulemetadata; source/wheel/controller/exporter/capsule unchanged.
 Return exact correction to original reviewer; no native before re-preflight.
+
+### Short diagnostic R1 closed / preflight passes, reviewer/1
+
+e0f8e3e correcteddriver1fad1e91 independently verified:6fakesubprocesscases PASS,
+originaltimeout/copyfail reproductions now copybeforerm/nonzero.5hashesmatch;
+onlydriverdigest changed; product/wheel/capsule/controller/exporter unchanged.
+[Updatedreview](../../../../probes/TASK-011/owned-core-diagnostic-review/review.md).
+ONEmanager-authorized diagnosticexecution mayproceed:1Coreview/1CLIidle/MAX3local
+HTTP/45controller55audit80exec, exactpins/privateunmountedLinuxDocker/audit/
+finallyexport. Return evidence on anyresult; no automaticrepeat/fullreplay.
+Reviewer nativeDocker0; no runtime/task/capability/requestpurpose acceptance.

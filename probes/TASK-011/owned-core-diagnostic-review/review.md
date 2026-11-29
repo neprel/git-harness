@@ -62,3 +62,32 @@ Original failed full-composition evidence remains immutable; this diagnostic
 must not claim to identify its lost request2 body. Approved future diagnostic
 can provide new directly observed request evidence only. TASK-011/runtime/
 capability/native composition and full-objective replay remain unaccepted.
+
+## R1 correction and exact preflight result
+
+Exact e0f8e3e closes R1. Driver SHA1fad1e9170863ffee08bcc78d1075a2fe2654c86a5ea510c4a77f235a65e1d20.
+Bounded evidence copy10s is now in finally before bounded removal10s; removal is
+still attempted on copy exceptions. Timeout partial stdout/stderr and command
+are preserved. Copy failure/timeout and removal failure cannot return success.
+A native exit5 remains5 when export/removal succeed. Unknown/unavailable export
+is explicit failed evidence, not a recovered complete snapshot.
+
+Independent reruns: exact developer six-case fake subprocess suite PASS
+(driver-corrected-smoke.json); original reviewer timeout/copy-failure reproducer
+against the corrected driver confirms export attempted before removal and both
+failure statuses nonzero (original-repro-corrected.txt). Cases success/native5/
+exec-timeout/copy-timeout/copy-exit1/remove-exit1 pass. No Docker/native commands
+actually run. All five metadata hashes rechecked; only driver digest changed.
+Git diff independently confirms product/capsule/controller/exporter/generator
+unchanged, preserving the earlier static, HTTP and helper export scope. See
+corrected-static.json. Original R1 failure/reproductions remain unchanged.
+
+Verdict: exact corrected short diagnostic preflight passes. Manager-authorized
+ONE execution may proceed with ONE Core view/ONE CLI idle message/MAX3 fixed local
+HTTP requests,45controller/55audit/80docker-exec, exact existing pins/image and
+private unmounted Linux Docker state. Copy/removal bounds are failure cleanup,
+not an increase in native scenario budgets. Preserve full parsed synthetic JSON
+and all finally exports/audit/cleanup outcomes and return evidence after any
+result. No automatic repeat/full-objective replay or reviewer native run.
+This is preflight approval only, not a request-purpose attribution, native
+composition/runtime/capability or TASK-011 acceptance.
