@@ -1,0 +1,209 @@
+"""Private one-child foreground candidate; no public adapter or callback authority."""
+
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+from dataclasses import asdict, dataclass, replace
+from pathlib import Path
+
+import psutil
+
+from ...activation import Budget
+from ...defaults import DEFAULTS
+from ...errors import GitHarnessError
+from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
+from ...processes import ProcessIdentity, stop_workers
+from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
+from ...tmux import TmuxTransport
+from ...validation import duration
+from . import metadata, read_context
+from .history import session_id
+from .storage import _regular_file, native_home
+
+_process = psutil.Process
+
+
+class OwnedUnknown(Exception):
+    """The requested owned foreground candidate cannot be verified."""
+
+
+@dataclass(frozen=True)
+class Receipt:
+    target: Target
+    session_id: str
+    owner: RuntimeOwner
+
+
+def supported_platform():
+    return sys.platform == "linux" and platform.machine() == "aarch64"
+
+
+def verify_client(path, timeout):
+    if not supported_platform():
+        raise OwnedUnknown("Claude foreground candidate requires Linux ARM")
+    budget = Budget(timeout)
+    resolved = Path(path).resolve(strict=True)
+    digest = hashlib.sha256()
+    with _regular_file(resolved) as stream:
+        while chunk := stream.read(1024 * 1024):
+            budget.remaining()
+            digest.update(chunk)
+    budget.remaining()
+    if digest.hexdigest() not in metadata._EXECUTABLE_HASHES:
+        raise OwnedUnknown("Claude executable is not the verified native build")
+    return resolved
+
+
+def runtime_id(target, cwd, home, sid, helper, child):
+    """One requested SID/OS-child scope; not an interactive activation epoch."""
+    return "claude-owned-v1:" + json.dumps(
+        {
+            "version": 1,
+            "target": str(target.path),
+            "launch_directory": str(cwd),
+            "home": str(home),
+            "session_id": sid,
+            "helper": asdict(helper),
+            "child": asdict(child),
+            "boot": local_boot(),
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+
+def finalize(receipt, adapters, environment):
+    """Only the in-memory original owner; stop runs even after failed sync."""
+    clean = True
+    try:
+        synchronize(
+            HistoryStore(receipt.target, environment),
+            adapters,
+            environment,
+            SyncRequest(
+                duration(DEFAULTS.timeout),
+                expected_owner=receipt.owner,
+                expected_source=SourceIdentity("claude", receipt.session_id),
+                enable=False,
+            ),
+        )
+    except (OSError, ValueError, GitHarnessError):
+        clean = False
+        print("git-harness: Claude original-owner final sync failed", file=sys.stderr)
+    finally:
+        try:
+            stop_workers(
+                receipt.target,
+                duration(DEFAULTS.stop_timeout),
+                agent_id=receipt.owner.agent_id,
+                session_id=receipt.session_id,
+                expected_owner=receipt.owner,
+                adapters=adapters,
+            )
+        except (OSError, ValueError, GitHarnessError):
+            clean = False
+            print("git-harness: Claude original-owner worker stop failed", file=sys.stderr)
+    return clean
+
+
+def supervise(
+    target, cwd, environment, client, sid, resumed, adapter, adapters, *, init_timeout=None
+):
+    """Spawn exactly one native TUI and preserve only its startup receipt.
+
+    Natural foreground lifetime is independent of the finite init budget. A
+    native session switch does not create another registered owner here.
+    """
+    timeout = duration(DEFAULTS.timeout) if init_timeout is None else init_timeout
+    budget = Budget(timeout)
+    sid = session_id(sid)
+    if type(resumed) is not bool or adapter.name != "claude":
+        raise OwnedUnknown("Claude launch mode or adapter is unverified")
+    cwd = Path(cwd).resolve(strict=True)
+    if not cwd.is_dir() or not target.path.is_absolute() or target.path.resolve() != target.path:
+        raise OwnedUnknown("Claude selected target or cwd is unverified")
+    environment = dict(environment)
+    home = native_home(environment)
+    executable = verify_client(client, budget.remaining())
+    helper_process = _process()
+    helper = ProcessIdentity(helper_process.pid, helper_process.create_time())
+    arguments = [str(executable), "--resume" if resumed else "--session-id", sid]
+    child = subprocess.Popen(arguments, cwd=cwd, env=environment, close_fds=True)
+    receipt = None
+    warned = failed = False
+    try:
+        identity = owner = None
+        try:
+            process = _process(child.pid)
+            identity = ProcessIdentity(process.pid, process.create_time())
+            owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+        except psutil.Error:
+            failed = True
+        while True:
+            code = child.poll()
+            if code is not None:
+                break
+            try:
+                if receipt is None and not failed and time.monotonic() < budget.deadline:
+                    try:
+                        metadata.observe(home, identity.pid, sid, cwd, budget.remaining())
+                        if process.ppid() != helper.pid or process.uids().real != os.geteuid():
+                            raise OwnedUnknown("Claude child association is unverified")
+                        native = NativeSession("claude", sid, cwd, owner=owner)
+                        native = replace(native, history_context=read_context.encode(native, home))
+                        endpoints = TmuxTransport().discover_current(
+                            native, environment, budget.remaining()
+                        )
+                        native = replace(native, endpoints=endpoints)
+                        committed = register(
+                            target,
+                            native,
+                            adapter,
+                            budget.remaining(),
+                            adapters=adapters,
+                            return_receipt=True,
+                        )
+                        if (
+                            committed.enrollment is not None
+                            or committed.descriptor.get("harness") != "claude"
+                            or committed.descriptor.get("claude", {}).get("session_id") != sid
+                            or not committed.descriptor.get("agent_id")
+                        ):
+                            raise OwnedUnknown("Claude registration reply is unverified")
+                        receipt = Receipt(
+                            target, sid, replace(owner, agent_id=committed.descriptor["agent_id"])
+                        )
+                    except metadata.MetadataUnknown:
+                        pass
+                    except (OSError, ValueError, GitHarnessError, OwnedUnknown):
+                        failed = True
+                if (
+                    receipt is None
+                    and not warned
+                    and (failed or time.monotonic() >= budget.deadline)
+                ):
+                    print("git-harness: Claude owned startup did not confirm init", file=sys.stderr)
+                    warned = True
+                child.wait(timeout=0.05)
+            except subprocess.TimeoutExpired:
+                continue
+            except KeyboardInterrupt:
+                # The native TUI shares terminal input/group; Ctrl-C may only
+                # clear its input. Do not finalize while this child is alive.
+                continue
+    finally:
+        while child.poll() is None:
+            try:
+                child.wait()
+            except KeyboardInterrupt:
+                continue
+        if receipt is None and not warned:
+            print("git-harness: Claude owned startup did not confirm init", file=sys.stderr)
+        clean = finalize(receipt, adapters, environment) if receipt is not None else False
+    code = child.returncode
+    code = code if code >= 0 else 128 - code
+    return code if code else (0 if clean else 1)
