@@ -8,6 +8,7 @@ import psutil
 
 from ...activation import Budget
 from ...defaults import Environment
+from ...errors import GitHarnessError
 from ...processes import ProcessIdentity
 from ...session import (
     NativeSession,
@@ -30,16 +31,30 @@ DEVELOPMENT_FLAG = "--dangerously-load-development-channels"
 
 
 def opted_in(arguments):
-    """Recognize the pinned native variadic flag, never child-config env claims."""
-    for index, argument in enumerate(arguments):
+    """Recognize an unambiguous option prefix, not prompt text or option values.
+
+    Unknown prefixes stay unverified rather than recreating the entire native
+    parser. Put native channel selection first, or after a UUID SID/resume flag.
+    """
+    index = 1
+    while index < len(arguments):
+        argument = arguments[index]
         if argument == DEVELOPMENT_FLAG:
             for value in arguments[index + 1 :]:
                 if value.startswith("-"):
                     break
                 if value == "server:" + NAME:
                     return True
-        elif argument == DEVELOPMENT_FLAG + "=server:" + NAME:
+            return False
+        if argument == DEVELOPMENT_FLAG + "=server:" + NAME:
             return True
+        if argument not in {"--session-id", "--resume", "-r"} or index + 1 == len(arguments):
+            return False
+        try:
+            session_id(arguments[index + 1])
+        except GitHarnessError:
+            return False
+        index += 2
     return False
 
 

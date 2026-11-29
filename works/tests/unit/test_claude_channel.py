@@ -120,6 +120,69 @@ def test_partial_output_poison_prevents_another_channel_frame():
         protocol.receive(wire.frame({"jsonrpc": "2.0", "method": "notifications/initialized"}), 1)
 
 
+def test_partial_response_poison_blocks_an_already_queued_channel_writer(monkeypatch):
+    reader, writer = os.pipe()
+    entered, queued, release = threading.Event(), threading.Event(), threading.Event()
+    errors, writes = [], []
+    output = wire.Output(writer)
+    protocol, _ = initialized(output)
+    original_write, lock = os.write, output.lock
+
+    def acquire(**kwargs):
+        if threading.current_thread().name == "queued-channel":
+            queued.set()
+        return lock.acquire(**kwargs)
+
+    output.lock = SimpleNamespace(acquire=acquire, release=lock.release)
+
+    def partial(descriptor, raw):
+        if descriptor != writer:
+            return original_write(descriptor, raw)
+        writes.append(bytes(raw))
+        original_write(descriptor, raw[:4])
+        entered.set()
+        assert release.wait(2), "test did not release partial writer"
+        raise BrokenPipeError("synthetic partial ping response")
+
+    def run(function):
+        try:
+            function()
+        except (OSError, ValueError) as error:
+            errors.append(error)
+
+    ping = threading.Thread(
+        target=run,
+        args=(
+            lambda: protocol.receive(wire.frame({"jsonrpc": "2.0", "id": 2, "method": "ping"}), 2),
+        ),
+    )
+    notification = threading.Thread(
+        name="queued-channel", target=run, args=(lambda: protocol.channel("must not append", 2),)
+    )
+    monkeypatch.setattr(wire.os, "write", partial)
+    try:
+        ping.start()
+        assert entered.wait(2)
+        notification.start()
+        assert queued.wait(2), "channel writer did not reach existing output lock"
+        release.set()
+        for thread in (ping, notification):
+            thread.join(timeout=3)
+            assert not thread.is_alive()
+        assert len(writes) == 1 and len(errors) == 2
+        assert output.failed and protocol.failed and not protocol.ready.is_set()
+        raw = os.read(reader, 65536)
+        complete, partial_frame = raw.split(b"\n", 1)
+        assert json.loads(complete)["id"] == 1 and partial_frame == writes[0][:4]
+    finally:
+        release.set()
+        for thread in (ping, notification):
+            if thread.ident is not None:
+                thread.join(timeout=3)
+        os.close(reader)
+        os.close(writer)
+
+
 def test_pipe_output_serializes_frames_and_bounds_full_pipe():
     reader, writer = os.pipe()
     try:
@@ -311,6 +374,27 @@ def test_mcp_connection_without_native_optin_cannot_publish(facts):
     facts.parent.cmdline = lambda: ["claude", "--session-id", SID]
     with pytest.raises(supervisor.OwnedUnknown, match="did not select"):
         binding.capture(1)
+
+
+@pytest.mark.parametrize(
+    "arguments,selected",
+    [
+        (["claude", "--", binding.DEVELOPMENT_FLAG + "=server:git-harness"], False),
+        (["claude", "--name", binding.DEVELOPMENT_FLAG + "=server:git-harness"], False),
+        (
+            ["claude", "--append-system-prompt", binding.DEVELOPMENT_FLAG, "server:git-harness"],
+            False,
+        ),
+        (["claude", "literal prompt", binding.DEVELOPMENT_FLAG, "server:git-harness"], False),
+        (["claude", "--session-id", binding.DEVELOPMENT_FLAG, "server:git-harness"], False),
+        (["claude", "--resume"], False),
+        (["claude", "--session-id", SID, binding.DEVELOPMENT_FLAG, "server:git-harness"], True),
+        (["claude", "--resume", SID, binding.DEVELOPMENT_FLAG + "=server:git-harness"], True),
+        (["claude", "-r", SID, binding.DEVELOPMENT_FLAG, "server:git-harness"], True),
+    ],
+)
+def test_native_option_values_and_prompt_boundaries_cannot_invent_selection(arguments, selected):
+    assert binding.opted_in(arguments) is selected
 
 
 @pytest.fixture

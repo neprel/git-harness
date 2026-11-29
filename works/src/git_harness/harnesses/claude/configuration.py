@@ -119,8 +119,9 @@ def configure(request):
             "Direct native hooks do not register or stop a session; use the owned run.",
             "Hooks require normal native project trust; no trust setting is changed.",
             "Nested launches need native settings discovery or a local settings link.",
-            "Channels requires native MCP consent and explicit development-channel opt-in "
-            "for server:git-harness.",
+            "Channels requires native MCP consent. For ordinary native launch use "
+            "claude --dangerously-load-development-channels server:git-harness; "
+            "put this selection before other native options.",
             "Channels admission, busy queuing and direct-native cleanup are not yet verified.",
         ),
     )

@@ -217,6 +217,13 @@ busy queue, nested layout and incoming migration routes. Explicit individual
 Claude tests cover their supported scopes without silently satisfying those
 separate release requirements.
 
+The Channels source candidate recognizes explicit development-channel selection
+at the start of native options, or after UUID `--session-id`, `--resume` or `-r`
+selection. Prompt text after `--`, option values and other ambiguous prefixes do
+not establish enablement. The documented ordinary invocation puts the channel
+flag first. This is a conservative source verification boundary, not a native
+compatibility claim or a new Core command option.
+
 
 ## Pi adapter acceptance
 

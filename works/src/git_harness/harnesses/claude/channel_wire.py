@@ -26,6 +26,7 @@ class Output:
     def __init__(self, descriptor):
         self.descriptor = descriptor
         self.lock = threading.Lock()
+        self.failed = False
         os.set_blocking(descriptor, False)
 
     def __call__(self, raw, timeout):
@@ -33,6 +34,8 @@ class Output:
         if not self.lock.acquire(timeout=budget.remaining()):
             raise TimeoutError("Claude channel output is busy")
         try:
+            if self.failed:
+                raise BrokenPipeError("Claude channel output failed")
             with selectors.DefaultSelector() as selector:
                 selector.register(self.descriptor, selectors.EVENT_WRITE)
                 remaining = memoryview(raw)
@@ -46,6 +49,11 @@ class Output:
                     if not count:
                         raise BrokenPipeError("Claude channel output closed")
                     remaining = remaining[count:]
+        except Exception:
+            # Check and poison under the same lock: a writer already queued
+            # behind a damaged response must never append another JSON frame.
+            self.failed = True
+            raise
         finally:
             self.lock.release()
 
@@ -56,6 +64,14 @@ class Wire:
         self.negotiated = False
         self.failed = False
         self.ready = threading.Event()
+
+    def emit(self, raw, timeout):
+        try:
+            self.output(raw, timeout)
+        except Exception:
+            self.failed = True
+            self.ready.clear()
+            raise
 
     def receive(self, raw, timeout):
         if self.failed:
@@ -86,7 +102,7 @@ class Wire:
                 or not isinstance(client.get("version"), str)
             ):
                 raise ValueError("Claude MCP initialization is invalid")
-            self.output(
+            self.emit(
                 frame(
                     {
                         "jsonrpc": "2.0",
@@ -110,7 +126,7 @@ class Wire:
                 result = {"result": {}}
             else:
                 result = {"error": {"code": -32601, "message": "Method not found"}}
-            self.output(frame({"jsonrpc": "2.0", "id": identifier, **result}), timeout)
+            self.emit(frame({"jsonrpc": "2.0", "id": identifier, **result}), timeout)
         # MCP notifications without a supported handler do not require a reply.
 
     def channel(self, text, timeout):
@@ -123,13 +139,7 @@ class Wire:
                 "params": {"content": text},
             }
         )
-        try:
-            self.output(raw, timeout)
-        except Exception:
-            # A truncated line cannot be followed safely by another frame.
-            self.failed = True
-            self.ready.clear()
-            raise
+        self.emit(raw, timeout)
 
 
 def consume(descriptor, wire, stopped, timeout):
