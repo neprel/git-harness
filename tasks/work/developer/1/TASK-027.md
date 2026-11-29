@@ -319,3 +319,15 @@ busyrefusal/no secondreply, actualisMeta persistence andhook/MCP/parentexit orde
 0workersinitially; manualfixturecleanup neverautomaticfinalizeracceptance.
 Exactwheel/scripts/bootstrap/requestbounds/fakes+review+separatemanager scope
 beforeexecution. No native/modelclearance;012fallback notreplayed.
+
+### Minimum direct-mode observation plan — manager/1, 2026-11-30
+
+Reviewer confirms direct receipt cleanup is not implemented and pinned source
+does not establish outer SessionEnd/MCP teardown order. Narrow the preparation
+to one ordinary explicit-opt-in TUI, one channel MAIN fixed reply and held-busy
+current refusal without a second reply. Observe actual isMeta/transcript and
+content-free hook/MCP/parent-exit ordering. Zero workers/timers; do not rerun a
+known cleanup gap. Manual test cleanup is not automatic-finalizer acceptance.
+No speculative pairing, receipt store, daemon or optional launch opt-in work.
+Exact frozen package/scripts/mock routes/request bounds/source tests and original
+review precede separate manager single execution scope. Preparation only.
