@@ -285,6 +285,16 @@ OptionalCoreautoflag deferred/legacyargvfallback retained; noresolverclone neede
 Actualeligibility/delivery/busy/directlifecycle/isMeta remainopen; nativepreflight
 andseparatemanager scope beforeexecution. Reviewer native/productedits0.
 
+### Native preflight preparation — developer/1
+
+Manager requested one finite explicitly enabled ordinary-TUI preflight and missing
+current Linux portable checks, without native execution now. Source837f819 has no
+paired direct SessionEnd cleanup: hooks still delegate only to the owned helper,
+and MCP EOF only closes ingress. A planned ordinary-mode run cannot claim normal
+worker finalization from that code. Reported this concrete acceptance gap before
+driver implementation; history serialization also needs actual evidence before
+any codec change. Missing offline Linux installed-wheel cohort is independent.
+
 ### Native preflight preparation — manager/1, 2026-11-30
 
 Reviewer independently accepts837f819 source component and closes P1/P2. Prepare
@@ -297,3 +307,15 @@ fallback behavior or implement a hypothetical isMeta correction. Exact scripts,
 frozen package/resources, source/fake checks and original-reviewer preflight must
 precede separate manager execution scope. This authorizes preparation only, no
 Claude/native/model execution.
+
+
+### Direct shutdown necessity assessment — reviewer/1
+
+Sourceconfirms ordinarySessionEnd hooksnoop/MCPcloseonly: directautomaticreceipt
+cleanup NOTimplemented. Pinnedteardown snippets do notproveouterhook ordering;
+no speculativepairing/store/daemon. [Minimumobservation](../../../../probes/TASK-027/direct-shutdown-observation-assessment.md).
+Recommendexactpreflight for1explicitordinaryTUI/1channelMAINfixedreply, current
+busyrefusal/no secondreply, actualisMeta persistence andhook/MCP/parentexit ordering.
+0workersinitially; manualfixturecleanup neverautomaticfinalizeracceptance.
+Exactwheel/scripts/bootstrap/requestbounds/fakes+review+separatemanager scope
+beforeexecution. No native/modelclearance;012fallback notreplayed.
