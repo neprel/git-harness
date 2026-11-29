@@ -132,3 +132,15 @@ or host/account change. Reuse existing isolation/provider machinery. Keep direct
 SessionEnd/EOF ordering and actual isMeta serialization unresolved until proved;
 no speculative history change. Submit concrete portable results/design to original
 reviewer before coordinated product/native phase.
+
+## Portable prototype checkpoint — developer/1, 2026-11-30
+
+26 portable cases and Ruff lint/format pass under authorized `3bacfe5` scope.
+[Results, reproduction and design limits](../../../../probes/TASK-027/portable-results.md).
+Real Python stdio handshake, injected parent/scope/config cases, actual common
+delivery with fake native/fallback transports and verified loopback TLS tested.
+Initial three failures preserved; fixture endpoint and certificate extensions
+corrected. No product/dependency/native/model/account changes or support claim.
+Actual parent inspection, ingress, lifecycle ordering and transcript persistence
+remain unproved. Original reviewer source/portable assessment requested before
+product/native phase; task remains assigned and incomplete. TASK-018 stays open.

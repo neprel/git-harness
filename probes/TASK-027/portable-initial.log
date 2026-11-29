@@ -1,0 +1,202 @@
+..................F..FF                                                  [100%]
+=================================== FAILURES ===================================
+_ test_actual_common_delivery_routes_without_native_or_retry[before-initialized] _
+
+workspace = <tests.support.workspace.Workspace object at 0x10619ef90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106119910>
+mode = 'before-initialized'
+
+    @pytest.mark.parametrize("mode", ["before-initialized", "written", "partial-write", "wrong-owner"])
+    def test_actual_common_delivery_routes_without_native_or_retry(workspace, monkeypatch, mode):
+        from git_harness.processes import ProcessIdentity
+        from git_harness.session import Target
+        from tests.support.fake_harness import FakeHarness
+    
+        written = []
+    
+        def write(data):
+            written.append(data)
+            if mode == "partial-write":
+                raise BrokenPipeError("synthetic after possible bytes")
+    
+        wire, _ = initialized()
+        wire.write = write
+        wire.initialized = mode != "before-initialized"
+    
+        class Adapter(FakeHarness):
+            def send(self, request):
+                actual = request.expected_owner
+                if mode == "wrong-owner":
+                    actual = replace(actual, runtime_id="different")
+                return wire.send(request.message, request.expected_owner, actual)
+    
+            def probe(self, request):
+                return ProbeResult(
+                    True,
+                    Activity.BUSY if mode == "written" else Activity.IDLE,
+                    "fake positive native state",
+                    safe_queue=True,
+                    safe_terminal=True,
+                )
+    
+        adapter = Adapter()
+        target = Target(workspace.work / "agent.json", workspace.work)
+        import psutil
+    
+        process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        native = NativeSession(
+            adapter.name, SID, workspace.work, owner=RuntimeOwner("", process, "fake-current")
+        )
+        register(target, native, adapter, 2)
+        # Tmux fallback is a spy, not a pane or terminal invocation.
+        fallback = []
+        spy = SimpleNamespace(
+            send=lambda *args: (
+                fallback.append(args),
+                DeliveryResult(DeliveryStatus.ACCEPTED, "fake fallback", "tmux"),
+            )[1]
+        )
+        # Use the actual selected registration and common policy; only its transport
+        # facade gains the standard tmux endpoint needed to test fallback routing.
+        data = json.loads(target.path.read_text())
+        data[adapter.name]["tmux"] = "%99"
+        # Re-register through Core, never rewrite a proof/owner by hand.
+        register(target, replace(native, endpoints={"tmux": "%99"}), adapter, 2)
+        payload = message_payload("/literal 世界\nline", target)
+        result = deliver(target, payload, {adapter.name: adapter}, 2, fallback=spy)
+        if mode in {"written", "partial-write"}:
+            assert result.status is DeliveryStatus.UNCERTAIN and len(written) == 1 and not fallback
+            assert json.loads(written[0])["params"]["content"] == payload
+            assert json.loads(payload) == {"from": str(target.path), "message": "/literal 世界\nline"}
+        else:
+>           assert result.status is DeliveryStatus.ACCEPTED and len(fallback) == 1 and not written
+E           AssertionError: assert (<DeliveryStatus.UNAVAILABLE: 'unavailable'> is <DeliveryStatus.ACCEPTED: 'accepted'>)
+E            +  where <DeliveryStatus.UNAVAILABLE: 'unavailable'> = DeliveryResult(status=<DeliveryStatus.UNAVAILABLE: 'unavailable'>, reason='no native write attempted', transport='native').status
+E            +  and   <DeliveryStatus.ACCEPTED: 'accepted'> = DeliveryStatus.ACCEPTED
+
+../probes/TASK-027/test_portable_channel.py:278: AssertionError
+___ test_actual_common_delivery_routes_without_native_or_retry[wrong-owner] ____
+
+workspace = <tests.support.workspace.Workspace object at 0x106119e50>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1061eef10>
+mode = 'wrong-owner'
+
+    @pytest.mark.parametrize("mode", ["before-initialized", "written", "partial-write", "wrong-owner"])
+    def test_actual_common_delivery_routes_without_native_or_retry(workspace, monkeypatch, mode):
+        from git_harness.processes import ProcessIdentity
+        from git_harness.session import Target
+        from tests.support.fake_harness import FakeHarness
+    
+        written = []
+    
+        def write(data):
+            written.append(data)
+            if mode == "partial-write":
+                raise BrokenPipeError("synthetic after possible bytes")
+    
+        wire, _ = initialized()
+        wire.write = write
+        wire.initialized = mode != "before-initialized"
+    
+        class Adapter(FakeHarness):
+            def send(self, request):
+                actual = request.expected_owner
+                if mode == "wrong-owner":
+                    actual = replace(actual, runtime_id="different")
+                return wire.send(request.message, request.expected_owner, actual)
+    
+            def probe(self, request):
+                return ProbeResult(
+                    True,
+                    Activity.BUSY if mode == "written" else Activity.IDLE,
+                    "fake positive native state",
+                    safe_queue=True,
+                    safe_terminal=True,
+                )
+    
+        adapter = Adapter()
+        target = Target(workspace.work / "agent.json", workspace.work)
+        import psutil
+    
+        process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        native = NativeSession(
+            adapter.name, SID, workspace.work, owner=RuntimeOwner("", process, "fake-current")
+        )
+        register(target, native, adapter, 2)
+        # Tmux fallback is a spy, not a pane or terminal invocation.
+        fallback = []
+        spy = SimpleNamespace(
+            send=lambda *args: (
+                fallback.append(args),
+                DeliveryResult(DeliveryStatus.ACCEPTED, "fake fallback", "tmux"),
+            )[1]
+        )
+        # Use the actual selected registration and common policy; only its transport
+        # facade gains the standard tmux endpoint needed to test fallback routing.
+        data = json.loads(target.path.read_text())
+        data[adapter.name]["tmux"] = "%99"
+        # Re-register through Core, never rewrite a proof/owner by hand.
+        register(target, replace(native, endpoints={"tmux": "%99"}), adapter, 2)
+        payload = message_payload("/literal 世界\nline", target)
+        result = deliver(target, payload, {adapter.name: adapter}, 2, fallback=spy)
+        if mode in {"written", "partial-write"}:
+            assert result.status is DeliveryStatus.UNCERTAIN and len(written) == 1 and not fallback
+            assert json.loads(written[0])["params"]["content"] == payload
+            assert json.loads(payload) == {"from": str(target.path), "message": "/literal 世界\nline"}
+        else:
+>           assert result.status is DeliveryStatus.ACCEPTED and len(fallback) == 1 and not written
+E           AssertionError: assert (<DeliveryStatus.UNAVAILABLE: 'unavailable'> is <DeliveryStatus.ACCEPTED: 'accepted'>)
+E            +  where <DeliveryStatus.UNAVAILABLE: 'unavailable'> = DeliveryResult(status=<DeliveryStatus.UNAVAILABLE: 'unavailable'>, reason='probe owner differs', transport='native').status
+E            +  and   <DeliveryStatus.ACCEPTED: 'accepted'> = DeliveryStatus.ACCEPTED
+
+../probes/TASK-027/test_portable_channel.py:278: AssertionError
+_____________ test_tls_normal_bootstrap_and_negative_verification ______________
+
+workspace = <tests.support.workspace.Workspace object at 0x106119d90>
+
+    def test_tls_normal_bootstrap_and_negative_verification(workspace):
+        with tls.fixture(workspace.root) as (server, ca):
+>           status, body = tls.request(
+                server, ca, "POST", tls.EVAL, {"attributes": {"id": "synthetic"}}
+            )
+
+../probes/TASK-027/test_portable_channel.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../probes/TASK-027/tls_bootstrap.py:175: in request
+    client.request(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/http/client.py:1336: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/http/client.py:1382: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/http/client.py:1331: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/http/client.py:1091: in _send_output
+    self.send(msg)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/http/client.py:1035: in send
+    self.connect()
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/http/client.py:1477: in connect
+    self.sock = self._context.wrap_socket(self.sock,
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/ssl.py:455: in wrap_socket
+    return self.sslsocket_class._create(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/ssl.py:1076: in _create
+    self.do_handshake()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <ssl.SSLSocket [closed] fd=-1, family=2, type=1, proto=0>, block = False
+
+    @_sslcopydoc
+    def do_handshake(self, block=False):
+        self._check_connected()
+        timeout = self.gettimeout()
+        try:
+            if timeout == 0.0 and block:
+                self.settimeout(None)
+>           self._sslobj.do_handshake()
+E           ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Authority Key Identifier (_ssl.c:1020)
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/ssl.py:1372: SSLCertVerificationError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-027/test_portable_channel.py::test_actual_common_delivery_routes_without_native_or_retry[before-initialized]
+FAILED ../probes/TASK-027/test_portable_channel.py::test_actual_common_delivery_routes_without_native_or_retry[wrong-owner]
+FAILED ../probes/TASK-027/test_portable_channel.py::test_tls_normal_bootstrap_and_negative_verification
+3 failed, 20 passed in 4.87s

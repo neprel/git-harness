@@ -2,6 +2,19 @@
 
 ## CURRENT — 2026-11-30
 
+TASK-027 bounded portable prototype under manager `3bacfe5` is ready for original
+reviewer assessment: probes/TASK-027/portable-results.md. 26 tests and Ruff pass;
+initial failures preserved. Probe/fakes/Python stdlib/existing support only, no
+Claude/native/model/product/dependency/account changes. Actual parent inspection,
+HTTP ingress, direct lifecycle ordering and isMeta persistence remain unproved.
+Await reviewer assessment and coordinated product/native scope, not a repeated
+bootstrap permission. Manager reverified native communication/current thread
+01a21d03-3f19-7911-80e5-44e8b2cc77cd and current launch directory. Historical
+AS-003/bootstrap pauses below are superseded. TASK-014 accepted; TASK-018 open.
+Owner AGENTS.md and LICENSE remain untouched by developer.
+
+## Prior checkpoints (historical)
+
 Normalbootstrap source traced: probes/TASK-027/bootstrap-and-binding.md. Native
 GrowthBook POSTcanonicalAPI/eval/publicclientkey +authenticatedGETpolicy_limits/
 normalJSONshapes identified. Candidateprivatecanonical-host TLSfixture usesnormal
