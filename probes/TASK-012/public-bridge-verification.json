@@ -1,0 +1,19 @@
+{
+  "source_revision": "c1c595de65f7f500ce7e85e17994d1491fbe64c8",
+  "runtime_files_exact_source_wheel_sdist": 81,
+  "wheel_sha256": "11a44900a41f9ac7509030474e13e360ca416a8b8d974e45ec660c2462a8f619",
+  "sdist_sha256": "577c8aac46011b5ab224cf4e53ff4d047479d6876e04b397823446bdf1f79967",
+  "mac_python": "3.13.0 (main, Oct 16 2024, 08:05:40) [Clang 18.1.8 ]",
+  "mac_tests": 2339,
+  "linux_tests": 2339,
+  "native_deselected_each": 6,
+  "mac_actual_branch_coverage": 85.59063136456211,
+  "linux_actual_branch_coverage": 85.74338085539715,
+  "focused_passed": 54,
+  "ruff_check": "pass",
+  "ruff_format_files": 198,
+  "workflows": "pass",
+  "distribution_checks": 29,
+  "new_public_clean_wheel_checks": 8,
+  "native_client_invocations": 0
+}

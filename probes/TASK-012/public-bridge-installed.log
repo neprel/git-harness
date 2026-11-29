@@ -1,0 +1,8 @@
+{
+  "wheel_sha256": "11a44900a41f9ac7509030474e13e360ca416a8b8d974e45ec660c2462a8f619",
+  "native_client_invocations": 0,
+  "installed_origin": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-owned-installed-emj6_4py/venv/lib/python3.13/site-packages/git_harness/__init__.py",
+  "checks": 8,
+  "public_support_unchanged": true,
+  "temporary_install_removed": true
+}

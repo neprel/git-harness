@@ -570,3 +570,11 @@ actual public configure/history/delivery and common unknown-import regression.
 [Inactivity source assessment](../../../../probes/TASK-012/import-inactivity-source-assessment.md)
 records exact missing publication guarantee and bounded alternatives; no new
 native run/negative absence claim/backend/API. Full candidate gates follow.
+
+Public bridgec1c595d gates complete:2339 portable tests each Mac3.13/offline
+LinuxARM3.12, six native deselections each; branch figures/package SHA in
+[verification](../../../../probes/TASK-012/public-bridge-verification.json).
+Ruff198/format/workflows/build29distribution+8 actual public clean-wheel checks
+pass;81 runtime files exactly source/wheel/sdist. Request original reviewer
+correction/public-source assessment. No runtime capability/native acceptance;
+common ownerless-import inactivity stays unknown and unresolved by design.

@@ -21,7 +21,9 @@ is next; reviewer found ownerless-import inactivity remains unknown in common
 inactive_import. Keep this limitation in TASK-012; no transcript/sidecar liveness
 claim. Public bridge now catches static OwnedUnknown before write; actual public methods
 delegate to existing managed components and installed helper uses actual registry.
-54 focused checks pass; new whole/package gates pending. Source assessment
+c1c595d:54 focused and2339 Mac+2339 offline LinuxARM pass;81 runtime package
+parity/29dist+8 actual public installed checks pass. Original reviewer correction
+assessment next; no native authorized. See public-bridge-verification.json. Source assessment
 probes/TASK-012/import-inactivity-source-assessment.md records missing complete
 publication/lifetime guarantee; no new inactive proof is claimed. No native
 authorization outstanding. See probes/TASK-012/
