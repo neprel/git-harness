@@ -845,3 +845,14 @@ Core sync preservesA+exact2/sourceB/noop andnormalquit/finalizersocketcleanup.
 Everyproviderrequestmustfailzero-callobjective; no fixedreply needed. Exactnew
 wheel/frozeninputs/drivers/fakes required forreview; managerseparateONEscope.
 This is source-scope assessment only, no nativeexecution/taskacceptance clearance.
+
+
+### Finalizer observation clarification, reviewer/1
+
+No new SDKack or successlogging requirement forzeroHTTP continuation. Existing
+normalquit/reap/noForce, originalownerended/socketgone, completefinalnativecursor,
+canonicalunchanged andactualpostquitCore no-op are sufficient declaredoracles.
+RetainfullTTY/diagnostics; any originalreceiptcleanup/finalizersync warning remains
+an explicitlimitation evenif latermanualpostquit sync succeeds. Separateactual
+observedshutdownstate fromunexposedhookcleanreply; do not invent acknowledgement.
+Concretefrozenpreflight stillpending; this addsno nativeexecution clearance.
