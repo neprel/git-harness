@@ -12,42 +12,46 @@ Developer thread: 01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Current reviewer thread: 01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
 
-TASK-012 current product: generic tmux correctiona8a749f/812989e independently
-accepted0dd3354; private presentationb46cb2b accepted3cd3a9c and one-child
-supervisor3153833 accepted953ea0b. Installed integration source/fakes are now
-frozen20c7586;2338 Mac+2338 offline LinuxARM/81 runtime artifact parity/
-29 distribution+8 new installed checks pass. Original reviewer source review
-is next; reviewer found ownerless-import inactivity remains unknown in common
-inactive_import. Keep this limitation in TASK-012; no transcript/sidecar liveness
-claim. Public bridge now catches static OwnedUnknown before write; actual public methods
-delegate to existing managed components and installed helper uses actual registry.
-c1c595d:54 focused and2339 Mac+2339 offline LinuxARM pass;81 runtime package
-parity/29dist+8 actual public installed checks pass. Original reviewer correction
-accepted50b8390; executable finite native source/fakes13 prepared. Native-zero
-installed staging passes owned-installed-native0 (81exact, native0, rm0),
-preflight returned8547e4f before execution. Corrected creation flag, mandatory
-export on exec failure/timeout and absolute90s cleanup,29 offline fakes pass.
-Manager conditionally authorizes ONE case after exact corrected reviewer clearance,
-including ONE nonfiring1h timer in fresh phase. No native case has executed.
-Original e492a23 remains failed-preflight evidence; corrected freeze pending. See public-bridge-verification.json. Source assessment
-probes/TASK-012/import-inactivity-source-assessment.md records missing complete
-publication/lifetime guarantee; no new inactive proof is claimed. No native
-authorization outstanding. See probes/TASK-012/
-owned-integration-plan.md and owned-integration-verification.json. Existing
-codec/storage/metadata checkpoint3be4786 evidence remains valid within its limits.
-Use current FEATURE-008 and applicable approved CHANGE-004. Source/fakes first;
-coordinate a concrete bounded native objective before execution. Native Claude
-runs ONLY in private unmounted Linux Docker with local mock APIs, never host
-help/version or owner state. Activation binding and safe delivery remain
-unverified; adapter capabilities remain empty. Current clarification624ec63:
-universal no-missed-End/ABA proof is NOT a legacy requirement; optional004 stays
-optional. Manager authorized a SOURCE candidate with one owned Claude child,
-verified requested SID/Core launch proof, in-memory original receipt and guarded
-sync-then-stop at child exit. Unpaired End has no authority. No extra store,
-backend, common finalizer or new native scope. Concrete current choice:
-probes/TASK-012/claude-receipt-binding-choice.md. No new agents, threads, framework
-or universal optional activation. TASK-018 remains open. Preserve owner AGENTS.md
-and root LICENSE.
+TASK-012 current product: public Claude bridgec1c595d is source-accepted50b8390.
+All actual methods delegate existing managed components; installed helper uses
+actual HARNESSES. Runtime support/test versions remain unadvertised, own identity
+environment is declared.2339 each Mac3.13/offline LinuxARM3.12,81 runtime artifact
+parity,29dist+8 public installed checks pass (public-bridge-verification.json).
+Private presentationb46cb2b accepted3cd3a9c, supervisor3153833 accepted953ea0b,
+generic tmuxa8a749f/812989e accepted0dd3354. Earlier source20c7586 remains history.
+
+Finite installed/Core fixturec3f5af4 corrects original preflight return8547e4f:
+creation-only tmux server startup, mandatory export on every exec outcome before
+rm, partial output/status preservation, total90s controller (85protocol+5cleanup),
+103audit/115exec unchanged.29 offline fakes pass. Exact wheel11a44900/image456eb1b
+stage owned-installed-native0-r1 passes81 runtime bytes/native0/rm0. Prior e492a23
+and original failed-preflight evidence are retained. Manager CONDITIONALLY permits
+ONE actual run after original reviewer clears this corrected exact freeze: fresh
+Core start/one USER plus one proven TITLE (2fixed calls), common message/busy and
+unsent refusal, ONE nonfiring1h public timer and original finalizer stop, cold Core
+resume/clear different-SID refusal/exit. No raw-buffer syscall/approval/race claim.
+Objective and command source: probes/TASK-012/owned-native-objective-draft.md and
+run-owned-native.py. Do NOT execute --execute-native before exact reviewer clearance.
+No native client has executed in this fixture yet. Original reviewer thread above.
+
+R1 basic common import inactivity remains OPEN in TASK-012, not TASK-015. Fresh
+projection has owner=None and probe unknown; common sync safely leaves import
+unresolved. Sidecar/collision/missing PID/hash is not inactivity proof. Static
+unverified build now returns Unsupported before materialization (R2closed).
+See import-inactivity-source-assessment.md and public-bridge-review/review.md.
+Static pinned blob extraction in native-publication-static is native0/container
+never started; no complete publication/lifetime guarantee is established yet.
+
+Use current FEATURE-008 and applicable approved CHANGE-004. Current legacy
+clarification624ec63: optional004 remains optional; universal no-missed-End/ABA
+proof is not a legacy prerequisite. One owned Claude child/requested SID/original
+in-memory returned receipt controls guarded sync then stop at owned child exit.
+Unpaired End has no authority; no newest-label adoption/store/backend/common API.
+Preserve actual current SID/owner/foreground/input and no known-retired revival.
+Native Claude ONLY in fresh private unmounted Linux Docker with mandatory positive
+child syscall audit and IPv4/IPv6/DNS denial/local mocks. Never host help/version,
+owner profiles or paid inference. No new agents/threads. TASK-018 stays open.
+Preserve owner AGENTS.md and root LICENSE; never stage them.
 
 ## Historical handoff records
 

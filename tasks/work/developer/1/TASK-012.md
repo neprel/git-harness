@@ -649,3 +649,10 @@ nonfiring public1h timer in fresh phase to verify actual original-owner stop.
 No raw-buffer syscall capture claim is made; provider exact text/common outcome
 and prior separate framing evidence are distinguished. Product source/wheel
 remain acceptedc1c595d/11a44900. No native client has executed in this fixture.
+
+Corrected fixturec3f5af4 native-zero staging passes: exact81 installed wheel11a44900
+files, unchanged image456eb1b/no mounts/networknone, attempts0 and removal exit0.
+[Corrected readiness](../../../../probes/TASK-012/owned-installed-native0-r1/driver.json).
+Driver SHA9bd50bb3, controllerfde0c3fd, probe3d468e3a, wirebb1cec11 and frozen
+support archive4252bf64 are recorded there. Resubmit exact corrected preflight to
+original reviewer. Conditional manager ONE scope remains gated on that clearance.
