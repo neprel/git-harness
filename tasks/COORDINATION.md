@@ -22,6 +22,16 @@ owner approval is pending, so the current four-harness matrix is unchanged.
 TASK-014 remains the sole active implementation. Existing acceptance/archives and
 review history remain intact. No product changes or native experiments in this audit.
 
+## TASK-014 corrected-package single execution
+
+Initial case stopped before any Pi/model invocation: private verifier sorted Path
+components differently from the retained string-path manifest. All165 native JS
+bytes matched. Reviewer accepted minimal f54961b sorting correction; pins unchanged.
+Exact f402c5e replacement preflight independently passes42fakes/7hashes/91files.
+Manager authorizes one result-r1 run with corrected wheel1863b120, same two TUIs,
+max3MAIN/zeroAUX/one3600s timer/private Linux Docker. No automatic rerun; preserve
+original setup failure and obtain independent actual-result acceptance.
+
 ## TASK-014 finite native execution scope
 
 Reviewer79ead69 independently cleared exact593abca preflight after closing P1-P3.
