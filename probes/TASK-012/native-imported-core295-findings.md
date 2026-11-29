@@ -20,7 +20,7 @@ This is a concrete test-only mismatch. Do not alter the actual Core proof/native
 context/previous descriptor or skip other proof fields. No actual public owned
 input probe, new turn, prefix-after or normal finalizer acceptance reached.
 
-16 metadata rows/16screens, raw hashes verified/inventoried in sha256.json (exact
+16 metadata rows/15screens/15 raw hashes verified/inventoried in sha256.json (exact
 count in offline-summary.json). Captured knownPID/native/Core proof evidence
 retained. No registration publication is claimed from this prematurely terminated
 path. Forcedcleanup0.63981s/known_remaining[]/budgetnotexhausted/tmux0. Both normal
