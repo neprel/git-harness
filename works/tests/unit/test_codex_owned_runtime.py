@@ -26,6 +26,8 @@ from git_harness.history import HistoryConflict, ProjectionBoundary
 from git_harness.processes import ProcessIdentity
 from git_harness.session import RuntimeOwner
 
+pytestmark = pytest.mark.usefixtures("codex_import_provider")
+
 
 def current():
     process = psutil.Process()

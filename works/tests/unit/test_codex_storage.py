@@ -25,7 +25,7 @@ from git_harness.history import (
 )
 from git_harness.session import NativeSession
 
-pytestmark = pytest.mark.unit
+pytestmark = [pytest.mark.unit, pytest.mark.usefixtures("codex_import_provider")]
 
 
 def request(tmp_path):
@@ -509,3 +509,57 @@ def test_origin_capture_preserves_existing_launch_directory_alias_support(tmp_pa
     assert read_context.home(native) == storage.native_home(source.environment)
     result = storage.read(ReadHistoryRequest(native, 10), {})
     assert result.projection == source.projection
+
+
+def test_materialized_header_uses_native_destination_provider(tmp_path, monkeypatch):
+    from git_harness.harnesses.codex import import_config
+
+    source = request(tmp_path)
+    calls = []
+
+    def selected(cwd, environment, deadline):
+        calls.append((cwd, environment))
+        assert deadline > storage.time.monotonic()
+        return "destination-native-provider"
+
+    monkeypatch.setattr(import_config, "provider", selected)
+    result = storage.materialize(source)
+    header = json.loads(result.session.history_path.read_bytes().splitlines()[0])
+    assert header["payload"]["model_provider"] == "destination-native-provider"
+    assert calls == [(source.launch_directory, source.environment)]
+    verified = storage.read(ReadHistoryRequest(result.session, 10), source.environment)
+    assert verified.projection == source.projection and verified.events
+
+
+def test_config_lookup_failure_publishes_no_import(tmp_path, monkeypatch):
+    from git_harness.harnesses.codex import import_config
+
+    source = request(tmp_path)
+
+    def failed(*args):
+        raise HistoryConflict("native config query failed")
+
+    monkeypatch.setattr(import_config, "provider", failed)
+    with pytest.raises(HistoryConflict, match="native config query failed"):
+        storage.materialize(source)
+    home = storage.native_home(source.environment)
+    assert not (home / ".git-harness-imports").exists()
+    assert not (home / "sessions").exists()
+
+
+def test_preview_read_and_collision_do_not_resolve_native_config(tmp_path, monkeypatch):
+    from git_harness.harnesses.codex import import_config
+
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    original = native.history_path.read_bytes()
+    monkeypatch.setattr(
+        import_config, "provider", lambda *args: pytest.fail("no native config backend permitted")
+    )
+    assert storage.read(ReadHistoryRequest(native, 10), source.environment).events
+    with pytest.raises(HistoryConflict, match="planning"):
+        storage.materialize(replace(source, dry_run=True))
+    monkeypatch.setattr(storage.uuid, "uuid4", lambda: UUID(native.session_id))
+    with pytest.raises(HistoryConflict, match="already exists"):
+        storage.materialize(source)
+    assert native.history_path.read_bytes() == original

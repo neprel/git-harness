@@ -135,6 +135,10 @@ def server(workspace, monkeypatch):
                                 }
                                 if mode == "wrong_home":
                                     result["codexHome"] = "/tmp/unrequested"
+                            elif method == "config/read":
+                                result = overrides.get(
+                                    "configuration", {"config": {"model_provider": "configured"}}
+                                )
                             elif method == "thread/read":
                                 result = {"thread": row}
                             elif method == "thread/loaded/list":
@@ -472,3 +476,44 @@ def test_queue_reply_timeout_is_uncertain_after_single_attempt(server, workspace
         ):
             native.queue(SID, workspace.work, "one message", "client-message-1")
         assert sum(r["method"] == "thread/queue/add" for r in state.calls) == 1
+
+
+@pytest.mark.parametrize(
+    "config,expected",
+    [
+        ({"model_provider": "layered-provider"}, "layered-provider"),
+        ({"model_provider": None}, "openai"),
+        ({}, "openai"),
+    ],
+)
+def test_native_effective_provider_query_has_cwd_and_no_thread_calls(
+    server, workspace, config, expected
+):
+    with server(configuration={"config": config}) as (path, backend, state):
+        with client(path, backend, workspace) as connection:
+            assert connection.configured_provider(workspace.work) == expected
+        assert [row["method"] for row in state.calls] == [
+            "initialize",
+            "initialized",
+            "config/read",
+        ]
+        assert state.calls[-1]["params"] == {"cwd": str(workspace.work), "includeLayers": False}
+
+
+@pytest.mark.parametrize(
+    "configuration",
+    [
+        {},
+        {"config": []},
+        {"config": None},
+        {"config": {"model_provider": ""}},
+        {"config": {"model_provider": "bad\0provider"}},
+        {"config": {"model_provider": 3}},
+        {"config": {"model_provider": True}},
+    ],
+)
+def test_native_effective_provider_refuses_unverified_shape(server, workspace, configuration):
+    with server(configuration=configuration) as (path, backend, state):
+        with client(path, backend, workspace) as connection, pytest.raises(api.APIError):
+            connection.configured_provider(workspace.work)
+        assert not any(row["method"].startswith("thread/") for row in state.calls)

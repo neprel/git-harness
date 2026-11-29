@@ -263,6 +263,25 @@ class Client:
             return result["result"]
         raise APIError("Codex RPC notification limit exceeded")
 
+    def configured_provider(self, cwd: Path) -> str:
+        """Native effective layers/requirements; no thread or model request.
+
+        Matches pinned TUI provider_selection::history_model_provider, including
+        its native default when config/read omits model_provider.
+        """
+        self._current()
+        result = self._request("config/read", {"cwd": str(cwd.resolve()), "includeLayers": False})
+        config = result.get("config")
+        if not isinstance(config, dict):
+            raise APIError("Codex native configuration is unverified")
+        provider = config.get("model_provider")
+        if provider is None:
+            provider = "openai"
+        if not isinstance(provider, str) or not provider or "\0" in provider:
+            raise APIError("Codex configured provider is unverified")
+        self._current()
+        return provider
+
     def thread(self, identifier: str, cwd: Path) -> Thread:
         """Read one exact thread; unloaded is metadata, never a view-generation proof."""
         session_id(identifier)

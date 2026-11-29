@@ -35,6 +35,11 @@ native-session association are unsupported. It does not stop a global daemon or
 start a backend during check/message. Native queue receipts mean admission, not
 model processing. No terminal fallback is enabled from visible composer text.
 
+A real Codex history import uses a bounded temporary native backend to read the
+destination's effective configuration before writing a new rollout. It records
+the selected provider in that rollout; it does not create a TUI or model turn.
+Preview, cold history reads, check and message do not start this backend.
+
 `config --harness opencode` installs managed `tui.ts` and `registration.ts` under
 `.opencode/plugins/git-harness/`. Ownership uses the leading
 `// git-harness:managed-opencode:v1` signature. It uses native project plugin

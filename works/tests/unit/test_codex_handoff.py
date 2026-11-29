@@ -28,6 +28,8 @@ from git_harness.session import (
 )
 from tests.support.fake_harness import FakeHarness
 
+pytestmark = pytest.mark.usefixtures("codex_import_provider")
+
 
 def identity(pid=None):
     process = psutil.Process(pid)

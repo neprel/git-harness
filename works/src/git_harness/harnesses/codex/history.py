@@ -329,11 +329,18 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
 
 
 def serialize(
-    events: tuple[PortableEvent, ...], native_id: str, cwd: Path, timestamp: str
+    events: tuple[PortableEvent, ...],
+    native_id: str,
+    cwd: Path,
+    timestamp: str,
+    *,
+    model_provider: str = "openai",
 ) -> tuple[bytes, tuple[LossCounter, ...]]:
     """Create a fresh legacy projection; publication is the adapter's job."""
     session_id(native_id)
     _timestamp(timestamp)
+    if not isinstance(model_provider, str) or not model_provider or "\0" in model_provider:
+        raise HistoryConflict("Codex import provider is invalid")
     records = [
         {
             "timestamp": timestamp,
@@ -346,6 +353,7 @@ def serialize(
                 "originator": "git-harness",
                 "cli_version": VERSION,
                 "source": "cli",
+                "model_provider": model_provider,
                 "history_mode": "legacy",
             },
         }

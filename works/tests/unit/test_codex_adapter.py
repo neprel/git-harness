@@ -34,6 +34,8 @@ from git_harness.invocation import installed_invocation
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner
 
+pytestmark = pytest.mark.usefixtures("codex_import_provider")
+
 
 @pytest.fixture
 def candidate(monkeypatch):

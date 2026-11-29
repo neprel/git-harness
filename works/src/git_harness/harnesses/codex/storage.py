@@ -2,7 +2,8 @@
 
 Durable exclusive-publication patterns adapt session-migrate jsonl.py at
 fefb719088dc0157b16f071065daa30434a0b980, copyright (c) 2026 xhluca, MIT;
-see THIRD_PARTY_NOTICES.md. No native database writes or existing-file replacement.
+see THIRD_PARTY_NOTICES.md. Python never edits the native database or replaces
+existing rollouts. Actual imports resolve native config with a scoped backend.
 """
 
 from __future__ import annotations
@@ -324,23 +325,11 @@ def materialize(request):
         raise HistoryConflict("Codex import projection does not match canonical history")
     native_id = str(uuid.uuid4())
     when = datetime.now(UTC)
-    raw, losses = serialize(
-        request.events, native_id, request.launch_directory, when.isoformat().replace("+00:00", "Z")
-    )
     home = native_home(request.environment)
     relative = Path(f"sessions/{when.year:04d}/{when.month:02d}/{when.day:02d}") / (
         f"rollout-{when.year:04d}-" + when.strftime("%m-%dT%H-%M-%S") + "-" + native_id + ".jsonl"
     )
     path = home / relative
-    evidence = {
-        "version": 1,
-        "session_id": native_id,
-        "relative_path": str(relative),
-        "prefix_sha256": hashlib.sha256(raw).hexdigest(),
-        "byte_offset": len(raw),
-        "record_count": len(raw.splitlines()),
-        "projection": asdict(projection),
-    }
     _budget(deadline)
     if (
         _sidecar_path(home, native_id).exists()
@@ -354,6 +343,29 @@ def materialize(request):
         for _ in folder.rglob("rollout-*-" + native_id + ".jsonl"):
             raise HistoryConflict("fresh Codex native identity already exists")
         _budget(deadline)
+    # Resolve destination settings through Codex itself, including native layer
+    # and managed precedence. This actual write may use a temporary scoped
+    # backend; preview/read/probe/send never enter this path.
+    from .import_config import provider
+
+    selected_provider = provider(request.launch_directory, request.environment, deadline)
+    raw, losses = serialize(
+        request.events,
+        native_id,
+        request.launch_directory,
+        when.isoformat().replace("+00:00", "Z"),
+        model_provider=selected_provider,
+    )
+    evidence = {
+        "version": 1,
+        "session_id": native_id,
+        "relative_path": str(relative),
+        "prefix_sha256": hashlib.sha256(raw).hexdigest(),
+        "byte_offset": len(raw),
+        "record_count": len(raw.splitlines()),
+        "projection": asdict(projection),
+    }
+    _budget(deadline)
     try:
         _create(
             _sidecar_path(home, native_id), (json.dumps(evidence, sort_keys=True) + "\n").encode()

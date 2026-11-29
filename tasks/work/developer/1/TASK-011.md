@@ -1649,3 +1649,13 @@ No Pythonlayeredresolver/source-or-fixtureguess/configrewrite/preview/probestart
 newpublicfields/deps/daemon. Concretecandidate source/fakes thennewwheel/exact
 nativepreflight required; no reviewerimplementation/nativeacceptance here.
 Reviewer nativeDocker0/Cdefectstillpending/old8faunknown/task008open.
+
+Manager-selectedB providerpublication source/fakes IMPLEMENTED, notnativeverified.
+Newprivateimport_config reusespinnedownedserver/peer/cleanup forONLYnativeconfig/read
+(cwd) inactualwrite existingdeadline/reservedcleanup, noTUI/thread/modelHTTP.
+Restoredcodecproviderparam/newheader actualdestinationvalue beforepublish/prefix.
+Noordinarylaunch/probe/send/guard/configrewrite changes; strictpreview/read/collision
+no lookup.263focused7.31s+56storage1.69s(overlap)PASS/native0/RuffPASS. Initial
+4fixturepathfail258pass retained, canonical/tmp correction. Details/evidence
+import-provider-implementation.md/focusedlogs. Needexactsourceoriginalreviewer
+thenfullMac/Linux/build/new73filewheel; old9e/e543 NOTnewproduct. No Nativeyet.

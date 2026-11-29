@@ -15,7 +15,7 @@ from git_harness.processes import ProcessIdentity, stop_workers
 from git_harness.session import NativeSession, RuntimeOwner, Target
 from tests.unit.test_activation import activation as activation
 
-pytestmark = pytest.mark.unit
+pytestmark = [pytest.mark.unit, pytest.mark.usefixtures("codex_import_provider")]
 
 
 class Adapter:

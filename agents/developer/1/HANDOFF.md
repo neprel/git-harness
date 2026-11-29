@@ -1673,3 +1673,13 @@ pre-runresume limitation. B:actualhistorywrite temporarynativeconfigbackend
 (perFEATURE005R5) thenrestorereferenceproviderparam/header, butmanagercurrently
 excludesnewbackend. Needscopechoice/requirementsinterpretation, no codechange
 or nativeclearanceyet; no duplicateconfigresolver/hardcode/sourceprovider.
+
+Manager-selectedB providerpublication source/fakes IMPLEMENTED, notnativeverified.
+Newprivateimport_config reusespinnedownedserver/peer/cleanup forONLYnativeconfig/read
+(cwd) inactualwrite existingdeadline/reservedcleanup, noTUI/thread/modelHTTP.
+Restoredcodecproviderparam/newheader actualdestinationvalue beforepublish/prefix.
+Noordinarylaunch/probe/send/guard/configrewrite changes; strictpreview/read/collision
+no lookup.263focused7.31s+56storage1.69s(overlap)PASS/native0/RuffPASS. Initial
+4fixturepathfail258pass retained, canonical/tmp correction. Details/evidence
+import-provider-implementation.md/focusedlogs. Needexactsourceoriginalreviewer
+thenfullMac/Linux/build/new73filewheel; old9e/e543 NOTnewproduct. No Nativeyet.
