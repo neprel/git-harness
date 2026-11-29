@@ -28,3 +28,41 @@ resumed original finalizer, retaining coherent fresh history+timer/coldresume.
 ANY outcome returns to original reviewer, no automatic replay/extraobjectives.
 All prior failed bundles remain failed/immutable. R1import/caps/fullTASK012/018
 open; this preflight does not prove later actual native outcomes.
+
+## Finite ordinary installed/Core objective accepted
+
+Exact successful evidence1c271c4 matches frozenad6194a bindings:driver8773341b/
+controllerb638e3ee/observer067ec8a5/probe3d468e3a/wirebb1cec11/sourceb89/wheel3079/
+supportbbb1d149/image456. Independent18 manifest SHA/Git files,109 decoded raw
+hashes/49 metadata snapshots/48screens and12 internal frame hashes verified.
+Eight public probes, no observer errors. Actual strict provider title+main2calls,
+main last block exactly original Unicode/multiline payload, allHTTP2/proxy0/no
+rejections. Audit positive child syscall and IPv4IPv6DNS denial/final audit pass.
+No mocked registry/native facts/results in executed controller.
+
+Actual fresh idle/safe input, check0, one fresh nonfiring1h timer, unsentdefer3,
+common tmux message0, busy/unsafe+defer3, fixed reply and sync0/two canonical events
+complete. Normal fresh Core0 triggers original timer finalization/process+record
+removal. Unchanged executed controller asserts exact canonical prefix at each
+checkpoint; canonical raw stream itself is not separately exported, so prefix
+verification here is bound to those inspected executed assertions and reports.
+Actual common wire payload independently verified from provider raw record.
+Tmux byte framing retains earlier source/unit/receiver evidence; raw buffer
+commands are not directly captured in this native case.
+
+Cold sameSID/newlabel under wrong callerhome reaches actual safeidle. Raw owner
+contexts confirm capturedhome; stable internal captures/geometry/native facts
+hashes retained. Exact historicalrendering and canonical equality pass. /clear
+publishes differentSID in raw knownPID metadata. OriginalSID probe unknown/
+availableNone/safeFalse and message exit5; original resumed label preserved.
+Native empty composer checked readonly for normal /exit; resumed Core0, final
+canonical prefix/source originalSID/label checks complete. No re-enrollment,
+retiredowner revival or extra timer/model turn. Ordinary legacy ownership scope,
+not universal epoch/no-missed-event proof.
+
+Driver/controller/audit all0; forcedcleanupFalse/known_remaining[]/cleanup.020409s,
+copy0 BEFORErm0/containerremoved. Accept this finite ordinary LinuxARM Claude
+2.1.295 Core objective only. Four previous raw failures remain failed/immutable.
+Reviewer nativeinvocations0/productedits0/no additional replay. Fresh import
+inactivity R1/publiccaps/fullTASK012/018/routes remain OPEN; no task move or broad
+capability advertisement authorized by this evidence component acceptance.

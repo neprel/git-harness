@@ -1066,3 +1066,17 @@ copy0 BEFOREremoval0; audit/denials pass, observererrors[].48screens/49metadata/
 Original reviewer evidence assessment requested. No further native scope. R1fresh
 commonimport inactivity/fulltask/capabilities/TASK-018 remain open; four failures
 preserved unchanged. Do not treat this partial task evidence as full acceptance.
+
+
+### Finite ordinary installed/Core objective accepted, reviewer/1
+
+Exact1c271c4/ad619bindings independently verified:18manifestGit/SHA+109rawhashes+
+12internalframehashes,49metadata/48screens/8publicprobes. Actualfreshsafeinput,
+unsent/busydefer3, exactUnicodecommonmessage0/twofixedHTTPcalls, sync2events,
+normalfreshCore0/originaltimerfinalizer/prefix pass. ColdsameSID/newlabel/captured
+home/native+canonicalprefix, clearnewSID/originalSIDunknownunsafe/message5,
+normalresumeCore0/originalsourceSID+label/prefix pass. No forcedcleanup/known[],
+cleanup.02041/copy0BEFORErm0/audit-denials pass. [Independent scoped acceptance](../../../../probes/TASK-012/resume-oracle-review/review.md).
+Accept bounded ordinary LinuxARMClaude2.1.295 Coreobjective ONLY. Fourfailedbundles
+immutable; R1freshimport/publiccaps/fullTASK012/018/routesOPEN. No reviewer native
+replay/productedit/taskmove. Next work is source-backed remainingimportscope audit.
