@@ -1,0 +1,8 @@
+{
+  "revision": "b30a1ef",
+  "raw_artifacts": 282,
+  "verification": "Every relative artifact path from owned-core-diagnostic-artifacts.json read with git show HEAD:path and SHA256 compared; all exact",
+  "runtime_artifact_followup": "24 files originally excluded by copied fixture .gitignore were explicitly force-added in b30a1ef; native evidence bytes unchanged",
+  "native_invocations": 0,
+  "docker_invocations": 0
+}

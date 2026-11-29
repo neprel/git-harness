@@ -1284,3 +1284,10 @@ endpoints gone/noforcedcleanup. Historydisabled, no enabledcheckpoint claim.
 282 raw evidencefiles/completefinallyexports/evidencecopy0/containerremoved,
 audit/denial/mockchecksPASS. Returnevidence originalreviewer; no native replay,
 fullcomposition/runtime/task/capability acceptance.
+
+Diagnostic submission evidence35c33e1, captured runtime proof follow-upb30a1ef.
+All282 raw artifacts verified byte-exact via Git object SHA256; copied fixture
+.gitignore initially excluded24 runtime files, now explicitly included unchanged.
+[Tracking check](../../../../probes/TASK-011/owned-core-diagnostic-tracked-verification.json).
+Original reviewer source/evidence assessment requested; fixed native resource
+boundary returned to manager, no further execution authorized by this result.
