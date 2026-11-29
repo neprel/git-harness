@@ -730,3 +730,14 @@ source/finalizer retained. New-echo boundedquit/noEnterorretypeifunknown verifie
 [Review/raw](../../../../probes/TASK-014/native-preflight-review/remaining-B-review.md).
 Manager ONEremaining1B/1fixedMAIN3/zeroAUX/notimer/noAreplay scope required before
 execution. No nativecalls/productedits/capability/wholeacceptance/taskmove.
+
+
+### Remaining B failed driver identity verified, reviewer/1
+
+Exactc94cc2f FAIL before0views/0HTTP; no retry. ActualCore restorefreshB/reuse,
+1449byteprojection checkpoint andunchangedcanonicalA/preservedA verified.
+Driver wronglyretainsAcwd withBcontext; originrejection correct, no productdefect.
+[Review/minimumcorrection](../../../../probes/TASK-014/native-preflight-review/remaining-B-result-review.md).
+Use actualBcheckpoint identity; no storedmetadata/guard edits. Source-only real
+Corerestore distinctcwd regression andrefrozenpreflight required beforemanager
+newscope. NativeB proof/wholeacceptance remains pending; failedbundle unchanged.
