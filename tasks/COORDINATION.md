@@ -93,9 +93,10 @@ whole-task acceptance remain required; TASK-018/routes/release stay open.
 TASK-014 is independently accepted434aad5 (submissionc5b61e8/productabb68c5),
 Linux ARM Pi0.80.6 seven capabilities with truthful UNCERTAIN SEND.
 CHANGE-004/009 are synchronized and archived; withdrawn009 R1 stays unimplemented.
-TASK-027 is the sole active developer work, source-only investigation of the
-owner-required Claude Channels primary route. No native/model execution or new
-interface/dependency/infrastructure is authorized by that assignment.
+TASK-027 is the sole active developer work: minimum Claude-only Channels product
+source implementation after independent portable-prototype acceptance. Reuse
+existing contracts/receipts; no new common interface/dependency/daemon. Native/model
+execution remains unauthorized pending exact source/native-preflight review.
 TASK-026 remains unassigned pending CHANGE-010 owner approval.
 TASK-015 awaits TASK-027; twelve routes remain current. TASK-018 and release remain open.
 Earlier execution-scope entries above are historical, consumed authorizations.
@@ -109,7 +110,7 @@ Earlier execution-scope entries above are historical, consumed authorizations.
 | TASK-012 | Accepted393a61a | Ordinary and import Core paths, current tests and final package verified for Linux ARM2.1.295 |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
 | TASK-014 | Accepted434aad5 | Linux ARM0.80.6; all prior failures and scoped native evidence preserved |
-| TASK-027 | Active source-only | Verify official Claude Channels/current TUI/mock route; report material deltas before code |
+| TASK-027 | Active product source | Minimal MCP/parent/ingress/config implementation; portable Core checks, no native/model execution |
 | TASK-025 | Accepted37beb40 | Captured Environment normalized; actual unsynced-suffix append and package independently verified, no native replay |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 

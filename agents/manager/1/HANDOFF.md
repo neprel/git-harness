@@ -20,6 +20,16 @@ owner approval is pending, so the current four-harness matrix is unchanged.
 TASK-014 remains the sole active implementation. Existing acceptance/archives and
 review history remain intact. No product changes or native experiments in this audit.
 
+## Current TASK-027 phase — 2026-11-30
+
+Portable ab1c32b independently accepted (26checks). Manager eea232a authorizes
+minimal Claude-only product MCP/actual-parent/same-child ingress/selective-config
+source and actual-Core portable tests, reusing TASK-012/025 receipt protections.
+No common API/schema/dependency/daemon or Claude/native/model execution. Exact
+source review and later native preflight required. SessionEnd/EOF order and actual
+isMeta history are unresolved; no speculative codec change/capability claim.
+This supersedes source-only investigation status below.
+
 ## Latest accepted state — 2026-11-30
 
 TASK-014 accepted434aad5, submissionc5b61e8/productabb68c5; Linux ARM Pi0.80.6,
