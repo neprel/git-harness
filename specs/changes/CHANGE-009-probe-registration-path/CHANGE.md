@@ -51,7 +51,7 @@ remain unchanged. Verify A/C shared-source and live-B-under-A refusal, recovery
 preserving exact origin, alias equivalence, absent legacy origin, and retarget
 refusal before launch in addition to the approved base checks.
 
-Status of R1: proposed; no implementation authorization yet. Preserve the
+Status of R1: independently reviewed; additional owner approval pending. No implementation authorization yet. Preserve the
 original owner approval and historical review below.
 
 ## Problem
@@ -158,3 +158,37 @@ The proposal preserves approved owner/writer/input/timeout protections and does
 not impose a universal writer census or activation requirement. No blocking
 specification conflict found. No product edits, tests or native checks were
 performed for this document review. Owner decision remains pending below.
+
+
+### Independent refinement R1 source review, reviewer/1, 2026-11-29
+
+PASS for the limited proposal's necessity, completeness, compatibility and
+feasibility. Ready for additional owner decision. Original Probe-only approval
+remains valid; this review does not authorize the write-request/context extension.
+
+Source confirms shared parent history does not retain the registration filename
+in its generic checkpoint/pending schema. Existing target-bound owner proofs
+cannot be located from C without captured A. One trailing optional write-request
+field and Pi's existing opaque context are smaller than a generic checkpoint
+schema expansion. Existing sixth positional dry_run is preserved; equality/asdict
+and strict/legacy Pi context consumers need the specified tests. Native SID,
+file/profile, projection/prefix and owner checks remain independent of selection.
+
+The proposal correctly distinguishes operation selection C from creation origin
+A, prevents C's empty proof substituting for A's known writers, and preserves
+origin through pending recovery/reuse. Live B under A cannot be reported inactive
+through C. Missing or unresolved association stays unknown. The explicit
+before-native retarget refusal closes the creation-only anchor's limitation;
+no silent origin overwrite, new writer registry or universal census is implied.
+Wider cross-file native adoption is outside this refinement, not a hidden promise.
+
+Alias equivalence means existing Core target resolution yields the same canonical
+file before forwarding. The request field still carries an already selected
+canonical file; adapters do not perform a second suffix completion, ambient/default
+lookup or authority repair. Same-origin repeat/recovery remains required.
+
+No blocking conflict with approved 003/005/010 scope found. Additional owner
+approval must explicitly cover this narrow common write-request forwarding and
+Pi durable-origin addition before implementation; generic current specifications
+are synchronized after accepted implementation as recorded above. No product
+edits, tests, native checks or new artifacts were added by this review.
