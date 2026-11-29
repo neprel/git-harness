@@ -2,6 +2,26 @@
 
 Manager: manager/1. Updated: 2026-11-29.
 
+## Owner conformance audit — 2026-11-29
+
+Independent read-only review found no new public commands, runtime dependencies,
+ACP implementation or replacement-agent message path. Codex owned app-server/TUI
+and OpenCode native plugin/service trace to approved requirements. Pi remains
+unfinished; Probe-only CHANGE-009 is authorized and the withdrawn multi-file R1
+extension is absent.
+
+Material gaps: Claude experimental Channels primary delivery is missing; accepted
+TASK-012 covers owned tmux fallback only. TASK-027 is a proposed unassigned
+correction, not authorization to add a service/dependency or switch implementation.
+Arbitrary unconfigured existing-window attachment is not verified. Safe tmux
+fallback is verified for Claude, not all other adapters; do not advertise universal
+coverage. Report concrete native/interface limitations before substantial fixes.
+
+CHANGE-010 / draft FEATURE-012 / TASK-026 propose Antigravity existing-TUI parity;
+owner approval is pending, so the current four-harness matrix is unchanged.
+TASK-014 remains the sole active implementation. Existing acceptance/archives and
+review history remain intact. No product changes or native experiments in this audit.
+
 ## Current work
 
 TASK-014 Pi is the sole active implementation. Owner approved CHANGE-009's

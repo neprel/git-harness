@@ -34,6 +34,14 @@ Add a fake harness in tests. Prove that a new harness needs only its implementat
 
 ## R2 - Message
 
+Address the actual registered existing native TUI, not a replacement ACP or
+headless conversation. Prefer its verified native delivery path; tmux is always
+fallback after definite non-delivery and only when the safe submission contract
+holds. Possible native admission followed by uncertainty forbids fallback/retry.
+These rules apply to every harness and to user-launched configured TUIs as well
+as optional Git Harness run workflows. Record unsupported attachment modes
+explicitly; do not present a new agent as a successful existing-session attach.
+
 Read one positional text argument or all stdin; reject empty input or ambiguous inputs. Preserve multiline text and Unicode. Resolve current harness only. Check ownership and liveness. Prefer native transport. Use tmux only after definite non-delivery and verified safe fallback. Do not fall back after uncertain acceptance. Return accepted, unavailable, unsupported, deferred or uncertain internally, and map to common exit codes (deferred: 3 with reason). No infinite retries or automatic resume. Do not interpret text as shell commands. For background triggers use the shared delivery function, not a new CLI process. Serialize deliveries to the same runtime as needed. Do not bypass permission prompts. If a transport cannot prove safe queuing or safe idle state, defer or fail rather than inject terminal input.
 
 ### Sender and reply routing

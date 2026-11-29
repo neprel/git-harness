@@ -21,8 +21,11 @@ legacy process/SID replacement rules; optional activation ownership is not a
 prerequisite. A different SID after in-process /clear must not inherit the old
 registration or delivery authority. Document direct-native and switching limits.
 
-Use a verified native protocol when supported, otherwise the safe shared tmux
-fallback in FEATURE-003 R3. Do not invent a socket protocol or invoke headless
+Use the official experimental Claude Channels integration as the PRIMARY
+delivery path to the existing TUI, with its documented native opt-in and actual
+session/owner verification. Do not bypass native authentication or permissions.
+The safe shared tmux transport in FEATURE-003 R3 is fallback only after definite
+native unavailability/non-delivery; never after uncertain admission. Do not invent a socket protocol or invoke headless
 Claude to deliver messages. Native Channels/auth requirements are not bypassed.
 For verified fallback, combine current native identity/idle metadata, actual
 foreground pane and a stable ordinary input layout with exact text/cursor
@@ -56,6 +59,11 @@ its ordinary 120x40 layout; unsupported layouts stay unknown rather than gaining
 a public input requirement. Direct native admission/queueing, other platforms,
 native nested integration, all cross-harness routes and hosted release gates
 are not accepted by this task.
+
+The accepted TASK-012 delivery evidence covers the owned tmux fallback, NOT the
+required Channels primary path or arbitrary plain-terminal attachment. TASK-027
+tracks that remaining requirement. Preserve TASK-012's actual acceptance and
+history; do not describe the fallback as completed native Channels support.
 
 ## R3 - Package boundary
 

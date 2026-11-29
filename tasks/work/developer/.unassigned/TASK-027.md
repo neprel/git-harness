@@ -1,0 +1,57 @@
+---
+id: TASK-027
+title: Complete Claude Channels primary delivery to the existing TUI
+role: developer
+review_role: reviewer
+developer: null
+reviewer: null
+priority: 1
+specs: ["git-harness/FEATURE-003", "git-harness/FEATURE-006", "git-harness/FEATURE-008", "git-harness/FEATURE-011"]
+depends_on: ["TASK-004", "TASK-010", "TASK-012", "TASK-017", "TASK-025"]
+---
+
+# Complete Claude Channels primary delivery to the existing TUI
+
+## Requirement and current gap
+
+The owner restated that experimental Channels is Claude's primary delivery path;
+tmux is fallback only. The target is the actual running interactive TUI in a
+pane or ordinary terminal, after normal configuration/native opt-in. Accepted
+TASK-012 verifies owned tmux delivery/lifecycle/history, not Channels. Preserve
+its scope, evidence and review history; this follow-up closes the missing path.
+
+Manager assignment follows the requested conformance audit and safe scheduling
+with TASK-014. No new dependency, public interface or control service is approved
+by creating this task. Report a concrete design/interface conflict first.
+
+## Acceptance criteria
+
+- [ ] Verify the exact official experimental Channels protocol, CLI pin, native
+  enablement/auth/permission conditions and a fixed-mock test route. Do not
+  substitute headless inference, a second Claude or an invented socket protocol.
+- [ ] Implement the channel adapter/resources inside the Claude package. Reuse
+  existing interfaces, native owner/context and configuration machinery. Preserve
+  unrelated native settings and normal user consent; no generic daemon, registry,
+  authentication infrastructure or dependency without separate approval.
+- [ ] Deliver to the registered existing native TUI through Channels in its
+  verified enabled mode, including a normal terminal without a tmux pane.
+  Check, message and triggers must not launch another native session.
+- [ ] Verify exact payload/--from, idle wake, actual busy behavior/admission and
+  current target/owner. Do not infer native receipt from a void callback or mere
+  local write. Preserve uncertain/no-retry semantics.
+- [ ] Select Channels first. Use safe tmux only after definite native
+  unavailability/non-delivery; no fallback after possible admission. Verify this
+  routing with the actual common delivery path and retain the accepted fallback.
+- [ ] Preserve lifecycle/history/current-owner and original receipt protections,
+  including TASK-025's captured Environment correction. No universal activation
+  requirement is introduced. Report unsupported native modes truthfully.
+- [ ] Add current-runtime portable and pinned native acceptance with isolated
+  Linux Docker/local mocks only, without owner instances or paid resources.
+  Document exact enablement, tested scope and remaining limitations. Normal
+  package checks and independent acceptance precede claiming completion.
+
+## Execution and review
+
+Use works/ for product work and probes/TASK-027/ for evidence after assignment.
+Record results and independent findings here. Source-only investigation can be
+scoped first; no permission/account changes or native experiment is implicit.

@@ -8,6 +8,17 @@ Use one local CLI to register, start, resume, contact and monitor coding-agent s
 
 Support Codex, Claude Code, OpenCode and Pi interactive local sessions. Prefer native message delivery. Use tmux only when delivery is safe. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory.
 
+## Interactive workflow
+
+The user-facing integration target is the native interactive TUI already open
+in a pane or terminal window, after normal integration configuration. Native
+user launch and optional Git Harness run/resume are interactive workflows.
+Check, message, watcher and timer address that registered existing conversation;
+they do not replace it with an ACP/headless agent, new session or sender-side
+model call. Native delivery is primary; tmux is a verified fallback only.
+Record actual configured-mode and terminal limitations separately. A tmux-only or
+owned-run test does not prove every standalone-window attachment mode.
+
 ## Architecture
 
 CLI -> command implementations -> shared services -> harness implementations. The harness registry selects one adapter by name. An adapter provides discovery, probe, launch, delivery, history read/write and integration configuration capabilities. Do not require every adapter to implement an unsupported capability. Return a clear unsupported result. Keep tmux as a shared transport, not a harness. Do not create a central daemon, database, agent registry, workflow engine or background history process. Use subprocess argument arrays, not shell evaluation. Use bounded timeouts. Do not launch an agent during message delivery or availability checks.
