@@ -66,7 +66,13 @@ def row(cwd, **changes):
         ((SID,), {"direct_input": False}, None),
         ((SID,), {"parent_id": OTHER}, None),
         ((SID,), {"ephemeral": True}, None),
-        ((SID,), {"status": "notLoaded"}, None),
+        ((SID,), {"status": "notLoaded", "active_flags": ("unexpected",)}, None),
+        ((SID,), {"status": "systemError"}, None),
+        ((SID,), {"status": "unknown"}, None),
+        ((SID,), {"status": "notLoaded", "loaded": False}, None),
+        ((SID,), {"status": "notLoaded", "direct_input": False}, None),
+        ((SID,), {"status": "notLoaded", "parent_id": OTHER}, None),
+        ((SID,), {"status": "notLoaded", "ephemeral": True}, None),
     ],
 )
 def test_bootstrap_refuses_ambiguous_or_unsuitable_native_root(workspace, ids, changes, requested):
@@ -469,6 +475,43 @@ def test_bootstrap_wait_has_one_total_budget_without_starting_thread(workspace):
         launch._bootstrap(client, running, running, workspace.work, SID, Budget(0.02))
     assert calls and set(calls) == {"loaded"}
     assert time.monotonic() - started < 0.2
+
+
+@pytest.mark.parametrize("ready", ["idle", "active"])
+def test_bootstrap_waits_for_verified_not_loaded_root_to_be_ready(workspace, ready):
+    calls = []
+    responses = iter([row(workspace.work, status="notLoaded"), row(workspace.work, status=ready)])
+
+    def loaded():
+        calls.append("loaded")
+        return (SID,)
+
+    def thread(sid, cwd):
+        assert sid == SID and cwd == workspace.work
+        calls.append("thread")
+        return next(responses)
+
+    client = SimpleNamespace(loaded=loaded, thread=thread)
+    running = SimpleNamespace(poll=lambda: None)
+    result = launch._bootstrap(client, running, running, workspace.work, SID, Budget(1))
+    assert result.status == ready
+    assert calls == ["loaded", "thread", "loaded", "thread"]
+
+
+def test_not_loaded_root_does_not_extend_startup_budget_or_register(workspace):
+    calls = []
+    client = SimpleNamespace(
+        loaded=lambda: (SID,),
+        thread=lambda sid, cwd: calls.append("thread") or row(cwd, status="notLoaded"),
+    )
+    assert owned.root(client, workspace.work, SID) is None
+    running = SimpleNamespace(poll=lambda: None)
+    started = time.monotonic()
+    with pytest.raises(GitHarnessError, match="time budget"):
+        launch._bootstrap(client, running, running, workspace.work, SID, Budget(0.02))
+    assert calls and set(calls) == {"thread"}
+    assert time.monotonic() - started < 0.2
+    assert not (workspace.work / "selected.json").exists()
 
 
 def test_bootstrap_child_exit_is_not_idle_registration(workspace):

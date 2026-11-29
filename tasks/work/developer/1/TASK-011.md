@@ -1511,3 +1511,13 @@ Manager-approved minimalstartup-only notLoaded+emptyflags wait existing15s is
 source-supported, requirelaterfullreadyproof/allidentityguards/runtimeunchanged.
 Exactsource/fakecorrection reviewthenfinitepreflight stillrequired; NOnative
 replay/product/taskcapacceptance. Reviewer nativeDockerCore0/ownerstateuntouched.
+
+### Startup-only notLoaded readiness correction, developer/1
+
+Manager/reviewer247429d coordinate captured5da status-only refusal. Eligibility
+first, notLoaded+emptyflags =>notready(None) for existing15sreadonlybootstrap
+loop; laterfullidle/active required. No genericprobe/send/ownership/deadline/
+config change. [Source/guards/tests](../../../../probes/TASK-011/startup-readiness-correction.md).
+Focused193checksPASS4.82s/native0; originalruntime notLoaded stillunknown.
+Freeze for originalreviewer, then fullportable/build/package; prior6317wheel/
+2195matrix NOTnewsource. No furthernative/acceptance before exactnewpreflight.

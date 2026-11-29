@@ -142,20 +142,21 @@ def remove_endpoint(endpoint, captured):
 
 
 def root(client, cwd, requested=None):
-    """None means native TUI has not yet loaded its root; ambiguity refuses."""
+    """None means the native root is not ready; ambiguity refuses."""
     identities = client.loaded()
     if not identities:
         return None
     if len(identities) != 1 or requested not in (None, identities[0]):
         raise api.APIError("Codex owned endpoint has an unexpected loaded root")
     row = client.thread(identities[0], cwd)
-    if (
-        not row.loaded
-        or not row.direct_input
-        or row.parent_id is not None
-        or row.ephemeral
-        or row.status not in {"idle", "active"}
-    ):
+    if not row.loaded or not row.direct_input or row.parent_id is not None or row.ephemeral:
+        raise api.APIError("Codex owned endpoint has no available direct root")
+    # The manager can list a new thread before the separate status watcher has
+    # observed it. This is not readiness: the existing startup budget must wait
+    # for a later fully verified idle/active read before registration.
+    if row.status == "notLoaded" and not row.active_flags:
+        return None
+    if row.status not in {"idle", "active"}:
         raise api.APIError("Codex owned endpoint has no available direct root")
     return row
 

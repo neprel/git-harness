@@ -1617,3 +1617,13 @@ idle/active, no authority/probe/time/feature change. NativeNOretryyet. Official
 thread-status.rs fetchedmanifested: separatemanagerID/watchstatusfallback,
 upsertstatusafterlistener; sourceevidence supportsnotLoadedtransient candidate.
 Needrawcommit/sourcefakecheckpoint/originalreviewerbeforefurthernative.
+
+Productstartupreadiness correction implementedsource+fakes after5da observed
+cause/manager/reviewer247429d scope: owned.root eligibleloaded/direct/nonEph/
+parentNone +notLoaded emptyflags =>NoneNOTREADY, existingbootstrap15spolls,
+requireslateridle/active. Allidentity/ambiguity/birth/peer/home/version/flags/
+CWD/ctxguards intact, ordinaryprobe/sendunchanged.193targetPASS4.82/native0;
+Ruffformatonlyafterrun. Needfrozencommit/originalreviewer source thennewfull
+Mac/Linuxmatrix/build/package/newwheel; olddba2195/6317notnewproduct. No Native
+authorizedwithoutnewcorrectedfixture/preflight; old8fa stillunknown, new5da
+exactcapturedcause correctedbutruntime notvalidatedyet.
