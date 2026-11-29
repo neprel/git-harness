@@ -1,6 +1,17 @@
 # developer/1 handoff
 
-## CURRENT — 2026-11-29
+## CURRENT — 2026-11-30
+
+FINAL SUBMISSION: productabb68c5 +testonly2f06831/8bc2c51.2654Mac+2654offline
+LinuxARM installedwheel pass/9nativeexcluded, truebranches85.2900232/85.4060325;
+29dist/84cleanwheel/91exactfiles/Ruff229;59sourcefocused+34promotedportable+
+1nativecollection pass. Trace probes/TASK-014/final-promotion-verification.md.
+Initialstale-warning/emptycaps-test failures preserved; no runtime/artifactchange
+from testcorrections. Allqualifiedcriteria implemented/verified; current-runtime
+nativeport source/fake/collectionchecked, no newnative/model solelypromotion.
+Move TASK014 to tasks/review/reviewer/1/ for originalreviewer whole-task decision.
+7LinuxARM0.80.6caps inclalwaysUNCERTAIN SEND/no retryfallback/falseack; docsbounded;
+no terminal/activationownershipclaim, routes/release018open. No selfapproval.
 
 Finalsource narrowpromotion implemented per manager/reviewer:7caps/tested0.80.6
 LinuxARM, SENDalwaysUNCERTAIN5/no retryfallback/falseack, docsqualified. Reusable

@@ -20,18 +20,29 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Acceptance criteria
 
-- [ ] Session lifecycle and reload tested.
-- [ ] Socket permissions, owner validation and follow-up semantics tested.
-- [ ] Native session import/resume verified.
-- [ ] Nested extension discovery documented.
+- [x] Session lifecycle and reload tested.
+- [x] Socket permissions, owner validation and follow-up semantics tested.
+- [x] Native session import/resume verified.
+- [x] Nested extension discovery documented.
 
-- [ ] Implement all common Harness methods in works/src/git_harness/harnesses/pi/adapter.py; keep extension.ts and native history conversion in that package.
+- [x] Implement all common Harness methods in works/src/git_harness/harnesses/pi/adapter.py; keep extension.ts and native history conversion in that package.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
-- [ ] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
+- [x] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
 
 ## Execution
+
+FINAL SUBMISSION: productabb68c5 +testonly2f06831/8bc2c51.2654Mac+2654offline
+LinuxARM installedwheel pass/9nativeexcluded, truebranches85.2900232/85.4060325;
+29dist/84cleanwheel/91exactfiles/Ruff229;59sourcefocused+34promotedportable+
+1nativecollection pass. Trace probes/TASK-014/final-promotion-verification.md.
+Initialstale-warning/emptycaps-test failures preserved; no runtime/artifactchange
+from testcorrections. Allqualifiedcriteria implemented/verified; current-runtime
+nativeport source/fake/collectionchecked, no newnative/model solelypromotion.
+Move TASK014 to tasks/review/reviewer/1/ for originalreviewer whole-task decision.
+7LinuxARM0.80.6caps inclalwaysUNCERTAIN SEND/no retryfallback/falseack; docsbounded;
+no terminal/activationownershipclaim, routes/release018open. No selfapproval.
 
 Finalsource narrowpromotion implemented per manager/reviewer:7caps/tested0.80.6
 LinuxARM, SENDalwaysUNCERTAIN5/no retryfallback/falseack, docsqualified. Reusable

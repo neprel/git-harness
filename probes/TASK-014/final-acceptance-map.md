@@ -1,7 +1,8 @@
 # TASK-014 final acceptance map
 
-Executor developer/1. Product8942c82; full/packagefa95279; latest native
-reconciliationa8d817b awaits original-reviewer result assessment. No capability
+Executor developer/1. Product8942c82; full/packagefa95279; native
+reconciliationa8d817b independently accepted d15e714; final promotion abb68c5/2f06831
+has passed final executor verification and is submitted for whole-task review. No capability
 promotion or completed task claim is made by this map. TASK018 remains open.
 
 | Approved requirement / task criterion | Evidence | Status / remaining source |
@@ -12,16 +13,16 @@ promotion or completed task claim is made by this map. TASK018 remains open.
 | Nested role discovery / explicit native extension loading | discovery-review/review.md; discovery evidence e01ccc9 | Accepted explicit loading observations; default inheritance not universal, first default case failed. Document -e at actual cwd; no untested symlink claim |
 | Native JSONL tree, branch/compaction/tool mapping/omissions | codec-review/round2/review.md; current codec/storage/read-context tests | Qualified accepted conversion subset, rich/summary native coldload; preserve required upstream license |
 | Core missing source restore/reuse and native B receiving prior context/newturn | remaining-B-result-review.md; remaining-B-r1-result-review.md | Qualified accepted file restore/reuse and actual B context/newturn; first B driver mismatch and later product origin failure preserved |
-| Canonical prefix+exact2B/sourceB/noop, native prefix, normal shutdown | reconcile-b-result.md / reconcile-b-native-result | Executor PASS; original reviewer actual-result assessment pending. ZeroHTTP, native2278unchanged, canonical6/sourceB, postquitnoop, no observed finalizerwarning; no unexposed hookack claim |
-| FEATURE003R1 complete common methods/package boundary | public Adapter delegates private ManagedAdapter; 135focused checks; all91runtime artifacts | Implemented; capabilities/tested_versions and public docs still candidate/empty pending final source scope |
+| Canonical prefix+exact2B/sourceB/noop, native prefix, normal shutdown | reconcile-b-result.md / reconcile-b-native-result | Independently accepted d15e714. ZeroHTTP, native2278unchanged, canonical6/sourceB, postquitnoop, no observed finalizerwarning; no unexposed hookack claim |
+| FEATURE003R1 complete common methods/package boundary | public Adapter delegates private ManagedAdapter; 135focused checks; all91runtime artifacts | Complete; final promotion declares all7caps/tested0.80.6 on LinuxARM with truthful SEND uncertainty; whole-task review pending |
 | TASK014 unit/synthetic regressions / installed wheel | former-origin-verification.md; fa95279 | 2617Mac+2617offlineLinuxARM/8nativeexcluded each; actualbranches85.2900/85.4292;29dist47cleanwheel91exactfiles; no new product change |
-| TASK014 pinned native acceptance / FEATURE010R2 reproducibility | finite reviewed installedwheel probe drivers + retained raw fixtures and exact manifests | Native observations qualified; reusable current-product Pi suite under works/tests/native/test_pi.py not yet present. Final source scope must resolve this alongside docs/capabilities; do not substitute archived product execution |
+| TASK014 pinned native acceptance / FEATURE010R2 reproducibility | finite reviewed installedwheel probe drivers + retained raw fixtures and exact manifests | Native observations qualified; current-product Pi suite added under works/tests/native/test_pi.py, using current imports/resources/fresh paths. 34portable suite tests and source AST parity/collection pass; no native/model rerun solely for promotion |
 
-Final source choices await manager/reviewer: expose only verified LinuxARM0.80.6
-capabilities/tested version; decide SEND declaration under existing FEATURE003R1/R2
-without inventing an acknowledgement requirement or promising accepted admission;
-update configuration/history/delivery/testing docs and supported subset; provide
-current-product reusable native tests by reusing reviewed oracles. Preserve
-ordinary native TUI operation, explicit nested loading, no new dependencies/common
-interfaces/metadata schemas, safe-terminal=false and all uncertainty/history guards.
-No paid inference, new native replay or model request is authorized by this map.
+Final source scope implemented per manager authorization and original-reviewer
+recommendation: all7capabilities/tested0.80.6 on LinuxARM; SEND alwaysUNCERTAIN5,
+no retry/fallback/falseack; docs qualify platform/build/attachment/nested/history
+limits; reusable current-product native acceptance uses existing foundation and
+accepted oracles, without an archived product/report or new framework. Safe
+terminal and activation_ownership remain false. Final portable/package checks pass in final-promotion-verification.md;
+whole-task review is pending. No new native/model request was authorized
+or executed for this promotion. TASK018 routes/release gates remain separate.
