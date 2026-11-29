@@ -2,6 +2,24 @@
 
 ## CURRENT — 2026-11-29
 
+ONE replacement invocation endedFAIL: A loadedexactconfiguredextension after
+normal session-onlytrust, startupCore registrationunverified; readinessdeadline
+thenownedforcedcleanup.0providerrequests/rejections, Bnotstarted, nodeA1view.
+All91installedwheel/staticNode/CLI/165pins+existingaudit/denials passed. Evidence
+installed-core-native-result-r1 exported/removalconfirmed. No auto-rerun; scope
+consumed. Staticcause investigation only. Sourcecli.js11 setsprocess.title before
+main; currentPythonverifierexpects originalOScmdline. Need source/native docs
+assessment plus minimum verified fix/diagnostic before any newexecution scope.
+
+
+NOW exactf402c5e replacement preflight independently PASS; manager explicitly
+ONE new invocation cleared: installed-core-native-result-r1, frozenwheel1863b120/
+f54961b source, same2sequentialTUIs/max3fixedMAIN/zeroAUX/one3600timer. Private
+LinuxDocker/existingisolation only; no autoretry/extraNative/paidcalls. Original
+setupfailurebundle untouched; exportallpartial/success+cleanup then reviewer.
+Execution scope only, no capability/task acceptance.
+
+
 LATEST f54961b module-order source correction independently PASS.2568Mac+
 2568offlineLinuxARM installedrebuiltwheel/8nativeexcluded; actualbranches
 85.2093023/85.3488372,29distribution/45cleanwheel/91exactfiles and42driverfakes
