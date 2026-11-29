@@ -2,6 +2,17 @@
 
 ## CURRENT — 2026-11-30
 
+Original reviewer independently PASS exact837f819 sourcecomponent/P1P2 CLOSED.
+Task+probes/TASK-027/product-review/review.md updated byreviewer:78focused incl
+bothoriginalrepros/realqueuedpartialping,95Git/wheel/sdist bytes andchangedRuff.
+No fullTASK027 acceptance/nativecompatibility/capclaim. AutomaticCoreoptin stays
+deferred; legacyargv/fallback retained. Actualeligibility/delivery/busy/direct
+SessionEnd-MCPEOF/isMeta stillopen. Exactpreflight+newmanager execution scope
+required beforeanyNative/model; no suchscope granted now. Preserveall evidence,
+source837f819/validationa86c299, ownerAGENTS/LICENSE. Await coordinated nextphase.
+
+## Prior correction submission (historical)
+
 TASK027 P1/P2 corrected source837f819 returned originalreviewer (reviewb4b2008).
 probes/TASK-027/correction-results.md: allMCPresponse/notification failure poisons
 underexistingoutputlock; queuedwriter realpipe/event regression; nativeoptin
