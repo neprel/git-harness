@@ -360,3 +360,20 @@ normalization; codec now reports truthfulcounter, three spellings regressions pa
 [Current source, limitations and evidence](../../../../probes/TASK-014/projection-selection-source.md).
 Fullportable/package gates pending; owner requested1.0.0 metadata at nextpackaging
 checkpoint. TASK025 independentlyaccepted37beb40/manager9f05239, no corrections.
+
+Owner-requested currentmetadata1.0.0 applied separately29e22d3 (pyproject/runtime/
+lockproject/README); all dependency records and nativepins unchanged. Locked
+editable metadata/version command agree1.0.0. Fullportable foundonly one existing
+test spy missing new approvedkeyword; now asserts exactselectedpath and retains
+former-native-cwd checks,30focusedpass; fullrerun/package verification running.
+Shared-history freshimport origin stillblocked conservativelypending; proposed
+009R1 WriteRequest/opaque-creation-origin extension is not implemented.
+[Source-only minimum extension brief](../../../../probes/TASK-014/probe-selection-r1-source-brief.md)
+sent manager for independentreview/OWNERadditionalapproval.
+
+Version1.0.0 source/package checkpoint now2542Mac3.13+2542offlineLinuxARM3.12
+installed-wheel tests pass/8nativeexcluded each; actualbranches85.0140713/85.1313321.
+Ruff/format229, build29distribution+28cleanwheel/91exactsourcewheel/sdist pass.
+[Exact proofs, hashes and qualified failed setup runs](../../../../probes/TASK-014/version1-verification.md).
+No NativeSDK/Pi/model execution, no release action, no publicPi support claim.
+Base009 plumbing complete in source; R1 extraownerdecision stillpending.

@@ -1,0 +1,7 @@
+{
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "native_client_invocations": 0,
+  "source_archive_sha256": "4d55461404ec6ca1d010c0a350cb7ee2a83a0e0b8f4be388ee76eb4c92227afb",
+  "error": "RuntimeError('Resolved 16 packages in 1ms\\n   Building git-harness @ file:///workspace/works\\n  \u00d7 Failed to build `git-harness @ file:///workspace/works`\\n  \u251c\u2500\u25b6 Failed to resolve requirements from `build-system.requires`\\n  \u251c\u2500\u25b6 No solution found when resolving: `hatchling>=1.27`\\n  \u2570\u2500\u25b6 Because hatchling was not found in the cache and you require\\n      hatchling>=1.27, we can conclude that your requirements are\\n      unsatisfiable.\\n\\n      hint: Packages were unavailable because the network was disabled. When\\n      the network is disabled, registry packages may only be read from the\\n      cache.\\n')",
+  "container_removed": true
+}

@@ -8,6 +8,19 @@ Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native messaging verified. Bootstrap STOP
 below historical. No new agents/threads/tmux input coordination.
 
+LATEST packaging: owner1.0.0 metadata29e22d3 separate4-filecommit; deps/nativepins/
+historicalfixtures unchanged. CurrentBase009/privateprojection34e4d24 source now
+2542Mac3.13+2542offlineLinuxARM3.12 installedwheel PASS/8nativeexcluded each,
+actualbranches85.0140713/85.1313321;229lintformat/29dist/28cleanwheel/91exactfiles.
+probes/TASK-014/version1-verification.md/json exactproofs and failedsetupqualifiers.
+Wheel6502d1b00ce5fe8211a2ff6ee824622bea504f639f7a1dde734c39544c879cda;
+sdist7affb005996b1349eb73119daf7051c77cd829053710059ee5251c2a8190943d.
+No Native/Pi/SDK/model/nativeobjective yet; publiccapsempty. Proposed009R1 extra
+WriteRequest path/opaquecreationorigin independentlyreviewed, OWNERadditional
+approvalPENDING; no implementation. sourcebrief/probe-selection-r1-source-brief.md.
+Freshimports conservativelypending until sufficientrequestedSIDproof; noFalse
+fromsharedcheckpoint, repeatno-republish. TASK025accepted37beb40 no corrections.
+
 LATEST: TASK025 accepted37beb40/manager9f05239, done/developer/TASK-025.md;
 no corrections. TASK014 soleactive. Owner-approvedCHANGE0099fafb41 probe-only
 optionalregistration_path +genericCoreforwarding nowdrafted/tested; no writefield.

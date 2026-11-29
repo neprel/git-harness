@@ -1,0 +1,16 @@
+Using Python 3.13.0 environment at: /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/clean-wheel
+Resolved 12 packages in 1ms
+Prepared 1 package in 8ms
+Installed 12 packages in 16ms
+ + croniter==7.0.0
+ + git-harness==1.0.0 (from file:///Users/neprel/W/Dev/N/git-harness/works/dist/task014-version1/git_harness-1.0.0-py3-none-any.whl)
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pluggy==1.7.0
+ + psutil==7.2.2
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + python-dateutil==4.0.0
+ + tzdata==2026.6
+ + unique-namer==1.6.2
+ + watchdog==7.1.1

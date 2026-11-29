@@ -11,7 +11,7 @@ from git_harness.activation import Budget
 from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import ProbeRequest
-from git_harness.harnesses.pi import managed, native, protocol, read_context, registration
+from git_harness.harnesses.pi import activity, managed, native, protocol, read_context, registration
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -23,7 +23,15 @@ from git_harness.history import (
     synchronize,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, RuntimeOwner, Target, register, resolve_target
+from git_harness.session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    atomic_json,
+    read_registration,
+    register,
+    resolve_target,
+)
 from tests.support.history_harness import HistoryHarness
 
 pytestmark = pytest.mark.integration
@@ -163,12 +171,9 @@ def test_empty_or_other_same_cwd_selector_is_unknown_without_creating_files(impo
     )
 
 
-def test_live_native_b_never_becomes_offline_from_ownerless_receipt(imported, monkeypatch):
-    target, session, adapters = imported
-    reference = native_reference(target, session, adapters)
-    assert reference.history_context == session.history_context
+def sdk_value(session, reference):
     origin = read_context.decode(session)
-    value = {
+    return {
         "client_version": "0.80.6",
         "pid": reference.owner.process.pid,
         "session_id": session.session_id,
@@ -181,15 +186,55 @@ def test_live_native_b_never_becomes_offline_from_ownerless_receipt(imported, mo
         "pending": False,
         "closing": False,
     }
+
+
+def test_live_native_b_never_becomes_offline_from_ownerless_receipt(imported, monkeypatch):
+    target, session, adapters = imported
+    reference = native_reference(target, session, adapters)
+    assert reference.history_context == session.history_context
+    value = sdk_value(session, reference)
     monkeypatch.setattr(
         protocol, "exchange", lambda *_args, **_options: {"status": "current", "native": value}
     )
     request = ProbeRequest(session, 2, registration_path=target.path)
     assert adapters["pi"].probe(request).available is True
     # Positive native writer evidence takes precedence even after file extension.
-    path = origin["session_file"]
+    path = read_context.decode(session)["session_file"]
     path.write_bytes(path.read_bytes() + b"\n")
     assert adapters["pi"].probe(request).available is True
+
+
+@pytest.mark.parametrize("change", ["owner-proof", "history-pin"])
+def test_changed_selected_records_during_native_observation_remain_unknown(
+    imported, monkeypatch, change
+):
+    target, session, adapters = imported
+    reference = native_reference(target, session, adapters)
+    value = sdk_value(session, reference)
+
+    def changed(*_args, **_options):
+        if change == "owner-proof":
+            data = read_registration(target)
+            data["agent_id"] = "changed-label"
+            atomic_json(target.path, data)
+        else:
+            store = HistoryStore(target)
+            pending = store._pending()
+            pending["candidate"]["losses"].append({"reason": "changed.fixture", "count": 1})
+            atomic_json(store.import_path, pending)
+        return {"status": "current", "native": value}
+
+    monkeypatch.setattr(protocol, "exchange", changed)
+    result = adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path))
+    assert result.available is None and result.safe_queue is False
+
+
+def test_unknown_known_backend_lifetime_is_not_treated_as_dead(imported, monkeypatch):
+    target, session, adapters = imported
+    native_reference(target, session, adapters)
+    monkeypatch.setattr(activity, "process_alive", lambda _: None)
+    result = adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path))
+    assert result.available is None and result.safe_queue is False
 
 
 @pytest.mark.parametrize("other_sid", [False, True])

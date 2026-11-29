@@ -239,7 +239,12 @@ def test_launch_candidates_use_former_locator_instead_of_alias_hint(
     data, child, _ = sources.register("beta", "SID-B", None)
     sources.end(child)
     observed = []
-    monkeypatch.setattr(launch, "inactive", lambda native, *args: observed.append(native))
+
+    def observe(native, *args, registration_path):
+        assert registration_path == sources.target.path
+        observed.append(native)
+
+    monkeypatch.setattr(launch, "inactive", observe)
     launch.guard(sources.target, data, sources.adapters, 2, ("alpha", "SID-A"))
     contexts = [n for n in observed if n.harness == "alpha"]
     assert len(contexts) == 1

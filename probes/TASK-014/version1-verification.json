@@ -1,0 +1,20 @@
+{
+  "source_checkpoint": "34e4d24",
+  "metadata_commit": "29e22d3",
+  "version": "1.0.0",
+  "mac_tests": 2542,
+  "linux_installed_wheel_tests": 2542,
+  "native_deselected_each": 8,
+  "native_client_invocations": 0,
+  "mac_actual_branch_coverage": 85.0140712945591,
+  "linux_actual_branch_coverage": 85.1313320825516,
+  "distribution_checks": 29,
+  "clean_wheel_regressions": 28,
+  "exact_runtime_files": 91,
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": "6502d1b00ce5fe8211a2ff6ee824622bea504f639f7a1dde734c39544c879cda",
+    "git_harness-1.0.0.tar.gz": "7affb005996b1349eb73119daf7051c77cd829053710059ee5251c2a8190943d"
+  },
+  "fresh_import_scope": "still conservatively pending without requested-SID proof; CHANGE009 R1 extra approval pending",
+  "public_pi_capabilities": "unsupported"
+}
