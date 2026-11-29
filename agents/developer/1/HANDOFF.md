@@ -2,6 +2,16 @@
 
 ## CURRENT — 2026-11-30
 
+Normalbootstrap source traced: probes/TASK-027/bootstrap-and-binding.md. Native
+GrowthBook POSTcanonicalAPI/eval/publicclientkey +authenticatedGETpolicy_limits/
+normalJSONshapes identified. Candidateprivatecanonical-host TLSfixture usesnormal
+serverresponses/dummyAPIkey/customtestCA withverificationretained; not executed,
+no native/model/policy/cacheoverrides. Concreteprivateparent/SID/endpoint/target
+binding+selectiveMCPconfig/ownedreceiptpreservation proposed; MCP EOF != Nativeexit,
+ordinarySessionEnd pairing/order needsverification. Actualchanneltranscript meta
+serialization also unverified (currentcodec skipsisMeta)—no codecchangeassumed.
+Originalreviewer/manager assessment before productcode; no deps/commonAPIchanged.
+
 TASK027 nowsoleactive, SOURCE-ONLY assignment after014acceptance.
 Source-only initialphase: probes/TASK-027/source-findings.md and reproducible
 inspect-pinned-source.py. OfficialMCPstdio channel/explicitinteractiveoptin/noack/

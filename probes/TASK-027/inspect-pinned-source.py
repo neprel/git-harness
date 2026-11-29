@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -27,6 +28,9 @@ def main():
     parser.add_argument("--at", type=int, action="append", default=[])
     parser.add_argument("--needle", action="append", default=[])
     parser.add_argument("--module-of", type=int, action="append", default=[])
+    parser.add_argument("--export-set")
+    parser.add_argument("--paths-in", action="append", default=[])
+    parser.add_argument("--find-in", action="append", default=[])
     parser.add_argument("--span", type=int, default=1200)
     args = parser.parse_args()
     assert not args.report.exists() and 0 < args.span <= 3000 and len(args.at) <= 6
@@ -83,11 +87,34 @@ def main():
                 assert 0 <= offset < len(raw)
                 print("OFFSET", offset)
                 print(raw[offset : offset + args.span].decode("utf-8", "replace"))
+            for query in args.find_in:
+                begin, end, text = query.split(":", 2)
+                offset = raw.find(text.encode(), int(begin), int(end))
+                assert offset >= 0
+                print("FOUND", text, offset)
+                print(raw[offset : offset + args.span].decode("utf-8", "replace"))
             for offset in args.module_of:
                 start = raw.rfind(b"// Version: 2.1.295\n", 0, offset)
                 assert start >= 0
                 print("MODULE", start)
                 print(raw[start : start + args.span].decode("utf-8", "replace"))
+            if args.export_set:
+                wanted = set(args.export_set.split(","))
+                for match in re.finditer(rb"export\{([^}]+)\};", raw):
+                    names = set(match[1].decode("ascii", "ignore").split(","))
+                    if not wanted <= names:
+                        continue
+                    start = raw.rfind(b"// Version: 2.1.295\n", 0, match.start())
+                    print("EXPORT MODULE", start, "END", match.end())
+                    body = raw[start : match.end()]
+                    found = body.find(b"function E(")
+                    print("E OFFSET", start + found)
+                    print(body[max(0, found - 120) : found + args.span].decode("utf-8", "replace"))
+            for limits in args.paths_in:
+                start, end = map(int, limits.split(":"))
+                assert 0 <= start < end <= len(raw)
+                for match in re.finditer(rb"/(?:api|v1|v2)[A-Za-z_0-9/.-]*", raw[start:end]):
+                    print("PATH", start + match.start(), match[0].decode())
             report["result"] = "passed"
     finally:
         if container:
