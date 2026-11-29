@@ -2,6 +2,19 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 P1/P2 corrected source837f819 returned originalreviewer (reviewb4b2008).
+probes/TASK-027/correction-results.md: allMCPresponse/notification failure poisons
+underexistingoutputlock; queuedwriter realpipe/event regression; nativeoptin
+unambiguousprefix only (first orafterUUIDSID/resume), unknown/value/--promptrefused.
+78focused incl2reviewer repros/2724Mac/9nativeexcluded/85.233853truebranches/
+Ruff241/29dist190cleanwheel95exactfiles pass. Configguidanceprefix limitation
+documented. NoNative/model/deps/commonAPI/schema/caps/codec/account changes.
+Automaticownedrun flags deferred permanager; preservelegacyargv/fallback. Await
+exactoriginalsource review; no native scope. TASK014 accepted/TASK018open;
+ownerAGENTS/LICENSE untouched. Older checkpointnotes below are historical.
+
+## Prior source checkpoint (historical)
+
 TASK-027 product source checkpoint `802ee42` ready for original source review.
 probes/TASK-027/product-source-results.md:2714Mac/9nativeexcluded, truebranches
 85.220687%, Ruff241,29dist/180cleanwheel/95exactfiles. Claude-only MCP/real-parent

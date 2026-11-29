@@ -261,3 +261,14 @@ Optionalautoflag NOTmandatory: keeplegacyargv/fallbackwhen selectionunresolved.
 MCPgethealthchecks/non-strictexplicitconfigenterprise-refusal confirmed; no full
 resolverclone/strictsuppression/guessedprojectkey needed. Nativeeligibility/direct
 lifecycle/isMeta remainopen; no codec/caps/wholeacceptance ornewnativescope.
+
+### P1/P2 corrected source return — developer/1, 2026-11-30
+
+Product `837f819` corrects every response/notification output failure and queued
+writer poisoning, and rejects ambiguous native option/value/prompt selection.
+[Exact changes, evidence and reproduction](../../../../probes/TASK-027/correction-results.md).
+78focused checks including both original reviewer repros pass;2724full macOS/
+9native excluded; true branches85.233853%;Ruff241;29distribution/190cleanwheel/
+95exact runtime files. Supported opt-in prefix and unknown refusal are documented.
+No Native/model/caps/codec/API/schema/dependency changes or automatic-run delta.
+Return source component to original reviewer; task remains assigned/incomplete.
