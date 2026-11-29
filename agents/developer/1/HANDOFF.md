@@ -1720,3 +1720,14 @@ Cassistant0/forcedcleanup349369427345/knownremaining[]/all3exportscomplete/
 auditdenials/copy0/rmPASS; noCnormalfinalizer/prefixproof. Result/findings/raw
 SHA owned-core-provider-*. ProposeSOURCEonly exactimportedCoptional-source
 fixturecase +stopfirstunknown, no product/config/budget/capchange/retryyet.
+
+0ebFAILEDqualifiedbb58b24, newSOURCEfixture owned-core-imported-preflight.md/
+protocol/controller: pinned OptionalanalyticsSource copied +serdeSkipNone
+verified3Gitblob/SHA/MITfiles; allowABSENTonlysealedC SID+LASTIMPORTED. Rootlabel
+requirescurrentfileprefixhash/length vsactualimportcursor +expectedSID/name/fresh
+SID/fullRootproof, no productfields.16newDTOnegatives +old19/6+6callback +6seal
++6constructor +3firstsavedunknownwaitfakes PASS/native0. Stopfirstunknown BEFORE
+predicate/recordsoriginal; no hardphysicalretrybanclaim. Allhelpers/allHTTPparser
+ASTunchanged. Native0DockernewbootstrapPTH73/HTTP[]/15SHA/copy0/rmPASS. Need
+originalreviewerEXACTnewfreeze +managerONEconditionalcoordination; noNativeyet,
+sameea/5ecc/2223gates/4views6USER12HTTP/95-103-120. Old13breachunmodified.

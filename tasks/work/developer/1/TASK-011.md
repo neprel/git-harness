@@ -1748,3 +1748,14 @@ C0assistant, forced349/369/427/345, knownremaining[]. No Cnormalfinalizer/prefix
 or task008accept. Manager source-only narrow imported-C optional-source and
 first-unknown fail-stop assessment may proceed; require pinned flow/fakes/new
 bootstrap/exact preflight before any coordinated native run. Reviewer native0.
+
+0ebFAILEDqualifiedbb58b24, newSOURCEfixture owned-core-imported-preflight.md/
+protocol/controller: pinned OptionalanalyticsSource copied +serdeSkipNone
+verified3Gitblob/SHA/MITfiles; allowABSENTonlysealedC SID+LASTIMPORTED. Rootlabel
+requirescurrentfileprefixhash/length vsactualimportcursor +expectedSID/name/fresh
+SID/fullRootproof, no productfields.16newDTOnegatives +old19/6+6callback +6seal
++6constructor +3firstsavedunknownwaitfakes PASS/native0. Stopfirstunknown BEFORE
+predicate/recordsoriginal; no hardphysicalretrybanclaim. Allhelpers/allHTTPparser
+ASTunchanged. Native0DockernewbootstrapPTH73/HTTP[]/15SHA/copy0/rmPASS. Need
+originalreviewerEXACTnewfreeze +managerONEconditionalcoordination; noNativeyet,
+sameea/5ecc/2223gates/4views6USER12HTTP/95-103-120. Old13breachunmodified.
