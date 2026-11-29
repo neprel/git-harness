@@ -1,0 +1,340 @@
+{
+  "scope": "one fresh Core turn, one cold resume/clear, original finalization",
+  "actions": [
+    {
+      "phase": "fresh",
+      "label": "normal-theme",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "select-private-dummy-key",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "confirm-private-dummy-key",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "normal-security-notes",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "select-generated-workspace-trust",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "confirm-generated-workspace-trust",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "type-unsent-marker",
+      "keys": [
+        "-l",
+        "TASK012_UNSENT"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "clear-observed-unsent-marker",
+      "keys": [
+        "C-c"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "type-native-command",
+      "keys": [
+        "-l",
+        "/exit"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "submit-native-command",
+      "keys": [
+        "Enter"
+      ]
+    }
+  ],
+  "cli": [
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"agent_id\": \"grateful-aphid-0mky\", \"available\": true, \"harness\": \"claude\", \"history\": {\"status\": \"disabled\"}, \"session_id\": \"d3a084ed-35d7-4d21-8d8b-a5c071255831\", \"status\": \"idle\", \"target\": \"/tmp/task012-owned/work/owned-recipient.json\", \"timers\": [], \"transports\": [{\"available\": true, \"name\": \"native\"}, {\"available\": null, \"name\": \"tmux\"}], \"watchers\": []}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "timer",
+        "--every",
+        "1h",
+        "--check-interval",
+        "1h",
+        "--background",
+        "--name",
+        "TASK012_FINALIZATION"
+      ],
+      "exit": 0,
+      "stdout": "timers: 03458e9176854abfb06dcd10f4a1bd1d TASK012_FINALIZATION PID 168\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "message",
+        "MUST_NOT_SUBMIT"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "deferred: /tmp/task012-owned/work/owned-recipient.json via none: session cannot safely accept input\n"
+    },
+    {
+      "argv": [
+        "message",
+        "TASK012_CORE_\u4e16\u754c\nexact second line"
+      ],
+      "exit": 0,
+      "stdout": "/tmp/task012-owned/work/owned-recipient.json: tmux accepted: terminal input submitted; processing unverified\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "message",
+        "BUSY_MUST_NOT_SUBMIT"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "deferred: /tmp/task012-owned/work/owned-recipient.json via none: session cannot safely accept input\n"
+    },
+    {
+      "argv": [
+        "sync",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 2, \"changed\": true, \"direction\": \"checkpoint\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 1, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [{\"count\": 21, \"reason\": \"claude.native_metadata\"}], \"source_session_id\": \"d3a084ed-35d7-4d21-8d8b-a5c071255831\", \"target_harness\": \"claude\", \"target_session_id\": \"d3a084ed-35d7-4d21-8d8b-a5c071255831\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": ""
+    }
+  ],
+  "views": [
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "idle",
+      "safe_terminal": true,
+      "reason": "Claude owned requested-SID input matches",
+      "agent_id": "grateful-aphid-0mky",
+      "session_id": "d3a084ed-35d7-4d21-8d8b-a5c071255831"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "idle",
+      "safe_terminal": true,
+      "reason": "Claude owned requested-SID input matches",
+      "agent_id": "grateful-aphid-0mky",
+      "session_id": "d3a084ed-35d7-4d21-8d8b-a5c071255831"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "busy",
+      "safe_terminal": false,
+      "reason": "Claude owned native session is busy",
+      "agent_id": "grateful-aphid-0mky",
+      "session_id": "d3a084ed-35d7-4d21-8d8b-a5c071255831"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "idle",
+      "safe_terminal": true,
+      "reason": "Claude owned requested-SID input matches",
+      "agent_id": "grateful-aphid-0mky",
+      "session_id": "d3a084ed-35d7-4d21-8d8b-a5c071255831"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "idle",
+      "safe_terminal": true,
+      "reason": "Claude owned requested-SID input matches",
+      "agent_id": "grateful-aphid-0mky",
+      "session_id": "d3a084ed-35d7-4d21-8d8b-a5c071255831"
+    },
+    {
+      "phase": "resume",
+      "available": true,
+      "status": "idle",
+      "safe_terminal": true,
+      "reason": "Claude owned requested-SID input matches",
+      "agent_id": "cute-guineafowl-hlf5",
+      "session_id": "d3a084ed-35d7-4d21-8d8b-a5c071255831"
+    }
+  ],
+  "forced_cleanup": true,
+  "startup_pending_error": {
+    "code": "invalid_registration",
+    "message": "target has no registration file",
+    "cause": "FileNotFoundError"
+  },
+  "first_sid": "d3a084ed-35d7-4d21-8d8b-a5c071255831",
+  "first_label": "grateful-aphid-0mky",
+  "fresh_timer": {
+    "id": "03458e9176854abfb06dcd10f4a1bd1d",
+    "pid": 168,
+    "created_at": 1795966771.64,
+    "agent_id": "grateful-aphid-0mky",
+    "cwd": "/tmp/task012-owned/work",
+    "command": [
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "git_harness",
+      "timer",
+      "--every",
+      "1h",
+      "--check-interval",
+      "1h",
+      "--name",
+      "TASK012_FINALIZATION",
+      "--target",
+      "/tmp/task012-owned/work/owned-recipient.json",
+      "--timeout",
+      "5s"
+    ],
+    "name": "TASK012_FINALIZATION",
+    "status": "running"
+  },
+  "canonical_event_count": 2,
+  "normal_core_exit": {
+    "fresh": 0
+  },
+  "fresh_timer_stopped_by_normal_finalizer": true,
+  "resume_label": "cute-guineafowl-hlf5",
+  "result": "failed",
+  "error": "AssertionError()",
+  "cleanup_observation": {
+    "fields": {
+      "exit": 0,
+      "stdout": "276\t0\t\n",
+      "stderr": ""
+    },
+    "text": {
+      "exit": 0,
+      "stdout": "\n \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.295\n\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing\n \u259d\u259d   \u259d\u259d   /tmp/task012-owned/work\n\n\n\u276f TASK012_CORE_\u4e16\u754c\n  exact second line\n\n\u25cf TASK012_FIXED_REPLY\n\n\u273b Brewed for 1s \u00b7 done 3:39 PM\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                     tmux detected \u00b7 scroll with PgUp/PgDn \u00b7 or add 'set -g mouse on' to ~/.tmux.conf for wheel scroll\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f8 manual mode on \u00b7 ? for shortcuts \u00b7 \u2190 for agents\n",
+      "stderr": ""
+    }
+  },
+  "cleanup_tmux_exit": 0,
+  "known_remaining": [],
+  "known_processes": [
+    {
+      "pid": 65,
+      "created_at": 1795966765.33
+    },
+    {
+      "pid": 64,
+      "created_at": 1795966765.32
+    },
+    {
+      "pid": 76,
+      "created_at": 1795966765.85
+    },
+    {
+      "pid": 84,
+      "created_at": 1795966766.32
+    },
+    {
+      "pid": 118,
+      "created_at": 1795966768.28
+    },
+    {
+      "pid": 123,
+      "created_at": 1795966768.35
+    },
+    {
+      "pid": 124,
+      "created_at": 1795966768.36
+    },
+    {
+      "pid": 168,
+      "created_at": 1795966771.64
+    },
+    {
+      "pid": 263,
+      "created_at": 1795966783.92
+    },
+    {
+      "pid": 276,
+      "created_at": 1795966784.54
+    },
+    {
+      "pid": 275,
+      "created_at": 1795966784.53
+    },
+    {
+      "pid": 289,
+      "created_at": 1795966785.27
+    },
+    {
+      "pid": 296,
+      "created_at": 1795966785.78
+    },
+    {
+      "pid": 305,
+      "created_at": 1795966785.94
+    },
+    {
+      "pid": 306,
+      "created_at": 1795966785.95
+    },
+    {
+      "pid": 308,
+      "created_at": 1795966785.96
+    },
+    {
+      "pid": 310,
+      "created_at": 1795966785.99
+    },
+    {
+      "pid": 311,
+      "created_at": 1795966785.99
+    },
+    {
+      "pid": 316,
+      "created_at": 1795966786.07
+    },
+    {
+      "pid": 326,
+      "created_at": 1795966786.22
+    },
+    {
+      "pid": 327,
+      "created_at": 1795966786.23
+    }
+  ],
+  "cleanup_elapsed_seconds": 0.5047659739502706,
+  "cleanup_budget_exhausted": false
+}

@@ -995,3 +995,16 @@ SOURCE accepted5df263f, exact fixture preflight54a0138; manager conditional ONE
 same-case scope now satisfied. Exact staged driver/resources rehashed before
 execution. Run once into native-owned-core295-cursor with explicit --execute-native;
 all objectives/budgets unchanged. Return any outcome to original reviewer, no retry.
+
+### Corrected-cursor Core case: overall failure after cold resume
+
+ONE cleared4c56296 run verifies actual fresh safe input, unsent/busy refusals,
+Unicode multiline common delivery, exact2modelcalls, sync2canonicalevents,
+normalfreshCore0+originaltimerstop+prefixpreservation. Cold resume sameSID/newlabel/
+capturedhome reaches actual idle/safeTrue and native prior payload/reply. Then bare
+AssertionError before clear; retained screen falsifies literal multiline PAYLOAD
+substring due native two-space continuation indentation. [Qualified findings](../../../../probes/TASK-012/native-owned-core295-cursor-findings.md)
+links raw SHA manifest;41metadata/90verifiedraw hashes. Forcedresume cleanup.50477s/
+known[], copy0 before rm0. No postresume canonical/clear/resume finalizer acceptance.
+Original reviewer assessment requested; propose only test oracle correction. No
+native scope remains; import/caps/taskopen, no automatic retry.

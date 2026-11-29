@@ -1,0 +1,13 @@
+{
+  "outcome": "failed",
+  "last_reached": "cold resume requested SID and new label, actual public idle safe_terminalTrue",
+  "failure": "bare AssertionError before clear; literal multiline payload screen assertion is false for retained native rendering",
+  "metadata_rows": 41,
+  "raw_hashes_verified": 90,
+  "screens": 40,
+  "probe_rows": 6,
+  "literal_multiline_payload_in_retained_resumed_screen": false,
+  "native_rendered_multiline_payload_present": true,
+  "fixed_reply_present": true,
+  "no_additional_native_execution": true
+}

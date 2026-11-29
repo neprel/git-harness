@@ -91,6 +91,16 @@ flag0/1 known, strict geometry/coords and other guards unchanged.62focused20new;
 wheel3079e68d/sdist50b7760b. cursor-geometry-verification.json/plan document scope.
 Original SOURCE review requested; no native execution until review/freshscope.
 
+Correctedcursor SOURCE accepted5df263f, fixture54a0138. ONE actualcase
+native-owned-core295-cursor FAILED after coldresume. Fresh publicsafeidle/unsent&busy
+refusal/Unicodecommonmessage/exact2models/sync2events/normalCore0/timerstop/prefix
+verified. SameSIDcoldresume/newlabel/originalhome/nativepayloadreply/safeTrue reached,
+then bareassertion beforeclear. Literal multiline payload in nativepane is false
+because continuation indent2; concrete fixtureoracle defect, no recordedtraceback.
+41metadata/90rawhashesverified; resumedforcedcleanup.50477s/known[]/copy0beforerm0.
+See native-owned-core295-cursor-findings.md. Originalreviewer qualification next;
+propose only testoracle fix. No native scope remains. Import/fulltask/capsOPEN.
+
 ## Historical handoff records
 
 Owner requires STOP after TASK-019 acceptance while the physical checkout is renamed. Do not resume TASK-003 or other implementation until owner supplies the new location and continuation instruction. Use repository-relative paths; do not rename this checkout yourself.
