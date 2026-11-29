@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "exact_pump_preserves_Core5_with_helper_disappearance": true,
+  "refusal_requires_original_exception_capture": true,
+  "success_means_not_reproduced": true,
+  "bootstrap_has_no_native_launch_call": true
+}

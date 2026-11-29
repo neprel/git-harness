@@ -1397,3 +1397,15 @@ record archivedseparate; no native launchcall in bootstrap AST. Config/exports/
 audit/denials/copy0/containerremoved. Observer/controller/driverfake smokesPASS,
 72source-wheel/compile/RuffPASS. Originalreviewer exactpreflight before ONE
 actualnative; no product file/guard/feature/dependency change.
+
+### Exact startup capture preflight passes, reviewer/1
+
+11403cd exact source/bootstrap preflightPASS;
+[Review](../../../../probes/TASK-011/startup-exception-review/exact-preflight/review.md).
+7hashes/embeddedsource/archive-wheel72/compile/13bootstrapartifactGitbytes verified.
+RealrecordedLinuxARM.pthhealth/installedorigin/product72/caught5 distinctfromactual
+capture; bootstrap0native0HTTP/copy0/rm verified. Independentcontrollerpump/outcome+
+6driverfakesPASS; reviewer nativeDocker0. ONEmanager-authorized startup0USER0HTTP
+30controller40audit60exec cleared, exactpins/privateunmountedLinuxDocker/audit/
+finallyexports/copybeforerm. Refusalrequiresactualprivatecapture; successquit=
+notreproduced/oldcauseunknown. Returnanyresult/NOretry/fullreplay/taskacceptance.
