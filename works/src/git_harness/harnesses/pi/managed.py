@@ -224,6 +224,8 @@ class ManagedAdapter(Adapter):
             raise HistoryConflict("Pi native branch/endpoint cannot be verified") from error
 
     def write_history(self, request):
+        if not native.supported_platform():
+            return Unsupported(Capability.WRITE_HISTORY, "Pi native platform is unverified")
         return storage.materialize(request)
 
     def launch(self, request):

@@ -133,7 +133,7 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
         assert adapter.capabilities == Capabilities(
             identity_environment=("_GIT_HARNESS_OPENCODE_REGISTRATION",)
             if name == "opencode"
-            else ()
+            else ("_GIT_HARNESS_PI_REGISTRATION",)
         )
     native = NativeSession(name, "synthetic", tmp_path)
     owner = RuntimeOwner("fox-a123", ProcessIdentity(123, 100.0), "runtime-token")
@@ -155,6 +155,8 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
             continue  # Linux launch/history paths have dedicated checks.
         if name == "opencode" and method in {"probe", "configure", "send"}:
             continue  # Implemented below the unchanged capability gate; tested separately.
+        if name == "pi":
+            continue  # Public composition is checked with valid pinned private fixtures.
         result = getattr(adapter, method)(request)
         assert isinstance(result, Unsupported)
         assert result.capability == method and "not implemented" in result.reason

@@ -1,9 +1,8 @@
-"""pi adapter boundary. No native capabilities are verified in this foundation."""
+"""Public Pi interface; runtime capabilities await pinned native acceptance."""
 
 from ...delivery import DeliveryResult
 from ..base import (
     Capabilities,
-    Capability,
     ConfigureRequest,
     ConfigureResult,
     DiscoverRequest,
@@ -25,30 +24,44 @@ from ..base import (
 
 class Adapter:
     name = "pi"
-    capabilities = Capabilities()
+    capabilities = Capabilities(identity_environment=("_GIT_HARNESS_PI_REGISTRATION",))
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
-        return Unsupported(Capability.DISCOVER, "pi discover is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().discover(request)
 
     def probe(self, request: ProbeRequest) -> ProbeResult | Unsupported:
-        return Unsupported(Capability.PROBE, "pi probe is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().probe(request)
 
     def launch(self, request: LaunchRequest) -> LaunchPlan | Unsupported:
-        return Unsupported(Capability.LAUNCH, "pi launch is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().launch(request)
 
     def send(self, request: SendRequest) -> DeliveryResult | Unsupported:
-        return Unsupported(Capability.SEND, "pi send is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().send(request)
 
     def read_history(
         self, request: ReadHistoryRequest
     ) -> ReadHistoryResult | MissingHistory | Unsupported:
-        return Unsupported(Capability.READ_HISTORY, "pi read_history is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().read_history(request)
 
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported:
-        return Unsupported(Capability.WRITE_HISTORY, "pi write_history is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().write_history(request)
 
     def configure(self, request: ConfigureRequest) -> ConfigureResult | Unsupported:
-        return Unsupported(Capability.CONFIGURE, "pi configure is not implemented")
+        from .managed import ManagedAdapter
+
+        return ManagedAdapter().configure(request)
 
     def configure_options(self) -> tuple[Option, ...]:
         return (Option("init", ("--pi-socket",), "verified Pi endpoint; otherwise absent", "path"),)

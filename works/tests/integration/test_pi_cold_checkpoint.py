@@ -7,8 +7,9 @@ from dataclasses import replace
 import psutil
 import pytest
 
+from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import LaunchRequest, ReadHistoryRequest
-from git_harness.harnesses.pi import launch, managed
+from git_harness.harnesses.pi import launch
 from git_harness.history import (
     HistoryConflict,
     HistoryStore,
@@ -46,7 +47,7 @@ def test_ended_writer_checkpoint_preserves_known_branch_and_gates_cold_resume(
         file.write_bytes(
             file.read_bytes() + json.dumps(extra, separators=(",", ":")).encode() + b"\n"
         )
-    adapter = managed.ManagedAdapter()
+    adapter = HARNESSES["pi"]
     target = Target(workspace.work / "selected.json", workspace.work)
     data = register(target, session, adapter, 2)
     owner = registered_owner(target, data)[0]
@@ -95,7 +96,7 @@ def test_former_backend_survives_b_registration_and_reload(
             session, history_context=read_context.with_backend(session, identity, local_boot())
         )
     value["pid"] = child.pid
-    adapter = managed.ManagedAdapter()
+    adapter = HARNESSES["pi"]
     target = Target(workspace.work / "selected.json", workspace.work)
     data = register(target, session, adapter, 2)
     session = native_session(target, data, registered_owner(target, data)[0])

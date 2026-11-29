@@ -11,10 +11,10 @@ import pytest
 from git_harness.activation import Budget
 from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
+from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.pi import (
     activity,
-    managed,
     native,
     protocol,
     read_context,
@@ -84,7 +84,7 @@ def pi_source(workspace, monkeypatch, processes, request):
     )
     child.terminate()
     child.wait(timeout=2)
-    pi = managed.ManagedAdapter()
+    pi = HARNESSES["pi"]
     adapters = {"alpha": source, "pi": pi}
     monkeypatch.setattr(native, "supported_platform", lambda: True)
     return target, adapters

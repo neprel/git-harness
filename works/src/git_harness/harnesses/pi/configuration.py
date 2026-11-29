@@ -41,7 +41,7 @@ def configure(request):
         (
             "Pi native integration is unverified; public capabilities remain unsupported.",
             "Native project trust remains manual; no native settings or trust flags are changed.",
-            "Nested launches require verified explicit -e loading of this extension.",
+            "Nested launches require explicit -e loading or an exact cwd-local extension link.",
         ),
     )
     if not request.dry_run:
