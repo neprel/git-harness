@@ -1,0 +1,782 @@
+.............F.....................................................FFF.. [ 37%]
+..................................................................FFF... [ 74%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+__________ test_enrolled_other_harness_carries_only_committed_context __________
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enro...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enrolled_other_harness_ca0/work'))
+data = {'agent_id': 'digital-caterpillar-5t3o', 'alpha': {'session_id': 'SID-A'}, 'fake': {'session_id': 'A'}, 'harness': 'fake'}
+entry = {'activation': {'enrollment': {'owner': {'agent_id': 'digital-caterpillar-5t3o', 'key': {'boot': 'os-boot-v1:91e664067...r-5t3o', 'process': {'created_at': 1795932293.876859, 'pid': 35873}, 'runtime_id': '92317a95a8ef4999996ca4b84e336da4'}}
+
+    def entry_enrollment(target, data, entry) -> Enrollment | None:
+        if entry is None or "activation" not in entry:
+            return None
+        try:
+            from .session import _digest
+    
+            private_runtime(target)
+>           _shape(entry, {"boot", "owner", "activation"})
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'activation': {'enrollment': {'owner': {'agent_id': 'digital-caterpillar-5t3o', 'key': {'boot': 'os-boot-v1:91e664067...r-5t3o', 'process': {'created_at': 1795932293.876859, 'pid': 35873}, 'runtime_id': '92317a95a8ef4999996ca4b84e336da4'}}
+fields = {'activation', 'boot', 'owner'}
+
+    def _shape(value, fields):
+        if not isinstance(value, dict) or set(value) != set(fields):
+>           raise ValueError("invalid activation schema")
+E           ValueError: invalid activation schema
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:152: ValueError
+
+The above exception was the direct cause of the following exception:
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enro...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enrolled_other_harness_ca0/work'))
+
+    def _read_intent(target):
+        from .session import _digest, validate_registration
+    
+        path = intent_path(target)
+        if not path.exists() and not path.is_symlink():
+            return None
+        try:
+            value = _private_read(path)
+            _shape(
+                value,
+                {
+                    "version",
+                    "phase",
+                    "target",
+                    "launch_directory",
+                    "invocation",
+                    "enrollment",
+                    "predecessor",
+                    "predecessor_proof",
+                    "descriptor",
+                    "proof",
+                    "predecessor_digest",
+                    "predecessor_proof_digest",
+                    "descriptor_digest",
+                    "proof_digest",
+                },
+            )
+            if (
+                type(value["version"]) is not int
+                or value["version"] != 1
+                or value["phase"] not in ("pending", "committed", "aborted")
+                or value["target"] != str(target.path)
+                or value["launch_directory"] != str(target.launch_directory)
+            ):
+                raise ValueError
+            invocation = invocation_from_record(value["invocation"])
+            enrollment = enrollment_from_record(value["enrollment"])
+            if invocation.key != enrollment.owner.key or invocation.responder != enrollment.responder:
+                raise ValueError
+            validate_registration(value["descriptor"])
+            if value["predecessor"] is not None:
+                validate_registration(value["predecessor"])
+                captured_enrollment(target, value["predecessor"], value["predecessor_proof"])
+>           if entry_enrollment(target, value["descriptor"], value["proof"]) != enrollment:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:627: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enro...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enrolled_other_harness_ca0/work'))
+data = {'agent_id': 'digital-caterpillar-5t3o', 'alpha': {'session_id': 'SID-A'}, 'fake': {'session_id': 'A'}, 'harness': 'fake'}
+entry = {'activation': {'enrollment': {'owner': {'agent_id': 'digital-caterpillar-5t3o', 'key': {'boot': 'os-boot-v1:91e664067...r-5t3o', 'process': {'created_at': 1795932293.876859, 'pid': 35873}, 'runtime_id': '92317a95a8ef4999996ca4b84e336da4'}}
+
+    def entry_enrollment(target, data, entry) -> Enrollment | None:
+        if entry is None or "activation" not in entry:
+            return None
+        try:
+            from .session import _digest
+    
+            private_runtime(target)
+            _shape(entry, {"boot", "owner", "activation"})
+            _shape(entry["activation"], {"version", "enrollment"})
+            if type(entry["activation"]["version"]) is not int or entry["activation"]["version"] != 1:
+                raise ValueError("unsupported activation proof version")
+            enrollment = enrollment_from_record(entry["activation"]["enrollment"])
+            key, owner = enrollment.owner.key, enrollment.owner
+            if (
+                key.target != str(target.path)
+                or key.launch_directory != str(target.launch_directory)
+                or key.harness != data["harness"]
+                or key.session_id != data[data["harness"]]["session_id"]
+                or owner.agent_id != data["agent_id"]
+                or entry["boot"] != key.boot
+                or entry["owner"] != asdict(runtime_owner(enrollment))
+            ):
+                raise ValueError("proof does not bind exact descriptor")
+            _digest(entry)  # Ensure canonical digest is defined for the validated entry.
+            return enrollment
+        except (KeyError, ValueError, TypeError, AttributeError) as error:
+>           raise uncertain("activation ownership proof is malformed or mismatched") from error
+E           git_harness.errors.GitHarnessError: activation ownership proof is malformed or mismatched
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:360: GitHarnessError
+
+The above exception was the direct cause of the following exception:
+
+sources = namespace(target=Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pyte...cals>.end at 0x1039aa980>, children=[<Popen: returncode: -15 args: ['/Users/neprel/W/Dev/N/git-harness/works/.ven...>])
+activation = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enr...port.activation_harness.ActivationHarness object at 0x1037d1fd0>, <function activation.<locals>.native at 0x1039aa700>)
+
+    def test_enrolled_other_harness_carries_only_committed_context(sources, activation):
+        target, adapter, new_native = activation
+        assert target == sources.target
+        first, child, native = sources.register()
+        sources.end(child)
+>       data = session.register(
+            target, new_native(), adapter, 2, adapters={**sources.adapters, adapter.name: adapter}
+        )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_native_contexts.py:224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:725: in register
+    data, enrollment = register_locked(target, session, adapter, budget, adapters=adapters)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:912: in register_locked
+    committed = _publish(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:739: in _publish
+    position = _position(target, intent)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:643: in _position
+    current_intent = _read_intent(target)
+                     ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enro...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_enrolled_other_harness_ca0/work'))
+
+    def _read_intent(target):
+        from .session import _digest, validate_registration
+    
+        path = intent_path(target)
+        if not path.exists() and not path.is_symlink():
+            return None
+        try:
+            value = _private_read(path)
+            _shape(
+                value,
+                {
+                    "version",
+                    "phase",
+                    "target",
+                    "launch_directory",
+                    "invocation",
+                    "enrollment",
+                    "predecessor",
+                    "predecessor_proof",
+                    "descriptor",
+                    "proof",
+                    "predecessor_digest",
+                    "predecessor_proof_digest",
+                    "descriptor_digest",
+                    "proof_digest",
+                },
+            )
+            if (
+                type(value["version"]) is not int
+                or value["version"] != 1
+                or value["phase"] not in ("pending", "committed", "aborted")
+                or value["target"] != str(target.path)
+                or value["launch_directory"] != str(target.launch_directory)
+            ):
+                raise ValueError
+            invocation = invocation_from_record(value["invocation"])
+            enrollment = enrollment_from_record(value["enrollment"])
+            if invocation.key != enrollment.owner.key or invocation.responder != enrollment.responder:
+                raise ValueError
+            validate_registration(value["descriptor"])
+            if value["predecessor"] is not None:
+                validate_registration(value["predecessor"])
+                captured_enrollment(target, value["predecessor"], value["predecessor_proof"])
+            if entry_enrollment(target, value["descriptor"], value["proof"]) != enrollment:
+                raise ValueError
+            for field in ("predecessor", "predecessor_proof", "descriptor", "proof"):
+                expected = _digest(value[field]) if value[field] is not None else None
+                if value[field + "_digest"] != expected:
+                    raise ValueError
+            return value
+        except (OSError, ValueError, TypeError, KeyError, GitHarnessError) as error:
+>           raise uncertain(
+                "activation intent is incomplete, foreign or malformed; retained"
+            ) from error
+E           git_harness.errors.GitHarnessError: activation intent is incomplete, foreign or malformed; retained
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:635: GitHarnessError
+_ test_launch_checks_saved_checkpoint_context_beside_known_enrollments[False] __
+
+retained_views = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_lau...adbabdcae75ca8ed7543d4aea0ca36086d6c', namespace='host-process-namespace-v1', identity='independent-test-responder'))])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103a97380>
+active = False
+
+    @pytest.mark.parametrize("active", [False, True, None])
+    def test_launch_checks_saved_checkpoint_context_beside_known_enrollments(
+        retained_views, monkeypatch, active
+    ):
+        from git_harness import launch
+        from git_harness.harnesses.base import Activity, ProbeResult
+        from git_harness.history import HistoryStore, NativeCursor, SourceIdentity
+    
+        target, adapter, data, enrolled = retained_views
+        store = HistoryStore(target)
+        store.enable()
+        source = SourceIdentity(adapter.name, "C")
+        with store.writer() as writer:
+            writer.checkpoint(
+                source,
+                (),
+                NativeCursor(adapter.name, "C", "1", 0, "a" * 64),
+                history_context="captured-origin",
+            )
+        seen = []
+    
+        def probe(request):
+            seen.append(request.session)
+            state = active if request.session.history_context is not None else False
+            return ProbeResult(
+                state,
+                Activity.UNKNOWN if state is None else Activity.BUSY if state else Activity.OFFLINE,
+                "modeled saved native origin",
+            )
+    
+        monkeypatch.setattr(adapter, "probe", probe)
+        monkeypatch.setattr(launch, "registered_owner", lambda *args: (None, False))
+        if active is False:
+            launch.guard(target, data, {adapter.name: adapter}, 2, store=store)
+        else:
+            with pytest.raises(GitHarnessError) as error:
+                launch.guard(target, data, {adapter.name: adapter}, 2, store=store)
+            assert error.value.exit_code == (5 if active is None else 6)
+>       assert [native.enrollment for native in seen] == [enrolled[3], *enrolled[:3], None]
+E       AssertionError: assert [Enrollment(t...-responder'))] == [Enrollment(t...nder')), None]
+E         
+E         Right contains one more item: None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_activation.py:330: AssertionError
+__ test_launch_checks_saved_checkpoint_context_beside_known_enrollments[True] __
+
+retained_views = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_lau...adbabdcae75ca8ed7543d4aea0ca36086d6c', namespace='host-process-namespace-v1', identity='independent-test-responder'))])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103a62890>
+active = True
+
+    @pytest.mark.parametrize("active", [False, True, None])
+    def test_launch_checks_saved_checkpoint_context_beside_known_enrollments(
+        retained_views, monkeypatch, active
+    ):
+        from git_harness import launch
+        from git_harness.harnesses.base import Activity, ProbeResult
+        from git_harness.history import HistoryStore, NativeCursor, SourceIdentity
+    
+        target, adapter, data, enrolled = retained_views
+        store = HistoryStore(target)
+        store.enable()
+        source = SourceIdentity(adapter.name, "C")
+        with store.writer() as writer:
+            writer.checkpoint(
+                source,
+                (),
+                NativeCursor(adapter.name, "C", "1", 0, "a" * 64),
+                history_context="captured-origin",
+            )
+        seen = []
+    
+        def probe(request):
+            seen.append(request.session)
+            state = active if request.session.history_context is not None else False
+            return ProbeResult(
+                state,
+                Activity.UNKNOWN if state is None else Activity.BUSY if state else Activity.OFFLINE,
+                "modeled saved native origin",
+            )
+    
+        monkeypatch.setattr(adapter, "probe", probe)
+        monkeypatch.setattr(launch, "registered_owner", lambda *args: (None, False))
+        if active is False:
+            launch.guard(target, data, {adapter.name: adapter}, 2, store=store)
+        else:
+>           with pytest.raises(GitHarnessError) as error:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE GitHarnessError
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_activation.py:327: Failed
+__ test_launch_checks_saved_checkpoint_context_beside_known_enrollments[None] __
+
+retained_views = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_lau...adbabdcae75ca8ed7543d4aea0ca36086d6c', namespace='host-process-namespace-v1', identity='independent-test-responder'))])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103a63e70>
+active = None
+
+    @pytest.mark.parametrize("active", [False, True, None])
+    def test_launch_checks_saved_checkpoint_context_beside_known_enrollments(
+        retained_views, monkeypatch, active
+    ):
+        from git_harness import launch
+        from git_harness.harnesses.base import Activity, ProbeResult
+        from git_harness.history import HistoryStore, NativeCursor, SourceIdentity
+    
+        target, adapter, data, enrolled = retained_views
+        store = HistoryStore(target)
+        store.enable()
+        source = SourceIdentity(adapter.name, "C")
+        with store.writer() as writer:
+            writer.checkpoint(
+                source,
+                (),
+                NativeCursor(adapter.name, "C", "1", 0, "a" * 64),
+                history_context="captured-origin",
+            )
+        seen = []
+    
+        def probe(request):
+            seen.append(request.session)
+            state = active if request.session.history_context is not None else False
+            return ProbeResult(
+                state,
+                Activity.UNKNOWN if state is None else Activity.BUSY if state else Activity.OFFLINE,
+                "modeled saved native origin",
+            )
+    
+        monkeypatch.setattr(adapter, "probe", probe)
+        monkeypatch.setattr(launch, "registered_owner", lambda *args: (None, False))
+        if active is False:
+            launch.guard(target, data, {adapter.name: adapter}, 2, store=store)
+        else:
+>           with pytest.raises(GitHarnessError) as error:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE GitHarnessError
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_activation.py:327: Failed
+_ test_uncertain_owner_proof_returns_captured_descriptor_without_native_result[malformed] _
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unce...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_uncertain_owner_proof_ret0/work'))
+
+    def _proofs(target: Target) -> dict:
+        path = target.runtime_directory / "owners.json"
+        if not path.exists():
+            return {}
+        from .activation import _private_read, known_enrollments, uncertain
+    
+        try:
+>           raw = _private_read(path, private=None)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:427: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:283: in _private_read
+    value = json.loads(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/json/__init__.py:359: in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/json/decoder.py:344: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x1040a1d30>, s = '{', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+>           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/json/decoder.py:360: JSONDecodeError
+
+The above exception was the direct cause of the following exception:
+
+activation = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unc...port.activation_harness.ActivationHarness object at 0x104050890>, <function activation.<locals>.native at 0x1040cf880>)
+mutation = 'malformed'
+
+    @pytest.mark.parametrize("mutation", ["malformed", "public", "version", "mismatched-proof"])
+    def test_uncertain_owner_proof_returns_captured_descriptor_without_native_result(
+        activation, mutation
+    ):
+        target, adapter, native = activation
+        data = register(target, adapter, native())
+        path = target.runtime_directory / "owners.json"
+        if mutation == "malformed":
+            path.write_bytes(b"{")
+        elif mutation == "public":
+            path.chmod(0o644)
+        else:
+            raw = json.loads(path.read_text())
+            if mutation == "version":
+                raw["version"] = 2
+            else:
+                raw["entries"][session._digest(data)]["activation"]["enrollment"]["owner"][
+                    "agent_id"
+                ] = "foreign"
+            session.atomic_json(path, raw)
+        before = len(adapter.requests)
+>       report = session.check_registration(target, {adapter.name: adapter}, 1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_activation.py:1369: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:1075: in check_registration
+    native = native_session(target, data, enrollment=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:193: in native_session
+    proof = _proofs(target).get(_digest(data))
+            ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unce...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_uncertain_owner_proof_ret0/work'))
+
+    def _proofs(target: Target) -> dict:
+        path = target.runtime_directory / "owners.json"
+        if not path.exists():
+            return {}
+        from .activation import _private_read, known_enrollments, uncertain
+    
+        try:
+            raw = _private_read(path, private=None)
+            if "version" in raw or "entries" in raw:
+                if (
+                    set(raw) != {"version", "entries", "enrollments"}
+                    or type(raw["version"]) is not int
+                    or raw["version"] != 1
+                    or not isinstance(raw["entries"], dict)
+                    or any(
+                        not isinstance(key, str)
+                        or re.fullmatch(r"[0-9a-f]{64}", key) is None
+                        or not isinstance(value, dict)
+                        for key, value in raw["entries"].items()
+                    )
+                ):
+                    raise ValueError
+                known_enrollments(target)
+                return raw["entries"]
+            return raw
+        except (OSError, ValueError, TypeError) as error:
+>           raise uncertain("local ownership file schema is unverified") from error
+E           git_harness.errors.GitHarnessError: local ownership file schema is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:446: GitHarnessError
+_ test_uncertain_owner_proof_returns_captured_descriptor_without_native_result[public] _
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unce...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_uncertain_owner_proof_ret1/work'))
+
+    def _proofs(target: Target) -> dict:
+        path = target.runtime_directory / "owners.json"
+        if not path.exists():
+            return {}
+        from .activation import _private_read, known_enrollments, uncertain
+    
+        try:
+>           raw = _private_read(path, private=None)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:427: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_uncertain_owner_proof_ret1/work/.agent.json.runtime/owners.json')
+private = None
+
+    def _private_read(path: Path, *, private: bool | None = True) -> dict:
+        """Bound one regular-file descriptor before parsing.
+    
+        None preserves legacy plain-map permissions while enforcing privacy for a
+        versioned ownership envelope. Nonblocking open rejects FIFOs without waiting
+        for a writer; fstat validates the opened object, not a racy path precheck.
+        """
+        from .session import _object
+    
+        descriptor = os.open(
+            path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        )
+        try:
+            info = os.fstat(descriptor)
+            if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_FILE:
+                raise ValueError("activation data must be a bounded regular file")
+            with os.fdopen(descriptor, "rb", closefd=False) as stream:
+                raw = stream.read(MAX_FILE + 1)
+            if len(raw) > MAX_FILE:
+                raise ValueError("activation file exceeded its size limit")
+            try:
+                value = json.loads(
+                    raw.decode("utf-8"),
+                    object_pairs_hook=_object,
+                    parse_constant=lambda value: (_ for _ in ()).throw(ValueError("nonfinite JSON")),
+                )
+            except RecursionError as error:
+                raise ValueError("activation JSON nesting exceeds parser limits") from error
+            if not isinstance(value, dict):
+                raise ValueError("activation file must be an object")
+            needs_private = private is True or (
+                private is None and ("version" in value or "entries" in value)
+            )
+            if (
+                needs_private
+                and os.name != "nt"
+                and (info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077)
+            ):
+>               raise ValueError("activation data must be private and owned")
+E               ValueError: activation data must be private and owned
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:300: ValueError
+
+The above exception was the direct cause of the following exception:
+
+activation = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unc...port.activation_harness.ActivationHarness object at 0x104053c50>, <function activation.<locals>.native at 0x1040ce5c0>)
+mutation = 'public'
+
+    @pytest.mark.parametrize("mutation", ["malformed", "public", "version", "mismatched-proof"])
+    def test_uncertain_owner_proof_returns_captured_descriptor_without_native_result(
+        activation, mutation
+    ):
+        target, adapter, native = activation
+        data = register(target, adapter, native())
+        path = target.runtime_directory / "owners.json"
+        if mutation == "malformed":
+            path.write_bytes(b"{")
+        elif mutation == "public":
+            path.chmod(0o644)
+        else:
+            raw = json.loads(path.read_text())
+            if mutation == "version":
+                raw["version"] = 2
+            else:
+                raw["entries"][session._digest(data)]["activation"]["enrollment"]["owner"][
+                    "agent_id"
+                ] = "foreign"
+            session.atomic_json(path, raw)
+        before = len(adapter.requests)
+>       report = session.check_registration(target, {adapter.name: adapter}, 1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_activation.py:1369: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:1075: in check_registration
+    native = native_session(target, data, enrollment=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:193: in native_session
+    proof = _proofs(target).get(_digest(data))
+            ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unce...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_uncertain_owner_proof_ret1/work'))
+
+    def _proofs(target: Target) -> dict:
+        path = target.runtime_directory / "owners.json"
+        if not path.exists():
+            return {}
+        from .activation import _private_read, known_enrollments, uncertain
+    
+        try:
+            raw = _private_read(path, private=None)
+            if "version" in raw or "entries" in raw:
+                if (
+                    set(raw) != {"version", "entries", "enrollments"}
+                    or type(raw["version"]) is not int
+                    or raw["version"] != 1
+                    or not isinstance(raw["entries"], dict)
+                    or any(
+                        not isinstance(key, str)
+                        or re.fullmatch(r"[0-9a-f]{64}", key) is None
+                        or not isinstance(value, dict)
+                        for key, value in raw["entries"].items()
+                    )
+                ):
+                    raise ValueError
+                known_enrollments(target)
+                return raw["entries"]
+            return raw
+        except (OSError, ValueError, TypeError) as error:
+>           raise uncertain("local ownership file schema is unverified") from error
+E           git_harness.errors.GitHarnessError: local ownership file schema is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:446: GitHarnessError
+_ test_uncertain_owner_proof_returns_captured_descriptor_without_native_result[version] _
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unce...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_uncertain_owner_proof_ret2/work'))
+
+    def _proofs(target: Target) -> dict:
+        path = target.runtime_directory / "owners.json"
+        if not path.exists():
+            return {}
+        from .activation import _private_read, known_enrollments, uncertain
+    
+        try:
+            raw = _private_read(path, private=None)
+            if "version" in raw or "entries" in raw:
+                if (
+                    set(raw) != {"version", "entries", "enrollments"}
+                    or type(raw["version"]) is not int
+                    or raw["version"] != 1
+                    or not isinstance(raw["entries"], dict)
+                    or any(
+                        not isinstance(key, str)
+                        or re.fullmatch(r"[0-9a-f]{64}", key) is None
+                        or not isinstance(value, dict)
+                        for key, value in raw["entries"].items()
+                    )
+                ):
+>                   raise ValueError
+E                   ValueError
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:441: ValueError
+
+The above exception was the direct cause of the following exception:
+
+activation = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unc...port.activation_harness.ActivationHarness object at 0x104053650>, <function activation.<locals>.native at 0x1040ce160>)
+mutation = 'version'
+
+    @pytest.mark.parametrize("mutation", ["malformed", "public", "version", "mismatched-proof"])
+    def test_uncertain_owner_proof_returns_captured_descriptor_without_native_result(
+        activation, mutation
+    ):
+        target, adapter, native = activation
+        data = register(target, adapter, native())
+        path = target.runtime_directory / "owners.json"
+        if mutation == "malformed":
+            path.write_bytes(b"{")
+        elif mutation == "public":
+            path.chmod(0o644)
+        else:
+            raw = json.loads(path.read_text())
+            if mutation == "version":
+                raw["version"] = 2
+            else:
+                raw["entries"][session._digest(data)]["activation"]["enrollment"]["owner"][
+                    "agent_id"
+                ] = "foreign"
+            session.atomic_json(path, raw)
+        before = len(adapter.requests)
+>       report = session.check_registration(target, {adapter.name: adapter}, 1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_activation.py:1369: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:1075: in check_registration
+    native = native_session(target, data, enrollment=None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:193: in native_session
+    proof = _proofs(target).get(_digest(data))
+            ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_unce...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2150/test_uncertain_owner_proof_ret2/work'))
+
+    def _proofs(target: Target) -> dict:
+        path = target.runtime_directory / "owners.json"
+        if not path.exists():
+            return {}
+        from .activation import _private_read, known_enrollments, uncertain
+    
+        try:
+            raw = _private_read(path, private=None)
+            if "version" in raw or "entries" in raw:
+                if (
+                    set(raw) != {"version", "entries", "enrollments"}
+                    or type(raw["version"]) is not int
+                    or raw["version"] != 1
+                    or not isinstance(raw["entries"], dict)
+                    or any(
+                        not isinstance(key, str)
+                        or re.fullmatch(r"[0-9a-f]{64}", key) is None
+                        or not isinstance(value, dict)
+                        for key, value in raw["entries"].items()
+                    )
+                ):
+                    raise ValueError
+                known_enrollments(target)
+                return raw["entries"]
+            return raw
+        except (OSError, ValueError, TypeError) as error:
+>           raise uncertain("local ownership file schema is unverified") from error
+E           git_harness.errors.GitHarnessError: local ownership file schema is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:446: GitHarnessError
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.0-final-0 _______________
+
+Name                                                  Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------------
+src/git_harness/__init__.py                               1      0      0      0   100%
+src/git_harness/__main__.py                               2      2      0      0     0%   3-5
+src/git_harness/activation.py                           549     57    224     45    87%   114, 134, 137, 146, 188, 191, 202, 210, 277, 281, 289, 336, 344, 379-380, 429-431, 437, 450-451, 461-462, 519-521, 546, 551, 553-554, 563, 618, 622, 628, 632, 659, 664, 674, 679, 685, 698, 720->719, 724, 742, 745, 765, 787, 790, 795, 797, 799, 801, 809, 837, 847, 880, 910, 916
+src/git_harness/cli.py                                   54      6     12      1    89%   93-94, 97, 101-103
+src/git_harness/commands/__init__.py                     12      0      0      0   100%
+src/git_harness/commands/base.py                          6      0      0      0   100%
+src/git_harness/commands/check.py                        26     12     12      0    37%   27-44
+src/git_harness/commands/config.py                      133    104     70      0    14%   45-96, 100-127, 131-136, 168-261
+src/git_harness/commands/init.py                         61     14     24      8    69%   63, 65, 67-69, 71->78, 75-77, 91-92, 94-96, 124-125
+src/git_harness/commands/message.py                      27      2      6      3    85%   36, 47, 51->53
+src/git_harness/commands/prime.py                        11      2      0      0    82%   42-43
+src/git_harness/commands/run.py                          31     14      4      0    49%   36-67
+src/git_harness/commands/stop.py                         64     41     26      0    26%   57-105, 108-137
+src/git_harness/commands/sync.py                         49     29     14      0    32%   50-117
+src/git_harness/commands/timer.py                        43     21      8      0    43%   51-95
+src/git_harness/commands/watcher.py                     406    315    148      0    16%   36-37, 42-58, 69-80, 83-85, 88-96, 99-102, 105, 113, 116-134, 138-153, 164-171, 178-180, 183-185, 188-190, 193-201, 204-207, 211-214, 217-224, 227-242, 250-256, 260-278, 293, 309, 312-334, 339-353, 371-382, 385-398, 401-418, 421-435, 438-450, 453-488, 491-496, 499-502, 505-509, 549-599, 603-608
+src/git_harness/configuration.py                        162    123     62      0    17%   21-27, 33-37, 41, 45, 49-55, 59-68, 83-91, 95-100, 104, 111-118, 121-141, 146-157, 162-174, 179-215, 220-227
+src/git_harness/defaults.py                              47      0      0      0   100%
+src/git_harness/delivery.py                              84     17     30     10    75%   49, 77, 81, 84, 101, 107, 115-116, 120, 122, 125-126, 130, 133-136
+src/git_harness/errors.py                                16      1      0      0    94%   25
+src/git_harness/harnesses/__init__.py                     8      0      0      0   100%
+src/git_harness/harnesses/base.py                       141      3      8      3    96%   213, 219, 221
+src/git_harness/harnesses/claude/__init__.py              0      0      0      0   100%
+src/git_harness/harnesses/claude/adapter.py              21      7      0      0    67%   31, 34, 37, 40, 45, 48, 51
+src/git_harness/harnesses/claude/history.py             402    402    208      0     0%   10-646
+src/git_harness/harnesses/claude/metadata.py            103    103     26      0     0%   9-189
+src/git_harness/harnesses/claude/storage.py             226    226     90      0     0%   8-366
+src/git_harness/harnesses/codex/__init__.py               0      0      0      0   100%
+src/git_harness/harnesses/codex/adapter.py               21      7      0      0    67%   31, 34, 37, 40, 45, 48, 51
+src/git_harness/harnesses/codex/api.py                  204    204     80      0     0%   9-296
+src/git_harness/harnesses/codex/configuration.py         37     37     14      0     0%   3-60
+src/git_harness/harnesses/codex/history.py              252    252    122      0     0%   10-438
+src/git_harness/harnesses/codex/probe.py                 94     94     28      0     0%   8-201
+src/git_harness/harnesses/codex/read_context.py          26     26     10      0     0%   3-54
+src/git_harness/harnesses/codex/registration.py         127    127     46      0     0%   7-271
+src/git_harness/harnesses/codex/storage.py              224    224     84      0     0%   8-380
+src/git_harness/harnesses/codex/terminal.py             115    115     56      0     0%   9-190
+src/git_harness/harnesses/opencode/__init__.py            0      0      0      0   100%
+src/git_harness/harnesses/opencode/adapter.py            44     25      6      0    38%   50, 53-55, 58-62, 65-67, 72-76, 79-83, 86-88, 91-93, 96-98, 101-103
+src/git_harness/harnesses/opencode/api.py               199    199     54      0     0%   8-352
+src/git_harness/harnesses/opencode/cold.py              104    104     34      0     0%   26-189
+src/git_harness/harnesses/opencode/configuration.py      26     26     10      0     0%   3-67
+src/git_harness/harnesses/opencode/history.py           345    309    174      0     7%   57-62, 66, 70-73, 77, 83-87, 91-93, 97-106, 110-125, 129, 138-141, 145-150, 154-163, 167-183, 187-198, 217-467, 486-646
+src/git_harness/harnesses/opencode/launch.py             47     41     22      0     9%   13-22, 26-72
+src/git_harness/harnesses/opencode/origin.py            138    138     60      0     0%   3-220
+src/git_harness/harnesses/opencode/profile.py            35     35     16      0     0%   3-63
+src/git_harness/harnesses/opencode/read.py               74     74     28      0     0%   3-145
+src/git_harness/harnesses/opencode/read_context.py       60     60     22      0     0%   3-88
+src/git_harness/harnesses/opencode/registration.py      154    154     44      0     0%   8-273
+src/git_harness/harnesses/opencode/send.py               30     30      6      0     0%   8-66
+src/git_harness/harnesses/opencode/witness.py           184    184     78      0     0%   9-361
+src/git_harness/harnesses/opencode/write.py              42     42      6      0     0%   3-69
+src/git_harness/harnesses/pi/__init__.py                  0      0      0      0   100%
+src/git_harness/harnesses/pi/adapter.py                  21      7      0      0    67%   31, 34, 37, 40, 45, 48, 51
+src/git_harness/harnesses/pi/history.py                 389    389    192      0     0%   10-702
+src/git_harness/history.py                             1445    532    602    156    57%   142, 147, 150-151, 157, 167, 175, 188, 197-198, 205, 211, 218, 221-222, 226-236, 241, 248, 261-262, 265-273, 278, 280-302, 309-310, 318, 321->323, 324->326, 328-329, 338, 347, 349, 437, 458, 461, 472, 478, 482-487, 495, 510-519, 521, 528, 555, 558-559, 562, 567-576, 613, 617-624, 626, 632, 634, 666, 675, 683, 701, 707, 710, 713-719, 755, 759, 762-778, 787, 789, 806, 811, 813, 821, 829, 832, 835, 838, 844, 846, 851, 856, 858, 865, 876, 883, 888, 890, 905, 909, 912, 916, 918-921, 931, 939, 950, 955, 960-967, 977, 990, 1014, 1017, 1021, 1057-1063, 1066-1098, 1104, 1106-1119, 1121, 1124, 1126-1128, 1140, 1144, 1160, 1163-1171, 1177, 1181->1187, 1184, 1193, 1195, 1198-1232, 1262, 1265, 1269, 1275, 1290-1297, 1302, 1307-1311, 1322, 1325, 1337-1338, 1339->1353, 1342, 1355, 1390, 1392, 1397, 1402, 1408, 1412-1427, 1441, 1447, 1452, 1454-1456, 1458, 1462-1464, 1475, 1516-1528, 1540-1566, 1580-1641, 1644-1649, 1686, 1717, 1720, 1725, 1728, 1742-1743, 1774-1775, 1783, 1786, 1790-1793, 1801, 1805, 1822, 1902, 1919-1924, 1927, 1931, 1934-1940, 1943, 1948, 1950-1955, 1958, 1964, 1978, 1984, 1986, 1989-1993, 2004, 2009, 2030-2031, 2037-2060, 2065-2077, 2085-2138, 2142, 2153-2168, 2176, 2199-2306, 2312, 2313->2315, 2317-2327, 2332-2336, 2349, 2375, 2381
+src/git_harness/invocation.py                            28     14      4      0    44%   50-64, 68-82
+src/git_harness/launch.py                               266     76    114     28    67%   56, 58, 61-62, 64, 86, 103, 121, 133->137, 146->142, 151, 158, 164, 182, 185, 187, 195, 214-226, 242, 248-249, 251, 261, 267-268, 272, 291-321, 334-339, 346, 349-355, 367, 397-416, 443-445, 452-455, 459->473, 479-483, 486->495, 492-494, 497-500
+src/git_harness/options.py                               18      5      2      0    65%   13-17
+src/git_harness/processes.py                            505    182    198     47    60%   71->73, 82, 84, 85->80, 123-125, 144->142, 149, 163-164, 185->exit, 193-208, 215-245, 252-275, 285-286, 296, 298, 315, 329-330, 340, 342, 344, 346, 347->359, 358, 364, 366, 373, 377, 382-384, 389, 392-393, 396-399, 433, 454, 465, 470-472, 495, 499, 503-504, 508-518, 521->588, 522->528, 531, 542, 562->568, 589, 601-602, 619-620, 627, 635, 694, 696, 708-709, 717-718, 719->767, 721-722, 732-733, 752-753, 757, 759, 762-766, 789-858, 863-864, 867-869, 872-873, 893-925
+src/git_harness/session.py                              591     59    260     41    87%   119, 137, 204, 251-258, 285, 296, 299, 309, 330, 382-385, 387, 389-390, 460, 473, 515-518, 554-555, 590, 597, 631, 655, 658, 665-667, 734->736, 741, 760-761, 781, 823-825, 836->846, 850-851, 875, 897, 902, 927, 931, 933->935, 949, 956, 959, 961, 966, 972->974, 983-990, 1044->1050, 1052->1054, 1065-1067, 1080
+src/git_harness/timers.py                               179    132     46      0    21%   26-30, 35-48, 53-70, 85-94, 104-112, 126-134, 137-147, 150, 155-156, 159-166, 169-181, 184, 199-204, 207-216, 219-246, 249-255
+src/git_harness/tmux.py                                  99     78     28      0    17%   49-60, 64-75, 81-88, 92-107, 110-133, 142-200
+src/git_harness/validation.py                            62     21     20      3    61%   30, 35, 44-48, 54, 60-65, 69-75, 79-83
+src/git_harness/worker_gc.py                            193    159     94      4    13%   36-68, 73-87, 91-127, 133-134, 136, 138, 141-144, 146, 149-150, 152, 157-167, 172-266
+-------------------------------------------------------------------------------------------------
+TOTAL                                                  9063   5662   3532    349    34%
+=========================== short test summary info ============================
+FAILED tests/unit/test_native_contexts.py::test_enrolled_other_harness_carries_only_committed_context
+FAILED tests/unit/test_activation.py::test_launch_checks_saved_checkpoint_context_beside_known_enrollments[False]
+FAILED tests/unit/test_activation.py::test_launch_checks_saved_checkpoint_context_beside_known_enrollments[True]
+FAILED tests/unit/test_activation.py::test_launch_checks_saved_checkpoint_context_beside_known_enrollments[None]
+FAILED tests/unit/test_activation.py::test_uncertain_owner_proof_returns_captured_descriptor_without_native_result[malformed]
+FAILED tests/unit/test_activation.py::test_uncertain_owner_proof_returns_captured_descriptor_without_native_result[public]
+FAILED tests/unit/test_activation.py::test_uncertain_owner_proof_returns_captured_descriptor_without_native_result[version]
+7 failed, 187 passed in 5.36s

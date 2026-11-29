@@ -837,3 +837,30 @@ None/conflict/launchcandidate guards fitB. Originvalidation independentof
 registered_owner/explicitstop--gc/originalreceiptstop; no newauthority/Session
 field/file/registry/extrafields. LatestCURRENTreviewinCHANGE008 confirmsready
 ownerdecision; no implementation/native/default/capsapproval.
+
+### CHANGE-008 approved implementation resumed, developer/1
+
+Manager reports owner's explicit approval ("опдтверждаю") and directs implementation
+of the reviewed CHANGE-008 scope. Start with exact six-key CURRENT-proof captured
+contexts, publication/carry/restoration regressions and unchanged cleanup authority;
+then the per-run native server/TUI supervisor, native queue and original-receipt
+finalization. Preserve native home/config/trust, existing Core lease/CAS and optional
+activation transactions. No new interface field, operation, registry, framework or
+future metadata. Source checkpoints go to original reviewer before exact bounded
+native preflight; mock providers only. Prior private UNKNOWN probe stays frozen.
+
+### Approved context persistence implementation verified, developer/1
+
+Productb6a3cd4 implements EXACT6keynative_contexts onCURRENTownerproof, carriesonly
+priorcommittedslots/pruneschangedSID, preservesoptionalactivationintent/CAS and
+restorescurrent/former actualcwd+opaquecontext aftersocketclear/noindex/3switches.
+Originvalidation independentofregistered_owner/explicitstop--gc/receiptstop; no
+newSessionfield/API/file/registry/default/publiccaps. [Findings](../../../../probes/TASK-011/durable-context-findings.md).
+Initial187pass7fail compatibilityregressions corrected/originalassertionsretained;
+third197pass1fail pending-tokenfixturemistake correctedwithnoruntimeguardchange.
+Final25new/234focusedCorePASS;2046Mac3.13+2046LinuxARM3.12.12 PASS/5nativeexcluded/
+no warnings/Ruff166format/workflows/build29dist/68wheelbytes+actualisolatedwheel
+proof/alias/codec checksPASS. [Exactverification](../../../../probes/TASK-011/durable-context-verification.json).
+Allchecks/containerended/native0. Originalreviewer checkpointassessment requested;
+continueapprovedsupervisor/queue/originalreceipt code, correctionspriority. Native
+compositionstillrequiresreview/exactboundedpreflight, no paidinference.

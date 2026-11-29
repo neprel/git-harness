@@ -1270,3 +1270,36 @@ CHANGE008doc71377f0a verdict: D1designomissionRESOLVED, ownerdecision-ready incl
 committedCURRENTcarry/capturedcwd+opaque/formerSID/noindex/socketclear. No blocking
 source/scopeconflict. Notownerapproval/implementation/native/capabilityacceptance.
 Manager notified/currentproposalpendingownerdecision. No newcode/native/validators.
+
+## CURRENT owner-approved implementation ACTIVE; context checkpoint verified
+
+OwnerEXPLICITLYAPPROVED CHANGE008 ('опдтверждаю'), managerrecorded/directedimplement
+NOW, no newpermissionneeded. TASKexecutionfirstupdated. Approvedscopeownednative
+server+remoteTUI/perrun existingLaunchPlan/privateguard, queue/originalstartup
+receiptfinally, optionalcodex.socket, EXACT6field CURRENTproofnative_contexts/carry/
+genericcwd+opaquecontextrestore. No newSessionfield/interface/framework/registry/
+futurefields. PreserveCorelease/CAS/optional004/OpenCode/userstop-gc/actualhome/trust.
+Sourcecheckpointsoriginalreviewer thenexactboundednativepreflight/mockonly.
+
+Productb6a3cd422c676a0a6b6874ceba71dfd2cc35f9da: implemented approvedmetadata in
+session.py/activation.py/history.py/launch.py +25newtest_native_contexts. Carryonly
+currentcommittedproofslots, original6keys, changedSIDprune/newowner-noctxcan'tborrow;
+writebeforedescriptor/includesintentdigest. Restoreselected/formeractualcwd/ctx/
+oldsocket; preservecheckpointNone andrefuseknownconflict; keepdistinctenrolled+
+checkpointwriterchecks. Explicitstop/receiptstop/registered_owner independentof
+locator. ActualcoldCodeXcodec/3switch/noindex/wrongHOME/pub-socketremoved passes.
+No newpublicnativecaps/default yet; privateUNKNOWNprobe remainsfrozen.
+
+InitialCore187pass7fail runtimecompat issues corrected: activationentrystrictroot
+nowallowsONLYoptionalnative_contexts; finalcheckreportusescapturedpublicidentity
+withoutfailingunreadableproofagain; launchkeepsseparatecheckpointreferencebeside
+knownenrollments. Third197pass1fail newpendingtokenfixturemistake correctedsame
+candidate/no runtimeguardchange. Preservedlogs durable-context-{first,third}.txt.
+Final234focusedCore/2046Mac3.13+2046LinuxARM3.12.12 portablePASS/5nativeexcluded/no
+warnings; Ruff166format/workflows/build29dist/68runtimewheel+sdist exact/actual
+isolatedwheelproof+coldcodec/alias/config guardsPASS. durable-context-verification.
+json/findings/package-check.py sourceoftruth. Allchecks/containersended/native0.
+Originalreviewer contextcheckpointassessmentrequested; nexteligiblework approved
+privateownednative supervisor/queue/rootdiscovery/finalizer implementation (NOT
+anotherpermission question). PriorNativeTWO8815helperproof distinct/notnewcodeproof.
+PreserveownerAGENTS/LICENSE dirtyunstaged. Currentpeersnativeidentitiesunchanged.
