@@ -81,7 +81,29 @@ No public capability or test support claim follows from these observations alone
 ## Source policy tests
 
 From works/: `uv run --locked pytest -q ../probes/TASK-012/test_tmux_composer_source.py --no-cov`.
-Two pass, including first unexpected POST abort before paste/exit Enter. Fake
+Nine pass, covering first POST abort, failed ASCII/multiline clears, late probe
+residue, nonexact exit refusal, known remaining child failure, and actual parent
+acceptance/refusal of actual controller result schemas. Fake
 subprocess calls never execute tmux or a native binary. The first fake run omitted
 Path.cwd in the test double; that source-test failure and correction are recorded
 in resumption notes. No full product rerun is needed for probe-only changes.
+
+
+## Correction after rejected source freeze7d50417
+
+Original reviewer b36d523 independently reproduced R1 unsent-input Enter and R2
+parent/controller schema mismatch. Old freeze and repro remain in Git/probes.
+Successor requires fixed probe absence after both clears and again before exit;
+exact rendered `❯ /exit` line is required before its only post-consent Enter.
+This conservative observation may fail on another layout; it is not a general
+composer parser or delivery proof. Failed clear/late residue never reaches Enter.
+
+Controller records actual pane native exit status from tmux. Parent consumes the
+actual result/native_exit_status/native_exit_observed/forced_cleanup/known_remaining
+schema, never nonexistent exit/forced_kill fields. Source fakes execute the actual
+parent validation AST against actual controller results. Native/tmux PID+birth
+are captured from this private server's pane/server fields only; after cleanup,
+known remaining or unknown children fail the case. Polling stays within the same
+controller deadline. No extra native state, scenario or budget was added.
+The first new parent-contract fake accidentally searched only Try bodies instead
+of the containing With body; its failed log is retained before correction.

@@ -260,3 +260,12 @@ so successful observationwouldKeyError. [Review/repro](../../../../probes/TASK-0
 Native0copy/rm/audit/denials and3packageoverlay inspected. Correctsourceguards/
 parentcontract+focusedfakes/newfreeze beforeconditionalnative. Sameapprovedscope,
 no product/native/ownerapproval/requestedreplay. Reviewer nativeDocker0.
+
+### Composer preflight corrections, developer/1
+
+Corrected both confirmed b36d523 findings: conservative probe absence/exact exit
+checks gate Enter (R1); parent now consumes actual controller result fields (R2).
+Known private native/server PID-birth cleanup is observed and remaining/unknown
+children fail. Nine source-policy/actual-parent-contract fakes pass; intermediate
+fake-selector failure retained. Same image/Native0/six states/zeroPOST/32-40-120;
+no product edits or native execution. Return new source freeze to original reviewer.

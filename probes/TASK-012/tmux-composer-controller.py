@@ -12,6 +12,7 @@ socket = '/tmp/task012-composer.sock'
 started = time.monotonic()
 state = {'scope': 'terminal observations only', 'actions': [], 'snapshots': {}, 'forced_cleanup': False}
 trace = Path('/evidence/tmux-screens.jsonl')
+known = {}
 
 
 def tmux(*args, data=None):
@@ -24,13 +25,28 @@ def tmux(*args, data=None):
     ).stdout
 
 
+def identity(pid):
+    try:
+        fields = (Path('/proc') / str(pid) / 'stat').read_text().rsplit(')', 1)[1].split()
+        return fields[19], fields[0]
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, IndexError):
+        return ('unknown', 'unknown')
+
+
 def screen():
     if Path('/evidence/unexpected-model').exists():
         raise RuntimeError('unexpected model POST; stop without another action')
     text = tmux('capture-pane', '-p', '-t', '%0')
     fields = tmux('display-message', '-p', '-t', '%0',
-                  '#{pane_pid}\t#{pane_dead}\t#{pane_in_mode}\t#{bracket_paste_flag}\t#{cursor_x}\t#{cursor_y}\t#{pane_width}\t#{pane_height}\t#{pane_dead_status}')
+                  '#{pane_pid}\t#{pane_dead}\t#{pane_in_mode}\t#{bracket_paste_flag}\t#{cursor_x}\t#{cursor_y}\t#{pane_width}\t#{pane_height}\t#{pane_dead_status}\t#{pid}')
     row = {'elapsed': time.monotonic() - started, 'text': text, 'fields': fields.strip().split('\t')}
+    for label, index in [('native', 0), ('tmux', 9)]:
+        pid = int(row['fields'][index])
+        current = identity(pid)
+        if label not in known and current and current[0] != 'unknown':
+            known[label] = (pid, current[0])
     try:
         native = json.loads((Path(os.environ['CLAUDE_CONFIG_DIR']) / 'sessions' / (row['fields'][0] + '.json')).read_text())
         row['native'] = {key: native.get(key) for key in ('pid', 'sessionId', 'cwd', 'status', 'procStart', 'pidDomain', 'version', 'kind', 'entrypoint')}
@@ -49,6 +65,7 @@ def action(label, *keys):
 def settled(label):
     time.sleep(.35)
     state['snapshots'][label] = screen()
+    return state['snapshots'][label]
 
 
 try:
@@ -82,7 +99,9 @@ try:
     action('type-without-submit', '-l', 'TASK012_UNSENT')
     settled('typed-ascii')
     action('clear-unsent-ascii', 'C-c')
-    settled('after-clear-ascii')
+    cleared = settled('after-clear-ascii')
+    assert 'TASK012_UNSENT' not in cleared['text'], 'ASCII probe was not cleared'
+    assert set(known) == {'native', 'tmux'}, 'known child identities unavailable'
     payload = 'TASK012_UNSENT_世界\nsecond line'
     tmux('load-buffer', '-b', 'task012', '-', data=payload)
     tmux('paste-buffer', '-p', '-d', '-b', 'task012', '-t', '%0')
@@ -91,15 +110,20 @@ try:
     # Probe text is never followed by Enter. Ctrl-C is an observation, not a
     # product clearing policy. A failure stops the finite case without retry.
     action('clear-unsent-multiline', 'C-c')
-    settled('after-clear-multiline')
+    cleared = settled('after-clear-multiline')
+    assert 'TASK012_UNSENT' not in cleared['text'] and 'second line' not in cleared['text'], 'multiline probe was not cleared'
     action('type-native-exit', '-l', '/exit')
-    settled('native-exit-before-submit')
+    before_exit = settled('native-exit-before-submit')
+    assert 'TASK012_UNSENT' not in before_exit['text'] and 'second line' not in before_exit['text'], 'probe remains before exit'
+    exit_lines = [line.replace('\u00a0', ' ').strip() for line in before_exit['text'].splitlines()]
+    assert exit_lines.count('❯ /exit') == 1, 'exact native exit composer not rendered'
     action('submit-native-exit', 'Enter')
     for _ in range(20):
         time.sleep(.1)
         row = screen()
         if row['fields'][1] == '1':
             state['native_exit_observed'] = True
+            state['native_exit_status'] = row['fields'][8]
             break
     assert state.get('native_exit_observed') and row['fields'][8] == '0', 'native exit not verified'
     state['result'] = 'observed'
@@ -118,5 +142,20 @@ finally:
         state['forced_cleanup'] = not state.get('native_exit_observed', False)
     except Exception as error:
         state['cleanup_note'] = repr(error)
+    remaining = []
+    for _ in range(20):
+        remaining = []
+        for label, (pid, birth) in known.items():
+            current = identity(pid)
+            if current and (current[0] == 'unknown' or current[0] == birth and current[1] not in {'Z', 'X', 'x'}):
+                remaining.append({'label': label, 'pid': pid, 'observation': current})
+        remaining_time = 32 - (time.monotonic() - started)
+        if not remaining or remaining_time <= 0:
+            break
+        time.sleep(min(.05, remaining_time))
+    state['known_children'] = known
+    state['known_remaining'] = remaining
+    if remaining:
+        state['result'] = 'failed'
     Path('/evidence/tui-controller.json').write_text(json.dumps(state, indent=2) + '\n')
 raise SystemExit(0 if state['result'] == 'observed' else 1)

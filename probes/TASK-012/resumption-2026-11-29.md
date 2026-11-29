@@ -76,3 +76,12 @@ exact295 hash, captured positive child audit, all external denials, zero native
 invocations, copy0 and rm0. Source fixture/embedded controller binding and two
 policy fakes pass. Submit this frozen case to original reviewer; actual ONE native
 observation still requires that preflight and manager's concrete coordination.
+
+Source freeze7d50417 was not cleared. Self-review found unsafe reliance on Ctrl-C;
+reviewer b36d523 independently reproduced residual probe Enter (R1) and identified
+parent/controller result schema mismatch (R2). Successor conservatively checks
+probe absence after clears/before Enter plus exact rendered /exit, consumes actual
+native exit/forced cleanup fields, and observes known private native/server PID
+birth cleanup. Nine policy/actual-parent-contract fakes pass. Intermediate fake
+AST selector failure is retained in source-tests-r2.log; corrected final log passes.
+Same image/Native0/six-state/zeroPOST/32-40-120 scope. No actual native execution.

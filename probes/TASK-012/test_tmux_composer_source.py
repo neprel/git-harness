@@ -9,9 +9,13 @@ import pytest
 SOURCE = Path(__file__).with_name('tmux-composer-controller.py')
 
 
-def exercise(tmp_path, *, unexpected=False):
+def exercise(tmp_path, *, unexpected=False, uncleared=False, bad_exit=False, residual=None, leaked=False):
     evidence = tmp_path / 'evidence'
     evidence.mkdir()
+    for pid in (55, 99):
+        path = tmp_path / 'proc' / str(pid) / 'stat'
+        path.parent.mkdir(parents=True)
+        path.write_text(str(pid) + ' (fake) S ' + ' '.join(['0'] * 18 + ['123']))
     clock = [0.0]
     calls = []
     count = [0]
@@ -29,6 +33,17 @@ def exercise(tmp_path, *, unexpected=False):
 
     routed.cwd = Path.cwd
 
+    if uncleared:
+        screens[4] = '❯ TASK012_UNSENT\n? for shortcuts'
+
+    if bad_exit:
+        screens[7] = '❯ /exit appended\n? for shortcuts'
+
+    if residual == 'multiline':
+        screens[6] = '❯ second line\n? for shortcuts'
+    if residual == 'before-exit':
+        screens[7] = '❯ /exit\nTASK012_UNSENT'
+
     def run(argv, **kwargs):
         calls.append((argv, kwargs.get('input')))
         args = argv[3:]
@@ -38,9 +53,13 @@ def exercise(tmp_path, *, unexpected=False):
             return SimpleNamespace(stdout=text)
         if args[0] == 'display-message':
             dead = int(count[0] >= 9)
-            return SimpleNamespace(stdout=f'55\t{dead}\t0\t1\t2\t30\t120\t40\t0\n')
+            return SimpleNamespace(stdout=f'55\t{dead}\t0\t1\t2\t30\t120\t40\t0\t99\n')
         if unexpected and args[0] == 'send-keys' and 'TASK012_UNSENT' in args:
             (evidence / 'unexpected-model').touch()
+        if args[0] == 'kill-server':
+            for pid in (55, 99):
+                if not (leaked and pid == 99):
+                    (tmp_path / 'proc' / str(pid) / 'stat').unlink()
         return SimpleNamespace(stdout='')
 
     tree = ast.parse(SOURCE.read_text())
@@ -84,3 +103,59 @@ def test_first_unexpected_model_request_stops_before_paste_or_exit_submission(tm
     assert not any(argv[3] in {'load-buffer', 'paste-buffer'} for argv, _ in calls)
     assert state['actions'][-1] == 'type-without-submit'
     assert calls[-1][0][3:] == ['kill-server']
+
+
+def test_failed_clear_aborts_without_paste_or_exit_enter(tmp_path):
+    state, calls, code = exercise(tmp_path, uncleared=True)
+    assert code == 1 and 'ASCII probe was not cleared' in state['error']
+    assert not any(argv[3] in {'load-buffer', 'paste-buffer'} for argv, _ in calls)
+    assert state['actions'][-1] == 'clear-unsent-ascii'
+    assert state['known_remaining'] == []
+
+
+def test_nonexact_exit_never_gets_enter(tmp_path):
+    state, calls, code = exercise(tmp_path, bad_exit=True)
+    assert code == 1 and 'exact native exit composer' in state['error']
+    assert state['actions'][-1] == 'type-native-exit'
+    assert 'submit-native-exit' not in state['actions']
+
+
+def parent_contract(tmp_path):
+    tree = ast.parse(SOURCE.with_name('native-tmux-composer295.py').read_text())
+    nodes = None
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Try, ast.With)):
+            for i, statement in enumerate(node.body):
+                if isinstance(statement, ast.Assign) and ast.unparse(statement.targets[0]) == "report['onboarding']":
+                    nodes = node.body[i:i+2]
+                    break
+    assert nodes and isinstance(nodes[-1], ast.Assert)
+    namespace = {'json': json, 'output': tmp_path / 'evidence', 'report': {}}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), '<actual parent contract>', 'exec'), namespace)
+
+
+def test_actual_parent_accepts_actual_controller_success_schema(tmp_path):
+    state, _, code = exercise(tmp_path)
+    assert code == 0
+    parent_contract(tmp_path)
+    assert state['native_exit_status'] == '0' and state['known_remaining'] == []
+
+
+def test_actual_parent_refuses_failed_controller_schema(tmp_path):
+    exercise(tmp_path, uncleared=True)
+    with pytest.raises(AssertionError):
+        parent_contract(tmp_path)
+
+
+@pytest.mark.parametrize('residual', ['multiline', 'before-exit'])
+def test_late_probe_residue_never_gets_exit_enter(tmp_path, residual):
+    state, _, code = exercise(tmp_path, residual=residual)
+    assert code == 1 and 'submit-native-exit' not in state['actions']
+    assert 'probe' in state['error']
+
+
+def test_known_remaining_child_fails_controller_and_parent(tmp_path):
+    state, _, code = exercise(tmp_path, leaked=True)
+    assert code == 1 and state['known_remaining'][0]['label'] == 'tmux'
+    with pytest.raises(AssertionError):
+        parent_contract(tmp_path)

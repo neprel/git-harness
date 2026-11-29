@@ -1828,3 +1828,10 @@ PASS positiveaudit/denials/copy0/rm0, zero native calls. Frozen source preflight
 `probes/TASK-012/tmux-composer-preflight.md`, source-binding.json and2passingfakes.
 Need original-reviewer exactpreflight +managerONEcoordination before any native.
 Separate successful apt setupa526 unused; bothsetup logs retained, allcontainersremoved.
+
+TASK012 original7d50417 SOURCE preflight rejected atb36d523: R1 residual probe
+could reachEnter, R2 parent expected missingcontrollerkeys. Both corrected with
+conservativeprobeabsence/exactexit guards and actualresultcontract; knownprivate
+childPIDbirthcleanup checked.9fakesPASS; intermediatefakeASTselectorfailurekept.
+Same456image/Native0ready/6states0POST32-40-120. No actualnativeuntilsuccessor
+exactreview clears it and manager's ONEconditional scope applies. Product unchanged.
