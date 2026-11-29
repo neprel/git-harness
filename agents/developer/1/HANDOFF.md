@@ -2,91 +2,65 @@
 
 ## CURRENT — 2026-11-29
 
-Identity developer/1, launch /Users/neprel/W/Dev/N/git-harness/agents/developer/1.
-Current thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified native thread
-01a21d03-2e07-7d80-91ac-a4ee0cfc3481; original reviewer restarted verified thread
-01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native communication verified; bootstrap STOP
-below is historical. No new agents/threads or tmux coordination injection.
+Identity developer/1; launch /Users/neprel/W/Dev/N/git-harness/agents/developer/1.
+Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified
+01a21d03-2e07-7d80-91ac-a4ee0cfc3481; original reviewer restarted verified
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native messaging verified. Bootstrap STOP
+below historical. No new agents/threads/tmux input coordination.
 
-TASK-012 Claude is sole implementation, stays tasks/work/developer/1/TASK-012.md.
-TASK-003 accepted; TASK-018 open. Follow current FEATURE-008/003/005/006, approved
-optional CHANGE-004 and legacy clarification624ec63 (universal no-missed-End/ABA
-proof is not prerequisite). One owned child/requestedSID/original in-memoryreceipt
-controls guarded sync then stop at actual child OS exit. Unpaired End has no
-cleanup authority. Current owner/profile/SID/foreground/exactinput guards remain.
+TASK-012 implementation VERIFIED/SUBMITTED, not executor-approved. Original task
+is now tasks/review/reviewer/1/TASK-012.md, moved atomically/exclusively after final
+gates. Await original review/corrections; no other implementation authorized yet.
+TASK-003 accepted; TASK-018 stays open. Do not start assigned paused backlog just
+because current task moved. Current TASK-012 sourcec8f219aaf10ca2af470ce896b798914dcbcf145e.
 
-Current product sourcee1f7e752abe6dd19b030bbbceecc90903678bfc7; SOURCE accepted
-2c450df.82 exact source/wheel/sdist runtime files; current wheel45be345d591945a91898aa95be26684e59d8a2dc4a2553402957f0d13e14c14d,
-sdist28d03805d3ce1b4d5f2ac1064abd6a15cbf781ab965004451825de7d03fe4bd5.
-2412 each Mac3.13/offlineLinux3.12,7native excluded, actualbranches85.5528/85.7035,
-44focused/Ruff/format/workflows/build29dist+8public cleanwheel pass. Evidence
-import-activity-verification.json/implementation.md. Publiccaps/testversions empty
-pending native import acceptance/final composition; do not advertise WRITE_HISTORY.
+Final2415 Mac3.13+2415offlineLinuxARM3.12/8nativeexcluded/branches85.5528/85.7035,
+48focused/Ruff209/format/workflows/build29dist+8publiccleanwheelEACHplatform pass.
+82 exactsource/wheel/sdist/installedLinux bytes. Wheel e979dc694c205c6a075ca90ed2ce28dc57d9da79a28619e7aa9ca4deb9820810;
+sdist b85cb1ead33e98ea658d069fc24e7ec61c0ab2040d0ab3ef7bb42c71114a101d.
+final-claude-verification.json/closure.md/gate-bindings.json contain finalproofs.
+Publiccaps sixoperations onLinuxARM295 only; SEND/nativeadmission excluded;
+otherplatform supported/testedversions empty. Staticnativepin checks remain.
 
-Accepted components: publicbridgec1c595d/50b8390; generic explicit tmuxa8a749f+
-812989e/0dd3354; presentationb46cb2b/3cd3a9c; supervisor3153833/953ea0b; common
-Linux foreground4268859/7587ead (knownPID/proc/device/pgrp proof outside receiver
-TTY); cursor geometryb89b6c1/5df263f (known0/1 drawingflag, strictgeometrycoords).
-Originalreceipt/nativeguards unchanged. Four early actual ordinaryCore failures
-remain immutable. Latest full finite ordinary actualcase1c271c4 independently
-accepted6787599: freshUnicode/commondelivery/unsentbusyrefusal/exact2models/sync2/
-normalfreshCore0/timerfinalizer/prefix/coldsameSIDnewlabelcapturedhome/clearnewSID/
-oldSIDrefusal5/normalresumeCore0/sourceprefix. No forcedcleanup, known[], copy0
-before rm0. Do not repeat ordinary native case. Reusable current-runtime ordinary
-gate80f9efa SOURCE accepted80c9b4d, partialmanifest/docs leave nativeadmission/
-busyqueue/nested/routes/import open; promoted gate itself not native-replayed.
+Actual finite ordinaryCore1c271c4 accepted6787599: safeUnicode/multiline delivery,
+unsentbusyrefusal/2fixedcalls/sync2/nativefreshCore0/timerfinalizer/prefix/coldresume
+sameSIDnewlabelcapturedhome/clearnewSIDoldrefusal5/normalresumeCore0/sourceprefix.
+ActualIMPORT-onlye915981 accepted6cce06f: explicitfile-onlysourceA/canonicalseed,
+PUBLICwriteB/offline/commonpendingrecover+SAMEreuse; ONEB TUI capturedhome,
+ownerlessduringnativeUnknownnotFalse, receiving MAINorderedpriorUSER/ASSISTANT+
+newUnicode/onefixedrequest, canonical2->4/prefix and1061nativebytes exactprefix
+233670after; normalCoreimport0/originalfinalizer/postreuse. No forcedcleanup/
+known[]/copy0BEFORErm0/auditdenials.27screens28metadata48raw8framehashes verified.
+R1source e1f7e75 accepted2c450df: sealedFULLprefix+capturedorigin/sidecar/two protected
+stable native publication snapshots+knownmatchingPIDbirth/domain/cwd/pin; liveactive,
+uncertaintyunknown, exactknownabsenceofflineatobservation. No cachedextensionFalse,
+sidecaronlyfalse, processcensus/nativeprobe/newstore/API/commonpolicy change.
 
-R1 fresh import SOURCE refusal closed2c450df after design8eed8e3: ownerless branch
-validates captured origin/layout/sidecar/SEALED FULLprefix plus two stable protected
-native publication snapshots and knownmatchingSID PID/birth/domain/cwd/pin checks.
-Live=>active; malformed/foreign/changed/unknown=>unknown; exactknownabsence=>offline
-at observation only. No cache after extension, sidecar-aloneFalse, census, native
-probe/list command, store/API/commonpolicy/ownedguard change. Existing common
-retained/current/checkpoint references are still checked separately.
+Reusable currentruntime ordinarygate80f9efa sourceaccepted80c9b4d; finalimportgate
+and narrowcaps/docs promotion in c8f219a nowawaitfinalreview. Controllers ASTexact
+exceptprivatepaths/siblingmodule; observerbytes/classifierAST/wireexact. Gatesload
+CURRENTpackage, not frozenproduct/passingreport. No native replayforpromotion.
+Sourcee1 actualproofs retained separately from finalcap/docstring-only runtime
+metadata changes. Two native tests collect; partialreleasecase mapping correctly
+refuses nativeadmission/busyqueue/nested/routes. All-routeTASK015/hosted018 remain.
 
-REMAINING nativeIMPORT proof: fixture0d3c74c preflight9546de0; manager ONEscope used
-ONCE in native-imported-core295, FAILED8aacb34/count4b2f1b3, independentlyqualified
-1a994f9. PUBLICwriteB/offline/commonrecover+SAMEreuse pass; actualTUIshowsimported
-priorcontext. No modelHTTP/ownedviews/newturn/normalfinalizer reached. Basefixture
-wrongly expected launchSIDNone when no previousdescriptor, despite actualcommon
-mapped B requested. Rawparent69/helper84/birth/boot/harness/previousnull/SIDB retained;
-16metadata15screens15rawhashes. Forcedcleanup.63981known[]/copy0beforerm0.
-See native-imported-core295-findings.md; no product defect inferred/no automaticretry.
+Four failedordinarybundles and firstIMPORT8aacb34 remainimmutable; qualification
+1a994f9 identifiedfixtureNone-vs-mappedSID mismatch. Correctedtestc305e38 preflight
+27690d2 fixedexpectedB beforelaunch fromPUBLICwrite/commonadmission, allotherproofs
+unchanged; 86fakespassed. Successful IMPORTe915981 completedremainingobjective.
+No more passedordinary/import native loops; no current native scope/runningclient.
 
-CURRENT exact SOURCEdelta c305e38 under originalreviewer preflight:
-import-launch-sid-correction.md/bindings.json. Basegetter preservesordinary
-previousSID-or-None; ImportedScenario expected B fixed from actualPUBLICwrite+
-commonadmission BEFORElaunch, refusesmissingcandidate/previousdescriptor. Other
-boot/parent/helper/birth/previous/harness guards unchanged.86fakes/Ruffformat pass,
-7actualrawSHA regression cases. Initial mutableboot fake failure retained/fixed.
-No product/fullsuite/Native0 repeat; SOURCEbindings explicitly link prior82 installed
-Native0. Manager approves ONEconditional SAMEIMPORT-only case AFTERoriginal
-failure qualification+EXACTdelta clearance. NO execution until that clearance.
+Preserve legacyclarification624ec63: optionalCHANGE004notmandatory/universalABA
+proofnotrequired. Oneownedchild/requestedSID/originalinmemoryreceipt sync+stop
+at actual childOSexit; unpairedEnd cannotadoptnewerlabel. Owner/SID/profile/
+foreground/exactinput/postpaste/Enter guards remain. NativeClaude/Codex onlyfresh
+privateUNMOUNTEDLinuxDocker/fixedmock/positivechildaudit+IPv4IPv6DNSdenial/ordinary
+consent/rejectingproxy. Never hostnativehelp/version/profile/auth orpaidinference.
 
-Current driver run-import-native.py38b054c8, basecontroller3b0b1592,
-importcontroller7defd479, importprobe797e0a1d, observer067ec8a5, wirebc06f797,
-support5cea7d4e/sourcee1/wheel45be/image456. Native2.1.295 ARMglibc binarycfb9dc13,
-Node22.19 unchanged. One importedB TUI/ONEnewUSER+<=1knownTITLE/max2fixedcalls,
-85protocol+<=5cleanupTOTAL90/audit103exec115. Explicitfile-only sourceA/canonical
-checkpoint fixture(no ownedsource/nativeprocess), PUBLICwriteB+pendingcandidate,
-actualcommonCLI recover/admit/readback/reuse; actualCore capturedhome despitewrong
-ambientprofile; ownerlessBnotFalse whileactive; orderedreceivingpriorcontext/new
-reply; native/canonicalprefix+2; normaloriginalfinalizer/postexitreuse. No ordinary
-pair/timer/receiverloop, newsourcebackend/registry/nativefact/resultpatch.
-
-Native Claude/Codex ONLY fresh private UNMOUNTED LinuxARM Docker, fixedmock,
-positivechildsyscallaudit+IPv4IPv6DNSdenial, ordinaryconsent/rejectingproxy. Never
-host native help/version/profile/history/auth, paid inference or auth/trust bypass.
-Image sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a.
-Driver default Native0; actual needs explicit --execute-native + fresh unique
-outputdirectory. Always export partial /evidence BEFORE rm; preserve ANY outcome,
-qualified omissions/knownPIDcleanup; no automatic retry. No current native running.
-
-Owner root AGENTS.md/LICENSE are modified UNSTAGED: preserve, never stage. Explicit
-git add paths only. Product commands from works/ using uv; no publish/push/merge/
-tag or current-spec changes. Probes in probes/TASK-012. Only generated __pycache__
-may remain untracked. Update task before native peer notification. Do not move
-whole task to review until all criteria and final native import/composition verified.
+Owner root AGENTS.md/LICENSE modified UNSTAGED: preserve/never touch or stage.
+Explicitgitaddpaths only. Productcommands fromworks/usinguv. ProbesTASK012 outside
+works. No publish/push/merge/tag/specchanges. Only generated__pycache__ may be
+untracked. Taskfiles sourceoftruth; updatebefore nativepeer notification.
 
 ## Historical handoff records
 

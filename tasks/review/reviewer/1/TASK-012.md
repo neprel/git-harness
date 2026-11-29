@@ -23,16 +23,16 @@ FEATURE-011 R7. Never invoke or modify host-installed Claude/local instance stat
 
 ## Acceptance criteria
 
-- [ ] Test startup/resume/clear/exit.
-- [ ] No sender inference or guessed socket protocol.
-- [ ] Native history import/resume verified.
-- [ ] Unsupported transport documented.
+- [x] Test startup/resume/clear/exit.
+- [x] No sender inference or guessed socket protocol.
+- [x] Native history import/resume verified.
+- [x] Unsupported transport documented.
 
-- [ ] Implement all common Harness methods in works/src/git_harness/harnesses/claude/adapter.py; construct hook entries in Python and selectively merge the user's settings.json. Keep native history conversion in that package. Do not ship a JSON template.
+- [x] Implement all common Harness methods in works/src/git_harness/harnesses/claude/adapter.py; construct hook entries in Python and selectively merge the user's settings.json. Keep native history conversion in that package. Do not ship a JSON template.
 
-- [ ] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
+- [x] Add unit and synthetic integration tests for all requirements implemented by this task. Use the isolated test foundation in TASK-017. Do not require real harnesses or inference for these tests.
 
-- [ ] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
+- [x] Add the pinned native acceptance tests for this harness using the loopback mock provider. Verify lifecycle, native delivery and history resume. Record any unsupported interface; do not substitute a synthetic pass for native evidence.
 
 ## Execution
 
@@ -1286,3 +1286,29 @@ verified.48focused/Ruff209/nativecollection2 pass native0. [Closure scope](../..
 Fullportable/package gates running before atomic original-reviewer submission.
 Partialnative matrix unsupportedadmission/queue/nested/routes/018 remain explicit;
 no completednative replay or whole-task selfapproval. Ownerfiles untouched.
+
+### Final verified submission to original reviewer/1
+
+Finalproductc8f219a; prior actualordinary accepted6787599 and actualIMPORT accepted
+6cce06f, sourceR1accepted2c450df. Current-runtime ordinarygate accepted80c9b4d;
+finalimportgate/pinmetadata/docs source promotion and complete composition now
+submitted. No additional completednative loops.
+
+2415 each Mac3.13/offlineLinuxARM3.12 pass,8native deselected, actualbranches
+85.5528%/85.7035%. Ruff209/format/workflows,build29distribution and8 publiccleanwheel
+checks on EACH platform pass. All82source/wheel/sdist/installedLinux bytes exact;
+wheel e979dc694c205c6a075ca90ed2ce28dc57d9da79a28619e7aa9ca4deb9820810,
+sdist b85cb1ead33e98ea658d069fc24e7ec61c0ab2040d0ab3ef7bb42c71114a101d.
+[Final verification](../../../../probes/TASK-012/final-claude-verification.json),
+[closure/traceability](../../../../probes/TASK-012/final-claude-closure.md) and gate
+AST/source binding evidence retain exact pins/provenance/current-package scope.
+Both nativecasescollect; no archivedruntime/report is an executable gate source.
+
+Limitations: verified Linuxaarch64/glibcClaude2.1.295 only; native admission/SEND
+and busy queue unsupported, common safe idle120x40 tmux fallback with busy/unsent
+refusal. Directhooks delegate no cleanup authority; originalowninghelper only.
+Nestedlayout/all12native migrationroutes/otherplatforms/hostedreleaseTASK-018 are
+not claimed. Explicitfile-only canonical fixture is not a native source server.
+Four ordinary failures and firstimport failure remain immutable/qualified. No
+paid inference/hostnative/profile access/publish/push/merge/tag. Owner rootAGENTS/
+LICENSE preserved unstaged. Acceptance remains with original independent reviewer.

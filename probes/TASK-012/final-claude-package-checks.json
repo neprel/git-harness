@@ -1,0 +1,26 @@
+[
+  {
+    "check": "lint",
+    "exit": 0
+  },
+  {
+    "check": "format",
+    "exit": 0
+  },
+  {
+    "check": "workflows",
+    "exit": 0
+  },
+  {
+    "check": "build",
+    "exit": 0
+  },
+  {
+    "check": "distribution",
+    "exit": 0
+  },
+  {
+    "check": "public-installed",
+    "exit": 0
+  }
+]

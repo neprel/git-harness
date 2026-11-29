@@ -1,0 +1,4 @@
+tests/native/test_claude.py::test_owned_core_ordinary
+tests/native/test_claude.py::test_imported_core_context
+
+2 tests collected in 0.01s

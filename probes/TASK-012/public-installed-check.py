@@ -14,15 +14,19 @@ uv = shutil.which('uv')
 assert uv
 report = {'wheel_sha256': hashlib.sha256(wheel.read_bytes()).hexdigest(), 'native_client_invocations': 0}
 payload = r'''
-import json, shlex, subprocess
+import json, platform, shlex, subprocess, sys
 from pathlib import Path
-from git_harness.harnesses.base import ConfigureRequest
+from git_harness.harnesses.base import Capability, ConfigureRequest
 from git_harness.harnesses.claude import configuration, launch
 from git_harness.harnesses.claude.adapter import Adapter
 from git_harness.invocation import installed_invocation
 import git_harness
 assert 'site-packages' in git_harness.__file__
-assert not Adapter.capabilities.supported
+verified=sys.platform=='linux' and platform.machine()=='aarch64'
+expected=frozenset({Capability.DISCOVER,Capability.PROBE,Capability.LAUNCH,Capability.READ_HISTORY,Capability.WRITE_HISTORY,Capability.CONFIGURE})
+assert Adapter.capabilities.supported==(expected if verified else frozenset())
+assert Adapter.capabilities.tested_versions==(('2.1.295',) if verified else ())
+assert Capability.SEND not in Adapter.capabilities.supported
 cwd=Path.cwd().resolve()
 path=cwd/'.claude/settings.json';path.parent.mkdir()
 user={'type':'command','command':'user-owned-command'}

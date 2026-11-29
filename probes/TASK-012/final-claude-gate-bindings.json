@@ -1,0 +1,17 @@
+{
+  "native_invocations": 0,
+  "ordinary_controller_AST_equal_after_three_private_path_substitutions": true,
+  "import_controller_AST_equal_after_sibling_module_rename": true,
+  "import_classifier_AST_exact": true,
+  "observer_bytes_exact": true,
+  "wire_shapes_exact_after_historical_metadata_removal": true,
+  "files": {
+    "works/tests/native/claude/capsule.py": "fa290dc918d7c171102aa9769eed29bd4b61907fbe060fc184650931f7685bc8",
+    "works/tests/native/claude/controller.py": "8a6ac6a8f1694dc5527fc2a6b083f2ba70785d197b9fef7473cf4195010ce0d6",
+    "works/tests/native/claude/import_capsule.py": "0098f883795fb21080f4c47e72620edd6754ebbd8dd5abb7782166e3fad3cc9e",
+    "works/tests/native/claude/import_controller.py": "3cae015db0c990f8518df718ca64abf3d4dfc29bd69fc9ee22f8080e4b78f82c",
+    "works/tests/native/claude/import_wire.json": "0c3d1e501bef4ce1cd0461eac391589524d7e06e35dcf49d56a989b176d03d68",
+    "works/tests/native/claude/owned_probe_observer.py": "067ec8a5efa08b409c9afbe8118461b9335fd02ac07a174f4afdeb3d1b5c256f",
+    "works/tests/native/claude/wire.json": "0c3d1e501bef4ce1cd0461eac391589524d7e06e35dcf49d56a989b176d03d68"
+  }
+}

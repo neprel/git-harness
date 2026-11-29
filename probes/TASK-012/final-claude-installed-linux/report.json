@@ -1,0 +1,10 @@
+{
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "wheel_sha256": "e979dc694c205c6a075ca90ed2ce28dc57d9da79a28619e7aa9ca4deb9820810",
+  "native_invocations": 0,
+  "mounts": [],
+  "network": "none",
+  "installed_checks": "{\"runtime82_exact\": true, \"installed_origin\": \"/workspace/works/.venv/lib/python3.12/site-packages/git_harness\", \"platform\": \"linux/aarch64\", \"native_invocations\": 0}\n{\"installed_origin\": \"/workspace/works/.venv/lib/python3.12/site-packages/git_harness/__init__.py\", \"checks\": 8, \"public_support_unchanged\": true, \"native_client_invocations\": 0}",
+  "result": "passed",
+  "container_removed": true
+}
