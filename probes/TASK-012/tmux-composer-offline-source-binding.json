@@ -1,0 +1,11 @@
+{
+  "native_invocations": 0,
+  "executed_native_source": "f0297c9",
+  "original_native_result": "failed",
+  "offline_only": true,
+  "files": {
+    "native-tmux-composer295.py": "978d56c7a55289b3bed695d047640ce75fbd56e135cd44b4d25f331a3c15eeaa",
+    "test_tmux_composer_source.py": "3912a5d6e540c8d6ecb587105b88a97e9e867806f5c9f17ed79cb2535e6ce0c4",
+    "tmux-composer-controller.py": "adff9545ec9aa849eeaeb3f903bd988b70096140cee7d8fb08169014547d4e9a"
+  }
+}

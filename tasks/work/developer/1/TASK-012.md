@@ -301,3 +301,11 @@ cover it. [Assessment](../../../../probes/TASK-012/composer-review/review.md).
 Allpasteflag fields EMPTY; no enabledpaste/safeadmission/adapterclaim. Source-only
 field-contract investigation before anycommonchange/newnative; no rerun authorized.
 Taskincomplete/reviewer nativeDocker0; owner files/originalfailures preserved.
+
+Source-only follow-up: pinned tmux3.3a format.c exports no bracket_paste_flag;
+-p delimiters are conditional on actual screen mode. No alias/blank-to-safe or
+common change. [Field assessment/options](../../../../probes/TASK-012/tmux-field-source-assessment.md)
+reports the shared prerequisite to manager. Corrected final list comparison and
+verified actual assertion offline against unchanged failed raw report;13 focused
+fakes pass. No native rerun or acceptance relabel. Current source binding is
+separate from executed f0297c9. Native evidence remains with original reviewer.

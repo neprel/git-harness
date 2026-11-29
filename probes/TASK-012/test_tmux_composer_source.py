@@ -159,3 +159,31 @@ def test_known_remaining_child_fails_controller_and_parent(tmp_path):
     assert code == 1 and state['known_remaining'][0]['label'] == 'tmux'
     with pytest.raises(AssertionError):
         parent_contract(tmp_path)
+
+
+def actual_final_assertion(report):
+    tree = ast.parse(SOURCE.with_name('native-tmux-composer295.py').read_text())
+    nodes = [node for node in ast.walk(tree) if isinstance(node, ast.Assert) and "report['provider_rejections']" in ast.unparse(node)]
+    assert len(nodes) == 1
+    namespace = {'report': report, 'all_http': report['all_http']}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), '<actual final assertion>', 'exec'), namespace)
+
+
+def test_corrected_final_assertion_accepts_stored_raw_zero_requests_without_relabel(tmp_path):
+    path = SOURCE.with_name('native-tmux-composer295') / 'report.json'
+    before = path.read_bytes()
+    report = json.loads(before)
+    assert report['result'] == 'failed'
+    actual_final_assertion(report)
+    assert path.read_bytes() == before and report['result'] == 'failed'
+
+
+@pytest.mark.parametrize('patch', [
+    {'provider_rejections': ['unexpected']}, {'provider_requests': 1},
+    {'all_http': [{'method': 'POST', 'path': '/v1/messages'}]},
+])
+def test_actual_final_assertion_refuses_nonzero_observation(patch):
+    report = {'provider_rejections': [], 'provider_requests': 0, 'all_http': []}
+    report.update(patch)
+    with pytest.raises(AssertionError):
+        actual_final_assertion(report)

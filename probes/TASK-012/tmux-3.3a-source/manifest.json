@@ -1,0 +1,24 @@
+{
+  "upstream_tag": "3.3a",
+  "native_invocations": 0,
+  "files": [
+    {
+      "file": "format.c",
+      "url": "https://raw.githubusercontent.com/tmux/tmux/3.3a/format.c",
+      "sha256": "8e8a9e95a8b4720baa5587c9f5f6c3b0237d5587cda871ec3e94c815b2d933ae",
+      "bytes": 111593
+    },
+    {
+      "file": "cmd-paste-buffer.c",
+      "url": "https://raw.githubusercontent.com/tmux/tmux/3.3a/cmd-paste-buffer.c",
+      "sha256": "86107fc1aa794fa5019ac510c20613c632d2fe18e70f70c45332434bcefcab33",
+      "bytes": 2913
+    },
+    {
+      "file": "tmux.1",
+      "url": "https://raw.githubusercontent.com/tmux/tmux/3.3a/tmux.1",
+      "sha256": "7b4ae9085cb014acdc5241bfe047229f69f67544380c53d51799f53a642b9217",
+      "bytes": 168478
+    }
+  ]
+}

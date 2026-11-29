@@ -73,7 +73,7 @@ try:
   assert [record['hook_event_name'] for record in report['hook_events']]==['SessionStart','SessionEnd']
   assert all(record['session_id']==native_id and record['cwd']==str(workspace.work) for record in report['hook_events'])
   report['screen_snapshots']=len(report['onboarding']['snapshots'])
-  assert report['provider_requests']==0 and report['provider_rejections']==0 and not any(r['method']=='POST' for r in all_http)
+  assert report['provider_requests']==0 and report['provider_rejections']==[] and not any(r['method']=='POST' for r in all_http)
  report['result']='passed'
 except Exception as error:report['result']='failed';report['error']=repr(error)
 finally:

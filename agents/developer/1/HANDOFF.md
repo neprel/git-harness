@@ -1842,3 +1842,10 @@ controller6states/nativeexit0/no forced/knownremaining[]/HTTP[]/copy0/rm0 are ra
 qualifiedfacts. Bracket_paste_flag EMPTYallstates, not sharedgate1; no safe
 fallback/delivery claim. probes/TASK-012/tmux-composer-native-findings.md +rawSHA12.
 No retry/newscope/productedits authorized; reportoriginalreviewer+manager.
+
+TASK012 SOURCE followup: pinned3.3a upstreamformat exportsNO bracket_paste_flag;
+paste-buffer-p conditional on actualmode. tmux-field-source-assessment.md gives
+minimalunsupported/commonprereqoptions, no guardrelax/newmechanism assumed.
+Fixedfooterlistcomparison sourceONLY; actualfinalassertion runs on unchanged
+failedraw +negativecases,13fakesPASS. Newofflinebinding separate fromexecutedf029;
+noNativeReplay/productedit. Awaitmanagerroute+originalreviewqualifiedassessment.
