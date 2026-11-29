@@ -1,0 +1,1557 @@
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+51    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+51    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=52, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=54, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+55    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+55    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+55    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+55    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+55    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+53    connect(3, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = -1 ENOENT (No such file or directory)
+56    connect(33, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = -1 ENOENT (No such file or directory)
+56    connect(33, {sa_family=AF_UNIX, sun_path="/tmp/codex-daemon-0/dc3604ea2b7c5fe4e4b8be5d71321c2b7c61e07a07573c4ce8abdccea7a5becd"}, 87) = -1 ENOENT (No such file or directory)
+53    connect(3, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+53    sendto(3, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+53    sendto(3, ""..., 143, 0, NULL, 0) = 143
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=74, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=75, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=76, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+57    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=77, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+53    sendto(3, ""..., 30, 0, NULL, 0)  = 30
+53    sendto(3, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+78    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+78    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+78    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+78    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+78    --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+82    connect(10, {sa_family=AF_UNIX, sun_path="/tmp/task011-owned/xdg_runtime_dir/bus"}, 41) = -1 ENOENT (No such file or directory)
+53    sendto(3, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+53    sendto(3, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+53    sendto(3, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+53    sendto(3, ""..., 56, 0, NULL, 0)  = 56
+57    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+53    sendto(3, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+53    sendto(3, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+53    sendto(3, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+82    connect(10, {sa_family=AF_UNIX, sun_path="/tmp/task011-owned/xdg_runtime_dir/bus"}, 41) = -1 ENOENT (No such file or directory)
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+79    connect(33, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+79    sendto(33, ""..., 151, MSG_NOSIGNAL, NULL, 0) = 151
+57    sendto(40, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+79    sendto(33, ""..., 227, MSG_NOSIGNAL, NULL, 0) = 227
+57    sendto(40, ""..., 219, MSG_NOSIGNAL, NULL, 0) = 219
+57    sendto(40, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(40, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+79    sendto(33, ""..., 30, MSG_NOSIGNAL, NULL, 0) = 30
+80    sendto(33, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+58    sendto(40, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+80    sendto(33, ""..., 130, MSG_NOSIGNAL, NULL, 0) = 130
+80    sendto(33, ""..., 116, MSG_NOSIGNAL, NULL, 0) = 116
+58    sendto(40, ""..., 96, MSG_NOSIGNAL, NULL, 0) = 96
+57    sendto(40, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+81    sendto(33, ""..., 134, MSG_NOSIGNAL, NULL, 0) = 134
+57    sendto(40, ""..., 13415, MSG_NOSIGNAL, NULL, 0) = 13415
+80    connect(34, {sa_family=AF_INET, sin_port=htons(45453), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+80    sendto(34, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+80    sendto(33, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+57    sendto(40, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+81    sendto(33, ""..., 95, MSG_NOSIGNAL, NULL, 0) = 95
+81    sendto(33, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+81    sendto(33, ""..., 121, MSG_NOSIGNAL, NULL, 0) = 121
+57    sendto(40, ""..., 237, MSG_NOSIGNAL, NULL, 0) = 237
+58    sendto(40, ""..., 14166, MSG_NOSIGNAL, NULL, 0) = 14166
+57    sendto(40, ""..., 78, MSG_NOSIGNAL, NULL, 0) = 78
+81    sendto(33, ""..., 3360, MSG_NOSIGNAL, NULL, 0) = 3360
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+80    sendto(33, ""..., 435, MSG_NOSIGNAL, NULL, 0) = 435
+57    sendto(40, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+81    sendto(33, ""..., 453, MSG_NOSIGNAL, NULL, 0) = 453
+57    sendto(40, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+81    sendto(33, ""..., 119, MSG_NOSIGNAL, NULL, 0) = 119
+81    sendto(33, ""..., 377, MSG_NOSIGNAL, NULL, 0) = 377
+81    sendto(33, ""..., 395, MSG_NOSIGNAL, NULL, 0) = 395
+80    sendto(33, ""..., 161, MSG_NOSIGNAL, NULL, 0) = 161
+57    sendto(40, ""..., 86, MSG_NOSIGNAL, NULL, 0) = 86
+57    sendto(40, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+57    sendto(40, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+95    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+95    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+95    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=98, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+57    sendto(40, ""..., 4929, MSG_NOSIGNAL, NULL, 0) = 4929
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+53    sendto(3, ""..., 120, 0, NULL, 0) = 120
+105   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=106, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+103   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=104, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+95    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=103, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+57    sendto(39, ""..., 994, MSG_NOSIGNAL, NULL, 0) = 994
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+58    sendto(40, ""..., 1466, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+57    sendto(39, ""..., 1018, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+58    <... sendto resumed>)             = 1466
+57    <... sendto resumed>)             = 1018
+58    sendto(40, ""..., 1018, MSG_NOSIGNAL, NULL, 0) = 1018
+58    sendto(40, ""..., 289, MSG_NOSIGNAL, NULL, 0) = 289
+81    sendto(33, ""..., 102, MSG_NOSIGNAL, NULL, 0) = 102
+109   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=112, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+110   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=113, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+111   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=114, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+107   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=108, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+95    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=107, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+117   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=119, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+118   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=120, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+115   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=116, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+95    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=115, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+57    sendto(39, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+53    sendto(3, ""..., 120, 0, NULL, 0) = 120
+121   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=122, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+58    sendto(39, ""..., 989, MSG_NOSIGNAL, NULL, 0) = 989
+53    sendto(3, ""..., 57, 0, NULL, 0)  = 57
+58    sendto(39, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+57    sendto(40, ""..., 4872, MSG_NOSIGNAL, NULL, 0) = 4872
+95    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=121, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+58    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=95, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+58    sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+123   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+123   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+58    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=123, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+58    sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+57    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+57    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+58    sendto(39, ""..., 988, MSG_NOSIGNAL, NULL, 0) = 988
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=125, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+126   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=127, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+126   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+126   sendto(5, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+126   sendto(5, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+126   sendto(5, ""..., 30, 0, NULL, 0)  = 30
+126   sendto(5, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 988, MSG_NOSIGNAL, NULL, 0) = 988
+126   sendto(5, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=124, si_uid=0, si_status=0, si_utime=18 /* 0.18 s */, si_stime=4 /* 0.04 s */} ---
+128   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=129, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+128   connect(3, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+128   sendto(3, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+128   sendto(3, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+128   sendto(3, ""..., 30, 0, NULL, 0)  = 30
+128   sendto(3, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 988, MSG_NOSIGNAL, NULL, 0) = 988
+128   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=128, si_uid=0, si_status=0, si_utime=40 /* 0.40 s */, si_stime=7 /* 0.07 s */} ---
+130   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=131, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+130   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+130   sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+130   sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+130   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+130   sendto(4, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 988, MSG_NOSIGNAL, NULL, 0) = 988
+130   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+130   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+130   sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+130   sendto(4, ""..., 143, 0, NULL, 0) = 143
+57    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+57    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+130   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+130   sendto(4, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 988, MSG_NOSIGNAL, NULL, 0) = 988
+130   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+130   sendto(4, ""..., 234, 0, NULL, 0) = 234
+57    sendto(40, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+58    sendto(40, ""..., 251, MSG_NOSIGNAL, NULL, 0) = 251
+57    sendto(40, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+57    sendto(39, ""..., 217, MSG_NOSIGNAL, NULL, 0) = 217
+58    sendto(40, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+58    sendto(40, ""..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+57    sendto(39, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+58    sendto(40, ""..., 388, MSG_NOSIGNAL, NULL, 0) = 388
+57    sendto(40, ""..., 392, MSG_NOSIGNAL, NULL, 0) = 392
+81    sendto(33, ""..., 136, MSG_NOSIGNAL, NULL, 0) = 136
+58    sendto(40, ""..., 12505, MSG_NOSIGNAL, NULL, 0) = 12505
+81    sendto(33, ""..., 1558, MSG_NOSIGNAL, NULL, 0) = 1558
+57    sendto(40, ""..., 1185, MSG_NOSIGNAL, NULL, 0) = 1185
+57    sendto(40, ""..., 797, MSG_NOSIGNAL, NULL, 0) = 797
+58    connect(39, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+80    sendto(33, ""..., 1335, MSG_NOSIGNAL, NULL, 0) = 1335
+57    sendto(40, ""..., 315, MSG_NOSIGNAL, NULL, 0) = 315
+57    sendto(40, ""..., 251, MSG_NOSIGNAL, NULL, 0) = 251
+57    sendto(40, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+57    sendto(40, ""..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=130, si_uid=0, si_status=0, si_utime=62 /* 0.62 s */, si_stime=12 /* 0.12 s */} ---
+57    sendto(40, ""..., 774, MSG_NOSIGNAL, NULL, 0) = 774
+57    sendto(40, ""..., 778, MSG_NOSIGNAL, NULL, 0) = 778
+57    sendto(40, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+57    sendto(40, ""..., 228, MSG_NOSIGNAL, NULL, 0) = 228
+58    sendto(40, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(40, ""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+57    sendto(40, ""..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+57    connect(39, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+57    sendto(40, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+57    sendto(40, ""..., 243, MSG_NOSIGNAL, NULL, 0) = 243
+57    sendto(40, ""..., 358, MSG_NOSIGNAL, NULL, 0) = 358
+57    sendto(40, ""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+57    sendto(40, ""..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+57    sendto(40, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+57    sendto(40, ""..., 508, MSG_NOSIGNAL, NULL, 0) = 508
+80    sendto(33, ""..., 177, MSG_NOSIGNAL, NULL, 0) = 177
+58    sendto(40, ""..., 115, MSG_NOSIGNAL, NULL, 0) = 115
+81    sendto(33, ""..., 98, MSG_NOSIGNAL, NULL, 0) = 98
+57    sendto(40, ""..., 1098, MSG_NOSIGNAL, NULL, 0) = 1098
+80    sendto(33, ""..., 136, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+58    sendto(40, ""..., 272, MSG_NOSIGNAL, NULL, 0) = 272
+58    sendto(40, ""..., 152, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+80    <... sendto resumed>)             = 136
+58    <... sendto resumed>)             = 152
+58    sendto(40, ""..., 494, MSG_NOSIGNAL, NULL, 0) = 494
+58    sendto(40, ""..., 22, MSG_NOSIGNAL, NULL, 0) = 22
+58    sendto(40, ""..., 163, MSG_NOSIGNAL, NULL, 0) = 163
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+58    sendto(39, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+146   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=147, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+146   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+146   sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+146   sendto(4, ""..., 143, 0, NULL, 0) = 143
+57    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+57    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+146   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+146   sendto(4, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+146   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+57    sendto(39, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+146   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+146   sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+146   sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+146   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+146   sendto(4, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+146   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+146   sendto(4, ""..., 234, 0, NULL, 0) = 234
+58    sendto(40, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+58    sendto(40, ""..., 251, MSG_NOSIGNAL, NULL, 0) = 251
+57    sendto(40, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+58    sendto(39, ""..., 217, MSG_NOSIGNAL, NULL, 0) = 217
+58    sendto(40, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+58    sendto(40, ""..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+57    sendto(39, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+57    sendto(40, ""..., 388, MSG_NOSIGNAL, NULL, 0) = 388
+57    sendto(40, ""..., 392, MSG_NOSIGNAL, NULL, 0) = 392
+58    connect(54, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=146, si_uid=0, si_status=0, si_utime=63 /* 0.63 s */, si_stime=10 /* 0.10 s */} ---
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+58    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+58    sendto(39, ""..., 1169, MSG_NOSIGNAL, NULL, 0) = 1169
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+150   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=151, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+150   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+150   sendto(4, ""..., 151, 0, NULL, 0) = 151
+58    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+150   sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+150   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+150   sendto(4, ""..., 119, 0, NULL, 0) = 119
+58    sendto(39, ""..., 1169, MSG_NOSIGNAL, NULL, 0) = 1169
+150   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+150   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+150   sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+150   sendto(4, ""..., 143, 0, NULL, 0) = 143
+57    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+57    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+150   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+150   sendto(4, ""..., 119, 0, NULL, 0) = 119
+58    sendto(39, ""..., 1169, MSG_NOSIGNAL, NULL, 0) = 1169
+150   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+150   sendto(4, ""..., 236, 0, NULL, 0) = 236
+58    sendto(39, ""..., 219, MSG_NOSIGNAL, NULL, 0) = 219
+57    sendto(40, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=150, si_uid=0, si_status=0, si_utime=66 /* 0.66 s */, si_stime=8 /* 0.08 s */} ---
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(39, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(39, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(39, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(39, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+57    sendto(39, ""..., 1169, MSG_NOSIGNAL, NULL, 0) = 1169
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(39, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 239, 0, NULL, 0) = 239
+49    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(5, ""..., 151, 0, NULL, 0) = 151
+57    sendto(55, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+58    sendto(39, ""..., 222, MSG_NOSIGNAL, NULL, 0) = -1 EPIPE (Broken pipe)
+58    sendto(40, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+49    sendto(5, ""..., 143, 0, NULL, 0) = 143
+57    sendto(55, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+57    sendto(55, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(55, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(5, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(5, ""..., 104, 0, NULL, 0) = 104
+58    sendto(55, ""..., 407, MSG_NOSIGNAL, NULL, 0) = 407
+58    sendto(40, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+58    sendto(40, ""..., 228, MSG_NOSIGNAL, NULL, 0) = 228
+57    sendto(40, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(40, ""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+57    sendto(40, ""..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+57    sendto(40, ""..., 272, MSG_NOSIGNAL, NULL, 0) = 272
+57    sendto(40, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+57    sendto(40, ""..., 495, MSG_NOSIGNAL, NULL, 0) = 495
+57    sendto(40, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+57    sendto(40, ""..., 251, MSG_NOSIGNAL, NULL, 0) = 251
+57    sendto(40, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+57    sendto(40, ""..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+58    sendto(40, ""..., 390, MSG_NOSIGNAL, NULL, 0) = 390
+58    sendto(40, ""..., 394, MSG_NOSIGNAL, NULL, 0) = 394
+57    connect(55, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+57    sendto(40, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+57    sendto(40, ""..., 230, MSG_NOSIGNAL, NULL, 0) = 230
+57    sendto(40, ""..., 345, MSG_NOSIGNAL, NULL, 0) = 345
+57    sendto(40, ""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+57    sendto(40, ""..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+58    sendto(55, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+57    sendto(40, ""..., 272, MSG_NOSIGNAL, NULL, 0) = 272
+57    sendto(40, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+57    sendto(40, ""..., 496, MSG_NOSIGNAL, NULL, 0) = 496
+57    sendto(40, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+57    sendto(40, ""..., 251, MSG_NOSIGNAL, NULL, 0) = 251
+57    sendto(40, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+57    sendto(40, ""..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(55, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(55, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(55, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+58    sendto(40, ""..., 393, MSG_NOSIGNAL, NULL, 0) = 393
+58    sendto(55, ""..., 1169, MSG_NOSIGNAL, NULL, 0) = 1169
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(55, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+57    sendto(40, ""..., 397, MSG_NOSIGNAL, NULL, 0) = 397
+57    connect(56, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+57    sendto(40, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+57    sendto(40, ""..., 233, MSG_NOSIGNAL, NULL, 0) = 233
+57    sendto(40, ""..., 348, MSG_NOSIGNAL, NULL, 0) = 348
+57    sendto(40, ""..., 492, MSG_NOSIGNAL, NULL, 0) = 492
+57    sendto(40, ""..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+58    sendto(55, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+57    sendto(40, ""..., 272, MSG_NOSIGNAL, NULL, 0) = 272
+57    sendto(40, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+57    sendto(40, ""..., 499, MSG_NOSIGNAL, NULL, 0) = 499
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(55, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+57    sendto(55, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+57    sendto(55, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+57    sendto(55, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+58    sendto(55, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(55, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+58    sendto(55, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(55, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(55, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(55, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(55, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+58    sendto(55, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(55, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-d5yjc76w/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+57    sendto(55, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+58    sendto(55, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+58    sendto(55, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+58    sendto(55, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+57    sendto(55, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+58    sendto(55, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+58    sendto(55, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+158   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=159, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=158, si_uid=0, si_status=0, si_utime=20 /* 0.20 s */, si_stime=5 /* 0.05 s */} ---
+80    sendto(33, ""..., 105, MSG_NOSIGNAL, NULL, 0) = 105
+58    sendto(40, ""..., 45, MSG_NOSIGNAL, NULL, 0) = 45
+81    sendto(33, ""..., 6, MSG_NOSIGNAL, NULL, 0) = 6
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=78, si_uid=0, si_status=0, si_utime=15 /* 0.15 s */, si_stime=5 /* 0.05 s */} ---
+55    --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=53, si_uid=0} ---
+55    sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=55, si_uid=0, si_status=0, si_utime=22 /* 0.22 s */, si_stime=22 /* 0.22 s */} ---
+126   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=53, si_uid=0} ---
+51    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=53, si_uid=0, si_status=0, si_utime=58 /* 0.58 s */, si_stime=9 /* 0.09 s */} ---
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=51, si_uid=0, si_status=0, si_utime=20 /* 0.20 s */, si_stime=3 /* 0.03 s */} ---
+160   --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+160   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=161, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+162   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=163, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+164   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+164   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+164   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+164   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+164   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+165   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-ozte7o19/control.sock"}, 38) = -1 ENOENT (No such file or directory)
+165   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/codex-daemon-0/05c4858c43919d81d94eb4f2c6c319c050a5947f7ef78392e0c73716319f4ca1"}, 87) = -1 ENOENT (No such file or directory)
+162   connect(3, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-ozte7o19/control.sock"}, 38) = 0
+162   sendto(3, ""..., 151, 0, NULL, 0) = 151
+167   sendto(32, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+162   sendto(3, ""..., 143, 0, NULL, 0) = 143
+164   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=183, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+166   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=184, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+164   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=185, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+164   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=186, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+167   sendto(32, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+167   sendto(32, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+167   sendto(32, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+162   sendto(3, ""..., 30, 0, NULL, 0)  = 30
+162   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+187   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+187   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+187   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+187   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+187   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+191   connect(10, {sa_family=AF_UNIX, sun_path="/tmp/task011-owned/xdg_runtime_dir/bus"}, 41) = -1 ENOENT (No such file or directory)
+162   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+166   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+162   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+162   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+162   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+162   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+162   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+162   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+166   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+166   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+188   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-ozte7o19/control.sock"}, 38) = 0
+188   sendto(31, ""..., 151, MSG_NOSIGNAL, NULL, 0) = 151
+166   sendto(38, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+188   sendto(31, ""..., 227, MSG_NOSIGNAL, NULL, 0) = 227
+167   sendto(38, ""..., 219, MSG_NOSIGNAL, NULL, 0) = 219
+167   sendto(38, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+167   sendto(38, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+188   sendto(31, ""..., 30, MSG_NOSIGNAL, NULL, 0) = 30
+189   sendto(31, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+166   sendto(38, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+190   sendto(31, ""..., 144, MSG_NOSIGNAL, NULL, 0) = 144
+190   sendto(31, ""..., 116, MSG_NOSIGNAL, NULL, 0) = 116
+167   sendto(38, ""..., 96, MSG_NOSIGNAL, NULL, 0) = 96
+167   sendto(38, ""..., 328, MSG_NOSIGNAL, NULL, 0) = 328
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+189   sendto(31, ""..., 134, MSG_NOSIGNAL, NULL, 0) = 134
+167   sendto(38, ""..., 13415, MSG_NOSIGNAL, NULL, 0) = 13415
+190   sendto(31, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+167   sendto(38, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+189   sendto(31, ""..., 95, MSG_NOSIGNAL, NULL, 0) = 95
+189   sendto(31, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+189   sendto(31, ""..., 121, MSG_NOSIGNAL, NULL, 0) = 121
+166   sendto(38, ""..., 237, MSG_NOSIGNAL, NULL, 0) = 237
+167   sendto(38, ""..., 14166, MSG_NOSIGNAL, NULL, 0) = 14166
+189   connect(34, {sa_family=AF_INET, sin_port=htons(45453), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+189   sendto(34, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+166   sendto(38, ""..., 78, MSG_NOSIGNAL, NULL, 0) = 78
+189   sendto(31, ""..., 3360, MSG_NOSIGNAL, NULL, 0) = 3360
+190   sendto(31, ""..., 435, MSG_NOSIGNAL, NULL, 0) = 435
+167   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+189   sendto(31, ""..., 453, MSG_NOSIGNAL, NULL, 0) = 453
+166   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+189   sendto(31, ""..., 119, MSG_NOSIGNAL, NULL, 0) = 119
+189   sendto(31, ""..., 173, MSG_NOSIGNAL, NULL, 0) = 173
+166   sendto(38, ""..., 86, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+189   sendto(31, ""..., 377, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+166   <... sendto resumed>)             = 86
+189   <... sendto resumed>)             = 377
+189   sendto(31, ""..., 395, MSG_NOSIGNAL, NULL, 0) = 395
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+166   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+166   sendto(38, ""..., 1188, MSG_NOSIGNAL, NULL, 0) = 1188
+166   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+190   sendto(31, ""..., 137, MSG_NOSIGNAL, NULL, 0) = 137
+206   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+206   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+166   sendto(38, ""..., 1085, MSG_NOSIGNAL, NULL, 0) = 1085
+190   sendto(31, ""..., 205, MSG_NOSIGNAL, NULL, 0) = 205
+206   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=208, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+166   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+166   sendto(38, ""..., 4941, MSG_NOSIGNAL, NULL, 0) = 4941
+166   sendto(38, ""..., 951, MSG_NOSIGNAL, NULL, 0) = 951
+216   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=218, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+214   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=215, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+206   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=214, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+166   sendto(32, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+162   sendto(3, ""..., 120, 0, NULL, 0) = 120
+167   sendto(32, ""..., 1054, MSG_NOSIGNAL, NULL, 0) = 1054
+167   sendto(38, ""..., 1491, MSG_NOSIGNAL, NULL, 0) = 1491
+167   sendto(38, ""..., 1054, MSG_NOSIGNAL, NULL, 0) = 1054
+167   sendto(38, ""..., 289, MSG_NOSIGNAL, NULL, 0) = 289
+166   sendto(32, ""..., 1025, MSG_NOSIGNAL, NULL, 0) = 1025
+221   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=224, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+190   sendto(31, ""..., 114, MSG_NOSIGNAL, NULL, 0) = 114
+222   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=226, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+223   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=225, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+162   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+167   sendto(32, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+219   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=220, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+206   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=219, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+229   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=231, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+230   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=232, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+227   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=228, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+206   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=227, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+233   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=234, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+167   sendto(38, ""..., 4884, MSG_NOSIGNAL, NULL, 0) = 4884
+206   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=233, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+166   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=206, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+166   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+235   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+235   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+167   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=235, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+167   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-ozte7o19/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+166   sendto(32, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+167   sendto(32, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+167   sendto(32, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+167   sendto(32, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+166   sendto(32, ""..., 1024, MSG_NOSIGNAL, NULL, 0) = 1024
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+236   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=237, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+238   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=239, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+238   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-ozte7o19/control.sock"}, 38) = 0
+238   sendto(5, ""..., 151, 0, NULL, 0) = 151
+166   sendto(32, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+238   sendto(5, ""..., 143, 0, NULL, 0) = 143
+166   sendto(32, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+166   sendto(32, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+166   sendto(32, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+238   sendto(5, ""..., 30, 0, NULL, 0)  = 30
+238   sendto(5, ""..., 119, 0, NULL, 0) = 119
+167   sendto(32, ""..., 1024, MSG_NOSIGNAL, NULL, 0) = 1024
+238   sendto(5, ""..., 56, 0, NULL, 0)  = 56
+167   sendto(32, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=236, si_uid=0, si_status=0, si_utime=19 /* 0.19 s */, si_stime=3 /* 0.03 s */} ---
+189   sendto(31, ""..., 6, MSG_NOSIGNAL, NULL, 0) = 6
+162   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=187, si_uid=0, si_status=0, si_utime=11 /* 0.11 s */, si_stime=3 /* 0.03 s */} ---
+164   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=162, si_uid=0} ---
+164   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+162   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=164, si_uid=0, si_status=0, si_utime=4 /* 0.04 s */, si_stime=6 /* 0.06 s */} ---
+238   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=162, si_uid=0} ---
+160   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=162, si_uid=0, si_status=5, si_utime=59 /* 0.59 s */, si_stime=9 /* 0.09 s */} ---
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=160, si_uid=0, si_status=5, si_utime=21 /* 0.21 s */, si_stime=5 /* 0.05 s */} ---
+240   --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+240   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=241, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+242   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=243, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+244   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+244   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+244   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+244   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+244   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+245   connect(30, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = -1 ENOENT (No such file or directory)
+245   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/codex-daemon-0/2c1b8376199e71477c51eb6c8606136899ec642a5a220d519bb1ceeda7c54e64"}, 87) = -1 ENOENT (No such file or directory)
+242   connect(3, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+242   sendto(3, ""..., 151, 0, NULL, 0) = 151
+246   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+242   sendto(3, ""..., 143, 0, NULL, 0) = 143
+244   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=261, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+244   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=262, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+244   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=263, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+247   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=264, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+246   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+246   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+246   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+242   sendto(3, ""..., 30, 0, NULL, 0)  = 30
+242   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+265   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+265   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+265   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+265   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+265   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+269   connect(10, {sa_family=AF_UNIX, sun_path="/tmp/task011-owned/xdg_runtime_dir/bus"}, 41) = -1 ENOENT (No such file or directory)
+242   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+242   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+242   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+242   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+242   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+242   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+246   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+242   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+246   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+246   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+246   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+266   connect(32, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+266   sendto(32, ""..., 151, MSG_NOSIGNAL, NULL, 0) = 151
+246   sendto(38, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+266   sendto(32, ""..., 227, MSG_NOSIGNAL, NULL, 0) = 227
+246   sendto(38, ""..., 219, MSG_NOSIGNAL, NULL, 0) = 219
+246   sendto(38, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+246   sendto(38, ""..., 209, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+266   sendto(32, ""..., 30, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+246   <... sendto resumed>)             = 209
+266   <... sendto resumed>)             = 30
+268   sendto(32, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+246   sendto(38, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+268   sendto(32, ""..., 98, MSG_NOSIGNAL, NULL, 0) = 98
+247   sendto(38, ""..., 1048, MSG_NOSIGNAL, NULL, 0) = 1048
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+267   sendto(32, ""..., 98, MSG_NOSIGNAL, NULL, 0) = 98
+246   sendto(38, ""..., 1048, MSG_NOSIGNAL, NULL, 0) = 1048
+268   sendto(32, ""..., 95, MSG_NOSIGNAL, NULL, 0) = 95
+268   sendto(32, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+268   sendto(32, ""..., 121, MSG_NOSIGNAL, NULL, 0) = 121
+268   sendto(32, ""..., 130, MSG_NOSIGNAL, NULL, 0) = 130
+268   sendto(32, ""..., 116, MSG_NOSIGNAL, NULL, 0) = 116
+247   sendto(38, ""..., 237, MSG_NOSIGNAL, NULL, 0) = 237
+247   sendto(38, ""..., 14166, MSG_NOSIGNAL, NULL, 0) = 14166
+246   sendto(38, ""..., 96, MSG_NOSIGNAL, NULL, 0) = 96
+246   sendto(38, ""..., 78, MSG_NOSIGNAL, NULL, 0) = 78
+246   sendto(38, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+246   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+267   sendto(32, ""..., 414, MSG_NOSIGNAL, NULL, 0) = 414
+267   connect(34, {sa_family=AF_INET, sin_port=htons(45453), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+268   sendto(34, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+285   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+285   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+285   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=286, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+291   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=292, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+289   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=290, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+285   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=289, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+297   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=300, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+298   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=301, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+299   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=302, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+295   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=296, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+285   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=295, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+306   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=309, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+307   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=308, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+304   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=305, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+285   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=304, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+247   sendto(37, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+242   sendto(3, ""..., 120, 0, NULL, 0) = 120
+310   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=311, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+247   sendto(38, ""..., 289, MSG_NOSIGNAL, NULL, 0) = 289
+247   sendto(38, ""..., 152, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+246   sendto(37, ""..., 152, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+247   <... sendto resumed>)             = 152
+246   <... sendto resumed>)             = 152
+247   sendto(38, ""..., 1949, MSG_NOSIGNAL, NULL, 0) = 1949
+247   sendto(38, ""..., 492, MSG_NOSIGNAL, NULL, 0) = 492
+268   sendto(32, ""..., 315, MSG_NOSIGNAL, NULL, 0) = 315
+247   sendto(38, ""..., 123, MSG_NOSIGNAL, NULL, 0) = 123
+246   sendto(37, ""..., 123, MSG_NOSIGNAL, NULL, 0) = 123
+246   sendto(38, ""..., 1140, MSG_NOSIGNAL, NULL, 0) = 1140
+267   sendto(32, ""..., 325, MSG_NOSIGNAL, NULL, 0) = 325
+247   sendto(38, ""..., 2463, MSG_NOSIGNAL, NULL, 0) = 2463
+246   sendto(37, ""..., 1151, MSG_NOSIGNAL, NULL, 0) = 1151
+285   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=310, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+247   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=285, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+247   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+242   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+246   sendto(37, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+267   sendto(32, ""..., 435, MSG_NOSIGNAL, NULL, 0) = 435
+246   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+267   sendto(32, ""..., 453, MSG_NOSIGNAL, NULL, 0) = 453
+246   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+268   sendto(32, ""..., 119, MSG_NOSIGNAL, NULL, 0) = 119
+268   sendto(32, ""..., 377, MSG_NOSIGNAL, NULL, 0) = 377
+268   sendto(32, ""..., 395, MSG_NOSIGNAL, NULL, 0) = 395
+246   sendto(38, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+267   sendto(32, ""..., 102, MSG_NOSIGNAL, NULL, 0) = 102
+247   sendto(38, ""..., 33, MSG_NOSIGNAL, NULL, 0) = 33
+314   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+314   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+267   sendto(32, ""..., 103, MSG_NOSIGNAL, NULL, 0) = 103
+267   sendto(32, ""..., 161, MSG_NOSIGNAL, NULL, 0) = 161
+246   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+315   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=314, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+315   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+246   sendto(38, ""..., 1290, MSG_NOSIGNAL, NULL, 0) = 1290
+268   sendto(32, ""..., 137, MSG_NOSIGNAL, NULL, 0) = 137
+247   sendto(38, ""..., 1187, MSG_NOSIGNAL, NULL, 0) = 1187
+268   sendto(32, ""..., 205, MSG_NOSIGNAL, NULL, 0) = 205
+247   sendto(38, ""..., 951, MSG_NOSIGNAL, NULL, 0) = 951
+246   sendto(38, ""..., 4929, MSG_NOSIGNAL, NULL, 0) = 4929
+247   sendto(38, ""..., 4873, MSG_NOSIGNAL, NULL, 0) = 4873
+242   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+242   sendto(5, ""..., 151, 0, NULL, 0) = 151
+246   sendto(52, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+242   sendto(5, ""..., 143, 0, NULL, 0) = 143
+246   sendto(52, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+246   sendto(52, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+246   sendto(52, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+242   sendto(5, ""..., 30, 0, NULL, 0)  = 30
+242   sendto(5, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(52, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+242   sendto(5, ""..., 119, 0, NULL, 0) = 119
+246   sendto(52, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+242   sendto(5, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(52, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+242   sendto(5, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(52, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+242   sendto(5, ""..., 119, 0, NULL, 0) = 119
+246   sendto(52, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+242   sendto(5, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(52, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+246   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+247   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+247   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+247   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+246   sendto(37, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+246   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+316   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=317, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+318   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=319, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+318   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+318   sendto(5, ""..., 151, 0, NULL, 0) = 151
+247   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+318   sendto(5, ""..., 143, 0, NULL, 0) = 143
+246   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+246   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+246   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+318   sendto(5, ""..., 30, 0, NULL, 0)  = 30
+318   sendto(5, ""..., 119, 0, NULL, 0) = 119
+247   sendto(37, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+318   sendto(5, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=316, si_uid=0, si_status=0, si_utime=18 /* 0.18 s */, si_stime=4 /* 0.04 s */} ---
+320   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=321, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+320   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+320   sendto(4, ""..., 151, 0, NULL, 0) = 151
+247   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+320   sendto(4, ""..., 143, 0, NULL, 0) = 143
+247   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+247   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+247   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+320   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+320   sendto(4, ""..., 119, 0, NULL, 0) = 119
+247   sendto(37, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+320   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+320   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+320   sendto(4, ""..., 151, 0, NULL, 0) = 151
+246   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+320   sendto(4, ""..., 143, 0, NULL, 0) = 143
+246   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+246   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+246   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+320   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+320   sendto(4, ""..., 119, 0, NULL, 0) = 119
+246   sendto(37, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+320   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+320   sendto(4, ""..., 236, 0, NULL, 0) = 236
+247   sendto(38, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+247   sendto(38, ""..., 251, MSG_NOSIGNAL, NULL, 0) = 251
+246   sendto(38, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+246   sendto(37, ""..., 219, MSG_NOSIGNAL, NULL, 0) = 219
+247   sendto(38, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+247   sendto(38, ""..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+247   sendto(37, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+247   sendto(38, ""..., 390, MSG_NOSIGNAL, NULL, 0) = 390
+246   sendto(38, ""..., 394, MSG_NOSIGNAL, NULL, 0) = 394
+246   connect(54, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+247   sendto(38, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+247   sendto(38, ""..., 230, MSG_NOSIGNAL, NULL, 0) = 230
+247   sendto(38, ""..., 345, MSG_NOSIGNAL, NULL, 0) = 345
+246   sendto(38, ""..., 492, MSG_NOSIGNAL, NULL, 0) = 492
+246   sendto(38, ""..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+247   sendto(37, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+247   sendto(38, ""..., 272, MSG_NOSIGNAL, NULL, 0) = 272
+247   sendto(38, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+247   sendto(38, ""..., 496, MSG_NOSIGNAL, NULL, 0) = 496
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=320, si_uid=0, si_status=0, si_utime=64 /* 0.64 s */, si_stime=11 /* 0.11 s */} ---
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+246   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+247   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+247   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+247   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+247   sendto(37, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-yem2_9an/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+246   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+247   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+247   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+247   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+247   sendto(37, ""..., 1150, MSG_NOSIGNAL, NULL, 0) = 1150
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+247   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+247   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+267   sendto(32, ""..., 106, MSG_NOSIGNAL, NULL, 0) = 106
+247   sendto(38, ""..., 46, MSG_NOSIGNAL, NULL, 0) = 46
+268   sendto(32, ""..., 6, MSG_NOSIGNAL, NULL, 0) = 6
+242   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=265, si_uid=0, si_status=0, si_utime=4 /* 0.04 s */, si_stime=5 /* 0.05 s */} ---
+244   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=242, si_uid=0} ---
+244   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+242   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=244, si_uid=0, si_status=0, si_utime=10 /* 0.10 s */, si_stime=12 /* 0.12 s */} ---
+318   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=242, si_uid=0} ---
+240   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=242, si_uid=0, si_status=0, si_utime=89 /* 0.89 s */, si_stime=19 /* 0.19 s */} ---
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=240, si_uid=0, si_status=0, si_utime=36 /* 0.36 s */, si_stime=14 /* 0.14 s */} ---
+325   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+325   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+325   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+325   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+325   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+326   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-import-l5wb19h1/control.sock"}, 45) = -1 ENOENT (No such file or directory)
+326   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/codex-daemon-0/2a8bb7b676f306a9bb09213372e0a51ab20b5da17d68a4de047b5074a195b63a"}, 87) = -1 ENOENT (No such file or directory)
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-import-l5wb19h1/control.sock"}, 45) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+327   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+325   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=341, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+325   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=342, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+325   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=343, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+325   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=344, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+328   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+328   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+328   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 102, 0, NULL, 0) = 102
+328   sendto(37, ""..., 12451, MSG_NOSIGNAL, NULL, 0) = 12451
+328   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=49, si_uid=0} ---
+328   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=325, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=2 /* 0.02 s */} ---
+345   --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+345   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=346, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+347   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=348, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+349   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+349   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+349   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+349   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+349   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+350   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = -1 ENOENT (No such file or directory)
+350   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/codex-daemon-0/ba3d23516dbf00386cbc2a71bc454ca13e915b489458eb818e72d62c4c121daf"}, 87) = -1 ENOENT (No such file or directory)
+347   connect(3, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+347   sendto(3, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+347   sendto(3, ""..., 143, 0, NULL, 0) = 143
+349   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=365, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+352   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=366, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+349   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=367, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+352   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=368, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+347   sendto(3, ""..., 30, 0, NULL, 0)  = 30
+347   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+369   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba40} ---
+369   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba10} ---
+369   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba28} ---
+369   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8eba30} ---
+369   --- SIGILL {si_signo=SIGILL, si_code=ILL_ILLOPC, si_addr=0xc8ebb24} ---
+373   connect(10, {sa_family=AF_UNIX, sun_path="/tmp/task011-owned/xdg_runtime_dir/bus"}, 41) = -1 ENOENT (No such file or directory)
+347   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+347   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+351   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+347   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+347   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+347   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+347   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+347   sendto(3, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+352   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+351   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+351   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+352   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+351   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+352   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+352   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+370   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+370   sendto(31, ""..., 151, MSG_NOSIGNAL, NULL, 0) = 151
+351   sendto(38, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+370   sendto(31, ""..., 227, MSG_NOSIGNAL, NULL, 0) = 227
+351   sendto(38, ""..., 219, MSG_NOSIGNAL, NULL, 0) = 219
+351   sendto(38, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+351   sendto(38, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+370   sendto(31, ""..., 30, MSG_NOSIGNAL, NULL, 0) = 30
+372   sendto(31, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+351   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+351   sendto(38, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+371   sendto(31, ""..., 98, MSG_NOSIGNAL, NULL, 0) = 98
+352   sendto(38, ""..., 958, MSG_NOSIGNAL, NULL, 0) = 958
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+352   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+372   sendto(31, ""..., 98, MSG_NOSIGNAL, NULL, 0) = 98
+351   sendto(38, ""..., 958, MSG_NOSIGNAL, NULL, 0) = 958
+371   sendto(31, ""..., 95, MSG_NOSIGNAL, NULL, 0) = 95
+371   sendto(31, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+371   sendto(31, ""..., 121, MSG_NOSIGNAL, NULL, 0) = 121
+371   sendto(31, ""..., 130, MSG_NOSIGNAL, NULL, 0) = 130
+371   sendto(31, ""..., 116, MSG_NOSIGNAL, NULL, 0) = 116
+351   sendto(38, ""..., 237, MSG_NOSIGNAL, NULL, 0) = 237
+351   sendto(38, ""..., 14166, MSG_NOSIGNAL, NULL, 0) = 14166
+352   sendto(38, ""..., 78, MSG_NOSIGNAL, NULL, 0) = 78
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+351   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+351   sendto(38, ""..., 96, MSG_NOSIGNAL, NULL, 0) = 96
+351   sendto(38, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+372   connect(34, {sa_family=AF_INET, sin_port=htons(45453), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+372   sendto(34, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+372   sendto(31, ""..., 414, MSG_NOSIGNAL, NULL, 0) = 414
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+351   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+351   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+389   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+389   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+389   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=390, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+352   sendto(37, ""..., 50, MSG_NOSIGNAL, NULL, 0) = 50
+395   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=396, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+393   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=394, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+389   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=393, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+400   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=403, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+401   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=404, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+402   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=405, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+398   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=399, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+389   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=398, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+351   sendto(37, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+347   sendto(3, ""..., 120, 0, NULL, 0) = 120
+408   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=411, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+409   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=410, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+406   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=407, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+389   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=406, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+351   sendto(38, ""..., 289, MSG_NOSIGNAL, NULL, 0) = 289
+412   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=413, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+352   sendto(38, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+352   sendto(37, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+352   sendto(38, ""..., 1657, MSG_NOSIGNAL, NULL, 0) = 1657
+351   sendto(38, ""..., 123, MSG_NOSIGNAL, NULL, 0) = 123
+372   sendto(31, ""..., 118, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+352   sendto(37, ""..., 123, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+372   <... sendto resumed>)             = 118
+352   <... sendto resumed>)             = 123
+351   sendto(37, ""..., 1072, MSG_NOSIGNAL, NULL, 0) = 1072
+347   sendto(3, ""..., 57, 0, NULL, 0)  = 57
+352   sendto(37, ""..., 88, MSG_NOSIGNAL, NULL, 0) = 88
+389   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=412, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+391   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=389, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+391   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+416   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+416   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+351   sendto(38, ""..., 3191, MSG_NOSIGNAL, NULL, 0) = 3191
+352   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=416, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+352   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+371   sendto(31, ""..., 435, MSG_NOSIGNAL, NULL, 0) = 435
+351   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+371   sendto(31, ""..., 453, MSG_NOSIGNAL, NULL, 0) = 453
+352   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+371   sendto(31, ""..., 102, MSG_NOSIGNAL, NULL, 0) = 102
+371   sendto(31, ""..., 119, MSG_NOSIGNAL, NULL, 0) = 119
+371   sendto(31, ""..., 377, MSG_NOSIGNAL, NULL, 0) = 377
+371   sendto(31, ""..., 395, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+352   sendto(38, ""..., 124, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+371   <... sendto resumed>)             = 395
+352   <... sendto resumed>)             = 124
+351   sendto(38, ""..., 33, MSG_NOSIGNAL, NULL, 0) = 33
+371   sendto(31, ""..., 102, MSG_NOSIGNAL, NULL, 0) = 102
+371   sendto(31, ""..., 161, MSG_NOSIGNAL, NULL, 0) = 161
+352   sendto(38, ""..., 125, MSG_NOSIGNAL, NULL, 0) = 125
+351   sendto(38, ""..., 2254, MSG_NOSIGNAL, NULL, 0) = 2254
+372   sendto(31, ""..., 137, MSG_NOSIGNAL, NULL, 0) = 137
+372   sendto(31, ""..., 137, MSG_NOSIGNAL, NULL, 0) = 137
+352   sendto(38, ""..., 1085, MSG_NOSIGNAL, NULL, 0) = 1085
+371   sendto(31, ""..., 205, MSG_NOSIGNAL, NULL, 0) = 205
+352   sendto(38, ""..., 1108, MSG_NOSIGNAL, NULL, 0) = 1108
+371   sendto(31, ""..., 205, MSG_NOSIGNAL, NULL, 0) = 205
+352   sendto(38, ""..., 945, MSG_NOSIGNAL, NULL, 0) = 945
+352   sendto(38, ""..., 636, MSG_NOSIGNAL, NULL, 0) = 636
+351   sendto(38, ""..., 4929, MSG_NOSIGNAL, NULL, 0) = 4929
+352   sendto(38, ""..., 4872, MSG_NOSIGNAL, NULL, 0) = 4872
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+352   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1071, MSG_NOSIGNAL, NULL, 0) = 1071
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+425   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=426, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+427   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=428, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+427   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+427   sendto(5, ""..., 151, 0, NULL, 0) = 151
+352   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+427   sendto(5, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+427   sendto(5, ""..., 30, 0, NULL, 0)  = 30
+427   sendto(5, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1071, MSG_NOSIGNAL, NULL, 0) = 1071
+427   sendto(5, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=425, si_uid=0, si_status=0, si_utime=19 /* 0.19 s */, si_stime=3 /* 0.03 s */} ---
+429   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=430, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+429   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+429   sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+429   sendto(4, ""..., 143, 0, NULL, 0) = 143
+351   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+351   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+351   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+429   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+429   sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1071, MSG_NOSIGNAL, NULL, 0) = 1071
+429   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+429   connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+429   sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+429   sendto(4, ""..., 143, 0, NULL, 0) = 143
+351   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+351   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+351   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+429   sendto(4, ""..., 30, 0, NULL, 0)  = 30
+429   sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1071, MSG_NOSIGNAL, NULL, 0) = 1071
+429   sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 87, MSG_NOSIGNAL, NULL, 0) = 87
+429   sendto(4, ""..., 238, 0, NULL, 0) = 238
+352   sendto(38, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+352   sendto(38, ""..., 251, MSG_NOSIGNAL, NULL, 0) = 251
+351   sendto(38, ""..., 124, MSG_NOSIGNAL, NULL, 0) = 124
+352   sendto(37, ""..., 221, MSG_NOSIGNAL, NULL, 0) = 221
+352   sendto(38, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+352   sendto(38, ""..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+351   sendto(37, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+351   sendto(38, ""..., 392, MSG_NOSIGNAL, NULL, 0) = 392
+351   sendto(38, ""..., 396, MSG_NOSIGNAL, NULL, 0) = 396
+372   sendto(31, ""..., 136, MSG_NOSIGNAL, NULL, 0) = 136
+352   sendto(38, ""..., 12505, MSG_NOSIGNAL, NULL, 0) = 12505
+372   sendto(31, ""..., 1558, MSG_NOSIGNAL, NULL, 0) = 1558
+352   sendto(37, ""..., 797, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+351   sendto(38, ""..., 1185, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+352   <... sendto resumed>)             = 797
+351   <... sendto resumed>)             = 1185
+351   sendto(38, ""..., 797, MSG_NOSIGNAL, NULL, 0) = 797
+372   sendto(31, ""..., 1339, MSG_NOSIGNAL, NULL, 0) = 1339
+351   sendto(38, ""..., 315, MSG_NOSIGNAL, NULL, 0) = 315
+351   sendto(38, ""..., 251, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+352   sendto(37, ""..., 171, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+351   <... sendto resumed>)             = 251
+352   <... sendto resumed>)             = 171
+351   sendto(38, ""..., 171, MSG_NOSIGNAL, NULL, 0) = 171
+351   sendto(38, ""..., 353, MSG_NOSIGNAL, NULL, 0) = 353
+352   sendto(38, ""..., 778, MSG_NOSIGNAL, NULL, 0) = 778
+352   sendto(38, ""..., 782, MSG_NOSIGNAL, NULL, 0) = 782
+352   connect(54, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+352   sendto(38, ""..., 444, MSG_NOSIGNAL, NULL, 0) = 444
+352   connect(54, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+351   sendto(38, ""..., 316, MSG_NOSIGNAL, NULL, 0) = 316
+351   sendto(38, ""..., 243, MSG_NOSIGNAL, NULL, 0) = 243
+352   sendto(37, ""..., 152, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+351   sendto(38, ""..., 358, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+352   <... sendto resumed>)             = 152
+351   <... sendto resumed>)             = 358
+351   sendto(38, ""..., 491, MSG_NOSIGNAL, NULL, 0) = 491
+351   sendto(38, ""..., 296, MSG_NOSIGNAL, NULL, 0) = 296
+351   sendto(38, ""..., 152, MSG_NOSIGNAL, NULL, 0) = 152
+351   sendto(38, ""..., 508, MSG_NOSIGNAL, NULL, 0) = 508
+371   sendto(31, ""..., 177, MSG_NOSIGNAL, NULL, 0) = 177
+351   sendto(38, ""..., 115, MSG_NOSIGNAL, NULL, 0) = 115
+372   sendto(31, ""..., 99, MSG_NOSIGNAL, NULL, 0) = 99
+352   sendto(38, ""..., 1091, MSG_NOSIGNAL, NULL, 0) = 1091
+371   sendto(31, ""..., 137, MSG_NOSIGNAL, NULL, 0) = 137
+352   sendto(38, ""..., 23, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+351   sendto(37, ""..., 163, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+352   <... sendto resumed>)             = 23
+352   sendto(38, ""..., 163, MSG_NOSIGNAL, NULL, 0 <unfinished ...>
+351   <... sendto resumed>)             = 163
+352   <... sendto resumed>)             = 163
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=429, si_uid=0, si_status=0, si_utime=68 /* 0.68 s */, si_stime=8 /* 0.08 s */} ---
+351   connect(37, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+352   sendto(38, ""..., 444, MSG_NOSIGNAL, NULL, 0) = 444
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+351   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+351   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+351   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+351   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+352   connect(54, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+352   sendto(38, ""..., 444, MSG_NOSIGNAL, NULL, 0) = 444
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+351   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+351   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+351   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+352   connect(37, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+352   sendto(38, ""..., 444, MSG_NOSIGNAL, NULL, 0) = 444
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+351   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+352   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+351   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+351   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+351   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+351   connect(37, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+352   sendto(38, ""..., 444, MSG_NOSIGNAL, NULL, 0) = 444
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+352   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+352   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+351   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+351   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+351   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+351   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+351   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+351   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+352   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = 0
+49    sendto(4, ""..., 151, 0, NULL, 0) = 151
+351   sendto(37, ""..., 189, MSG_NOSIGNAL, NULL, 0) = 189
+49    sendto(4, ""..., 143, 0, NULL, 0) = 143
+352   sendto(37, ""..., 208, MSG_NOSIGNAL, NULL, 0) = 208
+352   sendto(37, ""..., 343, MSG_NOSIGNAL, NULL, 0) = 343
+352   sendto(37, ""..., 209, MSG_NOSIGNAL, NULL, 0) = 209
+49    sendto(4, ""..., 30, 0, NULL, 0)  = 30
+49    sendto(4, ""..., 119, 0, NULL, 0) = 119
+351   sendto(37, ""..., 1110, MSG_NOSIGNAL, NULL, 0) = 1110
+49    sendto(4, ""..., 56, 0, NULL, 0)  = 56
+352   sendto(37, ""..., 126, MSG_NOSIGNAL, NULL, 0) = 126
+49    sendto(4, ""..., 104, 0, NULL, 0) = 104
+352   sendto(37, ""..., 49, MSG_NOSIGNAL, NULL, 0) = 49
+351   connect(37, {sa_family=AF_INET, sin_port=htons(40293), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+351   sendto(38, ""..., 159, MSG_NOSIGNAL, NULL, 0) = 159
+351   sendto(38, ""..., 375, MSG_NOSIGNAL, NULL, 0) = 375
+351   sendto(38, ""..., 272, MSG_NOSIGNAL, NULL, 0) = 272
+351   sendto(38, ""..., 542, MSG_NOSIGNAL, NULL, 0) = 542
+349   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=49, si_uid=0} ---
+349   sendto(8, ""..., 1, MSG_NOSIGNAL, NULL, 0) = 1
+370   connect(31, {sa_family=AF_UNIX, sun_path="/tmp/gh-codex-vna5fai4/control.sock"}, 38) = -1 ENOENT (No such file or directory)
+424   ???( <unfinished ...>
+362   ???( <detached ...>
+347   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=349, si_uid=0, si_status=0, si_utime=21 /* 0.21 s */, si_stime=21 /* 0.21 s */} ---
+369   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=49, si_uid=0} ---
+385   +++ killed by SIGTERM +++
+382   +++ killed by SIGTERM +++
+374   +++ killed by SIGTERM +++
+384   +++ killed by SIGTERM +++
+381   +++ killed by SIGTERM +++
+377   +++ killed by SIGTERM +++
+376   +++ killed by SIGTERM +++
+375   +++ killed by SIGTERM +++
+383   +++ killed by SIGTERM +++
+378   +++ killed by SIGTERM +++
+372   +++ killed by SIGTERM +++
+371   +++ killed by SIGTERM +++
+370   +++ killed by SIGTERM +++
+380   +++ killed by SIGTERM +++
+379   +++ killed by SIGTERM +++
+369   +++ killed by SIGTERM +++
+347   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=369, si_uid=0, si_status=SIGTERM, si_utime=7 /* 0.07 s */, si_stime=8 /* 0.08 s */} ---
+427   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=49, si_uid=0} ---
+345   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=49, si_uid=0} ---
+345   +++ killed by SIGTERM +++
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=345, si_uid=0, si_status=SIGTERM, si_utime=38 /* 0.38 s */, si_stime=23 /* 0.23 s */} ---
+347   --- SIGHUP {si_signo=SIGHUP, si_code=SI_KERNEL} ---
+347   +++ killed by SIGHUP +++

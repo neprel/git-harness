@@ -1,0 +1,72 @@
+{
+  "31bf31261817bf523f63d67f8a95020c93f96b1646d3c433ae3b95ea03d2fa97": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "blaring-prawn-28vw",
+          "codex": {
+            "session_id": "01a226eb-3657-7a63-9cb8-2015fe15e880",
+            "socket": "/tmp/gh-codex-d5yjc76w/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a226eb-3657-7a63-9cb8-2015fe15e880\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "blaring-prawn-28vw",
+          "process": {
+            "created_at": 1795949277.96,
+            "pid": 55
+          },
+          "runtime_id": "codex:01a226eb-3657-7a63-9cb8-2015fe15e880"
+        },
+        "target": "/tmp/task011-owned/work/core-a.json"
+      }
+    },
+    "owner": {
+      "agent_id": "blaring-prawn-28vw",
+      "process": {
+        "created_at": 1795949277.96,
+        "pid": 55
+      },
+      "runtime_id": "codex:01a226eb-3657-7a63-9cb8-2015fe15e880"
+    }
+  },
+  "b543710f025e99c3ab1561dbe07cfb7a7c5641c988a56e1813e26448a127b61b": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "yucky-toad-s5a2",
+          "codex": {
+            "session_id": "01a226eb-3657-7a63-9cb8-2015fe15e880",
+            "socket": "/tmp/gh-codex-yem2_9an/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a226eb-3657-7a63-9cb8-2015fe15e880\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "yucky-toad-s5a2",
+          "process": {
+            "created_at": 1795949293.11,
+            "pid": 244
+          },
+          "runtime_id": "codex:01a226eb-3657-7a63-9cb8-2015fe15e880"
+        },
+        "target": "/tmp/task011-owned/work/core-a.json"
+      }
+    },
+    "owner": {
+      "agent_id": "yucky-toad-s5a2",
+      "process": {
+        "created_at": 1795949293.11,
+        "pid": 244
+      },
+      "runtime_id": "codex:01a226eb-3657-7a63-9cb8-2015fe15e880"
+    }
+  }
+}

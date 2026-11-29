@@ -1,0 +1,8 @@
+{
+  "agent_id": "yucky-toad-s5a2",
+  "codex": {
+    "session_id": "01a226eb-3657-7a63-9cb8-2015fe15e880",
+    "socket": "/tmp/gh-codex-yem2_9an/control.sock"
+  },
+  "harness": "codex"
+}

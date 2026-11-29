@@ -1709,3 +1709,14 @@ control+8observer/19negative6+6callbackPASS/native0. Initialnamespaceimport
 failurelogkept/fixedworks syspath. NewNative0Dockerbootstrap-r1 PTH73bytes/
 health/HTTP[]/15SHA/copy0/rmPASS, currentbootstraphash matchesexecuteddriver.
 NeedoriginalreviewerEXACTR1clearance; noNative/productchange/newscenario/budget.
+
+ONEproviderfull12e513b/796dfc3 DONE/FAILED+CHTTPCEILINGBREACH13>12. Metadata
+backend325exit0/knownGone/0providerHTTP, NEWheaderfixture, Cnativeresume/Core
+register/directroot/SIDFD/timer PASS; Crequest07 has5priorUSER/replypairs+current
+IMPORTED. Mockrequires thread_source=user butC nestedmetadataABSENT; allother
+maintermsmatch. Nativeautorretries422 ->5rejectedCrequests +5MAIN2TITLE=12
+storedparsedbodies,13thattemptlogged/rejectedrequest_limit/bodyNOTstored.
+Cassistant0/forcedcleanup349369427345/knownremaining[]/all3exportscomplete/
+auditdenials/copy0/rmPASS; noCnormalfinalizer/prefixproof. Result/findings/raw
+SHA owned-core-provider-*. ProposeSOURCEonly exactimportedCoptional-source
+fixturecase +stopfirstunknown, no product/config/budget/capchange/retryyet.

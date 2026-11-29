@@ -1,0 +1,54 @@
+[
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/responses"
+  }
+]

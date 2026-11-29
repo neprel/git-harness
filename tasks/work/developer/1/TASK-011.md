@@ -1722,3 +1722,14 @@ capsule a6c10b7a/controller ed83f85d, same4views/6USER/12HTTP/95-103-120/27insid
 plus one C-write-only metadata backend0TUI/thread/HTTP. No retry/new scope.
 Return actual raw/cleanup evidence; imported-C native behavior/task/008 remain
 unaccepted. Reviewer nativeDocker0, prior findings preserved, owner files untouched.
+
+ONEproviderfull12e513b/796dfc3 DONE/FAILED+CHTTPCEILINGBREACH13>12. Metadata
+backend325exit0/knownGone/0providerHTTP, NEWheaderfixture, Cnativeresume/Core
+register/directroot/SIDFD/timer PASS; Crequest07 has5priorUSER/replypairs+current
+IMPORTED. Mockrequires thread_source=user butC nestedmetadataABSENT; allother
+maintermsmatch. Nativeautorretries422 ->5rejectedCrequests +5MAIN2TITLE=12
+storedparsedbodies,13thattemptlogged/rejectedrequest_limit/bodyNOTstored.
+Cassistant0/forcedcleanup349369427345/knownremaining[]/all3exportscomplete/
+auditdenials/copy0/rmPASS; noCnormalfinalizer/prefixproof. Result/findings/raw
+SHA owned-core-provider-*. ProposeSOURCEonly exactimportedCoptional-source
+fixturecase +stopfirstunknown, no product/config/budget/capchange/retryyet.
