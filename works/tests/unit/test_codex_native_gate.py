@@ -104,8 +104,10 @@ def test_real_get_prevents_metadata_zero_http_claim(monkeypatch, tmp_path):
     monkeypatch.setattr(Handler, "parse_request", scope["parse_request"])
     with offline_provider(steps=(), max_requests=1) as provider:
         child = SimpleNamespace(pid=55, poll=lambda: 0)
+
         def original(*args, **kwargs):
             return child
+
         processes = SimpleNamespace(Popen=original)
         report = {"known_native": []}
 
