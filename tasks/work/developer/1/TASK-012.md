@@ -903,3 +903,13 @@ execute only frozen resources/wheel276/image456/2views/1USER+1TITLE2calls/1fresh
 timer/85+atmost5TOTAL90/audit103/exec115, preserve any outcome/no automatic retry.
 Neither staging nor source review proves actual native visibility/delivery. Both
 failed cases/R1 import inactivity/publiccaps/fullTASK012 remain open.
+
+### One exact installed/Core observer case cleared
+
+Original reviewer preflightb834398 accepts exact1631340/53 fakes plus independent
+installed-native0 parity/origin/synthetic smoke. Manager explicitly authorizes ONE
+conditional same finite case; condition met. Exact driver/four resource hashes
+match staged report immediately before execution. Execute once into
+probes/TASK-012/native-owned-core295-observer with --execute-native, unchanged
+pins, scope, budgets, audit/denial and cleanup. Any outcome returns to original
+reviewer; no automatic retry. No import/capability/task acceptance inferred.
