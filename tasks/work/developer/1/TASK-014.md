@@ -377,3 +377,12 @@ Ruff/format229, build29distribution+28cleanwheel/91exactsourcewheel/sdist pass.
 [Exact proofs, hashes and qualified failed setup runs](../../../../probes/TASK-014/version1-verification.md).
 No NativeSDK/Pi/model execution, no release action, no publicPi support claim.
 Base009 plumbing complete in source; R1 extraownerdecision stillpending.
+
+Independentcold checkpoint component59focused/Ruff pass afterbed3a26. Positively
+ended writer reads onlyexactfull storedcursor/bytes/explicitbranch; no coldtail
+guess. Savedlaunch validatesknowncursor and refuses non-tailactivebranch that
+pinnedSDKwouldreplace. RealCore two-branch regressions preservefile/index bytes;
+nativefacts synthetic/ownedPythonchild, noNativeSDK/model. Nativeparentfilter now
+retainscapturedCorehistorysizepolicy. [Source/evidence](../../../../probes/TASK-014/cold-checkpoint-source.md).
+Nextcohortfull/package gates pending. R1 extraWriteRequest/creationorigin still
+unimplemented pendingowner; no publicPi/nativeclaim or tasksubmission.

@@ -2,6 +2,7 @@
 
 import json
 import os
+import sys
 from dataclasses import replace
 from pathlib import Path
 
@@ -182,3 +183,53 @@ def test_unreachable_old_view_does_not_claim_no_writer(scope, monkeypatch):
 
     monkeypatch.setattr(protocol, "exchange", absent)
     assert managed.ManagedAdapter().probe(ProbeRequest(session, 1)).available is None
+
+
+@pytest.fixture
+def ended_checkpoint(scope, processes):
+    session, value, file, calls = scope
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    session = replace(session, owner=replace(session.owner, process=identity))
+    value["pid"] = child.pid
+    snapshot = managed.live_read(ReadHistoryRequest(session, 2))
+    child.terminate()
+    child.wait(timeout=2)
+    return session, snapshot, file, calls
+
+
+def test_ended_view_reads_exact_explicit_checkpoint_without_sdk_query(ended_checkpoint):
+    session, snapshot, file, calls = ended_checkpoint
+    before = file.read_bytes()
+    result = managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2, snapshot.cursor))
+    assert result.cursor == snapshot.cursor and not result.events
+    assert result.session.owner == session.owner and file.read_bytes() == before
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize("change", ["missing-cursor", "appended", "leaf", "prefix"])
+def test_cold_read_never_infers_a_changed_or_missing_checkpoint(ended_checkpoint, change):
+    session, snapshot, file, calls = ended_checkpoint
+    cursor = snapshot.cursor
+    if change == "missing-cursor":
+        cursor = None
+    elif change == "appended":
+        file.write_bytes(file.read_bytes() + b"\n")
+    elif change == "leaf":
+        cursor = replace(cursor, branch_head="ffffffff")
+    else:
+        cursor = replace(cursor, prefix_sha256="f" * 64)
+    with pytest.raises(HistoryConflict):
+        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2, cursor))
+    assert len(calls) == 3
+
+
+def test_native_read_protocol_uncertainty_becomes_common_history_conflict(scope, monkeypatch):
+    session, _, _, _ = scope
+
+    def unavailable(*_args, **_options):
+        raise protocol.ProtocolError("unknown native branch")
+
+    monkeypatch.setattr(protocol, "exchange", unavailable)
+    with pytest.raises(HistoryConflict, match="branch/endpoint"):
+        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))

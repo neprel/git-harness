@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 
 from ...activation import Budget
 from ...history import HistoryConflict, _boundary
-from ...session import NativeSession
+from ...session import NativeSession, process_alive
 from ..base import ReadHistoryResult, WriteHistoryResult
 from . import history, native, read_context
 
@@ -84,6 +84,47 @@ def read_import(request):
         value.cursor,
         value.losses,
         _boundary(receipt["projection"]),
+    )
+
+
+def read_checkpoint(request):
+    """Ended view's exact known checkpoint; no replacement-inactivity claim."""
+    budget = Budget(request.timeout)
+    session, cursor = request.session, request.cursor
+    if session.owner is None or process_alive(session.owner.process) is not False or cursor is None:
+        raise HistoryConflict("Pi cold read needs an ended owner and explicit checkpoint")
+    origin = read_context.decode(session)
+    path = origin["session_file"]
+    raw = native.raw_file(path, 256 * 1024**2)
+    if cursor.byte_offset != len(raw) or cursor.prefix_sha256 != hashlib.sha256(raw).hexdigest():
+        raise HistoryConflict("Pi cold native file differs from the known checkpoint")
+    imported = prefix(session, raw)
+    value = history.decode(
+        raw,
+        session.session_id,
+        session.launch_directory,
+        native_version=history.VERSION,
+        leaf_id=cursor.branch_head,
+        cursor=cursor,
+    )
+    if imported is not None:
+        history.decode(
+            raw,
+            session.session_id,
+            session.launch_directory,
+            native_version=history.VERSION,
+            leaf_id=cursor.branch_head,
+            cursor=imported.cursor,
+        )
+    if process_alive(session.owner.process) is not False:
+        raise HistoryConflict("Pi ended native view lifetime became unverified")
+    budget.remaining()
+    return ReadHistoryResult(
+        replace(session, history_path=path),
+        value.events,
+        value.cursor,
+        value.losses,
+        _boundary(origin["import"]["projection"]) if imported else None,
     )
 
 

@@ -8,7 +8,7 @@ from ...history import HistoryConflict, HistoryStore, SourceIdentity
 from ...invocation import installed_invocation
 from ...session import NativeSession, Target, retained_native_sessions
 from ..base import LaunchPlan
-from . import configuration, native, read_context
+from . import configuration, history, native, read_context
 from .history import _load, session_id
 from .registration import selected_file
 
@@ -71,6 +71,22 @@ def route(request):
         )
     ):
         raise HistoryConflict("Pi captured resume header differs")
+    if entry is not None:
+        cursor = entry.cursor
+        if cursor.byte_offset != len(raw):
+            raise HistoryConflict("Pi saved native file differs from its known checkpoint")
+        history.decode(
+            raw,
+            sid,
+            origin["launch_directory"],
+            native_version=history.VERSION,
+            leaf_id=cursor.branch_head,
+            cursor=cursor,
+        )
+        # Pinned SessionManager._buildIndex selects the last physical entry on
+        # cold load. A known different active leaf cannot be silently replaced.
+        if cursor.branch_head != cursor.last_record_id:
+            raise HistoryConflict("Pi cold resume cannot restore its captured active branch")
     return (
         origin["launch_directory"],
         {**environment, "PI_CODING_AGENT_DIR": str(origin["agent_directory"])},

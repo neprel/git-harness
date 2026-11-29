@@ -8,6 +8,15 @@ Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native messaging verified. Bootstrap STOP
 below historical. No new agents/threads/tmux input coordination.
 
+LATEST afterbed3a26: privatecold-checkpoint source59focused/Ruff pass,
+probes/TASK-014/cold-checkpoint-source.md. Knownendedowner+exactfullcursor/hash/
+explicitleaf readsreadonly; noSdkquery/tailguess. Canonicalcoldresume refusesknown
+non-tailbranch pinnedSDKwouldreplace; realCoretwo-branch tests preservebytes.
+Parentenv filter nowretains GIT_HARNESS_HISTORY_MAX_SIZE. No Native/Pi/SDK/model,
+no commonWritefield/creationorigin capture; R1 additionalOWNERapproval stillpending.
+Fullbed3a26 gates below apply PRE-coldsource; nextfull/packagecohort needed after
+R1/privatepubliccomposition complete. No currentnative scope/tasksubmission.
+
 LATEST packaging: owner1.0.0 metadata29e22d3 separate4-filecommit; deps/nativepins/
 historicalfixtures unchanged. CurrentBase009/privateprojection34e4d24 source now
 2542Mac3.13+2542offlineLinuxARM3.12 installedwheel PASS/8nativeexcluded each,

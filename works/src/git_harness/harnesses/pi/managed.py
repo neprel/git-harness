@@ -204,18 +204,24 @@ class ManagedAdapter(Adapter):
         )
 
     def read_history(self, request):
-        if request.session.owner is None:
-            return storage.read_import(request)
-        if process_alive(
-            request.session.owner.process
-        ) is False and "import" in read_context.decode(request.session):
-            result = storage.read_import(
-                replace(request, session=replace(request.session, owner=None))
-            )
-            return replace(
-                result, session=replace(request.session, history_path=result.session.history_path)
-            )
-        return live_read(request)
+        try:
+            if request.session.owner is None:
+                return storage.read_import(request)
+            if process_alive(request.session.owner.process) is False:
+                if request.cursor is not None:
+                    return storage.read_checkpoint(request)
+                if "import" not in read_context.decode(request.session):
+                    raise HistoryConflict("Pi ended view has no explicit known branch checkpoint")
+                result = storage.read_import(
+                    replace(request, session=replace(request.session, owner=None))
+                )
+                return replace(
+                    result,
+                    session=replace(request.session, history_path=result.session.history_path),
+                )
+            return live_read(request)
+        except protocol.ProtocolError as error:
+            raise HistoryConflict("Pi native branch/endpoint cannot be verified") from error
 
     def write_history(self, request):
         return storage.materialize(request)

@@ -67,7 +67,14 @@ def package(entry):
 
 
 def snapshot(parent):
-    keys = ("HOME", "PI_CODING_AGENT_DIR", "GIT_HARNESS_DIR", "GIT_HARNESS_FILE", REGISTRATION)
+    keys = (
+        "HOME",
+        "PI_CODING_AGENT_DIR",
+        "GIT_HARNESS_DIR",
+        "GIT_HARNESS_FILE",
+        "GIT_HARNESS_HISTORY_MAX_SIZE",
+        REGISTRATION,
+    )
     environment = parent.environ()
     return (
         ProcessIdentity(parent.pid, parent.create_time()),

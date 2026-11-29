@@ -17,6 +17,7 @@ SID = "10000000-0000-4000-8000-000000000000"
 
 @pytest.fixture
 def parent(workspace, monkeypatch):
+    workspace.environment["GIT_HARNESS_HISTORY_MAX_SIZE"] = "1"
     root = workspace.root / "synthetic-package"
     dist = root / "dist"
     dist.mkdir(parents=True)
@@ -82,6 +83,7 @@ def test_verified_synthetic_parent_returns_exact_birth_and_environment(parent, w
     identity, environment = native.verify(context, str(extension))
     assert identity.pid == context["pid"] and identity.created_at == 100.25
     assert environment["HOME"] == workspace.environment["HOME"]
+    assert environment["GIT_HARNESS_HISTORY_MAX_SIZE"] == "1"
     assert not Path(context["session_file"]).exists()
 
 
