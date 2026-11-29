@@ -407,3 +407,21 @@ checks PASS;73runtime Git/wheeladc7/sdistf2ac equal. Executor2233+2233 logs/full
 removed/native0. Initial14fixturefailures preserved; noCodexproduct/capchange.
 LinkedTASK004history untouched; TASK012 identity/composer/lifecycle/delivery/
 history still pending. No native campaign/supportclaim cleared here.
+
+### Generic acceptance and private presentation component
+
+Reviewer independently accepted generic tmux correction at0dd3354; accepted
+TASK-004 history unchanged. Private Claude sourceb46cb2b implements only exact
+retained visible input and readonly OS/native/pane presentation composition.
+[Private component findings](../../../../probes/TASK-012/composer-private-findings.md)
+and verification.json:30 candidate/103 focused,2275 portable each Mac/Linux,
+actual branches85.8570%/86.0410%, Ruff186/workflows/build29dist/exact75runtime
+package bytes pass. No NativeView activation/safe_terminal/public capability or
+new native execution. Request original-reviewer component assessment.
+
+[Receipt binding choice](../../../../probes/TASK-012/claude-receipt-binding-choice.md)
+returns concrete existing register receipt/launch proof/expected-owner sync-stop
+reuse. Cross-process snapshot storage is a candidate, not implemented; a missing
+retired marker cannot prove current activation across ABA. Manager must coordinate
+that genuine remaining admission gap before retirement/interface/storage expansion.
+Whole task remains incomplete; no additional native scope requested by this note.

@@ -1,0 +1,39 @@
+{
+  "revision": "b46cb2b",
+  "native_invocations": 0,
+  "public_capabilities_changed": false,
+  "public_safe_terminal_enabled": false,
+  "macos": {
+    "runtime": "3.13.0 (main, Oct 16 2024, 08:05:40) [Clang 18.1.8 ]",
+    "platform": "macOS-15.7.5-arm64-arm-64bit-Mach-O",
+    "tests_passed": 2275,
+    "native_deselected": 6,
+    "actual_branch_coverage": 85.85699263932702
+  },
+  "linux": {
+    "revision": "b46cb2b84157c854ca78e94e4e482dd4880ab4ab",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "source_archive_sha256": "39cbac28fb77deb9ebaecdbc50b8bdd6ddfe6d59b085bd6136b481c8b9144766",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 86.0410094637224,
+    "result": "passed",
+    "container_removed": true
+  },
+  "candidate_actual_fixture_tests": 30,
+  "focused_composition_tests": 103,
+  "ruff_formatted_files": 186,
+  "distribution_checks": 29,
+  "runtime_source_wheel_sdist_equal": 75,
+  "candidate_product_functions_classes_ast_equal": true,
+  "artifacts": {
+    "git_harness-0.1.0-py3-none-any.whl": "4e4302215875510a38f308e364f36ac4a31f9bb7753d44ad15b58303529acf36",
+    "git_harness-0.1.0.tar.gz": "808dffac9fdc163cb5a806d1b95408bf1197b3880d1bc82de0efdc2ae8534f48"
+  },
+  "private_module_sha256": {
+    "composer.py": "b9cb36a1d43bbc13256448f3f39260bfb272d316f35f5afb487c7cedced4da8b",
+    "observation.py": "ffa74fa76e7d508910b644f083cec49d9f261c6b3eb2323f8a9ee6e65ac5bc73"
+  }
+}

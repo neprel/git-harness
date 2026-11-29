@@ -12,12 +12,16 @@ Developer thread: 01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Current reviewer thread: 01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
 
-Resume TASK-012 existing codec/storage/metadata checkpoint3be4786 using current
-FEATURE-008 and applicable approved CHANGE-004. Source and fake tests first;
+TASK-012 current product: generic tmux correctiona8a749f/812989e independently
+accepted0dd3354; private presentationb46cb2b awaits component review. Existing
+codec/storage/metadata checkpoint3be4786 evidence remains valid within its limits.
+Use current FEATURE-008 and applicable approved CHANGE-004. Source/fakes first;
 coordinate a concrete bounded native objective before execution. Native Claude
 runs ONLY in private unmounted Linux Docker with local mock APIs, never host
 help/version or owner state. Activation binding and safe delivery remain
-unverified; adapter capabilities remain empty. No new agents, threads, framework
+unverified; adapter capabilities remain empty. Concrete cleanup-binding candidate
+and remaining ABA admission gap: probes/TASK-012/claude-receipt-binding-choice.md.
+No additional native scope or receipt storage is implemented. No new agents, threads, framework
 or universal optional activation. TASK-018 remains open. Preserve owner AGENTS.md
 and root LICENSE.
 
