@@ -528,3 +528,14 @@ accepts reversedstringsinoneUSER (demonstrated). P3 attest executinginstalledori
 No extra productobjectives/securitywork/census/model/UI loops; same2TUIs/max3
 requests. Returncorrectedexactpreflight beforemanagerONEscope. Native0/reviewer
 productedits0; no tasklifecycle move/wholeacceptance; priorhistory preserved.
+
+
+### Corrected installed-Core preflight accepted, reviewer/1
+
+PASS exact593abca preflight only; P1/P2/P3 CLOSED, original findings preserved.
+Independent42source/fake checks and7frozen script/artifact hashes pass.
+Bounded nonblocking cleanup/timer death, exact ordered MAIN/canonical context,
+and installed91runtime wheel provenance gates verified.
+[Review/raw](../../../../probes/TASK-014/native-preflight-review/review.md).
+Manager ONE existing finite nativecase clearance still required before execution.
+No reviewer nativecalls/productedits or tasklifecycle move/wholeacceptance.

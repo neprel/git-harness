@@ -49,3 +49,36 @@ are separate unchanged evidence; no requirement to repeat completed product/
 discovery scenarios solely for testdriver correction. Manager explicit ONEcase
 scope follows exact preflight; not granted by this report. Task014 remains work,
 public capabilities/admission truthfully uncertain and previous history preserved.
+
+
+## Corrected exact preflight accepted — reviewer/1
+
+PASS preflight only at 593abcae631fe4d8a51a77d58e931d104c5a6dd0.
+P1/P2/P3 CLOSED; original findings and counterexample remain above.
+Independently inspected the corrected drivers and failure checks in a frozen
+Git archive. All 42 source-only checks pass (Python PTYs, AST helpers, unpacked
+wheel and fake Docker transport only). All seven manifest hashes match the
+exact frozen scripts and existing final-source artifacts. See
+[raw checks](corrected-source-fakes.log) and
+[checked hashes](corrected-hashes-checked.json).
+
+P1: work125s/cleanup15s/audit150s/outer180s now bound the phases; reap uses
+WNOHANG with at most2s, per-view failures preserve other cleanup and partialTTY,
+and export timeout cannot skip container removal. Primary and export timeout
+streams/records remain distinct. Captured timer PID/birth must positively end;
+missing metadata or unknown liveness cannot pass. Forced cleanup remains failure.
+P2: all three MAIN requests require exact ordered role/content vectors before a
+fixed response; Unicode/newline/slash content and documented text parts are
+checked. The original reversed-one-USER counterexample now fails. Full canonical
+A prefix and exact two B events/provenance/source are checked; normal finalizer
+must preserve them, imported native prefix and original preserved A bytes.
+P3: host hashes gate container creation; entry checks both active drivers, wheel
+SHA, installed1.0.0/site-packages/loaded module origin and all91 runtime wheel
+bytes before native launch, retaining actual provenance in the report.
+
+No further concrete blocker found in these corrections. Existing shared audited
+runner remains sufficient. This closes only the declared preflight findings:
+manager must clear the ONE existing finite two-TUI/max3MAIN/zeroAUX/one3600timer
+case before execution. No new objective, native calls or product edits by reviewer.
+Task014 stays with developer/incomplete; public capabilities/native composition
+and eventual whole-task acceptance remain pending. Productdbe827e unchanged.
