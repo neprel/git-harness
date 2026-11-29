@@ -1,4 +1,5 @@
 """One private Claude TUI: observe rendered composer; never submit probe text."""
+import hashlib
 import json
 import os
 import shlex
@@ -62,6 +63,33 @@ def action(label, *keys):
     state['actions'].append(label)
 
 
+def frame(payload, label):
+    assert not any((ord(c) < 32 and c not in '\n\t') or ord(c) == 127 for c in payload), 'unsupported payload controls'
+    raw = '\x1b[200~' + payload + '\x1b[201~'
+    tmux('load-buffer', '-b', 'task012', '-', data=raw)
+    stored = tmux('save-buffer', '-b', 'task012', '-')
+    assert stored == raw, 'stored raw frame differs'
+    state.setdefault('frames', []).append({'label': label, 'utf8_hex': stored.encode('utf8').hex(), 'sha256': hashlib.sha256(stored.encode('utf8')).hexdigest()})
+    tmux('paste-buffer', '-r', '-d', '-b', 'task012', '-t', '%0')
+    state['actions'].append(label)
+
+
+def exact_input(row, value):
+    # Only these two finite fixture inputs, at the observed120-column layout.
+    # This is not a product composer parser or general terminal attestation.
+    parts = value.split('\n')
+    expected = ['❯ ' + parts[0], *['  ' + part for part in parts[1:]]]
+    lines = [line.replace('\u00a0', ' ') for line in row['text'].splitlines()]
+    matches = [i for i, line in enumerate(lines) if line.rstrip() == expected[0]]
+    assert len(matches) == 1, 'exact fixed input first line not rendered'
+    index = matches[0]
+    assert [line.rstrip() for line in lines[index:index+len(expected)]] == expected, 'exact fixed input differs'
+    last = expected[-1]
+    # The Unicode payload ends in ASCII on its second line; cursor x is a cell
+    # coordinate, not a Unicode character count of the CJK-containing first line.
+    assert int(row['fields'][4]) == len(last) and int(row['fields'][5]) == index + len(expected) - 1, 'cursor not at exact fixed input end'
+
+
 def settled(label):
     time.sleep(.35)
     state['snapshots'][label] = screen()
@@ -96,17 +124,15 @@ try:
         time.sleep(.15)
     else:
         raise TimeoutError('ordinary onboarding or empty composer not observed')
-    action('type-without-submit', '-l', 'TASK012_UNSENT')
-    settled('typed-ascii')
+    frame('TASK012_UNSENT', 'type-without-submit')
+    exact_input(settled('typed-ascii'), 'TASK012_UNSENT')
     action('clear-unsent-ascii', 'C-c')
     cleared = settled('after-clear-ascii')
     assert 'TASK012_UNSENT' not in cleared['text'], 'ASCII probe was not cleared'
     assert set(known) == {'native', 'tmux'}, 'known child identities unavailable'
     payload = 'TASK012_UNSENT_世界\nsecond line'
-    tmux('load-buffer', '-b', 'task012', '-', data=payload)
-    tmux('paste-buffer', '-p', '-d', '-b', 'task012', '-t', '%0')
-    state['actions'].append('bracketed-paste-without-submit')
-    settled('pasted-unicode-multiline')
+    frame(payload, 'bracketed-paste-without-submit')
+    exact_input(settled('pasted-unicode-multiline'), payload)
     # Probe text is never followed by Enter. Ctrl-C is an observation, not a
     # product clearing policy. A failure stops the finite case without retry.
     action('clear-unsent-multiline', 'C-c')

@@ -1,0 +1,19 @@
+{
+  "native_invocations": 0,
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+  "embedded_controller_exact": true,
+  "parent_audit_http_ast_same_as": "28e3814",
+  "functions": [
+    "invoke",
+    "record_http",
+    "local_head"
+  ],
+  "files": {
+    "native-tmux-composer295.py": "7f62c8f73b1346f7a16fbb922bafd46d5b9119b36283f10879843af14ec6b056",
+    "tmux-composer-controller.py": "31c3c4afeb5e84a760208db14af3f9359dd615160599f8ce831847b920939856",
+    "test_tmux_composer_source.py": "fff42d960741541d19f8fde0364f153a2bf5e3411a43a4a23c0234c499a40681",
+    "run-candidate-probe.py": "bb9807ac3c8137064893d939eb0afd74e3e3f617a0dd83e6ad33a76b6cce99e8",
+    "tmux-composer-native0.py": "2fad27d8176e3ba1ab046554eb78ee51060d4f4c94679e7acd8244a6c9493c2e",
+    "tmux-explicit-preflight.md": "ae3eb4363e1a20325ebfdae124c137d9f054fdae6bbad87ab691b0dfaeb3c2e6"
+  }
+}

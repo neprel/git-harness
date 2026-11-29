@@ -9,7 +9,7 @@ import pytest
 SOURCE = Path(__file__).with_name('tmux-composer-controller.py')
 
 
-def exercise(tmp_path, *, unexpected=False, uncleared=False, bad_exit=False, residual=None, leaked=False):
+def exercise(tmp_path, *, unexpected=False, uncleared=False, bad_exit=False, residual=None, leaked=False, corrupt_buffer=False, wrong_cursor=False):
     evidence = tmp_path / 'evidence'
     evidence.mkdir()
     for pid in (55, 99):
@@ -19,6 +19,7 @@ def exercise(tmp_path, *, unexpected=False, uncleared=False, bad_exit=False, res
     clock = [0.0]
     calls = []
     count = [0]
+    buffer = ['']
     screens = [
         'Accessing workspace: ' + str(Path.cwd()) + '\n❯ Yes, I trust this folder',
         '❯ \n? for shortcuts', '❯ \n? for shortcuts',
@@ -53,8 +54,15 @@ def exercise(tmp_path, *, unexpected=False, uncleared=False, bad_exit=False, res
             return SimpleNamespace(stdout=text)
         if args[0] == 'display-message':
             dead = int(count[0] >= 9)
-            return SimpleNamespace(stdout=f'55\t{dead}\t0\t1\t2\t30\t120\t40\t0\t99\n')
-        if unexpected and args[0] == 'send-keys' and 'TASK012_UNSENT' in args:
+            x, y = {4: (16, 0), 6: (13, 1)}.get(count[0], (2, 0))
+            if wrong_cursor and count[0] == 4:
+                x += 1
+            return SimpleNamespace(stdout=f'55\t{dead}\t0\t\t{x}\t{y}\t120\t40\t0\t99\n')
+        if args[0] == 'load-buffer':
+            buffer[0] = kwargs['input']
+        if args[0] == 'save-buffer':
+            return SimpleNamespace(stdout=buffer[0] + ('wrong' if corrupt_buffer else ''))
+        if unexpected and args[0] == 'paste-buffer':
             (evidence / 'unexpected-model').touch()
         if args[0] == 'kill-server':
             for pid in (55, 99):
@@ -92,15 +100,18 @@ def test_unsent_text_is_never_submitted_and_only_private_socket_used(tmp_path):
     inputs = [(argv[3:], data) for argv, data in calls if argv[3] in {'send-keys', 'paste-buffer', 'load-buffer'}]
     assert [args[-1] for args, _ in inputs if args[-1] == 'Enter'] == ['Enter', 'Enter']
     assert state['actions'][-2:] == ['type-native-exit', 'submit-native-exit']
-    assert [data for _, data in inputs if data is not None] == ['TASK012_UNSENT_世界\nsecond line']
+    assert [data for _, data in inputs if data is not None] == ['\x1b[200~TASK012_UNSENT\x1b[201~', '\x1b[200~TASK012_UNSENT_世界\nsecond line\x1b[201~']
     assert not any('--version' in argv or '--help' in argv for argv, _ in calls)
+    pastes = [argv[3:] for argv, _ in calls if argv[3] == 'paste-buffer']
+    assert len(pastes) == 2 and all('-r' in args and '-p' not in args for args in pastes)
+    assert [bytes.fromhex(row['utf8_hex']).decode('utf8') for row in state['frames']] == [data for _, data in inputs if data is not None]
 
 
 def test_first_unexpected_model_request_stops_before_paste_or_exit_submission(tmp_path):
     state, calls, code = exercise(tmp_path, unexpected=True)
     assert code == 1 and state['result'] == 'failed' and state['forced_cleanup']
     assert 'unexpected model POST' in state['error']
-    assert not any(argv[3] in {'load-buffer', 'paste-buffer'} for argv, _ in calls)
+    assert sum(argv[3] == 'paste-buffer' for argv, _ in calls) == 1
     assert state['actions'][-1] == 'type-without-submit'
     assert calls[-1][0][3:] == ['kill-server']
 
@@ -108,7 +119,7 @@ def test_first_unexpected_model_request_stops_before_paste_or_exit_submission(tm
 def test_failed_clear_aborts_without_paste_or_exit_enter(tmp_path):
     state, calls, code = exercise(tmp_path, uncleared=True)
     assert code == 1 and 'ASCII probe was not cleared' in state['error']
-    assert not any(argv[3] in {'load-buffer', 'paste-buffer'} for argv, _ in calls)
+    assert sum(argv[3] == 'paste-buffer' for argv, _ in calls) == 1
     assert state['actions'][-1] == 'clear-unsent-ascii'
     assert state['known_remaining'] == []
 
@@ -187,3 +198,27 @@ def test_actual_final_assertion_refuses_nonzero_observation(patch):
     report.update(patch)
     with pytest.raises(AssertionError):
         actual_final_assertion(report)
+
+
+def test_wrong_stored_raw_buffer_never_pastes_or_submits(tmp_path):
+    state, calls, code = exercise(tmp_path, corrupt_buffer=True)
+    assert code == 1 and 'stored raw frame differs' in state['error']
+    assert not any(argv[3] == 'paste-buffer' for argv, _ in calls)
+    assert 'submit-native-exit' not in state['actions']
+
+
+def test_nonexact_cursor_stops_without_exit_enter(tmp_path):
+    state, _, code = exercise(tmp_path, wrong_cursor=True)
+    assert code == 1 and 'cursor not at exact fixed input end' in state['error']
+    assert 'submit-native-exit' not in state['actions']
+
+
+def test_payload_escape_refused_before_any_tmux_call():
+    tree = ast.parse(SOURCE.read_text())
+    function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'frame')
+    calls = []
+    namespace = {'tmux': lambda *args, **kwargs: calls.append((args, kwargs)), 'state': {}}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), '<actual frame>', 'exec'), namespace)
+    with pytest.raises(AssertionError, match='unsupported payload controls'):
+        namespace['frame']('prefix\x1b[201~suffix', 'invalid')
+    assert calls == []

@@ -336,3 +336,14 @@ unproved; preserveallactualowner/foreground/idle/exactpostpaste/Enter/control
 checks. [Assessment](../../../../probes/TASK-012/composer-review/review.md).
 AcceptSOURCEchoice inputonly; manager scopes focusedsource/fakes or concrete
 receiverobjective. No commonimplementation/native/capabilityclearance/taskaccept.
+
+### Explicit frame source candidate, developer/1
+
+Manager scoped a new receiver-feasibility source case after source choice96b6b15/
+reviewab72426. Same six states/one fresh295/zeroPOST/32-40-120/image456; replace two
+unsent-input actions with explicit raw frames. Exact stored-buffer readback and
+fixed rendered rows/cursor checks added.16 source fakes pass; audit/HTTP/HEAD
+functions AST unchanged, controller embedding exact. Frozen proposal:
+`probes/TASK-012/tmux-explicit-preflight.md` and source-binding.json. No common
+implementation, new native run or support claim; original-reviewer preflight and
+manager's concrete ONE scope still required before executing this new objective.

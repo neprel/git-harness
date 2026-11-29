@@ -1849,3 +1849,11 @@ minimalunsupported/commonprereqoptions, no guardrelax/newmechanism assumed.
 Fixedfooterlistcomparison sourceONLY; actualfinalassertion runs on unchanged
 failedraw +negativecases,13fakesPASS. Newofflinebinding separate fromexecutedf029;
 noNativeReplay/productedit. Awaitmanagerroute+originalreviewqualifiedassessment.
+
+TASK012 explicitframe SOURCEfixture ready permanager/ab72426 sourcechoice:
+SAMEone295/sixstates0POST32-40-120/image456; ASCII+Unicodeunsentactions nowONEraw
+ESC[200~payloadESC[201~buffer each, save-buffer exactreadback thenpaste-r NO-p.
+Exactfixedrenderedrows/cursor guards.16fakesPASS/audit-HTTP-HEAD ASTsame/current
+controllerembeddedexact. tmux-explicit-preflight.md/source-binding.json. Need
+originalreviewer EXACTpreflight+manager concreteONEscope before newnativeobjective.
+Product/common/caps unchanged; prior6dc nativeFAILEDqualified2e0b1c1 retained.
