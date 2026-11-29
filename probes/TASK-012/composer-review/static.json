@@ -1,0 +1,20 @@
+{
+  "freeze": "7d50417",
+  "bound_files_SHA_Git": 10,
+  "embedded_controller_exact": true,
+  "native0_copy_rm_all_commands0": true,
+  "normal_fake_state_keys": [
+    "scope",
+    "actions",
+    "snapshots",
+    "forced_cleanup",
+    "native_exit_observed",
+    "result",
+    "last_screen"
+  ],
+  "missing_parent_required_fields": [
+    "exit",
+    "forced_kill"
+  ],
+  "native_invocations": 0
+}

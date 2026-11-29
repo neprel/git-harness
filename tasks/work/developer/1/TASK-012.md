@@ -249,3 +249,14 @@ only three expected OS packages changed. Second Native0 passes tmux availability
 child audit and denials, zero native calls, copy/rm0. Frozen source case:
 `probes/TASK-012/tmux-composer-preflight.md` and source-binding.json. Two policy
 fakes pass. Request original-reviewer preflight; no actual native observation yet.
+
+### Composer source preflight corrections, reviewer/1
+
+7d50417 NOT cleared. R1 exact fake retains visible probe afterCtrlC/beforeExit,
+yet controller sendsEnter and reportsobserved; no-probeEnter policy notguarded.
+R2 parentrequires exit/forced_kill keys absentfromnewcontroller successresult,
+so successful observationwouldKeyError. [Review/repro](../../../../probes/TASK-012/composer-review/review.md).
+10sourcehashes/Git/controllerembedding verified;2existingfakesPASS butmissdefects;
+Native0copy/rm/audit/denials and3packageoverlay inspected. Correctsourceguards/
+parentcontract+focusedfakes/newfreeze beforeconditionalnative. Sameapprovedscope,
+no product/native/ownerapproval/requestedreplay. Reviewer nativeDocker0.
