@@ -387,13 +387,13 @@ time.sleep(30)
     assert view_class["report"]["forced_kill"] and not view.record["normal_exit"]
 
 
-def test_current_runtime_is_the_current_package_and_all91_resources():
+def test_current_runtime_is_the_current_package_and_all95_resources():
     import git_harness
     from tests.native.pi import capsule
 
     value = capsule.current_runtime()
     package = Path(git_harness.__file__).resolve()
-    assert value["package"] == str(package) and len(value["files"]) == 91
+    assert value["package"] == str(package) and len(value["files"]) == 95
     assert all(
         hashlib.sha256((package.parent / name).read_bytes()).hexdigest() == digest
         for name, digest in value["files"].items()

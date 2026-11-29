@@ -95,3 +95,70 @@ def test_installed_end_hook_cannot_adopt_or_modify_newer_registration(workspace)
 def test_unverified_hook_input_refuses_without_authority(payload):
     with pytest.raises((GitHarnessError, ValueError)):
         hooks.handle(json.dumps(payload).encode())
+
+
+def test_channel_configuration_preserves_users_and_upgrades_owned_install(workspace):
+    req = request(workspace)
+    path = workspace.work / ".mcp.json"
+    keep = {"command": "user-tool", "args": ["literal"]}
+    path.write_text(json.dumps({"other": 1, "mcpServers": {"keep": keep}}))
+    Adapter().configure(req)
+    data = json.loads(path.read_text())
+    assert data["other"] == 1 and data["mcpServers"]["keep"] == keep
+    owned = data["mcpServers"]["git-harness"]
+    owned["command"] = "/old/installed/python"
+    owned["args"][4:] = ["old-version", "/old/package/__init__.py", "0" * 64]
+    path.write_text(json.dumps(data))
+    Adapter().configure(req)
+    upgraded = json.loads(path.read_text())["mcpServers"]["git-harness"]
+    assert upgraded["command"] == req.executable[0]
+    assert upgraded["args"][4:] == list(req.executable[5:])
+    before = path.read_bytes(), path.stat().st_mtime_ns
+    Adapter().configure(req)
+    assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+
+
+@pytest.mark.parametrize("value", [{"command": "user-owned"}, None, {"type": "stdio", "args": []}])
+def test_channel_user_conflict_preserves_all_configuration(workspace, value):
+    req = request(workspace)
+    path = workspace.work / ".mcp.json"
+    path.write_text(json.dumps({"mcpServers": {"git-harness": value}}))
+    before = path.read_bytes()
+    with pytest.raises(GitHarnessError):
+        Adapter().configure(req)
+    assert path.read_bytes() == before
+    assert not (workspace.work / ".claude/settings.json").exists()
+
+
+def test_installed_guarded_channel_initializes_without_native_execution(workspace):
+    from git_harness.harnesses.claude.channel_wire import VERSION, frame
+
+    req = request(workspace)
+    Adapter().configure(replace(req, dry_run=True))
+    assert not (workspace.work / ".mcp.json").exists()
+    Adapter().configure(req)
+    entry = json.loads((workspace.work / ".mcp.json").read_text())["mcpServers"]["git-harness"]
+    # EOF before initialized deliberately prevents parent binding/publication.
+    result = subprocess.run(
+        [entry["command"], *entry["args"]],
+        input=frame(
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "protocolVersion": VERSION,
+                    "capabilities": {},
+                    "clientInfo": {"name": "portable", "version": "0"},
+                },
+            }
+        ),
+        cwd=workspace.work,
+        env=workspace.environment,
+        capture_output=True,
+        timeout=3,
+    )
+    assert result.returncode == 0 and not result.stderr
+    assert json.loads(result.stdout)["result"]["capabilities"] == {
+        "experimental": {"claude/channel": {}}
+    }

@@ -10,6 +10,7 @@ from ..base import ConfigurationChange, ConfigureResult
 from .launch import _DISPATCH
 
 MARKER = "# git-harness:managed-claude-hook:v1\n"
+CHANNEL_MARKER = "# git-harness:managed-claude-channel:v1\n"
 
 
 def helper_invocation(executable):
@@ -67,18 +68,63 @@ def hook_edit(request):
     return json_edit(request.config_directory / ".claude/settings.json", merge)
 
 
+def channel_edit(request):
+    from .channel_wire import NAME
+
+    # Use the same installed-version/origin/digest guard as owned hooks.
+    helper_invocation(request.executable)
+    script = CHANNEL_MARKER + GUARD.replace(
+        _DISPATCH,
+        "from git_harness.harnesses.claude.channel_server import main\nraise SystemExit(main())",
+    )
+    invocation = (*request.executable[:4], script, *request.executable[5:])
+    owned = {"type": "stdio", "command": invocation[0], "args": list(invocation[1:])}
+
+    def managed(value):
+        return (
+            isinstance(value, dict)
+            and set(value) == {"type", "command", "args"}
+            and value["type"] == "stdio"
+            and isinstance(value["command"], str)
+            and isinstance(value["args"], list)
+            and len(value["args"]) == 7
+            and value["args"][:3] == ["-I", "-B", "-c"]
+            and isinstance(value["args"][3], str)
+            and value["args"][3].startswith(CHANNEL_MARKER)
+        )
+
+    def merge(data):
+        servers = data.setdefault("mcpServers", {})
+        if not isinstance(servers, dict):
+            raise invalid("Claude MCP servers must contain an object")
+        if NAME in servers and not managed(servers[NAME]):
+            raise invalid("Claude MCP name git-harness contains user-owned configuration")
+        servers[NAME] = owned
+        return data
+
+    return json_edit(request.config_directory / ".mcp.json", merge)
+
+
 def configure(request):
-    edit = hook_edit(request)
-    edit.validate()
+    edits = (hook_edit(request), channel_edit(request))
+    for edit in edits:
+        edit.validate()
     result = ConfigureResult(
-        (ConfigurationChange(edit.path, edit.action, "Claude owned-run lifecycle delegation"),),
+        tuple(
+            ConfigurationChange(edit.path, edit.action, "Claude lifecycle and Channels integration")
+            for edit in edits
+        ),
         (
             "git-harness run owns registration and original-receipt finalization.",
             "Direct native hooks do not register or stop a session; use the owned run.",
             "Hooks require normal native project trust; no trust setting is changed.",
             "Nested launches need native settings discovery or a local settings link.",
+            "Channels requires native MCP consent and explicit development-channel opt-in "
+            "for server:git-harness.",
+            "Channels admission, busy queuing and direct-native cleanup are not yet verified.",
         ),
     )
     if not request.dry_run:
-        edit.apply()
+        for edit in edits:
+            edit.apply()
     return result

@@ -149,6 +149,15 @@ def probe(request, transport=None):
     try:
         budget = Budget(request.timeout)
         native = request.session
+        from . import channel, channel_binding
+
+        primary = channel.probe(replace(request, timeout=budget.remaining()))
+        if primary is not None:
+            return primary
+        if native.owner is not None and native.owner.runtime_id.startswith(channel_binding.PREFIX):
+            if process_alive(native.owner.process) is False:
+                return ProbeResult(False, Activity.OFFLINE, "Claude direct native process ended")
+            return unknown
         if native.owner is None:
             active = import_activity.active(replace(request, timeout=budget.remaining()))
             return ProbeResult(
@@ -225,7 +234,13 @@ class ManagedAdapter(Adapter):
         return probe(request)
 
     def send(self, request):
-        return Unsupported(Capability.SEND, "Claude native admission is unverified; safe tmux only")
+        from . import channel
+
+        if "url" not in request.session.endpoints:
+            return Unsupported(
+                Capability.SEND, "Claude native channel is unavailable; safe tmux only"
+            )
+        return channel.send(request)
 
     def read_history(self, request):
         budget = Budget(request.timeout)
