@@ -73,7 +73,11 @@ def test_dry_run_does_not_create_custom_directories_or_any_file(adapter, workspa
 
 def test_default_empty_and_explicit_unsupported_never_write(adapter, workspace, monkeypatch):
     before = tree(workspace.root)
-    assert main(["config", "--harness", "fixture", "--harness", "codex"]) == 4
+    unsupported = ConfigHarness()
+    unsupported.name = "unsupported-fixture"
+    unsupported.capabilities = replace(unsupported.capabilities, supported=frozenset())
+    monkeypatch.setitem(HARNESSES, unsupported.name, unsupported)
+    assert main(["config", "--harness", "fixture", "--harness", unsupported.name]) == 4
     assert [request.dry_run for request in adapter.requests] == [True]
     assert tree(workspace.root) == before
     adapter.capabilities = replace(adapter.capabilities, supported=frozenset())

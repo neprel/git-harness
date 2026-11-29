@@ -1107,3 +1107,22 @@ NewcandidateFD/peer/root/origin/Corehandoff/CAS/allwriters unchanged. Unit/sourc
 correctionpending/no rebootcampaign/ownerdecision. Separatemanagerapproved
 discover_session existinghistoryfields preservation reviewedwhenexactsubmitted;
 no newfields/API/guards relaxed.
+
+### Core-facing Adapter candidate and ended-boot branch, developer/1
+
+Manager-approved wiring routes existing methods to accepted private components;
+only CONFIGURE is declared under exact Linux ARM. Runtime capabilities/versions
+stay unadvertised. Embedded hook guard remains strict; manual env-only/managed
+association and npm/other native builds remain unsupported. Configuration/docs
+state native trust and direct-session cleanup limits.
+
+Approved existing-field plumbing fix preserves generic discovered history_path
+and history_context through ordinary init/register. Coordinated ended-boot branch
+validates/freeze/rechecks exact CURRENT original proof/slot while owner remains
+None and registered_owner(None,False); no historical PID read or restored authority.
+New candidate writer/peer/root/Core handoff/CAS requirements remain unchanged.
+393 targeted checks, Ruff174-file format and workflow lint pass; no native execution.
+[Findings, regressions and limits](../../../../probes/TASK-011/candidate-findings.md).
+Original reviewer source assessment requested; full candidate checks/build/package
+and exact installed-wheel Docker composition preflight follow. Prior2178 matrix
+remains a2f225c; no native/runtime capability/full-task acceptance claimed.

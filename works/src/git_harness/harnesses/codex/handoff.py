@@ -13,11 +13,16 @@ from ...activation import Budget
 from ...errors import GitHarnessError
 from ...session import (
     _capture_launch_intent,
+    _digest,
     _launch_handoff,
+    _native_contexts,
+    _proofs,
+    local_boot,
     native_session,
     process_alive,
     read_registration,
     registered_owner,
+    valid_boot_proof,
 )
 from ..base import Activity, ProbeResult
 from . import api, owned, read_context, storage
@@ -30,17 +35,37 @@ class RegistrationAdapter(OwnedAdapter):
 
     def _previous(self, native):
         data = read_registration(self.target)
+        proof = _proofs(self.target).get(_digest(data))
+        slot = _native_contexts(self.target, data, proof).get("codex")
         owner, alive = registered_owner(self.target, data)
+        if proof is None or slot is None or alive is not False:
+            raise api.APIError("Codex predecessor has no exact ended-instance proof")
+        if owner is None:
+            # Valid different-boot data identifies an ended OS instance, never
+            # current authority. Do not inspect its historical PID/birth: those
+            # raw numbers can identify an unrelated current-boot process.
+            if (
+                native.owner is not None
+                or not valid_boot_proof(proof["boot"])
+                or proof["boot"] == local_boot()
+            ):
+                raise api.APIError("Codex historical predecessor boot is unverified")
+        elif (
+            owner != native.owner
+            or owner.process == self.candidate.owner.process
+            or process_alive(owner.process) is not False
+        ):
+            raise api.APIError("Codex predecessor process is not positively ended")
         if (
-            owner is None
-            or owner != native.owner
-            or alive is not False
+            proof["owner"]["runtime_id"] != "codex:" + native.session_id
             or replace(native_session(self.target, data, owner), history_path=None)
             != replace(native, history_path=None)
             or not _launch_handoff(self.target, data, self.candidate)
         ):
-            raise api.APIError("Codex predecessor has no exact dead-owner run handoff")
-        return data
+            raise api.APIError("Codex predecessor has no exact ended-owner run handoff")
+        # Freeze existing historical data, not a new token. A changed owner/slot
+        # must refuse even when public descriptor and (None, False) stay equal.
+        return data, (proof["boot"], proof["owner"], slot)
 
     def probe(self, request):
         native, candidate = request.session, self.candidate
@@ -55,9 +80,6 @@ class RegistrationAdapter(OwnedAdapter):
                 or candidate.owner.runtime_id != "codex:" + candidate.session_id
                 or candidate.enrollment is not None
                 or native.enrollment is not None
-                or native.owner is None
-                or native.owner.process == candidate.owner.process
-                or process_alive(native.owner.process) is not False
                 or candidate.history_context is None
                 or native.history_context != candidate.history_context
                 or native.launch_directory.resolve() != candidate.launch_directory.resolve()
@@ -66,7 +88,7 @@ class RegistrationAdapter(OwnedAdapter):
             home = read_context.home(candidate)
             if read_context.home(native) != home:
                 raise api.APIError("Codex successor native home differs")
-            before = self._previous(native)
+            before, ended = self._previous(native)
             intent = _capture_launch_intent(self.target, before, candidate)
             if intent is None:
                 raise api.APIError("Codex successor has no exact Core launch intent")
@@ -102,7 +124,7 @@ class RegistrationAdapter(OwnedAdapter):
                 )
                 if owned.endpoint_identity(endpoint) != captured:
                     raise api.APIError("Codex successor endpoint changed")
-            if self._previous(native) != before or not _launch_handoff(
+            if self._previous(native) != (before, ended) or not _launch_handoff(
                 self.target, before, candidate, expected=intent
             ):
                 raise api.APIError("Codex predecessor or Core handoff changed")

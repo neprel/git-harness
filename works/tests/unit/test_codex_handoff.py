@@ -12,7 +12,7 @@ import pytest
 from git_harness import launch as core_launch
 from git_harness.activation import Budget
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import ProbeRequest, WriteHistoryRequest
+from git_harness.harnesses.base import Capability, ProbeRequest, WriteHistoryRequest
 from git_harness.harnesses.codex import api, handoff, owned, read_context, runtime, storage
 from git_harness.history import ProjectionBoundary
 from git_harness.processes import ProcessIdentity
@@ -407,5 +407,123 @@ def test_registration_exception_is_not_installed_in_public_or_ordinary_adapters(
     from git_harness.harnesses import HARNESSES
 
     assert type(HARNESSES["codex"]) is runtime.Adapter
-    assert not HARNESSES["codex"].capabilities.supported
+    assert HARNESSES["codex"].capabilities.supported <= {Capability.CONFIGURE}
     assert not hasattr(runtime.OwnedAdapter(), "candidate")
+
+
+def historical_boot(state, *, coincident_process=False):
+    import json
+
+    from git_harness.session import registered_owner
+
+    path = state.target.runtime_directory / "owners.json"
+    proofs = json.loads(path.read_text())
+    entry = proofs[_digest(state.previous)]
+    different = "os-boot-v1:" + ("b" if local_boot().endswith("a" * 64) else "a") * 64
+    entry["boot"] = different
+    slot = entry["native_contexts"]["codex"]
+    slot["boot"] = different
+    if coincident_process:
+        entry["owner"]["process"] = asdict(state.process)
+        slot["owner"]["process"] = asdict(state.process)
+    atomic_json(path, proofs)
+    state.old = native_session(state.target, state.previous)
+    assert state.old.owner is None
+    assert registered_owner(state.target, state.previous) == (None, False)
+    return path
+
+
+def test_different_boot_resumes_without_reviving_or_inspecting_historical_pid(state, monkeypatch):
+    from git_harness.session import registered_owner
+
+    historical_boot(state, coincident_process=True)
+    # A historical raw PID/birth can equal the incoming current-boot process.
+    # That data is not restored as a current RuntimeOwner or consulted for liveness.
+    monkeypatch.setattr(
+        handoff,
+        "process_alive",
+        lambda process: pytest.fail("historical PID must not be inspected"),
+    )
+    scoped = adapter(state)
+    assert scoped.probe(ProbeRequest(state.old, 1)).available is False
+    assert state.old.owner is None
+    assert registered_owner(state.target, state.previous) == (None, False)
+    result = register(state.target, state.candidate, scoped, 1, adapters={"codex": scoped})
+    assert result["agent_id"] != state.previous["agent_id"]
+    assert native_session(state.target, result).owner.process == state.process
+    assert state.old.owner is None
+
+
+def test_historical_boot_is_not_writer_inactivity_without_new_candidate_flock(state):
+    historical_boot(state)
+    release(state)
+    assert adapter(state).probe(ProbeRequest(state.old, 1)).available is None
+    assert state.old.owner is None
+
+
+def test_changed_historical_owner_is_refused_even_with_same_none_false_and_descriptor(state):
+    import json
+
+    from git_harness.session import registered_owner
+
+    path = historical_boot(state)
+
+    def change():
+        proofs = json.loads(path.read_text())
+        entry = proofs[_digest(state.previous)]
+        entry["owner"]["process"]["pid"] += 10000
+        entry["native_contexts"]["codex"]["owner"]["process"]["pid"] += 10000
+        atomic_json(path, proofs)
+        assert registered_owner(state.target, state.previous) == (None, False)
+
+    state.changed = change
+    before = state.target.path.read_bytes()
+    assert adapter(state).probe(ProbeRequest(state.old, 1)).available is None
+    assert state.target.path.read_bytes() == before and state.old.owner is None
+    assert registered_owner(state.target, state.previous) == (None, False)
+
+
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        "missing-proof",
+        "missing-slot",
+        "invalid-boot",
+        "slot-boot",
+        "slot-owner",
+        "slot-target",
+        "same-boot-none",
+    ],
+)
+def test_different_boot_requires_exact_current_original_slot_and_never_repairs_authority(
+    state, invalid
+):
+    import json
+
+    from git_harness.processes import stop_workers
+
+    path = historical_boot(state)
+    proofs = json.loads(path.read_text())
+    key = _digest(state.previous)
+    entry = proofs[key]
+    slot = entry["native_contexts"]["codex"]
+    if invalid == "missing-proof":
+        del proofs[key]
+    elif invalid == "missing-slot":
+        del entry["native_contexts"]
+    elif invalid == "invalid-boot":
+        entry["boot"] = slot["boot"] = "old-unverified-boot"
+    elif invalid == "slot-boot":
+        slot["boot"] = local_boot()
+    elif invalid == "slot-owner":
+        slot["owner"]["runtime_id"] = "different-original-owner"
+    elif invalid == "slot-target":
+        slot["target"] = str(state.target.path.with_name("different.json"))
+    else:
+        entry["boot"] = slot["boot"] = local_boot()
+    atomic_json(path, proofs)
+    before = path.read_bytes()
+    assert adapter(state).probe(ProbeRequest(state.old, 1)).available is None
+    assert state.old.owner is None and path.read_bytes() == before
+    # Optional origin or a historical proof never becomes a new explicit-stop gate.
+    assert stop_workers(state.target, 1) == []

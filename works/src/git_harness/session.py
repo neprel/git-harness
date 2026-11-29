@@ -992,9 +992,11 @@ def discover_session(
             native.session_id,
             target.launch_directory,
             merged,
+            history_path=native.history_path,
             owner=native.owner,
             invocation=native.invocation,
             enrollment=native.enrollment,
+            history_context=native.history_context,
         )
     if selected and session_id and not hook:
         return NativeSession(

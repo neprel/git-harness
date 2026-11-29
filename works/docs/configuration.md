@@ -11,8 +11,29 @@ Harness.configure for native integrations under `--config-dir` (default `.`).
 The adapter owns its native file paths, schema, Python-built hook dictionaries
 and package resources. The shared command has no native installation branches.
 OpenCode 2.0.23 has a Linux TUI registration/probe integration, tested on Linux
-ARM64 from an installed wheel. Other native configuration remains unsupported.
+ARM64 from an installed wheel. Codex 0.165.0 hook configuration is verified only
+on Linux ARM64 for the explicit embedded TUI. Other native configuration remains
+unsupported.
 Portable/fake tests alone do not establish native compatibility.
+
+`config --harness codex` selectively merges Python-generated SessionStart and
+SessionEnd commands into `.codex/hooks.json`. It preserves unrelated commands,
+group settings, file modes and native configuration. Enable the native hooks
+feature and grant normal project trust yourself. Hook registration is verified
+for the pinned explicit `--no-daemon` TUI; a manual shell's CODEX_THREAD_ID alone
+is insufficient discovery. Direct native sessions require `git-harness stop`
+for trigger cleanup because SessionEnd does not carry an original Core receipt.
+
+The Core-facing Codex `run`, queue and history implementation is a verification
+candidate. Runtime capabilities and tested runtime versions remain unadvertised
+until ordinary Core/native composition checks pass. The candidate starts a native
+backend for each interactive TUI and attempts final history checkpoint and original
+session trigger cleanup on exit. It preserves the selected native home, settings
+and trust. At present it accepts only the directly provisioned pinned Linux ARM64
+native executable on PATH; npm launchers, other builds/platforms and direct managed
+native-session association are unsupported. It does not stop a global daemon or
+start a backend during check/message. Native queue receipts mean admission, not
+model processing. No terminal fallback is enabled from visible composer text.
 
 `config --harness opencode` installs managed `tui.ts` and `registration.ts` under
 `.opencode/plugins/git-harness/`. Ownership uses the leading

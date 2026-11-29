@@ -1433,3 +1433,38 @@ Originalreviewer sourcecheckpointnext, thennewfullportable/build/package andexac
 boundedLinuxDockerinstalled-wheelnativefixturepreflight. Previous2148matrix/
 010cc5c staysqualifiedpriorgenericruntime; no relabelnewsource. Ownerdirtyroot
 AGENTS/LICENSE untouched. No newpermissionneeded; nativeONLYfreshDocker/mock.
+
+## Current Core-facing candidate checkpoint
+
+Manager authorized full Adapter wiring after accepted a2handoff. Source now
+Adapter exactLinuxARM delegatesexisting operations; ONLY CONFIGURE capability
+advertised, no runtimecapabilities/tested_versions/optionalactivation yet.
+Identityenvkeys REGISTRATION+CODEX_THREAD_ID cleanedbyCore, actualhome/configkept.
+configuration.configure wrapsacceptedhook_edit+validation/apply; docs honestabout
+embeddedhookcontext/trust/manualstop/directpinnedbinary/no npm/managedassociation.
+Embedded argvguard unchanged. Common discover_session nowpreserves2EXISTINGgeneric
+fields history_path/history_context; ordinaryfakeinit→register→CURRENTproof test.
+No newcommonoperation/field/nativebranch.
+
+Manager/reviewer coordinatedcrossboot alternative implemented inprivatehandoff:
+exactCURRENTvalidoriginaldescriptor/owner/selectedslot/target/SID/cwd/origin+
+validdifferentboot, registered_owner(None,False) andNative.ownerNone preserved.
+NOhistoricalPID/birthlookup/signal (evenifcoincideswithnewPID). Existingboot/owner/
+slot snapshotbeforeafter prevents mutationwithsamepublicNoneFalse. Missing/invalid
+orcurrentbootownerunknown refuses. NewexactSIDFDownership/peer/root/process/alias/
+CorehandoffCAS unchanged; differentbootneverwriterinactivity. Explicitstopunchanged.
+393focusedPASS17.71s (8newpubliccandidate+10endedboot)/Ruff174format/workflowsPASS;
+first287/393alsoPASS, importformatissuesfixed. Unsupportedgenericconfigtest now
+usesexplicitunsupportedfixture insteadofoldhardcodedCodex; dedicatedcandidate
+platform testsreplaceoldall-UnsupportedCodexstubassertions. Allprivatefakesended/
+native0; candidate-findings.md givesfullreproduction/limits.
+
+Needcommitfreeze/currentcandidate thenoriginalreviewer sourceassessment +full
+macOS/Linux matrix/build/29distribution checks andexactwheelbyte/privateinstalled
+smoke. Previous2178matrix ONLYa2f225c/f928104, doNOTrelabelnewcandidate. Native
+compositionNOTSTARTED; exactinstalled-wheelDockerfixture preflight aftersource/
+packagefreeze mustexerciseactualordinaryCore commands/run/launch.json childproof,
+idlewithoutinitturn/nativeFDwriter/idlebusyqueue/resume/context/originalreceipt
+cleanup. No direct-registeronly substitute. NativeCodex/Claude ONLYfreshLinux
+Docker/privateunmountedHOMEconfig/mockAPIs/nohostCLIorownerstate; rootownerAGENTS/
+LICENSE remainunstageddirty. No newpermissionneeded forapprovedsourcework.

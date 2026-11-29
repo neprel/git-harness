@@ -1,4 +1,4 @@
-"""Private Python-built hook configuration; public configure remains unsupported."""
+"""Python-built selective hooks for the verified explicit embedded context."""
 
 import shlex
 
@@ -58,3 +58,23 @@ def hook_edit(request):
         return data
 
     return json_edit(request.config_directory / ".codex/hooks.json", merge)
+
+
+def configure(request):
+    from ..base import ConfigurationChange, ConfigureResult
+
+    edit = hook_edit(request)
+    edit.validate()
+    result = ConfigureResult(
+        (ConfigurationChange(edit.path, edit.action, "Codex 0.165.0 hooks"),),
+        (
+            "Native hooks require the native hooks feature and normal project trust.",
+            "Hook registration is verified for the pinned Linux ARM explicit embedded TUI only.",
+            "Direct native sessions require git-harness stop for trigger cleanup.",
+            "Git Harness run integration is a native verification candidate; "
+            "runtime support is not yet advertised.",
+        ),
+    )
+    if not request.dry_run:
+        edit.apply()
+    return result

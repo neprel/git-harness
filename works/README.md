@@ -51,6 +51,12 @@ turn and normal native service startup. macOS native integration and the full ac
 unfinished. See [configuration](docs/configuration.md) for the exact scope and
 TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
 
+Codex 0.165.0 has selective hook configuration for the pinned Linux ARM64 explicit
+embedded TUI. Its Core-facing owned-run, native queue and history implementation
+is a verification candidate; runtime support is not yet advertised. See
+[configuration](docs/configuration.md) for exact platform/build, trust and direct
+native-session cleanup limits.
+
 ```sh
 uv sync --locked --dev
 uv run --locked git-harness --help

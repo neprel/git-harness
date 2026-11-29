@@ -1,4 +1,7 @@
-"""codex adapter boundary. No native capabilities are verified in this foundation."""
+"""Codex Core-facing candidate; native runtime support is not yet advertised."""
+
+import platform
+import sys
 
 from ...delivery import DeliveryResult
 from ..base import (
@@ -22,33 +25,82 @@ from ..base import (
     WriteHistoryResult,
 )
 
+IDENTITY_ENVIRONMENT = ("_GIT_HARNESS_CODEX_REGISTRATION", "CODEX_THREAD_ID")
+
+
+def supported_platform():
+    return sys.platform == "linux" and platform.machine() == "aarch64"
+
+
+def unavailable(capability):
+    return Unsupported(capability, "Codex integration requires the verified Linux ARM native build")
+
 
 class Adapter:
     name = "codex"
-    capabilities = Capabilities()
+    capabilities = Capabilities(
+        frozenset({Capability.CONFIGURE}) if supported_platform() else frozenset(),
+        identity_environment=IDENTITY_ENVIRONMENT,
+    )
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
-        return Unsupported(Capability.DISCOVER, "codex discover is not implemented")
+        if not supported_platform():
+            return unavailable(Capability.DISCOVER)
+        if (
+            not isinstance(request.hook_payload, dict)
+            or request.hook_payload.get("hook_event_name") != "SessionStart"
+        ):
+            return Unsupported(
+                Capability.DISCOVER,
+                "Codex automatic discovery requires a verified SessionStart context",
+            )
+        from .registration import discover_start
+
+        return discover_start(request)
 
     def probe(self, request: ProbeRequest) -> ProbeResult | Unsupported:
-        return Unsupported(Capability.PROBE, "codex probe is not implemented")
+        if not supported_platform():
+            return unavailable(Capability.PROBE)
+        from .runtime import OwnedAdapter
+
+        return OwnedAdapter().probe(request)
 
     def launch(self, request: LaunchRequest) -> LaunchPlan | Unsupported:
-        return Unsupported(Capability.LAUNCH, "codex launch is not implemented")
+        if not supported_platform():
+            return unavailable(Capability.LAUNCH)
+        from .launch import plan
+
+        return plan(request)
 
     def send(self, request: SendRequest) -> DeliveryResult | Unsupported:
-        return Unsupported(Capability.SEND, "codex send is not implemented")
+        if not supported_platform():
+            return unavailable(Capability.SEND)
+        from .runtime import OwnedAdapter
+
+        return OwnedAdapter().send(request)
 
     def read_history(
         self, request: ReadHistoryRequest
     ) -> ReadHistoryResult | MissingHistory | Unsupported:
-        return Unsupported(Capability.READ_HISTORY, "codex read_history is not implemented")
+        if not supported_platform():
+            return unavailable(Capability.READ_HISTORY)
+        from .runtime import OwnedAdapter
+
+        return OwnedAdapter().read_history(request)
 
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported:
-        return Unsupported(Capability.WRITE_HISTORY, "codex write_history is not implemented")
+        if not supported_platform():
+            return unavailable(Capability.WRITE_HISTORY)
+        from .runtime import OwnedAdapter
+
+        return OwnedAdapter().write_history(request)
 
     def configure(self, request: ConfigureRequest) -> ConfigureResult | Unsupported:
-        return Unsupported(Capability.CONFIGURE, "codex configure is not implemented")
+        if not supported_platform():
+            return unavailable(Capability.CONFIGURE)
+        from .configuration import configure
+
+        return configure(request)
 
     def configure_options(self) -> tuple[Option, ...]:
         return ()

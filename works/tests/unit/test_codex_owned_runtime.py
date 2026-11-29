@@ -15,6 +15,7 @@ from git_harness.activation import Budget
 from git_harness.delivery import DeliveryStatus
 from git_harness.harnesses.base import (
     Activity,
+    Capability,
     ProbeRequest,
     ReadHistoryRequest,
     SendRequest,
@@ -313,6 +314,6 @@ def test_captured_history_routing_ignores_later_wrong_home_and_requires_context(
 def test_private_runtime_does_not_enable_public_adapter_capabilities():
     from git_harness.harnesses import HARNESSES
 
-    assert not runtime.OwnedAdapter().capabilities.supported
+    assert runtime.OwnedAdapter().capabilities.supported <= {Capability.CONFIGURE}
     assert type(HARNESSES["codex"]) is runtime.Adapter
-    assert not HARNESSES["codex"].capabilities.supported
+    assert HARNESSES["codex"].capabilities.supported <= {Capability.CONFIGURE}
