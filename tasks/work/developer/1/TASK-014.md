@@ -772,3 +772,15 @@ identity comesfromactualcheckpoint, wrongSID/Acwd stillrefused. Product/wheel/
 15Ainputs/entry/launcher/failedBbundle unchanged. [Review/raw](../../../../probes/TASK-014/native-preflight-review/remaining-B-r1-review.md).
 Manager separateONEremaining1B/1MAIN3/zeroAUX/notimer/noAreplay required before
 freshresult-r1. No nativecalls/productedits/capability/taskacceptance or move.
+
+
+### Native B receiving evidence accepted; postturn sync failed, reviewer/1
+
+Exact77b9b83 overallFAIL. IndependentsoleMAIN3orderedcontext+NEW verified;
+2278nativebytes retainexact1449prefix+expectednewuser/reply. NormalBquit0/export/
+removal verified. Canonicalstill4/sourceA; suffix/source/no-op/finalizersync pending.
+[Qualifiedreview/sourceassessment](../../../../probes/TASK-014/native-preflight-review/remaining-B-r1-result-review.md).
+Reproduce formerA fallbackdirectory mismatch withactualCore distinctdirs+Bregister;
+existingcommoncaptured-directory contract may support narrowPi readlocator fix.
+No commoninterface/store/guardwaiver/metadataedit justified. No newnative/model
+scope orwholeacceptance; retainfailedbundle andcompletedA/Bobservations.
