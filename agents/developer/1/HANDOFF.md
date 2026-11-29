@@ -1545,8 +1545,12 @@ Exact2a+4fbpreflight/2898capsule/e952driver. Firstviewstartup0USER0HTTP. PTY
 helpergenericrefusal,tracehelper51/Core49exit5 BEFORE observerNoSuchProcess51.
 Underlyingcaughtprivateexception/RPCreasonNOTrecorded/UNKNOWN; copiedlogs2
 logsempty/state5threadsempty/norollout. NOprovenproductdefect/readinessrace.
-Knownnative[]/forced[]becauseidentitynotcaptured, NOTnativecensus/normalcleanup
-proof; helpersignalledTUI/backend(tracebackend0). Finallyexportscomplete/
+KnownnativeTWOchildren53/72inventoried, forced[]; no enrolledowner/SIDFD proof,
+NOTnativecensus/normalcleanup. HelpersignalledTUI/backend(tracebackend0). Finallyexportscomplete/
 copy0/containerremoved/auditdenialPASS. NOREPLAY. Managerauthorizessource/fake
 investigationonly; returntooriginalreviewer. Needoriginalrefusalreasonbefore
 productdiagnosis. Product/wheelunchanged; TASK011/018open/CONFIGUREonlycaps.
+
+Reportingcorrection: firstprose mistakenlysaidknownnativeempty; rawcontroller
+alwayshad2children53/72. Reviewerflagged; maintainedqualificationcorrected,
+253rawfilesunchanged/GitSHAverified8fa. No originalrefusalreasonknownyet.

@@ -20,9 +20,10 @@ This neither proves a native initialization race nor a specific product guard
 defect. No actual RPC payload or original exception can be reconstructed from
 -s0 syscall trace. No product change is justified by a guessed cause.
 
-Controller knownNative and forcedCleanup arrays are EMPTY because startup
-identity checks were not reached. Empty known list is not a full process census
-or evidence of graceful native shutdown. Trace shows helper signalled TUI and
+Controller knownNative contains TWO child PID/birth identities53/72 inventoried
+by pump before failure; forcedCleanup is empty. No enrolled owner or SIDFD proof
+was reached. Empty remaining-known list covers these two identities, not a full
+process census or evidence of graceful native shutdown. Trace shows helper signalled TUI and
 backend; backend exited0, helper/Core5. No normal view/flush/finalizer claim.
 Complete before/after-cleanup/capsule-final selective artifact exports, including
 nativeconfig/hooks/SQLite/rollout absence and Core runtime files, are preserved.
@@ -43,3 +44,8 @@ original helper/Core exit status; compare pinned root readiness paths without
 guessing native behavior. Original caught refusal reason would be needed for
 a concrete product diagnosis. Any next native objective or instrumentation
 must be separately coordinated/preflighted. No automatic retry or budget raise.
+
+Reporting correction: initial maintained prose wrongly called knownNative empty.
+Reviewer checked raw controller array (two identities); corrected this prose and
+machine qualification, preserving all253raw artifacts byte-for-byte. Git object
+SHA256 verifies all253actual artifacts in8faef64, including captured ignore files.

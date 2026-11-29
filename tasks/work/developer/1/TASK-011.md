@@ -1343,7 +1343,12 @@ PTY/helper/Core exit5 generic refusal precedes fixture NoSuchProcess(helper51)
 while checking capturedintentchild. Original private exception unrecorded, cause
 UNKNOWN; empty copied logs/threads/no rollout do not prove productdefect/race.
 [Result and limitations](../../../../probes/TASK-011/owned-core-full-result.json).
-All later checks unreached. KnownNative[] capturednone, not fullcensus/normal
-flush proof. Completefinallyexports/evidencecopy0/containerremoved/auditdenial
+All later checks unreached. KnownNative has two childPID/births53/72 inventoried;
+no enrolledowner/SIDFD/fullcensus/normalflush proof. Completefinallyexports/evidencecopy0/containerremoved/auditdenial
 PASS. Preserve rawfailure; manager authorizes source/fake investigation only,
 original reviewer source/evidence assessment requested before any more native.
+
+Reporting correction after reviewer raw check: initial knownNative-empty prose
+was wrong; actual preserved controller array has two child identities53/72.
+Only maintained prose/qualification corrected, raw253filesunchanged/GitSHAexact.
+Underlying startup refusal remains unknown; no product/native rerun/change.
