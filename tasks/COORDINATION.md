@@ -77,6 +77,17 @@ no automatic rerun, host native execution, paid calls or new product scope.
 Preserve partial failures/cleanup evidence and return to original reviewer.
 This is execution authorization only; native capability/task acceptance is pending.
 
+## TASK-014 final promotion scope
+
+Reviewer d15e714 accepts a8d817b reconciliation: exact A4+2/sourceB/no-op/full
+cursor/normal shutdown/zero model requests. Existing003/010 permits verified
+native invocation with UNCERTAIN; SEND must not claim accepted or retry/fallback.
+Manager authorizes final seven-capability Linux ARM Pi0.80.6 metadata/docs/tests
+and reusable opt-in current-runtime acceptance using existing foundation/oracles.
+No archived product, new framework, native/model replay merely for promotion or
+expanded platform claim. Final portable/package checks and original independent
+whole-task acceptance remain required; TASK-018/routes/release stay open.
+
 ## Current work
 
 TASK-014 Pi is the sole active implementation. Owner approved CHANGE-009's
