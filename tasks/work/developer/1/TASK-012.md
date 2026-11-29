@@ -964,3 +964,15 @@ controller/observer/probe/wire unchanged.53 fakes/Ruff/format pass; exact81 inst
 runtime/origin smoke, nativeattempts0/containerremoved. [Exact fixture preflight](../../../../probes/TASK-012/cursor-owned-fixture-preflight.md).
 SOURCE acceptance plus exact original preflight and fresh manager ONE-case scope
 are still required. No extra native objective/time/model/UI or automatic retry.
+
+
+### Cursor geometry source component accepted, reviewer/1
+
+Exactb89b6c1/evidence7656251 independently reviewed. Knownvisibility0/1 with
+positivegeometry/inboundsASCIIdecimal coords preserves input/owner/foreground/
+idle/stability guards.62Mac+62offlineLinux focused,20new cases,81runtime exact
+Git/wheel3079e68d/sdist50b7760b,29distribution+8cleanwheel pass. Executor2385each/
+6nativeexcluded actualbranches85.6164%/85.7686% checked. [Review/raw](../../../../probes/TASK-012/cursor-review/review.md).
+SOURCE component only; actual later captures/matcher/stability/fullCore remain
+unverified. Need updated exact fixture/installedNative0 preflight and freshmanager
+ONEcase scope. No native execution/reviewer productedit; R1import/caps/taskopen.
