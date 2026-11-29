@@ -1151,3 +1151,17 @@ wheel45be345d/sdist28d03805. [Verification](../../../../probes/TASK-012/import-a
 Request original reviewer exact SOURCE assessment. Nativeimport/resume proof and
 capability/fulltask acceptance remainopen; no newnative scope. Ordinarygate80c9b4d
 source accepted and actualordinary6787599 preserved without repeat.
+
+
+### Bounded fresh-import SOURCE component accepted, reviewer/1
+
+Exacte1f7e75/evidence2a64155 PASS under8eed8e3. Completebranch/44tests reviewed;
+44Mac+44offlineLinux pass; actualcommonCLI freshpromotion/reuse/unknownafterpublish/
+SAMEcandidate recovery withoutrepeatwrite verified. Sealedfullprojection+two stable
+nativepublishedsnapshots/knownPIDbirth checks; no cache/unknown=>offline/commonrelax.
+82runtime exactGit/wheel45be345d/sdist28d03805,29distribution+8cleanwheel pass;
+executor2412each/7nativeexcluded/recomputedactualbranches85.5528/85.7035 checked.
+[Review/raw](../../../../probes/TASK-012/import-activity-review/review.md).
+PriorR1 SOURCErefusal closed; actualfreshnativeimport/load/addturn/prefix/reuse
+viability stillOPEN before fulltask/caps. Need concretepreflight+managernative
+scope; no ordinaryreplay. Reviewer native0/productedits0, no taskmove.
