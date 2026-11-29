@@ -822,3 +822,18 @@ allwriter/backend/cursor/prefix/absence checks retained, no commonAPI/schema/sto
 Fullcohort/newwheel/package/concreteremainingreconciliation-finalizer preflight
 pending; oldwheel/preflight historical. No acceptedmodelturn replay/nativeclearance/
 capability/wholeacceptance/taskmove. Reviewer productedits/nativecalls0.
+
+
+### Remaining reconciliation scope assessment, reviewer/1
+
+PreservedB2278bytes exceedold1449checkpoint; strictcoldread/Corelaunch refusal
+must remain, no cursor/metadata repair. Minimum continuation proposal has no
+source-scope objection:1ordinaryinteractivePi --session SAMEcapturedB, normal
+configuredexactextension/privatetarget,0HTTP/no message/timer/newSID/Areplay.
+Recreateonlyprivatefixtureatcapturedpaths, preserveoriginalbytes/hashes, configure
+generatedextensionnormallyforrebuiltinstallation; no manualhelper/pin edits.
+ActualSDK currentowner/SID/file/profile/leaf must re-establish live context before
+Core sync preservesA+exact2/sourceB/noop andnormalquit/finalizersocketcleanup.
+Everyproviderrequestmustfailzero-callobjective; no fixedreply needed. Exactnew
+wheel/frozeninputs/drivers/fakes required forreview; managerseparateONEscope.
+This is source-scope assessment only, no nativeexecution/taskacceptance clearance.
