@@ -1,0 +1,388 @@
+.................FFFFFFFF.F.                                             [100%]
+=================================== FAILURES ===================================
+____ test_one_child_original_receipt_only_at_child_exit[False---session-id] ____
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+resumed = False, option = '--session-id'
+
+    @pytest.mark.parametrize("resumed,option", [(False, "--session-id"), (True, "--resume")])
+    def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
+>       assert run(owned, resumed) == 0
+               ^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+______ test_one_child_original_receipt_only_at_child_exit[True---resume] _______
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+resumed = True, option = '--resume'
+
+    @pytest.mark.parametrize("resumed,option", [(False, "--session-id"), (True, "--resume")])
+    def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
+>       assert run(owned, resumed) == 0
+               ^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+______________ test_failed_final_sync_still_stops_original_owner _______________
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107b306d0>
+
+    def test_failed_final_sync_still_stops_original_owner(owned, monkeypatch):
+        def fail(*args):
+            owned.calls.append(("sync-failed", args[-1]))
+            raise GitHarnessError("fixture", "synthetic sync failure")
+    
+        monkeypatch.setattr(supervisor, "synchronize", fail)
+>       assert run(owned) == 1
+               ^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+_____________________ test_final_stop_failure_is_reported ______________________
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107883dd0>
+
+    def test_final_stop_failure_is_reported(owned, monkeypatch):
+        def fail(*args, **kwargs):
+            raise GitHarnessError("fixture", "synthetic stop failure")
+    
+        monkeypatch.setattr(supervisor, "stop_workers", fail)
+>       assert run(owned) == 1
+               ^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+_________________ test_native_failure_status_is_preserved[7-7] _________________
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+code = 7, expected = 7
+
+    @pytest.mark.parametrize("code,expected", [(7, 7), (-15, 143)])
+    def test_native_failure_status_is_preserved(owned, code, expected):
+        owned.child.native_code = code
+>       assert run(owned) == expected
+               ^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+_______________ test_native_failure_status_is_preserved[-15-143] _______________
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+code = -15, expected = 143
+
+    @pytest.mark.parametrize("code,expected", [(7, 7), (-15, 143)])
+    def test_native_failure_status_is_preserved(owned, code, expected):
+        owned.child.native_code = code
+>       assert run(owned) == expected
+               ^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+_____________ test_registration_failure_never_adopts_newest_label ______________
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106369ef0>
+
+    def test_registration_failure_never_adopts_newest_label(owned, monkeypatch):
+        def fail(*args, **kwargs):
+            owned.calls.append(("register-failed",))
+            raise GitHarnessError("fixture", "registration conflict")
+    
+        monkeypatch.setattr(supervisor, "register", fail)
+>       assert run(owned) == 1
+               ^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+______________ test_missing_metadata_never_registers_or_finalizes ______________
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107887a80>
+
+    def test_missing_metadata_never_registers_or_finalizes(owned, monkeypatch):
+        def missing(*args):
+            raise MetadataUnknown("not ready")
+    
+        monkeypatch.setattr(supervisor.metadata, "observe", missing)
+>       assert run(owned) == 1
+               ^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+___________________ test_wrong_child_parent_cannot_register ____________________
+
+owned = namespace(client=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2230/test...000000-0000-4000-8000-000000000000'}}, adapter=namespace(name='claude'), adapters={'claude': namespace(name='claude')})
+
+    def test_wrong_child_parent_cannot_register(owned):
+        owned.process.ppid = lambda: 999
+>       assert run(owned) == 1
+               ^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:113: in run
+    return supervisor.supervise(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:143: in supervise
+    owner = RuntimeOwner("", identity, runtime_id(target, cwd, home, sid, helper, identity))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:72: in runtime_id
+    "boot": local_boot(),
+            ^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:377: in local_boot
+    return _os_boot(sys.platform)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:390: in _os_boot
+    result = subprocess.run(
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/subprocess.py:554: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ['/usr/sbin/sysctl', '-n', 'kern.bootsessionuuid']
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+>       assert kwargs["env"] == env and kwargs["env"] is not env
+               ^^^^^^^^^^^^^
+E       KeyError: 'env'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_supervisor.py:67: KeyError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_supervisor.py::test_one_child_original_receipt_only_at_child_exit[False---session-id]
+FAILED tests/unit/test_claude_supervisor.py::test_one_child_original_receipt_only_at_child_exit[True---resume]
+FAILED tests/unit/test_claude_supervisor.py::test_failed_final_sync_still_stops_original_owner
+FAILED tests/unit/test_claude_supervisor.py::test_final_stop_failure_is_reported
+FAILED tests/unit/test_claude_supervisor.py::test_native_failure_status_is_preserved[7-7]
+FAILED tests/unit/test_claude_supervisor.py::test_native_failure_status_is_preserved[-15-143]
+FAILED tests/unit/test_claude_supervisor.py::test_registration_failure_never_adopts_newest_label
+FAILED tests/unit/test_claude_supervisor.py::test_missing_metadata_never_registers_or_finalizes
+FAILED tests/unit/test_claude_supervisor.py::test_wrong_child_parent_cannot_register
+9 failed, 19 passed in 0.46s

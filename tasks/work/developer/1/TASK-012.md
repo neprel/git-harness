@@ -462,3 +462,22 @@ Exactvisiblelayout+readonlyOS/native/profile/pane composition; unknownfactsrefus
 No safe_terminal/Coreenrollment/activation/delivery/caps/taskauthority. Current
 624ec63legacyclarification applies; no universalmissedEndproof prerequisite.
 Originalreceipt/helper integration remains nextmanager-scopedwork; wholeTASKopen.
+
+### Private presentation accepted; owned callable source candidate
+
+Reviewer accepted private presentationb46cb2b at3cd3a9c, preserving its readonly
+presentation-only limits. Per clarified manager scope, private source3153833 adds
+an unselected one-child supervisor and captured history origin. It freezes the
+actual returned registration label/known owner in memory, syncs then always stops
+only at owned child exit, and keeps finite init independent of native lifetime.
+[Source plan/evidence trace](../../../../probes/TASK-012/owned-source-plan.md).
+34 focused fakes pass; full portable/package checks running. Initial fake boot
+lookup failures retained/corrected. No installed LaunchPlan/public adapter wiring,
+capability, native execution, callback store, common finalizer or backend is added.
+
+Owned callable source3153833 verification completed:34 focused;2309 each Mac3.13/
+private offline Linux3.12, actual branch coverage in owned-source-verification.json;
+Ruff190/workflows/build29dist/exact77runtime source-wheel-sdist pass. No native
+run, public capability, installed entry/LaunchPlan wiring or new store/backend.
+Request original-reviewer SOURCE component assessment. Next priority is concrete
+installed LaunchPlan/helper/probe integration, not more private-only observability.

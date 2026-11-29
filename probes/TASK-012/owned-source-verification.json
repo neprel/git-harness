@@ -1,0 +1,33 @@
+{
+  "revision": "3153833",
+  "native_invocations": 0,
+  "public_adapter_selected": false,
+  "launchplan_installed_entry_wired": false,
+  "focused_tests": 34,
+  "macos": {
+    "runtime": "3.13.0 (main, Oct 16 2024, 08:05:40) [Clang 18.1.8 ]",
+    "platform": "macOS-15.7.5-arm64-arm-64bit-Mach-O",
+    "tests": 2309,
+    "native_deselected": 6,
+    "actual_branch_coverage": 85.90411672746222
+  },
+  "linux": {
+    "revision": "3153833c009dcd0e7d158da7251d0f56c0af31e1",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "source_archive_sha256": "106a2f8916c325bef170924829a68f74291588054d44d497128a9f7793c2a257",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 86.08650338718083,
+    "result": "passed",
+    "container_removed": true
+  },
+  "ruff_formatted_files": 190,
+  "distribution_checks": 29,
+  "runtime_source_wheel_sdist_equal": 77,
+  "artifacts": {
+    "git_harness-0.1.0-py3-none-any.whl": "513bb990d2869e392a8e28f854774a3a37ee44896d3e60d9c771259352ee80af",
+    "git_harness-0.1.0.tar.gz": "cb0629d014dc6fc7e2f588255c4f37a7b2b2842b7bebbfb28ab83085e7264fbd"
+  }
+}
