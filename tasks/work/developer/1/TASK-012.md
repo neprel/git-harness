@@ -779,3 +779,24 @@ source-wheel-image-driver-probe-wire unchanged. [Record](../../../../probes/TASK
 Same existingmanagerconditional ONEcase2views/1USER+1knownTITLE/2modelcalls/1fresh
 1htimer/85+<=5TOTAL90/103/115 clearedforEXACTnewcontroller. No broadrecheck/native
 byreviewer/newscope/budget/cap/taskaccept. Oldsnapshot/failure preserved/importOPEN.
+
+Reviewer minimal delta clearanceaabfdae verifies7aee3b4/controllerb1b35c22 and
+readinessda1db7f. Manager's same conditional second ONE scope is now satisfied.
+All current script/wheel hashes rechecked; starting explicit --execute-native
+into native-owned-core295-publication. Same two views/2fixed calls/one1h timer/
+85+<=5 total90/audit103/exec115; return any outcome, no retry.
+
+### Second actual Core case failed after successful registration
+
+Exactb1b35/aabfdae conditional ONE scope executed once into
+native-owned-core295-publication: FAILED at terminal-input safety. Registration
+DID publish (relevant-lizard-1xa3, SID7d749393-44f1-4b62-9210-1407b9093b9f);15 real
+public probe views report available=true/statusunknown/safe_terminal=false, reason
+owned input cannot compare exactly. Cached startup_pending_error records an EARLY
+transient only; it is not the final cause. Core/native/proof snapshots retained.
+30screens, last14.5301s; cleanup capture15.109s. Model/HTTP0, timer/message/resume/
+clear not reached; no Core CLI check called. Forced cleanup0.4687s/knownremaining[],
+export0 BEFORE removal0. Offline actual visible matcher accepts last3 raw empty
+prompts; remaining observation/foreground/geometry guard is unresolved. No source
+relaxation/cause guess or native retry. Original-reviewer qualified assessment next.
+[Raw SHA manifest](../../../../probes/TASK-012/native-owned-core295-publication-manifest.json).

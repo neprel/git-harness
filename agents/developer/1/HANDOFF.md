@@ -20,29 +20,20 @@ parity,29dist+8 public installed checks pass (public-bridge-verification.json).
 Private presentationb46cb2b accepted3cd3a9c, supervisor3153833 accepted953ea0b,
 generic tmuxa8a749f/812989e accepted0dd3354. Earlier source20c7586 remains history.
 
-Finite installed/Core fixturec3f5af4 cleared04cd299 and manager's ONE scope
-executed ONCE: native-owned-core295-run FAILED at first ordinary default/manual
-prompt (3.2738s): registration not yet published, fixture did not catch the Core
-GitHarnessError wrapping FileNotFoundError. No owner/probe view, timer, message,
-resume or clear reached; HTTP/model0. Forced cleanup0.5732s/knownremaining[],
-audit+denial pass, export0/removal0. No normal-exit/support claim. Native metadata
-was not snapshotted before the gap and cannot be recovered; do not reconstruct it.
-Raw failure and SHA manifest preserved; see native-owned-core295-findings.md.
-Prior native-owned-core295/ was an accidental stage-only invocation (flag omitted),
-attempts0/rm0, not a native run. Scope is consumed; NO AUTO RETRY. Source correction prepared: verified current Core launch/helper gates missing
-publication/dead exact predecessor wait; malformed/foreign/dead helper errors stay
-fatal.44 offline fakes pass. Selected Core/known-PID raw snapshots exclude auth
-and retain failures; cleanup capped5s even on early failure. Product unchanged.
-See owned-native-publication-correction.md; corrected freeze27fa263 and native-zero readiness owned-installed-native0-publication
-(controller02c51f2d,81exact/native0/rm0) complete and clearedfaaf8d5, but BEFORE
-execution a fixture-only foreign-helper tracking regression was found/corrected.
-46 fakes pass (including null birth); helper PID/birth must already be in
-observed owned tree. Older
-02c51 exact clearance is superseded for execution; new corrected freeze/readiness
-needs original review/manager coordination. No second actual native run occurred. Total90s
-(85work+5cleanup)/103audit/115exec bounds must not increase. Existing public timer
-1h/one turn+known title objective stays unverified. No native execution approval
-is outstanding after the failed case.
+Actual Core cases: first2c34751 failed at early missing publication (qualified
+9ecfbc8), preserved. Second exactb1b35/aabfdae executed ONCE into
+native-owned-core295-publication, FAILED after successful registration.15 actual
+public views availableTrue/unknown/safeFalse (owned input cannot compare exactly).
+Cached startup_pending_error is historical, not final cause. Raw Core/owners/
+knownPID metadata retained;30screens/HTTP-model0/no timer/message/resume/clear.
+Lastscreen14.5301s; forcedcleanup0.4687s/knownremaining[], export0 before rm0;
+no normal helper/native exit observed. Offline matcher accepts last3 raw prompts,
+so unresolved cause is an earlier OS/foreground/geometry/stability observation.
+Do not guess or relax guards. See native-owned-core295-publication-findings.md
+and raw manifest. Original reviewer assessment needed. No native execution scope
+is outstanding after this second failed case; no automatic retry. Product/public
+caps unchanged. Next source diagnosis may use raw/literal Python OS reproduction,
+with no Claude/model invocation or broader framework. Basic import still open.
 
 R1 basic common import inactivity remains OPEN in TASK-012, not TASK-015. Fresh
 projection has owner=None and probe unknown; common sync safely leaves import
