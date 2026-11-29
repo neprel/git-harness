@@ -37,3 +37,10 @@ live-helper pending, dead/unknown/foreign/malformed refusals, dead exact predece
 corrupt registration, actual Core death, raw selected metadata/auth exclusion and
 symlink refusal. Earlier driver/source failures and first native failure remain.
 No native execution or new execution authority accompanies this correction.
+
+Additional pre-execution fixture guard: runtime-text helper PID/birth must already
+be in the observed owned tree before view can track it. Valid offline regression
+previously adopted an unobserved helper after an unknown probe; it now refuses.
+45 offline checks pass. Native runtime proof/transport behavior unchanged; no
+new actual case executed after first failure. Older27fa controller clearance is
+superseded by this corrected exact source for future execution.

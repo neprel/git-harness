@@ -1,0 +1,37 @@
+..................................F..........                            [100%]
+=================================== FAILURES ===================================
+______ test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text _______
+
+publication = (<owned_controller_source.Scenario object at 0x101fe1450>, PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4..., 'parent': {'pid': 500, 'created_at': 100}, 'child': {'pid': 600, 'created_at': 200}, ...}, [(700, 300), (9000, 400)])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1020072a0>
+
+    def test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text(publication, monkeypatch):
+        scenario, path, intent, tracked = publication
+        scenario.socket = "/tmp/own-socket"
+        scenario.target.path.write_text(
+            '{"agent_id":"original","harness":"claude","claude":{"session_id":"synthetic"}}'
+        )
+        (scenario.target.runtime_directory / "owners.json").write_text("{}")
+        owner = SimpleNamespace(
+            agent_id="original",
+            process=controller.ProcessIdentity(700, 300),
+            runtime_id="claude-owned-v1:" + json.dumps({"helper": {"pid": 9000, "created_at": 400}}),
+        )
+        native = SimpleNamespace(
+            session_id="synthetic", endpoints={"tmux_socket": scenario.socket, "tmux_pane_id": "%0"}
+        )
+        monkeypatch.setattr(controller, "registered_owner", lambda *args: (owner, True))
+        monkeypatch.setattr(controller, "native_session", lambda *args: native)
+        scenario.adapter = SimpleNamespace(
+            probe=lambda request: SimpleNamespace(
+                available=None, status="unknown", safe_terminal=False, reason="foreign helper"
+            )
+        )
+>       with pytest.raises(AssertionError, match="helper is outside"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE AssertionError
+
+../probes/TASK-012/test_owned_native_source.py:431: Failed
+=========================== short test summary info ============================
+FAILED ../probes/TASK-012/test_owned_native_source.py::test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text
+1 failed, 44 passed in 0.20s

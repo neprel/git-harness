@@ -277,6 +277,9 @@ class Scenario:
         )
         self.track(owner.process.pid, owner.process.created_at)
         helper = json.loads(owner.runtime_id[len("claude-owned-v1:") :])["helper"]
+        assert self.known.get(helper["pid"]) == helper["created_at"], (
+            "helper is outside the observed tree"
+        )
         self.track(helper["pid"], helper["created_at"])
         return native, state
 

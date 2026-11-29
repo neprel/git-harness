@@ -404,3 +404,30 @@ def test_early_failure_cleanup_reserves_at_most_five_seconds(publication, monkey
     scenario.cleanup()
     assert clock[0] <= scenario.started + 8 and scenario.state["cleanup_elapsed_seconds"] <= 5
     assert scenario.state["result"] == "failed" and scenario.state["known_remaining"] == [500]
+
+
+def test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text(publication, monkeypatch):
+    scenario, path, intent, tracked = publication
+    scenario.socket = "/tmp/own-socket"
+    scenario.target.path.write_text(
+        '{"agent_id":"original","harness":"claude","claude":{"session_id":"synthetic"}}'
+    )
+    (scenario.target.runtime_directory / "owners.json").write_text("{}")
+    owner = SimpleNamespace(
+        agent_id="original",
+        process=controller.ProcessIdentity(700, 300),
+        runtime_id="claude-owned-v1:" + json.dumps({"helper": {"pid": 9000, "created_at": 400}}),
+    )
+    native = SimpleNamespace(
+        session_id="synthetic", endpoints={"tmux_socket": scenario.socket, "tmux_pane_id": "%0"}
+    )
+    monkeypatch.setattr(controller, "registered_owner", lambda *args: (owner, True))
+    monkeypatch.setattr(controller, "native_session", lambda *args: native)
+    scenario.adapter = SimpleNamespace(
+        probe=lambda request: SimpleNamespace(
+            available=None, status="unknown", safe_terminal=False, reason="foreign helper"
+        )
+    )
+    with pytest.raises(AssertionError, match="helper is outside"):
+        scenario.view()
+    assert all(pid != 9000 for pid, *_ in tracked)

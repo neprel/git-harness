@@ -747,3 +747,12 @@ ONLYmanager NEWconditional SAMEtwoCoreviews/1USER+1knownTITLE/2modelcalls/1fresh
  timer,85work+<=5cleanupTOTAL90/103audit/115exec/c1-11a449-image456 cleared.
 Anyrawoutcome/noretry/newscope/budget/caps/taskclaim; prior2cinitunknown/import
 inactivityOPEN. Reviewer native0/ownerfilesuntouched.
+
+Before executing the newly cleared27fa263 case, an additional fixture-only source
+regression shows view could track a runtime-text helper PID even after an unknown
+probe without requiring that PID/birth in the observed owned tree. No actual
+native case has been repeated. Add the membership guard before tracking;45 offline
+checks pass. Preserve initial malformed-test setup and valid reproduction failures.
+This does not change runtime/product/caps, input flow, provider budget or timings.
+Withdraw the older exact controller freeze for execution and submit the small
+corrected freeze/readiness to original reviewer before manager scope coordination.
