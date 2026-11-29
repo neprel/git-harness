@@ -74,3 +74,13 @@ registration without inference, queue wake/busy and original-receipt cleanup.
 No direct-register-only substitute. Native tests ONLY fresh Linux Docker/private
 unmounted home/config/state/workspace, pinned clients/local mock endpoints. No
 host native help/version or owner native root/home/config/session access.
+
+## Frozen successor source portable matrix
+
+Exact a2f225c:2178macOS3.13 checks PASS71.42s and2178LinuxARM3.12.12 PASS75.79s,
+5native deselected each/no warnings/RuffPASS. Actual branches macOS
+85.69511540526034%, Linux85.88298443370907%.
+Linux uses real owned Python process FDinfo for the positive/foreign/unlocked
+writer controls; still no native Codex/Claude. No mounts/networknone/container
+removed and both checks ended. Exact source/image/archive/driver recorded in
+owned-handoff-verification.json; no build/native/Core.launch.run acceptance.

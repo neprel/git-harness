@@ -1,0 +1,25 @@
+{
+  "revision": "a2f225c793c4c6a39e0a2802cc9e22887dd11f30",
+  "macos": {
+    "python": "3.13.0",
+    "tests": 2178,
+    "native_deselected": 5,
+    "percent_branches_covered": 85.69511540526034
+  },
+  "linux": {
+    "revision": "a2f225c793c4c6a39e0a2802cc9e22887dd11f30",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "4382d6a6d7fba1fd4f001c746463c0c8e77a73b0ee50ed0934e3d53bce1cd96d",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.88298443370907,
+    "result": "passed",
+    "container_removed": true
+  },
+  "native_invocations": 0,
+  "package_build": "pending final Core-facing candidate wiring",
+  "scope": "private exact successor handoff; no actual native/Core.launch.run composition"
+}

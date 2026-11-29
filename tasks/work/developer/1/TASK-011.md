@@ -1083,3 +1083,15 @@ floorerrorafter245PASS preserved; subsetexportcorrected/freshportablecontainer
 pass/rm/native0. No fullmatrix/build/package/nativeCore.launch.run/composition/
 publiccaps/default/taskclaim; exactinstallednativefixturepreflight stillrequired.
 Allfakesprivate/ended/nohostnativeorownerstate/DockerONLYnativepolicyapplied.
+
+### Successor handoff full portable checks, developer/1
+
+Exact a2f225c:2178 macOS3.13 and2178 offline Docker LinuxARM3.12.12 checks pass;
+5 native deselected each, no warnings, branch gate and Ruff pass. Linux exercises
+actual owned Python PID FDinfo, not a native client. [Verification](../../../../probes/TASK-011/owned-handoff-verification.json).
+Both checks ended; no mounts/network none/container removed. Native composition,
+ordinary Core.launch.run, build/package and support acceptance remain pending.
+After original reviewer verdict, manager directs full Core-facing Adapter candidate
+wiring. Only previously verified CONFIGURE capability may be declared under exact
+supported platform; runtime capabilities/tested_versions stay unadvertised until
+ordinary Core/native verification. No new owner permission is needed.
