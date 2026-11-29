@@ -1,5 +1,28 @@
 # developer/1 handoff
 
+## CURRENT — 2026-11-29
+
+TASK-012 Claude is the sole active implementation, resumed by manager/1 after
+TASK-011 independent acceptance cb2ca37 and specification sync347dfa7.
+TASK-003 is already accepted. Historical bootstrap/rename STOP instructions below
+are superseded. Native communication was verified again with manager/1.
+
+Launch path: agents/developer/1/ in /Users/neprel/W/Dev/N/git-harness.
+Developer thread: 01a21d03-3f19-7911-80e5-44e8b2cc77cd.
+Manager thread: 01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
+Current reviewer thread: 01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
+
+Resume TASK-012 existing codec/storage/metadata checkpoint3be4786 using current
+FEATURE-008 and applicable approved CHANGE-004. Source and fake tests first;
+coordinate a concrete bounded native objective before execution. Native Claude
+runs ONLY in private unmounted Linux Docker with local mock APIs, never host
+help/version or owner state. Activation binding and safe delivery remain
+unverified; adapter capabilities remain empty. No new agents, threads, framework
+or universal optional activation. TASK-018 remains open. Preserve owner AGENTS.md
+and root LICENSE.
+
+## Historical handoff records
+
 Owner requires STOP after TASK-019 acceptance while the physical checkout is renamed. Do not resume TASK-003 or other implementation until owner supplies the new location and continuation instruction. Use repository-relative paths; do not rename this checkout yourself.
 
 ## Identity and communication
@@ -1790,3 +1813,18 @@ All priorfailedruns/13>12breach/unknownold8fa preserved. No furtherTASK011execut
 work remains. Managerowns current-specsync/CHANGE008archive/nextassignment;
 TASK018/hosted/routes/release remainopen/separate. No extraNative loops, owner
 AGENTS/LICENSE untouched/unstaged. Awaiteligible manager-coordinatednextwork.
+
+TASK-012 resumption source case: `probes/TASK-012/resumption-2026-11-29.md`.
+Prepared one private tmux rendered-composer observation (zero model POSTs, no
+unsent-text Enter, six snapshots, no native replay) and two passing policy fakes.
+Native0 found tmux absent in existing43fafc9d image; zero native invocations,
+external denials passed, container removed. Report missing prerequisite before
+image changes. Need exact-source original-reviewer preflight and manager finite
+native coordination before ONE observation. Product/capabilities unchanged.
+
+TASK012 prerequisite resolved with manager-approved test-only offline tmux overlay
+456eb1. Exact client/Node/manifest unchanged, only3expectedOSpackages. Native0ready
+PASS positiveaudit/denials/copy0/rm0, zero native calls. Frozen source preflight
+`probes/TASK-012/tmux-composer-preflight.md`, source-binding.json and2passingfakes.
+Need original-reviewer exactpreflight +managerONEcoordination before any native.
+Separate successful apt setupa526 unused; bothsetup logs retained, allcontainersremoved.

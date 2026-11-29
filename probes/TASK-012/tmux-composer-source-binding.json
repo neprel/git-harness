@@ -1,0 +1,17 @@
+{
+  "native_invocations": 0,
+  "embedded_controller_exact": true,
+  "files": {
+    "tmux-composer-controller.py": "77afac389f58e6e052e64c4836f22640532590c7967f75dd06fe0f23385c6298",
+    "native-tmux-composer295.py": "2d0cf4edb654541a758ba1de028232dcaeff6a5d0152ace9593961a1438c55fb",
+    "test_tmux_composer_source.py": "dde5e9ee47cdb8aeb9f1a1cb7ecb12699cbbc4f12acbedf6fc5696ec7e26240a",
+    "tmux-composer-native0.py": "2fad27d8176e3ba1ab046554eb78ee51060d4f4c94679e7acd8244a6c9493c2e",
+    "run-candidate-probe.py": "bb9807ac3c8137064893d939eb0afd74e3e3f617a0dd83e6ad33a76b6cce99e8",
+    "native-tui-proxy295.py": "372ee0ba0248cb8f3f5177234794cc36c9e5480797d0f4441e9dac402667d541",
+    "provision-tmux-overlay.py": "5997c85a61f3d8dc660a167b519160ac368f665ad7a07f2cafebd1568957cefa",
+    "provision-tmux-offline.py": "76b7574ee9ab3cc0c4edbd8398a96c0737f14f8ea0f01c41f59edec444d6cd39",
+    "tmux-offline-overlay.json": "42936d2dd4ba1f1061bed400f8213a270a7bff3429ab599de467f00cbc7cd040",
+    "tmux-composer-preflight.md": "cbfb1c69574b85330ddd5ccaa1dbf68ad6cac013de367201785a41dbd9928aea"
+  },
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a"
+}

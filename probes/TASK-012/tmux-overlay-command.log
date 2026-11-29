@@ -1,0 +1,15 @@
+{
+  "base_image": "sha256:43fafc9df937529fceb4d491db95fa74fb5ac4b3b089407f0fd0d9cdd2f70e6c",
+  "native_invocations": 0,
+  "mounts": [],
+  "manifest_sha256_before": "61cfaa5a48dc61ac8a79299a4a6053dcc2f0427974a29d02070bf4bbb389aee6",
+  "packages": [
+    "libevent-core-2.1-7 2.1.12-stable-8+deb12u1 arm64",
+    "libutempter0 1.2.1-3 arm64",
+    "tmux 3.3a-3 arm64"
+  ],
+  "manifest_sha256_after": "61cfaa5a48dc61ac8a79299a4a6053dcc2f0427974a29d02070bf4bbb389aee6",
+  "image": "sha256:a5264309bd5cd34e4fa723d9537fc4331fde6c16847af5ea7cb529998641af8e",
+  "result": "provisioned_without_client_execution",
+  "container_removed": true
+}

@@ -226,3 +226,26 @@ expanding scope. Reuse accepted components and reference code; no repeated
 completed investigations or new process/artifact requirements. Return findings
 to the original reviewer. TASK-014/018 remain unfinished checkpoints; TASK-015
 routes and release work remain separate.
+
+### Resumed source assessment, developer/1, 2026-11-29
+
+Manager confirmed native round trip and continuation after TASK-011 acceptance
+cb2ca37/specification sync347dfa7. Current handoff now identifies TASK-012 first.
+[Resumption boundaries](../../../../probes/TASK-012/resumption-2026-11-29.md)
+record remaining activation, authenticated Channels and safe terminal gaps.
+No native execution, capability expansion or common guard change. Assess the
+specified safe tmux fallback from existing source/captures before proposing a
+bounded native objective. Preserve original checkpoint and all failed evidence.
+
+Source composer fixture and two policy fakes are ready. Native0 found tmux
+absent from the existing verified ARM image; zero native invocations, external
+denials passed, container removed. See linked resumption note and
+`probes/TASK-012/tmux-composer-native0/`. Reported missing prerequisite to manager;
+no image/package changes or native observation executed.
+
+Manager approved test-only tmux prerequisite. Selected offline overlay456eb1
+reuses authenticated TASK-011 packages and preserves client/Node/manifest hashes;
+only three expected OS packages changed. Second Native0 passes tmux availability,
+child audit and denials, zero native calls, copy/rm0. Frozen source case:
+`probes/TASK-012/tmux-composer-preflight.md` and source-binding.json. Two policy
+fakes pass. Request original-reviewer preflight; no actual native observation yet.
