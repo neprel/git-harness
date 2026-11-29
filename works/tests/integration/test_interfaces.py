@@ -1,5 +1,6 @@
 """Test-only fake harness, exercised through the public typed interfaces."""
 
+import platform
 import sys
 from argparse import ArgumentParser, Namespace
 from dataclasses import replace
@@ -112,7 +113,7 @@ def test_new_command_and_harness_need_only_explicit_registry_entries(monkeypatch
 
 
 @pytest.mark.parametrize("name", ["opencode", "pi"])
-def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
+def test_native_capabilities_match_the_verified_platform(name, tmp_path):
     adapter = HARNESSES[name]
     assert isinstance(adapter, Harness)
     if name == "opencode" and sys.platform == "linux":
@@ -129,6 +130,14 @@ def test_unverified_native_adapters_fail_explicitly(name, tmp_path):
             }
         )
         assert adapter.capabilities.activation_ownership
+    elif name == "pi" and sys.platform == "linux" and platform.machine() == "aarch64":
+        from git_harness.harnesses.base import Capability
+
+        assert adapter.capabilities == Capabilities(
+            frozenset(Capability),
+            tested_versions=("0.80.6",),
+            identity_environment=("_GIT_HARNESS_PI_REGISTRATION",),
+        )
     else:
         assert adapter.capabilities == Capabilities(
             identity_environment=("_GIT_HARNESS_OPENCODE_REGISTRATION",)
