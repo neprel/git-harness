@@ -1474,3 +1474,9 @@ source-wheel-sdist files/installedsmoke PASS. candidate-verification.json links
 exactlogs; original staleCONFIGUREassertLinuxfailure preserved. Native0. Need
 exact finite ordinaryCore installed-wheel nativefixture/preflight, notprivate
 register-only replay. Manager06f3scopedreviewclear confirms proceedafterfreeze.
+
+Finite ordinaryCore nativefixture prepared owned-core-preflight.md +controller/
+generator/native-owned-core.py/capsuleJSON. Fourviews/sixlocalturnsMAX,95/103/120s.
+Compiled/generator72runtimeequality/Ruff(ignorelongliteralE501/postguardE402)PASS.
+NativeNOTRUN. Need originalreviewer exactsourcepreflight, thenoneexplicit885image
+run; preservefailures/noautomaticreplay. Productfrozen3fb/dba,wheel6317unchanged.

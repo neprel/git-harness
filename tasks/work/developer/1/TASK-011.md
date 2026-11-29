@@ -1169,3 +1169,13 @@ Build/29 distribution checks and exact72-file source/wheel/sdist comparison pass
 isolated installed-wheel smoke passes. [Evidence](../../../../probes/TASK-011/candidate-verification.json).
 Native0; container removed/no mounts/network none. Native composition fixture
 preflight is next; no runtime support/full-task acceptance claimed.
+
+### Exact ordinary Core/native composition prepared, developer/1
+
+[Finite preflight](../../../../probes/TASK-011/owned-core-preflight.md): exact installed
+wheel/source/pins/image/controller/capsule,4 Core views/6 local turns maximum,
+95s controller/103s audit/120s existing outer bound. Real new+resume/child proof/
+known native SIDFD/idle+busy queue/response-loss uncertainty/final sync+original
+worker cleanup/cold origin/public import setup. Compiled+Ruff preparation only,
+native0. Original reviewer source preflight required before this single execution;
+no replay of exhausted registration campaign or new runtime support claim.
