@@ -22,6 +22,15 @@ owner approval is pending, so the current four-harness matrix is unchanged.
 TASK-014 remains the sole active implementation. Existing acceptance/archives and
 review history remain intact. No product changes or native experiments in this audit.
 
+## TASK-014 remaining B single execution
+
+Reviewer independently accepted partial A evidence from overall failed result-r2.
+Exact3d48cfa/9d8a2ea remaining-B preflight passes43fakes/8hashes/15unchanged A files.
+Manager authorizes one remaining-b-native-result invocation: one interactive B,
+one fixed MAIN3 reply, zero AUX, no timer or A replay, same paths/unchanged wheel.
+Actual Core must verify old inactivity/restore/reuse; unknown fails without metadata
+edits. Linux Docker only, no automatic retry; result acceptance remains pending.
+
 ## TASK-014 titled-parent corrected single execution
 
 Result-r1 failed registration before any model call; evidence/cleanup preserved.
