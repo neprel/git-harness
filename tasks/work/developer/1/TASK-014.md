@@ -656,3 +656,13 @@ match reviewedTS/helper; qualifiedFakeSDK/FakeCore, no actualPiacceptance.
 [Review/raw](../../../../probes/TASK-014/native-preflight-review/startup-parent-correction-review.md).
 Newwheel/package/frozenpreflight pending; managerseparateONEscope required.
 Bothrealfailedbundles preserved; no reviewer product/native edits/taskmove.
+
+
+### Titled startup wheel preflight accepted, reviewer/1
+
+PASS exact9477dc4/newwheel9f282fef...; independent42source/fakes,7frozenhashes,
+91exactGit/wheel/sdist runtime files pass. Accepted2eda79b product; unchanged
+entry/controller/P1-P3; launcher/test onlyartifactinput. Bothfailedbundles unchanged.
+[Review/raw](../../../../probes/TASK-014/native-preflight-review/startup-wheel-review.md).
+Manager separateONEexistingfinitecase scope still required; no retry/native/
+capability/wholeacceptance or taskmove. Reviewer native0/productedits0.
