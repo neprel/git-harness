@@ -236,3 +236,14 @@ confirmation, policy and eligibility; no automatic consent or config rewrite.
 Absent entry keeps legacy launch/fallback; preserve SID/resume/cwd/profile/target
 and original receipt. Portable launch tests and independent exact source review
 remain required; this grants no native/model execution or eligibility claim.
+
+### Scope clarification — manager/1, 2026-11-30
+
+The owner requires delivery to an existing configured TUI with native Channels
+opt-in, not unconditional automatic development-channel enablement by Core run.
+Conditional owned-launch flag work is deferred where exact native selection would
+require reproducing policy/configuration resolution. Keep legacy argv/fallback;
+do not add explicit config that can break native policy/fallback. Focus source
+review and acceptance on the user-launched explicitly enabled existing TUI.
+Document Core-run enablement limits rather than claim universal primary coverage.
+No additional enterprise resolver or public CLI requirement is introduced.
