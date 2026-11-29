@@ -8,9 +8,10 @@ Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native messaging verified. Bootstrap STOP
 below historical. No new agents/threads/tmux input coordination.
 
-TASK-012 implementation VERIFIED/SUBMITTED, not executor-approved. Original task
-is now tasks/review/reviewer/1/TASK-012.md, moved atomically/exclusively after final
-gates. Await original review/corrections; no other implementation authorized yet.
+TASK-012 ACCEPTED by originalreviewer393a61a; accepted task is now
+tasks/done/developer/TASK-012.md, with done-location evidence links repaired685f651.
+Allcriteria/R1/R2 independently closed; sourcec8f219a/submissionac56088 retained.
+Manager specification/status sync and next assignment follow; no new work begun.
 TASK-003 accepted; TASK-018 stays open. Do not start assigned paused backlog just
 because current task moved. Current TASK-012 sourcec8f219aaf10ca2af470ce896b798914dcbcf145e.
 
@@ -37,7 +38,7 @@ uncertaintyunknown, exactknownabsenceofflineatobservation. No cachedextensionFal
 sidecaronlyfalse, processcensus/nativeprobe/newstore/API/commonpolicy change.
 
 Reusable currentruntime ordinarygate80f9efa sourceaccepted80c9b4d; finalimportgate
-and narrowcaps/docs promotion in c8f219a nowawaitfinalreview. Controllers ASTexact
+and narrowcaps/docs promotion in c8f219a accepted393a61a. Controllers ASTexact
 exceptprivatepaths/siblingmodule; observerbytes/classifierAST/wireexact. Gatesload
 CURRENTpackage, not frozenproduct/passingreport. No native replayforpromotion.
 Sourcee1 actualproofs retained separately from finalcap/docstring-only runtime
