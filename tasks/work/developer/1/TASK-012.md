@@ -976,3 +976,15 @@ Git/wheel3079e68d/sdist50b7760b,29distribution+8cleanwheel pass. Executor2385eac
 SOURCE component only; actual later captures/matcher/stability/fullCore remain
 unverified. Need updated exact fixture/installedNative0 preflight and freshmanager
 ONEcase scope. No native execution/reviewer productedit; R1import/caps/taskopen.
+
+
+### Updated cursor fixture preflight accepted, reviewer/1
+
+Exact4c56296/acceptedSOURCE5df263f verified:53 independentfakes+unmodifieddriver
+Native0 installed81/origins/syntheticgeometry0 tuple/networknone/noMounts/removal
+pass. Four resources unchanged; driver8773341b/supportbbb1d149 exact.
+[Review and hashes](../../../../probes/TASK-012/cursor-review/native-preflight/review.md).
+Manager ONEconditional sameCore scope conditions met: b89/wheel3079/image456,
+2views/1USER+1knownTITLE2calls/1fresh1htimer/85+atmost5TOTAL90/audit103/exec115,
+unchangedaudit-denials/publicCore/nativefacts/exportbeforeRemoval; returnANYoutcome
+withoutautomaticretry. No laternative successclaim/import/caps/taskacceptance.
