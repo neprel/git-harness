@@ -83,7 +83,7 @@ uv run --locked pytest
 uv run --locked ruff check src tests scripts
 uv build
 uv run --locked python scripts/verify_distribution.py
-uvx --from ./dist/git_harness-0.1.0-py3-none-any.whl git-harness --version
+uvx --from ./dist/git_harness-1.0.0-py3-none-any.whl git-harness --version
 ```
 
 Installing `git-harness` also enables native `git harness` through Git's external
