@@ -1,5 +1,19 @@
 # Claude receipt binding choice: original cleanup authority, not an epoch
 
+## CURRENT clarification624ec63
+
+Reviewer/manager clarified that the approved legacy contract does NOT require
+universal proof of no missed End/ABA before any safe_terminal observation. My
+earlier admission-gap interpretation below was stronger than that contract.
+Optional CHANGE-004 is not universal. Current candidate is one owned foreground
+Claude child, existing LaunchPlan/Core provenance, actual requested SID metadata,
+and an in-memory original receipt finalized only at owned child exit. An unpaired
+native End has no cleanup authority. A cross-hook receipt file/retired marker is
+not needed for that limited candidate and is not authorized or implemented.
+Preserve actual current SID/owner/foreground/input checks, live replacement
+prohibition and no revival of an owner that was actually retired. Source choices
+below remain historical alternatives, not mandatory implementation requirements.
+
 Source-only choice requested by manager. No lifecycle helper, retirement policy,
 common interface, registry or native execution is implemented by this document.
 

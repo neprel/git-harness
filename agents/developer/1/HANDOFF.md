@@ -19,9 +19,13 @@ Use current FEATURE-008 and applicable approved CHANGE-004. Source/fakes first;
 coordinate a concrete bounded native objective before execution. Native Claude
 runs ONLY in private unmounted Linux Docker with local mock APIs, never host
 help/version or owner state. Activation binding and safe delivery remain
-unverified; adapter capabilities remain empty. Concrete cleanup-binding candidate
-and remaining ABA admission gap: probes/TASK-012/claude-receipt-binding-choice.md.
-No additional native scope or receipt storage is implemented. No new agents, threads, framework
+unverified; adapter capabilities remain empty. Current clarification624ec63:
+universal no-missed-End/ABA proof is NOT a legacy requirement; optional004 stays
+optional. Manager authorized a SOURCE candidate with one owned Claude child,
+verified requested SID/Core launch proof, in-memory original receipt and guarded
+sync-then-stop at child exit. Unpaired End has no authority. No extra store,
+backend, common finalizer or new native scope. Concrete current choice:
+probes/TASK-012/claude-receipt-binding-choice.md. No new agents, threads, framework
 or universal optional activation. TASK-018 remains open. Preserve owner AGENTS.md
 and root LICENSE.
 

@@ -36,6 +36,15 @@ alone. Existing metadata busy captures can test the already observed busy refusa
 
 ## Separate authority gaps before enabling a public probe
 
+Current clarification624ec63 supersedes the first-End retirement/universal epoch
+assumption in the exploratory items below. The legacy one-SID/process contract
+does not require proving absence of every missed End. Assess the approved owned
+foreground helper with an in-memory original receipt, actual current SID checks
+and finalization at owned child exit. Unpaired End has no owner authority; native
+same-process switching retains explicit limits. No cross-hook store is required
+by this current choice. Do not revive an owner actually retired or bypass the
+existing live-owner/foreground/input checks.
+
 1. Runtime association must come from verified native startup/owner evidence.
    Existing metadata binds the process/SID, not the activation. New-process startup
    or `claude --resume ID` under a fresh process is distinct from interactive

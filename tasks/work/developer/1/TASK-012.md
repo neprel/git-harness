@@ -437,3 +437,16 @@ receipt/existingLaunchPlan-Coreproof, actualnative requestedSIDmetadata, guarded
 sync-then-stop atchildexit; unpairedEndnoauthority. No extra store/backend/common
 finalizer needed for this cleanupcandidate. Directhooks/sameprocessswitch limits
 remain. Sourcechoice only; no product/policy/native/capability authorization.
+
+### Current legacy scope clarification624ec63
+
+Reviewer/manager clarified the approved legacy contract does not require universal
+proof of no missed End/ABA before ANY safe_terminal; optional004 is not mandatory.
+Earlier exploratory first-End retirement/admission-gap assumptions are superseded.
+Manager authorizes a minimal owned foreground SOURCE candidate: one Claude child,
+existing LaunchPlan/Core proof, verified requested SID, original receipt captured
+in memory and guarded sync-then-stop at owned child exit. Unpaired End has no
+cleanup authority. No new backend/store/common finalizer/API/epoch requirement.
+Preserve actual current SID/owner/foreground/input, live replacement refusal and
+no revival of a known-retired owner. Source/fakes/original review before capability
+or native scope; update current plans without rewriting historical review records.
