@@ -2,7 +2,13 @@
 
 ## Current implementation state
 
-TASK-011 Codex is active. TASK-006 watcher is accepted atbfedb37
+TASK-011 Codex is active. Full Linux ARM composition evidence 8f1c09e reports
+PASS and is with the original reviewer: four views, six USER messages, eight
+local mock HTTP requests, including imported-context continuation and normal
+cleanup. Whole-task acceptance and capability claims remain pending closure
+tests/documentation and independent review. No native replay without a concrete
+new finding; preserve all earlier failures and the unexplained old 8fa refusal.
+TASK-006 watcher is accepted atbfedb37
 (submission2b23aa4/product10b9bb6), with1757 independent macOS/Linux tests and
 29 distribution checks; real filesystem/background/own-log rename verified.
 Owner approved CHANGE-008 on2026-11-29 after current independent source review:
@@ -23,7 +29,7 @@ synchronized and archived; reuse is adapted code, no session-migrate runtime.
 TASK-023 accepted0f93f87; TASK-024 accepted2594f22. Owner confirmed
 stop --gc with targeted stop retained; CHANGE-005 is synchronized and archived.
 Owner also confirmed automatic exclusion of the watcher's own log with startup
-notice. TASK-006 policy blocker is resolved; draft adaptation/testing remains.
+notice. TASK-006 is accepted; its policy blocker and implementation are resolved.
 CHANGE-004 stays approved/in progress until related native tasks are accepted.
 Both current peers confirmed full reading of updated root AGENTS.md. Owner
 AGENTS.md/LICENSE changes remain unstaged. Earlier status/pause text below is
