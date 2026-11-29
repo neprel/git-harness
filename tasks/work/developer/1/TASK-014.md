@@ -810,3 +810,15 @@ ownerless/unrouted formerread locator fromvalidated unchangedcapturedorigin.
 No commonAPI/store/schema/guardwaiver needed. Retainstrictbound/live/current and
 allwriter/backend/cursor/prefix/absence checks. Exactimplementation/sourcefakes
 return forreview; no newnative/model scope orwholeacceptance.
+
+
+### Former-origin read correction accepted, reviewer/1
+
+PASS exact8942c82 sourcecomponent; independent135focused checks. ValidCorefixture
+witholdadapter still1controlPASS/registeredBturnFAIL; fixedadapterpasses prefix/
+suffix/sourceB. Pi-only unboundreadlocator/fullunchangedstrictdecode; bound/live/
+allwriter/backend/cursor/prefix/absence checks retained, no commonAPI/schema/store.
+[Review/raw](../../../../probes/TASK-014/native-preflight-review/former-origin-correction-review.md).
+Fullcohort/newwheel/package/concreteremainingreconciliation-finalizer preflight
+pending; oldwheel/preflight historical. No acceptedmodelturn replay/nativeclearance/
+capability/wholeacceptance/taskmove. Reviewer productedits/nativecalls0.
