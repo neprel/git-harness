@@ -68,3 +68,47 @@ final history success, real pre-inference registration, queue wake/busy behavior
 native flush/child descendants cleanup, import or overall lifecycle support.
 Native tests remain ONLY fresh Linux Docker/pinned clients/local mock APIs, with
 no host native invocation/version/help or owner home/config/session accesses/mounts.
+
+## R1 native rendezvous correction
+
+Reviewer found bc6161c rejected the pinned native Unix alias. Confirmed:
+transport/unix_socket.rs binds a protected physical socket,0700 fixed root,
+0600 socket, then symlinks the advertised --listen path. The original plain
+synthetic socket fixture missed this native behavior. Review/source/old failure:
+owned-launch-review/review.md and upstream/manifest.json; unchanged originals.
+
+Corrected owned.py preserves the advertised argv/path, verifies canonical parent,
+and recognizes only the pinned deterministic physical address: canonical /tmp /
+codex-daemon-EUID / SHA256(canonical advertised parent joined with its filename).
+Additional official source bytes are owned-server-source/uds-{lib,daemon-directory}.rs,
+with verified Git blobs/SHA256 in its existing manifest and retained MIT notices.
+First attempted source path utils/uds was404; actual crate uds fetched/verified.
+No native execution was used to discover these facts.
+
+Transient Endpoint captures alias inode and exact physical socket inode/path.
+It validates the native alias target, owner,0700 protected directory and0600
+physical socket; existing native PID/birth/executable/version/home and kernel
+peer verification remain. Bootstrap compares the captured endpoint again after
+root discovery, before Core registration. No new descriptor/proof field/token.
+Cleanup checks both captured objects before removing either, only after both
+owned children exit. Native normal unlink of either/both is accepted; changed
+alias/physical object or unrelated files are preserved. No directory/global scan,
+blind symlink follow or global native cleanup is introduced. Physical shared root
+is never removed; forced shutdown remains uncertain as before.
+
+133 targeted portable tests PASS2.44s:54supervisor+53API+26contexts, with10 new
+native-shaped UDS/alias/process/capture/replacement/normal-unlink controls. Ruff
+changed source/tests and formatting PASS. Logs owned-launch-R1-*.txt. Every
+supervisor test uses an explicitly monkeypatched private protected root; none
+accesses the host's native Codex socket directory or user state. The original
+reviewer generic physical-name fixture demonstrates the old shape failure;
+new regressions additionally enforce the source-exact hash/root and intentionally
+refuse arbitrary aliases. Use the source-shaped private fixture for corrected
+replay, not an unmodified generic physical-name fixture that would reference a
+real host-native root in the new implementation.
+
+Public adapter still Unsupported. Runtime integration draft and its first fake
+checks are uncommitted and excluded from this correction. No corrected full
+matrix/build/package/native-composition claim. Return to original reviewer;
+continue approved runtime source after this checkpoint. NativeCodex/Claude0,
+Docker-only/private-home/mock-provider constraint unchanged.

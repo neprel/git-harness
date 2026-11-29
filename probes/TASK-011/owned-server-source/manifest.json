@@ -19,5 +19,19 @@
     "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
     "git_blob": "1eaa0d036dc650438e29cec7be32d0d372446860",
     "sha256": "66432840a47f7d1c05116d6ffa7b83853e9e516c954e2c1b4ebb3c97cff660a3"
+  },
+  {
+    "path": "codex-rs/uds/src/lib.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/uds/src/lib.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "5fecf770be88848ed51514f2bfec0f354ae3318e",
+    "sha256": "a6c126e70fc54ce15e5508819bfa6b5b7d0b13274be20e5a6c13261056bc19be"
+  },
+  {
+    "path": "codex-rs/uds/src/daemon_directory.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/uds/src/daemon_directory.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "90c3c103bc8d564a2cdfc658e1e80e76769bcebe",
+    "sha256": "fd1eae1b3292f4fbc98e482a392d16246baa7fac4593dd7c1818a481fed070d6"
   }
 ]

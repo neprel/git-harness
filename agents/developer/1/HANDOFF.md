@@ -1345,3 +1345,22 @@ nohostuserstate. DirectpinnednativebinaryPATHonlycurrently; nativewriter/probe/
 send/history/npmrouting unresolved, continueapprovedimplementation afteroriginal
 reviewer sourcecheckpoint. No nativecomposition untilexactboundedDockerpreflight.
 No newpermissionrequired. OwnerdirtyrootAGENTS/LICENSE remainunstagedpreserved.
+
+## Supervisor R1 corrected before runtime integration
+
+Reviewerbc6161R1 exactnativeUnixalias mismatch confirmed. Correctedknownnative
+advertisedalias→protected/tmp/codex-daemon-EUID/SHA256(advertisedcanonicalpath),
+preservingargv/socketalias; verify0700root/0600UDS/owner+aliasphysicalinodes,
+bootstrapbeforeafteridentity. Onlycapturedalias/UDS cleanedafterownedchildrenexit;
+normalnativeunlinkaccepted/replacementskept/no sharedroot deletion.10newsource-
+shapedprivateUDS tests;133targetedPASS/Ruff+formatPASS. NewofficialUDScrate source
+Gitblob/SHA manifests+MIT retained. Source/failures/correction inowned-launch-
+findings.md. Everytest monkeypatchesprotectedroot intoownprivatefixture; don'trun
+oldgenericreviewerphysical-namefixture unmodified againstnewcode (mustnotaccess
+hostnativeCodexroot). Originalreviewer re-reviewpriority. Runtime.py+its29tests
+areUNCOMMITTED separate; first73runtime+oldsupervisor fakechecksPASS, initiallint
+unusedimports/longstring stillneedfix; notpartcorrection/fullmatrix/nativeclaim.
+launch.main runtimeoverride temporarilyremoved soR1commit staysbounded. After
+checkpointcontinueapprovedprivateprobe/send/history/writerintegration, no new
+permissionneeded. NativeCodex/Claude ONLYfreshLinuxDocker/mock/privateunmounted
+home/config/workspace. Publiccapsremainempty; ownerAGENTS/LICENSE remaindirty.

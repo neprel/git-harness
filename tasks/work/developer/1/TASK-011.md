@@ -957,3 +957,15 @@ SHA/license+repro/log in [review](../../../../probes/TASK-011/owned-launch-revie
 identity+cleanup correction, noblindsymlinkaccept/global scan/framework; return
 originalreviewer/correctionspriority. No nativeCLI/hoststate/Macnativecalls;
 allfakesended/task stayswork/publiccaps/default/nativecompositionunaccepted.
+
+### Supervisor R1 native rendezvous correction, developer/1
+
+ReviewerR1 confirmed: bc616plainpathguards refusedactualpinnedalias→protectedUDS.
+Source-exact nativehash/root recognized; advertisedpath retained, transientalias+
+physicalinode captured/compared. Cleanuponlycapturedobjects afterownedchildrenexit,
+normalnativeunlinkaccepted/replacementsretained. No newfield/token/framework.
+133targetedPASS(54supervisor+53API+26contexts)/changedRuff+formatPASS; native0.
+[Correction/source/oldfailure/privatefakefixture details](../../../../probes/TASK-011/owned-launch-findings.md).
+Originalreviewer re-reviewrequested; runtimedraftuncommitted/excluded. No corrected
+fullmatrix/package/nativeclaim; allnewfixtures useprivateprotectedroot, nohost
+Codexsocket/userstate. NativeDockerONLYconstraint andownerfilespreserved.

@@ -6,7 +6,8 @@ RPC facts do not broaden that guard or establish optional activation ownership.
 
 import hashlib
 import os
-from dataclasses import replace
+import stat
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import psutil
@@ -47,16 +48,97 @@ def server(identity, endpoint, cwd, home, budget, *, selected=None):
         actual != identity
         or uid != os.getuid()
         or not endpoint.is_absolute()
-        or str(endpoint.resolve()) != str(endpoint)
+        or endpoint.parent.resolve() != endpoint.parent
         or arguments != (str(binary), "app-server", "--listen", "unix://" + str(endpoint))
         or native_cwd != cwd.resolve()
         or storage.native_home(environment) != home.resolve()
         or (selected is not None and environment.get(registration.REGISTRATION) != str(selected))
     ):
         raise api.APIError("Codex owned-server process context differs")
+    if endpoint.exists() or endpoint.is_symlink():
+        endpoint_identity(endpoint)
     executable(binary, budget)
     if registration._snapshot(process) != facts or process_alive(identity) is not True:
         raise api.APIError("Codex owned-server process changed")
+
+
+@dataclass(frozen=True)
+class Endpoint:
+    alias: tuple[int, int]
+    physical: Path
+    socket: tuple[int, int]
+
+
+def _socket_directory():
+    # Pinned codex-rs/uds/src/daemon_directory.rs: fixed executor-local root,
+    # independent of user HOME, TMPDIR and native configuration.
+    return Path("/tmp").resolve() / f"codex-daemon-{os.geteuid()}"
+
+
+def _physical(endpoint):
+    endpoint = Path(endpoint)
+    if not endpoint.is_absolute() or endpoint.parent.resolve() != endpoint.parent:
+        raise api.APIError("Codex advertised endpoint path is unverified")
+    # Pinned protected_socket_path: SHA256(canonical parent joined with filename).
+    name = hashlib.sha256(os.fsencode(endpoint)).hexdigest()
+    return _socket_directory() / name
+
+
+def _inode(value):
+    return value.st_dev, value.st_ino
+
+
+def endpoint_identity(endpoint):
+    """Only the native deterministic rendezvous alias and protected physical UDS."""
+    endpoint = Path(endpoint)
+    physical = _physical(endpoint)
+    alias = endpoint.lstat()
+    directory = physical.parent.lstat()
+    sock = physical.lstat()
+    if (
+        not stat.S_ISLNK(alias.st_mode)
+        or alias.st_uid != os.getuid()
+        or os.readlink(endpoint) != str(physical)
+        or not stat.S_ISDIR(directory.st_mode)
+        or directory.st_uid != os.getuid()
+        or stat.S_IMODE(directory.st_mode) != 0o700
+        or not stat.S_ISSOCK(sock.st_mode)
+        or sock.st_uid != os.getuid()
+        or stat.S_IMODE(sock.st_mode) != 0o600
+        or _inode(endpoint.lstat()) != _inode(alias)
+    ):
+        raise api.APIError("Codex native rendezvous identity is unverified")
+    return Endpoint(_inode(alias), physical, _inode(sock))
+
+
+def remove_endpoint(endpoint, captured):
+    """Called only after owned native children exit; never follow an arbitrary link."""
+    endpoint = Path(endpoint)
+    if not isinstance(captured, Endpoint) or captured.physical != _physical(endpoint):
+        raise api.APIError("Codex private endpoint changed; cleanup refused")
+    try:
+        alias = endpoint.lstat()
+    except FileNotFoundError:
+        alias = None
+    try:
+        sock = captured.physical.lstat()
+    except FileNotFoundError:
+        sock = None
+    if (
+        alias is not None
+        and (
+            not stat.S_ISLNK(alias.st_mode)
+            or _inode(alias) != captured.alias
+            or os.readlink(endpoint) != str(captured.physical)
+        )
+    ) or (
+        sock is not None and (not stat.S_ISSOCK(sock.st_mode) or _inode(sock) != captured.socket)
+    ):
+        raise api.APIError("Codex private endpoint changed; cleanup refused")
+    if alias is not None:
+        endpoint.unlink()
+    if sock is not None:
+        captured.physical.unlink()
 
 
 def root(client, cwd, requested=None):

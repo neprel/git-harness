@@ -27,6 +27,24 @@ SID = "01900000-0000-7000-8000-000000000001"
 OTHER = "01900000-0000-7000-8000-000000000002"
 
 
+@pytest.fixture(autouse=True)
+def protected_directory(monkeypatch):
+    # Simulate the native protected root without accessing the host Codex root.
+    with tempfile.TemporaryDirectory(prefix="gh-uds-", dir="/tmp") as directory:
+        root = Path(directory).resolve()
+        monkeypatch.setattr(owned, "_socket_directory", lambda: root)
+        yield root
+
+
+def bind_alias(endpoint):
+    physical = owned._physical(endpoint)
+    sock = socket.socket(socket.AF_UNIX)
+    sock.bind(str(physical))
+    physical.chmod(0o600)
+    endpoint.symlink_to(physical)
+    return sock
+
+
 def identity():
     process = psutil.Process()
     return ProcessIdentity(process.pid, process.create_time())
@@ -205,8 +223,8 @@ def supervisor(workspace, monkeypatch):
 
     def ready(backend, identity, endpoint, home, budget):
         endpoint_holder.append(endpoint)
-        with socket.socket(socket.AF_UNIX) as sock:
-            sock.bind(str(endpoint))
+        with bind_alias(endpoint):
+            pass
         events.append("rpc-ready")
         return Client()
 
@@ -371,8 +389,7 @@ def test_changed_owner_finalizer_refuses_and_preserves_new_descriptor(workspace,
 def test_endpoint_cleanup_does_not_remove_a_replacement_or_unrelated_files(workspace):
     directory = Path(tempfile.mkdtemp(prefix="gh-owned-test-", dir="/tmp")).resolve()
     endpoint = directory / "control.sock"
-    with socket.socket(socket.AF_UNIX) as sock:
-        sock.bind(str(endpoint))
+    with bind_alias(endpoint):
         with pytest.raises(api.APIError, match="changed"):
             launch._cleanup_endpoint(directory, endpoint, (0, 0))
         assert endpoint.exists()
@@ -581,3 +598,115 @@ def test_executable_platform_and_permission_refusal_never_executes(workspace, mo
     fake.chmod(0o600)
     with pytest.raises(api.APIError, match="unavailable"):
         owned.executable(fake, Budget(1))
+
+
+def test_pinned_native_rendezvous_alias_supports_identity_and_process_guard(workspace, monkeypatch):
+    with tempfile.TemporaryDirectory(prefix="gh-alias-", dir="/tmp") as directory:
+        alias = Path(directory).resolve() / "control.sock"
+        with bind_alias(alias):
+            captured = launch._endpoint_identity(alias)
+            assert captured.physical == alias.resolve()
+            assert alias.is_symlink()
+            binary = workspace.bin / "synthetic-native"
+            selected = workspace.work / "selected.json"
+            environment = {**workspace.environment, registration.REGISTRATION: str(selected)}
+            facts = (
+                identity(),
+                os.getuid(),
+                binary,
+                (str(binary), "app-server", "--listen", "unix://" + str(alias)),
+                workspace.work.resolve(),
+                environment,
+            )
+            monkeypatch.setattr(registration, "_snapshot", lambda process: facts)
+            monkeypatch.setattr(owned, "executable", lambda *args: binary)
+            owned.server(
+                identity(),
+                alias,
+                workspace.work,
+                Path(environment["CODEX_HOME"]),
+                Budget(1),
+                selected=selected,
+            )
+            # Capturing preserves the advertised argv path, never canonicalizes
+            # away the link or adds the physical path to the public descriptor.
+            native = owned.native(
+                row(workspace.work), alias, identity(), Path(environment["CODEX_HOME"])
+            )
+            assert native.endpoints == {"socket": str(alias)}
+            owned.remove_endpoint(alias, captured)
+            assert not alias.is_symlink() and not captured.physical.exists()
+
+
+@pytest.mark.parametrize("replace_kind", ["alias", "physical"])
+def test_changed_native_alias_or_physical_inode_is_preserved_during_cleanup(
+    protected_directory, replace_kind
+):
+    with tempfile.TemporaryDirectory(prefix="gh-alias-", dir="/tmp") as directory:
+        alias = Path(directory).resolve() / "control.sock"
+        with bind_alias(alias):
+            captured = owned.endpoint_identity(alias)
+            if replace_kind == "alias":
+                replacement = alias.with_name("replacement")
+                replacement.symlink_to(captured.physical)
+                replacement.replace(alias)
+            else:
+                replacement = protected_directory / "replacement"
+                with socket.socket(socket.AF_UNIX) as other:
+                    other.bind(str(replacement))
+                    replacement.chmod(0o600)
+                    replacement.replace(captured.physical)
+            with pytest.raises(api.APIError, match="changed"):
+                owned.remove_endpoint(alias, captured)
+            assert alias.is_symlink() and captured.physical.exists()
+            alias.unlink()
+            captured.physical.unlink()
+
+
+@pytest.mark.parametrize("shape", ["plain", "arbitrary-target", "wrong-mode", "regular-target"])
+def test_only_pinned_native_rendezvous_shape_is_accepted(protected_directory, shape):
+    with tempfile.TemporaryDirectory(prefix="gh-alias-", dir="/tmp") as directory:
+        alias = Path(directory).resolve() / "control.sock"
+        physical = owned._physical(alias)
+        if shape == "plain":
+            with socket.socket(socket.AF_UNIX) as sock:
+                sock.bind(str(alias))
+                with pytest.raises((api.APIError, OSError)):
+                    owned.endpoint_identity(alias)
+            alias.unlink()
+        elif shape == "regular-target":
+            physical.write_text("unrelated")
+            physical.chmod(0o600)
+            alias.symlink_to(physical)
+            with pytest.raises(api.APIError):
+                owned.endpoint_identity(alias)
+            assert physical.read_text() == "unrelated"
+            alias.unlink()
+            physical.unlink()
+        else:
+            with bind_alias(alias):
+                if shape == "arbitrary-target":
+                    alias.unlink()
+                    alias.symlink_to(protected_directory / "other")
+                else:
+                    protected_directory.chmod(0o755)
+                with pytest.raises(api.APIError):
+                    owned.endpoint_identity(alias)
+                protected_directory.chmod(0o700)
+                alias.unlink()
+                physical.unlink()
+
+
+@pytest.mark.parametrize("removed", ["alias", "physical", "both"])
+def test_native_guard_removal_during_normal_exit_is_not_cleanup_failure(removed):
+    with tempfile.TemporaryDirectory(prefix="gh-alias-", dir="/tmp") as directory:
+        root = Path(directory).resolve()
+        alias = root / "control.sock"
+        with bind_alias(alias):
+            captured = owned.endpoint_identity(alias)
+            if removed in {"alias", "both"}:
+                alias.unlink()
+            if removed in {"physical", "both"}:
+                captured.physical.unlink()
+            launch._cleanup_endpoint(root, alias, captured)
+            assert not root.exists() and not captured.physical.exists()

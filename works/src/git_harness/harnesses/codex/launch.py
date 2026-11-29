@@ -7,7 +7,6 @@ No backend is launched by metadata checks or message delivery.
 import os
 import shutil
 import signal
-import stat
 import subprocess
 import sys
 import tempfile
@@ -144,22 +143,16 @@ def _stop(child, timeout):
 
 
 def _endpoint_identity(endpoint):
-    value = endpoint.lstat()
-    if not stat.S_ISSOCK(value.st_mode) or value.st_uid != os.getuid():
-        raise api.APIError("Codex private endpoint is unverified")
-    return value.st_dev, value.st_ino
+    return owned.endpoint_identity(endpoint)
 
 
 def _cleanup_endpoint(directory, endpoint, identity):
-    try:
-        current = _endpoint_identity(endpoint)
-    except FileNotFoundError:
-        current = None
-    if current is not None:
-        if identity is None or current != identity:
-            raise api.APIError("Codex private endpoint changed; cleanup refused")
-        endpoint.unlink()
-    # Never recursively remove native/user files if the private directory changed.
+    if identity is None:
+        if endpoint.exists() or endpoint.is_symlink():
+            raise api.APIError("Codex unverified endpoint cleanup refused")
+    else:
+        owned.remove_endpoint(endpoint, identity)
+    # Never recursively remove native/user files in the private directory.
     directory.rmdir()
 
 
@@ -243,6 +236,8 @@ def run(target, cwd, environment, requested, adapters):
             tui = subprocess.Popen(argv, cwd=cwd, env=dict(environment), close_fds=True)
             row = _bootstrap(client, tui, backend, cwd, requested, budget)
             owned.server(identity, endpoint, cwd, home, budget, selected=target.path)
+            if _endpoint_identity(endpoint) != endpoint_identity:
+                raise api.APIError("Codex owned endpoint changed during bootstrap")
             native = owned.native(row, endpoint, identity, home)
             registered = register(
                 target,
