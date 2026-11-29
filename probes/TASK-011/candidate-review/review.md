@@ -2,8 +2,8 @@
 
 Reviewer: reviewer/1. Product checkpoint3fb58ec. Source assessment finds no
 additional product defect in the submitted adapter wiring, ended-boot handoff or
-existing generic history-field preservation. Portable verification has one stale
-Linux test assertion pending correction; this report does not accept TASK-011.
+existing generic history-field preservation. The stale Linux test assertion is corrected and independently reverified at
+dba5eaf. Scoped source/portable component accepted; this does not accept TASK-011.
 
 Independent archived snapshot: /tmp/git-harness-review-TASK-011-3fb58ec/works.
 Locked uv/Python3.13 macOS:393 focused tests pass16.34s; Ruff src/tests/scripts
@@ -55,3 +55,28 @@ Full candidate matrix/build/package acceptance and actual ordinary Core/native
 composition, idle bootstrap, queue wake/busy, resume/context, native writer proof
 and original-receipt drain/finalization remain separate gates. No native execution
 or replay authorization is implied by this component assessment.
+
+## Corrected fixture verification
+
+Correction dba5eafb92bc84bfd4f5720e273ef29624301fca changes only the registration
+fixture and task record. Independent git diff confirms product source, dependency
+configuration and lockfile identical to3fb58ec. Fixture now requires EXACTLY
+CONFIGURE on Linux ARM, empty elsewhere, no tested_versions and no activation.
+The earlier failed run remains preserved above; this closes that test finding.
+
+Exact corrected archive offline Linux ARM:393 focused checks and Ruff pass;
+linux-corrected/ retains commands, source-archive SHA256, JUnit, raw coverage and
+logs. Actual whole-project branch coverage26.2260% for this focused scope is
+explicitly diagnostic, not a full coverage gate. Network none/no mounts/private
+HOME/container removed/native0. linux-corrected-check.py records the reproducible
+revision-driven runner. A fresh corrected macOS3.13 archive passes all61 affected
+registration tests1.24s (macos-corrected.txt); previous393Mac scope remains exact
+3fb product with the old fixture. No further full-matrix repetition is needed for
+this test-only correction. No full matrix/build/installed-wheel verification is
+claimed by this review.
+
+Verdict: Core-facing candidate wiring, existing history-field preservation and
+ended-boot registration branch accepted as a scoped source/portable component.
+No additional product defect found. All native composition/release/task limits
+above remain. The manager and original developer are notified through native
+Codex TUI messaging after this record is committed.

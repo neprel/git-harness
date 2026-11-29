@@ -1148,3 +1148,15 @@ No product source changed. Original reviewer independently found the same stale
 assertion and no additional source defect. Return the frozen fixture correction;
 full corrected Linux check and exact wheel evidence follow. Native execution0.
 Build and29 distribution checks already pass for unchanged3fb product bytes.
+
+### Core-facing candidate scoped component accepted, reviewer/1
+
+3fb58ec product plus dba5eaf fixture correction independently reviewed. Exact
+corrected Linux393 focused/RuffPASS; corrected Mac61 registrationPASS; prior
+exact product Mac393/RuffPASS. Original Linux stale assertion retained/closed.
+[Review/evidence](../../../../probes/TASK-011/candidate-review/review.md).
+Candidate wiring/opaque existing fields/ended-boot proof branch scoped accepted;
+no product bytes changed by fixture correction or reviewer. Native0/private
+fakes/container removed/owner state untouched. No full matrix/package/native
+composition/default capability or TASK-011 acceptance; installed-wheel finite
+native fixture source preflight and remaining approved gates still apply.
