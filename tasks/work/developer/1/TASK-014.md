@@ -705,3 +705,14 @@ Restore/Breceivingcontext stillpending; propose1B/1fixedMAIN3/zeroAUX/no timer
 using unchanged exportedA atsamepaths, realCoreguards/noidentitymetadata edits.
 ConcreteBdriver+sourcefakes/exactpreflight+managernewscope required. No publiccaps/
 wholeacceptance/taskmove/nativeclearance. Failedbundles preserved.
+
+
+### Remaining B-only exact preflight accepted, reviewer/1
+
+PASS exact3d48cfa (9d8a2ea drivers); independent43source/fakes,8frozenhashes,
+15actualAarchive/trackedbyte comparisons pass. Sameproduct2eda79b/wheel9f282fef.
+No metadatarewrite; realCoreended/restore/reuse/run guards andexactMAIN3/prefix+2/
+source/finalizer retained. New-echo boundedquit/noEnterorretypeifunknown verified.
+[Review/raw](../../../../probes/TASK-014/native-preflight-review/remaining-B-review.md).
+Manager ONEremaining1B/1fixedMAIN3/zeroAUX/notimer/noAreplay scope required before
+execution. No nativecalls/productedits/capability/wholeacceptance/taskmove.
