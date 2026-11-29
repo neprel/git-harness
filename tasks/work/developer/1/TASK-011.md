@@ -1773,3 +1773,14 @@ ONE manager-conditional coherent full capsule9a9de3c1/controller7b98e6f2 on unch
 ea/5ecc cleared; SAME4views6USER12ALLHTTP/95-103-120/27inside95+oneCmetadata0HTTP.
 Return any raw outcome, no retry/newscope. Prior13>12failure preserved; nativeC
 completion/finalizer/task008 still pending. Reviewer native0/owner files untouched.
+
+ONEfullf6850d1/98497be PASS exactea/5ecc73/capsule9a9de3c1.4Coreviews
+normal0/5/0/0; Aidle/BUSYqueue/realuncertainonce/sync8; Bisolatedfailurestop/
+Aunchanged; resumeAsameSID/newowner/capturedhome/staleReceiptrefusal normal0;
+Cnativefreshimportheaderfixture/backend328exit0/gone/0HTTP, sealedprefix,5prior
+USER/replypairs loaded, newUSER/replycomplete/idle/emptyqueue, nativeprefixappend/
+canonical12, normalCore0/finalsync/originalworkerstop/endpoints gone PASS.
+6USER6MAIN2TITLE=8ALLHTTP<=12/unknown0, forced[]/knownremaining[]/privateexc[].
+All3exports/auditdenials/copy0/rmPASS. Raw/result/findings/SHA owned-core-imported-*.
+Submitoriginalreviewer qualifiedevidence; task/caps/008/018 NOTaccepted, no more
+native loops authorized. Prior13breach preserved/old8faunknown.

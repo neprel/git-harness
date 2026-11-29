@@ -1731,3 +1731,14 @@ predicate/recordsoriginal; no hardphysicalretrybanclaim. Allhelpers/allHTTPparse
 ASTunchanged. Native0DockernewbootstrapPTH73/HTTP[]/15SHA/copy0/rmPASS. Need
 originalreviewerEXACTnewfreeze +managerONEconditionalcoordination; noNativeyet,
 sameea/5ecc/2223gates/4views6USER12HTTP/95-103-120. Old13breachunmodified.
+
+ONEfullf6850d1/98497be PASS exactea/5ecc73/capsule9a9de3c1.4Coreviews
+normal0/5/0/0; Aidle/BUSYqueue/realuncertainonce/sync8; Bisolatedfailurestop/
+Aunchanged; resumeAsameSID/newowner/capturedhome/staleReceiptrefusal normal0;
+Cnativefreshimportheaderfixture/backend328exit0/gone/0HTTP, sealedprefix,5prior
+USER/replypairs loaded, newUSER/replycomplete/idle/emptyqueue, nativeprefixappend/
+canonical12, normalCore0/finalsync/originalworkerstop/endpoints gone PASS.
+6USER6MAIN2TITLE=8ALLHTTP<=12/unknown0, forced[]/knownremaining[]/privateexc[].
+All3exports/auditdenials/copy0/rmPASS. Raw/result/findings/SHA owned-core-imported-*.
+Submitoriginalreviewer qualifiedevidence; task/caps/008/018 NOTaccepted, no more
+native loops authorized. Prior13breach preserved/old8faunknown.
