@@ -613,3 +613,14 @@ entry/P1-P3 unchanged; launcher/test onlyselectnewartifactdir. Originalfailedbun
 unchanged. [Review/raw](../../../../probes/TASK-014/native-preflight-review/replacement-review.md).
 Manager separateONEexistingfinitecase scope required; previousauthorization
 consumed. No native/capability/taskacceptance or lifecyclemove; reviewer native0.
+
+
+### Startup parent route source assessment, reviewer/1
+
+Original OSargv requirement conflicts with pinned process.title/NodeLinuxbehavior.
+Minimal private entry/selectedextension facts can repair current route while
+retaining actualparent/pins/birth/cwd/profile/session/receipt. SDKhasUI alone also
+includesRPC; use officialctx.mode==tui for existinginteractiveTUI requirement.
+[Assessment/sources](../../../../probes/TASK-014/native-preflight-review/startup-parent-assessment.md).
+No commoncontract/store/newauthority; exactsource/fakes andnewinstalledpreflight
+required before managerconsiders anothercase. No nativeclearance/acceptance.
