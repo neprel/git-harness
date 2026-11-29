@@ -1165,3 +1165,13 @@ executor2412each/7nativeexcluded/recomputedactualbranches85.5528/85.7035 checked
 PriorR1 SOURCErefusal closed; actualfreshnativeimport/load/addturn/prefix/reuse
 viability stillOPEN before fulltask/caps. Need concretepreflight+managernative
 scope; no ordinaryreplay. Reviewer native0/productedits0, no taskmove.
+
+### Native IMPORT-only fixture prepared for exact preflight
+
+Sourcee1 accepted2c450df. [Finite objective](../../../../probes/TASK-012/import-native-objective.md)
+uses explicit file-only canonical seed, actual public write_history pendingcandidate,
+commonCLI admission/reuse/readback and ONE importedTUI/newturn/orderedpriorcontext/
+prefix/normalfinalizer. Max1main+1knowntitle, no extraordinary pair/timer/source
+server/ownership or registry patch.79fakes/Ruff/format/native0 exact82 installed
+origin/parity/removal pass. FINALstage exactresources in import-installed-native0-final.
+Original reviewer exactpreflight and fresh manager ONEscope required; no nativeyet.

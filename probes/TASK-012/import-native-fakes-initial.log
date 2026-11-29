@@ -1,0 +1,13 @@
+E........                                                                [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_seed_is_file_only_then_actual_common_import_admission_and_reuse _
+file /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_import_native_source.py, line 29
+  def test_seed_is_file_only_then_actual_common_import_admission_and_reuse(
+E       fixture 'workspace' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_import_native_source.py:29
+=========================== short test summary info ============================
+ERROR ../probes/TASK-012/test_import_native_source.py::test_seed_is_file_only_then_actual_common_import_admission_and_reuse
+8 passed, 1 error in 0.14s

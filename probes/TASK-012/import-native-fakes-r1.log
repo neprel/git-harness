@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+________ ERROR collecting probes/TASK-012/test_import_native_source.py _________
+ImportError while importing test module '/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_import_native_source.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../probes/TASK-012/test_import_native_source.py:13: in <module>
+    from tests.support.workspace import Workspace
+E   ModuleNotFoundError: No module named 'tests'
+=========================== short test summary info ============================
+ERROR ../probes/TASK-012/test_import_native_source.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.14s

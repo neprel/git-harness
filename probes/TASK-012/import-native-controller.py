@@ -1,0 +1,193 @@
+"""One imported native view; canonical fixture seed is explicit, never runtime ownership."""
+
+import hashlib
+import importlib.util
+import json
+import os
+import time
+from dataclasses import replace
+from pathlib import Path
+
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest, WriteHistoryRequest
+from git_harness.harnesses.claude import read_context, storage
+from git_harness.history import (
+    EventKind,
+    HistoryStore,
+    MessageContent,
+    PortableEvent,
+    ProjectionBoundary,
+    Provenance,
+    Role,
+    SourceIdentity,
+    event_record,
+)
+
+_spec = importlib.util.spec_from_file_location(
+    "task012_ordinary_controller", Path(__file__).with_name("owned-native-controller.py")
+)
+base = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(base)
+
+PRIOR_USER = "TASK012_IMPORTED_CONTEXT_世界"
+PRIOR_REPLY = "TASK012_IMPORTED_PRIOR_REPLY"
+PAYLOAD = "TASK012_IMPORTED_NEW_世界\nexact new line"
+FIXED = "TASK012_IMPORTED_FIXED_REPLY"
+
+
+def seed_pending_import(target, environment, timeout):
+    """Seed canonical source through fixture APIs; import candidate uses public adapter."""
+    adapter = HARNESSES["claude"]
+    events = tuple(
+        PortableEvent(
+            f"fixture-{index}",
+            Provenance("fixture", "canonical-seed", index),
+            EventKind.MESSAGE,
+            MessageContent(text),
+            role,
+            "2026-11-29T00:00:00Z",
+        )
+        for index, (text, role) in enumerate(
+            ((PRIOR_USER, Role.USER), (PRIOR_REPLY, Role.ASSISTANT))
+        )
+    )
+    # This file-only source is fixture data, not a launched/native owned source.
+    seed = storage.materialize(
+        WriteHistoryRequest(
+            target.launch_directory,
+            environment,
+            events,
+            ProjectionBoundary(0, 2, "fixture-1"),
+            timeout,
+        )
+    ).session
+    seed = replace(
+        seed, history_context=read_context.encode(seed, storage.native_home(environment))
+    )
+    decoded = adapter.read_history(ReadHistoryRequest(seed, timeout))
+    store = HistoryStore(target)
+    with store.writer(create=True, timeout=timeout) as writer:
+        snapshot = writer.checkpoint(
+            SourceIdentity("claude", seed.session_id),
+            decoded.events,
+            decoded.cursor,
+            initialize_source=True,
+            history_context=seed.history_context,
+        )
+        intent = writer.begin_import("claude")
+        written = adapter.write_history(
+            WriteHistoryRequest(
+                target.launch_directory, environment, snapshot.events, snapshot.boundary, timeout
+            )
+        )
+        assert written.verified and written.session.owner is None
+        writer.record_import_result(
+            intent["id"],
+            SourceIdentity("claude", written.session.session_id),
+            verified=written.verified,
+            losses=written.losses,
+            history_context=written.session.history_context,
+        )
+    return seed, written, snapshot
+
+
+class ImportedScenario(base.Scenario):
+    def run(self):
+        self.state["scope"] = "one imported TUI, common pending import admission/reuse and one turn"
+        seed, written, initial = seed_pending_import(
+            self.target, dict(os.environ), self.remaining(10)
+        )
+        native = written.session
+        original = native.history_path.read_bytes()
+        assert len(original) <= 1024**2
+        (self.output / "imported-before.jsonl").write_bytes(original)
+        (self.output / "canonical-before.json").write_text(
+            json.dumps([event_record(event) for event in initial.events]) + "\n"
+        )
+        self.state["fixture_seed"] = {
+            "source_sid": seed.session_id,
+            "source_owned": False,
+            "canonical_events": len(initial.events),
+            "pending_sid": native.session_id,
+            "method": "file-only source/checkpoint; public write_history pending candidate",
+        }
+        activity = self.adapter.probe(ProbeRequest(native, self.remaining(5)))
+        self.state["candidate_before_launch"] = {
+            "available": activity.available,
+            "status": activity.status,
+            "reason": activity.reason,
+        }
+        assert activity.available is False
+        admitted = json.loads(self.cli("sync", "--harness", "claude", "--json").stdout)
+        assert admitted["target_session_id"] == native.session_id
+        store = HistoryStore(self.target)
+        assert not store.import_path.exists() and not store.snapshot().pending_import
+        before_files = sorted((self.home / "projects").glob("*/*.jsonl"))
+        reused = json.loads(self.cli("sync", "--harness", "claude", "--json").stdout)
+        assert reused["target_session_id"] == native.session_id
+        assert sorted((self.home / "projects").glob("*/*.jsonl")) == before_files
+        assert native.history_path.read_bytes() == original
+        self.state["import_admitted_and_reused"] = True
+        # Actual run must resolve saved captured origin, not this ambient home.
+        os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-import-home")
+        owned = self.launch("import")
+        assert owned.session_id == native.session_id and owned.owner is not None
+        activity = self.adapter.probe(ProbeRequest(native, self.remaining(5)))
+        self.state["candidate_during_native"] = {
+            "available": activity.available,
+            "status": activity.status,
+            "reason": activity.reason,
+        }
+        assert activity.available is not False
+        self.state["import_owner_label"] = owned.owner.agent_id
+        self.cli("message", PAYLOAD)
+        (self.output / "allow-response").touch()
+        end = time.monotonic() + 10
+        while FIXED not in self.screen()["text"] and time.monotonic() < end:
+            time.sleep(0.1)
+        assert FIXED in self.screen()["text"]
+        self.wait_empty()
+        self.cli("sync", "--json")
+        after = store.snapshot()
+        assert after.events[: len(initial.events)] == initial.events
+        assert [e.content.text for e in after.events[len(initial.events) :]] == [PAYLOAD, FIXED]
+        assert native.history_path.read_bytes().startswith(original)
+        self.state["canonical_prefix_preserved_with_two_new_events"] = True
+        self.state["native_prefix_preserved"] = True
+        self.exit()
+        final = store.snapshot()
+        assert final.events == after.events and final.source.session_id == native.session_id
+        with native.history_path.open("rb") as stream:
+            completed = stream.read(1024**2 + 1)
+        assert len(completed) <= 1024**2 and completed.startswith(original)
+        (self.output / "imported-after.jsonl").write_bytes(completed)
+        (self.output / "canonical-after.json").write_text(
+            json.dumps([event_record(event) for event in final.events]) + "\n"
+        )
+        self.state["native_import_prefix"] = {
+            "bytes": len(original),
+            "sha256": hashlib.sha256(original).hexdigest(),
+            "after_bytes": len(completed),
+            "after_sha256": hashlib.sha256(completed).hexdigest(),
+        }
+        again = json.loads(self.cli("sync", "--harness", "claude", "--json").stdout)
+        assert again["target_session_id"] == native.session_id
+        assert sorted((self.home / "projects").glob("*/*.jsonl")) == before_files
+        self.state["reuse_after_normal_finalization"] = True
+        self.state["result"] = "passed"
+
+
+def main():
+    scenario = ImportedScenario()
+    try:
+        scenario.run()
+    except Exception as error:
+        scenario.state.update(result="failed", error=repr(error))
+    finally:
+        scenario.cleanup()
+    print(json.dumps(scenario.state, indent=2))
+    return 0 if scenario.state.get("result") == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
