@@ -1,0 +1,193 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/git-harness-review-TASK-011-final/works
+      Built git-harness @ file:///private/tmp/git-harness-review-TASK-011-final/works
+Installed 15 packages in 19ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/git-harness-review-TASK-011-final/works
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collected 2238 items / 6 deselected / 2232 selected
+
+tests/integration/test_config_command.py ............................... [  1%]
+....................                                                     [  2%]
+tests/integration/test_entrypoints.py ...                                [  2%]
+tests/integration/test_history_recovery.py ................              [  3%]
+tests/integration/test_interfaces.py ........                            [  3%]
+tests/integration/test_launch_handoff.py ............................... [  4%]
+...                                                                      [  5%]
+tests/integration/test_message.py ........................               [  6%]
+tests/integration/test_opencode_materialization.py ....                  [  6%]
+tests/integration/test_prime.py .                                        [  6%]
+tests/integration/test_registration.py ..............                    [  6%]
+tests/integration/test_run_command.py .................................. [  8%]
+........                                                                 [  8%]
+tests/integration/test_sync_command.py .......                           [  9%]
+tests/integration/test_synchronization.py .............................. [ 10%]
+.........                                                                [ 10%]
+tests/integration/test_timer.py .......                                  [ 11%]
+tests/integration/test_watcher.py ...................                    [ 12%]
+tests/integration/test_worker_lifecycle.py ...............               [ 12%]
+tests/unit/test_activation.py .......................................... [ 14%]
+........................................................................ [ 17%]
+........................                                                 [ 18%]
+tests/unit/test_activation_io.py .....                                   [ 19%]
+tests/unit/test_boot_identity.py .........                               [ 19%]
+tests/unit/test_ci_release.py .................                          [ 20%]
+tests/unit/test_claude_history.py ...................................... [ 21%]
+...........................                                              [ 23%]
+tests/unit/test_claude_metadata.py ..................................... [ 24%]
+                                                                         [ 24%]
+tests/unit/test_claude_storage.py ............................           [ 26%]
+tests/unit/test_cli.py ................................................. [ 28%]
+........................................................................ [ 31%]
+...........................                                              [ 32%]
+tests/unit/test_codex_adapter.py ........                                [ 33%]
+tests/unit/test_codex_api.py ........................................... [ 35%]
+....................                                                     [ 35%]
+tests/unit/test_codex_configuration.py ..........                        [ 36%]
+tests/unit/test_codex_handoff.py ....................................... [ 38%]
+.                                                                        [ 38%]
+tests/unit/test_codex_history.py ....................................    [ 39%]
+tests/unit/test_codex_import_config.py ......                            [ 40%]
+tests/unit/test_codex_native_gate.py .........                           [ 40%]
+tests/unit/test_codex_owned_launch.py .................................. [ 41%]
+.............................                                            [ 43%]
+tests/unit/test_codex_owned_runtime.py .............................     [ 44%]
+tests/unit/test_codex_probe.py .......................................   [ 46%]
+tests/unit/test_codex_registration.py .................................. [ 47%]
+...........................                                              [ 49%]
+tests/unit/test_codex_storage.py ....................................... [ 50%]
+.................                                                        [ 51%]
+tests/unit/test_codex_terminal.py ...................................... [ 53%]
+..........................................................               [ 55%]
+tests/unit/test_configuration.py ................................        [ 57%]
+tests/unit/test_fixture_corpus.py ...                                    [ 57%]
+tests/unit/test_foundation.py ........                                   [ 57%]
+tests/unit/test_history_codec.py ..............................          [ 59%]
+tests/unit/test_history_preview.py ......                                [ 59%]
+tests/unit/test_history_rotation.py ..........                           [ 59%]
+tests/unit/test_history_store.py ....................................... [ 61%]
+.........................                                                [ 62%]
+tests/unit/test_identity_environment.py .........                        [ 63%]
+tests/unit/test_import_candidate.py ....                                 [ 63%]
+tests/unit/test_invocation.py ...........                                [ 63%]
+tests/unit/test_launch.py ..............................                 [ 65%]
+tests/unit/test_native_contexts.py ..........................            [ 66%]
+tests/unit/test_native_isolation.py ...........................          [ 67%]
+tests/unit/test_offline_provider.py ...............................      [ 68%]
+tests/unit/test_opencode_api.py ........................................ [ 70%]
+.........................................                                [ 72%]
+tests/unit/test_opencode_cold.py .........................               [ 73%]
+tests/unit/test_opencode_configuration.py ....                           [ 73%]
+tests/unit/test_opencode_history.py .................................... [ 75%]
+........................                                                 [ 76%]
+tests/unit/test_opencode_launch.py .........                             [ 76%]
+tests/unit/test_opencode_missing.py ...................................  [ 78%]
+tests/unit/test_opencode_origin.py ..................................... [ 80%]
+........                                                                 [ 80%]
+tests/unit/test_opencode_registration.py .......                         [ 80%]
+tests/unit/test_opencode_witness.py .................................... [ 82%]
+...                                                                      [ 82%]
+tests/unit/test_opencode_write.py ........                               [ 82%]
+tests/unit/test_pi_history.py .......................................... [ 84%]
+......................................                                   [ 86%]
+tests/unit/test_provisioning.py ..............                           [ 87%]
+tests/unit/test_session.py .........................................     [ 88%]
+tests/unit/test_timer_command.py ....                                    [ 89%]
+tests/unit/test_timers.py .............................                  [ 90%]
+tests/unit/test_tmux.py .......................                          [ 91%]
+tests/unit/test_values.py .............................................. [ 93%]
+.....................                                                    [ 94%]
+tests/unit/test_watcher_batches.py ...................                   [ 95%]
+tests/unit/test_watcher_command.py .....                                 [ 95%]
+tests/unit/test_watcher_options.py ..........                            [ 96%]
+tests/unit/test_watcher_runtime.py .........................             [ 97%]
+tests/unit/test_worker_gc.py .............................               [ 98%]
+tests/unit/test_worker_session.py ..............                         [ 99%]
+tests/unit/test_workers.py ...................../private/tmp/git-harness-review-TASK-011-final/works/.venv/lib/python3.13/site-packages/coverage/inorout.py:576: CoverageWarning: Module git_harness was previously imported, but not measured (module-not-measured); see https://coverage.readthedocs.io/en/7.17.5/messages.html#warning-module-not-measured
+  self.warn(msg, slug="module-not-measured")
+                         [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.0-final-0 _______________
+
+Name                                                  Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------------
+src/git_harness/__init__.py                               1      0      0      0   100%
+src/git_harness/__main__.py                               2      2      0      0     0%   3-5
+src/git_harness/activation.py                           549     56    224     44    87%   114, 134, 137, 146, 188, 191, 202, 210, 277, 281, 289, 336, 347, 382-383, 432-434, 440, 453-454, 464-465, 522-524, 549, 554, 556-557, 566, 621, 625, 631, 662, 667, 677, 682, 688, 701, 723->722, 727, 745, 748, 768, 790, 793, 798, 800, 802, 804, 812, 840, 850, 883, 913, 919
+src/git_harness/cli.py                                   54      0     12      0   100%
+src/git_harness/commands/__init__.py                     12      0      0      0   100%
+src/git_harness/commands/base.py                          6      0      0      0   100%
+src/git_harness/commands/check.py                        26      0     12      1    97%   40->35
+src/git_harness/commands/config.py                      133      3     70      1    98%   122-123, 209
+src/git_harness/commands/init.py                         61      2     24      1    96%   94-96
+src/git_harness/commands/message.py                      27      0      6      1    97%   51->53
+src/git_harness/commands/prime.py                        11      0      0      0   100%
+src/git_harness/commands/run.py                          31      0      4      0   100%
+src/git_harness/commands/stop.py                         64      5     26      2    90%   80-89, 103->105
+src/git_harness/commands/sync.py                         49      1     14      1    97%   113
+src/git_harness/commands/timer.py                        43      0      8      1    98%   77->82
+src/git_harness/commands/watcher.py                     406     25    148     12    93%   141->145, 149, 260-278, 397-398, 401->exit, 434->exit, 449->exit, 466, 474->481, 487->exit, 491-496, 499->exit, 502, 576
+src/git_harness/configuration.py                        162      6     62      5    95%   51, 68, 99, 118, 221, 223
+src/git_harness/defaults.py                              47      0      0      0   100%
+src/git_harness/delivery.py                              84      5     30      3    93%   84, 101, 107, 115-116
+src/git_harness/errors.py                                16      1      0      0    94%   25
+src/git_harness/harnesses/__init__.py                     8      0      0      0   100%
+src/git_harness/harnesses/base.py                       141      0      8      0   100%
+src/git_harness/harnesses/claude/__init__.py              0      0      0      0   100%
+src/git_harness/harnesses/claude/adapter.py              21      0      0      0   100%
+src/git_harness/harnesses/claude/history.py             402     27    208     23    92%   62, 76, 96-97, 107, 143, 181, 202, 232, 235, 299, 302, 313, 331, 343->334, 346, 348, 352, 442, 452-453, 475, 556-557, 559, 561, 583-584, 605->627
+src/git_harness/harnesses/claude/metadata.py            103     22     26      2    74%   39, 54-72, 113, 189
+src/git_harness/harnesses/claude/storage.py             226     28     90     21    83%   32, 34-37, 61, 66, 76, 79, 84-86, 114->118, 129, 133, 146, 205, 214, 229, 240, 248, 264, 326, 330, 335, 337-338, 339->327, 349, 365
+src/git_harness/harnesses/codex/__init__.py               0      0      0      0   100%
+src/git_harness/harnesses/codex/adapter.py               52      0     16      0   100%
+src/git_harness/harnesses/codex/api.py                  259     21    102     21    88%   46, 59, 82, 103, 126, 161, 166, 171, 195, 219, 228, 234, 236, 238, 245, 249, 264, 291, 334, 339, 395
+src/git_harness/harnesses/codex/configuration.py         45      0     16      0   100%
+src/git_harness/harnesses/codex/handoff.py               66      5     30      5    90%   52, 73, 90, 94, 111
+src/git_harness/harnesses/codex/history.py              254     19    124     16    91%   64, 74-76, 148, 216, 225-226, 229, 235, 243, 251, 273, 293, 302, 306, 312, 343, 406
+src/git_harness/harnesses/codex/import_config.py         56      7     12      4    84%   72-82, 87->89, 92, 95->97, 96
+src/git_harness/harnesses/codex/launch.py               213     20     50     10    88%   62-68, 107, 140-141, 152, 211, 240, 254, 263, 267, 294-297, 312, 323, 325
+src/git_harness/harnesses/codex/owned.py                 98      3     38      2    96%   36, 75, 81
+src/git_harness/harnesses/codex/probe.py                 94      0     28      0   100%
+src/git_harness/harnesses/codex/read_context.py          26      0     10      0   100%
+src/git_harness/harnesses/codex/registration.py         127      0     46      0   100%
+src/git_harness/harnesses/codex/runtime.py              161     17     60     10    87%   46, 57, 92, 94-95, 98, 103, 113, 119, 132, 153, 155-157, 179, 203, 238-240
+src/git_harness/harnesses/codex/storage.py              227     18     84     14    89%   57, 62, 76-78, 191, 195, 211, 231, 247, 265, 274, 288, 292->303, 304, 344, 374-375, 391
+src/git_harness/harnesses/codex/terminal.py             115      0     56      0   100%
+src/git_harness/harnesses/opencode/__init__.py            0      0      0      0   100%
+src/git_harness/harnesses/opencode/adapter.py            44      6      6      0    88%   91-93, 96-98, 101-103
+src/git_harness/harnesses/opencode/api.py               199      7     54      3    96%   157, 179-180, 220, 268, 351-352
+src/git_harness/harnesses/opencode/cold.py              104     12     34     10    83%   50->52, 57->61, 68, 70, 103-106, 108, 120, 137, 150, 181, 183
+src/git_harness/harnesses/opencode/configuration.py      26      0     10      0   100%
+src/git_harness/harnesses/opencode/history.py           345     35    174     32    87%   73, 105-106, 112, 114->113, 141, 146, 148-149, 155, 158, 172, 180, 224, 232, 235, 256, 262, 356, 358->360, 372, 375-376, 384, 386->323, 391, 394, 397, 410, 417, 504, 507, 511, 513-514, 552, 585-587
+src/git_harness/harnesses/opencode/launch.py             47      9     22      3    77%   47-50, 60, 67-70
+src/git_harness/harnesses/opencode/origin.py            138     18     60     10    84%   21, 30, 39, 63-66, 125, 150, 173-178, 189, 207, 220
+src/git_harness/harnesses/opencode/profile.py            35      2     16      2    92%   28, 44
+src/git_harness/harnesses/opencode/read.py               74      5     28      3    92%   42, 82, 86-87, 114
+src/git_harness/harnesses/opencode/read_context.py       60      4     22      4    90%   29, 44, 53, 87
+src/git_harness/harnesses/opencode/registration.py      154     22     44      6    85%   47-58, 86, 119, 126-128, 141, 155-156, 196, 234, 269, 273
+src/git_harness/harnesses/opencode/send.py               30      0      6      0   100%
+src/git_harness/harnesses/opencode/witness.py           184     23     78     18    84%   47, 63, 76, 82-87, 97, 105, 108, 148, 168, 176, 179, 200, 202, 237, 253, 258, 285, 290, 308, 329
+src/git_harness/harnesses/opencode/write.py              42      1      6      1    96%   39
+src/git_harness/harnesses/pi/__init__.py                  0      0      0      0   100%
+src/git_harness/harnesses/pi/adapter.py                  21      0      0      0   100%
+src/git_harness/harnesses/pi/history.py                 389     28    192     22    91%   59-61, 127-128, 159, 163, 169, 174-176, 213, 305, 310, 315, 318, 356, 391, 405-406, 419, 440, 509-510, 581, 643-645, 689->611, 691, 701
+src/git_harness/history.py                             1445     94    602     83    91%   197-198, 278, 291, 301, 310, 329, 472, 528, 555, 558-559, 562, 573, 575-576, 623, 632, 666, 675, 683, 701, 707, 710, 715, 717, 719, 759, 765, 777, 787, 821, 832, 844, 846, 909, 916, 931, 990, 1014, 1017, 1021, 1061-1062, 1069, 1071->1073, 1084, 1086, 1095-1097, 1104, 1112, 1119, 1121, 1127, 1140, 1160, 1164, 1171, 1181->1187, 1184, 1322, 1397, 1447, 1458, 1519, 1602, 1619, 1720, 1728, 1743, 1774-1775, 1783, 1790->exit, 1801, 1805, 1958, 1978, 1990, 2068, 2087, 2096, 2108, 2167, 2176, 2203, 2250, 2258, 2264-2265, 2268, 2277, 2327, 2375, 2381
+src/git_harness/invocation.py                            28      0      4      0   100%
+src/git_harness/launch.py                               266     21    114     13    91%   58, 103, 146->142, 155, 168, 189, 191, 230, 343, 350, 353-359, 371, 456-459, 490->499, 497-498, 501-504
+src/git_harness/options.py                               18      0      2      0   100%
+src/git_harness/processes.py                            505     49    198     40    87%   123-125, 144->142, 149, 218-219, 223-224, 296, 298, 315, 340, 346, 358, 366, 373, 377, 382-384, 389, 392-393, 433, 470-472, 495, 499, 504, 510->517, 511->510, 513->510, 518, 522->528, 542, 562->568, 589, 694, 696, 717-718, 721-722, 732-733, 752-753, 757, 759, 763, 792, 831, 855-857, 894->899, 904->910, 910->913, 917->925
+src/git_harness/session.py                              605     24    272     18    95%   119, 137, 206, 257->254, 261, 267, 309, 372, 489, 531-534, 570-571, 613, 671, 674, 681-683, 750->752, 757, 777, 1008, 1070->1072, 1083-1085
+src/git_harness/timers.py                               179      4     46      2    97%   163, 177-178, 254
+src/git_harness/tmux.py                                  99      7     28      3    92%   74, 87-88, 106-107, 113, 120
+src/git_harness/validation.py                            62      0     20      0   100%
+src/git_harness/worker_gc.py                            193     33     94     15    82%   37, 50, 65, 84, 85->87, 99, 106, 116, 121->92, 123-126, 133-134, 136, 141-144, 149-150, 167, 189-192, 208-209, 216-219, 241-242, 249-250, 262-263
+-------------------------------------------------------------------------------------------------
+TOTAL                                                  9770    697   3776    488    91%
+Coverage JSON written to file /Users/neprel/W/Dev/N/git-harness/probes/TASK-011/final-review/coverage.json
+Required test coverage of 85% reached. Total coverage: 90.90%
+================ 2232 passed, 6 deselected in 76.09s (0:01:16) =================

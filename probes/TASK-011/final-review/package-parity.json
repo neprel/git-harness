@@ -1,0 +1,12 @@
+{
+  "revision": "fd01feb",
+  "runtime73_exact_wheel_sdist": true,
+  "wheel_sha256": "2ae9e56dc8c21dc8adb2e7976c85a138b2838f87c221db97ace9f7c4366ef495",
+  "sdist_sha256": "a8a2e63a7a64bec0c7f8e1fe7e40f192d46868d18490871fcd6195797ad1e157",
+  "Adapter_methods_AST_same_as_native_candidate": true,
+  "controller_helpers_classes_AST_same": 12,
+  "protocol_exporter_same_except_docstring": true,
+  "MIT_identical": true,
+  "executor_Linux_branch_pct_recomputed": 85.99046610169492,
+  "native_invocations": 0
+}
