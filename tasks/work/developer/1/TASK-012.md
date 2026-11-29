@@ -516,3 +516,27 @@ helper; no native client.
 Request original-reviewer SOURCE integration assessment before coordinated native
 Core startup/common exact message/resume/finalization. No task/capability/native
 acceptance; preserve prior failed evidence and owner files.
+
+### Installed source integration review boundary, reviewer/1
+
+20c7586 review ongoing:63Mac+63offlineLinuxARM/8cleanwheel/Ruff197format pass,
+81runtime exactGit/artifacts verified. Actualnewwrite returnsownerNone; managed
+probeavailableNone and commoninactive_import refusesunknown, reproduced onfixed
+1message/native0. [Review/evidence](../../../../probes/TASK-012/integration-component-review/review.md).
+Failsclosed; directcodec/readback notcorrupt, but commonimportcompletion unproved.
+Manager/developer notified scopequestion vsTASK015 beforecomponent/public/native
+claim. No native replay/newrequirements/commonframework proposed; taskopen.
+
+### Common import boundary found during review
+
+Reviewer reproduced: private write_history returns a validated native projection
+with owner=None; managed probe requires owned scope, so common inactive_import
+returns unknown and refuses canonical publication. Direct storage/readback success
+is not complete common import acceptance. Native inactivity of an unowned import
+is unresolved; sidecar/transcript presence is not that proof. Keep this in TASK-012,
+not TASK-015. No guessed offline result or new store/common API is authorized.
+Separately, write_history static verifier may raise OwnedUnknown on unsupported
+platform/build. Correct the public candidate to return Unsupported before writing.
+Fresh owned lifecycle/delivery/resume can proceed independently through review.
+[Draft finite objective](../../../../probes/TASK-012/owned-native-objective-draft.md)
+is planning only; no native execution authority.

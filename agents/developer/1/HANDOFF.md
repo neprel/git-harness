@@ -17,7 +17,10 @@ accepted0dd3354; private presentationb46cb2b accepted3cd3a9c and one-child
 supervisor3153833 accepted953ea0b. Installed integration source/fakes are now
 frozen20c7586;2338 Mac+2338 offline LinuxARM/81 runtime artifact parity/
 29 distribution+8 new installed checks pass. Original reviewer source review
-is next; no native authorization outstanding. See probes/TASK-012/
+is next; reviewer found ownerless-import inactivity remains unknown in common
+inactive_import. Keep this limitation in TASK-012; no transcript/sidecar liveness
+claim. Public bridge must catch static OwnedUnknown before write. No native
+authorization outstanding. See probes/TASK-012/
 owned-integration-plan.md and owned-integration-verification.json. Existing
 codec/storage/metadata checkpoint3be4786 evidence remains valid within its limits.
 Use current FEATURE-008 and applicable approved CHANGE-004. Source/fakes first;
