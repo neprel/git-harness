@@ -20,6 +20,141 @@ import pytest
 from git_harness.cli import build_parser
 
 
+@pytest.mark.parametrize("wrong_sid", [False, True])
+def test_restored_B_uses_actual_checkpoint_cwd_without_borrowing_A(wrong_sid, tmp_path):
+    from git_harness.history import HistoryConflict
+
+    probe = Path(__file__).parent
+    result = probe / "remaining-b-native-result"
+    former = json.loads((result / "controller.json").read_text())["former"]
+    index = json.loads((result / "project-final/selected/history/index.json").read_text())
+    checkpoint = next(
+        value for value in index["sessions"].values() if value["import_id"] is not None
+    )
+    sid = checkpoint["source"]["session_id"]
+    context = checkpoint["history_context"]
+    assert json.loads(context)["launch_directory"] != former["launch_directory"]
+    # Only this in-memory test copy is rebased: macOS /tmp is a symlink.
+    synthetic = json.loads(context)
+    for name in ("launch_directory", "agent_directory", "session_directory", "session_file"):
+        synthetic[name] = str(tmp_path.resolve() / Path(synthetic[name]).relative_to("/tmp"))
+    context = json.dumps(synthetic)
+    if wrong_sid:
+        with pytest.raises(HistoryConflict):
+            driver_b_identity(former["session_id"], context)
+        return
+    receiving, prefix = driver_b_identity(sid, context)
+    assert receiving.session_id == sid
+    assert str(receiving.launch_directory) == json.loads(context)["launch_directory"]
+    assert receiving.history_context == context
+    assert not receiving.endpoints
+    assert receiving.owner is receiving.invocation is receiving.enrollment is None
+    assert str(prefix) == json.loads(context)["session_file"]
+
+
+def driver_b_identity(sid, context):
+    from git_harness.harnesses.pi import read_context
+    from git_harness.session import NativeSession
+
+    tree = ast.parse(Path(__file__).with_name("remaining-b-controller.py").read_text())
+    body = next(node.body for node in tree.body if isinstance(node, ast.Try))
+    assignments = [
+        node
+        for node in body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id in {"origin_b", "bare_b", "prefix_path"}
+            for target in node.targets
+        )
+    ]
+    assert len(assignments) == 3
+    namespace = dict(
+        globals(),
+        NativeSession=NativeSession,
+        read_context=read_context,
+        sid_b=sid,
+        checkpoint_b=SimpleNamespace(history_context=context),
+    )
+    code = compile(ast.Module(body=assignments, type_ignores=[]), "restored-B-identity", "exec")
+    exec(code, namespace)
+    return namespace["bare_b"], namespace["prefix_path"]
+
+
+@pytest.fixture
+def core_scope(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "works"))
+    from tests.support.workspace import Processes, Workspace
+    from tests.unit.test_pi_managed import scope
+
+    workspace = Workspace(tmp_path.resolve())
+    processes = Processes(workspace)
+    try:
+        yield scope.__wrapped__(workspace, monkeypatch), workspace, processes
+    finally:
+        processes.close()
+
+
+def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(core_scope, monkeypatch):
+    from dataclasses import replace
+
+    import psutil
+
+    from git_harness.cli import main
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.pi import read_context
+    from git_harness.history import (
+        HistoryConflict,
+        HistoryStore,
+        SourceIdentity,
+        SyncRequest,
+        synchronize,
+    )
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import Target, local_boot, register
+
+    scope, workspace, processes = core_scope
+    session, value, file, calls = scope
+    monkeypatch.chdir(workspace.work)
+    for key, value_env in workspace.environment.items():
+        monkeypatch.setenv(key, value_env)
+    selected = workspace.work / "selected"
+    selected.mkdir()
+    target = Target(selected / "agent.json", workspace.work)
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    session = replace(session, owner=replace(session.owner, process=identity))
+    session = replace(
+        session, history_context=read_context.with_backend(session, identity, local_boot())
+    )
+    value["pid"] = child.pid
+    adapter = HARNESSES["pi"]
+    register(target, session, adapter, 2)
+    store = HistoryStore(target)
+    synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
+    child.terminate()
+    child.wait(timeout=2)
+    file.rename(file.with_suffix(".preserved"))
+    observed = len(calls)
+    command = ["sync", "--harness", "pi", "--target", str(target.path), "--timeout", "5s"]
+    assert main(command) == 0
+    snapshot = store.snapshot()
+    checkpoint = next(v for v in snapshot.sessions.values() if v.import_id is not None)
+    sid = checkpoint.source.session_id
+    assert sid != session.session_id
+    receiving, prefix = driver_b_identity(sid, checkpoint.history_context)
+    assert receiving.launch_directory == selected != session.launch_directory
+    assert prefix.is_file()
+    with pytest.raises(HistoryConflict):
+        read_context.decode(
+            replace(session, session_id=sid, history_context=checkpoint.history_context)
+        )
+    index = store.index_path.read_bytes()
+    assert main(command) == 0
+    assert store.index_path.read_bytes() == index
+    assert store.snapshot().sessions[SourceIdentity("pi", sid).key] == checkpoint
+    assert len(calls) == observed
+
+
 @pytest.fixture
 def view_class(tmp_path):
     path = Path(__file__).with_name("remaining-b-controller.py")

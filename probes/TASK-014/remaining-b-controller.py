@@ -15,7 +15,7 @@ import sys
 import termios
 import time
 from contextlib import suppress
-from dataclasses import asdict, replace
+from dataclasses import asdict
 from pathlib import Path
 
 from git_harness.defaults import Environment
@@ -23,6 +23,7 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.pi import native, read_context
 from git_harness.history import EventKind, HistoryStore, SourceIdentity
 from git_harness.session import (
+    NativeSession,
     native_session,
     read_registration,
     registered_owner,
@@ -290,8 +291,12 @@ try:
     assert restored["target_session_id"] == repeated["target_session_id"] != former.session_id
     sid_b = restored["target_session_id"]
     checkpoint_b = store.snapshot().sessions[SourceIdentity("pi", sid_b).key]
-    bare_b = replace(
-        former, session_id=sid_b, owner=None, history_context=checkpoint_b.history_context
+    origin_b = json.loads(checkpoint_b.history_context)
+    bare_b = NativeSession(
+        "pi",
+        sid_b,
+        read_context.path(origin_b["launch_directory"]),
+        history_context=checkpoint_b.history_context,
     )
     prefix_path = read_context.decode(bare_b)["session_file"]
     prefix = prefix_path.read_bytes()

@@ -4,6 +4,32 @@ Pending exact originalreviewer review and separate manager ONEscope. No B client
 has run. Product2eda79b/wheel9f282fef remains unchanged with accepted source and
 2593Mac+2593offlineLinuxARM portable checks. This proposal does not replay A.
 
+## R1 driver correction — 2026-11-30
+
+Prior authorized `remaining-b-native-result` failed before B launch/0 HTTP;
+qualified Core ended/coldread/restore/reuse observations independently accepted.
+See remaining-b-result.md and native-preflight-review/remaining-B-result-review.md.
+
+Controller now constructs a fresh NativeSession from actual returned B SID and
+checkpoint launch directory/history_context, then runs unchanged origin decode.
+It borrows no A endpoints/owner/invocation/enrollment; no product or stored context
+is changed. Product2eda79b/wheel9f and all15original A inputs remain unchanged.
+
+46 source tests pass in remaining-b-source-r1.log. The new real Core regression
+uses an explicit registration-file target with A cwd at work and B cwd at
+work/selected, exercises actual driver assignments, proves old construction
+fails, and verifies restore plus no-op reuse. It uses synthetic SDK responses and
+an owned Python process; no Pi/Node/SDK/model execution. The existing imported
+unit fixture produces one harmless unknown-unit-marker warning in probe-only
+pytest collection. Ruff check/format pass. Initial source-test namespace/import
+and macOS /tmp canonicalization errors were corrected before this pass; only
+the in-memory evidence-derived test copy is rebased to its tempdir.
+
+Updated exact hashes bind corrected driver/test. Proposed new destination:
+`remaining-b-native-result-r1`. All remaining scope/bounds/oracles below stay
+unchanged. Exact original-reviewer preflight and new manager ONE scope required;
+no native rerun has occurred.
+
 ## Accepted input and remaining objective
 
 native-preflight-review/partial-A-review.md accepts qualified A startup, exact two
@@ -77,7 +103,7 @@ From works/:
 uv run --locked pytest -q --no-cov ../probes/TASK-014/test_remaining_b_source.py
 ```
 
-43pass in remaining-b-source-final.log. Python PTY tests cover delayed real echo
+46pass in remaining-b-source-r1.log. Python PTY tests cover delayed real echo
 beyond0.4s, unknown input/no Enter/retyping, cleanup/error/timeout bounds. Fake
 Docker transport verifies removal despite primary/export timeout; exact payload/
 canonical/installed-runtime counterexamples remain. Actual frozen A archive is
@@ -94,7 +120,7 @@ and a NEW output directory; never overwrite the frozen input.
 After exact review and manager ONEscope only:
 
 ```sh
-uv run --locked python ../probes/TASK-014/run-remaining-b-native.py remaining-b-native-result --execute
+uv run --locked python ../probes/TASK-014/run-remaining-b-native.py remaining-b-native-result-r1 --execute
 ```
 
 Destination must not exist. Product/source pins/capabilities are unchanged; no

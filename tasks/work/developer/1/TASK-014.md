@@ -33,6 +33,13 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+R1 minimumdriver correction prepared: fresh NativeSession uses actual B SID/
+checkpoint cwd/context; no A runtimefields borrowed.46source tests pass incl
+actualCore explicitfile target/distinctA-Bcwd restore+reuse regression, wrongSID/
+oldAcwd rejected. Ruffpass; probes/TASK-014/remaining-b-preflight.md R1/refrozen
+hashes. Product2eda79b/wheel9f/fixtureunchanged. Newdestination proposedr1 only;
+originalreviewer exactpreflight then managernewONEscope required. No rerun.
+
 ONE remaining-b-native-result invocation FAILED before B launch/0HTTP. Actual
 Core ended/probe/coldread/restorefreshB/reuse passed. Driver retained A cwd while
 B checkpoint uses selected cwd; identity guard correctly refused. Evidence and
