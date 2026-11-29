@@ -33,11 +33,19 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+Formerorigin8942c82 source independently PASS.2617Mac+2617offlineLinuxARM
+installedwheel/8native excluded each; truebranches85.2900232/85.4292343;29dist/
+47cleanwheel/91exactfiles/Ruff224 pass. New dist/task014-former-origin wheel
+3b31fbbde763eb378d7bf66ed03ff158abb32ecf1ab8255c18422cdf2c996ca7.
+Trace probes/TASK-014/former-origin-verification.md. PrepareonlysameB2278resume
+zeroHTTP/no newturn to reconcileexact2/sourceB/noop/finalizer; old1449cursor/
+allcontexts preserved. Exactnewpreflight thennewmanagerONEscope; no native now.
+
 MinimumPi-only formerread correction implemented: read_locator only ownerless/
 unrouted/unenrolled/noinvocation/noexplicitpath -> capturedcanonicalcwd then
 unchangedstrictdecode. Boundoperations/othermethods/backend/cursor/prefix/
 absence/allwriters unchanged.135focusedpass incl reusableproductCore distinctcwd
-restore/registerB/newturn and23contextnegatives. Trace probes/TASK-014/former-
+restore/registerB/newturn and22contextnegatives. Trace probes/TASK-014/former-
 origin-correction.md. Exactsource originalreviewer next; no fullcohorts/package/
 native yet, oldpreflighthash historical pendingrebuild/refreeze.014incomplete.
 

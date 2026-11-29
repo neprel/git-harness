@@ -16,7 +16,7 @@ remaining-b-origin-after.log. These are source-only; no native calls.
 
 135 focused checks pass (former-origin-focused.log), including reusable product
 Core restore/registerB/newturn tests in works/tests/integration/test_pi_cold_checkpoint.py,
-23 added context/locator checks, existing backend live/unknown/malformed tests,
+22 added context/locator checks, existing backend live/unknown/malformed tests,
 prefix/cursor/absence checks, selection and driver tests. Both distinct-cwd
 control and registered-B source cases pass. Ruff check/format pass.
 
