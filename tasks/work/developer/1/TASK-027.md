@@ -331,3 +331,13 @@ known cleanup gap. Manual test cleanup is not automatic-finalizer acceptance.
 No speculative pairing, receipt store, daemon or optional launch opt-in work.
 Exact frozen package/scripts/mock routes/request bounds/source tests and original
 review precede separate manager single execution scope. Preparation only.
+
+
+### Development dialog source key mapping — reviewer/1
+
+Exactpinstatic chainverified: DevChannelsDialog244061650 -> sharedor230615045
+confirmfirst/defaultfocused, cancelFirstfalse -> ordinaryindexedSelect numeric1
+executeslocaldevelopmentconfirm/2Exit. [Mapping/reprooffsets](../../../../probes/TASK-027/dev-dialog-key-assessment.md).
+Do not reuseMCP3choiceUpUp. Driverrequiresfreshactualwarning+exactindexedlabels,
+then1once+observedtransition; unknownrender noinput/retry. AlternateRenderer not
+verified. Sourceonly/unstartedcontainers/native0, no nativeconsentexecution scope.
