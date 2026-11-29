@@ -281,3 +281,14 @@ native objective with the original reviewer before execution. Aim for the actual
 installed/Core path, not another sequence of unrelated observations. No new
 product requirement, service or registry is authorized by this scheduling note.
 TASK-015 owns all twelve cross-harness routes; TASK-018 owns hosted final gates.
+
+### Resumption source checkpoint, developer/1
+
+Read current scope/dependencies/010/003/005/006 and approved004 after6fba503.
+[Concise installed/Core plan](../../../../probes/TASK-014/resumption-plan.md)
+reuses accepted codec/socket/reload/qualified discovery. Source/fakes first,
+actualextension-owned socket/Core receipt bridge; voidsend never accepted from
+return/pending, unknown admission not retried. Ordinary sameSIDreload may preserve
+legacyowner; no unproved differentSIDlive replacement. Liveleaf/knownwriter safety
+separate. No newbackend/store/API/dependency/native execution/capability claim.
+Concretefinite integrated native objective requires originalpreflight+manager scope.

@@ -8,10 +8,21 @@ Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native messaging verified. Bootstrap STOP
 below historical. No new agents/threads/tmux input coordination.
 
+TASK-014 Pi resumedNOW as sole active implementation per manager6fba503; task is
+in tasks/work/developer/1/TASK-014.md. Resumption-plan.md/task record current source
+scope. Read current010/003/005/006+approved004 and prior findings; reuse accepted
+codec39a821b/e700e83, socket156654a, reload69512dc/qualifieddiscoveries. Source/fakes
+now: installed extension/native-owned pipes/Coreoriginalreceipt, strict socket/
+owner checks, truthfulvoidsenduncertainty/no retry, SDKleaf+knownwriter history.
+SameSIDreload may preservelegacyowner; no unproved live differentSID replacement.
+No native launch until exact finite integrated objective/sourcefakes/originalreviewer
+preflight+manager scope. No extra discovery recorder loops ornewbackend/store/API/
+deps. Existingpins0.80.6/Node22.19 unchanged; publiccapsempty untilverification.
+
 TASK-012 ACCEPTED by originalreviewer393a61a; accepted task is now
 tasks/done/developer/TASK-012.md, with done-location evidence links repaired685f651.
 Allcriteria/R1/R2 independently closed; sourcec8f219a/submissionac56088 retained.
-Manager specification/status sync and next assignment follow; no new work begun.
+Manager sync6fba503 completed; TASK-014 now active as above.
 TASK-003 accepted; TASK-018 stays open. Do not start assigned paused backlog just
 because current task moved. Current TASK-012 sourcec8f219aaf10ca2af470ce896b798914dcbcf145e.
 
