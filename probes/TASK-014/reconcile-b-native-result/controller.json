@@ -1,0 +1,99 @@
+{
+  "actions": [
+    {
+      "core": [
+        "sync",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 2, \"changed\": true, \"direction\": \"checkpoint\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [{\"count\": 2, \"reason\": \"pi.added_model_usage_metadata\"}], \"revision\": 2, \"source_harness\": \"pi\", \"source_missing\": true, \"source_omissions\": [{\"count\": 3, \"reason\": \"pi.native_context_entry\"}, {\"count\": 28, \"reason\": \"pi.native_metadata\"}], \"source_session_id\": \"25522511-ed26-4057-9c2e-a22fd55627f9\", \"target_harness\": \"pi\", \"target_session_id\": \"25522511-ed26-4057-9c2e-a22fd55627f9\", \"warnings\": [\"Native history is missing; restoration requires validated canonical history.\"], \"would_materialize\": false}\n",
+      "stderr": "warning: Native history is missing; restoration requires validated canonical history.\n"
+    },
+    {
+      "core": [
+        "sync",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": false, \"direction\": \"checkpoint\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [{\"count\": 2, \"reason\": \"pi.added_model_usage_metadata\"}], \"revision\": 2, \"source_harness\": \"pi\", \"source_missing\": false, \"source_omissions\": [{\"count\": 3, \"reason\": \"pi.native_context_entry\"}, {\"count\": 28, \"reason\": \"pi.native_metadata\"}], \"source_session_id\": \"25522511-ed26-4057-9c2e-a22fd55627f9\", \"target_harness\": \"pi\", \"target_session_id\": \"25522511-ed26-4057-9c2e-a22fd55627f9\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": ""
+    },
+    {
+      "native-command": "/quit",
+      "view": "B-resume"
+    },
+    {
+      "core": [
+        "sync",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": false, \"direction\": \"checkpoint\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [{\"count\": 2, \"reason\": \"pi.added_model_usage_metadata\"}], \"revision\": 2, \"source_harness\": \"pi\", \"source_missing\": false, \"source_omissions\": [{\"count\": 3, \"reason\": \"pi.native_context_entry\"}, {\"count\": 28, \"reason\": \"pi.native_metadata\"}], \"source_session_id\": \"25522511-ed26-4057-9c2e-a22fd55627f9\", \"target_harness\": \"pi\", \"target_session_id\": \"25522511-ed26-4057-9c2e-a22fd55627f9\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": ""
+    }
+  ],
+  "views": [
+    {
+      "name": "B-resume",
+      "pid": 45,
+      "argv": [
+        "/opt/native/node-v22.19.0-linux-arm64/bin/node",
+        "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+        "--session",
+        "/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--/2026-11-29T21-23-48-671Z_25522511-ed26-4057-9c2e-a22fd55627f9.jsonl",
+        "-e",
+        "/tmp/task014-installed/work/.pi/extensions/git-harness.ts"
+      ],
+      "normal_exit": true,
+      "exit": 0
+    }
+  ],
+  "forced_kill": false,
+  "previous": {
+    "harness": "pi",
+    "session_id": "25522511-ed26-4057-9c2e-a22fd55627f9",
+    "launch_directory": "/tmp/task014-installed/work/selected",
+    "endpoints": {
+      "socket": "/tmp/gh-pi-eZcYi0/native.sock"
+    },
+    "history_path": null,
+    "owner": {
+      "agent_id": "plausible-chick-aluu",
+      "process": {
+        "pid": 51,
+        "created_at": 1795987429.01
+      },
+      "runtime_id": "pi:25522511-ed26-4057-9c2e-a22fd55627f9"
+    },
+    "invocation": null,
+    "enrollment": null,
+    "history_context": "{\"agent_directory\":\"/tmp/task014-installed/home/.pi/agent\",\"client_version\":\"0.80.6\",\"harness\":\"pi\",\"import\":{\"byte_offset\":1449,\"leaf_id\":\"6c79de57\",\"prefix_sha256\":\"c232f553597f3d6ab5ad8c3427f0e6f9cf64f34373493a630a4c8fa037d1a0a9\",\"projection\":{\"canonical_revision\":1,\"event_count\":4,\"last_event_id\":\"evt-68e8e22d3011206261e7ea287eefe2d318b84a8c41f994fd7ff74104bce44aad\"}},\"launch_directory\":\"/tmp/task014-installed/work/selected\",\"session_directory\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--\",\"session_file\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--/2026-11-29T21-23-48-671Z_25522511-ed26-4057-9c2e-a22fd55627f9.jsonl\",\"session_id\":\"25522511-ed26-4057-9c2e-a22fd55627f9\",\"version\":1}"
+  },
+  "receiving": {
+    "harness": "pi",
+    "session_id": "25522511-ed26-4057-9c2e-a22fd55627f9",
+    "launch_directory": "/tmp/task014-installed/work/selected",
+    "endpoints": {
+      "socket": "/tmp/gh-pi-vUXrKV/native.sock"
+    },
+    "history_path": null,
+    "owner": {
+      "agent_id": "intelligent-prawn-d3ac",
+      "process": {
+        "pid": 45,
+        "created_at": 1795988631.22
+      },
+      "runtime_id": "pi:25522511-ed26-4057-9c2e-a22fd55627f9"
+    },
+    "invocation": null,
+    "enrollment": null,
+    "history_context": "{\"agent_directory\":\"/tmp/task014-installed/home/.pi/agent\",\"client_version\":\"0.80.6\",\"harness\":\"pi\",\"import\":{\"byte_offset\":1449,\"leaf_id\":\"6c79de57\",\"prefix_sha256\":\"c232f553597f3d6ab5ad8c3427f0e6f9cf64f34373493a630a4c8fa037d1a0a9\",\"projection\":{\"canonical_revision\":1,\"event_count\":4,\"last_event_id\":\"evt-68e8e22d3011206261e7ea287eefe2d318b84a8c41f994fd7ff74104bce44aad\"}},\"launch_directory\":\"/tmp/task014-installed/work/selected\",\"session_directory\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--\",\"session_file\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--/2026-11-29T21-23-48-671Z_25522511-ed26-4057-9c2e-a22fd55627f9.jsonl\",\"session_id\":\"25522511-ed26-4057-9c2e-a22fd55627f9\",\"version\":1}"
+  },
+  "finalizer_warnings": [],
+  "result": "passed",
+  "sid_b": "25522511-ed26-4057-9c2e-a22fd55627f9",
+  "canonical_before": 4,
+  "canonical_after": 6,
+  "preserved_native_bytes": 2278,
+  "preserved_native_sha256": "6ffc241092101fde32d660e09b5bad9e13bd7b57650bf313f5b3cb291d2cf94b"
+}

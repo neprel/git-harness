@@ -33,6 +33,20 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+ONE reconcile-b-native-result PASSED: actual SAMEB resume/currentSDK ->Core
+canonicalA4+exact2/sourceB/revision2; second syncnoop, normalquit0/reaped/noForce/
+ownerended/socketgone/fullcursor2278/postquitCore noop. NativeB2278/A1839 unchanged;
+0HTTP/rejections/inetports/newturn/timer/newSID/Areplay. No observedfinalizerwarn;
+no inventedhookack. Export0/removedtrue. probes/TASK-014/reconcile-b-result.md.
+Originalreviewer actualresultnext; no caps/taskacceptance yet,018stillopen.
+
+NOW originalreviewer exactc9ca958 zeroHTTPsameB preflight PASS; manager authorized
+ONE freshreconcile-b-native-result exact8hashes/20Bunchanged/wheel3b31/8942c82.
+1ordinary SAMEB resume/zeroHTTP/no message/newturn/timer/newSID/Areplay/private
+LinuxDocker; coldguard/contextunchanged/normalconfigureonly. ActualCore A+2/
+sourceB/noop/normalquit/fullcursor/postquitnoop/warningsretained. No retry/extra
+native/paid; partialexport+cleanup, originalreviewer actualresult beforeacceptance.
+
 ConcretezeroHTTP sameB preflight prepared: probes/TASK-014/reconcile-b-preflight.md.
 Rebuiltwheel3b31/product8942c82/full2617both;20unchangedBfixturefiles/15copiedsamepaths,
 normalconfigure regeneratedinstalledextensiononly.1ordinary SAMEB --session2278
