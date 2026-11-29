@@ -1554,3 +1554,13 @@ productdiagnosis. Product/wheelunchanged; TASK011/018open/CONFIGUREonlycaps.
 Reportingcorrection: firstprose mistakenlysaidknownnativeempty; rawcontroller
 alwayshad2children53/72. Reviewerflagged; maintainedqualificationcorrected,
 253rawfilesunchanged/GitSHAverified8fa. No originalrefusalreasonknownyet.
+
+Failedfull8fa/97ec qualifiedevidence acceptedaf2e61b; primarycaughtreasonUNKNOWN.
+Source-only startup-exception-capture-proposal.md +observer/check/sourceSHA/
+smoke prepared. Test-only .pth inFRESHfixturevenv, sys.settraceONLYexactprivate
+launch.main exception; boundedreason/stages/rootpublicDTOwhitelist, no env/
+locals/header/authstore dump, no productbytes/guards/settingschanges. Synthetic
+Pythonfake smokePASS/native0Docker0/no productimports; preservesreturn5 even
+exportfailure. PROPOSEnext1startup0USER0HTTP30/40/60; needmanagerscope+concrete
+controller/capsule/bootstrap/originalreviewerpreflight BEFOREanynative. No
+fullreplay; ifstartupsuccessrecordnotreproduced/no secondlaunch.

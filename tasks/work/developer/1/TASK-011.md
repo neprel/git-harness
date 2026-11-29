@@ -1365,3 +1365,13 @@ Remainingknownempty/controllerforcednone/containerremoved isnot normalflush/
 verifiedowner/SIDFD/fullcensus.0USER/HTTP, alllatergatesunreached. No productcause
 inferred/task/runtime/capacceptance. Source/fake-only investigation/no native
 replay/timeoutincrease. Reviewer nativeDocker0/ownerstateuntouched.
+
+### Minimal startup capture source proposal, developer/1
+
+Failed-evidence acceptedaf2e61b, primarycause stillunknown. Test-only private
+main exception/stage observer +0native synthetic smoke prepared; productbytes/
+guards/config untouched. [Concrete proposal](../../../../probes/TASK-011/startup-exception-capture-proposal.md).
+Proposes ONEstartup/0USER/0HTTP,30/40/60 with exactfuturecapsule/bootstrap/
+reviewer preflight; no native authorized by proposal. Captures only exception
+and whitelisted public root fields at failing guard, not broad tracing/locals.
+No product logging requirement/newframework, no full fixture replay.

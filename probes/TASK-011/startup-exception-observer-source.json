@@ -1,0 +1,8 @@
+{
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "sha256": {
+    "startup-exception-observer.py": "80422086658de9bc5af400b664b02c26e548edc8f7ae8b1962aef793f0686ff6",
+    "check-startup-exception-observer.py": "c945f0c55dad23335ebbbbad5a1936fb952c327d3759e92f78d9ad3522f8cb6e"
+  }
+}

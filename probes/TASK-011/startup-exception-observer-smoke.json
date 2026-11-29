@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "original_exception_caught_and_exit5_unchanged": true,
+  "actual_failing_source_stage_captured": true,
+  "bounded_root_DTO_only": true,
+  "unrelated_locals_not_recorded": true,
+  "success_and_other_module_ignored": true,
+  "export_failure_does_not_replace_product_result": true
+}
