@@ -338,7 +338,10 @@ def entry_enrollment(target, data, entry) -> Enrollment | None:
         from .session import _digest
 
         private_runtime(target)
-        _shape(entry, {"boot", "owner", "activation"})
+        _shape(
+            {key: value for key, value in entry.items() if key != "native_contexts"},
+            {"boot", "owner", "activation"},
+        )
         _shape(entry["activation"], {"version", "enrollment"})
         if type(entry["activation"]["version"]) is not int or entry["activation"]["version"] != 1:
             raise ValueError("unsupported activation proof version")
@@ -888,6 +891,9 @@ def register_locked(target, session, adapter, budget, *, adapters=None):
         "owner": asdict(runtime_owner(enrollment)),
         "activation": {"version": 1, "enrollment": asdict(enrollment)},
     }
+    from .session import _capture_native_contexts
+
+    proof = _capture_native_contexts(target, previous, entry, data, session, proof)
     _proof_payload(target, {**_proofs(target), _digest(data): proof}, enrollment)
     intent = {
         "version": 1,

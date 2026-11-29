@@ -1816,7 +1816,11 @@ class _Synchronization:
         entry = self.writer.snapshot.sessions.get(source.key)
 
         def captured(native):
-            return replace(native, history_context=entry.history_context) if entry else native
+            if entry is not None and entry.history_context is not None:
+                if native.history_context not in (None, entry.history_context):
+                    raise HistoryConflict("native proof and checkpoint contexts disagree")
+                return replace(native, history_context=entry.history_context)
+            return native
 
         if self.data is not None and source == self.current:
             owner = registered_owner(self.store.target, self.data)[0]
@@ -1826,6 +1830,16 @@ class _Synchronization:
             contexts = set()
             for native in retained:
                 enrolled = native.enrollment
+                if enrolled is None:
+                    contexts.add(
+                        (
+                            native.launch_directory,
+                            native.history_context,
+                            native.owner,
+                            tuple(sorted(native.endpoints.items())),
+                        )
+                    )
+                    continue
                 key = enrolled.owner.key
                 contexts.add(
                     (
@@ -1846,7 +1860,15 @@ class _Synchronization:
                     ExitCode.UNCERTAIN,
                 )
             # Equivalent read locators only; transaction order grants no authority.
-            return captured(min(retained, key=lambda native: native.enrollment.transaction_id))
+            return captured(
+                min(
+                    retained,
+                    key=lambda native: (
+                        native.enrollment.transaction_id if native.enrollment else "",
+                        str(native.launch_directory),
+                    ),
+                )
+            )
         return captured(
             NativeSession(source.harness, source.session_id, self.store.target.launch_directory)
         )

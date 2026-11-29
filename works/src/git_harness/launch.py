@@ -5,7 +5,7 @@ import subprocess
 import time
 from collections.abc import Callable, Mapping
 from contextlib import ExitStack, contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 import psutil
@@ -144,7 +144,20 @@ def guard(
         entry = snapshot.sessions.get(source.key) if snapshot is not None else None
         context = entry.history_context if entry else None
         if key not in referenced_sources or context is not None:
-            verify(NativeSession(*key, target.launch_directory, history_context=context))
+            retained = tuple(
+                native
+                for native in retained_native_sessions(target, *key)
+                if native.enrollment is None and native.history_context is not None
+            )
+            if retained:
+                for native in retained:
+                    if context is not None and native.history_context not in (None, context):
+                        raise failure(
+                            "uncertain_owner", "native proof and checkpoint contexts disagree"
+                        )
+                    verify(replace(native, history_context=context or native.history_context))
+            else:
+                verify(NativeSession(*key, target.launch_directory, history_context=context))
     if store is not None and store.snapshot() != snapshot:
         raise failure(
             "history_changed", "canonical source changed during launch checks", ExitCode.CONFLICT

@@ -20,6 +20,7 @@ import uuid
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
+from dataclasses import replace as dataclass_replace
 from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -189,15 +190,32 @@ def native_session(
     record = data[data["harness"]]
     endpoints = {key: value for key, value in record.items() if key != "session_id"}
     endpoints.update({f"tmux_{k}": v for k, v in data.get("tmux", {}).items()})
+    proof = _proofs(target).get(_digest(data))
+    context = _native_contexts(target, data, proof).get(data["harness"])
+    if context is not None:
+        if read_registration(target) != data:
+            raise invalid("captured native context is not the selected descriptor")
+        verified_owner = owner_from_entry(data, proof)[0]
+        if owner is not None and owner != verified_owner:
+            raise invalid("captured native context differs from selected owner")
+        owner = verified_owner
+        if (
+            enrollment is not None
+            and context["launch_directory"] != enrollment.owner.key.launch_directory
+        ):
+            raise invalid("captured native directory differs from selected enrollment")
     return NativeSession(
         data["harness"],
         record["session_id"],
         Path(enrollment.owner.key.launch_directory)
         if enrollment is not None
+        else Path(context["launch_directory"])
+        if context
         else target.launch_directory,
         endpoints,
         owner=owner,
         enrollment=enrollment,
+        history_context=context["history_context"] if context else None,
     )
 
 
@@ -207,7 +225,7 @@ def retained_native_sessions(
     """Former-source routing only; never recover selected/current authority."""
     from .activation import known_enrollments
 
-    return tuple(
+    enrolled = tuple(
         NativeSession(
             value.owner.key.harness,
             value.owner.key.session_id,
@@ -218,6 +236,139 @@ def retained_native_sessions(
         if (harness is None or value.owner.key.harness == harness)
         and (session_id is None or value.owner.key.session_id == session_id)
     )
+    data = read_registration(target) if target.path.exists() else None
+    if data is None:
+        return enrolled
+    contexts = _native_contexts(target, data, _proofs(target).get(_digest(data)))
+    result = list(enrolled)
+    for name, context in contexts.items():
+        saved = context["descriptor"]
+        sid = saved[name]["session_id"]
+        if (harness is not None and name != harness) or (
+            session_id is not None and sid != session_id
+        ):
+            continue
+        matches = [n for n in enrolled if (n.harness, n.session_id) == (name, sid)]
+        if matches:
+            attached = False
+            for native in matches:
+                from .activation import runtime_owner
+
+                if runtime_owner(native.enrollment) == _context_owner(saved, context["owner"]):
+                    if str(native.launch_directory) != context["launch_directory"]:
+                        raise invalid("captured native directory differs from retained enrollment")
+                    result[result.index(native)] = dataclass_replace(
+                        native, history_context=context["history_context"]
+                    )
+                    attached = True
+            if not attached:
+                raise invalid("captured native context differs from retained enrollment")
+            continue
+        result.append(
+            NativeSession(
+                name,
+                sid,
+                Path(context["launch_directory"]),
+                {k: v for k, v in saved[name].items() if k != "session_id"},
+                owner=owner_from_entry(saved, context)[0],
+                history_context=context["history_context"],
+            )
+        )
+    return tuple(result)
+
+
+def _context_owner(data, record):
+    """Validate the original tuple without deriving current authority or liveness."""
+    owner = RuntimeOwner(**{**record, "process": ProcessIdentity(**record["process"])})
+    if (
+        owner.agent_id != data["agent_id"]
+        or not isinstance(owner.runtime_id, str)
+        or not owner.runtime_id
+        or type(owner.process.pid) is not int
+        or owner.process.pid <= 0
+        or type(owner.process.created_at) not in (int, float)
+        or not math.isfinite(owner.process.created_at)
+        or owner.process.created_at <= 0
+    ):
+        raise ValueError
+    return owner
+
+
+def _native_contexts(target, data, proof):
+    """Read locators anchored only in this exact selected descriptor proof."""
+    if proof is None or "native_contexts" not in proof:
+        return {}
+    try:
+        _context_owner(data, proof["owner"])
+        if not valid_boot_proof(proof["boot"]):
+            raise ValueError
+        contexts = proof["native_contexts"]
+        if not isinstance(contexts, dict):
+            raise ValueError
+        for harness, context in contexts.items():
+            if not isinstance(context, dict) or set(context) != {
+                "target",
+                "descriptor",
+                "boot",
+                "owner",
+                "launch_directory",
+                "history_context",
+            }:
+                raise ValueError
+            saved = validate_registration(context["descriptor"])
+            if (
+                saved["harness"] != harness
+                or saved[harness]["session_id"] != data[harness]["session_id"]
+                or context["target"] != str(target.path.resolve())
+                or not valid_boot_proof(context["boot"])
+                or not isinstance(context["history_context"], str)
+                or not context["history_context"].strip()
+                or "\0" in context["history_context"]
+            ):
+                raise ValueError
+            _context_owner(saved, context["owner"])
+            cwd = Path(context["launch_directory"])
+            if not cwd.is_absolute() or str(cwd.resolve()) != context["launch_directory"]:
+                raise ValueError
+            if harness == data["harness"] and (
+                saved != data
+                or context["owner"] != proof["owner"]
+                or context["boot"] != proof["boot"]
+            ):
+                raise ValueError
+        return contexts
+    except (KeyError, TypeError, ValueError, OSError, RuntimeError, GitHarnessError) as error:
+        raise invalid("captured native context binding is unverified") from error
+
+
+def _capture_native_contexts(target, previous, entry, data, session, proof):
+    """Carry committed saved sources and capture existing fields before publication."""
+    contexts = {
+        name: context
+        for name, context in (_native_contexts(target, previous, entry) if previous else {}).items()
+        if name in data and context["descriptor"][name]["session_id"] == data[name]["session_id"]
+    }
+    if not (previous == data and entry is not None and entry.get("owner") == proof.get("owner")):
+        contexts.pop(session.harness, None)
+    if session.history_context is not None:
+        contexts[session.harness] = {
+            "target": str(target.path.resolve()),
+            "descriptor": data,
+            "boot": proof["boot"],
+            "owner": proof["owner"],
+            "launch_directory": str(session.launch_directory.resolve()),
+            "history_context": session.history_context,
+        }
+    if contexts:
+        proof = {**proof, "native_contexts": contexts}
+        _native_contexts(target, data, proof)
+        if "activation" in proof and session.harness in contexts:
+            from .activation import entry_enrollment
+
+            enrolled = entry_enrollment(target, data, proof)
+            if contexts[session.harness]["launch_directory"] != enrolled.owner.key.launch_directory:
+                raise invalid("captured native directory differs from enrollment")
+    return proof
 
 
 def local_boot() -> str:
@@ -612,7 +763,16 @@ def register(
         if session.owner:
             proof = asdict(session.owner)
             proof["agent_id"] = data["agent_id"]
-            proofs[_digest(data)] = {"boot": local_boot(), "owner": proof}
+            proofs[_digest(data)] = _capture_native_contexts(
+                target,
+                previous,
+                _proofs(target).get(_digest(previous)) if previous else None,
+                data,
+                session,
+                {"boot": local_boot(), "owner": proof},
+            )
+        elif session.history_context is not None:
+            raise invalid("captured native context requires a verified registration owner")
         if ledger:
             # This legacy path has no new activation authority, but must not forget old writers.
             retained = _proofs(target)
@@ -626,6 +786,13 @@ def register(
 
             _write(target.runtime_directory / "owners.json", proofs)
         else:
+            from .activation import MAX_FILE
+
+            if (
+                any("native_contexts" in entry for entry in proofs.values())
+                and len(_bytes(proofs)) > MAX_FILE
+            ):
+                raise invalid("captured native contexts exceed ownership capacity")
             atomic_json(target.runtime_directory / "owners.json", proofs)
         target.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         atomic_json(target.path, data)
@@ -919,7 +1086,6 @@ def check_registration(
             "uncertain_snapshot", "no complete valid registration snapshot", ExitCode.UNCERTAIN
         )
     data = last
-    native = native_session(target, data, enrollment=None)
     if available is None:
         status = Activity.UNKNOWN
     transports = [{"name": "native", "available": available}]
@@ -928,8 +1094,8 @@ def check_registration(
     report = {
         "target": str(target.path),
         "agent_id": data["agent_id"],
-        "harness": native.harness,
-        "session_id": native.session_id,
+        "harness": data["harness"],
+        "session_id": data[data["harness"]]["session_id"],
         "available": available,
         "status": str(status),
         "transports": transports,
