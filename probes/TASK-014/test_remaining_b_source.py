@@ -94,7 +94,10 @@ def core_scope(tmp_path, monkeypatch):
         processes.close()
 
 
-def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(core_scope, monkeypatch):
+@pytest.mark.parametrize("registered_turn", [False, True])
+def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
+    core_scope, monkeypatch, registered_turn
+):
     from dataclasses import replace
 
     import psutil
@@ -153,6 +156,58 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(core_sc
     assert store.index_path.read_bytes() == index
     assert store.snapshot().sessions[SourceIdentity("pi", sid).key] == checkpoint
     assert len(calls) == observed
+    if not registered_turn:
+        return
+    # Simulate only SDK replies/native file records, then use actual Core register
+    # and sync. The original A backend and checkpoint stay unchanged.
+    receiving = replace(
+        receiving,
+        endpoints=scope[0].endpoints,
+        owner=replace(scope[0].owner, runtime_id="pi:" + sid),
+    )
+    leaf = checkpoint.cursor.branch_head
+    with prefix.open("ab") as stream:
+        for ident, role, text in [
+            ("bbbb0001", "user", "restored new turn"),
+            ("bbbb0002", "assistant", "restored reply"),
+        ]:
+            record = {
+                "type": "message",
+                "id": ident,
+                "parentId": leaf,
+                "timestamp": "2026-01-02T00:00:00.000Z",
+                "message": {"role": role, "content": text, "timestamp": 1767312000000},
+            }
+            stream.write(json.dumps(record).encode() + b"\n")
+            leaf = ident
+    value.update(
+        session_id=sid,
+        pid=receiving.owner.process.pid,
+        launch_directory=str(receiving.launch_directory),
+        session_directory=str(prefix.parent),
+        session_file=str(prefix),
+        leaf_id=leaf,
+    )
+    register(target, receiving, adapter, 2)
+    observed_origins = []
+    actual_decode = read_context.decode
+
+    def traced_decode(native):
+        context = json.loads(native.history_context)
+        observed_origins.append(
+            (native.session_id, str(native.launch_directory), context["launch_directory"])
+        )
+        return actual_decode(native)
+
+    monkeypatch.setattr(read_context, "decode", traced_decode)
+    assert main(command) == 0, observed_origins
+    settled = store.snapshot()
+    assert settled.events[: len(snapshot.events)] == snapshot.events
+    assert [event.content.text for event in settled.events[len(snapshot.events) :]] == [
+        "restored new turn",
+        "restored reply",
+    ]
+    assert settled.source == SourceIdentity("pi", sid)
 
 
 @pytest.fixture
