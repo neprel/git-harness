@@ -564,3 +564,14 @@ and installed91runtime wheel provenance gates verified.
 [Review/raw](../../../../probes/TASK-014/native-preflight-review/review.md).
 Manager ONE existing finite nativecase clearance still required before execution.
 No reviewer nativecalls/productedits or tasklifecycle move/wholeacceptance.
+
+
+### Module-order source correction accepted, reviewer/1
+
+PASS exactf54961b component: relative-string sorting preserves approved165record
+pin; independent retained-table comparison and both aggregate recomputations
+confirm original Path-order defect.24native-verifier unit checks pass; original
+source fails new nested-cli regression; actual retained npm package validates
+without JSexecution. [Review/raw](../../../../probes/TASK-014/native-preflight-review/module-order-review.md).
+New wheel/frozenpreflight still pending; failed setup immutable/authorization
+consumed. No new nativeclearance/capability/wholeacceptance/taskmove.
