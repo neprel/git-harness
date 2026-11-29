@@ -247,3 +247,17 @@ do not add explicit config that can break native policy/fallback. Focus source
 review and acceptance on the user-launched explicitly enabled existing TUI.
 Document Core-run enablement limits rather than claim universal primary coverage.
 No additional enterprise resolver or public CLI requirement is introduced.
+
+
+### Source checkpoint802ee42 correction review — reviewer/1
+
+NOTACCEPTED sourcecomponent yet: independent166focused checks pass,2newsource
+counterexamplesfail. P1 partialresponsewrite leavesMCPready/subsequentframeallowed;
+poisonallresponse/notificationoutput inclqueuedwriters. P2 optinmatcher accepts
+flag-lookingprompt afternative-- ; respectoption/valueboundaries, ambiguousunknown.
+[Concreteevidence/repro](../../../../probes/TASK-027/product-review/review.md).
+Originaldeveloper corrects/returns exactsource; no productedit/nativecallbyreviewer.
+Optionalautoflag NOTmandatory: keeplegacyargv/fallbackwhen selectionunresolved.
+MCPgethealthchecks/non-strictexplicitconfigenterprise-refusal confirmed; no full
+resolverclone/strictsuppression/guessedprojectkey needed. Nativeeligibility/direct
+lifecycle/isMeta remainopen; no codec/caps/wholeacceptance ornewnativescope.

@@ -1,0 +1,9 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/git-harness-review-TASK-027-product/works
+      Built git-harness @ file:///private/tmp/git-harness-review-TASK-027-product/works
+Installed 15 packages in 24ms
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+......................                                                   [100%]
+166 passed in 4.86s
