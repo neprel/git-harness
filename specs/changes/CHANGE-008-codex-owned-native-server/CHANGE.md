@@ -1,7 +1,7 @@
 # CHANGE-008: Own native Codex server and TUI for each run
 
-Status: proposed; reviewer verification and owner approval pending.
-No implementation authorization. Manager: manager/1. Reviewer: reviewer/1.
+Status: owner-approved for scoped implementation; implementation and acceptance pending.
+Manager: manager/1. Reviewer: reviewer/1.
 Related work: TASK-011. Date: 2026-11-29.
 
 ## Problem and source basis
@@ -181,6 +181,15 @@ does not by itself accept TASK-011. After related implementation and independent
 acceptance, synchronize current specifications and archive the same identifier.
 
 ## Review and approval record
+
+Owner explicitly approved the reviewed CHANGE-008 in manager/1's thread on
+2026-11-29, replying “опдтверждаю” to the concrete approval request. This authorizes
+the per-run owned native app-server/TUI mode, optional codex.socket and the exact
+bounded captured-context extension specified above. It does not approve a new
+common adapter operation, generic framework or additional reserved fields.
+Implementation and independent verification remain required before support is
+advertised, current specifications are synchronized and this change is archived.
+Earlier proposed/pending statements below retain their historical review state.
 
 Source-level feasibility is assessed in the reports above. This concrete change
 awaits reviewer verification and explicit owner approval before implementation.

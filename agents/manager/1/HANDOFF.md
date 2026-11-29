@@ -5,6 +5,12 @@
 TASK-011 Codex is active. TASK-006 watcher is accepted atbfedb37
 (submission2b23aa4/product10b9bb6), with1757 independent macOS/Linux tests and
 29 distribution checks; real filesystem/background/own-log rename verified.
+Owner approved CHANGE-008 on2026-11-29 after current independent source review:
+Codex per-run owned native app-server+remote TUI, native queue, startup-captured
+receipt finalization, optional codex.socket and exact six-field captured context
+slots in current descriptor-keyed proof. Implementation/acceptance pending.
+Developer/reviewer are to resume scoped work; no new framework or adapter method,
+no runtime session-migrate dependency, all inference replaced by local mocks.
 TASK-013 Linux OpenCode2.0.23 is independently
 accepted atf2a070c (submission8e5f8e0); task is in done/developer. Independent
 1679 portable checks and29 distribution checks pass; native qualification and

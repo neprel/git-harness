@@ -26,8 +26,12 @@ Review queue is empty after TASK-006 acceptance. Current reviewer thread:
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
 Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/013/017/019/023/024.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
-Current requirements plus approved CHANGE-004 apply; CHANGE-005/006/007 are
+Current requirements plus approved CHANGE-004/008 apply; CHANGE-005/006/007 are
 synchronized and archived. CHANGE-004 remains pending its other native task.
+Owner approved CHANGE-008 on2026-11-29: Codex run owns native app-server+TUI,
+native queue/original-receipt finalization and bounded captured origin in existing
+descriptor-keyed proof. TASK-011 implements and verifies it; no new common
+startup operation or framework. Native/model tests use local mocks only.
 CHANGE-007 adapts source code and approaches from session-migrate into Git
 Harness; it adds no session-migrate runtime dependency. Native inference is
 replaced by local mock API responses only. TASK-015 owns cross-harness routes;
