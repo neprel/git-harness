@@ -1,0 +1,24 @@
+{
+  "revision": "3367e78",
+  "raw_SHA_Git_files": 12,
+  "screens": 30,
+  "metadata_rows": 31,
+  "successful_registration": {
+    "agent_id": "relevant-lizard-1xa3",
+    "session_id": "7d749393-44f1-4b62-9210-1407b9093b9f"
+  },
+  "actual_public_unknown_views": 15,
+  "last3_pure_matcher_accepts": true,
+  "native_record_idle_sameSID_PID83": true,
+  "directories0700_UID0": true,
+  "presentation_guard_cause": "unresolved",
+  "old_missing_error": "early cached only",
+  "no_timer_message_resume_clear": true,
+  "provider_HTTP": [],
+  "forced_cleanup": true,
+  "cleanup_elapsed": 0.4687142389593646,
+  "known_remaining": [],
+  "copied_audit": "passed",
+  "copy0_before_rm0": true,
+  "reviewer_native_Docker": 0
+}

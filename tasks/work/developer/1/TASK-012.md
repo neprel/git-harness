@@ -800,3 +800,15 @@ export0 BEFORE removal0. Offline actual visible matcher accepts last3 raw empty
 prompts; remaining observation/foreground/geometry guard is unresolved. No source
 relaxation/cause guess or native retry. Original-reviewer qualified assessment next.
 [Raw SHA manifest](../../../../probes/TASK-012/native-owned-core295-publication-manifest.json).
+
+### Second Core case qualified failed, reviewer/1
+
+3367e78 independently12rawSHA/Git/30screens/31metadata rows/exactcontroller/
+traceaudit/copy0BEFORErm0 verified. Registration SUCCESS,15realpublicviews
+availabletrue/unknown/safeFalse inputcannotcompare; finalwaittimeout, cachedmissing
+error EARLYonly. NativePID83 idle2.1.295/sameSID/birth, UID0/mode0700 captured.
+Last3externalframes matchpurefunction butNOTinternalcaptureframes/geometry; no
+specificinnerguardcause established. [Review](../../../../probes/TASK-012/owned-native-review/review.md).
+No timer/check/message/resume/clear/HTTP; forced0.4687s/known[] NOTnormalfinalizer.
+Source/literalPython-OS narrowing only, no fabricatedfacts/guardrelax/native retry.
+Task/caps/importinactivityOPEN, previousfailureimmutable/reviewer native0.

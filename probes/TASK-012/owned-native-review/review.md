@@ -186,3 +186,34 @@ Exact delta accepted for the SAME existing manager-conditional ONEcase scope:
 execution by this new controller. No product/scope/budget/protocol/authority change,
 no retry or capability/task/import acceptance. Return any actual raw outcome with
 truthful capture/cleanup and copy-before-rm. Basic import inactivity remains OPEN.
+
+## Second actual case qualified failed:3367e78
+
+Independent12 raw SHA/Git entries, exactb1b35 cleared controller,30screens,
+31selectedmetadata rows, copied trace audit and actual copy0 BEFORE rm0 verified.
+Registration succeeded with relevant-lizard-1xa3/SID7d749393-44f1-4b62-9210-
+1407b9093b9f. Fifteen ACTUAL public views report availabletrue/statusunknown/
+safe_terminalfalse/reason owned input cannot compare exactly. The final exception
+is bounded empty-input wait timeout, not unpublished registration. Cached
+startup_pending_error is only an earlier transient; no repetition of first cause.
+
+Raw descriptor/owners and nativePID83 record decode with matching SHA; same SID,
+idle interactive/cli2.1.295, observed birth agreement, both native directories
+UID0/mode0700. launch intent is absent after successful init. This qualifies
+selected registration/native association, not safe terminal input or completion.
+The source reason identifies capture_visible returning None; individual capture
+subguards remain unresolved. Offline real match_visible accepts last3 external
+saved frames/cursor, but these are not the two internal frames/geometry sampled
+inside each public probe. Do not infer any one internal predicate passed/failed
+or eliminate its final matcher solely from external screen agreement.
+
+No timer/check/message/reply/resume/clear reached (CLI[]); provider0/rejections[]/
+HTTP[]/proxy[]. Pre-cleanup pane still alive; no normal Core/native/helper exit
+status. Forced cleanup0.468714s/knownremaining[], not normal finalizer/timer proof.
+Prior first failure2c34751 remains unchanged; basic import inactivity still OPEN.
+
+Accept these only as qualified failed evidence. Source/raw or private literal
+Python/OS narrowing can isolate the presentation stage without another native
+client, positive fact fabrication, guard relaxation, timeout increase or expanded
+observer campaign. No causal/product fix is approved from this result alone.
+No further native execution/capability/whole-task acceptance. Reviewer native0.
