@@ -156,3 +156,19 @@ child/realparent/boundedingress/configupgrade+receipt-preservingpublication and
 portableCoretests; no commonAPI/schema/deps oractualsupportclaim. Sourceprototype
 isnot completeproductionframer. DirectSessionEnd/EOF pairing+isMeta persistence
 stillopen/no codecfix. No newnative/modelscope/taskacceptance;012/025preserved.
+
+### Claude-only product source phase — manager/1, 2026-11-30
+
+Reviewer independently accepts ab1c32b portable prototype (26checks/Ruff).
+Authorize the minimum Claude-package MCP implementation, actual-parent capture,
+bounded serialized same-child ingress and selective owned-entry config/upgrade.
+Reuse native metadata, installed invocation, selected target and existing
+TASK-012/025 receipts/history; exercise actual Core paths with isolated portable
+tests. No common API/schema, dependency, framework, generic daemon or product TLS
+setting. Prototype injected facts are not production authority and the skeleton
+framer must not become an unverified production protocol. Preserve receipt
+ownership when publishing an endpoint; possible write remains UNCERTAIN/no retry.
+Direct SessionEnd/EOF ordering and actual isMeta serialization remain unproved;
+no speculative codec change or whole-mode capability claim. Submit exact source
+for independent review before a separately reviewed/scoped native Docker test.
+This phase authorizes no Claude/native/model/host-account execution.
