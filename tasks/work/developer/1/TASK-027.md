@@ -193,3 +193,14 @@ Preservenativeconfirmation/policy/eligibility; no autoaccept/auth/rollout bypass
 Unconfiguredownedargv/fallback preserved; actualnativeprojectscope/managedentry
 validation only/no guessedancestor or launch-timeconfigrewrite. Portableargvcases
 beforeexactsource review; ordinarynative stillneedsoptin. No native/modelclearance.
+
+### Owned interactive launch opt-in — manager/1, 2026-11-30
+
+Original reviewer assessed the native flag wiring as the existing FEATURE-008
+primary-delivery implementation detail. Authorize conditional official
+--dangerously-load-development-channels server:git-harness only for the recognized
+installed managed entry in the actual native project scope. Preserve native
+confirmation, policy and eligibility; no automatic consent or config rewrite.
+Absent entry keeps legacy launch/fallback; preserve SID/resume/cwd/profile/target
+and original receipt. Portable launch tests and independent exact source review
+remain required; this grants no native/model execution or eligibility claim.
