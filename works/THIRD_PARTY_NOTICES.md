@@ -59,3 +59,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+## OpenAI Codex native test protocol
+
+The fixed title prompt and schema in `tests/native/codex/protocol.py` are adapted
+from OpenAI Codex revision `360319d8dee62d87e2d59fc0c21805d79519cfed` under MIT.
+Copyright and license are retained in `tests/native/codex/LICENSE.openai`.
+The fixture protocol supplies deterministic local responses; no native runtime
+code or model service is included by this test resource.

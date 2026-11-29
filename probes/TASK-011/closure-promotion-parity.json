@@ -1,0 +1,29 @@
+{
+  "result": "passed",
+  "reviewed_controller_functions_and_classes_AST_identical": [
+    "remaining",
+    "identity",
+    "cli",
+    "provider_state",
+    "request_count",
+    "provider_http_count",
+    "http_count",
+    "View",
+    "write_import",
+    "read_with_caller",
+    "completed",
+    "uncertain_once"
+  ],
+  "protocol_and_exporter_AST_identical_except_docstring": true,
+  "all_HTTP_parser_and_semantic_response_AST_identical": true,
+  "runtime_mode": "current interpreter/package/path parameters; no frozen product archive/wheel/report",
+  "diagnostic_difference": "probe-only PTH/private exception observer not installed; explicit not-captured qualifier",
+  "files_sha256": {
+    "works/tests/native/codex/capsule.py": "45d688569c2fbe66f4984cdd9524364f6afc426dca9ef4f6b0502c5555f0bb93",
+    "works/tests/native/codex/controller.py": "5c1c041968b9d33b66f86e9a618998a25102bc5d8ac8174f115d3886941c9d75",
+    "works/tests/native/codex/LICENSE.openai": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "works/tests/native/codex/exporter.py": "8911bc9dc6dcaac71790f3f4d1e469235920eb0389b86192f447fe7290fb6ab8",
+    "works/tests/native/codex/protocol.py": "0dadb7ce40f9d885452ef90e02077158335d53a5eece85e7418e6d0f3ef09d50"
+  },
+  "native_invocations": 0
+}

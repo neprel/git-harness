@@ -24,12 +24,10 @@ for the pinned explicit `--no-daemon` TUI; a manual shell's CODEX_THREAD_ID alon
 is insufficient discovery. Direct native sessions require `git-harness stop`
 for trigger cleanup because SessionEnd does not carry an original Core receipt.
 
-The Core-facing Codex `run`, queue and history implementation is a verification
-candidate. Runtime capabilities and tested runtime versions remain unadvertised
-until ordinary Core/native composition checks pass. The candidate starts a native
-backend for each interactive TUI and attempts final history checkpoint and original
-session trigger cleanup on exit. It preserves the selected native home, settings
-and trust. At present it accepts only the directly provisioned pinned Linux ARM64
+Codex `run`, native queue and history are verified for the pinned 0.165.0 Linux
+ARM64 build. Each run starts an owned native backend and remote TUI, then attempts
+final history checkpoint and original-session trigger cleanup on exit. It preserves
+the selected native home, settings and trust. It accepts only the directly provisioned
 native executable on PATH; npm launchers, other builds/platforms and direct managed
 native-session association are unsupported. It does not stop a global daemon or
 start a backend during check/message. Native queue receipts mean admission, not

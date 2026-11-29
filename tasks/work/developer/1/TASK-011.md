@@ -1807,3 +1807,12 @@ publicCONFIGURE-only/testedversions[]/candidate docs stilldeliberate. Needport
 acceptedCURRENT-runtime oracle/privatepaths, truthfulownedvsdirecthookcases and
 LinuxARM/Dockeronlyguard, preserveunsupportedplatforms/routes. No capabilityedit
 ornativereplay; Sourcegatepromotion/metadata/docs nextcoordinatedclosure scope.
+
+Finalsourceclosure: promotedCURRENT-runtime nativeCodexgate +12case selector
+(no routes/frozenarchives/reports), DockerLinuxARMguard beforeclientlookup,
+12controllerhelpers/protocol/exporter/parser/callback ASTparity; probeobserver
+NOTinstalled diagnostic explicitlyqualified. Narrow allops/tested0.165Linuxaarch64
+metadata/docs updated after10bfed6; runtimeguards/bodiesunchanged.164focusedPASS
+6.76/Ruffformatcompile/native0. Details closure-implementation.md/parity.json.
+Freeze thenfullMac/Linux/build/73packagegates andWHOLETASK originalreviewer;
+noNativeReplayneeded/authorized, tasknotaccepted/008018open/allfailureskept.

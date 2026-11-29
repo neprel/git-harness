@@ -12,7 +12,7 @@ import pytest
 from git_harness import launch as core_launch
 from git_harness.activation import Budget
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import Capability, ProbeRequest, WriteHistoryRequest
+from git_harness.harnesses.base import ProbeRequest, WriteHistoryRequest
 from git_harness.harnesses.codex import api, handoff, owned, read_context, runtime, storage
 from git_harness.history import ProjectionBoundary
 from git_harness.processes import ProcessIdentity
@@ -409,7 +409,7 @@ def test_registration_exception_is_not_installed_in_public_or_ordinary_adapters(
     from git_harness.harnesses import HARNESSES
 
     assert type(HARNESSES["codex"]) is runtime.Adapter
-    assert HARNESSES["codex"].capabilities.supported <= {Capability.CONFIGURE}
+    assert not HARNESSES["codex"].capabilities.activation_ownership
     assert not hasattr(runtime.OwnedAdapter(), "candidate")
 
 

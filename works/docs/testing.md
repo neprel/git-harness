@@ -107,6 +107,24 @@ resume. They run the current Python environment's product, with the existing
 fixed loopback provider and per-test private paths. Historical frozen probe
 archives and passing reports are not their execution source.
 
+Codex's reusable acceptance test is `tests/native/test_codex.py`, with the reviewed
+controller, protocol and export helpers in `tests/native/codex/`. It runs the
+current Python package; it does not execute an archived product, frozen wheel or
+prior passing report. Installed-wheel provenance and configuration checks remain
+separate distribution gates. The four-view oracle covers owned-run root discovery,
+configuration preservation, idle wake/busy queue, uncertain admission, a nested
+target with failed sync, same-SID resume/stale receipt refusal, and fresh native
+import with context, prefix and normal finalization. Direct native hook limitations
+remain documented in configuration.md.
+
+Codex execution requires a private Linux ARM64 Docker container and refuses other
+environments before native client lookup. Invoke the existing adapter suite inside
+that container with `--suite adapter --client codex` and its provisioned manifest.
+The current-environment suite retains PTY/controller/trace diagnostics but does not
+install the probe-only Python exception observer or claim private exception capture.
+No additional native replay is needed solely to move the reviewed oracle into the
+repository. Hosted Docker/architecture verification remains a separate release gate.
+
 After provisioning, select the mapped adapter cases from `works/` under the same
 confinement:
 
@@ -115,7 +133,7 @@ uv run --locked python scripts/run_native.py --suite adapter --client opencode -
 ```
 
 `--suite acceptance` still requires all incoming native migration
-routes; adapter tests alone cannot satisfy release acceptance. Other clients and
+routes; adapter tests alone cannot satisfy release acceptance. Claude, Pi and
 the route manifest remain incomplete. Shell discovery without the owned native
 plugin channel stays unsupported. macOS native support remains unadvertised and
 subject to its local verification gate.

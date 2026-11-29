@@ -44,20 +44,20 @@ def candidate(monkeypatch):
         HARNESSES["codex"],
         "capabilities",
         Capabilities(
-            frozenset({Capability.CONFIGURE}), identity_environment=adapter.IDENTITY_ENVIRONMENT
+            frozenset(Capability),
+            tested_versions=(adapter.VERSION,),
+            identity_environment=adapter.IDENTITY_ENVIRONMENT,
         ),
     )
     return HARNESSES["codex"]
 
 
-def test_candidate_declares_only_previously_verified_configuration_support():
+def test_verified_support_is_limited_to_pinned_linux_arm_build():
     expected = (
-        {Capability.CONFIGURE}
-        if sys.platform == "linux" and platform.machine() == "aarch64"
-        else set()
+        set(Capability) if sys.platform == "linux" and platform.machine() == "aarch64" else set()
     )
     assert adapter.Adapter.capabilities.supported == expected
-    assert adapter.Adapter.capabilities.tested_versions == ()
+    assert adapter.Adapter.capabilities.tested_versions == ((adapter.VERSION,) if expected else ())
     assert not adapter.Adapter.capabilities.activation_ownership
     assert adapter.Adapter.capabilities.identity_environment == (
         registration.REGISTRATION,

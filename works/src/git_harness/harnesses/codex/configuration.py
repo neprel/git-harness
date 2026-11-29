@@ -71,8 +71,7 @@ def configure(request):
             "Native hooks require the native hooks feature and normal project trust.",
             "Hook registration is verified for the pinned Linux ARM explicit embedded TUI only.",
             "Direct native sessions require git-harness stop for trigger cleanup.",
-            "Git Harness run integration is a native verification candidate; "
-            "runtime support is not yet advertised.",
+            "Owned run, native queue and history require the verified pinned Linux ARM build.",
         ),
     )
     if not request.dry_run:

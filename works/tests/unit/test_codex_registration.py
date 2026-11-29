@@ -98,9 +98,9 @@ def test_first_target_and_repeated_start_use_real_core_without_predecessor(start
     assert not (target.runtime_directory / "launch.json").exists()
     assert request.environment == before
     assert Adapter.capabilities.supported == (
-        frozenset({Capability.CONFIGURE}) if supported_platform() else frozenset()
+        frozenset(Capability) if supported_platform() else frozenset()
     )
-    assert Adapter.capabilities.tested_versions == ()
+    assert Adapter.capabilities.tested_versions == (("0.165.0",) if supported_platform() else ())
     assert not Adapter.capabilities.activation_ownership
 
 

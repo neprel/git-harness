@@ -1,4 +1,4 @@
-"""Codex Core-facing candidate; native runtime support is not yet advertised."""
+"""Verified pinned Linux ARM Codex operations; other builds fail closed."""
 
 import platform
 import sys
@@ -24,6 +24,7 @@ from ..base import (
     WriteHistoryRequest,
     WriteHistoryResult,
 )
+from .history import VERSION
 
 IDENTITY_ENVIRONMENT = ("_GIT_HARNESS_CODEX_REGISTRATION", "CODEX_THREAD_ID")
 
@@ -39,7 +40,8 @@ def unavailable(capability):
 class Adapter:
     name = "codex"
     capabilities = Capabilities(
-        frozenset({Capability.CONFIGURE}) if supported_platform() else frozenset(),
+        frozenset(Capability) if supported_platform() else frozenset(),
+        tested_versions=(VERSION,) if supported_platform() else (),
         identity_environment=IDENTITY_ENVIRONMENT,
     )
 

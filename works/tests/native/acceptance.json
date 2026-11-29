@@ -17,6 +17,23 @@
         "nested_layout": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets"
       },
       "routes": {}
+    },
+    "codex": {
+      "cases": {
+        "discovery": "tests/native/test_codex.py::test_owned_core_composition",
+        "configuration": "tests/native/test_codex.py::test_owned_core_composition",
+        "startup": "tests/native/test_codex.py::test_owned_core_composition",
+        "shutdown": "tests/native/test_codex.py::test_owned_core_composition",
+        "registration": "tests/native/test_codex.py::test_owned_core_composition",
+        "native_delivery": "tests/native/test_codex.py::test_owned_core_composition",
+        "idle_wake": "tests/native/test_codex.py::test_owned_core_composition",
+        "busy_queue": "tests/native/test_codex.py::test_owned_core_composition",
+        "check": "tests/native/test_codex.py::test_owned_core_composition",
+        "run_resume": "tests/native/test_codex.py::test_owned_core_composition",
+        "safe_cleanup": "tests/native/test_codex.py::test_owned_core_composition",
+        "nested_layout": "tests/native/test_codex.py::test_owned_core_composition"
+      },
+      "routes": {}
     }
   }
 }

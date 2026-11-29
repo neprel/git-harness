@@ -313,9 +313,9 @@ def test_captured_history_routing_ignores_later_wrong_home_and_requires_context(
     )
 
 
-def test_private_runtime_does_not_enable_public_adapter_capabilities():
+def test_private_runtime_does_not_replace_public_adapter():
     from git_harness.harnesses import HARNESSES
 
     assert runtime.OwnedAdapter().capabilities.supported <= {Capability.CONFIGURE}
     assert type(HARNESSES["codex"]) is runtime.Adapter
-    assert HARNESSES["codex"].capabilities.supported <= {Capability.CONFIGURE}
+    assert not HARNESSES["codex"].capabilities.activation_ownership
