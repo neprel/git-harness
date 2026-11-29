@@ -22,6 +22,16 @@ owner approval is pending, so the current four-harness matrix is unchanged.
 TASK-014 remains the sole active implementation. Existing acceptance/archives and
 review history remain intact. No product changes or native experiments in this audit.
 
+## TASK-014 finite native execution scope
+
+Reviewer79ead69 independently cleared exact593abca preflight after closing P1-P3.
+Manager authorizes one frozen installed/Core composition: two sequential Pi TUIs,
+at most three fixed MAIN replies, zero AUX, one never-firing3600s timer, private
+Linux Docker and existing isolated mock infrastructure. Final product dbe827e;
+no automatic rerun, host native execution, paid calls or new product scope.
+Preserve partial failures/cleanup evidence and return to original reviewer.
+This is execution authorization only; native capability/task acceptance is pending.
+
 ## Current work
 
 TASK-014 Pi is the sole active implementation. Owner approved CHANGE-009's
