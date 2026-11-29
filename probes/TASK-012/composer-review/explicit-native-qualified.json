@@ -1,0 +1,19 @@
+{
+  "revision": "629cb52",
+  "raw_SHA_Git_files": 12,
+  "result": "bounded feasibility accepted",
+  "capsule_driver_exit0": true,
+  "exact_frame_SHA": [
+    "f2cf3086e3b90c2269f49609390a015e247af35b2a06e7161c5478642c35e321",
+    "1cf2152c29f716f23a637a7f932cc7b9502874fa09296b5d794ae6639c5879e6"
+  ],
+  "actual_fixed_rows_cursor_verified": true,
+  "native_exit0": true,
+  "forced_cleanup": false,
+  "known_remaining": [],
+  "provider_HTTP": [],
+  "bracket_field_still_empty": true,
+  "copied_trace_audit": "passed",
+  "copy0_before_rm0": true,
+  "reviewer_native_Docker": 0
+}

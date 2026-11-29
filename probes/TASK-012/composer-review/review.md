@@ -168,3 +168,31 @@ No automatic retry, added native scenario, budget/common guard/product change or
 support claim. Stop and return any outcome. Prior6dc failure remains unchanged;
 reviewer native/Docker0. Task incomplete pending independently verified required
 interfaces and manager-coordinated implementation.
+
+## Explicit receiver feasibility evidence accepted:629cb52
+
+Independent offline review verifies all12 raw SHA/Git entries, exact cleared
+capsule7f62c8f7/driver/image, actual copy0 before rm0 and copied syscall trace audit.
+Capsule/driver exit0; controller six states/native exit0/forcedfalse/knownremaining[].
+Fresh positive child audit and denial evidence retained. No replay by reviewer.
+
+Both saved frame hex values decode to EXACT ESC[200~ + fixed UTF8 payload +
+ESC[201~ bytes. Independently recomputed ASCII SHA f2cf3086... and Unicode
+SHA1cf2152c... match. The unchanged LF/CJK bytes are present. Executing frozen
+exact_input against actual named raw screens independently verifies ASCII and
+multiline rows/cursor ends. SID/PID/birth/cwd matches across snapshots; normal
+startup/exit hooks. Provider HTTP[], requests0/rejections[], proxy[]. Original
+conditional-p6dc capsule remains FAILED and is not relabeled by this result.
+
+Accept only the scoped feasibility evidence: this pinned ordinary fresh Claude
+TUI handles these two explicit raw frames as exact unsent input, followed by
+observed clear and separate normal /exit. Empty bracket field remains empty;
+no alias or mode-enabled inference. No claim of atomicity, arbitrary input,
+approval/busy refusal, foreground ownership races, same-process activation,
+Core delivery/run/history or full native support. Known cleanup is not a census.
+
+Manager may use source-choiceab72426 plus this bounded receiver evidence to scope
+a minimal shared byte-mechanism implementation while retaining actual safety
+contracts and focused regression review. No product/common edit, capability or
+further native campaign is approved by this evidence record itself. Task remains
+open; reviewer native/Docker0. Owner files/peer work unchanged.
