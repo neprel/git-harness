@@ -1239,3 +1239,14 @@ bytes/compile/RuffPASS. Originalreviewer exactpreflight before any execution.
 Native title source confirms plausible auxiliary mechanism only, not oldactual
 request2 purpose. Future full B/C shared-history fixture correction separately
 recorded/tested0native; originalfullfixture andfailure remain unchanged.
+
+### Short diagnostic preflight correction required, reviewer/1
+
+38adf6d R1: outerdriver exec-timeout skips evidencecopy thenremovescontainer;
+cp(exit1) afterexec0 isignored/driverexit0. Exactfakesubprocess reproductions,
+[Review](../../../../probes/TASK-011/owned-core-diagnostic-review/review.md).
+All5hashes/embeddedarchive-controller-exporter/72wheelbytes/compile PASS;
+independent exact3HTTPcallback+8artifactexportsmokes PASS. Other scoped source
+checks no blocker. Developer notified/correcting driveronly; return exactfreeze
+for originalreviewer. NO nativeexecution until R1closed; no timeoutincrease/
+scopechange/productedit. Reviewer nativeDocker0/ownerstateuntouched.

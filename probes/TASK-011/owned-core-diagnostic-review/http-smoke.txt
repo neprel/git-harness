@@ -1,0 +1,13 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "exact_frozen_callback_http_requests": 3,
+  "full_live_and_final_provider_JSON_exact": true,
+  "latest_user_observation_structural": true,
+  "A_C_intentionally_shared_history": "work/history/index.json",
+  "B_isolated_history": "other/history/index.json",
+  "capsule_compiles": true,
+  "controller_compiles": true,
+  "exporter_compiles": true,
+  "capsule_sha256": "856102a7ae53a412b5ced3badb029574f89ae171ddc5e35b90f8da4f99eef3d4"
+}

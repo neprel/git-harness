@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "regular_files_exact": 8,
+  "finally_after_failure": true,
+  "raw_parsed_provider_body_exact": true,
+  "symlink_fifo_not_followed": true,
+  "authentication_store_excluded": true,
+  "limit_recorded_as_incomplete": true,
+  "native_invocations": 0,
+  "helper_sha256": "8911bc9dc6dcaac71790f3f4d1e469235920eb0389b86192f447fe7290fb6ab8"
+}
