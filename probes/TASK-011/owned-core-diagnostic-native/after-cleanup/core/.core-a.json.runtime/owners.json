@@ -1,0 +1,37 @@
+{
+  "b2194834ec2b1694b01492cab9eba4ede5e5f682b857b4cadf3869d78064a31d": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "broad-mandrill-ipqr",
+          "codex": {
+            "session_id": "01a22670-ae4f-7603-a944-44da649ca527",
+            "socket": "/tmp/gh-codex-r4cb4h9o/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a22670-ae4f-7603-a944-44da649ca527\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "broad-mandrill-ipqr",
+          "process": {
+            "created_at": 1795941247.52,
+            "pid": 53
+          },
+          "runtime_id": "codex:01a22670-ae4f-7603-a944-44da649ca527"
+        },
+        "target": "/tmp/task011-owned/work/core-a.json"
+      }
+    },
+    "owner": {
+      "agent_id": "broad-mandrill-ipqr",
+      "process": {
+        "created_at": 1795941247.52,
+        "pid": 53
+      },
+      "runtime_id": "codex:01a22670-ae4f-7603-a944-44da649ca527"
+    }
+  }
+}
