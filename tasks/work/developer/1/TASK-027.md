@@ -194,6 +194,29 @@ Unconfiguredownedargv/fallback preserved; actualnativeprojectscope/managedentry
 validation only/no guessedancestor or launch-timeconfigrewrite. Portableargvcases
 beforeexactsource review; ordinarynative stillneedsoptin. No native/modelclearance.
 
+### Conditional launch selection constraint — developer/1
+
+Pinned source confirms project MCP files merge from ancestors to original cwd
+(216510250), but local and managed entries override project entries with the same
+name (216515400). Thus an owned cwd/.mcp.json entry alone does not establish the
+actual selected server. Local entries come from native global config's selected
+project key, which has separate project-path resolution (209146700). No native
+execution or configuration resolver clone was used. Reported this concrete
+selection issue before adding automatic launch flags; existing owned argv stays
+unchanged while the minimal exact-selection decision is coordinated.
+
+### Product source checkpoint — developer/1, 2026-11-30
+
+Source `802ee42`: Claude-only MCP/actual-parent/serialized ingress/selective config
+and actual Core routing tests. [Results, reproduction, hashes and limits](../../../../probes/TASK-027/product-source-results.md).
+2714 macOS portable passes/9native excluded, true branches85.220687%, Ruff241,
+29distribution checks/180clean installed-wheel passes/95exact runtime files.
+Initial stale91-file failure and below-threshold branch cohort preserved.
+Owner/helper/history receipt preserved; no API/schema/dependency/capability/codec
+change, Claude/native/model execution or host-account changes. Automatic owned
+opt-in remains the concrete selection issue above. Original reviewer exact-source
+assessment requested; task stays assigned/incomplete, TASK-018 open.
+
 ### Owned interactive launch opt-in — manager/1, 2026-11-30
 
 Original reviewer assessed the native flag wiring as the existing FEATURE-008

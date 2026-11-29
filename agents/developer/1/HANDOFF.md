@@ -2,6 +2,22 @@
 
 ## CURRENT — 2026-11-30
 
+TASK-027 product source checkpoint `802ee42` ready for original source review.
+probes/TASK-027/product-source-results.md:2714Mac/9nativeexcluded, truebranches
+85.220687%, Ruff241,29dist/180cleanwheel/95exactfiles. Claude-only MCP/real-parent
+calls/bounded serialized ingress/configupgrade/Core tests; no common schema/API/
+deps/caps/codec/native/model/account change. Portable native/OS boundaries fake.
+No-optin parent refuses before publication/write. Ownedhelper receipts preserved.
+Manager authorized conditional ownedrun flag, but source proves local/managed
+MCPentries shadow project entry; actual-selection constraint reported task+peers,
+minimum solution pendingreview (do not clone resolver or guessprojectkeys).
+Existing owned argv/fallback unchanged. Nativeeligibility/queue/lifecycle/isMeta
+remainunproved; nativepreflight+newmanager execution scope stillrequired.
+TASK-014 accepted/TASK-018open. OwnerAGENTS/LICENSE preserved. Historical pauses
+below superseded by currenttask/native verifiedcommunications, not bootstrap wait.
+
+## Earlier current notes (historical)
+
 TASK-027 bounded portable prototype under manager `3bacfe5` is ready for original
 reviewer assessment: probes/TASK-027/portable-results.md. 26 tests and Ruff pass;
 initial failures preserved. Probe/fakes/Python stdlib/existing support only, no
