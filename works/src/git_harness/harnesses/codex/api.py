@@ -1,9 +1,10 @@
-"""Read-only pinned Codex daemon RPC over its existing local WebSocket.
+"""Pinned Codex local RPC over its existing native WebSocket.
 
 Adapted from Git Harness's verified TASK-011 API2 client. Protocol checked against
 native remote.rs at 360319d8dee62d87e2d59fc0c21805d79519cfed; no native code copied.
 Never starts or resumes a native thread.
-This metadata connection does not attest a TUI activation or authorize delivery.
+Metadata does not attest a TUI activation. Queue admission uses a separate exact
+thread preflight and echo-checked receipt; never starts a backend or retries.
 """
 
 import base64
@@ -27,6 +28,16 @@ LIMIT = 1024 * 1024
 
 class APIError(RuntimeError):
     pass
+
+
+class AdmissionUncertain(APIError):
+    """The queue request may have reached native code; never repeat it automatically."""
+
+
+@dataclass(frozen=True)
+class QueueReceipt:
+    submission_id: str
+    client_message_id: str
 
 
 def _path(value):
@@ -62,7 +73,7 @@ class Thread:
 
 
 class Client:
-    """One bounded read operation against an exact, already-running daemon."""
+    """Bounded metadata and single admission against one already-running backend."""
 
     def __init__(self, path: Path, backend: ProcessIdentity, home: Path, timeout: float):
         if type(timeout) not in {float, int} or not math.isfinite(timeout) or timeout <= 0:
@@ -279,18 +290,8 @@ class Client:
             or (parent is not None and not isinstance(parent, str))
         ):
             raise APIError("Codex RPC thread metadata is unverified")
-        loaded = self._request("thread/loaded/list", {})
-        identities = loaded.get("data")
-        if not isinstance(identities, list) or any(
-            not isinstance(value, str) for value in identities
-        ):
-            raise APIError("Codex RPC loaded threads are unverified")
-        if "nextCursor" not in loaded or (
-            loaded["nextCursor"] is not None
-            and (not isinstance(loaded["nextCursor"], str) or not loaded["nextCursor"])
-        ):
-            raise APIError("Codex RPC loaded-thread cursor is unverified")
-        if identifier not in identities and loaded.get("nextCursor") is not None:
+        identities, cursor = self._loaded()
+        if identifier not in identities and cursor is not None:
             raise APIError("Codex RPC loaded-thread inventory is incomplete")
         self._current()
         return Thread(
@@ -304,3 +305,87 @@ class Client:
             parent,
             row["ephemeral"],
         )
+
+    def _loaded(self):
+        loaded = self._request("thread/loaded/list", {})
+        identities = loaded.get("data")
+        if not isinstance(identities, list) or any(
+            not isinstance(value, str) for value in identities
+        ):
+            raise APIError("Codex RPC loaded threads are unverified")
+        if "nextCursor" not in loaded or (
+            loaded["nextCursor"] is not None
+            and (not isinstance(loaded["nextCursor"], str) or not loaded["nextCursor"])
+        ):
+            raise APIError("Codex RPC loaded-thread cursor is unverified")
+        return tuple(identities), loaded["nextCursor"]
+
+    def loaded(self) -> tuple[str, ...]:
+        """Complete loaded IDs on this owned endpoint; no arbitrary client census."""
+        identities, cursor = self._loaded()
+        if cursor is not None:
+            raise APIError("Codex RPC loaded-thread inventory is incomplete")
+        for identifier in identities:
+            session_id(identifier)
+        self._current()
+        return identities
+
+    def queue(self, identifier: str, cwd: Path, text: str, client_message_id: str) -> QueueReceipt:
+        """Submit once to a freshly checked root; receipt is admission, not processing."""
+        if (
+            not isinstance(text, str)
+            or not text.strip()
+            or "\0" in text
+            or not isinstance(client_message_id, str)
+            or not client_message_id
+            or "\0" in client_message_id
+        ):
+            raise APIError("Codex queue input is invalid")
+        params = {
+            "threadId": session_id(identifier),
+            # UserInput is a tagged enum: rename_all changes its variant name,
+            # not this variant's field (v2/turn.rs455-461).
+            "input": [{"type": "text", "text": text, "text_elements": []}],
+            "clientUserMessageId": client_message_id,
+        }
+        # Validate size before the mutation boundary; the actual request uses the
+        # next sequence number after these two native metadata reads.
+        size = len(
+            json.dumps(
+                {"id": self.sequence + 3, "method": "thread/queue/add", "params": params},
+                ensure_ascii=False,
+                separators=(",", ":"),
+            ).encode()
+        )
+        if size > LIMIT:
+            raise APIError("Codex queue message is oversized")
+        thread = self.thread(identifier, cwd)
+        if (
+            not thread.loaded
+            or not thread.direct_input
+            or thread.parent_id is not None
+            or thread.ephemeral
+            or thread.status not in {"idle", "active"}
+        ):
+            raise APIError("Codex queue requires an available direct-input root")
+        self._current()
+        try:
+            result = self._request("thread/queue/add", params)
+            receipt = result.get("queuedSubmission")
+            if not isinstance(receipt, dict):
+                raise APIError("Codex queue receipt is absent")
+            inputs = receipt.get("input")
+            if inputs != params["input"]:
+                raise APIError("Codex queue receipt input differs")
+            submission = receipt.get("id")
+            if (
+                not isinstance(submission, str)
+                or not submission.strip()
+                or "\0" in submission
+                or receipt.get("clientUserMessageId") != client_message_id
+            ):
+                raise APIError("Codex queue receipt identity differs")
+            self._current()
+            return QueueReceipt(submission, client_message_id)
+        except (APIError, OSError, ValueError, TypeError) as error:
+            raise AdmissionUncertain("Codex queue admission is uncertain; do not retry") from error

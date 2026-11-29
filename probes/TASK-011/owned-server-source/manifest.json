@@ -1,0 +1,23 @@
+[
+  {
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/mod.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-protocol/src/protocol/v2/mod.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "f2f157fe7f979514ce1a52adfd3824c564ef9c86",
+    "sha256": "0da2634de8316e954b12868db9dcaffe8a1ae887d39d938b0cd450ab2e5c36e2"
+  },
+  {
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/turn.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-protocol/src/protocol/v2/turn.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "38b00228a6d4c0693c13daa03734bb8f121007dc",
+    "sha256": "f002e06cb8c505d737dd208ad3deab6fb837bc963d8462d24e98c010c242e9e0"
+  },
+  {
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/shared.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-protocol/src/protocol/v2/shared.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "1eaa0d036dc650438e29cec7be32d0d372446860",
+    "sha256": "66432840a47f7d1c05116d6ffa7b83853e9e516c954e2c1b4ebb3c97cff660a3"
+  }
+]

@@ -914,3 +914,13 @@ Originalfailurepreserved; prior2046Mac/Linux+package evidence remainsb6a3only,
 notrelabeledcorrectedsource/RPCdraft. Reviewer nativeCodexClaude0/portablefakes
 only/allchildrenended; nativeLinuxDockerpolicyapplied. No wrapper/queue/native
 composition/default/caps/fulltaskacceptance.
+
+### Private owned-endpoint queue source checkpoint, developer/1
+
+CHANGE008-approved privateAPI nowhascomplete-loaded inventory+exactrootpreflight,
+one nativequeue mutation/echoedreceipt anduncertain-no-retry boundary. Public
+adapter/caps unchanged; supervisor/nativecomposition notimplemented/proven here.
+53isolatedfakeAPI testsPASS/Ruff166format/workflowsPASS, native0.
+[Findings/source/reproduction](../../../../probes/TASK-011/owned-api-findings.md).
+Originalreviewer componentassessmentrequested; continueapprovedsupervisor source.
+No newpermissions/pins/dependencies; LinuxDocker-onlynativeconstraint retained.

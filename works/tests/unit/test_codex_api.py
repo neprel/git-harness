@@ -142,6 +142,30 @@ def server(workspace, monkeypatch):
                                     "data": [] if mode in {"unloaded", "incomplete"} else [SID],
                                     "nextCursor": "next" if mode == "incomplete" else None,
                                 }
+                            elif method == "thread/queue/add":
+                                params = request["params"]
+                                assert set(params) == {"threadId", "input", "clientUserMessageId"}
+                                assert params["threadId"] == SID
+                                assert len(params["input"]) == 1
+                                assert set(params["input"][0]) == {"type", "text", "text_elements"}
+                                assert params["input"][0]["type"] == "text"
+                                assert params["input"][0]["text_elements"] == []
+                                if mode == "queue_drop":
+                                    return
+                                if mode == "queue_timeout":
+                                    time.sleep(0.2)
+                                receipt = {
+                                    "id": "queued-native-1",
+                                    "input": params["input"],
+                                    "clientUserMessageId": params["clientUserMessageId"],
+                                }
+                                if mode == "queue_wrong_client":
+                                    receipt["clientUserMessageId"] = "other-client-message"
+                                if mode == "queue_wrong_input":
+                                    receipt["input"] = [{"type": "text", "text": "different"}]
+                                if mode == "queue_missing_id":
+                                    del receipt["id"]
+                                result = {"queuedSubmission": receipt}
                             else:
                                 raise AssertionError("unexpected RPC method")
                             response = {"id": request["id"], "result": result}
@@ -341,3 +365,110 @@ def test_active_thread_metadata_does_not_become_a_delivery_receipt(server, works
         assert row.status == "active" and row.active_flags == ("waitingOnApproval",)
         assert row.ephemeral and row.parent_id == SID
         assert not hasattr(row, "accepted")
+
+
+@pytest.mark.parametrize("status", ["idle", "active"])
+def test_queue_checks_exact_root_and_returns_echoed_admission_once(server, workspace, status):
+    with server(status={"type": status}) as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            result = native.queue(SID, workspace.work, "literal Ω\n世界", "client-message-1")
+            assert result == api.QueueReceipt("queued-native-1", "client-message-1")
+        methods = [r["method"] for r in state.calls]
+        assert methods == [
+            "initialize",
+            "initialized",
+            "thread/read",
+            "thread/loaded/list",
+            "thread/queue/add",
+        ]
+        assert state.calls[-1]["params"] == {
+            "threadId": SID,
+            "input": [{"type": "text", "text": "literal Ω\n世界", "text_elements": []}],
+            "clientUserMessageId": "client-message-1",
+        }
+
+
+@pytest.mark.parametrize(
+    "mode", ["queue_wrong_client", "queue_wrong_input", "queue_missing_id", "queue_drop"]
+)
+def test_queue_uncertain_receipt_or_disconnect_never_retries(server, workspace, mode):
+    with server(mode) as (path, backend, state):
+        with (
+            client(path, backend, workspace) as native,
+            pytest.raises(api.AdmissionUncertain, match="do not retry"),
+        ):
+            native.queue(SID, workspace.work, "one message", "client-message-1")
+        assert sum(r["method"] == "thread/queue/add" for r in state.calls) == 1
+
+
+@pytest.mark.parametrize(
+    "metadata",
+    [
+        {"status": {"type": "notLoaded"}},
+        {"canAcceptDirectInput": False},
+        {"ephemeral": True},
+        {"parentThreadId": "01900000-0000-7000-8000-000000000002"},
+    ],
+)
+def test_queue_refuses_unavailable_nondirect_or_subagent_before_admission(
+    server, workspace, metadata
+):
+    with server(**metadata) as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            with pytest.raises(api.APIError) as error:
+                native.queue(SID, workspace.work, "one message", "client-message-1")
+            assert not isinstance(error.value, api.AdmissionUncertain)
+        assert not any(r["method"] == "thread/queue/add" for r in state.calls)
+
+
+@pytest.mark.parametrize(
+    "text,message_id", [("", "id"), ("   ", "id"), ("nul\x00", "id"), ("hello", "")]
+)
+def test_invalid_queue_input_is_definitely_before_admission(server, workspace, text, message_id):
+    with server() as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            with pytest.raises(api.APIError) as error:
+                native.queue(SID, workspace.work, text, message_id)
+            assert not isinstance(error.value, api.AdmissionUncertain)
+        assert not any(r["method"] == "thread/queue/add" for r in state.calls)
+
+
+def test_oversized_queue_is_rejected_before_native_metadata_or_admission(server, workspace):
+    with server() as (path, backend, state):
+        with (
+            client(path, backend, workspace) as native,
+            pytest.raises(api.APIError, match="oversized"),
+        ):
+            native.queue(SID, workspace.work, "x" * api.LIMIT, "client-message-1")
+        assert not any(r["method"].startswith("thread/") for r in state.calls)
+
+
+def test_complete_loaded_ids_without_starting_a_thread(server, workspace):
+    with server() as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            assert native.loaded() == (SID,)
+        assert [r["method"] for r in state.calls] == [
+            "initialize",
+            "initialized",
+            "thread/loaded/list",
+        ]
+
+
+def test_incomplete_loaded_page_is_not_a_startup_root_selection(server, workspace):
+    with server("incomplete") as (path, backend, state):
+        with (
+            client(path, backend, workspace) as native,
+            pytest.raises(api.APIError, match="incomplete"),
+        ):
+            native.loaded()
+        assert not any(r["method"] == "thread/queue/add" for r in state.calls)
+
+
+def test_queue_reply_timeout_is_uncertain_after_single_attempt(server, workspace):
+    with server("queue_timeout") as (path, backend, state):
+        with (
+            client(path, backend, workspace, timeout=0.1) as native,
+            pytest.raises(api.AdmissionUncertain),
+        ):
+            native.queue(SID, workspace.work, "one message", "client-message-1")
+        assert sum(r["method"] == "thread/queue/add" for r in state.calls) == 1
