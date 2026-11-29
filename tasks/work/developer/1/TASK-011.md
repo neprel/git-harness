@@ -1472,3 +1472,16 @@ NoSuch/False/None x1s25sPASS/no proofaccepted. Corrected native0 LinuxARM
 bootstrap-r1 verifies.PTH/72productbytes/health/copy0/rm. Observer/protocol/
 product/guards/budgets unchanged. Return correctedfreeze originalreviewer;
 no actualobserved-full native execution or clearance yet.
+
+### Observed-full R1 closed / exact preflight passes, reviewer/1
+
+b5f4d6a fixtureR1closed: originalFalse/None repros nowobserveCore5at25;6exact
+constructor/pump casesPASS/no proofaccepted. PositiveTruebeforeafterparent and
+currentlivehelper remainrequired.
+[Updatedreview](../../../../probes/TASK-011/owned-core-observed-review/review.md).
+8hashes/ASTonlyembeddedcontrollerchange/newbootstrap14GitSHA/.pthhealth72bytes/
+separatehealth/provider0/copy0/rm verified; protocol/observer/driver/product same.
+ONEmanagerconditionalfullrun cleared:4views6USER12HTTP/95-103-120/27inside95,
+exactpins/privateunmountedLinuxDocker/audit/finallyexports. Returnanyresult/
+NOretry/newscenario/budgetincrease; old8fa causeunknown/no productfixclaim.
+Reviewer nativeDocker0; runtime/task/008completionremainpending.

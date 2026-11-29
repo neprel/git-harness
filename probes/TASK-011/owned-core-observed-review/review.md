@@ -61,3 +61,42 @@ R1 is the only preflight blocker. Developer acknowledged and is preparing the
 bounded fixture-only correction; exact corrected freeze/reproduction verification
 still required before the manager's ONE conditional full execution. No native
 resource was used and no repeat/new scenario or wider budget is authorized.
+
+## R1 correction closed / exact preflight passes
+
+Exact b5f4d6a closes R1. Helper False/None is recorded as unverified observation,
+not asserted into a secondary failure. Only positive True before AND after the
+parent check accepts helper proof; accepting a registered view additionally
+requires current positive helper liveness. Parent/birth/native argv/peer/root/
+SIDFD/receipt predicates are unchanged. No unknown/dead helper gains authority.
+
+Independent original repro now observes original Core5 at25s in both False and
+None cases, with no early secondary assertion (r1-original-repro-corrected.json).
+Exact updated constructor/pump six-case smoke covers gone/False/None at1s and25s;
+all preserve original Core5 and accept no positive proof (r1-controller-smoke.json).
+No actual subprocess/Core/Docker/native executes in these regressions.
+
+r1-static-bootstrap.json confirms all8hashes/compilation. New native capsule
+2b461886/controller6beefb40/bootstrap337440a1 are exact metadata. Source archive,
+wheel72bytes, observer80422086/protocol35d68cdc/exporter8911bc9d/driver e952e95e/
+generator84098485 remain unchanged. Independent AST comparison proves native and
+bootstrap bodies differ from reviewed652 ONLY in embedded controller literal;
+all callback/isolation/config/health/exports/budget code is identical. Bootstrap
+still equals exact new prefix minus the entire native block.
+
+New recorded bootstrap-r1 independently verifies14artifactSHA/exactGitbytes,
+real installed .pth/Python-I health/caught5/product72byte equality/separate-and-
+removed health record, provider0/copy0/containerremoved/no mounts/networknone.
+Reviewer does not rerun Docker/native. Previously independently passed unchanged
+protocol/history/observer-after-finally/export/driver checks remain qualified as
+recorded above; no redundant native/bootstrap replay is needed for review.
+
+Verdict: exact b5f4d6a observed-full fixture preflight passes; no blocker remains.
+Manager's ONE conditional full execution may proceed at unchanged4views/6USER/
+HTTP<=12(6MAIN+<=6strictTITLE),95controller/103audit/120exec, startup observation27
+inside95, exact pins/private unmounted Linux Docker/audit/finallyexports/R1driver.
+Product15/5 deadlines unchanged. Return any result with complete original cause,
+raw artifact/proof files and cleanup evidence. No automatic repeat/new scenario/
+expanded budget or further startup-only loop. Original8fa reason remains unknown;
+this corrects a fixture liveness observation, not that product/native failure.
+No product/runtime/capability/TASK-011 or CHANGE-008 completion acceptance.
