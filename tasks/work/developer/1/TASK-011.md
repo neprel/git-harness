@@ -1190,3 +1190,15 @@ Single coordinated Linux Docker run may proceed: max4Coreviews/6localturns,
 95/103/120s bounds, unchanged pin/image/privateunmountedhomes/audit/cleanup.
 Return evidence after any result; no automatic replay. Native0 during review;
 no runtime/task/capability/CHANGE-008 completion acceptance. Prior findings remain.
+
+### First ordinary Core/native composition stopped, developer/1
+
+Exact bd68595 after preflight d1adc40: oneCoreview, twoCLI native admissions;
+actual Core intent/children/root before inference/known native SIDFD/config/
+timer/check observed. Busy observation failed because fixture held provider
+request ordinal2, which has IDLE and noBUSY; BUSY is request3. Extra request
+purpose unverified. [Result/limits](../../../../probes/TASK-011/owned-core-native-result.json).
+Later cases not reached. Forced known-process cleanup, no remaining known native,
+container removed; audit/denial/provider checks complete. Raw state export omitted
+by fixture, recorded as limitation. No normalflush/runtime acceptance/retry.
+Return to manager/originalreviewer at fixed resource boundary before next native.

@@ -1480,3 +1480,12 @@ generator/native-owned-core.py/capsuleJSON. Fourviews/sixlocalturnsMAX,95/103/12
 Compiled/generator72runtimeequality/Ruff(ignorelongliteralE501/postguardE402)PASS.
 NativeNOTRUN. Need originalreviewer exactsourcepreflight, thenoneexplicit885image
 run; preservefailures/noautomaticreplay. Productfrozen3fb/dba,wheel6317unchanged.
+
+ONEauthorizedownedCorecapsulerunDONE/FAILED. owned-core-native-result.json +
+findings/rawfolder. ActualCore/root/knownnativeSIDFD/config/timer/check/twoCLI
+admissions observed. Busyhold assumesproviderordinal2; actual2onlyIDLE/noBUSY,
+BUSYrequest3. Busywaitexpired6s. OthercasesNOTREACHED. KnownPIDforcedcleanup/
+nativeempty/containerremoved/auditPASS; no normalexit/flush/workerfinalization
+proof. Fixtureomitsrawnative/Corestateexport;cannotrecoverremovedcontainer.
+Noautomaticreplay. Returnevidencetomanager/originalreviewer; source-onlynext
+requestpurpose/fixturecorrection aftercoordination. Product/wheelunchanged.

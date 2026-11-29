@@ -1,0 +1,258 @@
+{
+  "source_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+  "archive_sha256": "98c722f5e002ddb963c4119422bc166900f00d715ce78b710f80a4d1c86b9138",
+  "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+  "audited_root_invocations": 1,
+  "native_views_limit": 4,
+  "provider_turn_limit": 6,
+  "controller_budget_seconds": 95,
+  "audit_budget_seconds": 103,
+  "outer_driver_budget_seconds": 120,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "client": {
+    "version": "0.165.0",
+    "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "offline_setup": [
+    {
+      "argv": [
+        "uv",
+        "venv",
+        "--offline",
+        "--python",
+        "/workspace/works/.venv/bin/python",
+        "/tmp/task011-installed"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.12 interpreter at: .venv/bin/python\nCreating virtual environment at: /tmp/task011-installed\n"
+    },
+    {
+      "argv": [
+        "uv",
+        "pip",
+        "install",
+        "--offline",
+        "--no-deps",
+        "--python",
+        "/tmp/task011-installed/bin/python",
+        "/tmp/git_harness-0.1.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.12.12 environment at: /tmp/task011-installed\nResolved 1 package in 1ms\nPrepared 1 package in 4ms\nInstalled 1 package in 2ms\n + git-harness==0.1.0 (from file:///tmp/git_harness-0.1.0-py3-none-any.whl)\n"
+    }
+  ],
+  "public_configuration": {
+    "argv": [
+      "/tmp/task011-installed/bin/python",
+      "-I",
+      "-m",
+      "git_harness",
+      "config",
+      "--harness",
+      "codex",
+      "--config-dir",
+      "/tmp/task011-owned/home"
+    ],
+    "exit": 0,
+    "stdout": "create: /tmp/task011-owned/work/AGENTS.md\ncreate: /tmp/task011-owned/work/.gitignore\nupdate: /tmp/task011-owned/home/.codex/hooks.json; Codex 0.165.0 hooks\n",
+    "stderr": "warning: Hooks use installed git-harness 0.1.0 via /tmp/task011-installed/bin/python; rerun config after an upgrade. Native trust/approval is still required; no trust was granted.\nwarning: Native hooks require the native hooks feature and normal project trust.\nwarning: Hook registration is verified for the pinned Linux ARM explicit embedded TUI only.\nwarning: Direct native sessions require git-harness stop for trigger cleanup.\nwarning: Git Harness run integration is a native verification candidate; runtime support is not yet advertised.\n"
+  },
+  "whole_configuration_preserved_by_Core_config": true,
+  "provider_requests": 3,
+  "provider_rejections": [],
+  "controller": {
+    "views": [
+      {
+        "name": "new-a",
+        "target": "/tmp/task011-owned/work/core-a.json",
+        "expected_sid": null,
+        "core": {
+          "pid": 49,
+          "created_at": 1795940311.0
+        },
+        "descriptor": {
+          "agent_id": "synchronic-smelt-tegh",
+          "codex": {
+            "session_id": "01a22662-6489-7521-9512-a0e084b09018",
+            "socket": "/tmp/gh-codex-ul93i4tu/control.sock"
+          },
+          "harness": "codex"
+        },
+        "original_owner": {
+          "agent_id": "synchronic-smelt-tegh",
+          "process": {
+            "pid": 53,
+            "created_at": 1795940311.31
+          },
+          "runtime_id": "codex:01a22662-6489-7521-9512-a0e084b09018"
+        },
+        "launch_intent": {
+          "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+          "child": {
+            "created_at": 1795940311.09,
+            "pid": 51
+          },
+          "harness": "codex",
+          "parent": {
+            "created_at": 1795940311.0,
+            "pid": 49
+          },
+          "previous": null,
+          "session_id": null,
+          "version": 1
+        },
+        "tui": {
+          "pid": 75,
+          "created_at": 1795940311.58
+        },
+        "native_argv": [
+          "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+          "app-server",
+          "--listen",
+          "unix:///tmp/gh-codex-ul93i4tu/control.sock"
+        ],
+        "tui_argv": [
+          "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+          "--remote",
+          "unix:///tmp/gh-codex-ul93i4tu/control.sock"
+        ],
+        "loaded_root_before_inference": true,
+        "known_native_writer_fd": true,
+        "timer": {
+          "id": "723755c50251467ea9dcab97e68f80f5",
+          "pid": 125,
+          "created_at": 1795940312.88,
+          "agent_id": "synchronic-smelt-tegh",
+          "cwd": "/tmp/task011-owned/work",
+          "command": [
+            "/tmp/task011-installed/bin/python",
+            "-I",
+            "-m",
+            "git_harness",
+            "timer",
+            "--target",
+            "/tmp/task011-owned/work/core-a.json",
+            "--every",
+            "1h",
+            "--name",
+            "new-a"
+          ],
+          "name": "new-a",
+          "status": "running"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "argv": [
+          "timer",
+          "--target",
+          "/tmp/task011-owned/work/core-a.json",
+          "--every",
+          "1h",
+          "--background",
+          "--name",
+          "new-a"
+        ],
+        "exit": 0,
+        "stdout": "timers: 723755c50251467ea9dcab97e68f80f5 new-a PID 125\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "check",
+          "--target",
+          "/tmp/task011-owned/work/core-a.json",
+          "--json"
+        ],
+        "exit": 0,
+        "stdout": "{\"agent_id\": \"synchronic-smelt-tegh\", \"available\": true, \"harness\": \"codex\", \"history\": {\"status\": \"disabled\"}, \"session_id\": \"01a22662-6489-7521-9512-a0e084b09018\", \"status\": \"idle\", \"target\": \"/tmp/task011-owned/work/core-a.json\", \"timers\": [{\"agent_id\": \"synchronic-smelt-tegh\", \"command\": [\"/tmp/task011-installed/bin/python\", \"-I\", \"-m\", \"git_harness\", \"timer\", \"--target\", \"/tmp/task011-owned/work/core-a.json\", \"--every\", \"1h\", \"--name\", \"new-a\"], \"created_at\": 1795940312.88, \"cwd\": \"/tmp/task011-owned/work\", \"id\": \"723755c50251467ea9dcab97e68f80f5\", \"name\": \"new-a\", \"pid\": 125, \"status\": \"running\"}], \"transports\": [{\"available\": true, \"name\": \"native\"}], \"watchers\": []}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "message",
+          "--target",
+          "/tmp/task011-owned/work/core-a.json",
+          "TASK011_CORE_IDLE"
+        ],
+        "exit": 0,
+        "stdout": "/tmp/task011-owned/work/core-a.json: native accepted: native queue admission acknowledged\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "message",
+          "--target",
+          "/tmp/task011-owned/work/core-a.json",
+          "TASK011_CORE_BUSY"
+        ],
+        "exit": 0,
+        "stdout": "/tmp/task011-owned/work/core-a.json: native accepted: native queue admission acknowledged\n",
+        "stderr": ""
+      }
+    ],
+    "forced_cleanup": [
+      {
+        "pid": 53,
+        "created_at": 1795940311.31
+      },
+      {
+        "pid": 75,
+        "created_at": 1795940311.58
+      },
+      {
+        "pid": 125,
+        "created_at": 1795940312.88
+      },
+      {
+        "pid": 49,
+        "created_at": 1795940311.0
+      }
+    ],
+    "known_native": [
+      {
+        "pid": 53,
+        "created_at": 1795940311.31
+      },
+      {
+        "pid": 75,
+        "created_at": 1795940311.58
+      }
+    ],
+    "native_turn_limit": 6,
+    "known_workers": [
+      {
+        "pid": 125,
+        "created_at": 1795940312.88
+      }
+    ],
+    "result": "failed",
+    "error": "AssertionError('bounded native observation did not become true')",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/owned-core-controller.py\", line 382, in <module>\n    a.wait(lambda: (OUT / \"busy-provider-entered\").exists() and a.probe().status == Activity.BUSY)\n  File \"/tmp/owned-core-controller.py\", line 253, in wait\n    raise AssertionError(\"bounded native observation did not become true\")\nAssertionError: bounded native observation did not become true\n",
+    "remaining_known_native": []
+  },
+  "result": "failed",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/native-probe.py\", line 98, in <module>\n    assert result.returncode==0 and report['controller']['result']=='passed'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "proxy_requests": [
+    {
+      "destination": "raw.githubusercontent.com:443",
+      "action": "rejected_without_tunnel"
+    }
+  ]
+}
