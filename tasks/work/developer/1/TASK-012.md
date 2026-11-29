@@ -1122,3 +1122,15 @@ and fixedwire shapes exact; 63focused/collection/Ruff/format pass, native0.
 Partial acceptance mapping/docs leave nativeadmission/busyqueue/nested/routes/import
 open; runtimecapabilities unchanged. Original source review requested; no native
 replay for promotion. R1 sourcechoice8eed8e3 approved minimal implementation next.
+
+
+### Ordinary current-package native gate source accepted, reviewer/1
+
+Exact80f9efa PASSsourcepromotion; controllerAST sameacceptedfixture after3private
+path substitutions/observerexact/providerclassifierAST+wireexact. Currentpackage
+origin/hashes/pins/privateLinuxARM-beforelookup; no archivedruntime/report.
+Independent70portablechecks/Ruff/nativecollection1 pass withnative0. Partialfull
+acceptance resolver still refuses3cases+3routes. [Review/rawbindings](../../../../probes/TASK-012/ordinary-gate-review/review.md).
+No completednative replay; promotedgate itself notexecuted. Only sourcecomponent
+accepted, actualfiniteordinaryevidence6787599 preserved. R1import/caps/full012/018/
+routesOPEN; peerboundedimportimplementation andownerAGENTS/LICENSE preserved.
