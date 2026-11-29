@@ -239,12 +239,15 @@ def run(target, cwd, environment, requested, adapters):
             if _endpoint_identity(endpoint) != endpoint_identity:
                 raise api.APIError("Codex owned endpoint changed during bootstrap")
             native = owned.native(row, endpoint, identity, home)
+            from .handoff import RegistrationAdapter
+
+            registration_adapter = RegistrationAdapter(target, native, budget)
             registered = register(
                 target,
                 native,
-                adapters["codex"],
+                registration_adapter,
                 budget.remaining(),
-                adapters=adapters,
+                adapters={**adapters, "codex": registration_adapter},
                 return_receipt=True,
             )
             if registered.enrollment is not None:

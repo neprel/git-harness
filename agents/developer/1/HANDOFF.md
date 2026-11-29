@@ -1410,3 +1410,26 @@ Negativealive/unknownold, wrongorigin/peer/SID, unloaded/readonly/InMemory-no-lo
 changedtarget/CAS required; oldgenericactivefail→specialsuccess realCorehandoff
 fakeandlaternativefixture. Needoriginalreviewer sourceassessment thenexactbounded
 Dockerpreflight. Publiccapsremainempty; preserveownerAGENTS/LICENSE dirtyunstaged.
+
+## Registration-only successor implementation source checkpoint
+
+Manager+reviewer coordinatedprecisecondition implemented newprivatehandoff.py:
+RegistrationAdapter onlyforregister, notordinaryprobe/finalization. Samecaptured
+SID/home/cwd/version, exactselectedoldownerpositivelyDEAD/differentnewPID, real
+Corehandoffbeforeafter +exactintentCAs; newprocess/peer/root/aliasbeforeafter and
+CURRENTcanonicalSIDflock undercoordination +ONLYknownnewPID ownfdinfo FLOCK/
+ADVISORY/WRITE/PID/devinode/0EOF+FDstat, ≤4096FDs/8192bytespermetadata+Budget.
+No /proc/locks/globalcensus/savedwitness/generation/token/newcommonoperation.
+Runtime.writer_active defaultunchanged; optionalexpected_process onlypositive
+writerattribution. Missing/mismatch/unlockedunknown. NewhelperRegistrationAdapter
+localforCore.register; normalOwnedAdapter usedafterwards; publiccapsunchanged.
+245focusedPASS(30new+215prior),Ruff173format/workflowPASS. First112pass1fail fixture
+publishedliveintentBEFORElease; correctedlease-before-publish/no runtimeguard
+weakened. Native0; fakePythonchildrenended. OnLinux ownPythonFDmetadatanativeOS;
+MacprivatefakeonlymissingLinuxfdinfo, noownerstate. owned-handoff-findings.md.
+OldgenericactualCore lease/launch.json/registerselfconflict→scopedfreshlabelsameSID
+success/intentretired, genericprobeSTILLactive. NotactualCore.launch.run/Codexproof.
+Originalreviewer sourcecheckpointnext, thennewfullportable/build/package andexact
+boundedLinuxDockerinstalled-wheelnativefixturepreflight. Previous2148matrix/
+010cc5c staysqualifiedpriorgenericruntime; no relabelnewsource. Ownerdirtyroot
+AGENTS/LICENSE untouched. No newpermissionneeded; nativeONLYfreshDocker/mock.

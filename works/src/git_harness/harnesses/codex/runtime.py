@@ -46,7 +46,7 @@ def connection(native, budget):
             raise api.APIError("Codex owned endpoint changed during request")
 
 
-def writer_active(native, budget):
+def writer_active(native, budget, *, expected_process=None):
     """Point-in-time native writer check, not a lifecycle or admission receipt.
 
     Pinned WriterLockCoordinator takes coordination before acquiring/removing the
@@ -81,7 +81,11 @@ def writer_active(native, budget):
                     try:
                         fcntl.flock(writer.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
                     except BlockingIOError:
-                        return True
+                        return (
+                            True
+                            if expected_process is None
+                            else _fd_owned(os.fstat(writer.fileno()), expected_process, budget)
+                        )
                     current = thread.stat()
                     held = os.fstat(writer.fileno())
                     if (current.st_dev, current.st_ino) != (held.st_dev, held.st_ino):
@@ -103,6 +107,56 @@ def writer_active(native, budget):
             raise api.APIError("Codex native writer namespace is incomplete") from None
         budget.remaining()
         return False
+
+
+def _fdinfo_directory(process):
+    return Path("/proc") / str(process.pid) / "fdinfo"
+
+
+def _fd_owned(info, process, budget):
+    """Only one known Linux candidate PID, current SID lock; no process census."""
+    if process_alive(process) is not True:
+        raise api.APIError("Codex candidate writer process is unverified")
+    device = (os.major(info.st_dev), os.minor(info.st_dev), info.st_ino)
+    directory = _fdinfo_directory(process)
+    for index, entry in enumerate(directory.iterdir()):
+        budget.remaining()
+        if index >= 4096:
+            raise api.APIError("Codex candidate FD inventory exceeds the bounded check")
+        if not entry.name.isdecimal():
+            continue
+        try:
+            with storage._regular_file(entry) as stream:
+                raw = stream.read(8193)
+            if len(raw) > 8192:
+                raise api.APIError("Codex candidate FD metadata is oversized")
+            for line in raw.decode("ascii").splitlines():
+                fields = line.split()
+                if (
+                    len(fields) != 9
+                    or fields[0] != "lock:"
+                    or fields[2:6] != ["FLOCK", "ADVISORY", "WRITE", str(process.pid)]
+                    or fields[7:] != ["0", "EOF"]
+                ):
+                    continue
+                parts = fields[6].split(":")
+                if (
+                    len(parts) != 3
+                    or (int(parts[0], 16), int(parts[1], 16), int(parts[2])) != device
+                ):
+                    continue
+                actual = (directory.parent / "fd" / entry.name).stat()
+                if (actual.st_dev, actual.st_ino) != (info.st_dev, info.st_ino):
+                    continue
+                budget.remaining()
+                if process_alive(process) is not True:
+                    raise api.APIError("Codex candidate writer process changed")
+                return True
+        except FileNotFoundError:
+            # Unrelated descriptors may close during this point observation.
+            continue
+    budget.remaining()
+    return False
 
 
 class OwnedAdapter(Adapter):

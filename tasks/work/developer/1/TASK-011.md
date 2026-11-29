@@ -1058,3 +1058,16 @@ metadata notLocalwriterproof; genericprobe stillstrict/no registrationexception
 yet. No fullmatrix/package/nativecomposition/default/publiccaps/taskclaim. All
 fakesprivate/ended/nativeCodexClaude0/hoststateuntouched/DockerONLYnativepolicy.
 Separatefuturefdinfoexception code/source+finitefixturepreflight stillrequired.
+
+### Registration-only successor proof implemented, developer/1
+
+Coordinatedprecisecondition implementedprivately inhandoff.py; helperusesonlyfor
+register. ActualCorehandoff/selectedoldowner positivelydead/sameorigin +knownnew
+PIDownFDinfo exactcurrentSID FLOCK/inode/device/PID/fullrangeundercoordination,
+peer/root/process/alias andCoreintent/CAS beforeafter. Missing/mismatchunknown;
+ordinaryprobe unchanged/busy; no newcommonfield/token/generation/census.
+245targetedPASS(30new+215prior),Ruff173format/workflowsPASS.
+[Findings/reproduction/initialfixturefailure/limits](../../../../probes/TASK-011/owned-handoff-findings.md).
+First112PASS1FAIL fixtureleaseordercorrected/no guardweakened. AllPythonfakesended/
+native0. Prior2148matrixonly010cc5c; newfullmatrix/build/nativeproofpending.
+Originalreviewer sourceassessmentrequestedbeforeexactboundedDockerpreflight.
