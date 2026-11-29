@@ -1250,3 +1250,13 @@ independent exact3HTTPcallback+8artifactexportsmokes PASS. Other scoped source
 checks no blocker. Developer notified/correcting driveronly; return exactfreeze
 for originalreviewer. NO nativeexecution until R1closed; no timeoutincrease/
 scopechange/productedit. Reviewer nativeDocker0/ownerstateuntouched.
+
+### Short diagnostic preflight R1 corrected, developer/1
+
+Reviewer c003168: outerexec timeout skippedexport; copyexit1 incorrectly passed.
+Testdriver only now evidencecopy in finally BEFORE rm on all paths, partial
+timeout outputs/command retained, boundedcopy/rm10s, export/removal failures
+explicit/nonzero. Six fake-subprocess regressions PASS/Docker0/native0. Native
+45/audit55/exec80 unchanged. Originalfailure/source kept. Corrected driverSHA
+only in capsulemetadata; source/wheel/controller/exporter/capsule unchanged.
+Return exact correction to original reviewer; no native before re-preflight.

@@ -1502,3 +1502,10 @@ FuturefullfixtureBdifferentparent/index,A/Cintentionallysharedhistory,Cimport
 fromexistingcanonical(no duplicatecheckpoint) sourcecondition+0nativepathsmoke
 acceptedbymanager; notmixedintodiag. Title sourceplausibleauxonly, oldrequest2
 UNRECOVERABLE attributionunknown. RootownerAGENTS/LICENSEunchanged.
+
+Shortdiagpreflightc003168 R1returned:outerexec timeout skippedcpthenrm; ignored
+cpnonzero. Correctedtestdriver only:finallycp10sBEFORErm10s,rmguaranteedattempt
+even copyerror; partialtimeoutstdout/stderr+commandlogs; copy/removal failures
+nonzero. Sixexactfake-runnerregressionsPASS/Docker0/native0. Capsulebytes/
+controller/exporter/wheelunchanged, metadataonlydriverSHAupdated. Needoriginal
+reviewer exactR1repreflight thenONEdiag45/55/80 unchanged; NONATIVEYET.

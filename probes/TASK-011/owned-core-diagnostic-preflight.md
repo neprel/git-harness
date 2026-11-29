@@ -88,3 +88,19 @@ import from actual existing canonical snapshot, not duplicate source checkpoint.
 Zero-native smoke proves indexA==indexC, indexB!=indexA, A/C shared empty snapshot
 and B absent. Original full fixture remains unchanged and unexecutable under
 this short scope. Actual request2 in old run remains unknown.
+
+## R1 outer export correction
+
+Original preflight c003168 confirmed outerexec timeout skipped docker-cp and
+ignored copy exit1 after native exit0. Original38adf6d/report retained. Driver
+now always attempts bounded evidencecopy10s in finally before rm, including
+exec timeout; rm10s is attempted even if copy fails/times out. Partial timeout
+stdout/stderr and timed-out command retained. Copy/removal failures are explicit
+and force driver nonzero; original native error code preserved when cleanup
+succeeds. Native45/audit55/dockerexec80 bounds unchanged;10s are cleanup-copy/
+remove bounds, not new native runtime. No product/controller/exporter/capsule
+bytes changed; capsuleJSON records corrected driverSHA only. Exactfake-subprocess
+regression check-owned-core-diagnostic-driver.py proves six cases:success,
+nativeexit5,exectimeout,copytimeout,copyexit1,removeexit1. Docker0/native0.
+All export attempts precede rm; incomplete removal is recorded as false.
+Original reviewer re-preflight required before the single diagnostic execution.
