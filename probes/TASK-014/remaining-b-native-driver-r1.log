@@ -1,0 +1,24 @@
+{
+  "image": "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+  "wheel_sha256": "9f282fef5d6a2136de0fbdaab72d87f0d87ef07a1e65af7e34182f192d46aa69",
+  "scripts": {
+    "remaining-b-controller.py": "e4642db8e89a5ca76b486e8f98c9e3af1378c0d1d551e60d0809fd4012384da8",
+    "remaining-b-native.py": "459a0d9e73e13fbb76517f41cd07dfc78d028f1bf5efd649682875ecd78bc2df"
+  },
+  "launcher_sha256": "23ff858c3ef5138f3a4331f3e92df3b432b178bba1e0519d6879bc34e416e2ee",
+  "frozen_manifest": {
+    "remaining-b-controller.py": "e4642db8e89a5ca76b486e8f98c9e3af1378c0d1d551e60d0809fd4012384da8",
+    "remaining-b-native.py": "459a0d9e73e13fbb76517f41cd07dfc78d028f1bf5efd649682875ecd78bc2df",
+    "run-remaining-b-native.py": "23ff858c3ef5138f3a4331f3e92df3b432b178bba1e0519d6879bc34e416e2ee",
+    "test_remaining_b_source.py": "08cc6c38f45985d943654d1b61813cec2c75238b45c1d26c1f95e85452a9b0ac",
+    "remaining-b-fixture-files.json": "69e453a7bfc24d91339939fc145261de3b4d9d4d22e2cebc81efab3f012b5645",
+    "git_harness-1.0.0-py3-none-any.whl": "9f282fef5d6a2136de0fbdaab72d87f0d87ef07a1e65af7e34182f192d46aa69",
+    "git_harness-1.0.0.tar.gz": "5a256fbeeb63cf9888229c25d67979df7a7d6e46f013c52d4956a3a560514f09",
+    "source-A.tar": "1cd5f2714386b8a20720fcc509c103a894ecd2258ccb467684ef3d0cd8a7a93d"
+  },
+  "fixture_sha256": "1cd5f2714386b8a20720fcc509c103a894ecd2258ccb467684ef3d0cd8a7a93d",
+  "source_archive_sha256": "d618878ea8a4ab7ff43a1550562e25e20eee35cf67a1f5d91a84adf83e743093",
+  "exit": 1,
+  "evidence_export_exit": 0,
+  "container_removed": true
+}

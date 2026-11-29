@@ -1,0 +1,178 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-installed-core-ge3s7pto/source.tar",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b:/tmp/source.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/task014-startup-parent/git_harness-1.0.0-py3-none-any.whl",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b:/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/task014-remaining-b-fixture/source-A.tar",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b:/tmp/source-A.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/remaining-b-controller.py",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b:/tmp/remaining-b-controller.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/remaining-b-native.py",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b:/tmp/remaining-b-native.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/remaining-b-preflight-hashes.json",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b:/tmp/remaining-b-preflight-hashes.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b",
+      "uv",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/remaining-b-native.py",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl",
+      "/tmp/remaining-b-preflight-hashes.json",
+      "/tmp/source-A.tar"
+    ],
+    "exit": 1
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b:/evidence/.",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/remaining-b-native-result-r1"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "ps",
+      "-aq",
+      "--no-trunc",
+      "--filter",
+      "id=66cdf33d8199e91ec5229925c094937dac873d6b1cc10d2e8a5acd0f8a12b93b"
+    ],
+    "exit": 0
+  }
+]

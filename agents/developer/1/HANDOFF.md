@@ -2,6 +2,20 @@
 
 ## CURRENT — 2026-11-29
 
+ONE remaining-b-native-result-r1 FAILED at postturnCore sync originmismatch.
+ActualB launched/currentidentity +1exactMAIN3/0rejections +UNCERTAIN message;
+nativeimport1449prefix preserved/newturn2278. Canonicalstill4/sourceA: no sync/
+suffix/finalizer-successclaim. Bnormalquit exit0/reaped/no forcedkill/export0/
+removedtrue. probes/TASK-014/remaining-b-r1-result.md; suspected formerA fallback
+usesselectedtargetcwd then attaches Awork context; rootcause notyetverified.
+No retry/native scope; product unchanged;014incomplete/018open.
+
+NOW originalreviewer exacta83fdb6 R1 preflight PASS; manager authorized ONE fresh
+remaining-b-native-result-r1 invocation. Reviewed8hashes/wheel9f/2eda79b/15Abytes;
+1interactiveB/max1fixedMAIN3/zeroAUX/notimer/noAreplay/privateLinuxDocker. Actual
+Bcheckpointidentity; no metadata edits/guardwaivers/retry/extranative/paid. Preserve
+partialfailure/export+cleanup, originalreviewer actualresult before acceptance.
+
 R1 minimumdriver correction prepared: fresh NativeSession uses actual B SID/
 checkpoint cwd/context; no A runtimefields borrowed.46source tests pass incl
 actualCore explicitfile target/distinctA-Bcwd restore+reuse regression, wrongSID/

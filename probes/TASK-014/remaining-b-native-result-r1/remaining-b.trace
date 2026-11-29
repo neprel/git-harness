@@ -1,0 +1,35 @@
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=44, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=46, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=45, si_uid=0, si_status=0, si_utime=10 /* 0.10 s */, si_stime=1 /* 0.01 s */} ---
+47    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=48, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=47, si_uid=0, si_status=0, si_utime=7 /* 0.07 s */, si_stime=0} ---
+49    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+51    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=58, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+51    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=59, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+51    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=60, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+51    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=51, si_uid=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=62, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+51    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=61, si_uid=0, si_status=0, si_utime=16 /* 0.16 s */, si_stime=10 /* 0.10 s */} ---
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+63    connect(3, {sa_family=AF_UNIX, sun_path="/tmp/gh-pi-eZcYi0/native.sock"}, 32) = 0
+51    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=63, si_uid=0, si_status=0, si_utime=18 /* 0.18 s */, si_stime=8 /* 0.08 s */} ---
+43    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-pi-eZcYi0/native.sock"}, 32) = 0
+43    sendto(4, ""..., 280, 0, NULL, 0) = 280
+65    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=66, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+65    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-pi-eZcYi0/native.sock"}, 32) = 0
+65    sendto(4, ""..., 280, 0, NULL, 0) = 280
+65    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-pi-eZcYi0/native.sock"}, 32) = 0
+65    sendto(4, ""..., 317, 0, NULL, 0) = 317
+51    connect(23, {sa_family=AF_INET, sin_port=htons(36377), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=5, si_utime=9 /* 0.09 s */, si_stime=3 /* 0.03 s */} ---
+43    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-pi-eZcYi0/native.sock"}, 32) = 0
+43    sendto(4, ""..., 280, 0, NULL, 0) = 280
+68    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=69, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=68, si_uid=0, si_status=6, si_utime=8 /* 0.08 s */, si_stime=2 /* 0.02 s */} ---
+43    connect(4, {sa_family=AF_UNIX, sun_path="/tmp/gh-pi-eZcYi0/native.sock"}, 32) = 0
+43    sendto(4, ""..., 280, 0, NULL, 0) = 280
+70    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=71, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+51    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=70, si_uid=0, si_status=0, si_utime=17 /* 0.17 s */, si_stime=8 /* 0.08 s */} ---
+49    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=51, si_uid=0, si_status=0, si_utime=94 /* 0.94 s */, si_stime=20 /* 0.20 s */} ---
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=49, si_uid=0, si_status=0, si_utime=22 /* 0.22 s */, si_stime=5 /* 0.05 s */} ---
