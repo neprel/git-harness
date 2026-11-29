@@ -11,7 +11,10 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-script = Path(__file__).with_name("run-owned-core-diagnostic.py").resolve()
+driver_name = sys.argv[1] if len(sys.argv) > 1 else "run-owned-core-diagnostic.py"
+assert driver_name in {"run-owned-core-diagnostic.py", "run-owned-core-full.py"}
+exec_budget = 120 if driver_name == "run-owned-core-full.py" else 80
+script = Path(__file__).with_name(driver_name).resolve()
 reports = []
 for mode in [
     "success",
@@ -48,10 +51,10 @@ for mode in [
                     argv, 0, json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]), ""
                 )
             if argv[:2] == ["docker", "exec"]:
-                assert kwargs["timeout"] == 80
+                assert kwargs["timeout"] == exec_budget
                 if mode == "exec_timeout":
                     raise subprocess.TimeoutExpired(
-                        argv, 80, output=b"partial stdout", stderr=b"partial stderr"
+                        argv, exec_budget, output=b"partial stdout", stderr=b"partial stderr"
                     )
                 return subprocess.CompletedProcess(
                     argv, 5 if mode == "native_error" else 0, "native fixture stdout", ""

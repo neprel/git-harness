@@ -1527,3 +1527,15 @@ filesinitiallyignoredbycaptured.gitignore explicitlyforceaddedb30, bytesunchange
 ReviewerSOURCE/EVIDENCErequested/no replay. Managernotifiedfixedboundary. Need
 reviewverdict and coordinatednextfullobjective before more native. Product
 remains3fb/dba/wheel6317, CONFIGUREonly advertised, TASK011/018open.
+
+Manager approvedcorrected FULLsourceobjective4Coreviews/6USER/HTTPmax12
+(6MAIN+<=6TITLE),95controller103audit120exec; ONEconditionalexecution AFTER
+originalreviewerexactpreflight. Newfullcontroller/protocol/generator/capsule/
+R1fulldriver +owned-core-full-preflight.md. NativeNOTRUN. MAINselectedSID+
+LASTuserexact, TITLEdistinctSID/thread_source/exactprefix-schema->validJSON;
+unknown/dupreject+rawsaved. SemanticholdBUSY/ProductBUSY; bothpendingRPCrows.
+Bseparateparent/index/cwd, A/Csharedcanonicalwriter.snapshot->begin_import
+(no duplicatecheckpoint); staleoriginalfinalizerassertcanonicalunchanged.
+19negativeDTO/exact6MAIN6TITLEHTTP-SSE/HistoryStoreBcorruptionisolated/6driver
+fakes0nativePASS. Needexactreviewerpreflightthenoneexplicitfullrunonly; old
+failedcampaign+acceptedshortdiag2a3f480unchanged. No product/caps/specchange.

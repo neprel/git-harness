@@ -18,3 +18,14 @@ provider request2 without main reply1. It does NOT identify that actual request:
 old raw input/schema/instructions/metadata were not exported. Diagnostic must
 save complete bodies before any actual attribution or fixture classification.
 No product/native/config changes or native execution resulted from source reads.
+
+Further exact pinned source (manifest includes3additional blobs) locates the
+automatic trigger: app/thread_routing.rs2046-2078 handles a live completed
+UserMessage only while thread_name isNone, formats thread_title_prompt and
+requests Automatic destination. Pending request map deduplicates per originating
+thread/destination; valid schema title result persists when origin name remains
+None. Separate replay handler1960 and snapshot replay1773-1781 avoid routing
+old history through that live automatic branch. New fixture returns valid title
+JSON; no feature-disable/nativeconfig change is proposed. Sixaux allowance is
+a conservative explicit fixture budget, not a proof all future native request
+patterns obey an absolute bound. Oldmissingrequest2stillunattributed.
