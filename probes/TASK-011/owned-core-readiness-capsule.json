@@ -1,0 +1,14 @@
+{
+  "source_revision": "9e81c9579f65c237aad41c0fcee3cdf76d43c6f6",
+  "archive_sha256": "f9e9eaa362e475aac3d6df935a716aa6de524d65c47c48f924ef7d05732fa136",
+  "wheel_sha256": "e543c36b6edefc8250f6950bd61322d510c4a35a5e05e2d05b287d98b8b0cf41",
+  "runtime_files": 72,
+  "controller_sha256": "6beefb407c4014c90dfa8946668844e4e5a92834a82b4d95797ece16c861828c",
+  "exporter_sha256": "8911bc9dc6dcaac71790f3f4d1e469235920eb0389b86192f447fe7290fb6ab8",
+  "protocol_sha256": "35d68cdcbaa67adc667f49aaf9f5b8418820831914a85c7563f543ded6c3a137",
+  "observer_sha256": "80422086658de9bc5af400b664b02c26e548edc8f7ae8b1962aef793f0686ff6",
+  "generator_sha256": "6e346d2f5e10acb4a254021288f5ceb09524916156f52afa6ec924fa2f2f2566",
+  "driver_sha256": "e952e95e37572cd9dbedd7fc6084f97f5afc53565a47447880aa342421ac06f9",
+  "script_sha256": "e3d89bc2d3853d56c613bcfa19b1cb4b32ff5bd22d1520cdd039749fb5e3f6ee",
+  "bootstrap_script_sha256": "5ccab90bc6afcaddd6fe222490a47a2337cb9da8bc9a270fa23f60e30b4592d1"
+}
