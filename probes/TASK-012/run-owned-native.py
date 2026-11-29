@@ -9,8 +9,8 @@ import zipfile
 from pathlib import Path
 
 IMAGE = "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a"
-REVISION = "c1c595de65f7f500ce7e85e17994d1491fbe64c8"
-WHEEL_SHA = "11a44900a41f9ac7509030474e13e360ca416a8b8d974e45ec660c2462a8f619"
+REVISION = "42688593bc07ae345ad691c1839d4d52d7aa2c94"
+WHEEL_SHA = "27611ebb2acb9aa750f8c8966529cb8e2e5e7cd377da196332b501ebc186ea26"
 PYTHON = "/workspace/works/.venv/bin/python"
 
 
@@ -138,6 +138,7 @@ def main():
                 "owned-native-controller.py",
                 "owned-native-probe.py",
                 "owned-native-wire-fixture.json",
+                "owned_probe_observer.py",
             ]
             report["resource_sha256"] = {}
             for name in resources:
@@ -175,10 +176,23 @@ def main():
                     "assert 'site-packages' in str(p)",
                     "h=json.loads(Path('/tmp/owned-runtime-hashes.json').read_text())",
                     "assert len(h)==81",
+                    "import importlib.util",
+                    "from types import SimpleNamespace as N",
+                    "from git_harness.harnesses.claude.observation import _geometry",
+                    "s=importlib.util.spec_from_file_location('native0_observer','/tmp/owned_probe_observer.py')",
+                    "m=importlib.util.module_from_spec(s);s.loader.exec_module(m)",
+                    "record={};sentinel=object()",
+                    "raw=chr(9).join(['120','40','2','37','0'])+chr(10)",
+                    "def synthetic():",
+                    " assert _geometry(N(_run=lambda *a:raw),'%0','/synthetic',",
+                    "N(remaining=lambda:1)) is None",
+                    " return sentinel",
+                    "assert m.observe(synthetic,record,p) is sentinel and not record['errors']",
+                    "assert record['events'][0]['stage']=='geometry'",
                     "assert all(hashlib.sha256((p/n).read_bytes()).hexdigest()==d "
                     "for n,d in h.items())",
                     "print(json.dumps({'runtime81_exact':True,'installed_origin':str(p),"
-                    "'native_invocations':0}))",
+                    "'native_invocations':0,'observer_installed_smoke_synthetic':True}))",
                 ]
             )
             verified = run(

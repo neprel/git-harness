@@ -2,6 +2,7 @@
 
 import base64
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -14,6 +15,7 @@ from pathlib import Path
 
 import psutil
 
+import git_harness
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
@@ -31,6 +33,12 @@ from git_harness.session import (
     read_registration,
     registered_owner,
 )
+
+_spec = importlib.util.spec_from_file_location(
+    "task012_probe_observer", Path(__file__).with_name("owned_probe_observer.py")
+)
+_probe_observer = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_probe_observer)
 
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 UNSENT = "TASK012_UNSENT"
@@ -260,7 +268,28 @@ class Scenario:
             (p, p.read_bytes(), p.stat().st_mtime_ns)
             for p in (self.target.path, self.target.runtime_directory / "owners.json")
         ]
-        state = self.adapter.probe(ProbeRequest(native, 5))
+        diagnostic = {}
+        try:
+            state = _probe_observer.observe(
+                lambda: self.adapter.probe(ProbeRequest(native, 5)),
+                diagnostic,
+                Path(git_harness.__file__).parent,
+            )
+        finally:
+            try:
+                with (self.output / "owned-probe-stages.jsonl").open("a") as stream:
+                    stream.write(
+                        json.dumps(
+                            {
+                                "phase": self.phase,
+                                "elapsed": time.monotonic() - self.started,
+                                **diagnostic,
+                            }
+                        )
+                        + "\n"
+                    )
+            except (OSError, ValueError) as error:
+                self.state["observer_export_error"] = type(error).__name__
         assert all(
             (p.read_bytes(), p.stat().st_mtime_ns) == (raw, mtime) for p, raw, mtime in before
         ), "probe wrote Core state"
@@ -275,6 +304,8 @@ class Scenario:
                 "session_id": native.session_id,
             }
         )
+        if diagnostic.get("errors") or self.state.get("observer_export_error"):
+            raise RuntimeError("test-only probe observer failed; original result retained")
         self.track(owner.process.pid, owner.process.created_at)
         helper = json.loads(owner.runtime_id[len("claude-owned-v1:") :])["helper"]
         assert helper["pid"] in self.known and self.known[helper["pid"]] == helper["created_at"], (

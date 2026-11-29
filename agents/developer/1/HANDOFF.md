@@ -66,6 +66,15 @@ child syscall audit and IPv4/IPv6/DNS denial/local mocks. Never host help/versio
 owner profiles or paid inference. No new agents/threads. TASK-018 stays open.
 Preserve owner AGENTS.md and root LICENSE; never stage them.
 
+Common foreground correction4268859/evidencea503f35 is now independently
+accepted7587ead. Minimal test-only observer source is prepared for exact original
+reviewer preflight; see probes/TASK-012/owned-probe-observer-preflight.md.
+53 source/driver/observer fakes pass. owned-installed-native0-observer verifies81
+exact installed runtime files and synthetic observer smoke; native attempts0,
+container removed. Driver now pins source426/wheel276; observer outside product.
+No native scope is cleared yet. Same finite two views/one USER+one TITLE/two calls,
+one fresh1h timer/85+<=5TOTAL90/audit103/exec115. Cursor guard unchanged.
+
 ## Historical handoff records
 
 Owner requires STOP after TASK-019 acceptance while the physical checkout is renamed. Do not resume TASK-003 or other implementation until owner supplies the new location and continuation instruction. Use repository-relative paths; do not rename this checkout yourself.

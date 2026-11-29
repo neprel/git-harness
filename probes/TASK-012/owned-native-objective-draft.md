@@ -151,3 +151,11 @@ Controller SHA02c51f2d; other cleared probe/driver/wire/source/wheel/image uncha
 Product15s init/12s empty wait and existing85work+5cleanup/90total,103audit/115exec,
 2fixed calls/one1h fresh timer remain. Original reviewer and a NEW manager scope
 must precede any additional actual case; previous ONE scope is consumed.
+
+## Current observer preflight
+
+Historical wheel/source pins above are superseded for the NEXT case only by
+source4268859 (common correction accepted7587ead), wheel27611ebb and the
+[test-only observer preflight](owned-probe-observer-preflight.md).53 fakes and
+owned-installed-native0-observer stage pass with native attempts0. All case
+objectives/bounds remain unchanged. No additional native execution cleared.

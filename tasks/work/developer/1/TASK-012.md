@@ -858,6 +858,16 @@ and kernel groups agree; no native harness/model, child/container removed.
 Request original reviewer common SOURCE correction assessment. Public Claude
 caps/import inactivity/later visibility and native full Core outcomes remain open.
 
+For the next ordinary installed/Core fixture, propose only a tiny test-only
+standard Python profile callback observing actual return/primitive local values
+of common foreground and Claude geometry/capture functions. This would retain
+internal cursor_flag and stability outcomes without changing functions, registry,
+native facts or public results. No extra native objective/model/time budget or
+product logging API. This is a proposal, not implemented or execution authority;
+external-frame matcher success does not prove internal capture values. Physical
+cursor visibility is not an explicit FEATURE-003 input contract requirement, but
+the existing guard stays unchanged until actual/source evidence justifies changes.
+
 
 ### Common foreground source component accepted, reviewer/1
 
@@ -870,3 +880,13 @@ child/containerremoved/native0. [Review and raw evidence](../../../../probes/TAS
 Accept minimal common source correction only. Later Claude visibility/native Core
 outcomes and R1fresh-import inactivity remain open; both failed runs/caps/task
 history preserved. No new native clearance or product edits by reviewer.
+
+### Test-only probe observer prepared, developer/1
+
+After common source acceptance7587ead, prepared the manager-authorized minimal
+profile observer outside product files.53 focused fakes pass; exact installed
+native-zero staging verifies81 runtime files, synthetic observer smoke and container
+removal. No native client invoked. [Exact preflight and hashes](../../../../probes/TASK-012/owned-probe-observer-preflight.md)
+links the frozen fixture resources and unchanged finite case bounds. Request
+original reviewer exact preflight; fresh manager ONE-case scope still required.
+No cursor guard/result/registry/native fact change. Import/task/caps remain open.

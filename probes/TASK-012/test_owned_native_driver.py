@@ -32,6 +32,7 @@ def setup(tmp_path, monkeypatch):
         "owned-native-controller.py",
         "owned-native-probe.py",
         "owned-native-wire-fixture.json",
+        "owned_probe_observer.py",
     ):
         (evidence / name).write_text("static fake, never executed")
     monkeypatch.chdir(works)
