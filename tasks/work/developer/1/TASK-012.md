@@ -699,3 +699,16 @@ bounded startup-wait and readonly known-PID/selected-proof capture fixes/fakes,
 then return original reviewer/manager before another scope. Capabilities/task/import
 inactivity remain unaccepted. Stage-only invocation without execution flag is
 separately preserved truthfully (attempts0), not relabeled as a native run.
+
+### First actual Core case qualified failed, reviewer/1
+
+2c34751 independently11rawSHA/Git/14screens/exactclearedsource/wheel/traceaudit,
+copy0BEFORErm0 verified. Lastscreenmanualempty3.273809s, then actualunpublished
+registration error escapesfrozenwait (realmissing-file fake reproduces cause).
+No owner/probe/timer/message/resume/clear verified; HTTP0. Forced0.573s/known[]
+NOTnormalfinalization. Productinit unknown (abortbefore15s, no metadata snapshots).
+[Assessment/repro](../../../../probes/TASK-012/owned-native-review/review.md).
+Stage-onlyaccidentalflagomissionattempts0 preservedseparate. Preflightmissedstartup
+publicationwait; source-onlyboundedmissing/deadpredecessor wait +readonlyknownPID/
+selectedproof snapshotfakes/newfreeze beforeanymanager-coordinatedrun. No replay/
+productguess/caps/task/importaccept; reviewer native0/oldfailureimmutable.

@@ -95,3 +95,37 @@ no new permission setting, no hostnative/client/state/paid inference. Preserve a
 HTTP/raw/metadata/trace/exits/copy-before-rm and truthful forced/known cleanup.
 Stop any outcome, no automatic retry/model/view/budget increase. Basic import
 inactivity remains open; no import-success/capability/whole task acceptance.
+
+## Failed actual case qualified:2c34751
+
+Independent offline assessment verifies11 raw SHA/Git entries, exact cleared
+controller/driver/image/wheel81 provenance,14 screens and copied trace audit.
+Actual last screen matches retained manual empty composer at3.273809s. Controller
+then raises GitHarnessError('target has no registration file'); actual read_registration
+wraps FileNotFoundError, and frozen controller wait_empty omits that type. The
+separate repro-publication.py executes exactc3 controller wait against a real
+missing temporary registration and reproduces the escaped cause (no native).
+The source preflight fakes/review missed startup publication waiting; this gap is
+recorded rather than treating the result as product initialization failure.
+
+No registered owner/public probe view was observed (views[]/CLI[]). Timer/message/
+reply/sync/resume/clear not reached. Provider requests0/rejections[]/HTTP[]/proxy[].
+Forced cleanup0.573170s/knownremaining[], copy0 BEFORE rm0 verified in command
+records. This is not normal native/helper/Core finalization or worker stop proof.
+The separate accidental invocation without --execute-native is stage-only0attempts/
+rm0, not an additional native run or a relabeled result.
+
+Do not conclude that product init succeeded or failed: fixture abort at3.27s was
+before the15s product init window elapsed. Native sessions/Core proof snapshots
+were not captured and remain unavailable after removal; do not reconstruct them.
+Original failed status/raw preserved, no native replay by reviewer.
+
+Next source-only correction should boundedly wait for exact unpublished startup
+registration and a known dead predecessor during cold startup; corrupt/mismatched/
+unknown-owner records must not fabricate readiness or hide real failures. Add
+missing-then-ready/corrupt/dead-predecessor fakes. Bounded read-only selected proof
+and known-PID native metadata snapshots can explain actual startup observations;
+no broad tracing framework, credential reads, authority changes or product
+registration guess is justified. Return new exact freeze for separate review and
+manager coordination before any further execution. Same finite scope, no automatic
+retry. Basic import/capabilities/task acceptance remain open; reviewer native0.

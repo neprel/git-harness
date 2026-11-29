@@ -1,0 +1,18 @@
+{
+  "revision": "2c34751",
+  "raw_SHA_Git_files": 11,
+  "screens": 14,
+  "first_manual_prompt_elapsed": 3.2738094240194187,
+  "capsule_failed": true,
+  "no_Core_probe_view": true,
+  "no_timer_message_resume_clear": true,
+  "product_init_conclusion": "unknown",
+  "provider_HTTP": [],
+  "forced_cleanup": true,
+  "cleanup_elapsed": 0.5731697520241141,
+  "known_remaining": [],
+  "copied_trace_audit": "passed",
+  "copy0_before_rm0": true,
+  "separate_staging_only_attempts0": true,
+  "reviewer_native_Docker": 0
+}
