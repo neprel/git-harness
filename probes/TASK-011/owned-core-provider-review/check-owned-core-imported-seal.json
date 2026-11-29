@@ -1,0 +1,31 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "exact_root_seal_cases": [
+    {
+      "case": "sealed_C",
+      "outcome": "sealed_C_label"
+    },
+    {
+      "case": "ordinary_A",
+      "outcome": "ordinary_root_no_import_label"
+    },
+    {
+      "case": "changed_prefix",
+      "outcome": "refused_before_label_publication"
+    },
+    {
+      "case": "wrong_expected_sid",
+      "outcome": "refused_before_label_publication"
+    },
+    {
+      "case": "wrong_case",
+      "outcome": "refused_before_label_publication"
+    },
+    {
+      "case": "short_prefix",
+      "outcome": "refused_before_label_publication"
+    }
+  ]
+}

@@ -1759,3 +1759,17 @@ predicate/recordsoriginal; no hardphysicalretrybanclaim. Allhelpers/allHTTPparse
 ASTunchanged. Native0DockernewbootstrapPTH73/HTTP[]/15SHA/copy0/rmPASS. Need
 originalreviewerEXACTnewfreeze +managerONEconditionalcoordination; noNativeyet,
 sameea/5ecc/2223gates/4views6USER12HTTP/95-103-120. Old13breachunmodified.
+
+### Imported-source exact preflight accepted, reviewer/1
+
+f6850d1 pinned optional analytics source flow/SHA/Gitblob/MIT verified; absence
+exception restricted to sealed fresh C SID/current IMPORTED after all existing
+root/owner/FD proof +current public cursor prefix verification. Early unknown
+abort preserves actualHTTP accounting (no physical retry-prevention guarantee).
+Independent old19/6+6 +16 DTO refusals/3wait/6seal/6constructor checks PASS;11helpers/
+parser/callback ASTsame. Eight frozenhashes/exact73sourcewheel/bootstrap removal/
+15rawSHA-Git/installedhealth/isolation/copy/removal verified. [Review](../../../../probes/TASK-011/owned-core-provider-review/review.md).
+ONE manager-conditional coherent full capsule9a9de3c1/controller7b98e6f2 on unchanged
+ea/5ecc cleared; SAME4views6USER12ALLHTTP/95-103-120/27inside95+oneCmetadata0HTTP.
+Return any raw outcome, no retry/newscope. Prior13>12failure preserved; nativeC
+completion/finalizer/task008 still pending. Reviewer native0/owner files untouched.

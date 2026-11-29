@@ -107,3 +107,41 @@ completion while native error retries continue. No budget increase, config/retry
 flag change or automatic native retry is cleared. Original source acceptance
 stands; new source/fakes/bootstrap/exact preflight and manager coordination are
 required before another bounded native execution. Old8fa cause remains unknown.
+
+## Imported-source fixture preflight accepted: f6850d1
+
+Independent source inspection confirms optional analytics ThreadSource flows by
+clone through turn metadata into response metadata whose serde skipNone omits
+None. All three new pinned source files match SHA256, Git blob identity and frozen
+Git bytes; MIT matches preserved upstream license. This explains the actual absent
+annotation without changing product requirements or ownership proof.
+
+The exact protocol diff adds absence only for sealed_import_sid equal to selected
+SID and current LAST user IMPORTED. Explicit null/wrong/subagent/title sources
+still fail. Controller publishes that fixture label only after existing native
+root/direct/parent/ephemeral/owner/writer-FD checks, exact expected fresh C identity,
+and current prefix length/hash matching public import cursor. Existing completion,
+context, prefix and normal finalization assertions are retained. Wait checks saved
+unknown before completion predicate; this is early abort, not physical native
+retry prevention. Actual HTTP accounting and ceiling remain unchanged.
+
+Independent runs pass old19 negatives/6 MAIN+6 TITLE callbacks, actual C absent
+source and title DTO,16 new refusals,3 exact wait cases,6 prefix-label cases and
+6 constructor liveness cases. Eleven top-level helpers and actual all-method
+parser/response callback have identical ASTs to accepted12e fixture. Observer,
+exporter, driver, product/source/wheel unchanged. No product edits or native calls.
+
+check-imported-freeze.py verifies eight hashes/compilation, embedded components,
+archive/exact73 runtime wheel files against ea531bd, bootstrap exact native-block
+removal and zero native calls,15 raw SHA/Git files, installed PTH/health separation,
+empty HTTP, no mounts/network none/copy0/container removal. Independent outputs
+check-owned-core-imported*.json and static-bootstrap-imported.json are preserved.
+
+No further preflight defects found. Clearance is ONLY manager's single conditional
+coherent full run of f6850d1: capsule9a9de3c1/controller7b98e6f2/protocolc4180b55/
+bootstrapa0281db5, sourceea531bd/wheel5ecc9dd6, unchanged4views/6USER/12actualHTTP/
+95-103-120/27inside95 plus one actual-C-write metadata backend0TUI/thread/HTTP.
+Purpose: completed C reply/context, preserved prefix and normal finalization.
+Return any outcome with all actual attempts/raw/cleanup; no automatic retry,
+cap increase or new scenario. Prior13>12 failure remains immutable. Native/task/
+CHANGE008 acceptance still pending. Reviewer native/Docker0.
