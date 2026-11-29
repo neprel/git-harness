@@ -1,0 +1,93 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--memory",
+      "1g",
+      "--cpus",
+      "2",
+      "--pids-limit",
+      "32",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/tmp",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "b036390a1cd46d47cf61ec4ff28bf54b79d947174fd54a911073d36874f5d28c"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "b036390a1cd46d47cf61ec4ff28bf54b79d947174fd54a911073d36874f5d28c"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-pi-source-m20izmbh/.",
+      "b036390a1cd46d47cf61ec4ff28bf54b79d947174fd54a911073d36874f5d28c:/tmp"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "b036390a1cd46d47cf61ec4ff28bf54b79d947174fd54a911073d36874f5d28c",
+      "/usr/local/bin/python",
+      "-c",
+      "import hashlib,json,os\nfrom pathlib import Path\nm=json.loads(Path('/opt/native/manifest.json').read_text())\nnode=Path(m['node']['directory'])/'bin/node'\nassert hashlib.sha256(node.read_bytes()).hexdigest()=='79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f'\nos.execve(str(node),[str(node),'--experimental-strip-types','/tmp/extension-fake.mjs'],{'HOME':'/tmp','PATH':'/usr/local/bin:/usr/bin:/bin'})\n"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "b036390a1cd46d47cf61ec4ff28bf54b79d947174fd54a911073d36874f5d28c:/tmp/fake-result.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/extension-fake-result/fake-result.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "b036390a1cd46d47cf61ec4ff28bf54b79d947174fd54a911073d36874f5d28c:/tmp/fake-helper-calls.jsonl",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/extension-fake-result/fake-helper-calls.jsonl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "b036390a1cd46d47cf61ec4ff28bf54b79d947174fd54a911073d36874f5d28c"
+    ],
+    "exit": 0
+  }
+]

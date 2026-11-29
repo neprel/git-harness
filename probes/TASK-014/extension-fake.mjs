@@ -1,0 +1,79 @@
+// Source/fakes only: no Pi CLI, real SDK, Core registry or model provider.
+import assert from 'node:assert/strict'
+import { mkdirSync, readFileSync, statSync, existsSync, writeFileSync } from 'node:fs'
+import { createConnection } from 'node:net'
+import factory from './extension-candidate.mts'
+
+const sid = '10000000-0000-4000-8000-000000000000'
+mkdirSync('/tmp/fake-project', { recursive: true })
+mkdirSync('/tmp/fake-profile/sessions/known', { recursive: true })
+let idle = true, pending = false
+const context = { cwd: '/tmp/fake-project',
+  isIdle: () => idle, hasPendingMessages: () => pending,
+  sessionManager: { getSessionId: () => sid,
+    getSessionFile: () => '/tmp/fake-profile/sessions/known/native.jsonl',
+    getSessionDir: () => '/tmp/fake-profile/sessions/known', getLeafId: () => '1234abcd' } }
+function fake() {
+  const callbacks = {}, messages = []
+  const pi = { on: (name, handler) => { callbacks[name] = handler },
+    getSessionName: () => 'old getter deliberately remains callable after reload',
+    sendUserMessage: (text, options) => { messages.push({ text, options }); return undefined } }
+  factory(pi)
+  return { callbacks, messages }
+}
+function exchange(endpoint, request, raw) {
+  return new Promise((accept, reject) => {
+    const socket = createConnection(endpoint)
+    let output = Buffer.alloc(0)
+    const timer = setTimeout(() => { socket.destroy(); reject(Error('fake test deadline')) }, 3000)
+    socket.on('connect', () => socket.write(raw ?? JSON.stringify(request) + '\n'))
+    socket.on('data', chunk => { output = Buffer.concat([output, chunk]) })
+    socket.on('error', reject)
+    socket.on('close', () => { clearTimeout(timer); accept(output.length ? JSON.parse(output) : null) })
+  })
+}
+const first = fake()
+await first.callbacks.session_start({ reason: 'startup' }, context)
+let endpoint = readFileSync('/tmp/fake-endpoint', 'utf8')
+const originalEndpoint = endpoint
+const receipt = JSON.parse(readFileSync('/tmp/fake-receipt.json'))
+assert.equal(statSync(endpoint).mode & 0o777, 0o600)
+assert.equal(statSync(endpoint.slice(0, endpoint.lastIndexOf('/'))).mode & 0o777, 0o700)
+const request = { version: 1, operation: 'probe', challenge: '1'.repeat(32),
+                  owner: receipt.owner, session_id: sid }
+const probe = await exchange(endpoint, request)
+assert.equal(probe.status, 'current')
+assert.equal(probe.native.leaf_id, '1234abcd')
+assert.equal(probe.native.idle, true)
+assert.equal(existsSync(probe.native.session_file), false)
+assert.equal((await exchange(endpoint, { ...request, owner: { ...receipt.owner, agent_id: 'wrong' } })).status, 'unknown')
+assert.equal(first.messages.length, 0)
+const text = '/literal-no-expansion\nUnicode: Привет 🦉'
+const sent = await exchange(endpoint, { ...request, operation: 'send', message: text })
+assert.equal(sent.status, 'uncertain')
+assert.deepEqual(first.messages, [{ text, options: { deliverAs: 'followUp' } }])
+idle = false; pending = true
+const busy = await exchange(endpoint, { ...request, operation: 'send', message: 'busy follow-up' })
+assert.equal(busy.status, 'uncertain')
+assert.equal(busy.native.idle, false)
+assert.equal(first.messages.length, 2)
+assert.equal(await exchange(endpoint, null, '{"version":1,"version":1}\n'), null)
+assert.equal(await exchange(endpoint, null, JSON.stringify(request) + '\n' + JSON.stringify(request) + '\n'), null)
+assert.equal(await exchange(endpoint, null, 'x'.repeat(65537)), null)
+await first.callbacks.session_shutdown({ reason: 'reload' }, context)
+assert.equal(existsSync(originalEndpoint), false)
+assert.equal(existsSync(originalEndpoint.slice(0, originalEndpoint.lastIndexOf('/'))), false)
+assert.equal(readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8').includes('"mode": "finalize"'), false)
+const second = fake()
+await second.callbacks.session_start({ reason: 'reload' }, context)
+endpoint = readFileSync('/tmp/fake-endpoint', 'utf8')
+assert.notEqual(endpoint, originalEndpoint)
+assert.deepEqual(JSON.parse(readFileSync('/tmp/fake-receipt.json')).owner, receipt.owner)
+await second.callbacks.session_shutdown({ reason: 'quit' }, context)
+assert.equal(existsSync(endpoint), false)
+const modes = readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line).mode)
+assert.deepEqual(modes, ['prepare', 'register', 'prepare', 'register', 'finalize'])
+assert.equal(second.messages.length, 0)
+writeFileSync('/tmp/fake-result.json', JSON.stringify({ source_fakes: 'pass', sdk: 'synthetic', core: 'synthetic', pi_launches: 0, model_calls: 0,
+  sends: first.messages.length, modes, native_claim: false }, null, 2) + '\n')
+console.log('extension source/fakes passed; no Pi, real SDK, Core or model execution')

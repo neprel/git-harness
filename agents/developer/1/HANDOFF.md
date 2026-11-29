@@ -19,6 +19,14 @@ No native launch until exact finite integrated objective/sourcefakes/originalrev
 preflight+manager scope. No extra discovery recorder loops ornewbackend/store/API/
 deps. Existingpins0.80.6/Node22.19 unchanged; publiccapsempty untilverification.
 
+Installed bridge source checkpoint: probes/TASK-014/installed-bridge-source.md.
+73focused Python checks/Ruff pass; exactTS with two stated substitutions passes
+pinnedNode syntheticSDK/syntheticCorehelper offline container, Pi0/model0/realSDK0.
+Configuration/capturedorigin/parentpins/native-ownedpipe/Coreoriginalreceipt now
+drafted; sameSIDCorelabel/differentSIDlive refusal/originalcleanup sourcefakes.
+Remaining actualManagedAdapter launch/probe/history/knownwriters composition;
+allTASK014criteria still incomplete. No new native scope approved.
+
 TASK-012 ACCEPTED by originalreviewer393a61a; accepted task is now
 tasks/done/developer/TASK-012.md, with done-location evidence links repaired685f651.
 Allcriteria/R1/R2 independently closed; sourcec8f219a/submissionac56088 retained.

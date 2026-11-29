@@ -303,3 +303,15 @@ payload and no accepted result after void-style mutation. Linux exercises actual
 SO_PEERCRED; Mac fakes only unavailable PID credentials. No Pi/native/inference
 invocation or component acceptance claimed. Source/fakes continue into installed
 extension/Core receipt bridge under approved resumption plan; no native scope yet.
+
+### Installed extension/Core bridge source checkpoint
+
+Private configuration/context/parent-pin/native-owned pipe/Core receipt source
+now passes73 focused checks and Ruff. Actual extension source also passes a
+finite pinned-Node run with synthetic SDK/Core helper, network none/no mounts,
+normal Node exit/container removal. No Pi/realSDK/model executed; public adapter
+capabilities stay empty. SameSID label preservation, differentSIDlive refusal,
+original-owner sync/stop guards and truthful uncertain void-send behavior are
+source/fake results. [Evidence and remaining work](../../../../probes/TASK-014/installed-bridge-source.md).
+Full launch/probe/history composition and native integration remain incomplete;
+no acceptance criterion or native scope is claimed.
