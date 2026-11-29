@@ -1443,3 +1443,13 @@ explicitly within95 for product15+2x5cleanup. No product/guard/configchange.
 Native0 realLinuxARMbootstrap72bytes/PTH/healthPASS;19neg+6/6HTTP/HistoryStore/
 fake1s25sCoreexit5/observeraftercleanup smokesPASS. Sourcefreeze+originalreviewer
 preflight required before actualnative; no newstartup-only repeat or blindretry.
+
+### Observed-full preflight R1 fixture correction required, reviewer/1
+
+652dd34 constructor catchesNoSuchProcess but asserts onprocess_alive(False/None),
+replacingoriginalCore/helperoutcome beforecapture. ExactASTfakes0.5ssecondary
+assert vsoriginalCore5at25 reproduced/nativenone.
+[Finding/reproducer](../../../../probes/TASK-011/owned-core-observed-review/review.md).
+Keep mandatorypositivehelperproof; nonpositiveobservation isnotauthority, await
+truthfuloriginalexit withinapproved27/95. AddFalse/None coverage/freezecorrected
+fixture; no productchange/timeoutincrease/nativeclearance. Remainingreviewcontinues.
