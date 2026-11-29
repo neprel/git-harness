@@ -1742,3 +1742,10 @@ canonical12, normalCore0/finalsync/originalworkerstop/endpoints gone PASS.
 All3exports/auditdenials/copy0/rmPASS. Raw/result/findings/SHA owned-core-imported-*.
 Submitoriginalreviewer qualifiedevidence; task/caps/008/018 NOTaccepted, no more
 native loops authorized. Prior13breach preserved/old8faunknown.
+
+Source-onlyclosuremap probes/TASK-011/closure-map.md: full8f1evidence awaiting
+independentassessment; nativeCodex reusablegate/acceptance.json mapping absent,
+publicCONFIGURE-only/testedversions[]/candidate docs stilldeliberate. Needport
+acceptedCURRENT-runtime oracle/privatepaths, truthfulownedvsdirecthookcases and
+LinuxARM/Dockeronlyguard, preserveunsupportedplatforms/routes. No capabilityedit
+ornativereplay; Sourcegatepromotion/metadata/docs nextcoordinatedclosure scope.
