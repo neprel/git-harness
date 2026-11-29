@@ -503,3 +503,17 @@ pass; genuine missing-ended Core freshrestore/reuse andformerbackend coldread pa
 [Correction/raw](../../../../probes/TASK-014/missing-review/review.md).
 Sourcecomponent only; finalcohort/package/publiccomposition andfinite native
 preflight pending. No nativeclearance/reviewer productedit/nativecalls. Taskstayswork.
+
+
+### Installed-Core native preflight corrections, reviewer/1
+
+Latest1aec372 NOTCLEARED. Independent10fakes/7frozenhashes pass; exporttimeout
+cleanup amendment verified, existingaudit/isolation alreadysuppliescontrols.
+P1 boundPTYreap/close errorisolation/report/partialtimeout evidence andverifyactual
+capturedtimer PIDbirth death. P2 exactorderedMAIN payload/context/zeroAUX plus
+canonicalprefix+exactsuffix/source verification; currentJSONsubstring oracle
+accepts reversedstringsinoneUSER (demonstrated). P3 attest executinginstalledorigin/
+91runtimewheelbytes andbindfrozenresources beforeclient. [Concrete review/raw](../../../../probes/TASK-014/native-preflight-review/review.md).
+No extra productobjectives/securitywork/census/model/UI loops; same2TUIs/max3
+requests. Returncorrectedexactpreflight beforemanagerONEscope. Native0/reviewer
+productedits0; no tasklifecycle move/wholeacceptance; priorhistory preserved.
