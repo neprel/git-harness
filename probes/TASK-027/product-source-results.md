@@ -98,8 +98,11 @@ managed entries can override a same-named project server. An owned cwd entry is
 not enough to infer effective selection. Native-source reports include
 `static-mcp-project-reader.json`, `static-project-root-functions.json`,
 `static-mcp-scope-imports.json` and `static-mcp-local-config-readers.json`.
-The task records the exact issue; manager/original reviewer are coordinating the
-smallest solution. Existing owned argv/fallback remains unchanged meanwhile.
+The task records the exact issue. Manager subsequently deferred automatic flag
+work: unconditional Core-run enablement is not required. Stop that exploration;
+do not clone native policy/config resolution or inject explicit config. Focus
+the existing user-launched, explicitly enabled configured TUI. Core-run keeps
+its accepted argv/fallback and has no automatic Channels enablement claim.
 
 Direct native SessionEnd/MCP EOF pairing/order, actual rollout/policy eligibility,
 native busy behavior, native compatibility/delivery and persisted `isMeta`

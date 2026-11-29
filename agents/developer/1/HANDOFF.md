@@ -8,9 +8,12 @@ probes/TASK-027/product-source-results.md:2714Mac/9nativeexcluded, truebranches
 calls/bounded serialized ingress/configupgrade/Core tests; no common schema/API/
 deps/caps/codec/native/model/account change. Portable native/OS boundaries fake.
 No-optin parent refuses before publication/write. Ownedhelper receipts preserved.
-Manager authorized conditional ownedrun flag, but source proves local/managed
-MCPentries shadow project entry; actual-selection constraint reported task+peers,
-minimum solution pendingreview (do not clone resolver or guessprojectkeys).
+Manager now DEFERS automatic ownedrun flag work: unconditional Core-run opt-in
+is not owner requirement. Stop enterprise/autoflag exploration; no resolverclone,
+explicitconfig injection or newCoreCLI. Focus the existing user-launched TUI
+configured and explicitly enabled through normal native flag/consent. Preserve
+source findings as evidence of the Core-run enablement limitation, not a blocker
+to that explicitly enabled path. Await concrete original-review findings.
 Existing owned argv/fallback unchanged. Nativeeligibility/queue/lifecycle/isMeta
 remainunproved; nativepreflight+newmanager execution scope stillrequired.
 TASK-014 accepted/TASK-018open. OwnerAGENTS/LICENSE preserved. Historical pauses
