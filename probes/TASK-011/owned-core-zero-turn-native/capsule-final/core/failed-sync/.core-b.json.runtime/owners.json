@@ -1,0 +1,37 @@
+{
+  "38ec10dcf24c053f2b9c150a3d98871b1feb6ff74358c7aff4227c554f144bb3": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "rigid-cockatoo-x495",
+          "codex": {
+            "session_id": "01a226c6-7dd3-77b1-8123-3dcc3881d844",
+            "socket": "/tmp/gh-codex-g__jsfqo/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work/failed-sync\",\"session_id\":\"01a226c6-7dd3-77b1-8123-3dcc3881d844\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work/failed-sync",
+        "owner": {
+          "agent_id": "rigid-cockatoo-x495",
+          "process": {
+            "created_at": 1795946871.44,
+            "pid": 165
+          },
+          "runtime_id": "codex:01a226c6-7dd3-77b1-8123-3dcc3881d844"
+        },
+        "target": "/tmp/task011-owned/work/failed-sync/core-b.json"
+      }
+    },
+    "owner": {
+      "agent_id": "rigid-cockatoo-x495",
+      "process": {
+        "created_at": 1795946871.44,
+        "pid": 165
+      },
+      "runtime_id": "codex:01a226c6-7dd3-77b1-8123-3dcc3881d844"
+    }
+  }
+}

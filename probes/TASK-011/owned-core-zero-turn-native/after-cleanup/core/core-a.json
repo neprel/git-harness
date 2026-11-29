@@ -1,0 +1,8 @@
+{
+  "agent_id": "fearful-himalayan-ur5a",
+  "codex": {
+    "session_id": "01a226c6-53a5-7e71-b99d-7a3880213cd9",
+    "socket": "/tmp/gh-codex-4bzqphxo/control.sock"
+  },
+  "harness": "codex"
+}

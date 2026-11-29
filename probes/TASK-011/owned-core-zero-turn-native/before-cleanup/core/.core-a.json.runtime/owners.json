@@ -1,0 +1,72 @@
+{
+  "474703b714af6c577cd71a92c0af364e954ae214aa0c59cf66faff004fd4023e": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "pleased-chipmunk-hch0",
+          "codex": {
+            "session_id": "01a226c6-53a5-7e71-b99d-7a3880213cd9",
+            "socket": "/tmp/gh-codex-elsg8wn2/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a226c6-53a5-7e71-b99d-7a3880213cd9\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "pleased-chipmunk-hch0",
+          "process": {
+            "created_at": 1795946860.44,
+            "pid": 55
+          },
+          "runtime_id": "codex:01a226c6-53a5-7e71-b99d-7a3880213cd9"
+        },
+        "target": "/tmp/task011-owned/work/core-a.json"
+      }
+    },
+    "owner": {
+      "agent_id": "pleased-chipmunk-hch0",
+      "process": {
+        "created_at": 1795946860.44,
+        "pid": 55
+      },
+      "runtime_id": "codex:01a226c6-53a5-7e71-b99d-7a3880213cd9"
+    }
+  },
+  "6e3c757585ba7b02240a7a5e48c2a487a9945a2d9e6f423fd38c3fde82be22e4": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "fearful-himalayan-ur5a",
+          "codex": {
+            "session_id": "01a226c6-53a5-7e71-b99d-7a3880213cd9",
+            "socket": "/tmp/gh-codex-4bzqphxo/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a226c6-53a5-7e71-b99d-7a3880213cd9\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "fearful-himalayan-ur5a",
+          "process": {
+            "created_at": 1795946875.88,
+            "pid": 251
+          },
+          "runtime_id": "codex:01a226c6-53a5-7e71-b99d-7a3880213cd9"
+        },
+        "target": "/tmp/task011-owned/work/core-a.json"
+      }
+    },
+    "owner": {
+      "agent_id": "fearful-himalayan-ur5a",
+      "process": {
+        "created_at": 1795946875.88,
+        "pid": 251
+      },
+      "runtime_id": "codex:01a226c6-53a5-7e71-b99d-7a3880213cd9"
+    }
+  }
+}

@@ -1600,3 +1600,13 @@ ONEmanagerconditionalcoherentfullrun cleared same4views6USER12HTTP/95-103-120/
 27inside95/pins/privateDocker/observer/exports/copybeforerm. NotA-onlyrepeat/
 retry/newturn/API/productchange; returnanyresult. Reviewer nativeDocker0;
 no Bcoldrecovery/runtime/task/008completionacceptance/old8faattribution.
+
+ONEzero-turnfull92724dd/9361e3e DONE/FAILatCimportnativeresume. A/B/resumeA
+newowner/capturedhome/lateoriginalreceiptrefused/newtimerpreserved/normalCore0
+PASS. Cwrite-readfreshSID/projection setupPASS but Core5 childexitsprereg; actual
+TUI Modelprovider``notfound(code-32600), observerAPIError nativechildexited.
+4viewsattempted5MAIN1TITLE/unknown0; Cturn/prefixunreached. All3exportscomplete/
+auditdenials/copy0/rm/forced[]/knownremaining[]. Result/findings/rawSHA in
+owned-core-zero-turn-*; managerauthorizessource/fakeonly cause/proposal, NOretry.
+Importedmeta lacksprovider; originalAproviderfixture; pinnedmergepersistedresume
+253ff overwritesprovidermetadata. No productchange/fixclaimyet; old8faunknown.

@@ -1653,3 +1653,13 @@ new owned-core-zero-turn-preflight.md/capsule/controller. Exactcapturedcontext/
 Product9e/wheele543/guards/4views6USER12HTTP/95-103-120 unchanged. Alloldraw
 preserved. Needoriginalreviewer b7qualifiedevidence +EXACTnewpreflight before
 ONEsamefreshfullsequence for remainingresume/import; noactualNativeyet.
+
+ONEzero-turnfull92724dd/9361e3e DONE/FAILatCimportnativeresume. A/B/resumeA
+newowner/capturedhome/lateoriginalreceiptrefused/newtimerpreserved/normalCore0
+PASS. Cwrite-readfreshSID/projection setupPASS but Core5 childexitsprereg; actual
+TUI Modelprovider``notfound(code-32600), observerAPIError nativechildexited.
+4viewsattempted5MAIN1TITLE/unknown0; Cturn/prefixunreached. All3exportscomplete/
+auditdenials/copy0/rm/forced[]/knownremaining[]. Result/findings/rawSHA in
+owned-core-zero-turn-*; managerauthorizessource/fakeonly cause/proposal, NOretry.
+Importedmeta lacksprovider; originalAproviderfixture; pinnedmergepersistedresume
+253ff overwritesprovidermetadata. No productchange/fixclaimyet; old8faunknown.
