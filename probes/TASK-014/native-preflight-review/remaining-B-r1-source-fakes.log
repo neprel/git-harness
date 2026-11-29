@@ -1,0 +1,13 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/git-harness-review-TASK-014-remaining-B-r1/works
+      Built git-harness @ file:///private/tmp/git-harness-review-TASK-014-remaining-B-r1/works
+Installed 15 packages in 42ms
+..............................................                           [100%]
+=============================== warnings summary ===============================
+probes/TASK-014/test_remaining_b_source.py::test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver
+  /private/tmp/git-harness-review-TASK-014-remaining-B-r1/works/tests/unit/test_pi_managed.py:19: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+46 passed, 1 warning in 1.73s

@@ -748,3 +748,13 @@ Driver wronglyretainsAcwd withBcontext; originrejection correct, no productdefec
 Use actualBcheckpoint identity; no storedmetadata/guard edits. Source-only real
 Corerestore distinctcwd regression andrefrozenpreflight required beforemanager
 newscope. NativeB proof/wholeacceptance remains pending; failedbundle unchanged.
+
+
+### Corrected remaining B identity preflight accepted, reviewer/1
+
+PASS exacta83fdb6; independent46source/fakes and8hashes. RealCore explicitfile
+restore/reuse distinctA/Bcwd regression executes exactdriverassignments; freshB
+identity comesfromactualcheckpoint, wrongSID/Acwd stillrefused. Product/wheel/
+15Ainputs/entry/launcher/failedBbundle unchanged. [Review/raw](../../../../probes/TASK-014/native-preflight-review/remaining-B-r1-review.md).
+Manager separateONEremaining1B/1MAIN3/zeroAUX/notimer/noAreplay required before
+freshresult-r1. No nativecalls/productedits/capability/taskacceptance or move.
