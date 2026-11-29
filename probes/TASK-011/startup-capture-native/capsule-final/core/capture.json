@@ -1,0 +1,8 @@
+{
+  "agent_id": "partial-crow-f7bd",
+  "codex": {
+    "session_id": "01a2269b-5330-7111-8055-f5104ca42650",
+    "socket": "/tmp/gh-codex-v0la2kb7/control.sock"
+  },
+  "harness": "codex"
+}

@@ -1,0 +1,9 @@
+# git-harness:begin
+**/.git-harness-config-*
+/watchers/*.pid
+/timers/*.pid
+/.unused-agent.json.*
+/unused-configured/watchers/*.pid
+/unused-configured/timers/*.pid
+/unused-configured/.unused-agent.json.*
+# git-harness:end

@@ -1409,3 +1409,13 @@ capture; bootstrap0native0HTTP/copy0/rm verified. Independentcontrollerpump/outc
 30controller40audit60exec cleared, exactpins/privateunmountedLinuxDocker/audit/
 finallyexports/copybeforerm. Refusalrequiresactualprivatecapture; successquit=
 notreproduced/oldcauseunknown. Returnanyresult/NOretry/fullreplay/taskacceptance.
+
+### One-startup capture completed without reproduction, developer/1
+
+Exact11403cd after5972bdb:1Corestartup/0USER/0providerHTTP. Initialized +normal
+quit/Core0; actualprivateexception recordsEMPTY, knownchildren55/78 gone,
+forcedcleanupnone. PTHhealth/72bytes passes, fakehealth separated from actual
+capture. [Result](../../../../probes/TASK-011/startup-capture-result.json).
+Original8fa/97ec refusal remains UNKNOWN, not explained/fixed; no secondlaunch.
+Allrawfinallyexports/copy0/containerremoved/auditdenialPASS. Returnevidence
+originalreviewer/manager, no fullcomposition/runtime/capability/TASK acceptance.

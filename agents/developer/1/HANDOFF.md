@@ -1575,3 +1575,12 @@ bootstrap/hashmanifest preserved. Observer/controllerpump/outcome/driver6fakes
 PASS/native0, compile/Ruff/72source-wheelPASS. NeedoriginalreviewerEXACT
 preflight beforeONEactualnativecapture; anyresultreturn/no retry. Source
 productdba/wheel6317/image885 unchanged; rootownerAGENTS/LICENSEuntouched.
+
+ONEminimalnativecaptureEXECUTED/NOTREPRODUCED. Exact11403cd/5972bdb,
+9dc741capsule/1ffebdriver. startup-capture-result.json/findings/rawfolder.
+1Corestartup0USER0providerHTTP; Coreinit+normalquit0, actualprivateexceptions[]
+becauseNOrefusal; healthfake recordseparate/72productbytesexact. Nativeknown
+55/78gone/forcednone, finallyexportscomplete/copy0/containerremoved/auditdenial
+PASS. OLD8fa/97ec reasonSTILLUNKNOWN, no productfix/acceptance/no repeat.
+Needoriginalreviewer source/evidence assessment+managernextscope; no fullrun
+authorizedbythisnotreproduction. PreserveallrawandrootownerAGENTS/LICENSE.

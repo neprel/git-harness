@@ -1,0 +1,37 @@
+{
+  "1a1431bfa80e94d084037472f48c9edf08ce823901c465ace510976f8460850c": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "partial-crow-f7bd",
+          "codex": {
+            "session_id": "01a2269b-5330-7111-8055-f5104ca42650",
+            "socket": "/tmp/gh-codex-v0la2kb7/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a2269b-5330-7111-8055-f5104ca42650\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "partial-crow-f7bd",
+          "process": {
+            "created_at": 1795944042.31,
+            "pid": 55
+          },
+          "runtime_id": "codex:01a2269b-5330-7111-8055-f5104ca42650"
+        },
+        "target": "/tmp/task011-owned/work/capture.json"
+      }
+    },
+    "owner": {
+      "agent_id": "partial-crow-f7bd",
+      "process": {
+        "created_at": 1795944042.31,
+        "pid": 55
+      },
+      "runtime_id": "codex:01a2269b-5330-7111-8055-f5104ca42650"
+    }
+  }
+}
