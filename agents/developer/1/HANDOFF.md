@@ -1392,3 +1392,21 @@ finiteDockercompositionfixture, notpriorhelperdirectregisterwithoutlaunch.json.
 Sourceofficialnewfilesmanifest/Gitblob/SHA+MIT retained. npm-codex.js inspectedonly,
 noresolverimplemented/directpinnedbinaryPATHonlycurrently. NativeCodex/Claude0/
 nohostownerstate. NativeONLYfreshLinuxDocker/mock/privateunmountedhomeconfig.
+
+## Generic runtime full portable matrix complete; successor code now authorized
+
+Exact010cc5c:2148Mac3.13+2148LinuxARM3.12.12 PASS/5nativeexcluded/no warnings,
+actualbranchgatePASS/RuffPASS; owned-runtime-verification.json namesimage/source/
+driver; bothchecksended/Linuxcontainerremoved/native0. Nobuild/packageclaimyet.
+Manager+reviewerPRECISE knownnewPIDfdinfo condition sourcefeasible+PythonLinux
+kernelshapeverified; implementREGISTRATIONONLY now withoutnewpermission. Need
+existingCorelaunch.json handoffbeforeafter, exactoldownerpositivelyDEAD/different
+PID+samecapturedSID/home/cwd/version; verifiedcandidatepeer/root/processbirth/exe/
+alias beforeafter; nativecoordinationheld whilecheckingCURRENT SIDinode/dev is
+exclusiveFLOCKWRITE/fullrange ownedbyknownnewPID's OWNfdinfo. BoundedFDreads+
+remainingBudget. No globalproc-/proclocks census/exclusions/savedwitness/token/
+generation/newCoreoperation/ordinaryprobeFalse. Missing/mismatch/unlockunknown.
+Negativealive/unknownold, wrongorigin/peer/SID, unloaded/readonly/InMemory-no-lock,
+changedtarget/CAS required; oldgenericactivefail→specialsuccess realCorehandoff
+fakeandlaternativefixture. Needoriginalreviewer sourceassessment thenexactbounded
+Dockerpreflight. Publiccapsremainempty; preserveownerAGENTS/LICENSE dirtyunstaged.

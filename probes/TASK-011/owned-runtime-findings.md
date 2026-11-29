@@ -60,3 +60,13 @@ coordination. Exact bounded installed-wheel Docker composition fixture/preflight
 still required afterwards. No extra native loop or owner approval is requested.
 Native tests ONLY fresh Linux Docker/pinned clients/local mocks/private unmounted
 home/config/workspace; never host native help/version or user state.
+
+## Frozen generic runtime portable matrix
+
+Exact source010cc5c:2148macOS3.13 and2148LinuxARM3.12.12 portable checks PASS,
+5native tests deselected each/no warnings. macOS actual branch coverage
+85.74918566775244%; Linux85.93919652551574%.
+Verification JSON names immutable source/archive/image/driver, no mounts/network
+none, native0 and removed Linux container. Full logs/XML/coverage retained.
+Ruff passes both; build/package not run at this component checkpoint.
+No successor registration exception or native composition proven by these checks.

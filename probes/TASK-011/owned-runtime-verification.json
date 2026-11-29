@@ -1,0 +1,25 @@
+{
+  "revision": "010cc5c695e69184d8b1b5bbf2dc994d332c6037",
+  "macos": {
+    "python": "3.13.0",
+    "tests": 2148,
+    "native_deselected": 5,
+    "percent_branches_covered": 85.74918566775244
+  },
+  "linux": {
+    "revision": "010cc5c695e69184d8b1b5bbf2dc994d332c6037",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "ed71572fed4608ca525c1bbc6edf3e0827b66cf25241946ded72cf905ebb1bf6",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.93919652551574,
+    "result": "passed",
+    "container_removed": true
+  },
+  "native_invocations": 0,
+  "package_build": "not run at this component checkpoint",
+  "scope": "generic private runtime, no registration-only successor exception or native composition"
+}
