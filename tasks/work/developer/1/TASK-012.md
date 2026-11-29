@@ -548,3 +548,11 @@ andtestcomposition inpublicbridge. Other63+63/29dist+8wheelchecks completePASS.
 [Details](../../../../probes/TASK-012/integration-component-review/review.md).
 No currentpublic/nativeclearance; freshimportscopeclassification remainsmanager
 coordination, notallTASK015routesrequirement. Originalexecutorretainswork/taskopen.
+
+Managerconfirmed freshcommonimport inactivity/readback/viability is012 basic
+contract, not015 allroutes; unknown remainsrequiredgap beforewholeacceptance.
+Reviewer sourceaudit: reusematerialize capturedprofile/schema/collision/exclusive
+publication/readback, but collision scanisnotliveinactivity; existingmetadata
+provesknowninteractivePID only. No retainedcompletepublicationordering forother
+supportedwriters established. Do not deriveFalsefromsidecar/missingPID alone.
+No newstore/census/API/epoch proposed. Freshownedpath work remainsindependent.

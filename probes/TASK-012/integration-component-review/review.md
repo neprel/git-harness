@@ -57,3 +57,29 @@ public/native promotion while the error integration correction is outstanding.
 Common fresh-import refusal remains an explicit manager scope classification,
 not a demand to finish all TASK-015 routes or invent a new inactivity framework.
 No whole task acceptance or additional native run authorized by this assessment.
+
+## Manager classification and minimal publication-source audit
+
+Manager confirmed the fresh common import admission is TASK-012's basic native
+import contract (FEATURE-005/008), not the all-route TASK-015 prerequisite. Keep
+this as a required correction/gap before whole-task acceptance or a claimed
+common import success. Fresh owned startup/message/ordinary resume remain
+independent source/native objectives after their own exact review.
+
+Existing storage.materialize can be reused for exact captured profile/project
+layout, fresh UUID/cross-project collision checks, bounded published sessions
+record schema checks, exclusive transcript/sidecar publication and native-format
+readback. Those checks establish fresh identity/projection publication. They do
+NOT currently establish a reusable live-writer inactivity attestation: the scan
+checks sessionId collision, and a missing record/file does not prove activity
+absence. metadata.observe validates a known PID's interactive/cli file and OS
+identity; retained phase evidence covers that interactive lifetime only.
+
+No retained source here proves completeness/ordering of published records for
+all supported writers of this selected profile/SID (including headless resume).
+Thus simply wrapping the collision scan or sidecar/hash as available=False would
+not close the gap. Preserve unknown until a concrete pinned publication/lifetime
+contract or bounded alternative is justified. This concerns the selected known
+native history operation, not a demand for a global process census, new store,
+common interface or universal activation/End proof. Return any actual evidence
+limitation/alternatives to manager before expanding the implementation.
