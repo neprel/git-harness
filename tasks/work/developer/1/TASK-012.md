@@ -1134,3 +1134,12 @@ acceptance resolver still refuses3cases+3routes. [Review/rawbindings](../../../.
 No completednative replay; promotedgate itself notexecuted. Only sourcecomponent
 accepted, actualfiniteordinaryevidence6787599 preserved. R1import/caps/full012/018/
 routesOPEN; peerboundedimportimplementation andownerAGENTS/LICENSE preserved.
+
+### Fresh import activity implementation prepared
+
+Producte1f7e75 implements approved8eed8e3 bounded known-reference design.44focused
+source/common tests pass incl actualCLI promotion/reuse/unknown/recover samecandidate;
+no native invocation. [Implementation and retained initial failures](../../../../probes/TASK-012/import-activity-implementation.md).
+Full portable/package gates running; original source review before fresh native
+import objective. Publiccaps/taskR1 nativeproof remainopen; ordinary gate accepted
+80c9b4d, no replay. Owner AGENTS/LICENSE remain unstaged.
