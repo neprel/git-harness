@@ -16,7 +16,9 @@ the real literal loopback OfflineProvider GET /models inside a fake actual-write
 body, with a fake Popen object (no actual subprocess/native/Docker). Result:
 one observed GET200, both fixture/model request counters0, write_import returns
 the original result and sets native_import_config_no_provider_HTTP=True.
-http-counter-repro.json preserves the concrete failure. No product/native run
+http-counter-repro.json preserves the concrete failure. From works/ reproduce:
+uv run --locked python ../probes/TASK-011/owned-core-provider-review/repro-http-counter.py.
+The script reads frozen1de code through Git and never calls actual Popen. No product/native run
 or claim that real Codex performs this GET is made.
 
 Record all provider HTTP methods at the real mock request boundary (the earlier
