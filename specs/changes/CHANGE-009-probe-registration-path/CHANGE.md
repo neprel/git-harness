@@ -1,6 +1,6 @@
 # CHANGE-009: Pass the selected registration file to activity probes
 
-Status: proposed; independent review passed, owner approval pending. Do not implement.
+Status: owner-approved for the exact probe-selector delta; implementation and independent acceptance pending.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-014.
 Date: 2026-11-29.
 
