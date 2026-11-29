@@ -18,6 +18,11 @@ Implementation is authorized within that delta; source/package/independent
 review and separately scoped native verification remain required. No default/cwd
 lookup, new store, census or caller-fact authority. Current spec sync/archive
 follows related task acceptance. No new agents/threads.
+CHANGE-009 R1 is separately reviewed and OWNER-PENDING: one additional optional
+WriteHistoryRequest.registration_path after dry_run, captured in existing Pi
+opaque context to preserve creation-origin A across shared history. Probe-only
+base approval does not authorize this extension; owner was asked asynchronously.
+No new store/scan; incompatible cross-file adoption must not lose known writers.
 
 
 TASK-011 Codex is independently accepted at cb2ca37; submission4650f51,

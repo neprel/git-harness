@@ -6,7 +6,9 @@ Manager: manager/1. Updated: 2026-11-29.
 
 TASK-014 Pi is the sole active implementation. Owner approved CHANGE-009's
 optional exact registration-path probe selector on2026-11-29; implementation and
-independent acceptance are pending. TASK-025 Claude shutdown-history correction
+independent acceptance are pending. Its reviewed R1 creation-origin/write-selector
+refinement awaits additional owner approval; base Probe-only approval stands.
+TASK-025 Claude shutdown-history correction
 is independently accepted at37beb40, preserving TASK-012 acceptance history.
 TASK-012 Claude is accepted
 at393a61a for Linux aarch64 Claude2.1.295. TASK-011 Codex is accepted
