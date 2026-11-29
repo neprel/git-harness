@@ -35,6 +35,14 @@ is outstanding after this second failed case; no automatic retry. Product/public
 caps unchanged. Next source diagnosis may use raw/literal Python OS reproduction,
 with no Claude/model invocation or broader framework. Basic import still open.
 
+Common Linux foreground defect bb414b3 independently verified86c0db6: observer
+outside recipient TTY gets ENOTTY; actual old common foregroundFalse while literal
+child/kernel foregroundTrue. Manager SOURCE implementation authorized. Minimal
+known-PID proc-stat/device/pgrp/tpgid/birth/ancestry/stability correction prepared;
+126 focused tests pass, full portable/package/literal OS gates next. No additional
+Claude/model scope. See foreground-product-plan.md. Runtime capabilities empty;
+no claim all later Claude geometry/visibility/stability predicates pass.
+
 R1 basic common import inactivity remains OPEN in TASK-012, not TASK-015. Fresh
 projection has owner=None and probe unknown; common sync safely leaves import
 unresolved. Sidecar/collision/missing PID/hash is not inactivity proof. Static

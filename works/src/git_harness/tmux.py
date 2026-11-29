@@ -2,7 +2,9 @@
 
 import os
 import re
+import stat
 import subprocess
+import sys
 import uuid
 from collections.abc import Callable, Mapping
 from contextlib import suppress
@@ -34,6 +36,33 @@ _FORMAT = "\t".join(
         "socket_path",
     )
 )
+
+
+def _linux_tty(pid: int) -> tuple[int, int, int, int, int] | None:
+    """Known-PID kernel terminal state; never enumerate processes or infer idle."""
+    try:
+        with (Path("/proc") / str(pid) / "stat").open("rb") as stream:
+            raw = stream.read(4097)
+        if len(raw) > 4096 or raw.partition(b" (")[0] != str(pid).encode():
+            return None
+        _, separator, tail = raw.rpartition(b") ")
+        fields = tail.split()
+        if (
+            not separator
+            or len(fields) < 20
+            or fields[0] not in {b"R", b"S", b"D", b"T", b"t", b"W", b"K", b"P", b"I"}
+        ):
+            return None
+        group, session, device, foreground, birth = (int(fields[i]) for i in (2, 3, 4, 5, 19))
+        if (
+            min(group, session, foreground, birth) <= 0
+            or device == 0
+            or not -(2**31) <= device < 2**31
+        ):
+            return None
+        return birth, group, session, device & 0xFFFFFFFF, foreground
+    except (OSError, ValueError):
+        return None
 
 
 class TmuxTransport:
@@ -92,13 +121,42 @@ class TmuxTransport:
             return False
         try:
             process = psutil.Process(native.owner.process.pid)
+            if process.create_time() != native.owner.process.created_at:
+                return False
             ancestors = {p.pid for p in process.parents()}
             if pane_pid != process.pid and pane_pid not in ancestors:
                 return False
             if process.terminal() != tty or not tty.startswith("/dev/") or os.name == "nt":
                 return False
-            descriptor = os.open(tty, os.O_RDONLY | os.O_NOCTTY)
+            descriptor = os.open(tty, os.O_RDONLY | os.O_NOCTTY | os.O_NONBLOCK)
             try:
+                if sys.platform == "linux":
+                    # tcgetpgrp requires the caller's controlling terminal. A
+                    # message sender is outside the recipient's session. Bind
+                    # that known PID's kernel foreground group to the actual TTY.
+                    device = os.fstat(descriptor)
+                    before = _linux_tty(process.pid)
+                    if (
+                        before is None
+                        or not stat.S_ISCHR(device.st_mode)
+                        or before[3] != device.st_rdev
+                        or before[1] != before[4]
+                        or os.getpgid(process.pid) != before[1]
+                    ):
+                        return False
+                    current = os.stat(tty)
+                    return (
+                        _linux_tty(process.pid) == before
+                        and (current.st_dev, current.st_ino, current.st_rdev)
+                        == (device.st_dev, device.st_ino, device.st_rdev)
+                        and (
+                            pane_pid == process.pid
+                            or any(p.pid == pane_pid for p in process.parents())
+                        )
+                        and process.terminal() == tty
+                        and process.create_time() == native.owner.process.created_at
+                        and process_alive(native.owner.process) is True
+                    )
                 return os.tcgetpgrp(descriptor) == os.getpgid(process.pid)
             finally:
                 os.close(descriptor)

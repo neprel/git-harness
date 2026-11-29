@@ -39,7 +39,10 @@ resumed, or changed for delivery. Native timeout/transport errors return uncerta
 
 Tmux fallback requires the saved pane and explicit server socket, a live native
 owner, matching process ancestry, matching controlling terminal and foreground
-process group, and no dead pane/copy mode/disabled input. The receiving harness
+process group, and no dead pane/copy mode/disabled input. On Linux this uses only
+the known recipient PID's kernel terminal/process-group fields, bound to the actual
+TTY device and stable process birth. The sender need not own that controlling
+terminal. Other platforms retain conservative terminal-query behavior. The receiving harness
 must be verified to accept standard bracketed-paste framing.
 The adapter must separately attest `ProbeResult.safe_terminal` at a verified idle
 text prompt, with no approval or unrelated partial input. It defaults to false. A safe

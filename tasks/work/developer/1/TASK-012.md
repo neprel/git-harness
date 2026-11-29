@@ -835,3 +835,14 @@ minimalgenericPID/device/group/birth/ancestry/stability sourcefixscope appropria
 no unknown=&gt;safe, harnessbranch/API/deps/census/epoch. Needconcretesource/tests/OS
 review beforeanynativecase; no productedit/nativeharness byreviewer; literalchild/
 containerremoved. Priorfailures/import/task/capsOPEN.
+
+### Common Linux foreground source correction
+
+Manager authorizes minimal generic implementation after OS reprobb414b3, independently
+verified86c0db6. Linux uses bounded known-PID kernel state bound to actual character
+TTY/device, foreground group, stable birth/terminal/ancestry; outside sender no
+longer needs the receiver's controlling terminal. No API/dependency/harness branch/
+requirements or timeout change; non-Linux stays conservative.126 focused tests pass
+with26 new meaningful refusal/parser cases. [Plan](../../../../probes/TASK-012/foreground-product-plan.md).
+Full portable/package/literal OS checks and original review follow before any new
+native scope. Prior Task004/failures remain unchanged; no later Claude guard claim.
