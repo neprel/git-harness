@@ -1604,3 +1604,16 @@ SixexactfakecasesNoSuch/False/Nonex1s25sPASS/noproofaccepted. NewNative0
 LinuxARMbootstrap-r1PASSexactprefix/PTH/72bytes/health/copy0/rm; old652
 bootstrap/sourceimmutable. Needoriginalreviewer R1repreflightbeforeONEactual
 observed-fullrun; product/guards/observer/protocol/budgetsUNCHANGED.
+
+ObservedFULLoneexecDONE/FAILWITHCAUSE. b5f4d6a/27dd029,capsule2b461886.
+owned-core-observed-result.json/findings/raw. 1startup0USER0HTTP. EXACTAPIError
+owned.root159: DTOloaded/directtrue,parentNone,ephemeralfalse,flags[],status
+notLoaded =>ONLYstatusguardfails; _bootstrap pollsNone only. Rootidentity
+validatedbutNOTREADY, no reg/SIDFD/latercases. Children55/77known/gone,
+helpererrorcleanup/nogracefulproof; finallyexportscomplete/copy0/rm/auditdenials
+PASS. OLD8fa stillnotreconstructed. Managerauthorizes source+fakes startup-only
+readiness assess withinEXISTING15s: eligible notLoaded=>None/poll untilreal
+idle/active, no authority/probe/time/feature change. NativeNOretryyet. Official
+thread-status.rs fetchedmanifested: separatemanagerID/watchstatusfallback,
+upsertstatusafterlistener; sourceevidence supportsnotLoadedtransient candidate.
+Needrawcommit/sourcefakecheckpoint/originalreviewerbeforefurthernative.

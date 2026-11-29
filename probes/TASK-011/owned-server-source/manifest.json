@@ -110,5 +110,12 @@
     "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
     "git_blob": "06aeb63b4cacccf562ee91897bafbcf962bd978c",
     "sha256": "110253b6c2b74de1ad8610b347ac331479d4f09873a1c8f9793a6921438d6ae1"
+  },
+  {
+    "path": "codex-rs/app-server/src/thread_status.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server/src/thread_status.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "c627db4b7f0e8fc43f1ea8c1a3af9b224f3f15a6",
+    "sha256": "7948ede1c98af3467d8a1b1ec4cd3fe5487574b0789dfc4fac10987e6f1238f1",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed"
   }
 ]

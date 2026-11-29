@@ -1485,3 +1485,15 @@ ONEmanagerconditionalfullrun cleared:4views6USER12HTTP/95-103-120/27inside95,
 exactpins/privateunmountedLinuxDocker/audit/finallyexports. Returnanyresult/
 NOretry/newscenario/budgetincrease; old8fa causeunknown/no productfixclaim.
 Reviewer nativeDocker0; runtime/task/008completionremainpending.
+
+### Observed full run captured exact startup refusal, developer/1
+
+Exactb5f4d6a after27dd029: firststartup/0USER/0HTTP; privateAPIError owned.root159
+statusnotLoaded while loaded/directtrue,parentNone,ephemeralfalse,flags[];
+status-only readinesspredicate rejected immediately instead of existingbootstrap
+poll. [Captured cause](../../../../probes/TASK-011/owned-core-observed-result.json).
+Newactualcause, not old8fa reconstruction. All later checksunreached; known
+children55/77gone/helperfailurecleanupnotgracefulproof. Threeexports/copy0/
+containerremoved/auditdenialsPASS. Manager authorizes pinnedsource+fakes for
+minimalstartup-only readiness correction within15s, guards/probe/budgets unchanged.
+No native replay/claim before correctedsource/evidence originalreviewer assessment.
