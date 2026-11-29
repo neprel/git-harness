@@ -1364,3 +1364,31 @@ launch.main runtimeoverride temporarilyremoved soR1commit staysbounded. After
 checkpointcontinueapprovedprivateprobe/send/history/writerintegration, no new
 permissionneeded. NativeCodex/Claude ONLYfreshLinuxDocker/mock/privateunmounted
 home/config/workspace. Publiccapsremainempty; ownerAGENTS/LICENSE remaindirty.
+
+## Current runtime source component
+
+SupervisorR1product3cb2254 independentlyaccepted957547b:133checks/sourcehashes,
+no nativeproof. runtime.OwnedAdapter nowprivatehelperonly implementsownedprocess/
+peer/root/endpoint-beforeafter probe, onequeue+uncertainno-retry, capturedctx-only
+storage andfreshmaterialize/launch; publicregistryAdapter+capsempyunchanged.
+Genericcoldprobe validatesnativebytes/version/context thennonblockingreadonly
+coordination/SIDFLOCK; missingnamespace onlysnapshot/no lease; heldwriterbusy,
+coordination/invalidnamespaceunknown.215focusedPASS(29runtime+54supervisor+53API+
+53storage+26contexts),Ruff171format/workflowsPASS. owned-runtime-findings.md/logs.
+No fullmatrix/build yet. PreserveownerAGENTS/LICENSE dirtyunstaged.
+
+Concretehandofforderingissue: newrootmustloadbeforeregister, genericoldprobe sees
+newSAMESIDwriteractive. Manager/reviewerfeasibleREGISTRATIONONLYadapter after
+precisesourcecoordination; NOexceptionimplementedyet. owned-runtime-source-notes
+tracespinned loadedThreadManager→SessionConfigured→LiveThread→localwriter, but
+canAcceptDirectInput=multiagentpolicy andInMemorycanretainpath. Metadata/pathalone
+insufficient. Proposedminimumpositivewriterproofundercoordination viaONLYknown
+newbackend /proc/PID/fdinfo exactFLOCK/PID/device/inode +recheckedpeer/root/alias/
+process, exactdeadoldSID/home/cwd/version, REALCorelaunch.json handoffbeforeafter.
+No/proc/locks/globalcensus/oldhardlinkwitness/token/generation/Corechange. Await
+manager/reviewer concretecondition sourcecoordination beforeexceptioncode; keep
+ordinaryprobeunchanged(activecurrentnewwriterrefuses). ActualCorehandoffmustbe
+finiteDockercompositionfixture, notpriorhelperdirectregisterwithoutlaunch.json.
+Sourceofficialnewfilesmanifest/Gitblob/SHA+MIT retained. npm-codex.js inspectedonly,
+noresolverimplemented/directpinnedbinaryPATHonlycurrently. NativeCodex/Claude0/
+nohostownerstate. NativeONLYfreshLinuxDocker/mock/privateunmountedhomeconfig.

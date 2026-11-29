@@ -1003,3 +1003,26 @@ alone notwriterproof; trace nativepublication→recorderlock, refuseunknown.
 Existingprelaunch/allretainedwriter/CASguardsstay; finitecompositionproof must
 includeactualCorelaunchhandoff (priorhelperdirectregisterdidnot). No newnative/
 default/caps/taskclaim/ownerstateaccess.
+
+### Same-SID handoff source trace/countercase, developer/1
+
+Exactnative source traces loadedCodexThread publication onlyafter successful
+LiveThread persistence→localwriteracquisition. HowevercanAcceptDirectInput isonly
+inputpolicy andInMemory storecanretainrolloutpathmetadata; loaded/SID/pathalone
+insufficient. [Detailed trace/condition](../../../../probes/TASK-011/owned-runtime-source-notes.md).
+Proposedminimum: undernativecoordination inspectonlyknownnewbackend's ownLinux
+fdinfo for exactSIDinode/device+exclusiveFLOCK/PID, plusrecheckedownedpeer/root/
+origin+deadpredecessor+realCorehandoff. No globalprocess/lockcensus, savedwitness,
+newtoken/generation/Coreguardchange; noexceptionimplemented frommetadataalone.
+Manager/reviewer concretecoordinationrequested; ordinaryruntime215fakechecksPASS.
+
+### Private runtime component verified, developer/1
+
+PrivateOwnedAdapter providesownedpeer/rootprobe +onequeue/no-retry, captured-only
+read_history/freshmaterialize/guardedlaunch andread-onlynativewriter snapshots.
+Helperuseslocalregistrycopy; publicAdapter/caps unchanged.215targetedPASS(29new
+runtime+54supervisor+53API+53storage+26contexts)/Ruff171format/workflowPASS.
+[Findings/reproduce/limits](../../../../probes/TASK-011/owned-runtime-findings.md).
+No sameSIDregistrationexception, nativeexecution orfullmatrix/buildclaim yet;
+manager/reviewerprecisewriterproof coordination inprogress; keepCoreguardstrict.
+AllPythonholderchildrenended/Docker-onlynativeconstraint applied.

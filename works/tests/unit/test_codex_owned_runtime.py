@@ -1,0 +1,318 @@
+"""Private runtime integration: native protocol fakes and actual Python flocks."""
+
+import fcntl
+import subprocess
+import sys
+import time
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+
+import psutil
+import pytest
+
+from git_harness.activation import Budget
+from git_harness.delivery import DeliveryStatus
+from git_harness.harnesses.base import (
+    Activity,
+    ProbeRequest,
+    ReadHistoryRequest,
+    SendRequest,
+    WriteHistoryRequest,
+)
+from git_harness.harnesses.codex import api, owned, read_context, runtime, storage
+from git_harness.history import HistoryConflict, ProjectionBoundary
+from git_harness.processes import ProcessIdentity
+from git_harness.session import RuntimeOwner
+
+
+def current():
+    process = psutil.Process()
+    return ProcessIdentity(process.pid, process.create_time())
+
+
+@pytest.fixture
+def imported(workspace):
+    native = storage.materialize(
+        WriteHistoryRequest(
+            workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1
+        )
+    ).session
+    return native
+
+
+@pytest.fixture
+def native(imported):
+    return replace(
+        imported,
+        owner=RuntimeOwner("captured-owner", current(), "codex:" + imported.session_id),
+        endpoints={"socket": "/tmp/private-codex/control.sock"},
+    )
+
+
+@pytest.fixture
+def live(native, workspace, monkeypatch):
+    calls = []
+    row = api.Thread(
+        native.session_id,
+        native.launch_directory,
+        native.history_path,
+        "idle",
+        (),
+        True,
+        True,
+        None,
+        False,
+    )
+    state = SimpleNamespace(row=row, calls=calls, fail_after=False, queue_error=None)
+
+    def facts(*args, **kwargs):
+        calls.append("facts")
+        if state.fail_after and calls.count("facts") > 1:
+            raise api.APIError("process changed")
+
+    monkeypatch.setattr(owned, "server", facts)
+    monkeypatch.setattr(owned, "endpoint_identity", lambda endpoint: ("private", 1))
+
+    class Client:
+        def __init__(self, endpoint, process, home, timeout):
+            calls.append("connect")
+            assert process == native.owner.process
+            assert home == Path(workspace.environment["CODEX_HOME"])
+            assert 0 < timeout <= 1
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            calls.append("close")
+
+        def thread(self, sid, cwd):
+            calls.append("thread")
+            assert sid == native.session_id and cwd == native.launch_directory
+            return state.row
+
+        def queue(self, sid, cwd, text, client_id):
+            calls.append(("queue", sid, cwd, text, client_id))
+            if state.queue_error:
+                raise state.queue_error
+            return api.QueueReceipt("native-receipt", client_id)
+
+    monkeypatch.setattr(runtime.api, "Client", Client)
+    monkeypatch.setattr(
+        subprocess, "Popen", lambda *args, **kwargs: pytest.fail("probe/send never starts native")
+    )
+    return state
+
+
+@pytest.mark.parametrize(
+    "status,flags,expected",
+    [
+        ("idle", (), Activity.IDLE),
+        ("active", (), Activity.BUSY),
+        ("active", ("waitingOnApproval",), Activity.WAITING),
+    ],
+)
+def test_live_probe_uses_owned_native_root_without_terminal(native, live, status, flags, expected):
+    live.row = replace(live.row, status=status, active_flags=flags)
+    result = runtime.OwnedAdapter().probe(ProbeRequest(native, 1, "unrelated terminal composer"))
+    assert result.available is True and result.status == expected
+    assert result.safe_queue and not result.safe_terminal
+    assert live.calls == ["facts", "connect", "thread", "facts", "close"]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"loaded": False},
+        {"direct_input": False},
+        {"ephemeral": True},
+        {"parent_id": "other"},
+        {"status": "notLoaded"},
+    ],
+)
+def test_unsuitable_live_root_is_unknown_and_cannot_claim_cold_inactivity(native, live, changes):
+    live.row = replace(live.row, **changes)
+    result = runtime.OwnedAdapter().probe(ProbeRequest(native, 1))
+    assert result.available is None and not result.safe_queue and not result.safe_terminal
+    assert "queue" not in live.calls
+
+
+def test_send_expected_owner_mismatch_performs_no_io(native, live):
+    other = replace(native.owner, agent_id="other-owner")
+    result = runtime.OwnedAdapter().send(SendRequest(native, "literal text", 1, other))
+    assert result.status == DeliveryStatus.UNCERTAIN and not live.calls
+
+
+def test_send_one_native_queue_admission_has_fresh_message_id_and_no_terminal(native, live):
+    result = runtime.OwnedAdapter().send(SendRequest(native, "literal Ω\n世界", 1, native.owner))
+    assert result.status == DeliveryStatus.ACCEPTED
+    queue = live.calls[2]
+    assert queue[:4] == ("queue", native.session_id, native.launch_directory, "literal Ω\n世界")
+    assert len(queue[4]) == 32
+    assert live.calls[:2] == ["facts", "connect"] and live.calls[3:] == ["facts", "close"]
+
+
+@pytest.mark.parametrize(
+    "error",
+    [api.AdmissionUncertain("receipt lost"), TimeoutError(), api.APIError("preflight failed")],
+)
+def test_send_failure_never_produces_fallback_eligible_outcome_or_retry(native, live, error):
+    live.queue_error = error
+    result = runtime.OwnedAdapter().send(SendRequest(native, "one", 1, native.owner))
+    assert result.status == DeliveryStatus.UNCERTAIN
+    assert "do not retry" in result.reason
+    assert sum(isinstance(call, tuple) and call[0] == "queue" for call in live.calls) == 1
+
+
+def test_changed_process_after_receipt_is_uncertain_not_a_second_submission(native, live):
+    live.fail_after = True
+    result = runtime.OwnedAdapter().send(SendRequest(native, "one", 1, native.owner))
+    assert result.status == DeliveryStatus.UNCERTAIN
+    assert sum(isinstance(call, tuple) and call[0] == "queue" for call in live.calls) == 1
+
+
+@pytest.mark.parametrize("field", ["owner", "context", "socket", "runtime"])
+def test_incomplete_owned_context_cannot_connect(native, live, field):
+    if field == "owner":
+        native = replace(native, owner=None)
+    elif field == "context":
+        native = replace(native, history_context=None)
+    elif field == "runtime":
+        native = replace(native, owner=replace(native.owner, runtime_id="other"))
+    else:
+        native = replace(native, endpoints={})
+    result = runtime.OwnedAdapter().send(SendRequest(native, "one", 1, native.owner))
+    assert result.status == DeliveryStatus.UNCERTAIN and not live.calls
+
+
+def _lock_paths(native):
+    directory = read_context.home(native) / "thread-writer-locks"
+    directory.mkdir(exist_ok=True)
+    paths = directory / ".coordination.lock", directory / (native.session_id + ".lock")
+    for path in paths:
+        path.touch()
+    return paths
+
+
+def _holder(processes, path):
+    child = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            "import fcntl,sys,time; f=open(sys.argv[1],'rb'); "
+            "fcntl.flock(f,fcntl.LOCK_EX); print('ready',flush=True); time.sleep(60)",
+            str(path),
+        ]
+    )
+    assert child.stdout.readline().strip() == b"ready"
+    return child
+
+
+def test_cold_import_without_lock_namespace_is_inactive_snapshot_without_creating_locks(
+    imported, monkeypatch
+):
+    monkeypatch.setattr(owned.registration, "_supported_platform", lambda: True)
+    home = read_context.home(imported)
+    assert not (home / "thread-writer-locks").exists()
+    result = runtime.OwnedAdapter().probe(ProbeRequest(imported, 1))
+    assert result.available is False and result.status == Activity.OFFLINE
+    assert not (home / "thread-writer-locks").exists()
+
+
+def test_writer_namespace_probe_does_not_change_files_or_keep_flocks(imported, monkeypatch):
+    monkeypatch.setattr(owned.registration, "_supported_platform", lambda: True)
+    paths = _lock_paths(imported)
+    before = [(path.stat().st_ino, path.stat().st_size, path.stat().st_mtime_ns) for path in paths]
+    assert runtime.writer_active(imported, Budget(1)) is False
+    assert before == [
+        (path.stat().st_ino, path.stat().st_size, path.stat().st_mtime_ns) for path in paths
+    ]
+    for path in paths:
+        with path.open("rb") as stream:
+            fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def test_other_python_process_holding_selected_sid_blocks_cold_launch(
+    imported, monkeypatch, processes
+):
+    monkeypatch.setattr(owned.registration, "_supported_platform", lambda: True)
+    coordinator, writer = _lock_paths(imported)
+    holder = _holder(processes, writer)
+    result = runtime.OwnedAdapter().probe(ProbeRequest(imported, 1))
+    assert result.available is True and result.status == Activity.BUSY and not result.safe_queue
+    holder.terminate()
+    holder.wait(timeout=1)
+    assert runtime.OwnedAdapter().probe(ProbeRequest(imported, 1)).available is False
+    assert coordinator.exists() and writer.exists()
+
+
+def test_busy_native_coordinator_is_unknown_with_bounded_no_wait(imported, monkeypatch, processes):
+    monkeypatch.setattr(owned.registration, "_supported_platform", lambda: True)
+    coordinator, _ = _lock_paths(imported)
+    _holder(processes, coordinator)
+    started = time.monotonic()
+    result = runtime.OwnedAdapter().probe(ProbeRequest(imported, 1))
+    assert result.available is None and result.status == Activity.UNKNOWN
+    assert time.monotonic() - started < 0.2
+
+
+def test_dead_owned_process_is_not_inactivity_when_native_writer_is_held(
+    native, monkeypatch, processes
+):
+    monkeypatch.setattr(owned.registration, "_supported_platform", lambda: True)
+    monkeypatch.setattr(runtime, "process_alive", lambda process: False)
+    _, writer = _lock_paths(native)
+    _holder(processes, writer)
+    result = runtime.OwnedAdapter().probe(ProbeRequest(native, 1))
+    assert result.available is True and not result.safe_queue
+
+
+def test_unknown_owned_process_does_not_fall_through_to_cold_probe(native, monkeypatch):
+    monkeypatch.setattr(runtime, "process_alive", lambda process: None)
+    monkeypatch.setattr(
+        storage, "read", lambda *args: pytest.fail("unknown process cannot fall through")
+    )
+    assert runtime.OwnedAdapter().probe(ProbeRequest(native, 1)).available is None
+
+
+@pytest.mark.parametrize("kind", ["writer-symlink", "coordinator-symlink", "incomplete"])
+def test_invalid_lock_namespace_is_unknown_not_repaired(imported, monkeypatch, kind):
+    monkeypatch.setattr(owned.registration, "_supported_platform", lambda: True)
+    coordinator, writer = _lock_paths(imported)
+    if kind == "incomplete":
+        coordinator.unlink()
+    else:
+        victim = writer if kind == "writer-symlink" else coordinator
+        victim.unlink()
+        victim.symlink_to(imported.history_path)
+    before = sorted(str(path) for path in coordinator.parent.iterdir())
+    assert runtime.OwnedAdapter().probe(ProbeRequest(imported, 1)).available is None
+    assert before == sorted(str(path) for path in coordinator.parent.iterdir())
+
+
+def test_captured_history_routing_ignores_later_wrong_home_and_requires_context(
+    imported, workspace, monkeypatch
+):
+    monkeypatch.setenv("CODEX_HOME", str(workspace.root / "wrong-home"))
+    result = runtime.OwnedAdapter().read_history(ReadHistoryRequest(imported, 1))
+    assert result.session.history_path == imported.history_path
+    with pytest.raises(HistoryConflict, match="origin is missing"):
+        runtime.OwnedAdapter().read_history(
+            ReadHistoryRequest(replace(imported, history_context=None), 1)
+        )
+    assert (
+        runtime.OwnedAdapter()
+        .probe(ProbeRequest(replace(imported, history_context=None), 1))
+        .available
+        is None
+    )
+
+
+def test_private_runtime_does_not_enable_public_adapter_capabilities():
+    from git_harness.harnesses import HARNESSES
+
+    assert not runtime.OwnedAdapter().capabilities.supported
+    assert type(HARNESSES["codex"]) is runtime.Adapter
+    assert not HARNESSES["codex"].capabilities.supported

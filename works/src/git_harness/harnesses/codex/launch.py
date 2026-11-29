@@ -321,13 +321,14 @@ def main(arguments=None):
         if os.environ.get(registration.REGISTRATION) != str(path):
             raise api.APIError("Codex selected-file context differs")
         from .. import HARNESSES
+        from .runtime import OwnedAdapter
 
         return run(
             Target(path, cwd),
             cwd,
             dict(os.environ),
             session_id(requested) if requested else None,
-            HARNESSES,
+            {**HARNESSES, "codex": OwnedAdapter()},
         )
     except KeyboardInterrupt:
         return 130
