@@ -1091,3 +1091,9 @@ publication l7 list is not separatewriterlock proof; retain actualknownwriter
 checks. Alternatives: source-supported narrow fresh-import branch with positive
 backend observation, or honest unresolved boundary. No commonpolicy/store/API/
 productchange, nativeexecution or expanded universalproof requirement.
+
+Manager requests original reviewer SOURCE decision for exact fresh sealed projection
+plus bounded stable native sameSID publication/currentknownreference snapshot:
+live=>active, malformed/unknown=>unknown, no known replacement=>knownabsence for
+neverstartedcandidate. No sidecar-alonefalse/cache/globalcensus/newstore/API/common
+relaxation. See bounded follow-up concrete decision; await assessment before code.

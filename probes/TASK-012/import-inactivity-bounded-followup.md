@@ -59,3 +59,21 @@ bindings, to answer alternative1's concrete observation question. Existing l7
 barrel/listing is insufficient. No inference, native replay, arbitrary process
 census, security framework, callback store or extra negative marker is authorized
 by this note. Timebox further source work to the missing local observation.
+
+## Concrete manager-directed source decision
+
+Assess a readonly fresh-projection branch: exact captured home/layout/validated
+sidecar and sealed FULL prefix for freshSID, plus bounded stable native published
+matchingSID records and existing current known-reference/replacement checks.
+Live matching record => active. Malformed/foreign/changed/unknown => unknown.
+Exact stable snapshot with no matching replacement => known absence for a candidate
+which has never started a known backend. No dead backend is invented and no
+cached offline result survives native extension. No sidecar-only false, native
+list command/deletes/global census/store/API or common guard change.
+
+Original reviewer should trace this against FEATURE-005R5's known-reference rule,
+or name an actual supported concurrent writer case it misses. This is a SOURCE
+decision before implementation/native. Do not substitute universal writer proof
+or a hypothetical unrelated writer for an actual required reference. If the
+contract is materially insufficient, record that precise gap before an owner
+scope decision; no such policy exception is implemented.
