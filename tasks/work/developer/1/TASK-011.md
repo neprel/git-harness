@@ -879,3 +879,16 @@ is permitted only with isolated fakes and none of those accesses. This applies t
 all current/future work, including CHANGE-008. Existing current implementation
 checks are portable/fake-only; native composition has not started. Constraint
 recorded before acknowledgement; no host native test is planned or authorized.
+
+### CHANGE-008 durable context R1 review, reviewer/1
+
+b6a3cd4/5a49337 componentcorrectionrequired: retainedenrolledcontext compares
+RuntimeOwner/cwd butomits contextboot==enrollmentboot. Independentportable
+repro validwrongboot informercommittedslot isaccepted; approvedexactbootbinding
+requiresunknown. [Finding/repro](../../../../probes/TASK-011/durable-context-review/review.md).
+Independent2046Mac+2046LinuxARM/5nativeexcluded/pass/no warnings/branches
+85.8272-85.9684/Ruff/68packagebytes+isolatedwheelPASS, missingR1case. Narrow
+existingfieldconsistencyfix only/no framework. Originaldeveloper corrections
+priority/returntoreviewer1; task stayswork/priorhistorypreserved. Ownertestpolicy
+applied:nativeCodex/Claude ONLYLinuxDocker/privateunmountedstate/mockAPIs;
+reviewer native0/Macportablefakesonly/allruns+containerended.
