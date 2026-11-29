@@ -326,3 +326,13 @@ FEATURE-003 R3/008 R1 and proposes explicit standard bracket framing in one
 literal buffer with tmux -r; pinned tmux source proves byte preservation. Native
 receiver handling is NOT proved by conditional-p observation. No common change,
 new protocol claim or native run; send source option for manager/reviewer scope.
+
+### Explicit framing source choice, reviewer/1
+
+96b6b15 assessed: retained3.3a source supports storedexplicitbrackets+message
+through -r without-p asbyte-transportcandidate, preserving LF. Trace003R3/008R1
+valid; nonexistentformatfield isnotnormative. Receiverframing/noearlysubmit still
+unproved; preserveallactualowner/foreground/idle/exactpostpaste/Enter/control
+checks. [Assessment](../../../../probes/TASK-012/composer-review/review.md).
+AcceptSOURCEchoice inputonly; manager scopes focusedsource/fakes or concrete
+receiverobjective. No commonimplementation/native/capabilityclearance/taskaccept.

@@ -118,3 +118,26 @@ Original6dc report bytes/result remain unchanged and FAILED. No native replay or
 retroactive pass. No product/common guard/capability change is proposed/accepted.
 A replacement paste-state evidence mechanism remains unproved and requires manager
 scope before implementation; independent task work may continue. Native0 here.
+
+## Explicit framing source choice assessed:96b6b15
+
+The proposal traces FEATURE-003 R3 and FEATURE-008 R1 correctly. Retained tmux3.3a
+cmd-paste-buffer.c writes the stored buffer, substitutes LF with LF under -r and
+adds its own framing only with -p plus the internal paste bit. Thus a stored
+ESC[200~ + allowed message + ESC[201~ buffer using -r without -p is a concrete
+source-supported byte transport candidate. This is not an assertion of atomic
+writes, receiver interpretation or safe early-submit behavior.
+
+Accept as bounded source-choice input for manager scope. The nonexistent format
+field is not a new normative requirement. Keep existing real pre/post owner,
+foreground, idle/safe composer, control-character rejection, exact post-paste
+input and separate verified Enter requirements. ESC/control rejection prevents
+message contents from supplying an early terminator, but cannot prove the
+receiver honors framing. Existing conditional-p native observations do not
+establish explicit-frame receiver behavior; unknown cannot become safe.
+
+No product/common guard implementation, capability declaration or further native
+case is cleared here. Manager may scope focused source/fakes of this candidate;
+any receiver experiment needs a distinct concrete finite objective and preflight.
+No new parser/framework/daemon/version campaign or optional activation requirement
+is justified. Current task/caps unchanged; no checks/native processes were run.
