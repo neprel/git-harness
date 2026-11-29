@@ -761,3 +761,11 @@ Final helper-membership guard also refuses an unobserved PID with null birth;
 46 offline fakes pass. No execution of cleared27fa263 occurred; its exact controller
 freeze is superseded for source review. Same runtime/wheel/image/provider/timer and
 fixed budgets; new exact source/readiness must precede the conditional ONE case.
+
+Membership delta7aee3b4 native-zero readiness passes
+owned-installed-native0-membership-r1 (controller
+b1b35c22b5b92ee7704d6f9ddbe99811ca405c10d182b718643be0337729346f,
+unchanged81 runtime/wheel/driver/probe/wire/image, attempts0/removal0).
+The newly approved second Core case is NOT STARTED (actual attempts0). Cleared
+27fa263 snapshot remains preserved; first failed2c34751 is the only actual Core
+case so far. Request original-reviewer minimal DELTA clearance, no new scope.
