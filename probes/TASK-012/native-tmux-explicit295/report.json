@@ -1,0 +1,282 @@
+{
+  "audited_root_invocations": 1,
+  "scope": "one TUI, explicit raw framed ASCII/Unicode observations, zero model calls; no adapter acceptance",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.295",
+    "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+    "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "session_id": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+  "test_user_gateway_settings": {
+    "forceLoginMethod": "gateway",
+    "forceLoginGatewayUrl": "http://127.0.0.1:39133",
+    "scope": "private user settings only; no auth/onboarding state"
+  },
+  "print": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 0,
+  "local_head_requests": [],
+  "all_http": [],
+  "onboarding": {
+    "scope": "terminal observations only",
+    "actions": [
+      "normal-theme",
+      "select-private-dummy-key",
+      "confirm-private-dummy-key",
+      "normal-security-notes",
+      "select-generated-workspace-trust",
+      "confirm-generated-workspace-trust",
+      "type-without-submit",
+      "clear-unsent-ascii",
+      "bracketed-paste-without-submit",
+      "clear-unsent-multiline",
+      "type-native-exit",
+      "submit-native-exit"
+    ],
+    "snapshots": {
+      "empty": {
+        "elapsed": 2.639359914988745,
+        "text": "\n  \u2590\u2588\u2588\u2588\u2588    Claude Code v2.1.295\n  \u2590\u2588\u2588\u2588\u2588    Haiku 4.5 \u00b7 API Usage Billing\n  \u259d\u259d\u2581\u259d\u259d    /tmp/first-claude/work\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                     tmux detected \u00b7 scroll with PgUp/PgDn \u00b7 or add 'set -g mouse on' to ~/.tmux.conf for wheel scroll\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f8 manual mode on \u00b7 ? for shortcuts \u00b7 \u2190 for agents\n",
+        "fields": [
+          "33",
+          "0",
+          "0",
+          "",
+          "2",
+          "37",
+          "120",
+          "40",
+          "",
+          "32"
+        ],
+        "native": {
+          "pid": 33,
+          "sessionId": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+          "cwd": "/tmp/first-claude/work",
+          "status": "idle",
+          "procStart": "33401590",
+          "pidDomain": "linux::pid:[4026532622]",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli"
+        }
+      },
+      "typed-ascii": {
+        "elapsed": 3.081745688978117,
+        "text": "\n           Claude Code v2.1.295\n \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Haiku 4.5 \u00b7 API Usage Billing\n~\u259c\u2588\u2588\u2588\u2588\u2588\u2588~  /tmp/first-claude/work\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                     tmux detected \u00b7 scroll with PgUp/PgDn \u00b7 or add 'set -g mouse on' to ~/.tmux.conf for wheel scroll\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0TASK012_UNSENT\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f8 manual mode on\n",
+        "fields": [
+          "33",
+          "0",
+          "0",
+          "",
+          "16",
+          "37",
+          "120",
+          "40",
+          "",
+          "32"
+        ],
+        "native": {
+          "pid": 33,
+          "sessionId": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+          "cwd": "/tmp/first-claude/work",
+          "status": "idle",
+          "procStart": "33401590",
+          "pidDomain": "linux::pid:[4026532622]",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli"
+        }
+      },
+      "after-clear-ascii": {
+        "elapsed": 3.5108329340000637,
+        "text": "\n \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.295\n\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing\n \u259d\u259d   \u259d\u259d   /tmp/first-claude/work\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                     tmux detected \u00b7 scroll with PgUp/PgDn \u00b7 or add 'set -g mouse on' to ~/.tmux.conf for wheel scroll\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  Press Ctrl-C again to exit\n",
+        "fields": [
+          "33",
+          "0",
+          "0",
+          "",
+          "2",
+          "37",
+          "120",
+          "40",
+          "",
+          "32"
+        ],
+        "native": {
+          "pid": 33,
+          "sessionId": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+          "cwd": "/tmp/first-claude/work",
+          "status": "idle",
+          "procStart": "33401590",
+          "pidDomain": "linux::pid:[4026532622]",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli"
+        }
+      },
+      "pasted-unicode-multiline": {
+        "elapsed": 3.9662430720054545,
+        "text": "\n \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.295\n\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing\n \u259d\u259d   \u259d\u259d   /tmp/first-claude/work\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                     tmux detected \u00b7 scroll with PgUp/PgDn \u00b7 or add 'set -g mouse on' to ~/.tmux.conf for wheel scroll\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0TASK012_UNSENT_\u4e16\u754c\n  second line\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f8 manual mode on\n",
+        "fields": [
+          "33",
+          "0",
+          "0",
+          "",
+          "13",
+          "37",
+          "120",
+          "40",
+          "",
+          "32"
+        ],
+        "native": {
+          "pid": 33,
+          "sessionId": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+          "cwd": "/tmp/first-claude/work",
+          "status": "idle",
+          "procStart": "33401590",
+          "pidDomain": "linux::pid:[4026532622]",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli"
+        }
+      },
+      "after-clear-multiline": {
+        "elapsed": 4.396746936021373,
+        "text": "\n \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.295\n\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing\n \u259d\u259d   \u259d\u259d   /tmp/first-claude/work\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                     tmux detected \u00b7 scroll with PgUp/PgDn \u00b7 or add 'set -g mouse on' to ~/.tmux.conf for wheel scroll\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  Press Ctrl-C again to exit\n",
+        "fields": [
+          "33",
+          "0",
+          "0",
+          "",
+          "2",
+          "37",
+          "120",
+          "40",
+          "",
+          "32"
+        ],
+        "native": {
+          "pid": 33,
+          "sessionId": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+          "cwd": "/tmp/first-claude/work",
+          "status": "idle",
+          "procStart": "33401590",
+          "pidDomain": "linux::pid:[4026532622]",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli"
+        }
+      },
+      "native-exit-before-submit": {
+        "elapsed": 4.827534508018289,
+        "text": "\n \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.295\n\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing\n \u259d\u259d   \u259d\u259d   /tmp/first-claude/work\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  \u276f /exit                       Exit the CLI\n    /context                    Visualize current context usage as a colored grid\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0/exit\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f8 manual mode on\n",
+        "fields": [
+          "33",
+          "0",
+          "0",
+          "",
+          "7",
+          "37",
+          "120",
+          "40",
+          "",
+          "32"
+        ],
+        "native": {
+          "pid": 33,
+          "sessionId": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+          "cwd": "/tmp/first-claude/work",
+          "status": "idle",
+          "procStart": "33401590",
+          "pidDomain": "linux::pid:[4026532622]",
+          "version": "2.1.295",
+          "kind": "interactive",
+          "entrypoint": "cli"
+        }
+      }
+    },
+    "forced_cleanup": false,
+    "frames": [
+      {
+        "label": "type-without-submit",
+        "utf8_hex": "1b5b3230307e5441534b3031325f554e53454e541b5b3230317e",
+        "sha256": "f2cf3086e3b90c2269f49609390a015e247af35b2a06e7161c5478642c35e321"
+      },
+      {
+        "label": "bracketed-paste-without-submit",
+        "utf8_hex": "1b5b3230307e5441534b3031325f554e53454e545fe4b896e7958c0a7365636f6e64206c696e651b5b3230317e",
+        "sha256": "1cf2152c29f716f23a637a7f932cc7b9502874fa09296b5d794ae6639c5879e6"
+      }
+    ],
+    "native_exit_observed": true,
+    "native_exit_status": "0",
+    "result": "observed",
+    "last_screen": {
+      "elapsed": 4.982755706994794,
+      "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPane is dead (status 0, Sun Nov 29 12:11:35 2026)\n",
+      "fields": [
+        "33",
+        "1",
+        "0",
+        "",
+        "0",
+        "39",
+        "120",
+        "40",
+        "0",
+        "32"
+      ],
+      "native": null
+    },
+    "known_children": {
+      "native": [
+        33,
+        "33401590"
+      ],
+      "tmux": [
+        32,
+        "33401589"
+      ]
+    },
+    "known_remaining": []
+  },
+  "hook_events": [
+    {
+      "session_id": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6e15b17e-d135-4be4-aacf-f871e054ca1e.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "hook_event_name": "SessionStart",
+      "source": "startup",
+      "model": "claude-haiku-4-5-20251001"
+    },
+    {
+      "session_id": "6e15b17e-d135-4be4-aacf-f871e054ca1e",
+      "transcript_path": "/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/6e15b17e-d135-4be4-aacf-f871e054ca1e.jsonl",
+      "cwd": "/tmp/first-claude/work",
+      "prompt_id": "310248d1-30e6-4081-ad67-90b6eee358d8",
+      "hook_event_name": "SessionEnd",
+      "reason": "prompt_input_exit"
+    }
+  ],
+  "screen_snapshots": 6,
+  "result": "passed",
+  "proxy_requests": [],
+  "proxy_thread_stopped": true
+}

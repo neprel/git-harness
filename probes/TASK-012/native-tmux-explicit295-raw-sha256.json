@@ -1,0 +1,14 @@
+{
+  "report.json": "87245a7f6de9decd430c18b7da237009ff9e949e5fdecadb72af322e229b8cca",
+  "driver.stdout": "87245a7f6de9decd430c18b7da237009ff9e949e5fdecadb72af322e229b8cca",
+  "native-hooks.jsonl": "8d845a6efe2020dd2e8c4d4d8110a7767fc377c31145c09132b233b573d2f2d8",
+  "tmux-screens.jsonl": "893b0f6cd588c0583a267853098f5188ba41f32ed66c029f069f434cf98d3eba",
+  "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "provider-requests.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "commands.json": "59682d6758509c9a7bea7c435a60c17f7225a2c69c26f1af1170273017e73338",
+  "tui-controller.json": "b4336d33fb32babd5eb6b2a25123d95cbcca87911d3bff4c23ca3f15888c78d3",
+  "print.trace": "53431105b9b380d00ad5fc257c37b523250ea81d54465af951c5fbbdbf7b4d4f",
+  "driver.json": "b200c979c1574f1d701c3bd4a4b9b717e7f8effa816c048d5302a82bcc290c16",
+  "print.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "print.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

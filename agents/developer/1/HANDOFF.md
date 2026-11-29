@@ -1857,3 +1857,10 @@ Exactfixedrenderedrows/cursor guards.16fakesPASS/audit-HTTP-HEAD ASTsame/current
 controllerembeddedexact. tmux-explicit-preflight.md/source-binding.json. Need
 originalreviewer EXACTpreflight+manager concreteONEscope before newnativeobjective.
 Product/common/caps unchanged; prior6dc nativeFAILEDqualified2e0b1c1 retained.
+
+TASK012 ONEexplicitreceiver casee452/70b3cfc PASS capsule/driver0: two exactstored
+frames/renderedrows+cursors/sixstates/HTTP[]/nativeexit0/forcedfalse/knownremaining[]/
+copy0beforerm0. probes/TASK-012/tmux-explicit-native-findings.md +12rawSHA.
+FeasibilityONLY; noatomicity/approval/busy/race/fullCore/delivery/common/capsclaim.
+Return originalreviewer thenmanager concreteimplementationscope; no extranative.
+Old6dc conditionalattempt staysFAILEDqualified2e0b1c1, allsource/raw preserved.

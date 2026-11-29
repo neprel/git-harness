@@ -358,3 +358,13 @@ ONLY manager-conditional ONEfresh295/sixstates/twoexplicitframes/0modelPOST/
 no probeEnter/32-40-120/image456/capsule7f62c8f7/controller31c3c4af cleared.
 Returnanyrawoutcome/copy-rmcleanup/no retry/newscope/commonproduct/supportclaim.
 Receiverbehavior notyetproved; prior6dcFAILED preserved/reviewer native0.
+
+### Explicit frame receiver observation, developer/1
+
+ONE authorizede452063/70b3cfc receiver case PASS (capsule/driver0). Exact stored
+ASCII+Unicode multiline frame bytes and rendered rows/cursors verified; six
+states,0HTTP/POST, normal nativeexit0, no forced/known remaining; copy0 before rm0.
+[Evidence and limits](../../../../probes/TASK-012/tmux-explicit-native-findings.md).
+Fixed receiver feasibility only; no atomicity/delivery/common implementation or
+support claim. Return original reviewer before manager's next implementation
+scope. Earlier6dc failed capsule remains unchanged; no additional native run.
