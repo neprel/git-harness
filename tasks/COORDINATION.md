@@ -22,6 +22,15 @@ owner approval is pending, so the current four-harness matrix is unchanged.
 TASK-014 remains the sole active implementation. Existing acceptance/archives and
 review history remain intact. No product changes or native experiments in this audit.
 
+## TASK-014 same-B zero-request reconciliation execution
+
+Reviewer accepted source8942c82 Pi-only former-origin correction and exactc9ca958
+preflight:44fakes/8hashes/20unchanged B inputs/91package files. Manager authorizes
+one reconcile-b-native-result with wheel3b31: resume the same B, zero HTTP/model
+calls, no new turn/timer/SID/A replay. Actual Core reconciles existing suffix and
+checks source/no-op/normal finalization. Preserve cold guards/checkpoints and all
+prior failures. No automatic retry or task/capability acceptance is implied.
+
 ## TASK-014 corrected B identity single execution
 
 Prior B case confirmed Core restore/reuse but failed before TUI on driver A-cwd
