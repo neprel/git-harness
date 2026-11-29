@@ -1,0 +1,5 @@
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=44, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=46, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=45, si_uid=0, si_status=0, si_utime=10 /* 0.10 s */, si_stime=1 /* 0.01 s */} ---
+47    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=48, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=47, si_uid=0, si_status=0, si_utime=7 /* 0.07 s */, si_stime=1 /* 0.01 s */} ---

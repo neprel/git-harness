@@ -33,6 +33,20 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+ONE remaining-b-native-result invocation FAILED before B launch/0HTTP. Actual
+Core ended/probe/coldread/restorefreshB/reuse passed. Driver retained A cwd while
+B checkpoint uses selected cwd; identity guard correctly refused. Evidence and
+source-only diagnosis: probes/TASK-014/remaining-b-result.md. Export0/removaltrue;
+no retry/native scope remains. Product/wheel/caps unchanged;014incomplete/018open.
+
+NOW exact3d48cfa/9d8a2ea remainingB preflight independently PASS; manager
+explicitly ONE remaining-b-native-result invocation authorized. Frozen8hashes/
+15unchangedAfiles/samepaths/wheel9f/2eda79b.1interactiveB/max1fixedMAIN3/zeroAUX/
+no timer/noAreplay/privateLinuxDocker. ActualCore guards proveended/coldread/
+restore/reuse; unknownfails/no metadatarewrite. Exportsuccess/partial+cleanup,
+no autoretry/extraNative/paid; originalreviewerresultnext, no caps/task acceptance.
+
+
 LATEST originalreviewer acceptsqualifiedA observations in partial-A-review.md;
 overallr2 stillFAIL atdriver0.4echo. Managerauthorizes prepareonlyremaining1B/
 1fixedMAIN3/zeroAUX/no timer usingunchangedexportedA/samepaths. New remaining-b-

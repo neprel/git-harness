@@ -1,0 +1,72 @@
+{
+  "220a38673c7a5048e1ee5c7f705adbbdc2e5cc0133f0911b40202391c4b526cc": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "pi": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "model-dolphin-khb7",
+          "harness": "pi",
+          "pi": {
+            "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+            "socket": "/tmp/gh-pi-GCQ0td/native.sock"
+          }
+        },
+        "history_context": "{\"agent_directory\":\"/tmp/task014-installed/home/.pi/agent\",\"backend\":{\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\",\"process\":{\"created_at\":1795985350.31,\"pid\":45}},\"client_version\":\"0.80.6\",\"harness\":\"pi\",\"launch_directory\":\"/tmp/task014-installed/work\",\"session_directory\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work--\",\"session_file\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work--/2026-11-29T20-49-10-992Z_01a22911-a14f-73b6-9a01-05d1ead7d9c5.jsonl\",\"session_id\":\"01a22911-a14f-73b6-9a01-05d1ead7d9c5\",\"version\":1}",
+        "launch_directory": "/tmp/task014-installed/work",
+        "owner": {
+          "agent_id": "model-dolphin-khb7",
+          "process": {
+            "created_at": 1795985350.31,
+            "pid": 45
+          },
+          "runtime_id": "pi:01a22911-a14f-73b6-9a01-05d1ead7d9c5"
+        },
+        "target": "/tmp/task014-installed/work/selected/agent.json"
+      }
+    },
+    "owner": {
+      "agent_id": "model-dolphin-khb7",
+      "process": {
+        "created_at": 1795985350.31,
+        "pid": 45
+      },
+      "runtime_id": "pi:01a22911-a14f-73b6-9a01-05d1ead7d9c5"
+    }
+  },
+  "db3c0d84bc25f906fd258c0a46a7cc702511e548dc6a0f328de5899c316eb8d2": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "pi": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "model-dolphin-khb7",
+          "harness": "pi",
+          "pi": {
+            "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+            "socket": "/tmp/gh-pi-cW2Crd/native.sock"
+          }
+        },
+        "history_context": "{\"agent_directory\":\"/tmp/task014-installed/home/.pi/agent\",\"backend\":{\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\",\"process\":{\"created_at\":1795985350.31,\"pid\":45}},\"client_version\":\"0.80.6\",\"harness\":\"pi\",\"launch_directory\":\"/tmp/task014-installed/work\",\"session_directory\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work--\",\"session_file\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work--/2026-11-29T20-49-10-992Z_01a22911-a14f-73b6-9a01-05d1ead7d9c5.jsonl\",\"session_id\":\"01a22911-a14f-73b6-9a01-05d1ead7d9c5\",\"version\":1}",
+        "launch_directory": "/tmp/task014-installed/work",
+        "owner": {
+          "agent_id": "model-dolphin-khb7",
+          "process": {
+            "created_at": 1795985350.31,
+            "pid": 45
+          },
+          "runtime_id": "pi:01a22911-a14f-73b6-9a01-05d1ead7d9c5"
+        },
+        "target": "/tmp/task014-installed/work/selected/agent.json"
+      }
+    },
+    "owner": {
+      "agent_id": "model-dolphin-khb7",
+      "process": {
+        "created_at": 1795985350.31,
+        "pid": 45
+      },
+      "runtime_id": "pi:01a22911-a14f-73b6-9a01-05d1ead7d9c5"
+    }
+  }
+}
