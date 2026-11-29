@@ -1758,3 +1758,10 @@ metadata/docs updated after10bfed6; runtimeguards/bodiesunchanged.164focusedPASS
 6.76/Ruffformatcompile/native0. Details closure-implementation.md/parity.json.
 Freeze thenfullMac/Linux/build/73packagegates andWHOLETASK originalreviewer;
 noNativeReplayneeded/authorized, tasknotaccepted/008018open/allfailureskept.
+
+ClosureAA fullMac2232PASS75.28s/6nativeexcluded. LinuxAA2231pass1obsolete
+privateinheritedcapsassertfail/6excluded80.77s retained. Correctedtesttoinherit
+publicmetadata(notCONFIGURE-only), no runtimechange; relevantfocusedrerun.
+Format-only7d531f4 added2blanklines/AAASTsame; package73/12modules/29dist
+2ae9wheel PASS, initialformatfailurekept. NeedcorrectedLinuxfull/currentSdist
+gatesbeforewholeTaskreview. NoNativeReplay; source10bf evidence unchanged.

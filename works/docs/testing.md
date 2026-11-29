@@ -122,8 +122,7 @@ environments before native client lookup. Invoke the existing adapter suite insi
 that container with `--suite adapter --client codex` and its provisioned manifest.
 The current-environment suite retains PTY/controller/trace diagnostics but does not
 install the probe-only Python exception observer or claim private exception capture.
-No additional native replay is needed solely to move the reviewed oracle into the
-repository. Hosted Docker/architecture verification remains a separate release gate.
+Hosted Docker/architecture verification remains a separate release gate.
 
 After provisioning, select the mapped adapter cases from `works/` under the same
 confinement:
