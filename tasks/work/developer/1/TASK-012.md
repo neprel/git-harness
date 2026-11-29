@@ -1276,3 +1276,13 @@ copy0BEFORErm0 pass. [Independent acceptance](../../../../probes/TASK-012/import
 R1 SOURCE+finite nativeviability boundary CLOSED. FullTASK012 stillinwork pending
 final currentruntimegate/caps/docs/package submission/review; allroute015/018/allOS
 notimplied. Failedimport+fourordinaryfailures preserved; no reviewer native/replay.
+
+### Native import evidence accepted; final source composition
+
+Original reviewer6cce06f accepts finite actualIMPORTe915981; ordinary6787599 and
+R1source2c450df remainaccepted. Finalsourcec8f219a promotes currentpackage importgate/
+exactscope metadata/docs/requirementmap; sourceAST/observer/classifier/wire bindings
+verified.48focused/Ruff209/nativecollection2 pass native0. [Closure scope](../../../../probes/TASK-012/final-claude-closure.md).
+Fullportable/package gates running before atomic original-reviewer submission.
+Partialnative matrix unsupportedadmission/queue/nested/routes/018 remain explicit;
+no completednative replay or whole-task selfapproval. Ownerfiles untouched.
