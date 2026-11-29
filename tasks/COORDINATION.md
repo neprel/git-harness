@@ -90,20 +90,15 @@ whole-task acceptance remain required; TASK-018/routes/release stay open.
 
 ## Current work
 
-TASK-014 Pi is the sole active implementation. Owner approved CHANGE-009's
-optional exact registration-path probe selector on2026-11-29; implementation and
-independent acceptance are pending. Owner clarified one configured registration
-per target folder; R1 based on multiple sibling files is withdrawn and not
-authorized. Base Probe-only approval stands; names use GIT_HARNESS_DIR/FILE.
-TASK-025 Claude shutdown-history correction
-is independently accepted at37beb40, preserving TASK-012 acceptance history.
-TASK-012 Claude is accepted
-at393a61a for Linux aarch64 Claude2.1.295. TASK-011 Codex is accepted
-at cb2ca37 for Linux aarch64 Codex0.165.0. TASK-006 watcher is accepted
-atbfedb37 (submission2b23aa4). TASK-013 Linux OpenCode
-integration is independently accepted atf2a070c (submission8e5f8e0).
-TASK-023 and TASK-024 are independently accepted. Other assigned tasks are
-unfinished checkpoints, not parallel active implementations.
+TASK-014 is independently accepted434aad5 (submissionc5b61e8/productabb68c5),
+Linux ARM Pi0.80.6 seven capabilities with truthful UNCERTAIN SEND.
+CHANGE-004/009 are synchronized and archived; withdrawn009 R1 stays unimplemented.
+TASK-027 is the sole active developer work, source-only investigation of the
+owner-required Claude Channels primary route. No native/model execution or new
+interface/dependency/infrastructure is authorized by that assignment.
+TASK-026 remains unassigned pending CHANGE-010 owner approval.
+TASK-015 awaits TASK-027; twelve routes remain current. TASK-018 and release remain open.
+Earlier execution-scope entries above are historical, consumed authorizations.
 
 | Task | State | Next step |
 |---|---|---|
@@ -113,17 +108,17 @@ unfinished checkpoints, not parallel active implementations.
 | TASK-011 | Accepted cb2ca37 | Full composition, reusable tests and final package verified; CHANGE-008 synchronized and archived |
 | TASK-012 | Accepted393a61a | Ordinary and import Core paths, current tests and final package verified for Linux ARM2.1.295 |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
-| TASK-014 | Active | Implement owner-approved CHANGE-009 selection context and Pi integration; no unsupported native claims |
+| TASK-014 | Accepted434aad5 | Linux ARM0.80.6; all prior failures and scoped native evidence preserved |
+| TASK-027 | Active source-only | Verify official Claude Channels/current TUI/mock route; report material deltas before code |
 | TASK-025 | Accepted37beb40 | Captured Environment normalized; actual unsynced-suffix append and package independently verified, no native replay |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
-TASK-011 and TASK-012 are in done/developer after final independent acceptance. Current reviewer thread:
+TASK-011, TASK-012 and TASK-014 are in done/developer after final independent acceptance. Current reviewer thread:
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. The replaced reviewer thread
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
 Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/012/013/017/019/023/024/025.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
-Current requirements plus approved CHANGE-004/009 apply; CHANGE-005/006/007/008 are
-synchronized and archived. CHANGE-004 remains pending its other native task.
+Current requirements apply; CHANGE-004/005/006/007/008/009 are synchronized and archived.
 Owner approved CHANGE-008 on2026-11-29: Codex run owns native app-server+TUI,
 native queue/original-receipt finalization and bounded captured origin in existing
 descriptor-keyed proof. TASK-011 implements and verifies it and is independently accepted; no new common
@@ -142,9 +137,9 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 1. Preserve TASK-013 acceptance and its Linux-only scope; do not rerun completed
    native scenarios without a concrete reason.
 2. Preserve accepted TASK-006 watcher behavior and evidence; no pending corrections.
-3. Complete TASK-014 using verified pinned Pi interfaces and mock APIs. Reuse
-   existing reference code and accepted shared services; keep unsupported paths explicit.
-   Preserve TASK-011/012 acceptance; no completed native replays without a new finding.
+3. Complete TASK-027 source-only protocol/feasibility assessment; report material
+   deltas before implementation. Preserve TASK-011/012/014 acceptance; no completed
+   native replays without a concrete unresolved requirement.
 4. Continue remaining adapter/integration/release work by task dependencies.
 
 ## Verification and release

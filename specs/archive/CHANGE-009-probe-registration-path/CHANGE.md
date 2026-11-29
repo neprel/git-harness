@@ -1,6 +1,6 @@
 # CHANGE-009: Pass the selected registration file to activity probes
 
-Status: owner-approved for the exact probe-selector delta; implementation and independent acceptance pending.
+Status: completed; accepted implementation synchronized into current specifications.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-014.
 Date: 2026-11-29.
 
@@ -201,3 +201,12 @@ approval must explicitly cover this narrow common write-request forwarding and
 Pi durable-origin addition before implementation; generic current specifications
 are synchronized after accepted implementation as recorded above. No product
 edits, tests, native checks or new artifacts were added by this review.
+
+## Completion — manager/1, 2026-11-30
+
+TASK-014 independently accepted434aad5; related accepted TASK-013/023 history is
+preserved. Current FEATURE-002/003/006/010 and implementation plan are synchronized.
+The exact approved delta is complete; historical proposals, rejected findings and
+review records remain below their original headings. CHANGE-009 R1 remains withdrawn
+and unimplemented; no WriteHistoryRequest extension is authorized by completion.
+No broader native platform, route or release acceptance follows from archiving.

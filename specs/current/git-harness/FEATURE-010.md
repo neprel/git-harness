@@ -7,6 +7,33 @@ Use project-local .pi/extensions/git-harness.ts. Verify extension discovery at a
 ## R2 - Acceptance
 
 Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Fail closed when identity, liveness or delivery safety cannot be established. Document unsupported features; do not advertise unverified behavior.
+### Accepted implementation scope
+
+TASK-014 is independently accepted434aad5, submissionc5b61e8/productabb68c5,
+for Pi0.80.6 on Linux ARM. All seven common capabilities are declared only on the
+verified platform. The configured ordinary TUI and Core run operate on the actual
+native conversation. Other platforms and safe tmux submission are unverified.
+
+Native sendUserMessage is asynchronous/void. Successful local invocation returns
+UNCERTAIN (exit5), never a fabricated acceptance receipt, and forbids automatic
+retry or fallback. Actual idle/busy receiving turns are verified with fixed mocks.
+Same-SID reload preserves owner/label/workers and replaces its owned endpoint;
+this does not authorize different-SID live replacement by optional activation.
+
+Native import, receiving prior context/new turn, canonical suffix/source/no-op
+reconciliation, original-owner normal shutdown and final cursor are independently
+verified. Capture validated backend identity in Pi's existing opaque history
+context for required former-writer checks; absent legacy evidence stays unknown.
+Ownerless/unbound history reads may normalize their locator from fully validated
+unchanged captured origin; bound/current and other operations retain strict
+identity checks. Exact absent ended-source history can restore from canonical
+storage; endpoint loss alone is not missing history. Preserve all cursor/prefix,
+known replacement, optional probe-selection and configured-file association checks.
+
+Current-runtime reusable native tests are in works/tests/native/test_pi.py.
+Accepted evidence covers scoped adapter behavior, not the twelve cross-harness
+routes, hosted gates or release acceptance (TASK-015/018/016).
+
 ## R3 - Package boundary
 
 Implement the common Harness interface in harnesses/pi/adapter.py. Keep native discovery, probe, launch, delivery, history read/write and configuration inside this package. Include extension.ts and any required harness-specific helper resources in the same package. Use the common portable event model. Do not modify the common services to handle this harness. Verify that the wheel contains the resources and the configure method installs them at the native paths specified above.

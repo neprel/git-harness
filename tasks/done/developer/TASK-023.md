@@ -15,7 +15,7 @@ depends_on: ["TASK-003", "TASK-004", "TASK-005", "TASK-009", "TASK-022"]
 ## Authorization and objective
 
 Owner approved reviewed CHANGE-004 with “confirm, go”. Implement the neutral
-shared foundation in works/ under the [approved contract](../../../specs/changes/CHANGE-004-activation-ownership/CHANGE.md).
+shared foundation in works/ under the [approved contract](../../../specs/archive/CHANGE-004-activation-ownership/CHANGE.md).
 TASK-022 original negative assessments/revisions/readiness are preserved.
 One active implementation. TASK-011/012/013/014 remain incomplete at preserved
 checkpoints; they are not dependencies of this neutral foundation.

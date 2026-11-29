@@ -27,6 +27,15 @@ graph TD
   A22["TASK-022: Assess exact activation contract"]
   A23["TASK-023: Implement optional activation ownership contract"]
   A24["TASK-024: Clean orphan watcher and timer processes"]
+  A25["TASK-025: Correct Claude shutdown history environment"]
+  A27["TASK-027: Complete Claude Channels primary delivery"]
+  A12 --> A25
+  A4 --> A27
+  A10 --> A27
+  A12 --> A27
+  A17 --> A27
+  A25 --> A27
+  A27 --> A15
   A3 --> A24
   A5 --> A24
   A23 --> A24
@@ -98,10 +107,11 @@ common foundation. TASK-013 is independently accepted for Linux OpenCode2.0.23;
 CHANGE-006/007 are synchronized and archived. TASK-006 is independently accepted;
 TASK-011 is independently accepted for pinned Linux ARM Codex0.165.0;
 CHANGE-008 is synchronized and archived. TASK-012 is independently accepted
-for pinned Linux ARM Claude2.1.295. TASK-014 is active; its recorded unfinished
-scope remains. Native capability claims
+for pinned Linux ARM Claude2.1.295. TASK-014 is independently accepted434aad5 for Linux ARM Pi0.80.6.
+TASK-027 is active source-only work for the owner-required Claude Channels primary
+path; accepted TASK-012 covers tmux fallback, not completion of that path. Native capability claims
 remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
-is in FEATURE-004 and TASK-006; that policy blocker is resolved. Remaining task
-dependencies in this graph and task metadata are unchanged.
+is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative; proposed Antigravity TASK-026 is blocked on
+CHANGE-010 approval, and adds no current route-matrix support.

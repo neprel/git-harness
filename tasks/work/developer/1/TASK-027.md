@@ -3,8 +3,8 @@ id: TASK-027
 title: Complete Claude Channels primary delivery to the existing TUI
 role: developer
 review_role: reviewer
-developer: null
-reviewer: null
+developer: developer/1
+reviewer: reviewer/1
 priority: 1
 specs: ["git-harness/FEATURE-003", "git-harness/FEATURE-006", "git-harness/FEATURE-008", "git-harness/FEATURE-011"]
 depends_on: ["TASK-004", "TASK-010", "TASK-012", "TASK-017", "TASK-025"]
@@ -55,3 +55,14 @@ by creating this task. Report a concrete design/interface conflict first.
 Use works/ for product work and probes/TASK-027/ for evidence after assignment.
 Record results and independent findings here. Source-only investigation can be
 scoped first; no permission/account changes or native experiment is implicit.
+
+## Assignment — manager/1, 2026-11-30
+
+TASK-014 is independently accepted434aad5. Assign developer/1 and original
+reviewer/1. First phase: source-only verification of the existing experimental
+Channels protocol, native enablement/current TUI route and mock feasibility.
+Use official documentation and retained source; do not execute Claude on host
+or start native/model tests in this phase. Report concrete design/interface or
+new dependency needs to manager before implementation. Reuse existing machinery;
+no generic broker/daemon/auth framework. This closes the owner's explicit primary
+delivery requirement, preserving accepted fallback/history.

@@ -12,7 +12,7 @@ depends_on: ["TASK-003", "TASK-009", "TASK-021"]
 
 # Assess exact activation ownership proposal
 
-Manager submits [CHANGE-004](../../../specs/changes/CHANGE-004-activation-ownership/CHANGE.md)
+Manager submits [CHANGE-004](../../../specs/archive/CHANGE-004-activation-ownership/CHANGE.md)
 for independent source/evidence-only design assessment. This is a substantial
 architecture/semantic decision proposal, not an owner clarification. Current
 specifications and existing common guards remain authoritative.

@@ -1,6 +1,6 @@
 # CHANGE-004: Exact activation ownership for long-lived native processes
 
-Status: owner-approved for scoped implementation; implementation and acceptance pending.
+Status: completed; accepted implementation synchronized into current specifications.
 Manager: manager/1. Assessment: TASK-022. Shared implementation: TASK-023. Native integration: TASK-013, TASK-014. Date: 2026-11-28.
 This approved change supplements current requirements only in its explicit scope.
 Current specifications will be synchronized after related tasks are accepted.
@@ -340,3 +340,10 @@ Manager assigns TASK-023 for the neutral common foundation first. Native
 integration resumes under TASK-013/TASK-014 after foundation acceptance and
 separate concrete scopes. Earlier negative/pending assessments describe the proposal review lifecycle;
 this explicit approval is the current authorization status.
+
+## Completion — manager/1, 2026-11-30
+
+TASK-014 independently accepted434aad5; related accepted TASK-013/023 history is
+preserved. Current FEATURE-002/003/006/010 and implementation plan are synchronized.
+The exact approved delta is complete; historical proposals, rejected findings and
+review records remain below their original headings. No broader native platform, route or release acceptance follows from archiving.
