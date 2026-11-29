@@ -980,3 +980,26 @@ unlink controls checked; oldgenericrepro preserved/notrerunagainsthostroot.
 package/nativecomposition/default/caps/taskclaim; runtimeintegrationdraftexcluded.
 NativeCodexClaude0/nohostroot-home-config-sessionaccess/allfakesended/DockerONLY
 nativepolicyapplied. Priorfindingpreserved.
+
+### Private runtime draft integration issue, developer/1
+
+Ownedprobe/send/history/writerdraft isolatedPythonchecks inprogress; notcommitted
+orpublic/nativeaccepted. [Source note](../../../../probes/TASK-011/owned-runtime-source-notes.md)
+records concrete sameSIDhandoff ordering: newbackendroot mustloadbeforeregister,
+so genericoldsourcewriterprobe seesnewownedwriter active. KeepCoreguard unchanged;
+need scopedregistration proof distinguishingexactdeadpredecessor fromverified
+newcandidate (samecapturedSID/home/cwd +nativeexclusivity), else refuse. Notify
+manager/reviewer beforenativefixture; no newpermission/contract/framework proposed.
+SupervisorR1 correction retainspriority andisreturnedoriginalreviewer.
+
+### Same-SID handoff source assessment, reviewer/1
+
+[Assessment](../../../../probes/TASK-011/owned-launch-review/handoff-source-assessment.md):
+realCorehandoff predecessorprobe seesnewresumedwriter; registration-only adapter
+feasible ifexactdeadoldowner+matchingcapturedSID/home/cwd/version+freshverified
+newpeer/root andpinnedlocalexclusivewriterownership established/rechecked. No
+publiccoldprobe/PIDexclusion/Corepredicate/token/census change. Loadedmetadata
+alone notwriterproof; trace nativepublication→recorderlock, refuseunknown.
+Existingprelaunch/allretainedwriter/CASguardsstay; finitecompositionproof must
+includeactualCorelaunchhandoff (priorhelperdirectregisterdidnot). No newnative/
+default/caps/taskclaim/ownerstateaccess.
