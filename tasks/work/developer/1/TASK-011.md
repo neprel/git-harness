@@ -1587,3 +1587,16 @@ supported; no productchange/inventedhistory/Bcoldsuccessclaim. Resume/import
 unreached. Newexactfreeze/preflight beforeONEmanagerconditionalcoherentfullrun;
 samebounds/NOrerunAalone/retry/budgetincrease. Reviewer nativeDocker0/old8faunknown;
 no runtime/task/008completionacceptance.
+
+### Exact B expectation fixture preflight passes, reviewer/1
+
+92724dd exactpreflightPASS; qualifiedb7evidence prerequisite acceptedeb6dd64.
+[Review](../../../../probes/TASK-011/owned-core-zero-turn-review/review.md).
+8hashes/embeddedAST/body+pathonlychange/unchanged9e-e54372bytes/14bootstrapGitSHA/
+real.pthhealthseparate verified; independent7exactblocknegativecontexts and
+19negative+6/6HTTP/historyscopePASS. OnlyBexactctx+specificmissingpath/indexConflict
+expectation replacesinvalidcoldsuccess; A/Bpriorguards andresume/import unchanged.
+ONEmanagerconditionalcoherentfullrun cleared same4views6USER12HTTP/95-103-120/
+27inside95/pins/privateDocker/observer/exports/copybeforerm. NotA-onlyrepeat/
+retry/newturn/API/productchange; returnanyresult. Reviewer nativeDocker0;
+no Bcoldrecovery/runtime/task/008completionacceptance/old8faattribution.
