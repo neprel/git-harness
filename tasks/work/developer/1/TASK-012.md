@@ -309,3 +309,13 @@ reports the shared prerequisite to manager. Corrected final list comparison and
 verified actual assertion offline against unchanged failed raw report;13 focused
 fakes pass. No native rerun or acceptance relabel. Current source binding is
 separate from executed f0297c9. Native evidence remains with original reviewer.
+
+### Source-only paste field/footer assessment, reviewer/1
+
+28e3814 accepted as source-only findings: three upstream3.3a SHA/bytes/Git/ISC
+verified; no exported bracket_paste_flag, pane_mode notapplicationpaste; -p
+conditional on nativeinternalbit. No alias/commonrelaxation justified.13independent
+fakesPASS including actualcorrectedfooter/raw0 +3negative; offlinebinding separate,
+original6dcFAILED rawbyteunchanged. [Review](../../../../probes/TASK-012/composer-review/review.md).
+No safeadmission/replacementmodeoracle/native replay/product/capability/taskaccept.
+Reviewer native0; manager scopes next work.

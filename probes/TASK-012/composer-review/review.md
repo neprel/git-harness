@@ -98,3 +98,23 @@ investigation should begin from source/version/documented tmux behavior before
 changing common code or proposing another native scenario. No new run, budget,
 product/support change or task acceptance is authorized by this assessment.
 Reviewer native/Docker0. Original failures/owner files/peer changes preserved.
+
+## Source-only field assessment and footer correction accepted:28e3814
+
+Independently verified three retained upstream3.3a source files against byte
+length/SHA and frozen Git; original ISC notices retained. format.c exports neither
+bracket_paste_flag nor MODE_BRACKETPASTE callback. pane_mode names a tmux window
+mode, not application bracketed paste. cmd-paste-buffer.c and tmux.1 confirm -p
+inserts delimiters only with the application's internal MODE_BRACKETPASTE bit.
+These facts support the empty-field limitation; they do not prove that native
+application bit was off. No format alias or guard relaxation is justified.
+Assessment here covers retained3.3a sources only, not unretained later-version
+spot checks. Keep shared safe transport unsupported on this evidence.
+
+Independent13 source fakes pass, including corrected actual final assertion on
+stored zero-request raw data and three nonzero/refused cases. Current source-only
+footer uses rejection-list[] correctly; separate offline source hashes verified.
+Original6dc report bytes/result remain unchanged and FAILED. No native replay or
+retroactive pass. No product/common guard/capability change is proposed/accepted.
+A replacement paste-state evidence mechanism remains unproved and requires manager
+scope before implementation; independent task work may continue. Native0 here.
