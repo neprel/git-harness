@@ -865,3 +865,14 @@ RetainfullTTY/diagnostics; any originalreceiptcleanup/finalizersync warning rema
 an explicitlimitation evenif latermanualpostquit sync succeeds. Separateactual
 observedshutdownstate fromunexposedhookcleanreply; do not invent acknowledgement.
 Concretefrozenpreflight stillpending; this addsno nativeexecution clearance.
+
+
+### Same-B zeroHTTP preflight accepted, reviewer/1
+
+PASS exactc9ca958/product8942c82/wheel3b31fbbd; independent44source/fakes,
+8hashes,20unchangedBarchive/trackedfiles and91Git/wheel/sdist runtimebytes verified.
+Coldcheckpointrefusal preserved; normalconfigure/actualSDK thenCoreexactA+2/
+sourceB/noop/normalquit/fullcursor/postquitnoop, no inventedhookack.
+[Review/raw](../../../../probes/TASK-014/native-preflight-review/reconcile-B-review.md).
+Manager separateONEsameBresume/zeroHTTP/no newturn/timer/newSID/Areplay required.
+No nativeexecution/capability/wholeacceptance/taskmove; reviewer product/native0.
