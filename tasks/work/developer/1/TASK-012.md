@@ -18,6 +18,9 @@ Product root: `works/`. Run product commands there. Store investigations in `pro
 
 Implement Claude discovery, hooks, verified transport or safe fallback, run and history conversion.
 
+Owner restriction2026-11-29: native Claude checks run only in Linux Docker under
+FEATURE-011 R7. Never invoke or modify host-installed Claude/local instance state.
+
 ## Acceptance criteria
 
 - [ ] Test startup/resume/clear/exit.

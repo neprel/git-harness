@@ -11,6 +11,9 @@ receipt finalization, optional codex.socket and exact six-field captured context
 slots in current descriptor-keyed proof. Implementation/acceptance pending.
 Developer/reviewer are to resume scoped work; no new framework or adapter method,
 no runtime session-migrate dependency, all inference replaced by local mocks.
+Owner restriction2026-11-29: native Codex/Claude verification only in Linux
+Docker; never invoke host clients or touch/mount their user settings/history.
+Current FEATURE-011 R7 and TASK-011/012 record this effective clarification.
 TASK-013 Linux OpenCode2.0.23 is independently
 accepted atf2a070c (submission8e5f8e0); task is in done/developer. Independent
 1679 portable checks and29 distribution checks pass; native qualification and

@@ -52,6 +52,11 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 
 ## Verification and release
 
+Owner restriction2026-11-29: native Codex and Claude checks use Linux Docker only,
+with private container HOME/config/state and local mock APIs. Do not invoke the
+owner's host clients or access/mount local instance configuration/history. See
+current FEATURE-011 R7. No local native version/help commands are an exception.
+
 Default portable tests require no native client, tmux, credentials, GPU or model. Native tests use pinned clients, fresh private homes and deterministic loopback providers, verified egress denial and connection auditing. No paid inference. Synthetic/version-only passes cannot replace native lifecycle/delivery/resume or all 12 migration routes. Preserve session-migrate MIT provenance. Keep runtime dependencies limited to the approved four packages.
 
 Hosted CI must pass Linux/macOS Python 3.11/3.12/3.13, lint, architecture/default/requirement tests, at least 85% branch coverage and clean distribution installs. Publishing uses exact tested artifacts, a separate OIDC job and owner-approved pypi environment. No release tags, publication or account-setting changes without explicit approval.

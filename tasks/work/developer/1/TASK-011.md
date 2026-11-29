@@ -18,6 +18,9 @@ Product root: `works/`. Run product commands there. Store investigations in `pro
 
 Implement Codex discovery, hooks, native send/check, run and history conversion.
 
+Owner restriction2026-11-29: native Codex checks run only in Linux Docker under
+FEATURE-011 R7. Never invoke or modify host-installed Codex/local instance state.
+
 ## Acceptance criteria
 
 - [ ] Exact version tests demonstrate supported lifecycle and native resume.

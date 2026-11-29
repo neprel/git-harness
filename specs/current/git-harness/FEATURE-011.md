@@ -31,6 +31,12 @@ Maintain a requirement-to-test map in `works/docs/testing.md`. Measure branch co
 
 ## R7 - Native acceptance without inference
 
+Owner clarification: execute native Codex and Claude verification only in Linux
+Docker containers with private HOME/configuration/state/workspace and mock APIs.
+Do not invoke the owner's host-installed clients, including version/help checks,
+or access/mount their local instance settings, sessions or credentials. Portable
+tests using fakes do not authorize access to actual local clients or user state.
+
 Use the MIT-licensed session-migrate test provider and synthetic fixture techniques as source references. Inspect tests/offline_provider.py and native test scripts at the reviewed revision. Reuse only required code and retain notices. Keep the provider under `works/tests/support/`. Do not include it in the runtime package.
 
 Run actual pinned harness executables against a deterministic loopback HTTP provider. Support the OpenAI Chat Completions and Responses protocols and Anthropic Messages protocol only as needed by the tested clients. Implement required streaming, tool-call, tool-result and terminal events. Return fixed responses. Record requests and verify the imported conversation reaches the receiving client, a new turn completes and native history can be read again. Use no model inference, real or simulated credentials for external services, or external provider requests. Dummy credentials are local test values only. Reject unexpected endpoints and requests. Add tests for provider errors, timeouts and malformed events.
