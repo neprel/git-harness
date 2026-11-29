@@ -1635,3 +1635,13 @@ probes/TASK-011/startup-readiness-verification.json. Newseparate readiness
 capsule/bootstrapNative0/19negative6+6callbackPASS; managerauthorizes ONE
 conditional same4views6USER12HTTP/95-103-120 afteroriginalreviewer source+exact
 newwheel preflight. NativeNOTRUN; oldfailuresretained/old8faunknown.
+
+ONEcorrectedreadinessfull3436017/77efdcb DONE/FAILED at0USER Bcoldread551:
+HistoryConflict no nativepath/exactindex. Astartup/4USER4ASSISTANT idleBUSYqueue/
+actualuncertainonce/8eventsenabledsync/normalCore0/coldcapturedhome PASS. Bnormal
+quit expectedCore5/corruptisolatedindex/originalworkerstop/Aunchanged PASS.
+2views4MAIN1TITLE; resume/importUNREACHED. All3exports/copy0/rm/audit/denials
+PASS/knownremaining[]/forced[]/privateexceptions[]. Evidence owned-core-readiness-
+result.json/findings.md/rawmanifest. Pinnedthread-processor1774 freshnoRollout
+untilfirstturn; nativeDBcopyonlyArow/rollout. Proposedfixtureonly expectedcoldB
+refusal+capturedctx intact insteadimpossibleread; NOproductchange/retry yet.

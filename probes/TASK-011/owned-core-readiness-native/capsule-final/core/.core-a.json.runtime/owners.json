@@ -1,0 +1,37 @@
+{
+  "d54f1b13db8b6edf4bfd69b9be3129ac0113bb76457c0b173aa8d0ce6c284548": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "fallacious-firefly-5air",
+          "codex": {
+            "session_id": "01a226bc-3322-7253-92ca-897bedb971f2",
+            "socket": "/tmp/gh-codex-r77gmwva/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a226bc-3322-7253-92ca-897bedb971f2\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "fallacious-firefly-5air",
+          "process": {
+            "created_at": 1795946196.79,
+            "pid": 55
+          },
+          "runtime_id": "codex:01a226bc-3322-7253-92ca-897bedb971f2"
+        },
+        "target": "/tmp/task011-owned/work/core-a.json"
+      }
+    },
+    "owner": {
+      "agent_id": "fallacious-firefly-5air",
+      "process": {
+        "created_at": 1795946196.79,
+        "pid": 55
+      },
+      "runtime_id": "codex:01a226bc-3322-7253-92ca-897bedb971f2"
+    }
+  }
+}

@@ -1554,3 +1554,13 @@ ONEmanagerconditionalfullrun cleared same4views6USER12HTTP/95-103-120/27inside95
 unchangedcontroller/observer/protocol/exporter/driver/pins/privateDocker/guards/
 finallyexports/copybeforerm. Returnanyresult/NOretry/newscenario/budgetincrease.
 Reviewer nativeDocker0; correctednative/runtime/task/008completionstillpending.
+
+ONEcorrectedreadinessfull3436017/77efdcb DONE/FAILED at0USER Bcoldread551:
+HistoryConflict no nativepath/exactindex. Astartup/4USER4ASSISTANT idleBUSYqueue/
+actualuncertainonce/8eventsenabledsync/normalCore0/coldcapturedhome PASS. Bnormal
+quit expectedCore5/corruptisolatedindex/originalworkerstop/Aunchanged PASS.
+2views4MAIN1TITLE; resume/importUNREACHED. All3exports/copy0/rm/audit/denials
+PASS/knownremaining[]/forced[]/privateexceptions[]. Evidence owned-core-readiness-
+result.json/findings.md/rawmanifest. Pinnedthread-processor1774 freshnoRollout
+untilfirstturn; nativeDBcopyonlyArow/rollout. Proposedfixtureonly expectedcoldB
+refusal+capturedctx intact insteadimpossibleread; NOproductchange/retry yet.

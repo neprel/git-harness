@@ -1,0 +1,8 @@
+{
+  "agent_id": "fallacious-firefly-5air",
+  "codex": {
+    "session_id": "01a226bc-3322-7253-92ca-897bedb971f2",
+    "socket": "/tmp/gh-codex-r77gmwva/control.sock"
+  },
+  "harness": "codex"
+}

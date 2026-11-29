@@ -1,0 +1,8 @@
+{
+  "agent_id": "amicable-birman-tyxt",
+  "codex": {
+    "session_id": "01a226bc-5f65-7943-b036-6f7eb3ae0b77",
+    "socket": "/tmp/gh-codex-met8hfcn/control.sock"
+  },
+  "harness": "codex"
+}

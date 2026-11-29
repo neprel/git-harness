@@ -1,0 +1,37 @@
+{
+  "f7ec16954443401fcfb328950b757af56529bb935d19ec89b0566d1a1e525317": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "amicable-birman-tyxt",
+          "codex": {
+            "session_id": "01a226bc-5f65-7943-b036-6f7eb3ae0b77",
+            "socket": "/tmp/gh-codex-met8hfcn/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work/failed-sync\",\"session_id\":\"01a226bc-5f65-7943-b036-6f7eb3ae0b77\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work/failed-sync",
+        "owner": {
+          "agent_id": "amicable-birman-tyxt",
+          "process": {
+            "created_at": 1795946208.29,
+            "pid": 165
+          },
+          "runtime_id": "codex:01a226bc-5f65-7943-b036-6f7eb3ae0b77"
+        },
+        "target": "/tmp/task011-owned/work/failed-sync/core-b.json"
+      }
+    },
+    "owner": {
+      "agent_id": "amicable-birman-tyxt",
+      "process": {
+        "created_at": 1795946208.29,
+        "pid": 165
+      },
+      "runtime_id": "codex:01a226bc-5f65-7943-b036-6f7eb3ae0b77"
+    }
+  }
+}
