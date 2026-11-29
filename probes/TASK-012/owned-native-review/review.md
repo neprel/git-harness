@@ -59,3 +59,39 @@ Correct source/fakes/new freeze before manager's conditional TWOviews/ONEUSER+
 ONEknownTITLE/2modelcalls/90-103-115/private456image case. No retry, budget increase,
 owner confirmation, common/product edit or import-success claim. Reviewer native/
 Docker0; owner files/peer changes/prior failures preserved.
+
+## Corrected exact preflight accepted:c3f5af4/readinessd087b7e
+
+R1/R2/R3 closed for this freeze. Only explicit fresh fixture creation omits -N;
+subsequent/cleanup operations retain no-start policy. Driver mandatory finally
+export precedes removal after success/nonzero/exec timeout, keeps partial native/
+export/removal output and independent failure statuses. Staging-only export is
+truthfully not applicable. Work deadline85s reserves cleanup through original90;
+no per-PID blocking waits, recorded known bound256 and unknown/remaining expiry
+fails with saved state.103audit/115exec unchanged; export/remove15s budgets are
+separate bounded forensic operations, not extra native execution allowance.
+
+Independent29 source/driver fakes PASS: creation/readonly argv, expired and128live
+identity cleanup, clipped socket cleanup, original request/CLI/onboarding guards,
+real timer owner/liveness refusal and10driver outcomes including combined native
+timeout+copyfailure. All source/driver hashes match committedc3f, compile, c1support
+archive exact, wire provenance exact; classify/admit/parser/HEAD/response ASTs
+unchanged from first freeze. New Native0readiness raw Git bytes/commands all0,
+installed exact81/runtime origin/native0/rm0 verified. No native replay by reviewer.
+
+Manager-authorized ONE nonfiring1h public timer added only in fresh phase, known
+PID/birth/original owner captured, normal helper finalizer must remove it before
+cold resume. No second timer/native turn. Evidence claims now separate unit raw
+bytes/prior receiver feasibility from this current actual common-path exact
+provider payload; no unobserved common raw-buffer capture claimed. Real timer
+stopping is now an explicit required assertion rather than empty-record inference.
+
+Clearance ONLY manager's single conditional TWOviews/ONEUSER+ONEknownTITLE/two
+model calls/onefreshtimer case, actual installed/public Core methods without
+registry/native-fact patches. Image456eb1/nativecfb9/c1source/wheel11a44981files;
+driver9bd50bb3/controllerfde0c3fd/probe3d468e3a/wirebb1cec11. Work85+cleanup5 total90,
+audit103/exec115. Ordinary private consent/default mode positive screen required;
+no new permission setting, no hostnative/client/state/paid inference. Preserve all
+HTTP/raw/metadata/trace/exits/copy-before-rm and truthful forced/known cleanup.
+Stop any outcome, no automatic retry/model/view/budget increase. Basic import
+inactivity remains open; no import-success/capability/whole task acceptance.
