@@ -101,6 +101,16 @@ because continuation indent2; concrete fixtureoracle defect, no recordedtracebac
 See native-owned-core295-cursor-findings.md. Originalreviewer qualification next;
 propose only testoracle fix. No native scope remains. Import/fulltask/capsOPEN.
 
+Latest actualCore native-owned-core295-resume-oracle PASSED finitecase after
+ad6194a/edc2e96 +managerONEscope. Freshdelivery/unsentbusyrefusals/2fixedrequests/
+sync2events/normalfreshCore0/timerstop/prefix, coldresume sameSID/newlabel/original
+home/native+canonicalhistory, cleardifferentSID/oldSIDunknownrefusal5/originallabel,
+normalresumeCore0/prefixsourceSID all pass. No forcedcleanup/known[]/copy0before
+rm0; auditdenials pass/observererrors[]/48screens49metadata109rawverified.
+See native-owned-core295-resume-oracle-findings.md. Originalreviewer assessment
+next; no native scope remains. Four earlierfailedbundles remainunchanged.
+R1freshimport inactivity/fulltask/capabilities/TASK018 remainOPEN.
+
 ## Historical handoff records
 
 Owner requires STOP after TASK-019 acceptance while the physical checkout is renamed. Do not resume TASK-003 or other implementation until owner supplies the new location and continuation instruction. Use repository-relative paths; do not rename this checkout yourself.

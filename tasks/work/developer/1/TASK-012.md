@@ -1053,3 +1053,16 @@ Manager conditional ONE samecase scope satisfied. Exact bindings rehashed before
 execution. Run once into native-owned-core295-resume-oracle with --execute-native,
 remaining clear/refusal/normalresume finalizer objectives and coherent preceding
 fresh path unchanged. Return any outcome to reviewer; no automatic retry.
+
+### Actual installed/Core finite case passed, developer/1
+
+ONE clearedad6194a run passes actual freshsafeinput/unsent&busyrefusals/Unicode
+commonmessage/exact2fixedrequests/sync2events/normalfreshCore0/timerstop/prefix.
+Coldresume sameSID/newlabel/capturedhome/exactnativehistory+canonicalprefix passes;
+clear changesSID, oldregisteredSID probe unsafeunknown/messageexit5, originallabel
+retained. NormalresumedCore0+prefix/sourceSID preserved. No forcedcleanup/known[],
+copy0 BEFOREremoval0; audit/denials pass, observererrors[].48screens/49metadata/
+109rawhashes verified. [Qualified results/raw manifest](../../../../probes/TASK-012/native-owned-core295-resume-oracle-findings.md).
+Original reviewer evidence assessment requested. No further native scope. R1fresh
+commonimport inactivity/fulltask/capabilities/TASK-018 remain open; four failures
+preserved unchanged. Do not treat this partial task evidence as full acceptance.
