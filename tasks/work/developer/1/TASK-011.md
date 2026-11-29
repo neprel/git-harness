@@ -1126,3 +1126,13 @@ New candidate writer/peer/root/Core handoff/CAS requirements remain unchanged.
 Original reviewer source assessment requested; full candidate checks/build/package
 and exact installed-wheel Docker composition preflight follow. Prior2178 matrix
 remains a2f225c; no native/runtime capability/full-task acceptance claimed.
+
+### Core-facing candidate interim assessment, reviewer/1
+
+Exact3fb58ec source assessment finds no additional product defect; independent
+393Mac focused checks and Ruff pass. Linux392PASS/1FAIL independently reproduces
+stale empty-capabilities assertion (CONFIGURE is approved); original failure
+preserved. Narrow executor test correction pending exact revision/recheck.
+[Assessment/evidence](../../../../probes/TASK-011/candidate-review/review.md).
+Native0/private fakes/container removed/owner state untouched. No component
+verdict/full-task/native/default-support/matrix/package acceptance yet.
