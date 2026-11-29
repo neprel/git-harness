@@ -262,8 +262,29 @@ def main(arguments=None):
         sys.stdout.buffer.write(output)
         sys.stdout.buffer.flush()
         return 0
-    except (ValueError, TypeError, KeyError, OSError, RuntimeError, GitHarnessError, psutil.Error):
-        print(
-            "git-harness: Pi installed helper identity or operation is unverified", file=sys.stderr
-        )
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        OSError,
+        RuntimeError,
+        GitHarnessError,
+        psutil.Error,
+    ) as error:
+        # Fixed codes only: never print native payloads, argv, paths or exception
+        # details from the caller/OS into the TUI or a persisted diagnostic.
+        stage = {
+            "Pi native context fields differ": "native_context",
+            "Pi native interactive mode differs": "native_mode",
+            "Pi native parent identity differs": "native_parent",
+            "Pi native parent command differs": "native_command",
+            "Pi native extension selection is unverified": "native_route",
+            "Pi native interactive extension route is unverified": "native_route",
+            "Pi installed extension differs": "native_resource",
+            "Pi native parent changed": "native_changed",
+            "Pi native Node build differs": "native_build",
+            "Pi native CLI build differs": "native_build",
+            "Pi native modules differ from the verified build": "native_build",
+        }.get(str(error), "native_operation")
+        print("git-harness Pi helper unverified: " + stage, file=sys.stderr)
         return 1

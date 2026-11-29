@@ -31,6 +31,9 @@ def runtime(workspace, monkeypatch):
     folder.mkdir(parents=True)
     context = {
         "client_version": "0.80.6",
+        "client_entry": "/synthetic/cli.js",
+        "explicit_extension": False,
+        "mode": "tui",
         "pid": process.pid,
         "session_id": SID,
         "launch_directory": str(workspace.work),
@@ -234,3 +237,26 @@ def test_owned_pipe_deadline_does_not_wait_for_open_writer():
     finally:
         for fd in (incoming, writer, reader, outgoing):
             os.close(fd)
+
+
+@pytest.mark.parametrize(
+    "message,code",
+    [
+        ("Pi native parent command differs", "native_command"),
+        ("Pi native interactive mode differs", "native_mode"),
+        ("/private/secret-api-key/value", "native_operation"),
+    ],
+)
+def test_helper_rejection_diagnostic_is_bounded_and_content_free(
+    monkeypatch, capsys, message, code
+):
+    def reject(*args):
+        raise ValueError(message)
+
+    monkeypatch.setattr(registration, "read_pipe", lambda *args: {})
+    monkeypatch.setattr(registration, "handle", reject)
+    assert registration.main(["prepare"]) == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == "git-harness Pi helper unverified: " + code + "\n"
+    assert "secret-api-key" not in captured.err

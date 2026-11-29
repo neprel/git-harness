@@ -33,6 +33,17 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+LATEST authorized startup-source correction: privateclient_entry/explicitresource
+bool/SDKmode(tui) frame; actualkernelPID/birth/UID/Node/CLI/165/resource/cwd/profile/
+SID/socket/receipt remain. Originalargv crosscheckedwhenpresent; titledpi alone
+notauthority. No fullargv/newcommonfield/historyschema/store/deps/pins. Helper
+whitelistedcontentfree diagnosticstage.112focusedpass/Ruff; standalonepinnedNode+
+fakeSDK/Core confirms OScmdlinepi/JSentrypreserved, RPCrefusal/redaction/reload/
+ownedtimeout,0Pi/realSDK/modelcalls/containerremoved. Trace startup-parent-
+correction.md, newsourcecomponent reviewnext. Actualr1unique rejectionpredicate
+stillunattested; bothfailedbundles kept. No new realNative scope or rerun.
+
+
 ONE replacement invocation endedFAIL: A loadedexactconfiguredextension after
 normal session-onlytrust, startupCore registrationunverified; readinessdeadline
 thenownedforcedcleanup.0providerrequests/rejections, Bnotstarted, nodeA1view.

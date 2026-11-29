@@ -1,0 +1,42 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_documented_titled_parent_keeps_kernel_and_pinned_client_checks ______
+
+parent = ({'client_version': '0.80.6', 'pid': 123456, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory':...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2403/test_documented_titled_parent_0/synthetic-package/dist/cli.js'))
+
+    def test_documented_titled_parent_keeps_kernel_and_pinned_client_checks(parent):
+        context, extension, argv, _, _ = parent
+        argv[:] = ["pi"]
+>       identity, _ = native.verify(context, str(extension))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_native.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'client_version': '0.80.6', 'pid': 123456, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ...ar/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2403/test_documented_titled_parent_0/work', ...}
+extension = '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2403/test_documented_titled_parent_0/work/.pi/extensions/git-harness.ts'
+
+    def verify(value, extension):
+        validate_context(value)
+        if not supported_platform():
+            raise ValueError("Pi native parent is verified on Linux ARM only")
+        parent = psutil.Process(os.getppid())
+        captured = snapshot(parent)
+        identity, uid, executable, arguments, cwd, environment = captured
+        selected = read_context.path(extension)
+        if (
+            value["pid"] != identity.pid
+            or uid != os.getuid()
+            or process_alive(identity) is not True
+            or cwd != Path.cwd().resolve()
+            or str(cwd) != value["launch_directory"]
+            or str(read_context.agent_directory(environment, cwd)) != value["agent_directory"]
+            or len(arguments) < 2
+        ):
+>           raise ValueError("Pi native parent identity differs")
+E           ValueError: Pi native parent identity differs
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/native.py:158: ValueError
+=========================== short test summary info ============================
+FAILED tests/unit/test_pi_native.py::test_documented_titled_parent_keeps_kernel_and_pinned_client_checks
+1 failed in 0.16s

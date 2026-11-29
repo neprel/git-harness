@@ -11,10 +11,20 @@ const helper: readonly string[] = __GIT_HARNESS_HELPER__
 const MAX_FRAME = 65536
 const FRAME_MS = 2000
 const HELPER_MS = 5000
+const failureCodes = new Set(["native_context", "native_mode", "native_parent", "native_command",
+  "native_route", "native_resource", "native_changed", "native_build", "native_operation", "helper_failed"])
 const extension = realpathSync(fileURLToPath(import.meta.url))
+const clientEntry = realpathSync(process.argv[1])
+// Retain only this resource selection, never full argv or possible API keys.
+const explicitExtension = process.argv.some((arg, index) => {
+  if (arg !== "-e" && arg !== "--extension") return false
+  try { return realpathSync(resolve(process.argv[index + 1])) === extension }
+  catch { return false }
+})
 
 type Owner = { agent_id: string; process: { pid: number; created_at: number }; runtime_id: string }
 type Native = {
+  client_entry: string; explicit_extension: boolean; mode: "tui";
   client_version: string; pid: number; session_id: string; launch_directory: string;
   agent_directory: string; session_directory: string; session_file: string;
   leaf_id: string | null; idle: boolean; pending: boolean; closing: boolean
@@ -51,7 +61,10 @@ function invoke(mode: "prepare" | "register" | "finalize", value: any, cwd: stri
     child.stdin.on("error", () => {})
     child.on("close", code => {
       clearTimeout(timer)
-      if (code !== 0 || output.length > MAX_FRAME || errors.length > MAX_FRAME) return reject(Error("installed Core helper failed or timed out"))
+      if (code !== 0 || output.length > MAX_FRAME || errors.length > MAX_FRAME) {
+        const failure = /^git-harness Pi helper unverified: ([a-z_]+)\r?\n$/.exec(errors.toString("utf8"))
+        return reject(Error(failure && failureCodes.has(failure[1]) ? failure[1] : "helper_failed"))
+      }
       try { accept(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(output))) }
       catch { reject(Error("invalid installed Core helper response")) }
     })
@@ -70,8 +83,11 @@ export default function (pi: ExtensionAPI) {
           canonicalFile(scope.ctx.sessionManager.getSessionFile() ?? "") !== scope.file) return
       pi.getSessionName() // Native fence plus our explicit retired-instance state.
       const leaf = scope.ctx.sessionManager.getLeafId()
+      const mode = scope.ctx.mode
+      if (mode !== "tui") return
       if (leaf !== null && (typeof leaf !== "string" || !/^[0-9a-f]{8}$/.test(leaf))) return
-      return { client_version: VERSION, pid: process.pid, session_id: scope.sid,
+      return { client_version: VERSION, client_entry: clientEntry, explicit_extension: explicitExtension,
+        mode, pid: process.pid, session_id: scope.sid,
         launch_directory: scope.launch, agent_directory: realpathSync(resolve(getAgentDir())),
         session_directory: realpathSync(scope.ctx.sessionManager.getSessionDir()),
         session_file: scope.file, leaf_id: leaf, idle: scope.ctx.isIdle(),
@@ -167,7 +183,10 @@ export default function (pi: ExtensionAPI) {
           receipt.owner.process?.pid !== process.pid || receipt.owner.runtime_id !== "pi:" + scope.sid) throw Error("registration receipt mismatch")
       scope.receipt = frozen(receipt)
       scope.owner = scope.receipt.owner
-    } catch { warn("startup did not verify Core registration"); await close(scope) }
+    } catch (error) {
+      const code = error instanceof Error && failureCodes.has(error.message) ? error.message : "startup"
+      warn("startup did not verify Core registration [" + code + "]"); await close(scope)
+    }
   })
   pi.on("session_shutdown", async event => {
     const scope = current

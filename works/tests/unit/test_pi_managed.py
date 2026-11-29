@@ -50,6 +50,9 @@ def scope(workspace, monkeypatch):
     )
     value = {
         "client_version": "0.80.6",
+        "client_entry": "/synthetic/cli.js",
+        "explicit_extension": False,
+        "mode": "tui",
         "pid": process.pid,
         "session_id": SID,
         "launch_directory": str(workspace.work),

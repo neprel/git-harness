@@ -193,6 +193,9 @@ def sdk_value(session, reference):
     origin = read_context.decode(session)
     return {
         "client_version": "0.80.6",
+        "client_entry": "/synthetic/cli.js",
+        "explicit_extension": False,
+        "mode": "tui",
         "pid": reference.owner.process.pid,
         "session_id": session.session_id,
         "launch_directory": str(session.launch_directory),

@@ -9,6 +9,9 @@ mode = sys.argv[1]
 value = json.load(sys.stdin)
 with Path('/tmp/fake-helper-calls.jsonl').open('a') as stream:
     stream.write(json.dumps({'mode': mode, 'value': value}) + '\n')
+if os.environ.get('GH_PI_FAKE_REJECT'):
+    print('git-harness Pi helper unverified: ' + os.environ['GH_PI_FAKE_REJECT'], file=sys.stderr)
+    raise SystemExit(1)
 if os.environ.get('GH_PI_FAKE_TIMEOUT') == mode:
     time.sleep(60)  # Owned child must be killed by the extension's finite timer.
 if mode == 'prepare':

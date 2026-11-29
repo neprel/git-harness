@@ -2,14 +2,20 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, statSync, existsSync, writeFileSync } from 'node:fs'
 import { createConnection } from 'node:net'
-import factory from './extension-candidate.mts'
+const fakeSecret = 'DO_NOT_CAPTURE_SOURCE_FAKE'
+process.argv.push('--api-key', fakeSecret)
+const originalEntry = process.argv[1]
+process.title = 'pi'
+assert.equal(process.argv[1], originalEntry)
+assert.deepEqual(readFileSync('/proc/self/cmdline', 'utf8').split('\0').filter(Boolean), ['pi'])
+const { default: factory } = await import('./extension-candidate.mts')
 
 const sid = '10000000-0000-4000-8000-000000000000'
 mkdirSync('/tmp/fake-project', { recursive: true })
 mkdirSync('/tmp/fake-profile/sessions/known', { recursive: true })
 let idle = true, pending = false, sessionDirectory = '/tmp/fake-profile/sessions/known'
 const context = { cwd: '/tmp/fake-project',
-  isIdle: () => idle, hasPendingMessages: () => pending,
+  mode: "tui", isIdle: () => idle, hasPendingMessages: () => pending,
   sessionManager: { getSessionId: () => sid,
     getSessionFile: () => '/tmp/fake-profile/sessions/known/native.jsonl',
     getSessionDir: () => sessionDirectory, getLeafId: () => '1234abcd' } }
@@ -37,6 +43,11 @@ await first.callbacks.session_start({ reason: 'startup' }, context)
 let endpoint = readFileSync('/tmp/fake-endpoint', 'utf8')
 const originalEndpoint = endpoint
 const receipt = JSON.parse(readFileSync('/tmp/fake-receipt.json'))
+assert.equal(receipt.context.mode, 'tui')
+assert.equal(typeof receipt.context.client_entry, 'string')
+assert.equal(receipt.context.explicit_extension, false)
+assert.equal(JSON.stringify(receipt).includes(fakeSecret), false)
+assert.equal('argv' in receipt.context, false)
 assert.equal(statSync(endpoint).mode & 0o777, 0o600)
 assert.equal(statSync(endpoint.slice(0, endpoint.lastIndexOf('/'))).mode & 0o777, 0o700)
 const request = { version: 1, operation: 'probe', challenge: '1'.repeat(32),
@@ -92,6 +103,30 @@ assert.equal(existsSync(last.value.socket), false)
 await timed.callbacks.session_shutdown({ reason: 'quit' }, context)
 modes = readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line).mode)
 assert.deepEqual(modes, ['prepare', 'register', 'prepare', 'register', 'finalize', 'prepare', 'register'])
+const warnings = [], priorConsoleError = console.error
+console.error = message => warnings.push(String(message))
+try {
+  const beforeRPC = readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8')
+  context.mode = 'rpc'
+  const rpc = fake()
+  await rpc.callbacks.session_start({ reason: 'startup' }, context)
+  assert.equal(readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8'), beforeRPC)
+  context.mode = 'tui'
+  for (const code of ['native_command', 'secret-api-key']) {
+    process.env.GH_PI_FAKE_REJECT = code
+    const rejected = fake()
+    await rejected.callbacks.session_start({ reason: 'startup' }, context)
+  }
+} finally {
+  delete process.env.GH_PI_FAKE_REJECT
+  context.mode = 'tui'
+  console.error = priorConsoleError
+}
+assert.ok(warnings.some(value => value.endsWith('[native_command]')))
+assert.ok(warnings.some(value => value.endsWith('[helper_failed]')))
+assert.equal(warnings.join(' ').includes('secret-api-key'), false)
+assert.equal(warnings.join(' ').includes(fakeSecret), false)
+modes = readFileSync('/tmp/fake-helper-calls.jsonl', 'utf8').trim().split('\n').map(line => JSON.parse(line).mode)
 writeFileSync('/tmp/fake-result.json', JSON.stringify({ source_fakes: 'pass', sdk: 'synthetic', core: 'synthetic', pi_launches: 0, model_calls: 0,
   sends: first.messages.length, modes, helper_timeout_ms: elapsed, native_claim: false }, null, 2) + '\n')
 console.log('extension source/fakes passed; no Pi, real SDK, Core or model execution')

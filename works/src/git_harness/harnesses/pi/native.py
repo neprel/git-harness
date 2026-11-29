@@ -106,6 +106,9 @@ def client_files(executable, entry):
 def validate_context(value):
     if not isinstance(value, dict) or set(value) != {
         "client_version",
+        "client_entry",
+        "explicit_extension",
+        "mode",
         "pid",
         "session_id",
         "launch_directory",
@@ -120,6 +123,11 @@ def validate_context(value):
         raise ValueError("Pi native context fields differ")
     if value["client_version"] != VERSION or type(value["pid"]) is not int or value["pid"] <= 0:
         raise ValueError("Pi native version/process differs")
+    read_context.path(value["client_entry"])
+    if value["mode"] != "tui":
+        raise ValueError("Pi native interactive mode differs")
+    if type(value["explicit_extension"]) is not bool:
+        raise ValueError("Pi native extension selection is unverified")
     session_id(value["session_id"])
     for name in ("idle", "pending", "closing"):
         if type(value[name]) is not bool:
@@ -153,10 +161,15 @@ def verify(value, extension):
         or cwd != Path.cwd().resolve()
         or str(cwd) != value["launch_directory"]
         or str(read_context.agent_directory(environment, cwd)) != value["agent_directory"]
-        or len(arguments) < 2
     ):
         raise ValueError("Pi native parent identity differs")
-    entry = Path(arguments[1]).resolve()
+    entry = read_context.path(value["client_entry"])
+    # The pinned CLI sets process.title before main(), replacing OS argv on
+    # Linux. SDK facts come from the installed native-owned pipe; the kernel
+    # parent, Node/CLI bytes, cwd/profile and installed resource remain checks.
+    titled = tuple(argument for argument in arguments if argument) == ("pi",)
+    if not titled and (len(arguments) < 2 or Path(arguments[1]).resolve() != entry):
+        raise ValueError("Pi native parent command differs")
     client_files(executable, entry)
     # Pi discovers project extensions in its actual cwd. An ancestor's resource
     # requires explicit loading; a cwd-local link resolves to the same resource.
@@ -164,9 +177,11 @@ def verify(value, extension):
         arguments[i + 1] for i, arg in enumerate(arguments[:-1]) if arg in {"-e", "--extension"}
     ]
     explicit = [(cwd / name).resolve() for name in extensions]
+    if not titled and (selected in explicit) != value["explicit_extension"]:
+        raise ValueError("Pi native interactive extension route is unverified")
     local = cwd / ".pi/extensions/git-harness.ts"
     configured = local.is_file() and local.resolve() == selected
-    if (explicit.count(selected) != 1 and not (not extensions and configured)) or any(
+    if not (value["explicit_extension"] or configured) or any(
         arg in {"--print", "-p", "--mode", "--export", "--no-session"} for arg in arguments[2:]
     ):
         raise ValueError("Pi native interactive extension route is unverified")
