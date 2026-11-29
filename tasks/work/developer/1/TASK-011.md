@@ -1497,3 +1497,17 @@ children55/77gone/helperfailurecleanupnotgracefulproof. Threeexports/copy0/
 containerremoved/auditdenialsPASS. Manager authorizes pinnedsource+fakes for
 minimalstartup-only readiness correction within15s, guards/probe/budgets unchanged.
 No native replay/claim before correctedsource/evidence originalreviewer assessment.
+
+### Captured current readiness refusal independently assessed, reviewer/1
+
+5da42af qualifiedFAILED evidence accepted;249SHA/Gitbytes/3exports/copiedtraceaudit
+andactualprivate exception/Coreparent verified.
+[Assessment](../../../../probes/TASK-011/owned-core-observed-evidence-review/review.md).
+Exactfrozenowned.root AST+savedDTO reproducesnotLoadedsolefailingterm; idle/active
+onlystatuschange passes. PinnedstatussourceSHA/Gitblobverified: Manager loadedIDs
+separatefromWatcherreadiness. notLoaded isNOTready/authority.0USERHTTP/latergates
+unreached; known55/77gone/forcednone/copy0/rm notnormalflush/census. OLD8faunknown.
+Manager-approved minimalstartup-only notLoaded+emptyflags wait existing15s is
+source-supported, requirelaterfullreadyproof/allidentityguards/runtimeunchanged.
+Exactsource/fakecorrection reviewthenfinitepreflight stillrequired; NOnative
+replay/product/taskcapacceptance. Reviewer nativeDockerCore0/ownerstateuntouched.
