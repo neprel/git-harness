@@ -1572,3 +1572,18 @@ new owned-core-zero-turn-preflight.md/capsule/controller. Exactcapturedcontext/
 Product9e/wheele543/guards/4views6USER12HTTP/95-103-120 unchanged. Alloldraw
 preserved. Needoriginalreviewer b7qualifiedevidence +EXACTnewpreflight before
 ONEsamefreshfullsequence for remainingresume/import; noactualNativeyet.
+
+### Qualified A/B native evidence accepted, reviewer/1
+
+b7d12f8 FAILEDwhole-run/qualifiedA+B observations accepted.
+[Assessment](../../../../probes/TASK-011/owned-core-readiness-evidence-review/review.md).
+332SHA/Gitbytes/3exports/copiedauditPASS; A4USER4reply native+TUI/canonical8,
+actualIDLEwake/BUSY/pending2/uncertainoneattempt/publicsyncenabled8/normal0/
+coldcapturedhome corroborated. Bdeliberateisolatedsyncfailure/Core5/originalworker
+stop/Aunchanged PASS. B0USERcoldread expected-success invalid: capturedcontext
+exact butnativeDB/rollout Aonly, pinnedfirstturnpersistence source verified.
+Minimalfixture-only exactcontext+specificmissingpath/indexConflict expectation
+supported; no productchange/inventedhistory/Bcoldsuccessclaim. Resume/import
+unreached. Newexactfreeze/preflight beforeONEmanagerconditionalcoherentfullrun;
+samebounds/NOrerunAalone/retry/budgetincrease. Reviewer nativeDocker0/old8faunknown;
+no runtime/task/008completionacceptance.
