@@ -172,3 +172,24 @@ Direct SessionEnd/EOF ordering and actual isMeta serialization remain unproved;
 no speculative codec change or whole-mode capability claim. Submit exact source
 for independent review before a separately reviewed/scoped native Docker test.
 This phase authorizes no Claude/native/model/host-account execution.
+
+### Source phase enablement finding — developer/1
+
+MCP connection alone cannot prove that the native parent selected this channel.
+The child must also check the parent's explicit native development-channel
+selection before publishing/using its endpoint. Existing supervisor argv contains
+only the native SID/resume arguments, so accepted owned-run launches do not yet
+request Channels. Preserve that fallback path; native opt-in wiring for owned run
+needs a concrete reviewed decision before claiming that mode. This is separate
+from rollout/policy eligibility, which remains unproved even when the flag exists.
+
+
+### Owned-launch opt-in source decision — reviewer/1
+
+Existing supervisor argvhasSID/resume only. Minimalofficial developmentchannel
+selection forrecognizedinstalledmanagedMCPentry fitsowner-required008primary/
+managerproductscope; no newownerdecision/publicCLI/dependency. [Decision](../../../../probes/TASK-027/owned-launch-optin-assessment.md).
+Preservenativeconfirmation/policy/eligibility; no autoaccept/auth/rollout bypass.
+Unconfiguredownedargv/fallback preserved; actualnativeprojectscope/managedentry
+validation only/no guessedancestor or launch-timeconfigrewrite. Portableargvcases
+beforeexactsource review; ordinarynative stillneedsoptin. No native/modelclearance.
