@@ -4,7 +4,8 @@ Manager: manager/1. Updated: 2026-11-29.
 
 ## Current work
 
-TASK-012 Claude is the sole active implementation. TASK-011 Codex is accepted
+TASK-014 Pi is the sole active implementation. TASK-012 Claude is accepted
+at393a61a for Linux aarch64 Claude2.1.295. TASK-011 Codex is accepted
 at cb2ca37 for Linux aarch64 Codex0.165.0. TASK-006 watcher is accepted
 atbfedb37 (submission2b23aa4). TASK-013 Linux OpenCode
 integration is independently accepted atf2a070c (submission8e5f8e0).
@@ -17,15 +18,15 @@ unfinished checkpoints, not parallel active implementations.
 | TASK-024 | Accepted2594f22 | stop --gc interface confirmed by owner; CHANGE-005 archived |
 | TASK-006 | Acceptedbfedb37 |1757 independent macOS/Linux checks; own-log rename verified |
 | TASK-011 | Accepted cb2ca37 | Full composition, reusable tests and final package verified; CHANGE-008 synchronized and archived |
-| TASK-012 | Final closure | Ordinary Core and IMPORT-only native evidence independently accepted; finalize current tests, documented Linux ARM 2.1.295 support and package for whole-task review |
+| TASK-012 | Accepted393a61a | Ordinary and import Core paths, current tests and final package verified for Linux ARM2.1.295 |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
-| TASK-014 | Unfinished checkpoint | Native activation, admission and live leaf/writer proof |
+| TASK-014 | Active | Resume accepted codec/discovery findings; complete native extension ownership, truthful admission and history integration |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
-TASK-011 is in done/developer after final independent acceptance. Current reviewer thread:
+TASK-011 and TASK-012 are in done/developer after final independent acceptance. Current reviewer thread:
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. The replaced reviewer thread
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
-Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/013/017/019/023/024.
+Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/012/013/017/019/023/024.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
 Current requirements plus approved CHANGE-004 apply; CHANGE-005/006/007/008 are
 synchronized and archived. CHANGE-004 remains pending its other native task.
@@ -47,9 +48,9 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 1. Preserve TASK-013 acceptance and its Linux-only scope; do not rerun completed
    native scenarios without a concrete reason.
 2. Preserve accepted TASK-006 watcher behavior and evidence; no pending corrections.
-3. Complete TASK-012 using verified pinned Claude interfaces and mock APIs. Reuse
+3. Complete TASK-014 using verified pinned Pi interfaces and mock APIs. Reuse
    existing reference code and accepted shared services; keep unsupported paths explicit.
-   Preserve TASK-011 acceptance; no completed native replays without a new finding.
+   Preserve TASK-011/012 acceptance; no completed native replays without a new finding.
 4. Continue remaining adapter/integration/release work by task dependencies.
 
 ## Verification and release

@@ -257,3 +257,27 @@ zero provider calls and both recorded container removals retained.
 No correction to qualified findings; no full four-case, config/integration,
 authority or task acceptance. No fifth launch or new native scope. Prior verdicts
 and owner LICENSE preserved; task stays assigned/incomplete.
+
+### Resumed after Claude acceptance, manager/1, 2026-11-29
+
+TASK-012 is independently accepted at393a61a. Resume TASK-014 as the sole active
+implementation; dependencies remain unchanged and accepted. Current FEATURE-010
+and applicable approved CHANGE-004 govern this work. Reuse accepted codec,
+source/pin, socket, reload and qualified discovery findings; keep their failures
+and scope limits. Do not repeat completed discovery observations without a new
+integration need.
+
+Start with a concise source plan for actual installed extension/Core registration,
+probe, truthful sendUserMessage admission and native history context/writer
+integration. A void native call is not an admission receipt. Use native events or
+other source-verified evidence; preserve uncertainty/no retry where admission is
+unproved. Optional activation ownership may be used when justified by the actual
+extension contract; it is not a universal prerequisite. Keep native logic in Pi;
+existing common interfaces suffice unless a concrete conflict is reported.
+
+Continue source/fake implementation now, prioritizing simple reuse and the
+specified extension/socket route. Coordinate a concrete finite Linux Docker/mock
+native objective with the original reviewer before execution. Aim for the actual
+installed/Core path, not another sequence of unrelated observations. No new
+product requirement, service or registry is authorized by this scheduling note.
+TASK-015 owns all twelve cross-harness routes; TASK-018 owns hosted final gates.

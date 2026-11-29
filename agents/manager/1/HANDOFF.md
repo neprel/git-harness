@@ -8,13 +8,16 @@ probes/TASK-011/final-review/review.md verifies2232Mac/2232Linux portable tests,
 29distribution checks and current reusable gate. Pinned0.165.0 Linux aarch64
 scope only, no hosted/all-route acceptance. CHANGE-008 synchronized and archived;
 all failed history including old8fa unknown/13HTTP breach preserved. TASK-012
-Claude is the sole active task, now in final source/test/documentation closure.
-Ordinary Core evidence1c271c4 and IMPORT-only evidencee915981 are independently
-accepted in TASK-012. Fresh-import R1 is closed: common admission/reuse, prior
-context plus new turn, exact native/canonical prefixes and normal finalization
-verified. Whole-task review remains pending; do not rerun accepted native cases
-merely to promote current-runtime tests or update capability metadata. Native
-Claude/Codex stay Linux Docker only. Preserve every prior failed bundle.
+Claude is independently accepted at393a61a (submissionac56088/productc8f219a),
+with2415Mac/2415Linux portable tests,29distribution checks and8clean-wheel checks
+each platform. Ordinary6787599 and import6cce06f native evidence accepted; R1/R2
+closed. Current-runtime tests and exactLinuxARM2.1.295 support are verified;
+no native API queue/all-platform/nested/all-route/hosted-release claims.
+Current FEATURE-008/006 and plan synchronized. TASK-014 Pi resumes as sole active
+implementation from existing codec/discovery checkpoints; CHANGE-004 stays
+approved/in-progress for its related native integration. Native Claude/Codex stay
+Linux Docker only. Preserve all prior failed bundles; no completed native replay
+without a concrete new finding.
 TASK-006 watcher is accepted atbfedb37
 (submission2b23aa4/product10b9bb6), with1757 independent macOS/Linux tests and
 29 distribution checks; real filesystem/background/own-log rename verified.

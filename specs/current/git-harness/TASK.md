@@ -97,8 +97,9 @@ TASK-023 is independently accepted and supplies the owner-approved CHANGE-004
 common foundation. TASK-013 is independently accepted for Linux OpenCode2.0.23;
 CHANGE-006/007 are synchronized and archived. TASK-006 is independently accepted;
 TASK-011 is independently accepted for pinned Linux ARM Codex0.165.0;
-CHANGE-008 is synchronized and archived. TASK-012 is active. TASK-014 and
-other adapters retain their recorded unfinished scope. Native capability claims
+CHANGE-008 is synchronized and archived. TASK-012 is independently accepted
+for pinned Linux ARM Claude2.1.295. TASK-014 is active; its recorded unfinished
+scope remains. Native capability claims
 remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
