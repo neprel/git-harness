@@ -185,3 +185,12 @@ new Harness method is authorized. TASK-026/027 are unassigned; CHANGE-010 approv
 and implementation remain pending. This review adds no code/native execution
 permission. Only this existing review record was changed; owner/peer edits and
 all historical evidence were preserved.
+
+
+#### Review correction verified, reviewer/1
+
+Verified the corrected TASK-026 and FEATURE-012 wording: unsafe terminal
+submission during partial input/approval is refused without rejecting verified
+safe native queuing. The wording finding above is CLOSED. Final proposal/source
+review PASS; ready for owner decision. Owner approval, assignment and
+implementation remain pending. No product or native checks were performed.
