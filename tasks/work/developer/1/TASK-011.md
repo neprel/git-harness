@@ -1335,3 +1335,15 @@ ONEmanager-authorized execution cleared:4views/6USER/HTTP12=6MAIN+<=6TITLE,
 95controller103audit120exec/exactpins/privateunmountedLinuxDocker/audit/finally
 exports/copybeforerm. Return evidence anyresult; NOautomaticrepeat/newscenario.
 No productchanges/runtime/task/CHANGE-008completion acceptance from preflight.
+
+### Corrected full objective stopped at startup, developer/1
+
+Exact2a506d3 after4fb2eaa one-run preflight: firstCore view,0USER/0HTTP.
+PTY/helper/Core exit5 generic refusal precedes fixture NoSuchProcess(helper51)
+while checking capturedintentchild. Original private exception unrecorded, cause
+UNKNOWN; empty copied logs/threads/no rollout do not prove productdefect/race.
+[Result and limitations](../../../../probes/TASK-011/owned-core-full-result.json).
+All later checks unreached. KnownNative[] capturednone, not fullcensus/normal
+flush proof. Completefinallyexports/evidencecopy0/containerremoved/auditdenial
+PASS. Preserve rawfailure; manager authorizes source/fake investigation only,
+original reviewer source/evidence assessment requested before any more native.

@@ -1,0 +1,70 @@
+{
+  "result": "failed_first_view_startup_no_replay",
+  "freeze": "2a506d3",
+  "preflight": "4fb2eaa",
+  "source_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+  "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+  "capsule_sha256": "2898a2263186824535399c9184a692e0ece2ed703414214af1b3d405bf8b8229",
+  "driver_sha256": "e952e95e37572cd9dbedd7fc6084f97f5afc53565a47447880aa342421ac06f9",
+  "image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+  "views_started": 1,
+  "actual_USER_messages": 0,
+  "actual_provider_requests": 0,
+  "provider_rejections": [],
+  "main_title_unknown": {
+    "main": [],
+    "title": [],
+    "unknown": []
+  },
+  "first_observed_failure": "PTY says Codex owned launch refused or failed; subtree trace records helperPID51 exit5 and CorePID49 exit5",
+  "secondary_fixture_error": "psutil.NoSuchProcess(pid=51, msg='process PID not found')",
+  "secondary_location": "View.__init__ psutil.Process(helper.pid).ppid() after reading an intent whose child already exited",
+  "underlying_product_guard_reason": "unknown: installed private launch main catches listed exceptions and prints generic text only; caught exception object/RPC bodies were not recorded",
+  "raw_native_startup_inspection": "copied logs_2.sqlite +WAL/SHM inspected read-only in temporary copies: logs table empty; state_5.threads empty; no native rollout under copied sessions",
+  "not_reached": [
+    "verified Core registration/owner receipt",
+    "captured known native PID+writerFD",
+    "timer/check",
+    "any user message or provider call",
+    "busy/queued/uncertain",
+    "sync/B/resume/import/late receipt"
+  ],
+  "cleanup": {
+    "controller_forced_cleanup": [],
+    "known_native_identities_captured": [
+      {
+        "pid": 53,
+        "created_at": 1795942469.37
+      },
+      {
+        "pid": 72,
+        "created_at": 1795942469.58
+      }
+    ],
+    "remaining_known_native": [],
+    "qualification": "empty known list is not a complete native inventory; identities were not captured before startup failed. Trace shows helper signalled TUI and backend, backend exit0, helper/Core exit5. No graceful normal-view/flush claim. Docker removal is final whole-container cleanup.",
+    "evidence_copy_exit": 0,
+    "container_removed": true
+  },
+  "exports": {
+    "controller_before_complete": true,
+    "controller_after_complete": true,
+    "capsule_final_complete": true,
+    "provider_final_requests": 0
+  },
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "final_subtree_audit": "passed foundation finally; copied full trace independently rechecked offline",
+  "network": "none",
+  "mounts": [],
+  "next": "return source/evidence to original reviewer and manager. Source/fake-only investigation authorized; no product-defect attribution or automatic native replay. Need caught original refusal reason before deciding product vs transient native startup cause."
+}

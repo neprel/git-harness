@@ -1539,3 +1539,14 @@ Bseparateparent/index/cwd, A/Csharedcanonicalwriter.snapshot->begin_import
 19negativeDTO/exact6MAIN6TITLEHTTP-SSE/HistoryStoreBcorruptionisolated/6driver
 fakes0nativePASS. Needexactreviewerpreflightthenoneexplicitfullrunonly; old
 failedcampaign+acceptedshortdiag2a3f480unchanged. No product/caps/specchange.
+
+CorrectedFULLoneexecDONE/FAIL: owned-core-full-result.json/findings/rawfolder.
+Exact2a+4fbpreflight/2898capsule/e952driver. Firstviewstartup0USER0HTTP. PTY
+helpergenericrefusal,tracehelper51/Core49exit5 BEFORE observerNoSuchProcess51.
+Underlyingcaughtprivateexception/RPCreasonNOTrecorded/UNKNOWN; copiedlogs2
+logsempty/state5threadsempty/norollout. NOprovenproductdefect/readinessrace.
+Knownnative[]/forced[]becauseidentitynotcaptured, NOTnativecensus/normalcleanup
+proof; helpersignalledTUI/backend(tracebackend0). Finallyexportscomplete/
+copy0/containerremoved/auditdenialPASS. NOREPLAY. Managerauthorizessource/fake
+investigationonly; returntooriginalreviewer. Needoriginalrefusalreasonbefore
+productdiagnosis. Product/wheelunchanged; TASK011/018open/CONFIGUREonlycaps.
