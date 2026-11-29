@@ -33,6 +33,17 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+LATEST finalsource dbe827e M1 independently CLOSED.2568Mac+2568offlineLinuxARM
+installedwheel/8nativeexcluded each; actualbranches85.2093023/85.3488372,
+29distribution/45cleanwheel/91exact source-wheel-sdist/Ruff pass.
+[Final source evidence](../../../../probes/TASK-014/final-source-verification.md).
+[Concrete finite native preflight](../../../../probes/TASK-014/installed-core-native-preflight.md)
+with exact driver/hash/sourcefake9passes submitted originalreviewer+manager;
+no native launch until their scope/preflight clears.2sequentialTUIs/<=3fixedMAIN/
+zeroAUX, one neverfiringtimer, actualCore missing-source restoreB/native newturn.
+No commonfield/store/dependency/pin change. Public capabilities remain empty.
+
+
 LATEST M1 reviewer correction: socket ENOENT followed by owner exit is no longer
 native file absence. Re-attest exact captured transcript with lstat; existing
 unsynced native suffix remains HistoryConflict/preserved.113focused pass including

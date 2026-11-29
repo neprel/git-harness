@@ -1,0 +1,1110 @@
+FFFFFFFF.                                                                [100%]
+=================================== FAILURES ===================================
+_________ test_private_python_pty_normal_quit_uses_separate_submission _________
+
+view_class = {'__name__': 'test_installed_core_controller', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x1035f0d70>, ...}
+
+    def test_private_python_pty_normal_quit_uses_separate_submission(view_class):
+        fixture = "print('READY',flush=True); assert input() == '/quit'"
+>       view = view_class["View"]("fake", [sys.executable, "-I", "-c", fixture])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../probes/TASK-014/test_installed_core_controller.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_installed_core_controller.View object at 0x103ad0c20>
+name = 'fake'
+argv = ['/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python', '-I', '-c', "print('READY',flush=True); assert input() == '/quit'"]
+
+    def __init__(self, name, argv):
+        self.name, self.output, self.status = name, bytearray(), None
+        self.trust_at, self.trusted = None, False
+>       self.pid, self.master = pty.fork()
+                                ^^^
+E       NameError: name 'pty' is not defined. Did you forget to import 'pty'?
+
+../probes/TASK-014/installed-core-controller.py:74: NameError
+________ test_owned_python_pty_failed_case_is_reaped_and_marked_failed _________
+
+view_class = {'__name__': 'test_installed_core_controller', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x1035f0d70>, ...}
+
+    def test_owned_python_pty_failed_case_is_reaped_and_marked_failed(view_class):
+>       view = view_class["View"](
+            "fake", [sys.executable, "-I", "-c", "import time;print('READY',flush=True);time.sleep(30)"]
+        )
+
+../probes/TASK-014/test_installed_core_controller.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_installed_core_controller.View object at 0x103ad0d70>
+name = 'fake'
+argv = ['/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python', '-I', '-c', "import time;print('READY',flush=True);time.sleep(30)"]
+
+    def __init__(self, name, argv):
+        self.name, self.output, self.status = name, bytearray(), None
+        self.trust_at, self.trusted = None, False
+>       self.pid, self.master = pty.fork()
+                                ^^^
+E       NameError: name 'pty' is not defined. Did you forget to import 'pty'?
+
+../probes/TASK-014/installed-core-controller.py:74: NameError
+_______ test_controller_commands_match_actual_common_parser[arguments0] ________
+
+self = ArgumentParser(prog='git-harness message', usage=None, description='Submit text to the current harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+>           result = type_func(arg_string)
+                     ^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/git_harness/validation.py:40: in duration
+    return _duration(value)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '5', zero = False
+
+    def _duration(value: str, *, zero: bool = False) -> float:
+        match = _DURATION.fullmatch(value)
+        if not match:
+>           raise ValueError("duration must be a positive number with ms, s, m or h")
+E           ValueError: duration must be a positive number with ms, s, m or h
+
+src/git_harness/validation.py:30: ValueError
+
+During handling of the above exception, another exception occurred:
+
+self = ArgumentParser(prog='git-harness message', usage=None, description='Submit text to the current harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['TASK014_INSTALLED_SEED 世界\nsecond line', '--target', '/tmp/fixture/agent.json', '--timeout', '5']
+namespace = Namespace(verbose=False, quiet=False, target='/tmp/fixture/agent.json', timeout='15s', message='TASK014_INSTALLED_SEED...sender=None, target_explicit=True, _implementation=<git_harness.commands.message.MessageCommand object at 0x103ad0590>)
+
+    def parse_known_args(self, args=None, namespace=None):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2147: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2082: in consume_optional
+    take_action(action, args, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1977: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2532: in _get_values
+    value = self._get_value(action, arg_string)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness message', usage=None, description='Submit text to the current harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+            result = type_func(arg_string)
+    
+        # ArgumentTypeErrors indicate errors
+        except ArgumentTypeError as err:
+            msg = str(err)
+            raise ArgumentError(action, msg)
+    
+        # TypeErrors or ValueErrors also indicate errors
+        except (TypeError, ValueError):
+            name = getattr(action.type, '__name__', repr(action.type))
+            args = {'type': name, 'value': arg_string}
+            msg = _('invalid %(type)s value: %(value)r')
+>           raise ArgumentError(action, msg % args)
+E           argparse.ArgumentError: argument --timeout: invalid duration value: '5'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2577: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+arguments = ['message', 'TASK014_INSTALLED_SEED 世界\nsecond line']
+
+    @pytest.mark.parametrize(
+        "arguments",
+        [
+            ["message", "TASK014_INSTALLED_SEED 世界\nsecond line"],
+            ["message", "TASK014_RESTORED_NEW_TURN"],
+            ["sync", "--json"],
+            ["sync", "--harness", "pi", "--json"],
+            ["timer", "--every", "3600", "--background", "--name", "native-reload-preservation"],
+            ["run", "--harness", "pi"],
+        ],
+    )
+    def test_controller_commands_match_actual_common_parser(arguments):
+>       parsed = build_parser().parse_args(
+            [*arguments, "--target", "/tmp/fixture/agent.json", "--timeout", "5"]
+        )
+
+../probes/TASK-014/test_installed_core_controller.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1880: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2129: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2105: in consume_positionals
+    take_action(action, args)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1993: in take_action
+    action(self, namespace, argument_values, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1250: in __call__
+    subnamespace, arg_strings = subparser.parse_known_args(arg_strings, None)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1918: in parse_known_args
+    self.error(str(err))
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2665: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness message', usage=None, description='Submit text to the current harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "git-harness message: error: argument --timeout: invalid duration value: '5'\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2652: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: git-harness message [-h] [--verbose | --quiet] [--target TARGET]
+                           [--timeout TIMEOUT] [--from SENDER]
+                           [message]
+git-harness message: error: argument --timeout: invalid duration value: '5'
+_______ test_controller_commands_match_actual_common_parser[arguments1] ________
+
+self = ArgumentParser(prog='git-harness message', usage=None, description='Submit text to the current harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+>           result = type_func(arg_string)
+                     ^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/git_harness/validation.py:40: in duration
+    return _duration(value)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '5', zero = False
+
+    def _duration(value: str, *, zero: bool = False) -> float:
+        match = _DURATION.fullmatch(value)
+        if not match:
+>           raise ValueError("duration must be a positive number with ms, s, m or h")
+E           ValueError: duration must be a positive number with ms, s, m or h
+
+src/git_harness/validation.py:30: ValueError
+
+During handling of the above exception, another exception occurred:
+
+self = ArgumentParser(prog='git-harness message', usage=None, description='Submit text to the current harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['TASK014_RESTORED_NEW_TURN', '--target', '/tmp/fixture/agent.json', '--timeout', '5']
+namespace = Namespace(verbose=False, quiet=False, target='/tmp/fixture/agent.json', timeout='15s', message='TASK014_RESTORED_NEW_T...sender=None, target_explicit=True, _implementation=<git_harness.commands.message.MessageCommand object at 0x103ad0590>)
+
+    def parse_known_args(self, args=None, namespace=None):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2147: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2082: in consume_optional
+    take_action(action, args, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1977: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2532: in _get_values
+    value = self._get_value(action, arg_string)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness message', usage=None, description='Submit text to the current harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+            result = type_func(arg_string)
+    
+        # ArgumentTypeErrors indicate errors
+        except ArgumentTypeError as err:
+            msg = str(err)
+            raise ArgumentError(action, msg)
+    
+        # TypeErrors or ValueErrors also indicate errors
+        except (TypeError, ValueError):
+            name = getattr(action.type, '__name__', repr(action.type))
+            args = {'type': name, 'value': arg_string}
+            msg = _('invalid %(type)s value: %(value)r')
+>           raise ArgumentError(action, msg % args)
+E           argparse.ArgumentError: argument --timeout: invalid duration value: '5'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2577: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+arguments = ['message', 'TASK014_RESTORED_NEW_TURN']
+
+    @pytest.mark.parametrize(
+        "arguments",
+        [
+            ["message", "TASK014_INSTALLED_SEED 世界\nsecond line"],
+            ["message", "TASK014_RESTORED_NEW_TURN"],
+            ["sync", "--json"],
+            ["sync", "--harness", "pi", "--json"],
+            ["timer", "--every", "3600", "--background", "--name", "native-reload-preservation"],
+            ["run", "--harness", "pi"],
+        ],
+    )
+    def test_controller_commands_match_actual_common_parser(arguments):
+>       parsed = build_parser().parse_args(
+            [*arguments, "--target", "/tmp/fixture/agent.json", "--timeout", "5"]
+        )
+
+../probes/TASK-014/test_installed_core_controller.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1880: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2129: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2105: in consume_positionals
+    take_action(action, args)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1993: in take_action
+    action(self, namespace, argument_values, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1250: in __call__
+    subnamespace, arg_strings = subparser.parse_known_args(arg_strings, None)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1918: in parse_known_args
+    self.error(str(err))
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2665: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness message', usage=None, description='Submit text to the current harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "git-harness message: error: argument --timeout: invalid duration value: '5'\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2652: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: git-harness message [-h] [--verbose | --quiet] [--target TARGET]
+                           [--timeout TIMEOUT] [--from SENDER]
+                           [message]
+git-harness message: error: argument --timeout: invalid duration value: '5'
+_______ test_controller_commands_match_actual_common_parser[arguments2] ________
+
+self = ArgumentParser(prog='git-harness sync', usage=None, description='Checkpoint portable history or prepare a native session.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+>           result = type_func(arg_string)
+                     ^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/git_harness/validation.py:40: in duration
+    return _duration(value)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '5', zero = False
+
+    def _duration(value: str, *, zero: bool = False) -> float:
+        match = _DURATION.fullmatch(value)
+        if not match:
+>           raise ValueError("duration must be a positive number with ms, s, m or h")
+E           ValueError: duration must be a positive number with ms, s, m or h
+
+src/git_harness/validation.py:30: ValueError
+
+During handling of the above exception, another exception occurred:
+
+self = ArgumentParser(prog='git-harness sync', usage=None, description='Checkpoint portable history or prepare a native session.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['--json', '--target', '/tmp/fixture/agent.json', '--timeout', '5']
+namespace = Namespace(verbose=False, quiet=False, target='/tmp/fixture/agent.json', timeout='15s', harness=None, session=None, dry...n=True, hook=None, target_explicit=True, _implementation=<git_harness.commands.sync.SyncCommand object at 0x103ad0440>)
+
+    def parse_known_args(self, args=None, namespace=None):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2147: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2082: in consume_optional
+    take_action(action, args, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1977: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2532: in _get_values
+    value = self._get_value(action, arg_string)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness sync', usage=None, description='Checkpoint portable history or prepare a native session.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+            result = type_func(arg_string)
+    
+        # ArgumentTypeErrors indicate errors
+        except ArgumentTypeError as err:
+            msg = str(err)
+            raise ArgumentError(action, msg)
+    
+        # TypeErrors or ValueErrors also indicate errors
+        except (TypeError, ValueError):
+            name = getattr(action.type, '__name__', repr(action.type))
+            args = {'type': name, 'value': arg_string}
+            msg = _('invalid %(type)s value: %(value)r')
+>           raise ArgumentError(action, msg % args)
+E           argparse.ArgumentError: argument --timeout: invalid duration value: '5'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2577: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+arguments = ['sync', '--json']
+
+    @pytest.mark.parametrize(
+        "arguments",
+        [
+            ["message", "TASK014_INSTALLED_SEED 世界\nsecond line"],
+            ["message", "TASK014_RESTORED_NEW_TURN"],
+            ["sync", "--json"],
+            ["sync", "--harness", "pi", "--json"],
+            ["timer", "--every", "3600", "--background", "--name", "native-reload-preservation"],
+            ["run", "--harness", "pi"],
+        ],
+    )
+    def test_controller_commands_match_actual_common_parser(arguments):
+>       parsed = build_parser().parse_args(
+            [*arguments, "--target", "/tmp/fixture/agent.json", "--timeout", "5"]
+        )
+
+../probes/TASK-014/test_installed_core_controller.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1880: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2129: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2105: in consume_positionals
+    take_action(action, args)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1993: in take_action
+    action(self, namespace, argument_values, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1250: in __call__
+    subnamespace, arg_strings = subparser.parse_known_args(arg_strings, None)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1918: in parse_known_args
+    self.error(str(err))
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2665: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness sync', usage=None, description='Checkpoint portable history or prepare a native session.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "git-harness sync: error: argument --timeout: invalid duration value: '5'\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2652: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: git-harness sync [-h] [--verbose | --quiet] [--target TARGET]
+                        [--timeout TIMEOUT]
+                        [--harness {codex,claude,opencode,pi}]
+                        [--session SESSION] [--dry-run] [--json]
+git-harness sync: error: argument --timeout: invalid duration value: '5'
+_______ test_controller_commands_match_actual_common_parser[arguments3] ________
+
+self = ArgumentParser(prog='git-harness sync', usage=None, description='Checkpoint portable history or prepare a native session.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+>           result = type_func(arg_string)
+                     ^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/git_harness/validation.py:40: in duration
+    return _duration(value)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '5', zero = False
+
+    def _duration(value: str, *, zero: bool = False) -> float:
+        match = _DURATION.fullmatch(value)
+        if not match:
+>           raise ValueError("duration must be a positive number with ms, s, m or h")
+E           ValueError: duration must be a positive number with ms, s, m or h
+
+src/git_harness/validation.py:30: ValueError
+
+During handling of the above exception, another exception occurred:
+
+self = ArgumentParser(prog='git-harness sync', usage=None, description='Checkpoint portable history or prepare a native session.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['--harness', 'pi', '--json', '--target', '/tmp/fixture/agent.json', '--timeout', ...]
+namespace = Namespace(verbose=False, quiet=False, target='/tmp/fixture/agent.json', timeout='15s', harness='pi', session=None, dry...n=True, hook=None, target_explicit=True, _implementation=<git_harness.commands.sync.SyncCommand object at 0x103ad0440>)
+
+    def parse_known_args(self, args=None, namespace=None):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2147: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2082: in consume_optional
+    take_action(action, args, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1977: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2532: in _get_values
+    value = self._get_value(action, arg_string)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness sync', usage=None, description='Checkpoint portable history or prepare a native session.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+            result = type_func(arg_string)
+    
+        # ArgumentTypeErrors indicate errors
+        except ArgumentTypeError as err:
+            msg = str(err)
+            raise ArgumentError(action, msg)
+    
+        # TypeErrors or ValueErrors also indicate errors
+        except (TypeError, ValueError):
+            name = getattr(action.type, '__name__', repr(action.type))
+            args = {'type': name, 'value': arg_string}
+            msg = _('invalid %(type)s value: %(value)r')
+>           raise ArgumentError(action, msg % args)
+E           argparse.ArgumentError: argument --timeout: invalid duration value: '5'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2577: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+arguments = ['sync', '--harness', 'pi', '--json']
+
+    @pytest.mark.parametrize(
+        "arguments",
+        [
+            ["message", "TASK014_INSTALLED_SEED 世界\nsecond line"],
+            ["message", "TASK014_RESTORED_NEW_TURN"],
+            ["sync", "--json"],
+            ["sync", "--harness", "pi", "--json"],
+            ["timer", "--every", "3600", "--background", "--name", "native-reload-preservation"],
+            ["run", "--harness", "pi"],
+        ],
+    )
+    def test_controller_commands_match_actual_common_parser(arguments):
+>       parsed = build_parser().parse_args(
+            [*arguments, "--target", "/tmp/fixture/agent.json", "--timeout", "5"]
+        )
+
+../probes/TASK-014/test_installed_core_controller.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1880: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2129: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2105: in consume_positionals
+    take_action(action, args)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1993: in take_action
+    action(self, namespace, argument_values, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1250: in __call__
+    subnamespace, arg_strings = subparser.parse_known_args(arg_strings, None)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1918: in parse_known_args
+    self.error(str(err))
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2665: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness sync', usage=None, description='Checkpoint portable history or prepare a native session.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "git-harness sync: error: argument --timeout: invalid duration value: '5'\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2652: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: git-harness sync [-h] [--verbose | --quiet] [--target TARGET]
+                        [--timeout TIMEOUT]
+                        [--harness {codex,claude,opencode,pi}]
+                        [--session SESSION] [--dry-run] [--json]
+git-harness sync: error: argument --timeout: invalid duration value: '5'
+_______ test_controller_commands_match_actual_common_parser[arguments4] ________
+
+self = ArgumentParser(prog='git-harness timer', usage=None, description='Send scheduled notifications to a target.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--every'], dest='every', nargs=None, const=None, default=None, type=<function duration a... choices=None, required=False, help='positive interval; first tick after one interval', metavar=None, deprecated=False)
+arg_string = '3600'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+>           result = type_func(arg_string)
+                     ^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/git_harness/validation.py:40: in duration
+    return _duration(value)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '3600', zero = False
+
+    def _duration(value: str, *, zero: bool = False) -> float:
+        match = _DURATION.fullmatch(value)
+        if not match:
+>           raise ValueError("duration must be a positive number with ms, s, m or h")
+E           ValueError: duration must be a positive number with ms, s, m or h
+
+src/git_harness/validation.py:30: ValueError
+
+During handling of the above exception, another exception occurred:
+
+self = ArgumentParser(prog='git-harness timer', usage=None, description='Send scheduled notifications to a target.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['--every', '3600', '--background', '--name', 'native-reload-preservation', '--target', ...]
+namespace = Namespace(verbose=False, quiet=False, target='.', timeout='15s', cron=None, every=None, timezone=None, worker_bootstra..., message=None, target_explicit=False, _implementation=<git_harness.commands.timer.TimerCommand object at 0x103ad0830>)
+
+    def parse_known_args(self, args=None, namespace=None):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2147: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2082: in consume_optional
+    take_action(action, args, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1977: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2532: in _get_values
+    value = self._get_value(action, arg_string)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness timer', usage=None, description='Send scheduled notifications to a target.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--every'], dest='every', nargs=None, const=None, default=None, type=<function duration a... choices=None, required=False, help='positive interval; first tick after one interval', metavar=None, deprecated=False)
+arg_string = '3600'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+            result = type_func(arg_string)
+    
+        # ArgumentTypeErrors indicate errors
+        except ArgumentTypeError as err:
+            msg = str(err)
+            raise ArgumentError(action, msg)
+    
+        # TypeErrors or ValueErrors also indicate errors
+        except (TypeError, ValueError):
+            name = getattr(action.type, '__name__', repr(action.type))
+            args = {'type': name, 'value': arg_string}
+            msg = _('invalid %(type)s value: %(value)r')
+>           raise ArgumentError(action, msg % args)
+E           argparse.ArgumentError: argument --every: invalid duration value: '3600'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2577: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+arguments = ['timer', '--every', '3600', '--background', '--name', 'native-reload-preservation']
+
+    @pytest.mark.parametrize(
+        "arguments",
+        [
+            ["message", "TASK014_INSTALLED_SEED 世界\nsecond line"],
+            ["message", "TASK014_RESTORED_NEW_TURN"],
+            ["sync", "--json"],
+            ["sync", "--harness", "pi", "--json"],
+            ["timer", "--every", "3600", "--background", "--name", "native-reload-preservation"],
+            ["run", "--harness", "pi"],
+        ],
+    )
+    def test_controller_commands_match_actual_common_parser(arguments):
+>       parsed = build_parser().parse_args(
+            [*arguments, "--target", "/tmp/fixture/agent.json", "--timeout", "5"]
+        )
+
+../probes/TASK-014/test_installed_core_controller.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1880: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2129: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2105: in consume_positionals
+    take_action(action, args)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1993: in take_action
+    action(self, namespace, argument_values, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1250: in __call__
+    subnamespace, arg_strings = subparser.parse_known_args(arg_strings, None)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1918: in parse_known_args
+    self.error(str(err))
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2665: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness timer', usage=None, description='Send scheduled notifications to a target.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "git-harness timer: error: argument --every: invalid duration value: '3600'\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2652: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: git-harness timer [-h] [--verbose | --quiet] [--target TARGET]
+                         [--timeout TIMEOUT] (--cron CRON | --every EVERY)
+                         [--timezone TIMEZONE] [--name NAME] [--background]
+                         [--log-file LOG_FILE]
+                         [--check-interval CHECK_INTERVAL]
+                         [--unavailable-timeout UNAVAILABLE_TIMEOUT]
+                         [--message MESSAGE]
+git-harness timer: error: argument --every: invalid duration value: '3600'
+_______ test_controller_commands_match_actual_common_parser[arguments5] ________
+
+self = ArgumentParser(prog='git-harness run', usage=None, description='Plan, start or resume a target harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+>           result = type_func(arg_string)
+                     ^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/git_harness/validation.py:40: in duration
+    return _duration(value)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '5', zero = False
+
+    def _duration(value: str, *, zero: bool = False) -> float:
+        match = _DURATION.fullmatch(value)
+        if not match:
+>           raise ValueError("duration must be a positive number with ms, s, m or h")
+E           ValueError: duration must be a positive number with ms, s, m or h
+
+src/git_harness/validation.py:30: ValueError
+
+During handling of the above exception, another exception occurred:
+
+self = ArgumentParser(prog='git-harness run', usage=None, description='Plan, start or resume a target harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['--harness', 'pi', '--target', '/tmp/fixture/agent.json', '--timeout', '5']
+namespace = Namespace(verbose=False, quiet=False, target='/tmp/fixture/agent.json', timeout='15s', harness='pi', print_only=False, target_explicit=True, _implementation=<git_harness.commands.run.RunCommand object at 0x103ad01a0>)
+
+    def parse_known_args(self, args=None, namespace=None):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2147: in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2082: in consume_optional
+    take_action(action, args, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1977: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2532: in _get_values
+    value = self._get_value(action, arg_string)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness run', usage=None, description='Plan, start or resume a target harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+action = _StoreAction(option_strings=['--timeout'], dest='timeout', nargs=None, const=None, default='15s', type=<function duration at 0x103790cc0>, choices=None, required=False, help='bounded operation budget', metavar=None, deprecated=False)
+arg_string = '5'
+
+    def _get_value(self, action, arg_string):
+        type_func = self._registry_get('type', action.type, action.type)
+        if not callable(type_func):
+            msg = _('%r is not callable')
+            raise ArgumentError(action, msg % type_func)
+    
+        # convert the value to the appropriate type
+        try:
+            result = type_func(arg_string)
+    
+        # ArgumentTypeErrors indicate errors
+        except ArgumentTypeError as err:
+            msg = str(err)
+            raise ArgumentError(action, msg)
+    
+        # TypeErrors or ValueErrors also indicate errors
+        except (TypeError, ValueError):
+            name = getattr(action.type, '__name__', repr(action.type))
+            args = {'type': name, 'value': arg_string}
+            msg = _('invalid %(type)s value: %(value)r')
+>           raise ArgumentError(action, msg % args)
+E           argparse.ArgumentError: argument --timeout: invalid duration value: '5'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2577: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+arguments = ['run', '--harness', 'pi']
+
+    @pytest.mark.parametrize(
+        "arguments",
+        [
+            ["message", "TASK014_INSTALLED_SEED 世界\nsecond line"],
+            ["message", "TASK014_RESTORED_NEW_TURN"],
+            ["sync", "--json"],
+            ["sync", "--harness", "pi", "--json"],
+            ["timer", "--every", "3600", "--background", "--name", "native-reload-preservation"],
+            ["run", "--harness", "pi"],
+        ],
+    )
+    def test_controller_commands_match_actual_common_parser(arguments):
+>       parsed = build_parser().parse_args(
+            [*arguments, "--target", "/tmp/fixture/agent.json", "--timeout", "5"]
+        )
+
+../probes/TASK-014/test_installed_core_controller.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1880: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1916: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2129: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2105: in consume_positionals
+    take_action(action, args)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1993: in take_action
+    action(self, namespace, argument_values, option_string)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1250: in __call__
+    subnamespace, arg_strings = subparser.parse_known_args(arg_strings, None)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:1918: in parse_known_args
+    self.error(str(err))
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2665: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='git-harness run', usage=None, description='Plan, start or resume a target harness.', formatter_class=<class 'argparse.ArgumentDefaultsHelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "git-harness run: error: argument --timeout: invalid duration value: '5'\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/argparse.py:2652: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: git-harness run [-h] [--verbose | --quiet] [--target TARGET]
+                       [--timeout TIMEOUT]
+                       [--harness {codex,claude,opencode,pi}] [--print]
+git-harness run: error: argument --timeout: invalid duration value: '5'
+=========================== short test summary info ============================
+FAILED ../probes/TASK-014/test_installed_core_controller.py::test_private_python_pty_normal_quit_uses_separate_submission
+FAILED ../probes/TASK-014/test_installed_core_controller.py::test_owned_python_pty_failed_case_is_reaped_and_marked_failed
+FAILED ../probes/TASK-014/test_installed_core_controller.py::test_controller_commands_match_actual_common_parser[arguments0]
+FAILED ../probes/TASK-014/test_installed_core_controller.py::test_controller_commands_match_actual_common_parser[arguments1]
+FAILED ../probes/TASK-014/test_installed_core_controller.py::test_controller_commands_match_actual_common_parser[arguments2]
+FAILED ../probes/TASK-014/test_installed_core_controller.py::test_controller_commands_match_actual_common_parser[arguments3]
+FAILED ../probes/TASK-014/test_installed_core_controller.py::test_controller_commands_match_actual_common_parser[arguments4]
+FAILED ../probes/TASK-014/test_installed_core_controller.py::test_controller_commands_match_actual_common_parser[arguments5]
+8 failed, 1 passed in 0.67s

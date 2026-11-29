@@ -2,6 +2,24 @@
 
 ## CURRENT — 2026-11-29
 
+LATEST finalsource dbe827e: M1 independently CLOSED originalreviewer.2568Mac+
+2568offlineLinuxARM installedwheel/8nativeexcluded each; truebranches85.2093023/
+85.3488372,29distribution/45cleanwheel/91exactfiles/Ruff224 pass. Trace final-source-
+verification.md; wheel65385c81132fb67d915e7cde93e268808eebf4702cf520767b3301a5335e3c82,
+sdist4d0dda20ed95406181de0a9355ca44e0c845f42e6a7e3a2a1c19a6f1d693a7e2.
+Concrete native preflight and3exactPythondrivers+sourcefake test/hashes prepared:
+installed-core-native-preflight.md.9sourcefake pass; initialfailedlog retained,
+actualparser caught5/3600invaliddurations now5s/3600s. No Native/SDK/Node/model
+execution yet. Request originalreviewer exactpreflight andmanager ONE scope
+before run-installed-core-native.py ... --execute.2sequentialTUIs<=3fixedMAIN/
+zeroAUX/one timer3600s; existingconfiguredA/rootdefault ->idle/busy uncertain
+Core message/reload/normalquit ->preserve fixtureA transcript ->actualCore sync
+missing-source restorefreshB/reuse ->Core interactive B ->receiving native new
+turn importedcontext oracle ->normalquit. No oldcomponent replay/native nested
+loop; use acceptedfour-launchdiscoveryevidence. Caps remainempty. Rootowner
+AGENTS/LICENSE untouchedunstaged. Task014 remainsassigned/incomplete;018open.
+
+
 LATEST public7d4cec4 actual registry source now implemented, caps still empty.
 2564Mac+2564LinuxARM installedwheel pass/8native excluded; truebranches85.218808/
 85.358473;29distribution/44cleanwheel/91exact files. These gates PRE-date next

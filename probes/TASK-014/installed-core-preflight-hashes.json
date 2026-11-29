@@ -1,0 +1,9 @@
+{
+  "installed-core-controller.py": "5d8461d939c137e7a21dce0f56d6b8493dd2cdb525a58a350ccb829f1bb28a1f",
+  "installed-core-native.py": "b5ff12f5f9444646d6095da285890bc6b0e5ead77d3b73bd78c5198029316940",
+  "run-installed-core-native.py": "1db973825cea03ff2b9d5f60b4971fc6eb1bc2e69a9ef8860413e1ca3a1e8422",
+  "test_installed_core_controller.py": "ec3372a791281ddd79e2cd849d376fb34c85aa729ac7f4acdb93976aab43589e",
+  "git_harness-1.0.0-py3-none-any.whl": "65385c81132fb67d915e7cde93e268808eebf4702cf520767b3301a5335e3c82",
+  ".gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+  "git_harness-1.0.0.tar.gz": "4d0dda20ed95406181de0a9355ca44e0c845f42e6a7e3a2a1c19a6f1d693a7e2"
+}
