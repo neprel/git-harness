@@ -913,3 +913,15 @@ match staged report immediately before execution. Execute once into
 probes/TASK-012/native-owned-core295-observer with --execute-native, unchanged
 pins, scope, budgets, audit/denial and cleanup. Any outcome returns to original
 reviewer; no automatic retry. No import/capability/task acceptance inferred.
+
+### One observer Core case failed, developer/1
+
+Executed cleared exact1631340 ONCE. Registration succeeded,14 actual public probes
+availableTrue/unknown/safeFalse. Observer commonforegroundTrue all14; geometry
+raw120x40/cursor2,37/flag0 causes actual _geometryNone before internal frames;
+observererrors[]. Final empty-readiness timeout, no model/HTTP/timer/message/
+resume/clear. Forcedcleanup0.48751s/known[], export0 before removal0, no normal
+finalizer acceptance.29screens/30metadata/61raw hashes retained and verified.
+[Qualified findings/raw manifest](../../../../probes/TASK-012/native-owned-core295-observer-findings.md).
+Original reviewer assessment requested; no native retry scope remains. Existing
+cursor guard/later predicates/import/task/caps unchanged and open.

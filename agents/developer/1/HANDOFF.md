@@ -75,6 +75,16 @@ container removed. Driver now pins source426/wheel276; observer outside product.
 No native scope is cleared yet. Same finite two views/one USER+one TITLE/two calls,
 one fresh1h timer/85+<=5TOTAL90/audit103/exec115. Cursor guard unchanged.
 
+Third actualCorecase native-owned-core295-observer executed ONCE after exact
+b834398 preflight/manager scope. FAILED readiness timeout after successfulregister:
+14 publicunknown/safeFalse, all14foregroundTrue, rawgeometry120/40/2/37/cursorflag0
+returnsNone before internalcapture. Observererrors[]. No model/HTTP/timer/message/
+resume/clear; forcedcleanup.48751s/known[]/copy0 before rm0.29screens/30metadata/
+61verifiedraw hashes retained. See native-owned-core295-observer-findings.md.
+No native scope remains; original reviewer evidence assessment next. Currentguard
+unchanged, laterpredicates/import/task/capsOPEN. Earlier prepared/preflight status
+above is historical; conditional scope is consumed.
+
 ## Historical handoff records
 
 Owner requires STOP after TASK-019 acceptance while the physical checkout is renamed. Do not resume TASK-003 or other implementation until owner supplies the new location and continuation instruction. Use repository-relative paths; do not rename this checkout yourself.

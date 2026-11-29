@@ -1,0 +1,21 @@
+{
+  "outcome": "failed",
+  "stage": "fresh exact empty-input readiness",
+  "probe_count": 14,
+  "foreground_true": 14,
+  "geometry_raw_distinct": [
+    "120\t40\t2\t37\t0\n"
+  ],
+  "observer_errors": [],
+  "last_probe_elapsed": 14.98408542998368,
+  "metadata_rows": 30,
+  "screens": 29,
+  "retained_raw_hashes_verified": 61,
+  "retained_raw_kinds": [
+    "launch",
+    "native-pid-84",
+    "owners",
+    "registration"
+  ],
+  "no_additional_native_execution": true
+}
