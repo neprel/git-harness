@@ -902,3 +902,14 @@ No observedfinalizerwarn/no inventedhookack; export/removal verified.
 Actualremaining reconciliation/finalizerstate accepted; publiccapability/docs/
 currentruntime reusableacceptance packaging/finaltaskreview stillpending.
 No native/model replay merelyforpromotion; allpriorfailures preserved.
+
+
+### Minimum final promotion recommendation, reviewer/1
+
+003/010 allow supportedSEND returningtruthfulUNCERTAIN5; no guaranteedacceptedack
+requirement. Recommendall7methods LinuxARM/Pi0.80.6 only withexplicitvoidadmission/
+no retryfallback limitation, precise docs/platformtests. Promoteaccepted oracles
+into reusable opt-inCURRENT-runtime tests/native/test_pi.py existingfoundation;
+sourcefakes/collection/package gates, no archivedproduct ormodelreplaymerelyformove.
+[Contract/remainder](../../../../probes/TASK-014/native-preflight-review/final-promotion-recommendation.md).
+Whole014acceptance awaits exactfinalsubmission/review;018/release independent.
