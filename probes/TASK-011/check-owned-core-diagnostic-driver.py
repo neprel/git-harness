@@ -12,8 +12,16 @@ from pathlib import Path
 from unittest.mock import patch
 
 driver_name = sys.argv[1] if len(sys.argv) > 1 else "run-owned-core-diagnostic.py"
-assert driver_name in {"run-owned-core-diagnostic.py", "run-owned-core-full.py"}
-exec_budget = 120 if driver_name == "run-owned-core-full.py" else 80
+assert driver_name in {
+    "run-owned-core-diagnostic.py",
+    "run-owned-core-full.py",
+    "run-startup-capture.py",
+}
+exec_budget = {
+    "run-owned-core-diagnostic.py": 80,
+    "run-owned-core-full.py": 120,
+    "run-startup-capture.py": 60,
+}[driver_name]
 script = Path(__file__).with_name(driver_name).resolve()
 reports = []
 for mode in [

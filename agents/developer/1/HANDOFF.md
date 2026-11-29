@@ -1564,3 +1564,14 @@ Pythonfake smokePASS/native0Docker0/no productimports; preservesreturn5 even
 exportfailure. PROPOSEnext1startup0USER0HTTP30/40/60; needmanagerscope+concrete
 controller/capsule/bootstrap/originalreviewerpreflight BEFOREanynative. No
 fullreplay; ifstartupsuccessrecordnotreproduced/no secondlaunch.
+
+Manager approvedminimalcapture conditional1Corestartup0USER0HTTP30/40/60.
+Concrete startup-capture-preflight.md/controller/generator/nativecapsule/
+bootstrapcapsule/driver60 +observer/exporter. ACTUAL NATIVE NOTRUN. Actual
+LinuxARM DockerBOOTSTRAPONLY script has0native launchcalls/0auditedrootcalls,
+installedREAL.pth/Python-I/72productbyteequality/syntheticcaught5/PTHtracePASS;
+healthrecord archived+removedfromactualcapture/copy0/containerremoved. Raw
+bootstrap/hashmanifest preserved. Observer/controllerpump/outcome/driver6fakes
+PASS/native0, compile/Ruff/72source-wheelPASS. NeedoriginalreviewerEXACT
+preflight beforeONEactualnativecapture; anyresultreturn/no retry. Source
+productdba/wheel6317/image885 unchanged; rootownerAGENTS/LICENSEuntouched.

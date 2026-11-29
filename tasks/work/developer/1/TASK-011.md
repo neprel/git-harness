@@ -1385,3 +1385,15 @@ Suitable for manager-approved1startup/0USER0HTTP30/40/60 fixtureprep only.
 Concreteinstalledbootstrap/72productbyteproof/controller/capsule/driver exact
 preflight stillrequired beforeONEexecution. Refusalrequiresactualcapture;
 success=notreproduced/oldcauseunknown. No nativeDocker/productimports inreview.
+
+### Exact one-startup exception capture prepared, developer/1
+
+Manager conditional scope1Corestartup/0USER/0HTTP30/40/60.
+[Exact preflight](../../../../probes/TASK-011/startup-capture-preflight.md).
+ObserverONLYprivatecaught main exception/stage/DTOwhitelist outsideproduct,
+Coreexit handledtruthfully; success=notreproduced/no repeat. Actual LinuxARM
+bootstrapONLY Native0PASS:REALinstalled.pth/Python-I/72product bytes/health
+record archivedseparate; no native launchcall in bootstrap AST. Config/exports/
+audit/denials/copy0/containerremoved. Observer/controller/driverfake smokesPASS,
+72source-wheel/compile/RuffPASS. Originalreviewer exactpreflight before ONE
+actualnative; no product file/guard/feature/dependency change.
