@@ -1008,3 +1008,13 @@ links raw SHA manifest;41metadata/90verifiedraw hashes. Forcedresume cleanup.504
 known[], copy0 before rm0. No postresume canonical/clear/resume finalizer acceptance.
 Original reviewer assessment requested; propose only test oracle correction. No
 native scope remains; import/caps/taskopen, no automatic retry.
+
+### Minimal resumed rendering oracle corrected
+
+Manager authorizes test-only exact native rendered history assertion. Controller
+compares known prompt/continuation lines plus fullreply; payload/canonical exact
+comparisons unchanged.7 regressions from retained SHA-verified actual resumed
+screen,60 fixturefakes pass/Ruff/format. No product/observer/driver/probe/wire
+change or native invocation. [Exact source delta/preflight](../../../../probes/TASK-012/resume-oracle-preflight.md).
+Original reviewer failure qualification+exact delta clearance condition manager's
+ONE coherent same-case scope; no automatic retry, extraUI/model/time.

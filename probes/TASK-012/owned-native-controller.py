@@ -45,6 +45,15 @@ UNSENT = "TASK012_UNSENT"
 FIXED = "TASK012_FIXED_REPLY"
 
 
+def resumed_content_visible(text):
+    lines = text.splitlines()
+    parts = PAYLOAD.split("\n")
+    rendered = ["❯ " + parts[0], *["  " + part for part in parts[1:]]]
+    return "● " + FIXED in lines and any(
+        lines[index : index + len(rendered)] == rendered for index in range(len(lines))
+    )
+
+
 def same_process(pid, birth):
     try:
         return psutil.Process(pid).create_time() == birth
@@ -577,7 +586,7 @@ class Scenario:
         assert resumed.launch_directory == first.launch_directory
         self.state["resume_label"] = resumed.owner.agent_id
         assert self.home == Path(json.loads(resumed.history_context)["home"])
-        assert PAYLOAD in self.screen()["text"] and FIXED in self.screen()["text"]
+        assert resumed_content_visible(self.screen()["text"])
         assert HistoryStore(self.target).snapshot().events == prefix.events
         self.native_command("/clear")
         end = time.monotonic() + 7

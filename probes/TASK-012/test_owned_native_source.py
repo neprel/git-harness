@@ -435,3 +435,36 @@ def test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text(
     with pytest.raises(AssertionError, match="helper is outside"):
         scenario.view()
     assert all(pid != 9000 for pid, *_ in tracked)
+
+
+@pytest.fixture
+def actual_resumed_screen():
+    bundle = ROOT / "native-owned-core295-cursor"
+    raw = (bundle / "owned-controller.json").read_bytes()
+    manifest = json.loads((bundle / "sha256.json").read_text())
+    assert hashlib.sha256(raw).hexdigest() == manifest["owned-controller.json"]
+    return json.loads(raw)["cleanup_observation"]["text"]["stdout"]
+
+
+def test_actual_resumed_native_rendering_preserves_exact_payload(actual_resumed_screen):
+    assert controller.PAYLOAD not in actual_resumed_screen
+    assert controller.resumed_content_visible(actual_resumed_screen)
+    assert controller.PAYLOAD == "TASK012_CORE_世界\nexact second line"
+
+
+@pytest.mark.parametrize(
+    "before,after",
+    [
+        ("\n  exact second line\n", "\nexact second line\n"),
+        ("\n  exact second line\n", "\n   exact second line\n"),
+        ("TASK012_CORE_世界", "TASK012_CORE_世 界"),
+        ("exact second line", "exact second line "),
+        ("● TASK012_FIXED_REPLY", ""),
+        ("● TASK012_FIXED_REPLY", "● TASK012_FIXED_REPLY extra"),
+    ],
+)
+def test_resumed_history_oracle_does_not_normalize_or_accept_substrings(
+    actual_resumed_screen, before, after
+):
+    assert before in actual_resumed_screen
+    assert not controller.resumed_content_visible(actual_resumed_screen.replace(before, after))
