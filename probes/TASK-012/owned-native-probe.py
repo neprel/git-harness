@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import subprocess
 import sys
 import threading
 import time
@@ -238,14 +239,21 @@ def main():
             report["configuration_preserved_user_entries"] = True
             try:
                 report["audited_root_invocations"] += 1
-                result = run_audited_client(
-                    [sys.executable, "-I", "-B", "/tmp/owned-native-controller.py"],
-                    environment=environment,
-                    cwd=workspace.work,
-                    trace=output / "owned.trace",
-                    strace="/usr/bin/strace",
-                    timeout=103,
-                )
+                try:
+                    result = run_audited_client(
+                        [sys.executable, "-I", "-B", "/tmp/owned-native-controller.py"],
+                        environment=environment,
+                        cwd=workspace.work,
+                        trace=output / "owned.trace",
+                        strace="/usr/bin/strace",
+                        timeout=103,
+                    )
+                except subprocess.TimeoutExpired as error:
+                    report["audited_timed_out"] = True
+                    for suffix, value in (("stdout", error.output), ("stderr", error.stderr)):
+                        raw = value if isinstance(value, bytes) else (value or "").encode()
+                        (output / ("owned." + suffix)).write_bytes(raw)
+                    raise
                 (output / "owned.stdout").write_bytes(result.stdout)
                 (output / "owned.stderr").write_bytes(result.stderr)
                 report["audited_exit"] = result.returncode
@@ -266,6 +274,7 @@ def main():
                 and state["known_remaining"] == []
             )
             assert state["normal_core_exit"] == {"fresh": 0, "resume": 0}
+            assert state["fresh_timer_stopped_by_normal_finalizer"] is True
             assert len(provider.requests) == 2 and sorted(classes) == ["main", "title"]
             assert not (output / "unexpected-request").exists()
         report["result"] = "passed"

@@ -39,11 +39,22 @@ def main():
     container = None
 
     def run(argv, timeout=30, check=True):
-        result = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        try:
+            result = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            commands.append(
+                {"argv": argv, "exit": None, "timed_out": True, "timeout_seconds": timeout}
+            )
+            raise
         commands.append({"argv": argv, "exit": result.returncode, "stderr": result.stderr})
         if check and result.returncode:
             raise RuntimeError("fixture command failed: " + result.stderr)
         return result
+
+    def partial(prefix, error):
+        for suffix, value in (("stdout", error.output), ("stderr", error.stderr)):
+            raw = value if isinstance(value, bytes) else (value or "").encode()
+            (dest / (prefix + "." + suffix)).write_bytes(raw)
 
     try:
         with tempfile.TemporaryDirectory(prefix="task012-owned-staging-") as temporary:
@@ -189,29 +200,31 @@ def main():
             report["installed_readiness"] = json.loads(verified.stdout)
             if args.execute_native:
                 report["native_execution_attempts"] = 1
-                result = run(
-                    [
-                        "docker",
-                        "exec",
-                        container,
-                        "env",
-                        "-i",
-                        "HOME=/tmp",
-                        "PATH=/usr/local/bin:/usr/bin:/bin",
-                        PYTHON,
-                        "-I",
-                        "-B",
-                        "/tmp/owned-native-probe.py",
-                    ],
-                    timeout=115,
-                    check=False,
-                )
+                try:
+                    result = run(
+                        [
+                            "docker",
+                            "exec",
+                            container,
+                            "env",
+                            "-i",
+                            "HOME=/tmp",
+                            "PATH=/usr/local/bin:/usr/bin:/bin",
+                            PYTHON,
+                            "-I",
+                            "-B",
+                            "/tmp/owned-native-probe.py",
+                        ],
+                        timeout=115,
+                        check=False,
+                    )
+                except subprocess.TimeoutExpired as error:
+                    report["native_exec_timed_out"] = True
+                    partial("driver", error)
+                    raise
                 (dest / "driver.stdout").write_text(result.stdout)
                 (dest / "driver.stderr").write_text(result.stderr)
                 report["native_exit"] = result.returncode
-                copied = run(["docker", "cp", container + ":/evidence/.", str(dest)], check=False)
-                report["evidence_copy_exit"] = copied.returncode
-                assert copied.returncode == 0, "evidence export failed before removal"
                 assert result.returncode == 0, "native fixture failed; raw result preserved"
             report["result"] = (
                 "passed" if args.execute_native else "staged_without_native_execution"
@@ -219,12 +232,49 @@ def main():
     except Exception as error:
         report.update(result="failed", error=repr(error))
     finally:
+        # Attempt raw export after ANY execution outcome, before removal. Copy and
+        # cleanup have their own bounded budgets; neither retries native work.
+        if container and report["native_execution_attempts"]:
+            try:
+                copied = run(
+                    ["docker", "cp", container + ":/evidence/.", str(dest)], timeout=15, check=False
+                )
+                report["evidence_copy_exit"] = copied.returncode
+                if copied.returncode:
+                    report.update(result="failed", evidence_copy_error=copied.stderr)
+            except subprocess.TimeoutExpired as error:
+                partial("export", error)
+                report.update(
+                    result="failed", evidence_copy_exit=None, evidence_copy_timed_out=True
+                )
+            except OSError as error:
+                report.update(
+                    result="failed", evidence_copy_exit=None, evidence_copy_error=repr(error)
+                )
+        else:
+            report["evidence_copy"] = "not_applicable_no_native_execution"
         if container:
-            removed = run(["docker", "rm", "--force", container], check=False)
-            report["container_remove_exit"] = removed.returncode
-            report["container_removed"] = removed.returncode == 0
-            if removed.returncode:
-                report["result"] = "failed"
+            try:
+                removed = run(["docker", "rm", "--force", container], timeout=15, check=False)
+                report["container_remove_exit"] = removed.returncode
+                report["container_removed"] = removed.returncode == 0
+                if removed.returncode:
+                    report.update(result="failed", container_remove_error=removed.stderr)
+            except subprocess.TimeoutExpired as error:
+                partial("remove", error)
+                report.update(
+                    result="failed",
+                    container_remove_exit=None,
+                    container_removed=False,
+                    container_remove_timed_out=True,
+                )
+            except OSError as error:
+                report.update(
+                    result="failed",
+                    container_remove_exit=None,
+                    container_removed=False,
+                    container_remove_error=repr(error),
+                )
         (dest / "driver.json").write_text(json.dumps(report, indent=2) + "\n")
         (dest / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
     print(json.dumps(report, indent=2))

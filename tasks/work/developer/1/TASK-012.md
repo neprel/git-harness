@@ -634,3 +634,18 @@ cleanup+meaningfulfakes/newfreeze. Rawcommonbuffer/realworkerstop notobservedby
 currentcase; qualifyclaims orcoordinate minimalexistingcheck. Same2views/1USER+
 1knownTITLE/2modelcalls/90-103-115; no extraNative/product/budget/ownerapproval.
 Productsource50b8390 stands/importinactivitystillopen/reviewer nativeDocker0.
+
+### Native preflight return8547e4f corrected in source
+
+Returned before execution: intentional fresh tmux creation incorrectly had -N;
+exec-timeout skipped export; cleanup used per-PID waits outside controller budget.
+Correction permits server startup only on explicit creation, exports in mandatory
+finally before removal on every exec outcome, preserves partial output and separate
+copy/rm failures, and clips cleanup to absolute90s (protocol85s/cleanup5s reserved).
+Existing103/115s audit/exec bounds and2 model calls stay unchanged.29 source/driver
+fakes pass; initial source/test failures retained. Manager conditionally approves
+ONE run only after exact corrected original-reviewer preflight, with one approved
+nonfiring public1h timer in fresh phase to verify actual original-owner stop.
+No raw-buffer syscall capture claim is made; provider exact text/common outcome
+and prior separate framing evidence are distinguished. Product source/wheel
+remain acceptedc1c595d/11a44900. No native client has executed in this fixture.

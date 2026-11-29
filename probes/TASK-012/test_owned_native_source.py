@@ -121,3 +121,120 @@ def test_cleanup_identity_distinguishes_absence_reuse_and_unknown(monkeypatch, s
     monkeypatch.setattr(controller.psutil, "Process", process)
     result = controller.same_process(500, 100)
     assert result is ({"missing": False, "reused": False, "unknown": None, "same": True}[status])
+
+
+def test_only_intentional_server_creation_can_start_tmux(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "native-home"))
+    scenario = controller.Scenario()
+    scenario.output = tmp_path
+    calls = []
+    monkeypatch.setattr(
+        controller.subprocess,
+        "run",
+        lambda argv, **kwargs: calls.append(argv) or SimpleNamespace(returncode=0, stdout=""),
+    )
+    monkeypatch.setattr(scenario, "onboard", lambda: "fake startup")
+    assert scenario.launch("fresh") == "fake startup"
+    assert "new-session" in calls[0] and "-N" not in calls[0]
+    assert all("-N" in args for args in calls[1:])
+
+
+@pytest.mark.parametrize("count,expired", [(3, True), (128, False)])
+def test_cleanup_stays_inside_original_absolute_budget_without_per_pid_waits(
+    tmp_path, monkeypatch, count, expired
+):
+    clock = [0.0]
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "native-home"))
+    monkeypatch.setattr(controller.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(
+        controller.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds)
+    )
+    scenario = controller.Scenario()
+    scenario.output = tmp_path
+    scenario.known = {500 + i: 100 for i in range(count)}
+    scenario.state["result"] = "passed"
+    clock[0] = 90 if expired else 85
+    killed = set()
+    actions = []
+    monkeypatch.setattr(controller, "same_process", lambda pid, birth: pid not in killed)
+
+    class Process:
+        def __init__(self, pid):
+            self.pid = pid
+
+        def create_time(self):
+            return 100
+
+        def terminate(self):
+            actions.append(("term", self.pid))
+
+        def kill(self):
+            actions.append(("kill", self.pid))
+            killed.add(self.pid)
+
+        def wait(self, **kwargs):
+            raise AssertionError("per-PID wait is forbidden")
+
+    monkeypatch.setattr(controller.psutil, "Process", Process)
+    scenario.cleanup()
+    assert clock[0] <= 90 and scenario.state["result"] == "failed"
+    if expired:
+        assert actions == [] and scenario.state["cleanup_budget_exhausted"]
+        assert len(scenario.state["known_remaining"]) == count
+    else:
+        assert len(actions) == 2 * count and scenario.state["forced_cleanup"]
+        assert scenario.state["known_remaining"] == []
+
+
+def test_expired_cleanup_server_timeout_cannot_extend_budget(tmp_path, monkeypatch):
+    clock = [0.0]
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "native-home"))
+    monkeypatch.setattr(controller.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(
+        controller.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds)
+    )
+    scenario = controller.Scenario()
+    scenario.output = tmp_path
+    scenario.socket = "/tmp/owned-fake-socket"
+    clock[0] = 89.8
+
+    def run(argv, **kwargs):
+        clock[0] += kwargs["timeout"]
+        raise controller.subprocess.TimeoutExpired(argv, kwargs["timeout"])
+
+    monkeypatch.setattr(controller.subprocess, "run", run)
+    scenario.cleanup()
+    assert clock[0] <= 90 and scenario.state["forced_cleanup"]
+    assert scenario.state["cleanup_tmux_error"] == "TimeoutExpired"
+    assert json.loads((tmp_path / "owned-controller.json").read_text())["result"] == "failed"
+
+
+def test_public_timer_requires_original_owner_and_never_adds_second_timer(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "native-home"))
+    scenario = controller.Scenario()
+    scenario.output = tmp_path
+    calls = []
+    monkeypatch.setattr(scenario, "cli", lambda *args, **kwargs: calls.append(args))
+    monkeypatch.setattr(
+        controller, "read_workers", lambda *args: [{"status": "running", "agent_id": "newer"}]
+    )
+    with pytest.raises(AssertionError):
+        scenario.start_timer(SimpleNamespace(owner=SimpleNamespace(agent_id="original")))
+    assert len(calls) == 1 and calls[0][:3] == ("timer", "--every", "1h")
+    assert "--check-interval" in calls[0] and "--background" in calls[0]
+    assert "fresh_timer" not in scenario.state
+
+
+def test_a_live_timer_cannot_be_reported_as_stopped(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "native-home"))
+    scenario = controller.Scenario()
+    scenario.output = tmp_path
+    clock = [scenario.started]
+    monkeypatch.setattr(controller.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(
+        controller.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds)
+    )
+    monkeypatch.setattr(controller, "same_process", lambda *args: True)
+    with pytest.raises(AssertionError):
+        scenario.verify_timer_stopped({"pid": 500, "created_at": 100})
+    assert "fresh_timer_stopped_by_normal_finalizer" not in scenario.state

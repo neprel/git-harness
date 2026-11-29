@@ -1,0 +1,133 @@
+E501 Line too long (135 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:131:101
+    |
+129 | …
+130 | …
+131 | …lambda argv,**kwargs:calls.append(argv) or SimpleNamespace(returncode=0,stdout=''))
+    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+132 | …ake startup')
+133 | …
+    |
+
+E501 Line too long (101 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:145:101
+    |
+143 |     monkeypatch.setenv('CLAUDE_CONFIG_DIR',str(tmp_path/'native-home'))
+144 |     monkeypatch.setattr(controller.time,'monotonic',lambda:clock[0])
+145 |     monkeypatch.setattr(controller.time,'sleep',lambda seconds:clock.__setitem__(0,clock[0]+seconds))
+    |                                                                                                     ^
+146 |     scenario=controller.Scenario();scenario.output=tmp_path
+147 |     scenario.known={500+i:100 for i in range(count)}
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:146:35
+    |
+144 |     monkeypatch.setattr(controller.time,'monotonic',lambda:clock[0])
+145 |     monkeypatch.setattr(controller.time,'sleep',lambda seconds:clock.__setitem__(0,clock[0]+seconds))
+146 |     scenario=controller.Scenario();scenario.output=tmp_path
+    |                                   ^
+147 |     scenario.known={500+i:100 for i in range(count)}
+148 |     scenario.state['result']='passed'
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:150:17
+    |
+148 |     scenario.state['result']='passed'
+149 |     clock[0]=90 if expired else 85
+150 |     killed=set();actions=[]
+    |                 ^
+151 |     monkeypatch.setattr(controller,'same_process',lambda pid,birth:pid not in killed)
+152 |     class Process:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:156:57
+    |
+154 |         def create_time(self):return 100
+155 |         def terminate(self):actions.append(('term',self.pid))
+156 |         def kill(self):actions.append(('kill',self.pid));killed.add(self.pid)
+    |                                                         ^
+157 |         def wait(self,**kwargs):raise AssertionError('per-PID wait is forbidden')
+158 |     monkeypatch.setattr(controller.psutil,'Process',Process)
+    |
+
+E501 Line too long (101 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:173:101
+    |
+171 |     monkeypatch.setenv('CLAUDE_CONFIG_DIR',str(tmp_path/'native-home'))
+172 |     monkeypatch.setattr(controller.time,'monotonic',lambda:clock[0])
+173 |     monkeypatch.setattr(controller.time,'sleep',lambda seconds:clock.__setitem__(0,clock[0]+seconds))
+    |                                                                                                     ^
+174 |     scenario=controller.Scenario();scenario.output=tmp_path
+175 |     scenario.socket='/tmp/owned-fake-socket';clock[0]=89.8
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:174:35
+    |
+172 |     monkeypatch.setattr(controller.time,'monotonic',lambda:clock[0])
+173 |     monkeypatch.setattr(controller.time,'sleep',lambda seconds:clock.__setitem__(0,clock[0]+seconds))
+174 |     scenario=controller.Scenario();scenario.output=tmp_path
+    |                                   ^
+175 |     scenario.socket='/tmp/owned-fake-socket';clock[0]=89.8
+176 |     def run(argv,**kwargs):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:175:45
+    |
+173 |     monkeypatch.setattr(controller.time,'sleep',lambda seconds:clock.__setitem__(0,clock[0]+seconds))
+174 |     scenario=controller.Scenario();scenario.output=tmp_path
+175 |     scenario.socket='/tmp/owned-fake-socket';clock[0]=89.8
+    |                                             ^
+176 |     def run(argv,**kwargs):
+177 |         clock[0]+=kwargs['timeout']
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:188:35
+    |
+186 | def test_public_timer_requires_original_owner_and_never_adds_second_timer(tmp_path,monkeypatch):
+187 |     monkeypatch.setenv('CLAUDE_CONFIG_DIR',str(tmp_path/'native-home'))
+188 |     scenario=controller.Scenario();scenario.output=tmp_path
+    |                                   ^
+189 |     calls=[]
+190 |     monkeypatch.setattr(scenario,'cli',lambda *args,**kwargs:calls.append(args))
+    |
+
+E501 Line too long (105 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:191:101
+    |
+189 |     calls=[]
+190 |     monkeypatch.setattr(scenario,'cli',lambda *args,**kwargs:calls.append(args))
+191 |     monkeypatch.setattr(controller,'read_workers',lambda *args:[{'status':'running','agent_id':'newer'}])
+    |                                                                                                     ^^^^^
+192 |     with pytest.raises(AssertionError):
+193 |         scenario.start_timer(SimpleNamespace(owner=SimpleNamespace(agent_id='original')))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:201:35
+    |
+199 | def test_a_live_timer_cannot_be_reported_as_stopped(tmp_path,monkeypatch):
+200 |     monkeypatch.setenv('CLAUDE_CONFIG_DIR',str(tmp_path/'native-home'))
+201 |     scenario=controller.Scenario();scenario.output=tmp_path
+    |                                   ^
+202 |     clock=[scenario.started]
+203 |     monkeypatch.setattr(controller.time,'monotonic',lambda:clock[0])
+    |
+
+E501 Line too long (101 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_source.py:204:101
+    |
+202 |     clock=[scenario.started]
+203 |     monkeypatch.setattr(controller.time,'monotonic',lambda:clock[0])
+204 |     monkeypatch.setattr(controller.time,'sleep',lambda seconds:clock.__setitem__(0,clock[0]+seconds))
+    |                                                                                                     ^
+205 |     monkeypatch.setattr(controller,'same_process',lambda *args:True)
+206 |     with pytest.raises(AssertionError):
+    |
+
+Found 12 errors.

@@ -44,8 +44,10 @@ Fresh phase:
   native provider count must stay zero. Clear via native Ctrl-C only and verify
   exact empty input again before any next action.
 - Actual common message submits one fixed Unicode/multiline payload ending ASCII.
-  Use the real common TmuxTransport. Record its operations, exact buffered bytes,
-  receiver rendering and one Enter without replacing its behavior or result.
+  Use the real common TmuxTransport. Record actual CLI outcome, received exact
+  payload, native rendering/history and fixed provider request counts. This case
+  does not directly capture transport buffer operations or a physical Enter trace;
+  the unchanged transport has separate accepted source/raw receiver evidence.
 - Local provider returns fixed title and text responses; assert the exact user payload in
   the received request, exactly one title plus one main request, and native history SID/text.
   A bounded mock response delay permits a real common busy-message refusal check.
@@ -89,7 +91,8 @@ No private adapter registry or synthetic native facts are supplied.
 owned-native-probe.py installs no code, validates exact81 wheel runtime files,
 source-bound provider templates, client SHA and positive audit/denial before the
 one audited controller root. There are at most two native foreground children.
-Budget: controller90s, audited root103s, outer exec115s, one title and one main
+Budget: controller90s total (85s protocol plus cleanup until absolute90s),
+audited root103s, outer exec115s, one title and one main
 fixed response. A nine-second bounded main-response gate permits busy refusal;
 unknown HTTP/model/shape/duplicate expires the case without another model action.
 
@@ -105,3 +108,32 @@ matcher assumed two blocks rather than the retained eight, and two controller
 fakes omitted their private CLAUDE_CONFIG_DIR. Corrected source derives known
 context prefixes from the retained request and compares the exact last payload;
 private fake environment is now explicit. No native run was used to fix these.
+
+## Preflight return8547e4f and correction
+
+Initial native preflight returned before execution: -N incorrectly prohibited the
+intentional fresh tmux server; exec timeout skipped evidence copy; cleanup had
+per-PID waits outside its90s bound. Corrected source omits -N only for explicit
+server creation, exports in finally on all exec outcomes before removal, and
+reserves the final5s of the original90s controller budget for cleanup with no
+per-PID blocking waits. Existing103/115s execution and two-call model bounds do
+not increase. Forced/expired/unknown cleanup is failure with known identities
+retained. Driver preserves primary failure, partial stdout/stderr and independent
+copy/removal failure statuses; export/removal each use a bounded15s budget.
+
+Manager additionally authorizes ONE existing public timer in the fresh phase:
+--every1h and --check-interval1h, background, first tick beyond this fixture.
+Record exact timer PID/birth/original owner; after normal Core exit, verify that
+identity and record are gone before cold resume. No second timer or model turn.
+This checks real original-helper finalization stop and canonical prefix
+preservation; broader approval/race claims remain outside this case.
+No observational framework or extra native objective is introduced.
+
+Corrected source checks:29 offline fakes pass, including actual driver success,
+native nonzero, exec timeout, copy failure/timeout, removal failure/timeout,
+combined exec-timeout+copy-failure and no-native install/stage branches. Partial
+output and copy-before-rm ordering are asserted. Creation-only tmux startup,
+unknown onboarding, 3 expired/128 live cleanup identities, clipped server cleanup
+timeout and wrong-owner/live-timer refusals have focused fakes. Initial10 driver
+fake failures (test imported argv from absent module attribute) are preserved
+and corrected to use sys.argv. No additional native invocation or budget increase.

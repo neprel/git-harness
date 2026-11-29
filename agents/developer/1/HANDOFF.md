@@ -25,8 +25,11 @@ c1c595d:54 focused and2339 Mac+2339 offline LinuxARM pass;81 runtime package
 parity/29dist+8 actual public installed checks pass. Original reviewer correction
 accepted50b8390; executable finite native source/fakes13 prepared. Native-zero
 installed staging passes owned-installed-native0 (81exact, native0, rm0),
-then exact reviewer preflight/manager ONE scope. Frozen fixture e492a23. No
-native execution authorized. See public-bridge-verification.json. Source assessment
+preflight returned8547e4f before execution. Corrected creation flag, mandatory
+export on exec failure/timeout and absolute90s cleanup,29 offline fakes pass.
+Manager conditionally authorizes ONE case after exact corrected reviewer clearance,
+including ONE nonfiring1h timer in fresh phase. No native case has executed.
+Original e492a23 remains failed-preflight evidence; corrected freeze pending. See public-bridge-verification.json. Source assessment
 probes/TASK-012/import-inactivity-source-assessment.md records missing complete
 publication/lifetime guarantee; no new inactive proof is claimed. No native
 authorization outstanding. See probes/TASK-012/

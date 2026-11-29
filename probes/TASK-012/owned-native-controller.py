@@ -6,7 +6,6 @@ import shlex
 import subprocess
 import sys
 import time
-from contextlib import suppress
 from pathlib import Path
 
 import psutil
@@ -14,6 +13,7 @@ import psutil
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.history import HistoryStore
+from git_harness.processes import read_workers
 from git_harness.session import Target, native_session, read_registration, registered_owner
 
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
@@ -33,7 +33,8 @@ def same_process(pid, birth):
 class Scenario:
     def __init__(self):
         self.started = time.monotonic()
-        self.deadline = self.started + 90
+        self.deadline = self.started + 85
+        self.cleanup_deadline = self.started + 90
         self.output = Path("/evidence")
         self.target = Target(Path.cwd() / "owned-recipient.json", Path.cwd())
         self.adapter = HARNESSES["claude"]
@@ -56,9 +57,9 @@ class Scenario:
             raise RuntimeError("unknown mock request; stop case")
         return value
 
-    def tmux(self, *args, data=None):
+    def tmux(self, *args, data=None, create=False):
         result = subprocess.run(
-            ["tmux", "-N", "-S", self.socket, *args],
+            ["tmux", *([] if create else ["-N"]), "-S", self.socket, *args],
             input=data,
             text=True,
             capture_output=True,
@@ -73,6 +74,8 @@ class Scenario:
         birth = process.create_time()
         if pid in self.known and self.known[pid] != birth:
             raise RuntimeError("known test PID reused")
+        if pid not in self.known and len(self.known) >= 256:
+            raise RuntimeError("owned fixture identity bound exceeded")
         self.known[pid] = birth
 
     def screen(self):
@@ -251,6 +254,7 @@ class Scenario:
             "-c",
             str(self.target.launch_directory),
             "exec " + shlex.join(args),
+            create=True,
         )
         self.tmux("set-option", "-g", "status", "off")
         self.tmux("set-window-option", "-t", "only", "remain-on-exit", "on")
@@ -279,11 +283,40 @@ class Scenario:
         self.tmux("kill-server")
         self.socket = None
 
+    def start_timer(self, native):
+        self.cli(
+            "timer",
+            "--every",
+            "1h",
+            "--check-interval",
+            "1h",
+            "--background",
+            "--name",
+            "TASK012_FINALIZATION",
+        )
+        workers = read_workers(self.target, "timers")
+        assert len(workers) == 1 and workers[0]["status"] == "running"
+        timer = workers[0]
+        assert timer["agent_id"] == native.owner.agent_id
+        assert same_process(timer["pid"], timer["created_at"]) is True
+        self.track(timer["pid"])
+        self.state["fresh_timer"] = timer
+        return timer
+
+    def verify_timer_stopped(self, timer):
+        end = min(self.deadline, time.monotonic() + 0.8)
+        while same_process(timer["pid"], timer["created_at"]) is True and time.monotonic() < end:
+            time.sleep(0.05)
+        assert same_process(timer["pid"], timer["created_at"]) is False
+        assert read_workers(self.target, "timers") == []
+        self.state["fresh_timer_stopped_by_normal_finalizer"] = True
+
     def run(self):
         first = self.launch("fresh")
         self.state["first_sid"] = first.session_id
         self.state["first_label"] = first.owner.agent_id
         self.cli("check", "--json")
+        timer = self.start_timer(first)
         self.keys("type-unsent-marker", "-l", UNSENT)
         time.sleep(0.35)
         result = self.cli("message", "MUST_NOT_SUBMIT", expected=None)
@@ -314,6 +347,7 @@ class Scenario:
         )
         self.state["canonical_event_count"] = len(prefix.events)
         self.exit()
+        self.verify_timer_stopped(timer)
         after = HistoryStore(self.target).snapshot()
         assert after.events[: len(prefix.events)] == prefix.events
         prefix = after
@@ -377,44 +411,69 @@ class Scenario:
         self.state["result"] = "passed"
 
     def cleanup(self):
-        if self.socket:
-            self.state["forced_cleanup"] = True
-            with suppress(OSError, RuntimeError, TimeoutError):
-                self.tmux("kill-server")
-        for _ in range(25):
-            remaining = [
+        def identities():
+            return [
                 (pid, birth)
                 for pid, birth in self.known.items()
                 if same_process(pid, birth) is not False
             ]
-            if not remaining:
-                break
-            time.sleep(0.1)
-        for pid, birth in remaining:
-            try:
-                if same_process(pid, birth) is True:
-                    self.state["forced_cleanup"] = True
+
+        def settle(until):
+            remaining = identities()
+            while remaining:
+                left = until - time.monotonic()
+                if left <= 0:
+                    break
+                time.sleep(min(0.05, left))
+                remaining = identities()
+            return remaining
+
+        began = time.monotonic()
+        if self.socket:
+            self.state["forced_cleanup"] = True
+            left = self.cleanup_deadline - time.monotonic()
+            if left > 0:
+                try:
+                    result = subprocess.run(
+                        ["tmux", "-N", "-S", self.socket, "kill-server"],
+                        capture_output=True,
+                        text=True,
+                        timeout=min(1, left),
+                    )
+                    self.state["cleanup_tmux_exit"] = result.returncode
+                except (OSError, subprocess.TimeoutExpired) as error:
+                    self.state["cleanup_tmux_error"] = type(error).__name__
+        remaining = settle(min(self.cleanup_deadline, time.monotonic() + 0.5))
+        for operation in ("terminate", "kill"):
+            for pid, birth in remaining:
+                if time.monotonic() >= self.cleanup_deadline:
+                    break
+                try:
                     process = psutil.Process(pid)
-                    process.terminate()
-                    try:
-                        process.wait(timeout=0.5)
-                    except psutil.TimeoutExpired:
-                        if same_process(pid, birth) is True:
-                            process.kill()
-                            process.wait(timeout=1)
-            except psutil.NoSuchProcess:
-                continue
-            except (psutil.AccessDenied, psutil.TimeoutExpired) as error:
-                self.state.setdefault("cleanup_errors", []).append(
-                    {"pid": pid, "error": type(error).__name__}
-                )
-        self.state["known_remaining"] = [
-            pid for pid, birth in self.known.items() if same_process(pid, birth) is not False
-        ]
+                    if process.create_time() == birth:
+                        self.state["forced_cleanup"] = True
+                        getattr(process, operation)()
+                except psutil.NoSuchProcess:
+                    continue
+                except psutil.AccessDenied:
+                    self.state.setdefault("cleanup_errors", []).append(
+                        {"pid": pid, "error": "AccessDenied"}
+                    )
+            until = (
+                self.cleanup_deadline
+                if operation == "kill"
+                else min(self.cleanup_deadline, time.monotonic() + 0.5)
+            )
+            remaining = settle(until)
+        self.state["known_remaining"] = [pid for pid, _ in remaining]
         self.state["known_processes"] = [
             {"pid": pid, "created_at": birth} for pid, birth in self.known.items()
         ]
-        if self.state["forced_cleanup"] or self.state["known_remaining"]:
+        self.state["cleanup_elapsed_seconds"] = time.monotonic() - began
+        self.state["cleanup_budget_exhausted"] = (
+            bool(remaining) and time.monotonic() >= self.cleanup_deadline
+        )
+        if self.state["forced_cleanup"] or remaining:
             self.state["result"] = "failed"
         (self.output / "owned-controller.json").write_text(json.dumps(self.state, indent=2) + "\n")
 
