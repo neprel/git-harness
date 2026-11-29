@@ -1,0 +1,31 @@
+{
+  "submissions": [
+    "35c33e1",
+    "b30a1ef"
+  ],
+  "artifact_hashes_verified": 282,
+  "all_artifacts_exact_in_Git": true,
+  "all_three_export_manifests_verified": true,
+  "audit_network": "passed",
+  "provider_live_final_equal": true,
+  "new_request_sources": [
+    "user",
+    "thread_title"
+  ],
+  "selected_sid": "01a22670-ae4f-7603-a944-44da649ca527",
+  "selected_last_user_exact": true,
+  "distinct_title_sid": true,
+  "decode_saved_rollout_matches_selected_events": true,
+  "selected_native_task_complete": true,
+  "final_descriptor_owner_slot_matches": true,
+  "normal_view_exit": 0,
+  "forced_cleanup": [],
+  "remaining_known_native": [],
+  "final_timer_records": 0,
+  "history_enabled_index": false,
+  "evidence_copy_exit": 0,
+  "container_removed": true,
+  "reviewer_native_invocations": 0,
+  "old_request2": "unrecoverable; no attribution",
+  "title_source_sha_and_git_blobs_verified": 5
+}

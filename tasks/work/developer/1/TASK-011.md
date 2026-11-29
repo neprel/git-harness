@@ -1291,3 +1291,16 @@ All282 raw artifacts verified byte-exact via Git object SHA256; copied fixture
 [Tracking check](../../../../probes/TASK-011/owned-core-diagnostic-tracked-verification.json).
 Original reviewer source/evidence assessment requested; fixed native resource
 boundary returned to manager, no further execution authorized by this result.
+
+### Short request diagnostic independently accepted as evidence, reviewer/1
+
+35c33e1+b30a1ef qualified1Core/1CLI/2HTTP evidence accepted, NO replay.
+[Assessment](../../../../probes/TASK-011/owned-core-diagnostic-evidence-review/review.md).
+282artifacthashes/allGitbytes/3exportmanifests/copiedtraceaudit verified; decoded
+rawrollout exactlymatches selected2events+task_complete. NEWreq1selectedSID/user/
+exactLASTuser; NEWreq2distinctSID/thread_title/prompt/strictschema, not OLDreq2
+attribution. Normalnative/Core0/originaltimer+endpointcleanup/noforcedcleanup
+consistent; finalCURRENTproof/originslot matches. Historydisabled/noenabledindex.
+Busy/uncertain/resume/import/failedsync/lateowner/fullcomposition/runtime/task
+remainpending. Source-only correctedobjective next aftercoordination; no budget
+increase/newnative permission. Reviewer nativeDocker0/ownerstateuntouched.
