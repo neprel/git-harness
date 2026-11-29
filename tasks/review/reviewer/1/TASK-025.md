@@ -49,3 +49,20 @@ requirement, dependency or specification change is authorized by this bug fix.
 
 Record results and independent findings here; preserve the original executor and
 reviewer on correction cycles.
+
+### Developer submission
+
+Product5abbd3adb72a20ca40e2e1143214bc5ca1576b36 normalizes both captured mappings
+with Environment.from_environ; raw mappings still reach synchronize/native config.
+Actual before-fix append reproduced AttributeError. Five real codec/Core/store/
+sync/finalizer regressions cover unsynced suffix, captured1-byte limit versus
+ambient256K, unchanged prefix, repeat/no duplication, disabled history,
+native-read error/actual stop, stale receipt refusal and real saved snapshot.
+
+32focused pass on macOS3.13 and offlineLinuxARM3.12;2513portable/8nativeexcluded,
+actualbranches3558/4180=85.1196172%, Ruff/format224/workflows/build/29distribution
+checks pass.89exactsource/wheel/sdist files and5clean-wheel regressions pass.
+No native replay/inference; priorTASK012 evidence/rootownerfiles preserved.
+[Reproduction, commands and qualified evidence](../../../../probes/TASK-025/findings.md).
+Submitted to original reviewer/1; not self-approved. TASK014 checkpointacb3cba
+remains unfinished; proposedCHANGE009 is not implementation authorization.

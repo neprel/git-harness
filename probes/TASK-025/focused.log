@@ -1,0 +1,28 @@
+....F...........................                                         [100%]
+=================================== FAILURES ===================================
+__ test_saved_route_reads_actual_snapshot_and_validates_captured_environment ___
+
+captured = namespace(environment={'HOME': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2319/...ation_input_tokens":0,"cache_read_input_tokens":0}},"requestId":"req_git_harness_ad3d428b96d944299214a03f1c52737f"}\n')
+
+    def test_saved_route_reads_actual_snapshot_and_validates_captured_environment(captured):
+        enable(captured)
+        request = LaunchRequest(
+            captured.target.launch_directory, captured.target.path, captured.environment, SID
+        )
+        cwd, environment = launch.route(request)
+        assert cwd == captured.target.launch_directory
+        assert environment["CLAUDE_CONFIG_DIR"] == captured.environment["CLAUDE_CONFIG_DIR"]
+        assert environment[launch.REGISTRATION] == str(captured.target.path)
+        bad = replace(
+            request, environment={**captured.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "invalid"}
+        )
+>       with pytest.raises(GitHarnessError, match="invalid"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'invalid'
+E         Actual message: 'history size must be positive integer bytes or have a K/M binary suffix'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_finalization.py:157: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_claude_finalization.py::test_saved_route_reads_actual_snapshot_and_validates_captured_environment
+1 failed, 31 passed in 0.42s

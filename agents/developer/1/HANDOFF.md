@@ -8,6 +8,17 @@ Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native messaging verified. Bootstrap STOP
 below historical. No new agents/threads/tmux input coordination.
 
+Priority TASK025 corrected at5abbd3a and submitted originalreviewer: task now
+tasks/review/reviewer/1/TASK-025.md; probes/TASK-025/findings.md full evidence.
+Two Claude HistoryStore sites normalize capturedmapping with Environment;
+rawmapping stilltosync/nativeconfig. ActualAttributeError beforefix; real
+codec/Core/store/sync/finalizer suffix+capturedlimit/staleowner/errors regressions.
+2513portable/8nativeexcluded, actualbranches3558/4180=85.1196%,32focusedMac3.13+
+offlineLinuxARM3.12,5cleanwheel/29dist/89exactsourcewheel/sdist/Ruff224/build pass.
+No native/client/model replay. PriorTASK012 accepted evidence untouched. Review
+corrections takepriority. TASK014 independent source mayresume aftersubmission;
+CHANGE009 proposedonly/no commonAPI edit, native scope stillabsent.
+
 TASK-014 Pi resumedNOW as sole active implementation per manager6fba503; task is
 in tasks/work/developer/1/TASK-014.md. Resumption-plan.md/task record current source
 scope. Read current010/003/005/006+approved004 and prior findings; reuse accepted

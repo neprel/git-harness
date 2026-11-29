@@ -1,0 +1,67 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "9d0ddd8ea758069f00ff37057858bc865462379f3f75d31e2f6e9ab8d96c2c48"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task025-linux-b4nzchfg/source.tar",
+      "9d0ddd8ea758069f00ff37057858bc865462379f3f75d31e2f6e9ab8d96c2c48:/tmp/source.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "9d0ddd8ea758069f00ff37057858bc865462379f3f75d31e2f6e9ab8d96c2c48",
+      "tar",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 2
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "9d0ddd8ea758069f00ff37057858bc865462379f3f75d31e2f6e9ab8d96c2c48"
+    ],
+    "exit": 0
+  }
+]
