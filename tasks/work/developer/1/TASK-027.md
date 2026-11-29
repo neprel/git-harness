@@ -272,3 +272,15 @@ writer poisoning, and rejects ambiguous native option/value/prompt selection.
 95exact runtime files. Supported opt-in prefix and unknown refusal are documented.
 No Native/model/caps/codec/API/schema/dependency changes or automatic-run delta.
 Return source component to original reviewer; task remains assigned/incomplete.
+
+
+### Corrected source component accepted — reviewer/1
+
+PASS exact837f819/returna86c299, P1/P2CLOSED. Independent78focused inclbothoriginal
+regressions/realqueuedpartialresponse pass;95Git/wheel/sdist runtimebytes exact,
+changedsourceRuffpass. [Correction/raw](../../../../probes/TASK-027/product-review/review.md).
+Allresponse/notification outputpoison underexistinglock; conservative documented
+flagfirst/UUIDprefix optin refusesprompt/--/values. No nativecompat/wholeacceptance.
+OptionalCoreautoflag deferred/legacyargvfallback retained; noresolverclone needed.
+Actualeligibility/delivery/busy/directlifecycle/isMeta remainopen; nativepreflight
+andseparatemanager scope beforeexecution. Reviewer native/productedits0.

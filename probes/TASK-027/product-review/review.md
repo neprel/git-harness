@@ -53,3 +53,41 @@ See reviewer-mcp-* reports and ../explicit-config-source.md. No full resolver cl
 project-key guessing, policy override or second native lookup process is needed
 for this phase. Future automatic convenience wiring needs a simple proven native
 selection path; its absence must not block the existing-TUI Channels work.
+
+
+## P1/P2 corrected source acceptance — reviewer/1
+
+PASS exact837f819 source component, returned ina86c299. P1/P2 CLOSED; original
+findings/raw failures above remain. Independent78focused component/config checks
+and BOTH original reviewer regressions pass in frozen Git source; see
+corrected-focused.log. Real pipe/barrier regression places a channel writer on
+the existing output lock behind a partially failed ping response; both fail and
+only init+partialping bytes exist. Every Wire response/notification now uses emit;
+Output failure latch is set/rechecked under its existing lock, so queued writers
+cannot append after stream damage. No new serialization framework.
+
+Opt-in parser refuses --, option-value/prompt/unknown prefixes and invalid UUID
+selectors, preserving explicit leading separate/equals forms and UUID SID/resume
+prefixes. Supported ordinary flag-first form and conservative unknown boundary
+are documented. No whole native argument/config resolver or new Core option;
+broader native argv compatibility remains unclaimed. Normal native consent,
+policy/eligibility and actual-parent metadata checks stay intact.
+
+Changed-source Ruff check/format pass. Independently verified all95Git/wheel/sdist
+runtime bytes; corrected-artifacts.json records exact artifact hashes. Inspected
+executor2724Mac/9nativeexcluded/85.233853%actualbranches,29distribution/190cleanwheel
+reports; those cohorts are executor evidence, not independent repeats here.
+No capability/codec/common API/schema/dependency or owned-launch argv delta.
+Source checkpoint accepted within existing manager phase, not wholeTASK027 or
+native compatibility. OS/native boundaries remain mocked in product tests.
+
+Manager explicitly clarified optional automatic Core-run development-channel
+selection is not required. Legacy owned argv/fallback stays when effective entry
+selection is unresolved. Supported non-strict explicit-MCP config is a possible
+future convenience only where native policy permits; enterprise refusal/drop
+prevents unconditional guarantee. mcp get health-checks and strict config would
+suppress unrelated servers, so neither is a passive resolver shortcut. Do not
+block ordinary explicit-native-opt-in candidate on that convenience or clone
+native project/policy resolution. Direct SessionEnd/MCP EOF ordering, actual
+eligibility/delivery/busy behavior and isMeta persistence remain explicit gaps;
+no speculative codec change/new native or model execution is authorized.
