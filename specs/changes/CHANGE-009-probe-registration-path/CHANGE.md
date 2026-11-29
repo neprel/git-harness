@@ -4,6 +4,56 @@ Status: owner-approved for the exact probe-selector delta; implementation and in
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-014.
 Date: 2026-11-29.
 
+## Proposed refinement R1 — additional owner approval pending
+
+The approved ProbeRequest field remains authorized. Implementation tests found
+that two registration files with one parent share history/index.json. Matching a
+shared checkpoint does not retain the filename that created the import, and
+cannot locate a later live writer under that other filename. No existing durable
+creation-origin route was found. The original probe-only approval does not
+implicitly authorize the additional field below.
+
+Append one optional field after dry_run in WriteHistoryRequest:
+
+```python
+registration_path: Path | None = None
+```
+
+Core supplies its already selected canonical file at the single materialization
+call site. Pi captures this creation origin in its EXISTING opaque
+history_context/import receipt before publication. Existing common pending and
+checkpoint records already preserve that context; no new file/store or generic
+checkpoint schema is introduced. Other adapters may ignore the new field.
+Existing sixth positional dry_run keeps its meaning. Check equality/asdict and
+strict Pi context validation. Old missing-origin context remains readable where
+otherwise valid; absence alone cannot prove inactivity, and cannot be filled
+from the current caller or environment.
+
+ProbeRequest.registration_path selects the CURRENT operation. Captured creation
+origin A identifies which existing records must be checked for a session created
+through A. A probe selected through C cannot substitute C's empty/ended proof for
+A's required writer references. It must validate C's association and inspect the
+required captured-origin references, or return unknown. No directory scan,
+caller-granted authority or process census is allowed.
+
+Creation-A alone also cannot track a later managed adoption under C. For this
+limited revision, if that adoption would lose the required origin/writer route,
+it must be unknown/refused BEFORE starting the native child; do not silently
+retarget or claim arbitrary cross-file adoption support. Reuse under the same
+validated origin remains supported. Different supplied path spellings of the
+same canonical file are aliases, not retargeting. Wider retargeting is not needed
+for the current Pi requirement and is not proposed.
+
+This refinement would supersede the original base statement below that no
+WriteHistoryRequest field is added, only after independent review and explicit
+owner approval. Public CLI/defaults/native protocols and writer/owner policies
+remain unchanged. Verify A/C shared-source and live-B-under-A refusal, recovery
+preserving exact origin, alias equivalence, absent legacy origin, and retarget
+refusal before launch in addition to the approved base checks.
+
+Status of R1: proposed; no implementation authorization yet. Preserve the
+original owner approval and historical review below.
+
 ## Problem
 
 Pi's SDK writer has no verified native session lock or native PID publication.
