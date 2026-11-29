@@ -1645,3 +1645,11 @@ PASS/knownremaining[]/forced[]/privateexceptions[]. Evidence owned-core-readines
 result.json/findings.md/rawmanifest. Pinnedthread-processor1774 freshnoRollout
 untilfirstturn; nativeDBcopyonlyArow/rollout. Proposedfixtureonly expectedcoldB
 refusal+capturedctx intact insteadimpossibleread; NOproductchange/retry yet.
+
+Managerauthorizes minimalB0USERfixturecorrection SOURCE/ONEconditionalfull:
+new owned-core-zero-turn-preflight.md/capsule/controller. Exactcapturedcontext/
+6fieldhomevalidation/historypathNone +expectedmissingpathindexHistoryConflict;
+7offlinecases/19negative6+6callback/Native0DockerbootstrapPTH72bytes PASS.
+Product9e/wheele543/guards/4views6USER12HTTP/95-103-120 unchanged. Alloldraw
+preserved. Needoriginalreviewer b7qualifiedevidence +EXACTnewpreflight before
+ONEsamefreshfullsequence for remainingresume/import; noactualNativeyet.
