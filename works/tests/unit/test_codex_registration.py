@@ -16,9 +16,9 @@ import psutil
 import pytest
 
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import DiscoverRequest
+from git_harness.harnesses.base import Capability, DiscoverRequest
 from git_harness.harnesses.codex import registration as bridge
-from git_harness.harnesses.codex.adapter import Adapter
+from git_harness.harnesses.codex.adapter import Adapter, supported_platform
 from git_harness.session import Target, read_registration, registered_owner
 
 pytestmark = pytest.mark.unit
@@ -97,7 +97,10 @@ def test_first_target_and_repeated_start_use_real_core_without_predecessor(start
     assert registered_owner(target, first)[1] is True
     assert not (target.runtime_directory / "launch.json").exists()
     assert request.environment == before
-    assert not Adapter.capabilities.supported
+    assert Adapter.capabilities.supported == (
+        frozenset({Capability.CONFIGURE}) if supported_platform() else frozenset()
+    )
+    assert Adapter.capabilities.tested_versions == ()
     assert not Adapter.capabilities.activation_ownership
 
 

@@ -1136,3 +1136,15 @@ preserved. Narrow executor test correction pending exact revision/recheck.
 [Assessment/evidence](../../../../probes/TASK-011/candidate-review/review.md).
 Native0/private fakes/container removed/owner state untouched. No component
 verdict/full-task/native/default-support/matrix/package acceptance yet.
+
+### Candidate Linux capability assertion correction, developer/1
+
+Frozen3fb58ec:2195 macOS checks pass; Linux2194 pass/1 fail because one older
+registration test still asserted empty capabilities. Original failure remains in
+candidate-linux/full.log. This is the approved Linux ARM CONFIGURE declaration,
+not a runtime failure. Corrected expectation requires EXACTLY CONFIGURE on the
+supported platform, empty elsewhere, no tested runtime versions or activation.
+No product source changed. Original reviewer independently found the same stale
+assertion and no additional source defect. Return the frozen fixture correction;
+full corrected Linux check and exact wheel evidence follow. Native execution0.
+Build and29 distribution checks already pass for unchanged3fb product bytes.
