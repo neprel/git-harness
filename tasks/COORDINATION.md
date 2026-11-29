@@ -4,7 +4,10 @@ Manager: manager/1. Updated: 2026-11-29.
 
 ## Current work
 
-TASK-014 Pi is the sole active implementation. TASK-012 Claude is accepted
+TASK-025 Claude shutdown-history correction takes priority at developer/1's safe
+Pi checkpoint. TASK-014 remains assigned; its common probe selector awaits
+CHANGE-009 review/owner approval, while independent Pi source work can continue
+after the correction is verified/submitted. TASK-012 Claude is accepted
 at393a61a for Linux aarch64 Claude2.1.295. TASK-011 Codex is accepted
 at cb2ca37 for Linux aarch64 Codex0.165.0. TASK-006 watcher is accepted
 atbfedb37 (submission2b23aa4). TASK-013 Linux OpenCode
@@ -20,7 +23,8 @@ unfinished checkpoints, not parallel active implementations.
 | TASK-011 | Accepted cb2ca37 | Full composition, reusable tests and final package verified; CHANGE-008 synchronized and archived |
 | TASK-012 | Accepted393a61a | Ordinary and import Core paths, current tests and final package verified for Linux ARM2.1.295 |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
-| TASK-014 | Active | Resume accepted codec/discovery findings; complete native extension ownership, truthful admission and history integration |
+| TASK-014 | Assigned checkpoint | Independent Pi integration continues after priority correction; proposed probe context CHANGE-009 is not authorized yet |
+| TASK-025 | Priority correction | Normalize captured Claude history Environment; regression must append an unsynced suffix through actual common finalization |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
 TASK-011 and TASK-012 are in done/developer after final independent acceptance. Current reviewer thread:
