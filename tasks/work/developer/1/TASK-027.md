@@ -173,6 +173,15 @@ no speculative codec change or whole-mode capability claim. Submit exact source
 for independent review before a separately reviewed/scoped native Docker test.
 This phase authorizes no Claude/native/model/host-account execution.
 
+### Explicit configuration source confirmation — developer/1
+
+At reviewer's request, confirmed final dynamic-after-ordinary merge at startup
+and interactive reconnect, after native policy filters. Enterprise-exclusive
+config can still refuse/drop a dynamic entry before onboarding; blindly adding
+--mcp-config is not a transparent fallback-preserving solution.
+[Offsets, reports and limits](../../../../probes/TASK-027/explicit-config-source.md).
+No product change or native execution. Conditional launch decision stays pending.
+
 ### Source phase enablement finding — developer/1
 
 MCP connection alone cannot prove that the native parent selected this channel.
