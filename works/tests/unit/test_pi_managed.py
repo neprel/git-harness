@@ -244,3 +244,28 @@ def test_missing_transcript_with_live_or_unresolved_owner_is_not_missing_history
     monkeypatch.setattr(managed.storage, "process_alive", lambda _: alive)
     with pytest.raises(HistoryConflict):
         managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+
+
+def test_socket_loss_during_owner_exit_does_not_hide_existing_transcript(scope, monkeypatch):
+    session, _, file, _ = scope
+    suffix = {
+        "type": "message",
+        "id": "00000006",
+        "parentId": "00000005",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "message": {"role": "user", "content": "unsynced suffix", "timestamp": 1767225600000},
+    }
+    file.write_bytes(file.read_bytes() + json.dumps(suffix).encode() + b"\n")
+    original = file.read_bytes()
+    ended = False
+    monkeypatch.setattr(managed.storage, "process_alive", lambda _: not ended)
+
+    def retired_socket(*args, **kwargs):
+        nonlocal ended
+        ended = True
+        raise FileNotFoundError("retired native socket")
+
+    monkeypatch.setattr(protocol, "exchange", retired_socket)
+    with pytest.raises(HistoryConflict, match="transcript absence"):
+        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+    assert file.is_file() and file.read_bytes() == original

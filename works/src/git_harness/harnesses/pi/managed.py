@@ -230,9 +230,15 @@ class ManagedAdapter(Adapter):
                 )
             return live_read(request)
         except FileNotFoundError as error:
-            if storage.ended(request.session):
-                return MissingHistory(request.session)
-            raise HistoryConflict("Pi native absence has no ended captured backend") from error
+            # A socket can disappear while its owner exits. That does not say
+            # whether the exact transcript, including an unsynced suffix, exists.
+            path = read_context.decode(request.session)["session_file"]
+            try:
+                path.lstat()
+            except FileNotFoundError:
+                if storage.ended(request.session):
+                    return MissingHistory(request.session)
+            raise HistoryConflict("Pi captured transcript absence is unverified") from error
         except protocol.ProtocolError as error:
             raise HistoryConflict("Pi native branch/endpoint cannot be verified") from error
 

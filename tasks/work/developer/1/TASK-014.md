@@ -33,6 +33,13 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+LATEST M1 reviewer correction: socket ENOENT followed by owner exit is no longer
+native file absence. Re-attest exact captured transcript with lstat; existing
+unsynced native suffix remains HistoryConflict/preserved.113focused pass including
+legitimate actualCore restore/reuse. Returned originalreviewer. Prior2567Mac/Linux
+full/package checkpoint PRE-dates this correction, no native execution cleared.
+
+
 LATEST public7d4cec4 composition passes2564Mac+2564offlineLinuxARM installedwheel
 portable checks/8nativeexcluded; actualbranch85.2188Mac/85.358473Linux (see exact report),
 29distribution/44cleanwheel/91exact source-wheel-sdist. Source component4cac2d9

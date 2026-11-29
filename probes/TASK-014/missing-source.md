@@ -27,3 +27,15 @@ uv run --locked pytest -q --no-cov tests/unit/test_pi_managed.py tests/unit/test
 
 Evidence: missing-source-focused.log. Ruff check passes. No native Pi/SDK/model
 execution; final full/package cohort and finite native driver preflight remain.
+
+## M1 correction
+
+Reviewer reproduced socket ENOENT followed by owner death with the exact native
+transcript still present. Original21a6c3b incorrectly returned MissingHistory.
+Correction re-attests the validated captured transcript path with lstat before
+classifying absence; an existing transcript after socket loss is HistoryConflict.
+Regression includes an actual additional native user record as unsynced suffix,
+preserves every byte, and simulates the live-to-ended transition during exchange.
+113focused checks pass in missing-source-r1-suffix-focused.log. Genuine Core
+restore/reuse and ownerless cold read still pass. Prior2567Mac/Linux full/package
+cohort predates M1 correction and remains qualified, not current acceptance.
