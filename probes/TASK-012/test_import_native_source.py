@@ -1,5 +1,7 @@
 """Import fixture source/fakes only: no tmux, Docker or native process."""
 
+import base64
+import hashlib
 import importlib.util
 import json
 import os
@@ -137,3 +139,64 @@ def test_optional_known_title_and_one_main_only():
     assert probe.admit(request(), fixture, classes) == "main"
     with pytest.raises(ValueError, match="duplicate"):
         probe.admit(request(), fixture, classes)
+
+
+@pytest.fixture
+def imported_launch(workspace, monkeypatch):
+    bundle = ROOT / "native-imported-core295"
+    manifest = json.loads((bundle / "sha256.json").read_text())
+    raw = (bundle / "owned-metadata.jsonl").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == manifest["owned-metadata.jsonl"]
+    launch = next(
+        json.loads(base64.b64decode(item["raw_base64"]))
+        for row in reversed([json.loads(line) for line in raw.splitlines()])
+        for item in row["files"]
+        if item["kind"] == "launch" and "raw_base64" in item
+    )
+    scenario = controller.ImportedScenario()
+    scenario.output = workspace.root
+    scenario.target = Target(workspace.work / "imported.json", workspace.work)
+    scenario.pane = launch["parent"]["pid"]
+    scenario.known = {scenario.pane: launch["parent"]["created_at"]}
+    scenario.import_sid = launch["session_id"]
+    known_boot = launch["boot"]
+    monkeypatch.setattr(controller.base, "local_boot", lambda: known_boot)
+    monkeypatch.setattr(controller.base, "process_alive", lambda identity: True)
+    monkeypatch.setattr(controller.base, "process_descends", lambda *args: True)
+    tracked = []
+    monkeypatch.setattr(scenario, "track", lambda *args: tracked.append(args))
+    path = scenario.target.runtime_directory / "launch.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(launch))
+    return scenario, path, launch, tracked
+
+
+def test_actual_mapped_import_sid_without_previous_descriptor_matches(imported_launch):
+    scenario, path, launch, tracked = imported_launch
+    assert scenario.previous is None
+    assert scenario.pending_launch() is True
+    assert tracked == [(launch["child"]["pid"], launch["child"]["created_at"])]
+    assert scenario.state["views"] == [] and not scenario.target.path.exists()
+
+
+@pytest.mark.parametrize(
+    "change", ["missing-sid", "wrong-sid", "unset-candidate", "previous", "parent", "boot"]
+)
+def test_import_launch_cannot_accept_unknown_or_foreign_proof(imported_launch, change):
+    scenario, path, launch, tracked = imported_launch
+    if change == "missing-sid":
+        launch["session_id"] = None
+    elif change == "wrong-sid":
+        launch["session_id"] = "10000000-0000-4000-8000-000000000000"
+    elif change == "unset-candidate":
+        scenario.import_sid = None
+    elif change == "previous":
+        scenario.previous = {"claude": {"session_id": scenario.import_sid}}
+    elif change == "parent":
+        launch["parent"]["pid"] += 1
+    else:
+        launch["boot"] = "foreign"
+    path.write_text(json.dumps(launch))
+    with pytest.raises(RuntimeError):
+        scenario.pending_launch()
+    assert tracked == [] and scenario.state["views"] == []

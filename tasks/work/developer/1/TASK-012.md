@@ -1220,3 +1220,12 @@ BEFORErm0/auditdenials pass. [Qualification/raw](../../../../probes/TASK-012/imp
 Minimaltest-only expectedSIDaccessor fixedfromPUBLICwritten+admittedB scope
 appropriate; ordinarypreviousSID/None unchanged. Need exactdelta/fakes/bindings+
 freshmanagerONEimportscope. OverallFAILED/no automaticretry/taskcapsOPEN.
+
+### Minimal imported expected-SID oracle corrected
+
+[Correction/bindings](../../../../probes/TASK-012/import-launch-sid-correction.md):
+ordinary previousSID/None unchanged; import exact PUBLICwritten/commonadmittedB
+fixed beforelaunch, missingcandidate/prior descriptor refused. All otherproofguards
+unchanged.86fakes incl7actualSHA-bound regressions/Ruff/format pass; native0/no new
+container, product82/pins unchanged. Exact original failurequalification+delta
+clearance condition manager's ONEsameIMPORT-only scope. No automatic execution.

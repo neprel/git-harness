@@ -323,6 +323,9 @@ class Scenario:
         self.track(helper["pid"], helper["created_at"])
         return native, state
 
+    def expected_launch_sid(self):
+        return self.previous["claude"]["session_id"] if self.previous else None
+
     def pending_launch(self):
         try:
             intent = _read_json(self.target.runtime_directory / "launch.json")
@@ -340,8 +343,7 @@ class Scenario:
             or intent.get("boot") != local_boot()
             or intent.get("parent") != expected
             or intent.get("harness") != "claude"
-            or intent.get("session_id")
-            != (self.previous["claude"]["session_id"] if self.previous else None)
+            or intent.get("session_id") != self.expected_launch_sid()
             or intent.get("previous") != (_digest(self.previous) if self.previous else None)
         ):
             raise RuntimeError("Core launch proof differs from this fixture launch")

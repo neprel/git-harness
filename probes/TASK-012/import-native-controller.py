@@ -92,6 +92,11 @@ def seed_pending_import(target, environment, timeout):
 
 
 class ImportedScenario(base.Scenario):
+    def expected_launch_sid(self):
+        if self.previous is not None or not getattr(self, "import_sid", None):
+            raise RuntimeError("import fixture lacks an exact first-launch candidate")
+        return self.import_sid
+
     def run(self):
         self.state["scope"] = "one imported TUI, common pending import admission/reuse and one turn"
         seed, written, initial = seed_pending_import(
@@ -128,6 +133,7 @@ class ImportedScenario(base.Scenario):
         assert sorted((self.home / "projects").glob("*/*.jsonl")) == before_files
         assert native.history_path.read_bytes() == original
         self.state["import_admitted_and_reused"] = True
+        self.import_sid = native.session_id
         # Actual run must resolve saved captured origin, not this ambient home.
         os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-import-home")
         owned = self.launch("import")

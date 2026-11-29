@@ -1,0 +1,34 @@
+...............F........................................................ [ 83%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+_______ test_import_launch_cannot_accept_unknown_or_foreign_proof[boot] ________
+
+imported_launch = (<import_controller.ImportedScenario object at 0x103427130>, PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666...3.19, 'pid': 84}, 'harness': 'claude', 'parent': {'created_at': 1795968622.37, 'pid': 69}, ...}, [(84, 1795968623.19)])
+change = 'boot'
+
+    @pytest.mark.parametrize(
+        "change", ["missing-sid", "wrong-sid", "unset-candidate", "previous", "parent", "boot"]
+    )
+    def test_import_launch_cannot_accept_unknown_or_foreign_proof(imported_launch, change):
+        scenario, path, launch, tracked = imported_launch
+        if change == "missing-sid":
+            launch["session_id"] = None
+        elif change == "wrong-sid":
+            launch["session_id"] = "10000000-0000-4000-8000-000000000000"
+        elif change == "unset-candidate":
+            scenario.import_sid = None
+        elif change == "previous":
+            scenario.previous = {"claude": {"session_id": scenario.import_sid}}
+        elif change == "parent":
+            launch["parent"]["pid"] += 1
+        else:
+            launch["boot"] = "foreign"
+        path.write_text(json.dumps(launch))
+>       with pytest.raises(RuntimeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RuntimeError
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_import_native_source.py:199: Failed
+=========================== short test summary info ============================
+FAILED ../probes/TASK-012/test_import_native_source.py::test_import_launch_cannot_accept_unknown_or_foreign_proof[boot]
+1 failed, 85 passed in 0.41s
