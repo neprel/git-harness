@@ -124,6 +124,19 @@ sdist28d03805. import-activity-implementation.md/verification.json contain evide
 Original SOURCE assessment requested; freshnativeimport/resume still needs concrete
 scope after sourceacceptance. Publiccaps empty/fulltaskR1nativeproof/018OPEN.
 
+CURRENT remaining native scope SOURCE: boundedfreshimport e1f7e75 accepted2c450df.
+FiniteIMPORT-only fixture0d3c74c submittedoriginalreviewer for exactpreflight:
+import-native-objective.md. Explicitfile-only sourceA/canonicalcheckpoint seed,
+PUBLICwriteHistoryB+pendingcandidate, actualcommonCLI recover/admit/readback/reuse,
+ONEimportedBTUI/newUSER+atmost1knowntitle(max2fixedcalls), orderedpriorcontext/newreply,
+prefix/normaloriginalfinalizer/postexitreuse. No sourceowner/server/registryfacts
+patch, ordinarypair/timer/nativeyet.79fakes/Ruffformat/FINALNative0stage82exact
+installedorigin/removal pass. Driver38b054c8/importprobe797e0a1d/importcontroller
+ec9ba56a/baseb638e3ee/observer067e/wirebc06f797, support5cea7d4e/sourcee1/wheel45be/
+image456.85protocol+<=5cleanupTOTAL90/audit103exec115. Exactreview+managerONEscope
+needed; no native execution authorized yet. Prior stages native0 truth preserved.
+Task remainswork/caps empty/fulltask015routes018open. No more ordinarynative loops.
+
 ## Historical handoff records
 
 Owner requires STOP after TASK-019 acceptance while the physical checkout is renamed. Do not resume TASK-003 or other implementation until owner supplies the new location and continuation instruction. Use repository-relative paths; do not rename this checkout yourself.
