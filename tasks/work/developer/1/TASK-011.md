@@ -1625,3 +1625,13 @@ ManagerSOURCE/FAKEinvestigationonly forconcretenativedestination-metadata propos
 no guessedprovider/configrewrite/duplicateresolver/newbackend/implementation/
 nativeuntilcoordinatedcandidate+preflight. Forcednone/knownremainingempty/copy0/rm
 notCnormalflush/census. Reviewer nativeDocker0/old8faunknown; task008remainopen.
+
+Provider source-only alternatives documented import-provider-options.md +pinned
+source/blob/SHA/MITmanifest. Nativehistory_model_provider itself uses config/read
+(cwd), optionalprovider->verifiednativeopenai default; realTUI -cprovider SessionFlags
+selectscurrentconfig resumeoverride. A:alreadyownedbackend initialsealedimport
+onlyconfigquery+explicitTUIprovider, nohistoryrewrite/newbackend; directexternal
+pre-runresume limitation. B:actualhistorywrite temporarynativeconfigbackend
+(perFEATURE005R5) thenrestorereferenceproviderparam/header, butmanagercurrently
+excludesnewbackend. Needscopechoice/requirementsinterpretation, no codechange
+or nativeclearanceyet; no duplicateconfigresolver/hardcode/sourceprovider.

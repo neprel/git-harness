@@ -1,0 +1,86 @@
+[
+  {
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/config.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-protocol/src/protocol/v2/config.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "552520aff3c9e1447d820b679b73755e400f7173",
+    "sha256": "71817a3d06e1919b100e7027e6d9a72b146866cc056a56cd9211a9bd5446e5fd"
+  },
+  {
+    "path": "codex-rs/app-server/src/config_manager.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server/src/config_manager.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "4fe02c52642178e95baa10b1afdd8f31c3160f6e",
+    "sha256": "bea452efa60b9ea45df03260ce57257237f4eb88c35e23a5664385d57f52c8c7"
+  },
+  {
+    "path": "codex-rs/app-server/src/request_processors/config_processor.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server/src/request_processors/config_processor.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "bbfc95215185adb8512f96d8e708fa7b9c9b030e",
+    "sha256": "61fd6eb7809f6d72ff1bd64b63df131fa4df08cb768c423deb0f7769c34e7349"
+  },
+  {
+    "path": "codex-rs/rollout/src/metadata.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/rollout/src/metadata.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "c2469d0d708efd3284e3086fe13aa38cf2f6e17d",
+    "sha256": "ea04fb804a717722db62d9384f9a13752187c8b7ef8c160484c0f5d6e542f711"
+  },
+  {
+    "path": "codex-rs/tui/src/app/startup_bootstrap.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/tui/src/app/startup_bootstrap.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "219d1fa886229c4d5bb697a356e3bbe2fa5ae7c6",
+    "sha256": "e761ec90ce03c1429d9a86776b056778120c28cad798f7540b516f72e42b7415"
+  },
+  {
+    "path": "codex-rs/app-server/src/config_manager_service.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server/src/config_manager_service.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "df807ba4b5e7db471b6e4e878c2fe07a48067367",
+    "sha256": "75ff0c8a553c2cdeca5aa7eeaa340657e11b7388daec31da0bb4972e3de63a62"
+  },
+  {
+    "path": "codex-rs/tui/src/app/resume_config.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/tui/src/app/resume_config.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "acc84b81325025d4ee15bd4af3099f9dfb9d4075",
+    "sha256": "6e6e1d98e852fba58dfc233b28ebbb799509b81e5d2e6a3c75e6fd620299f573"
+  },
+  {
+    "path": "codex-rs/tui/src/app/startup.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/tui/src/app/startup.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "aacc60b90dd9595970fe38c8fda987297eaf20ba",
+    "sha256": "8e39bfb95a189b8aee1cd2f37d36fa56dcf400a0ad0f999528512f1c3b89dbed"
+  },
+  {
+    "path": "codex-rs/tui/src/cli.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/tui/src/cli.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "29469b295e97de8a2a5f9b1f1e1c0c79d4b445d8",
+    "sha256": "05afbda6b0149a7a1ebc23eafefbc8d393811b293530aa2b13e4eda1f2b5a553"
+  },
+  {
+    "path": "codex-rs/tui/src/app/config_persistence.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/tui/src/app/config_persistence.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "ef5b9127853b37cd9f46fb14ba5cd7c283a7fc0e",
+    "sha256": "6ee6248b7f4a2e9292b59bf8a6745162ed5be85c1d8f8ce92ff3ac763d76809a"
+  },
+  {
+    "path": "codex-rs/core/src/config/mod.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/config/mod.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "38832d1f163e16764c6e0a71f0605acd42c1e490",
+    "sha256": "e7bcb5c92c73308d7170da9d0c811fc1082973b9b074e52687dad5c3d38f77cc"
+  },
+  {
+    "path": "codex-rs/tui/src/app_server_session/provider_selection.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/tui/src/app_server_session/provider_selection.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "e5a0c9082badbd590e7d8b13affb0fdb998f27f4",
+    "sha256": "9c5d5cf425b13af1a692f514f43e5831c5787f05ca20ac437f74b5f31ecdc42e"
+  }
+]

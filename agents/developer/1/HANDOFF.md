@@ -1663,3 +1663,13 @@ auditdenials/copy0/rm/forced[]/knownremaining[]. Result/findings/rawSHA in
 owned-core-zero-turn-*; managerauthorizessource/fakeonly cause/proposal, NOretry.
 Importedmeta lacksprovider; originalAproviderfixture; pinnedmergepersistedresume
 253ff overwritesprovidermetadata. No productchange/fixclaimyet; old8faunknown.
+
+Provider source-only alternatives documented import-provider-options.md +pinned
+source/blob/SHA/MITmanifest. Nativehistory_model_provider itself uses config/read
+(cwd), optionalprovider->verifiednativeopenai default; realTUI -cprovider SessionFlags
+selectscurrentconfig resumeoverride. A:alreadyownedbackend initialsealedimport
+onlyconfigquery+explicitTUIprovider, nohistoryrewrite/newbackend; directexternal
+pre-runresume limitation. B:actualhistorywrite temporarynativeconfigbackend
+(perFEATURE005R5) thenrestorereferenceproviderparam/header, butmanagercurrently
+excludesnewbackend. Needscopechoice/requirementsinterpretation, no codechange
+or nativeclearanceyet; no duplicateconfigresolver/hardcode/sourceprovider.
