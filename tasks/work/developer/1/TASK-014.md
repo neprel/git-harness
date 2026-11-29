@@ -455,3 +455,16 @@ not a product deletion feature. NewB priorcontext/newturn/prefix/readback/reuse/
 normalfinalizer must be verified without fabricating delivery receipt. Exact
 source/fakes/driver budget/originalreviewer+manager preflight remains pending;
 this source guidance authorizes no native execution. No tests/product edits made.
+
+
+### Missing-source component correction required, reviewer/1
+
+NOTACCEPTED exact21a6c3b. Independent112submittedfocused pass, but new shutdown-
+socket regression fails: initiallylive owner/protocolsocketENOENT/thenownerexit
+returnsMissingHistory while actualtranscript still exists. Outerread_history catch
+is too broad; protocol._endpoint/connect also raisesFileNotFoundError. FEATURE005R5
+requires exact native-file absence, not endpointloss. [M1/repro/raw](../../../../probes/TASK-014/missing-review/review.md).
+Narrow file-absence attestation/recheck capturedpath, keep socketloss/existingfile
+uncertain; retainrealmissing-ended restore/backendcoldread andcommonknownref guards.
+Return correction to originalreviewer; task staysoriginaldeveloper/incomplete.
+No reviewer product/native edits, no nativepreflight clearance; priorhistory intact.
