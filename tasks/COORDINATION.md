@@ -116,7 +116,7 @@ Earlier execution-scope entries above are historical, consumed authorizations.
 TASK-011, TASK-012 and TASK-014 are in done/developer after final independent acceptance. Current reviewer thread:
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. The replaced reviewer thread
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
-Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/012/013/017/019/023/024/025.
+Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/012/013/014/017/019/023/024/025.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
 Current requirements apply; CHANGE-004/005/006/007/008/009 are synchronized and archived.
 Owner approved CHANGE-008 on2026-11-29: Codex run owns native app-server+TUI,
