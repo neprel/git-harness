@@ -606,3 +606,10 @@ No registry/native fact substitution; config setup is actual public API because
 CLI config remains capability-gated.13 source fakes pass; initial failures kept.
 [Objective](../../../../probes/TASK-012/owned-native-objective-draft.md).
 Native-zero staging follows; actual execution needs exact preflight/ONE scope.
+
+Native-zero installed staginge492a23 passes: exact wheel11a44900, all81 installed
+runtime files, frozen source support archive4252bf64, image456eb1b, networknone,
+no mounts, zero native execution attempts, actual container removal exit0.
+[Stage report](../../../../probes/TASK-012/owned-installed-native0/driver.json).
+Request original reviewer exact finite native preflight for the frozen driver,
+controller, provider classifier and wire provenance. No native execution yet.

@@ -24,7 +24,8 @@ delegate to existing managed components and installed helper uses actual registr
 c1c595d:54 focused and2339 Mac+2339 offline LinuxARM pass;81 runtime package
 parity/29dist+8 actual public installed checks pass. Original reviewer correction
 accepted50b8390; executable finite native source/fakes13 prepared. Native-zero
-installed staging next, then exact reviewer preflight/manager ONE scope. No
+installed staging passes owned-installed-native0 (81exact, native0, rm0),
+then exact reviewer preflight/manager ONE scope. Frozen fixture e492a23. No
 native execution authorized. See public-bridge-verification.json. Source assessment
 probes/TASK-012/import-inactivity-source-assessment.md records missing complete
 publication/lifetime guarantee; no new inactive proof is claimed. No native
