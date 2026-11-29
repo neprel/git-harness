@@ -22,6 +22,15 @@ owner approval is pending, so the current four-harness matrix is unchanged.
 TASK-014 remains the sole active implementation. Existing acceptance/archives and
 review history remain intact. No product changes or native experiments in this audit.
 
+## TASK-014 corrected B identity single execution
+
+Prior B case confirmed Core restore/reuse but failed before TUI on driver A-cwd
+reuse; guard correctly refused. Reviewer accepted exacta83fdb6 correction/preflight
+with46source checks/8hashes and real Core distinct-cwd regression. Manager authorizes
+one remaining-b-native-result-r1, same one B/one MAIN3/zero AUX/no timer/A replay,
+unchanged wheel/product/A bytes/private Linux Docker. No automatic retry or
+native/task acceptance; preserve prior partial evidence and original review.
+
 ## TASK-014 remaining B single execution
 
 Reviewer independently accepted partial A evidence from overall failed result-r2.
