@@ -37,3 +37,34 @@ any failure/original stage, and return evidence without automatic replay. No ext
 native objectives/model calls/diagnostic-only case or time. Both prior failures,
 R1 fresh import gap, later visibility/native outcomes and public caps/full TASK012
 remain open. Reviewer invoked zero native clients and changed no product files.
+
+## Third actual case qualified failure, evidence4aa9c2c
+
+Independently verified all14 manifest files against their SHA256 and exact Git
+bytes, plus61 base64-decoded raw metadata hashes in30 snapshots/29 screens.
+Exact driver/four resources/support/image/source/wheel match accepted preflight.
+One actual native execution; registration succeeds redundant-fishes-27bk /
+be71b637-1439-4085-9c88-7585a64cdfe3. All14 actual public views availableTrue,
+statusUnknown/safeFalse. Actual internal observer records foregroundTrue14 times,
+then geometry raw120/40/2/37/0, returnNone and capture returnNone. No observer errors;
+no internal first/second frames or later geometry sampling reached. The exact
+reviewed _geometry source returnsNone for final flag other than1. This identifies
+cursor_flag0 rejection as a sufficient CURRENT blocker, unlike the previously
+unrecorded subcalls. It does not prove any later matcher/frame/native stability.
+
+Final failure is exact empty-input readiness timeout. Early cached missing-file
+startup error is not final cause. No CLI actions/timer/message/user turn/resume/
+clear/sync reached, all HTTP/proxy0, child audit/IPv4+IPv6+DNS controls pass.
+Forced cleanup0.4875104s, budget not exhausted/known_remaining[], tmux0. No normal
+exit/finalizer acceptance. Command sequence proves evidence copy0 before rm0;
+container removed. Raw bundle immutable; no reviewer native execution or replay.
+
+FEATURE003 safe fallback/exact input and FEATURE008 native acceptance require
+verified idle/input/owner/liveness; neither requires the physical cursor visibility
+flag to be1. Manager explicitly authorizes minimal source assessment accepting
+known0/1 while retaining actual coordinates/geometry/ordinary composer/input/
+owner/foreground/stability/post-paste/Enter guards and refusing malformed/unknown.
+That scope does not change approved requirements. Concrete correction and its
+retained-raw regressions/package/portable gates still need independent review.
+This is evidence qualification of another FAILED case only. Whole TASK012,
+R1 import inactivity and capabilities remain open; no automatic retry permitted.

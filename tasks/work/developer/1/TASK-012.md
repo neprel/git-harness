@@ -925,3 +925,16 @@ finalizer acceptance.29screens/30metadata/61raw hashes retained and verified.
 [Qualified findings/raw manifest](../../../../probes/TASK-012/native-owned-core295-observer-findings.md).
 Original reviewer assessment requested; no native retry scope remains. Existing
 cursor guard/later predicates/import/task/caps unchanged and open.
+
+
+### Third native failure independently qualified, reviewer/1
+
+Evidence4aa9c2c:14 manifest Git/SHA files+61 raw snapshot hashes verified;
+14 internal foregroundTrue then geometry120/40/2/37/flag0 rejected by actual
+_geometry before internal frames.14 publicUnknown/safeFalse; finalreadiness timeout,
+earlymissingpublication notfinalcause. Later matcher/stability remains unverified.
+No CLI/timer/message/model/resume/clear; forcedcleanup.48751s/known[], audit/denials
+pass/export0 before rm0. [Review/raw qualification](../../../../probes/TASK-012/observer-review/review.md).
+FAILED fullcase; prior failures/task/R1import/caps preserved. Manager minimal
+known0/1 cursor-visibility source scope consistent with003/008; correction/tests/
+portable/package review still required before any new concrete native scope.
