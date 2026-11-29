@@ -1,8 +1,9 @@
-"""Claude installed operations candidate; runtime support awaits native verification."""
+"""Verified Linux ARM Claude operations; native admission remains unsupported."""
 
 from ...delivery import DeliveryResult
 from ..base import (
     Capabilities,
+    Capability,
     ConfigureRequest,
     ConfigureResult,
     DiscoverRequest,
@@ -21,11 +22,28 @@ from ..base import (
     WriteHistoryResult,
 )
 from .launch import IDENTITY_ENVIRONMENT
+from .metadata import VERSION
+from .supervisor import supported_platform
 
 
 class Adapter:
     name = "claude"
-    capabilities = Capabilities(identity_environment=IDENTITY_ENVIRONMENT)
+    capabilities = Capabilities(
+        frozenset(
+            {
+                Capability.DISCOVER,
+                Capability.PROBE,
+                Capability.LAUNCH,
+                Capability.READ_HISTORY,
+                Capability.WRITE_HISTORY,
+                Capability.CONFIGURE,
+            }
+        )
+        if supported_platform()
+        else frozenset(),
+        tested_versions=(VERSION,) if supported_platform() else (),
+        identity_environment=IDENTITY_ENVIRONMENT,
+    )
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
         from .managed import ManagedAdapter

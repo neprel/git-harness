@@ -57,6 +57,24 @@ build. Other platforms/builds and arbitrary managed native sessions are unsuppor
 [configuration](docs/configuration.md) for exact platform/build, trust and direct
 native-session cleanup limits.
 
+Claude2.1.295 supports owned run/resume, read-only native observation, fresh
+history import/export and selective local hook configuration on verified Linux
+ARM64. Messages use safe tmux at the recognized ordinary idle120x40 manual-mode
+composer. Native messaging admission and busy queuing remain unsupported; busy
+or unverified input refuses. Direct callbacks do not acquire cleanup authority.
+See [configuration](docs/configuration.md) and [history](docs/history.md) for
+captured profile, original receipt, clear and fresh-import boundaries.
+
+| Harness | Verified native version/platform | Delivery scope |
+| --- | --- | --- |
+| Codex |0.165.0, Linux aarch64 | Owned native idle wake/busy queue |
+| Claude |2.1.295 glibc, Linux aarch64 | Owned idle safe tmux; busy refusal |
+| OpenCode |2.0.23, Linux aarch64 | Configured owned native queue |
+| Pi |0.80.6 candidate | Public integration unverified |
+
+These scopes do not establish support on other platforms/builds, all migration
+routes or hosted release acceptance. Native test fixtures provision Node22.19.0.
+
 ```sh
 uv sync --locked --dev
 uv run --locked git-harness --help

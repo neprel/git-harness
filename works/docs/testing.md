@@ -190,3 +190,28 @@ Installed-wheel origin/byte parity remain separate package checks. It retains
 bounded test-only observations of actual foreground/geometry/frame stages; these
 never alter native facts, public results or product functions. A passing ordinary
 case does not resolve ownerless import inactivity or complete Claude/TASK-018.
+
+Claude's imported-context case is
+`tests/native/test_claude.py::test_imported_core_context`. Its file-only canonical
+seed uses existing decoder/checkpoint APIs without claiming a native source
+process. Public write_history creates a pending candidate; actual common recovery
+and repeat sync admit/read back/reuse it. One imported TUI receives ordered prior
+user/assistant context plus one new turn, preserves the native/canonical prefix,
+finalizes normally and reuses the same candidate afterward. The fixed provider
+allows one main request and at most one known title auxiliary. It runs the current
+package, with the same private-container boundary and85+<=5TOTAL90/audit103 budgets;
+installed-wheel provenance is separate. It does not load archived product bytes
+or passing reports. No native API queue, all-route or hosted pass is implied.
+
+| Claude requirement | Executable checks | Verified boundary |
+| --- | --- | --- |
+| FEATURE-008 lifecycle; FEATURE-003 runtime | `unit/test_claude_supervisor.py`, `unit/test_claude_managed.py`, `native/test_claude.py::test_owned_core_ordinary` | Requested SID, exact process/profile, cold resume/clear refusal, original receipt and normal exit; unpaired callbacks have no cleanup authority |
+| FEATURE-003 R3 delivery | `unit/test_claude_observation.py`, `unit/test_claude_composer.py`, `native/test_claude.py::test_owned_core_ordinary` | Exact idle120x40 input, Unicode/multiline paste plus separate Enter, unsent/busy refusal; no native queue claim |
+| FEATURE-005 R4/R5; FEATURE-008 history | `unit/test_claude_import_activity.py`, `integration/test_claude_materialization.py`, `native/test_claude.py::test_imported_core_context` | Sealed projection/known writers, common admission/recovery/reuse, actual receiving prior context/new turn/prefix and normal finalization |
+| FEATURE-006 config | `unit/test_claude_configuration.py`, ordinary native case, clean installed-wheel check | Python-generated selective hooks, preserved unrelated entries, installed helper origin; native trust remains manual |
+| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Exact Linux aarch64/295 scope; both native gates refuse before lookup on other architectures |
+
+The partial native manifest continues to reject native messaging admission,
+busy queue, nested layout and incoming migration routes. Explicit individual
+Claude tests cover their supported scopes without silently satisfying those
+separate release requirements.

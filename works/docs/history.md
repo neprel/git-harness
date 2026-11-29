@@ -173,3 +173,18 @@ A surviving private native-import intent without its canonical index is a confli
 not disabled history. Read-only status reports that conflict. Final spawn refuses
 an unresolved import even when a caller holds a matching physical-state pin;
 resolution must complete through the verified shared import-recovery operation.
+
+Claude2.1.295 on Linux aarch64 reads the captured native project JSONL and writes
+fresh UUID projections; it does not rewrite an existing live transcript. Import
+readback binds the canonical projection, native byte prefix and captured profile.
+An ownerless candidate is inactive only while its full fresh projection is sealed
+and stable protected native publication snapshots establish no known writer or
+replacement. A live known writer blocks import; malformed/foreign/changing evidence
+stays unknown. A missing sidecar or missing PID file alone is not inactivity.
+After native extension, that fresh-only observation cannot be reused as offline.
+
+Actual common pending-import recovery and reuse, a native receiving request with
+ordered prior context, a new turn, unchanged imported prefix and original-owner
+normal finalization are verified with a file-only canonical fixture. That fixture
+is not a running source harness or proof of the twelve migration routes. Native
+metadata omissions and projection transformations remain explicit loss counters.

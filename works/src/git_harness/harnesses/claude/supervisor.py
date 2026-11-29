@@ -1,4 +1,4 @@
-"""Private one-child foreground candidate; no public adapter or callback authority."""
+"""One-child foreground lifecycle with original in-memory receipt authority."""
 
 import hashlib
 import json

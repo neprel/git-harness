@@ -1,4 +1,4 @@
-"""Selective Python-generated hooks for the private owned-run candidate."""
+"""Selective Python-generated hooks delegating lifecycle to the owned run."""
 
 import shlex
 

@@ -1,4 +1,4 @@
-"""Private installed one-child launch candidate; not selected by the public adapter."""
+"""Owned one-child launch; only its original helper receipt can finalize."""
 
 import os
 import shutil

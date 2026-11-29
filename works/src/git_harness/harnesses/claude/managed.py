@@ -1,4 +1,4 @@
-"""Private installed adapter candidate. Public adapter/capabilities stay unchanged."""
+"""Owned runtime operations and sealed fresh-history import observations."""
 
 import math
 import os
@@ -199,7 +199,7 @@ def probe(request, transport=None):
 
 
 class ManagedAdapter(Adapter):
-    """Candidate registry entry for installed common-path verification only."""
+    """Claude operations behind the public adapter; native send is unsupported."""
 
     capabilities = Capabilities(
         frozenset(

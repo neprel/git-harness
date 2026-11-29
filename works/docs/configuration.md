@@ -201,3 +201,25 @@ changes installed; inspect the reported error and rerun after resolving it. No
 rollback may overwrite newly edited user data. Only explicitly selected local
 paths are written; do not use tests or config to modify a user's real home/global
 native settings implicitly.
+
+Claude2.1.295 is verified on Linux aarch64 with the pinned glibc binary. Use
+`git-harness config --harness claude`, then `git-harness run --harness claude`.
+Configuration selectively merges Python-generated `SessionStart`/`SessionEnd`
+entries in the selected local `.claude/settings.json`; unrelated hooks/settings
+remain intact. Normal native project trust is still required. No trust flags,
+global settings or credentials are installed. Nested native settings discovery
+is unverified; configure that launch directory or arrange a native settings link.
+
+The foreground helper owns one requested SID and saves its original registration
+receipt in memory. Only that helper finalizes at its child's OS exit: guarded sync,
+then stop of its workers. Direct native callbacks validate their payload but do not
+register, sync or stop sessions. They cannot adopt a newer label. After native
+`/clear`, delivery against the original registered SID refuses; no new activation
+or registration is invented. A cold `run` resumes saved context from its captured
+native home, without substituting the caller's ambient profile.
+
+Claude native Channels/socket admission and busy queuing remain unsupported.
+Common messages use verified safe tmux input at an ordinary idle manual-mode
+120x40 composer, preserving Unicode and multiline text. An unsent input, busy
+state, unsupported layout, changed owner or uncertain paste/submission defers or
+fails. This does not bypass a native approval prompt or invoke headless Claude.
