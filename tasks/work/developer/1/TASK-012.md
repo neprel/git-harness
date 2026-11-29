@@ -1112,3 +1112,13 @@ UniversalALLwriter publication/census/lock is not approvedcriterion; no actual
 supportedknownconcurrency case requiringit identified. Concreteimplementation/tests/
 review stillrequired; no newnative/genericpolicy/store/API/ownerapproval request.
 R1/publiccaps/fullTASK012 OPEN pending actualcommonimport/readback/reuse/viability.
+
+### Ordinary current-runtime gate promoted in source
+
+Reusable tests/native/test_claude.py uses current package/private LinuxARM295 pins,
+not archived product. Controller AST exact after3privatepath changes, observerbytes
+and fixedwire shapes exact; 63focused/collection/Ruff/format pass, native0.
+[Promotion/bindings](../../../../probes/TASK-012/ordinary-gate-promotion.md).
+Partial acceptance mapping/docs leave nativeadmission/busyqueue/nested/routes/import
+open; runtimecapabilities unchanged. Original source review requested; no native
+replay for promotion. R1 sourcechoice8eed8e3 approved minimal implementation next.

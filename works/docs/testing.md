@@ -166,3 +166,27 @@ Future adapter/integration tasks add native hook/ownership/delivery/resume and
 all 12 cross-harness gates to this entry point. The current version check cannot
 satisfy those release requirements. A fixed provider response alone does not
 prove imported context, same-session append or safe lifecycle cleanup.
+
+Claude's ordinary owned Core case is `tests/native/test_claude.py`, using the
+current package and the finite controller/provider in `tests/native/claude/`.
+The verified scope is Linux aarch64, Claude2.1.295 glibc and Node22.19.0, inside a
+private unmounted Docker container with egress denial and positive syscall audit.
+The case checks exact Unicode/multiline safe tmux submission, unsent/busy refusal,
+history checkpoint, original timer cleanup, cold resume, clear identity refusal
+and normal original-owner finalization. Exactly one user turn plus one title
+auxiliary uses two fixed mock responses. Controller budget is85s plus at most5s
+cleanup within90s; audit budget103s. Native messaging admission, busy queuing,
+nested layout, fresh ownerless history import and migration routes remain outside
+this case. The partial acceptance mapping intentionally leaves those gates open.
+
+To run only this case in that already confined container after provisioning:
+
+```sh
+uv run --locked pytest -o addopts= -m native tests/native/test_claude.py --native-client claude --native-manifest /opt/native/manifest.json
+```
+
+The gate validates the current package, not a frozen product wheel or old report.
+Installed-wheel origin/byte parity remain separate package checks. It retains
+bounded test-only observations of actual foreground/geometry/frame stages; these
+never alter native facts, public results or product functions. A passing ordinary
+case does not resolve ownerless import inactivity or complete Claude/TASK-018.

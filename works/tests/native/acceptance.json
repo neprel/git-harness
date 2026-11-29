@@ -34,6 +34,20 @@
         "nested_layout": "tests/native/test_codex.py::test_owned_core_composition"
       },
       "routes": {}
+    },
+    "claude": {
+      "cases": {
+        "discovery": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "configuration": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "startup": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "shutdown": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "registration": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "idle_wake": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "check": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "run_resume": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "safe_cleanup": "tests/native/test_claude.py::test_owned_core_ordinary"
+      },
+      "routes": {}
     }
   }
 }
