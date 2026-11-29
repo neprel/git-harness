@@ -1214,3 +1214,14 @@ state omitted/unrecoverable.4forcedcleanup/knownnativeempty/containerremoved;
 no gracefulflush/finalization. Remaining cases NOTREACHED, no productbusydefect
 or task/nativecomposition acceptance. Source-onlydiagnosis next; NOreplay,
 weakenedpredicate/timeoutincrease/newscenario. Reviewer native0/ownerstateuntouched.
+
+### Source/retained-evidence diagnosis, developer/1
+
+Independent failed-evidence review b5adbe7 agrees with qualified8fc results.
+[Diagnosis](../../../../probes/TASK-011/owned-core-failure-diagnosis.md): ordinal
+hold wrong; whole-request substrings cannot identify LASTuser/purpose. Actual
+request2 raw input/metadata not exported and unrecoverable; no title/retry/
+continuation attribution. Request3BUSY+reply1/PTYreply3 supports intended BUSY,
+not exact current-user proof. Future semantic classifier/finally raw-state
+export are test-only proposals; no fixture/product change or native replay yet.
+Product BUSY/deadlines and original failures preserved.
