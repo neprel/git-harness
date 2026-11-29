@@ -105,25 +105,36 @@ def test_session_replacement_check_launch_and_import_receive_exact_custom_file(w
     assert not (workspace.work / ".harness/agent.json").exists()
 
 
-def test_delivery_and_worker_keep_two_same_cwd_custom_targets_distinct(workspace):
+def test_delivery_and_worker_forward_one_configured_target_per_folder(workspace):
     adapter = SelectedHarness("alpha", workspace.root / "native", None)
     process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
-    for filename, sid in [("one.json", "A"), ("two.json", "B")]:
-        target = Target(workspace.work / filename, workspace.work)
+    targets = []
+    for sid in ["A", "B"]:
+        folder = workspace.work / ("agent-" + sid)
+        folder.mkdir()
+        environment = Environment.from_environ(
+            {
+                **workspace.environment,
+                "GIT_HARNESS_DIR": "state-" + sid,
+                "GIT_HARNESS_FILE": "session-" + sid + ".json",
+            }
+        )
+        target = resolve_target(".", folder, environment, create=True)
+        targets.append(target.path)
         adapter.expected = target.path
         owner = RuntimeOwner("", process, "synthetic-" + sid)
-        register(target, NativeSession("alpha", sid, workspace.work, owner=owner), adapter, 2)
+        register(target, NativeSession("alpha", sid, folder, owner=owner), adapter, 2)
         owner = registered_owner(target, read_registration(target))[0]
         adapter.active.add(sid)
         result = deliver(target, "literal", {"alpha": adapter}, 2, expected_owner=owner)
         assert result.status is DeliveryStatus.ACCEPTED
         spec = WorkerSpec(target, "timers", owner, {}, ("synthetic-worker",))
         assert WorkerSession(spec, {"alpha": adapter}, 2, None).check().available is True
-    assert [request.registration_path.name for request in adapter.probes] == [
-        "one.json",
-        "one.json",
-        "two.json",
-        "two.json",
+    assert [request.registration_path for request in adapter.probes] == [
+        targets[0],
+        targets[0],
+        targets[1],
+        targets[1],
     ]
 
 

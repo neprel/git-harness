@@ -15,7 +15,7 @@ from ...defaults import DEFAULTS, Environment
 from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...processes import ProcessIdentity, stop_workers
-from ...session import NativeSession, RuntimeOwner, Target, register, resolve_target
+from ...session import NativeSession, RuntimeOwner, Target, local_boot, register, resolve_target
 from . import activity, native, protocol, read_context, storage
 from .history import _load
 
@@ -102,6 +102,9 @@ def registration(context, endpoint, target, identity, budget, adapters):
             session_file=context["session_file"],
             session_dir=context["session_directory"],
         ),
+    )
+    session = replace(
+        session, history_context=read_context.with_backend(session, identity, local_boot())
     )
     session = captured_origin(target, session, budget)
     committed = register(

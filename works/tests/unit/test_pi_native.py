@@ -126,17 +126,37 @@ def test_modified_native_or_installed_resource_is_refused(parent, change):
         native.verify(context, str(extension))
 
 
-@pytest.mark.parametrize(
-    "arguments", [[], ["--print"], ["--mode", "rpc"], ["--no-session"], ["-p"]]
-)
+@pytest.mark.parametrize("arguments", [["--print"], ["--mode", "rpc"], ["--no-session"], ["-p"]])
 def test_other_native_routes_are_not_assumed_interactive(parent, arguments):
     context, extension, argv, _, _ = parent
-    if not arguments:
-        del argv[2:]
-    else:
-        argv.extend(arguments)
+    argv.extend(arguments)
     with pytest.raises(ValueError):
         native.verify(context, str(extension))
+
+
+@pytest.mark.parametrize("route", ["default", "relative", "local-link", "ancestor"])
+def test_configured_tui_extension_routes(parent, monkeypatch, tmp_path, route):
+    context, extension, argv, fake, _ = parent
+    if route == "relative":
+        argv[-1] = ".pi/extensions/git-harness.ts"
+    else:
+        del argv[2:]
+    if route in {"local-link", "ancestor"}:
+        nested = tmp_path / "nested"
+        nested.mkdir()
+        fake.cwd = lambda: str(nested)
+        context["launch_directory"] = str(nested)
+        monkeypatch.chdir(nested)
+        if route == "local-link":
+            local = nested / ".pi/extensions/git-harness.ts"
+            local.parent.mkdir(parents=True)
+            local.symlink_to(extension)
+    if route == "ancestor":
+        with pytest.raises(ValueError, match="extension route"):
+            native.verify(context, str(extension))
+    else:
+        identity, _ = native.verify(context, str(extension))
+        assert identity.pid == context["pid"]
 
 
 def test_parent_change_during_verification_is_refused(parent):

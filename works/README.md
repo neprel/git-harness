@@ -26,7 +26,7 @@ paths, with bounded overflow/rescan and the same ownership/delivery checks. Shar
 supports durable checkpoints and recovery. OpenCode 2.0.23 has a Linux TUI
 registration/probe configuration and native queued messages, tested on Linux
 ARM64 with the installed wheel. Installed first-start `run` is also verified for
-two explicit files sharing a cwd and default/custom names in nested project directories.
+regular and nested project directories with default/custom registration names.
 Linux history reads can checkpoint an enrolled session through its captured live
 backend, including a former session after a TUI view switch. An unchanged repeat
 adds no events. New managed bindings retain a noncredential origin and can read

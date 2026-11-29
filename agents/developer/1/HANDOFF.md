@@ -2,6 +2,68 @@
 
 ## CURRENT — 2026-11-29
 
+LATEST: manager approved private optional backend process+boot capture after
+reviewer confirmed former-A loss. Implemented only existing Pi opaque context,
+validated and preserved on sameSID resume, no new commonAPI/store. Exact cwd-local
+configuredTUI/default/relative-e/local-link accepted; ancestor default remains
+refused.93focused source tests/Ruff pass, evidence single-file-backend-root.md.
+No native execution/capabilityclaim. Source component review next; public
+adapter composition and finite native acceptance remain incomplete.
+
+
+Identity developer/1; launch /Users/neprel/W/Dev/N/git-harness/agents/developer/1.
+Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd. Manager verified
+01a21d03-2e07-7d80-91ac-a4ee0cfc3481; reviewer verified
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Native communication verified; no new
+agents/threads/subagents/tmux injection. Root owner AGENTS.md/LICENSE remain
+unstaged and untouched; explicit git-add paths only.
+
+TASK-014 is sole active implementation. TASK-025 accepted37beb40/manager9f05239
+at tasks/done/developer/TASK-025.md; source5abbd3a, no corrections. TASK-018 open.
+
+Owner clarification04b9b4a: ONE configured registration per folder, names from
+GIT_HARNESS_DIR/FILE. Explicit target/aliases remain; no filename enforcement,
+registry, scan or multi-file support. CHANGE-009 ProbeRequest field ONLY is
+approved. Proposed R1 WriteRequest/creation-origin extension WITHDRAWN, NOT
+pending. Do not implement it. Historical pending notes below are superseded.
+
+Latest committed source e752a23 cold checkpoint component59focused/Ruff pass.
+Prior bed3a26 source/package checkpoint1.0.0:2542Mac3.13+2542offlineLinuxARM3.12
+installedwheel/8nativeexcluded each, actualbranches85.0140713/85.1313321;29dist/
+28cleanwheel/91exactfiles. Metadata29e22d3 only4files; no dep/nativepin changes.
+These full gates PRE-date latest cold/current single-file source; rerun nextcohort.
+
+Current WIP activity.select now allows fresh never-launched B from exact existing
+selected descriptor+full matching pending/checkpoint/native context without prior
+B owner.16focused pass in probes/TASK-014/single-file-selection-focused-r1.log:
+freshpromotion/reuse/recovery, GITDIR/FILE overrides, aliases/distinctfolders,
+live B, changing proof/pin, unknown backend. No new common write field/store.
+
+Concrete same-file former-SID backend question reported manager in
+probes/TASK-014/former-pi-backend-question.md: Core per-harness context becomes B;
+a B reload drops older A proof, and bare A history_context has no PID/boot. Do
+not infer old A inactive from a retired view or current different SID. Await
+minimum existing-record/native-backend decision; no extra metadata yet.
+
+Next independent source: normal configured-root TUI attach currently rejected
+by native.verify's explicit-e/len>=4 guard; support exact cwd-local installed
+extension (or local link), reuse qualified discovery, no ancestor autoload claim.
+Current integration is in-process socket in actual TUI, no ACP/headless/supervisor;
+probe/send never launch clients. Keep void admission UNCERTAIN/no retry. Then
+finish public delegation/source fakes and finite original-reviewed Native scope.
+
+No current native scope/Pi/SDK/model invocation or public Pi capability claim.
+All TASK014 criteria remain unsubmitted. Keep pins Pi0.80.6/Node22.19/npm lock
+abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db.
+Source codec39a821b/e700e83, socket156654a, reload69512dc and qualified discovery
+e01ccc9 are retained; no replay of completed observation loops. Task files are
+source of truth. All product commands from works/ via uv.
+
+## Prior handoff checkpoint records — historical, superseded where noted
+
+
+## CURRENT — 2026-11-29
+
 Identity developer/1; launch /Users/neprel/W/Dev/N/git-harness/agents/developer/1.
 Thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; manager verified
 01a21d03-2e07-7d80-91ac-a4ee0cfc3481; original reviewer restarted verified

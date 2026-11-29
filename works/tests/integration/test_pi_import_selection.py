@@ -1,5 +1,6 @@
 """Real file-only Pi/Core import with synthetic native activity, no Pi process."""
 
+import json
 import os
 import sys
 from dataclasses import replace
@@ -11,7 +12,15 @@ from git_harness.activation import Budget
 from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import ProbeRequest
-from git_harness.harnesses.pi import activity, managed, native, protocol, read_context, registration
+from git_harness.harnesses.pi import (
+    activity,
+    managed,
+    native,
+    protocol,
+    read_context,
+    registration,
+    storage,
+)
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -19,6 +28,7 @@ from git_harness.history import (
     PortableEvent,
     Provenance,
     Role,
+    SourceIdentity,
     SyncRequest,
     synchronize,
 )
@@ -26,7 +36,6 @@ from git_harness.processes import ProcessIdentity
 from git_harness.session import (
     NativeSession,
     RuntimeOwner,
-    Target,
     atomic_json,
     read_registration,
     register,
@@ -38,7 +47,10 @@ pytestmark = pytest.mark.integration
 
 
 @pytest.fixture
-def imported(workspace, monkeypatch, processes):
+def pi_source(workspace, monkeypatch, processes, request):
+    for key, value in getattr(request, "param", {}).items():
+        workspace.environment[key] = value
+        monkeypatch.setenv(key, value)
     source = HistoryHarness("alpha", workspace.root / "native")
     source.create(
         "A",
@@ -53,7 +65,9 @@ def imported(workspace, monkeypatch, processes):
             ),
         ),
     )
-    target = Target(workspace.work / "exact.json", workspace.work)
+    target = resolve_target(
+        ".", workspace.work, Environment.from_environ(workspace.environment), create=True
+    )
     child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     register(
@@ -73,20 +87,26 @@ def imported(workspace, monkeypatch, processes):
     pi = managed.ManagedAdapter()
     adapters = {"alpha": source, "pi": pi}
     monkeypatch.setattr(native, "supported_platform", lambda: True)
-    with pytest.raises(GitHarnessError) as error:
-        synchronize(
-            HistoryStore(target),
-            adapters,
-            workspace.environment,
-            SyncRequest(2, harness="pi", enable=True),
-        )
-    assert error.value.code == "native_import_uncertain"
-    candidate = HistoryStore(target)._pending()["candidate"]
+    return target, adapters
+
+
+@pytest.fixture
+def imported(pi_source, workspace):
+    target, adapters = pi_source
+    result = synchronize(
+        HistoryStore(target),
+        adapters,
+        workspace.environment,
+        SyncRequest(2, harness="pi", enable=True),
+    )
+    checkpoint = (
+        HistoryStore(target).snapshot().sessions[SourceIdentity("pi", result.target_session_id).key]
+    )
     session = NativeSession(
         "pi",
-        candidate["source"]["session_id"],
+        result.target_session_id,
         workspace.work,
-        history_context=candidate["history_context"],
+        history_context=checkpoint.history_context,
     )
     return target, session, adapters
 
@@ -119,42 +139,40 @@ def native_reference(target, session, adapters, *, sid=None, process=None):
     return captured
 
 
-def test_common_pending_import_does_not_repeat_without_exact_file_association(imported, workspace):
+def test_common_fresh_import_promotes_and_reuses_without_prior_b_owner(imported, workspace):
     target, session, adapters = imported
     path = read_context.decode(session)["session_file"]
     original = path.read_bytes()
-    with pytest.raises(GitHarnessError) as error:
-        synchronize(
-            HistoryStore(target),
-            adapters,
-            workspace.environment,
-            SyncRequest(2, harness="pi", enable=True),
-        )
-    assert error.value.code == "native_import_uncertain"
-    assert (
-        HistoryStore(target)._pending()["candidate"]["source"]["session_id"] == session.session_id
+    result = synchronize(
+        HistoryStore(target),
+        adapters,
+        workspace.environment,
+        SyncRequest(2, harness="pi", enable=True),
     )
+    assert result.target_session_id == session.session_id
     assert list(path.parent.glob("*.jsonl")) == [path] and path.read_bytes() == original
-    assert HistoryStore(target).snapshot().pending_import
+    assert not HistoryStore(target).snapshot().pending_import
     assert adapters["pi"].probe(ProbeRequest(session, 2)).available is None
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path)).available
-        is None
+        is False
     )
 
 
-def test_empty_or_other_same_cwd_selector_is_unknown_without_creating_files(imported, workspace):
+def test_absent_or_distinct_folder_selector_is_unknown_without_creating_files(imported, workspace):
     target, session, adapters = imported
-    unrelated = workspace.work / "unrelated.json"
+    unrelated = target.path.with_name("absent.json")
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=unrelated)).available
         is None
     )
     assert not unrelated.exists() and not unrelated.with_name(".unrelated.json.runtime").exists()
-    # A different existing descriptor in the same cwd supplies no B association.
-    other = Target(workspace.work / "other/agent.json", workspace.work)
-    other.path.parent.mkdir()
-    register(other, NativeSession("alpha", "A", workspace.work), adapters["alpha"], 2)
+    other_folder = workspace.work / "other"
+    other_folder.mkdir()
+    other = resolve_target(
+        ".", other_folder, Environment.from_environ(workspace.environment), create=True
+    )
+    register(other, NativeSession("alpha", "A", other_folder), adapters["alpha"], 2)
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=other.path)).available
         is None
@@ -167,7 +185,7 @@ def test_empty_or_other_same_cwd_selector_is_unknown_without_creating_files(impo
     )
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=selected.path)).available
-        is None
+        is False
     )
 
 
@@ -219,9 +237,10 @@ def test_changed_selected_records_during_native_observation_remain_unknown(
             atomic_json(target.path, data)
         else:
             store = HistoryStore(target)
-            pending = store._pending()
-            pending["candidate"]["losses"].append({"reason": "changed.fixture", "count": 1})
-            atomic_json(store.import_path, pending)
+            index = json.loads(store.index_path.read_bytes())
+            index["losses"].append({"reason": "changed.fixture", "count": 1})
+            atomic_json(store.index_path, index)
+            assert store.snapshot() is not None
         return {"status": "current", "native": value}
 
     monkeypatch.setattr(protocol, "exchange", changed)
@@ -290,6 +309,7 @@ def test_ownerless_import_without_origin_or_with_altered_receipt_stays_unknown(i
         .available
         is None
     )
+
     changed = session.history_context.replace('"canonical_revision":1', '"canonical_revision":2')
     assert changed != session.history_context
     assert (
@@ -302,3 +322,64 @@ def test_ownerless_import_without_origin_or_with_altered_receipt_stays_unknown(i
         .available
         is None
     )
+
+
+@pytest.mark.parametrize(
+    "pi_source",
+    [
+        {"GIT_HARNESS_DIR": "custom-state", "GIT_HARNESS_FILE": "custom-session.json"},
+    ],
+    indirect=True,
+)
+def test_configured_directory_and_filename_flow_to_actual_import_selection(imported, workspace):
+    target, session, adapters = imported
+    assert target.path == workspace.work / "custom-state/custom-session.json"
+    assert (
+        registration.target_for({"launch_directory": str(workspace.work)}, workspace.environment)
+        == target
+    )
+    assert (
+        adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path)).available
+        is False
+    )
+    assert not (workspace.work / ".harness").exists()
+
+
+def test_uncertain_import_recovers_same_candidate_without_republishing(
+    pi_source, workspace, monkeypatch
+):
+    target, adapters = pi_source
+    proof = target.runtime_directory / "owners.json"
+    original_proof = proof.read_bytes()
+    publish = storage.materialize
+    calls = []
+
+    def publish_then_damage_known_reference(request):
+        result = publish(request)
+        calls.append(result.session)
+        proof.write_bytes(b"{")
+        return result
+
+    monkeypatch.setattr(storage, "materialize", publish_then_damage_known_reference)
+    with pytest.raises(GitHarnessError) as error:
+        synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+    assert error.value.code == "native_import_uncertain" and len(calls) == 1
+    pending = HistoryStore(target)._pending()
+    assert pending["candidate"]["source"]["session_id"] == calls[0].session_id
+    path = calls[0].history_path
+    prefix = path.read_bytes()
+    proof.write_bytes(original_proof)
+    result = synchronize(
+        HistoryStore(target),
+        adapters,
+        workspace.environment,
+        SyncRequest(2, harness="pi", enable=True),
+    )
+    assert result.target_session_id == calls[0].session_id and len(calls) == 1
+    assert not HistoryStore(target).snapshot().pending_import
+    assert path.read_bytes() == prefix

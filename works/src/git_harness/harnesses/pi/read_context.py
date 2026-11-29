@@ -2,10 +2,13 @@
 
 import hashlib
 import json
+import math
 from dataclasses import asdict
 from pathlib import Path
 
 from ...history import HistoryConflict, _boundary
+from ...processes import ProcessIdentity
+from ...session import valid_boot_proof
 from .history import VERSION, _load, session_id
 
 
@@ -62,7 +65,7 @@ def decode(native):
         value = _load(native.history_context.encode("utf-8"))
         if (
             not isinstance(value, dict)
-            or set(value) - {"import"}
+            or set(value) - {"import", "backend"}
             != {
                 "version",
                 "harness",
@@ -84,6 +87,22 @@ def decode(native):
             raise HistoryConflict("Pi captured origin differs from requested native identity")
         for name in ("launch_directory", "agent_directory", "session_file", "session_directory"):
             value[name] = path(value[name])
+        if "backend" in value:
+            backend = value["backend"]
+            if (
+                not isinstance(backend, dict)
+                or set(backend) != {"process", "boot"}
+                or not valid_boot_proof(backend["boot"])
+                or not isinstance(backend["process"], dict)
+                or set(backend["process"]) != {"pid", "created_at"}
+                or type(backend["process"]["pid"]) is not int
+                or backend["process"]["pid"] <= 0
+                or type(backend["process"]["created_at"]) not in (int, float)
+                or not math.isfinite(backend["process"]["created_at"])
+                or backend["process"]["created_at"] <= 0
+            ):
+                raise HistoryConflict("Pi captured backend reference is malformed")
+            value["backend"] = {**backend, "process": ProcessIdentity(**backend["process"])}
         if "import" in value:
             imported = value["import"]
             if (
@@ -118,4 +137,11 @@ def with_import(native, projected, projection):
         "prefix_sha256": hashlib.sha256(projected.data).hexdigest(),
         "leaf_id": projected.leaf_id,
     }
+    return json.dumps(value, separators=(",", ":"), sort_keys=True)
+
+
+def with_backend(native, identity, boot):
+    """Capture only the bridge's verified parent, before its first checkpoint."""
+    value = _load(native.history_context.encode())
+    value["backend"] = {"process": asdict(identity), "boot": boot}
     return json.dumps(value, separators=(",", ":"), sort_keys=True)

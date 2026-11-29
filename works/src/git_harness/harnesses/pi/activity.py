@@ -11,6 +11,7 @@ from ...history import HistoryConflict, HistoryStore, SourceIdentity
 from ...session import (
     Target,
     _native_contexts,
+    local_boot,
     owner_from_entry,
     process_alive,
     retained_native_sessions,
@@ -20,7 +21,11 @@ from . import protocol, read_context, storage
 
 
 def origin(session):
-    return {key: value for key, value in read_context.decode(session).items() if key != "import"}
+    return {
+        key: value
+        for key, value in read_context.decode(session).items()
+        if key not in {"import", "backend"}
+    }
 
 
 @dataclass(frozen=True)
@@ -70,10 +75,10 @@ def select(request):
         key = SourceIdentity("pi", session.session_id).key
         checkpoint = snapshot.sessions.get(key) if snapshot else None
         candidate = pending.get("candidate") if pending else None
-        # Until a fresh import has an exact file association beyond the shared
-        # parent checkpoint, require an existing requested-SID owner proof.
-        # A checkpoint alone must never make a foreign selector offline.
-        associated = bool(matching) and bool(
+        # One configured registration per target folder. Require the exact
+        # existing selected descriptor plus its matching import/checkpoint;
+        # an absent sibling file cannot borrow the parent's history alone.
+        associated = pair[0] is not None and bool(
             checkpoint is not None
             and checkpoint.history_context == session.history_context
             or candidate is not None
@@ -128,7 +133,22 @@ def known_activity(request, selected, budget, current):
         ):
             # Retiring its view/socket does not establish Node writer death.
             unresolved = True
-    if session.owner is None and not active:
+    context = read_context.decode(session)
+    backend = context.get("backend")
+    if backend is not None:
+        alive = False if backend["boot"] != local_boot() else process_alive(backend["process"])
+        if alive is not False and not any(
+            reference.owner is not None
+            and reference.owner.process == backend["process"]
+            and reference.session_id == session.session_id
+            for reference in selected.references
+        ):
+            unresolved = True
+        if alive is None:
+            unresolved = True
+    elif session.owner is None and "import" not in context:
+        unresolved = True
+    if session.owner is None and not active and "import" in context:
         # A projection receipt identifies a file, not its writer. Only after the
         # exact Core association/known references have been inspected can sealed
         # bytes support a fresh-import absence observation.

@@ -33,6 +33,28 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+CURRENT source correction: manager approved minimal optional native parent process/
+boot reference in existing opaque Pi context after reviewer confirmed former-A
+proof loss. No common contract/store change. Exact configured-root/local-link TUI
+route and one-file association corrected.93focused source tests/Ruff pass; no
+native execution/capability claim. [Source trace and evidence](../../../../probes/TASK-014/single-file-backend-root.md).
+Prior sourcequestion below is resolved by this private implementation decision;
+old contexts remain readable but cannot prove inactivity without required evidence.
+
+
+CURRENT ownerclarification04b9b4a: oneconfiguredregistrationperfolder using
+GIT_HARNESS_DIR/FILE; no multiple-registration scenario or newname restrictions.
+Proposed009R1 WITHDRAWN, notpending; do notaddWriteRequestfield/origincapture.
+OriginalProbe-only009 approved. Minimalexistingselecteddescriptor+fullpending/
+checkpoint context now admits never-launchedB withoutpriorBproof;16focusedpass
+coverfreshpromotion/reuse/recovery, overrides, aliases, distinctfolder mismatch,
+liveB andunknownreferences. No Native/model execution/publicclaim.
+
+Remaining sourcequestion within thismodel: formerPiA's backend PID/boot is absent
+fromitscheckpoint aftersame-targetPiB registration/reload dropsA's per-harness
+proof. [Concrete existing-record retention question](../../../../probes/TASK-014/former-pi-backend-question.md)
+reportedmanager; do notinferinactive fromviewretirement/currentdifferentSID.
+
 Assigned by manager/1 after TASK-013 clean probe checkpoint `b433be6` is submitted for independent evidence review. Dependencies TASK-001/TASK-004/TASK-009/TASK-010 are accepted. TASK-011/TASK-012/TASK-013 remain incomplete and are not dependencies. Keep one active implementation; returned review findings take priority at a safe, separately committed boundary.
 
 Verify exact existing Pi pin and public native source before implementation. Preserve upstream evidence and licenses. Start with source/contract checks; any ARM provisioning selector must be separately verified against the existing lock and official artifact metadata before native execution. Keep current client/Node pins and dependencies unchanged unless separately approved. Use existing isolated Docker/fixed-provider/positive-audit/external-denial controls; no user sessions, paid inference or bypass of native consent/auth/trust. Keep native logic/resources in the Pi package. Probe and delivery must not auto-start a service or invoke inference. Preserve exact expected owner/activation identity, restrictive socket ownership and bounded framing, idle/busy admission semantics, reload/quit distinction, logical writer safety and uncertainty/no-retry rules. Do not relax shared guards, borrow a new owner label for an old callback or infer writer inactivity from view revocation. Report concrete contract gaps before any common change. Do not advertise unsupported capabilities or mark a private component/full adapter accepted without independent review.

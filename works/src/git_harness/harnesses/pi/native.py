@@ -151,17 +151,20 @@ def verify(value, extension):
         or cwd != Path.cwd().resolve()
         or str(cwd) != value["launch_directory"]
         or str(read_context.agent_directory(environment, cwd)) != value["agent_directory"]
-        or len(arguments) < 4
+        or len(arguments) < 2
     ):
         raise ValueError("Pi native parent identity differs")
     entry = Path(arguments[1]).resolve()
     client_files(executable, entry)
-    # This bridge supports the explicit extension route. Default root discovery
-    # has separate qualified evidence, not authority for an arbitrary nested cwd.
+    # Pi discovers project extensions in its actual cwd. An ancestor's resource
+    # requires explicit loading; a cwd-local link resolves to the same resource.
     extensions = [
         arguments[i + 1] for i, arg in enumerate(arguments[:-1]) if arg in {"-e", "--extension"}
     ]
-    if extensions.count(str(selected)) != 1 or any(
+    explicit = [(cwd / name).resolve() for name in extensions]
+    local = cwd / ".pi/extensions/git-harness.ts"
+    configured = local.is_file() and local.resolve() == selected
+    if (explicit.count(selected) != 1 and not (not extensions and configured)) or any(
         arg in {"--print", "-p", "--mode", "--export", "--no-session"} for arg in arguments[2:]
     ):
         raise ValueError("Pi native interactive extension route is unverified")

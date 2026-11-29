@@ -51,8 +51,10 @@ Internal calls with no selected target retain None. Ambiguous Pi associations
 remain unknown, including a foreign file sharing the canonical history directory.
 
 LaunchRequest carries the selected canonical registration_path separately from
-launch_directory, environment and optional session_id. Two registration files can
-share a cwd. Launch planning is read-only. It produces an argument tuple, cwd and environment;
+launch_directory, environment and optional session_id. Each target folder uses
+one configured registration; directory and filename follow GIT_HARNESS_DIR and
+GIT_HARNESS_FILE. Preserve explicit file selection and canonical aliases without
+another suffix completion. Launch planning is read-only. It produces an argument tuple, cwd and environment;
 it does not spawn or write native configuration/history. A saved session ID means
 resume that exact session; never silently fall back to a fresh one. Common launch
 code validates the plan, inherits terminal I/O and returns the child status.
