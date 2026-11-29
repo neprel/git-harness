@@ -1225,3 +1225,17 @@ continuation attribution. Request3BUSY+reply1/PTYreply3 supports intended BUSY,
 not exact current-user proof. Future semantic classifier/finally raw-state
 export are test-only proposals; no fixture/product change or native replay yet.
 Product BUSY/deadlines and original failures preserved.
+
+### Smaller request-purpose diagnostic prepared, developer/1
+
+Manager authorizes ONEview/ONECLI user message/MAX3localmockHTTPrequests,
+45controller/55audit/80dockerexec. [Exact preflight](../../../../probes/TASK-011/owned-core-diagnostic-preflight.md).
+No ordinalhold/BUSY/queued/uncertainty/resume/import case; actual selectedSID
+history exactoneUSER+completedASSISTANT/rootIDLE/emptypending gates completion.
+Whole parsed requestJSON/live+finally and selective knownCore/native roots
+finallybefore+aftercleanup/capsulefinal exported. Authstores excluded; incomplete
+export fails. Export/HTTP/HistoryStore path smokes PASS/native0;72source-wheel
+bytes/compile/RuffPASS. Originalreviewer exactpreflight before any execution.
+Native title source confirms plausible auxiliary mechanism only, not oldactual
+request2 purpose. Future full B/C shared-history fixture correction separately
+recorded/tested0native; originalfullfixture andfailure remain unchanged.

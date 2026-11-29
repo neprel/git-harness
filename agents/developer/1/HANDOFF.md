@@ -1489,3 +1489,16 @@ nativeempty/containerremoved/auditPASS; no normalexit/flush/workerfinalization
 proof. Fixtureomitsrawnative/Corestateexport;cannotrecoverremovedcontainer.
 Noautomaticreplay. Returnevidencetomanager/originalreviewer; source-onlynext
 requestpurpose/fixturecorrection aftercoordination. Product/wheelunchanged.
+
+ManagerauthorizedSHORTdiagnosticprepare+ONEconditionalexec AFTERreviewerpreflight:
+oneCoreview/oneCLIusermessage/MAX3mockHTTP,45/55/80s; NOordinalhold/BUSY/queued/
+uncertain/resume/import. Newowned-core-diagnostic-preflight.md/controller/
+generator/nativecapsule/driver80/exporthelper+smokes. KnownSIDhistoryoneUSER+
+onecompleteASSISTANT,rootidle/emptyqueue corroboration. Live/finalproviderfull
+parsedJSON(noheaders/authstores) +Core/nativefinallyrawexport,symlink/FIFOnoread,
+8MiBfile32MiBexport explicitincompletefailure.0native smokes/Ruff/compile/
+72wheel-sourceequalityPASS. NeedreviewerexactpreflightthenONEexec/noautoretry.
+FuturefullfixtureBdifferentparent/index,A/Cintentionallysharedhistory,Cimport
+fromexistingcanonical(no duplicatecheckpoint) sourcecondition+0nativepathsmoke
+acceptedbymanager; notmixedintodiag. Title sourceplausibleauxonly, oldrequest2
+UNRECOVERABLE attributionunknown. RootownerAGENTS/LICENSEunchanged.
