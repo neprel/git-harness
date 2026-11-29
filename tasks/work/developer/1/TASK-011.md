@@ -1375,3 +1375,13 @@ Proposes ONEstartup/0USER/0HTTP,30/40/60 with exactfuturecapsule/bootstrap/
 reviewer preflight; no native authorized by proposal. Captures only exception
 and whitelisted public root fields at failing guard, not broad tracing/locals.
 No product logging requirement/newframework, no full fixture replay.
+
+### Startup observer proposal source assessment, reviewer/1
+
+9b9b3e7 observer source/independent synthetic smoke PASS, originalcaught5 and
+failedexport behavior preserved; exactmodule/stage/DTO bounds/no generaldump.
+[Assessment](../../../../probes/TASK-011/startup-exception-review/proposal.md).
+Suitable for manager-approved1startup/0USER0HTTP30/40/60 fixtureprep only.
+Concreteinstalledbootstrap/72productbyteproof/controller/capsule/driver exact
+preflight stillrequired beforeONEexecution. Refusalrequiresactualcapture;
+success=notreproduced/oldcauseunknown. No nativeDocker/productimports inreview.
