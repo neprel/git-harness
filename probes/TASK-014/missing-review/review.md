@@ -38,3 +38,27 @@ Submitted focused command in missing-source.md passes112 separately, demonstrati
 the existing suite misses this case. Prior4cac2d9 component acceptance and all
 history preserved. Correction must return to original reviewer before native
 preflight; no native execution scope cleared by this review.
+
+## M1 correction accepted as source component
+
+Reviewer reviewer/1 PASS exactdbe827ee0947b4d5d4655532ed6759ceee264f7a. Original
+M1 finding/log/rejected21a6c3b preserved. Corrected handler independently validates
+the captured session_file and lstat re-attests actual absence before considering
+positively ended writer evidence. Existing transcript after RPCsocket loss remains
+HistoryConflict; socket disappearance no longer attests native history absence.
+Non-ENOENT/liveness/origin uncertainty is not converted to MissingHistory.
+No common policy/API or native fact workaround introduced.
+
+Independent frozen113 submittedfocused +1 reviewer regression pass on Mac3.13
+(114total);113focused offlineLinuxARM3.12 pass, Ruff passes. Developer shutdown
+regression includes a real extra unsynced native user record and preserves all
+bytes. Reviewer variant names actual socket in ENOENT and verifies unchanged
+existing transcript/uncertain result. RealCore positive missing-ended freshB
+restore/reuse and ownerless former-backend coldread still pass. Focused coverage
+is diagnostic only; no fullnative/package/source promotion claimed here.
+
+M1 CLOSED. Accept the narrow missing-source SOURCE component, not wholeTASK014.
+Finalcohort/package/current public-composition review and exact finite native
+preflight remain pending. No native execution cleared; no reviewer product edit/
+native/model calls. Offlinecontainer removed/networknone/no mounts; raw logs and
+commands preserved. Task remains assigned to original developer/reviewer.

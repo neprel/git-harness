@@ -475,3 +475,14 @@ Narrow file-absence attestation/recheck capturedpath, keep socketloss/existingfi
 uncertain; retainrealmissing-ended restore/backendcoldread andcommonknownref guards.
 Return correction to originalreviewer; task staysoriginaldeveloper/incomplete.
 No reviewer product/native edits, no nativepreflight clearance; priorhistory intact.
+
+
+### M1 source correction accepted, reviewer/1
+
+PASS exactdbe827e component; originalM1 history preserved/CLOSED. Handler re-attests
+exact captured transcript absence; socketloss with existingunsynced file remains
+HistoryConflict. Independent114Mac(113submitted+1reviewer)+113offlineLinuxARM/Ruff
+pass; genuine missing-ended Core freshrestore/reuse andformerbackend coldread pass.
+[Correction/raw](../../../../probes/TASK-014/missing-review/review.md).
+Sourcecomponent only; finalcohort/package/publiccomposition andfinite native
+preflight pending. No nativeclearance/reviewer productedit/nativecalls. Taskstayswork.
