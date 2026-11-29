@@ -1,0 +1,213 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-TASK-014-final/works/dist/task014-final-promotion/git_harness-1.0.0-py3-none-any.whl",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af:/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-final-promotion-linux-to1jojeu/source.tar",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af:/tmp/source.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-v1-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-v1-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-v1-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--tb=short"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-v1-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/task014-coverage.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af:/tmp/task014-coverage.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/final-review/linux/coverage.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-v1-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "from importlib.metadata import version;from git_harness import __version__;assert version(\"git-harness\")==__version__==\"1.0.0\";print(__version__)"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "c9f8fd8ccbc9a345562cb2713c9024ecbefd3c24365511f762c24eda36c9a2af"
+    ],
+    "exit": 0
+  }
+]

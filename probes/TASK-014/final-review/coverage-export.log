@@ -1,0 +1,2 @@
+Wrote JSON report to /Users/neprel/W/Dev/N/git-harness/probes/TASK-014/final-review/mac-coverage.json
+Coverage failure: total of 8 is less than fail-under=85
