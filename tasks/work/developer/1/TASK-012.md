@@ -756,3 +756,8 @@ checks pass. Preserve initial malformed-test setup and valid reproduction failur
 This does not change runtime/product/caps, input flow, provider budget or timings.
 Withdraw the older exact controller freeze for execution and submit the small
 corrected freeze/readiness to original reviewer before manager scope coordination.
+
+Final helper-membership guard also refuses an unobserved PID with null birth;
+46 offline fakes pass. No execution of cleared27fa263 occurred; its exact controller
+freeze is superseded for source review. Same runtime/wheel/image/provider/timer and
+fixed budgets; new exact source/readiness must precede the conditional ONE case.

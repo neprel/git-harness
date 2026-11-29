@@ -36,7 +36,8 @@ and retain failures; cleanup capped5s even on early failure. Product unchanged.
 See owned-native-publication-correction.md; corrected freeze27fa263 and native-zero readiness owned-installed-native0-publication
 (controller02c51f2d,81exact/native0/rm0) complete and clearedfaaf8d5, but BEFORE
 execution a fixture-only foreign-helper tracking regression was found/corrected.
-45 fakes pass; helper PID/birth must already be in observed owned tree. Older
+46 fakes pass (including null birth); helper PID/birth must already be in
+observed owned tree. Older
 02c51 exact clearance is superseded for execution; new corrected freeze/readiness
 needs original review/manager coordination. No second actual native run occurred. Total90s
 (85work+5cleanup)/103audit/115exec bounds must not increase. Existing public timer

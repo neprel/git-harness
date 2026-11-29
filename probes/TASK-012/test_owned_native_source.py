@@ -406,7 +406,10 @@ def test_early_failure_cleanup_reserves_at_most_five_seconds(publication, monkey
     assert scenario.state["result"] == "failed" and scenario.state["known_remaining"] == [500]
 
 
-def test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text(publication, monkeypatch):
+@pytest.mark.parametrize("created_at", [400, None])
+def test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text(
+    publication, monkeypatch, created_at
+):
     scenario, path, intent, tracked = publication
     scenario.socket = "/tmp/own-socket"
     scenario.target.path.write_text(
@@ -416,7 +419,8 @@ def test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text(publicatio
     owner = SimpleNamespace(
         agent_id="original",
         process=controller.ProcessIdentity(700, 300),
-        runtime_id="claude-owned-v1:" + json.dumps({"helper": {"pid": 9000, "created_at": 400}}),
+        runtime_id="claude-owned-v1:"
+        + json.dumps({"helper": {"pid": 9000, "created_at": created_at}}),
     )
     native = SimpleNamespace(
         session_id="synthetic", endpoints={"tmux_socket": scenario.socket, "tmux_pane_id": "%0"}

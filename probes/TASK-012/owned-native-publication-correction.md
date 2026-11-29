@@ -44,3 +44,8 @@ previously adopted an unobserved helper after an unknown probe; it now refuses.
 45 offline checks pass. Native runtime proof/transport behavior unchanged; no
 new actual case executed after first failure. Older27fa controller clearance is
 superseded by this corrected exact source for future execution.
+
+Final membership guard requires explicit PID membership as well as matching birth,
+including a malformed null-birth regression (dict.get(None) must not admit it).
+46 source/driver fakes pass. This remains a fixture cleanup boundary, no runtime
+change or additional native action. Original27fa exact clearance was not executed.
