@@ -111,6 +111,19 @@ See native-owned-core295-resume-oracle-findings.md. Originalreviewer assessment
 next; no native scope remains. Four earlierfailedbundles remainunchanged.
 R1freshimport inactivity/fulltask/capabilities/TASK018 remainOPEN.
 
+Ordinary current-runtime gate80f9efa source accepted80c9b4d; finiteactualcase
+1c271c4 evidence independentlyaccepted6787599. No more ordinarynative replay.
+Sourcechoice8eed8e3+manager approves minimal freshimport known-reference probe.
+Implemented producte1f7e75: sealedFULLprefix/capturedhome/sidecar plus repeated
+protectednativepublication snapshots/knownPIDbirth checks; liveactive, uncertainty
+unknown, exactknownabsenceinactiveatobservation. No newstore/API/commonpolicy/
+census/native.44focused incl actualcommonCLI promotion/reuse/uncertain/recoverSAME
+candidate pass.2412eachMac3.13/offlineLinux3.12,7nativedeselected,85+branches,
+Ruff/format/build29dist+8cleanwheel/82exactruntimefiles pass. Currentwheel45be345d,
+sdist28d03805. import-activity-implementation.md/verification.json contain evidence.
+Original SOURCE assessment requested; freshnativeimport/resume still needs concrete
+scope after sourceacceptance. Publiccaps empty/fulltaskR1nativeproof/018OPEN.
+
 ## Historical handoff records
 
 Owner requires STOP after TASK-019 acceptance while the physical checkout is renamed. Do not resume TASK-003 or other implementation until owner supplies the new location and continuation instruction. Use repository-relative paths; do not rename this checkout yourself.

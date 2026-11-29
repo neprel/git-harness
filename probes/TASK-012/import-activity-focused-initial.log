@@ -1,0 +1,70 @@
+..F........F...................F                                         [100%]
+=================================== FAILURES ===================================
+_______________ test_live_matching_native_writer_refuses_import ________________
+
+imported = namespace(native=NativeSession(harness='claude', session_id='d179ecea-1096-411e-9b41-b21fb30b6a1c', launch_directory=P...ea-1096-411e-9b41-b21fb30b6a1c.jsonl'), owner=None, invocation=None, enrollment=None), timeout=5, expected_input=None))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1056be690>
+
+    def test_live_matching_native_writer_refuses_import(imported, monkeypatch):
+        domain(monkeypatch)
+        publish(imported, os.getpid())
+        monkeypatch.setattr(
+            metadata,
+            "_process",
+            lambda pid, deadline: ("123", "linux::fixture", "pin", imported.native.launch_directory),
+        )
+        result = managed.probe(imported.request)
+>       assert result.available is True and result.status == "busy" and not result.safe_terminal
+E       AssertionError: assert (False is True)
+E        +  where False = ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='Claude sealed fresh projection has no known writer at observation', safe_queue=False, safe_terminal=False).available
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_import_activity.py:95: AssertionError
+_______ test_stale_native_record_with_live_recycled_pid_remains_unknown ________
+
+imported = namespace(native=NativeSession(harness='claude', session_id='c8823b35-c0fa-459d-9bab-20bdc2dae28a', launch_directory=P...35-c0fa-459d-9bab-20bdc2dae28a.jsonl'), owner=None, invocation=None, enrollment=None), timeout=5, expected_input=None))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105778d50>
+
+    def test_stale_native_record_with_live_recycled_pid_remains_unknown(imported, monkeypatch):
+        domain(monkeypatch)
+        publish(imported, os.getpid())
+        monkeypatch.setattr(
+            metadata,
+            "_process",
+            lambda *a: ("other-birth", "linux::fixture", "pin", imported.native.launch_directory),
+        )
+>       assert managed.probe(imported.request).available is None
+E       AssertionError: assert False is None
+E        +  where False = ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='Claude sealed fresh projection has no known writer at observation', safe_queue=False, safe_terminal=False).available
+E        +    where ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='Claude sealed fresh projection has no known writer at observation', safe_queue=False, safe_terminal=False) = <function probe at 0x105689b20>(ProbeRequest(session=NativeSession(harness='claude', session_id='c8823b35-c0fa-459d-9bab-20bdc2dae28a', launch_directo...b35-c0fa-459d-9bab-20bdc2dae28a.jsonl'), owner=None, invocation=None, enrollment=None), timeout=5, expected_input=None))
+E        +      where <function probe at 0x105689b20> = managed.probe
+E        +      and   ProbeRequest(session=NativeSession(harness='claude', session_id='c8823b35-c0fa-459d-9bab-20bdc2dae28a', launch_directo...b35-c0fa-459d-9bab-20bdc2dae28a.jsonl'), owner=None, invocation=None, enrollment=None), timeout=5, expected_input=None) = namespace(native=NativeSession(harness='claude', session_id='c8823b35-c0fa-459d-9bab-20bdc2dae28a', launch_directory=P...35-c0fa-459d-9bab-20bdc2dae28a.jsonl'), owner=None, invocation=None, enrollment=None), timeout=5, expected_input=None)).request
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_import_activity.py:145: AssertionError
+____ test_common_import_stays_unresolved_when_native_inactivity_is_unknown _____
+
+incoming = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2281/test_com...olders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2281/test_common_import_stays_unres0/home/.claude'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1056ebb60>
+capsys = <_pytest.capture.CaptureFixture object at 0x10570efd0>
+
+    def test_common_import_stays_unresolved_when_native_inactivity_is_unknown(
+        incoming, monkeypatch, capsys
+    ):
+        target, home = incoming
+        # Only the static binary check is faked. No native process is started.
+        monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
+>       assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 5
+E       AssertionError: assert <ExitCode.SUCCESS: 0> == 5
+E        +  where <ExitCode.SUCCESS: 0> = main(['sync', '--target', '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2281/test_common_import_stays_unres0/work/agent.json', '--harness', 'claude'])
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_materialization.py:65: AssertionError
+----------------------------- Captured stdout call -----------------------------
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2281/test_common_import_stays_unres0/work/agent.json: materialize alpha/A -> claude/da57293d-41a2-4818-9974-19c6810a2b80; revision 1, added 1
+projection omissions/transformations: claude.added_timestamp=1
+----------------------------- Captured stderr call -----------------------------
+warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.
+warning: Destination projection reports losses; canonical originals remain available.
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_import_activity.py::test_live_matching_native_writer_refuses_import
+FAILED tests/unit/test_claude_import_activity.py::test_stale_native_record_with_live_recycled_pid_remains_unknown
+FAILED tests/integration/test_claude_materialization.py::test_common_import_stays_unresolved_when_native_inactivity_is_unknown
+3 failed, 29 passed in 0.37s

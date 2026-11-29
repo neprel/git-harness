@@ -1143,3 +1143,11 @@ no native invocation. [Implementation and retained initial failures](../../../..
 Full portable/package gates running; original source review before fresh native
 import objective. Publiccaps/taskR1 nativeproof remainopen; ordinary gate accepted
 80c9b4d, no replay. Owner AGENTS/LICENSE remain unstaged.
+
+Fresh-import sourcee1f7e75 gates complete:2412 each Mac3.13/offlineLinuxARM3.12,
+7native deselected each, actual branches85.5528%/85.7035%; Ruff/format/workflows,
+build29distribution+8 publiccleanwheel checks pass.82runtime files exactsource/
+wheel45be345d/sdist28d03805. [Verification](../../../../probes/TASK-012/import-activity-verification.json).
+Request original reviewer exact SOURCE assessment. Nativeimport/resume proof and
+capability/fulltask acceptance remainopen; no newnative scope. Ordinarygate80c9b4d
+source accepted and actualordinary6787599 preserved without repeat.
