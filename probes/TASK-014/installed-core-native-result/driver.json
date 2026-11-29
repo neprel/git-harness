@@ -1,0 +1,22 @@
+{
+  "image": "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+  "wheel_sha256": "65385c81132fb67d915e7cde93e268808eebf4702cf520767b3301a5335e3c82",
+  "scripts": {
+    "installed-core-controller.py": "eec6e81b6c80fd38d7299c06e7755f2e0f04e87b88fff31d93b0c9c745745f49",
+    "installed-core-native.py": "10f7b10558bf12b9d5ce39850f50ca5eb125c8f2614e7a27866564f374dff326"
+  },
+  "launcher_sha256": "41a1839ef9c0922e68154ff7c64ad78835a20802eff203417f683006ed39116e",
+  "frozen_manifest": {
+    "installed-core-controller.py": "eec6e81b6c80fd38d7299c06e7755f2e0f04e87b88fff31d93b0c9c745745f49",
+    "installed-core-native.py": "10f7b10558bf12b9d5ce39850f50ca5eb125c8f2614e7a27866564f374dff326",
+    "run-installed-core-native.py": "41a1839ef9c0922e68154ff7c64ad78835a20802eff203417f683006ed39116e",
+    "test_installed_core_controller.py": "988cf4b53353bd25b67037a9b8facd6e89947a18c954fe0db8b17532f16b15e4",
+    "git_harness-1.0.0-py3-none-any.whl": "65385c81132fb67d915e7cde93e268808eebf4702cf520767b3301a5335e3c82",
+    ".gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "git_harness-1.0.0.tar.gz": "4d0dda20ed95406181de0a9355ca44e0c845f42e6a7e3a2a1c19a6f1d693a7e2"
+  },
+  "source_archive_sha256": "f2634402dfe8fcb380dcbcefbd6541f9e9b9f695bdee7eda1ba92cdb4d04fe8b",
+  "exit": 1,
+  "evidence_export_exit": 0,
+  "container_removed": true
+}

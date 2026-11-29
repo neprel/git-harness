@@ -33,6 +33,31 @@ Implement Pi extension, socket protocol, resume and native history adapters.
 
 ## Execution
 
+CONFIRMED setupfailurecause: staticunstartedimagecopy all165JS hashes exactly
+matchretainedmanifest. Expectedaggregate sortsrelativeSTRINGS, privateverifier
+sortedPathcomponents (cli/args.js beforecli.js). Minimumsortkeyfix authorized;
+no pin/artifact/nativeversion/dependencychange. Syntheticnestedcli beforefail/
+afterfocusedpass; actualretainednpmpackage passes correctedverifier with0Node/
+Pi/SDK/modelcalls. Trace native-module-order-static/findings.md. Failedonecase
+bundle preserved; authorizationconsumed. Correctedsource/package/preflight must
+returnoriginalreviewer then newmanagerONEscope before native. No rerun yet.
+
+
+ONE scoped invocation ended setupfailure before0TUI/0providercalls: installed91
+wheelbytes/sitepackages and externalchildnetworkdenials pass, then native rootJS
+aggregate pin mismatches. Evidence installed-core-native-result; container
+exportexit0/removalconfirmed. No auto-rerun or capabilityclaim. Preserve failure;
+static source/image metadata investigation only, then originalreviewer/manager.
+
+
+Native execution scope NOW: originalreviewer79ead69 passed exact593abca/P1-P3.
+Manager explicitly cleared ONE frozen2TUI/<=3fixedMAIN/zeroAUX/one3600stimer case.
+Execute exactscript/finaldbe827e wheel with existingprivateDocker isolation;
+no automatic rerun/extra client/paidcall. Destination installed-core-native-result;
+export allsuccess/partialfailure/cleanup evidence then originalreviewer submission.
+This scope grants no task/capability acceptance.
+
+
 LATEST nativepreflight P1-P3 corrected:42sourcefake pass. Nonblocking bounded
 reap, per-view failure isolation/partialTTY/report, primary/export timeout streams,
 actual captured timer PIDbirth end;125swork+15scleanup/150saudit/180souterexec.

@@ -2,6 +2,24 @@
 
 ## CURRENT — 2026-11-29
 
+CONFIRMED setupfailurecause: staticunstartedimagecopy all165JS hashes exactly
+matchretainedmanifest. Expectedaggregate sortsrelativeSTRINGS, privateverifier
+sortedPathcomponents (cli/args.js beforecli.js). Minimumsortkeyfix authorized;
+no pin/artifact/nativeversion/dependencychange. Syntheticnestedcli beforefail/
+afterfocusedpass; actualretainednpmpackage passes correctedverifier with0Node/
+Pi/SDK/modelcalls. Trace native-module-order-static/findings.md. Failedonecase
+bundle preserved; authorizationconsumed. Correctedsource/package/preflight must
+returnoriginalreviewer then newmanagerONEscope before native. No rerun yet.
+
+
+NOW originalreviewer79ead69 exact593abca preflight PASS P1-P3 CLOSED; manager
+explicitly ONEcasecleared. Execute frozen run-installed-core-native.py
+installed-core-native-result --execute, exact finaldbe827e wheel.2sequentialTUIs/
+<=3fixedMAIN/zeroAUX/one3600stimer; existingprivateLinuxDockercontrols, export
+success/partialfailure before removal. No auto-rerun/newclient/nativeextras/
+paidcalls. Record actualresult then originalreviewer; scope is not acceptance.
+
+
 LATEST nativepreflight P1-P3 corrected:42sourcefake pass. Nonblocking bounded
 reap, per-view failure isolation/partialTTY/report, primary/export timeout streams,
 actual captured timer PIDbirth end;125swork+15scleanup/150saudit/180souterexec.

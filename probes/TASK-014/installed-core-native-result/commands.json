@@ -1,0 +1,168 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-installed-core-hqj1axw_/source.tar",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4:/tmp/source.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/task014-final-source/git_harness-1.0.0-py3-none-any.whl",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4:/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/installed-core-controller.py",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4:/tmp/installed-core-controller.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/installed-core-native.py",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4:/tmp/installed-core-native.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/installed-core-preflight-hashes.json",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4:/tmp/installed-core-preflight-hashes.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4",
+      "uv",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/installed-core-native.py",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl",
+      "/tmp/installed-core-preflight-hashes.json"
+    ],
+    "exit": 1
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4:/evidence/.",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-014/installed-core-native-result"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "ps",
+      "-aq",
+      "--no-trunc",
+      "--filter",
+      "id=257e8380fb3bc2f7082188d8da050eee2998be702eaf856e26d06509161efbd4"
+    ],
+    "exit": 0
+  }
+]

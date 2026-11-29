@@ -59,7 +59,9 @@ def package(entry):
         raise ValueError("Pi native package differs")
     records = [
         (str(path.relative_to(root)), hashlib.sha256(raw_file(path, 4 * 1024 * 1024)).hexdigest())
-        for path in sorted((root / "dist").rglob("*.js"))
+        for path in sorted(
+            (root / "dist").rglob("*.js"), key=lambda path: str(path.relative_to(root))
+        )
     ]
     digest = hashlib.sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
     if len(records) != 165 or digest != MODULES_SHA256:

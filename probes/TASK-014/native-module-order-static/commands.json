@@ -1,0 +1,41 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "0f803d061c9280c52cafb20190247767421ae7351b1abfc12827c2a7494a239c:/opt/native/manifest.json",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pi-static-module-order-sox1rlk9/manifest.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "0f803d061c9280c52cafb20190247767421ae7351b1abfc12827c2a7494a239c:/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pi-static-module-order-sox1rlk9/dist"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "0f803d061c9280c52cafb20190247767421ae7351b1abfc12827c2a7494a239c"
+    ],
+    "exit": 0
+  }
+]

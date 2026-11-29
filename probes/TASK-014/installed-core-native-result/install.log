@@ -1,0 +1,6 @@
+Resolved 1 package in 1ms
+Prepared 1 package in 4ms
+Uninstalled 1 package in 0.59ms
+Installed 1 package in 2ms
+ - git-harness==0.1.0 (from file:///workspace/works)
+ + git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)

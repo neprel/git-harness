@@ -23,8 +23,11 @@ def parent(workspace, monkeypatch):
     dist.mkdir(parents=True)
     entry = dist / "cli.js"
     entry.write_bytes(b"synthetic CLI, not executed")
-    for index in range(164):
+    for index in range(163):
         (dist / f"fake-{index:03}.js").write_bytes(b"synthetic module")
+    # cli.js and cli/args.js sort differently as paths versus relative strings.
+    (dist / "cli").mkdir()
+    (dist / "cli/args.js").write_bytes(b"synthetic nested module")
     (root / "package.json").write_text(
         json.dumps(
             {
@@ -35,7 +38,7 @@ def parent(workspace, monkeypatch):
     )
     records = [
         (str(p.relative_to(root)), hashlib.sha256(p.read_bytes()).hexdigest())
-        for p in sorted(dist.rglob("*.js"))
+        for p in sorted(dist.rglob("*.js"), key=lambda p: str(p.relative_to(root)))
     ]
     digest = hashlib.sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
     monkeypatch.setattr(native, "MODULES_SHA256", digest)
