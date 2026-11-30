@@ -1,7 +1,7 @@
 # Native reference gate source QA — no Native
 
 Frozen452inputs reference-manifest.json SHA256
-fed18e1b38083537194dc61c6b7f17dba59b0362d41606a283058ca6ca2af93e.
+b54544219f6e86d20bfa65232a36892080f2580e2cac92c623680fb2c488e149.
 Proposed TWO sequential TUI processes in ONE capsule, Main<=2 total; see
 reference-preparation.md. Original indexed scope is consumed and cannot apply.
 
@@ -31,3 +31,13 @@ wheel pins/current installed product bytes, refuses existing reference-result/
 and executes at most one capsule. New source needs explicit TWO-TUI finite
 scope; old one-TUI conditional cannot authorize it. No publication or Native
 support/full-task acceptance follows. Root owner LICENSE/AGENTS unchanged.
+
+Preflight revision after9a959080: before closing the first Native writer, wait
+for at least two completed persisted native rows and its actual matching native
+summary row. This avoids testing a reference whose async save/index is incomplete;
+no optional cache file is required. Projection/read failure still preserves the
+checked known reference files after owned close before reporting failure; no
+second TUI starts without completed reference persistence. Both87focused Mac/
+Linux preparations and controller import rerun PASS/QA removed. The old
+9a959080/fed18 conditional was explicitly NOT activated; original review and
+manager binding must name this successor source and b5454421 manifest.

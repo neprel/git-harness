@@ -12,7 +12,9 @@ SEED pasted into an empty, source-verified composer with separate observed
 Enter, using the previously qualified strict first-use test controls. Fixed local
 mock Main1 replies REPLY; this is an explicit reference conversation, not a
 product discovery prompt. Require visible reply and actual original-parent
-same-ID fullyIdle Stop. Core registration/probe is recorded truthfully when
+same-ID fullyIdle Stop plus at least two completed persisted native rows
+and its actual matching native summary row before closing the first writer.
+An optional cache file is never presumed necessary on1.5.20. Core registration/probe is recorded truthfully when
 available; a hook ID grants diagnostic reference-file selection only. It never
 constructs a Core RuntimeOwner, adopts a descriptor or authorizes API delivery.
 

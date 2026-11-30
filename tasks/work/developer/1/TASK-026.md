@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest reference persistence preflight revision — developer/1
+
+Successor to9a959080/fed18 (NOTactivated): [QA](../../../../probes/TASK-026/reference-qa.md),
+452inputs/b5454421/87Mac+87Linux/import/RuffPASS/Native0/QAremoved. First Native
+writer closes only after >=2 complete persisted native rows and its actual
+matching summary row; optional cache presence not invented. Preserve checked
+known reference files on projection/read failure before reporting failure;
+second TUI requires complete persistence. Same twoTUI/Main2/45-60-85 limits,
+no product changes. New exact originalreview+managerbinding required; old
+conditional cannot run changed source. Full026 remains open/root preserved.
+
 ## Latest native-created reference + normal resume source ready — developer/1
 
 [Comparison](../../../../probes/TASK-026/selection-comparison.md) agrees with MIT

@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT reference preflight persisted-row/index revision SOURCE READY — 2026-11-30
+
+Old9a959080/fed18 managerconditional NOTactivated, reviewer+managernotified.
+Successor reference_create requires>=2 persisted complete rows AND actualmatching
+Native summary row beforeclosingfirstownedwriter; no inventedoptionalcachegate.
+KnownNativeIDonlydiagnosticreferencefiles, notCore/sendauthority; failedprojection/
+read keepschecked knownNativefilesafterclose beforefailure. No secondTUIwithout
+completepersistedreference. SameTwoTUI/Main2total/one45s/60/85limits.
+Newmanifestb54544219f6e86d20bfa65232a36892080f2580e2cac92c623680fb2c488e149/
+452inputs/87Mac+87Linux/Ruff/importPASS/Native0/QAremoved. Productpackage/source
+unchangedaccepted4e0c375d/548a086b. Exactsuccessorsource originalreview/newmanager
+bindingnext; NO currentNativeauthority. RootLICENSE/AGENTS untouched/026open.
+
 ## CURRENT native-created reference + normal resume SOURCE READY — 2026-11-30
 
 selection-comparison.md MIT/sourcevalues/descriptors agree; realNative-owned

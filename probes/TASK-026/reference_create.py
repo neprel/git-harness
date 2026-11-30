@@ -139,7 +139,30 @@ def create(environment, target, adapter, selector, token, deadline, provider):
                     current = snapshot(path)
                 except Exception as error:
                     current = {"snapshot_error_type": type(error).__name__}
-                # Reference bytes remain useful even if portable projection fails.
+                report["native_id"] = sid
+                # Wait for actual persisted completion, independently of portable
+                # text projection, before ending this owned writer.
+                rows = current.get("native_rows", [])
+                summary = ROOT / "home/.gemini/antigravity-cli/conversation_summaries.db"
+                try:
+                    with closing(
+                        sqlite3.connect(summary.as_uri() + "?mode=ro", uri=True, timeout=0.1)
+                    ) as index:
+                        index.execute("PRAGMA trusted_schema=OFF")
+                        indexed = (
+                            index.execute(
+                                "SELECT count(*) FROM conversation_summaries "
+                                "WHERE conversation_id=?",
+                                (sid,),
+                            ).fetchone()[0]
+                            == 1
+                        )
+                except sqlite3.Error:
+                    indexed = False
+                report["reference_index_persisted"] = indexed
+                if not indexed or len(rows) < 2 or any(row.get("status") != 3 for row in rows):
+                    report["last_snapshot"] = current
+                    continue
                 report["codec_verified"] = current.get("codec", {}).get("events") == [
                     {"role": "user", "text": SEED},
                     {"role": "assistant", "text": REPLY},
@@ -171,16 +194,19 @@ def create(environment, target, adapter, selector, token, deadline, provider):
                         report["actions"].append(action)
             if provider.refused.is_set():
                 raise RuntimeError("strict provider refused reference request")
+    except Exception as error:
+        report["error_type"] = type(error).__name__
     finally:
         report["last_frame"] = diagnostic(latest)
         report["forced"] = view.close()
         report["exit"] = view.status
         OUTPUT.joinpath("reference-stage.json").write_text(json.dumps(report, indent=2))
-    if not report["completed"]:
-        raise RuntimeError("native reference did not complete; no resume")
     assert not psutil.pid_exists(view.pid) or psutil.Process(view.pid).create_time() != view.birth
-    report["retained_files"] = retain(
-        ROOT / "home/.gemini/antigravity-cli", report["native_id"], token
-    )
+    if report.get("native_id"):
+        report["retained_files"] = retain(
+            ROOT / "home/.gemini/antigravity-cli", report["native_id"], token
+        )
     OUTPUT.joinpath("reference-stage.json").write_text(json.dumps(report, indent=2))
+    if not report["completed"] or report.get("error_type"):
+        raise RuntimeError("native reference did not complete; no resume")
     return report
