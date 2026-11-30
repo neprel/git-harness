@@ -951,3 +951,17 @@ Existing one ordinary explicit-opt-in TUI/one MAIN/at-most-one TITLE/zero-worker
 private Linux Docker limits remain. No automatic retry, extra native, forwarding
 or paid calls. Preserve partial evidence/removal proof for original review; no
 readiness, finalizer, task or capability acceptance is implied.
+
+### r7 bounded observation complete — developer/1
+
+[Actual results/history defect/shutdown order](../../../../probes/TASK-027/observation-r7-results.md).
+OneordinaryTUI verifiesnativeowner/child/noTMUX; Coreidle/exactpayloadUNCERTAIN5
+thenMAIN1; busyDEFERRED3/no secondMAIN; fixedreply/idle/normalexit0. TITLE0,
+allmockbounds/no rejections/export0/removed/forcedcleanupfalse. Native USERisMeta
+true exactchannelstring; coldmanualCore syncomitsuser/assistantonly1/nativehash
+unchanged. ActualparentSIGINT->childdeath BEFORESessionEnd->parentexit0;
+noEOFproved/originalnormalizerlimited. Knownfinalizer absent/no acceptance.
+R7scope consumed; prior7bundles/product837/wheel80d3 unchanged. Manager source-only
+narrowactualrow codec +existingrecord/verifiedSessionEnd receipt route authorized;
+no newstore/commonfield/daemon/adoptnewdescriptor-as-oldauthority. Concreteproposal/
+originalassessment before productfix or newNative. Task staysassigned/incomplete.

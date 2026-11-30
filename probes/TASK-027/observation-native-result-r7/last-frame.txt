@@ -1,0 +1,40 @@
+ ▐▛███▛█   Claude Code v2.1.295
+▝▜██████▀  Haiku 4.5 · API Usage Billing
+ ▝▝   ▝▝   /tmp/task027-observation/work
+
+▎ --dangerously-load-development-channels waiting for your organization's policy (server:git-harness)
+▎ Messages are dropped until it loads
+
+← git-harness: {"from": "/tmp/task027-observation/work/selected/channel.js…
+
+● TASK027_FIXED_CHANNEL_REPLY
+
+✻ Cooked for 3s · done 1:44 AM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ /exit
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ❯ /exit                       Exit the CLI
+    /context                    Visualize current context usage as a colored grid
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Resume this session with:
+claude --resume 27000000-0000-4000-8000-000000000001
+

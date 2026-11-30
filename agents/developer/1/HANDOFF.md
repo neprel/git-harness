@@ -2,6 +2,24 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 r7 cc651460/6a41759 OBSERVATIONCOMPLETE: plainordinaryTUI owner61/child142
+verified/noTMUX; Coreidle/exactUnicode-newline-slashpayloadUNCERTAIN5->MAIN1;
+busycheck/DEFERRED3/no secondMAIN, fixedreply/idle/normalexit0. TITLE0/allmockcaps/
+no rejections/export0/rmtrue/forcedcleanupfalse. CRITICAL actualNativeUSERisMeta
+true channelstring; coldmanualCore synconlyassistant1/useromitted metadata1/
+nativeunchanged. RawtraceNative61SIGINTchild142 .097901, childkilled .135768
+BEFOREhook217enter .574056407/exit .575143451 BEFOREparentexit0 .653422 at
+1796003094.*. NoEOFproved (normalizerSIGTERM/explicitEOFonly); preserveoriginal.
+See probes/TASK-027/observation-r7-results.md +r7-ordering.json +r7rawbundle.
+R7scopeconsumed/no furtherNative. Manager SOURCEONLY narrowactualchannel-row
+codec ID +existingrecord/directverifiedNativeSessionEnd receipt route afterMCP
+childdeath authorized. No newstore/commonfield/daemon/no adoptingreplacement
+recordasoldauthority. Need concretebinding/historyproposal+originalassessment
+BEFOREproductfix. Knownfinalizerabsent/TASK027assignedincomplete/no capsclaim.
+Product837/wheel80d3/95runtime/7priorbundles/rootLICENSE-AGENTS unchanged.
+
+## Earlier three-route preflight (historical)
+
 TASK027 PREPARATIONONLY threeactualr6GETfixtures done: APIbootstrap<=2empty
 additionalmodels/fixedHaiku+optionalentrypointmetadata128/no dupunknownkeys;
 penguin<=7enabledfalse/preference/30swindow; MCPregistry<=1emptyfirstpage/exact

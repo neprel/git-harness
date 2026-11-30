@@ -1,0 +1,71 @@
+{
+  "source_trace_sha256": "efb533b21709b3ed0dc349b5802d6772fe88e50f02d9c75dbd16209c3f270424",
+  "parent_pid": 61,
+  "channel_child_pid": 142,
+  "events": [
+    {
+      "pid": 61,
+      "time": "1796003094.097901",
+      "call": "kill(142, SIGINT) = 0"
+    },
+    {
+      "pid": 142,
+      "time": "1796003094.098079",
+      "call": "--- SIGINT {si_signo=SIGINT, si_code=SI_USER, si_pid=61, si_uid=0} ---"
+    },
+    {
+      "pid": 142,
+      "time": "1796003094.134873",
+      "call": "kill(142, SIGINT) = 0"
+    },
+    {
+      "pid": 142,
+      "time": "1796003094.134953",
+      "call": "--- SIGINT {si_signo=SIGINT, si_code=SI_USER, si_pid=142, si_uid=0} ---"
+    },
+    {
+      "pid": 142,
+      "time": "1796003094.135768",
+      "call": "+++ killed by SIGINT +++"
+    },
+    {
+      "pid": 61,
+      "time": "1796003094.653422",
+      "call": "exit_group(0)   = ?"
+    }
+  ],
+  "hook_events": [
+    {
+      "event": "hook.enter",
+      "time_ns": 1796003094574056407,
+      "monotonic_ns": 382819415824531,
+      "pid": 217,
+      "ppid": 61,
+      "hook_event_name": "SessionEnd",
+      "session_id": "27000000-0000-4000-8000-000000000001",
+      "reason": "prompt_input_exit",
+      "channel_child_pid": 142,
+      "channel_child_birth": 1796003081.72,
+      "channel_child_alive": false
+    },
+    {
+      "event": "hook.exit",
+      "time_ns": 1796003094575143451,
+      "monotonic_ns": 382819416910450,
+      "pid": 217,
+      "ppid": 61,
+      "hook_event_name": "SessionEnd",
+      "session_id": "27000000-0000-4000-8000-000000000001",
+      "reason": "prompt_input_exit",
+      "channel_child_pid": 142,
+      "channel_child_birth": 1796003081.72,
+      "channel_child_alive": false
+    }
+  ],
+  "child_dead_before_sessionend": true,
+  "hook_finished_before_parent_exit": true,
+  "native_exit": 0,
+  "controller_forced_cleanup": false,
+  "stdin_eof": "not established; SIGINT termination is positively observed",
+  "original_capsule_normalizer_limit": "Matches SIGTERM and explicit read0 EOF only; do not reinterpret missing EOF as observed EOF."
+}

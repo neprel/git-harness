@@ -1,0 +1,195 @@
+{
+  "kind": "observation",
+  "acceptance": false,
+  "native_tuis": 1,
+  "workers": 0,
+  "timers": 0,
+  "automatic_direct_cleanup": "not implemented",
+  "actions": [
+    {
+      "name": "confirm-theme",
+      "time_ns": 1796003078460609473,
+      "screen_sha256": "737faf61860085f8c1b3cf90e681ec184561b7639dafcfa6c8b5b04fee842059"
+    },
+    {
+      "name": "select-private-dummy-api-key",
+      "time_ns": 1796003078693747194,
+      "screen_sha256": "e5d0846ffddca9e666f117919a5c942172a28bbc0af9ca56a01e4302adaf6195"
+    },
+    {
+      "name": "confirm-key",
+      "time_ns": 1796003079206946140,
+      "screen_sha256": "1cab1fb8770985a0102f9d95eec185b03c92d1fc3cda2a9b58a2844d1800d0c7"
+    },
+    {
+      "name": "confirm-security",
+      "time_ns": 1796003079715973170,
+      "screen_sha256": "4d9be4fd8a64b5e6606257bfb89b0bad84e3389b30f34384978af51b896ee797"
+    },
+    {
+      "name": "select-only-generated-workspace",
+      "time_ns": 1796003080011473439,
+      "screen_sha256": "1fccb59db1179b1fc401b15afa7f72cebce63bccbc5b4dc5ad6a81431ca381a6"
+    },
+    {
+      "name": "confirm-trust",
+      "time_ns": 1796003080530223929,
+      "screen_sha256": "52b153e07f976a8ffede651975f24866d72659637678fe19e139b7e28c79a85f"
+    },
+    {
+      "name": "select-this-mcp-only-not-future-servers",
+      "time_ns": 1796003080835643146,
+      "screen_sha256": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef"
+    },
+    {
+      "name": "confirm-mcp",
+      "time_ns": 1796003081348439451,
+      "screen_sha256": "970885af8749f9fa4bb3286db21a043de17c9f77f5e69b372b78fd1f93c25fa4"
+    },
+    {
+      "name": "normal-local-development-consent-once",
+      "time_ns": 1796003081674695421,
+      "screen_sha256": "fb832ae65c02e41bc74b4d2206e2ba79beb155f0df3c7861f1e3f2e5abfe317e"
+    },
+    {
+      "name": "type-native-exit",
+      "time_ns": 1796003093612795264,
+      "screen_sha256": "a638ad3223f3cd16f48d309a68383aead49466473ab96eee7be691523d8ed8b6"
+    },
+    {
+      "name": "submit-native-exit",
+      "time_ns": 1796003093828346229,
+      "screen_sha256": "91219ed186a44f32bf1c5d2636297d471eef726d9bf6af3795b06999f56741f7"
+    }
+  ],
+  "cli": [
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"agent_id\": \"circular-sloth-uy1j\", \"available\": true, \"harness\": \"claude\", \"history\": {\"status\": \"disabled\"}, \"session_id\": \"27000000-0000-4000-8000-000000000001\", \"status\": \"idle\", \"target\": \"/tmp/task027-observation/work/selected/channel.json\", \"timers\": [], \"transports\": [{\"available\": true, \"name\": \"native\"}], \"watchers\": []}\n",
+      "stderr": "",
+      "time_ns": 1796003084929069874
+    },
+    {
+      "argv": [
+        "message",
+        "/TASK027 \u4e16\u754c\nexact literal second line",
+        "--from",
+        "/tmp/task027-observation/work/selected/channel.json"
+      ],
+      "exit": 5,
+      "stdout": "",
+      "stderr": "uncertain: /tmp/task027-observation/work/selected/channel.json via native: Claude channel write is not native admission\n",
+      "time_ns": 1796003088327816205
+    },
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"agent_id\": \"circular-sloth-uy1j\", \"available\": true, \"harness\": \"claude\", \"history\": {\"status\": \"disabled\"}, \"session_id\": \"27000000-0000-4000-8000-000000000001\", \"status\": \"busy\", \"target\": \"/tmp/task027-observation/work/selected/channel.json\", \"timers\": [], \"transports\": [{\"available\": true, \"name\": \"native\"}], \"watchers\": []}\n",
+      "stderr": "",
+      "time_ns": 1796003090082983796
+    },
+    {
+      "argv": [
+        "message",
+        "TASK027_BUSY_MUST_NOT_BECOME_A_TURN"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "deferred: /tmp/task027-observation/work/selected/channel.json via none: session cannot safely accept input\n",
+      "time_ns": 1796003091783962258
+    },
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"agent_id\": \"circular-sloth-uy1j\", \"available\": true, \"harness\": \"claude\", \"history\": {\"status\": \"disabled\"}, \"session_id\": \"27000000-0000-4000-8000-000000000001\", \"status\": \"idle\", \"target\": \"/tmp/task027-observation/work/selected/channel.json\", \"timers\": [], \"transports\": [{\"available\": true, \"name\": \"native\"}], \"watchers\": []}\n",
+      "stderr": "",
+      "time_ns": 1796003093510711183
+    },
+    {
+      "argv": [
+        "sync",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 1, \"changed\": true, \"direction\": \"checkpoint\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 1, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [{\"count\": 1, \"reason\": \"claude.inactive_or_metadata_record\"}, {\"count\": 15, \"reason\": \"claude.native_metadata\"}], \"source_session_id\": \"27000000-0000-4000-8000-000000000001\", \"target_harness\": \"claude\", \"target_session_id\": \"27000000-0000-4000-8000-000000000001\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": "",
+      "time_ns": 1796003095099558335
+    }
+  ],
+  "history": {
+    "native_rows": [
+      {
+        "type": "user",
+        "isMeta": true,
+        "uuid": "097ca41d-2689-4c2a-9b40-8b9d42a735b1",
+        "parentUuid": null,
+        "message_role": "user",
+        "synthetic_content": [
+          "<channel source=\"git-harness\">\n{\"from\": \"/tmp/task027-observation/work/selected/channel.json\", \"message\": \"/TASK027 \u4e16\u754c\\nexact literal second line\"}\n</channel>"
+        ],
+        "content_type": "str",
+        "line_sha256": "90a4de53b2d31c74a12eb43d32232c2cd0a3502af52552f57d8115960969497b"
+      },
+      {
+        "type": "assistant",
+        "isMeta": null,
+        "uuid": "3d116716-89f6-4bc2-90ba-47f47e9894a2",
+        "parentUuid": "1f5109bc-650c-49c3-abc9-2a8842171372",
+        "message_role": "assistant",
+        "synthetic_content": [
+          "TASK027_FIXED_CHANNEL_REPLY"
+        ],
+        "content_type": "list",
+        "line_sha256": "bda8a2671628c59d83d3e9e0d92335722da17faaa6b9525c4384384e27c750b8"
+      }
+    ],
+    "sync_exit": 0,
+    "canonical_events": 1,
+    "synthetic_canonical": [
+      {
+        "role": "assistant",
+        "text": "TASK027_FIXED_CHANNEL_REPLY"
+      }
+    ],
+    "source": {
+      "harness": "claude",
+      "session_id": "27000000-0000-4000-8000-000000000001"
+    },
+    "native_hashes_before_sync": {
+      "/tmp/task027-observation/home/.claude/projects/-tmp-task027-observation-work/27000000-0000-4000-8000-000000000001.jsonl": "ceeb3764e2ecb9a99215a7bf1a08629959e8c241fb07cf9e3c0d52decac32aa3"
+    },
+    "native_unchanged_by_manual_sync": true,
+    "manual_sync_is_not_finalization": true
+  },
+  "native_launch_attempts": 1,
+  "original_owner": {
+    "agent_id": "circular-sloth-uy1j",
+    "process": {
+      "pid": 61,
+      "created_at": 1796003077.56
+    },
+    "runtime_id": "claude-channel-v1:{\"target\":\"/tmp/task027-observation/work/selected/channel.json\",\"cwd\":\"/tmp/task027-observation/work\",\"home\":\"/tmp/task027-observation/home/.claude\",\"sid\":\"27000000-0000-4000-8000-000000000001\",\"parent\":{\"pid\":61,\"created_at\":1796003077.56},\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\"}"
+  },
+  "channel_endpoint": "http://127.0.0.1:58295/claude-channel/v1/142/0x1.ac335426e147bp+30/de08080924a6457086da6c6c935746f3",
+  "ordinary_terminal": {
+    "native_tty": "/dev/pts/1",
+    "renderer_tty": "/dev/pts/0",
+    "native_outside_renderer_pane": true,
+    "tmux_endpoint": false
+  },
+  "result": "observation-complete",
+  "native_exit": 0,
+  "parent_exit_seen_ns": 1796003095107604603,
+  "last_frame_stable": true,
+  "forced_fixture_cleanup": false
+}
