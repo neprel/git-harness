@@ -915,3 +915,16 @@ clientdataresolver; prior sourcecli refinement is not an extra requirement.
 DOs->T ordinarycall224493850 independentlytraced; optionalgetter/timing remains
 valid. r6-startup-assessment.md updated; modelroute/payload remainstrict.
 No Native/matrixexecution scope.
+
+### Three-route exact preflight — developer/1
+
+[Source/matrix/checks](../../../../probes/TASK-027/observation-adjacent-preflight-results.md).
+Manager preparation: APIbootstrap<=2emptyadditionalmodels/fixedmodel+optional
+boundedentrypoint/no dupunknownkeys; penguin<=7false/preference/30swindow;
+registry<=1emptyfirstpage/exactnativequery. Acceptedrecordsstripquery; strict
+MAIN/payload/otherbounds unchanged. ExistingALLOWsourcevalid/bodyunchanged.
+72Mac+72exactLinuxfakes/Ruff pass/Native0/allremoved.20input manifest
+cc6514605b117a1fb5863a838daa81eda7a9e91c5893b394f6e7a82b89738440.
+7oldbundles/product837/wheel80d3/95runtime unchanged. Returnoriginalexactreview
+before NEWmanagerONEscope/freshr7; no Native retry/readiness/delivery/history/
+finalizer/task acceptance. OneTUIlaunch doesnotclaim soleNativebinaryexec.

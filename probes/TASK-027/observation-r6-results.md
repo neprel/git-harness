@@ -1,6 +1,8 @@
 # TASK-027 r6 settings absence and additional startup GET refusals
 
-One manager-authorized739f9bb/be6d30b9 invocation launched pinned Native once.
+One manager-authorized739f9bb/be6d30b9 invocation launched one ordinary Native
+TUI. The trace also has native-binary exec attempts in Native descendants;
+this is not a claim that only one binary exec occurred.
 The [controller](observation-native-result-r6/controller.json) records the same
 nine normal input actions. [HTTP events](observation-native-result-r6/http-events.json)
 record health1each, eval1, policy2 and expected settings_absent1. No metric,

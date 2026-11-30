@@ -8,7 +8,7 @@ import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from tls_bootstrap import ALLOW, EVAL, FEATURES, HOST, POLICY
 
@@ -20,6 +20,9 @@ EVENT_PATH = "/api/event_logging/v2/batch"
 SETTINGS_PATH = "/api/claude_code/settings"
 METRICS_ENABLED_PATH = "/api/claude_code/organizations/metrics_enabled"
 METRICS_PATH = "/api/claude_code/metrics"
+BOOTSTRAP_PATH = "/api/claude_cli/bootstrap"
+PENGUIN_PATH = "/api/claude_code_penguin_mode"
+REGISTRY_PATH = "/mcp-registry/v0/servers"
 HEALTH = {(HOST, "/api/hello"): "api_hello", (AUTH_HOST, "/v1/oauth/hello"): "oauth_hello"}
 TARGET = ROOT / "work/selected/channel.json"
 SID = "27000000-0000-4000-8000-000000000001"
@@ -38,6 +41,9 @@ LIMITS = {
     "settings_absent": 1,
     "metrics_enabled": 1,
     "metrics_ack": 2,
+    "bootstrap": 2,
+    "penguin": 7,
+    "registry": 1,
     "main": 1,
     "title": 1,
 }
@@ -106,7 +112,7 @@ class Normal(Handler):
             row = {
                 "kind": kind,
                 "method": self.command,
-                "path": self.path,
+                "path": urlsplit(self.path).path,
                 "time_ns": time.time_ns(),
             }
             if body is not None:
@@ -139,6 +145,45 @@ class Normal(Handler):
                 return self.reject(429, "health_bound")
         if self.headers.get("Host") != HOST:
             return self.reject(404, "unexpected_get_host")
+        parsed = urlsplit(self.path)
+        if parsed.path in {BOOTSTRAP_PATH, REGISTRY_PATH}:
+            try:
+                if parsed.scheme or parsed.netloc or parsed.fragment:
+                    raise ValueError("non-origin request")
+                query = parse_qs(
+                    parsed.query, keep_blank_values=True, strict_parsing=True, max_num_fields=3
+                )
+                if parsed.path == BOOTSTRAP_PATH:
+                    if (
+                        not set(query) <= {"entrypoint", "model"}
+                        or query.get("model") != [self.server.wire["model"]]
+                        or "entrypoint" in query
+                        and (len(query["entrypoint"]) != 1 or len(query["entrypoint"][0]) > 128)
+                    ):
+                        raise ValueError("unexpected bootstrap metadata")
+                    kind, reply = "bootstrap", {"additional_model_options": []}
+                else:
+                    expected = {
+                        "version": ["latest"],
+                        "limit": ["100"],
+                        "visibility": ["commercial,gsuite,enterprise,health"],
+                    }
+                    kind, reply = "registry", {"servers": [], "metadata": {}}
+                if parsed.path == REGISTRY_PATH and query != expected:
+                    raise ValueError("unexpected native query")
+            except ValueError:
+                return self.reject(400, "unexpected_startup_query")
+            try:
+                self.record(kind)
+                return self.json(reply)
+            except ValueError:
+                return self.reject(429, "startup_bound")
+        if self.path == PENGUIN_PATH:
+            try:
+                self.record("penguin")
+                return self.json({"enabled": False, "disabled_reason": "preference"})
+            except ValueError:
+                return self.reject(429, "penguin_bound")
         if self.path == SETTINGS_PATH:
             try:
                 self.record("settings_absent")

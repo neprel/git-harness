@@ -2,6 +2,21 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 PREPARATIONONLY threeactualr6GETfixtures done: APIbootstrap<=2empty
+additionalmodels/fixedHaiku+optionalentrypointmetadata128/no dupunknownkeys;
+penguin<=7enabledfalse/preference/30swindow; MCPregistry<=1emptyfirstpage/exact
+versionlatest-limit100-defaultvisibility query. Recordacceptedpathsstripquery.
+ExistingpolicyALLOWsourcecorrect/unchanged/banner sampledonce notfinaldenial.
+No resolver/flags/cache/accountchanges.72Mac+72exactLinuxfakes/Ruff pass/Native0/
+allremoved. New20inputmanifestcc6514605b117a1fb5863a838daa81eda7a9e91c5893b394f6e7a82b89738440.
+See probes/TASK-027/observation-adjacent-preflight-results.md. Returnexactoriginal
+review before NEWmanagerONEscope/fresh observation-native-result-r7. Product837/
+wheel80d3/95runtime/7priorbundles unchanged. r6oneTUIlaunch DOESNOTmeansolebinary
+exec(Nativeownchildexecsattempts in trace); noextraTUI/diagnostic. Directfinalizer
+absent/TASK027incomplete/rootLICENSE-AGENTS untouched. NoNativecurrentlyauthorized.
+
+## Earlier r6 observation (historical)
+
 TASK027 r6authorized739f9bb/be6d30b9 Native1/same9actions, settings_absent1/
 health1each/eval1/policy2. ThenactualGET/APIbootstrap,/api/claude_code_penguin_mode,
 /mcp-registry/v0/servers404 failstop. Lastmainprompt devchannelswaitingorgpolicy/

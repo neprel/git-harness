@@ -13,6 +13,7 @@ import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import urlencode
 
 import pytest
 
@@ -26,6 +27,14 @@ import tls_bootstrap as tls  # noqa: E402
 
 WIRE = json.loads(
     (Path(__file__).resolve().parents[2] / "works/tests/native/claude/wire.json").read_text()
+)
+BOOTSTRAP_QUERY = urlencode({"model": WIRE["model"], "entrypoint": "cli"})
+REGISTRY_QUERY = urlencode(
+    {
+        "version": "latest",
+        "limit": "100",
+        "visibility": "commercial,gsuite,enterprise,health",
+    }
 )
 
 
@@ -349,6 +358,96 @@ def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
         )
         assert server.rejections and not any(server.counts.values())
         assert "QUERY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
+
+
+@pytest.mark.parametrize(
+    "path,kind,limit,reply",
+    [
+        (
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+            "bootstrap",
+            2,
+            {"additional_model_options": []},
+        ),
+        (fixture.PENGUIN_PATH, "penguin", 7, {"enabled": False, "disabled_reason": "preference"}),
+        (
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+            "registry",
+            1,
+            {"servers": [], "metadata": {}},
+        ),
+    ],
+)
+def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
+    tmp_path, path, kind, limit, reply
+):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        for _ in range(limit):
+            assert tls.request(server, ca, "GET", path) == (200, reply)
+        assert not server.rejections and not server.requests
+        assert server.counts["main"] == server.counts["title"] == 0
+        assert "?" not in (tmp_path / "http-events.json").read_text()
+        assert tls.request(server, ca, "GET", path)[0] == 429
+        assert server.counts[kind] == limit
+
+
+@pytest.mark.parametrize("entrypoint", [None, "ENTRYPOINT_SECRET"])
+def test_bootstrap_entrypoint_is_optional_bounded_metadata_not_a_model_oracle(tmp_path, entrypoint):
+    query = {"model": WIRE["model"]}
+    if entrypoint is not None:
+        query["entrypoint"] = entrypoint
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls.request(server, ca, "GET", fixture.BOOTSTRAP_PATH + "?" + urlencode(query)) == (
+            200,
+            {"additional_model_options": []},
+        )
+        assert "ENTRYPOINT_SECRET" not in (tmp_path / "http-events.json").read_text()
+        assert not server.requests
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        fixture.BOOTSTRAP_PATH,
+        fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+        fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+        fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+        fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+        fixture.REGISTRY_PATH,
+        fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+        fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+        fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+    ],
+)
+def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls.request(server, ca, "GET", path)[0] == 400
+        assert not any(server.counts.values()) and server.rejections
+        assert "QUERY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+        fixture.PENGUIN_PATH,
+        fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+    ],
+)
+def test_startup_gets_reject_other_host_and_method(tmp_path, path):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert (
+            tls.request(
+                server, ca, "GET", path, hostname=fixture.AUTH_HOST, request_host=fixture.AUTH_HOST
+            )[0]
+            == 404
+        )
+        assert tls.request(server, ca, "POST", path)[0] == 404
+        assert not any(server.counts.values())
 
 
 def test_trace_extension_keeps_network_audit_and_hides_read_buffers():
