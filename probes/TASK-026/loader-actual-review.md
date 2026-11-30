@@ -46,3 +46,21 @@ Concrete loader correction progressed to selection/admission in this case. It
 does not retrospectively establish a sole cause for all earlier failures.
 Preserve wholeFAIL/raw flags and all prior runs; no retry or new native run
 currently authorized. FullTASK026/publicwriter/recovery/reuse/lifecycle open.
+
+## Exact actual binding — reviewer/1
+
+Exactf60820cc reviewed. Committed loader-result-hashes.json SHA256
+ef4c4b97338abb03eb754e02b9d470c3bea72993ecd03d787423102f51dd7d19
+records both bytes/hash; all20committed raw byte counts and hashes independently
+match. Primary raw hashes above remain identical. Read loader-results.md; its
+selection/Core/admission success versus executor/receiving failure qualification
+agrees with evidence. Pending-submission note superseded; actual review complete.
+
+Independently verified product insertion preserves ALL8initial extra Native/FTS
+table rows. Later Native receiving changes five FTS/content tables; no claim of
+all-final-index equality. Original14/15prefix preservation and appended17/cursor
+advance qualification above remains; no101/receiving context/turn acceptance.
+WholeFAIL/raw flags and all previous failures preserved. Offline receiver model/
+executor comparison before any reviewed correction and new finite Native scope.
+No hardcoded paid/sender model, new interface/service or selection variant;
+reviewerNative0/fullTASK026/publicwriter/recovery/reuse/lifecycle remain open.

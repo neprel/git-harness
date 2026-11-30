@@ -2935,3 +2935,9 @@ BothDBversion1/original14+15prefixintact, newcompletedstep17/cursor2->3/explicit
 unsupportedloss; finalDB/ALLrows/cursor NOTunchanged. Receiver/executor native
 configurationcomparisonnext/no hardcodedportablemodel/newinterface/selection
 variants/native rerun; reviewerNative0/full026incomplete.
+
+Exactloaderactualf60820cc bound:20committedbytecounts+hashes/ledgeref4c4b97
+matchindependentreview; reportqualifiesadmissiononly/continuationFAIL. ALL8extra
+initialNativeFTSrows productpreserved; laterNative changesFTS tablesverified/
+no allfinalrowequalityclaim. Pendingcommitnote superseded/actualreviewcomplete/
+Native0/no rerun/full026incomplete; next concreteconfiguredreceiver comparison.
