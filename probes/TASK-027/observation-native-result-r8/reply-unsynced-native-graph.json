@@ -1,0 +1,450 @@
+[
+  {
+    "type": "mode",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 0,
+    "line_sha256": "f56971ab0ea07f29cbfdede6b2ec051e89b8c4d6cb782b6f329e676d7ede391e",
+    "keys": [
+      "mode",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "mode": "82fbb169e798324839513347c048ecc9c91a6574588e1760f13d6b9650c328bf"
+    }
+  },
+  {
+    "type": "permission-mode",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 1,
+    "line_sha256": "c6e79e12c4955fc0666e8c47ffe0b62e7c766bca8f4101760f67d05bb54ced3e",
+    "keys": [
+      "permissionMode",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "permissionMode": "1080a60800d9e5bddc69f51489c636a776bacaadb5368f46db4aa0947c67e3ba"
+    }
+  },
+  {
+    "type": "atis-latch",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 2,
+    "line_sha256": "e9d9cab7ec36ea7b9c043b8e69c593af2bfe2ca85f0182e8d9ea6d3d7895add2",
+    "keys": [
+      "atis",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "atis": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    }
+  },
+  {
+    "type": "queue-operation",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "timestamp": "2026-11-30T02:42:28.061Z",
+    "index": 3,
+    "line_sha256": "ecf61c2a074e3708c7675393f0ca613ba68a72d2aa3597500fea2ed8089792fa",
+    "keys": [
+      "content",
+      "operation",
+      "sessionId",
+      "timestamp",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "operation": "a8550deecd812be3f3d4027b5e1e296616ac45792a65fe325b7205173045d234",
+      "content": "cc2ab6afef8fb9592b4ed3ba6b6b573cfa4f7b0881dc8a052fe03c5fe8ca3ac3"
+    }
+  },
+  {
+    "type": "queue-operation",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "timestamp": "2026-11-30T02:42:28.072Z",
+    "index": 4,
+    "line_sha256": "cd2337ee168f9c37894dbe0ea8ead5175659801858e7a0c61a1ff630d1c9d52a",
+    "keys": [
+      "operation",
+      "sessionId",
+      "timestamp",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "operation": "e96b50a299fe1fb50149f1ca720ea34aaa156dfb9db1a96d882cf28c8ba7862c"
+    }
+  },
+  {
+    "type": "user",
+    "uuid": "0d430c41-2353-40df-a3ea-3e2bdcc00981",
+    "parentUuid": null,
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "cwd": "/tmp/task027-observation/work",
+    "version": "2.1.295",
+    "isMeta": true,
+    "isSidechain": false,
+    "timestamp": "2026-11-30T02:42:28.085Z",
+    "index": 5,
+    "line_sha256": "6dc48d06ebdc5803c3b933d6cac87e741646414b4a24e92be1821092dceaa591",
+    "keys": [
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isMeta",
+      "isSidechain",
+      "message",
+      "origin",
+      "parentUuid",
+      "permissionMode",
+      "promptId",
+      "promptSource",
+      "queueSkipAttachments",
+      "sessionId",
+      "timestamp",
+      "turnOrigin",
+      "turnPosition",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "omitted_fields_sha256": {
+      "promptId": "a3027c9086bdaa0d8b0671967068d89fa2810383f0af1c0170887c7285a26403",
+      "permissionMode": "1080a60800d9e5bddc69f51489c636a776bacaadb5368f46db4aa0947c67e3ba",
+      "origin": "a0ead49f4e16304cd098622244fd8a1e0902e991784f56bd3ab976a06723dd0d",
+      "promptSource": "0dc8cd0a92280156c12ba5073f5049586727ba0bef2ff72099577bd332db18f5",
+      "turnOrigin": "b7216580e29672c186b5c4e43fda6d2bb709089d18a380de0b79010b73cece18",
+      "turnPosition": "e3be3804ab164f7257dc995c563948a9b2dbd0a269c13b1375350a98d99a3973",
+      "queueSkipAttachments": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "userType": "ee080af1a91e2ac0b1a3e90232b58afc809221288b8b3555033d4deb77dcf3f9",
+      "entrypoint": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373",
+      "gitBranch": "dee4f10b8c56f2a7f5a3a530654173a59ead9804d622c441157360eaad589356"
+    },
+    "message_role": "user",
+    "content_type": "str",
+    "content_sha256": "cc2ab6afef8fb9592b4ed3ba6b6b573cfa4f7b0881dc8a052fe03c5fe8ca3ac3",
+    "synthetic_content": "<channel source=\"git-harness\">\n{\"from\": \"/tmp/task027-observation/work/selected/channel.json\", \"message\": \"/TASK027 世界\\nexact literal second line\"}\n</channel>"
+  },
+  {
+    "type": "attachment",
+    "uuid": "97f8d7d3-ea66-44c6-a109-4a0341b5ba07",
+    "parentUuid": "0d430c41-2353-40df-a3ea-3e2bdcc00981",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "cwd": "/tmp/task027-observation/work",
+    "version": "2.1.295",
+    "isSidechain": false,
+    "timestamp": "2026-11-30T02:42:28.102Z",
+    "index": 6,
+    "line_sha256": "28e556efb9395c9a554f28892a9307f8997d5ceb4a07ff24814e95cca0262ff6",
+    "keys": [
+      "attachment",
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "parentUuid",
+      "sessionId",
+      "session_id",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "omitted_fields_sha256": {
+      "attachment": "8cc5a1f73f7d77d69c2d507cc8d7693c2de560aad6e0ebd91ad0ee9d1c64b14b",
+      "session_id": "6a7efda93e837838ef1becfcb4cc57937873c8c18cc16ef81c91e35d3d3a9414",
+      "userType": "ee080af1a91e2ac0b1a3e90232b58afc809221288b8b3555033d4deb77dcf3f9",
+      "entrypoint": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373",
+      "gitBranch": "dee4f10b8c56f2a7f5a3a530654173a59ead9804d622c441157360eaad589356"
+    }
+  },
+  {
+    "type": "attachment",
+    "uuid": "3d754c4f-9039-42b8-a067-bf2860ab0606",
+    "parentUuid": "97f8d7d3-ea66-44c6-a109-4a0341b5ba07",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "cwd": "/tmp/task027-observation/work",
+    "version": "2.1.295",
+    "isSidechain": false,
+    "timestamp": "2026-11-30T02:42:28.102Z",
+    "index": 7,
+    "line_sha256": "aa8548157ca9cc661589835235437cbd8e882543ca03eb540f17bd4b80183601",
+    "keys": [
+      "attachment",
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "parentUuid",
+      "rendered",
+      "renderedRole",
+      "sessionId",
+      "session_id",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "omitted_fields_sha256": {
+      "attachment": "03df50303facab37a5cfd7797d58211adb9ff6c77fab80a9b6f2e1729cc4dd75",
+      "rendered": "3634093df443db44cdfc8ef927dfc61648bb0e553c7c35988adca3165417f7e0",
+      "renderedRole": "0dc8cd0a92280156c12ba5073f5049586727ba0bef2ff72099577bd332db18f5",
+      "session_id": "6a7efda93e837838ef1becfcb4cc57937873c8c18cc16ef81c91e35d3d3a9414",
+      "userType": "ee080af1a91e2ac0b1a3e90232b58afc809221288b8b3555033d4deb77dcf3f9",
+      "entrypoint": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373",
+      "gitBranch": "dee4f10b8c56f2a7f5a3a530654173a59ead9804d622c441157360eaad589356"
+    }
+  },
+  {
+    "type": "attachment",
+    "uuid": "859acb62-dc6b-418a-bb2e-cff6fbb4b7a4",
+    "parentUuid": "3d754c4f-9039-42b8-a067-bf2860ab0606",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "cwd": "/tmp/task027-observation/work",
+    "version": "2.1.295",
+    "isSidechain": false,
+    "timestamp": "2026-11-30T02:42:28.104Z",
+    "index": 8,
+    "line_sha256": "ce2644a4deeceadb20ef92d5d2417b4e9dea065adb1868dae1af1b6822a245d5",
+    "keys": [
+      "attachment",
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "parentUuid",
+      "rendered",
+      "renderedBesideToolResult",
+      "renderedRole",
+      "sessionId",
+      "session_id",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "omitted_fields_sha256": {
+      "attachment": "d0422213a017bcfe66e830eba888255491cbf91d1f6a63bd2e693cab02c81228",
+      "rendered": "9dc212e2ff30edf50fdf6ae65236ff6cc01e361ed4fb1ffb4dcd00da96a01040",
+      "renderedRole": "3190d261d186aeead3a8deec202737c7775af5c8d455a9e5ba958c48b5fd3f59",
+      "renderedBesideToolResult": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "session_id": "6a7efda93e837838ef1becfcb4cc57937873c8c18cc16ef81c91e35d3d3a9414",
+      "userType": "ee080af1a91e2ac0b1a3e90232b58afc809221288b8b3555033d4deb77dcf3f9",
+      "entrypoint": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373",
+      "gitBranch": "dee4f10b8c56f2a7f5a3a530654173a59ead9804d622c441157360eaad589356"
+    }
+  },
+  {
+    "type": "attachment",
+    "uuid": "44c14718-84f8-4ea5-88c2-ec5c6d2b941f",
+    "parentUuid": "859acb62-dc6b-418a-bb2e-cff6fbb4b7a4",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "cwd": "/tmp/task027-observation/work",
+    "version": "2.1.295",
+    "isSidechain": false,
+    "timestamp": "2026-11-30T02:42:28.105Z",
+    "index": 9,
+    "line_sha256": "33902c36ed5ab257228758d819c59338de1e35d219fe0a2f1877f53edf126e02",
+    "keys": [
+      "attachment",
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "parentUuid",
+      "sessionId",
+      "session_id",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "omitted_fields_sha256": {
+      "attachment": "0721b05295bd0d927c5b72f80ed580c9fe172b32b9b6a4b7dcc32c36b4a9b119",
+      "session_id": "6a7efda93e837838ef1becfcb4cc57937873c8c18cc16ef81c91e35d3d3a9414",
+      "userType": "ee080af1a91e2ac0b1a3e90232b58afc809221288b8b3555033d4deb77dcf3f9",
+      "entrypoint": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373",
+      "gitBranch": "dee4f10b8c56f2a7f5a3a530654173a59ead9804d622c441157360eaad589356"
+    }
+  },
+  {
+    "type": "assistant",
+    "uuid": "525efb68-5094-4719-80f3-6e1529f47e30",
+    "parentUuid": "44c14718-84f8-4ea5-88c2-ec5c6d2b941f",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "cwd": "/tmp/task027-observation/work",
+    "version": "2.1.295",
+    "isSidechain": false,
+    "timestamp": "2026-11-30T02:42:28.608Z",
+    "index": 10,
+    "line_sha256": "ecc3aee960c8595c1052497b4686999fbf8c334702c6edf86fb2fe0f95a2d845",
+    "keys": [
+      "apiBlockIndex",
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "message",
+      "parentUuid",
+      "perTurnEffort",
+      "requestedModel",
+      "sessionId",
+      "session_id",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "omitted_fields_sha256": {
+      "apiBlockIndex": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "requestedModel": "9ce92661445777f081a65d21208f1500bf01ec77b8af7afa0d62d31df01472bb",
+      "perTurnEffort": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "session_id": "6a7efda93e837838ef1becfcb4cc57937873c8c18cc16ef81c91e35d3d3a9414",
+      "userType": "ee080af1a91e2ac0b1a3e90232b58afc809221288b8b3555033d4deb77dcf3f9",
+      "entrypoint": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373",
+      "gitBranch": "dee4f10b8c56f2a7f5a3a530654173a59ead9804d622c441157360eaad589356"
+    },
+    "message_role": "assistant",
+    "content_type": "list",
+    "content_sha256": "374837145873c1bc043bab99d631bc93109cc374039b50cb86ec9226ae1ed3fd",
+    "synthetic_content": [
+      {
+        "type": "text",
+        "text": "TASK027_FIXED_CHANNEL_REPLY"
+      }
+    ]
+  },
+  {
+    "type": "attachment",
+    "uuid": "ac9c8bfd-120e-4bb8-8804-8091d7db94db",
+    "parentUuid": "525efb68-5094-4719-80f3-6e1529f47e30",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "cwd": "/tmp/task027-observation/work",
+    "version": "2.1.295",
+    "isSidechain": false,
+    "timestamp": "2026-11-30T02:42:28.614Z",
+    "index": 11,
+    "line_sha256": "ec7279d7db565f78c8da5d90ff4be4a1efe3ee15cc7111da5fb5ee3320d0baa8",
+    "keys": [
+      "attachment",
+      "cwd",
+      "entrypoint",
+      "gitBranch",
+      "isSidechain",
+      "parentUuid",
+      "sessionId",
+      "session_id",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "omitted_fields_sha256": {
+      "attachment": "fca62a14d45e44b6ec231f30adf2a24b99b148350319abbe7b8af94195bb5c54",
+      "session_id": "6a7efda93e837838ef1becfcb4cc57937873c8c18cc16ef81c91e35d3d3a9414",
+      "userType": "ee080af1a91e2ac0b1a3e90232b58afc809221288b8b3555033d4deb77dcf3f9",
+      "entrypoint": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373",
+      "gitBranch": "dee4f10b8c56f2a7f5a3a530654173a59ead9804d622c441157360eaad589356"
+    }
+  },
+  {
+    "type": "system",
+    "uuid": "f76d66e3-93dd-4586-bc34-9daccbfcc72a",
+    "parentUuid": "ac9c8bfd-120e-4bb8-8804-8091d7db94db",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "cwd": "/tmp/task027-observation/work",
+    "version": "2.1.295",
+    "isMeta": false,
+    "isSidechain": false,
+    "subtype": "turn_duration",
+    "timestamp": "2026-11-30T02:42:28.619Z",
+    "index": 12,
+    "line_sha256": "6af067c263d8eb6cebd4644baa76db1fbdb0a3f6951789352019e40226f959ce",
+    "keys": [
+      "cwd",
+      "durationMs",
+      "entrypoint",
+      "gitBranch",
+      "isMeta",
+      "isSidechain",
+      "messageCount",
+      "parentUuid",
+      "sessionId",
+      "subtype",
+      "timestamp",
+      "type",
+      "userType",
+      "uuid",
+      "version"
+    ],
+    "omitted_fields_sha256": {
+      "durationMs": "fadb19bfbddde11ed6828a22e742cc97f5589ce48ac8ec8f94a6510ad5f16b8b",
+      "messageCount": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+      "userType": "ee080af1a91e2ac0b1a3e90232b58afc809221288b8b3555033d4deb77dcf3f9",
+      "entrypoint": "a11227468aefe83968eedd6e1c9be2b8aaf601b84be32c39ba85bdeb41f8b373",
+      "gitBranch": "dee4f10b8c56f2a7f5a3a530654173a59ead9804d622c441157360eaad589356"
+    }
+  },
+  {
+    "type": "last-prompt",
+    "leafUuid": "f76d66e3-93dd-4586-bc34-9daccbfcc72a",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 13,
+    "line_sha256": "52a785b20a4bd1c2d9af4ae366322bc960be9f33ee597393d2e5039b391d3249",
+    "keys": [
+      "leafUuid",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {}
+  },
+  {
+    "type": "mode",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 14,
+    "line_sha256": "f56971ab0ea07f29cbfdede6b2ec051e89b8c4d6cb782b6f329e676d7ede391e",
+    "keys": [
+      "mode",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "mode": "82fbb169e798324839513347c048ecc9c91a6574588e1760f13d6b9650c328bf"
+    }
+  },
+  {
+    "type": "permission-mode",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 15,
+    "line_sha256": "c6e79e12c4955fc0666e8c47ffe0b62e7c766bca8f4101760f67d05bb54ced3e",
+    "keys": [
+      "permissionMode",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "permissionMode": "1080a60800d9e5bddc69f51489c636a776bacaadb5368f46db4aa0947c67e3ba"
+    }
+  },
+  {
+    "type": "atis-latch",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 16,
+    "line_sha256": "e9d9cab7ec36ea7b9c043b8e69c593af2bfe2ca85f0182e8d9ea6d3d7895add2",
+    "keys": [
+      "atis",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "atis": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    }
+  }
+]

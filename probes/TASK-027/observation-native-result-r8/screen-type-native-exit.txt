@@ -1,0 +1,40 @@
+ ▐▛███▛█   Claude Code v2.1.295
+▝▜██████▀  Haiku 4.5 · API Usage Billing
+ ▝▝   ▝▝   /tmp/task027-observation/work
+
+▎ --dangerously-load-development-channels waiting for your organization's policy (server:git-harness)
+▎ Messages are dropped until it loads
+
+← git-harness: {"from": "/tmp/task027-observation/work/selected/channel.js…
+
+● TASK027_FIXED_CHANNEL_REPLY
+
+✻ Cooked for 0s · done 2:42 AM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏸ manual mode on · ? for shortcuts · ← for agents
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

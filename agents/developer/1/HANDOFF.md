@@ -2,20 +2,24 @@
 
 ## CURRENT — 2026-11-30
 
-TASK027 source6943df3 independentlyPASS (212focused/Ruff/95runtime). Corrected
-PREPARATIONONLY graph/directEnd preflight ready originalreview; see probes/
-TASK-027/observation-repair-preflight-results.md. 92Mac+92exactLinuxPythonfakes/
-Ruffpass/Native0/removed. Newmanifestd32da32f431a5c7a48394c7a6b0d4e8079cab7765300b175e088c906781f9f1e
-20inputs/95runtime/newwheel6d642156. OneordinaryTUI/oneMAIN/fixed20shold; ONE
-neverfiring1h Coretimer/worker total; heldUSERCorebaseline ->unsyncedfixedreply ->
-normalEnd mustappendassistant/cursor andstoporiginalworker BEFOREmanualnoop.
-Allrowgraphmetadata+exactsyntheticcontent/no privateNativeprompts; sampledactual
-managedhookPID/rawtrace verifiesMCPdeath-beforehookexec, exit0<Nativeexit0,<3s;
-noEOFinference/wrapper/ack. Original8bundles137files verifiedunchanged. NoNative
-authorized; needexactoriginalpreflightreview+NEWmanagerONEscope before freshr8.
-SourceMac2761/Linux2761/9excluded/branches85.23936/85.37234%;29distribution/
-292cleanwheel/95Git-wheel-sdist. Actualfullgraph/Endstillunverified/TASK027assigned
-incomplete/TASK018open/rootLICENSE-AGENTS owner changes untouched.
+TASK027 ONEr8 executed/source6943df3/wheel6d642156/manifestd32da32f/evidencepending
+originalreview. Read probes/TASK-027/observation-r8-results.md and separate
+observation-r8-analysis.json/.py. OriginalbundlePRESERVEDFAILED: driver1/capsule
+min(empty) becauseNative61exit_group(0 unfinished/resumed) missedbyfrozenparser;
+controller0/actualNativeexit0/noforcedcleanup/export0/removedtrue. OFFLINEONLY
+analysis scope:3tests+Ruffpass/Native0analysis, no failedbundle relabel or retry.
+ActualheldCoreUSER1 ->unsyncedassistant ->genuineEnd canonicalUSER+assistant2/
+cursor10->20/exactliteral/source/prefix BEFOREmanualsync; manualexactevent/cursor
+noop/nativeunchanged. Full22rowgraph actual4attachmentparents/user5->assistant10;
+initialheldgraph3metadata beforeasyncflush, realCorebaseline10rows. ONE1htimer188
+runningbeforeexit; managedhook216 kills188SIGTERM/deadrecordsremoved/original
+descriptor unchanged. Rawchild141SIGTERMdeath6551.049386 <hook216exec.110667 <
+killtimer.817710 <timerexit0.831304 <hookexit0.842465 <Nativewait_hook0.843819 <
+Native61splitexit0.862366/resume.862434. Hook.731798s<3s; noEOFproved. MAIN1/
+TITLE0/allmockcaps/no rejects. R8scopeconsumed/NO furtherNative; originalreview
+qualifiedactualfacts+separateofflineparser before anyfinalpassclaim. Product
+sourcePASS2761Mac+Linux/29distribution/292wheel/95runtime unchanged. TASK027still
+assigned/incomplete/TASK018open/rootownerLICENSE-AGENTS untouched.
 
 ## Earlier three-route preflight (historical)
 

@@ -1,0 +1,526 @@
+{
+  "kind": "observation",
+  "acceptance": false,
+  "native_tuis": 1,
+  "workers": 1,
+  "timers": 1,
+  "automatic_direct_cleanup": "corrected candidate, not yet observed",
+  "actions": [
+    {
+      "name": "confirm-theme",
+      "time_ns": 1796006536425385025,
+      "screen_sha256": "737faf61860085f8c1b3cf90e681ec184561b7639dafcfa6c8b5b04fee842059"
+    },
+    {
+      "name": "select-private-dummy-api-key",
+      "time_ns": 1796006536656745536,
+      "screen_sha256": "e5d0846ffddca9e666f117919a5c942172a28bbc0af9ca56a01e4302adaf6195"
+    },
+    {
+      "name": "confirm-key",
+      "time_ns": 1796006537162457077,
+      "screen_sha256": "1cab1fb8770985a0102f9d95eec185b03c92d1fc3cda2a9b58a2844d1800d0c7"
+    },
+    {
+      "name": "confirm-security",
+      "time_ns": 1796006537681896820,
+      "screen_sha256": "4d9be4fd8a64b5e6606257bfb89b0bad84e3389b30f34384978af51b896ee797"
+    },
+    {
+      "name": "select-only-generated-workspace",
+      "time_ns": 1796006538001509079,
+      "screen_sha256": "1fccb59db1179b1fc401b15afa7f72cebce63bccbc5b4dc5ad6a81431ca381a6"
+    },
+    {
+      "name": "confirm-trust",
+      "time_ns": 1796006538514331450,
+      "screen_sha256": "52b153e07f976a8ffede651975f24866d72659637678fe19e139b7e28c79a85f"
+    },
+    {
+      "name": "select-this-mcp-only-not-future-servers",
+      "time_ns": 1796006538831995835,
+      "screen_sha256": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef"
+    },
+    {
+      "name": "confirm-mcp",
+      "time_ns": 1796006539347838288,
+      "screen_sha256": "970885af8749f9fa4bb3286db21a043de17c9f77f5e69b372b78fd1f93c25fa4"
+    },
+    {
+      "name": "normal-local-development-consent-once",
+      "time_ns": 1796006539669885921,
+      "screen_sha256": "fb832ae65c02e41bc74b4d2206e2ba79beb155f0df3c7861f1e3f2e5abfe317e"
+    },
+    {
+      "name": "type-native-exit",
+      "time_ns": 1796006550474180078,
+      "screen_sha256": "99015b9cc25f5117358809662ed41202f0a117155a6b4561fcbb12397819656e"
+    },
+    {
+      "name": "submit-native-exit",
+      "time_ns": 1796006550677916352,
+      "screen_sha256": "4c2eb1a7e92281ed4c19827d4b0b9aa7d01db6d4815fadbd6c690157f237773b"
+    }
+  ],
+  "cli": [
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"agent_id\": \"uncommon-marlin-gaj5\", \"available\": true, \"harness\": \"claude\", \"history\": {\"status\": \"disabled\"}, \"session_id\": \"27000000-0000-4000-8000-000000000001\", \"status\": \"idle\", \"target\": \"/tmp/task027-observation/work/selected/channel.json\", \"timers\": [], \"transports\": [{\"available\": true, \"name\": \"native\"}], \"watchers\": []}\n",
+      "stderr": "",
+      "time_ns": 1796006542804972287
+    },
+    {
+      "argv": [
+        "timer",
+        "--every",
+        "1h",
+        "--check-interval",
+        "1h",
+        "--background",
+        "--name",
+        "TASK027-never-fires"
+      ],
+      "exit": 0,
+      "stdout": "timers: 45ce97ac8f1b4b6892fea0f3e3aca0b5 TASK027-never-fires PID 188\n",
+      "stderr": "",
+      "time_ns": 1796006544917071076
+    },
+    {
+      "argv": [
+        "message",
+        "/TASK027 \u4e16\u754c\nexact literal second line",
+        "--from",
+        "/tmp/task027-observation/work/selected/channel.json"
+      ],
+      "exit": 5,
+      "stdout": "",
+      "stderr": "uncertain: /tmp/task027-observation/work/selected/channel.json via native: Claude channel write is not native admission\n",
+      "time_ns": 1796006548076580264
+    },
+    {
+      "argv": [
+        "sync",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 1, \"changed\": true, \"direction\": \"checkpoint\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 1, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [{\"count\": 7, \"reason\": \"claude.native_metadata\"}], \"source_session_id\": \"27000000-0000-4000-8000-000000000001\", \"target_harness\": \"claude\", \"target_session_id\": \"27000000-0000-4000-8000-000000000001\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": "",
+      "time_ns": 1796006548586563970
+    },
+    {
+      "argv": [
+        "check",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"agent_id\": \"uncommon-marlin-gaj5\", \"available\": true, \"harness\": \"claude\", \"history\": {\"events\": 1, \"revision\": 1, \"segments\": 1, \"status\": \"enabled\"}, \"session_id\": \"27000000-0000-4000-8000-000000000001\", \"status\": \"idle\", \"target\": \"/tmp/task027-observation/work/selected/channel.json\", \"timers\": [{\"agent_id\": \"uncommon-marlin-gaj5\", \"command\": [\"/workspace/works/.venv/bin/python\", \"-I\", \"-B\", \"-m\", \"git_harness\", \"timer\", \"--every\", \"1h\", \"--check-interval\", \"1h\", \"--name\", \"TASK027-never-fires\", \"--target\", \"/tmp/task027-observation/work/selected/channel.json\", \"--timeout\", \"15s\"], \"created_at\": 1796006543.0, \"cwd\": \"/tmp/task027-observation/work\", \"id\": \"45ce97ac8f1b4b6892fea0f3e3aca0b5\", \"name\": \"TASK027-never-fires\", \"pid\": 188, \"status\": \"running\"}], \"transports\": [{\"available\": true, \"name\": \"native\"}], \"watchers\": []}\n",
+      "stderr": "",
+      "time_ns": 1796006550357287636
+    },
+    {
+      "argv": [
+        "sync",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": false, \"direction\": \"checkpoint\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 2, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [{\"count\": 1, \"reason\": \"claude.inactive_or_metadata_record\"}, {\"count\": 14, \"reason\": \"claude.native_metadata\"}], \"source_session_id\": \"27000000-0000-4000-8000-000000000001\", \"target_harness\": \"claude\", \"target_session_id\": \"27000000-0000-4000-8000-000000000001\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": "",
+      "time_ns": 1796006552278055353
+    }
+  ],
+  "history": {
+    "baseline_native": {
+      "path": "/tmp/task027-observation/home/.claude/projects/-tmp-task027-observation-work/27000000-0000-4000-8000-000000000001.jsonl",
+      "sha256": "3bbfa9b12fa697f1b1125842e9d2d7b1ebba589118caf00be61af5e9d0fec0cf",
+      "bytes": 271,
+      "rows": 3
+    },
+    "baseline_sync_exit": 0,
+    "before_reply": {
+      "events": [
+        {
+          "content": {
+            "images": [],
+            "text": "<channel source=\"git-harness\">\n{\"from\": \"/tmp/task027-observation/work/selected/channel.json\", \"message\": \"/TASK027 \u4e16\u754c\\nexact literal second line\"}\n</channel>"
+          },
+          "event_id": "evt-d2759d0fa14d858cb453c18bf6a8e7da3d1df6b180d8c3785867a74383c28b67",
+          "kind": "message",
+          "provenance": {
+            "block_index": 0,
+            "harness": "claude",
+            "record_index": 5,
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "source_id": "0d430c41-2353-40df-a3ea-3e2bdcc00981"
+          },
+          "role": "user",
+          "timestamp": "2026-11-30T02:42:28.085Z",
+          "version": 1
+        }
+      ],
+      "source": {
+        "harness": "claude",
+        "session_id": "27000000-0000-4000-8000-000000000001"
+      },
+      "sessions": {
+        "0fa597fea7bc5d5e2d1ec5f59df013065b052c90c26c9a3da60b2577c304ec64": {
+          "source": {
+            "harness": "claude",
+            "session_id": "27000000-0000-4000-8000-000000000001"
+          },
+          "cursor": {
+            "harness": "claude",
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "format_version": "claude-2.1.209+2.1.295-graph-v3",
+            "record_count": 10,
+            "prefix_sha256": "b0c1554955230e5810bd7b1672cb046b7719c10dc432b2c2dbe0b802dedfca8c",
+            "byte_offset": 32088,
+            "last_record_id": "44c14718-84f8-4ea5-88c2-ec5c6d2b941f",
+            "branch_head": "0d430c41-2353-40df-a3ea-3e2bdcc00981"
+          },
+          "boundary": {
+            "canonical_revision": 1,
+            "event_count": 1,
+            "last_event_id": "evt-d2759d0fa14d858cb453c18bf6a8e7da3d1df6b180d8c3785867a74383c28b67"
+          },
+          "imported_cursor": null,
+          "projection": null,
+          "source_losses": [
+            {
+              "reason": "claude.native_metadata",
+              "count": 7
+            }
+          ],
+          "projection_losses": [],
+          "import_id": null,
+          "generation": 2,
+          "history_context": "{\"client_version\":\"2.1.295\",\"harness\":\"claude\",\"home\":\"/tmp/task027-observation/home/.claude\",\"launch_directory\":\"/tmp/task027-observation/work\",\"session_id\":\"27000000-0000-4000-8000-000000000001\",\"version\":1}"
+        }
+      }
+    },
+    "reply_native": {
+      "path": "/tmp/task027-observation/home/.claude/projects/-tmp-task027-observation-work/27000000-0000-4000-8000-000000000001.jsonl",
+      "sha256": "dbace6ba3e823593f9e55e3aa04a5474b7fe6ce3d8c764c8c6a6164c146f1997",
+      "bytes": 193770,
+      "rows": 17
+    },
+    "before_exit_unsynced": {
+      "events": [
+        {
+          "content": {
+            "images": [],
+            "text": "<channel source=\"git-harness\">\n{\"from\": \"/tmp/task027-observation/work/selected/channel.json\", \"message\": \"/TASK027 \u4e16\u754c\\nexact literal second line\"}\n</channel>"
+          },
+          "event_id": "evt-d2759d0fa14d858cb453c18bf6a8e7da3d1df6b180d8c3785867a74383c28b67",
+          "kind": "message",
+          "provenance": {
+            "block_index": 0,
+            "harness": "claude",
+            "record_index": 5,
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "source_id": "0d430c41-2353-40df-a3ea-3e2bdcc00981"
+          },
+          "role": "user",
+          "timestamp": "2026-11-30T02:42:28.085Z",
+          "version": 1
+        }
+      ],
+      "source": {
+        "harness": "claude",
+        "session_id": "27000000-0000-4000-8000-000000000001"
+      },
+      "sessions": {
+        "0fa597fea7bc5d5e2d1ec5f59df013065b052c90c26c9a3da60b2577c304ec64": {
+          "source": {
+            "harness": "claude",
+            "session_id": "27000000-0000-4000-8000-000000000001"
+          },
+          "cursor": {
+            "harness": "claude",
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "format_version": "claude-2.1.209+2.1.295-graph-v3",
+            "record_count": 10,
+            "prefix_sha256": "b0c1554955230e5810bd7b1672cb046b7719c10dc432b2c2dbe0b802dedfca8c",
+            "byte_offset": 32088,
+            "last_record_id": "44c14718-84f8-4ea5-88c2-ec5c6d2b941f",
+            "branch_head": "0d430c41-2353-40df-a3ea-3e2bdcc00981"
+          },
+          "boundary": {
+            "canonical_revision": 1,
+            "event_count": 1,
+            "last_event_id": "evt-d2759d0fa14d858cb453c18bf6a8e7da3d1df6b180d8c3785867a74383c28b67"
+          },
+          "imported_cursor": null,
+          "projection": null,
+          "source_losses": [
+            {
+              "reason": "claude.native_metadata",
+              "count": 7
+            }
+          ],
+          "projection_losses": [],
+          "import_id": null,
+          "generation": 2,
+          "history_context": "{\"client_version\":\"2.1.295\",\"harness\":\"claude\",\"home\":\"/tmp/task027-observation/home/.claude\",\"launch_directory\":\"/tmp/task027-observation/work\",\"session_id\":\"27000000-0000-4000-8000-000000000001\",\"version\":1}"
+        }
+      }
+    },
+    "after_native": {
+      "path": "/tmp/task027-observation/home/.claude/projects/-tmp-task027-observation-work/27000000-0000-4000-8000-000000000001.jsonl",
+      "sha256": "edb516f05fd388234d68b9a20f04dfb1dd2a7eb4e012c9344f854f91e9ba3d83",
+      "bytes": 196199,
+      "rows": 22
+    },
+    "after_automatic_end": {
+      "events": [
+        {
+          "content": {
+            "images": [],
+            "text": "<channel source=\"git-harness\">\n{\"from\": \"/tmp/task027-observation/work/selected/channel.json\", \"message\": \"/TASK027 \u4e16\u754c\\nexact literal second line\"}\n</channel>"
+          },
+          "event_id": "evt-d2759d0fa14d858cb453c18bf6a8e7da3d1df6b180d8c3785867a74383c28b67",
+          "kind": "message",
+          "provenance": {
+            "block_index": 0,
+            "harness": "claude",
+            "record_index": 5,
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "source_id": "0d430c41-2353-40df-a3ea-3e2bdcc00981"
+          },
+          "role": "user",
+          "timestamp": "2026-11-30T02:42:28.085Z",
+          "version": 1
+        },
+        {
+          "content": {
+            "images": [],
+            "text": "TASK027_FIXED_CHANNEL_REPLY"
+          },
+          "event_id": "evt-c69f28d5c596ff28c35bf5cffeb1cac0b0350886f51e086df63b989f8dc9a132",
+          "kind": "message",
+          "provenance": {
+            "block_index": 0,
+            "harness": "claude",
+            "record_index": 10,
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "source_id": "525efb68-5094-4719-80f3-6e1529f47e30"
+          },
+          "role": "assistant",
+          "timestamp": "2026-11-30T02:42:28.608Z",
+          "version": 1
+        }
+      ],
+      "source": {
+        "harness": "claude",
+        "session_id": "27000000-0000-4000-8000-000000000001"
+      },
+      "sessions": {
+        "0fa597fea7bc5d5e2d1ec5f59df013065b052c90c26c9a3da60b2577c304ec64": {
+          "source": {
+            "harness": "claude",
+            "session_id": "27000000-0000-4000-8000-000000000001"
+          },
+          "cursor": {
+            "harness": "claude",
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "format_version": "claude-2.1.209+2.1.295-graph-v3",
+            "record_count": 20,
+            "prefix_sha256": "1f69e70ca3149096f631f1c14650ec0278730ed0a53baae499c2fcaa25f312ca",
+            "byte_offset": 195158,
+            "last_record_id": "71ac5995-97ce-4175-a2cb-e126feafa474",
+            "branch_head": "f76d66e3-93dd-4586-bc34-9daccbfcc72a"
+          },
+          "boundary": {
+            "canonical_revision": 2,
+            "event_count": 2,
+            "last_event_id": "evt-c69f28d5c596ff28c35bf5cffeb1cac0b0350886f51e086df63b989f8dc9a132"
+          },
+          "imported_cursor": null,
+          "projection": null,
+          "source_losses": [
+            {
+              "reason": "claude.inactive_or_metadata_record",
+              "count": 1
+            },
+            {
+              "reason": "claude.native_metadata",
+              "count": 14
+            }
+          ],
+          "projection_losses": [],
+          "import_id": null,
+          "generation": 3,
+          "history_context": "{\"client_version\":\"2.1.295\",\"harness\":\"claude\",\"home\":\"/tmp/task027-observation/home/.claude\",\"launch_directory\":\"/tmp/task027-observation/work\",\"session_id\":\"27000000-0000-4000-8000-000000000001\",\"version\":1}"
+        }
+      }
+    },
+    "native_original_prefix_preserved": true,
+    "automatic_cursors_match_native_prefix": true,
+    "post_exit_sync_exit": 0,
+    "after_manual_noop": {
+      "events": [
+        {
+          "content": {
+            "images": [],
+            "text": "<channel source=\"git-harness\">\n{\"from\": \"/tmp/task027-observation/work/selected/channel.json\", \"message\": \"/TASK027 \u4e16\u754c\\nexact literal second line\"}\n</channel>"
+          },
+          "event_id": "evt-d2759d0fa14d858cb453c18bf6a8e7da3d1df6b180d8c3785867a74383c28b67",
+          "kind": "message",
+          "provenance": {
+            "block_index": 0,
+            "harness": "claude",
+            "record_index": 5,
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "source_id": "0d430c41-2353-40df-a3ea-3e2bdcc00981"
+          },
+          "role": "user",
+          "timestamp": "2026-11-30T02:42:28.085Z",
+          "version": 1
+        },
+        {
+          "content": {
+            "images": [],
+            "text": "TASK027_FIXED_CHANNEL_REPLY"
+          },
+          "event_id": "evt-c69f28d5c596ff28c35bf5cffeb1cac0b0350886f51e086df63b989f8dc9a132",
+          "kind": "message",
+          "provenance": {
+            "block_index": 0,
+            "harness": "claude",
+            "record_index": 10,
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "source_id": "525efb68-5094-4719-80f3-6e1529f47e30"
+          },
+          "role": "assistant",
+          "timestamp": "2026-11-30T02:42:28.608Z",
+          "version": 1
+        }
+      ],
+      "source": {
+        "harness": "claude",
+        "session_id": "27000000-0000-4000-8000-000000000001"
+      },
+      "sessions": {
+        "0fa597fea7bc5d5e2d1ec5f59df013065b052c90c26c9a3da60b2577c304ec64": {
+          "source": {
+            "harness": "claude",
+            "session_id": "27000000-0000-4000-8000-000000000001"
+          },
+          "cursor": {
+            "harness": "claude",
+            "session_id": "27000000-0000-4000-8000-000000000001",
+            "format_version": "claude-2.1.209+2.1.295-graph-v3",
+            "record_count": 20,
+            "prefix_sha256": "1f69e70ca3149096f631f1c14650ec0278730ed0a53baae499c2fcaa25f312ca",
+            "byte_offset": 195158,
+            "last_record_id": "71ac5995-97ce-4175-a2cb-e126feafa474",
+            "branch_head": "f76d66e3-93dd-4586-bc34-9daccbfcc72a"
+          },
+          "boundary": {
+            "canonical_revision": 2,
+            "event_count": 2,
+            "last_event_id": "evt-c69f28d5c596ff28c35bf5cffeb1cac0b0350886f51e086df63b989f8dc9a132"
+          },
+          "imported_cursor": null,
+          "projection": null,
+          "source_losses": [
+            {
+              "reason": "claude.inactive_or_metadata_record",
+              "count": 1
+            },
+            {
+              "reason": "claude.native_metadata",
+              "count": 14
+            }
+          ],
+          "projection_losses": [],
+          "import_id": null,
+          "generation": 3,
+          "history_context": "{\"client_version\":\"2.1.295\",\"harness\":\"claude\",\"home\":\"/tmp/task027-observation/home/.claude\",\"launch_directory\":\"/tmp/task027-observation/work\",\"session_id\":\"27000000-0000-4000-8000-000000000001\",\"version\":1}"
+        }
+      }
+    },
+    "native_unchanged_by_manual_sync": true
+  },
+  "native_launch_attempts": 1,
+  "original_owner": {
+    "agent_id": "uncommon-marlin-gaj5",
+    "process": {
+      "pid": 61,
+      "created_at": 1796006535.52
+    },
+    "runtime_id": "claude-channel-v1:{\"target\":\"/tmp/task027-observation/work/selected/channel.json\",\"cwd\":\"/tmp/task027-observation/work\",\"home\":\"/tmp/task027-observation/home/.claude\",\"sid\":\"27000000-0000-4000-8000-000000000001\",\"parent\":{\"pid\":61,\"created_at\":1796006535.52},\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\"}"
+  },
+  "original_descriptor": {
+    "agent_id": "uncommon-marlin-gaj5",
+    "claude": {
+      "session_id": "27000000-0000-4000-8000-000000000001",
+      "url": "http://127.0.0.1:35391/claude-channel/v1/141/0x1.ac338a2ee147bp+30/7e2f1a9187644eb98401593ec6c9c084"
+    },
+    "harness": "claude"
+  },
+  "channel_endpoint": "http://127.0.0.1:35391/claude-channel/v1/141/0x1.ac338a2ee147bp+30/7e2f1a9187644eb98401593ec6c9c084",
+  "ordinary_terminal": {
+    "native_tty": "/dev/pts/1",
+    "renderer_tty": "/dev/pts/0",
+    "native_outside_renderer_pane": true,
+    "tmux_endpoint": false
+  },
+  "timer": {
+    "id": "45ce97ac8f1b4b6892fea0f3e3aca0b5",
+    "pid": 188,
+    "created_at": 1796006543.0,
+    "agent_id": "uncommon-marlin-gaj5",
+    "cwd": "/tmp/task027-observation/work",
+    "command": [
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "git_harness",
+      "timer",
+      "--every",
+      "1h",
+      "--check-interval",
+      "1h",
+      "--name",
+      "TASK027-never-fires",
+      "--target",
+      "/tmp/task027-observation/work/selected/channel.json",
+      "--timeout",
+      "15s"
+    ],
+    "name": "TASK027-never-fires",
+    "status": "running"
+  },
+  "timer_alive_before_exit": true,
+  "exit_submitted_ns": 1796006550365658174,
+  "managed_hook_processes": {
+    "216": {
+      "pid": 216,
+      "birth": 1796006550.94,
+      "ppid": 61,
+      "observed_ns": 1796006551826496535
+    }
+  },
+  "timer_after_end": {
+    "same_process_alive": false,
+    "records": []
+  },
+  "descriptor_after_end": {
+    "agent_id": "uncommon-marlin-gaj5",
+    "claude": {
+      "session_id": "27000000-0000-4000-8000-000000000001",
+      "url": "http://127.0.0.1:35391/claude-channel/v1/141/0x1.ac338a2ee147bp+30/7e2f1a9187644eb98401593ec6c9c084"
+    },
+    "harness": "claude"
+  },
+  "result": "observation-complete",
+  "native_exit": 0,
+  "parent_exit_seen_ns": 1796006552282975434,
+  "last_frame_stable": true,
+  "forced_fixture_cleanup": false
+}

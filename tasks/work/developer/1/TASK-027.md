@@ -1077,3 +1077,29 @@ baseline, unsynced assistant, full native graph and genuine End automatic append
 cursor/original timer stop before any manual no-op sync. No extra scenario,
 automatic retry, forwarding, paid or host native calls. Export partial evidence
 and removal proof for original review; no task/capability acceptance is implied.
+
+### r8 executed; final parser failure preserved — developer/1
+
+ONEreviewed r8 executed, scopeconsumed/no retry. Original
+probes/TASK-027/observation-native-result-r8/: controller0/normalNativeexit0/
+forcedcleanupfalse; heldUSERsync1 ->automaticEnd USER+assistant2/cursor advanced
+BEFOREmanualsync; original1h timer188 stopped/recordsremoved/descriptorunchanged;
+manualevent/cursornoop/nativeunchanged. MAIN1/TITLE0/allmockcaps/no rejections,
+export0/containerremovedtrue. Overalldriver1/capsulefailed min(empty): Native61
+exit_group(0) is split unfinished/resumed and frozen parser recognizes only
+complete syntax. Preserve failure/rawbundle; offline content-free trace analysis
+will qualify actual hook216/worker188/child141 shutdown order/deadline. NoNative
+rerun or task/capsacceptance. Full22rowgraph retained including intermediaryparents.
+
+### r8 qualified actual proof and separate offline analysis — developer/1
+
+[Original failure, exact actual facts and reproduction](../../../../probes/TASK-027/observation-r8-results.md).
+OriginalcapsuleFAILED/driver1 unchanged: splitNativezeroexit missedbyfrozenparser.
+Separateofflineanalysis3tests/Ruffpass/Native0; rawchild141death<hook216exec /
+SIGTERMoriginaltimer188 /exit0 /Nativewait0 <parent61splitexit0; hook0.731798s<3s.
+Controller0/Nativeexit0/no forcedcleanup; canonicalheldUSER1->automaticUSER+assistant2/
+record10->20 BEFOREmanualexactcheckpointnoop; full22rowgraph actual4attachment
+parents; initial3metadatarows preflush versus actualCore10rowbaseline qualified.
+Timerdead/recordsremoved/descriptor/nativeprefixunchanged; export0/rmtrue/capsOK.
+Originalexactevidence/offlineanalysis reviewrequested; no retry/Native scope,
+fulltask/capsacceptance or current-spec/product changes. TASK027assigned/incomplete.

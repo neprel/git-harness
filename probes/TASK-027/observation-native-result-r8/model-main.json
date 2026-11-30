@@ -1,0 +1,7 @@
+{
+  "kind": "main",
+  "model": "claude-haiku-4-5-20251001",
+  "stream": true,
+  "last_user_text": "<channel source=\"git-harness\">\n{\"from\": \"/tmp/task027-observation/work/selected/channel.json\", \"message\": \"/TASK027 世界\\nexact literal second line\"}\n</channel>",
+  "content_type": "list"
+}
