@@ -7,7 +7,7 @@ history, no-model setup Low1320 then explicit receiving High1318, actual Core
 registration and installed different-HOME message, one fixed mock response
 with ordered prior context, product four-event readback/prefix/cursorv3 and
 current fullyIdle Stop. Native executor High confirmed. Independent actual
-review pending; fullTASK026 not accepted. Native forcedclose is cleanup only.
+review accepted456af888; fullTASK026 not accepted. Native forcedclose is cleanup only.
 Owner008413e2: model is NOT portable history; current receiving launch chooses
 it. Adapter uses actual current catalog/config with normal native send. No
 old history model/calibration/service is needed. Runtime hidden system restart
