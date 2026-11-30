@@ -1144,3 +1144,16 @@ metadata0..1,45/60/85s complete audit16MiB parent/2MiB child, DNS/isolation/clea
 export bounds. No diagnostic-only replay, retry, new keys/model fallback, extra
 native or host/account/paid/outside calls. Original reviewer qualifies actual
 facts before any adapter/control/import/route acceptance.
+
+### Actual Native exchange and API context gap — developer/1, 2026-11-30
+
+ONEd71d6131 consumed. [Findings](../../../../probes/TASK-026/semantic-results.md)
++8raw/hashledger: overall1/fullauditPASS140794bytes/offlinePASS/native_turns true.
+Oneownpaste/CR, positiveMain1 exactGemini3.8/41139bytes, orderedNativeSQLite user14/
+assistant15 status3 exactSEED/REPLY. ActualSessionStart94+Stop102->Native49birth...
+4768.43/originverified/ID640b163e...; BOTH nativeIDenvtrue LS-CSRFfalse/contextfalse,
+API0 (notguessed). Knownnegative1, duplicateknownaux rejected unchangedcap ->early
+RuntimeError/forced-9/noEOF/normalendproof. Export0/rm0/absenceverified/5.752554s.
+OldMaincauseunknown. Originalactualreview next; noNative/retry/budgetraise or UI
+replay. Source/evidence decision for actuallocalAPI/lifecycle gap;026incomplete/
+015held/018open/no full codec/import/resume claim.

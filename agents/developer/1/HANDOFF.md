@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT actual semantic Native exchange / API context GAP — 2026-11-30
+
+ONEd71d6131 consumed: semantic-result8raw+hashledger/semantic-results.md. Overall1/
+fullauditPASS140794bytes/offlinePASS/native_turns true. ONEownpaste/CR/positive
+Main1 exactGemini3.8/41139bytes, orderedSQLite user14+assistant15/status3/format0/
+payload19text2 SEED+20text1 REPLY. ActualSessionStart94+Stop102->Native49/birth...
+4768.43/originverified/ID640b163e...; BOTHnativeIDenvtrue butLS-CSRFabsent/context
+false/API0. Concrete ordinaryhook localAPIcontextgap; no guessedlistener/sender.
+Knownauxnegative1 thenduplicateknownnegative rejectsunchangedcap =>earlyRuntime
+Error/forced-9/noEOF/normalEndproof. Export0/rm0/absenceverified/5.752554s. Need
+originalactualreview/manager boundedSOURCE/evidence decision forlocalnativeAPI/
+ownership-lifecycle, NOTanotherUIreplay. NOcurrentNative/retry/budgetraise. Oldraw/
+rootownerfilesintact.026incomplete/015held/018open/no fullcodec/import-resumeclaim.
+
 ## CURRENT combined semantic Gemini PREPARATION — 2026-11-30
 
 Manager78bc538/followup requirecombine diagnostics+semanticlastUSERtext bound,
