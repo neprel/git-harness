@@ -684,3 +684,14 @@ Terms/Confirm/parent guards; unknown or returning checkbox gets no Enter. No
 theme loop, preseed, framework archaeology or assumed transition. Source/fakes/
 exact preflight and original review precede manager finite execution scope.
 No new native execution is authorized by preparation.
+
+### Selection-marker preparation scope assessed — reviewer/1
+
+Managercandidate isboundedPREPARATION, notprovednativefocussemantics: actual
+rowmarkerbeforePrevious +observedEnterreturntheme questionsbracketedDoneactive
+premise. ONEadditionalDown underactualNavigatehint/currentknowncompoundrow and
+oldcheckedstate/solefocus/PID guards isconsistent; markbeforewrite/noretry.
+EnteronlyafterNEWstableindividualmarkerbeforeDone witholdallgates, notsame
+rowhash/brackets alone. Unknown/reversed/checkboxfocus/newunexpectedstate gets
+NOEnter. Boundedpublicfooter/control text mayberetained. Source/fakes/exactnew
+preflight stillrequired; noRight/Tabguess/framework/nativeorcompletedDoneclaim.
