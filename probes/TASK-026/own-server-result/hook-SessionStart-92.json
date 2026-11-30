@@ -1,0 +1,53 @@
+{
+  "event": "SessionStart",
+  "pid": 92,
+  "ppid": 49,
+  "at_ns": 1796041946782692847,
+  "native_env_present": {
+    "ANTIGRAVITY_LS_ADDRESS": false,
+    "ANTIGRAVITY_CSRF_TOKEN": false,
+    "ANTIGRAVITY_CONVERSATION_ID": true,
+    "ANTIGRAVITY_SOURCE_METADATA": false,
+    "ANTIGRAVITY_AGENTAPI_EXE": false
+  },
+  "payload_keys": [
+    "artifactDirectoryPath",
+    "conversationId",
+    "cwd",
+    "hookEventName",
+    "lastUserInput",
+    "modelName",
+    "transcriptPath",
+    "workspacePaths"
+  ],
+  "origin_verified": true,
+  "conversation_id": "6c6c9cac-09ec-4480-899d-752eaa1a2d15",
+  "endpoint": {
+    "pid": 49,
+    "birth": 1796041945.1,
+    "port": 43623,
+    "native_log_and_listener_verified": true
+  },
+  "metadata": {
+    "attempted": true,
+    "timed_out": false,
+    "output_bound": false,
+    "exit": 1,
+    "stdout": {
+      "bytes": 156,
+      "sha256": "4581129d2cfeda5071f77d8ff49c08704fde2622334ab059714421000c0f051c",
+      "refusal_categories": [
+        "unavailable"
+      ]
+    },
+    "json_shape": {
+      "response": {},
+      "error": "string"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "refusal_categories": []
+    }
+  }
+}

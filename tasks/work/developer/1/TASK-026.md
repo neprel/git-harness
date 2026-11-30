@@ -1763,3 +1763,15 @@ protocol/serverabsence/impossibility claim. OneMain/nativeorderedUSER+assistant
 verified; duplicateknownaux refusal/RuntimeError/forced-9 remains overall1.
 Manager minimum usefulboundederror-text retention correction beforefurther
 scopedNative; no newloggingframework/endpointguess. ReviewerNative0/026incomplete.
+
+### Actual current endpoint native metadata refusal — developer/1
+
+ONEa3e1057a after848a12e consumed. [Findings](../../../../probes/TASK-026/own-server-results.md):
+Native49birth1796041945.1/actualUUID6c6c9cac..., ownlog+ownedlistener43623 verified;
+ONE readonlynativechild102 attemptsloopbackport, exit1/unavailable/stdout156Bhash/
+JSONerrorstring/no timeout/CSRFnotinvented. Exacterrornotretained/recoverable; do
+not infer TLS/token/unsupportedcause. LocalMain1 and NativeUSERassistant verified,
+knownauxnegative1 then repeatcaprefused =>controller1/forced-9. Fullaudit125496+
+offlinePASS/8rawledger/export0/rm0/absenceverified/5.433757s. Originalactualreview
+next. Manager minimalboundederror-textdiagnosticcorrection, no newinfra/Native
+current/retry.026incomplete/015held/018open/history/root preserved.
