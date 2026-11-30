@@ -6,6 +6,7 @@ Credentials come from that live configured process and never enter a descriptor.
 
 import contextlib
 import hashlib
+import http.client
 import ipaddress
 import json
 import os
@@ -13,8 +14,10 @@ import platform
 import re
 import selectors
 import signal
+import socket
 import subprocess
 import sys
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -27,11 +30,167 @@ from ...history import JSONValue
 from ...processes import ProcessIdentity
 from ...session import NativeSession, RuntimeOwner
 from .history import session_id
+from .wire import bytes_field, fields, integer_field, one, text_field
 
 PIN = "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64"
 SUPPORTED = sys.platform.startswith("linux") and platform.machine() in {"aarch64", "arm64"}
 LIMIT = 65536
 _process = psutil.Process
+_SERVICE = "/exa.language_server_pb.LanguageServerService/"
+_MODEL_CONFIG = "GetCascadeModelConfigData"
+_SEND = "SendUserCascadeMessage"
+_MAX_CONFIG = 1024 * 1024
+
+
+@dataclass(frozen=True)
+class ConfiguredSend:
+    started: bool
+    confirmed: bool = False
+
+
+def _catalog_config(raw, selected):
+    """Resolve only the current Native model ID; never read prior history."""
+    catalog = fields(raw)
+    if one(catalog, 6, 2, required=False) not in (None, b""):
+        raise ValueError("native model catalog reported an error")
+    matches = []
+    for number, kind, value in catalog:
+        if (number, kind) != (1, 2):
+            continue
+        entry = fields(value)
+        if one(entry, 21, 2, required=False) == selected.encode("utf-8"):
+            matches.append(entry)
+    if len(matches) != 1:
+        raise ValueError("current model is missing or ambiguous")
+    entry = matches[0]
+    if one(entry, 4, 0, required=False) not in (None, 0):
+        raise ValueError("current model is disabled")
+    choice = fields(one(entry, 2, 2))
+    model = one(choice, 1, 0, required=False)
+    if model is None or not 0 < model < 2**31 or one(choice, 2, 0, required=False) not in (None, 0):
+        raise ValueError("current native model enum is unavailable")
+    return bytes_field(1, integer_field(1, model) + text_field(28, selected))
+
+
+def _unary(host, port, credential, method, payload, budget):
+    """One owned Connect unary request. None body means no confirmed success."""
+    if method not in {_MODEL_CONFIG, _SEND}:
+        raise ValueError("unreviewed native method")
+    connection = http.client.HTTPConnection(host, port, timeout=budget.remaining())
+    timer, started = None, False
+    try:
+        connection.connect()
+        owned_socket = connection.sock
+
+        def expire():
+            # Reuse OpenCode's total-deadline pattern: per-read socket timeouts
+            # alone reset on slow header/body drips. This timer owns this socket.
+            with contextlib.suppress(OSError):
+                owned_socket.shutdown(socket.SHUT_RDWR)
+
+        timer = threading.Timer(budget.remaining(), expire)
+        timer.daemon = True
+        timer.start()
+        started = True
+        connection.request(
+            "POST",
+            _SERVICE + method,
+            body=payload,
+            headers={
+                "Content-Type": "application/proto",
+                "Accept": "application/proto",
+                "Accept-Encoding": "identity",
+                "Connect-Protocol-Version": "1",
+                "X-Codeium-Csrf-Token": credential,
+                "Connection": "close",
+            },
+        )
+        response = connection.getresponse()
+        if (
+            response.status != 200
+            or response.getheader("Content-Type", "").split(";", 1)[0] != "application/proto"
+            or response.getheader("Content-Encoding", "identity") != "identity"
+        ):
+            return started, None
+        body = response.read(_MAX_CONFIG + 1)
+        budget.remaining()
+        if len(body) > _MAX_CONFIG:
+            return started, None
+        return started, body
+    except (OSError, http.client.HTTPException, GitHarnessError, ValueError):
+        return started, None
+    finally:
+        if timer is not None:
+            timer.cancel()
+            timer.join()
+        connection.close()
+
+
+def send_configured(session, message, expected_owner, timeout):
+    """Normal TUI native request with CURRENT launch model; no inference/bootstrap."""
+    from . import runtime
+
+    started = False
+    try:
+        budget = Budget(timeout)
+        if (
+            not SUPPORTED
+            or session.harness != "antigravity"
+            or session.owner is None
+            or expected_owner != session.owner
+            or not isinstance(message, str)
+            or not message.strip()
+            or "\0" in message
+        ):
+            return ConfiguredSend(False)
+        session_id(session.session_id)
+        selected = runtime.selected_model(session, budget.remaining())
+        process = _process(session.owner.process.pid)
+        if not _same(process, session):
+            return ConfiguredSend(False)
+        environment = process.environ()
+        credential = environment.get("ANTIGRAVITY_CSRF_TOKEN")
+        if not credential:
+            return ConfiguredSend(False)
+        address = _address(process, session, Path(environment["HOME"]))
+        port = int(address.rsplit(":", 1)[1])
+        hosts = sorted(
+            {
+                row.laddr.ip
+                for row in process.net_connections(kind="inet")
+                if row.status == psutil.CONN_LISTEN
+                and row.laddr.port == port
+                and ipaddress.ip_address(row.laddr.ip).is_loopback
+            },
+            key=lambda value: (":" in value, value),
+        )
+        if not hosts:
+            return ConfiguredSend(False)
+        _, catalog = _unary(hosts[0], port, credential, _MODEL_CONFIG, b"", budget)
+        if catalog is None:
+            return ConfiguredSend(False)
+        config = _catalog_config(catalog, selected)
+        if runtime.selected_model(session, budget.remaining()) != selected:
+            return ConfiguredSend(False)
+        if not _same(process, session):
+            return ConfiguredSend(False)
+        payload = (
+            text_field(1, session.session_id)
+            + bytes_field(2, text_field(1, message))
+            + bytes_field(5, config)
+        )
+        started, response = _unary(hosts[0], port, credential, _SEND, payload, budget)
+        # The scoped LS response is empty. This is native method success, not
+        # the unrelated remote-proxy response or the old recipient/content echo.
+        if response != b"":
+            return ConfiguredSend(started)
+        if runtime.selected_model(session, budget.remaining()) != selected:
+            return ConfiguredSend(started)
+        if not _same(process, session):
+            return ConfiguredSend(started)
+        return ConfiguredSend(started, True)
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, psutil.Error, GitHarnessError):
+        return ConfiguredSend(started)
 
 
 @dataclass(frozen=True)

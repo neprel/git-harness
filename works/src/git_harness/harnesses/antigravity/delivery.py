@@ -10,6 +10,25 @@ from ..base import Capability, Unsupported
 from . import native
 
 
+def send_configured(request):
+    outcome = native.send_configured(
+        request.session, request.message, request.expected_owner, request.timeout
+    )
+    if not outcome.started:
+        return DeliveryResult(
+            DeliveryStatus.UNAVAILABLE, "Antigravity current native model is unverified", "native"
+        )
+    if outcome.confirmed:
+        return DeliveryResult(
+            DeliveryStatus.ACCEPTED,
+            "Antigravity current-model native request confirmed admission",
+            "native",
+        )
+    return DeliveryResult(
+        DeliveryStatus.UNCERTAIN, "Antigravity native admission is unconfirmed", "native"
+    )
+
+
 def send(request):
     if not native.SUPPORTED:
         return Unsupported(Capability.SEND, "Antigravity native platform is unverified")

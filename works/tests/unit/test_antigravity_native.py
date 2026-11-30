@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness.errors import GitHarnessError
 from git_harness.harnesses.antigravity import native
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner
@@ -272,3 +273,205 @@ def test_exited_leader_does_not_leave_pipe_holding_descendant_alive(tmp_path):
         if child_pid is not None:
             with contextlib.suppress(ProcessLookupError):
                 os.kill(child_pid, signal.SIGKILL)
+
+
+def catalog_entry(model_id, number, *, disabled=False, alias=False):
+    from git_harness.harnesses.antigravity.wire import bytes_field, integer_field, text_field
+
+    return bytes_field(
+        1,
+        text_field(21, model_id)
+        + bytes_field(2, integer_field(2 if alias else 1, number))
+        + integer_field(4, int(disabled)),
+    )
+
+
+def test_current_catalog_model_uses_selected_id_not_history_or_catalog_order():
+    from git_harness.harnesses.antigravity.wire import fields, one
+
+    catalog = catalog_entry("previous-model", 111) + catalog_entry("current-model", 777)
+    config = native._catalog_config(catalog, "current-model")
+    planner = fields(one(fields(config), 1, 2))
+    assert one(planner, 1, 0) == 777
+    assert one(planner, 28, 2) == b"current-model"
+
+
+@pytest.mark.parametrize(
+    "catalog",
+    [
+        b"",
+        catalog_entry("previous-model", 111),
+        catalog_entry("current-model", 777, disabled=True),
+        catalog_entry("current-model", 777, alias=True),
+        catalog_entry("current-model", 0),
+        catalog_entry("current-model", 777) * 2,
+    ],
+)
+def test_current_catalog_has_no_disabled_ambiguous_alias_or_old_model_fallback(catalog):
+    with pytest.raises((ValueError, GitHarnessError)):
+        native._catalog_config(catalog, "current-model")
+
+
+@pytest.fixture
+def selected_current(current, monkeypatch):
+    from git_harness.harnesses.antigravity import runtime
+
+    selected = ["current-model"]
+    monkeypatch.setattr(runtime, "selected_model", lambda *args: selected[0])
+    return current, selected
+
+
+def test_configured_send_uses_owned_current_catalog_and_exact_native_tui_request(
+    selected_current, monkeypatch
+):
+    from git_harness.harnesses.antigravity.wire import fields, one
+
+    (session, _, env, _, _), selected = selected_current
+    monkeypatch.setenv("HOME", "/different/caller")
+    monkeypatch.setenv("ANTIGRAVITY_CSRF_TOKEN", "WRONG_CALLER")
+    calls = []
+
+    def unary(host, port, credential, method, payload, budget):
+        calls.append((method, payload, budget))
+        assert (host, port, credential) == ("127.0.0.1", 12345, env["ANTIGRAVITY_CSRF_TOKEN"])
+        assert budget.remaining() > 0
+        if method == native._MODEL_CONFIG:
+            assert payload == b""
+            return True, catalog_entry("previous-model", 111) + catalog_entry(selected[0], 777)
+        return True, b""
+
+    monkeypatch.setattr(native, "_unary", unary)
+    message = "Привет\nλ🙂"
+    outcome = native.send_configured(session, message, session.owner, 1)
+    assert outcome == native.ConfiguredSend(True, True)
+    assert [x[0] for x in calls] == [native._MODEL_CONFIG, native._SEND]
+    assert calls[0][2] is calls[1][2]
+    request = fields(calls[1][1])
+    assert one(request, 1, 2).decode() == session.session_id
+    assert one(fields(one(request, 2, 2)), 1, 2).decode() == message
+    planner = fields(one(fields(one(request, 5, 2)), 1, 2))
+    assert one(planner, 1, 0) == 777
+    assert one(planner, 28, 2).decode() == selected[0]
+
+
+@pytest.mark.parametrize("change", ["catalog_error", "selection", "owner"])
+def test_catalog_failure_or_selection_change_is_definite_no_send(
+    selected_current, monkeypatch, change
+):
+    (session, process, _, _, _), selected = selected_current
+    calls = []
+
+    def unary(host, port, credential, method, payload, budget):
+        calls.append(method)
+        if change == "catalog_error":
+            return True, None
+        if change == "selection":
+            selected[0] = "changed-model"
+        if change == "owner":
+            process.create_time = lambda: 6
+        return True, catalog_entry("current-model", 777)
+
+    monkeypatch.setattr(native, "_unary", unary)
+    assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
+    assert calls == [native._MODEL_CONFIG]
+
+
+@pytest.mark.parametrize("change", ["missing_reply", "wrong_reply", "selection", "owner"])
+def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
+    selected_current, monkeypatch, change
+):
+    (session, process, _, _, _), selected = selected_current
+    calls = []
+
+    def unary(host, port, credential, method, payload, budget):
+        calls.append(method)
+        if method == native._MODEL_CONFIG:
+            return True, catalog_entry("current-model", 777)
+        if change == "selection":
+            selected[0] = "changed-model"
+        if change == "owner":
+            process.create_time = lambda: 6
+        return (
+            True,
+            None if change == "missing_reply" else b"\x08\x01" if change == "wrong_reply" else b"",
+        )
+
+    monkeypatch.setattr(native, "_unary", unary)
+    assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(True)
+    assert calls == [native._MODEL_CONFIG, native._SEND]
+
+
+@pytest.mark.parametrize("mode", ["success", "redirect", "slow_header", "slow_body"])
+def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(mode, monkeypatch):
+    import contextlib
+    import threading
+    import time
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    from git_harness.activation import Budget
+
+    observed = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            observed.append((self.path, body, self.headers.get("X-Codeium-Csrf-Token")))
+            if mode == "redirect":
+                self.send_response(302)
+                self.send_header("Location", "http://192.0.2.1/forbidden")
+                self.end_headers()
+                return
+            if mode.startswith("slow"):
+                header = (
+                    b"HTTP/1.1 200 OK\r\nContent-Type: application/proto\r\n"
+                    b"Content-Length: 100\r\n\r\n"
+                )
+                with contextlib.suppress(OSError):
+                    if mode == "slow_body":
+                        self.connection.sendall(header)
+                    for byte in header if mode == "slow_header" else b"x" * 100:
+                        self.connection.sendall(bytes([byte]))
+                        time.sleep(0.02)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/proto")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.daemon_threads = True
+    server.handle_error = lambda *args: None
+    thread = threading.Thread(target=lambda: server.serve_forever(poll_interval=0.01))
+    thread.start()
+    # HTTPConnection uses the literal owned endpoint, never proxy discovery.
+    monkeypatch.setenv("HTTP_PROXY", "http://192.0.2.1:1")
+    monkeypatch.setenv("http_proxy", "http://192.0.2.1:1")
+    before = time.monotonic()
+    try:
+        started, body = native._unary(
+            "127.0.0.1",
+            server.server_port,
+            "LOCAL_TEST_ONLY",
+            native._SEND,
+            b"native request",
+            Budget(0.08),
+        )
+        assert started and body == (b"" if mode == "success" else None)
+        assert time.monotonic() - before < 0.4
+        assert observed == [(native._SERVICE + native._SEND, b"native request", "LOCAL_TEST_ONLY")]
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(1)
+        assert not thread.is_alive()
+
+
+def test_catalog_error_does_not_silently_use_a_partial_or_cached_match():
+    from git_harness.harnesses.antigravity.wire import text_field
+
+    catalog = catalog_entry("current-model", 777) + text_field(6, "native catalog unavailable")
+    with pytest.raises(ValueError, match="catalog reported an error"):
+        native._catalog_config(catalog, "current-model")

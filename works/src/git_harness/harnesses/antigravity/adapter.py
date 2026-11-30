@@ -84,7 +84,7 @@ class Adapter:
                 "Antigravity native input is not currently verified",
                 "native",
             )
-        outcome = delivery.send(replace(request, timeout=budget.remaining()))
+        outcome = delivery.send_configured(replace(request, timeout=budget.remaining()))
         if outcome.status == DeliveryStatus.ACCEPTED:
             try:
                 after = runtime.current(request.session, budget.remaining())

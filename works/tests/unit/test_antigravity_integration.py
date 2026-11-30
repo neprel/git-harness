@@ -184,7 +184,7 @@ def test_after_possible_admission_changed_view_is_uncertain_without_retry(source
         runtime.observe({**source.payload, "conversation_id": OTHER, "session_id": OTHER})
         return DeliveryResult(DeliveryStatus.ACCEPTED, "exact echo", "native")
 
-    monkeypatch.setattr(delivery, "send", admitted)
+    monkeypatch.setattr(delivery, "send_configured", admitted)
     result = Adapter().send(SendRequest(session, "one attempt", 1, session.owner))
     assert result.status == DeliveryStatus.UNCERTAIN and calls == ["one attempt"]
 

@@ -76,3 +76,27 @@ def test_owner_mismatch_and_unsupported_platform_do_not_invoke(monkeypatch):
     assert (
         delivery.send(replace(REQUEST, expected_owner=other)).status == DeliveryStatus.UNAVAILABLE
     )
+
+
+@pytest.mark.parametrize(
+    "outcome,status",
+    [
+        (native.ConfiguredSend(False), DeliveryStatus.UNAVAILABLE),
+        (native.ConfiguredSend(True), DeliveryStatus.UNCERTAIN),
+        (native.ConfiguredSend(True, True), DeliveryStatus.ACCEPTED),
+    ],
+)
+def test_current_configured_native_send_distinguishes_pre_send_failure_and_admission(
+    monkeypatch, outcome, status
+):
+    calls = []
+
+    def configured(session, message, owner, timeout):
+        calls.append((session, message, owner, timeout))
+        return outcome
+
+    monkeypatch.setattr(native, "send_configured", configured)
+    request = REQUEST
+    result = delivery.send_configured(request)
+    assert result.status == status
+    assert len(calls) == 1
