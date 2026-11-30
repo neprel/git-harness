@@ -54,7 +54,7 @@ hash-match the reviewed evidence. Read initialized-results.md and selected
 summary-diff report; field readback agrees with independent observations above.
 Pending-submission note superseded; actual review complete. Independently
 compared ALL extra Native table/FTS rows across initial/candidate/final snapshots
-(not only schema): all10extra tables identical. Actual narrow native-index
+(not only schema): all8extra tables identical. Actual narrow native-index
 preservation is qualified; admission/provider/receiving failure remains.
 
 No metadata/reset/shutdown cause asserted, no further native execution granted.

@@ -40,7 +40,7 @@ manager binding are pending. ReviewerNative0.
 
 ## Corrected component and exact preflight verdict — reviewer/1
 
-PASS exacte cea5a3a8 (identifier cea5a3a8) for private inactive publication
+PASS exactcea5a3a8 for private inactive publication
 component/R1 and initialized preflight, without required correction. R1 closed:
 rollback deletes only matching original bytes+inode with no WAL/SHM/journal;
 changed bytes/sidecars remain. Existing unchanged-own cleanup, foreign cache,
