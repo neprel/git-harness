@@ -1643,3 +1643,17 @@ not impossibility/serverabsence/tokenmandatory claim. Enabledentry survives but
 managedhandover notobserved. Report concrete missingcontract throughmanager;
 no morebootstrapvariants/broadreverse/newservice/Native/API. Historypartialcode
 approved/separate/full1.5admission stillopen;026incomplete/015held/018open/rootintact.
+
+### Simplest native client against the observed own local server — manager/1
+
+The source assessment leaves a documentation gap, not proof of unavailable
+control. Prepare the minimum read-only native agentapi metadata check using the
+current disposable CLI's own logged local gRPC address, verified as belonging
+to that same live PID/birth, and its actual existing conversation ID. Using an
+observed current endpoint with the native client is not port guessing. Missing
+hook environment alone must not forbid this diagnostic check. Do not assume
+CSRF is mandatory; use normal native behavior and record a clean refusal if
+additional context is required. Do not invent tokens or use expired addresses.
+Keep private Linux/local mocks/no accounts, no new service or listener framework;
+reuse existing ownership evidence. Describe the smallest concrete plan for
+original review before native execution. No more sidecar bootstrap variants.
