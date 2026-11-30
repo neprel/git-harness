@@ -1839,3 +1839,17 @@ is source-backed likelyEOF cause, not packet/TLS/tokenrejectionproof. Server
 HTTP counterpart not yet source-confirmed plaintextgRPC/h2c route; no guessed
 port/protocolswitch/Native rerun/newservice. Report concrete normaltransport
 correction prerequisite to manager;026incomplete/015held/018open/rootintact.
+
+### Check the observed HTTP counterpart with the native client — manager/1
+
+Source confirms native agentapi uses insecure transport credentials; the prior
+endpoint was logged as HTTPS/gRPC. This is a concrete possible mismatch, not a
+proven handshake diagnosis. Prepare the same single read-only native metadata
+check against the current CLI's own separately logged HTTP endpoint, with the
+same live owner verification and real conversation ID. This is a bounded
+experiment on an observed local endpoint, not arbitrary port guessing. Do not
+require prior proof of its h2c/method support before this harmless observation;
+the native client can report success or a useful refusal. No alternate sequence,
+transport implementation, bridge or broad reverse engineering. Keep existing
+private mocks, one API attempt, useful diagnostics and original focused review
+before execution. No new owner decision is needed for test preparation.
