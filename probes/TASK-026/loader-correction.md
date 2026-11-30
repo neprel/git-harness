@@ -38,3 +38,36 @@ is activated by these portable results. Exact original review and manager finite
 binding are required. Native executions0; all QA containers removed. Root owner
 AGENTS/LICENSE edits unchanged. Previous failed cases remain unchanged; no
 corrected admission, sole-cause, public writer or full TASK-026 acceptance claim.
+
+## Independent final component and preflight verdict — reviewer/1
+
+PASS productdf77dab5/submission044deae6 without required correction. Fresh
+constructor version1 follows independently verified zero-version loader gate;
+reader remains unchanged and version0events/cursor/continuation regression
+passes. Distinct Unicode preview/title assertions match actual native field
+mapping. No opaque native state, extra cache, auxiliary data or public change.
+
+Independent99focused tests PASS/7.02s; Ruff source/tests/case checks+format PASS.
+Both441full-QA and467case hashes match current and exact committed044deae6
+manifests. New wheel/sdist hashes and106source bytes independently match;
+extracted wheel registry import/empty capabilities passes. Read final2955Mac/
+2955Linux full reports (including coverage) and29installed-check result,
+matching99Linux preparation and its controller import. Both actual QA containers
+independently absent. Earlier independent2952full baseline remains historical;
+corrected full suites here are developer evidence, verified as reports/bindings.
+
+PASS exact installed case044deae6/manifest
+6ff2ebc49ef4a3e7247be6fdbb16bafa97e3bdc06330032eb97c2c2c930c9392.
+Compared controller to reviewed initialized predecessor: only docstring/manifest
+name differ; driver changes artifact/new result paths and binding, no protocol
+or budget expansion. Normal no-model init->dead original owner->guarded product
+preservation/insertion->exactID second owner with actual Core/idle before
+message1/differentHOME/Main1/context/reply/read4/101/prefix/secondparentfullyIdle
+Stop. Same two sequentialTUIs/one45/60/85s/full audit/checked files/owned cleanup.
+
+Manager must bind this exact source/manifest to the finite case before execution.
+Once that successor conditional is recorded, it can activate ONE freshloader-
+result directly with no further reviewer ack/retry. Prior failed runs/scopes
+remain preserved/consumed; no retroactive sole-cause claim. ReviewerNative0;
+actual native admission/general public writer/recovery/reuse/lifecycle/full
+TASK026 remain open.

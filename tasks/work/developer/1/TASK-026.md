@@ -2886,3 +2886,15 @@ title/previewmappingfix justified, no solecause/correctedNativeadmissionclaim.
 Oldreadability/cursors remain/no opaqueauxstatecopy. Originaldeveloperprepares
 fix; component+meaningfulcase newreview/finitebinding beforeNative/Native0/
 priorFAILspreserved/full026incomplete.
+
+### Loader component and installed source preflight PASS — reviewer/1
+
+PASSdf77dab5/submission044deae6 [review](../../../../probes/TASK-026/loader-correction.md):
+freshversion1/v0readcursorcompatibility/distinctsummarymapping;99independent
+focused/Ruff/441+467hashes/106packagebytes/importPASS. Final2955Mac/Linux+29
+installedreportschecked/bothQAabsent. Exactcase
+6ff2ebc49ef4a3e7247be6fdbb16bafa97e3bdc06330032eb97c2c2c930c9392
+PASSwithoutcorrection/same finiteTWOTUI/no-modelinit/deadowner/productinsert/
+Core/message1/Main1/read4/101/prefix/fullyIdleStop/45-60-85/audit/cleanup.
+New exactmanagerbindingrequired; once recordedconditionalactivatesONEfreshcase
+direct/noextrareviewerack/noretry. Actualnext/Native0/full026incomplete.
