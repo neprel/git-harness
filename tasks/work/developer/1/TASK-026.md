@@ -543,6 +543,8 @@ exactpreflightreview stillneeded beforemanagernewexecution; reviewerNative0.
 
 ### Minimal public-button correction — developer/1, 2026-11-30
 
+Source6c0191c; fullTASK remains assigned/incomplete.
+
 [Preparation/evidence](../../../../probes/TASK-026/button-preparation.md) +
 [exact preflight](../../../../probes/TASK-026/button-preflight.md): smallhelper wrapper,
 exactpinliteralSave&Continue ONLYiffreshactualcontrolmatches/samecheckedfocus/

@@ -1,5 +1,7 @@
 # Minimal button-label correction preparation
 
+Source snapshot6c0191c.
+
 PREPARATION ONLY; Native0/no client copied/no product/dependency/shared guard
 change. Follow manager's instruction to stop further dead-end format-hash search.
 Pinned literal Save & Continue at108243566 remains a conditional source candidate,
