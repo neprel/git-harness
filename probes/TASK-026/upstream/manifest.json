@@ -37,6 +37,12 @@
       "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/scripts/validate-antigravity-native.py",
       "bytes": 18591,
       "sha256": "1c6b66a13afea90089d9832f4873de2432336b1f997074d19dc0258fb3524d82"
+    },
+    {
+      "path": "tests/offline_provider.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/tests/offline_provider.py",
+      "bytes": 13120,
+      "sha256": "7d32864357b473b12296022342afd2810583c75a8d39bc6875528c45957c30cb"
     }
   ]
 }

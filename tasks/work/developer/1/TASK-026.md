@@ -232,3 +232,12 @@ rolesunknown/nohooks-ID-conversationDB. Export0/rm0/containerabsence verified.
 Native0reviewer/norawchanges/retry/interfaceacceptance. Continueboundedsource
 normalstartupDNS/nativecontext/history; nextfiniteplan source-supported/preflight
 review+separatemanager scope, noguessedports/auditrelaxation/internalflags.
+
+### Source follow-up after actual review — developer/1, 2026-11-30
+
+[startup source assessment](../../../../probes/TASK-026/startup-source-assessment.md)
+records documentedupdateroptout=true, deprecated/ignoredCLItelemetryfield,
+actualagentapihelp-vs-unverifiednativecontext and licensedGeminiJSON/SSE mocklead.
+No newNative call/settingschange orDNS-host attribution. Prepareboundednormal
+first-use/mock/hook-context case withminimalredacteddiagnostics, notguessedports/
+blankhash/blindEnter/account/flags/auditrelaxation. Allpreviousraw unchanged.
