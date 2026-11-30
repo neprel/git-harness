@@ -2,6 +2,19 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 r3authorizedcb0a90d/cf1e2add ranNative1: bothnormalGEThealth1 succeed,
+normalconfirm-theme1 then fixture rejectsactualPOST/api/event_logging/v2/batch404.
+Boundedrejected-http.json capturespath; noquery/auth/body. Eval/policy/head/MAIN/
+TITLE0/CoreCLI-history0/model0. Bundleexported/containerremoved/forcedcleanuptrue;
+r3scopeconsumed/no retry. See probes/TASK-027/observation-r3-results.md. Manager/
+originalreviewer notified. Source-only eventhandling assessment permitted before
+anymatrixchange/newexactreview/newmanagerONEscope; noNativecurrentlyauthorized.
+Do notdisabletelemetry/normaltraffic (rolloutgate). Eligibility/delivery/isMeta/
+history/normalexit/finalizerunproved; directcleanupabsent/TASK027incomplete.
+Product837/wheel80d3/prior3bundles unchanged/rootLICENSE/AGENTS untouched.
+
+## Earlier accepted health preflight (historical)
+
 TASK027 originalreview returned e176c0a fixtureP1 legacyHEAD lackedHostguard,
 allowedauthoriginHEAD/. Minimumfix requiresAPIHost; realverifiedTLS regression
 APIHEAD200/head1 vsAUTHHEAD404/head0/unexpectedflag.29Mac+29exact-imageLinuxfake

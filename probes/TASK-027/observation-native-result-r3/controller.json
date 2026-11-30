@@ -1,0 +1,21 @@
+{
+  "kind": "observation",
+  "acceptance": false,
+  "native_tuis": 1,
+  "workers": 0,
+  "timers": 0,
+  "automatic_direct_cleanup": "not implemented",
+  "actions": [
+    {
+      "name": "confirm-theme",
+      "time_ns": 1796000733665211132,
+      "screen_sha256": "f3ac7fcc0e003c496a85d5c2222f535f6597399608aea90a49074d1708b27c49"
+    }
+  ],
+  "cli": [],
+  "history": {},
+  "native_launch_attempts": 1,
+  "result": "failed",
+  "error": "RuntimeError('fixed fixture rejected unexpected request')",
+  "forced_fixture_cleanup": true
+}
