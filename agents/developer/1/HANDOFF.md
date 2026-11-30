@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT setup-order PREPARATION — 2026-11-30
+
+Sourceonly managerauthorized4c47971 correction prepared; setup_probe/preflight/
+preparation/manifests.54Mac+54privateLinux fakes/Ruff/importPASS; Native0/noclient
+copied/prepcontainerremoved. Manifest73a2a4f5...46e16f5/117inputs. Normalrecognized
+stableconsentFIRST, cursorONLYcandidatecomposer; actualmiddotlowfooter; samebounds
+andnumericdiagnostics/fixedstage. ActualPythoncontroller/sharedcursor fakeboundary
+regressions. ExistingREST/layout stillcandidates/unknowngetsnoinput. Need exact
+originalreviewer preflight THENseparatemanager finite scope beforeanynewNative.
+Allold111/114sourcebindings+6/6/12raw unchanged; old4c47971failureunknownsite/-9
+kept, no guesseddiagnosis/guardrelax/Nativeauthority. Full026incomplete/015wait/
+018open/rootLICENSE-AGENTSpreserved. Do not repeatcompletedidentitybootstrap.
+
 ## CURRENT actual composer-first FAILED — 2026-11-30
 
 ONE0cde2337scope consumed: ready-result/6raw+hashes; ready-results.md authoritative.

@@ -407,3 +407,15 @@ results.md appended: cursor-beforeconsent plausibleSOURCElead only, notdiagnosis
 Minimalprep unchangedconsentfirst/composer-onlycursor/boundedstage metadata, no
 sharedguardrelax/model/layoutguess/Native retry. ReviewerNative0; exactpreflight
 +managerfinite scope required; no interface/support acceptance.
+
+### Setup-order correction prepared — developer/1, 2026-11-30
+
+[Correction/preparation](../../../../probes/TASK-026/setup-preparation.md) +
+[exact preflight](../../../../probes/TASK-026/setup-preflight.md):54Mac+54privateLinux
+fakes/Ruff/import/117bindings PASS, Native0/no client copied/prepcontainer removed.
+Normalstableconsentfirst; cursorONLYcandidatecomposer; actualretainedmiddotfooter;
+samegeometryguard withboundedstage/numericdiagnostics. ActualPythoncontroller+
+actualsharedcursormethod fake regressions pass; previousValueErrornotdiagnosed.
+Manifest73a2a4f51d09e3c8ca0f72d8ca0a251899a0822087d3bc898e5aa4fde46e16f5.
+Old111/114inputbindings/allraw unchanged. Originalreviewer exactpreflight and
+separate manager newfinite scope stillrequired before Native; no productchange.
