@@ -1,5 +1,24 @@
 # Git Harness manager handoff
 
+## Current Antigravity receiving milestone — 2026-12-01
+
+Actual19a0ef5f/configured-notice-result exits0: bare imported model-free
+history, no-model setup Low1320 then explicit receiving High1318, actual Core
+registration and installed different-HOME message, one fixed mock response
+with ordered prior context, product four-event readback/prefix/cursorv3 and
+current fullyIdle Stop. Native executor High confirmed. Independent actual
+review pending; fullTASK026 not accepted. Native forcedclose is cleanup only.
+Owner008413e2: model is NOT portable history; current receiving launch chooses
+it. Adapter uses actual current catalog/config with normal native send. No
+old history model/calibration/service is needed. Runtime hidden system restart
+notice omitted narrowly with loss; hidden external USER retained.
+Developer continues approved remaining public writer/Core recovery-reuse,
+configuration/lifecycle/busy/current-path/tmux acceptance. Ask for concise
+remaining-spec gaps, do not restart model investigation or invent features.
+Routine isolated Linux mock verification authorized9b39973a: no per-case
+manager-binding waits; independent product acceptance remains reviewer.
+TASK015 waits026;018/release remain open. Root owner dirty AGENTS/LICENSE stay.
+
 ## Latest Antigravity connection result — 2026-11-30
 
 Own-server-csrf actual native metadata call returns exit0, no refusal and
