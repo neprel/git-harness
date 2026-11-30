@@ -3803,3 +3803,15 @@ Main2/draft/later sameownerStop verified. RawDB+HOMEabsent/controllersemantic an
 codec-prefix facts qualified. All3distinctlayouts consumed/no replay; earlierraw
 FAILs preserved. ReviewerNative0/no publicconfig-run-prime/normalexit/full026/caps/
 crossroute acceptance or additional9b39973a gate.
+
+
+### Configuration-only capability staging accepted — reviewer/1
+
+Exactfa04f40f [review](../../../../probes/TASK-026/capability-staging-review.md):
+CONFIGURE-only/tested1.5.20 under existingLinuxARM predicate, unsupportedplatform
+empty; identityvars/othercaps/commoninterfaces unchanged. Docs scopeaccurate.
+Independent258Antigravity/config/interfaces PASS14.96s/Ruff/format264; separate
+syntheticflagreload validates both declarationbranches/Native0. Source staging
+accepted permanager/no circularEMPTY gate; finalLinux/package/publiccommand and
+foregroundoriginalreceipt/normalexit/full026 remainpending. No productedits or
+new9b39973a approval gate.

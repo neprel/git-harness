@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest config-only capability stagingfa04f40f source accepted:
+capability-staging-review.md. CONFIGURE/tested1.5.20 only underexistingLinuxARM;
+otherplatform/caps empty. Independent258tests14.96s/Ruff/format264/syntheticboth
+branchchecksPASS/Native0. Managerauthorizes individualverifiedcapstaging/no circular
+EMPTY blocker for publicconfig/run tests. FinalLinux/package/publiccommand proof
+and foregroundimmutableoriginalreceipt/normalexit remainpending. Developer
+foreground.py WIP left untouched; source/publicothercaps/full026 notaccepted.
+
 Latest finalnested2actual9344083e/source2641da4e accepted narrowly:
 local-settings-native-preservation-nested2-results.md.511inputs/9rawledger6d03cf14/
 full194083audit/absence/all0PASS8.496327s; configureHOMEexact/knownoriginal2objects+
