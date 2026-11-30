@@ -1010,3 +1010,13 @@ Native0/nobinarycopy/prepcontainergone. Manifestdd399e47/143inputs/all140prior/
 66raw intact. Originalexactreview then managerseparateONEscope; noNativeyet.
 
 Readback preparation sourcecf4c332/manifestdd399e47...193258.
+
+### Exact controlled first-use readback preflight accepted — reviewer/1
+
+PASScf4c332/95474e1 manifestdd399e47b5e01ff50349190f06b898cda5b7defa2b4f8ed002623c7c4d193258;
+[review](../../../../probes/TASK-026/readback-preparation.md): independent14/Ruff/
+143hashes pass, oldbindings+67raw intact/prepcontainerabsent. Emptyx2/ONEownpaste/
+NEWexactSEED/sameinitialrow-owner-header-mode-safeUI, postx0or29only, strictcolumn
+oracle separatefromcontrolledexperiment, realonce/separateCR/noretry preserved.
+No productattestation/logicalcaretproofprerequisite; sameaudit/API/history/bounds.
+ManagerseparateONEscope/freshreadback-result required; Native0reviewer/supportunknown.
