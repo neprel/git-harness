@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT controlled first-use READBACK PREPARATION — 2026-11-30
+
+Manager/reviewer authorizePREPonly ownfreshinit experiment: strictinitialemptyx2/
+onepaste/NEWexactwholeSEEDonsameinitialrow/owner/header-model/mode/safeUI thenONE
+CR. Privatewrapper allowsphysicalx0or29 afterownpaste only; recordstrictoraclefalse
+separate controlledscope. No logicalcaret/productterminalproof/sharedguardchange.
+readback_probe/preflight/preparation +14Mac/14Linux/Ruff/importPASS, Native0/no
+binarycopy/prepcontainergone. Manifestdd399e47...193258/143inputs retains140prior/
+66raw/rootownerfiles. Needoriginalexactreview thenmanagernewONEscope/freshreadback-
+result, NOcurrentNative/retry. Priorprompt-resultfunctionalFAIL/auditPASS/pasteonly
+remains.026incomplete/015held/018open.
+
 ## CURRENT actual prompt PASTE ONLY / COMPLETE AUDIT — 2026-11-30
 
 ONE889c82de consumed: prompt-result6raw+hashledger/prompt-results.md. Functional1/

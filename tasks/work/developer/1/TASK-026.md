@@ -998,3 +998,13 @@ audit/time/cleanup bounds remain. Focused changed tests/exact original preflight
 review precede manager execution; preparation alone authorizes no native launch.
 The documented interactive argv prompt is an alternative if it gives a simpler
 source-supported bootstrap without changing native consent or provider oracles.
+
+### Controlled first-use readback prepared — developer/1, 2026-11-30
+
+[Preparation](../../../../probes/TASK-026/readback-preparation.md)/exactpreflight:
+private ownemptyx2+onepaste+NEWexactseed/sameinitialrow/owner/mode/safeUI, physical
+x0or29 onlyafterownpaste; oldstrictoracle recordedseparately fromexperimental
+submission scope. Existing once/separateCR/MAIN/audit/cleanup unchanged, no product
+terminalattestation/sharedguard change.14Mac+14privateLinux/Ruff/importPASS,
+Native0/nobinarycopy/prepcontainergone. Manifestdd399e47/143inputs/all140prior/
+66raw intact. Originalexactreview then managerseparateONEscope; noNativeyet.
