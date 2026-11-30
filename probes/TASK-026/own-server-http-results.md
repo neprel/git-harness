@@ -37,3 +37,8 @@ configuration inspection for its actual synthetic localserver token, not account
 credentials or userinstances. Do not invent/export its value or add an auth store/
 framework/service/sidecar. Prepare the smallest normal provisioning followup for
 original review before new Native.026incomplete/015held/018open/history/root intact.
+
+Independent reviewer/1 qualification is in
+[own-server-http-review.md](own-server-http-review.md), commit158d7d8.
+Submitted2a65290 matches the independently checked raw result and limits;
+no repeated Native call or full TASK-026 acceptance is implied.
