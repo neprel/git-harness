@@ -53,3 +53,35 @@ busy/Unicode Native delivery, offline WAL fix and all previous raw failures.
 Native import/context/101-WAL product witness/current-ID switch/Core integration/
 partial draft/End/full adapter remain open.026incomplete/015held/018open/root
 owner LICENSE/AGENTS edits untouched.
+
+## Independent DB-only cold-selection actual review — reviewer/1
+
+Qualifiedc66f9f9c evidence accepted; wholeprobeFAIL1/current selection unobserved.
+Independent182 retained raw ledger hashes intact, full1,373,737byte address-audit/
+completion PASS, normal controller1/freshreport/newline/below16MiB. Export0/remove0
+and independent inspect confirm223114a1...2aa6ecb absent;47.900001s. ReviewerNative0.
+
+Retained generated candidate49152bytes and two-event canonicalJSONL match their
+reported original hashes. Independent product baseline decode returns expected
+priorUSER/assistant, header0101 and exact recordedv2cursor. These are constructor
+bytes, not proof Native loaded them. Runtime DB was not re-read after startup.
+
+Actual49/birth1796051823.58 exact-ID launch produces five configured statusline
+callbacks/directPPID49, version1.5.20/cwd/aliases/initializing-authenticating-idle
+fields. Every observed conversation/sessionID is empty. UUID validation fails
+before origin_verified, so do not call them verified current-conversation receipts.
+They do substantiate this pinned CLI executing the native status command with
+those fields. No nonempty-ID switch/lifecycle authority is established.
+
+No API/model/title/hook/receiving turn; empty-ID guard correctly refuses send.
+Forced-9 is cleanup, not normalEnd. Final selection facts show21column native
+summary table/count0 and absent proto cache, useful schema evidence rather than
+proof of required cache format. Early legacy App path/model errors do not prove
+causation. No corruption/global exact-ID impossibility inference is justified.
+
+Minimum next source work is applicable MIT complete selection metadata/proto/
+cache adaptation against observed1.5schema, preserving fresh exclusive writes
+and original source. Neither blind legacy overwrite nor another unreviewed
+launch follows. Native coldload/priorcontext/101-WAL product witness/Core writer
+admission remain open. No retry/capability/fullTASKacceptance;026incomplete/
+015held/018open/prior busy+Unicode/source qualifications preserved.

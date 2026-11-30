@@ -2402,3 +2402,15 @@ cold-resume errors and candidate after-read facts in the next meaningful gate.
 Do not claim DB constructor roundtrip as native admission. Original focused
 review precedes another exact finite run. Continue minimal actual adapter/
 registration/config integration rather than probes indefinitely.
+
+### DB-only cold resume actual independently reviewed — reviewer/1
+
+Qualifiedc66f9f9c [review](../../../../probes/TASK-026/resume-results.md):182rawhashes/
+full1373737audit+completionPASS/containerabsent/Native0. Candidate+canonicaloriginal
+hashes/baselinecodec2events/header0101/v2cursor independentlyPASS, notnativeload.
+Fiveconfiguredstatuscallbacks ppid49/version/cwd/aliases/states butIDsALLempty/
+UUIDoriginnotverified; API/model/hooks/title0/correctguard/forced-9/wholeFAIL1.
+Observedsummary21columns/count0/cacheabsent usefulsourcefacts, nocause/corruption/
+impossibilityclaim. Next minimumMITcomplete-selectionmetadata/proto/cache source
+adaptation/freshexclusivewrites, no blindlegacyoverwrite/retry/newNative;
+101nativecodec/import/Core/lifecycle/whole026stillopen.
