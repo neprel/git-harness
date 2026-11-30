@@ -2509,3 +2509,15 @@ checking they contain no credentials or actual user data; do not suppress all
 useful metadata merely because it is native. Never export account/config/token
 values. No generic new recorder/framework. Original focused review precedes a
 new finite native execution binding. Continue approved product implementation.
+
+### Indexed actual observation qualified — reviewer/1
+
+[Independent review](../../../../probes/TASK-026/indexed-review.md):10rawhashes/
+ledger59d09ebb/full1435212audit+completionPASS/actualcontainerabsent/48.678481s.
+Original3files/canonical2/productcodec/prefixcursorPASS; candidateDB unchanged/
+cachehashsame/summary21cols-count1, notruntime summaryvalue equality/native load.
+PRODUCTstatus actualPID69/idle/capturedpaths butIDEMPTY/originalstatusvisible;
+Core/API/Send/model/title/hooks0/wholeFAIL1/forced-9/notEnd. No cause inferred.
+Reviewboundrawhashes whiledeveloperresultcommitpending; no peer evidence edits.
+Consumedcase/no retry; managere139d43f comparison/reference scope followsseparate
+new exactreview+finitebinding. ReviewerNative0/whole026remainsopen.
