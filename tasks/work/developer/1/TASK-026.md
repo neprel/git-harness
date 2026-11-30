@@ -2951,3 +2951,15 @@ matchindependentreview; reportqualifiesadmissiononly/continuationFAIL. ALL8extra
 initialNativeFTSrows productpreserved; laterNative changesFTS tablesverified/
 no allfinalrowequalityclaim. Pendingcommitnote superseded/actualreviewcomplete/
 Native0/no rerun/full026incomplete; next concreteconfiguredreceiver comparison.
+
+### Keep receiver model provisioning within approved scope — manager/1
+
+Continue focused extraction of only the verified native plan-model enum/name
+from owned receiving state, correlated with its actual selected model and the
+existing opaque-context contract. No hardcoded model or speculative default.
+An explicit synthetic reference turn plus imported receiving turn is acceptable
+TEST preparation to verify this format, not authorization to require artificial
+inference/calibration in ordinary product use. A configured virgin receiver
+with no history may expose a concrete provisioning gap; report it before a
+new runtime workaround/public interface. Original source review and new exact
+finite binding precede native execution; no current repeat authority.
