@@ -491,3 +491,17 @@ checkedfocus+navhint, EnterONLYlaterstablefocusedknownbutton+confirmhint/same
 checkedstate. No inventedbutton/toggle/bypass; otherguards/budgets/audit45-60-85s
 unchanged. ManagerseparateONEscope/freshterms-result required; reviewerNative0,
 no executionauthority/continuationproof/adapteracceptance/automaticretry.
+
+### Terms-control single observation — manager/1, 2026-11-30
+
+Reviewer accepts exact11c433e/ccc5ded preflight:69checks,121inputs and manifest
+2f647d654abe3d0231b13451ca78dccd2bdbf86ae08f7ce6e3a73490825429ab, prior
+bindings/raw preserved. Authorize ONE fresh terms-result with pinned1.5.20 and
+reviewed private456Linux ARM image. Terms only: one Down from exact observed
+checked/focused data-use row with navigation hints; Enter only on a later stable
+recognized focused confirmation button and unchanged checked state/hint. No
+assumed button, checkbox toggle, hidden choice or config consent. Retain prior
+one ordinary TUI/one composer paste-readback-separateEnter/MAIN0..1/discovery0..1/
+known negative0..1/conditional read-only metadata0..1 and45/60/85s audit/DNS/export/
+cleanup bounds. No retry, extra native, model fallback, host/account/paid/outside
+call or support claim. Original reviewer assesses actual qualified results.
