@@ -1206,3 +1206,14 @@ concretenativecontinuation/prerequisites incodecheckpoint, no currentNative scop
 RootLICENSE/AGENTS preserved;026incomplete/015held/018open.
 
 Source/private-code checkpointdeb77bb; exactfrozenhistory-code-manifest09b592a6...518ccf.
+
+### Owner requests a second documentation and simplicity check — manager/1
+
+Before choosing further agentapi integration, developer and original reviewer
+independently reread current official Sidecars, CLI reference, hooks and Remote
+Control documentation. Check normal setup/activation and App-versus-CLI
+applicability; do not infer impossibility from missing hook environment alone.
+Prefer a documented existing-TUI connection over additional infrastructure.
+Record concise conclusions and official links in existing source findings; no
+new process/artifact. Approved history implementation continues. Read-only
+documentation/source verification does not authorize another native launch.
