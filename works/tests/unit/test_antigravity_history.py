@@ -143,6 +143,85 @@ def test_private_response_fields_are_counted_not_portable_text():
     assert "PRIVATE_THINKING" not in repr(snapshot)
 
 
+def external_input(system, index=0, raw=None):
+    # Reconstructed from pinned descriptors, NOT retained native SEND body bytes.
+    envelope = wire.integer_field(1, 101) + wire.integer_field(4, 3)
+    envelope += wire.bytes_field(114, system)
+    return edited(
+        candidate() if raw is None else raw,
+        "UPDATE steps SET step_type=101,step_payload=? WHERE idx=?",
+        (envelope, index),
+    )
+
+
+def test_external_input_text_preserves_unicode_envelope_and_native_provenance():
+    text = '{"from":"sender/1","message":"Привет\\nλ🙂"}'
+    agent = wire.text_field(4, text) + wire.text_field(3, "native-sender")
+    agent += wire.integer_field(11, 1)
+    system = wire.text_field(1, "PRIVATE_SYSTEM_WRAPPER") + wire.bytes_field(4, agent)
+    raw = external_input(system)
+    snapshot = history.decode(raw, SID)
+    message = snapshot.events[0]
+    assert (message.role, message.content.text) == (Role.USER, text)
+    assert message.provenance == Provenance("antigravity", SID, 0, f"{TRAJECTORY}:0")
+    assert "PRIVATE_SYSTEM_WRAPPER" not in repr(snapshot)
+    counts = {loss.reason: loss.count for loss in snapshot.losses}
+    assert counts["antigravity.omitted_system_message_fields"] == 1
+    assert counts["antigravity.omitted_agent_message_fields"] == 2
+    assert history.decode(raw, SID, snapshot.cursor).losses == ()
+    # Identical content at another native index remains a distinct portable event.
+    repeated = external_input(system, index=1, raw=raw)
+    events = history.decode(repeated, SID).events
+    assert events[0].content == events[1].content and events[0].event_id != events[1].event_id
+
+
+@pytest.mark.parametrize(
+    "system",
+    [
+        wire.text_field(1, "PRIVATE_SYSTEM_ONLY"),
+        wire.bytes_field(4, wire.bytes_field(9, b"PRIVATE_EMBEDDED_STEP")),
+        wire.bytes_field(4, wire.text_field(3, "PRIVATE_SENDER_ONLY")),
+    ],
+)
+def test_system_only_or_embedded_step_is_omitted_with_loss(system):
+    snapshot = history.decode(external_input(system), SID)
+    assert len(snapshot.events) == 1 and snapshot.cursor.record_count == 2
+    assert snapshot.events[0].role == Role.ASSISTANT
+    assert "PRIVATE" not in repr(snapshot)
+    assert any(x.reason == "antigravity.missing_message_text" for x in snapshot.losses)
+
+
+@pytest.mark.parametrize(
+    "system",
+    [
+        wire.bytes_field(4, wire.text_field(4, "a") + wire.text_field(4, "b")),
+        wire.bytes_field(4, wire.text_field(4, "a") + wire.bytes_field(9, b"step")),
+        wire.bytes_field(4, b"") + wire.bytes_field(4, b""),
+        wire.integer_field(4, 1),
+        wire.bytes_field(4, wire.integer_field(4, 1)),
+        wire.bytes_field(4, wire.bytes_field(4, b"\xff")),
+    ],
+)
+def test_external_input_ambiguous_wrong_wire_or_invalid_utf8_is_conflict(system):
+    with pytest.raises(HistoryConflict):
+        history.decode(external_input(system), SID)
+
+
+def test_external_input_append_cursor_and_old_omission_cursor_refusal():
+    from dataclasses import replace
+
+    raw = external_input(wire.bytes_field(4, wire.text_field(4, "external")))
+    prefix = edited(raw, "DELETE FROM steps WHERE idx=1")
+    cursor = history.decode(prefix, SID).cursor
+    assert history.decode(raw, SID, cursor).events[0].role == Role.ASSISTANT
+    old = replace(cursor, format_version="antigravity-1.5.20-sqlite-step-prefix-v1")
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        history.decode(raw, SID, old)
+    changed = external_input(wire.bytes_field(4, wire.text_field(4, "changed")), raw=raw)
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        history.decode(changed, SID, cursor)
+
+
 @pytest.mark.parametrize(
     "raw", [b"\x08\x80\x00", b"\x0a\x05x", b"\x00", b"\x0b", b"\x08" + b"\xff" * 9 + b"\x02"]
 )

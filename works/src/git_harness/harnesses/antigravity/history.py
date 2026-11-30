@@ -32,7 +32,9 @@ from ...history import (
 from .wire import bytes_field, fields, integer_field, one, text_field
 
 VERSION = "1.5.20"
-FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v1"
+# v1 checkpointed external input101 as unsupported. Reject those cursors so a
+# caller cannot silently retain the old omission after upgrading this reader.
+FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v2"
 MAX_DATABASE = 256 * 1024 * 1024
 MAX_STEPS = 100_000
 
@@ -112,6 +114,29 @@ def _losses(counts):
     return tuple(LossCounter(reason, count) for reason, count in sorted(counts.items()) if count)
 
 
+def _external_text(payload, losses):
+    """Read AgentMessage.content, never the SystemMessage's system/context text.
+
+    Field identities come from the pinned ELF descriptors; the earlier native
+    SEND established101/114 and receiving USER semantics, not retained body bytes.
+    """
+    agent = one(payload, 4, 2, required=False)
+    losses["antigravity.omitted_system_message_fields"] += sum(
+        number != 4 for number, _, _ in payload
+    )
+    if agent is None:
+        return None
+    message = fields(agent)
+    text = one(message, 4, 2, required=False)
+    embedded_step = one(message, 9, 2, required=False)
+    if text is not None and embedded_step is not None:
+        raise HistoryConflict("Antigravity agent message oneof is ambiguous")
+    losses["antigravity.omitted_agent_message_fields"] += sum(
+        number != 4 for number, _, _ in message
+    )
+    return text
+
+
 def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> Snapshot:
     """Decode a caller-owned immutable SQLite backup; never open a native profile."""
     session_id(native_id)
@@ -175,22 +200,28 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
             losses["antigravity.omitted_native_metadata"] += sum(
                 value is not None for value in row[4:9]
             )
-        if row[1] not in (14, 15):
+        if row[1] not in (14, 15, 101):
             if index >= start:
                 losses["antigravity.unsupported_step"] += 1
             continue
         outer = fields(row[9])
         if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
-        payload = fields(one(outer, 19 if row[1] == 14 else 20, 2))
-        raw_text = one(payload, 2 if row[1] == 14 else 1, 2, required=False)
+        payload = fields(one(outer, {14: 19, 15: 20, 101: 114}[row[1]], 2))
+        # Validate all completed known records, including the checkpointed prefix.
+        message_losses = Counter()
+        if row[1] == 101:
+            raw_text = _external_text(payload, message_losses)
+        else:
+            allowed = 2 if row[1] == 14 else 1
+            raw_text = one(payload, allowed, 2, required=False)
+            message_losses["antigravity.omitted_message_fields"] += sum(
+                number != allowed for number, _, _ in payload
+            )
         if index < start:
             continue
         # Unknown message fields are counted, never flattened into portable text.
-        allowed = 2 if row[1] == 14 else 1
-        losses["antigravity.omitted_message_fields"] += sum(
-            number != allowed for number, _, _ in payload
-        )
+        losses.update(message_losses)
         if raw_text is None:
             losses["antigravity.missing_message_text"] += 1
             continue
@@ -204,7 +235,7 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
             provenance,
             EventKind.MESSAGE,
             MessageContent(text),
-            Role.USER if row[1] == 14 else Role.ASSISTANT,
+            Role.ASSISTANT if row[1] == 15 else Role.USER,
         )
         encode_event(event)
         events.append(event)

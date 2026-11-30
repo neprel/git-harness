@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest private codec checkpoint — developer/1
+
+[Incoming101 reader](../../../../probes/TASK-026/incoming-codec-findings.md):
+pinned descriptor114->SystemMessage.agent4->AgentMessage.content4 confirmed
+source-only; portable USER/provenance/losses/oneof conflict checks implemented.
+Cursorv2 rejects old omitted101 checkpoints.53focused Mac/Linux/Ruff/build/exact
+wheel-sdist checks pass/Native0/QAremoved. Reconstructed tests, not decoding the
+old hash-only329byte body. Original reviewer source assessment next; no native
+replay/capability/task completion. Full adapter/remaining actual gates continue.
+
 ## Authorization and objective
 
 Owner approved CHANGE-010 implementation2026-11-30 and prioritized Antigravity

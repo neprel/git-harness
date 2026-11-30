@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT private101 history codec SOURCE READY — 2026-11-30
+
+incoming-codec-findings.md/schema-proof: pinnedStep114->SystemMessage4->AgentMessage4
+confirmed;101enumSYSTEM_MESSAGE. ReaderUSER/provenance/separateomissioncounts,
+no systemmessage1flatten/embeddedstep9unsupported/oneofconflict. Cursorv2 refuses
+oldv1omissioncheckpoint.53Mac+53Linux/Ruff/build/exactwheel-sdist-source/importPASS,
+manifest07c7eb4c/182inputs/Native0/QAremoved. OldSEND329BbodyhashONLY, reconstructed
+tests doNOTproveactualoldbodydecode. Sourceoriginalreview next; noNative/retry/
+detector-onlyrun/publiccaps. Fullminimaladapter+remaininggates continues/026open/
+015held/018open/rootLICENSE-AGENTS ownereditsuntouched. NativeSENDactual0e29d8a/
+review02405cd/fa68e60d remainsqualified withwholeprobeFAIL/auxcap/forced-9 retained.
+
 ## CURRENT Native SEND ACK0 / sameTUI secondturn / inputTYPE101 — 2026-11-30
 
 ONEcaaa70e1 after55c1a5f consumed. send-results.md/9rawledger:
