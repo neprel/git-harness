@@ -5,6 +5,7 @@ import json
 import os
 import re
 import resource
+import secrets
 import shlex
 import sys
 import time
@@ -57,14 +58,16 @@ def controller():
         AGY_CLI_DISABLE_AUTO_UPDATE="true",
         GEMINI_API_KEY=KEY,
     )
-    assert not any(
-        key in environment
-        for key in ("TMUX", "TMUX_PANE", "ANTIGRAVITY_LS_ADDRESS", "ANTIGRAVITY_CSRF_TOKEN")
-    )
+    token = secrets.token_urlsafe(32)
+    environment["ANTIGRAVITY_SERVER_CSRF_TOKEN"] = token
+    environment["ANTIGRAVITY_CSRF_TOKEN"] = token
+    assert not any(key in environment for key in ("TMUX", "TMUX_PANE", "ANTIGRAVITY_LS_ADDRESS"))
     view, latest = None, ""
     report = {
         "stage": "setup",
         "acceptance": False,
+        "normal_server_token_configured": True,
+        "client_token_same_source": True,
         "actions": [],
         "frames": [],
         "terminal_protocol_replies": [],
@@ -242,7 +245,7 @@ def capsule():
     sys.path.insert(0, "/workspace/works")
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
-    manifest = json.loads(Path(__file__).with_name("own-server-http-manifest.json").read_text())
+    manifest = json.loads(Path(__file__).with_name("own-server-csrf-manifest.json").read_text())
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
     enable_loopback()

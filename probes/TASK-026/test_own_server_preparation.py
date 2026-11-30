@@ -162,7 +162,7 @@ def test_capsule_retains_native_refusal_and_controller_failure(
     monkeypatch.setattr(probe, "guard", lambda: None)
     monkeypatch.setattr(probe.resource, "setrlimit", lambda *a: None)
     monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
-    (tmp_path / "own-server-http-manifest.json").write_text(json.dumps({"inputs": {}}))
+    (tmp_path / "own-server-csrf-manifest.json").write_text(json.dumps({"inputs": {}}))
     calls = []
 
     def audited(argv, **kwargs):
@@ -229,3 +229,64 @@ def test_reported_https_port_is_not_adopted_as_http_counterpart(hook, monkeypatc
     )
     with pytest.raises(ValueError):
         hook.logged_endpoint()
+
+
+def test_actual_controller_configures_one_native_server_client_token_without_file_store(
+    monkeypatch, tmp_path
+):
+    from contextlib import contextmanager
+
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[2] / "works"))
+    monkeypatch.syspath_prepend(str(Path(__file__).parent))
+    probe = importlib.import_module("own_server_probe")
+    monkeypatch.setattr(probe, "ROOT", tmp_path / "profile")
+    output = tmp_path / "out"
+    output.mkdir()
+    monkeypatch.setattr(probe, "OUTPUT", output)
+    monkeypatch.setattr(probe, "guard", lambda: None)
+    monkeypatch.setattr(probe.resource, "setrlimit", lambda *a: None)
+    secret = "PRIVATE_CONFIGURED_LOCAL_VALUE"
+    generated = []
+
+    def generate(size):
+        generated.append(size)
+        return secret
+
+    monkeypatch.setattr(probe.secrets, "token_urlsafe", generate)
+    calls = []
+
+    class View:
+        status, pid, birth = 0, 100, 5
+
+        def __init__(self, argv, env, cwd):
+            calls.append(argv)
+            assert env["ANTIGRAVITY_SERVER_CSRF_TOKEN"] == secret
+            assert env["ANTIGRAVITY_CSRF_TOKEN"] == secret
+            assert "ANTIGRAVITY_LS_ADDRESS" not in env
+            assert not any(key.startswith("XDG_") for key in env)
+
+        def close(self):
+            return False
+
+    @contextmanager
+    def fixture():
+        yield SimpleNamespace(
+            server_port=1, main=0, discovery=0, requests=[], rejected=[], negative=[]
+        )
+
+    monkeypatch.setitem(
+        probe.sys.modules, "tests.native.claude.channel_controller", SimpleNamespace(View=View)
+    )
+    monkeypatch.setitem(
+        probe.sys.modules,
+        "ready_fixture",
+        SimpleNamespace(
+            KEY="local-dummy", REPLY="local-reply", SELECTOR="local-model", fixture=fixture
+        ),
+    )
+    assert probe.controller() == 1  # no model/API happened in this stand-in.
+    assert generated == [32] and len(calls) == 1
+    assert secret not in (output / "terms.json").read_text()
+    for path in probe.ROOT.rglob("*"):
+        if path.is_file():
+            assert secret.encode() not in path.read_bytes()

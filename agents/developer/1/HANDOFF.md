@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT normal SERVER/client CSRF SOURCE READY — 2026-11-30
+
+Managerapproves source-native SERVER_CSRF config +sameclientCSRF atdisposable
+startup, onegeneratedprivate token_urlsafe(32)/memoryonly/no tokenfile/store/
+export/bypass/account. SourceResolveCsrfTokensFromEnv TrimSpace fillsEMPTYconfig,
+Unsetenv; ordinaryCLI main891/server2848 calls. inspect_csrf_provisioning.go/
+csrf-provisioning-proof.json84Bsparse/hashguardELF-onlyNative0. Runtimeacceptance
+UNVERIFIED, keeprefusalifignored/existingsetting.17Mac+17Linux/Ruff/172hash+166prior
+PASS/QAremoved/Native0, actualcontroller standin envsamevalue/generateonce/no file.
+Manifestown-server-csrf e3603d759dfd95518e33394227b987d7251fd5effb068618057ded9fd87496a9;
+freshown-server-csrf-result. SameoneTUI/Main0..1/actualUUID/ownloggedHTTP/API1/
+1.5s64KiB/45-60-85/error4096/oldauxcap/fullaudit. Originalexactreview thenmanager
+finite scope beforeNative. Prior2a65290 qualified158d7d8 correctHTTP/RPCauthmissing
+CSRF/overall1 preserved.026incomplete/015held/018open/history/rootLICENSE intact.
+
 ## CURRENT HTTP reaches native auth; actual CSRF needed — 2026-11-30
 
 ONEdf90d248 after735fec3 consumed. own-server-http-results.md/8rawledger:

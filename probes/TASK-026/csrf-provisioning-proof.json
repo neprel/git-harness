@@ -1,0 +1,72 @@
+{
+  "callsites": [
+    {
+      "caller": "main.main",
+      "callsite": "0xacd9190",
+      "file": "third_party/jetski/cmd/cli/main.go",
+      "line": 891
+    },
+    {
+      "caller": "google3/third_party/jetski/language_server/language_server.CreateLanguageServerAndServe",
+      "callsite": "0xa5de538",
+      "file": "third_party/jetski/language_server/server.go",
+      "line": 2848
+    }
+  ],
+  "environment_setting": "ANTIGRAVITY_SERVER_CSRF_TOKEN",
+  "kind": "native_server_csrf_configuration_source_only",
+  "native_executions": 0,
+  "references": [
+    {
+      "elf_function": "0xa5e9b00",
+      "file": "third_party/jetski/language_server/server.go",
+      "line": 4726,
+      "name": "google3/third_party/jetski/language_server/language_server.ResolveCsrfTokensFromEnv"
+    },
+    {
+      "elf_function": "0x76995c0",
+      "file": "third_party/go/gc/src/os/env.go",
+      "line": 101,
+      "name": "os.Getenv"
+    },
+    {
+      "elf_function": "0x76c6810",
+      "file": "third_party/go/gc/src/strings/strings.go",
+      "line": 1114,
+      "name": "strings.TrimSpace"
+    },
+    {
+      "elf_function": "0x7634d10",
+      "file": "third_party/go/gc/src/syscall/env_unix.go",
+      "line": 52,
+      "name": "syscall.Unsetenv"
+    }
+  ],
+  "text_base": "0x75920c0",
+  "windows": [
+    {
+      "bytes": 36,
+      "elf_start": "0xa5e9b1c",
+      "hex": "e011feb000a82a91a10380d2a6be429739734397810100b4e21740f943b040f9230100b5",
+      "sha256": "ff2410ee1442f60346da5ee85ceae69d6cc557f920437920fd33da8ebb34761d"
+    },
+    {
+      "bytes": 20,
+      "elf_start": "0xa5e9b60",
+      "hex": "1f2003d5e011feb000a82a91a10380d2682c4197",
+      "sha256": "5d2fe5f5c1339ae02816d4946d13e4baea2c82caec465f9185efd9f0a7691447"
+    },
+    {
+      "bytes": 12,
+      "elf_start": "0xacd9188",
+      "hex": "204e01d000802e915c42e497",
+      "sha256": "14017c23b3e7a533bfbb570263db4736f9375d5cfb8d10c2f4bc335d50d444a9"
+    },
+    {
+      "bytes": 16,
+      "elf_start": "0xa5de52c",
+      "hex": "01244d391bea02d0614f1139722d0094",
+      "sha256": "1b9a7f420374bcc3a92a612a304c7d7c308264a4fa818afe8256abe372345f5e"
+    }
+  ]
+}

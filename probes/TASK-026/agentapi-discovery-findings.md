@@ -376,3 +376,27 @@ no port sequence/custom transport/bridge/service/source expansion. Exact focused
 preflight and finite execution scope still precede Native. Earlier source warning
 about unproved HTTP gRPC support remains a limit on claiming success, not a ban on
 this manager-directed experiment.026incomplete/015held/018open.
+
+## Normal native local-server token provisioning lead
+
+Pinned ResolveCsrfTokensFromEnv0xa5e9b00..0xa5e9ba0 (server.go4726) reads the
+literal ANTIGRAVITY_SERVER_CSRF_TOKEN at0x6826aaa/29 through os.Getenv, calls
+strings.TrimSpace, and fills the native config string at offsets0x158/0x160 ONLY
+if input is nonempty and config field is empty; then syscall.Unsetenv removes
+that SERVER variable. This is native configuration, not server-token guessing.
+Direct callsites are ordinary cmd/cli main.go891 at0xacd9190 and language-server
+CreateLanguageServerAndServe/server.go2848 at0xa5de538. The latter/ordinary CLI
+wiring is present in the exact pinned binary. Runtime acceptance is not yet tested.
+
+The smallest configuration experiment can generate ONE private random local test
+value before startup and supply it through this verified native SERVER setting;
+supply that SAME configured value through native agentapi's client CSRF env in
+the same disposable launch environment. Native consumes/unsets SERVER env while
+client CSRF is available to its hook; observed own HTTPaddress remains derived
+at SessionStart, not preset. No token file/store/framework/account/userinstance,
+no extracted secret value or export, no disabled auth/empty-token bypass. If the
+native config field was already nonempty or handoff did not take effect, record
+the normal refusal, never replace/guess the actual server token. This is a
+proposed normal provisioning check, not an assertion we recovered the earlier
+expired server's random token. Needs exact preparation/review/manager finite
+scope before Native; current missing-CSRF actual remains failure/qualified.

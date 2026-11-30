@@ -189,3 +189,34 @@ identity/refusal review, not full adapter admission. No public capability change
 
 Ready for manager exact finite ONE scope/fresh own-server-http-result; preflight
 alone does not authorize Native. No retry;026incomplete/015held/018open.
+
+## Normal SERVER/client CSRF configuration prepared
+
+Manager approves normal native configuration: generate one private token using
+secrets.token_urlsafe(32) in controller memory, set actual Native SERVER_CSRF env
+and nativeclient CSRF env to SAME value at startup. No file/tokenstore/export,
+accountcredentials, guessed token for an already-protected server or disabled
+auth. Current ownHTTP/UUID/addressproof/read-onlyAPI unchanged. Pinned source
+ResolveCsrfTokensFromEnv reads ANTIGRAVITY_SERVER_CSRF_TOKEN/TrimSpace, populates
+EMPTYconfig token, unsetsSERVER variable; direct ordinaryCLI main.go891 and
+server.go2848 calls. Runtime acceptance notverified; ignored/existing-setting
+refusal must remain failure. Existing native error redaction covers both values.
+
+inspect_csrf_provisioning.go reproduces hashguardedELF-only metadata plus84bytes
+sparse proof in csrf-provisioning-proof.json, no full proprietary function copy.
+17Mac/17Linux focused PASS/Ruff check-format/172hashes/166prior PASS. New actual-
+controller stand-in verifies generation ONCE (32entropy bytes, urlsafeencoded
+string), identical server/client env before ONEspawn, no secret in any generated
+profile/evidence file, no presetLSaddress. Hook records env presence only.
+Manifest private_configured_token_bytes32 denotes entropy input, not encoded
+string length; no token length is a native requirement. No Native copied/run in
+preparation; QAcb9088e46bea68861da4cc29d354cc939b3dfa20ae58093f6920fb0a6ba41777 removed/absenceverified, exact
+[Linux ledger](own-server-csrf-preparation-linux.json).
+
+New own-server-csrf-manifest.json SHA256
+e3603d759dfd95518e33394227b987d7251fd5effb068618057ded9fd87496a9,
+172inputs including source inspector/proof; fresh own-server-csrf-result.
+SameoneordinaryTUI/Main0..1/API1/1.5s64KiB/45-60-85/oldauxcap/fullnetwork/cleanup.
+Original exactfocusedreview thenmanagerfinite scope before Native; no other
+planning/owner permission needed. Prior2a65290/158d7d8 RPCauthfailure preserved;
+026incomplete/015held/018open/privatehistory/rootownerfiles intact.

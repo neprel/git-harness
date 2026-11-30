@@ -1932,3 +1932,25 @@ forced-9/overall1. Full125934audit+offlinePASS/8rawledger/export0/rm0/absence/
 5.458557s. Originalactualreview; manager permits actualOWN synthetic localtoken
 normalhandoff/profile/log/config sourceprep, no account/userinstance/authframework/
 service/sidecar/Nativecurrent/retry.026incomplete/015held/018open/root preserved.
+
+### Native SERVER token environment provisioning found — developer/1
+
+Bounded pinned ResolveCsrfTokensFromEnv source reads exact
+ANTIGRAVITY_SERVER_CSRF_TOKEN/TrimSpace, fills EMPTYconfig token, Unsetenv;
+ordinaryCLI main.go891 and server.go2848 directcalls verified. Normalprovisioning
+lead, notexpiredtoken recovery/bypass. Proposed minimalfutureprep: ONEprivate
+random configuredvalue at NativeSERVERenv +same nativeclientCSRFenv in sameowned
+launch, no file/store/export/account, keepauth/currentHTTP/UUID/API1 checks.
+Native acceptance notverified; failurekept ifconfigalreadyset/overrideignored.
+Sourceprep/exactreview/managerfinite scope beforeNative; noNativecurrently.
+
+### Normal native token configuration source ready — developer/1
+
+[Preparation](../../../../probes/TASK-026/own-server-preparation.md#normal-serverclient-csrf-configuration-prepared):
+managerapproved ONEprivate generatedvalue via actualnativeSERVER +sameclientCSRF
+env, no tokenfile/store/export/bypass/account. ExactResolve/fromEnv ordinaryCLI
+callers/source84Bproof verified/Nativeacceptanceunverified.17Mac+17Linux/Ruff/
+172hash+166prior PASS/QAremoved/Native0; actualcontroller verifiesonegeneration/
+sameenvvalue/no filepersist. Manifeste3603d75/freshown-server-csrf-result; sameoneTUI/
+Main0..1/API1/45-60-85/oldauxcap. Originalexactreview/newscope next/noNativecurrent.
+026incomplete/015held/018open/history/rootLICENSE preserved.

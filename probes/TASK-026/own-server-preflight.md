@@ -1,4 +1,4 @@
-# Current ordinary CLI HTTP counterpart: one native metadata read
+# Normally configured CLI server/client CSRF: one native metadata read
 
 Preparation only; manager's minimum own-server direction, with actuala80d8a6/
 7c83d87 and source assessment c030f98/919deb1 limits preserved. No sidecar variant,
@@ -30,8 +30,17 @@ separate listener inventory. No raw log/secret value is exported by the hook.
 Invoke SAME pinned executable `agentapi get-conversation-metadata ACTUAL_UUID`
 ONCE, with ANTIGRAVITY_LS_ADDRESS set only in that child environment to the
 current observed localhost:port. Preserve actually supplied native context.
-Do not require nonempty CSRF and do not invent one if absent. Let Native produce
-its normal metadata or refusal. Pinned agentapi uses insecure/plaintext gRPC credentials (68dc35a/61e2d18),
+Manager approves one normal configuration check: generate ONE private random
+value (secrets.token_urlsafe32) in controller memory before startup. Set native
+ANTIGRAVITY_SERVER_CSRF_TOKEN and nativeclient ANTIGRAVITY_CSRF_TOKEN to that SAME
+value in this disposable Native launch environment. Pinned ResolveCsrfTokensFromEnv
+is called by ordinaryCLI main.go891; trimsSERVER value into EMPTYconfig token and
+unsetsSERVER env. This is normal server configuration, not guessing an existing
+server token or disabling auth. Client value can pass to the native hook; no token
+file/store/value export. CurrentHTTPaddress is still derived from actual log/owner
+at SessionStart. If configuration is ignored or another token already set, retain
+Native refusal without retry/override. Source verified; Native acceptance NOTyet
+verified. Let Native produce its normal metadata or refusal. Pinned agentapi uses insecure/plaintext gRPC credentials (68dc35a/61e2d18),
 whereas prior HTTPS(gRPC) attempt returned server-preface EOF. Manager directs
 this ONE observed HTTP-counterpart check; no prerequisite claim of h2c/method
 support, no alternating port sequence or custom TLS transport. This child is read-only, not another interactive
@@ -65,22 +74,24 @@ API attempt count/native-turns qualification; exit1 if API refused (including co
 missing or controller failed, even when other observations pass. Public acceptance
 remainsfalse. Success0 would still prove only this metadata diagnostic.
 
-Fresh own-server-http-result: network.trace/terms.json/capsule.json/hook-*.json and
+Fresh own-server-csrf-result: network.trace/terms.json/capsule.json/hook-*.json and
 outerdriver/stdout/stderr, separate hashledger. No Native profile/DB/raw logs or
 metadata/token export. No extra help/version/debug binary invocation.
 
 ## Exact preflight and preparation
 
 own_server_hook.py/own_server_probe.py/test_own_server_preparation.py plus this
-preflight bind in own-server-http-manifest.json; all166 preceding frozen source inputs
-kept, including MIT provenance/private history source.16focused checks cover
+preflight bind in own-server-csrf-manifest.json; all166 preceding frozen source inputs
+kept, including MIT provenance/private history source.17focused checks cover
 current ownedHTTPport withoutCSRF, separateHTTPSport refusal, wrongPID/birth/host/port and multiplelogs refusal,
 actual boundedclient command/env/noinventedtoken/private response shape/one-call
 exclusive marker, SessionStart-only invocation and actual capsule preserving
 APIrefusal/controllerfailure, including nativeexit0 with collected explicit
 refusal (review d6eb53c/R1), retained native-error text and exact credential-value
 redaction preserving protocol explanation. Tests use only Python stand-in children, never the
-Native binary. Linux preparation hashes/imports/focused checks only/Nativeabsent.
+Native binary. Actual-controller stand-in also verifies a SINGLE generated shared server/client
+value, before one spawn, absent from all generated profile/evidence files. Linux
+preparation hashes/imports/focused checks only/Nativeabsent.
 No unchanged semantic19/history22/sidecar cohorts/full suite replay.
 Original reviewer exact review then manager finite ONEordinaryTUI/Main0..1/API1
 scope before Native. No current execution authority; no owner/planning approval
