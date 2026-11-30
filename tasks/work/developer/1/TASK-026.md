@@ -3360,3 +3360,14 @@ pinneddescriptorverified; narrowomit+loss/projectionversionrequired, hiddenalone
 externalUSERretained/no broadsystemfilter. Ordereduniquecontextfixturefixwithin
 managerclarification; correctionreview/ordinaryverification9b39973a/no duplicate
 bindingwait/no uncertainresend/reviewerNative0/full026open.
+
+### Hidden runtime projection H1 closed; ordered oracle accepted — reviewer/1
+
+PASS3c556d3c/evidencedc42f039 [review](../../../../probes/TASK-026/runtime-notice-correction.md):
+narrowONLYsystem+hide1 omission/loss, hiddenexternalUSERretained, v3rejectsv1/v2/
+rawomittedrecordprefixprotected.155+172independenttests/Ruff/fullactualproof/
+106packagebytes/481hashes/327Linux/QAabsencePASS. Nativecurrentprefix2->4delta
+exactSECONDonly/loss1. Ordereduniquecontrolledcontext oraclepermitswrappers/no
+future reply; no lastrowrequirement. Old26rawhashes unchanged/2offline-sidecars
+qualified. Routineverification9b39973a/no duplicategates/actualindependentreview
+pending/Native0/full026+writer/recovery/lifecycleincomplete.
