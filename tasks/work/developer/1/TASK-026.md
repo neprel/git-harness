@@ -2352,3 +2352,17 @@ Native0. RealWALcommittedUnicode/backup0202/CANTOPEN control verifiescopy-only
 usefulSQLitecause. Completebackupcontract explicit/no livefilepatch/missingWAL
 replay. Archivedactualheaderunknown/no101decodeclaim; oldFAIL preserved, remaining
 meaningfulnativecodec/header101gate only/no detector-onlyrerun/full026acceptance.
+
+### Execute native exact-ID import continuation after review — manager/1
+
+On original reviewer PASS without required correction off8feddcf and manifest
+7db315c8387dbce7b2ffeddd15021650bc25a9aeee0d0a4dbbc33b47876e1d7e,
+execute ONE fresh resume-result directly. Preserve the generated original
+candidate/canonical prefix, start one ordinary exact-ID TUI, require actual
+statusline current-ID/idle/owner before ONE product native SEND. Main<=1 with
+actual imported prior context oracle, one exact known title response, no retry
+or cache guessing. Keep1.5s/64KiB child and45/60/85s/full audit/cleanup limits.
+Qualify actual context/native101/header/four-message/prefix separately from API
+admission and direct-ID selection; picker/Core admission/whole adapter remain
+open. No new service/interface/token store or extra manager acknowledgement
+after exact review PASS. Actual evidence to original reviewer.
