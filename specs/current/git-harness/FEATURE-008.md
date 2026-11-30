@@ -65,6 +65,16 @@ required Channels primary path or arbitrary plain-terminal attachment. TASK-027
 tracks that remaining requirement. Preserve TASK-012's actual acceptance and
 history; do not describe the fallback as completed native Channels support.
 
+### First-release checkpoint scope
+
+Owner clarification2026-11-30: the product has not been released and there is no
+released-user checkpoint history to migrate. Do not implement migration of the
+internal development checkpoint format v2 to v3. Channels acceptance uses current
+v3 history. Existing ordinary v2 behavior and refusal of ambiguous old prefixes
+may remain; no further legacy migration or common lineage change is required.
+This concerns internal development checkpoints; native cross-harness session
+import/export remains governed by FEATURE-005.
+
 ## R3 - Package boundary
 
 Implement the common Harness interface in harnesses/claude/adapter.py. Keep native discovery, probe, launch, delivery, history read/write and configuration inside this package. Construct managed hook entries as Python dictionaries in the adapter. Merge them into the user's settings.json; do not package a JSON template. Keep any necessary executable helper resources in the same package. Use the common portable event model. Do not modify the common services to handle this harness. Test the configure method from an installed wheel. Verify that it preserves unrelated user settings and hooks at the native path specified above.

@@ -1292,3 +1292,16 @@ Native/Common work inferred. Whole027 remainsassigned pendingmanager/owner
 legacycompatibility reconciliation. Queueaudit:015depends027,016depends015/018,
 026planned/unapproved/needsassignment; no eligible independentdeveloper task.
 TASK018/nativeall-route/hostedrelease gates remainopen; no publication performed.
+
+### Owner decision — no development-checkpoint migration, 2026-11-30
+
+Owner explicitly directed: no migration because the product has not been released
+and there is no user history to migrate. The v2-to-v3 migration requirement is
+removed from consideration; accept Channels on current v3 history. Current
+FEATURE-008 records this clarification directly. Preserve reviewed ordinary v2
+behavior/ambiguous-prefix refusal without further compatibility work, common
+lineage changes, new stores or migrations. Historical findings/decisions remain.
+The owner-compatibility blocker above is resolved. Developer must submit the
+reviewed final source/evidence to original reviewer for whole-task acceptance;
+manager does not accept its own work. No runtime change, repeated passed cohort
+or native replay is required solely for this clarification.

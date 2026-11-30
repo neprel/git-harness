@@ -1,5 +1,15 @@
 # Git Harness manager handoff
 
+## Current owner clarification — 2026-11-30
+
+Owner explicitly rejects migration of pre-release internal checkpointv2 tov3:
+product unreleased, no user history to migrate. FEATURE-008/TASK-027 record this
+directly; no new change document/common lineage/migration work. Reviewed ordinary
+v2 compatibility9878de3/a7c7816 and currentv3 Channels stand. Legacy scope blocker
+resolved; developer submits final027 to original reviewer, then manager syncs
+accepted current specs and assigns eligible015.018/releases open;026/CHANGE010
+await owner approval. Earlier pending compatibility statements are historical.
+
 ## Owner conformance audit — 2026-11-29
 
 Independent read-only review found no new public commands, runtime dependencies,

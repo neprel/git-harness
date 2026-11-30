@@ -88,6 +88,14 @@ No archived product, new framework, native/model replay merely for promotion or
 expanded platform claim. Final portable/package checks and original independent
 whole-task acceptance remain required; TASK-018/routes/release stay open.
 
+## Latest owner decision — 2026-11-30
+
+No internal pre-release v2-to-v3 checkpoint migration: owner confirms no released
+product/user history exists. FEATURE-008 and TASK-027 updated directly. Legacy
+compatibility scope blocker is resolved; reviewed final source goes to original
+reviewer for whole TASK-027 acceptance. No further migration/common lineage work
+or native replay. TASK-015 becomes eligible only after027 is in done/.
+
 ## Current work
 
 TASK-014 is independently accepted434aad5 (submissionc5b61e8/productabb68c5),
