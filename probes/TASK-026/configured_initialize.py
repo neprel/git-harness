@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import time
 import traceback
@@ -41,6 +42,62 @@ def failure_details(error, environment):
             {"file": Path(frame.filename).name, "function": frame.name, "line": frame.lineno}
             for frame in frames
         ],
+    }
+
+
+def catalog_facts(body, selected):
+    """Only wire counts and bounded known built-in model facts; never raw entries."""
+
+    def builtin(value):
+        if not isinstance(value, bytes):
+            return None
+        text = value.decode("utf-8", errors="replace")
+        return (
+            text
+            if re.fullmatch(r"gemini-[a-z0-9.-]{1,100}|MODEL_PLACEHOLDER_M[0-9]{1,8}", text)
+            else None
+        )
+
+    rows = fields(body)
+    shape = {}
+    entries = []
+    matches = 0
+    total = 0
+    for number, kind, value in rows:
+        key = f"{number}:{kind}"
+        shape[key] = shape.get(key, 0) + 1
+        if (number, kind) != (1, 2):
+            continue
+        total += 1
+        item = fields(value)
+        raw_id = one(item, 21, 2, required=False)
+        matches += raw_id == selected.encode("utf-8")
+        identifier = builtin(raw_id)
+        raw_label = one(item, 1, 2, required=False)
+        label = raw_label.decode("utf-8", errors="replace") if raw_label else ""
+        if not re.fullmatch(
+            r"Gemini [0-9.]+ (?:Flash|Pro)(?: \((?:Low|Medium|High|Minimal)\))?", label
+        ):
+            label = None
+        if (identifier is None and label is None) or len(entries) >= 64:
+            continue
+        raw_choice = one(item, 2, 2, required=False)
+        choice = fields(raw_choice) if raw_choice is not None else ()
+        entries.append(
+            {
+                "id": identifier,
+                "label": label,
+                "disabled": one(item, 4, 0, required=False),
+                "model": one(choice, 1, 0, required=False),
+                "alias": one(choice, 2, 0, required=False),
+            }
+        )
+    return {
+        "selected_builtin_id": builtin(selected.encode("utf-8")),
+        "top_level_wire_counts": dict(sorted(shape.items())[:64]),
+        "client_config_count": total,
+        "selected_exact_match_count": matches,
+        "builtin_model_facts": entries,
     }
 
 
@@ -111,6 +168,7 @@ def read_test_catalog(process, identity, target, value, deadline, report):
         Budget(min(2, deadline - time.monotonic())),
     )
     assert started and body is not None
+    report["catalog_facts"] = catalog_facts(body, selected)
     report["stage"] = "catalog_alternate_selection"
     chosen = alternate_model(body, selected)
     report["stage"] = "catalog_original_owner_recheck"

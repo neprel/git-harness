@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT bounded catalog mismatch facts ready — developer/1
+
+[Preparation](../../../../probes/TASK-026/configured-catalog-preparation.md): exact current-ID/count/wire-shape +builtin
+ID/label/enum/alias/disabled facts, no raw/custom/auth. Priorf45ed10c qualified
+8a524d5a; descriptor schema rechecked offline/no guessed productfix. Same finite
+case/sourcebound fresh configured-catalog-result under9b39973a;12Mac helper/
+144Linux focused/Ruff/format PASS/Native0/QAremoved. Full026 remains open.
+
+
 ## CURRENT actual catalog model validation failure localized — developer/1
 
 [Result](../../../../probes/TASK-026/configured-diagnostic-results.md): ONE2ec38d85/603cfb2f under9b39973a. Setup69

@@ -162,3 +162,27 @@ def test_catalog_failure_identifies_stage_and_callsite_offline(tmp_path, monkeyp
         assert report["stage"] == "catalog_alternate_selection"
         assert report["error_reason"] == "current model is missing or ambiguous"
         assert report["error_locations"][-1]["function"] == "_catalog_config"
+
+
+def test_catalog_facts_distinguish_missing_duplicate_and_safe_builtin_wire_shape():
+    from configured_initialize import catalog_facts
+
+    raw = entry(A, 111) + entry(A, 111) + entry(B, 777, True)
+    raw += entry("private-endpoint-secret", 999)
+    facts = catalog_facts(raw, A)
+    assert facts["top_level_wire_counts"] == {"1:2": 4}
+    assert facts["client_config_count"] == 4
+    assert facts["selected_exact_match_count"] == 2
+    assert facts["selected_builtin_id"] == A
+    assert facts["builtin_model_facts"][2] == {
+        "id": B,
+        "label": None,
+        "model": 777,
+        "alias": None,
+        "disabled": 1,
+    }
+    assert "private-endpoint-secret" not in str(facts)
+    assert catalog_facts(entry(B, 777), A)["selected_exact_match_count"] == 0
+    wrapped = bytes_field(7, bytes_field(1, entry(A, 111)))
+    assert catalog_facts(wrapped, A)["top_level_wire_counts"] == {"7:2": 1}
+    assert catalog_facts(wrapped, A)["client_config_count"] == 0
