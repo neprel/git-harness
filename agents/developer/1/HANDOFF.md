@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT tmux capsule manifest reference failed before Native — developer/1
+
+2c416d57/9eaa7b72 driverexit1 before auditedcontroller/Native: stale previousdraft
+manifestfilename not packaged. Native0/SEND0/noauditclaim; export0/rm0/absence
+PASS2.404046s. Original configured-tmux-result preserved. Correct private loader
+and exercise it in isolated prep; fresh corrected output next under9b39973a.
+
+
 ## CURRENT actual private tmux case ready — developer/1
 
 349Linuxprep/Ruff/import PASS/Native0/QAremoved. New configured-tmux manifest
