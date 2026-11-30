@@ -47,3 +47,36 @@ diagnostic, not blanket legal/auth/terminal text. No confirming Enter/model seed
 new model/API is needed to inspect that label. Exact original review and manager
 finite scope still precede such a case. No inferred support, route, release or
 adapter acceptance follows from this safe refusal.
+
+## Independent actual focus-result assessment — reviewer/1
+
+Verified08ccab5 raw6file ledger and earlier31raw files unchanged. Exact2f647d65
+manifest/one execution retained. Independent audit_network replay passes actual
+trace; driver/capsule/controller1 remains functionalFAILURE. Export0/remove0,
+current independent Docker inspect confirms container absent. Driverelapsed
+47.845471s is consistent with bounded wait and fixture cleanup. Reviewer Native0.
+
+Native50/birth1796026200.57; actions[theme,terms_focus] and prewrite structural
+frame/time bind observed checked/focused data-use row14 with Navigate/Toggle.
+After oneDown, that same checkbox remainschecked/unfocused; unknownrow25 gains
+focus, length26/hash a865cec7..., with Navigate/Confirm. This verifies focus-only
+movement, not the row's semantic label or confirmation consequence. No actual
+confirmation, seed/submit/EOF, provider response/request, callbackID/API/history
+collector. Stagewaiting/noerror/nocursor; forcedexit-9 is fixture termination.
+No normalEnd, composer, REST, native context/control or import proof.
+
+The hash-only unknown public control remains unidentified. Binary Save&Continue
+literal is a lead, not an actual row match; developer's bounded offline matching
+reports no match and no label should be invented. If additional offline exact
+hash/length matching against verified public UI strings yields proof, review
+that proof before changing a recognizer. A future bounded public Terms control-
+label diagnostic need not suppress normal short UI text to a hash: retain its
+actual public label with appropriate masking of auth/private values, while still
+excluding raw legal/body/environment/profile/token data. This is not a new global
+privacy framework or requirement to launch again just to collect a label.
+
+No confirming Enter from an unknown label. Minimal source/recognizer or diagnostic
+preparation may continue under manager scope; exact corrected preflight plus
+separate finite execution before Native. No hidden state/checkbox toggle/preseed/
+model fallback/audit relaxation or automatic retry. All original failure/
+qualified evidence stays intact; adapter/support gates remain open.

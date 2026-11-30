@@ -517,3 +517,14 @@ ScopeCONSUMED/noNative/retry. Actualbuttonlabelstillunknown; sourceSave&Continue
 literal notattributed/nohashmatch. MinimumfuturemaskedEXACTpubliccontrollabel
 inspection possible, no confirmingEnter/modelneeded; originalreview first.
 Oldbindings/raw/ownerfilespreserved; no adapteracceptance.
+
+### Actual Terms focus transition assessed — reviewer/1
+
+08ccab5 raw6+prior31 unchanged/auditreplayPASS/export0/remove0/containerabsent/
+47.845471s. OneDown verifiedfocus-only: samecheckboxchecked, unknownrow25length26
+focused/Confirmhint; noEnter/input/provider/callbackID/API/historycollector.
+FunctionalFAIL1/forced-9 retained; unknownlabelnotSave&Continueproof. Existing
+[actualreview](../../../../probes/TASK-026/terms-results.md) appended. Offlineexacthash
+publicUIstringproof ifavailable; futureboundedpublicfocusedlabeltextneednotbe
+hash-only, no auth/private/bodyexport. No guessedconfirmation/automaticretry/
+Native byreviewer; minimalexactpreparation/newpreflight+managerscope required.
