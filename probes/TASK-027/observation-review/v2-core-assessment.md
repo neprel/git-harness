@@ -46,3 +46,26 @@ or permanent ban on a future coordinated migration. Document exactly; verify
 realCore v2 no-op/ordinary append/new-channel conflict and unchanged files, plus
 freshv3 channel continuation. No Native replay is needed for the codec-boundary
 fix; r8 source/OS graph proof is unaffected. Final task acceptance stays pending.
+
+## Acceptance impact and manager follow-up
+
+Within the existing unchanged NativeCursor meanings/ReadHistoryRequest and stable
+common lineage guard, no safe existing discriminator was found. Preserving v2
+ordinary behavior and refusing only interpretation-changing selected channels is
+the minimum technically sufficient correction. It is not an automatic waiver of
+the approved existing-TUI/history requirements and not a permanent product ban.
+A new persisted marker/overloaded UUID/context, canonical-store reverse lookup or
+common migration would be an additional representation/architecture decision, not
+an already available proof. None is authorized by this assessment.
+
+An existing logical target with a real v2 canonical checkpoint is an actual
+previously supported ordinary-history path. Enabling Channels there and refusing
+its new portable USER suffix is a material compatibility boundary under TASK027
+history preservation/FEATURE005/008. Transparent source-native delivery alone
+does not make that history path complete. The current task also says report
+unsupported modes, so the scope interpretation needs manager reconciliation;
+truthful docs alone must not silently convert this into fully accepted support.
+Keep wholeTASK027 acceptance open until approved scope is reconciled or a properly
+coordinated migration resolves it. This is reported to manager; no owner permission
+question, new requirement, common guard relaxation or Native replay is made here.
+Continue ordinary-v2 source repair/tests independently in the meantime.
