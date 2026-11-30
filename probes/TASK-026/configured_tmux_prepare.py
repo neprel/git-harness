@@ -7,7 +7,7 @@ from pathlib import Path
 
 root = Path.cwd().parent
 probe = root / "probes/TASK-026"
-manifest_path = probe / "configured-tmux-manifest.json"
+manifest_path = probe / "configured-tmux-corrected-manifest.json"
 manifest = json.loads(manifest_path.read_text())
 assert (
     hashlib.sha256(
@@ -41,7 +41,9 @@ try:
             for name, digest in manifest["inputs"].items():
                 assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
                 output.add(root / name, arcname=name, recursive=False)
-            output.add(manifest_path, arcname="probes/TASK-026/configured-tmux-manifest.json")
+            output.add(
+                manifest_path, arcname="probes/TASK-026/configured-tmux-corrected-manifest.json"
+            )
         container = run(
             [
                 "docker",
@@ -130,7 +132,7 @@ try:
             "--no-sync",
         ]
         check = """import pathlib,json,hashlib
-p=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/configured-tmux-manifest.json').read_text())
+p=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/configured-tmux-corrected-manifest.json').read_text())
 for n,h in m['inputs'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h,n
 assert not pathlib.Path('/opt/task026/agy').exists()
 print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
@@ -173,7 +175,9 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
                 "-B",
                 "-c",
                 "import sys;sys.path[:0]=['/workspace/probes/TASK-026','/workspace/works'];"
-                "import configured_tmux_probe;print('controller import PASS/native0')",
+                "import configured_tmux_probe;"
+                "configured_tmux_probe.frozen_manifest(__import__('pathlib').Path('/workspace'));"
+                "print('controller import+actual manifest loader PASS/native0')",
             ]
         )
         report["result"] = "passed"
@@ -189,7 +193,9 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "configured-tmux-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (probe / "configured-tmux-corrected-preparation.json").write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)

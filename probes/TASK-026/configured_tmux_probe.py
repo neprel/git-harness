@@ -419,6 +419,15 @@ def controller():
     )
 
 
+def frozen_manifest(workspace):
+    manifest = json.loads(
+        Path(__file__).with_name("configured-tmux-corrected-manifest.json").read_text()
+    )
+    for name, digest in manifest["inputs"].items():
+        assert hashlib.sha256((workspace / name).read_bytes()).hexdigest() == digest, name
+    return manifest
+
+
 def capsule():
     guard()
     assert not OUTPUT.exists()
@@ -427,11 +436,7 @@ def capsule():
     sys.path.insert(0, "/workspace/works")
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
-    manifest = json.loads(
-        Path(__file__).with_name("configured-draft-corrected-manifest.json").read_text()
-    )
-    for name, digest in manifest["inputs"].items():
-        assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
+    frozen_manifest(Path("/workspace"))
     enable_loopback()
     report = {
         "acceptance": False,

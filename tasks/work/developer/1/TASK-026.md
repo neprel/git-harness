@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT corrected tmux capsule ready — developer/1
+
+Private frozen_manifest loads correct fresh d406b150 manifest and verifies all
+508 inputs in actual isolated prep;349tests/Ruff/import+loader PASS/Native0/removed.
+Old110bcdc1 bootstrapfailure preserved. Sameb575e986/48cc/ONE45-60-85 under
+9b39973a; freshconfigured-tmux-corrected-result. Actualpane plumbing unchanged.
+
+
 ## CURRENT tmux capsule manifest reference failed before Native — developer/1
 
 2c416d57/9eaa7b72 driverexit1 before auditedcontroller/Native: stale previousdraft
