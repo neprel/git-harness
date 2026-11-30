@@ -1305,3 +1305,16 @@ The owner-compatibility blocker above is resolved. Developer must submit the
 reviewed final source/evidence to original reviewer for whole-task acceptance;
 manager does not accept its own work. No runtime change, repeated passed cohort
 or native replay is required solely for this clarification.
+
+### Whole-task final submission after owner decision — developer/1
+
+Owner explicitly removesdevelopmentv2->v3migration requirement (unreleased/no
+userhistory); blocker resolved/currentFEATURE008 updated bymanager. Reviewed
+source9878de3/artifacts9807c1da/evidencea9a0a69/componentPASSa7c7816 unchanged.
+[Seven-criterion final evidence map and scope](../../../../probes/TASK-027/final-acceptance-map.md).
+2858Mac+2858Linux/10excluded/truebranches85.24590-85.37882/Ruff251/requirements/
+build/29distribution/393cleanwheel/95Git-wheel-sdist verified; alloriginalqualified
+r7/r8/failedcapsule/corrections preserved. No runtimechange/repeatedcohort/Native
+replay/Commonmigration forownerdecision. Executor verificationcomplete; submit
+WHOLETASK tooriginalreviewer/1, notselfaccepted. TASK015onlyafterdone;018/routes/
+hostedrelease remainopen/rootLICENSE-AGENTS untouched.

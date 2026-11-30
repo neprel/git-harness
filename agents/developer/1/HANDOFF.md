@@ -2,27 +2,23 @@
 
 ## CURRENT — 2026-11-30
 
-TASK027 P1privatev2selection correction9878de3 ACCEPTEDcomponent a7c7816. See probes/
-TASK-027/v2-prefix-results.md +originalv2-repair-review.md/test_v2_prefix_selection.py.
-Previousc3 outputv2 stilldecodedoldprefix usingv3; validoldcheckpoint ordinary+
-offgraphmetaROOT/laterordinarylastprompt falselyrewound. Fixhistoricalv2 mode
-forCURRENT+SAVEDPREFIX+RECURSIVEstableprefix; v3/default unchanged. Selectedchannel
-conflict/physical-prefix/branch/canonical/commonformat guards preserved; no new
-state/API/migration/marker/store/Native.115focused inclbothactual837control/current
-Corepass;2858Mac+2858Linux/10excluded/Ruff251/requirements/build/29distribution/
-393cleanwheel/95Git-wheel-sdist pass/truebranches85.24590-85.37882. Newwheel9807c1da/
-sdist6eb64406 works/dist/task027-v2-prefix. Originalreviewer198focused/Ruff251/
-95Git-wheel-sdist pass; savedprefixP1closed. WHOLETASKnotaccepted.
-WHOLETASK027 STILLASSIGNED/INCOMPLETE: existing-v2channel adoption materialboundary
-needsmanager/ownerreconciliation; docsNOTwaiver/commonmigrationunapproved. No
-furtherNative. Freshv3r8/source6943 actualgraph+normalEnd/timer .731798s already
-qualifiedaccepted; originalr8driver1/capsuleFAILED preservedparser-only; original
-9bundles untouched. Source7bbc currentruntimeNativecase/SEND/docs+9e87771import
-oracle interimaccepted; wholeClaude gate stillmissingbusyqueue/nestedlaunch/routes.
-Queueaudit: TASK015blocked027; TASK016blocked015/018; TASK026plannedonly
-unapprovedCHANGE010/managerassignment. No eligible independentdeveloper work.
-TASK018/releaseopen/rootownerLICENSE-AGENTS unchanged. Priorc3+3b results preserved
-asRETURNED, notacceptedcompatibility. AllacceptedTask012/025 protections retained.
+TASK027 WHOLE-TASKSUBMITTED tasks/review/reviewer/1/TASK-027.md tooriginalreviewer.
+Owner DECIDED NO v2->v3 migration (unreleased/no userhistory); managerupdated
+FEATURE008/task/coordination. OwnercompatblockerRESOLVED, no morelegacy/common
+migration work. Current source9878de3/evidencea9a0a69/componentPASSa7c7816 and
+wheel9807c1da/sdist6eb64406 unchanged; see probes/TASK-027/final-acceptance-map.md.
+Sevencriteria executorverified/2858Mac+2858Linux/10excluded/Ruff251/requirements/
+build/29distribution/393wheel/95runtime/truebranches85.24590-85.37882. Original
+reviewer198focused+95artifactparity; no repeatedpassedcohort/runtimechange/Native
+replay forownerdecision. V2ordinary current/saved/recursive continuity restored,
+selectedambiguouschannelconflict retained; currentv3Channels actualr7/r8 verified.
+Originalr8driver1/capsuleFAILED/parser-only preserved; qualifiednormalEnd actual
+USER1->2/cursor10->20 beforemanualnoop/originaltimerstop .731798s/MCPdeath-order
+independentlyaccepted. Native9bundles untouched. CurrentruntimeNativecase/SEND/
+docs/sourcecomponent reviewed. WHOLE-TASKacceptance PENDINGreviewer; doNOTselfclose.
+TASK015 dependency satisfiedONLYwhen027done; theninspecteligiblequeue.016depends
+015/018;026plannedunapproved/assignmentneeded;018routes/hostedreleaseopen. No
+newNative/Commonmigration scope. RootownerLICENSE-AGENTS untouched.
 
 ## Earlier three-route preflight (historical)
 
