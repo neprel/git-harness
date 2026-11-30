@@ -28,3 +28,20 @@ bytes/import/no advertised capabilities. Original full portable2943Mac/Linux/
 normal29installed-package checks remain recorded for preceding interface source;
 current changes have focused codec/native/receipt/selection/Core/parser coverage.
 See admission-qa.md for current focused/platform/source-bound preparation QA.
+
+## Independent component review — reviewer/1
+
+PASS cc268daa for the three-value summary correction checkpoint. Independently
+verified actual reference snapshot hash, full known row/raw_summary/cache bytes
+agree with fixture; IDLE/sourceempty/omitted20 correction preserves trajectory
+4/17. This is actual producer alignment, not proof of prior admission cause.
+Command-first helper regression invokes real parser/exact Unicode/target/budget
+and old-order refusal; no product CLI change.
+
+86focused tests independently PASS; Ruff check/format PASS. New wheel/sdist
+hashes and all106current source bytes match; current29installed-check result
+read. Exactcc268daa454manifest input bytes verified using committed archive;
+86Linux report read and its QA container independently absent. ReviewerNative0.
+Partial component checkpoint only; public write/capabilities remain unsupported/
+empty and wholeTASK026 remains open. Separate preflight correction below is
+required before any new native run; no implicit execution acceptance.

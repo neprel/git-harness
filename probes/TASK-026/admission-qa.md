@@ -26,3 +26,18 @@ required before ONE fresh admission-result via admission_execute.py with
 are consumed. This is a product metadata correction + fresh import/receiving
 gate, not a reference-only syntax replay. Full writer/Core recovery/reuse/
 lifecycle/task acceptance remains open. Root LICENSE/AGENTS unchanged.
+
+## Independent preflight finding R1 — reviewer/1
+
+cc268daa/2014268a is NOT accepted for native execution. The stated admission
+plan requires a current same-parent fullyIdle Stop, but admission_probe's Stop
+predicate only checks origin_verified and same conversation ID. It does not
+check ppid==view.pid, fully_idle is True, continuation_active is False. Thus
+the source does not establish its promised completion observation.
+
+Required minimum correction: reuse those same three checks already present in
+reference_probe. Probe-only change, preserve old source/manifest and publish
+corrected exact binding. No product interface/requirement/new framework change.
+Original developer notified; manager conditionala4ea64db has NOT activated.
+Independent86tests/454committedhashes/Ruff/106packagebytes/QAabsence pass but do
+not close this source mismatch. No Native executed by reviewer.

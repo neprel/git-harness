@@ -2660,3 +2660,15 @@ product101 four-event read/prefix/Stop separately. No reference-only syntax
 replay, interface change, retry, guessed fields or full lifecycle/writer claim.
 No extra manager acknowledgement after exact review PASS. Actual to original
 reviewer; observed differences are not retroactive proof of old failure cause.
+
+### Native-summary component PASS, admission preflight R1 returned — reviewer/1
+
+cc268daa component [review](../../../../probes/TASK-026/selection-native-correction.md)
+PASS: actualfixture hash/row/rawsummary/cache verified, 3valuesmatchnative,
+trajectory4/17unchanged;86independentfocused/Ruff/106packagebytes/454committed
+hashes/86Linuxreport/QAabsentPASS. No priorfailurecause/fullwriterclaim.
+Separate [preflightR1](../../../../probes/TASK-026/admission-qa.md): promised
+currentparentfullyIdleStop notenforced (predicate onlyorigin+sameID). Minimum
+referenceprobe ppid/fully_idle/continuation_active checks required; returned
+originaldeveloper/samereviewer. cc268daa/2014268a NOpreflightPASS/managerscope
+a4ea64dbnotactivated/newexactbindingneeded/Native0/full026incomplete.
