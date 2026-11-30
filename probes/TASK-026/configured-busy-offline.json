@@ -1,0 +1,21 @@
+{
+  "native_executions": 0,
+  "actual_exit": 0,
+  "audit_passed": true,
+  "trace_complete": true,
+  "trace_bytes": 158670,
+  "artifacts": 8,
+  "current_core_busy": true,
+  "held_through_api_admission": true,
+  "installed_different_home": true,
+  "mock_main": 2,
+  "mock_rejected": 0,
+  "portable_messages": 4,
+  "original_prefix_verified": true,
+  "current_fully_idle_stop": true,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "duration_seconds": 8.063266,
+  "draft_tmux_exit_acceptance": false,
+  "full_task_acceptance": false
+}

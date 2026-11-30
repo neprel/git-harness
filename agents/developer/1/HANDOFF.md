@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT configured busy admission actual exit0 — developer/1
+
+[Result](../../../probes/TASK-026/configured-busy-results.md): ONEa9fb8a18/41283def/b575e986 currentNative69/CoreBUSY
+safequeue; installeddifferentHOME Unicode APIaccepted WHILEfirstMainheld. Main2/
+reply/orderedcontext/read4/exactprefix/currentfullyidleStop; knownfixedtitle1/
+reject0.8raw/158670audit/export0/rm0/absencePASS8.063266s. No keyboardprecondition/
+oldagentapi transfer/strategyguess/retry. RawDBnotretained/codec rowfactsqualified.
+Originalreviewnext; Nativeclear. Draft/tmux/config/nested/actualexit/full026 open.
+
+
 ## CURRENT configured busy existing-TUI check ready — developer/1
 
 ActualCorewriter64d72991 accepted94a16aba. New496input41283def case uses same

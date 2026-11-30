@@ -1,0 +1,13 @@
+{
+  "acceptance": false,
+  "observation": "one_native_existing_tui_send",
+  "audit_status": "passed",
+  "exit": 0,
+  "controller_exit": 0,
+  "trace_bytes": 158670,
+  "trace_complete": true,
+  "native_send_attempted": true,
+  "completed_send_turn": true,
+  "busy_send_observed": true,
+  "native_turns_verified": true
+}
