@@ -679,3 +679,18 @@ has echoedrendererreplies, but independentfullreplay bothdefault/noecho shows
 correctkeyprompt: timingcause notestablished. Minimum renderer-only echo/chunk
 replay preparation/accepted012flow, no guessedkeys/policybypass/newNative.
 Exactreview/refreeze/NEWscope before anotherNative; finalizer/task stillopen.
+
+### Renderer-only correction and qualified replay — developer/1
+
+[r4 actual partial](../../../../probes/TASK-027/observation-r4-results.md),
+[minimum fix/replay/checks](../../../../probes/TASK-027/observation-renderer-preflight-results.md).
+Per manager renderer-only preparation scope, ECHO/ECHONL cleared only on catpane
+TTY before NativePTY; final stable/error frame now retained beforecleanup.
+Accepted012 normalUp/Enter keyflow unchanged/freshstate required. Fourrecorded
+readchunks replay: echoon loses APIquestion predicate, echooff retainsquestion/
+No; coarsefullreplaybothvalid. Livefinalframe absent, no uniquecauseclaim.
+38Mac+38exact-imageLinux fakes/Ruff pass/Native0/allremoved.20input manifest
+69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f includesreplay/
+r4terminal-trace;5oldbundles/product837/wheel80d3/95runtime unchanged. Return
+originalexactreview before NEWmanagerONEscope/freshr5. No Native retry or
+eligibility/delivery/history/finalizer/task acceptance.

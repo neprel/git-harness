@@ -2,6 +2,23 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 r4actualNative1/health1each/event1/norejections/themeaction1 then45sonboard
+timeout; CoreCLI/history/MAIN/TITLE0. Rawterminal endsnormaldummyAPIkeyNo; live
+finalframeunsaved. Exported/removed/forcedcleanuptrue/r4scopeconsumed. Renderer
+queryecho visibleintheme. Managerauthorizedrenderer-onlyPREPARATION: disable
+ECHO/ECHONL ONLYcat-rendererTTY beforeNativePTY, savefinalfreshframe/error; retain
+accepted012 normalAPIkeyUp/Enter verifiedcurrentstate (no keysequencechange).
+Fullreplaybothmodesvalid; recorded4readchunks13/6/2635/863 echoon losesAPIquestion,
+echooff retainsquestion/No. Qualifiedcausality, noinventedliveframe.38Mac+38exact
+Linuxfakes/Ruff pass/Native0/allremoved. New20inputmanifest
+69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f inclreplaydriver/
+r4terminal+trace. See observation-renderer-preflight-results.md/r4-results.md.
+Returnexactoriginalreview then NEW managerONEscope/freshr5; noNativecurrently
+allowed. Product837/wheel80d3/95runtime/5priorbundles unchanged. Directfinalizer
+absent/TASK027incomplete/rootLICENSE-AGENTS untouched.
+
+## Earlier event preflight (historical)
+
 TASK027 managerauthorizedPREPARATIONONLY exactAPI POST/event_logging/v2/batch
 <=16fixed200{} perverifiednativesource/defaultendpoint/axios/B0 fallback. Probe
 nowpositiveContent-Length<=1MiB/complete read-discard/no body-auth-queryretention;

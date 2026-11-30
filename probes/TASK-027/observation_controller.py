@@ -139,6 +139,16 @@ class Renderer:
             "exec /bin/cat " + shlex.quote(str(self.fifo)),
             create=True,
         )
+        # This is the output-only cat pane, created before Native's own PTY.
+        # Device-query replies otherwise echo into the rendered current frame.
+        tty = self.tmux("display-message", "-p", "-t", "render", "#{pane_tty}").strip()
+        descriptor = os.open(tty, os.O_RDWR | os.O_NOCTTY)
+        try:
+            attributes = termios.tcgetattr(descriptor)
+            attributes[3] &= ~(termios.ECHO | termios.ECHONL)
+            termios.tcsetattr(descriptor, termios.TCSANOW, attributes)
+        finally:
+            os.close(descriptor)
         until = time.monotonic() + 2
         while True:
             try:
@@ -577,6 +587,12 @@ class Scenario:
         finally:
             self.output.joinpath("release-main").touch()
             if self.view is not None:
+                try:
+                    frame = self.view.screen()
+                    self.output.joinpath("last-frame.txt").write_text(frame)
+                    self.report["last_frame_stable"] = bool(frame)
+                except Exception as error:
+                    self.report["last_frame_error"] = repr(error)
                 self.output.joinpath("terminal.bin").write_bytes(self.view.output)
                 self.report["forced_fixture_cleanup"] = self.view.close()
             self.save()

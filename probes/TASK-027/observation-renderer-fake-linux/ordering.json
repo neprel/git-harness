@@ -1,0 +1,16 @@
+{
+  "fake_python_pid": 196,
+  "events": [
+    {
+      "pid": 196,
+      "time": "1796001492.649959",
+      "event": "stdin-eof"
+    },
+    {
+      "pid": 196,
+      "time": "1796001492.651024",
+      "event": "process-exit"
+    }
+  ],
+  "native_client_invocations": 0
+}

@@ -42,6 +42,9 @@ CHECKS = (
     "probes/TASK-027/test_observation_preflight.py",
     "probes/TASK-027/observation_fake_linux_check.py",
     "probes/TASK-027/observation_tls_copy_check.py",
+    "probes/TASK-027/observation_renderer_replay.py",
+    "probes/TASK-027/observation-native-result-r4/terminal.bin",
+    "probes/TASK-027/observation-native-result-r4/observation.trace",
 )
 
 

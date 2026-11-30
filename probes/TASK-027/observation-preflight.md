@@ -1,17 +1,17 @@
 # TASK-027 one ordinary-TUI observation preflight
 
 CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. Two initial capsules failed before
-Native; r2 stopped at connectivity and r3 passed health/theme but stopped on the
-recorded event POST before Core/model work. All four scopes are consumed. New
-manager authorization is required after exact review of this bounded normal
-event acknowledgement correction. This is observation, not task acceptance.
+Native; r2 stopped at connectivity, r3 at an event POST and r4 at normal onboarding
+after successful health/event responses. All five scopes are consumed. New
+manager authorization is required after exact review of the renderer-only echo
+correction. This is observation, not task acceptance.
 
 ## Frozen inputs
 
 - Accepted product837f819/source reviewb0f3b4d;95 runtime files equal Git/wheel.
 - [Manifest](observation-manifest.json) SHA256
-  `ce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75`:
-  17source/support/check hashes and all95 runtime hashes.
+  `69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f`:
+  20source/support/check/data hashes and all95 runtime hashes.
 - Wheel `works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl`, SHA256
   `80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415`.
 - Linux ARM image
@@ -71,7 +71,9 @@ paid inference or a real account.
    endpoint. A separate cat-only private tmux screen renders OUTPUT for fresh
    current-screen inspection. Native TTY must differ from that pane's TTY, and
    Native must not descend from its PID. No send-keys/paste/Native runs there.
-   This is test display machinery, not delivery fallback or product daemon.
+   Renderer-only ECHO/ECHONL are disabled before Native PTY creation, preventing
+   device-query replies from echoing into current frames. A final stable/error
+   frame is retained before cleanup. This is test display machinery.
 5. Only fresh known normal dialogs receive input. Development warning needs
    exact displayed1local-development/2Exit choices; send1once and observe a fresh
    transition. Unknown/alternate layouts get no guessed Enter/number retry.
@@ -91,7 +93,16 @@ Hook/trace timestamps are NOT receipt authority.0workers do not prove automatic
 cleanup; manual sync/forced fixture cleanup never becomes a finalizer pass.
 Normal exit alone is not TASK-027 acceptance. Direct cleanup remains open.
 
-## Current event acknowledgement correction
+## Current renderer-only correction
+
+[Qualified replay and checks](observation-renderer-preflight-results.md): clear
+echo only on the output-only cat TTY, save final current-frame evidence, preserve
+accepted012 normal onboarding keys. Retained four-chunk replay loses API-key
+question with echo on and retains it with echo off; coarse full replay succeeds
+both ways, so the unsaved live final frame is not inferred.38Mac+38exactLinux
+checks pass. Five prior bundles unchanged; no Native/model preparation call.
+
+## Earlier event acknowledgement correction
 
 [Source/exact matrix/checks](observation-event-preflight-results.md): one exact
 API POST path, at most16 fixed200{} local acknowledgements. Positive bounded
@@ -160,7 +171,7 @@ Freeze again only before review. Any changed input invalidates reviewed scope.
 **Proposed command AFTER original review and separate manager authorization:**
 
 ```sh
-uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha ce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75 --destination observation-native-result-r4
+uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha 69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f --destination observation-native-result-r5
 ```
 
 NOT RUN. Always export partial evidence and remove the private container. Actual

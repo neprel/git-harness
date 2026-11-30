@@ -428,6 +428,32 @@ def test_unknown_or_untransitioned_dialog_never_gets_a_key_retry(tmp_path, monke
     assert writes == ([b"1"] if indexed else [])
 
 
+def test_output_renderer_query_replies_cannot_echo_into_current_frame(tmp_path):
+    tmux = shutil.which("tmux")
+    assert tmux
+    home = tmp_path / "home"
+    home.mkdir()
+    environment = {
+        "HOME": str(home),
+        "PATH": str(Path(tmux).parent) + os.pathsep + os.defpath,
+        "TERM": "xterm-256color",
+    }
+    renderer = controller.Renderer(environment)
+    try:
+        renderer.feed(b"\x1b[2J\x1b[HBEFORE QUERY\r\n\x1b[>0q\x1b[c")
+        time.sleep(0.1)
+        first = renderer.capture()
+        assert "BEFORE QUERY" in first
+        assert "tmux" not in first and "^[" not in first
+        renderer.feed("\x1b[2J\x1b[HDo you want to use this API key?\r\n Yes\r\n❯No\r\n".encode())
+        time.sleep(0.1)
+        second = renderer.capture()
+        assert "DoyouwanttousethisAPIkey?" in "".join(second.split())
+        assert "❯No" in second and "BEFORE QUERY" not in second
+    finally:
+        renderer.close()
+
+
 def test_current_plain_pty_is_separate_from_cat_only_renderer(tmp_path):
     tmux = shutil.which("tmux")
     assert tmux, "existing tmux test renderer required; do not install automatically"
