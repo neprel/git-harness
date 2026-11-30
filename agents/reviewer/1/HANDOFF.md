@@ -5,11 +5,12 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
-Latest draftactual46de0286 qualified FAILprecondition: configured-draft-results.md.
-502inputs/8rawledger91fa6c4e/full2631881audit/absencePASS48.984449s; Main1,
-draftpaste0/SEND0. Old all->row count independently reproduced as postturn blocker;
-actual otherpredicates unknown. Developer privateexactcomposer predicate fix next,
-modal/paste/origin unchanged; no productdraftloss claim/newapprovalgate/Native0.
+Latest corrected draftactuala35ba2db/source44ac9f11 narrowly accepted:
+configured-draft-corrected-results.md.503inputs/9rawledgerb0d9b7a3/full193165audit/
+absencePASS8.451825s; exactdraft before/after/APIaccepted/Main2/no draftrequest/
+laterStop178 sameowner69 aftersecondMain. Oracle2testsPASS/Native0. RawDBabsent:
+codec4/2prefixrows controllerfacts only. Oldfailed46de0286 unchanged. Remaining
+Tmux/nestedconfig/exit/full026/caps open; existing9b39973a/no extra approvalgate.
 
 Current configured busyactuala5dde1c3 narrowly accepted: see
 configured-busy-results.md.496sourcehashes/8raw/full158670audit/absencePASS8.063266s;

@@ -3572,3 +3572,15 @@ composer after earlier history; actual otherpredicates unknown/no solecause or
 productdraftloss claim. Private exactcomposer/cursor predicate+boundeddiagnostics
 correction only; preserve modal/paste/origin guards.9b39973a/no addedgate/Native0;
 full026/draft/tmux/config/nested/exit remainopen.
+
+
+### Current configured draft preservation accepted narrowly — reviewer/1
+
+Exacta35ba2db/source44ac9f11 [review](../../../../probes/TASK-026/configured-draft-corrected-results.md):
+503committedinputs/9rawledgerb0d9b7a3/full193165audit+completion/export0/rm0/
+absencePASS8.451825s. Exact draft before/after/currentCoreidle/differentHOME
+APIaccepted/Main2/draftrequest0/reject0 verified; laterStop178 aftersecondrequest/
+same69+CID/fullyIdle/no continuation. Privateoracle retains modal/paste/exactcursor/
+unique matching row;2independenttestsPASS. RawDBabsent/codec4+2prefixrows controller
+facts qualified. Old46de0286 unchanged; reviewerNative0. Tmux/nestedconfig/exit/
+full026/caps stillopen; ordinary9b39973a/no addedgate.
