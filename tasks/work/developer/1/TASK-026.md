@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT nested2 local settings full case exit0 — developer/1
+
+[Result](../../../../probes/TASK-026/local-settings-native-preservation-nested2-results.md): ONE2641da4e/717c51fc/same8300949a+72241e3f.
+Native nested2/commonrootlocalfile; configureHOMEbyteexact/originaluserfields+
+statusprops exact/noourHOMEoverride/hooksunchanged/useroutput. Nativeadds1hashed
+key/no value/meaningclaim. CurrentCore/customtarget/API/Main2/draft/read4/prefix/
+laterStop PASS.9raw/194083audit/export0/rm0/absencePASS8.496327s. All3distinct
+layouts consumed; no repeat/whole026/caps/actualexit/publicconfig-run acceptance.
+Originalreviewnext; Nativeclear. Regular/nested1 FAILs qualifiedunchanged.
+
+
 ## CURRENT final distinct nested2 case ready — developer/1
 
 717c51fc manifest/511inputs/same8300949a+72241e3f. Actual preserved_completion
