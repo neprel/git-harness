@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT initialized-profile normal launch preparation — 2026-11-30
+
+Latest manager directs normal initialization BEFORE sidecar enablement/configured
+launch; no speculative live restore or new listener infrastructure. Official
+sidecar/customization reread finds no documented sidecar reload/watch; skills
+reload unrelated. Plan in agentapi-discovery-findings.md: TWO ordinary launches,
+first consent/empty composer/guarded /exit/actual exit0, then stopped-config merge
+preserving Native keys +same marker manifest, configured startup/post-init enabled
+snapshot. Failure of first phase prevents second. Proposed12s/phase25s audit/85s
+outer, model/API0; NOT Native authority. Unexecuted restore draft deleted. Continue
+focused source prep, exact original reviewer then manager finite scope. Latest
+actual071a73d/7930234 qualified bffbe22; migration seen/entry-loss UNKNOWN, local
+server logs positive/expired ports not targets. Historydeb77bb intact;026 sole
+active/incomplete/015held/018open. Root LICENSE/AGENTS owner edits unstaged.
+
 ## CURRENT actual HOME root READ / sidecar UNOBSERVED — 2026-11-30
 
 ONEd8917488 consumedafteroriginal7bd2611; sidecar-config-result6raw+hashledger/

@@ -1389,3 +1389,15 @@ reports localgRPC/HTTP startup: missinghookenv cannot prove noserver. Report is
 notliveownership/token/protocol/admission; expiredports nottargets. Same modelAPI0/
 forced-9/overall1, reviewerNative0. Next normalcontext/configsurvival assessment,
 no newservice/native/retry;026incomplete/015held/018open/historycheckpoint intact.
+
+### Initialized-profile normal launch preparation — developer/1, 2026-11-30
+
+Manager narrows the next normal setup: no documented sidecar reload/watch found
+in the reread official sidecar/customization pages; /skills reload is unrelated.
+[Concise two-phase plan](../../../../probes/TASK-026/agentapi-discovery-findings.md#normal-initialization-before-configured-launch--preparation-decision):
+ordinary first-run initialization and verified normal exit, stopped-profile
+selective enablement preserving Native keys, then one configured ordinary launch.
+Two launches explicit; no in-process restore/retry/listener inventory. Draft
+restore code discarded unexecuted; current change docs only/Native0. Source prep
+continues; exact original review and new finite manager scope precede execution.
+No migration-loss/CLI-absence claim.026 incomplete/015 held/018 open; LICENSE intact.

@@ -135,3 +135,62 @@ CLI backend initialization. This is positive evidence against inferring no local
 server from hookenv absence, not a verified API endpoint/token/admission. All
 instances/ports expired at ownedcleanup; no connection attempted. Original review
 must preserve these distinctions before further normal-setup decisions.
+
+## Current shortest connection/context assessment
+
+The documented local agentapi handover is still the native-managed command:
+Antigravity supplies agentapi on its PATH, and the verified pinned client reads
+LS_ADDRESS/CSRF context. No reread official page supplies a separate standalone
+CLI endpoint/token discovery procedure. The native startup log now reports local
+services; this is not permission to guess between their HTTP/gRPC roles or copy
+an expired port. Retained file-open metadata has no private-profile filename lead
+containing port/csrf/token/socket/connection/instance; this is a bounded filename
+check, not proof no other provisioning exists. No credential value was inspected.
+
+The immediate setup question is simpler than transport design: Native performs a
+first-run global configuration update, but only the PRE-start enabled map was
+retained. Migration is observed; loss of the enabled entry is NOT established.
+
+### Normal initialization before configured launch — preparation decision
+
+Rechecked official [sidecars](https://antigravity.google/docs/sidecars/) and
+[customization update timing](https://antigravity.google/docs/customization-discovery/#when-changes-take-effect)
+on2026-11-30. Sidecars documents enablement and child restart_policy, but no
+live config reload/watch contract. The customization page describes per-turn
+rules/skills refresh and /skills reload, not sidecar reload. Absence in these
+pages is a bounded documentation finding, not proof the implementation cannot
+watch. Do not assume editing config in a running CLI activates a sidecar.
+
+Manager directs the simpler normal setup. The next source preparation is:
+
+1. Start the pinned ordinary CLI in the same private normal-HOME fixture, with
+   NO sidecar installed yet. Complete the already verified normal consent path.
+   At the verified stable empty composer, record only the config hash and selected
+   sidecar entry presence/enabled state; do not export Native config contents.
+   Request the documented normal [/exit](https://antigravity.google/docs/cli/reference/#interactive-slash-commands) once after exact command readback. Require
+   actual owned process exit0 before continuing; forced cleanup ends this case.
+2. With Native stopped, parse its initialized config and selectively merge only
+   sidecars.task026-startup-observe.enabled=true, preserving all other keys.
+   Install the same documented command manifest/marker. Retain safe before/after
+   selected-entry facts and file hashes; no credentials or unrelated Native values.
+   Missing/malformed config aborts; no live rewrite, migration emulation or retry.
+3. Launch the ordinary CLI ONCE with that same initialized private HOME/workspace.
+   Retain the enabled-entry snapshot at stable composer and after owned cleanup,
+   existing full network/file-open audit, redacted logs and optional startup marker.
+   Reuse existing marker parent/PID/birth checks; add no listener inventory. A
+   Native-provided API context remains evidence to assess, not permission to call.
+
+These are TWO intentional ordinary launches (initialization and configured
+launch), not one launch plus an implicit retry. Proposed bounds remain12s per
+phase,25s audited per controller phase,85s total outer case; no scope is active.
+The initialization phase can only use /exit after guarded exact composer/command
+readback; a timeout or failed exit prevents the second launch. No input prompts,
+model/API calls, hooks, seed, EOF, cloud account, custom service or agent threads.
+All existing positive-grandchild/network-denial/completion/export/cleanup checks
+remain. Forced configured-launch cleanup stays a limitation, not normalEnd proof.
+
+Prepare focused merge/sequencing/refusal tests and exact source binding, then
+original reviewer preflight and manager finite scope before any Native execution.
+The previous in-process restore/listener draft was discarded without execution.
+This setup tests normal sidecar activation/config survival only; existing-TUI
+agentapi delivery and history admission remain separate unverified requirements.
