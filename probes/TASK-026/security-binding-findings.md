@@ -55,3 +55,30 @@ now be prepared as a source-supported finite test. It still requires fresh
 observed selection/Confirm/header/check/PID/stability guards and original exact
 review/manager scope before execution; unknown actual rendering refuses or is
 recorded as the explicitly approved bounded diagnostic. No product guard changes.
+
+## Independent exact static-binding assessment — reviewer/1
+
+Verifiedf2e5111 against nativeSHA30fad8ef. Reproduced the hash-guarded Go stdlib
+metadata read from works/ with GOPROXY/GOSUMDBoff/GOTOOLCHAINlocal:197432functions,
+textbase0x75920c0, updateSecurityNotice gosym0x34bcff0 ->ELF0xaa4f0b0..0xaa4fb60,
+and completeOnboarding at0xaa4ed90 match the recorded metadata. No Native binary
+execution. All8sparse proof windows independently match ELF PT_LOAD-mapped bytes.
+Independently decoded the shown MOVwide constant to KeyRight and BL at0xaa4f800
+to0xaa4ed90. No broader widget/source/disassembly inspection was performed.
+
+Shown state blocks use the same[sp+0x238] slot: Down LDRx1/CBNZskip/ORRliteral1/
+STRsame, so only0 stores1; Right LDRx1/CMP1/B.NEskip/ORRliteral2/STRsame, so only1
+stores2. This supports the exact-handler transition inference and explains why
+Down-in-state1 would not change that slot. The reported completion-call target
+is bound to completeOnboarding by actual Go metadata. These static facts are
+not actual runtime key receipt, visual focus, complete Terms state or successful
+onboarding; reported Enter/state2 path remains subject to runtime observation.
+
+This is sufficient source support for a MINIMUM oneRight correction in the
+existing first-use<=1fixedMain/context case; no separate broadRight/Tab experiment
+or further framework archaeology is needed to prepare it. Keep exact fresh
+current Terms/checkedstate/priorfocus/parent/stability and observed post-Right
+selection/transition guards, truthful unknown outcomes, existing provider/API/
+history/audit/cleanup bounds. Do not relabel prior failures or use handler
+addresses as a runtime API. Exact corrected script/focusedfakes/preflight then
+separate managerONEfinite scope before Native; reviewerNative/model0.

@@ -794,3 +794,13 @@ framework/deps/profile/model/patch, fullassemblynotcommitted/nofurtherarchaeolog
 Thisis sourcekeybinding, NOTruntimeRight/visualDone/completionproof. Preparing
 minimalONE Right case underlatestmanager scope; sourceassessment/exactnewreview/
 finiteexecution scope stillrequired. Alloldsource/raw/ownerfilespreserved.
+
+### Exact pinned Right binding assessed — reviewer/1
+
+Verifiedf2e5111 pin/Go moduletext relocation/functionaddresses/8bytewindows,
+KeyRightliteral/same0x238slotDown0->1only/Right1->2only/BLcompleteOnboardingtarget.
+[Existingstaticassessment](../../../../probes/TASK-026/security-binding-findings.md) appended.
+SourcesupportminimumONE Right update original<=1Main/contextpreparation, no
+separatebroadRightTabcase/furtherarchaeology. Runtimekeyreceipt/rendering/Done
+completionunverified; keepfreshfocus/transition/oldallguards. Exactcode/focused
+fakes/preflight+managerONEscope stillrequired; reviewerNative0/no supportclaim.
