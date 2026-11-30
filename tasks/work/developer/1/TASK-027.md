@@ -1053,3 +1053,14 @@ ONEneverfiring1h Coretimer/worker stop, fullallrowgraphmetadata/exactsyntheticte
 actualsampledmanagedPID+trace deadline/order/noEOFinference. Newcase ispreparation
 only; originalexactpreflightreview +NEWmanagerONEscope before fresh r8. No current
 Nativeauthorization/taskcompletion/capschange/rootLICENSE-AGENTS modification.
+
+### Corrected graph/direct End exact preflight — reviewer/1
+
+PASS exactecd2454/manifestd32da32f431a5c7a48394c7a6b0d4e8079cab7765300b175e088c906781f9f1e.
+[Independent review/freeze](../../../../probes/TASK-027/observation-review/repair-preflight-review.md):
+92synthetic pass;20inputs/accepted6943df3-wheel6d642156/95runtime/all8oldbundles
+137files verified. SingleheldMAIN USERbaseline->unsyncedassistant->End automatic
+append/originaltimerdeath asserted BEFOREmanualnoop; allrowgraph/redactedtext,
+actualmanagedPID/rawtrace<3s/nohookack. One1h timer/checkinterval1h worker only.
+Executor92Linux/removal/Ruff read; reviewerNative0. Fresh r8 needs NEWmanager
+ONEscope; actualcorrectedgraph/lifecycle/task/caps acceptance remainopen.

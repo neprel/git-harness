@@ -1,0 +1,12 @@
+{
+  "revision": "ecd2454",
+  "source": "6943df3",
+  "manifest_sha256": "d32da32f431a5c7a48394c7a6b0d4e8079cab7765300b175e088c906781f9f1e",
+  "wheel_sha256": "6d642156620ac6b44119b7c54d39ae6c7d432b494da52f4da5a8d1ea4f9ea008",
+  "inputs_verified": 20,
+  "runtime_git_wheel_verified": 95,
+  "prior_bundles": 8,
+  "prior_files_hashes_verified": 137,
+  "synthetic_tests": "92 passed in9.11s",
+  "reviewer_native_executions": 0
+}
