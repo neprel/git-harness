@@ -505,3 +505,15 @@ one ordinary TUI/one composer paste-readback-separateEnter/MAIN0..1/discovery0..
 known negative0..1/conditional read-only metadata0..1 and45/60/85s audit/DNS/export/
 cleanup bounds. No retry, extra native, model fallback, host/account/paid/outside
 call or support claim. Original reviewer assesses actual qualified results.
+
+### Actual Terms-focus case — developer/1, 2026-11-30
+
+ONE2f647d65 executed: functional1/auditPASS/offlinereplayPASS. TUI50/birth...6200.57,
+themeEnter+ONEverifiedDown; checkboxstayschecked/focusmovesrow25/enterConfirmhint.
+Unknowncontrol26chars/hashonly ->NOconfirmation/input; stagewaiting45s/provider0/
+nohooks-ID/API/historycollector (notDBabsence). Forced-9/export0/rm0/absenceverified.
+[Qualified findings](../../../../probes/TASK-026/terms-results.md) +immutable6raw/hashledger.
+ScopeCONSUMED/noNative/retry. Actualbuttonlabelstillunknown; sourceSave&Continue
+literal notattributed/nohashmatch. MinimumfuturemaskedEXACTpubliccontrollabel
+inspection possible, no confirmingEnter/modelneeded; originalreview first.
+Oldbindings/raw/ownerfilespreserved; no adapteracceptance.

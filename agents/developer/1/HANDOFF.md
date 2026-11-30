@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT actual Terms-focus FAILED — 2026-11-30
+
+ONE2f647d65 consumed; terms-result/6raw+hashledger, terms-results.md authoritative.
+Functional1/auditPASS/offlinereplayPASS. TUI50/birth...6200.57/themeEnter+ONE Down.
+Datausecheckboxstayschecked/losesfocus, row25 unknowncontrol26charsgets focus and
+footerenterConfirm. ItsSHAa865cec7...6aa0f only/no label; NOconfirm/seed/provider/
+hookID/API/historycollector (notDBabsence). Stagewaiting45s/forced-9/export0/rm0/
+absenceverified. No retry/currentNativeauthority. SourceSave&Continue108243566
+NOTactualrowproof; boundedUIhashcomparisonsno match/no recoveredlabel. Nextminimal
+proposal: maskedshortlabel ofEXACTknownpublicfocusedTermscontrol only, no legal/
+authblanketframe/confirm/model; originalactualreview+manager scope required.
+Alloldsource/raw preserved/rootLICENSE-AGENTS unchanged;026incomplete/015wait/
+018open/no repeatedbootstrap. Do notbroadenbuttonconfirmationfromunknownhint.
+
 ## CURRENT Terms-control PREPARATION — 2026-11-30
 
 terms_probe/preflight/source-assessment/preparation prepared permanager.69Mac+
