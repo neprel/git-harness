@@ -1885,3 +1885,13 @@ No port sequence, HTTPS fallback, custom transport, invented token or new
 service. Preserve1.5s/64KiB child/45-60-85s/full audit/provider caps/useful error
 text/cleanup and actual review. No further manager acknowledgement is needed
 after exact review PASS. Native response determines only this observation.
+
+### Observed HTTP counterpart exact preflight accepted — reviewer/1
+
+PASS1d8e1fe/manifestdf90d248c490233b6ebb7787b964f776b44b3e8a154cf2fc9bee92f6d283a695;
+[review](../../../../probes/TASK-026/own-server-preparation.md).16focused/Ruff/
+170hashes/166priorPASS/QAabsent/Native0. Endanchored currentHTTP only/HTTPS-only
+refuses; sameowner/UUID/oneAPI/diagnostics/model0..1/45-60-85/full audit unchanged.
+No h2cpreproof required for this one-readexperiment/no portsequence/service.
+No requiredcorrection; exactmanager finite scope/freshown-server-http-result
+next, noNativeauthorityfromreview/priorfailurespreserved/026incomplete.

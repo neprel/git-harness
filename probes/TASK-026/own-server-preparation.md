@@ -169,3 +169,23 @@ df90d248c490233b6ebb7787b964f776b44b3e8a154cf2fc9bee92f6d283a695,
 fresh own-server-http-result. No postbinding code change. Original exactreview/
 manager finiteONEscope before Native; prior bbf000a/2b0d653 failure remains.
 026incomplete/015held/018open/privatehistory/rootownerfiles preserved.
+
+## Independent observed-HTTP preflight accepted — reviewer/1
+
+PASS1d8e1fe/manifestdf90d248c490233b6ebb7787b964f776b44b3e8a154cf2fc9bee92f6d283a695.
+Independent16focused/Ruff check-format/170hashes/all166priorbindings PASS;
+preparation container independently absent. No required correction; reviewerNative0.
+
+Diff selects ONLY end-anchored current native HTTP report; HTTPS-only logs refuse.
+Tests with distinct HTTPS/HTTP ports verify HTTP counterpart selection, with same
+livePIDbirth/exe/cwd/ownedloopback/currentUUID. No endpoint sequence, custom client,
+TLS bypass, token invention or new listener framework. h2c/method applicability is
+the finite native test's question, not a prerequisite source proof.
+
+One metadata1.5s64KiB/4096error diagnostics, prior explicit-refusal qualification,
+controlledMain0..1/45-60-85/full audit/oldauxcap/cleanup remain unchanged. Prior
+HTTPS failure is preserved. A positive process result still needs actual response/
+identity/refusal review, not full adapter admission. No public capability change.
+
+Ready for manager exact finite ONE scope/fresh own-server-http-result; preflight
+alone does not authorize Native. No retry;026incomplete/015held/018open.
