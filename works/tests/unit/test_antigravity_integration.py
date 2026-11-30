@@ -12,6 +12,8 @@ from git_harness.harnesses.antigravity import configuration, history, native, ru
 from git_harness.harnesses.antigravity.adapter import Adapter
 from git_harness.harnesses.base import (
     Activity,
+    Capabilities,
+    Capability,
     ConfigureRequest,
     Harness,
     LaunchRequest,
@@ -128,7 +130,8 @@ def test_adapter_contract_and_unknown_owner_refuse_without_native_input(source, 
     from git_harness.delivery import DeliveryStatus
 
     adapter = Adapter()
-    assert isinstance(adapter, Harness) and not adapter.capabilities.supported
+    assert isinstance(adapter, Harness)
+    assert adapter.capabilities.supported <= {Capability.CONFIGURE}
     session = runtime.observe(source.payload).session
     monkeypatch.setattr(native, "invoke", lambda *a, **k: pytest.fail("no unverified input"))
     source.callback[0] += 1
@@ -461,3 +464,15 @@ def test_inline_and_relative_settings_resolve_only_original_native_cwd(source):
     local.write_bytes(source.config.read_bytes())
     source.parent.cmdline = lambda: [str(source.executable), "--settings", "selected.json"]
     assert runtime.current(session, 1).available is True
+
+
+def test_only_verified_configuration_is_advertised_on_the_pinned_native_platform():
+    assert Adapter.capabilities == Capabilities(
+        supported=frozenset({Capability.CONFIGURE}) if native.SUPPORTED else frozenset(),
+        tested_versions=(history.VERSION,) if native.SUPPORTED else (),
+        identity_environment=(
+            runtime.REGISTRATION,
+            "ANTIGRAVITY_CONVERSATION_ID",
+            "ANTIGRAVITY_LS_ADDRESS",
+        ),
+    )

@@ -79,8 +79,8 @@ def configure(request):
             ),
         ),
         (
-            "Antigravity integration is under native/Core verification; "
-            "no capabilities are advertised yet.",
+            "Antigravity CLI1.5.20 local configuration is verified on Linux ARM; "
+            "remaining integration capabilities are under verification.",
             "Launch the native TUI with "
             + shlex.join(("agy", "--settings", str(path)))
             + "; use this same absolute settings path from nested launch directories.",

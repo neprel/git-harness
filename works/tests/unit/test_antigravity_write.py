@@ -22,6 +22,7 @@ from git_harness.harnesses.antigravity import (
 )
 from git_harness.harnesses.antigravity.adapter import Adapter
 from git_harness.harnesses.base import (
+    Capability,
     MissingHistory,
     ProbeRequest,
     ReadHistoryRequest,
@@ -110,7 +111,8 @@ def test_writer_origin_projection_old_history_and_offline_probe(destination, mon
     origin = read_context.origin(result.session)
     assert origin.cursor == readback.cursor and origin.home == Path(request.environment["HOME"])
     state = Adapter().probe(ProbeRequest(result.session, 2, registration_path=origin.target.path))
-    assert state.available is False and not Adapter().capabilities.supported
+    assert state.available is False
+    assert Capability.WRITE_HISTORY not in Adapter().capabilities.supported
     assert len(list((profile / "conversations").glob("*.db"))) == 2
 
 

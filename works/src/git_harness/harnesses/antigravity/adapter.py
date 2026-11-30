@@ -1,4 +1,4 @@
-"""Antigravity interface integration under verification; no advertised capabilities yet."""
+"""Antigravity adapter; local configuration verified, remaining interfaces in review."""
 
 import hashlib
 import secrets
@@ -13,17 +13,19 @@ from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
 from ..base import Activity, Capabilities, Capability, LaunchPlan, ProbeResult, Unsupported
 from . import delivery, native, read_context, runtime
-from .history import session_id
+from .history import VERSION, session_id
 
 
 class Adapter:
     name = "antigravity"
     capabilities = Capabilities(
+        supported=frozenset({Capability.CONFIGURE}) if native.SUPPORTED else frozenset(),
+        tested_versions=(VERSION,) if native.SUPPORTED else (),
         identity_environment=(
             runtime.REGISTRATION,
             "ANTIGRAVITY_CONVERSATION_ID",
             "ANTIGRAVITY_LS_ADDRESS",
-        )
+        ),
     )
 
     def discover(self, request):

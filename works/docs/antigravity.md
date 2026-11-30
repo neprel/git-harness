@@ -1,7 +1,7 @@
 # Antigravity integration under verification
 
-The `antigravity` choice is present, but advertises no supported capabilities
-until the native/Core gates pass. The current artifact pin is Linux ARM64
+The `antigravity` choice advertises verified local configuration only on Linux
+ARM64; other capabilities remain under native/Core verification. The artifact pin is Linux ARM64
 Antigravity CLI1.5.20. Other platforms/builds refuse native operations. No extra
 runtime dependency is used.
 
@@ -13,7 +13,8 @@ preserves other settings and the user's original status command/output, and leav
 native HOME settings and hooks unchanged. Launch Native with the exact absolute
 `agy --settings PATH` command printed by configuration; use that same path from
 nested directories. Optional run selects the closest configured ancestor file.
-The local session-settings path is under current native verification. Disabled status-line
+The local session-settings path is verified from regular and nested Native launch
+directories; whole adapter lifecycle acceptance remains pending. Disabled status-line
 configuration stays disabled and cannot attest an active conversation.
 
 Direct native launch requires the normal native variables
