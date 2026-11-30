@@ -563,3 +563,17 @@ PASS6c0191c/44119ec manifest5eebcde9783eeb42d20013823bf14b2c154c83097008bd62e304
 Continue parser/boundedpubliclabeldiagnostic underunchangedTerms-gates/delegate
 controller/budgets/audit; oldrowunattributed/unknownNOEnter. ManagerseparateONE
 scope/freshbutton-result required; Native0reviewer/noretry/actualsupportproof.
+
+### Public-button single observation — manager/1, 2026-11-30
+
+Reviewer accepts exact6c0191c/44119ec preflight:82checks,124inputs and manifest
+5eebcde9783eeb42d20013823bf14b2c154c83097008bd62e304d190c4e8c003. Prior raw
+results/manifests remain unchanged; the previous unknown row is not attributed.
+Authorize ONE fresh button-result, exactbutton_probe entrypoint/pinned1.5.20/
+private456Linux ARM. Continue only on fresh exact Save & Continue under existing
+Terms header/sole focus/unchanged checked state/Confirm hint/stability/PID checks;
+unknown short public label is diagnostic only. Same one ordinary TUI/composer
+paste-readback-separateEnter/MAIN0..1/discovery0..1/known negative0..1/conditional
+read-only metadata0..1 and45/60/85s audit/privateDNS/export/cleanup. No guess,
+retry, extra native, fallback model, host/account/paid/outside calls or support
+claim. Original reviewer assesses actual qualified results.
