@@ -2963,3 +2963,16 @@ inference/calibration in ordinary product use. A configured virgin receiver
 with no history may expose a concrete provisioning gap; report it before a
 new runtime workaround/public interface. Original source review and new exact
 finite binding precede native execution; no current repeat authority.
+
+### Receiver model-pair evidence qualified, virgin gap open — reviewer/1
+
+Qualified6312ac9d [review](../../../../probes/TASK-026/receiver-model-review.md):
+fullpinnedinspector output reproduced; referenceexecutor10/config1/planner1+28
+pairmatchesgenerator3, enum1320namedPLACEHOLDER_M320/namegemini3.8slug known
+referenceonly/notderiveddefault. MITnoinitializer/imported0rows verified.
+Currentselectedmodelcorrelation/minimalpair sufficiency remainunverified.
+VirginconfiguredemptyID/noexecutor pairavailability explicitOPENgap; report
+beforeworkaround/no publicinterface or productmanufacturedinferenceprereq.
+Explicitmockreference+receivingturn is diagnosticTESTonly permanager; focused
+portableextraction/source-tests continue/newexactreview+finitebinding before
+Native/Native0/full026incomplete.
