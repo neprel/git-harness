@@ -1853,3 +1853,13 @@ the native client can report success or a useful refusal. No alternate sequence,
 transport implementation, bridge or broad reverse engineering. Keep existing
 private mocks, one API attempt, useful diagnostics and original focused review
 before execution. No new owner decision is needed for test preparation.
+
+### Native transport source independently assessed — reviewer/1
+
+Qualified68dc35a [assessment](../../../../probes/TASK-026/agentapi-discovery-findings.md):
+reproduced Go interface/optionmetadata+92sparsebytes PASS. Insecureclient vslogged
+HTTPS supports likelytransportmismatch/EOF, not tokenclaim/handshakecapture.
+Manager observedHTTPcounterpart one-read candidate may proceedtopreparation
+without pre-provingh2c/methodsupport; that's actualtestobjective, not arbitrary
+portguess. Samecurrentowner/UUID/oneAPI/bounds/diagnostics, no bridge/service/
+alternateportsequence/architecture. Exactfocusedreviewnext/reviewerNative0.

@@ -354,3 +354,25 @@ that CLI, or a verified supported TLS mode of the native client. The existing
 logged HTTP counterpart is a concrete native lead, not yet a verified gRPC route.
 Do not infer no native API or missing token. Preserve all actual failures and
 source/data provenance;026/fullhistory admission remain open.
+
+### Independent transport assessment — reviewer/1, 2026-11-30
+
+Qualified68dc35a. Reproduced inspect_transport.go against pinned ELF as data:
+exact JSON metadata/relocations and92 sparse bytes/hashes match. Five credential
+interface slots resolve to insecureTC methods; option closure resolves to
+WithTransportCredentials, with separate unary CSRF interceptor. The official
+[grpc-go insecure API](https://pkg.go.dev/google.golang.org/grpc/credentials/insecure)
+confirms the implementation disables transport security. Combined with actual
+logged HTTPS(gRPC) selection, plaintext-client/TLS-endpoint mismatch is a supported
+likely explanation for EOF, not a captured server handshake or token finding.
+ReviewerNative0; no product/runtime code or extra private bodies copied.
+
+Manager now authorizes preparation of the same harmless one-read experiment on
+the current own CLI's separately reported HTTP counterpart. This is a concrete
+observed endpoint lead, not arbitrary port/protocol enumeration. It does not need
+prior proof of h2c/method support before a finite native read-only test; actual
+response/refusal will assess that. Reuse liveowner/currentUUID/bounds/diagnostics,
+no port sequence/custom transport/bridge/service/source expansion. Exact focused
+preflight and finite execution scope still precede Native. Earlier source warning
+about unproved HTTP gRPC support remains a limit on claiming success, not a ban on
+this manager-directed experiment.026incomplete/015held/018open.
