@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -23,6 +24,25 @@ import tls_bootstrap as tls  # noqa: E402
 WIRE = json.loads(
     (Path(__file__).resolve().parents[2] / "works/tests/native/claude/wire.json").read_text()
 )
+
+
+def test_isolated_controller_import_does_not_depend_on_pytest_path(tmp_path):
+    path = Path(controller.__file__).resolve()
+    code = (
+        "import pty,runpy,sys;"
+        "pty.fork=lambda:sys.exit('unexpected Native PTY fork');"
+        "runpy.run_path(sys.argv[1],run_name='preflight_import_only');"
+        "print('ISOLATED_CONTROLLER_IMPORTED_WITHOUT_NATIVE')"
+    )
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", code, str(path)],
+        cwd=tmp_path,
+        env={"PATH": os.defpath},
+        capture_output=True,
+        timeout=10,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == b"ISOLATED_CONTROLLER_IMPORTED_WITHOUT_NATIVE"
 
 
 def request():

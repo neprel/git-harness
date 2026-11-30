@@ -1,15 +1,16 @@
 # TASK-027 one ordinary-TUI observation preflight
 
-CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. The first authorized capsule failed
-before Native/controller startup. Its single-run scope is consumed. A new manager
-authorization is required after exact review of this correction. This is
+CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. The first capsule failed at TLS
+setup; the second reached audited controller startup but failed on a support
+import before Native. Both scopes are consumed. New manager authorization is
+required after exact review of this correction. This is
 delivery/history/ordering observation, not lifecycle/task/release acceptance.
 
 ## Frozen inputs
 
 - Accepted product837f819/source reviewb0f3b4d;95 runtime files equal Git/wheel.
 - [Manifest](observation-manifest.json) SHA256
-  `98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e`:
+  `12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4`:
   17source/support/check hashes and all95 runtime hashes.
 - Wheel `works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl`, SHA256
   `80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415`.
@@ -86,13 +87,21 @@ Hook/trace timestamps are NOT receipt authority.0workers do not prove automatic
 cleanup; manual sync/forced fixture cleanup never becomes a finalizer pass.
 Normal exit alone is not TASK-027 acceptance. Direct cleanup remains open.
 
-## Failed setup and correction
+## Isolated import correction
+
+[Failed r1 controller/import correction](observation-import-fix-results.md)
+records preserved stderr/trace, allHTTP0, one successful Python exec and failed
+file-utility probes (no Native). The minimal test-support path correction has
+20Mac+20exact-image Linux checks, including a fresh real -I/-B subprocess import
+that fails before the correction. No Scenario/native PTY is run by that check.
+
+## Earlier TLS setup correction
 
 [Failure and minimal fix](observation-tls-fix-results.md) preserves the first
 observation-native-result bundle, permission reproduction and actual corrected
 transfer-helper check. This correction changes only test TLS transfer ownership;
 all Native bounds, product/wheel and capsule/controller remain unchanged. No
-second Claude/native/model invocation has occurred.
+Claude/native/model invocation has occurred in either failed capsule.
 
 ## Preparation evidence
 
@@ -123,7 +132,7 @@ Freeze again only before review. Any changed input invalidates reviewed scope.
 **Proposed command AFTER original review and separate manager authorization:**
 
 ```sh
-uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha 98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e --destination observation-native-result-r1
+uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha 12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4 --destination observation-native-result-r2
 ```
 
 NOT RUN. Always export partial evidence and remove the private container. Actual

@@ -28,6 +28,7 @@ from git_harness.history import HistoryStore
 from git_harness.session import Target, native_session, read_registration, registered_owner
 
 # Test-only support; product always resolves from the installed wheel.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "works"))
 sys.path.insert(0, str(Path(__file__).parent))
 from observation_fixture import BUSY, FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402
 

@@ -2,6 +2,20 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 second authorized capsule r1 passed TLS/audit but controller isolated
+import tests failed before Scenario/NativePTY; allHTTP0,Native0/model0. Bundle
+exported/containerremoved; r1 scope consumed. Trace has one successful Python
+exec+oneclone/failed file-utility PATHprobes (do notclaim nofork). Minimalcontroller
+support path correction + actual -I/-B import subprocess regression (fails old)
+now20Mac+20exact-imageLinux fake checks pass/Ruff/allcontainersremoved/Native0.
+Product837/wheel80d3/95runtime unchanged; prior bundles untouched. New17input
+manifest12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4;
+see probes/TASK-027/observation-import-fix-results.md. Need original exactreview
+then NEW manager ONEscope/fresh observation-native-result-r2. NoClaude retry yet.
+Directcleanup absent/task stillassigned/incomplete. RootLICENSE/AGENTS untouched.
+
+## Earlier TLS correction (historical)
+
 TASK027 first authorized observation-native-result capsule FAILED before audited
 controller/Native/model startup with PermissionError13; scope consumed. Original
 bundle exported/container removed. Original reviewer independently confirms

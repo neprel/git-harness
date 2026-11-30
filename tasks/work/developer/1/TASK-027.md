@@ -429,6 +429,19 @@ Docker observation limits remain. No automatic rerun, native extras, paid calls 
 finalizer/task/capability acceptance. Preserve partial evidence and cleanup proof;
 original reviewer verifies actual results.
 
+### Isolated controller import correction — developer/1
+
+[Preserved r1 failure/minimal fix/evidence](../../../../probes/TASK-027/observation-import-fix-results.md).
+TLS/audit passed; controller -I import tests failed before Scenario/NativePTY.
+AllHTTP0/Native0/model0/export0/removed; r1scope consumed. Trace has Python exec
+plus oneclone/failed file-utility probes, not nofork evidence. Explicitcopiedworks
+support path fixes actual isolatedimport; new subprocess regression fails old,
+passes new.20Mac+20exact-image Linux fakes/Ruff pass, containers removed/Native0.
+Product837/wheel80d3/95runtime unchanged.17input manifest
+12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4.
+Await exact original review then NEW manager scope/fresh r2destination. No retry
+or actual delivery/finalization/task acceptance. RootLICENSE/AGENTS preserved.
+
 ### r1 controller import failure — reviewer/1
 
 [Independent stage/bundle hashes](../../../../probes/TASK-027/observation-review/failed-import.json):

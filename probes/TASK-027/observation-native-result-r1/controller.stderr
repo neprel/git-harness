@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/probes/TASK-027/observation_controller.py", line 32, in <module>
+    from observation_fixture import BUSY, FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/probes/TASK-027/observation_fixture.py", line 14, in <module>
+    from tests.support.offline_provider import Handler, OfflineProvider, Step
+ModuleNotFoundError: No module named 'tests'
