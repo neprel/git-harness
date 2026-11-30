@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest foregroundsource9b52b349 accepted component:foreground-findings.md/
+review-foreground-source.json.304focused/Ruff/format266/3038independentfull89.77%
+97.82s PASS/all354works exactbytes/109productmodules. Immutableoriginal receipt/
+actualchildexit/original sync enableFalse+stopfinally/successor refusal verified
+source+simulations. Developerinitialinerttmux1s timeout preserved; independentfull
+passes same test/no causeinference. FinalpackageLinux/actualNativeexit-workercleanup/
+publicconfig-run/caps/full026 remainpending. CONFIGURE-onlystage currently; manager
+allows individuallyverified stagedcaps/no circularpublictestgate. Native0.
+
 Latest config-only capability stagingfa04f40f source accepted:
 capability-staging-review.md. CONFIGURE/tested1.5.20 only underexistingLinuxARM;
 otherplatform/caps empty. Independent258tests14.96s/Ruff/format264/syntheticboth

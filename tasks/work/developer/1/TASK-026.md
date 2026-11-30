@@ -3826,3 +3826,16 @@ syntheticflagreload validates both declarationbranches/Native0. Source staging
 accepted permanager/no circularEMPTY gate; finalLinux/package/publiccommand and
 foregroundoriginalreceipt/normalexit/full026 remainpending. No productedits or
 new9b39973a approval gate.
+
+
+### Foreground original-receipt source accepted — reviewer/1
+
+9b52b349 [review](../../../../probes/TASK-026/foreground-findings.md): originalPID/
+birth/source/target/currentview+unchangeddescriptor capture immutable; actualchild
+exit gates originalsync enableFalse+stopfinally, commonchecks refuse successor.
+SavedHOMEcwd resume/freshnaturalID/no inputfabrication sourcechecked.304focused/
+Ruff/format266+3038independentfull/89.77%97.82s PASS/all354works bytesexact/109modules.
+Developer initial1s inerttmux subprocess timeout preserved; independent same-source
+full testpasses/no causeinference. ReviewerNative0/sourcecomponent accepted only;
+finalpackageLinux/actualexit-cleanup/publiccommands/full026 remainpending.
+CONFIGURE staging unchanged/no circularpublictest or added9b39973a approvalgate.
