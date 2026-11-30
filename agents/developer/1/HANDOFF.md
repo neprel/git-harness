@@ -1,5 +1,27 @@
 # developer/1 handoff
 
+## CURRENT correctedmetadata fresh-profile import NOTADMITTED — 2026-11-30
+
+ONEb736a5c8 aftere31c8c05+27f5f00e consumed. admission-results.md +admission-result
+16raw/hashledger/admission-offline. Native69birth1796058869.39 exactcandidate
+6f89003f-ce67-4a94-a0de-150e3e68f6df; productcurrentIDempty=>NO Core/API/message/
+Main/discovery/title/hooks/newreply. Correctmetadata rowcount1/cache348B, original
+DBbb8d8917 hash SAMEafter, ALLrowfacts/currentcursor/codec2same/header0101.
+Coherentbackupbytesdifferentnotclaimsame. Checked knownNativefinalDB/summary/WAL/
+cache retained. Full1424394audit+offlinePASS/export0/rm0/absence/47.981206s/forced
+cleanupNOTEnd/wholeFAIL1 preserved. Scopeconsumed/no Nativecurrent/retry.
+NEXT managerdirection: no moreblindmetadata; first-run confound. Importedcases
+BRANDNEWprofile/theme-Terms/trust, successfulnative-reference SECONDinitialized
+profile. Hypothesis startupdropsrequestedconversation, NOTcauseproof. Compare
+startup path/logs beforewriterchanges. NextNativecase normallyinitialize(no model),
+stopfirstowner, thenpublishcandidate preservingexistingNativeemptyindex/cache,
+normalresume. Existing-profile selectivepreservation ALREADYproductrequirement;
+implementapplicableMIT BEGINIMMEDIATE/index-row/cachemap preserve withoutnew
+metadata variants, source/planoriginalreview+NEWfinitebinding beforeNative.
+Publicwritehistory/Corewriter/recovery/reuse/lifecycle/026stillopen/rootpreserved.
+Productsummarycc268daa accepted d3c2eee9; package2a78a320/0d1baee9 exact106/29PASS.
+SourceNative/core144reference/WAL0202decode2 previouslyqualified3106a687/2f219f78.
+
 ## CURRENT R1 final QA source binding corrected — 2026-11-30
 
 1a945cb3 threeStopchecks unchanged. Its Linuxrerun actuallyabortedbeforeDocker

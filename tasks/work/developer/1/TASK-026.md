@@ -12,6 +12,19 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest corrected import still not admitted in first-run profile — developer/1
+
+ONEb736a5c8 aftere31c8c05/27f5f00e consumed. [Actual](../../../../probes/TASK-026/admission-results.md):
+PID69/exactcandidate but productcurrentIDempty=>Core/API/message/Main0. Correct
+Native-matchingmetadata count1/cache348B present; originalDBbytes+ALLrows/cursor/
+codec2unchanged; knowncheckedNativefinalfiles retained.1424394audit+offlinePASS/
+16raw/export0/rm0/absence/47.981206s/wholeFAILpreserved. No causalinference.
+Manager: compare first-run theme/Terms profile vs successful SECOND initialized
+native reference; possible startup state loss is hypothesis. Next initialize
+normally/noModel, stopowner, publishcandidate preservingNativeemptyindex/cache,
+thenresume; existing-profile preservation productrequired. Newsource/plan review+
+finitebinding beforeNative; no moreblindmetadata variants/full026open.
+
 ## Latest R1 source QA binding corrected — developer/1
 
 FinalR1 code from1a945cb3 unchanged; [QA](../../../../probes/TASK-026/admission-qa.md)

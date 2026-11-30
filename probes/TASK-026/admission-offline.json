@@ -1,0 +1,24 @@
+{
+  "audit_network": "passed",
+  "complete_trace": true,
+  "trace_bytes": 1424394,
+  "raw_files": 16,
+  "native_pid": 69,
+  "native_id": "6f89003f-ce67-4a94-a0de-150e3e68f6df",
+  "current_native_id": "",
+  "native_api_attempted": false,
+  "main_requests": 0,
+  "before_after_all_rows_and_cursor_identical": true,
+  "candidate_file_after_sha256": "bb8d89176d857bf87e9c969d857979cfcdac1f27e1a77215a7dfd4117e940c71",
+  "candidate_original_sha256": "bb8d89176d857bf87e9c969d857979cfcdac1f27e1a77215a7dfd4117e940c71",
+  "coherent_before_after_bytes_equal": false,
+  "native_backup_header_versions": [
+    1,
+    1
+  ],
+  "receiving_context_verified": false,
+  "driver_elapsed_seconds": 47.981206,
+  "container_removed": true,
+  "export_exit": 0,
+  "remove_exit": 0
+}
