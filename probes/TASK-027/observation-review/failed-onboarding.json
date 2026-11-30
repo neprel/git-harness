@@ -1,0 +1,40 @@
+{
+  "bundle": "probes/TASK-027/observation-native-result-r4",
+  "native_launches": 1,
+  "stage": "raw output reached dummy API-key prompt/No selected; no key action",
+  "actions": [
+    "confirm-theme"
+  ],
+  "core_commands": 0,
+  "model_responses": 0,
+  "http_counts": {
+    "eval": 0,
+    "policy": 0,
+    "head": 0,
+    "api_hello": 1,
+    "oauth_hello": 1,
+    "event_ack": 1,
+    "main": 0,
+    "title": 0
+  },
+  "rejections": [],
+  "forced_SIGKILL_native_death": true,
+  "export_exit": 0,
+  "removed": true,
+  "files_sha256": {
+    "capsule.json": "7d406de05b966cfc9c8099bbbaf0d259e84b74cfb16e123d1f102b7bd78d39fa",
+    "commands.json": "1fd3c4b5cb26a2b0b7297df2e2a073861587952163c691fc2cea0427751a7c19",
+    "controller.json": "18429a7140c4cb0ca0d22d1b27e17c76d2fcd46843b47845eaa505b030cc73d8",
+    "controller.stderr": "d4df6da435604bf0b248afef7a66875886939f7bf5a7913fecc5a7a23cc1c8b5",
+    "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.json": "78d81a3aef06d1cd7c6549e5e1eaeca1f7c60ce63333b68f96e28a7932ded521",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "http-events.json": "a368a85a410d52b3fbd67f79885939f5f38764643e6ca04f12fab5987c88ed38",
+    "install.log": "e699d8a595866260f25b884568f96f917b5727454246e36d730e3f17d2589a04",
+    "observation.trace": "6569b266a87b2b982ee10ec823e133114ca184b1365aa396fc789a2fc0070405",
+    "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "screen-confirm-theme.txt": "f3ac7fcc0e003c496a85d5c2222f535f6597399608aea90a49074d1708b27c49",
+    "terminal.bin": "c77f3e5a9af7cfded652fa65025d5b49fee3cf8dfeb403d315095d83ebe4775b"
+  }
+}

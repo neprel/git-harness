@@ -668,3 +668,14 @@ TITLE/zero-worker private Linux Docker bounds remain; exact API event POST has
 at most16fixed local200{} acknowledgements. No forwarding, extra native, paid
 calls or automatic retry. Preserve partial evidence/removal proof for original
 review; known finalizer absence/task/capability incompleteness remain unchanged.
+
+### r4 actual onboarding timeout — reviewer/1
+
+[Independent partial/candidate assessment](../../../../probes/TASK-027/observation-review/onboarding-assessment.md):
+Native1/health1each/eventack1/norejections; themeonlyaction, Core/model/history0.
+Rawterminal reached dummyAPIkey prompt/No selected; no key/dev/MCPaction.
+SIGKILLnative death/export0/rmforce0 verified; scopeconsumed. Savedthemeframe
+has echoedrendererreplies, but independentfullreplay bothdefault/noecho shows
+correctkeyprompt: timingcause notestablished. Minimum renderer-only echo/chunk
+replay preparation/accepted012flow, no guessedkeys/policybypass/newNative.
+Exactreview/refreeze/NEWscope before anotherNative; finalizer/task stillopen.
