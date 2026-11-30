@@ -2283,3 +2283,14 @@ Qualify admission/busy receipt/completion separately; completed product101
 history and exact prefix remain required observations, not hidden API
 prerequisites. No retry/extra API/new service/public claim. No further manager
 acknowledgement after exact review PASS; actual to original reviewer.
+
+### Simplified busy-only exact preflight accepted — reviewer/1
+
+PASS7128046c/c69a7f5816afec3bc52998a46adb89b4d2318769793623d720edb1d5045e8ecb;
+[review](../../../../probes/TASK-026/busy-only-preparation.md).77focused/Ruff/
+194hashes/all190priorPASS/QAabsent/Native0/productunchanged/package reused.
+HeldMainAPI-only/no keyboard/beforecodecgate, explicit release; exact847B/SHA/
+route titleSSEresponsecap1/no wildcard. Completionproduct101/history/prefix/UI
+separatefromadmission; usefulstaticcodecerror+allrowfacts retained. No correction;
+managerconditionalONEscope nowapplies/freshbusy-only-result/noextraack/no retry,
+partialdraftseparate/originalactualreviewnext/026incomplete.

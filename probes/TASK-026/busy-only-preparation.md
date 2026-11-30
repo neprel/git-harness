@@ -60,3 +60,33 @@ no unchanged rebuild. Driver/tmp/task026-busy-only-execute.py has the exact
 manifest/fresh output guard and source label will bind this preparation commit.
 Original focused review and new manager finite scope precede execution.
 TASK-026 remains incomplete;015held/018open/root owner files untouched.
+
+## Independent exact simplified preflight accepted — reviewer/1
+
+PASS7128046c/manifestc69a7f5816afec3bc52998a46adb89b4d2318769793623d720edb1d5045e8ecb.
+Independent77focused/Ruff check-format PASS.194hashes/all190acceptedR1bindings
+verified; QAcontainer independently absent. Product bytes unchanged; accepted
+R1 package evidence reused without an unnecessary rebuild. ReviewerNative0.
+No required correction.
+
+Reviewed API-only dispatch: sameverifiedUUID/currentowner while firstMain held,
+age<3 before1.5s client, heldthroughreturn and finallyrelease. No draft/keyboard
+predicate or successful before-codec requirement. Observation errors survive
+separately; completed prefix excludes mutable rows. Actual product101/events/
+visible reply/sameID/complete nonempty native-prefix remain completion gates,
+not invented prerequisites for attempting a harmless readied API send.
+
+Auxiliary positive is EXACT observed route/query/key/Host/847bytes/SHA, one response
+only, standard fixed local title SSE and auxiliary modelVersion. Repeats/unknowns
+refuse; this replaces artificial400retry behavior without a negative cap increase
+or wildcard. Current title-generation log supports this case's purpose label;
+old unknown-purpose/failure records unchanged. No paid inference/tool/account.
+
+SameoneTUI/Main2/API1/5sheld/45-60-85/full audit/resources/ownedexport-remove-absence,
+normalmemoryonlyCSRF/context and receipt correlation. Useful static codec reason
+and complete row facts retained on failure, no opaque DB/profile export. No new
+framework/productguard/service/capability/whole026acceptance.
+
+Manager conditional scope bindsexact7128046c/c69a7f58; ONE freshbusy-only-result
+may proceed after this PASS without further acknowledgement. No retry/extra API;
+original actual review next, partialdraft remains separate/026incomplete.
