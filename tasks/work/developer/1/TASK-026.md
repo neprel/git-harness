@@ -710,3 +710,13 @@ removed. Manifestc2fca45cc5d3fb2fa790617c6ebfcd4b14d266a9a3c5ef2b22a9ae594e4217c
 SmallstaticGometadataread/native0 found nofocussemantics; nofurtherarchaeology.
 Oldbindings/raw/ownerfilesunchanged; actualindividualDoneeffectunverified. Exact
 originalpreflight/managerseparatefinite scope stillrequired; no productchange.
+
+### Exact individual-focus preflight accepted — reviewer/1
+
+PASS1a9f43a/7fe897d manifestc2fca45cc5d3fb2fa790617c6ebfcd4b14d266a9a3c5ef2b22a9ae594e4217c6;
+[review](../../../../probes/TASK-026/focus-preparation.md): independent13new/Ruff/
+130hashes pass, executor108Mac/Linux inspected/no95repeat; oldbindings+49raw
+intact/prepcontainerabsent. TwoDISTINCTstateDowns/count2nothird; EnterONLYNEW
+individualmarkerbeforeDone+alloldgates. Actualnewfocus/effectunverified/same
+provider-API-history-audit-budgets; metadataGo notsemanticproof/capsuledep.
+ManagerseparateONEscope/freshfocus-result required; Native0reviewer/noretry/support.
