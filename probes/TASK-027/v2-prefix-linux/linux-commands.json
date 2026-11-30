@@ -1,0 +1,239 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/task027-v2-prefix/git_harness-1.0.0-py3-none-any.whl",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967:/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-v2-prefix-linux-_on7kcoz/source.tar",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967:/tmp/source.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967",
+      "env",
+      "-i",
+      "HOME=/tmp/task027-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl",
+      "--reinstall-package",
+      "git-harness"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967",
+      "env",
+      "-i",
+      "HOME=/tmp/task027-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967",
+      "env",
+      "-i",
+      "HOME=/tmp/task027-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import pathlib,zipfile,git_harness;root=pathlib.Path(git_harness.__file__).parent;assert \".venv/lib/\" in str(root);archive=zipfile.ZipFile(\"/tmp/git_harness-1.0.0-py3-none-any.whl\");names=[n for n in archive.namelist() if n.startswith(\"git_harness/\") and pathlib.Path(n).suffix in {\".py\",\".ts\"}];assert len(names)==95;assert all((root/n.removeprefix(\"git_harness/\")).read_bytes()==archive.read(n) for n in names);print(len(names))"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967",
+      "env",
+      "-i",
+      "HOME=/tmp/task027-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--tb=short"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967",
+      "env",
+      "-i",
+      "HOME=/tmp/task027-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/task027-coverage.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967:/tmp/task027-coverage.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-027/v2-prefix-linux/coverage.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967",
+      "env",
+      "-i",
+      "HOME=/tmp/task027-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "from importlib.metadata import version;from git_harness import __version__;assert version(\"git-harness\")==__version__==\"1.0.0\";print(__version__)"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "451d51dfd1329c41e042ba9d74d8b046e22adfd1c385e596128604a734ac1967"
+    ],
+    "exit": 0
+  }
+]

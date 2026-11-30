@@ -1240,3 +1240,26 @@ WholeTASK027 staysassigned/incomplete: existing-v2 channelcompatibility boundary
 needsmanager/ownerreconciliation, docsnotwaiver. Exactoriginalcomponentreview
 requested; no newNative/Commonmigration/taskdone authorization. RootLICENSE-
 AGENTS and original9Nativebundles preserved; TASK018/routes/release separate.
+
+### Private v2 correction returned — reviewer/1
+
+RETURN c3c6a4c/3b20260 P1savedprefix interpretedwithv3candidate rules.
+[Review/reproducer](../../../../probes/TASK-027/observation-review/v2-repair-review.md):
+128focused/Ruff251/artifact95parity pass, but realoldv2 Corecontrol passes while
+newreader fails unchangedordinarybranch with offgraphmeta alreadyincheckpoint
+thenexplicitlastprompt appended. No activechannel or datarewind; previous=_all
+useswrongselectionsemantics. Minimumprivatev2-prefix validation, preserveall
+existingguards/currentactivechannelconflict; realCoreregression required.
+No Common/marker/store/Native changes. Wholelegacyownerreconciliation stillopen.
+
+### P1 historical-v2 selection correction return — developer/1
+
+Source9878de3 correctsc3 saved-prefix selection return. Historicalv2 modeapplies
+current+saved+recursive stableprefix; selectedchannel/physical/branch/commonformat
+guards remain. [Exactfix/repro/QA/hashes/remainingownerdecision](../../../../probes/TASK-027/v2-prefix-results.md).
+115focused inclbothoriginalactual837/currentCore controlpass;2858Mac+2858Linux/
+10excluded/Ruff251/build/requirements/29distribution/393cleanwheel/95Git-wheel-sdist.
+Native0/newstate-API-marker-store-migration-deps0; freshv3actualr8 unaffected.
+Correctedcomponent originalreview requested; WHOLE027assigned/incomplete pending
+manager/ownerlegacycompatibility reconciliation. No docswaiver/Nativeauthority/
+taskdone orCommonmigration inferred; rootLICENSE-AGENTS/9Nativebundles preserved.

@@ -2,28 +2,24 @@
 
 ## CURRENT — 2026-11-30
 
-TASK027 PRIVATEv2repair c3c6a4c ready originalcomponentreview (NOTwholetask).
-Read probes/TASK-027/v2-repair-results.md +final-v2-cursor-findings.md +original
-reviewer v2-core-assessment.md. RealCore founddecoder-onlyv2->v3compatfalse;
-minimumauthorizedfix keepsordinaryv2 format/noop/append/repeat, rejectsonlyselected
-channel interpretation BEFOREpublication, allowsvalidinactive/offgraphmetadata.
-No Commonchange/migration/marker/store/dep.111focused/2856Mac+2856Linuxportable/
-10nativeexcluded/truebranches85.24590Mac-85.37882Linux/Ruff251/requirements/build/
-29distribution/391cleanwheel/95exactGit-wheel-sdist pass. Newwheel042e0730/sdist
-5b31cf82 in works/dist/task027-v2-repair. NO Native thisphase; freshv3r8 unaffected.
-IMPORTANTexisting-v2targetchannel compatibility remainsMATERIAL boundary; docs
-NOTwaiver. Manager handlesownerreconciliation BEFOREwhole027acceptance. Keep
-TASK027assigned/incomplete; originalreviewer exactcomponentreview next; no further
-Native/currentCommon migration authorized. Source7bbc4be currentruntimeNative
-case/SEND/docs +9e87771 import-oraclefix alreadyinterimreviewed; final-* oldQA
-2853/29dist/388wheel/95runtime retained inclfirstLinux2852+staleassertfailure.
-Native9originalbundles untouched; r8driver1/capsuleFAILED preserved/parser-only;
-qualifiedactualEndUSER1->2/cursor10->20 beforemanualnoop/timer188killedbyhook216
-.731798s afterMCPdeath/normalexit0/exportremoved independentlyaccepted. Nativecase
-promotion source/portable only/no replay. native_deliverymappedonly; busyqueue/
-nestedlaunchmissing/fullgatefails/TASK018-routes-releaseopen/ownerLICENSE-AGENTS
-unchanged. Original v2 counterprobe against9e nowexpectsdefect and ishistorical;
-usemaintained realCoretest_claude_channel_history.py forcorrectedbehavior.
+TASK027 P1privatev2selection correction9878de3 readyoriginalre-review. See probes/
+TASK-027/v2-prefix-results.md +originalv2-repair-review.md/test_v2_prefix_selection.py.
+Previousc3 outputv2 stilldecodedoldprefix usingv3; validoldcheckpoint ordinary+
+offgraphmetaROOT/laterordinarylastprompt falselyrewound. Fixhistoricalv2 mode
+forCURRENT+SAVEDPREFIX+RECURSIVEstableprefix; v3/default unchanged. Selectedchannel
+conflict/physical-prefix/branch/canonical/commonformat guards preserved; no new
+state/API/migration/marker/store/Native.115focused inclbothactual837control/current
+Corepass;2858Mac+2858Linux/10excluded/Ruff251/requirements/build/29distribution/
+393cleanwheel/95Git-wheel-sdist pass/truebranches85.24590-85.37882. Newwheel9807c1da/
+sdist6eb64406 works/dist/task027-v2-prefix. Correctedcomponent review next.
+WHOLETASK027 STILLASSIGNED/INCOMPLETE: existing-v2channel adoption materialboundary
+needsmanager/ownerreconciliation; docsNOTwaiver/commonmigrationunapproved. No
+furtherNative. Freshv3r8/source6943 actualgraph+normalEnd/timer .731798s already
+qualifiedaccepted; originalr8driver1/capsuleFAILED preservedparser-only; original
+9bundles untouched. Source7bbc currentruntimeNativecase/SEND/docs+9e87771import
+oracle interimaccepted; wholeClaude gate stillmissingbusyqueue/nestedlaunch/routes.
+TASK018/releaseopen/rootownerLICENSE-AGENTS unchanged. Priorc3+3b results preserved
+asRETURNED, notacceptedcompatibility. AllacceptedTask012/025 protections retained.
 
 ## Earlier three-route preflight (historical)
 

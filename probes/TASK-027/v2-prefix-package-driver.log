@@ -1,0 +1,1 @@
+{"distribution": {"artifacts": ["git_harness-1.0.0-py3-none-any.whl", "git_harness-1.0.0.tar.gz"], "checks": 29, "result": "passed"}, "clean_wheel_regressions": 393, "exact_source_wheel_sdist_files": 95}
