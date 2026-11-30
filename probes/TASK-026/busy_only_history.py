@@ -36,6 +36,7 @@ def snapshot(path, prefix=None):
                     facts[key] = value
             report["native_rows"].append(facts)
         raw = backup.serialize()
+    report["sqlite_header_versions"] = list(raw[18:20])
     try:
         current = decode(raw, path.stem)
         if prefix is not None:

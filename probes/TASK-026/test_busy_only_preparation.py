@@ -131,6 +131,7 @@ def test_history_conflict_keeps_static_reason_and_all_row_facts(modules, monkeyp
 
     monkeypatch.setattr(helper, "decode", conflict)
     report = helper.snapshot(path)
+    assert report["sqlite_header_versions"] == [1, 1]
     assert "codec" not in report
     assert "identity is ambiguous" in report["codec_error"]["reason"]
     assert report["native_rows"][0]["status"] == 3

@@ -104,6 +104,55 @@ def test_pending_step_does_not_advance_checkpoint():
     assert len(resumed.events) == 1 and resumed.events[0].role == Role.ASSISTANT
 
 
+def test_real_wal_backup_decodes_committed_pages_without_mutating_native_files(tmp_path):
+    from contextlib import closing
+
+    path = tmp_path / "native.db"
+    path.write_bytes(candidate())
+    text = "Привет\nλ🙂"
+    envelope = wire.integer_field(1, 14) + wire.integer_field(4, 3)
+    envelope += wire.bytes_field(19, wire.text_field(2, text))
+    with closing(sqlite3.connect(path)) as source:
+        assert source.execute("PRAGMA journal_mode=WAL").fetchone() == ("wal",)
+        source.execute("UPDATE steps SET step_payload=? WHERE idx=0", (envelope,))
+        source.commit()
+        with closing(sqlite3.connect(":memory:")) as backup:
+            source.backup(backup)
+            raw = backup.serialize()
+        assert raw[18:20] == b"\x02\x02"
+        before_db, before_wal = path.read_bytes(), Path(str(path) + "-wal").read_bytes()
+        # Verify the actual SQLite limitation, not a fabricated decoder exception.
+        with closing(sqlite3.connect(":memory:")) as unnormalized:
+            unnormalized.deserialize(raw)
+            with pytest.raises(sqlite3.OperationalError) as caught:
+                unnormalized.execute("PRAGMA integrity_check")
+            assert caught.value.sqlite_errorname == "SQLITE_CANTOPEN"
+        result = history.decode(raw, SID)
+        assert result.events[0].content.text == text
+        assert history.decode(raw, SID, result.cursor).events == ()
+        normalized = raw[:18] + b"\x01\x01" + raw[20:]
+        assert history.decode(normalized, SID).cursor == result.cursor
+        assert raw[18:20] == b"\x02\x02"
+        assert path.read_bytes() == before_db
+        assert Path(str(path) + "-wal").read_bytes() == before_wal
+
+
+@pytest.mark.parametrize("version", [b"\x03\x03", b"\x01\x02"])
+def test_unknown_sqlite_header_format_is_not_silently_normalized(version):
+    raw = candidate()
+    with pytest.raises(HistoryConflict, match="file format is unsupported"):
+        history.decode(raw[:18] + version + raw[20:], SID)
+
+
+def test_sqlite_failure_keeps_result_name_and_original_cause():
+    raw = candidate()
+    corrupt = raw[:16] + b"\x00\x00" + raw[18:]
+    with pytest.raises(HistoryConflict, match="SQLITE_") as caught:
+        history.decode(corrupt, SID)
+    assert isinstance(caught.value.__cause__, sqlite3.Error)
+    assert caught.value.__cause__.sqlite_errorname in str(caught.value)
+
+
 @pytest.mark.parametrize(
     "sql,args",
     [

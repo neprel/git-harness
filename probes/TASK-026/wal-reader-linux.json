@@ -1,0 +1,186 @@
+{
+  "native_executions": 0,
+  "native_binary_copied": false,
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+  "manifest_sha256": "ec8482178c5044b7780fd5384bafecbada7ae170b91c43ba1e00240074c41550",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--dns",
+        "127.0.0.1",
+        "--init",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "256",
+        "--cap-drop",
+        "ALL",
+        "--cap-add",
+        "SYS_PTRACE",
+        "--security-opt",
+        "no-new-privileges",
+        "--workdir",
+        "/workspace/works",
+        "--entrypoint",
+        "/bin/sleep",
+        "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+        "infinity"
+      ],
+      "exit": 0,
+      "stdout": "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42"
+      ],
+      "exit": 0,
+      "stdout": "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42"
+      ],
+      "exit": 0,
+      "stdout": "[\n    {\n        \"Id\": \"82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42\",\n        \"Created\": \"2026-11-30T14:42:44.700382867Z\",\n        \"Path\": \"/bin/sleep\",\n        \"Args\": [\n            \"infinity\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 2091199,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-11-30T14:42:44.826574887Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42/82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42-json.log\",\n        \"Name\": \"/wizardly_maxwell\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {\n                    \"max-file\": \"5\",\n                    \"max-size\": \"20m\"\n                }\n            },\n            \"NetworkMode\": \"none\",\n            \"PortBindings\": {},\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeDriver\": \"\",\n            \"VolumesFrom\": null,\n            \"ConsoleSize\": [\n                0,\n                0\n            ],\n            \"CapAdd\": [\n                \"CAP_SYS_PTRACE\"\n            ],\n            \"CapDrop\": [\n                \"ALL\"\n            ],\n            \"CgroupnsMode\": \"private\",\n            \"Dns\": [\n                \"127.0.0.1\"\n            ],\n            \"DnsOptions\": [],\n            \"DnsSearch\": [],\n            \"ExtraHosts\": null,\n            \"GroupAdd\": null,\n            \"IpcMode\": \"private\",\n            \"Cgroup\": \"\",\n            \"Links\": null,\n            \"OomScoreAdj\": 0,\n            \"PidMode\": \"\",\n            \"Privileged\": false,\n            \"PublishAllPorts\": false,\n            \"ReadonlyRootfs\": false,\n            \"SecurityOpt\": [\n                \"no-new-privileges\"\n            ],\n            \"UTSMode\": \"\",\n            \"UsernsMode\": \"\",\n            \"ShmSize\": 6299844608,\n            \"Runtime\": \"runc\",\n            \"Isolation\": \"\",\n            \"CpuShares\": 0,\n            \"Memory\": 2147483648,\n            \"NanoCpus\": 2000000000,\n            \"CgroupParent\": \"\",\n            \"BlkioWeight\": 0,\n            \"BlkioWeightDevice\": [],\n            \"BlkioDeviceReadBps\": [],\n            \"BlkioDeviceWriteBps\": [],\n            \"BlkioDeviceReadIOps\": [],\n            \"BlkioDeviceWriteIOps\": [],\n            \"CpuPeriod\": 0,\n            \"CpuQuota\": 0,\n            \"CpuRealtimePeriod\": 0,\n            \"CpuRealtimeRuntime\": 0,\n            \"CpusetCpus\": \"\",\n            \"CpusetMems\": \"\",\n            \"Devices\": [],\n            \"DeviceCgroupRules\": null,\n            \"DeviceRequests\": null,\n            \"MemoryReservation\": 0,\n            \"MemorySwap\": 4294967296,\n            \"MemorySwappiness\": null,\n            \"OomKillDisable\": null,\n            \"PidsLimit\": 256,\n            \"Ulimits\": null,\n            \"CpuCount\": 0,\n            \"CpuPercent\": 0,\n            \"IOMaximumIOps\": 0,\n            \"IOMaximumBandwidth\": 0,\n            \"MaskedPaths\": [\n                \"/proc/acpi\",\n                \"/proc/asound\",\n                \"/proc/interrupts\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/sched_debug\",\n                \"/proc/scsi\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/sys/devices/virtual/powercap\",\n                \"/sys/firmware\"\n            ],\n            \"ReadonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ],\n            \"Init\": true\n        },\n        \"Storage\": {\n            \"RootFS\": {\n                \"Snapshot\": {\n                    \"Name\": \"overlayfs\"\n                }\n            }\n        },\n        \"Mounts\": [],\n        \"Config\": {\n            \"Hostname\": \"82f3ad626a40\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": true,\n            \"AttachStderr\": true,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"LANG=C.UTF-8\",\n                \"GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305\",\n                \"PYTHON_VERSION=3.12.12\",\n                \"PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4\",\n                \"UV_TOOL_BIN_DIR=/usr/local/bin\"\n            ],\n            \"Cmd\": [\n                \"infinity\"\n            ],\n            \"Image\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/workspace/works\",\n            \"Entrypoint\": [\n                \"/bin/sleep\"\n            ],\n            \"Labels\": {\n                \"org.opencontainers.image.created\": \"2026-02-04T21:30:09.000Z\",\n                \"org.opencontainers.image.description\": \"An extremely fast Python package and project manager, written in Rust.\",\n                \"org.opencontainers.image.licenses\": \"Apache-2.0\",\n                \"org.opencontainers.image.revision\": \"ea4560831e503c6ce34d18739476a71ac6e9a9de\",\n                \"org.opencontainers.image.source\": \"https://github.com/astral-sh/uv\",\n                \"org.opencontainers.image.title\": \"uv\",\n                \"org.opencontainers.image.url\": \"https://github.com/astral-sh/uv\",\n                \"org.opencontainers.image.version\": \"0.9.30-python3.12-bookworm-slim\"\n            }\n        },\n        \"NetworkSettings\": {\n            \"SandboxID\": \"77c419e62abc2a955913afa30bdf9c69cbd57f3e0b83ebf598385c9f7ad2ca85\",\n            \"SandboxKey\": \"/var/run/docker/netns/77c419e62abc\",\n            \"Ports\": {},\n            \"Networks\": {\n                \"none\": {\n                    \"IPAMConfig\": null,\n                    \"Links\": null,\n                    \"Aliases\": null,\n                    \"DriverOpts\": null,\n                    \"GwPriority\": 0,\n                    \"NetworkID\": \"916f3e207a3ea67df49193caffe96ad59ca82acb7164f7e7a4e69b9bba02fb34\",\n                    \"EndpointID\": \"b62c4e1802291a858079d9538b9a60ae73c19fa32fd44ff3681163912afbc0ec\",\n                    \"Gateway\": \"\",\n                    \"IPAddress\": \"\",\n                    \"MacAddress\": \"\",\n                    \"IPPrefixLen\": 0,\n                    \"IPv6Gateway\": \"\",\n                    \"GlobalIPv6Address\": \"\",\n                    \"GlobalIPv6PrefixLen\": 0,\n                    \"DNSNames\": null\n                }\n            }\n        },\n        \"ImageManifestDescriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.manifest.v1+json\",\n            \"digest\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n            \"size\": 3144,\n            \"platform\": {\n                \"architecture\": \"arm64\",\n                \"os\": \"linux\"\n            }\n        }\n    }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task026-ready-preparation-n4fp2qt3/source.tar",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42:/tmp/ready-source.tar"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42",
+        "tar",
+        "--no-same-owner",
+        "-xf",
+        "/tmp/ready-source.tar",
+        "-C",
+        "/workspace"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42",
+        "env",
+        "-i",
+        "HOME=/tmp",
+        "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib,hashlib,json\np=pathlib.Path('/workspace'); m=json.loads((p/'probes/TASK-026/wal-reader-manifest.json').read_text())\nfor n,h in m['inputs'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h,n\nassert not pathlib.Path('/opt/task026/agy').exists()\nassert [x.strip() for x in pathlib.Path('/etc/resolv.conf').read_text().splitlines() if x.strip().startswith('nameserver')]==['nameserver 127.0.0.1']\nprint(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True,'resolv_conf':'nameserver 127.0.0.1'}))\n"
+      ],
+      "exit": 0,
+      "stdout": "{\"inputs_verified\": 194, \"native_absent\": true, \"resolv_conf\": \"nameserver 127.0.0.1\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42",
+        "env",
+        "-i",
+        "HOME=/tmp",
+        "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "pytest",
+        "tests/unit/test_antigravity_native.py",
+        "tests/unit/test_antigravity_history.py",
+        "tests/unit/test_antigravity_delivery.py",
+        "../probes/TASK-026/test_busy_only_preparation.py",
+        "--no-cov",
+        "-o",
+        "addopts=",
+        "-q"
+      ],
+      "exit": 0,
+      "stdout": "........................................................................ [ 88%]\n.........                                                                [100%]\n81 passed in 2.02s\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42",
+        "env",
+        "-i",
+        "HOME=/tmp",
+        "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "-I",
+        "-B",
+        "-c",
+        "import sys,subprocess,json\nsys.path[:0]=['/workspace/works/src','/workspace/works']\noriginal=subprocess.Popen; commands=[]\ndef guarded(argv,*args,**kwargs):\n assert argv==['file','-b','/usr/local/bin/python3.12'],argv\n commands.append(argv)\n return original(argv,*args,**kwargs)\nsubprocess.Popen=guarded\nfrom tests.native.claude.channel_controller import View,Renderer\nprint(json.dumps({'classes_imported':True,'native_executions':0,'os_prerequisite_commands':commands}))\n"
+      ],
+      "exit": 0,
+      "stdout": "{\"classes_imported\": true, \"native_executions\": 0, \"os_prerequisite_commands\": [[\"file\", \"-b\", \"/usr/local/bin/python3.12\"]]}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42"
+      ],
+      "exit": 0,
+      "stdout": "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42"
+      ],
+      "exit": 1,
+      "stdout": "[]\n",
+      "stderr": "error: no such object: 82f3ad626a40e5564e767a36e893d02d037aa585f13bfb483ece4e47f753ed42\n"
+    }
+  ],
+  "result": "passed",
+  "container_removed": true,
+  "removal_verified": true
+}

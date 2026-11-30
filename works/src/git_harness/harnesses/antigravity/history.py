@@ -12,6 +12,7 @@ import hashlib
 import json
 import sqlite3
 from collections import Counter
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -82,7 +83,7 @@ def _create(db):
 
 
 def _schema(db):
-    with sqlite3.connect(":memory:") as expected:
+    with closing(sqlite3.connect(":memory:")) as expected:
         _create(expected)
         objects = db.execute(
             "SELECT type,name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'"
@@ -138,12 +139,26 @@ def _external_text(payload, losses):
 
 
 def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> Snapshot:
-    """Decode a caller-owned immutable SQLite backup; never open a native profile."""
+    """Decode a complete immutable SQLite backup; never open a native profile.
+
+    A live WAL main file without its committed WAL pages is NOT such a backup.
+    The caller must first make a coherent SQLite backup, including committed WAL.
+    """
     session_id(native_id)
     if not isinstance(data, bytes) or not 0 < len(data) <= MAX_DATABASE:
         raise HistoryConflict("Antigravity database size is invalid")
+    if len(data) < 100 or not data.startswith(b"SQLite format 3\0"):
+        raise HistoryConflict("Antigravity database header is invalid")
+    if data[18:20] == b"\x02\x02":
+        # sqlite3_deserialize cannot open WAL-mode images in memory. SQLite's
+        # documented workaround changes these two format bytes on the input
+        # COPY, not a native file. Backup pages and native row-prefix facts stay
+        # identical. https://www.sqlite.org/c3ref/deserialize.html
+        data = data[:18] + b"\x01\x01" + data[20:]
+    elif data[18:20] != b"\x01\x01":
+        raise HistoryConflict("Antigravity SQLite file format is unsupported")
     try:
-        with sqlite3.connect(":memory:") as db:
+        with closing(sqlite3.connect(":memory:")) as db:
             db.deserialize(data)
             db.execute("PRAGMA trusted_schema=OFF")
             db.execute("PRAGMA query_only=ON")
@@ -163,7 +178,9 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
                 if table not in ("steps", "trajectory_meta")
             )
     except sqlite3.Error as error:
-        raise HistoryConflict("Antigravity database is invalid") from error
+        # SQLite's stable result name is useful without exposing native values.
+        name = getattr(error, "sqlite_errorname", "SQLITE_ERROR")
+        raise HistoryConflict(f"Antigravity database is invalid ({name})") from error
 
     end = len(rows)
     for index, row in enumerate(rows):
@@ -308,7 +325,7 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
         + bytes_field(1, text_field(1, uri))
         + text_field(7, uri)
     )
-    with sqlite3.connect(":memory:") as db:
+    with closing(sqlite3.connect(":memory:")) as db:
         _create(db)
         db.execute("INSERT INTO trajectory_meta VALUES(?,?,4,17)", (trajectory_id, native_id))
         db.executemany("INSERT INTO steps VALUES(?,?,?,?,?,?,?,?,?,?,?)", rows)

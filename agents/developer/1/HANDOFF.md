@@ -1,5 +1,24 @@
 # developer/1 handoff
 
+## CURRENT offline WAL reader fix SOURCE READY — 2026-11-30
+
+wal-reader-findings.md: completeSQLITEWALbackup0202 realreprodeserializeCANTOPEN,
+officialsqlite.org/c3ref/deserialize.html says normalizeinputCOPY18/19to0101.
+Implementedonlycopy/no nativeDB-WAL/input mutation/doesNOTrecovermissingWAL;
+unknownmixedheadersrefuse. Resultname+originalSQLitecause retained; allmemoryDB
+connectionscloseexplicitly. Nativehelper nowcapturesnumericheaderfacts oncodec
+success/conflict.37history+20client+13receipt+11fixture=81Mac/81Linux/Ruff/build/
+exactwheel-sdist-source/importPASS/194inputs manifestec848217/190priorunchanged/
+Native0/QAremoved. Packagewal-reader-package.json wheeldda5d841/sdistf93d7b0e/
+/tmp/task026-wal-reader-dist/. Originalfocusedsource reviewnext/noNativecurrent.
+Oldbusy-only421bb353 qualified1699bc62 admissionbusy+Unicode turn/prefix; precise
+removedbackupheaderUNKNOWN soWALcauseonlyofflinelead/notretroactiveactualclaim.
+No detector-onlyreplay. Nextmeaningfulgate minimalfreshcandidate exact-IDresume+
+receivingNativeAPIturn caninclude actualWALheader/101codec/currentstatusline
+callbackproof (docslead reviewedb8d3f7c2), preparationwithinapprovedhistoryscope,
+exactreview/managerfinitebindingbeforeNative. Fulladapter/Core/import/partialdraft/
+switch/Endstillopen;026incomplete/015held/018open/rootownerfilesuntouched.
+
 ## CURRENT busy API/Unicode TURN SUCCESS / codec WAL lead — 2026-11-30
 
 ONEc69a7f58 after1d76e3f2/exact7128046c consumed. busy-only-results.md/8rawledger:

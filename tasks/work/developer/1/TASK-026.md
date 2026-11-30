@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest offline WAL reader correction — developer/1
+
+[Correction](../../../../probes/TASK-026/wal-reader-findings.md): real complete
+WALbackup reproduces deserializeSQLITE_CANTOPEN; documented memoryCOPY18/19
+normalization implemented/nativeDB-WAL-inputbytes unchanged/unknownheadersrefuse.
+SQLite resultname+cause retained/connectionsclose; privatehelper records numeric
+headerfacts.81Mac/81Linux/Ruff/build/exactpackagePASS/194inputs/Native0/QAremoved.
+Actualremovedbackupheader stillunknown/oldwholeFAIL preserved. Originalsource
+review next/no Native/detector-onlyrerun; remaining integration/historygate can
+witness actualheader/101. Fulladapter026incomplete/015held/018open/root preserved.
+
 ## Latest actual busy API/Unicode receiving success; codec failure — developer/1
 
 ONEc69a7f58 after1d76e3f2 consumed. [Findings](../../../../probes/TASK-026/busy-only-results.md):
