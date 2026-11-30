@@ -2,6 +2,18 @@
 
 ## CURRENT — 2026-11-30
 
+TASK026 FIRSTUSEcontext PREPARED3124af8/manifestb860039e1944a49f2e8bd155b5c5f93149fc989ceefa208b59f2e8b7b4999da2.
+Seecontext-preparation.md/preflight.22Mac+22privateLinuxfakes/Ruff/import/binding
+PASS; Native0/noclientcopied/prepcontainersremoved.111inputs incl95runtimefor
+rendererimportONLY. Proposed1ordinaryTUI(--prompt-interactive seed), modelreply
+max1localfixedGemini, optional1readonlygetmetadataONLYnativeprovidedverified
+hookID/context/parentlistener; no send/APIportguess/headless/pretrust/account/
+secretpersistence-export. Docupdaterofftrue/privateDNS127/strictunchangedaudit.
+Await originalreviewer exactpreflight AND manager separatefiniteexecution;
+NO currentNativeauthority. Product/runtimeunchanged. Previous581594e failed
+actualaudit/forcedNativecleanup andallraw/sourcebundles preserved. UpstreamMIT
+1.1/1.4codecsource lead only/not1.5compatproof. Keep015paused/018open/ownerfiles.
+
 TASK026 ONEcopyfix6d268d56 actualinspection DONE FAILEDaudit/driver1.
 See inspection-copyfix-results.md +unchangedinspection-result-copyfix/hashledger.
 Bothhelps0; agentapi commandsavailablebutNOTcalled. OneordinaryTUI60/birth...

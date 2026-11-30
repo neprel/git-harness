@@ -45,3 +45,18 @@ The model URI, actual first-use UI, current hook environment, read-only native
 API body and1.5.20 history remain unverified. Unsupported/unknown behavior must
 be preserved, not silently substituted. Next step is exact source/manifest review
 by original reviewer, then manager's finite scope before any Native execution.
+
+## Frozen review snapshot
+
+Source3124af8; context-manifest.json SHA-256
+`b860039e1944a49f2e8bd155b5c5f93149fc989ceefa208b59f2e8b7b4999da2`.
+All111inputs matchcurrent/Git, including95runtimefiles used only bythe reused
+renderer module imports. context-import-preparation.json verifies actual image456
+class imports with noNativeclient/callback/renderer process started; its sole
+allowed OS prerequisite call is file -b onPython. Containerremoved/absenceverified.
+Initial all-process guard correctly caught croniter's OS architecture probe;
+that failed import record is preserved separately, then the bounded file-only
+allowlist passed. An initial nonexistent license path was corrected to the
+existing tests/support/LICENSE.session-migrate before container creation.
+No dependency/runtime change or Native replay. Original reviewer exact preflight
+and manager separate finite scope remain required.

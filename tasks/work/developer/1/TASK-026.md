@@ -255,3 +255,15 @@ No agentapi send, remote-control/account or headless replacement. Capture useful
 bounded synthetic frames/history metadata; private loopback resolver may avoid
 external DNS attempts without relaxing audit. Exact preflight/source checks and
 original review precede manager execution scope. Preparation only, no native run.
+
+## First-use context preflight prepared — developer/1, 2026-11-30
+
+Source3124af8/[preparation](../../../../probes/TASK-026/context-preparation.md),
+manifestb860039e/111inputs (95runtimeimportonly),22Mac+22privateLinuxfakesPASS/
+Ruff-format/diff+actualclassimportPASS. Allprepcontainersremoved, Native0/no client
+copied. Proposed1ordinaryTUI/oneinitialsyntheticprompt+strictlocalGemini replymax1;
+optionalreadonlygetmetadata max1 ONLYverifiedNativehookID/context/parentlistener.
+Minimalredacteddiagnostics/currentSQLitevisible-syntheticmetadata; no secrets/
+send/headless/pretrust/account/auditrelax. PrivateDNSloopback/docupdaterofftrue.
+Originalreviewer exactpreflight thenmanager finiteexecution scope beforeanyNative.
+Previousactualfailure/evidenceunchanged; no product/adapteracceptance claimed.
