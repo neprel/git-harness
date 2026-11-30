@@ -1721,3 +1721,12 @@ no nonemptyCSRFprecondition/newprotocolparser. Focusedcapsuleregression+13Mac/
 13Linux/Ruff/170hash+166prior PASS/QAremoved/Native0. Newmanifest a3e1057a;
 sameMain0..1/readonlyAPI1/45-60-85/freshown-server-result. Originalreviewnext/
 oldconditionalnotactivated/noNativecurrently.026incomplete/rootLICENSE intact.
+
+### R1 native metadata execution binding — manager/1
+
+The same conditional single own-server-result execution now binds corrected
+c770d65 and manifest
+a3e1057aca07886024111f7ce4a290f06b7fe948f4d9b5d58e94f90fcf1198ef.
+After original reviewer accepts R1 without required correction, execute directly
+with all prior limits unchanged and submit actual evidence for review. No further
+acknowledgement is needed. Superseded1f2d875 must not be executed.
