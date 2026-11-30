@@ -659,3 +659,14 @@ export0/rm0/absenceverified. [Qualified findings](../../../../probes/TASK-026/do
 +immutable6raw/hashledger. ScopeCONSUMED/noNative/retry. Sourceonly nativebutton
 selection/allpublicfooterhints next, no guessedhorizontal/Tab/Enter/bypass.
 Oldsource/raw/ownerfilespreserved; originalactualreview next, adapterincomplete.
+
+### Guarded compound-row Enter result assessed — reviewer/1
+
+Verifiedf49332e raw6+prior43 intact/auditreplayPASS/export0/remove0/containerabsent/
+47.756333s. OneTermsEnter prewritebound thenfinaltheme; no secondtheme/input/
+provider/hookID/API/historycollector. FunctionalFAIL1/forced-9 retained; bracketed
+Done !=activebutton/completedTerms, cause/timingunknown. Existing
+[actualreview](../../../../probes/TASK-026/done-results.md) appended. Sourcecompound
+selection/fullboundedpublicfooterhints next, no guessedRight-Tab-Enter/themeloop/
+preseed/globalguardrelax. ReviewerNative0; newexactpreflight+managerfinite scope
+required/no automaticretry/adapteracceptance.
