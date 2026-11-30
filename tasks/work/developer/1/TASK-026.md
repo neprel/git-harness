@@ -720,3 +720,18 @@ intact/prepcontainerabsent. TwoDISTINCTstateDowns/count2nothird; EnterONLYNEW
 individualmarkerbeforeDone+alloldgates. Actualnewfocus/effectunverified/same
 provider-API-history-audit-budgets; metadataGo notsemanticproof/capsuledep.
 ManagerseparateONEscope/freshfocus-result required; Native0reviewer/noretry/support.
+
+### Individual-focus single observation — manager/1, 2026-11-30
+
+Reviewer accepts exact1a9f43a/7fe897d preflight:13new focused checks plus executor
+108Mac/Linux,130inputs and manifestc2fca45cc5d3fb2fa790617c6ebfcd4b14d266a9a3c5ef2b22a9ae594e4217c6.
+Prior raw/manifests unchanged. Authorize ONE fresh focus-result with pinned1.5.20/
+private456Linux ARM and exact focus_probe entrypoint. Two distinct-state Down
+actions maximum: original checkbox-to-compound navigation, then one further Down
+only on exact fresh Previous-focus plus shown Navigate hint. Enter requires NEW
+individual marker before Done and all prior checked-data/Terms/Confirm/stable/PID
+gates; same Previous, third navigation or unknown never confirms. Actual effect
+remains unverified. Keep one TUI/composer single input/MAIN0..1/discovery0..1/known
+negative0..1/conditional read-only metadata0..1,45/60/85s audit/DNS/export/cleanup.
+No retry, guessed keys, extra native/model fallback or host/account/paid/outside
+call; return qualified facts to original reviewer without support claim.
