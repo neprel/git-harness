@@ -165,10 +165,13 @@ def test_metadata_fifo_is_refused_without_blocking(source):
 
 def test_malformed_generation_is_a_history_conflict(source):
     session = runtime.observe(source.payload).session
-    value = json.loads(session.history_context)
+    prefix = "antigravity-owned-v1:"
+    value = json.loads(session.owner.runtime_id[len(prefix) :])
     value["generation"] = "invalid"
     with pytest.raises(HistoryConflict, match="generation"):
-        runtime.context(replace(session, history_context=json.dumps(value)))
+        runtime.context(
+            replace(session, owner=replace(session.owner, runtime_id=prefix + json.dumps(value)))
+        )
 
 
 def test_after_possible_admission_changed_view_is_uncertain_without_retry(source, monkeypatch):

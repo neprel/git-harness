@@ -4,17 +4,20 @@ import os
 import sqlite3
 import stat
 from contextlib import closing
+from dataclasses import replace
 from pathlib import Path
 
 from ...activation import Budget
 from ...history import HistoryConflict
 from ..base import Capability, MissingHistory, ReadHistoryResult, Unsupported
-from . import runtime
+from . import read_context, runtime
 from .history import MAX_DATABASE, decode
 
 
 def read(request):
-    origin = runtime.context(request.session)
+    request = replace(request, session=read_context.resolve(request.session))
+    imported = read_context.origin(request.session)
+    origin = {"home": str(read_context.home(request.session))}
     if request.dry_run:
         return Unsupported(
             Capability.READ_HISTORY, "Antigravity strict WAL preview is not verified"
@@ -25,9 +28,16 @@ def read(request):
         / ".gemini/antigravity-cli/conversations"
         / (request.session.session_id + ".db")
     )
+    if request.session.history_path is not None and request.session.history_path != path:
+        raise HistoryConflict("Antigravity captured history path differs")
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0))
     except FileNotFoundError:
+        if imported:
+            runtime.require_inactive_profile(
+                imported.target, imported.home, executable=imported.client, budget=budget
+            )
+            return MissingHistory(request.session)
         from ...session import process_alive
 
         if request.session.owner and process_alive(request.session.owner.process) is False:
@@ -57,8 +67,15 @@ def read(request):
         if (after.st_dev, after.st_ino) != (info.st_dev, info.st_ino):
             raise HistoryConflict("Antigravity history file was replaced")
         budget.remaining()
+        projection = None
+        if imported:
+            verified = decode(raw, request.session.session_id, imported.cursor)
+            if verified.cursor == imported.cursor:
+                projection = imported.projection
         snapshot = decode(raw, request.session.session_id, request.cursor)
-        return ReadHistoryResult(request.session, snapshot.events, snapshot.cursor, snapshot.losses)
+        return ReadHistoryResult(
+            request.session, snapshot.events, snapshot.cursor, snapshot.losses, projection
+        )
     except sqlite3.Error as error:
         name = getattr(error, "sqlite_errorname", "SQLITE_ERROR")
         raise HistoryConflict(f"Antigravity backup failed ({name})") from error

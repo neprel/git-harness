@@ -1,0 +1,386 @@
+"""Initialized-index writer and real Core recovery; no Native executable run."""
+
+import hashlib
+import json
+import os
+import sqlite3
+from contextlib import closing
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.antigravity import (
+    history,
+    native,
+    read_context,
+    runtime,
+    selection,
+    storage,
+)
+from git_harness.harnesses.antigravity.adapter import Adapter
+from git_harness.harnesses.base import (
+    MissingHistory,
+    ProbeRequest,
+    ReadHistoryRequest,
+    Unsupported,
+    WriteHistoryRequest,
+)
+from git_harness.history import (
+    EventKind,
+    HistoryConflict,
+    HistoryStore,
+    HistoryWriter,
+    MessageContent,
+    PortableEvent,
+    ProjectionBoundary,
+    Provenance,
+    Role,
+    SyncRequest,
+    canonical_event_id,
+    synchronize,
+)
+from git_harness.session import NativeSession, register
+from tests.support.history_harness import HistoryHarness
+
+OLD = "11111111-1111-4111-8111-111111111111"
+TRAJECTORY = "22222222-2222-4222-8222-222222222222"
+
+
+def events():
+    values = []
+    for i, role in enumerate((Role.USER, Role.ASSISTANT)):
+        provenance = Provenance("source", "original", i)
+        values.append(
+            PortableEvent(
+                canonical_event_id(provenance),
+                provenance,
+                EventKind.MESSAGE,
+                MessageContent("Привет\nλ🙂" if i == 0 else "prior reply"),
+                role,
+            )
+        )
+    return tuple(values)
+
+
+@pytest.fixture
+def destination(tmp_path, monkeypatch):
+    root = tmp_path.resolve()
+    home, work, bin_dir = root / "home", root / "work", root / "bin"
+    for directory in (home, work, bin_dir):
+        directory.mkdir(exist_ok=True)
+    client = bin_dir / "agy"
+    client.write_bytes(b"synthetic data only; never execute")
+    client.chmod(0o700)
+    monkeypatch.setattr(native, "PIN", hashlib.sha256(client.read_bytes()).hexdigest())
+    monkeypatch.setattr(native, "SUPPORTED", True)
+    monkeypatch.setattr(runtime.psutil, "process_iter", lambda *args: iter(()))
+    env = {
+        "HOME": str(home),
+        "PATH": str(bin_dir),
+        "GIT_HARNESS_DIR": ".sessions",
+        "GIT_HARNESS_FILE": "chosen.json",
+    }
+    profile = home / ".gemini/antigravity-cli"
+    (profile / "conversations").mkdir(parents=True)
+    data = history.serialize_candidate(events(), OLD, TRAJECTORY, work, "2026-11-30T00:00:00Z")[0]
+    index, cache = selection.render(data, OLD, TRAJECTORY, work, "2026-11-30T00:00:00Z")
+    (profile / "conversations" / (OLD + ".db")).write_bytes(data)
+    (profile / "conversation_summaries.db").write_bytes(index)
+    (profile / "jetbox_summaries_proto.pb").write_bytes(cache)
+    request = WriteHistoryRequest(
+        work, env, events(), ProjectionBoundary(1, 2, events()[-1].event_id), 2
+    )
+    return request, profile, client
+
+
+def test_writer_origin_projection_old_history_and_offline_probe(destination, monkeypatch):
+    request, profile, _ = destination
+    old = (profile / "conversations" / (OLD + ".db")).read_bytes()
+    result = Adapter().write_history(request)
+    assert result.verified and result.projection == request.projection
+    assert result.session.session_id != OLD and result.session.owner is None
+    assert (profile / "conversations" / (OLD + ".db")).read_bytes() == old
+    monkeypatch.setenv("HOME", "/unrelated/caller")
+    readback = storage.read(ReadHistoryRequest(result.session, 2))
+    assert [e.content.text for e in readback.events] == [e.content.text for e in request.events]
+    assert readback.projection == request.projection
+    origin = read_context.origin(result.session)
+    assert origin.cursor == readback.cursor and origin.home == Path(request.environment["HOME"])
+    state = Adapter().probe(ProbeRequest(result.session, 2, registration_path=origin.target.path))
+    assert state.available is False and not Adapter().capabilities.supported
+    assert len(list((profile / "conversations").glob("*.db"))) == 2
+
+
+def test_import_readback_rejects_changed_prefix(destination):
+    request, profile, _ = destination
+    session = Adapter().write_history(request).session
+    with closing(sqlite3.connect(profile / "conversations" / (session.session_id + ".db"))) as db:
+        db.execute("UPDATE steps SET metadata=? WHERE idx=0", (b"changed",))
+        db.commit()
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        storage.read(ReadHistoryRequest(session, 2))
+
+
+@pytest.mark.parametrize("change", ["session_id", "home", "projection", "cursor"])
+def test_bad_import_receipt_cannot_select_callers_profile(destination, change):
+    request, _, _ = destination
+    session = Adapter().write_history(request).session
+    path = read_context.receipt_path(session, Path(request.environment["HOME"]))
+    if change in {"session_id", "home"}:
+        value = json.loads(session.history_context)
+        value[change] = OLD if change == "session_id" else "relative"
+        session = replace(session, history_context=json.dumps(value))
+    else:
+        value = json.loads(path.read_text())
+        if change == "projection":
+            value[change]["event_count"] = -1
+        else:
+            value[change]["format_version"] = "old"
+        path.write_text(json.dumps(value))
+    with pytest.raises(GitHarnessError):
+        storage.read(ReadHistoryRequest(session, 2))
+
+
+def test_same_profile_native_in_other_workspace_blocks_before_publication(destination, monkeypatch):
+    request, profile, client = destination
+    process = SimpleNamespace(
+        info={"exe": str(client), "name": "agy", "uids": SimpleNamespace(real=os.geteuid())},
+        environ=lambda: {"HOME": request.environment["HOME"]},
+    )
+    monkeypatch.setattr(runtime.psutil, "process_iter", lambda *args: iter([process]))
+    assert isinstance(Adapter().write_history(request), Unsupported)
+    assert len(list((profile / "conversations").glob("*.db"))) == 1
+
+
+def test_failed_readback_is_uncertain_and_never_overwrites_old_history(destination, monkeypatch):
+    request, profile, _ = destination
+
+    def fail(*args):
+        raise OSError("readback failed")
+
+    monkeypatch.setattr(storage, "read", fail)
+    with pytest.raises(GitHarnessError) as caught:
+        Adapter().write_history(request)
+    assert caught.value.code == "native_import_uncertain"
+    assert len(list((profile / "conversations").glob("*.db"))) == 2
+
+
+def test_core_recovers_recorded_import_and_reuses_without_another_write(destination, monkeypatch):
+    request, profile, _ = destination
+    source = HistoryHarness("source", profile.parent / "synthetic-source")
+    source.create("original", request.events)
+    target = runtime.selected(request.launch_directory, request.environment)
+    register(target, NativeSession("source", "original", request.launch_directory), source, 2)
+    store = HistoryStore(target)
+    adapters = {"source": source, "antigravity": Adapter()}
+    complete, fail = HistoryWriter.complete_import, [True]
+
+    def interrupted(self, *args, **kwargs):
+        if fail[0]:
+            fail[0] = False
+            raise OSError("interrupted before Core import completion")
+        return complete(self, *args, **kwargs)
+
+    monkeypatch.setattr(HistoryWriter, "complete_import", interrupted)
+    with pytest.raises(OSError, match="interrupted"):
+        synchronize(store, adapters, request.environment, SyncRequest(2, harness="antigravity"))
+    assert len(list((profile / "conversations").glob("*.db"))) == 2
+    recovered = synchronize(
+        store, adapters, request.environment, SyncRequest(2, harness="antigravity")
+    )
+    reused = synchronize(
+        store, adapters, request.environment, SyncRequest(2, harness="antigravity")
+    )
+    assert recovered.target_session_id == reused.target_session_id and reused.direction == "reuse"
+    assert len(list((profile / "conversations").glob("*.db"))) == 2
+    with store.writer(timeout=2) as writer:
+        assert writer.pending_import is None and len(writer.snapshot.events) == 2
+    (profile / "conversations" / (reused.target_session_id + ".db")).unlink()
+    restored = synchronize(
+        store, adapters, request.environment, SyncRequest(2, harness="antigravity")
+    )
+    assert restored.target_session_id != reused.target_session_id
+    assert len(list((profile / "conversations").glob("*.db"))) == 2
+    with store.writer(timeout=2) as writer:
+        assert writer.pending_import is None and len(writer.snapshot.events) == 2
+
+
+@pytest.mark.parametrize("state", ["other_home", "missing_home", "unknown", "other_uid"])
+def test_profile_inactivity_distinguishes_other_profile_from_unknown_native_writer(
+    destination, monkeypatch, state
+):
+    request, _, client = destination
+
+    def environment():
+        if state == "unknown":
+            raise runtime.psutil.AccessDenied(123)
+        return (
+            {"HOME": str(Path(request.environment["HOME"]).parent / "another-home")}
+            if state == "other_home"
+            else {}
+        )
+
+    process = SimpleNamespace(
+        info={
+            "exe": str(client),
+            "name": "agy",
+            "uids": SimpleNamespace(real=os.geteuid() + int(state == "other_uid")),
+        },
+        environ=environment,
+    )
+    monkeypatch.setattr(runtime.psutil, "process_iter", lambda *args: iter([process]))
+    result = Adapter().write_history(request)
+    assert isinstance(result, Unsupported) == (state in {"missing_home", "unknown"})
+
+
+def test_missing_import_history_is_definite_only_while_profile_inactive(destination):
+    request, profile, _ = destination
+    session = Adapter().write_history(request).session
+    (profile / "conversations" / (session.session_id + ".db")).unlink()
+    assert isinstance(storage.read(ReadHistoryRequest(session, 2)), MissingHistory)
+
+
+def test_core_unknown_import_result_remains_pending_without_duplicate_write(
+    destination, monkeypatch
+):
+    request, profile, _ = destination
+    source = HistoryHarness("source", profile.parent / "synthetic-source")
+    source.create("original", request.events)
+    target = runtime.selected(request.launch_directory, request.environment)
+    register(target, NativeSession("source", "original", request.launch_directory), source, 2)
+    store = HistoryStore(target)
+    adapters = {"source": source, "antigravity": Adapter()}
+    original = HistoryWriter.record_import_result
+
+    def fail(*args, **kwargs):
+        raise OSError("interrupted before result recording")
+
+    monkeypatch.setattr(HistoryWriter, "record_import_result", fail)
+    with pytest.raises(OSError, match="interrupted"):
+        synchronize(store, adapters, request.environment, SyncRequest(2, harness="antigravity"))
+    monkeypatch.setattr(HistoryWriter, "record_import_result", original)
+    with pytest.raises(GitHarnessError):
+        synchronize(store, adapters, request.environment, SyncRequest(2, harness="antigravity"))
+    assert len(list((profile / "conversations").glob("*.db"))) == 2
+
+
+def test_native_enrollment_keeps_import_read_context_and_core_sync_mapping(
+    destination, monkeypatch
+):
+    request, profile, client = destination
+    source = HistoryHarness("source", profile.parent / "synthetic-source")
+    source.create("original", request.events)
+    target = runtime.selected(request.launch_directory, request.environment)
+    store = HistoryStore(target)
+    prior = source.read_history(
+        ReadHistoryRequest(NativeSession("source", "original", request.launch_directory), 2)
+    )
+    from git_harness.history import SourceIdentity
+
+    with store.writer(create=True, timeout=2) as writer:
+        writer.checkpoint(
+            SourceIdentity("source", "original"), prior.events, prior.cursor, initialize_source=True
+        )
+    adapter = Adapter()
+    adapters = {"source": source, "antigravity": adapter}
+    imported = synchronize(
+        store, adapters, request.environment, SyncRequest(2, harness="antigravity")
+    )
+    sid = imported.target_session_id
+    with store.writer(timeout=2) as writer:
+        captured = writer.snapshot.sessions[SourceIdentity("antigravity", sid).key].history_context
+    parent = SimpleNamespace(
+        pid=123456,
+        create_time=lambda: 5.0,
+        exe=lambda: str(client),
+        cwd=lambda: str(request.launch_directory),
+        uids=lambda: SimpleNamespace(real=os.geteuid()),
+    )
+    callback = SimpleNamespace(pid=123457, create_time=lambda: 6.0)
+    monkeypatch.setattr(
+        runtime,
+        "parent",
+        lambda payload: (
+            parent,
+            request.launch_directory,
+            Path(request.environment["HOME"]),
+            request.environment,
+        ),
+    )
+    monkeypatch.setattr(runtime, "_process", lambda pid: callback if pid == os.getpid() else parent)
+    monkeypatch.setattr(native, "_process", lambda pid: parent)
+    monkeypatch.setattr(runtime, "process_alive", lambda identity: True)
+    import git_harness.session as sessions
+
+    monkeypatch.setattr(sessions, "process_alive", lambda identity: True)
+    (profile / "settings.json").write_text(
+        json.dumps({"statusLine": {"enabled": True, "command": runtime.MARKER + "fixture"}})
+    )
+    observed = runtime.observe(
+        {
+            "version": "1.5.20",
+            "cwd": str(request.launch_directory),
+            "conversation_id": sid,
+            "agent_state": "idle",
+        }
+    ).session
+    assert observed.history_context == captured
+    register(target, observed, adapter, 2)
+    checkpoint = synchronize(
+        store, adapters, request.environment, SyncRequest(2, harness="antigravity")
+    )
+    assert checkpoint.target_session_id == sid
+    with store.writer(timeout=2) as writer:
+        assert len(writer.snapshot.events) == 2
+
+
+def test_saved_import_read_resolves_original_directory_after_file_alias_without_owner(destination):
+    request, _, _ = destination
+    session = Adapter().write_history(request).session
+    caller = request.launch_directory / "different-caller"
+    caller.mkdir()
+    readback = storage.read(ReadHistoryRequest(replace(session, launch_directory=caller), 2))
+    assert readback.session.launch_directory == request.launch_directory
+    assert readback.projection == request.projection
+    assert len(readback.events) == 2
+
+
+def test_core_recovers_saved_result_from_file_alias_with_different_caller_directory(
+    destination, monkeypatch
+):
+    from git_harness.history import SourceIdentity
+    from git_harness.session import Target
+
+    request, profile, _ = destination
+    source = HistoryHarness("source", profile.parent / "synthetic-source")
+    source.create("original", request.events)
+    target = runtime.selected(request.launch_directory, request.environment)
+    store = HistoryStore(target)
+    prior = source.read_history(
+        ReadHistoryRequest(NativeSession("source", "original", request.launch_directory), 2)
+    )
+    with store.writer(create=True, timeout=2) as writer:
+        writer.checkpoint(
+            SourceIdentity("source", "original"), prior.events, prior.cursor, initialize_source=True
+        )
+    adapters = {"source": source, "antigravity": Adapter()}
+    original = HistoryWriter.complete_import
+
+    def fail(*args, **kwargs):
+        raise OSError("before completion")
+
+    monkeypatch.setattr(HistoryWriter, "complete_import", fail)
+    with pytest.raises(OSError, match="before completion"):
+        synchronize(store, adapters, request.environment, SyncRequest(2, harness="antigravity"))
+    monkeypatch.setattr(HistoryWriter, "complete_import", original)
+    caller = request.launch_directory / "different-caller"
+    caller.mkdir()
+    alias = HistoryStore(Target(target.path, caller))
+    recovered = synchronize(
+        alias, adapters, request.environment, SyncRequest(2, harness="antigravity")
+    )
+    assert recovered.direction in {"recover", "reuse"}
+    assert len(list((profile / "conversations").glob("*.db"))) == 2

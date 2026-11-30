@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT public writer/Core integration source under verification — developer/1
+
+[Findings](../../../../probes/TASK-026/writer-findings.md): write_history wraps verified inactivepublication; stable
+profile-only readcontext/immutable runtimeOwner JSON +exclusive per-session receipt
+(existingClaudepattern/no newregistry/service), keeps Core importtransactions.
+18writer/Core+19integration tests PASS: recovery/reuse/deletedrestore/unknownresult
+no duplicate/context afterenrollment/filealias; sameHOME Nativeotherworkspace
+blocks. Preliminary fullMac3015/89.83% PASS; final saved-directory fix QA/package
+next, Linux prefinal run ongoing. Pi inventory106->108 required for2newmodules.
+No newNative yet; previous receiving19a0ef5f accepted456af888. CapsEMPTY/full026open.
+
+
 ## CURRENT changed-model receiving continuation actual exit0 — developer/1
 
 [Result](../../../../probes/TASK-026/configured-notice-results.md): ONEdc42f039/8a1d9faa under9b39973a; actualLow1320

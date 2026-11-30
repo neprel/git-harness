@@ -12,7 +12,7 @@ from ...activation import Budget
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
 from ..base import Activity, Capabilities, Capability, LaunchPlan, ProbeResult, Unsupported
-from . import delivery, native, runtime
+from . import delivery, native, read_context, runtime
 from .history import session_id
 
 
@@ -48,6 +48,22 @@ class Adapter:
         if not native.SUPPORTED:
             return Unsupported(Capability.PROBE, "Antigravity native platform is unverified")
         try:
+            imported = read_context.origin(read_context.resolve(request.session))
+            if imported and request.session.owner is None:
+                if (
+                    request.registration_path is not None
+                    and request.registration_path != imported.target.path
+                ):
+                    raise ValueError
+                runtime.require_inactive_profile(
+                    imported.target,
+                    imported.home,
+                    executable=imported.client,
+                    budget=Budget(request.timeout),
+                )
+                return ProbeResult(
+                    False, Activity.OFFLINE, "Antigravity imported destination is inactive"
+                )
             value = runtime.context(request.session)
             if (
                 request.registration_path is not None
@@ -147,10 +163,13 @@ class Adapter:
         return read(request)
 
     def write_history(self, request):
-        return Unsupported(
-            Capability.WRITE_HISTORY,
-            "Antigravity complete native import/Core admission remains under verification",
-        )
+        if not native.SUPPORTED:
+            return Unsupported(
+                Capability.WRITE_HISTORY, "Antigravity native platform is unverified"
+            )
+        from .write import write
+
+        return write(request)
 
     def configure(self, request):
         if not native.SUPPORTED:
