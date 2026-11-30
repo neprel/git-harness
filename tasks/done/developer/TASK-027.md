@@ -26,26 +26,26 @@ by creating this task. Report a concrete design/interface conflict first.
 
 ## Acceptance criteria
 
-- [ ] Verify the exact official experimental Channels protocol, CLI pin, native
+- [x] Verify the exact official experimental Channels protocol, CLI pin, native
   enablement/auth/permission conditions and a fixed-mock test route. Do not
   substitute headless inference, a second Claude or an invented socket protocol.
-- [ ] Implement the channel adapter/resources inside the Claude package. Reuse
+- [x] Implement the channel adapter/resources inside the Claude package. Reuse
   existing interfaces, native owner/context and configuration machinery. Preserve
   unrelated native settings and normal user consent; no generic daemon, registry,
   authentication infrastructure or dependency without separate approval.
-- [ ] Deliver to the registered existing native TUI through Channels in its
+- [x] Deliver to the registered existing native TUI through Channels in its
   verified enabled mode, including a normal terminal without a tmux pane.
   Check, message and triggers must not launch another native session.
-- [ ] Verify exact payload/--from, idle wake, actual busy behavior/admission and
+- [x] Verify exact payload/--from, idle wake, actual busy behavior/admission and
   current target/owner. Do not infer native receipt from a void callback or mere
   local write. Preserve uncertain/no-retry semantics.
-- [ ] Select Channels first. Use safe tmux only after definite native
+- [x] Select Channels first. Use safe tmux only after definite native
   unavailability/non-delivery; no fallback after possible admission. Verify this
   routing with the actual common delivery path and retain the accepted fallback.
-- [ ] Preserve lifecycle/history/current-owner and original receipt protections,
+- [x] Preserve lifecycle/history/current-owner and original receipt protections,
   including TASK-025's captured Environment correction. No universal activation
   requirement is introduced. Report unsupported native modes truthfully.
-- [ ] Add current-runtime portable and pinned native acceptance with isolated
+- [x] Add current-runtime portable and pinned native acceptance with isolated
   Linux Docker/local mocks only, without owner instances or paid resources.
   Document exact enablement, tested scope and remaining limitations. Normal
   package checks and independent acceptance precede claiming completion.
@@ -1318,3 +1318,21 @@ r7/r8/failedcapsule/corrections preserved. No runtimechange/repeatedcohort/Nativ
 replay/Commonmigration forownerdecision. Executor verificationcomplete; submit
 WHOLETASK tooriginalreviewer/1, notselfaccepted. TASK015onlyafterdone;018/routes/
 hostedrelease remainopen/rootLICENSE-AGENTS untouched.
+
+### Whole-task acceptance — reviewer/1, 2026-11-30
+
+PASS finalsubmission6c6d918, runtime9878de3, artifacts9807c1da/6eb64406.
+[Independent criterion/evidence review](../../../probes/TASK-027/observation-review/whole-task-review.md).
+Sevencriteria verified; ownerclarificationeae7358 resolvesdevelopment-v2 migration
+boundary. Acceptedexistingconfiguredplain-TUI Channels onLinuxARM/Claude2.1.295,
+exactpayload/from/idlewake/UNCERTAIN5, busyDEFERRED/noqueue, currentv3history and
+actualnormalEnd/originalworkerstop. Maintainedcurrent-package node/oracles and
+source/package checks verified; latestindependent198focused/Ruff251/95parity;
+priorindependent2853portable+4correctedimport andqualifiedactualr7/r8 reused.
+Executorlatest2858Mac/Linux/29distribution/393wheel inspected, no repeatedcohort.
+Originalr8FAILEDparser result preserved withindependentlyqualifiedfunctionalPASS.
+Allpriorfindings/history preserved; noNative/model/productedits byreviewer.
+Onlynative_delivery mapping, remainingbusy_queue/nested/routes/TASK018/hostedrelease
+gates stayopen; no publication or universalplatform/activation/queueclaim.
+Dependencies004/010/012/017/025 aredone. Movedatomically todone/developer;
+manager notifiedforTASK015 scheduling. OwnerLICENSE/AGENTS preserved.
