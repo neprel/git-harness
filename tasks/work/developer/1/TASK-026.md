@@ -611,3 +611,14 @@ refuse. No generic Done acceptance; transition effect remains unverified until
 observed. Keep useful bounded public control labels; no extra label-only native
 run is needed. Source/fake/refrozen preflight and original review precede manager
 single execution scope. No native execution is authorized by preparation.
+
+### Exact observed Previous/[Done] preparation — developer/1, 2026-11-30
+
+[Preparation/evidence](../../../../probes/TASK-026/done-preparation.md) +
+[exact preflight](../../../../probes/TASK-026/done-preflight.md): minimalwrapper ONLY
+literalPrevious+bracketedDone/currentrowfocus/checkedsoledata/Terms/Confirm/prior
+Down/stable/PID guards; reversed/extra/unknown/nohint refuse. ActualDoneeffectstill
+unverified.95Mac+95privateLinuxfakes/Ruff/import/127bindingsPASS; Native0/noclient/
+prepcontainerremoved. Manifesta55db25a11d566ddce12d37e645fe2b1452e2728fb6c1853c0d136fed02fabc5.
+Oldbindings/allraw/ownerfilesunchanged. Exactoriginalpreflight andmanagerseparate
+finite scope required beforeNative. No widgetframework/preset/productchange.

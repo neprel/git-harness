@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT exact Previous/[Done] PREPARATION — 2026-11-30
+
+done_probe smallhelper/capsulewrapper/preflight/preparation prepared permanager.
+95Mac+95privateLinux/Ruff/importPASS, Native0/noclient/prepcontainerremoved.
+Manifesta55db25a...02fabc5/127inputs. ExactactualPrevious+[Done] ONLY, metadata
+otherPrevious/bracketedDone, samecheckedsoledata/Terms/focus/Confirm/priorDown/
+stable/PID gates; reversed/extra/unknown refuse. Delegateunchangedtermscontroller,
+reportterms.json/freshHOSTdone-result. ActualDoneeffectunverified/no arbitraryDone
+or oldSavecaption. Needoriginalexactpreflight THENmanagernewONEscope; NOcurrent
+Nativeauthority. Alloldsource/raw/ownerLICENSE-AGENTS intact. 026incomplete/
+015waiting/018open/no bootstraprepeat. Lastactual9b7a296FAILED/forced-9 preserved.
+
 ## CURRENT actual public-button FAILED — 2026-11-30
 
 ONE5eebcde9 consumed: button-result/6raw+hashes/reportterms.json, button-results.md.
