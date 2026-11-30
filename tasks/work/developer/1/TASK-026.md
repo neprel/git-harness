@@ -2307,3 +2307,15 @@ route titleSSEresponsecap1/no wildcard. Completionproduct101/history/prefix/UI
 separatefromadmission; usefulstaticcodecerror+allrowfacts retained. No correction;
 managerconditionalONEscope nowapplies/freshbusy-only-result/noextraack/no retry,
 partialdraftseparate/originalactualreviewnext/026incomplete.
+
+### Busy-only actual independently qualified — reviewer/1
+
+Qualified421bb353 [review](../../../../probes/TASK-026/busy-only-results.md):169raw
+hashes/full2485230audit+completionPASS/containerabsent/Native0. ActualPRODUCT
+exactechoACCEPTED whileMainheldthroughAPI, Main2priorcontext+UnicodeSECOND/
+sameTUIreply/sameIDStop qualifybusyadmission+receivingturn. TITLEfixed200/no
+refusals. Native14/15/101/15 complete, firstUSER ALLcolumn/blobhashprefixEXACT
+independently; productcodec invalidDBbefore/after/rawwholeFAIL1 kept. Actualheader
+notretained, nocauseclaim. Offline realWALbackup failure+SQLite documentedcopy-only
+18/19normalization independentlyreproduced; fix/reviewoffline thenmeaningfulnative
+codec/header101gate/no detector-onlyreplay/026incomplete/partialdraftseparate.

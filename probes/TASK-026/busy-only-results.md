@@ -52,3 +52,44 @@ offline, then include actual codec/header/101 witness in a remaining meaningful
 integration/history gate; do not rerun only for the old codec detector. Partial
 draft/current-ID switch/lifecycle/import/Core/full adapter stay open.026incomplete/
 015held/018open/rootLICENSE and AGENTS owner edits untouched.
+
+## Independent actual-result review — reviewer/1
+
+Qualified421bb353 evidence accepted; raw wholeprobeFAIL1 preserved. Independent169
+raw ledger hashes intact, full2,485,230byte address-audit/completion PASS, normal
+controller1/freshreport/newline/below16MiB. Export0/remove0 and independent inspect
+confirm117957d1...336b887e absent;47.833597s. ReviewerNative0/no rerun.
+
+Current49/birth1796049397.93/UUID47cf2d41-2960-4277-8847-bcbfea0c665c verified.
+One PRODUCT delivery accepted with exact recipient+Unicode/multiline echo while
+actualfirstMain was held both before and through API return. Main2 validator
+requires prior USER/assistant and exact unique SECOND; sameTUI secondreply and
+same-ID Stop117 follow. This qualifies native busy admission and Unicode receiving
+turn for the controlled case, separately from product history acceptance. No
+keyboard/draft prerequisite or sender/replacement model was used.
+
+One exact observed title request gets fixedSSE200; no auxiliary retry/refusal or
+unknown route occurred. New normal bounded mock works; old400/cap failures stay
+unchanged. Native rows14/15/101/15 allstatus3 are retained. Independent before/
+after ALL-column facts/blobhash comparison of the nonempty completed firstUSER
+prefix passes. This is not the failed product cursor/projection predicate.
+
+Product HistoryConflict invaliddatabase before/after is verified, with no codec
+projection/current101text accepted. Useful error/all-row facts now survived.
+Actual raw/header was not exported, so exact SQLite cause is not proved for this
+removed snapshot. False raw capsule completion/history/prefix predicates remain.
+Forced-9 is cleanup, not normalEnd. Full adapter/import/Core/partialdraft/current-
+ID transitions remain open.
+
+Independently reproduced the OFFLINE lead using a product-generated candidate,
+file-backed WAL database and SQLite backup->serialize: header0202 yields current
+productdecode invaliddatabase; changing only bytes18/19 on an immutable input COPY
+to0101 yields the controlled message. The original source/snapshot is unchanged.
+Official [SQLite deserialize documentation](https://www.sqlite.org/c3ref/deserialize.html)
+explicitly documents the WAL limitation and this input-copy workaround. This is
+verified source correction evidence, not retroactive native-header proof.
+
+Fix/review reader offline, then obtain actual header/codec101 witness in a
+remaining meaningful integration/history gate. No detector-only Native replay,
+cap increase, service/framework or wholeTASK acceptance.026incomplete/015held/
+018open/prior idle+busy receipt qualifications preserved.
