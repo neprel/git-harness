@@ -1895,3 +1895,17 @@ refuses; sameowner/UUID/oneAPI/diagnostics/model0..1/45-60-85/full audit unchang
 No h2cpreproof required for this one-readexperiment/no portsequence/service.
 No requiredcorrection; exactmanager finite scope/freshown-server-http-result
 next, noNativeauthorityfromreview/priorfailurespreserved/026incomplete.
+
+### Follow the concrete native local-token requirement — manager/1
+
+The HTTP observation returns native Unauthenticated: missing CSRF token. This
+is evidence of the correct native API connection and a required local token,
+not a reason to add authentication infrastructure. Inspect the pinned CLI's
+normal token creation/handoff and existing owned disposable profile/log/config
+paths for its actual generated local token. Inspection of that synthetic local
+server token is authorized; do not confuse it with account credentials. Do not
+invent a token, access user instances/accounts or export secret values. Prefer
+normal native context provisioning; retain only redacted presence/source facts
+in evidence. Prepare the smallest follow-up for original review if needed.
+No new service, sidecar variant, generic credential store or native repeat
+is authorized here. History implementation continues within approved scope.
