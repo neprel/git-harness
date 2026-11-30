@@ -1,5 +1,65 @@
 # developer/1 handoff
 
+## CURRENT owner clarification / native current-model send source path — 2026-11-30
+
+Owner008413e2: NO model in portablehistory/commoncontext, user selects receiving
+launchmodel; never restore source/previousreceiver, no calibration. Old modelpair
+53270749/5d934c81 onlyprivateutilityPASS070edb4b; NO finalNativePASS/binding, NEVER
+execute same-model modelpair gate. Current-launch-model.md7580ff94/source review
+5ca1cd96 identifies readonlycatalog mapping; e48a01f9 notes TWO namesake sendRPC
+messages and EMPTYlanguage-server response, no echo. Manager now explicitly says
+implement minimal harness-local stdlib CURRENT catalog+configured native RPC send,
+no extraowner/planningapproval/interface/dependency/process/historymodel.
+
+NewUNCOMMITTED inspect_configured_send.py / configured-send-proof.json /
+configured-send-findings.md verify pin/sparse Native0 dataflow: normalTUI
+SendUserMessage buildsCURRENT ConversationModel config ->closure ->native
+SendUserCascadeMessageRequest.CascadeConfig offset176/proto5. ConversationModel
+map+fallback currentSelectedOverride. SetConversationModel onlylocalmap; no direct
+setterRPC found. NativeServer forwardssameMsg/backendcall, iferror->Connecterror,
+elseEMPTYsuccess. HTTPmux callsgeneratedConnecthandler thenServeMux.Handle;
+factory exactcatalogroute+NewUnaryHandler verified. Needcommitproof+notifyoriginal
+reviewer now, thenIMPLEMENT minimal current-model Native Connect client/source/tests.
+
+Recommended code: keep existing native.invoke legacy metadata/oldreceipt historical;
+new configured send gets current runtime.selected_model, owns originalPID/birth/
+cwd/HOME/pin/loopback listener+CSRF viaexistingnative._same/_address. Stdlib
+HTTPConnection direct/no proxies/redirects/retries, Connect unary application/proto,
+empty GetCascadeModelConfigDataRequest ->Nativecatalog ClientConfig field1list,
+entry21model_id matchesCURRENT status; entry2.ModelOrAlias1modelenum; disabled4/
+alias-only/duplicate/missing refuse. Request exactSID1+bytesfield2(TextOrScopeItem
+text1)+Config5(planner1(plan_model1,model_name28)). LS responseEMPTY not echo;
+complete HTTP/proto success afterbackendcall=>APIadmissiononly; sendstart without
+confirmationUNCERTAIN/no retry; catalogfailurebeforeSEND definiteUNAVAILABLE.
+UseoneBudget across currentguard/catalog/model recheck/send/postguard.
+
+Reuse proven stdlib timeout pattern from opencode/api.py._request: literalowned
+loopback connect; threading.Timer(totalremaining) shutdownEXACTownedsocket tostop
+slowdripheaders/body; finallytimer.cancel/join+connection.close. Not a daemonservice
+ornewprocess. Needmeaningful mockendpoint tests for currentchangedmodel, nohistory,
+readfailnoSEND, post-senderrors/timeouts uncertain, oldreceiverpairneverused,
+slowdripdeadline/no retry/process/viewchange; preserved normalguards/publiccaps0.
+
+Remove unnecessary model-from-history constructor option/helper from history.py
+(andtests), because actualrootcause is externalAPI noCURRENTconfig, not history
+content. Keep runtime.model_id/selected_model getter for currentlaunch. NativeDTO
+pair canbeprivate native.py; no model persisted into importedDB/portablecontext.
+Original5d utility/evidence remaininGit, sourcecomponent wasqualifiednotfinal.
+
+Nextmeaningfulcase likelyno-modelnormalprofile init A, readonlylivecatalogchoose
+one supporteddifferent same-Gemini-base model B deterministically, deadowner,
+bareproductimport(noexecutor), exactID receivinglaunch--modelB/currentstatus,
+configuredsend attachescatalogB/onefixedmockMain/context/read4/prefix/currentStop.
+NoCalibration. Bothmodels mustcome fromactualNativecatalog, not guessedmodelslugs;
+fixture onlyknownGemini base route, extrasreject. Needexactsource/manifestreview+
+NEWfinitebindingbeforeANYNative. No currentNative scope/allcontainersclear.
+Full026/writer/recovery/virginlaunch ordering stillopen untilactualproof/integration.
+Latest actualf60820cc: candidateversion1 loads/currentID/Core+oldAPIaccepted but
+missingplanmodel/Main0/error17 prefix preserved/cursor2->3. RootownerAGENTS/LICENSE
+untouched. Lastchecks: modelpair product2967Mac+Linux/111focused/29distribution,
+pkg832dbad8/d4e87aac nowold sinceanticipatedsourcechange. No toolsrunningexcept
+inspector session23489 justcompleted. No otherauthorizedpendingNative.
+
 ## CURRENT pair-only correction exact QA/preflight ready — 2026-11-30
 
 Product5d934c81: runtime.observe records only model.id in existingownedview;

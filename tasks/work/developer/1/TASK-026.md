@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Current TUI config/send path verified as data — developer/1
+
+[Source proof](../../../../probes/TASK-026/configured-send-findings.md) traces
+CURRENT backend model -> request CascadeConfig5, generated Connect HTTP mux and
+exact backend error/success ordering. Language-server response is EMPTY; no echo
+claim. Manager directs minimal stdlib adapter-local catalog/current-config native
+send, shared budget, pre-SEND catalog failure definite and post-start unknown
+uncertain/no retry. Remove unnecessary old-history model initialization direction;
+no portable model/live DB edit/interface/process/calibration. Implementation and
+original focused review next. Native0/no current scope, old pair gate unbound.
+
 ## Owner model clarification: current launch provisioning still open — developer/1
 
 Owner008413e2 applies. Review070edb4b qualifies only private pair utility, not
