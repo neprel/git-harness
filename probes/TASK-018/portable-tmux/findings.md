@@ -44,3 +44,26 @@ suite successfully; no code relaxation or retry of a native client.
 
 Root owner AGENTS.md and LICENSE were not changed or staged. Return this
 component to original reviewer/1; no complete TASK-018 acceptance is claimed.
+
+## Independent component review — reviewer/1, 2026-11-30
+
+PASS source50e2553/evidence6ad3a59; closes the concrete two-node default-tmux
+finding recordededba534. Frozen50e2553 works at
+/tmp/git-harness-review-TASK-018-portable/works, system-only PATH without tmux
+and absolute uv: entire affected unit module83passed in11.69s. This includes
+both original failing node IDs and exercises actual Renderer/View logic with
+faked external OS boundaries: echo flags before FIFO, display-only forwarding,
+separate PTY cursor replies and approved-input refusal. No tmux/client/model run.
+
+Independent ast.dump comparison against50e2553^ confirms both original real-tmux
+function ASTs are identical in the new native-marked file. Default collect-only
+deselects both; no skipped tests or fallback skip added. Ruff lint/format of both
+Python files pass. Diff contains only these tests and testing documentation, so
+no product/runtime/package build repetition is needed. Executor full2858pass/
+12deselected/zero skips/85.24590% true-branch report inspected; initial hidden-uv
+launcher failure remains retained and correctly qualified. Prior actual r7/r8
+renderer evidence stands; no new terminal/native observation is claimed.
+
+TASK018 stays assigned/open for its full native/all-route/hosted gates. This
+accepts only the authorized isolation component and does not reopen027 behavior
+or interrupt026 source investigation. Owner LICENSE/AGENTS unchanged by reviewer.

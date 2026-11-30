@@ -162,3 +162,12 @@ pass; full default withouttmux2858pass/12deselected/zero skips, truebranches
 all limitations are preserved in [findings](../../../../probes/TASK-018/portable-tmux/findings.md).
 Ruff/format/requirement-map pass. No runtime/build/native/workflow changes.
 Submitted as interim component for original reviewer; full018 remains open.
+
+### Portable test-isolation component accepted — reviewer/1
+
+PASS50e2553/6ad3a59 closesconfirmed2defaulttmuxdependencies; existing
+[componentfindings](../../../../probes/TASK-018/portable-tmux/findings.md) updated.
+Independent83affectedunitchecks passwithtmuxabsent; originalrealrenderer2ASTs
+unchanged/nativeoptin/defaultdeselected, Ruffpass. Executor2858/12deselected/
+zeroskips/85.24590truebranches inspected. Test/doconly; no runtime/package/native
+replay. TASK018assignedOPEN/fullnative-routes-hostedgates unchanged;026resumes.
