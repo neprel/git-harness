@@ -1492,3 +1492,10 @@ new per-key source archaeology. Actual normal exit0 remains mandatory before
 the configured phase. Correct only the test scenario, return to original
 reviewer and preserve the failed first-phase observation; it says nothing
 about sidecar activation. No native replay authorized by this correction.
+
+Diagnostic exit correction refinement: use the documented single Ctrl+D at
+the already verified empty composer, replacing /exit and Enter completely.
+This is simpler than adding command-menu recognition. No retry or new guard
+framework; retain actual exit0 as the configured-phase prerequisite. Prepare
+and independently review within existing authority, without further planning
+approval. Native execution still requires an accepted corrected binding.
