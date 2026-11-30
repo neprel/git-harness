@@ -73,3 +73,43 @@ activation policy/phase remain the precise normal-setup questions. Existing
 native local listener reports are a concrete source lead, not connection authority
 or a reason for control reverse engineering/newservice. No currentNative scope/
 replay remains. Historydeb77bb preserved;026incomplete/015held/018open.
+
+## Independent actual-result review — reviewer/1, 2026-11-30
+
+Qualified071a73d facts accepted; startup-only functionalFAIL1, TASK-026 incomplete.
+Independent93 retained raw ledger hashes, full2,210,655byte common address-audit
+replay and explicit completion predicate PASS. Normal controller1/fresh report/
+full-line trace below16MiB; capsule/outer also1. Export0/remove0 and independent
+inspect confirm464c3c10...21db897 absent. ReviewerNative0/no rerun.
+
+Direct raw record49 openat of HOME/.gemini/config/config.json O_RDONLY succeeds
+with fd15, separate from controller40 setup/readbacks. Retained safe config hashes,
+enabledtrue manifest, executable resolution/hash and marker existence/hash match
+the reviewed source. Correct documented root is therefore accessed in this case;
+this does not establish successful sidecar parsing or preservation after migration.
+Fulltrace exact target sidecar directory/manifest/sidecars.json/marker open scan
+has zero non-controller matches, not merely absence in the128-record summary.
+No sidecar-start marker. A finite pre-first-turn observation with no launch witness
+is not a general CLI absence or unsupported-command conclusion.
+
+Owner49/birth1796038572.04/controller40, empty controlled composer, no submission,
+provider discovery/Main/requests/rejected/auxnegative0 and API0 are consistent.
+Nativeforced-9 remains owned cleanup, not normal quit/End. Native config migration
+and temporary config-write evidence exist, but post-start sidecars-enabled state
+was not retained. Neither old XDG causation nor migration deletion is established.
+Minimum config evidence is a safe post-migration enabled-map readback; do not dump
+user configuration, plant alternate roots or infer behavior from file-open alone.
+
+Independently inspected retained15,240byte/untruncated native CLI log. It explicitly
+reports language-server PID49 with local HTTPS(gRPC)32785 and HTTP45785 startup,
+then ordinary CLI initialization. This is concrete positive native local-server
+evidence and rules out treating missing hook LS/CSRF as proof of no ordinary
+server. It is still a native report, not independent listener ownership, usable
+token, correct protocol, recipient admission or agentapi success. Expired ports
+must not be reused. No added server is needed to pursue a documented context lead.
+
+Next bounded source/docs assessment should connect normal existing server/context
+configuration and verify selected sidecar settings survive migration. Preserve
+all previous results and avoid service/control architecture expansion, repeated
+onboarding research or a new Native run without a concrete finite scope. History
+checkpoint unchanged; full local control/import/resume/026 acceptance remains open.

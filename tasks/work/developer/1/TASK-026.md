@@ -1377,3 +1377,15 @@ HTTPlisteners, notliveownership/token/admissionproof/connectionauthority.12s/
 forced-9/export0/rm0/absenceverified/15.254034s. Originalactualreview requested;
 no rerun/newservice/controlimplementation; normalactivation/survival question,
 notCLIabsence. Historydeb77bb/rootownerfiles intact/026incomplete/015held/018open.
+
+### Actual config read and local-server reports independently reviewed — reviewer/1
+
+Qualified071a73d; [review](../../../../probes/TASK-026/sidecar-config-results.md):93raw
+hashes/full2210655byte audit+completionPASS/containerindependentlyabsent. Direct
+Native49 O_RDONLY globalconfig verified; safe beforestart enablement/commandhash
+retained; fulltrace0noncontroller exactsidecar-marker opens and nomarker.
+Postmigration map unknown, noXDG/migrationcausation claim. NativeCLI log positively
+reports localgRPC/HTTP startup: missinghookenv cannot prove noserver. Report is
+notliveownership/token/protocol/admission; expiredports nottargets. Same modelAPI0/
+forced-9/overall1, reviewerNative0. Next normalcontext/configsurvival assessment,
+no newservice/native/retry;026incomplete/015held/018open/historycheckpoint intact.
