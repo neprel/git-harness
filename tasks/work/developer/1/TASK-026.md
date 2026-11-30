@@ -2693,3 +2693,13 @@ currentparentfullyIdleStop notenforced (predicate onlyorigin+sameID). Minimum
 referenceprobe ppid/fully_idle/continuation_active checks required; returned
 originaldeveloper/samereviewer. cc268daa/2014268a NOpreflightPASS/managerscope
 a4ea64dbnotactivated/newexactbindingneeded/Native0/full026incomplete.
+
+### Import receiving R1 execution binding — manager/1
+
+The same conditional single corrected import/receiving case now binds373798f2
+and manifest b736a5c8fcf13ab0b3fb55f69ba01b0b73f328c4376a87f1f0249e37a9e8b4d5.
+After original reviewer accepts R1 without required correction, execute directly
+with all prior one-TUI/Main1/installed message1/imported context/45-60-85/audit/
+retention/cleanup limits unchanged. Current-parent fullyIdle/no-continuation
+Stop checks are explicit; no extra acknowledgement/retry. Supersededcc268daa
+preflight must not execute. Actual evidence to original reviewer.
