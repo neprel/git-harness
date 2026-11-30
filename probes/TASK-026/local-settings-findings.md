@@ -24,3 +24,33 @@ profile, widen common path checks or claim public config/capabilities yet.
 Manager prefers this existing-interface seam if verified. Source review requested;
 actual native acceptance must demonstrate HOME preservation and original user
 output/current ID in regular and nested launch directories.
+
+## Independent source checkpoint review — reviewer/1
+
+Exact550af56f independently verified as pinned ELF data, Native executions0.
+Reproduced inspect_settings.go180-location output and final inspect_local_settings.go
+function/call/literal JSON byte-for-byte with SHA30fad8ef binary. Independently
+re-ran /usr/bin/objdump over all four retained exact ranges; flags/apply/validator/
+effective assembly equals committed evidence. No Native client execution.
+
+Flag registration literal/settings description and parse/apply direct calls support
+the stated session-only inline/file seam. Validator known-field lookup and
+ParseSettingsFields calls precede acceptance; Effective applies supplied override
+entries. These narrow bodies do not prove all indirect side effects, statusLine
+allowance or actual hook/user-field preservation. No automatic local discovery or
+recursive array merge is inferred. Native behavior remains to be verified with
+actual generated local settings and unchanged HOME/user output.
+
+FEATURE-006 R1/R4/R6 and manager0638b904 authorize the local-file/run/prime/manual
+--settings implementation within existing interfaces. Preserve original status
+command/delegation and unrelated settings/hooks, regular/nested launch target,
+custom DIR/FILE, dry-run/idempotence/common selected-directory boundary. Do not
+widen common configuration paths or relocate Native HOME/profile. Existing
+runtime.current currently requires marker in HOME settings; implementation must
+adapt this to the actual effective local launch configuration while retaining
+current original-owner/view/config validation. This is an integration obligation,
+not a new authorization mechanism. No product edit made by reviewer.
+
+Source seam checkpoint accepted narrowly, not runtime/local-config acceptance.
+Developer may implement and verify under9b39973a without further unchanged-source
+or owner approval pause. FullTASK026/capabilities/lifecycle remain open.

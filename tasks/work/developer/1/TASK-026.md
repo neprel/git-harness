@@ -3652,3 +3652,15 @@ public config/run plus normal and nested native launch and unchanged HOME bytes
 in a meaningful case under existing9b39973a authorization. This fits approved
 local setup requirements; no new owner decision is required for verified
 implementation details. Do not claim actual native support from source alone.
+
+
+### Local session-only settings source seam reviewed — reviewer/1
+
+550af56f [source review](../../../../probes/TASK-026/local-settings-findings.md):
+independent pinchecked inspectorJSON/4exactasm reproduced/Native0. Existing --settings
+session-only inline/file parse/apply seam supported; no automaticdiscovery/recursive
+merge/statusLine runtimeallowance inferred. Localfile/run/prime/manual setup fits
+manager0638b904+FEATURE006; preserve HOME/userstatus/hooks/nested/customDIRFILE and
+commonconfig boundary. Adapt runtime.current HOME-only markercheck to actual
+local launchconfig while retaining owner/view/config validation. Narrow source
+checkpoint accepted; implementation/actual acceptance pending/no extra9b39973a gate.
