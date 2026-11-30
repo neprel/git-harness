@@ -81,7 +81,9 @@ with tempfile.TemporaryDirectory(prefix="task026-public-config-") as temporary:
                 assert tree(root) == before
             elif len(report["commands"]) % 3 == 2:
                 installed = tree(root)
-                assert "agy --settings " + str(project / LOCAL_SETTINGS) in result.stdout
+                assert "agy --settings " + str(project / LOCAL_SETTINGS) in (
+                    result.stdout + result.stderr
+                )
             else:
                 assert tree(root) == installed
         assert (work / "AGENTS.md").read_text().startswith("OWNER INSTRUCTIONS\n")

@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT public CONFIG passed / Native foreground exit case ready — developer/1
+
+Correctedcommand c3868e6e:91focused+actual installedCONFIG9calls/3layouts+prime3
+PASS/no capoverride/HOMEhooks byteexact/dryreadonly/no-op.373Linux Nativeprep/
+actualfrozenloader/PythonPIDbinding PASS/Native0/QAremoved (duplicate prep retained).
+Finalcase3651f9c0/520inputs/c278wheel/same9b52b349: ONEpublicfresh run nested,
+naturalID/Core/API/canonical2->unsynced->normalCtrlD exit/automatic4+2original
+workersstop/offline/repeatnoop/gc. Existing45-60-85 under9b39973a. Execute next.
+No additionalNative sofar/full026/directmodeexit/approval/switch/fallback pending.
+
+
 ## CURRENT foreground final QA / command smoke channel correction — developer/1
 
 9b52b349 source accepted e739754e. Macfull3038recheck89.77%/Linuxfull3038
