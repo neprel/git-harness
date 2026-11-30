@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "api_hello",
+    "method": "GET",
+    "path": "/api/hello",
+    "time_ns": 1796001710368327937
+  },
+  {
+    "kind": "oauth_hello",
+    "method": "GET",
+    "path": "/v1/oauth/hello",
+    "time_ns": 1796001710370000036
+  },
+  {
+    "kind": "policy",
+    "method": "GET",
+    "path": "/api/claude_code/policy_limits",
+    "time_ns": 1796001713917798583
+  },
+  {
+    "kind": "eval",
+    "method": "POST",
+    "path": "/api/eval/sdk-zAZezfDKGoZuXXKe",
+    "time_ns": 1796001713921328491,
+    "body_sha256": "760f7c0b74fa50f8fad5b454a7989ada49a6cec57e50c8f83552e91dd31aef0f"
+  }
+]

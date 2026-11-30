@@ -2,6 +2,19 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 r5authorized356c507/69cb590f Native1 completed9freshnormalactions incl
+privatekey/workspace/THISMCP/devnumeric1ONCE; health1each/policy1/eval1. Then
+actualGET/api/claude_code/settings404 failstop whiledevtransitionwait; CLI/history/
+MAIN/TITLE0. Lastframe40newlines(blanknotready). Exported/removed/forcedcleanup;
+r5scopeconsumed/no retry. See probes/TASK-027/observation-r5-results.md. Manager
+SOURCEONLY exactnormalsettingsresponse +nearbybootstrap boundedread authorized,
+no enterprise/Coreautoflag resolver, wildcard/policygrant/cache/framework. Need
+originalactualpartial/sourceassessment thenmatrixprep/exactreview/newONEscope;
+noNativecurrentauthorization. Prior5bundles/product837/wheel80d3 unchanged;
+eligibility/delivery/exit/finalizerunproved/taskincomplete/rootLICENSE untouched.
+
+## Earlier renderer preflight (historical)
+
 TASK027 r4actualNative1/health1each/event1/norejections/themeaction1 then45sonboard
 timeout; CoreCLI/history/MAIN/TITLE0. Rawterminal endsnormaldummyAPIkeyNo; live
 finalframeunsaved. Exported/removed/forcedcleanuptrue/r4scopeconsumed. Renderer

@@ -1,0 +1,8 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/claude_code/settings",
+    "status": 404,
+    "code": "unexpected_get"
+  }
+]

@@ -717,3 +717,14 @@ changed; Native TTY/consent flow and one-TUI/one-MAIN/at-most-one-TITLE/bounded
 bootstrap/zero-worker private Linux Docker limits remain. No automatic retry,
 extra native or paid calls. Preserve partial evidence and removal proof for
 original review; no finalizer/task/capability acceptance is implied.
+
+### r5 normal consent and settings-route refusal — developer/1
+
+[Actual partial evidence](../../../../probes/TASK-027/observation-r5-results.md).
+PinnedNative1/ninefreshnormalactions includingTHISMCP/numeric1developmentONCE;
+health1each/policy1/eval1. Then actualGET/api/claude_code/settings404 failstop
+while waitingdevtransition; CoreCLI/history/MAIN/TITLE0. Lastframeblankstable,
+notready. Export0/removed/forcedprivatecleanuptrue; r5scopeconsumed/no retry.
+Prior5bundles/product837/wheel80d3 unchanged. Source-only exactsettingsresponse/
+nearbybootstrap assessment permanager beforeanymatrix/newreview/newscope; no
+policygrant/Coreautoflag work or eligibility/delivery/finalizer acceptance.
