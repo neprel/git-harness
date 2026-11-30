@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT changed-model receiving continuation actual exit0 — developer/1
+
+[Result](../../../../probes/TASK-026/configured-notice-results.md): ONEdc42f039/8a1d9faa under9b39973a; actualLow1320
+->High1318, bare model-free import/currentNative129/Core/APIaccepted/differentHOME.
+ONE mockMain uniqueorderedcontext+Unicode/reply/currentfullyIdleStop; product/Core
+read4/original2rowprefix exact; NativeexecutorHigh1318. New14/hidden101/15 rows;
+v3cursor2->5/delta2/hiddenloss1.24raw/169977audit/export0/rm0/absence PASS9.339418s.
+No oldfailure rewrite/productuncertainresend. Original source/H1/actualreviewnext;
+Native resource clear. Privatecase only/fullwriter/recovery/reuse/lifecycle/TASK026
+remainopen, capsEMPTY. RootAGENTS/LICENSEownerbytes preserved.
+
+
 ## CURRENT narrow hidden-system notice correction ready — developer/1
 
 [Correction](../../../../probes/TASK-026/runtime-notice-correction.md): ONLY sender=system ANDhide1 omitted+explicitloss;
