@@ -3722,3 +3722,17 @@ Do not weaken actual user-configuration preservation or infer product writes.
 Gather these facts in necessary remaining nested cases rather than a separate
 regular diagnostic replay; existing normal-init baseline may be reused.
 Ordinary9b39973a verification continues without another approval gate.
+
+
+### Local settings final QA and regular failure qualified — reviewer/1
+
+5773aee9 finalQA:487QA+508case hashes/108wheel-sdist productbytes+artifactSHAs exact;
+3025Mac/Linux/29distribution reports verified/QAabsence independentlyconfirmed.
+Regulara4e5a334 [review](../../../../probes/TASK-026/local-settings-native-regular-results.md):
+9rawledger4ff4600c/full234144audit+completion/controller0/driver1/absencePASS9.590604s.
+ConfigureHOMEbytes exact; laterNativehashdiff semanticimpact/cause unknown. Preserve
+wholeFAIL/no productmutation or harmlessformat claim. LocalAPI/Core/userstatus/
+draft/context/laterStop positivefacts qualified/rawDBabsent. Manager669aec18:
+remainingnestedcases capturebounded usersemantics/no managedHOMEoverride, no extra
+regularreplay/blanketNative-byte requirement. Source/packageQA accepted narrowly;
+localNativepreservation/full026/caps/exit open/reviewerNative0/no new9b39973a gate.

@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest localsettings regularactuala4e5a334 qualified wholeFAIL: source5773aee9,
+local-settings-native-regular-results.md.9rawledger4ff4600c/full234144audit/absence
+PASS9.590604s/controller0/driver1; configureHOMEbytes exact, afterNativehashdiff
+semanticimpact/cause unknown. LocalAPI/Core/userstatus/draft/laterStop positivefacts
+only/rawDBabsent. Manager669aec18 preserves usersemantics/no managedHOMEoverride,
+not blanketNativebytes. Remainingdistinctnestedcases add boundedfacts; no extra
+regularreplay/no productmutation inference. FinalQA5773aee9 accepted narrowly:
+487QA+508case hashes/108packageexact/3025Mac+Linux/29dist/QAabsence verified.
+
 Latest localsettings product8300949a/proofff459bd2 accepted sourcecomponent:
 local-settings-findings.md/review-local-settings-source.json.167focused/Ruff/
 format264/3025independentfull89.86%99.95s PASS/all352trackedworks exactbytes.

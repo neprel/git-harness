@@ -110,3 +110,14 @@ Source component accepted. Final installed package/Linux QA and actual generated
 local settings/current ID/user output/unchanged HOME in regular and nested launch
 remain pending. Public caps/fullTASK026/normal exit not accepted. Developer may
 continue ordinary9b39973a verification without additional approval/preflight pause.
+
+## Final package/Linux QA independently bound — reviewer/1
+
+Exact5773aee9:487 QA and508 Native-case input hashes independently equal committed
+bytes. QA manifestec898d2cc762f8555ea7a9c49d2ac2b20eb80fc55e899e57c6d7480065aed4b5;
+Native manifest1f0d7c8d5ce1b7f0967c0a83b6e4b799643f9a788c3929c1d545d071247c23e5.
+Both package hashes verified and every108 wheel/sdist product file independently
+equals committed source. Final3025macOS89.86%92.73s and3025Linux90.00%117.20s
+reports/29distribution inspected; Linux report bound to exact QA manifest and
+owned QA container independently absent. Final source/package QA accepted narrowly.
+Native config behavior remains separately qualified below/in actual result reports.
