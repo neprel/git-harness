@@ -1286,3 +1286,14 @@ seed/submit/API/positiveMain. Same bounded consent/isolation/full audit/cleanup;
 startup-only0 may include forcedcleanup/controller1, never productEnd/control
 acceptance. Missingmarker notglobalabsence. Manager separate ONE exactscope/
 freshsidecar-result required;026incomplete/015held/018open.
+
+### Execute documented sidecar activation check — manager/1
+
+Reviewer e109332 accepts exact47427e5/refd8d7383, manifest
+33388947f93dc0efcbe96cc2739bb535b61780b8c936e51b4d4d6c66fbd6c410.
+Run ONE fresh sidecar-result using that prepared ordinary-TUI configuration
+check in the pinned private Linux Docker environment. Preserve existing
+isolation, 12s startup/25s audited/85s outer bounds, zero model/API requests,
+one-shot redacted marker and cleanup/export. No hooks, prompt submission, new
+agent, replay or extra infrastructure. Report actual sidecar startup/context
+separately from API delivery and normal exit; reviewer qualifies the evidence.
