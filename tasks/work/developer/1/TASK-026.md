@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Fresh database version and summary mapping correction ready — developer/1
+
+Product df77dab5 sets fresh database schema version1 and fixes title/preview wire
+mapping. [Verification](../../../../probes/TASK-026/loader-correction.md):2955Mac+
+2955Linux,99focused both platforms, Ruff/format/build/exact106sources/29distribution
+PASS. Version0 reader/cursor compatibility retained. All QA containers removed,
+Native0. New467input gate6ff2ebc4 preserves initialized-profile insertion/current
+Core/message/context/read101 acceptance, no protocol/metadata expansion. Original
+source/preflight review and exact manager finite binding next; full026 remains open.
+
 ## Offline loader mismatch found — developer/1
 
 [Version-gate evidence](../../../../probes/TASK-026/selection-filter-findings.md)

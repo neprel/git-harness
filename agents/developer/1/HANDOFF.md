@@ -1,5 +1,21 @@
 # developer/1 handoff
 
+## CURRENT loader correction exact QA/preflight ready — 2026-11-30
+
+Productdf77dab5 fixes fresh user_version1 + summary preview1/title15; version0
+reader/cursorcompatible. Proofcfc2ca8f independentlycc6eed12 accepted. Final QA
+loader-correction.md:2955Mac89.92%96.41s/2955Linux90.06%114.21s;99focusedboth,
+Ruff/format261/build/exact106sources/import/29distributionPASS. Newwheel305d4f29/
+sdista3ad818f at/tmp/task026-loader-dist. New467inputs loader-case-manifest.json
+SHA6ff2ebc49ef4a3e7247be6fdbb16bafa97e3bdc06330032eb97c2c2c930c9392;
+loader_execute.py / loader_probe.py / loader_prepare.py / loader-preflight.md.
+Controller unchanged exceptmanifest/docstring, reuses original helpers andsame
+ONE45/60/85budget/TWOsequentialTUIs no-modelsetup->dead->productpreserveindex->
+exactIDCore/message/context/reply/read4/101/prefix/currentStop. Native0/no active
+scope; exactoriginalPASS+managerfinitebindingrequired, thenexecuteONCEdirectly.
+Nativepreviousfailurespreserved/no solecause/publicwriter/full026claim. Rootowner
+AGENTS/LICENSE unchanged/allQAremoved. Evidencecommit abouttobecreated/submitted.
+
 ## CURRENT offline existing-database version gate found — 2026-11-30
 
 selection-filter-findings.md / inspect_selection_filter.py / selection-filter-proof.json
