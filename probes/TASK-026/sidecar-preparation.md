@@ -1,5 +1,7 @@
 # Documented native sidecar startup preparation
 
+Source snapshot47427e5.
+
 PREPARATION ONLY; no Native authority or execution. Manager/reviewer official-doc
 recheck selected the normal activation test over further control reverse
 engineering. Existing source findings2dddd0b record exact links, enablement and

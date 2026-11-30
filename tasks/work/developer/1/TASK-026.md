@@ -1272,3 +1272,5 @@ optional providedcontext ownership. Startup distinction from usableAPI explicit.
 Manifest33388947/162inputs/all158priorbindings/historycode/rootownerfiles intact.
 Exactfocused originalreview thenmanagerONEscope/freshsidecar-result; noNativeyet.
 No newservice/framework/controlintegration or fullcohort replay.
+
+Normal sidecar preparation source47427e5/manifest33388947...d6c410.
