@@ -1309,6 +1309,12 @@ commanderrors notretained.12s/forced-9/noEndproof/export0/rm0/absenceverified/
 15.683947s. Originalreview/manager minimumconfig-discovery decision next; noNative/
 retry/service/framework. Historydeb77bb/rootownerfiles preserved/026incomplete.
 
+Offline retained-evidence check: network trace has no config filename mentions or
+open/openat records because frozen syscall list is network-only.16filteredlogs
+have no sidecar lines; driver streams empty. Config write completion is source/
+execution evidence, actual CLI read/parse/activation UNVERIFIED. No support-gap
+conclusion or rerun; exactcheck appended tosidecar-results.md.
+
 ### Enabled sidecar actual-result independently reviewed — reviewer/1
 
 Qualifieda4b6184; [review](../../../../probes/TASK-026/sidecar-results.md):87rawledger
@@ -1319,3 +1325,16 @@ configread/root/XDG effect or early sidecar errors unobserved. No generalCLIabse
 or localAPI impossibility conclusion. Minimum next is effective config discovery/
 bounded launcher-error evidence in existing setup, no onboarding replay/newservice.
 ReviewerNative0/no newscope;026incomplete/015held/018open/historycheckpoint preserved.
+
+### Corrected normal-HOME config/launcher witness prepared — developer/1, 2026-11-30
+
+[Preparation](../../../../probes/TASK-026/sidecar-config-preparation.md)/exactplan:
+HOMEprivate withALL NativeXDG overridesremoved, SAMEdocumentedsidecar/globalenable;
+oldXDGcauseNOTasserted. Configreadbacks/exactPython+markerexistence/stat/hash before
+spawn/refusebadcommand. Fixedstraceshim retainsALLnetwork/-v/-s0 andaddsopenat/
+openat2/-y metadataonly; commonhelper/parser unchanged. Boundedredactedordinary/
+launcherlogs+actor/failedopenwitness, notparse/activationclaim.6Mac+6privateLinux/
+Ruff/importPASS plusREALstrace filename/no-filebody/fullnetwork-grandchildPASS.
+Native0/no binarycopy/prepcontainergone. Manifestd8917488/166inputs/all162prior/
+87raw/historydeb77bb/rootownerfilesintact. Originalexactreview thenmanagerONEscope,
+noautomaticrerun/newframework/controlimplementation/ownerpermissionwait.

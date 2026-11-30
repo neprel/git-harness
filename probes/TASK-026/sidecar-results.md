@@ -48,6 +48,21 @@ Original reviewer/manager assess bounded facts before a minimum next decision.
 No current Native authority/retry remains. Historydeb77bb checkpoint and all prior
 raw/ownerLICENSE remain preserved;026incomplete/015held/018open.
 
+## Exact retained config-read evidence check — developer/1
+
+Offline inspection finds zero config.json/sidecar.json/sidecars-directory mentions
+and zero open/openat records in retained network.trace. The frozen audited helper
+traces connect/sendto/sendmsg/sendmmsg, NOT file-open/read syscalls. Therefore this
+trace cannot establish either a successful config read or config non-discovery.
+The retained16filtered native diagnostic lines contain no sidecar line; driver
+stdout/stderr are empty. Full native logs/global sidecar runtime logs were not
+exported. Their absence in this limited export is not a silent-success/error proof.
+
+Distinguish: the frozen controller completed both write calls before starting
+Native (source/execution evidence), but actual CLI reading/parsing/activating those
+files is UNVERIFIED. Do not label this a demonstrated support gap. No new native
+run, config, service or broad source archaeology was performed for this check.
+
 ## Independent actual-result review — reviewer/1, 2026-11-30
 
 Qualifieda4b6184 evidence accepted; startup-only observation FAILED, TASK-026 open.

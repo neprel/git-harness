@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT corrected normal-HOME config/read/error witness PREP — 2026-11-30
+
+Manageralreadyauthorizedfocusedprep/noextra decisionwait. sidecar_config_probe/
+file_witness_strace/preflight/preparation ready. RemoveALLNativeXDG overrides,
+HOME/TMPDIRprivate/SAMEdocumentedglobalenabledsidecar; doNOTclaimoldXDGcausedfailure.
+BeforeNative configreadbacks+exactPython/markerstat-hash gate. Fixedshim ALLold
+network/-v/-s0 intact plusopenat/openat2/-y metadataonly, no commonhelper/parser
+change/-P/payloads. Fulltrace+boundedredactednative/sidecarlogs/actor-failedopen
+witness (notparseproof).6Mac+6Linux/Ruff/importPASS, REALstrace filenamevisible/
+filebodynottraced/fullnetwork+grandchildcontrolPASS; Native0/no binarycopy/prep
+containergone. Manifestd8917488...721b02de/166inputs keeps162prior/87raw/history/
+rootownerfiles. Needoriginalexactreview thenmanageractualONEscope/freshsidecar-
+config-result; NOautomaticNative/retry/newservice/framework/controlarchaeology.
+026incomplete/015held/018open. Lastactuala4b6184 markerabsent/NOTCLIabsence proof.
+
 ## CURRENT actual enabled sidecar MARKER ABSENT — 2026-11-30
 
 ONE33388947 consumed: sidecar-result6raw+hashledger/sidecar-results.md. Overall1/
