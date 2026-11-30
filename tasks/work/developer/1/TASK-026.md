@@ -2187,3 +2187,12 @@ ANYstring acceptswrongpayload, requireexactrequestequality/wrongcontentUNCERTAIN
 expectedesc-interrupt busyhint; actualpredicatefake rejectsotherwiseexactdraft.
 Localcontrolledbusy-draft correction/test, no productguardrelax/framework/key
 archaeology. Rebuild/rebind/samereviewer, conditionalNative scope notactivated.
+
+### R1 busy delivery execution binding — manager/1
+
+The same conditional ONE busy-result now binds corrected5a5d0013 and manifest
+572c39ad299471b6890bbeb739d9b750de837f5661f50e7bfa4b27ab8fa9aaee.
+After original reviewer accepts both R1 corrections without required correction,
+execute directly with all prior finite case limits unchanged. No extra manager
+acknowledgement or retry. Supersededfcec080b must not be executed. Actual
+evidence returns to original reviewer.
