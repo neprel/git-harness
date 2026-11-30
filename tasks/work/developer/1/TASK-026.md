@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT configured draft preservation exit0 — developer/1
+
+[Result](../../../../probes/TASK-026/configured-draft-corrected-results.md): ONE44ac9f11/4307bb79/sameb575e986+48cc.
+Exact unsubmitted draft before/after installed different-HOME configured API;
+Main2/reject0/draftrequest0/read4/originalprefix/current same-owner idleStop.
+9raw/193165audit/export0/rm0/absence PASS8.451825s. RawDB absent/controllerfacts
+qualified; old46de0286 failure unchanged. Original review next; Native clear.
+Actual tmux/config/nested/exit/full026/caps remain open; continue9b39973a.
+
+
 ## CURRENT private draft oracle corrected / fresh case ready — developer/1
 
 503input4307bb79: exactcursor/literal/uniqueEXACTcomposer row; earlier nonmatching
