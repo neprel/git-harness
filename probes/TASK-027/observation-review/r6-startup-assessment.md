@@ -79,3 +79,19 @@ No native call/census or requirement expansion is needed to select these caps.
 Manager authorizes preparation only; exact source/query/body/cap fakes and frozen
 manifest still precede new single-run scope. Positive mock eligibility bodies
 remain authorized; existing policy ALLOW unchanged.
+
+## Query gate clarification after coordination
+
+Manager directs known optional bootstrap query keys/bounded strings/no duplicates
+and the already selected model, rather than a mandatory cli entrypoint gate or
+client-data resolver. This supersedes any interpretation of the preceding source
+refinement as requiring exact entrypoint presence/value for the empty metadata
+reply. No such new product/fixture requirement is imposed.
+
+Additional source checks complete the relevant chain: DOs206668011 calls T;
+ordinary runtime _n224493850 calls DOs(w), where w is noninteractive-or-print.
+op getter can return undefined before ordinary initialization or when absent,
+and R/ot source includes an optional entrypoint. Thus bounded optional-key
+validation is consistent with the normal source; exact timing need not be
+reimplemented. [Wrapper](reviewer-entrypoint-init-wrapper.json),
+[ordinary caller](reviewer-entrypoint-init-call.json). No Native execution.

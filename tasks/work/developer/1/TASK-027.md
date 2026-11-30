@@ -907,3 +907,11 @@ known optional keys, bounded string values/no duplicates and already established
 fixed model handling; response does not depend on exact entrypoint. Preserve
 strict MAIN model/payload oracles and route/request bounds. This removes a fixture
 assumption, introduces no product behavior or native execution authorization.
+
+### Bootstrap query gate coordination clarification — reviewer/1
+
+Manager directs boundedknownoptionalentrypoint rather than mandatorycli gate/
+clientdataresolver; prior sourcecli refinement is not an extra requirement.
+DOs->T ordinarycall224493850 independentlytraced; optionalgetter/timing remains
+valid. r6-startup-assessment.md updated; modelroute/payload remainstrict.
+No Native/matrixexecution scope.
