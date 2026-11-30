@@ -163,3 +163,12 @@ session-migrate includes MIT clean-roomAntigravity SQLite/protobuf reader/writer
 and mock evidence, but only1.1.16/1.4.12Linuxx64. Source/license/hashmanifest saved;
 no upstreamtests/native/scripts executed orpincompatibilityassumed. Current
 1.5.20ARM schema/localTUI/import remainsunverified. Inspection frozeninputs unchanged.
+
+## Authorized inspection setup stopped — developer/1, 2026-11-30
+
+Exactmanifest3e8961f1 preparation failed chmod0700 on the copied binary before
+capsule/audit/native execution. Native0/no help/TUI/model, execution_attempts0;
+export1(no evidence dir), rm0/removalverified. [Actual result](../../../../probes/TASK-026/inspection-results.md)
+and immutable driver.json retained. No client behavior/interface verified.
+Reportcopyownershipprerequisite beforecorrectedplan/newexecution; noautomaticretry
+orcapability/imagechange. Rootownerfiles/product unchanged.

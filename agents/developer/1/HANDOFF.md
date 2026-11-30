@@ -2,6 +2,13 @@
 
 ## CURRENT — 2026-11-30
 
+TASK026 authorizedmanifest3e8961f1 inspection SETUPFAILED beforeNative:
+chmod0700copiedclient Operationnotpermitted; Native0/execution_attempts0/noaudit/
+help/TUI/model. probes/TASK-026/inspection-results.md +immutableinspection-result/
+driver.json. Export1(noOUTPUT)/rm0/removalverified. No automaticretry/privilege/
+imagechange; notifyoriginalreviewer+manager prerequisite before correctedplan.
+Prepared/sourcehistory stillvalid; all actualclientmechanisms remainunverified.
+
 TASK018 minimumtmux TESTONLY correction submitted for originalreviewer:
 see probes/TASK-018/portable-tmux/findings.md. 2858portablePASS withouttmux,
 12nativeexcluded/no skips/85.2459truebranches; original2realtmuxfunctions
