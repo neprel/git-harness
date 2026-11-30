@@ -3112,3 +3112,15 @@ merelyduewrite-beforelaunch; removehistoricalmodelinit/no liveDB/calibration.
 Implementationreview/sharedbudget/presenddefinite-vs-senduncertain/no retry/
 newexactfiniteNativegate pending; correctnewnativeuserkindoracle, notautomatic
 old101transportassumption. ReviewerNative0/full026incomplete.
+
+### Configured send R1/R2 returned — reviewer/1
+
+10ea5dac NOTaccepted [review/repro](../../../../probes/TASK-026/configured-send-implementation-review.md).
+P1R1 realcatalog+SEND ContentLength1/EOF0 ->Trueempty ->fullconfirmedTruefalseack;
+requirecompleteframing/truncatedcatalog noSEND/startedtruncatedSEND UNCERTAIN.
+P2R2 pinnedModelOrAlias model1/alias2 sameoneof0 butmodel777+alias0accepted;
+rejectaliaspresence/conflict/no fallback. Minimumsocket+catalog regressions
+requestedoriginaldeveloper/samereviewer.128independentfocusedPASSmisscases;
+exactoldmoduleisolatedreprocommitted/Native0/no productedit/preflightPASS.
+Currentlaunchdirection/historymodelremovalfitsowner; correction/newexactreview
++finitebinding beforeNative/full026incomplete.
