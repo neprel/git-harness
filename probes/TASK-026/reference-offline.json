@@ -1,0 +1,32 @@
+{
+  "audit_network": "passed",
+  "complete_trace": true,
+  "trace_bytes": 1450821,
+  "raw_files": 24,
+  "native_tuis": 2,
+  "native_created_pair_verified": true,
+  "native_reference_index_persisted": true,
+  "normal_native_resume_current_id_verified": true,
+  "resumed_core_registration": true,
+  "resumed_native_pid": 144,
+  "native_id": "58cf20ee-c53c-4c5a-929d-bda5aaa5b9fd",
+  "actual_reference_and_final_wal_backup_header_versions": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "actual_native_product_decode_two_events": true,
+  "all_native_rows_and_cursor_prefix_preserved": true,
+  "installed_message_parse_exit": 2,
+  "native_api_attempted": false,
+  "main_requests": 1,
+  "auxiliary_title_replies": 1,
+  "receiving_new_turn_verified": false,
+  "driver_elapsed_seconds": 48.609825,
+  "container_removed": true
+}

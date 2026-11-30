@@ -1,5 +1,31 @@
 # developer/1 handoff
 
+## CURRENT actualNative reference/resume/Core SUCCESS; CLI fixture argv defect — 2026-11-30
+
+ONEb5454421 after59d3c866 +refreshedmanagerbinding consumed. reference-results.md,
+reference-result24raw+hashledger/reference-offline auditPASS. Native69birth
+1796057359.28 actualSID58cf20ee-c53c-4c5a-929d-bda5aaa5b9fd/traj623d14a5-fd65-4a0b-
+a234-ba4cd7a6f4e6 createsSEED+REPLY Main1/title1, fullyidleStop126ppid69, actual2
+complete rows+summary persisted. Native144birth1796057361.59 normalexactIDresume
+actualPRODUCTstatus capturedID/newPID/home/cwd/customtarget/Core descriptor+idle
+probe PASS/userstatusvisible. FirstshortTUI Core notverified beforeclose/no claim.
+Installedmessage wrongARGORDER commonoptionsBEFOREsubcommand=>argparse2/NO actual
+NativeAPI/Main2/newreply/101/4events. Developerfixturemistake acknowledged; fix
+PROBEONLY +actualinstalledparser regression. Manager: NO syntax-onlyNative replay.
+ActualNative0202WAL coherent snapshots bothdecode2/currentV2cursor+ALLrowprefixsame;
+snapshotSHA788b2614 identical/rawDBcheckpointchangedfilehashnotrowmutation.
+Checked knownNative DB/WAL/summary/cache/last_conversations raw+backups retained
+(no config/account/token/core/logdump).1450821audit/full+offlinePASS/export0/rm0/
+absence/48.609825s/forcedcleanupNOTEnd. Actualoriginalreview54a3fdf9 preliminary,
+exactreportcommitbinding next. Scopeconsumed/no currentNative.
+NEXTPRODUCT: realNative summary STATUS='CASCADE_RUN_STATUS_IDLE',SOURCE='' and
+protofield20 ABSENT; oursstatus''/source'antigravity-cli'/proto20=17. Actual
+trajectory_meta STILL4/17; URI/project/appdirsame. Concrete differences notcause
+proof. RootNativeextra3initializationStateUUID/25interactionmode1, summary28exit4
+verifiedpinneddescriptors offline; don'tcopyopaqueIDs/guessauxstate. Minimal
+verified adaptation +nextmeaningfulimport/receivinggate caninclude correctedCLI.
+Publicwritehistory/lifecycle/recovery/full026open/015held/018open/rootpreserved.
+
 ## CURRENT reference preflight persisted-row/index revision SOURCE READY — 2026-11-30
 
 Old9a959080/fed18 managerconditional NOTactivated, reviewer+managernotified.

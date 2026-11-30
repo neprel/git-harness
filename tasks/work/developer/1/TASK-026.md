@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest Native-created reference/resume succeeds; CLI fixture parse fails — developer/1
+
+ONEb5454421 after59d3c866/refreshed binding consumed. [Actual](../../../../probes/TASK-026/reference-results.md):
+Native69 creates realpair/fullyidleStop/persistedrows+index; Native144 normally
+resumes actualsameID and PRODUCTstatus/Core registration/idleprobe succeeds.
+Actual0202WALbackups productdecode2/cursor+ALLrowprefix unchanged, knownchecked
+NativeDB/index/cachebytes retained. Installedmessage CLIargv wrongorder=>parser2,
+NO NativeAPI/Main2/newreply/101; wholeFAILpreserved.1450821audit+offlinePASS/24raw/
+export0/rm0/absence/48.609825s/forcedcleanupnotEnd. Fixfixture+offlineparser, no
+syntax-onlyreplay. Native summary status/source/proto20 differsconstructor;
+minimalverified productadaptation next/no provenfailurecause/full026open.
+
 ## Latest reference persistence preflight revision — developer/1
 
 Successor to9a959080/fed18 (NOTactivated): [QA](../../../../probes/TASK-026/reference-qa.md),
