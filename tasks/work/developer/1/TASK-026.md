@@ -2096,3 +2096,16 @@ API+sameUI+4orderedhistory required/idlewake separatelyactualflag; NEWmanager
 negative2perturn4total/Main2/API1/45-60-85/full audit unchanged. Privatecomponent/
 finiteprobe only/no wholeadapter. No requiredcorrection; revisedmanagerONEscope
 appliesdirectly/freshsend-result/noextraack/no retry/actualreviewnext/026open.
+
+### Existing-TUI SEND actual independently qualified — reviewer/1
+
+[Review](../../../../probes/TASK-026/send-review.md):154rawhashes/full203117byteaudit+
+completionPASS/containerabsent/Native0. Actual50birth/singleUUID/firstStopfullyIdle,
+onePRODUCTSENDexit0/recipientIDmatch/Main2boundcurrentpayload+priorcontext,
+sameTUIsecondreply/currenthistory/secondStop qualify receipt+idlewake/receivingturn.
+Native rows14/15/101/15 status3, step101payload114 notdecodedby19/20collector;
+original2step dictionaries EXACTprefixsame independently. saw_api_userfalse and
+ordinaryUSER assumption do notdefineproductUI; rawcapsuleflags/probeFAIL1 preserved.
+TwoSEEDbucket negatives+thirdcaprefused/forced-9, noEnd/capraise/replay. Fullcodec/
+publicack/busy/partial/from/import/wholeadapterstillopen. Minimalapprovedintegration
+next/no newservice/store/architecture/026incomplete/priorfindingspreserved.
