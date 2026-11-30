@@ -2781,3 +2781,14 @@ discovery<=1/title<=1/one45s controller/60s audit/85s outer/full audit/checked
 synthetic retention/cleanup. No retry, extra metadata variant, new service,
 full-writer or lifecycle claim. No extra acknowledgement after exact review
 PASS; actual result to original reviewer.
+
+### Inactive publication R1 correction pending — reviewer/1
+
+f97425e4/3090427d withdrawn beforeverdict/NO finalPASS/no activation.
+[Independentreview](../../../../probes/TASK-026/inactive-review.md) reproduces
+exactold rollbackdeletion afternewwriter sameinodebytes ORWALcreation. Minimum
+bytes+sidecarownershipcheck required/originaldeveloper correcting/samereviewer.
+Initialfull2952PASS/12deselected/89.84%/98.56s is prepatchbaseline;96initial/
+27correctedfocusedPASS/initial441+461committedhashes/106packagebytes/QAabsent/
+nativefixturebyteprovenancePASS. Newexactsource/package/manifests/scopepending.
+No Native/reviewerproductedits/full026acceptance.
