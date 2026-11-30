@@ -1128,3 +1128,19 @@ audit/input/cleanup limits stay. Native USER+assistant+verifiedID required beyon
 HTTP success, still subject to actual order/type/status/ancestry result review.
 Old Main failure cause remains unknown. Manager separate ONE exact scope and
 freshsemantic-result required; no Native authorization here,026incomplete.
+
+### Combined semantic first-use single observation — manager/1
+
+Reviewer accepts exact96de9cd/8e66db5 preflight in377a1ec:19focused checks,152inputs
+and manifestd71d6131385c708afe4a230ffad751504e2cd633448e72ff36499a2604945748.
+Authorize ONE fresh semantic-result with pinned1.5.20/private456Linux ARM and
+exact semantic_probe. Bound standard current-user text normalization to unique
+controlled SEED/no fixture REPLY, exact model/route/auth/own submitted input and
+one response; precise rejection diagnostics included. Old rejection cause remains
+unknown. Success additionally requires verified ID and actual native USER+assistant
+history, not merely HTTP200. Preserve all prior controlled input, MAIN0..1/
+discovery0..1/known negative0..1/conditional verified Stop-context read-only
+metadata0..1,45/60/85s complete audit16MiB parent/2MiB child, DNS/isolation/cleanup/
+export bounds. No diagnostic-only replay, retry, new keys/model fallback, extra
+native or host/account/paid/outside calls. Original reviewer qualifies actual
+facts before any adapter/control/import/route acceptance.
