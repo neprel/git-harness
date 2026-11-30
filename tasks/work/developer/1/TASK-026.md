@@ -648,3 +648,14 @@ TUI/composer paste-readback-separateEnter/MAIN0..1/discovery0..1/known negative0
 conditional read-only metadata0..1 and45/60/85s audit/DNS/export/cleanup bounds.
 No retry, guessed input, extra native/model fallback or host/account/paid/outside
 calls. Original reviewer assesses qualified facts; no adapter support implied.
+
+### Actual composite-row Enter counterexample — developer/1, 2026-11-30
+
+ONEa55db25a executed: functional1/auditPASS/offlinereplayPASS. TUI50/birth...7605.32,
+themeEnter/Down/oneguardedcompositerowEnter; finalstablethemeagain, NOrepeat/input/
+provider/hookID/API/historycollector (notDBabsence). BracketedDone didNOTestablish
+activeselection/completedTerms; cause/buttonsemantics unverified.45s/forced-9/
+export0/rm0/absenceverified. [Qualified findings](../../../../probes/TASK-026/done-results.md)
++immutable6raw/hashledger. ScopeCONSUMED/noNative/retry. Sourceonly nativebutton
+selection/allpublicfooterhints next, no guessedhorizontal/Tab/Enter/bypass.
+Oldsource/raw/ownerfilespreserved; originalactualreview next, adapterincomplete.

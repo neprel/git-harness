@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT actual composite Enter FAILED — 2026-11-30
+
+ONEa55db25a consumed: done-result/6raw+hashes/reportterms.json, done-results.md.
+Functional1/auditPASS/offlinereplayPASS; TUI50/birth...7605.32/themeEnter+Down+
+oneguardedEnter onPrevious[Done]. FinalstableTHEMEagain; NOrepeat/theme/prompt/
+provider/hookID/API/historycollector (notDBabsence). Stagewaiting45s/forced-9/
+export0/rm0/absenceverified. BracketedDone NOTproofactiveselection/completedTerms;
+Previousmayactive butcause/selectionsemantics/timingunverified. NoNative/retry.
+NextSOURCE nativebuttonselection/allboundedpublicfooterhints(notonlytokens);
+no guessedRight/Tab/Enter/bypass/themecycle. Needoriginalactualreview thennewexact
+preflight/manager scope. Alloldsource/raw/ownerLICENSE-AGENTS preserved; current
+routeverificationrefinement ownerPENDING/no015scopechanges;026priority/incomplete.
+
 ## CURRENT exact Previous/[Done] PREPARATION — 2026-11-30
 
 done_probe smallhelper/capsulewrapper/preflight/preparation prepared permanager.
