@@ -54,3 +54,31 @@ verified/tests-probes excluded. No unchanged full-suite/native replay.
 Original source review next. Private/unregistered component, no new capability
 or native writer/complete adapter claim. TASK-026 incomplete/015held/018open;
 root owner LICENSE/AGENTS edits and earlier source/raw failures preserved.
+
+## Independent offline reader checkpoint review — reviewer/1
+
+Qualified0ba2ef9b source correction accepted, not whole TASK-026/native witness.
+Independent81focused/Ruff check-format PASS, including real fileWAL/committed
+Unicode/backup0202/actualSQLITE_CANTOPEN control. Tests verify source DB/WAL and
+caller bytes unchanged, equivalent row cursor after input-copy normalization,
+unknown/mixed-version refusal and SQLite cause/result preservation. This matches
+the independently reproduced lead and official SQLite guidance already reviewed.
+
+Reviewed implementation: only complete backup input is accepted; live main file
+without WAL pages is explicitly outside contract. Only local bytes18/19 copy is
+normalized for0202; original file/buffer is never written. Header/schema/integrity/
+identity/rowprefix guards remain; private formatv2/event identity unchanged.
+Explicit connection closing removes the previous memory connection lifetime issue.
+Content-free result diagnostics and numeric backup-header facts are appropriate.
+
+Verified194currentinputhashes/190unchanged+4known revisions, exact package hashes/
+4module source bytes/direct exactwheel import PASS. Linux preparation container
+independently absent, reviewerNative0/no product edits. No unchanged native/full
+suite replay or dependency changes.
+
+Actual archived busy-only snapshot/header is unavailable; no claim this fix proves
+its precise cause or decodes its hash-only101 body. Previous rawFAIL and qualified
+native busy Unicode receiving turn/prefix facts remain intact. Obtain actual
+header/codec101 witness in a remaining meaningful integration/history gate, with
+concrete focused review/scope; no detector-only rerun is authorized here.
+Private unregistered component only/026incomplete/015held/018open.

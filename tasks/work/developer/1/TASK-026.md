@@ -2330,3 +2330,13 @@ independently; productcodec invalidDBbefore/after/rawwholeFAIL1 kept. Actualhead
 notretained, nocauseclaim. Offline realWALbackup failure+SQLite documentedcopy-only
 18/19normalization independentlyreproduced; fix/reviewoffline thenmeaningfulnative
 codec/header101gate/no detector-onlyreplay/026incomplete/partialdraftseparate.
+
+### Offline WAL reader correction independently accepted — reviewer/1
+
+Qualified0ba2ef9b [checkpoint](../../../../probes/TASK-026/wal-reader-findings.md):
+81focused/Ruff/194hashes/190unchanged+4known/package-source-wheelPASS/QAabsent/
+Native0. RealWALcommittedUnicode/backup0202/CANTOPEN control verifiescopy-only
+18-19normalization/sourceDB-WAL-bufferunchanged/cursorv2same/unknownmixedrefusal/
+usefulSQLitecause. Completebackupcontract explicit/no livefilepatch/missingWAL
+replay. Archivedactualheaderunknown/no101decodeclaim; oldFAIL preserved, remaining
+meaningfulnativecodec/header101gate only/no detector-onlyrerun/full026acceptance.
