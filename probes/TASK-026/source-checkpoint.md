@@ -206,3 +206,21 @@ interactive hooks and /exit; hooks document CLI discovery but no LS/CSRF injecti
 configuration or process-End event. Docs establish supported configuration leads,
 not recipient admission or current pinned native runtime success. Avoid more
 backend archaeology before assessing this simple enabled-sidecar lead.
+
+### Independent official statusline lead — reviewer/1, 2026-11-30
+
+Current [CLI statusline docs](https://antigravity.google/docs/cli/statusline/)
+confirm a native settings.json statusLine command receives JSON stdin on state
+changes and supplies visible stdout. Documented fields include active
+conversation_id/session_id (empty before first conversation), agent_state,
+pending_input_count, cwd and version. Invocation is throttled to300ms, bounded5s;
+repeated failures can disable it. This is a simple current-TUI identity/activity
+lead, not a new service or agent. Preserve existing command/output/settings.
+
+Docs alone do not verify pinned1.5.20 payloads or switch/clear/fork timing. A
+native current-ID/activity witness belongs in remaining meaningful lifecycle/
+integration checks, not a new detector-only variant. EmptyID is not a registered
+conversation, queued count is not admission confirmation, and statusline cessation
+is not process End. No new Native, public interface or config changes from this
+review; manager/developer may prepare minimal approved integration preserving
+user configuration. TASK-026 remains incomplete.

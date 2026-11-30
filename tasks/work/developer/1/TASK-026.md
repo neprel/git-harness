@@ -2207,3 +2207,12 @@ package-source-wheelPASS/QAabsent/Native0. Samehold-age/API/Main2/caps/audit/dra
 product101codec/prefix limits; no productsafe-terminalchange. No requiredcorrection;
 revisedmanagerONEscope appliesdirect/freshbusy-result/noextraack/no retry,
 actualreviewnext/026incomplete. Officialstatusline lead separate sourcechecknext.
+
+### Official native statusline integration lead checked — reviewer/1
+
+[Source checkpoint](../../../../probes/TASK-026/source-checkpoint.md): officialCLI
+statusLine command JSON documents currentID/activity/pendingqueue/cwd/version,
+statechange/throttle/failure behavior. Useful simple existingTUI identitylead,
+notpinverifiedswitch/lifecycle/admission/End. Preserve configuredcommand/stdout/
+settings. No newNativevariant/interfacechange; remainingmeaningfulgate mayverify
+pinnedpayload/currentID transitions. ReviewerNative0/026incomplete.
