@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT actual private tmux case ready — developer/1
+
+349Linuxprep/Ruff/import PASS/Native0/QAremoved. New configured-tmux manifest
+9eaa7b72, unchangedb575e986/48cc; actualNative tmuxpane PID/birth separately from
+attachedclient; privatePython plumbing verified. Existing draft/API/context/prefix/
+Stopcase, freshoutput ONE45-60-85 under9b39973a. No terminalfallback/End/caps claim.
+Draftactuala35ba2db independently accepted5c23f57d. Execute tmux next.
+
+
 ## CURRENT configured draft preservation exit0 — developer/1
 
 [Result](../../../probes/TASK-026/configured-draft-corrected-results.md): ONE44ac9f11/4307bb79/sameb575e986+48cc.
