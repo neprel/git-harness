@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT actual Native tmux current API exit0 — developer/1
+
+[Result](../../../probes/TASK-026/configured-tmux-corrected-results.md): ONE06ed1abf/d406b150/sameb575e986+48cc.
+ActualNativepane67/birth verified vs attachedclient82; private socket/paneenv/cwd.
+InstalleddifferentHOME API/Main2/reject0/draftrequest0/exactdraft/read4/prefix/
+currentfullyIdleStop.9raw/236030audit/export0/rm0/absence PASS9.134136s.
+RawDBabsent/controllerfacts qualified; initial110bcdc1 unchanged. Originalreview
+next/Nativeclear; terminalfallback/nestedconfig/actualexit/full026/caps remainopen.
+
+
 ## CURRENT corrected tmux capsule ready — developer/1
 
 Private frozen_manifest loads correct fresh d406b150 manifest and verifies all
