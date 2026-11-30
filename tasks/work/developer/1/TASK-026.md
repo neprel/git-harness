@@ -3138,3 +3138,21 @@ requestedoriginaldeveloper/samereviewer.128independentfocusedPASSmisscases;
 exactoldmoduleisolatedreprocommitted/Native0/no productedit/preflightPASS.
 Currentlaunchdirection/historymodelremovalfitsowner; correction/newexactreview
 +finitebinding beforeNative/full026incomplete.
+
+### Execute current changed-launch model gate after exact review — manager/1
+
+On original reviewer acceptance without required correction of product9a6f3baa/
+evidence49ccb71c and manifest
+ed52244ae17998a86f89534e36221c0fdd4cbff8c0a2791ab4e52ba59c0451c6,
+execute ONE fresh configured-result directly. Same reviewed two sequential
+TUIs/one45-60-85s budget. First no-model-turn setup reads actual owned catalog
+once and selects a genuinely advertised enabled distinct same-mock-base B.
+After old owner absent, product inserts bare model-free history into preserved
+index. Second launch explicitly selects B; require actual Core/current model B
+before ONE installed message/current catalog+native configured send/Main1/
+prior context/reply/read4/exact prefix/current-parent idle Stop/native executor B.
+No model calibration/source restoration/guessed alternate/retry/service/interface
+change. Keep full audit/known synthetic retention/cleanup and title budget.
+No further acknowledgement after exact review PASS; actual to original reviewer.
+This verifies current-launch model use, not the old external-event/busy proof or
+whole task/lifecycle/writer acceptance.
