@@ -1667,3 +1667,13 @@ confirms0discoverybasenames, notuniversalabsence. Materialgap is currentordinary
 CLI nativecontext provision toexternalcaller; manager/ownerresolve withoutmore
 bootstrapvariants/architecture/secretinspection/nativeconnection. No capability
 acceptance, reviewerNative0/026incomplete/historypartialseparate.
+
+### Minimum own-server metadata plan — developer/1
+
+[Concrete source plan](../../../../probes/TASK-026/agentapi-discovery-findings.md#minimum-own-server-native-metadata-check--source-plan):
+current reportedgRPC/liveownedport/nativeclient, no CSRFmandatory assumption.
+Actualfreshpre-inputlog has blankUUID/List0, so propose reuse ONE controlled
+semanticSEED/mockMain0..1 and actualSessionStart UUID/origin; callbackONE readonly
+native metadata1.5s/64KiB with currentaddress only, no token invention. No extra
+ordinaryTUI/sidecar/service/Native yet. Preparation proceeds; original exact
+review/finite manager scope before execution; knownauxnegative cap unchanged.

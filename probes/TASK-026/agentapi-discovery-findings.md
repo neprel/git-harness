@@ -263,3 +263,42 @@ credential inspection, new server or architecture are justified by this review.
 Private history checkpoint remains partial and separate. ReviewerNative0; whole
 TASK-026 incomplete. Prior successful exchange, normal-exit/config facts and
 failed cases remain preserved.
+
+## Minimum own-server native metadata check — source plan
+
+Manager's new direction authorizes preparation of a concrete read-only diagnostic,
+not a new service or current Native run. A current CLI-reported gRPC endpoint plus
+live owning PID/birth can be tested with its own native agentapi; missing hook
+LS/CSRF env must not forbid the diagnostic. CSRF nonempty is not assumed.
+
+Actual initialized-sidecar-confirm logs show no conversation created before first
+input: ListConversations0 and redraw for blank conversation. A previously expired
+UUID cannot identify a fresh target. To obtain an ACTUAL existing UUID, reuse the
+already verified controlled semantic SEED input/local fixed response and native
+SessionStart hook (semantic-result). Plan one ordinary fresh TUI, Main0..1 mock,
+one controlled paste/CR as already tested, no sender-side model. SessionStart
+supplies currentUUID/workspace/ancestor origin before invocation. That callback
+can perform ONE native metadata read, before any optional later Stop. No fabricated
+UUID, new-conversation command, reused profile or second ordinary CLI launch.
+
+In that verified callback, read only its fresh private ordinary log for matching
+'language server process with pid CURRENT' and reported localhost HTTPS(gRPC)
+port. Require same live executable/pin/cwd/PID/birth and existing process-owned
+loopback LISTEN on that exact port, reusing marker/context ownership checks.
+Set ANTIGRAVITY_LS_ADDRESS only for the native metadata child, to that actual
+current localhost:port. Retain any actually supplied native context; do not set
+or invent CSRF if absent. Invoke existing native `agentapi get-conversation-metadata
+UUID` once using the same pinned executable. This is a native read-only client,
+not an extra agent/model/ordinary TUI. Bound1.5s/64KiB, existing owned cleanup.
+Retain address/ownership facts, exit/timeout/hash/JSONshape/actual-ID-match and
+fixed refusal categories only; no raw metadata/body/token/secret values.
+
+Keep semantic mock caps and all existing audit/resource/privacy checks. Existing
+known auxnegative<=1 stays unchanged; its repeated-request failure, if reached,
+remains failure and cannot authorize a retry or erase prior API observation.
+The objective is actual metadata behavior/refusal for this own endpoint, not a
+full new turn or adapter/native-admission acceptance. No sidecar bootstrap,
+service/listener framework, account/cloud path, public capability or send call.
+Focused origin/port/native-client/refusal tests and original exact preflight plus
+manager finite scope precede any Native execution. The extra mock turn is needed
+only to create/identify the actual target and is explicit in this proposed plan.
