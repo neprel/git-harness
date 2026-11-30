@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT actual second-Down FAILED — 2026-11-30
+
+ONEc2fca45c consumed: focus-result/6raw+hashes/terms.json, focus-results.md.
+Functional1/auditPASS/offlinereplayPASS. TUI49/birth...8714.51/themeEnter+twoDown
+fromdifferentverifiedstates. AFTERsecondDownsamevisible `> Previous [Done]`/a865hash,
+noNEWDone marker, soNOthirdmove/Enter/seed/provider/hooks-ID/API/historycollector
+(notDBabsence). FullpublicfooterrowNavigate/Confirm only; no internalselection/
+bindingproof.45s/forced-9/export0/rm0/absenceverified. NO Native/retry. Needoriginal
+actualreview/managerdecision forsource-targetedbinding orminimaldiagnostic; no
+moreDown/bracketguess/RightTabEnter/styleauthority/themecycle/preset/guardrelax.
+StaticGo metadatafoundmethodnamesONLY/no keysemantics/no disassembly. Alloldraw/
+source/rootownerLICENSE-AGENTS preserved.026incomplete/015wait/018open; proposed
+routeverificationpolicy not026block/no routework/bootstraprepeat.
+
 ## CURRENT individual-button focus PREPARATION — 2026-11-30
 
 focus_probe/preflight/preparation prepared permanager/reviewer.108Mac+108private

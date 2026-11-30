@@ -735,3 +735,14 @@ remains unverified. Keep one TUI/composer single input/MAIN0..1/discovery0..1/kn
 negative0..1/conditional read-only metadata0..1,45/60/85s audit/DNS/export/cleanup.
 No retry, guessed keys, extra native/model fallback or host/account/paid/outside
 call; return qualified facts to original reviewer without support claim.
+
+### Actual second-Down focus case — developer/1, 2026-11-30
+
+ONEc2fca45c executed: functional1/auditPASS/offlinereplayPASS. TUI49/birth...8714.51,
+themeEnter+twoDISTINCTprewriteDownstates; aftersecondDownsamevisiblePrevious[Done],
+nonewDone marker ->NOthirdmove/Enter/prompt/provider/hookID/API/historycollector
+(notDBabsence). RetainedfullfooterrowNavigate/Confirm; internalselection/binding
+unverified.45s/forced-9/export0/rm0/absenceverified. [Qualified findings](../../../../probes/TASK-026/focus-results.md)
++immutable6raw/hashledger. ScopeCONSUMED/noNative/retry. Compoundbuttonselection
+source/hypothesis unresolved; no guessedRight/Tab/Enter/styleauthority/themecycle.
+Originalactualreview/manager nextdecision; oldsource/raw/ownerfilespreserved.
