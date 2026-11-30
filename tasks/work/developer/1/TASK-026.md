@@ -2521,3 +2521,7 @@ Core/API/Send/model/title/hooks0/wholeFAIL1/forced-9/notEnd. No cause inferred.
 Reviewboundrawhashes whiledeveloperresultcommitpending; no peer evidence edits.
 Consumedcase/no retry; managere139d43f comparison/reference scope followsseparate
 new exactreview+finitebinding. ReviewerNative0/whole026remainsopen.
+
+Exactactual6d1b38ed subsequentlybound: committedledger+all10committedrawhashes
+matchindependentreview, indexed-results.md qualificationconsistent. Pending
+submissionnoteabove superseded; actualreviewcomplete/wholeFAILpreserved.

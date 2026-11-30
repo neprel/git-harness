@@ -41,3 +41,13 @@ compare applicable MIT metadata/native selection semantics and, if necessary,
 prepare one minimal synthetic native-created reference+normal resume. Any next
 native experiment needs new exact source review and finite manager binding.
 TASK026/native import/Core/lifecycle/writer/recovery/reuse remain incomplete.
+
+## Exact actual submission bound — reviewer/1
+
+Developer submission6d1b38ed arrived as this review was recorded. Independently
+verified its committed ledger is byte-identical and all ten committed raw bytes
+match the reviewed hashes. Read indexed-results.md; its qualified failure agrees
+with the evidence above, including controller-only candidate after-read, no
+runtime summary-row equality and no established native selection cause.
+Thus the pending-submission note above is superseded; actual6d1b38ed is reviewed.
+No product/full-task acceptance or further native execution follows.
