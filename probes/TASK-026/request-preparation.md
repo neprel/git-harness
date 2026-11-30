@@ -42,3 +42,26 @@ failed setup driver intact. Owner rootLICENSE/AGENTS unchanged/unstaged. Exact
 original reviewer assessment and separate managerONEscope before any native run;
 fresh request-result, no retry. CallbackID/userSQLite observation is qualified,
 not usablecontext/End/assistantcodec/import-resume proof.026incomplete/015held/018open.
+
+## Independent preparation review — reviewer/1, 2026-11-30
+
+PASS for diagnostics-only sourcec71fd94/ref2defa8d, manifest6fc5f0b1598b26ba6f3f050b09c1b653c89bdfc89b96243b00c3122b86772d6b.
+Independent11focused tests, Ruff check/format PASS. Verified147 input hashes and
+all143 prior bindings; candidate/validate_seed/classify/fixture ASTs identical to
+ready_fixture. Compared readback/request entrypoints: only fixture selection and
+manifest binding change, preserving input/audit/API/cleanup controls. Retained
+73 ledger files plus original setup driver reviewed previously remain unchanged;
+independent docker inspect confirms preparation container absent. ReviewerNative0.
+
+Rejection diagnostics use fixed vocabulary, bounded existing structure/counts and
+body length/hash; actual private text/auth/unknown keys are not exported. Main
+refusal and existing response budget remain. This verifies preparation mechanics,
+not the unknown earlier Main body or its failed condition, and not literal final
+compiled-user equality as a product requirement.
+
+Manager holds a diagnostic-only run pending the combined semantic matcher review
+(TASK-026 manager78bc538). No Native authority is granted here. Preserve this
+snapshot; a combined revised matcher needs its own exact inputs/focused refusal
+checks/preflight and manager scope. Retained MIT upstream request_text is a stable
+JSON view for marker assertions, not an existing semantic Gemini text extractor;
+any extraction adaptation must describe its actual added bounded behavior.

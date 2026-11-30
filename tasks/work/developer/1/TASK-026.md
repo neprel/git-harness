@@ -1090,3 +1090,14 @@ Bounded reason/structure diagnostics are the next minimum preparation; preserve
 refusal and controlled-seed/nativeUSER/exact-model budget binding. No raw system
 retention, arbitrary wildcard or new Native authority. ReviewerNative0;
 026incomplete/015held/018open. New request preparation is a separate review.
+
+### Rejection diagnostic preparation independently reviewed — reviewer/1
+
+PASSc71fd94/2defa8d, [review](../../../../probes/TASK-026/request-preparation.md):
+11focused/Ruff/147hashes/143prior bindings/four frozen ASTs PASS,73ledger raw files
+intact and prep container independently absent; reviewerNative0. Diagnostics
+preserve refusal/positive predicate and existing input/audit/budgets. Manager holds
+diagnostic-only execution while combined semantic matcher is prepared; this is
+not Native authorization or proof of old failed predicate. MIT upstream helper
+is stable JSON marker view, not semantic text extraction; describe the added
+bounded adaptation accurately. Exact combined review and separate scope remain.
