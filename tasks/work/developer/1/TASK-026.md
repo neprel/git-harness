@@ -465,3 +465,16 @@ priorValueErrornotdiagnosed; retainedsubset notallcontrols/continuation/readines
 proof. Sourceexactcontrolsnext orminimumreviewedUIlabeldiagnostic, noguessed
 keys/hiddenchoice/consentbypass/newNative. Exactpreflight+managerfinite scope
 required; reviewerNative0/supportunverified/oldrawpreserved.
+
+### Terms-control preparation — developer/1, 2026-11-30
+
+[Prepared correction/evidence](../../../../probes/TASK-026/terms-preparation.md),
+[exact preflight](../../../../probes/TASK-026/terms-preflight.md):69Mac+69privateLinux
+fakes/Ruff/import/121bindingsPASS; Native0/noclient/prepcontainerremoved. Structural
+currentcontrol/footerrows only; oneDown ONLYobservedcheckedfocusedcheckbox+navhint,
+thenEnter ONLYlateractualfocusedknownbutton+confirmhint/checkedstate. No assumed
+hiddenbutton/toggle/uncheckeddefault/preseed. RealPythoncontroller byte-sequence/
+no-confirm-on-unknown regressions; strictcomposer/API/mock/audit/budgets unchanged.
+Manifest2f647d654abe3d0231b13451ca78dccd2bdbf86ae08f7ce6e3a73490825429ab.
+Old111/114/117bindings/allraw/ownerfilespreserved. Originalreviewerexactpreflight
+thenmanager newfinite scope beforeNative; actualcontrols/composer/RESTunverified.

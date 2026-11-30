@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT Terms-control PREPARATION — 2026-11-30
+
+terms_probe/preflight/source-assessment/preparation prepared permanager.69Mac+
+69privateLinux fakes/Ruff/importPASS, Native0/noclient/prepcontainerremoved.
+Manifest2f647d65...825429ab/121inputs. Structuralallcontrol/footerrows (closedlabels/
+unknownhashes/no legaltext); oneDown ONLYobservedcheckedfocuseddatause+navhint,
+thenONEEnter ONLYlateractualfocusedknownbutton+confirmhint/samecheckedstate.
+No assumedContinue/toggle/defaultchange/preseed. RealPythoncontrollerbyte-sequence
+andunknown-no-confirm checks. Needexactoriginalreviewer thennewmanagerONEscope;
+NOcurrentNativeauthority. Allold111/114/117bindings+6/6/6/12raw unchanged. de80d80
+stillfailedunknownTerms/forced-9, no actualcontinuation/composer/REST verified.
+Full026incomplete/015wait/018open/rootownerLICENSE-AGENTS untouched; no bootstrap.
+
 ## CURRENT actual setup-order FAILED — 2026-11-30
 
 ONE73a2a4f5 consumed; setup-result/6raw+hashes, setup-results.md. Functional1/
