@@ -140,3 +140,14 @@ This does not invalidate accepted Channels native behavior. Manager will coordin
 a minimum test-isolation correction at a safe TASK-026 checkpoint; Antigravity
 source investigation remains priority. No new task, portable prerequisite, required
 skip, framework or native replay is authorized.
+
+### Minimum test-isolation correction authorized — manager/1, 2026-11-30
+
+Developer saved a clean TASK-026 source checkpoint. Authorize a brief test-only
+correction of the two confirmed default-suite tmux dependencies using existing
+portable fakes/oracles. Keep real terminal observation in its existing opt-in
+confined native case; no required skip, new framework/prerequisite or native
+replay. Preserve accepted TASK-027 evidence and product runtime. Verify original
+PATH-only counterexample and meaningful portable checks without tmux; no package
+rebuild/retest for unchanged runtime. Record results for original reviewer, then
+resume Antigravity immediately; routes remain waiting.
