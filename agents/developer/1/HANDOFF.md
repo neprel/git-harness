@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT busy/partial Unicode SEND SOURCE READY — 2026-11-30
+
+busy-preparation.md: productdelivery.py common ACCEPTED only correlatedrecipient
+receipt; startedwithoutconfirmationUNCERTAIN/no retry. Newbusy_fixture/probe/history/
+test: firstMainheld<=5s/age<3before1.5API/verifiedfreshdraft/noEnter/APIone/Unicode
+multiline/current101PRODUCTdecode/actualnativecompleted-prefixcursor/draftretained.
+Main2/negative2percontrolledturn4total unchanged/45-60-85/fullaudit/cleanup.76Mac+
+76Linux/Ruff/build/exactwheel-sdist/importPASS/188inputs manifestefe30dbe/Native0/
+QAremoved. /tmp/task026-busy-execute.py PREPONLY/sourceplaceholdermustbindcommit;
+freshbusy-resultnotcreated/noexecutionauthority: originalexactreview+managerfinite
+bindingnext. OldSENDfailure+qualifiedidlewake/prefix untouched; 101codec4f047177
+accepted d8b1f12e butold329BbodyhashONLY. Private/unregistered/no publiccapability;
+026open/015held/018open/rootLICENSE-AGENTS owneredits untouched.
+
 ## CURRENT private101 history codec SOURCE READY — 2026-11-30
 
 incoming-codec-findings.md/schema-proof: pinnedStep114->SystemMessage4->AgentMessage4

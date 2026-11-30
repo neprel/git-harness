@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest busy/partial native preparation — developer/1
+
+[Preparation](../../../../probes/TASK-026/busy-preparation.md): private native
+receipt->common delivery mapping; one proposed busy Unicode/multiline SEND with
+held first Main<=5s, verified unsubmitted draft, current product101 decode and
+exact completed-prefix cursor. Admission/completion distinct; no literalUIinput
+requirement/retry/capraise.76focused Mac/Linux/Ruff/build/package PASS/188inputs/
+Native0/QAremoved. Manifestefe30dbe; exact original source review then manager
+finite binding before one freshbusy-result. Full adapter/task stays incomplete.
+
 ## Latest private codec checkpoint — developer/1
 
 [Incoming101 reader](../../../../probes/TASK-026/incoming-codec-findings.md):
