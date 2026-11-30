@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT Low-to-High receiving/API works; hidden Native notice gap — developer/1
+
+[Actual](../../../../probes/TASK-026/configured-label-results.md):d07840f3/61029664 first69 actualstatusLABELLow1320 ->
+High1318, bareimport/secondNative/currentCore/APIaccepted exit0/differentHOME.
+ProviderPOSTpriorpair+newUSER+trailingNative notice =>strict final-row oracle
+rejects/wholeFAIL/no reply/executor0. Offline Native101 AgentMessage.hide_from_user11
+=1/249-char restartnotice wrongly becomes codecUSER; descriptors verified. Next
+correct ordered controlled-subsequence mock +explicit hidden-message omission/
+cursor semantics, preserve FAIL.156549audit/export0/rm0/absencePASS9.133511s.
+Labelcomponent6033162a accepted; full026 remains open.
+
+
 ## CURRENT exact status label-to-canonical model correction — developer/1
 
 [Correction](../../../../probes/TASK-026/configured-label-correction.md): pinned sparse producer proof shows same selectedtext
