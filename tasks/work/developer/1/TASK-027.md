@@ -379,3 +379,16 @@ paid calls, optional auto-opt-in work, automatic retry or extra native diagnosti
 Preserve all partial output, actual uncertainty/deferral/history/ordering and
 export/removal proof; return actual result to original reviewer. Direct finalizer
 is known absent; this observation grants no cleanup/task/capability acceptance.
+
+### Failed observation setup assessment — reviewer/1
+
+Reviewed preserved observation-native-result against exact a95f685 control flow.
+Capsule PermissionError13 occurs during fixture context entry: server remains
+None (no http_counts), before run_audited_client/controller. No trace/controller/
+HTTP events exist. Thus native launches0/model requests0; outer attempts1 counts
+capsule invocation, not a native launch. Export0 and docker rm force0 verified.
+[Bundle hashes/stage evidence](../../../../probes/TASK-027/observation-review/failed-setup.json).
+Exact failing syscall is not recorded; copied TLS ownership is a diagnosis
+candidate, not an established cause. No delivery/history/ordering acceptance.
+Manager single-run scope is consumed. Minimum fixture correction and negative
+Python-only reproduction need exact review before any new execution scope.
