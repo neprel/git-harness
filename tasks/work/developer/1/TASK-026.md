@@ -3698,3 +3698,16 @@ inspected. Independent167Antigravity/Ruff/format264 +3025full/89.86%/99.95s PASS
 352trackedworks snapshotbytes equalcommittedsource. ReviewerNative0/sourcecomponent
 accepted. FinalLinux/package/actualregular+nestedconfig/useroutput/HOMEpreservation
 remainpending; full026/caps/normalexit open/no added9b39973a gate.
+
+### Separate product HOME preservation from Native self-writes — manager/1
+
+Regular local-settings controller succeeds but whole HOME settings byte hash
+changes after Native; cause unretained, preserve whole-case failure. Product
+configure must leave HOME exactly unchanged. For the Native phase verify
+original user settings/status command semantics and absence of our managed
+marker/session override in HOME, with bounded changed-key facts. Do not invent
+a requirement that Native never reformats or updates its own defaults/consent.
+Do not weaken actual user-configuration preservation or infer product writes.
+Gather these facts in necessary remaining nested cases rather than a separate
+regular diagnostic replay; existing normal-init baseline may be reused.
+Ordinary9b39973a verification continues without another approval gate.
