@@ -6,7 +6,9 @@ from pathlib import Path
 from ...configuration import invalid, json_edit
 from ...invocation import GUARD
 from ..base import ConfigurationChange, ConfigureResult
-from .runtime import MARKER
+from .runtime import MARKER, _json
+
+LOCAL_SETTINGS = Path(".agents/git-harness-antigravity-settings.json")
 
 DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
 
@@ -44,8 +46,11 @@ def configure(request):
         raise invalid("Antigravity configuration requires its absolute native HOME")
     home = Path(home).resolve()
 
+    native_path = home / ".gemini/antigravity-cli/settings.json"
+    native = _json(native_path.resolve(strict=True)) if native_path.exists() else {}
+
     def merge(value):
-        status = value.get("statusLine", {})
+        status = value.get("statusLine", native.get("statusLine", {}))
         if not isinstance(status, dict):
             raise invalid("Antigravity statusLine must be an object")
         if status.get("type", "command") != "command":
@@ -64,22 +69,26 @@ def configure(request):
         value["statusLine"] = updated
         return value
 
-    edit = json_edit(home / ".gemini/antigravity-cli/settings.json", merge)
+    path = request.config_directory / LOCAL_SETTINGS
+    edit = json_edit(path, merge)
     edit.validate()
     result = ConfigureResult(
         (
             ConfigurationChange(
-                edit.path, edit.action, "Antigravity native current-ID status callback"
+                edit.path, edit.action, "Antigravity local session-only current-ID settings"
             ),
         ),
         (
             "Antigravity integration is under native/Core verification; "
             "no capabilities are advertised yet.",
+            "Launch the native TUI with "
+            + shlex.join(("agy", "--settings", str(path)))
+            + "; use this same absolute settings path from nested launch directories.",
             "Before a direct agy launch, use matching ANTIGRAVITY_SERVER_CSRF_TOKEN "
             "and ANTIGRAVITY_CSRF_TOKEN values.",
             "A fresh native ID exists only after the first natural user turn; "
             "no discovery prompt is manufactured.",
-            "Existing status output/settings are preserved; "
+            "Native HOME settings are not modified. Existing status output/settings are preserved; "
             "a disabled native status command must be enabled in the CLI.",
             "Native Stop is not process exit; "
             "use explicit sync/stop or owned run and existing stop --gc cleanup.",
@@ -88,3 +97,20 @@ def configure(request):
     if not request.dry_run:
         edit.apply()
     return result
+
+
+def find_local_settings(cwd):
+    """Use the closest configured project resource, including nested launch dirs."""
+    from ...history import HistoryConflict
+
+    for directory in (cwd, *cwd.parents):
+        path = directory / LOCAL_SETTINGS
+        if not path.exists() and not path.is_symlink():
+            continue
+        value = _json(path.resolve(strict=True))
+        status = value.get("statusLine")
+        if not isinstance(status, dict) or MARKER not in status.get("command", ""):
+            raise HistoryConflict("Antigravity local integration settings are unverified")
+        original_command(status["command"])
+        return path.resolve(strict=True)
+    return None

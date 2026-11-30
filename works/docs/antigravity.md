@@ -8,17 +8,21 @@ runtime dependency is used.
 The implementation uses the existing TUI's native local API and a managed native
 status command for current conversation identity. It captures the native
 process, workspace and HOME independently of later callers. Configuration merges
-only the statusLine definition, preserves other settings and the user's original
-status command/output, and leaves native hooks unchanged. Disabled status-line
+only the statusLine definition in local `.agents/git-harness-antigravity-settings.json`,
+preserves other settings and the user's original status command/output, and leaves
+native HOME settings and hooks unchanged. Launch Native with the exact absolute
+`agy --settings PATH` command printed by configuration; use that same path from
+nested directories. Optional run selects the closest configured ancestor file.
+The local session-settings path is under current native verification. Disabled status-line
 configuration stays disabled and cannot attest an active conversation.
 
 Direct native launch requires the normal native variables
 `ANTIGRAVITY_SERVER_CSRF_TOKEN` and `ANTIGRAVITY_CSRF_TOKEN` to contain the same
 nonempty local value before `agy` starts. Values are read from the target process
 for delivery, never saved in a descriptor or credential store. Optional exact-ID
-launch uses the native `--conversation ID` form. Fresh `run` is unsupported: this
-CLI exposes an empty conversation ID until the first natural user turn; Git
-Harness does not manufacture a prompt for registration.
+launch uses the native `--conversation ID` form. A fresh launch starts the ordinary
+TUI without a fabricated ID or prompt. Native exposes an empty conversation ID
+until the first natural user turn; registration waits for that actual ID.
 
 Legacy registration remains conservative on same-process clear/fork/switch:
 changed/empty identity withdraws the old view; an unpaired callback cannot adopt
@@ -33,7 +37,7 @@ portable provenance and explicit losses. Strict WAL previews remain unsupported.
 The private summary/cache publisher supports fresh files and selective insertion
 into an existing inactive native index. It preserves existing records, extra
 tables and unknown cache entries, and requires checks of known Native/Core
-writers. It does not establish Core writer authority or native admission.
-`write_history` remains unsupported pending complete native import/admission,
-recovery and reuse verification. No lossless tool/image/compaction or complete
+writers. The private writer/Core integration has independently verified recorded-result
+recovery, same-candidate reuse and receiving prior context/new-turn completion.
+These narrow checks do not establish complete adapter or cross-route acceptance. No lossless tool/image/compaction or complete
 adapter claim follows from text codec tests.

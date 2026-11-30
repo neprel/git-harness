@@ -223,6 +223,45 @@ def context(session):
     return value
 
 
+def effective_status(process, cwd, home):
+    """Validate the original Native process's session override before HOME defaults."""
+    arguments = process.cmdline()[1:]
+    overrides = []
+    index = 0
+    while index < len(arguments):
+        argument = arguments[index]
+        if argument == "--":
+            break
+        if argument in {"--settings", "-settings"}:
+            index += 1
+            if index == len(arguments):
+                raise HistoryConflict("Antigravity session settings argument is missing")
+            overrides.append(arguments[index])
+        elif argument.startswith(("--settings=", "-settings=")):
+            overrides.append(argument.split("=", 1)[1])
+        index += 1
+    if len(overrides) > 1:
+        raise HistoryConflict("Antigravity repeated session settings are unverified")
+    value = {}
+    if overrides:
+        selected = overrides[0]
+        if not selected or len(selected.encode()) > LIMIT:
+            raise HistoryConflict("Antigravity session settings exceed limit")
+        if selected.lstrip().startswith("{"):
+            value = json.loads(selected)
+            if not isinstance(value, dict):
+                raise HistoryConflict("Antigravity session settings are invalid")
+        else:
+            path = Path(selected)
+            if not path.is_absolute():
+                path = cwd / path
+            value = _json(path.resolve(strict=True))
+    if "statusLine" not in value:
+        path = home / ".gemini/antigravity-cli/settings.json"
+        value = _json(path.resolve(strict=True))
+    return value.get("statusLine")
+
+
 def current(session, timeout):
     budget = Budget(timeout)
     value = context(session)
@@ -242,10 +281,7 @@ def current(session, timeout):
         for key in ("native_id", "process", "home", "target", "generation")
     ) or view.get("cwd") != str(session.launch_directory):
         raise HistoryConflict("Antigravity current conversation changed or became unknown")
-    settings = _json(
-        (Path(value["home"]) / ".gemini/antigravity-cli/settings.json").resolve(strict=True)
-    )
-    status = settings.get("statusLine")
+    status = effective_status(process, session.launch_directory, Path(value["home"]))
     if (
         not isinstance(status, dict)
         or status.get("enabled", True) is not True

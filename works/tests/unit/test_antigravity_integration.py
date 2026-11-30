@@ -46,6 +46,7 @@ def source(monkeypatch, tmp_path):
     parent = SimpleNamespace(
         pid=os.getpid() + 100000,  # Keep the stand-in ancestor distinct from this test process.
         exe=lambda: str(executable),
+        cmdline=lambda: [str(executable)],
         cwd=lambda: str(work),
         create_time=lambda: 5.0,
         uids=lambda: SimpleNamespace(real=os.geteuid()),
@@ -82,6 +83,7 @@ def source(monkeypatch, tmp_path):
     return SimpleNamespace(
         work=work,
         home=home,
+        parent=parent,
         payload=payload,
         callback=callback_birth,
         alive=alive,
@@ -243,17 +245,21 @@ def test_selective_status_configuration_preserves_user_fields_command_and_noop(t
     path.write_text(json.dumps(original))
     request = ConfigureRequest(work, work, {"HOME": str(home)}, installed_invocation())
     preview = configuration.configure(replace(request, dry_run=True))
-    assert json.loads(path.read_text()) == original and preview.changes[0].action == "update"
+    assert json.loads(path.read_text()) == original and preview.changes[0].action == "create"
+    from git_harness.commands.config import _result
+
+    _result(preview, set(), set(), work)
+    native_before = path.read_bytes()
     configuration.configure(request)
-    value = json.loads(path.read_text())
-    assert (
-        value["modelProvider"] == original["modelProvider"] and value["hooks"] == original["hooks"]
-    )
+    local = work / configuration.LOCAL_SETTINGS
+    value = json.loads(local.read_text())
+    assert set(value) == {"statusLine"}
     assert value["statusLine"]["padding"] == 2 and value["statusLine"]["enabled"] is False
     assert configuration.original_command(value["statusLine"]["command"]) == command
-    before = path.read_bytes()
+    before = local.read_bytes()
     assert configuration.configure(request).changes[0].action == "unchanged"
-    assert path.read_bytes() == before
+    assert local.read_bytes() == before and path.read_bytes() == native_before
+    assert any("--settings" in warning and str(local) in warning for warning in preview.warnings)
 
 
 def test_actual_delegate_exec_preserves_stdin_and_user_stdout(tmp_path):
@@ -381,3 +387,77 @@ def test_selected_model_is_unavailable_after_original_native_owner_ends(source):
     source.alive[0] = False
     with pytest.raises(HistoryConflict, match="owner is unavailable"):
         runtime.selected_model(session, 1)
+
+
+def test_run_finds_configured_project_settings_from_nested_native_directory(source, monkeypatch):
+    source.config.write_text('{"statusLine":{"command":"user status"}}')
+    configuration.configure(
+        ConfigureRequest(
+            source.work, source.work, {"HOME": str(source.home)}, installed_invocation()
+        )
+    )
+    nested = source.work / "agents/developer/1"
+    nested.mkdir(parents=True)
+    monkeypatch.setattr("shutil.which", lambda *a, **k: str(source.executable))
+    request = LaunchRequest(nested, nested / "custom/chosen.json", {}, SID)
+    plan = Adapter().launch(request)
+    assert plan.argv[-2:] == ("--settings", str(source.work / configuration.LOCAL_SETTINGS))
+    assert plan.cwd == nested and plan.environment[runtime.REGISTRATION] == str(
+        request.registration_path
+    )
+    fresh = Adapter().launch(replace(request, session_id=None))
+    assert fresh.argv == (
+        str(source.executable),
+        "--settings",
+        str(source.work / configuration.LOCAL_SETTINGS),
+    )
+    local = source.work / configuration.LOCAL_SETTINGS
+    local.write_text('{"statusLine":{"command":"unmanaged"}}')
+    assert isinstance(Adapter().launch(request), Unsupported)
+
+
+def test_current_runtime_uses_actual_local_override_and_refuses_disabled_source(source):
+    source.config.write_text('{"statusLine":{"command":"user status"}}')
+    configuration.configure(
+        ConfigureRequest(
+            source.work, source.work, {"HOME": str(source.home)}, installed_invocation()
+        )
+    )
+    local = source.work / configuration.LOCAL_SETTINGS
+    source.parent.cmdline = lambda: [str(source.executable), "--settings", str(local)]
+    # HOME alone is not the active managed integration now.
+    source.config.write_text('{"statusLine":{"command":"user status"}}')
+    session = runtime.observe(source.payload).session
+    assert runtime.current(session, 1).status == Activity.IDLE
+    local.write_text('{"statusLine":{"command":"user status","enabled":false}}')
+    with pytest.raises(HistoryConflict, match="disabled"):
+        runtime.current(session, 1)
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["--settings", "missing.json"],
+        ["--settings"],
+        ["--settings", "{}", "--settings", "{}"],
+        ["--settings", '{"statusLine":null}'],
+    ],
+)
+def test_bad_local_override_never_uses_other_managed_home_as_active_source(source, arguments):
+    source.parent.cmdline = lambda: [str(source.executable), *arguments]
+    session = runtime.observe(source.payload).session
+    with pytest.raises((OSError, HistoryConflict)):
+        runtime.current(session, 1)
+
+
+def test_inline_and_relative_settings_resolve_only_original_native_cwd(source):
+    source.parent.cmdline = lambda: [
+        str(source.executable),
+        '--settings={"statusLine":{"command":"' + runtime.MARKER.replace("\n", "\\n") + 'test"}}',
+    ]
+    session = runtime.observe(source.payload).session
+    assert runtime.current(session, 1).available is True
+    local = source.work / "selected.json"
+    local.write_bytes(source.config.read_bytes())
+    source.parent.cmdline = lambda: [str(source.executable), "--settings", "selected.json"]
+    assert runtime.current(session, 1).available is True

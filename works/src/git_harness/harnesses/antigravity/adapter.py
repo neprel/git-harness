@@ -117,13 +117,7 @@ class Adapter:
     def launch(self, request):
         if not native.SUPPORTED:
             return Unsupported(Capability.LAUNCH, "Antigravity native platform is unverified")
-        if request.session_id is None:
-            return Unsupported(
-                Capability.LAUNCH,
-                "Antigravity assigns a fresh ID at the first natural user turn; "
-                "start its TUI directly",
-            )
-        sid = session_id(request.session_id)
+        sid = session_id(request.session_id) if request.session_id is not None else None
         executable = shutil.which("agy", path=request.environment.get("PATH"))
         if not executable:
             return Unsupported(Capability.LAUNCH, "pinned Antigravity executable is missing")
@@ -151,9 +145,18 @@ class Adapter:
             )
         environment.update(ANTIGRAVITY_SERVER_CSRF_TOKEN=server, ANTIGRAVITY_CSRF_TOKEN=client)
         environment[runtime.REGISTRATION] = str(request.registration_path)
-        return LaunchPlan(
-            (str(executable), "--conversation", sid), request.launch_directory, environment
-        )
+        from .configuration import find_local_settings
+
+        try:
+            settings = find_local_settings(request.launch_directory)
+        except (OSError, ValueError, TypeError, GitHarnessError):
+            return Unsupported(Capability.LAUNCH, "Antigravity local settings are unverified")
+        arguments = (str(executable),)
+        if sid is not None:
+            arguments += ("--conversation", sid)
+        if settings is not None:
+            arguments += ("--settings", str(settings))
+        return LaunchPlan(arguments, request.launch_directory, environment)
 
     def read_history(self, request):
         if not native.SUPPORTED:
