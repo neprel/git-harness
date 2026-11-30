@@ -41,3 +41,38 @@ Uses in-memory normalized SQLite copies and preserves every raw artifact byte.
 
 Original reviewer independent source/actual assessment requested; no self-approval
 or task move/capability increase. Prior failed and accepted evidence unchanged.
+
+## Independent actual review — reviewer/1
+
+Accepted the narrow Core composition at exact64d72991/source8a7fd4ad/product
+b575e986. [Independent record](review-writer-actual.json). All31 raw files equal
+committed bytes and ledger sizes/SHA256. Ledger SHA256
+`d1282c9c2d022af2ab2d8264962abe6e4962040fe620f26721a9a06f083f8d5e`.
+Driver frozen manifest equals accepted490-input afeed850; full170151-byte network
+audit/completion pass, controller/export/remove0, owned container independently
+absent, elapsed9.923996s. Raw acceptance=false and historical evidence unchanged.
+
+Read-only qualification prefix (before ledger writes) passes. Independent memory
+SQLite comparison verifies every column of original2rows exact in final first2,
+final5rows/cursor2->5/delta2/explicit runtime loss1. Candidate executor0; parsing
+final executor config directly confirms High1318 differing from setupLow1320.
+One Main carries ordered imported context/new Unicode USER; expected reply and
+current same-owner fullyIdle Stop match. Stop/forced cleanup is not Native End.
+
+Inspected actual Core helper and independently reproduced its offline test in
+prior QA review. Retained pending-result/import receipt/index agree on candidate,
+import transaction, captured read context, canonical projection and imported
+cursor2. Final index preserves that receipt/projection/context and advances native
+cursor5/canonical revision1->2/count2->4. Final canonical JSONL has exact original
+pair bytes and exactly new USER/ASSISTANT suffix. Core's actual helper asserts
+one candidate, same recovered/reused ID, cleared pending import, unchanged reuse
+index, and repeat added0/index bytes unchanged. This is recorded-result recovery;
+unknown-result no-repeat remains supported by isolated source checks, not claimed
+as a separate Native fault experiment.
+
+No raw evidence rewritten; full helper not run because its tail rewrites ledger
+and qualification outputs. ReviewerNative0. Source is synthetic portable fixture,
+so this is not a real cross-harness route acceptance. Core writer/recorded-result
+recovery/reuse/current receiving suffix case accepted narrowly. FullTASK026,
+current busy/draft/tmux/config/nested/exit and capabilities remain pending under
+existing9b39973a authorization; no additional binding or manager pause introduced.

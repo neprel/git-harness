@@ -5,19 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
-TASK-026 writer/Core R1 closed at b575e986: see writer-review.md and
-review-writer-corrected.json.38focused+270Antigravity/history/Ruff/format PASS;
-originalreproducer nowPASS/all352trackedworks exactbytesbound. Sourcecomponent
-accepted only; final correctedLinux/package and actualCorewriter/recovery/reuse/
-suffix Nativeevidence pending. Existing9b39973a applies/no extra bindinggate.
-
-TASK-026 remains with developer/1. Narrow actual receiving case19a0ef5f accepted:
-see probes/TASK-026/configured-notice-results.md. ActualLow1320->High1318,
-imported context/newUnicode/reply, Core4messages/exact2rowprefix/v3cursor2->5/
-hiddenloss1/currentfullyIdleStop;24committedhashes/full169977audit independently
-verified. ReviewerNative0. Source3c556d3c/H1 accepted e6c3a4c0. Publicwriter remains
-unsupported/capabilities empty; full026/recovery/reuse/lifecycle remain open.
-TASK-015 held/TASK-018 open. TASK-023/024 accepted; old restart issue resolved.
+TASK-026 writer/Core sourceR1 closedb575e986/2fa40d0b; corrected finalQA8a7fd4ad
+accepted a5ea9acf (485QA/490case hashes/108package bytes/3018Mac+Linux).
+Actual64d72991 Corewriter/recorded-result recovery/reuse/receiving suffix accepted
+narrowly: writer-results.md/review-writer-actual.json.31committedraw hashes/full
+170151audit/absencePASS9.923996s. ONEcandidate/canonical2->4/exactprefix/new2/
+repeat0/indexunchanged; actualHigh1318/currentidleStop. ReviewerNative0.
+Syntheticfixture only/not crossroute. Full026/busy/draft/tmux/config/nested/exit/
+capabilities remainopen with developer/1. TASK015held/TASK018open. No queued review
+files at last check. Preserve all prior failures and raw acceptancefalse.
 
 Manager9b39973a supersedes per-case binding waits: developer may perform ordinary
 source-bound verification in existing private LinuxDocker/mock/finite scope.

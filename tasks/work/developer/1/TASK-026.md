@@ -3475,3 +3475,17 @@ Final3018Mac/Linux reports/29distribution inspected; QAcontainerabsence independ
 confirmed. RealCorehelperoffline1PASS0.17s. Correctedsource/packageQA accepted
 narrowly; actualCorewriter Nativecomposition result pending/no prooftransfer from
 handbuiltcandidate/no whole026acceptance. ReviewerNative0;9b39973a applies.
+
+
+### Actual Core writer/recovery/reuse/suffix accepted narrowly — reviewer/1
+
+Exact64d72991/source8a7fd4ad/productb575e986
+[review](../../../../probes/TASK-026/writer-results.md):31committedraw hashes/
+ledgerd1282c9c/full170151audit+completion/export0/rm0/absencePASS9.923996s.
+ActualCore recorded-result recovery/reuse ONEsamecandidate/canonical2/pendingclear;
+Native134/High1318/Main1/context+Unicode/reply/currentfullyIdleStop/Core4 verified.
+Original2Nativerows/canonicalpair bytes exact; cursor2->5/delta2/hiddenloss1.
+Pending/receipt/importedprojection/context match; finalCore adds2/canonical4,
+repeat0+indexunchanged. Syntheticfixture only/not crossroute; reviewerNative0/
+rawfalse preserved. Narrowcomposition accepted; full026/busy/draft/tmux/config/
+nested/exit/capabilities remainopen. Continue9b39973a/no extra bindinggate.
