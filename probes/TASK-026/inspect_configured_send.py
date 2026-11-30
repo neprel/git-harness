@@ -72,6 +72,27 @@ def inspect(path):
         if key in {"CascadeId", "Items", "CascadeConfig", "CustomAgentSpec"}:
             offsets[key] = pointer(f + 16)
     assert offsets == {"CascadeId": 16, "Items": 32, "CascadeConfig": 176, "CustomAgentSpec": 184}
+    status_offsets = {}
+    for typ, expected, wanted in [
+        (0xC96D7F0, "*types.StatusLineModelInfo", {"ID": 0, "DisplayName": 16}),
+        (0xCF58E90, "*types.StatusLineData", {"Model": 80}),
+    ]:
+        assert name(types + struct.unpack("<i", read(typ + 40, 4))[0]) == expected
+        found = {}
+        for i in range(pointer(typ + 64)):
+            field = pointer(typ + 56) + 24 * i
+            key = name(pointer(field))
+            if key in wanted:
+                found[key] = pointer(field + 16)
+        assert found == wanted
+        status_offsets[expected] = found
+    status_spans = {
+        0xA934A74: "649445a9050400f9",  # same selected string ->ID length
+        0xA934A90: "040000f9639045a9040c00f9",  # ID pointer +same string ->display length
+        0xA934AC4: "030800f9802800f9",  # display pointer +StatusLineData.Model
+    }
+    for address, value in status_spans.items():
+        assert read(address, len(bytes.fromhex(value))).hex() == value
     chosen = {}
     wanted = {
         "GetCascadeModelConfigDataRequest": (0x70D5B44, set()),
@@ -178,6 +199,8 @@ def inspect(path):
         "scoped_descriptors": chosen,
         "request_type_offsets": offsets,
         "catalog_route": route.decode(),
+        "status_model_type_offsets": status_offsets,
+        "status_label_branch_instructions": {hex(a): v for a, v in status_spans.items()},
         "call_targets": calls,
         "sparse_instructions": {hex(a): v for a, v in spans.items()},
         "finding": (

@@ -80,7 +80,10 @@ def _catalog_config(raw, selected):
         if (number, kind) != (1, 2):
             continue
         entry = fields(value)
-        if one(entry, 21, 2, required=False) == selected.encode("utf-8"):
+        if selected.encode("utf-8") in (
+            one(entry, 21, 2, required=False),
+            one(entry, 1, 2, required=False),
+        ):
             matches.append(entry)
     if len(matches) != 1:
         raise ValueError("current model is missing or ambiguous")
@@ -91,7 +94,12 @@ def _catalog_config(raw, selected):
     model = one(choice, 1, 0, required=False)
     if model is None or not 0 < model < 2**31 or one(choice, 2, 0, required=False) is not None:
         raise ValueError("current native model enum is unavailable")
-    return bytes_field(1, integer_field(1, model) + text_field(28, selected))
+    # Native's status producer can emit the selected display label as model.id.
+    # Resolve that exact catalog label, then use its canonical ID, never derive it.
+    model_id = one(entry, 21, 2).decode("utf-8")
+    if not model_id:
+        raise ValueError("current native model ID is unavailable")
+    return bytes_field(1, integer_field(1, model) + text_field(28, model_id))
 
 
 def _unary(host, port, credential, method, payload, budget):

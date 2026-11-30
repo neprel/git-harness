@@ -186,3 +186,11 @@ def test_catalog_facts_distinguish_missing_duplicate_and_safe_builtin_wire_shape
     wrapped = bytes_field(7, bytes_field(1, entry(A, 111)))
     assert catalog_facts(wrapped, A)["top_level_wire_counts"] == {"7:2": 1}
     assert catalog_facts(wrapped, A)["client_config_count"] == 0
+
+
+def test_alternate_excludes_canonical_current_model_when_status_id_is_its_label():
+    label = "Gemini 3.8 Flash (Low)"
+    raw = bytes_field(
+        1, text_field(21, A) + text_field(1, label) + bytes_field(2, integer_field(1, 111))
+    ) + entry(B, 777)
+    assert alternate_model(raw, label) == {"id": B, "plan_model": 777}

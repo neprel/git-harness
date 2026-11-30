@@ -94,6 +94,11 @@ def catalog_facts(body, selected):
         )
     return {
         "selected_builtin_id": builtin(selected.encode("utf-8")),
+        "selected_builtin_label": selected
+        if re.fullmatch(
+            r"Gemini [0-9.]+ (?:Flash|Pro)(?: \((?:Low|Medium|High|Minimal)\))?", selected
+        )
+        else None,
         "top_level_wire_counts": dict(sorted(shape.items())[:64]),
         "client_config_count": total,
         "selected_exact_match_count": matches,
@@ -104,7 +109,8 @@ def catalog_facts(body, selected):
 def alternate_model(catalog, selected):
     # Only actual advertised Native IDs on the single fixed mock Gemini base.
     # No guessed preset, fallback, inference or cross-provider choice.
-    native._catalog_config(catalog, selected)
+    current = fields(one(fields(native._catalog_config(catalog, selected)), 1, 2))
+    current_id = one(current, 28, 2).decode("utf-8")
     ids = []
     for n, k, v in fields(catalog):
         if (n, k) != (1, 2):
@@ -114,7 +120,7 @@ def alternate_model(catalog, selected):
         if raw is None:
             continue
         value = raw.decode("utf-8")
-        if value != selected and value.startswith("gemini-3.8-flash-"):
+        if value != current_id and value.startswith("gemini-3.8-flash-"):
             try:
                 config = native._catalog_config(catalog, value)
             except (ValueError, TypeError):
@@ -179,8 +185,17 @@ def read_test_catalog(process, identity, target, value, deadline, report):
     ) and native._same(process, session)
     config = fields(one(fields(native._catalog_config(body, selected)), 1, 2))
     return {
-        "initial_model": {"id": selected, "plan_model": one(config, 1, 0)},
+        "initial_model": {
+            "id": one(config, 28, 2).decode("utf-8"),
+            "plan_model": one(config, 1, 0),
+        },
         "next_model": chosen,
+        "next_model_label": next(
+            (one(fields(v), 1, 2, required=False) or b"").decode("utf-8")
+            for n, k, v in fields(body)
+            if (n, k) == (1, 2)
+            and one(fields(v), 21, 2, required=False) == chosen["id"].encode("utf-8")
+        ),
         "catalog_read_confirmed": True,
     }
 

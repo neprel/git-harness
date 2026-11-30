@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT exact status label-to-canonical model correction — developer/1
+
+[Correction](../../../../probes/TASK-026/configured-label-correction.md): pinned sparse producer proof shows same selectedtext
+to model.ID+DisplayName; resolver now unique exact catalog ID-or-label ->canonical
+ID/enum, retaining all guards/nohistory/default. Fixture excludescanonicalA/checks
+actualadvertised B ID-or-label; driver records fullsourcecommit. 150focusedMac/
+Ruff/build/exact106 wheel+sdist/import PASS; Linuxfocusednext/Native0/full026open.
+
+
 ## CURRENT actual catalog available; status selector mapping defect — developer/1
 
 [Result](../../../../probes/TASK-026/configured-catalog-results.md):214c7a45/0269955e has25actualconfigs/selectedIDmatches0,

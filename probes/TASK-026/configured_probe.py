@@ -307,9 +307,13 @@ def controller():
                                     "snapshot_error_type": type(error).__name__
                                 }
                             selected = runtime.selected_model(current, 2)
-                            assert selected == initialization["next_model"]["id"]
+                            assert selected in {
+                                initialization["next_model"]["id"],
+                                initialization["next_model_label"],
+                            }
                             assert selected != initialization["initial_model"]["id"]
-                            report["receiving_selected_model"] = selected
+                            report["receiving_status_model"] = selected
+                            report["receiving_selected_model"] = initialization["next_model"]["id"]
                             send_state["attempted"] = True
                             send_state["native_id"] = sid
                             report["native_send"] = send_state

@@ -275,12 +275,13 @@ def test_exited_leader_does_not_leave_pipe_holding_descendant_alive(tmp_path):
                 os.kill(child_pid, signal.SIGKILL)
 
 
-def catalog_entry(model_id, number, *, disabled=False, alias=False):
+def catalog_entry(model_id, number, *, disabled=False, alias=False, label=None):
     from git_harness.harnesses.antigravity.wire import bytes_field, integer_field, text_field
 
     return bytes_field(
         1,
         text_field(21, model_id)
+        + (text_field(1, label) if label is not None else b"")
         + bytes_field(2, integer_field(2 if alias else 1, number))
         + integer_field(4, int(disabled)),
     )
@@ -321,12 +322,14 @@ def selected_current(current, monkeypatch):
     return current, selected
 
 
+@pytest.mark.parametrize("selector", ["current-model", "Current Label"])
 def test_configured_send_uses_owned_current_catalog_and_exact_native_tui_request(
-    selected_current, monkeypatch
+    selected_current, monkeypatch, selector
 ):
     from git_harness.harnesses.antigravity.wire import fields, one
 
     (session, _, env, _, _), selected = selected_current
+    selected[0] = selector
     monkeypatch.setenv("HOME", "/different/caller")
     monkeypatch.setenv("ANTIGRAVITY_CSRF_TOKEN", "WRONG_CALLER")
     calls = []
@@ -337,7 +340,9 @@ def test_configured_send_uses_owned_current_catalog_and_exact_native_tui_request
         assert budget.remaining() > 0
         if method == native._MODEL_CONFIG:
             assert payload == b""
-            return True, catalog_entry("previous-model", 111) + catalog_entry(selected[0], 777)
+            return True, catalog_entry("previous-model", 111) + catalog_entry(
+                "current-model", 777, label="Current Label"
+            )
         return True, b""
 
     monkeypatch.setattr(native, "_unary", unary)
@@ -351,7 +356,7 @@ def test_configured_send_uses_owned_current_catalog_and_exact_native_tui_request
     assert one(fields(one(request, 2, 2)), 1, 2).decode() == message
     planner = fields(one(fields(one(request, 5, 2)), 1, 2))
     assert one(planner, 1, 0) == 777
-    assert one(planner, 28, 2).decode() == selected[0]
+    assert one(planner, 28, 2).decode() == "current-model"
 
 
 @pytest.mark.parametrize("change", ["catalog_error", "selection", "owner"])
@@ -579,3 +584,20 @@ def test_empty_body_requires_complete_headers_and_chunk_trailer(response):
         finally:
             thread.join(1)
             assert not thread.is_alive()
+
+
+@pytest.mark.parametrize("variant", ["duplicate_label", "id_label_collision", "disabled", "alias"])
+def test_label_resolution_never_chooses_ambiguous_disabled_or_alias_model(variant):
+    raw = catalog_entry(
+        "canonical",
+        777,
+        label="Selected Label",
+        disabled=variant == "disabled",
+        alias=variant == "alias",
+    )
+    if variant == "duplicate_label":
+        raw += catalog_entry("other", 888, label="Selected Label")
+    if variant == "id_label_collision":
+        raw += catalog_entry("Selected Label", 888)
+    with pytest.raises((ValueError, GitHarnessError)):
+        native._catalog_config(raw, "Selected Label")

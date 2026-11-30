@@ -13,6 +13,9 @@ parser.add_argument("--manifest-sha256", required=True)
 args = parser.parse_args()
 root = Path.cwd().parent
 assert Path.cwd() == root / "works"
+args.reviewed_source = subprocess.check_output(
+    ["git", "rev-parse", "--verify", args.reviewed_source + "^{commit}"], cwd=root, text=True
+).strip()
 probe = root / "probes/TASK-026"
 manifest_path = probe / "configured-catalog-manifest.json"
 expected = args.manifest_sha256
