@@ -599,3 +599,15 @@ provider/hookID/API/historycollector/forced-9/functionalFAIL1 retained. Existing
 compoundrowhelper mayprepare; reversedbrackets/extra/unknown/refused, notgeneric
 Doneacceptance. Continuationeffectunverified; oldguards/budgets unchanged.
 ReviewerNative0/newpreflight+managerfinite scope required/no automaticretry.
+
+### Observed compound Done control preparation — manager/1, 2026-11-30
+
+Actual9b7a296 resolves the prior unknown Terms row as Previous [Done], not Save
+& Continue. Preserve failure; no confirmation/model was sent. Authorize minimum
+helper preparation for this exact observed compound control only: bracketed Done,
+sole row focus, same checked data-use state, Terms header/Confirm hint/stable
+frame/original parent. Reversed brackets, extra controls, unknown or missing hint
+refuse. No generic Done acceptance; transition effect remains unverified until
+observed. Keep useful bounded public control labels; no extra label-only native
+run is needed. Source/fake/refrozen preflight and original review precede manager
+single execution scope. No native execution is authorized by preparation.
