@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest Core-restored context R1 correction — developer/1
+
+[Correction](../../../../probes/TASK-026/interface-core-correction.md) returns
+original93fc4b9c R1: derive Native history from captured HOME/ID when Core restores
+no transient history_path; explicit mismatches still refuse. Real Core bridge/
+restore/probe/SQLite read/empty-ID withdrawal regression. 2943Mac/2943Linux
+portable PASS/90.08-90.15%/Ruff/build/29installed-package checks/exact106sources.
+Native0/QAremoved; original review pending. No common guards/capabilities changed.
+[Indexed/Core gate preparation](../../../../probes/TASK-026/indexed-qa.md):
+445inputs manifestf9620733/86Mac+86Linux PASS/controllerimport/Native0/QAremoved;
+exact original review+finite manager binding before ONE fresh execution. TASK-026 incomplete/015held/018open/root preserved.
+
 ## Latest product interface / fresh-selection component — developer/1
 
 [Source and QA](../../../../probes/TASK-026/interface-findings.md): common registry

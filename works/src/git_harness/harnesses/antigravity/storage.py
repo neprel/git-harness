@@ -4,6 +4,7 @@ import os
 import sqlite3
 import stat
 from contextlib import closing
+from pathlib import Path
 
 from ...activation import Budget
 from ...history import HistoryConflict
@@ -13,13 +14,17 @@ from .history import MAX_DATABASE, decode
 
 
 def read(request):
-    runtime.context(request.session)
+    origin = runtime.context(request.session)
     if request.dry_run:
         return Unsupported(
             Capability.READ_HISTORY, "Antigravity strict WAL preview is not verified"
         )
     budget = Budget(request.timeout)
-    path = request.session.history_path
+    path = (
+        Path(origin["home"])
+        / ".gemini/antigravity-cli/conversations"
+        / (request.session.session_id + ".db")
+    )
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0))
     except FileNotFoundError:

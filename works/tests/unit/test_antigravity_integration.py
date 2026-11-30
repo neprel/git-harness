@@ -274,3 +274,57 @@ delegate('/bin/cat', b'exact native input\\n')
         [sys.executable, "-I", "-B", "-c", code], capture_output=True, timeout=2
     )
     assert result.returncode == 0 and result.stdout == b"exact native input\n"
+
+
+def test_product_status_bridge_persists_core_origin_and_withdraws_changed_view(source, monkeypatch):
+    import io
+
+    import git_harness.session as sessions
+    from git_harness.harnesses.antigravity import registration
+    from git_harness.harnesses.base import ProbeRequest
+    from git_harness.session import Target, native_session, read_registration
+
+    monkeypatch.setattr(sessions, "process_alive", lambda identity: True)
+    incoming = json.dumps(source.payload).encode()
+    monkeypatch.setattr(
+        registration.sys, "stdin", type("Input", (), {"buffer": io.BytesIO(incoming)})()
+    )
+    seen = []
+    monkeypatch.setattr(registration, "delegate", lambda command, raw: seen.append((command, raw)))
+    registration.main(["--delegate", "preserved original"])
+    target = Target(source.work / ".sessions/chosen.json", source.work)
+    data = read_registration(target)
+    session = native_session(target, data)
+    assert session.session_id == source.payload["conversation_id"]
+    assert session.history_path is None  # Core restores only its bound opaque context.
+    assert runtime.context(session)["home"] == str(source.home)
+    assert runtime.context(session)["target"] == str(target.path)
+    assert seen == [("preserved original", incoming)]
+    assert (
+        Adapter().probe(ProbeRequest(session, 1, registration_path=target.path)).status
+        == Activity.IDLE
+    )
+    provenance = Provenance("codex", "core-bridge", 0)
+    event = PortableEvent(
+        canonical_event_id(provenance),
+        provenance,
+        EventKind.MESSAGE,
+        MessageContent("persisted Core history"),
+        Role.USER,
+    )
+    raw, _ = history.serialize_candidate(
+        (event,), session.session_id, OTHER, source.work, "2026-11-30T00:00:00Z"
+    )
+    path = source.home / ".gemini/antigravity-cli/conversations" / (session.session_id + ".db")
+    path.parent.mkdir(parents=True)
+    path.write_bytes(raw)
+    assert Adapter().read_history(ReadHistoryRequest(session, 1)).events[0].content.text == (
+        "persisted Core history"
+    )
+    source.callback[0] += 1
+    runtime.observe({**source.payload, "conversation_id": "", "session_id": ""})
+    assert (
+        Adapter().probe(ProbeRequest(session, 1, registration_path=target.path)).status
+        == Activity.UNKNOWN
+    )
+    assert read_registration(target) == data

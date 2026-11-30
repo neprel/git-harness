@@ -1,5 +1,24 @@
 # developer/1 handoff
 
+## CURRENT Core-boundary R1 corrected / indexed gate source preparation — 2026-11-30
+
+Originalreview93fc4b9c confirms ourrealCore roundtrip defect85d67dbe: Core restores
+opaquecontextbutnotNativeSession.history_path. FixONLYruntime context permitsNone,
+rejectsexplicitmismatch; storage derivesfromcapturedHOME/ID. NewproductrealCore
+bridge/restore/currentprobe/SQLite read/empty-IDwithdrawal test. Full2943Mac/
+2943LinuxPASS coverage90.08/90.15%, Ruff/build/29installedpackage/exact106sources.
+interface-core-correction.md/logs/manifesta48b6432/package4e0c375d+548a086b;
+allQAremoved/Native0. Originalre-reviewnext; no selfclose/fulltask/capabilityclaim.
+Newindexed_candidate/probe/execute/prepare/test +indexed-preparation.md source:
+product3filefreshpublish+preservedoriginals, PRODUCTinstalledconfiguration with
+preserved userstatusmarker, actualNative status->Core descriptor/currentprobe,
+one INSTALLEDcommonmessage fromdifferentcallerHOME, priorpair+newreply/read4events/
+actualheader101/prefix/Stop. No discoveryprompt/composerinput. Knowncandidate
+readbackevenidentityfails factsONLY; callbackfacts+usefullogdiagnostics retained.
+Newmanifestf9620733/445inputs; 86Mac/86Linux focusedPASS/controllerimport/Native0/QAremoved (indexed-qa.md). Execute requiresexact
+reviewedsource+manifestsha args, freshindexed-result, reviewerPASS+managerbinding;
+NO currentNative scope. RootAGENTS/LICENSE preserved;026open/015held/018open.
+
 ## CURRENT product interface/selection source ready — 2026-11-30
 
 interface-findings.md +439inputs interface-manifest504e3d52, interface-linux.json,

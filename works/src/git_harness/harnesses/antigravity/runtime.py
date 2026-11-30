@@ -202,7 +202,9 @@ def context(session):
     expected = (
         Path(value["home"]) / ".gemini/antigravity-cli/conversations" / (session.session_id + ".db")
     )
-    if session.history_path != expected:
+    # Core restores opaque context; transient NativeSession locators are not
+    # persisted independently. Reconstruct from the original captured HOME/ID.
+    if session.history_path is not None and session.history_path != expected:
         raise HistoryConflict("Antigravity captured history path differs")
     if (
         session.owner is not None
