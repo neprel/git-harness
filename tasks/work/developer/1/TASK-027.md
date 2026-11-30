@@ -581,3 +581,26 @@ TITLE/zero-worker private Linux Docker observation limits apply. No automatic
 retry, extra native calls, forwarding or paid inference. Export partial evidence
 and removal proof for original review; known direct finalizer absence and task/
 capability incompleteness are unchanged.
+
+### r3 actual connectivity and event-route refusal — developer/1
+
+[Actual partial result](../../../../probes/TASK-027/observation-r3-results.md).
+OnepinnedNative; bothnormalGEThealth1 succeed, confirm-theme1. Then actualbounded
+POST /api/event_logging/v2/batch404 ->fixturefailstop. Eval/policy/head/MAIN/TITLE0,
+CoreCLI/history0; no channelpayload/modelresponse. Export0/removed/forcedprivate
+cleanuptrue. R3scope consumed/no retry; prior3bundles/product837/wheel80d3 unchanged.
+No eligibility/delivery/history/normalexit/finalizer acceptance. Source-only
+eventhandling assessment before anymatrixchange; originalreview actualpartial
+and exactpreflight/newmanager scope required for further Native.
+
+### r3 actual partial observation — reviewer/1
+
+[Independent evidence/cleanup/hashes](../../../../probes/TASK-027/observation-review/failed-telemetry.json):
+actualClaudeexec1; both exacthealthGETs1; one confirm-theme action/screenhash
+verified; CoreCLI/history0 and MAIN/TITLE0. Exact recorded POST
+/api/event_logging/v2/batch gets404 unexpected_post, then existingfailstop.
+Trace verifies SIGKILLgroup/native death; forcedcleanuptrue/export0/rmforce0.
+No development/MCPconsent, eligibility/delivery/history/normalexit acceptance.
+Scopeconsumed. Preserve bundle; source-only finite eventlogging mock/disposition
+assessment before any matrixchange, with no telemetrydisable/internalbypass.
+Exactreview/refreeze/NEWmanager scope before furtherNative.
