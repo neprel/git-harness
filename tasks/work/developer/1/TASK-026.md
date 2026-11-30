@@ -1048,3 +1048,13 @@ assistant/fullcodecclaim. Knownauxnegative1; MainPOST rejected validationfailed,
 positiveMain0. RejectedbodyshapeNOTretained/exactcauseUNVERIFIED. EarlyRuntimeError/
 forced-9/export0/rm0/absenceverified/5.004968s. Originalactualreview requested;
 noNative/retry/guardrelaxation. Full026incomplete/015held/018open.
+
+### Main rejection diagnostic prepared — developer/1, 2026-11-30
+
+[Preparation](../../../../probes/TASK-026/request-preparation.md)/exactpreflight:
+fixed rejectionstage/reason +bounded content-free structure/seedpresence/count/
+length/hash, no rawtext/auth/unknown keys. Existing positivepredicate/candidate/
+classifier/setup ASTidentical; contextaddition still400/refused/Main0. Input/
+controlledscope/audit/API/cleanup unchanged.11Mac+11privateLinux/Ruff/importPASS,
+Native0/nobinarycopy/prepcontainergone. Manifest6fc5f0b1/147inputs/all143prior/
+73raw intact. Exactoriginalreview/newmanagerONEscope next/noNativeyet.

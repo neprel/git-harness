@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT Main request DIAGNOSTIC PREPARATION — 2026-11-30
+
+Per managerrequest addboundedcontent-free rejectionstage/reason/structure/seed
+presence-count/length/hash, NOpositivepredicate relaxation/rawtext/privatekeys.
+request_fixture+request_probe/preflight/preparation ready,11Mac+11privateLinux/
+Ruff/importPASS, Native0/nobinarycopy/prepcontainergone. Manifest6fc5f0b1...6772d6b/
+147inputs/all143prior/73raw/rootownerfiles intact. Positivevalidator/candidate/
+classifier/setup ASTidentical. Needoriginalexactreview thenmanagerONEscope/fresh
+request-result; NOcurrentNative/retry. Lastactual70dede0 verifiedSessionStartSID/
+userSQLiteonly butMainvalidationfailed/unobservedbodyshape/noStop/API/reply/End.
+026incomplete/015held/018open.
+
 ## CURRENT actual controlled Enter / SessionStart — 2026-11-30
 
 ONEdd399e47consumed: readback-result7raw+hashledger/readback-results.md. Functional1/
