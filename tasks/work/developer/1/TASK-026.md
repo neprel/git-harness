@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT local settings final QA / three Native layouts ready — developer/1
+
+Source8300949a accepted96bb3620.3025Mac89.86%/3025Linux90.00%, Ruff271,
+exact108wheel-sdist/import/29isolateddistribution PASS. Wheel72241e3f in
+/tmp/task026-local-settings-dist. QAec898d2c/nativecase1f0d7c8d inputsfrozen;
+Native0/QAremoved. Three intentional regular/nested1/nested2 cases ONEeach45-60-85
+under9b39973a, no retry; HOMEexact/userstatus/localfile/currentsession required.
+No defaultpublicCONFIGcap acceptance/terminalfallback/End/full026 claim. Execute
+regular next, then independent distinctnested layouts onlyafter useful result.
+
+
 ## CURRENT local session settings implemented / QA ongoing — developer/1
 
 Product8300949a local .agents override +original delegate; HOME neverwritten.
