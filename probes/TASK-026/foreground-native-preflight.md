@@ -2,7 +2,7 @@
 
 Source9b52b349 accepted e739754e; CONFIGURE-only fa04f40f accepted a6686bba. Final
 3038Mac/Linux+109exactpackage/29distribution+corrected publicCONFIG3layouts/prime
-Native0 accepted outputs are source-bound. Native wheelc278f868/image456eb1ba/
+Native0 outputs are source-bound. Native wheelc278f868/image456eb1ba/
 artifact30fad8ef unchanged. No source-bound permission acknowledgment gate under
 9b39973a. ONE fresh foreground-native-result; no automatic retry or resend.
 

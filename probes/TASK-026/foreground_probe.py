@@ -613,7 +613,9 @@ def completed_lifecycle(report):
 
 
 def frozen_manifest(workspace):
-    manifest = json.loads(Path(__file__).with_name("foreground-native-manifest.json").read_text())
+    manifest = json.loads(
+        Path(__file__).with_name("foreground-native-corrected-manifest.json").read_text()
+    )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((workspace / name).read_bytes()).hexdigest() == digest, name
     return manifest
