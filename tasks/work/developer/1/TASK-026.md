@@ -444,3 +444,13 @@ MAIN0..1/discovery0..1/known negative0..1/conditional read-only metadata0..1, sa
 45/60/85s/audit/privateDNS/cleanup/export limits. No guess, guard relaxation,
 retry, extra native, host/account/paid/outside call or support claim. Actual
 qualified result returns to original reviewer before any next scope.
+
+### Actual setup-order case — developer/1, 2026-11-30
+
+ONE73a2a4f5 executed: functional1/auditPASS/offlinereplayPASS; TUI49/birth...5484.46,
+themeEnteronly thenunrecognizedTermscheckboxcontrol. Stagewaiting_composer/45s
+bound, noerror/cursor/prompt/EOF/provider/hookID/API/historysnapshot (notDBabsence).
+Forced-9/export0/rm0/absenceverified. [Qualified actual findings](../../../../probes/TASK-026/setup-results.md)
++immutable6raw/hashledger. ScopeCONSUMED/noNative/retry. Sourceonly actualnormal
+checkbox/continuation controls next; no guessedhiddenUI/options/consentbypass.
+Priorfailurecauseunknown; oldbindings/raw/ownerfilespreserved. Originalreview next.

@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT actual setup-order FAILED — 2026-11-30
+
+ONE73a2a4f5 consumed; setup-result/6raw+hashes, setup-results.md. Functional1/
+auditPASS/offlinereplayPASS; TUI49/birth...5484.46/themeEnterONLY thenTermsOfService
+DataUse selected >[x]YesIagree.../footerenterToggle. NotreviewedplainAccept selector.
+Stagewaiting_composer45s/noexception/no cursordiagnostic/seed/provider/hookID/API/
+historycollector (notDBabsenceclaim). Forcedkill-9/export0/rm0/absenceverified.
+No retry/currentNativeauthority. Needoriginalreviewactualfailure; continueSOURCE
+actualcheckbox/normalcontinuation controls, no unobservedContinue/choiceguess/
+preseed/bypass/globalguardrelax. Old4c47971causeunknown; correctionprovedtheme
+consentbeforeunknownframe withoutcursor, notdiagnosis. Alloldraw/source/ownerfiles
+preserved, full026incomplete/015wait/018open/no repeatedbootstrap.
+
 ## CURRENT setup-order PREPARATION — 2026-11-30
 
 Sourceonly managerauthorized4c47971 correction prepared; setup_probe/preflight/
