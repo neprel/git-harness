@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest actualtmux84432aa2/source06ed1abf accepted narrowly:
+configured-tmux-corrected-results.md.508sourcehashes/9rawledger7bc952cd/full236030
+audit/absencePASS9.134136s. ActualNative67 distinctfromclient82/currentCore/API/
+Main2/exactdraft/lateridleStop verified. RawDBabsent/codec4+2prefixrows controller
+facts only; initial110bcdc1 preNativefailure3rawbytes preserved. Correctedloader
+508inputs independentlyPASS/Native0. Nestedconfig/normalexit/fallback/full026/caps
+remainopen. Existing9b39973a applies/no additionalgate.
+
 Latest corrected draftactuala35ba2db/source44ac9f11 narrowly accepted:
 configured-draft-corrected-results.md.503inputs/9rawledgerb0d9b7a3/full193165audit/
 absencePASS8.451825s; exactdraft before/after/APIaccepted/Main2/no draftrequest/

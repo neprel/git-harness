@@ -3619,3 +3619,14 @@ same69+CID/fullyIdle/no continuation. Privateoracle retains modal/paste/exactcur
 unique matching row;2independenttestsPASS. RawDBabsent/codec4+2prefixrows controller
 facts qualified. Old46de0286 unchanged; reviewerNative0. Tmux/nestedconfig/exit/
 full026/caps stillopen; ordinary9b39973a/no addedgate.
+
+
+### Actual Native tmux configured API accepted narrowly — reviewer/1
+
+Exact84432aa2/source06ed1abf [review](../../../../probes/TASK-026/configured-tmux-corrected-results.md):
+508committedsourcehashes/9rawledger7bc952cd/full236030audit+completion/export0/rm0/
+absencePASS9.134136s. ActualNativepane67/birth/exe/paneenv/cwd distinctfromclient82;
+currentCore/differentHOME API/Main2/draftrequest0/reject0/exactdraft/lateridleStop
+verified. RawDBabsent/codec4+2prefixrows controllerfacts qualified. Initial110bcdc1
+3rawbytes/absence preserved; correctedloader508inputs offlinePASS. ReviewerNative0.
+No terminalfallback/normalexit/nestedconfig/full026/caps acceptance;9b39973a/no newgate.
