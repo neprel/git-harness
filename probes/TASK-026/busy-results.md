@@ -55,3 +55,37 @@ adapter integration and native title mock preparation can continue in approved
 scope. Official statusline source lead for current-ID/activity is separate,
 not pinned runtime proof. TASK-026 incomplete/TASK-015held/TASK-018open; root
 owner LICENSE/AGENTS edits are untouched.
+
+## Independent actual-result review — reviewer/1
+
+Qualified4770140b evidence accepted; whole probeFAIL1 and no busy API claim.
+Independent161 retained raw ledger hashes intact; full199,720byte address-audit/
+completion PASS, normal controller1/freshreport/newline/below16MiB. Export0/remove0
+and independent inspect confirm c8884955...bc15f9 absent;7.615843s. ReviewerNative0.
+
+Actual49/birth1796048806.98/verifiedSessionStart UUID agree. One controlled seed
+submitted, Main1 request held, no second Main/Stop/API/draft paste. Real retained
+busy footer is esc-to-cancel; inherited idle candidate still excludes it. This
+is a diagnostic-layout obstacle, not native API rejection. Accepted Main request
+count is not a completed assistant turn. No product101 decoded witness or queue/
+draft/Unicode delivery result is established.
+
+Two accepted negative requests carry first marker; third exact847byte knownroute
+hits that bucket's2cap before total4. RuntimeError/forced-9 remains. Retained
+redacted errorreport/conversation_title lines explicitly associate title generation
+failure with fixture400. This supports a bounded normal title-response candidate
+in this case; do not rewrite prior unknown-purpose records or call arbitrary
+auxiliary requests titles. No cap increase or replay follows automatically.
+
+Final history_error_type HistoryConflict is verified, but no precise product
+reason or failed-snapshot row metadata survived. The removed raw DB cannot be
+reconstructed from these records. No schema/identity/101-cause inference. A future
+meaningful gate should retain content-free product conflict detail plus independent
+row facts on failure, without opaque body export or a diagnostics framework.
+
+Manager simplifies successor to one native API while firstMain is genuinely held,
+with no keyboard/draft predicate prerequisite. Partial draft stays separate. Same
+Unicode/productcodec/history/prefix/admission-vs-completion objectives and exact
+bounded fixed local auxiliary response need focused review/new scope. No Native
+retry, random route response, service, public capability or whole026acceptance.
+Prior idle receipt/receiving-turn qualification remains intact;026incomplete.

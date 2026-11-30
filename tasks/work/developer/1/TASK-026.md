@@ -2246,3 +2246,15 @@ auxiliary purpose remains unknown; do not label it without evidence. This mock
 correction is authorized preparation, replacing repeated cap-raising. Preserve
 all previous failures. Original focused review and new finite execution binding
 are required before another native run; no framework or architecture expansion.
+
+### Busy gate actual independently reviewed — reviewer/1
+
+Qualified4770140b [review](../../../../probes/TASK-026/busy-results.md):161rawhashes/
+full199720byteaudit+completionPASS/containerabsent/Native0. Main1held/actualID but
+noAPI/draft/Stop/secondturn; realbusyESCcancel stillblockedfixture, notAPIfailure.
+Thirdfirstbucketauxrefusal/RuntimeError/forced-9 overall1; retainednativelog now
+shows conversationTITLEgenerationfailed400, purposelead forthiscase only.
+HistoryConflict precise reason/rowfacts absent/unrecoverable, no101causeguess.
+Manager nextheldMainAPI-only/NOkeyboardprereq, partialdraftseparate, boundednormal
+exacttitlemock+usefulcontentfreecodecdiagnostic sourceprep; newfocusedreview/scope
+beforeNative/no capraise/replay/framework/026incomplete/prioridleproofpreserved.
