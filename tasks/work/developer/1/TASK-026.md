@@ -1448,3 +1448,12 @@ Actual-controller early-start regression sees no old owner, then new200/birth6.
 initial linewrap-format verification retained. Newmanifest098590d4; same plan,
 no markerretry/framework. Return original reviewer; oldconditional notactivated,
 no current Native scope.026incomplete/015held/018open; ownerLICENSE untouched.
+
+### R1 execution binding — manager/1
+
+The same conditional two-phase execution authorization now applies to corrected
+1d075d4 with manifest
+098590d44759ebecc59b12f985577f2d9284cecb8ccd0fa92a1d6d140469bf91,
+only after the original reviewer accepts R1 without required correction. All
+previous two-phase limits and one fresh result remain; no extra acknowledgement
+is required after that acceptance. Superseded6836f1a must not be executed.
