@@ -1,16 +1,16 @@
 # TASK-027 one ordinary-TUI observation preflight
 
-CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. Two initial capsules failed before
-Native; r2 stopped at connectivity, r3 at an event POST and r4 at normal onboarding
-after successful health/event responses. All five scopes are consumed. New
-manager authorization is required after exact review of the renderer-only echo
-correction. This is observation, not task acceptance.
+CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. Six prior scopes are consumed:
+two pre-Native failures, connectivity/event/onboarding stops, then r5 ordinary
+consent progress followed by settings-route refusal before Core/model work.
+New manager authorization is required after exact review of the coherent normal
+settings/optional metrics correction. This is observation, not task acceptance.
 
 ## Frozen inputs
 
 - Accepted product837f819/source reviewb0f3b4d;95 runtime files equal Git/wheel.
 - [Manifest](observation-manifest.json) SHA256
-  `69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f`:
+  `be6d30b9316fae79be7aee18b38931c398a1dc8ca1765bbb07fa305f43f22d5d`:
   20source/support/check/data hashes and all95 runtime hashes.
 - Wheel `works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl`, SHA256
   `80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415`.
@@ -33,6 +33,9 @@ mode starts no container/client. Root owner LICENSE/AGENTS.md are untouched.
 | Busy |Hold MAIN at most20s; actual Core busy check/DEFERRED message; no second MAIN or queue admission claim |
 | Rollout |4normal POST `/api/eval/sdk-zAZezfDKGoZuXXKe` |
 | Policy |4normal GET `/api/claude_code/policy_limits` |
+| Remote settings |1GET API `/api/claude_code/settings`, known normal404{} absence |
+| Optional metrics status |0..1GET API `/api/claude_code/organizations/metrics_enabled`, fixed Boolean true |
+| Optional metrics POST |0..2POST API `/api/claude_code/metrics`, fixed200{}; bounded opaque read/discard |
 | Events |16POST api.anthropic.com `/api/event_logging/v2/batch`, fixed200{};1MiB complete read/discard, no body retention |
 | API connectivity |1GET api.anthropic.com `/api/hello`, fixed200 |
 | OAuth-origin connectivity |1GET platform.claude.com `/v1/oauth/hello`, fixed200 |
@@ -93,7 +96,16 @@ Hook/trace timestamps are NOT receipt authority.0workers do not prove automatic
 cleanup; manual sync/forced fixture cleanup never becomes a finalizer pass.
 Normal exit alone is not TASK-027 acceptance. Direct cleanup remains open.
 
-## Current renderer-only correction
+## Current coherent bootstrap correction
+
+[Source/exact matrix/checks](observation-bootstrap-preflight-results.md): normal
+settings404 known-negative with cap1/hour poll; optional source-known metrics
+GET Boolean true0..1 and POST200{}0..2, no flags/cache/grant/opt-out injection.
+Both opaque POST routes retain1MiB complete read/discard and no body/auth log.
+Wrong host/path/query/method/exhaustion reject.55Mac+55exactLinux checks pass.
+All prior six bundles unchanged; no Native/model preparation call.
+
+## Earlier renderer-only correction
 
 [Qualified replay and checks](observation-renderer-preflight-results.md): clear
 echo only on the output-only cat TTY, save final current-frame evidence, preserve
@@ -171,7 +183,7 @@ Freeze again only before review. Any changed input invalidates reviewed scope.
 **Proposed command AFTER original review and separate manager authorization:**
 
 ```sh
-uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha 69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f --destination observation-native-result-r5
+uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha be6d30b9316fae79be7aee18b38931c398a1dc8ca1765bbb07fa305f43f22d5d --destination observation-native-result-r6
 ```
 
 NOT RUN. Always export partial evidence and remove the private container. Actual

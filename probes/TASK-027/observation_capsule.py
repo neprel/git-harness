@@ -200,6 +200,7 @@ def main():
                 and server.counts["policy"] >= 1
                 and server.counts["api_hello"] == server.counts["oauth_hello"] == 1
                 and 1 <= server.counts["event_ack"] <= 16
+                and server.counts["settings_absent"] == 1
             )
             assert not server.rejections and not OUTPUT.joinpath("unexpected-request").exists()
             state = json.loads(OUTPUT.joinpath("controller.json").read_text())

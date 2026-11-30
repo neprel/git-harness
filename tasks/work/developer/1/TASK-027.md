@@ -795,3 +795,15 @@ Additional source-only chain in metrics-assessment.md: Mnexport->initializeTelem
 remote-settings settlement then once-onlyR. This supports coherentpotential
 metrics disposition after knownsettingsresponse, notactualmetrics traffic.
 Native0; no matriximplementation/execution scope.
+
+### Coherent bootstrap exact preflight — developer/1
+
+[Source/matrix/checks](../../../../probes/TASK-027/observation-bootstrap-preflight-results.md).
+Manager preparation scope: normalAPIsettings404 knownnegative cap1/hourpoll,
+optionalmetricsBooleantrueGET0..1/opaquePOST200{}0..2 perguardednativeinitializer.
+No settingsgrant/cache/flags/optout/accountchange; metricsnotobservedr5. Opaque
+1MiB/read-discard; wronghost/path/query/method/exhaustion rejects.55Mac+55exact
+Linuxfakes/Ruff pass/Native0/allremoved;6priorbundles/product837/wheel80d3 unchanged.
+20input manifestbe6d30b9316fae79be7aee18b38931c398a1dc8ca1765bbb07fa305f43f22d5d.
+Return originalexactreview before NEWmanagerONEscope/freshr6. No Native retry,
+completeddevtransition/eligibility/delivery/history/finalizer/task acceptance.

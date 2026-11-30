@@ -17,6 +17,9 @@ from tests.support.offline_provider import Handler, OfflineProvider, Step
 ROOT = Path("/tmp/task027-observation")
 AUTH_HOST = "platform.claude.com"
 EVENT_PATH = "/api/event_logging/v2/batch"
+SETTINGS_PATH = "/api/claude_code/settings"
+METRICS_ENABLED_PATH = "/api/claude_code/organizations/metrics_enabled"
+METRICS_PATH = "/api/claude_code/metrics"
 HEALTH = {(HOST, "/api/hello"): "api_hello", (AUTH_HOST, "/v1/oauth/hello"): "oauth_hello"}
 TARGET = ROOT / "work/selected/channel.json"
 SID = "27000000-0000-4000-8000-000000000001"
@@ -32,6 +35,9 @@ LIMITS = {
     "api_hello": 1,
     "oauth_hello": 1,
     "event_ack": 16,
+    "settings_absent": 1,
+    "metrics_enabled": 1,
+    "metrics_ack": 2,
     "main": 1,
     "title": 1,
 }
@@ -133,6 +139,20 @@ class Normal(Handler):
                 return self.reject(429, "health_bound")
         if self.headers.get("Host") != HOST:
             return self.reject(404, "unexpected_get_host")
+        if self.path == SETTINGS_PATH:
+            try:
+                self.record("settings_absent")
+                # Source-supported ordinary absence, with the same HTTP status
+                # observed in r5; no remote setting or grant is synthesized.
+                return self.json({}, status=404)
+            except ValueError:
+                return self.reject(429, "settings_bound")
+        if self.path == METRICS_ENABLED_PATH:
+            try:
+                self.record("metrics_enabled")
+                return self.json({"metrics_logging_enabled": True})
+            except ValueError:
+                return self.reject(429, "metrics_enabled_bound")
         if self.path != POLICY:
             return self.reject(404, "unexpected_get")
         try:
@@ -144,7 +164,8 @@ class Normal(Handler):
     def do_POST(self):
         if self.headers.get("Host") != HOST:
             return self.reject(400, "unexpected_host")
-        if self.path == EVENT_PATH:
+        if self.path in {EVENT_PATH, METRICS_PATH}:
+            kind = "event_ack" if self.path == EVENT_PATH else "metrics_ack"
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if (
@@ -157,12 +178,12 @@ class Normal(Handler):
                 # Native transport accepts 200{}; discard bounded opaque event
                 # data without capture or a duplicate ingest schema.
             except (ValueError, TypeError, TimeoutError, OSError):
-                return self.reject(400, "unexpected_event_body")
+                return self.reject(400, "unexpected_ack_body")
             try:
-                self.record("event_ack")
+                self.record(kind)
                 return self.json({})
             except ValueError:
-                return self.reject(429, "event_bound")
+                return self.reject(429, kind + "_bound")
         if self.path != EVAL:
             if self.path != self.server.wire["path"]:
                 return self.reject(404, "unexpected_post")

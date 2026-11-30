@@ -2,6 +2,22 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 PREPARATIONONLY coherentbootstrap matrixdone: exactAPI settingsGET404{}
+knownnegative<=1 (hourpollverified/no retry/no settingsgrant/cache), optional
+metrics_enabledGETBooleantrue0..1 +metricsPOST200{}0..2 pernormalinitializer/native
+GU/customer/trust/auth/principalguards. No flags/optout/profilechange toforce
+metrics; notobservedr5. Opaque1MiBpositiveCL/complete read-discard/no body/authlog,
+unknownhost/path/query/method/exhaustion rejects.55Mac+55exactLinuxfakes/Ruff
+pass/Native0/allremoved;43settings-onlycohorts preserved. New20inputmanifest
+be6d30b9316fae79be7aee18b38931c398a1dc8ca1765bbb07fa305f43f22d5d;
+see probes/TASK-027/observation-bootstrap-preflight-results.md. Product837/
+wheel80d3/95runtime/6oldbundles unchanged. Returnexactoriginalreview then NEW
+managerONEscope/freshr6; no Nativeallowednow. Actualr5 normaldevtransitionnot
+completed/despite9actions/CLI-model0. Directfinalizerabsent/taskincomplete;
+rootLICENSE/AGENTS ownerchanges untouched.
+
+## Earlier r5 actual observation (historical)
+
 TASK027 r5authorized356c507/69cb590f Native1 completed9freshnormalactions incl
 privatekey/workspace/THISMCP/devnumeric1ONCE; health1each/policy1/eval1. Then
 actualGET/api/claude_code/settings404 failstop whiledevtransitionwait; CLI/history/
