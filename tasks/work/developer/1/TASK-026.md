@@ -1544,3 +1544,13 @@ phaseaudit/zeroprovider still gates stoppedmerge+configuredlaunch/R1fixpreserved
 Only freshdirname docs differ from Linux-tested prep; code/tests identical.
 No requiredcorrection; new exactmanager finite scope/freshinitialized-sidecar-exit-
 result required, oldfailurepreserved/026incomplete/no productedit.
+
+### Follow the observed normal exit confirmation — manager/1
+
+Current initialize result shows 'press ctrl+d again to exit' after the first
+Ctrl+D. Support this normal two-step exit: on that exact footer in the same
+disposable native process, send one second Ctrl+D and require actual exit0.
+This is confirmation of the requested exit, not an inference or delivery retry.
+No additional source archaeology or per-key approval process is needed. Prepare
+the focused correction for original review; preserve the original failed
+initialization. No sidecar capability conclusion or native replay yet.
