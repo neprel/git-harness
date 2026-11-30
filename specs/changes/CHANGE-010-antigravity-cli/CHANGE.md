@@ -228,3 +228,35 @@ this change are historical snapshots; accepted TASK-027 remains authoritative
 for current Claude Channels support. Current feature documents plus this approved
 supplement govern development until independent completion/synchronization.
 No product/native changes or new specification requirements in this review.
+
+## Proposed verification refinement — owner decision pending
+
+Owner questioned the need for twenty native source/destination runs because all
+adapters integrate through the same portable history. Manager proposes the
+following replacement of pairwise native routing acceptance. This refinement is
+NOT approved by the earlier Antigravity implementation approval; existing route
+requirements stay effective until owner decides. No code/test gate is changed.
+
+- Keep all20ordered combinations as synthetic actual-Core/adapter tests, checking
+  selected source/destination, context/provenance, direction, projection/no-op/
+  duplicate prevention and failures. Use current owning codecs with synthetic
+  native files, not twenty unrelated fake converters.
+- Verify each of the five adapters exports to the common event model and imports
+  from it; its native receiving oracle must load prior context, complete a fixed
+  mocked turn and export the resulting suffix correctly. Reuse accepted current
+  evidence where it already proves those requirements; no automatic replay.
+- Verify one native end-to-end cycle through all five harnesses and back to the
+  initial harness: canonical prefix/content/provenance, documented losses, new
+  turns, recovery/no-op and no duplicates. This is one sequence of five directed
+  switches, not evidence that all20native pairs were run.
+- Preserve component requirements for event types/tools/images/compaction,
+  lifecycle, nested layout, cleanup and transaction faults. Run them at the
+  appropriate portable or native boundary; no queue/nested/hosted gate is waived.
+  Add another native pair only for a concrete unresolved integration issue.
+
+If approved, update FEATURE-005 R6, FEATURE-011 R7, TASK-015 and relevant native
+acceptance mappings/CI gates consistently. Native mappings must name the actual
+per-adapter/cycle proof; never relabel a single cycle as twenty pairwise passes.
+No new runtime interface/dependency/framework, session feature or paid inference.
+Antigravity TASK-026 remains the current implementation priority regardless of
+this verification decision; no route run is authorized by the proposal.
