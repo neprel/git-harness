@@ -14,6 +14,14 @@ Use history/ beside the configured registration file. UTF-8 JSONL, LF, determini
 
 ## R3 - Portable event model
 
+Model selection and model configuration are not part of portable history.
+Transfer conversation content needed to continue the context. The user selects
+the receiving harness's model at launch, independently of the source harness
+or previous model. Import must not restore or override that selection. Any
+model fields required by a native receiving format are adapter-local runtime
+initialization from that receiving launch, not portable events or source
+configuration carried between harnesses.
+
 Adopt the upstream validated event model where practical; define and document a versioned serialization mapping before implementation. At minimum preserve ordered user/assistant text, linked completed tool calls and results, supported images and compatible compaction summaries. Each record has stable canonical event identity and source provenance (harness, native session, native event identity or validated cursor). Preserve repeated identical text as separate events. Do not migrate private/signed reasoning, auth stores, pending approvals, shell state, caches or runtime configuration. Record omitted/transformed event counts and reasons without content. Preserve source files for unsupported content. Do not claim lossless migration.
 
 ## R4 - Index and transaction

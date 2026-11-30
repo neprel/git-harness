@@ -78,6 +78,13 @@ named send_message with an external control interface.
 
 ## R4 - History and native continuation
 
+Honor the user's model selection for the receiving `agy` launch. Do not add
+model selection/configuration to portable history or restore the source model.
+If native executor metadata requires model fields, initialize them locally
+from the receiving launch's selected model. A previous receiving conversation
+may not override a changed launch selection. No artificial model turn is a
+product prerequisite for importing context.
+
 Implement read_history/write_history using FEATURE-005's portable model,
 transactions, provenance, loss counters, prefix/cursor validation and captured
 opaque context. Adapt applicable session-migrate source/ideas with notices; no

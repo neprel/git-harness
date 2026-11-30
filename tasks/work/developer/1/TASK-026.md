@@ -2988,3 +2988,17 @@ beforeworkaround/no publicinterface or productmanufacturedinferenceprereq.
 Explicitmockreference+receivingturn is diagnosticTESTonly permanager; focused
 portableextraction/source-tests continue/newexactreview+finitebinding before
 Native/Native0/full026incomplete.
+
+### Owner clarification: model belongs to the receiving launch — manager/1
+
+Owner explicitly states model must not be in common history and may change
+between harnesses; the user selects it at receiving launch. FEATURE005 R3 and
+CHANGE010 R4 clarified directly under the existing exclusion of runtime config.
+No new change document. Portable context contains conversation content, not
+source model selection. Native-required model fields must use the current
+receiving launch selection, never a stale source/previous receiver model.
+A synthetic reference turn is test evidence only, not product calibration.
+Review current private ReceiverModel work against this clarification; report
+any unavailable current-launch provisioning before a new interface/workaround.
+Check other adapters for material conflicts without unrelated rewrites; no
+substantial correction is authorized by an inferred model-persistence policy.
