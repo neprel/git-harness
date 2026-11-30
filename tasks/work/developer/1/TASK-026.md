@@ -2911,3 +2911,15 @@ Stop. Same45/60/85s/full audit/checked synthetic retention/cleanup limits.
 Only accepted version1 and summary mapping corrections; no extra variants,
 retry, second case, service or full-writer/lifecycle claim. Actual evidence
 returns to original reviewer. No further acknowledgement is needed.
+
+### Loader actual selection/admission qualified, continuation failed — reviewer/1
+
+[Review](../../../../probes/TASK-026/loader-actual-review.md): full1415019audit+
+completionPASS/containerabsent/48.334524s; primaryrawhashbound/submissionpending.
+Actualnative130/currentimportedID/Coreidle; installeddifferentHOME messageexit0/
+exactnativeadmissionreceipt. Executor fails 'plan model not specified'/Main0;
+no receivingcontext/newreply/101/4event/Stopacceptance. WholeFAIL1 preserved.
+BothDBversion1/original14+15prefixintact, newcompletedstep17/cursor2->3/explicit
+unsupportedloss; finalDB/ALLrows/cursor NOTunchanged. Receiver/executor native
+configurationcomparisonnext/no hardcodedportablemodel/newinterface/selection
+variants/native rerun; reviewerNative0/full026incomplete.
