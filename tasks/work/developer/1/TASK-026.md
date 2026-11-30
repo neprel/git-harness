@@ -1806,3 +1806,14 @@ bounded4096/redactactualenvsecretVALUES, successfulmetadata remains shape/hash;
 error preventsAPIqualifier evenexit0/R1kept. Syntheticprotocoltest notactualcause.
 No scopeexpansion/correction; managerconditionalONEscope nowapplies directly/
 freshown-server-error-result/noextraack/no retry/originalactualreviewnext.
+
+### Useful native-error actual independently verified — reviewer/1
+
+[Review](../../../../probes/TASK-026/own-server-error-review.md):129rawhashes/full
+122504byteaudit+completionPASS/containerabsent/Native0. Current49birth/UUID/
+owned34157 one metadataexit1/stdout135/error reading server preface:EOF, no
+outputbound/timeout. Usefulerrorretained; connectionsetupfailure only, no token/
+CSRF/method/support/absencecause proven. Main1/nativeUSERassistant verified;
+duplicateauxcaprefusal/forced-9 remains overall1. Next minimum client/server
+transport-config sourcecheck permanager, no guessedalternatives/native/retry/
+newservice.026incomplete/015held/018open/history/priorfindingspreserved.
