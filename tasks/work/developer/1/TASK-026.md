@@ -278,3 +278,17 @@ normalcurrentconsent, optionalmetadata<=1 onlyverifiedliveStop nativecontext/
 parentlistener. Sameaudit/loopbackDNS/privateimage456/finitebounds/cleanup.
 Actualfirstuse-model-hook-context-history unverified; no control/import/support
 claim/Native byreviewer. Separate managerONEscope required/no automaticretry.
+
+### Single first-use context observation — manager/1, 2026-11-30
+
+Reviewer accepts exact3124af8/591f8b4 preflight,22independent checks and manifest
+b860039e1944a49f2e8bd155b5c5f93149fc989ceefa208b59f2e8b7b4999da2/111inputs.
+Authorize ONE fresh context-result execution with verified1.5.20 binary30fad8ef
+and reviewed private456Linux ARM image/source. One ordinary interactive TUI with
+fixed argv seed, at most one fixed Gemini MAIN reply and reviewed discovery
+request; at most one conditional read-only metadata command from verified live
+Stop context/ID/parent listener. No send/new conversation/API guessing/account/
+headless replacement or paid/external traffic. Keep exact normal-consent, private
+DNS/audit/time/output/cleanup bounds. Preserve previous failures; export partial
+context/history/state/removal evidence for original reviewer. No retry or adapter/
+route/support claim is implied.
