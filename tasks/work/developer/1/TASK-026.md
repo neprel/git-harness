@@ -2481,3 +2481,19 @@ Fresh3filecandidate/originals+installedconfig/Core/idle->message1differentHOME/
 Main1priorcontext/title1/discovery1/read4/header101/prefix/Stop/statuspreserve,
 45/60/85/fullaudit/cleanup/no retry. Actualreturnsoriginalreviewer; noNative
 result/writer/recovery/reuse/lifecycle/full026acceptance inferred.
+
+### Diagnose native selection using useful synthetic evidence — manager/1
+
+Indexed result still has an empty native current ID; preserve failure and no
+Core/message success claim. First compare applicable MIT selection metadata
+semantics with current native filters/profile/workspace/source fields. Do not
+add speculative cache variants. If retained data cannot establish the missing
+field, prepare one minimal native-created synthetic reference conversation/
+normal resume observation and compare its actual DB/summary/protobuf to the
+constructor output. This is diagnostic importer work, not a new feature.
+
+Generated synthetic conversation/index bytes may be retained as fixtures after
+checking they contain no credentials or actual user data; do not suppress all
+useful metadata merely because it is native. Never export account/config/token
+values. No generic new recorder/framework. Original focused review precedes a
+new finite native execution binding. Continue approved product implementation.
