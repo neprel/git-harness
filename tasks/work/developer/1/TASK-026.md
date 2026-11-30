@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT foreground driver stops before Native at stale cap assertion — developer/1
+
+4f789275/3651f9c0 driverFAIL/execution_attempts0: installed109bytes/sitepackages
+verified, inheritedcapsEMPTY assert rejects acceptedCONFIGUREonly. Nativecopied
+DATAonly/Native0/SEND0/worker0/noaudit. Onlydriver.json/export1(noevidencedir)/
+remove0/absencePASS2.101236s. Preserve failure; correct privatecheck and execute
+samechecker in Native0 prep beforefreshcorrectedoutput. Product9b52b349/c278
+unchanged, actualnormalexit budget notconsumed/no newpermissiongate9b39973a.
+
+
 ## CURRENT public CONFIG passed / Native foreground exit case ready — developer/1
 
 Correctedcommand c3868e6e:91focused+actual installedCONFIG9calls/3layouts+prime3
