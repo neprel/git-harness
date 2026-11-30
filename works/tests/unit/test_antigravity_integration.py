@@ -346,3 +346,35 @@ def test_inactive_profile_guard_checks_empty_id_known_owner_and_unknown_lifetime
     monkeypatch.setattr(runtime, "process_alive", lambda identity: None)
     with pytest.raises(HistoryConflict, match="active or unknown"):
         runtime.require_inactive_profile(target, source.home)
+
+
+def test_current_native_model_follows_verified_callback_and_rejects_stale_model(source):
+    session = runtime.observe(
+        {**source.payload, "model": {"id": "first-model", "display_name": "first"}}
+    ).session
+    assert runtime.selected_model(session, 1) == "first-model"
+    source.callback[0] += 1
+    runtime.observe({**source.payload, "model": {"id": "second-model"}})
+    assert runtime.selected_model(session, 1) == "second-model"
+    source.callback[0] -= 1
+    assert runtime.observe({**source.payload, "model": {"id": "first-model"}}) is None
+    assert runtime.selected_model(session, 1) == "second-model"
+    source.callback[0] += 2
+    runtime.observe({**source.payload, "conversation_id": "", "session_id": ""})
+    with pytest.raises(HistoryConflict, match="changed"):
+        runtime.selected_model(session, 1)
+
+
+@pytest.mark.parametrize("model", [None, {}, {"id": ""}, {"id": {"opaque": "not an ID"}}])
+def test_current_model_is_not_guessed_when_native_status_omits_it(source, model):
+    session = runtime.observe({**source.payload, "model": model}).session
+    assert runtime.current(session, 1).status == Activity.IDLE
+    with pytest.raises(HistoryConflict, match="selected model is unavailable"):
+        runtime.selected_model(session, 1)
+
+
+def test_selected_model_is_unavailable_after_original_native_owner_ends(source):
+    session = runtime.observe({**source.payload, "model": {"id": "receiver-model"}}).session
+    source.alive[0] = False
+    with pytest.raises(HistoryConflict, match="owner is unavailable"):
+        runtime.selected_model(session, 1)

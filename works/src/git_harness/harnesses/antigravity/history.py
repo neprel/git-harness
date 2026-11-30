@@ -265,7 +265,56 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
     )
 
 
-def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, timestamp: str):
+@dataclass(frozen=True)
+class ReceiverModel:
+    plan_model: int
+    model_name: str
+
+
+def _model_config(model):
+    if (
+        not isinstance(model, ReceiverModel)
+        or type(model.plan_model) is not int
+        or not 0 < model.plan_model < 2**31
+        or not isinstance(model.model_name, str)
+        or not model.model_name
+    ):
+        raise HistoryConflict("Antigravity receiver model is unavailable or invalid")
+    return bytes_field(1, integer_field(1, model.plan_model) + text_field(28, model.model_name))
+
+
+def model_from_receiver(data, native_id, selected_model_id):
+    """Extract only the model pair from a complete owned receiver snapshot.
+
+    Caller verifies current origin/selected status ID before and after reading.
+    No default, catalog guess, execution ID or unrelated configuration is copied.
+    """
+    snapshot = decode(data, native_id)
+    copied = data[:18] + b"\x01\x01" + data[20:]
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.deserialize(copied)
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA query_only=ON")
+        if db.execute("SELECT count(*) FROM steps").fetchone()[0] != snapshot.cursor.record_count:
+            raise HistoryConflict("Antigravity receiver history is incomplete")
+        row = db.execute("SELECT data FROM executor_metadata ORDER BY idx DESC LIMIT 1").fetchone()
+    if row is None or not isinstance(row[0], bytes):
+        raise HistoryConflict("Antigravity receiver has no executor model")
+    config = fields(one(fields(row[0]), 10, 2))
+    planner = fields(one(config, 1, 2))
+    try:
+        model = ReceiverModel(one(planner, 1, 0), one(planner, 28, 2).decode("utf-8"))
+    except UnicodeError as error:
+        raise HistoryConflict("Antigravity receiver model name is invalid") from error
+    _model_config(model)
+    if model.model_name != selected_model_id:
+        raise HistoryConflict("Antigravity receiver model differs from current native selection")
+    return model
+
+
+def serialize_candidate(
+    events, native_id: str, trajectory_id: str, cwd: Path, timestamp: str, *, receiver_model=None
+):
     """Build bytes only. Native 1.5.20 import/resume is NOT verified by roundtrip.
 
     The caller must separately prove native admission, fresh exclusive publication,
@@ -330,6 +379,10 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
         db.execute("INSERT INTO trajectory_meta VALUES(?,?,4,17)", (trajectory_id, native_id))
         db.executemany("INSERT INTO steps VALUES(?,?,?,?,?,?,?,?,?,?,?)", rows)
         db.execute("INSERT INTO trajectory_metadata_blob VALUES('main',?)", (root_metadata,))
+        if receiver_model is not None:
+            # Fresh configuration only: no old execution identity, permissions or prompt.
+            metadata = bytes_field(10, _model_config(receiver_model))
+            db.execute("INSERT INTO executor_metadata VALUES(0,?)", (metadata,))
         # Native 1.5.20 rejects existing version-zero databases as uninitialized.
         # This fresh database uses its captured schema version; readers stay unchanged.
         db.execute("PRAGMA user_version=1")

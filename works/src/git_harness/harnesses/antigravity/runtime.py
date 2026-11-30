@@ -125,6 +125,7 @@ def observe(payload, timeout=1.0):
             if previous and previous["native_id"] == sid
             else uuid.uuid4().hex
         )
+        model_id = payload["model"].get("id") if isinstance(payload.get("model"), dict) else None
         value = {
             "version": 1,
             "native_id": sid,
@@ -135,6 +136,7 @@ def observe(payload, timeout=1.0):
             "generation": generation,
             "callback": list(stamp),
             "state": payload.get("agent_state"),
+            "model_id": model_id if isinstance(model_id, str) else None,
         }
         atomic_json(path, value)
     if not sid:
@@ -259,6 +261,21 @@ def current(session, timeout):
         "native current-ID observation",
         safe_queue=state in {"idle", "working"},
     )
+
+
+def selected_model(session, timeout):
+    """Read the selected ID from the same verified native status observation."""
+    budget = Budget(timeout)
+    path = Path(context(session)["view"])
+    view = _json(path)
+    if current(session, budget.remaining()).available is not True:
+        raise HistoryConflict("Antigravity current selected model owner is unavailable")
+    if view != _json(path):
+        raise HistoryConflict("Antigravity selected model changed during observation")
+    model = view.get("model_id")
+    if not isinstance(model, str) or not model:
+        raise HistoryConflict("Antigravity current selected model is unavailable")
+    return model
 
 
 def require_inactive_profile(target, home, owners=()):
