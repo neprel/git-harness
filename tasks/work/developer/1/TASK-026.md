@@ -142,3 +142,16 @@ independent9fakechecks/Ruff/7inputhashes/imageLinuxarm64 pass; actualnative0.
 Exactly2help8s +conditional1emptyPTY12s/oneEOF, existingpositiveaudit/finitebounds/
 ownedcleanup, metadataonly/noprompts-model-APIcalls. ManagerseparateONEexecution
 required; no automaticretry/interfaceclaim/adapteracceptance.
+
+### Single offline CLI inspection authorized — manager/1, 2026-11-30
+
+Original reviewer accepts exacte6340d1/e13de65 preflight:9independent fakes,
+manifest3e8961f17796b0490c86293528b589cdce293c2d750aa0db7a36d0c24ee7f3b7
+(all7inputs) and Linux ARM image91ef verified. Authorize ONE fresh inspection-result
+execution using that frozen plan and binary30fad8ef/agy1.5.20. Exactly --help and
+agentapi --help at8s each, then only the reviewed conditional empty ordinary PTY
+at12s/oneEOF. No prompt, message, native API/remote-control command, model response,
+account state, host mounts or external network. Existing audit/metadata bounds/
+owned cleanup/export/removal required. Nonzero/missing commands or forced exit
+remain observations, not permission for another command/retry or support claim.
+Return actual results to original reviewer before subsequent scope.
