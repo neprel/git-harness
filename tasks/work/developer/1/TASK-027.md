@@ -464,3 +464,15 @@ Native.17inputs/unchanged wheel95runtime verified; both failedbundle hashes
 preserved. Executor20Linux/audit/removal evidence inspected. ReviewerNative0.
 Fresh observation-native-result-r2 requires NEW manager single-run scope;
 allbounds unchanged, directfinalizer absent, task/capability/cleanup incomplete.
+
+### Corrected isolated-import single observation — manager/1, 2026-11-30
+
+Original reviewer accepts332ca91 one-line copied support-path correction; real -I
+old-fails/new-passes regression and20fakes verified. Both prior setup failures
+remain unchanged; neither launched Claude. Authorize ONE observation-native-result-r2
+using manifest12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4,
+unchanged837f819/wheel80d3c51. Keep the reviewed one ordinary explicit-opt-in TUI,
+one fixed MAIN, at most one known TITLE, bounded normal bootstrap, zero workers/
+timers and private Linux Docker scope. No automatic retry or extra native calls.
+Export partial actual evidence/removal proof and return to original reviewer;
+direct cleanup/task/capability acceptance is not implied.
