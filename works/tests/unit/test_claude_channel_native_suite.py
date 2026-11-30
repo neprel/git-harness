@@ -4,7 +4,6 @@ import copy
 import http.client
 import json
 import os
-import re
 import shutil
 import socket
 import ssl
@@ -29,9 +28,7 @@ REGISTRY_QUERY = urlencode(
 )
 
 
-TOOL_PATHS = tuple(
-    str(Path(tool).parent) for name in ("openssl", "tmux") if (tool := shutil.which(name))
-)
+TOOL_PATHS = tuple(str(Path(tool).parent) for name in ("openssl",) if (tool := shutil.which(name)))
 
 
 @pytest.fixture(autouse=True)
@@ -592,80 +589,96 @@ def test_unknown_or_untransitioned_dialog_never_gets_a_key_retry(tmp_path, monke
     assert writes == ([b"1"] if indexed else [])
 
 
-def test_output_renderer_query_replies_cannot_echo_into_current_frame(tmp_path):
-    tmux = shutil.which("tmux")
-    assert tmux
-    home = tmp_path / "renderer-home"
-    home.mkdir()
-    environment = {
-        "HOME": str(home),
-        "PATH": str(Path(tmux).parent) + os.pathsep + os.defpath,
-        "TERM": "xterm-256color",
-    }
-    renderer = controller.Renderer(environment)
+def test_output_renderer_query_replies_cannot_echo_into_current_frame(monkeypatch):
+    calls = []
+    attributes = [0, 0, 0, controller.termios.ECHO | controller.termios.ECHONL | 1, 0, 0, []]
+    original_open, original_close = os.open, os.close
+
+    def tmux(self, *args, **kwargs):
+        calls.append(("tmux", args, kwargs))
+        return "/private-renderer-tty\n" if args[0] == "display-message" else ""
+
+    def open_private(path, flags, *args, **kwargs):
+        if str(path) == "/private-renderer-tty":
+            calls.append(("open-tty", flags))
+            return 9001
+        if Path(path).name == "stream":
+            calls.append(("open-fifo", flags))
+            return 9002
+        return original_open(path, flags, *args, **kwargs)
+
+    def close_private(fd):
+        if fd in (9001, 9002):
+            calls.append(("close", fd))
+        else:
+            original_close(fd)
+
+    def get_attributes(fd):
+        assert fd == 9001
+        return attributes.copy()
+
+    def set_attributes(fd, when, value):
+        assert fd == 9001 and when == controller.termios.TCSANOW
+        assert value[3] == 1
+        assert value[:3] == attributes[:3] and value[4:] == attributes[4:]
+        calls.append(("echo-disabled", fd))
+
+    monkeypatch.setattr(controller.Renderer, "tmux", tmux)
+    monkeypatch.setattr(os, "open", open_private)
+    monkeypatch.setattr(os, "close", close_private)
+    monkeypatch.setattr(controller.termios, "tcgetattr", get_attributes)
+    monkeypatch.setattr(controller.termios, "tcsetattr", set_attributes)
+    renderer = controller.Renderer({"PATH": "/no-tools"})
     try:
-        renderer.feed(b"\x1b[2J\x1b[HBEFORE QUERY\r\n\x1b[>0q\x1b[c")
-        time.sleep(0.1)
-        first = renderer.capture()
-        assert "BEFORE QUERY" in first
-        assert "tmux" not in first and "^[" not in first
-        renderer.feed("\x1b[2J\x1b[HDo you want to use this API key?\r\n Yes\r\n❯No\r\n".encode())
-        time.sleep(0.1)
-        second = renderer.capture()
-        assert "DoyouwanttousethisAPIkey?" in "".join(second.split())
-        assert "❯No" in second and "BEFORE QUERY" not in second
+        assert renderer.writer == 9002
+        assert calls.index(("echo-disabled", 9001)) < calls.index(
+            ("open-fifo", os.O_WRONLY | os.O_NONBLOCK)
+        )
+        assert ("close", 9001) in calls
+        assert calls[0][1][-1].startswith("exec /bin/cat ")
     finally:
         renderer.close()
+    assert ("close", 9002) in calls
+    assert calls[-2][1] == ("kill-server",)
 
 
-def test_current_plain_pty_is_separate_from_cat_only_renderer(tmp_path):
-    tmux = shutil.which("tmux")
-    assert tmux, "existing tmux test renderer required; do not install automatically"
-    home = tmp_path / "renderer-home"
-    home.mkdir()
-    env = {
-        "HOME": str(home),
-        "PATH": str(Path(tmux).parent) + os.pathsep + os.defpath,
-        "TERM": "xterm-256color",
-    }
-    code = (
-        "import os,tty;tty.setraw(0);"
-        "os.write(1,b'\\x1b[2J\\x1b[HOLD WARNING\\r\\n');"
-        "os.write(1,('TTY='+os.ttyname(0)+'\\r\\n').encode());"
-        "assert os.read(0,1)==b'1';"
-        "os.write(1,b'\\x1b[2J\\x1b[HNEW FRAME\\r\\n');"
-        "assert os.read(0,5)==b'/exit';"
-        "os.write(1,b'/exit');assert os.read(0,1)==b'\\r'"
+def test_current_plain_pty_is_separate_from_cat_only_renderer(monkeypatch, tmp_path):
+    calls = []
+    renderer = SimpleNamespace(
+        feed=lambda raw: calls.append(("display-only", raw)),
+        cursor=lambda: (4, 6),
     )
-    view = controller.View([sys.executable, "-I", "-B", "-c", code], env, tmp_path)
-    try:
-        until = time.monotonic() + 3
-        while "OLD WARNING" not in view.screen() and time.monotonic() < until:
-            view.pump()
-        frame = view.screen()
-        tty = re.search(r"TTY=(\S+)", frame)
-        assert tty is not None
-        renderer_tty = view.renderer.tmux(
-            "display-message", "-p", "-t", "render", "#{pane_tty}"
-        ).strip()
-        assert tty[1] != renderer_tty
-        view.write(b"1")
-        until = time.monotonic() + 3
-        frame = ""
-        while "NEW FRAME" not in frame and time.monotonic() < until:
-            frame = view.screen()
-        assert "NEW FRAME" in frame and "OLD WARNING" not in frame
-        view.write(b"/exit")
-        until = time.monotonic() + 3
-        while "/exit" not in view.screen() and time.monotonic() < until:
-            view.pump()
-        view.write(b"\r")
-        until = time.monotonic() + 3
-        while view.status is None and time.monotonic() < until:
-            view.pump()
-        assert view.status == 0
-    finally:
-        assert not view.close()
+
+    def create_renderer(environment):
+        calls.append(("renderer", environment))
+        return renderer
+
+    def fork():
+        calls.append(("native-pty",))
+        return 1234, 55
+
+    monkeypatch.setattr(controller, "Renderer", create_renderer)
+    monkeypatch.setattr(controller.pty, "fork", fork)
+    monkeypatch.setattr(
+        controller.psutil, "Process", lambda pid: SimpleNamespace(create_time=lambda: 2)
+    )
+    monkeypatch.setattr(controller.fcntl, "ioctl", lambda *args: None)
+    monkeypatch.setattr(controller.select, "select", lambda *args: ([55], [], []))
+    monkeypatch.setattr(os, "read", lambda fd, size: b"native output\x1b[6n")
+    monkeypatch.setattr(os, "write", lambda fd, raw: calls.append(("native-input", fd, raw)))
+    monkeypatch.setattr(os, "waitpid", lambda *args: (0, 0))
+    view = controller.View(["/never-executed"], {"PATH": "/no-tools"}, tmp_path)
+    assert calls[:2] == [("renderer", {"PATH": "/no-tools"}), ("native-pty",)]
+    assert view.renderer is renderer and view.master == 55
+    view.pump()
+    assert ("display-only", b"native output\x1b[6n") in calls
+    assert ("native-input", 55, b"\x1b[7;5R") in calls
+    view.write(b"1")
+    assert calls[-1] == ("native-input", 55, b"1")
+    before = calls.copy()
+    with pytest.raises(ValueError, match="unexpected fixture terminal input"):
+        view.write(b"unapproved payload")
+    assert calls == before
 
 
 def automatic_fixture():

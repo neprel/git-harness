@@ -242,8 +242,12 @@ proves safe refusal, not queue admission; a nested selected auxiliary target is
 not nested native launch discovery. Whole adapter/acceptance gates remain
 incomplete. TASK-018/hosted release and twelve migration routes remain separate.
 
-Portable support tests cover strict HTTP/TLS request caps, normal consent and
-renderer, automatic suffix/prefix/source and worker refusal. Actual graph and
+Portable support tests cover strict HTTP/TLS request caps, normal consent,
+renderer boundaries with fakes, automatic suffix/prefix/source and worker refusal.
+The real tmux query-echo and separate-PTY observations are explicit opt-in checks
+in `native/test_claude_channel_renderer.py`; default tests do not require tmux.
+The portable checks verify echo flags and native input/cursor-reply routing;
+they do not claim real terminal rendering. Actual graph and
 content-free split-exit regressions live in `tests/fixtures/claude/` and
 `unit/test_claude_channel_native_proof.py`. They inspect metadata with current
 codec/parser, not an archived product. Original r8 driver/capsule FAILED remains
