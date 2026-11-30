@@ -3871,3 +3871,15 @@ Developer initial1s inerttmux subprocess timeout preserved; independent same-sou
 full testpasses/no causeinference. ReviewerNative0/sourcecomponent accepted only;
 finalpackageLinux/actualexit-cleanup/publiccommands/full026 remainpending.
 CONFIGURE staging unchanged/no circularpublictest or added9b39973a approvalgate.
+
+
+### Installed public CONFIG/prime and final QA accepted narrowly — reviewer/1
+
+84e0829f+4f789275 [review](../../../../probes/TASK-026/foreground-command-results.md):
+493QA/496command/520Nativeprep immutablehashes,109wheel-sdist productbytes+artifact
+SHAs exact;3038Mac/Linux/29distribution verified/bothQAabsence independentlyconfirmed.
+OriginalLinuxwrapperFAIL preserved successfulfull+stdout-warning fixturefailure;
+correctedsmoke publicCONFIG9/prime3/3layouts no capoptin, HOME-hooks/instructions/
+ignore/idempotence/dryrun checks PASS. Independentlifecyclegate +MacPATH-adapted
+Python-only descendant/readback/cleanup check PASS/Native0. Oneactualforeground
+Nativecase separatelypending/no replay/exit-full026-caps acceptance/no addedgate.

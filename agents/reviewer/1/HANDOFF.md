@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest finalforeground QA/publiccommands84e0829f+4f789275 accepted narrowly:
+foreground-command-results.md.493QA/496command/520Nativeprep hashes/109packageexact/
+3038Mac+Linux/29distribution/bothQAabsence verified. InitialwrapperFAIL+inerttmux
+failure preserved; correctedsmoke publicCONFIG9/prime3/3layouts/HOME-hooks-owner
+instructions-ignore/dryrun-idempotence PASS/nocapoptin. Independentgate+MacPATH-
+adaptedPython-only descendant/readback/cleanup PASS/Native0. ONEactualforeground
+Nativecase3651f9c0 separatelypending/no concurrentrun/no exit-full026 acceptance.
+
 Latest foregroundsource9b52b349 accepted component:foreground-findings.md/
 review-foreground-source.json.304focused/Ruff/format266/3038independentfull89.77%
 97.82s PASS/all354works exactbytes/109productmodules. Immutableoriginal receipt/
