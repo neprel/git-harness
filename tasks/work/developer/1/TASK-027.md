@@ -1008,3 +1008,15 @@ captured; reducedcodecfixture qualified, r7aggregate losses notUUID-specific.
 Corrected native history/End remainunverified. Original exact SOURCE assessment
 requested before revisedpreflight/newmanagerONEscope; no currentNativeauthority.
 Task staysassigned/incomplete/TASK018open/ownerLICENSE-AGENTS untouched.
+
+### History/direct End source component review — reviewer/1
+
+PASS product6943df3/evidence34ef4cc SOURCE ONLY.
+[Independent review/checks](../../../../probes/TASK-027/observation-review/repair-source-review.md):
+212focused pass incloriginalreducedr7regression/realworkers-with-fakeNativefacts;
+fullRuffpass/95Git-wheel-sdist parity newwheel6d642156. P1capturedshape codec
+closed; v3/oldprefixsafeconflict, parent-existingrecord Receipt/finalize/captured
+Environment/boundedstop composition verifiedportably. No newcommonfield/store.
+Actualfullr7graph notretained; directNativeEnd/deadline/workercleanup/corrected
+actualUSERselection await exactpreflight+NEWmanager scope. No whole-task/caps/
+release acceptance; taskstaysdeveloper/1. ReviewerNative0/productedits0.
