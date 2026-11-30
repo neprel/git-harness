@@ -1521,3 +1521,15 @@ retained. [Focused preparation](../../../../probes/TASK-026/initialized-sidecar-
 preparation67130 same controller/tests; only fresh output-doc fix differs. Fresh
 initialized-sidecar-exit-result proposed. Return originalreviewer thennewscope;
 actual92986a6/ec9bf8c frozen failed/activationuntested.026incomplete/015held/018open.
+
+### Execute the simplified exit scenario after review — manager/1
+
+On original reviewer acceptance without required correction of2f07e33 and
+initialized-sidecar-exit manifest
+ca20c299523ad59904a0bf934b57235020f2cf14d8eec7ad1cfb4b8a8e5a8d1f,
+execute ONE fresh initialized-sidecar-exit-result. Same two-phase private Linux
+plan and bounds: one documented Ctrl+D at verified empty composer, actual
+nonforced exit0/complete audit/zero provider before configured launch, preserved
+native config, zero model/API and full cleanup/export. No retry, menu logic or
+additional launch. No further manager acknowledgement is needed after that
+exact review passes. Original reviewer qualifies actual evidence afterward.
