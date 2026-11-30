@@ -1115,3 +1115,16 @@ normalization(notupstreamrequest_text extractor); extraMITsourceDATAONLY.19Mac+
 matcher review thenmanagerONEscope, noNativeyet. No product/common changes.
 
 Semantic combined preparation source96de9cd/manifestd71d6131...945748.
+
+### Exact combined semantic preflight accepted — reviewer/1
+
+PASS96de9cd/8e66db5, [review](../../../../probes/TASK-026/semantic-preparation.md),
+manifestd71d6131385c708afe4a230ffad751504e2cd633448e72ff36499a2604945748.
+Independent19focused/Ruff/152hashes/147prior bindings PASS; response/classifier/
+fixture ASTs unchanged, prepcontainer independently absent, reviewerNative0.
+Bounded finalUSER literal seed unique in whole request/noREPLY accepts context
+without rawdict equality; exact model/key/ownsubmit/one response and diagnostics/
+audit/input/cleanup limits stay. Native USER+assistant+verifiedID required beyond
+HTTP success, still subject to actual order/type/status/ancestry result review.
+Old Main failure cause remains unknown. Manager separate ONE exact scope and
+freshsemantic-result required; no Native authorization here,026incomplete.

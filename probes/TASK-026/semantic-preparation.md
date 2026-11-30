@@ -50,3 +50,34 @@ binds152inputs, preserving all147prior plus4new and1existingMITsource file.
 AGENTS unchanged/unstaged. Original exact combined matcher review then separate
 managerONEscope before any Native; freshsemantic-result/no replay.026incomplete/
 015held/018open; no full adapter/context/End/import-resume support claim.
+
+## Independent exact combined preflight review — reviewer/1, 2026-11-30
+
+PASS source96de9cd/ref8e66db5, manifestd71d6131385c708afe4a230ffad751504e2cd633448e72ff36499a2604945748.
+Independent19focused tests, Ruff check/format PASS. Verified152 input hashes and
+all147 prior bindings. Candidate/classify/fixture ASTs remain identical to the
+reviewed diagnostic fixture. Entry-point diff retains controlled initialization,
+audit completion and limits; additions select this matcher/manifest and require
+native history evidence for otherwise successful controller0. Independent docker
+inspect confirms preparation container6883724c...c04a81 is absent. Native0.
+
+Source traversal and MIT notices are accurately distinguished from the new bounded
+normalization. Last-user text must contain one literal whole seed, the complete
+parsed request must contain it once, and fixture REPLY is forbidden. Newline join
+cannot synthesize this newline-free seed across parts. Missing/model-only/nontext/
+duplicate seed, malformed text/roles and excessive parts refuse. Wrappers and
+context are permitted without claiming arbitrary request validity. Exact model,
+Host/key, own MainReady submission and one positive-response budget remain.
+Content-free diagnostics preserve refusal and do not export private body values.
+
+The exact native USER and assistant markers in the single verified-ID database
+are an additional necessary gate, not a complete adapter/history/End acceptance
+oracle. Actual step order/types/status, callback ancestry, model request, full audit
+and cleanup still require independent review of the future result. No physical
+caret/product terminal attestation or usable local control bridge is established.
+
+Earlier70dede0 remains functional failure with unknown Main rejection predicate;
+this preparation does not prove its cause. This is a finite combined experiment
+candidate only. Manager must grant a separate ONE scope for these exact inputs
+and fresh semantic-result before Native. No diagnostic-only replay, additional
+fallback, paid request or product change is authorized. TASK-026 remains incomplete.
