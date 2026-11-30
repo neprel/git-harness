@@ -243,3 +243,23 @@ or invent a replacement transport. Approved private history work remains a
 separate partial checkpoint: full1.5 native import/load/admission/index/current-
 conversation/recovery verification is also still open. Neither gap closes026 or
 changes approved requirements; all earlier observations/failures remain frozen.
+
+### Independent bounded assessment review — reviewer/1, 2026-11-30
+
+Qualifiedc030f98 assessment agrees with independently reviewed actual/source facts.
+Existing command-path missing-LS exit-before-dial is verified; nonempty CSRF
+requirement and all alternative discovery paths were not established. Actual
+ordinary local-server reports are positive evidence, not target/context authority.
+Normal selected enablement survives, yet managed startup/context was unobserved.
+Independently repeated the retained configured.trace private-profile basename
+scan: zero port/csrf/token/socket/connection/instance/agentapi/ls-address filename
+leads. A filename scan and reviewed docs cannot prove universal API absence.
+
+The concrete unresolved item is how an external caller receives the current
+ordinary CLI's native connection context. Preserve it as a material verification
+gap for manager/owner, without changing requirements or accepting unsupported
+capabilities. No further bootstrap variants, native connection, broad disassembly,
+credential inspection, new server or architecture are justified by this review.
+Private history checkpoint remains partial and separate. ReviewerNative0; whole
+TASK-026 incomplete. Prior successful exchange, normal-exit/config facts and
+failed cases remain preserved.
