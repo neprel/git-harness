@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest finalnested2actual9344083e/source2641da4e accepted narrowly:
+local-settings-native-preservation-nested2-results.md.511inputs/9rawledger6d03cf14/
+full194083audit/absence/all0PASS8.496327s; configureHOMEexact/knownoriginal2objects+
+statusfields exact/no managedHOMEoverride/hooksunchanged/useroutput.1addedunknown
+key hashed/no meaningclaim. Actualnested2/customtarget/Core/API/draft/Main2/later
+ownerStop verifies. RawHOME/DB absent/controllerfacts qualified. ALL3distinctlayouts
+consumed/no repeats; priorrawFAILs untouched. ReviewerNative0. Publicconfig-run-
+prime/normalexit/full026/caps/crossroutes remainopen;9b39973a/no addedgate.
+
 Latest nested1actual3fdd045c/source0e16d5c2 qualified:510immutableinputs/9rawledger
 f3b308cd/full189662audit/absencePASS8.731436s/controller0/driver1. RawFAIL unchanged;
 originalHOME2objects/statusfields exact/no removals/1addedunknownkeyhashed/no managed

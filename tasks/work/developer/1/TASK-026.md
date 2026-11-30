@@ -3790,3 +3790,16 @@ laterStop verified/rawDBabsentcontrollercodec facts. Correctedpreserved_completi
 3independenttestsPASS/requirednegativechecks retained. Privategatefix accepted,
 remainingdistinctnested2 only/no regular-or-nested1 replay. ReviewerNative0/full026/
 caps/normalexit/publiccommand acceptance pending/no added9b39973a gate.
+
+
+### Final distinct nested2 local settings accepted narrowly — reviewer/1
+
+Exact9344083e/source2641da4e [review](../../../../probes/TASK-026/local-settings-native-preservation-nested2-results.md):
+511immutableinputs/9rawledger6d03cf14/full194083audit+completion/all0/absencePASS
+8.496327s. ConfigureHOMEbyteexact/knownoriginal2objects+statusfields exact/no removal/
+no managedmarker-path/hooksunchanged/useroutput;1addedkey hashed/no meaningclaim.
+Correctedgate passes; actualnested2/cwd/customtarget/currentCore/differentHOME API/
+Main2/draft/later sameownerStop verified. RawDB+HOMEabsent/controllersemantic and
+codec-prefix facts qualified. All3distinctlayouts consumed/no replay; earlierraw
+FAILs preserved. ReviewerNative0/no publicconfig-run-prime/normalexit/full026/caps/
+crossroute acceptance or additional9b39973a gate.
