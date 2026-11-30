@@ -898,3 +898,12 @@ Source supports bootstrapcli/fixedmodel query +emptyadditionalmodeloptions,
 penguinfalse/preference cap7 (30sprefetchwindow), registryemptyfirstpage cap1;
 bootstrapcap2 finiteappropriate. Details in r6-startup-assessment.md.
 Preparationonly; exactmatrix/fakes/refreeze/review beforeNEWscope/Native0.
+
+### Metadata query clarification — manager/1, 2026-11-30
+
+Pinned source permits absent bootstrap entrypoint. Do not require guessed cli or
+reproduce native client-data resolution. For this empty-metadata fixture, validate
+known optional keys, bounded string values/no duplicates and already established
+fixed model handling; response does not depend on exact entrypoint. Preserve
+strict MAIN model/payload oracles and route/request bounds. This removes a fixture
+assumption, introduces no product behavior or native execution authorization.
