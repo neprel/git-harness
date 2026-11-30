@@ -141,3 +141,30 @@ command delivers into its already selected conversation with verified admission.
 Do not use an embedded fallback port, enable remote-control/account features,
 start a replacement, invent a service, or execute this native subcommand under
 source-only authorization. Native scope must include it explicitly if required.
+
+### Independent existing-conversation control lead assessment — reviewer/1
+
+Inspected the already verified1.5.20 binary as bytes only. Embedded SidecarApp
+code at offsets219807000..219809500 has a distinct sendMessage(conversationId,
+message) path invoking the supplied native executable's agentapi send-message
+subcommand, and a separate new-conversation method. Metadata retrieval is also
+explicit. This is a concrete existing-recipient mechanism lead rather than an
+inference from an agent-facing tool name. The wrapper requires LS address/CSRF/
+sidecar web-port environment and prefers the native-injected executable path.
+No native command, endpoint or embedded fallback address was executed/probed.
+No proprietary source excerpt is copied into this repository.
+
+Official [Sidecars documentation](https://antigravity.google/docs/sidecars)
+explicitly describes agentapi send-message to an existing conversation, but the
+page is marked available on Antigravity App and describes native sidecar context.
+Therefore embedded shared code and public command syntax do not prove an ordinary
+agy TUI starts that service, hooks receive its native context, or a successful
+response supplies admission/current-owner proof. This is an applicability gap
+to verify, not a new requirement or a conclusion that CLI support is impossible.
+
+Continue bounded native CLI startup/hook-context/control/import source inspection
+within existing scope; preserve ordinary existing-conversation/no-new-agent target.
+Any future exact native preflight must identify that actual context/mechanism and
+include required native subcommands explicitly. Do not substitute App/headless
+workflow, guess an endpoint, introduce a broker or invent authority. No interface
+implementation, Native launch authorization or full adapter acceptance here.

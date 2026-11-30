@@ -89,3 +89,11 @@ verifiedofficial1.5.20manifest/SHA512/archive/member/binary hashes andofficial
 control/auth/hooksleads. Localexisting-TUI API/nativeimport/mockprotocolstill
 unverified; internalnames/transcripts/RemoteControl notsubstitutes. Continue
 boundedsource, reportconcretegaps; no taskacceptance/product/Nativeexecution.
+
+### Existing-conversation source lead assessed — reviewer/1
+
+EmbeddedSidecarApp/agentapi send-message concreteexisting-IDlead independently
+confirmed; officialSidecarsdocs markAppavailability, soordinaryCLI startup/hook
+context/admission remainsunverified. Existing[sourcecheckpoint](../../../../probes/TASK-026/source-checkpoint.md)
+recordsboundedassessment. Notnewauthority/API/product/nativepermission; continue
+approvedsourceinvestigation, no replacementconversation/App-onlysubstitution.
