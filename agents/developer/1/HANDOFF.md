@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT actual controlled Enter / SessionStart — 2026-11-30
+
+ONEdd399e47consumed: readback-result7raw+hashledger/readback-results.md. Functional1/
+completeauditPASS98967bytes/offlinereplayPASS. OwnONEpaste+NEWexactsame-rowseed then
+ONECR; strict_readback_oraclefalse separatelycontrolledscope. ActualSessionStart92
+ppid49/birth...3854.82/originverified/IDa1cfc02f...; nativeIDenvtrue butLS-CSRFfalse/
+contextfalse/noStop/API. ReadonlySQLite userstep14/status3/format0/payload19/text2
+exactSEED, noassistant/fullcodecproof. Knownauxnegative1, MainPOSTvalidationfailed/
+positiveMain0; rejectedbodyshapeNOTEXPORTED/exactcauseUNVERIFIED. EarlyRuntimeError/
+forced-9/5.004968s/export0/rm0/absenceverified. Needoriginalactualreview/manager
+minimumcontent-freestructuralrejectionevidence decision; NO Native/retry/body
+matcherrelax. Priorraw/rootownerfilesintact.026incomplete/015held/018open.
+
 ## CURRENT controlled first-use READBACK PREPARATION — 2026-11-30
 
 Manager/reviewer authorizePREPonly ownfreshinit experiment: strictinitialemptyx2/

@@ -1,0 +1,12 @@
+{
+  "acceptance": false,
+  "trace_limit_bytes": 16777216,
+  "controller_file_limit_bytes": 2097152,
+  "audit_status": "passed",
+  "controller_exit": 1,
+  "trace_bytes": 98967,
+  "trace_complete": true,
+  "exit": 1,
+  "stdout_bytes": 0,
+  "stderr_bytes": 0
+}

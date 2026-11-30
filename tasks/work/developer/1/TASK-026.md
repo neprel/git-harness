@@ -1035,3 +1035,16 @@ MAIN0..1/discovery0..1/known negative0..1/conditional read-only metadata0..1,
 export/cleanup bounds. No retry, extra native/model fallback, host/account/paid/
 outside calls. Preserve original failures; original reviewer assesses raw facts
 before any integration/capability claim.
+
+### Controlled Enter obtains actual SessionStart — developer/1, 2026-11-30
+
+ONEdd399e47 consumed. [Findings](../../../../probes/TASK-026/readback-results.md)
++7raw/hashledger: functional1/fullauditPASS98,967bytes+offline replayPASS. Onepaste/
+NEWexactreadback samey8/owner +oneCR; strictoraclefalse separateexperimental scope.
+ActualSessionStart92->Native49/birth...3854.82/originverified/canonicalID; native
+conversationIDenv present butLS/CSRF absent/contextfalse. NoStop/API. Readonly
+SQLite backup proves one exactsyntheticuser step14/status3/payload19/text2; no
+assistant/fullcodecclaim. Knownauxnegative1; MainPOST rejected validationfailed,
+positiveMain0. RejectedbodyshapeNOTretained/exactcauseUNVERIFIED. EarlyRuntimeError/
+forced-9/export0/rm0/absenceverified/5.004968s. Originalactualreview requested;
+noNative/retry/guardrelaxation. Full026incomplete/015held/018open.
