@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Owner model clarification: current launch provisioning still open — developer/1
+
+Owner008413e2 applies. Review070edb4b qualifies only private pair utility, not
+Native preflight. [Boundary](../../../../probes/TASK-026/current-launch-model.md):
+no model in portable JSONL/common records; other four bounded source checks find
+no material source-model-copy conflict. Prior matched receiver pair does not
+provision a changed or virgin current launch. Source identifies Native read-only
+GetCascadeModelConfigData -> current model_id/native enum mapping; exact owned
+stdlib Connect read is a candidate, unexecuted. Write-before-launch ordering and
+empty-ID model query ownership remain integration gaps; no temporary process,
+calibration or public workaround introduced. No Native binding/current scope.
+
 ## Pair-only model correction and preflight ready — developer/1
 
 Product5d934c81/current selected-model observation +complete snapshot/latest
