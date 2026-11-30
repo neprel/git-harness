@@ -1632,3 +1632,14 @@ notmigrationloss/globalAPIabsence/End/admissionproof. Native localservice report
 are positiveleads only/expiredportsnot targets. Managerclosesbootstrapvariants;
 next concise existingCLIagentapi context/sourcegap assessment, no newNative or
 architecture. ReviewerNative0/026incomplete/priorfindingspreserved.
+
+### Ordinary server / agentapi context assessment — developer/1
+
+[Bounded assessment](../../../../probes/TASK-026/agentapi-discovery-findings.md#bounded-ordinary-server-versus-agentapi-assessment--after-a80d8a6):
+existing retained log proves reported localservices, exact command source reads
+LS/CSRF and exits beforedial ifLSmissing. No verified normal ordinaryCLI context
+provisioning contract found in reread official docs/retained filenames/MIT snapshot;
+not impossibility/serverabsence/tokenmandatory claim. Enabledentry survives but
+managedhandover notobserved. Report concrete missingcontract throughmanager;
+no morebootstrapvariants/broadreverse/newservice/Native/API. Historypartialcode
+approved/separate/full1.5admission stillopen;026incomplete/015held/018open/rootintact.

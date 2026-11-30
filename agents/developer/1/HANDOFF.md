@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT bounded attach-contract gap reported — 2026-11-30
+
+Source assessment appended existing agentapi-discovery-findings.md aftera80d8a6:
+ordinaryCLI reports localgRPC/HTTP, pin agentapi needs suppliedLSaddress/readCSRF,
+missingLSexitbeforedial. Normalenabledentrysurvives but managedhandover absent;
+reviewed official docs/MIT snapshot/filename-only evidence supply no verified
+normal current-TUI endpoint/context provisioning contract. NOT impossibility/
+serverabsence/CSRFmandatory claim. NoAPI/native/newdisassembly/secretinspection/
+bootstrapvariants/service. Manager owns materialgap report toowner. Actuala80d8a6
+awaitoriginalqualifiedreview; initrealexit0, configuredforced-9/no marker/2audits
+PASS/providerAPI0/cleanupverified. Approvedhistorydeb77bb remainsprivatepartial;
+full1.5import/index/admission/recovery stillunverified.026activeincomplete/015held/
+018open/rootownerLICENSE-AGENTS intact. NativecurrentauthorityNONE.
+
 ## CURRENT init NORMAL / enabled SURVIVES / sidecar UNOBSERVED — 2026-11-30
 
 ONE743a3320 after0141fa3 consumed; initialized-sidecar-confirm-results.md/8rawledger.

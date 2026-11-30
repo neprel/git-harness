@@ -194,3 +194,52 @@ original reviewer preflight and manager finite scope before any Native execution
 The previous in-process restore/listener draft was discarded without execution.
 This setup tests normal sidecar activation/config survival only; existing-TUI
 agentapi delivery and history admission remain separate unverified requirements.
+
+## Bounded ordinary-server versus agentapi assessment — after a80d8a6
+
+Material gap: no verified NORMAL provisioning contract for an external agentapi
+caller to obtain the current ordinary CLI's address/context and reach that exact
+existing TUI. This is not proof such a mechanism is impossible. Manager directs
+no more sidecar bootstrap variants, no broad reverse engineering or new service.
+This assessment uses retained actual evidence and existing exact source windows;
+Native0/no endpoint connection/new disassembly/credential inspection.
+
+| Observed or sourced | What remains unverified |
+| --- | --- |
+| Normal initialized HOME, selected enabledtrue survives configured startup; directNative110 globalconfig read; no target sidecar/marker open outside controller and no marker in12s pre-first-turn. | A native-managed command actually receives current CLI context. No conclusion about later phases, another account, version or mode. |
+| Ordinary Native110 logs localhost HTTPS(gRPC) and HTTP listener startup before CLI mode. | Reported gRPC port's receiving-service/method/transport/auth association with agentapi and exact current conversation. Log presence is not admission or token provisioning. Ports expired during owned cleanup. |
+| Existing exact pin HandleAgentAPI reads LS_ADDRESS and CSRF env; missing LS exits1 before grpc.DialContext. | No automatic missing-address discovery in that body. CSRF is read, but mandatory nonempty enforcement was NOT established. Do not synthesize a token or infer no server. |
+| Actual normal SessionStart/Stop supplied exact UUID/origin, no LS/CSRF context (semantic-result). | Native session ID alone cannot provision the external command's address/context. Stop is loop end, not process End. |
+
+Rechecked official documentation/search narrowly for agentapi, LS_ADDRESS and CSRF.
+[Sidecars](https://antigravity.google/docs/sidecars/#agentapi) supplies agentapi on
+the managed child's PATH and documents existing-ID send. It does not document
+standalone ordinary CLI endpoint/context discovery. [CLI reference](https://antigravity.google/docs/cli/reference/)
+and [hooks](https://antigravity.google/docs/hooks) provide no such local attach
+contract in the reviewed material. [Interactive remote control](https://antigravity.google/docs/remote-control/#interactive-mode)
+attaches to the existing CLI through account/cloud browser linkage, not the
+required verified local agentapi handover. No account/tunnel was enabled.
+Absence in this bounded documentation search is not universal interface absence.
+
+A retained configured.trace filename-only scan under this case's private profile
+for port/csrf/token/socket/connection/instance/agentapi/ls-address basenames finds
+no discovery-file lead. Only open metadata was examined, not file contents or
+secret values. The pinned MIT session-migrate snapshot contains history/native-
+format/offline-provider material, not a reusable agentapi attach implementation.
+No further constructor-body or proprietary broad disassembly was performed.
+
+The shortest candidate connection, IF supplied by a verified normal native seam,
+is native agentapi with that current address/context and existing UUID; reuse the
+existing ownership/current-conversation checks. An expired logged port, guessed
+HTTP versus gRPC choice, absent-secret assumption, account/browser tunnel, custom
+server or replacement agent would not establish that contract. No API invocation
+or positive delivery capability is implemented/advertised from this assessment.
+
+Report this specific material gap to the owner through manager: normal local
+CLI context provisioning remains unresolved despite successful normal config
+initialization and enablement survival. A concrete supported provisioning source
+is needed before an actual attach/delivery test; do not repeat startup variations
+or invent a replacement transport. Approved private history work remains a
+separate partial checkpoint: full1.5 native import/load/admission/index/current-
+conversation/recovery verification is also still open. Neither gap closes026 or
+changes approved requirements; all earlier observations/failures remain frozen.
