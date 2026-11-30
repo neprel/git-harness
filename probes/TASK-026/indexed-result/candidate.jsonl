@@ -1,0 +1,2 @@
+{"content":{"images":[],"text":"TASK026_NATIVE_CONTEXT_SEED"},"event_id":"evt-29e973bb0bb81ecd7ff9c9691bebd3e6d3c29eb20c6a0141eca862dc466b6b25","kind":"message","provenance":{"harness":"codex","record_index":0,"session_id":"task026-import-source"},"role":"user","version":1}
+{"content":{"images":[],"text":"TASK026_NATIVE_CONTEXT_REPLY"},"event_id":"evt-e696c7138bd89c2b94b556d485c481621022502d743d07a9a3d4c111d17b0954","kind":"message","provenance":{"harness":"codex","record_index":1,"session_id":"task026-import-source"},"role":"assistant","version":1}

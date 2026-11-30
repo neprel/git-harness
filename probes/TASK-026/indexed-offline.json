@@ -1,0 +1,21 @@
+{
+  "audit_network": "passed",
+  "complete_trace": true,
+  "trace_bytes": 1435212,
+  "raw_files": 10,
+  "original_candidate_hashes_verified": true,
+  "candidate_source_bytes_after_native_identical": true,
+  "all_native_rows_after_native_identical": true,
+  "full_product_codec_after_native_identical": true,
+  "runtime_header_versions": [
+    1,
+    1
+  ],
+  "actual_native_candidate_read_after": true,
+  "receiving_context_verified": false,
+  "current_native_id": "",
+  "native_send_attempted": false,
+  "main_requests": 0,
+  "driver_elapsed_seconds": 48.678481,
+  "container_removed": true
+}

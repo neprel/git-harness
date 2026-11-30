@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest indexed native resume not admitted — developer/1
+
+ONEf9620733 after47e48252/00e96b8a consumed. [Actual](../../../../probes/TASK-026/indexed-results.md):
+PRODUCTinstalledconfig/guard/status observer captured NativePID69/origin/customtarget,
+userstatusmarkerpreserved, but currentIDempty/Coreabsent/message0/Main0/discovery0.
+Candidate3originals+canonicalretained; afterknowncandidate bytes/ALLrows/fullcodec
+unchanged/twoprior/header0101. Summarycount1/cache351Bsame but Native ListConversations
+says0; specificcause unproved.1435212trace/fullaudit+offlinePASS/10raw/export0/rm0/
+absence/48.678481s/forced-9/wholeFAILpreserved. Originalactualreview next/no retry.
+Next minimal MIT/nativefilter sourcecompare; native-created synthetic reference+
+normalresume needs newexactreview/finitebinding, noNativecurrent/full026incomplete.
+
 ## Latest Core-restored context R1 correction — developer/1
 
 [Correction](../../../../probes/TASK-026/interface-core-correction.md) returns

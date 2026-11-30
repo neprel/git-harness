@@ -1,5 +1,26 @@
 # developer/1 handoff
 
+## CURRENT indexed actual NOTADMITTED / next real reference source — 2026-11-30
+
+ONEf9620733 afteroriginal47e48252+manager00e96b8a consumed; indexed-results.md,
+indexed-result10raw+hashledger/offlinePASS. Native69birth1796055982.49 exactSID
+6229c8c1-e205-4cdf-ac2a-3b2e33390573/traj3b9a4b29-d224-4457-9c84-28151bc6f4e3.
+PRODUCTinstalledconfigure/guard/statusline ran; PIDbirthHOMEcwdcustomtargetcaptured,
+visibleoriginaluserstatusmarker, but productcurrentIDempty=>NO Core/message/API/
+Main/discovery/title/hooks. Candidate3syntheticoriginals retained, afterknownfile
+sourcebytes/ALLrowfacts/fullCODEC twoprior/header0101 EXACTsame. Native summary
+21cols/count1, cache351Bsamehash, Native log ListConversations returns0; initial
+modeloverride failurelaterresolved +firstonboarding timing leadsNOTprovedcause.
+1435212trace/fullnetworkaudit+offlinePASS/export0/rm0/absence/48.678481s/forced-9/
+wholeFAIL1 preserved. No native/currentretry. Original actualreview next.
+Manager nowauthorizes minimalMIT/native profile/workspace/source filtercompare;
+ifmissingfacts, ONE minimalNative-created syntheticreference +normalresume next
+sourceprep. SyntheticNativeconversation/index bytes CANberetained afterchecking
+nocredentials/userdata; no account/config/tokenexport/newrecorderframework.
+Need originalreview +NEWfinite binding. DoNOTrepeatblind cachevariants.
+Product R1 source1742dd7a accepted47e48252 onlyqualifiedcomponent/capsEMPTY;
+full026/import/Corewriter/lifecycle/recovery open/015held/018open/rootpreserved.
+
 ## CURRENT Core-boundary R1 corrected / indexed gate source preparation — 2026-11-30
 
 Originalreview93fc4b9c confirms ourrealCore roundtrip defect85d67dbe: Core restores

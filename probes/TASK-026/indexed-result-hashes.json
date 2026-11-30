@@ -1,0 +1,12 @@
+{
+  "candidate-conversation_summaries.db": "ad394c2323c302b99dd3903d8e55942bfdcbef56244087afa0a8f62a1a2888ef",
+  "candidate-jetbox_summaries_proto.pb": "84632ff7347a4e132fa526e3c50a96d48a5a72dc178d7b6a52e878ad39f865c0",
+  "candidate.db": "597a50df111aedca87f453ad6e98066118a044fc9ece0fa5026c428d07377f9c",
+  "candidate.jsonl": "bc492ee8c913e33f70848fe3c11196be806f3267f51df1ac086bb1e2c713a9ea",
+  "capsule.json": "0bbbd30e014c900a5face3868509d2ee92a6aa027976b270e2f8e521c9ab7ec4",
+  "driver.json": "a6e5ebb33569d093a32b4b417d63c38f47f1bd2b6eaeabda279b56b95e4ef40b",
+  "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "network.trace": "62055229a4dc3f033e46fccba0efcc11f3be6058ffdec082fef1fbcba8a97b31",
+  "terms.json": "89555ef0393112bab571d42f4139e84813f02fb6053de053837fbe867d985702"
+}
