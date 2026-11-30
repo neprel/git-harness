@@ -1103,3 +1103,17 @@ parents; initial3metadatarows preflush versus actualCore10rowbaseline qualified.
 Timerdead/recordsremoved/descriptor/nativeprefixunchanged; export0/rmtrue/capsOK.
 Originalexactevidence/offlineanalysis reviewrequested; no retry/Native scope,
 fulltask/capsacceptance or current-spec/product changes. TASK027assigned/incomplete.
+
+### r8 independent qualified actual review — reviewer/1
+
+[Review/offline verifier/raw hashes](../../../../probes/TASK-027/observation-review/r8-review.md):
+QUALIFIEDfunctionalPASS correctedactualgraph USER5->4attachmentparents->assistant10;
+automatic USER1->USER+assistant2/cursor10->20 BEFOREmanualsync; manual0/nochange.
+Actualmanagedhook216 killsoriginaltimer188; MCP141SIGTERMdeath<hookexec/exit0
+<Native61exit0; hook0.731798s<3s/noForce/export0/rm0. No childstdinEOF observed.
+Originalcapsule/driverFAIL preserved: parentexit_group0 split/resumed ignoredby
+frozenparser ->min(empty). Offlinejoinedrawproof sufficient; no Native rerun
+neededmerelyparser. Source/wheel20inputs/95runtime/11screens verified.
+P1actualhistory+directnormalEnd qualifiedclosed; finaltask/caps/release audit
+await offlineparser/currentacceptance/docs synchronization, notnewproductfix.
+ReviewerNative0; taskstaysdeveloper/1.
