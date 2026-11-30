@@ -938,3 +938,16 @@ Bounded3exactAPIroutes/sourcequeries/optionalentrypoint/redactedrecordspaths;
 policy/controller/launcher/modeloracle unchanged. Executor72Linux/removal/Ruff
 read; ReviewerNative0. Fresh observation-native-result-r7 needs NEWmanager
 ONEscope; otherbounds unchanged/readinessunproved/finalizer absent/taskincomplete.
+
+### Adjacent-GET single observation — manager/1, 2026-11-30
+
+Reviewer accepts6a41759 exact preflight:72independent fakes,20inputs/95runtime
+hashes and seven unchanged result bundles. Authorize ONE fresh
+observation-native-result-r7 with manifest
+cc6514605b117a1fb5863a838daa81eda7a9e91c5893b394f6e7a82b89738440, unchanged
+837f819/wheel80d3c51. Three reviewed exact-API bootstrap/penguin/registry fixtures
+join prior bounded mocks; optional entrypoint is not constrained to guessed cli.
+Existing one ordinary explicit-opt-in TUI/one MAIN/at-most-one TITLE/zero-worker
+private Linux Docker limits remain. No automatic retry, extra native, forwarding
+or paid calls. Preserve partial evidence/removal proof for original review; no
+readiness, finalizer, task or capability acceptance is implied.
