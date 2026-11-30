@@ -71,3 +71,8 @@ export0/remove0/absenceverified, outer7.231072s exact timestamps. No currentNati
 scope/retry. Original qualified actual review next. Continue approved minimal
 adapter/history using proven native path; newtype and idle/busy/lifecycle/import
 acceptance still open.026incomplete/015held/018open/rootownerfiles preserved.
+
+Independent reviewer/1 qualification is in [send-review.md](send-review.md),
+commit02405cd. Submitted0e29d8a3 matches the independently verified raw result:
+qualified receiving turn/idle wake/prefix preservation, whole probeFAIL and
+unparsed external-event payload remain separate. No detector-only rerun needed.
