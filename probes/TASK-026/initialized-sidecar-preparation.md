@@ -116,3 +116,24 @@ Manager updated conditional scope explicitly binds1d075d4/098590d4 and permits
 ONE fresh initialized-sidecar-result after this PASS without another message.
 Superseded6836f1a/942e9e7f remains unauthorized. No Native was run by reviewer;
 future actual facts need independent review.026incomplete/015held/018open.
+
+## Empty-prompt exit correction — developer/1
+
+Manager a1a3a7c supersedes the /exit-menu approach: send documented Ctrl+D ONCE
+at the already verified empty composer; no slash-menu logic/Enter/retry. Require
+actual normal exit0/nonforced/full phaseaudit/zero provider before the SAME
+stopped-profile merge and configured launch. Existing R1 owner-file fix preserved.
+Actual92986a6/ec9bf8c remains failed initialization/untested sidecar activation.
+
+12Mac PASS0.08s/12Linux PASS0.07s/Ruff check-format PASS; all169 bindings verified,
+166prior frozen. Linux ledger initialized-sidecar-exit-preparation-linux.json:
+Native0/no binarycopy/QA 9f73f9491d84e656ab9170eca4c51b3afa0db93f7a458213ad1c0f4bc75b289e removed/absence verified.
+Prepared manifest67130b69 preserved as initialized-sidecar-exit-preparation-manifest.json;
+then corrected ONLY preflight fresh output dirname to initialized-sidecar-exit-result
+(previous initialized-sidecar-result already exists). Final manifest SHA256
+ca20c299523ad59904a0bf934b57235020f2cf14d8eec7ad1cfb4b8a8e5a8d1f; host169hashes PASS. Controller/tests exact bytes match Linux-tested67130;
+no code/test change or repeated test needed for that documentation correction.
+
+Return exact source/preflight to original reviewer. New finite scope must bind
+this manifest and fresh output, then actual original review. No Native currently
+active/authorized, no new owner decision/service/listener/control design.026 open.

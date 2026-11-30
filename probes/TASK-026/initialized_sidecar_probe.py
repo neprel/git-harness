@@ -154,7 +154,7 @@ def capsule():
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
     manifest = json.loads(
-        Path(__file__).with_name("initialized-sidecar-r1-manifest.json").read_text()
+        Path(__file__).with_name("initialized-sidecar-exit-manifest.json").read_text()
     )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
@@ -225,7 +225,7 @@ def initialization_ready(report):
     return (
         report.get("exit") == 0
         and report.get("forced") is False
-        and report.get("submission", {}).get("exit_enter") is True
+        and report.get("submission", {}).get("exit_eof") is True
         and isinstance(report.get("final_config"), dict)
         and "error_type" not in report
     )
@@ -378,30 +378,18 @@ def controller(phase):
                     report["stage"] = "composer_input"
                     if "post_init_config" not in report:
                         report["post_init_config"] = config_snapshot()[1]
-                    if phase == "initialize" and not submission:
-                        if (
-                            row.rstrip() == ">"
-                            and cursor[0] == 2
-                            and paste_active(view.output)
-                            and sum(bool(re.match(r"^>(?: |$)", line)) for line in rows) == 1
-                        ):
-                            assert psutil.Process(view.pid).create_time() == view.birth
-                            submission["exit_typed"] = True
-                            submission["row"] = cursor[1]
-                            if os.write(view.master, b"/exit") != 5:
-                                raise OSError("partial exit command; no retry")
-                    elif (
+                    if (
                         phase == "initialize"
-                        and not submission.get("exit_enter")
-                        and row.rstrip() == "> /exit"
-                        and cursor[1] == submission["row"]
-                        and cursor[0] in (0, 7)
+                        and not submission
+                        and row.rstrip() == ">"
+                        and cursor[0] == 2
+                        and paste_active(view.output)
                         and sum(bool(re.match(r"^>(?: |$)", line)) for line in rows) == 1
                     ):
                         assert psutil.Process(view.pid).create_time() == view.birth
-                        submission["exit_enter"] = True
-                        if os.write(view.master, b"\r") != 1:
-                            raise OSError("partial exit submit; no retry")
+                        submission["exit_eof"] = True
+                        if os.write(view.master, b"\x04") != 1:
+                            raise OSError("partial normal exit key; no retry")
                 if provider.refused.is_set():
                     raise RuntimeError("strict provider refused unexpected request")
             report["last_frame"] = diagnostic(latest)

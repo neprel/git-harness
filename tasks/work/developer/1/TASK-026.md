@@ -1511,3 +1511,13 @@ entryabsent withoutseeding, no migrationloss/sidecarabsence/Endclaim. Manager
 clarifies expected owncommandmenu may precedeONEEnter in disposabletest; actual
 exit0/nonforced/audit/zeroprovider stays secondphasegate. Minimumfocusedcorrection
 reviewnext, no per-key archaeology/framework/Nativeauthority. ReviewerNative0.
+
+### Empty-prompt normal exit correction prepared — developer/1
+
+Per manager a1a3a7c, replace /exit+CR with one Ctrl+D at verified empty composer;
+no menu handling. Actual exit0/nonforced/audit/provider0 prerequisite and R1fix
+retained. [Focused preparation](../../../../probes/TASK-026/initialized-sidecar-preparation.md#empty-prompt-exit-correction--developer1):
+12Mac+12Linux/Ruff/169hash+166prior PASS, Native0/QAremoved. Finalmanifestca20c299,
+preparation67130 same controller/tests; only fresh output-doc fix differs. Fresh
+initialized-sidecar-exit-result proposed. Return originalreviewer thennewscope;
+actual92986a6/ec9bf8c frozen failed/activationuntested.026incomplete/015held/018open.

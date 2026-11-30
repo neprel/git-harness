@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT Ctrl+D diagnostic correction READY — 2026-11-30
+
+Managera1a3a7c supersedesmenuapproach. Current initialized_sidecar_probe sendsONE
+Ctrl+D atverifiedemptycomposer, NO /exit/CR/menu recognition/retry. Actual exit0/
+nonforced/fullphaseaudit/zeroprovider prerequisite unchanged; R1ownerfix kept.
+12Mac+12Linux/Ruff/169hash+166prior PASS/QAremoved/Native0. Finalmanifestca20c299523ad59904a0bf934b57235020f2cf14d8eec7ad1cfb4b8a8e5a8d1f
+(initialized-sidecar-exit-manifest.json); rawprep67130 samecode/tests, onlyfresh
+outputdoc corrected afterprep. Freshinitialized-sidecar-exit-result proposed.
+Returnoriginalreviewer/exactPASS+managerfinite scope beforeNative. Latestactual
+92986a6 qualifiedec9bf8c initializationfailed/forced-9/noCR/phase2notstarted;
+NOsidecaractivationevidence.026activeincomplete/015held/018open/history/rootintact.
+
 ## CURRENT initialized phase exit BLOCKED / actual frozen — 2026-11-30
 
 ONE098590d4 consumed afterf70ab0b/managerrevised scope. Findings initialized-

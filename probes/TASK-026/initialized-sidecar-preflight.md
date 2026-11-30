@@ -16,11 +16,13 @@ There are TWO intentional ordinary TUI launches, not a retry of a failed phase.
    sidecar enablement seeded. At stable normal composer capture only globalconfig
    hash and selected entry presence/Boolean. Require exact sole empty > row,
    cursorx2, active bracketed-paste mode, stable double frame/cursor recapture and
-   actual PID/birth. Write fixed /exit ONCE (5bytes). Require exact sole > /exit
-   row at samey and cursorx7 or observed carriage-originx0, stable recapture and
-   samePID/birth; send oneCR. No EOF, text/model prompt or retry. This is a
-   controlled fixture command, not product safe-terminal acceptance. Require
-   actual Native exit0, nonforced cleanup and fresh final config snapshot.
+   actual PID/birth. Send documented Ctrl+D (one byte0x04) ONCE at that empty
+   composer. No /exit text, slash-menu handling or Enter is used. Manager chose
+   this normal-exit diagnostic correction after actual92986a6/ec9bf8c; official
+   [CLI reference](https://antigravity.google/docs/cli/reference/#default-keybindings)
+   documents this key for an empty prompt. Require actual Native exit0, nonforced
+   cleanup and fresh final config snapshot. This is controlled fixture input,
+   not product safe-terminal acceptance; never retry or type a model prompt.
 2. configured: only after first controller0/full complete audit/zero model and
    successful normal initialization. Also check previous PID/birth is absent; then remove the old owner.json BEFORE
    constructing the configured View. This lets an early marker wait for the new
@@ -55,7 +57,7 @@ All unexpected/exhausted requests fail; known auxnegative<=1 PER phase as before
 Full bounded normal tracer completion, valid finalreport and newline trace required;
 fulltrace authoritative beyond first128 open summary. Both phases must be complete.
 
-Fresh initialized-sidecar-result only, containing initialize.trace/initialize.json,
+Fresh initialized-sidecar-exit-result only, containing initialize.trace/initialize.json,
 configured.trace/configured.json if reached, capsule.json, optional sidecar-start.json
 and outer driver ledger/stdout/stderr. No raw globalconfig or tokens exported.
 Startup marker only proves qualified native-managed launch; public adapter,
@@ -66,7 +68,7 @@ existing-TUI API delivery, registration and native history admission remain open
 Focused tests cover preservation of native/plugin/other-sidecar fields, missing/
 false/true selected entry, malformed schemas refusing overwrite, strict initial
 exit predicate, capsule refusing second phase after forced exit, both independent
-trace reports, actual initialize controller's exact /exit/CR/no-sidecar path and
+trace reports, actual initialize controller's one Ctrl+D/empty-composer/no-sidecar path and
 actual configured controller exposing no stale owner during View construction.
 No Native binary is copied or run in preparation. Existing shim privacy/network
 control evidence remains sidecar-config-preparation-linux.json; unchanged6/12/22
@@ -74,6 +76,6 @@ cohorts/full suite are not rerun. Linux prep verifies all169 bindings, focused
 checks, View/Renderer prerequisites, and removes its Native-free container.
 
 Entrypoint initialized_sidecar_probe.py --capsule from works/ using same isolated
-outer driver pattern; manifest initialized-sidecar-r1-manifest.json. Original reviewer
+outer driver pattern; manifest initialized-sidecar-exit-manifest.json. Original reviewer
 must review exact source/preflight, then manager must authorize finite TWO-phase
 scope. No current Native authority; previous conditionalONE is already consumed.
