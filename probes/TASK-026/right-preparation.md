@@ -96,3 +96,39 @@ Ready for manager's separate ONE finite execution at exact bytes; no separate
 broad zero-model investigation needed. RuntimeRight receipt/rendering/consent/
 composer/REST/hook/context/import remain unverified. PreflightPASS is not Native
 authority or support; failures/unknowns remain and no automaticretry/broadening.
+
+## Independent actual observation — reviewer/1
+
+Actual right-result reviewed before executor's final result writeup. Snapshot
+binds6files: terms.json c4b87788ee54e26236587d9ff1c183ff4ffa024afab16ae6a44d39e68a509949;
+network.trace8c3780b36f23334e433ba3513c716e27436414a1a521829f7210465b954fd37a;
+capsule.json474dcfad237e6c2a1ebeb6544ebfa1a78c2fed67aa493d8b2235c559a885d530;
+driver.json6577174bba17534ef9aa543f94a761c764d8e8a3a4b2fb9e08dd1816fa99e874;
+driver.stdout/stderr both empty SHAe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.
+No rawbytes changed.
+
+MATERIAL QUALIFICATION: trace is EXACT2097152bytes and ends MIDsendmsg record;
+capsule exit-25(SIGXFSZ), driver231. The2MiB trace bound was hit. Existing parser
+success on the saved prefix cannot establish complete final auditPASS. This is
+a FAILED bounded run with INCOMPLETE audit, not a successful audited context case.
+Manager/developer notified immediately before final qualification. Export0/remove0
+and independent Docker inspect confirm container absent. ReviewerNative/model0.
+
+Qualified UI progress: actions theme/terms_focus/terms_right/terms/trust.
+Prewrite Terms changed from actualPrevious+[Done] to individualDone marker
+'    [Previous]    >  Done' afterRight; guardedEnter progressed beyondTerms to
+exactworkspace trust and native model/key header/composer. This supports normal
+setup progress on this pin, not universal onboarding/lifecycle acceptance.
+Actual composer metadata: cursor[2,8]/within120x40, pasteactivetrue, capturedrow
+length1/leading>, SHA62b67e1f685b7fef51102005dddd27774be3fee38c42965c53aab035d0b6b221
+independently equals literal'>'. Old candidate expected❯; no submission was
+attempted. Submission{}, providerall0, no callbackID/API/historycollector.
+ForcedNativeexit-9 remains fixturecleanup; normalexit/model/REST/context/import
+not proved.
+
+Minimum next preparation: observedliteral> and capture trailing-space handling
+with exactempty/readback/cursor/header/model/paste/PID/separateEnter guards, plus
+a finite explicitly reviewed trace budget and bound/completion counterexample.
+No parser/audit weakening or framework needed. Complete trace remains required;
+exhaustion stays failed/incomplete. Manager-authorized preparation only; exact
+refreeze/focusedreview and separate finite scope beforeNative. Preserve allraw.

@@ -866,3 +866,15 @@ Prepare observed > composer handling plus an explicit larger finite trace limit
 all other request/time/cleanup bounds. Never truncate a trace into a passing
 result or waive required endpoints/death records. Focused limit/completion tests
 and revised exact preflight review precede any new single Native scope.
+
+### Actual Right progress and trace-bound finding — reviewer/1
+
+right-result6rawsnapshot independentlyboundinright-preparation.md. Qualified
+Right->individualDone->Terms/trust->nativecomposer; cursor[2,8], pasteactive,
+rowSHA=literal'>' length1, old❯candidate mismatch, submission/provider0/noID-API-
+historycollector. OverallFAILED: network.trace EXACT2MiB endsMIDrecord, capsule
+-25(SIGXFSZ)/driver231; prefixparserPASS !=completeauditPASS. Export0/remove0/
+containerabsenceverified/Native0reviewer. Originalrawunchanged. Managernotified.
+Minimalobserved> readbackprep +explicitfinitetracebudget/completioncounterexample
+underexistingguards; no parserrelax/newframework/native retry, exactrefreeze/
+review+managerONEscope required. Completeaudit remainsunverified.
