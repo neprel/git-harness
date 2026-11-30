@@ -548,3 +548,13 @@ legacyHEAD lacksHostcheck, contrary authorigin singleGET matrix. Add APIHost
 check + wronghostHEAD refusal regression/refreeze; return original reviewer.
 No newroute/productchange/Native scope. Other source/TLS/GETmatrix assessment
 stands; knownfinalizer/task/capability acceptance remains open.
+
+### Health preflight P1 correction — developer/1
+
+[Fix/regressions/frozen evidence](../../../../probes/TASK-027/observation-health-host-fix-results.md).
+LegacyHEAD now requiresAPIHost; verifiedTLS regressions APIHEAD200/head1 and
+AUTHHEAD404/head0/unexpectedflag.29Mac+29exact-imageLinux fakes/Ruff pass,
+Native0/containersremoved. No route/budget/productchange; priorbundles unchanged.
+17input manifestcf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a.
+Return originalreviewer before NEW manager ONEscope/fresh r3; no Native retry.
+Knownfinalizer absent/TASK027 stillassignedincomplete.

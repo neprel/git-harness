@@ -111,6 +111,8 @@ class Normal(Handler):
             )
 
     def do_HEAD(self):
+        if self.headers.get("Host") != HOST:
+            return self.reject(404, "unexpected_head_host")
         if self.path != "/":
             return self.reject(404, "unexpected_head")
         try:

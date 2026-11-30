@@ -10,7 +10,7 @@ an observation, not lifecycle/task/release acceptance.
 
 - Accepted product837f819/source reviewb0f3b4d;95 runtime files equal Git/wheel.
 - [Manifest](observation-manifest.json) SHA256
-  `ac8ef33dac99318f514f671590c5b36d344a787fb0ce68f5036c209cccd7ddc1`:
+  `cf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a`:
   17source/support/check hashes and all95 runtime hashes.
 - Wheel `works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl`, SHA256
   `80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415`.
@@ -35,7 +35,7 @@ mode starts no container/client. Root owner LICENSE/AGENTS.md are untouched.
 | Policy |4normal GET `/api/claude_code/policy_limits` |
 | API connectivity |1GET api.anthropic.com `/api/hello`, fixed200 |
 | OAuth-origin connectivity |1GET platform.claude.com `/v1/oauth/hello`, fixed200 |
-| Legacy health |2HEAD `/` |
+| Legacy health |2HEAD api.anthropic.com `/` only |
 | Rejecting proxy |4rejections; never resolve/forward/tunnel |
 | Workers/timers |0/0; automatic direct finalization is known unimplemented |
 | Time |Controller180s; audited child200s; outer capsule240s; bounded export/removal |
@@ -90,7 +90,14 @@ Hook/trace timestamps are NOT receipt authority.0workers do not prove automatic
 cleanup; manual sync/forced fixture cleanup never becomes a finalizer pass.
 Normal exit alone is not TASK-027 acceptance. Direct cleanup remains open.
 
-## Current normal health-matrix correction
+## Current HEAD host correction
+
+[Original-review P1 correction](observation-health-host-fix-results.md): legacy
+HEAD now requires the API Host. Verified-TLS auth-host HEAD refuses before any
+counter increment and sets the unexpected marker; API-host HEAD retains its
+existing budget.29Mac+29exact-imageLinux checks pass. No new Native/model run.
+
+## Prior normal health-matrix correction
 
 [Exact source/matrix/checks](observation-health-preflight-results.md): two normal
 GET health pairs, one each, fixed200; wrong host/path/duplicates refuse. Two
@@ -144,7 +151,7 @@ Freeze again only before review. Any changed input invalidates reviewed scope.
 **Proposed command AFTER original review and separate manager authorization:**
 
 ```sh
-uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha ac8ef33dac99318f514f671590c5b36d344a787fb0ce68f5036c209cccd7ddc1 --destination observation-native-result-r3
+uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha cf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a --destination observation-native-result-r3
 ```
 
 NOT RUN. Always export partial evidence and remove the private container. Actual

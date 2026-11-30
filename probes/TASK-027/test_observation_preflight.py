@@ -1,10 +1,12 @@
 """Preparation only: synthetic HTTP/PTY/processes, never a Claude invocation."""
 
 import copy
+import http.client
 import json
 import os
 import re
 import shutil
+import socket
 import ssl
 import subprocess
 import sys
@@ -138,6 +140,27 @@ def test_health_tls_hostname_verification_is_not_disabled(tmp_path):
         with pytest.raises(ssl.SSLCertVerificationError):
             tls.request(server, ca, "GET", "/api/hello", hostname="other.invalid")
         assert not any(server.counts.values())
+
+
+@pytest.mark.parametrize("host,status", [(tls.HOST, 200), (fixture.AUTH_HOST, 404)])
+def test_verified_tls_head_is_only_available_on_api_host(tmp_path, host, status):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        client = http.client.HTTPSConnection(
+            host, server.server_port, context=ssl.create_default_context(cafile=str(ca)), timeout=3
+        )
+        client._create_connection = lambda address, timeout, source_address=None: (
+            socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)
+        )
+        try:
+            client.request("HEAD", "/", headers={"Host": host})
+            response = client.getresponse()
+            assert response.status == status
+            response.read()
+        finally:
+            client.close()
+        assert server.counts["head"] == (1 if status == 200 else 0)
+        assert (tmp_path / "unexpected-request").exists() == (status != 200)
 
 
 def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):

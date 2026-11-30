@@ -2,6 +2,18 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 originalreview returned e176c0a fixtureP1 legacyHEAD lackedHostguard,
+allowedauthoriginHEAD/. Minimumfix requiresAPIHost; realverifiedTLS regression
+APIHEAD200/head1 vsAUTHHEAD404/head0/unexpectedflag.29Mac+29exact-imageLinuxfake
+checks/Ruff pass/Native0/containersremoved. New17inputmanifest
+cf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a;
+see probes/TASK-027/observation-health-host-fix-results.md. Sourceorigin/GET/TLS
+matrixreviewstands; no routes/budgets/productchange. Need originalexactreview
+then NEW manager ONEscope/fresh r3. NoNative retry. Priorbundles/product837/
+wheel80d3 unchanged; knownfinalizerabsent/TASK027incomplete/LICENSE untouched.
+
+## Earlier normal health preflight (historical)
+
 TASK027 managerauthorized PREPARATIONONLY two source-proven normalGEThealth
 pairs: api.anthropic.com/api/hello +platform.claude.com/v1/oauth/hello max1each,
 fixed200. Implementedprobeonly/private2DNS/SANnormalTLS/currentuser0700/0600;
