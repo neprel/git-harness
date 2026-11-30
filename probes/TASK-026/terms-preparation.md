@@ -52,3 +52,47 @@ unchanged ledgers; earlier failed setup driver/source/archives preserved. Owner
 root LICENSE/AGENTS unstaged and unchanged by this work. No current execution
 scope. Exact original-reviewer preflight and manager separate finite new scope
 are required before a fresh terms-result. FullTASK026 incomplete/015wait/018open.
+
+## Exact independent preflight assessment — reviewer/1
+
+PASS source11c433e/recordccc5ded, manifestSHA256
+2f647d654abe3d0231b13451ca78dccd2bdbf86ae08f7ce6e3a73490825429ab.
+Independent69portable checks pass14.28s; Ruff lint/format2files pass. All121
+inputs equal current/exact11c433e Git bytes. Old111/114/117 bindings and all31
+raw evidence files remain unchanged. Reviewed privateLinux69checks/import
+preparation; independently confirmed its container absent. Native/model0reviewer.
+
+Pinned Terms header/format string offsets independently match known binary.
+Official changelog1.4.9 describes onboarding wrapping/scrolling with visible
+buttons, and pinned official README describes data-use consent; neither source
+provides this exact continuation key sequence or proves cutoff caused our stop.
+No assumed button/toggle/hidden-state correction is inferred.
+
+Exact Terms parser exports structural controls across up to40current rows,
+fixed label/hint vocabulary and hash/length for unknowns, not raw legal/body/
+auth text. Per-consent prewrite snapshots retain actual focus/check structure,
+action/framehash/time even beyond earlier8frame cap; bounded once-per-action
+policy remains. One Down only from the exact observed sole checked/focused
+data-use row and actual Navigate+Toggle hints. Attempt is marked before full
+3byte write; no navigation retry or checkbox toggle.
+
+A later stable current frame must show the same checkbox checked, exactly one
+focused recognized confirmation button and actual Confirm/Continue hint before
+one Enter. Unknown/multiple/unfocused/changed controls receive no confirmation.
+Closed button vocabulary is conditional parsing, not a claim Native exposes any
+button. Synthetic real-controller regressions verify themeEnter/Down/conditional
+Enter bytes, zero composer cursor/prompt/provider activity and separate structural
+prewrite observations. No actual Native key handling/continuation is yet proved.
+
+All existing native-parent/current-composer/paste/readback/separateEnter guards,
+Main<=1/discovery<=1/knownnegative<=1 and conditional live native-context metadata
+<=1, read-only history/privacy/audit and45/60/85s bounds remain. Same456 private
+Linux image/no mounts/networknone/DNS127/unprivileged tar/owned finally cleanup.
+No global renderer/product/dependency/default change, settings preseed, data-use
+choice manipulation, permission/auth bypass or model/control fallback.
+
+Ready for separate manager ONE finite scope at exact bytes into fresh terms-
+result. This preflightPASS is not native execution permission, consent completion
+proof or adapter/control/history/import/route/hosted acceptance. Unknown actual
+controls/layout/model behavior remain qualified outcomes; no automatic retry.
+All prior failed cases remain intact; reviewer Native/model0.

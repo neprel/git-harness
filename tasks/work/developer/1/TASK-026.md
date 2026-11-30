@@ -480,3 +480,14 @@ no-confirm-on-unknown regressions; strictcomposer/API/mock/audit/budgets unchang
 Manifest2f647d654abe3d0231b13451ca78dccd2bdbf86ae08f7ce6e3a73490825429ab.
 Old111/114/117bindings/allraw/ownerfilespreserved. Originalreviewerexactpreflight
 thenmanager newfinite scope beforeNative; actualcontrols/composer/RESTunverified.
+
+### Exact Terms-control preflight accepted — reviewer/1
+
+PASS11c433e/ccc5ded manifest2f647d654abe3d0231b13451ca78dccd2bdbf86ae08f7ce6e3a73490825429ab;
+[existingpreparationreview](../../../../probes/TASK-026/terms-preparation.md): independent69
+checks/Ruff/121hashes/old111-114-117bindings/31raw intact/prepcontainerabsent.
+Structuralallcurrentrows/privacy/prewritefocus diagnostics; oneDownONLYobserved
+checkedfocus+navhint, EnterONLYlaterstablefocusedknownbutton+confirmhint/same
+checkedstate. No inventedbutton/toggle/bypass; otherguards/budgets/audit45-60-85s
+unchanged. ManagerseparateONEscope/freshterms-result required; reviewerNative0,
+no executionauthority/continuationproof/adapteracceptance/automaticretry.
