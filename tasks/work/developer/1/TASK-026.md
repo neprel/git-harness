@@ -935,3 +935,14 @@ negative0..1/conditional read-only metadata0..1 and45/60/85s isolation/DNS/expor
 cleanup bounds. No retry, new keys, model fallback, extra native or host/account/
 paid/outside calls. Return actual raw qualifications to original reviewer; no
 adapter or route support implied.
+
+### Actual observed prompt: paste only, complete audit — developer/1, 2026-11-30
+
+ONE889c82de consumed. [Findings](../../../../probes/TASK-026/prompt-results.md)
++prompt-result6raw/hashledger: functional1/auditPASS/trace2,747,855bytes intact
+below16MiB, offline full-address replayPASS. Native49/birth...3224.99; sameRight->
+Done->Terms/trust->normalcomposer, initialcursor[2,8], onepaste. Finalrowhash EXACT
+`> `+syntheticSEED/length29 butcursor[0,8]; no acceptedreadback/Enter/submit/EOF,
+provider0/nohookID/API/historycollector(notDBabsence).45s/forced-9, export0/rm0/
+absenceverified. ScopeCONSUMED/noNative/retry. Cursorsemanticscause unverified;
+originalactualreview/managerdecision next, no guardrelaxation/supportclaim.

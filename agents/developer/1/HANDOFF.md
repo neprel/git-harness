@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT actual prompt PASTE ONLY / COMPLETE AUDIT — 2026-11-30
+
+ONE889c82de consumed: prompt-result6raw+hashledger/prompt-results.md. Functional1/
+auditPASS/fullparserreplayPASS/trace2747855bytes<16MiB/intact, controllerNative2MiB.
+TUI49/birth...3224.99/themeDownRight->Done->Terms/trust->normalcomposer initial
+cursor[2,8]/pasteactive; ONEseedpaste. Finalrowhash EXACT>+space+SEED/len29 but
+cursor[0,8] =>NOacceptedreadback/Enter/submit/EOF/providers/hookID/API/history.
+NotDBabsence/cursorcause unknown; no blindEnter/oraclerelax.45s/forced-9/export0/
+rm0/absenceverified. Originalactualreview/managerdecision next; NOcurrentNative/
+retry. Earlierraw/rootownerfilesintact.026incomplete/015held/018open.
+
 ## CURRENT observed prompt / complete-trace PREPARATION — 2026-11-30
 
 prompt_probe/preflight/preparation ready: actual>trim/physicalcursor/exactreadback,
