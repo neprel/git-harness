@@ -20,7 +20,7 @@ Configuration before spawn is independently retained in terms.json:
 - HOME/.gemini/config/config.json hash4cc0ab4dbb9cc13509e8c6ab7986e458903c4f94db2990c171a59c98ac9fb567;
   sidecars.task026-startup-observe.enabled=true readback.
 - exactsidecar.json hashb24eb25f3323787350f537685d314ecf01d87283725a84c96c7f013c0a1fdf81;
-  command/workspace/works/.venv/bin/python3, args-I/-B plus frozenmarkerpath,
+  command /workspace/works/.venv/bin/python3, args-I/-B plus frozenmarkerpath,
   restart_policynever, no projectId.
 - command exists/executable, resolves/usr/local/bin/python3.12, executable
   SHA7863a4d5e03fde7791c7f8c2c304cf3522f435e19745364ad18a6b7a0458af57;
@@ -63,7 +63,7 @@ exported. API0, no new local/cloud service or remote tunnel was started.
 
 ## Cleanup and next bounded decision
 
-Observation12s, outer15.245034s. Export0/remove0/absenceverified for owned464c3c10c490c5f2f0bca1bd232783de8269d4f42ed40d1409f1eb8bf21db897.
+Observation12s, outer15.254034s. Export0/remove0/absenceverified for owned464c3c10c490c5f2f0bca1bd232783de8269d4f42ed40d1409f1eb8bf21db897.
 Sameprivate456/LinuxARM/pin1.5.20/networknone/DNS127/no mounts-ports/2GiB and
 16MiBparent vs2MiBcontrollerNative limits. Forcedcleanup is not normalEnd proof.
 

@@ -10,7 +10,7 @@ exacttargetsidecar/markeropens/markerabsent/modelAPI0. Nativeglobalmigration and
 tempconfigwrite seen; POSTNativeenabledmapUNKNOWN. OrdinaryCLI logreports own
 localhost gRPC32785/HTTP45785 (EXPIRED, notliveownership/token/protocolproof).
 MissinghookenvNOTserverabsence! NoAPI/newservice/connectionattempt.12s/forced-9/
-export0/rm0/absenceverified/15.245034s. Needoriginalactualreview/manager minimum
+export0/rm0/absenceverified/15.254034s. Needoriginalactualreview/manager minimum
 normalactivation/configsurvival decision; NOcurrentNative/retry/controlreverse
 engineering. Historydeb77bb/rootownerfiles intact.026incomplete/015held/018open.
 
