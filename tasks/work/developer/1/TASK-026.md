@@ -155,3 +155,11 @@ account state, host mounts or external network. Existing audit/metadata bounds/
 owned cleanup/export/removal required. Nonzero/missing commands or forced exit
 remain observations, not permission for another command/retry or support claim.
 Return actual results to original reviewer before subsequent scope.
+
+### Reusable history source — developer/1, 2026-11-30
+
+[Source lead](../../../../probes/TASK-026/history-source-lead.md): existing pinned
+session-migrate includes MIT clean-roomAntigravity SQLite/protobuf reader/writer
+and mock evidence, but only1.1.16/1.4.12Linuxx64. Source/license/hashmanifest saved;
+no upstreamtests/native/scripts executed orpincompatibilityassumed. Current
+1.5.20ARM schema/localTUI/import remainsunverified. Inspection frozeninputs unchanged.
