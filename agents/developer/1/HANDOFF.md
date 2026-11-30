@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT local config composition gap — developer/1
+
+[Gap](../../../probes/TASK-026/local-config-gap.md): direct adapter proposes HOMEsettings outside selected configdir;
+common _result rejects ordinaryproject plan. Native0/no writes; emptycaps public
+CLI refusal occurs earlier. PreviousprivateHOME Nativecases do not prove public
+config. Do not widen common boundary/globalinstall; manager notified for source-
+verified local seam/explicitNative setup. Actualtmux84432aa2 reviewpending;
+config/nested/actualexit/whole026 remainopen, Nativeclear.
+
+
 ## CURRENT actual Native tmux current API exit0 — developer/1
 
 [Result](../../../probes/TASK-026/configured-tmux-corrected-results.md): ONE06ed1abf/d406b150/sameb575e986+48cc.
