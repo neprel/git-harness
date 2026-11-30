@@ -2389,3 +2389,16 @@ ownerID thenAPI1/Main1priorcontext; sameUI/Stop/productevents/header/provenance/
 original2rowcursor-prefix required, no picker/cacheguess/Coreacceptance claim.
 No requiredcorrection; managerconditionalONEscope appliesdirect/freshresume-result/
 noextraack/no retry/actualreviewnext/026incomplete.
+
+### Complete upstream-based native selection metadata — manager/1
+
+The direct-ID DB-only observation did not select the synthetic conversation.
+Native-created summary schema/count facts now permit focused adaptation of
+applicable MIT session-migrate summary/cache admission code. Continue this
+approved importer work without another owner/planning decision; verified
+selective metadata publication for a fresh candidate is not a prohibited blind
+legacy write. Preserve existing records/files and native values. Record useful
+cold-resume errors and candidate after-read facts in the next meaningful gate.
+Do not claim DB constructor roundtrip as native admission. Original focused
+review precedes another exact finite run. Continue minimal actual adapter/
+registration/config integration rather than probes indefinitely.
