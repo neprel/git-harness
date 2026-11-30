@@ -41,3 +41,37 @@ still required. Do not invoke any Native --help, agentapi or TUI yet. The closed
 local provider endpoint returns no responses; a missing command, outside-network
 attempt, output bound, timeout, hook absence or forced TUI quit remains an actual
 qualified result and cannot authorize a retry or configuration expansion.
+
+## Exact independent preflight review — reviewer/1, 2026-11-30
+
+PASS sourcee6340d1/evidencee13de65, manifestSHA256
+3e8961f17796b0490c86293528b589cdce293c2d750aa0db7a36d0c24ee7f3b7.
+Independent9fake-boundary tests pass0.04s; Ruff lint/format2files pass. All7
+manifest input hashes equal current bytes and exacte13de65 Git bytes. Read-only
+Docker inspect confirms image91efc293 is Linuxarm64. Earlier independently
+verified native pin remains30fad8ef; executor privateLinux9fakes/preparation
+removal evidence inspected. Reviewer starts no container or native binary.
+
+Reviewed exact controller/capsule/common isolation source and prescribed Docker
+sequence. Finite scope: --help and agentapi --help,8s each, private DEVNULL stdin;
+optional one empty ordinaryPTY only after firsthelp0 and no prior forced/timeout/
+outputlimit. At most one EOF after6s,12s observation, no prompt/Enter/message/API
+call/remote-control/model response. Help nonzero is observed, not permission for
+a guessed variant. Actual native startup/loader/prerequisite behavior remains
+subject to this qualified observation, never claimed proved by fake tests.
+
+Existing common guard requires real child IPv4/IPv6/DNS denial and positive
+grandchild loopback trace before launching the controller; attempted external
+destinations fail even if denied. Networknone/no mounts/normal dummyGemini config
+and closed loopback provider are within finite inspection scope. No proxy/TLS
+exception/account grant/App-only substitute or new native control endpoint.
+Per-file2MiB/terminal64KiB/file128/hooks8 bounds and40s audit/60s outer limits
+retain partial/failure results. Owned private process groups are reaped and the
+known container is removed in finally. Export metadata/help only, no CSRF values,
+raw terminal/profile/history. Forced exit remains forced; Stop is not process-exit
+proof. No supported native interface, delivery/import or adapter acceptance here.
+
+This source preflight is ready for the manager's separate ONE finite execution
+authorization against these exact bytes. It is not execution permission from
+reviewer; no retry or broader native command is inferred. Preserve actual unknown/
+missing prerequisites and original result on failure, and return for review.

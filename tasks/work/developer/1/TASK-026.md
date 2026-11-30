@@ -133,3 +133,12 @@ one empty ordinaryPTY startup, zero prompts/APIcalls/remotecontrol, metadataonly
 Original reviewer exact preflight then manager scope are required before execution.
 Actual local delivery, ordinaryCLI hookenv, lifecycle and native importer remain
 unverified; no product implementation/capability is claimed.
+
+### Exact offline inspection preflight accepted — reviewer/1
+
+PASS e6340d1/e13de65 manifest3e8961f17796b0490c86293528b589cdce293c2d750aa0db7a36d0c24ee7f3b7.
+[Existingpreparationreview](../../../../probes/TASK-026/inspection-preparation.md):
+independent9fakechecks/Ruff/7inputhashes/imageLinuxarm64 pass; actualnative0.
+Exactly2help8s +conditional1emptyPTY12s/oneEOF, existingpositiveaudit/finitebounds/
+ownedcleanup, metadataonly/noprompts-model-APIcalls. ManagerseparateONEexecution
+required; no automaticretry/interfaceclaim/adapteracceptance.
