@@ -400,3 +400,38 @@ the normal refusal, never replace/guess the actual server token. This is a
 proposed normal provisioning check, not an assertion we recovered the earlier
 expired server's random token. Needs exact preparation/review/manager finite
 scope before Native; current missing-CSRF actual remains failure/qualified.
+
+## Next existing-TUI send and normal-user setup
+
+Manager directs minimal approved implementation and existing-TUI send proof after
+cdc45b4/d4d7963. Default already-running CLI without configured CSRF is NOT covered;
+normal user launch must receive actual SERVER/client CSRF settings BEFORE startup.
+This fits configured interactive workflow, but cannot be retroactively injected
+into an unconfigured TUI. No current-spec/public-interface change is made.
+
+Smallest external-caller candidate: verify registered actual PID/birth/executable/
+workspace, read its own normal client CSRF env when invoking nativeagentapi, derive
+HTTP from that same process's open ordinary CLI log and ownedlistener. This avoids
+persisting a token or borrowing later caller's HOME/env. Existing product uses
+psutil parent.environ/open process ownership; this cross-process Antigravity
+handoff itself needs actual acceptance before a support claim. No auth framework,
+central store, sidecar or server is needed. Normal run/resume can supply the same
+native env configuration in memory; user launch setup must document both values.
+
+Proposed SEND check: ONE ordinaryTUI, initial controlled SEED/localREPLY creates
+actualUUID, then ONE nativeagentapi send-message to that SAME TUI after verified
+first Stop. Retain Native's fullyIdle/continuation flags as qualified observations,
+not processEnd proof. External controller obtains actual target context, never
+starts a second agent. Verify ordered firstUSER/assistant plus exact unique API-
+USER and second fixedassistant in that SAME native SQLite/UUID/current owner.
+This requires Main0..2 local fixed responses; API0..1SEND, no extra metadata replay.
+
+Existing <=1 knownauxnegative fixture cap has repeatedly interrupted every case
+after the first real Main+Stop. The failed cases remain immutable. For the new
+TWO-turn objective propose an explicit finite negative-only budget2 per controlled
+turn /4 total, same exact known model/route/query/semantic marker/byte bounds,
+unknown purpose retained/no positive auxiliary inference response. This is a
+proposal for NEW reviewer/manager finite scope, not permission to raise an old
+budget or replay a failed case. If exhausted, preserve failure/no retry. Source
+implementation/preparation can continue independently; original exact review and
+manager finite scope precede any new Native execution. No publiccapability yet.

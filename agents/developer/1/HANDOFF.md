@@ -1,5 +1,25 @@
 # developer/1 handoff
 
+## CURRENT private native client + existingTUI SEND SOURCE READY — 2026-11-30
+
+New works/.../antigravity/native.py privatecomponent (unregistered/no publiccaps):
+targetstartupenv/ownopenlog/liveowner+exeSHA/uid/cwd/freshPIDbirth beforeafter,
+ownedHTTP/oneboundedNativeAPI/no tokenstore/retry, explicituncertainty.19product+
+9SENDchecks=28Mac/28Linux/Ruff/180hash+172prior/build/exactwheelimport PASS/Native0/
+QAremoved. Manifestsend5cea00bb82e3912f0fc2b822e902bc6bb4273c88c719eaf26ad8506616d86d7d;
+send-preflight/preparation.md+send-client-package.json; wheel2482db53/sdist401815c4.
+Newsend_fixture/history/hook/probe/test: ONEexistingTUI initialcontrolledturn then
+external PRODUCTnativeSENDsameUUID afterfirstverifiedStop/history. Main<=2,
+manager NEW negative2/controlledturn4total/unknownpurpose/no positiveaux. API<=1
+SEND(no metadatareplay), requiresAPI+UISECOND/REPLY2+sameID4Nativeorderedmessages;
+idlewake onlyfullyIdletrue, ownedforcedcleanup qualified/NOTEnd/fulladapter.
+Same45-60-85/privateLinux/normalSERVER-clientenv/fullaudit/oldfailureledgerpreserved.
+Need originalexactfocusedreview thenmanagerfiniteONEscope/freshsend-result;
+NOcurrentNative. Normaluserlaunch needsenvBEFOREstartup/naturalfirstuserUUID,
+notunconfigureddefault/dynamictokenrotation; no publicinterfacechange. Fulladapter/
+lifecycle/busy/partial/switch/historyadmission stillopen.026incomplete/015held/
+018open/privatehistorydeb77bb/rootLICENSE-AGENTS preserved.
+
 ## CURRENT actual Native metadata SUCCESS / proceed minimal SEND+adapter — 2026-11-30
 
 ONEe3603d75 after3307a62 consumed. own-server-csrf-results.md/8rawledger:

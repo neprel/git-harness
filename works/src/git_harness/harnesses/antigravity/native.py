@@ -1,0 +1,246 @@
+"""Private pinned native client; no public adapter/admission/lifecycle capability.
+
+The caller must bind the actual conversation ID to this runtime independently.
+Credentials come from that live configured process and never enter a descriptor.
+"""
+
+import contextlib
+import hashlib
+import ipaddress
+import json
+import os
+import platform
+import re
+import selectors
+import signal
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Literal
+
+import psutil
+
+from ...activation import Budget
+from ...errors import GitHarnessError
+from ...history import JSONValue
+from ...processes import ProcessIdentity
+from ...session import NativeSession, RuntimeOwner
+from .history import session_id
+
+PIN = "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64"
+SUPPORTED = sys.platform.startswith("linux") and platform.machine() in {"aarch64", "arm64"}
+LIMIT = 65536
+_process = psutil.Process
+
+
+@dataclass(frozen=True)
+class Result:
+    started: bool
+    complete: bool
+    returncode: int | None = None
+    response: JSONValue | None = None
+    error: str | None = None
+
+    @property
+    def ok(self):
+        """Native command success only; not delivery, active-TUI or End proof."""
+        return self.started and self.complete and self.returncode == 0 and self.error is None
+
+
+def _same(process, native, executable=None):
+    if native.owner is None or process.pid != native.owner.process.pid:
+        return False
+    # psutil caches create_time/exe on a Process object; sample a fresh object.
+    current = _process(process.pid)
+    return (
+        ProcessIdentity(current.pid, current.create_time()) == native.owner.process
+        and (executable is None or Path(current.exe()).resolve(strict=True) == executable)
+        and current.uids().real == os.geteuid()
+        and Path(current.cwd()).resolve(strict=True) == native.launch_directory.resolve(strict=True)
+    )
+
+
+def _address(process, native, home):
+    address = native.endpoints.get("api_address")
+    if address is None:
+        directory = (home / ".gemini/antigravity-cli/log").resolve(strict=True)
+        logs = {
+            Path(row.path)
+            for row in process.open_files()
+            if Path(row.path).parent.resolve(strict=True) == directory
+            and Path(row.path).name.startswith("cli-")
+            and Path(row.path).suffix == ".log"
+        }
+        if len(logs) != 1:
+            raise ValueError("current native log unavailable")
+        # The startup header remains usable after a long conversation grows the log.
+        with logs.pop().open("rb") as stream:
+            header = stream.read(LIMIT).decode(errors="replace")
+        pids = re.findall(r"Starting language server process with pid (\d+)(?:\n|$)", header)
+        hosts = re.findall(r"Language server will attempt to listen on host ([^\n]+)", header)
+        ports = re.findall(
+            r"Language server listening on random port at (\d+) for HTTP(?:\n|$)", header
+        )
+        if pids != [str(process.pid)] or hosts != ["localhost"] or len(ports) != 1:
+            raise ValueError("current native endpoint unavailable")
+        address = "localhost:" + ports[0]
+    match = re.fullmatch(r"localhost:([0-9]{1,5})", address)
+    if match is None or not 0 < int(match[1]) < 65536:
+        raise ValueError("invalid native endpoint")
+    if not any(
+        row.status == psutil.CONN_LISTEN
+        and row.laddr.port == int(match[1])
+        and ipaddress.ip_address(row.laddr.ip).is_loopback
+        for row in process.net_connections(kind="inet")
+    ):
+        raise ValueError("native endpoint is not currently owned")
+    return address
+
+
+def _redact(text, environment):
+    for name, value in environment.items():
+        if value and re.search(
+            r"(?:_TOKEN|_API_KEY|_SECRET|_PASSWORD|_CREDENTIALS?|AUTHORIZATION)$", name, re.I
+        ):
+            text = text.replace(value, "[credential redacted]")
+    return text[:4096]
+
+
+def _run(argv, environment, cwd, budget):
+    budget.remaining()
+    process = subprocess.Popen(
+        argv,
+        env=environment,
+        cwd=cwd,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+    )
+    buffers = {"stdout": bytearray(), "stderr": bytearray()}
+    complete = False
+    try:
+        with selectors.DefaultSelector() as selector:
+            selector.register(process.stdout, selectors.EVENT_READ, "stdout")
+            selector.register(process.stderr, selectors.EVENT_READ, "stderr")
+            while selector.get_map():
+                ready = selector.select(budget.remaining())
+                if not ready:
+                    raise TimeoutError
+                for key, _ in ready:
+                    raw = os.read(key.fileobj.fileno(), 4096)
+                    if not raw:
+                        selector.unregister(key.fileobj)
+                    else:
+                        buffers[key.data].extend(raw)
+                        if sum(map(len, buffers.values())) > LIMIT:
+                            raise ValueError("native reply exceeded bound")
+            process.wait(timeout=budget.remaining())
+            complete = True
+    except (TimeoutError, subprocess.TimeoutExpired, GitHarnessError, ValueError, OSError):
+        pass
+    finally:
+        if process.poll() is None:
+            with contextlib.suppress(ProcessLookupError):
+                os.killpg(process.pid, signal.SIGKILL)
+        process.wait(timeout=0.5)
+        process.stdout.close()
+        process.stderr.close()
+    if not complete:
+        return Result(True, False, process.returncode, error="native reply incomplete")
+    try:
+        value = json.loads(buffers["stdout"])
+        if not isinstance(value, dict) or "response" not in value:
+            raise ValueError
+        error = value.get("error")
+        if error is not None and not isinstance(error, str):
+            raise ValueError
+    except (ValueError, UnicodeError):
+        diagnostic = buffers["stderr"].decode(errors="replace") if process.returncode else ""
+        return Result(
+            True,
+            True,
+            process.returncode,
+            error=_redact(diagnostic or "invalid native reply", environment),
+        )
+    if process.returncode != 0 and not error:
+        error = buffers["stderr"].decode(errors="replace") or "native command failed"
+    return Result(
+        True,
+        True,
+        process.returncode,
+        value["response"],
+        _redact(error, environment) if error else None,
+    )
+
+
+def invoke(
+    native: NativeSession,
+    command: Literal["get-conversation-metadata", "send-message"],
+    timeout: float,
+    *,
+    message: str | None = None,
+    expected_owner: RuntimeOwner | None = None,
+) -> Result:
+    """One native child, no model/agent launch, retry or credential persistence.
+
+    send-message is a source candidate until actual send acceptance. Results
+    report command behavior; callers own current-ID and admission decisions.
+    """
+    if not SUPPORTED:
+        return Result(False, False, error="native platform unverified")
+    if command not in {"get-conversation-metadata", "send-message"}:
+        return Result(False, False, error="native operation unsupported")
+    if expected_owner is not None and expected_owner != native.owner:
+        return Result(False, False, error="native owner differs from expected owner")
+    if command == "send-message" and (
+        expected_owner is None
+        or expected_owner != native.owner
+        or not isinstance(message, str)
+        or not message.strip()
+        or "\0" in message
+    ):
+        return Result(False, False, error="native send context invalid")
+    try:
+        budget = Budget(timeout)
+        if native.harness != "antigravity" or native.owner is None:
+            raise ValueError
+        session_id(native.session_id)
+        process = _process(native.owner.process.pid)
+        if not _same(process, native):
+            raise ValueError
+        executable = Path(process.exe()).resolve(strict=True)
+        with executable.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != PIN:
+                raise ValueError
+        environment = process.environ()
+        home = Path(environment["HOME"])
+        if not home.is_absolute() or not environment.get("ANTIGRAVITY_CSRF_TOKEN"):
+            raise ValueError
+        home = home.resolve(strict=True)
+        environment["ANTIGRAVITY_LS_ADDRESS"] = _address(process, native, home)
+        if (
+            not _same(process, native, executable)
+            or process.environ().get("ANTIGRAVITY_CSRF_TOKEN")
+            != environment["ANTIGRAVITY_CSRF_TOKEN"]
+        ):
+            raise ValueError
+        budget.remaining()
+    except (OSError, psutil.Error, ValueError, KeyError, GitHarnessError):
+        return Result(False, False, error="native owner or configuration unverified")
+    argv = [str(executable), "agentapi", command, native.session_id]
+    if command == "send-message":
+        argv.append(message)
+    try:
+        result = _run(argv, environment, native.launch_directory, budget)
+    except (OSError, ValueError, GitHarnessError):
+        return Result(False, False, error="native client could not start")
+    except subprocess.TimeoutExpired:
+        return Result(True, False, error="native client cleanup unconfirmed")
+    try:
+        if not _same(process, native, executable):
+            return Result(True, False, result.returncode, error="native owner changed")
+    except (OSError, psutil.Error):
+        return Result(True, False, result.returncode, error="native owner unavailable")
+    return result

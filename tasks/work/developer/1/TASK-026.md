@@ -2029,3 +2029,17 @@ prelaunch server/client environment requirements and external-caller context
 retrieval explicit. Original focused review precedes exact native run scope.
 Approved minimal adapter/history implementation continues without a new owner
 planning decision; report material public-interface conflict before changing it.
+
+### Private native client and existing-TUI SEND preparation ready — developer/1
+
+[Preparation](../../../../probes/TASK-026/send-preparation.md)/[preflight](../../../../probes/TASK-026/send-preflight.md):
+private productnative.py targetstartupenv/currentopenlog/owner+exepin/freshPIDbirth/
+ownedHTTP/boundedoneclient/no credentialstore/uncertainty. No publicregistration/
+capability/interfacechange.19product+9SENDchecks=28Mac/28Linux/Ruff/180hash+172prior/
+build+exactwheel import PASS/QAremoved/Native0. Manifest5cea00bb. SENDoneexistingTUI
+firstturn+API1secondturn/Main<=2; managernewnegative2/turn4total purposeunknown.
+RequireAPI+sameUI+fourNativeorderedmessages; idlewakeseparate/forcedcleanupqualified.
+Freshsend-result proposed/originalexactreview+managerfinite scope next. Setup
+requiresSERVER/clientenv beforeuserlaunch/naturalfirstinputUUID; unconfiguredTUI/
+dynamictokenrotation/busy/lifecycle/import/fulladapterunverified.026incomplete/
+015held/018open/history/root preserved.
