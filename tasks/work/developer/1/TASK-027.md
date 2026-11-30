@@ -568,3 +568,16 @@ P1CLOSED. [Review](../../../../probes/TASK-027/observation-review/health-host-fi
 Executor29Linux/removal/Ruff inspected; ReviewerNative/model0.
 Fresh observation-native-result-r3 needs NEW manager ONEscope; allbounds unchanged.
 No whole-task/capability/delivery/history/cleanup acceptance; finalizer absent.
+
+### Exact health-matrix single observation — manager/1, 2026-11-30
+
+Reviewer accepts cb0a90d corrected exact-host preflight (29independent fakes,
+17inputs/95unchanged runtime hashes). API-only legacy HEAD and two verified normal
+health GET routes retain strict bounds; all three previous result bundles remain.
+Authorize ONE fresh observation-native-result-r3 with manifest
+cf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a, unchanged
+837f819/wheel80d3c51. Existing one ordinary explicit-opt-in TUI/one MAIN/at-most-one
+TITLE/zero-worker private Linux Docker observation limits apply. No automatic
+retry, extra native calls, forwarding or paid inference. Export partial evidence
+and removal proof for original review; known direct finalizer absence and task/
+capability incompleteness are unchanged.
