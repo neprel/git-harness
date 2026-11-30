@@ -195,6 +195,11 @@ active graph, sidechain and metadata rules. Codec cursors now use graph-v3.
 An ordinary graph-v2 prefix with unchanged interpretation can advance; an old
 prefix containing a recognized channel user refuses with a history conflict.
 It never silently backfills or rewrites an already committed canonical prefix.
+The verified native graph connects the channel user through four attachment
+parents to its assistant; the reader retains those actual edges. Normal direct
+End appends a previously unsynced assistant and advances the original cursor
+before any manual sync. Other native metadata and pending command-tail rows keep
+their existing exclusion/prefix rules.
 
 
 ## Pi captured tree history

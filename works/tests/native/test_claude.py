@@ -39,3 +39,16 @@ def test_imported_core_context(request, monkeypatch, tmp_path):
     assert controller["reuse_after_normal_finalization"]
     assert controller["known_remaining"] == []
     assert 1 <= report["provider_requests"] <= 2
+
+
+def test_channels_existing_tui(request, monkeypatch, tmp_path):
+    from tests.native.claude.channel_capsule import exercise
+
+    with tempfile.TemporaryDirectory(prefix="gh-claude-channel-", dir="/tmp") as directory:
+        report = exercise(
+            request, monkeypatch, tmp_path / "channels-evidence", Path(directory) / "native"
+        )
+    assert report["result"] == "passed", report
+    assert report["managed_lifecycle"]["original_worker_signalled_by_hook"]
+    assert report["managed_lifecycle"]["hook_exit_zero_before_parent"]
+    assert report["controller"]["history"]["after_automatic_end"]["events"]

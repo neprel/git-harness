@@ -57,16 +57,16 @@ build. Other platforms/builds and arbitrary managed native sessions are unsuppor
 [configuration](docs/configuration.md) for exact platform/build, trust and direct
 native-session cleanup limits.
 
-Claude2.1.295 supports owned run/resume, read-only native observation, fresh
-history import/export and selective local hook configuration on verified Linux
-ARM64. Messages use safe tmux at the recognized ordinary idle120x40 manual-mode
-composer. Native messaging admission and busy queuing remain unsupported; busy
-or unverified input refuses. Unpaired callbacks do not acquire cleanup authority.
-The direct Channels source candidate pairs SessionEnd only with its verified
-Native parent and original direct owner; automatic cleanup still needs native
-verification before capability promotion.
-See [configuration](docs/configuration.md) and [history](docs/history.md) for
-captured profile, original receipt, clear and fresh-import boundaries.
+Claude2.1.295 supports owned run/resume, read-only observation, history import/
+export and selective configuration on verified Linux ARM64. In an ordinary TUI
+with explicit native Channels opt-in, messages use Channels first: possible
+writes return `uncertain` (exit5); busy input defers (exit3), without a native
+admission or queue claim. Normal direct End syncs enabled history and stops the
+original owner's workers after the MCP child dies. Safe tmux fallback retains
+the accepted idle120x40 manual composer checks and only follows definite native
+non-delivery. `run` keeps its existing argv; it does not automatically enable
+Channels. See [configuration](docs/configuration.md) and [history](docs/history.md)
+for native consent, original receipt, clear and captured-profile boundaries.
 
 | Harness | Verified native version/platform | Delivery scope |
 | --- | --- | --- |

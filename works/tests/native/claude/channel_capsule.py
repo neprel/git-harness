@@ -1,0 +1,234 @@
+"""Current-runtime Channels gate; no frozen package or historical report execution."""
+
+import hashlib
+import json
+import platform
+import shlex
+import socket
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from tests.native.claude import channel_fixture
+from tests.native.claude.channel_tls import certificates
+from tests.native.claude.channel_trace import lifecycle_ordering
+
+PIN = "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+
+
+def exercise(request, monkeypatch, output, root):
+    assert (
+        sys.platform == "linux"
+        and platform.machine() == "aarch64"
+        and Path("/.dockerenv").is_file()
+    ), "Claude Channels requires private Linux ARM Docker before client lookup"
+    # Docker supplies these private names and NET_BIND_SERVICE; the suite never
+    # rewrites host DNS/hosts/trust. Refuse before any native client lookup.
+    assert all(
+        socket.gethostbyname(host) == "127.0.0.1"
+        for host in (channel_fixture.HOST, channel_fixture.AUTH_HOST)
+    ), "private canonical-host Docker mappings required before client lookup"
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 443))
+    import git_harness
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import ConfigureRequest
+    from git_harness.invocation import installed_invocation
+    from tests.support.native_isolation import (
+        enable_loopback,
+        run_audited_client,
+        verify_audit,
+        verify_isolation,
+    )
+    from tests.support.workspace import Workspace
+
+    output, root = Path(output).resolve(), Path(root).resolve()
+    assert not root.exists() and not output.exists()
+    output.mkdir()
+    report = {
+        "scope": "ordinary explicit-opt-in Channels; one MAIN and original timer",
+        "native_foreground_limit": 1,
+        "workers_limit": 1,
+        "timers_limit": 1,
+    }
+    proxy = proxy_thread = server = None
+    proxy_rows = []
+    try:
+        enable_loopback()
+        report["isolation"] = verify_isolation()
+        manifest_path = request.config.getoption("--native-manifest")
+        assert request.config.getoption("--native-client") == "claude" and manifest_path
+        manifest = json.loads(manifest_path.read_text())
+        assert manifest["schema_version"] == 1
+        record = manifest["clients"]["claude"]
+        assert record["version"] == "2.1.295"
+        product = Path(__file__).resolve().parents[3]
+        assert (
+            record["lock_sha256"]
+            == hashlib.sha256((product / "tests/native/locks/claude.json").read_bytes()).hexdigest()
+        )
+        client = Path(record["executable"])
+        assert hashlib.sha256(client.read_bytes()).hexdigest() == PIN
+        report["client_sha256"] = PIN
+        package = Path(git_harness.__file__).resolve().parent
+        runtime = {
+            str(path.relative_to(package)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in package.rglob("*")
+            if path.suffix in {".py", ".ts"}
+        }
+        report["current_runtime_origin"] = str(package)
+        report["current_runtime_hashes"] = runtime
+        output.joinpath("current-runtime.json").write_text(json.dumps(runtime, sort_keys=True))
+        root.mkdir(mode=0o700)
+        workspace = Workspace(root)
+        channel_fixture.scope(root)
+        tls = root / "tls"
+        tls.mkdir(mode=0o700)
+        ca, cert, key = certificates(
+            tls, hostnames=(channel_fixture.HOST, channel_fixture.AUTH_HOST)
+        )
+        environment = workspace.environment
+        environment.update(
+            PATH=str(Path(sys.executable).parent) + ":/usr/local/bin:/usr/bin:/bin",
+            TERM="xterm-256color",
+            LANG="C.UTF-8",
+            LC_ALL="C.UTF-8",
+            ANTHROPIC_API_KEY="local-dummy",
+            GIT_HARNESS_DIR="selected",
+            GIT_HARNESS_FILE="channel.json",
+            NODE_EXTRA_CA_CERTS=str(ca),
+            DISABLE_AUTOUPDATER="1",
+            CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL="1",
+            GIT_HARNESS_CHANNEL_CASE_ROOT=str(root),
+        )
+        assert not any(
+            name in environment
+            for name in (
+                "DISABLE_GROWTHBOOK",
+                "DISABLE_TELEMETRY",
+                "DO_NOT_TRACK",
+                "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+                "CLAUDE_INTERNAL_FC_OVERRIDES",
+                "NODE_TLS_REJECT_UNAUTHORIZED",
+                "ANTHROPIC_BASE_URL",
+                "TMUX",
+                "TMUX_PANE",
+            )
+        )
+        report["audit_control"] = verify_audit(
+            environment=environment, cwd=workspace.work, strace="/usr/bin/strace"
+        )
+        settings = workspace.work / ".claude/settings.json"
+        settings.parent.mkdir()
+        settings.write_text(
+            json.dumps(
+                {
+                    "env": {"TASK027_USER_SETTING": "preserve"},
+                    "hooks": {
+                        "SessionEnd": [
+                            {
+                                "hooks": [
+                                    {"type": "command", "command": "/usr/bin/true", "timeout": 3}
+                                ]
+                            }
+                        ]
+                    },
+                }
+            )
+        )
+        HARNESSES["claude"].configure(
+            ConfigureRequest(workspace.work, workspace.work, environment, installed_invocation())
+        )
+        configured = json.loads(settings.read_text())
+        assert configured["env"]["TASK027_USER_SETTING"] == "preserve"
+        assert configured["hooks"]["SessionEnd"][0]["hooks"][0]["command"] == "/usr/bin/true"
+        report["configuration_preserved"] = True
+
+        class RejectProxy(BaseHTTPRequestHandler):
+            def log_message(self, *_):
+                pass
+
+            def reject(self):
+                proxy_rows.append({"method": self.command, "destination": self.path, "status": 503})
+                if len(proxy_rows) > 4:
+                    output.joinpath("unexpected-request").touch()
+                self.close_connection = True
+                self.send_error(503, "private fixture does not resolve or forward")
+
+            do_CONNECT = do_GET = do_POST = do_HEAD = reject
+
+        proxy = ThreadingHTTPServer(("127.0.0.1", 0), RejectProxy)
+        proxy_thread = threading.Thread(target=proxy.serve_forever, kwargs={"poll_interval": 0.02})
+        proxy_thread.start()
+        url = f"http://127.0.0.1:{proxy.server_port}"
+        environment.update(
+            {
+                name: url
+                for name in (
+                    "HTTP_PROXY",
+                    "HTTPS_PROXY",
+                    "ALL_PROXY",
+                    "http_proxy",
+                    "https_proxy",
+                    "all_proxy",
+                )
+            }
+        )
+        local = channel_fixture.HOST + "," + channel_fixture.AUTH_HOST + ",127.0.0.1,localhost,::1"
+        environment.update(NO_PROXY=local, no_proxy=local)
+        support = Path(__file__).resolve().parent
+        wrapper = workspace.bin / "channel-strace"
+        wrapper.write_text(
+            "#!/bin/sh\nexec "
+            + shlex.join([sys.executable, "-I", "-B", str(support / "channel_strace.py")])
+            + ' "$@"\n'
+        )
+        wrapper.chmod(0o700)
+        wire = json.loads((support / "wire.json").read_text())
+        with channel_fixture.fixture(output, wire, cert, key) as server:
+            try:
+                result = run_audited_client(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        str(support / "channel_controller.py"),
+                        str(output),
+                        str(client),
+                    ],
+                    environment=environment,
+                    cwd=workspace.work,
+                    trace=output / "channel.trace",
+                    strace=str(wrapper),
+                    timeout=200,
+                )
+                output.joinpath("controller.stdout").write_bytes(result.stdout)
+                output.joinpath("controller.stderr").write_bytes(result.stderr)
+                report["controller_exit"] = result.returncode
+                assert result.returncode == 0, "current Channels controller failed"
+                state = json.loads(output.joinpath("controller.json").read_text())
+                report["controller"] = state
+                assert state["result"] == "observation-complete" and state["native_exit"] == 0
+                assert not state["forced_fixture_cleanup"] and not state["forced_worker_cleanup"]
+                assert state["workers"] == state["timers"] == 1
+                assert state["current_runtime_hashes"] == runtime
+                assert server.counts["main"] == 1 and not server.rejections
+                assert not output.joinpath("unexpected-request").exists()
+                report["managed_lifecycle"] = lifecycle_ordering(
+                    output.joinpath("channel.trace").read_text(), state
+                )
+            finally:
+                report["http_counts"] = server.counts
+                report["rejections"] = server.rejections
+        report["result"] = "passed"
+    except Exception as error:
+        report.update(result="failed", error=repr(error))
+    finally:
+        if proxy is not None:
+            proxy.shutdown()
+            proxy.server_close()
+            proxy_thread.join(timeout=3)
+        report["proxy_rejections"] = proxy_rows
+        output.joinpath("channel-report.json").write_text(json.dumps(report, indent=2))
+    return report

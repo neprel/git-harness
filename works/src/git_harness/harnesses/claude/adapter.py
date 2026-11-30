@@ -34,6 +34,7 @@ class Adapter:
                 Capability.DISCOVER,
                 Capability.PROBE,
                 Capability.LAUNCH,
+                Capability.SEND,
                 Capability.READ_HISTORY,
                 Capability.WRITE_HISTORY,
                 Capability.CONFIGURE,

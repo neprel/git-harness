@@ -207,24 +207,55 @@ or passing reports. No native API queue, all-route or hosted pass is implied.
 | --- | --- | --- |
 | FEATURE-008 lifecycle; FEATURE-003 runtime | `unit/test_claude_supervisor.py`, `unit/test_claude_managed.py`, `native/test_claude.py::test_owned_core_ordinary` | Requested SID, exact process/profile, cold resume/clear refusal, original receipt and normal exit; unpaired callbacks have no cleanup authority |
 | FEATURE-003 R3 delivery | `unit/test_claude_observation.py`, `unit/test_claude_composer.py`, `native/test_claude.py::test_owned_core_ordinary` | Exact idle120x40 input, Unicode/multiline paste plus separate Enter, unsent/busy refusal; no native queue claim |
-| FEATURE-008 Channels source candidate; FEATURE-003 routing | `unit/test_claude_channel.py`, `unit/test_claude_configuration.py` | Portable MCP framing, parent/scope predicates, Core publication/routing and bounded IO. TASK-027 r7 separately observed ordinary direct delivery, UNCERTAIN write, busy refusal and normal exit; no admission/queue/capability promotion |
-| FEATURE-008 channel transcript; FEATURE-005 prefix safety | `unit/test_claude_channel_history.py`, `unit/test_claude_history.py` | Reduced graph uses actual r7 user flags/content. Known channel USER literal survives storage/Core sync, other metadata/branches remain excluded, affected graph-v2 cursor refuses without canonical rewrite. Full native graph/persistence still needs corrected-package verification |
-| FEATURE-006 direct End; FEATURE-008 original owner | `unit/test_claude_channel_end.py`, `unit/test_claude_supervisor.py` | Fake Native OS boundary with real Core sync/disposable workers, captured environment, failed-sync stop, duplicate/delayed callbacks and same-SID newer owner protection. MCP publication can be gone. Corrected direct-native cleanup remains awaiting native verification |
+| FEATURE-008 Channels; FEATURE-003 routing | `unit/test_claude_channel.py`, `unit/test_claude_configuration.py` | Portable MCP framing, parent/scope predicates, Core publication/routing and bounded IO. `native/test_claude.py::test_channels_existing_tui` runs the current package. TASK-027 r7 verifies ordinary exact delivery/UNCERTAIN5/busyDEFERRED3; no admission/queue claim |
+| FEATURE-008 channel transcript; FEATURE-005 prefix safety | `unit/test_claude_channel_history.py`, `unit/test_claude_history.py` | Actual r8 graph fixture retains all22row edges, USER5/attachment6..9/assistant10 and original cursor rules. Known channel USER survives sync; other metadata/branches stay excluded and affected graph-v2 refuses without canonical rewrite |
+| FEATURE-006 direct End; FEATURE-008 original owner | `unit/test_claude_channel_end.py`, `unit/test_claude_supervisor.py` | Fake Native OS boundary with real Core sync/disposable workers, captured environment, failed-sync stop, duplicate/delayed callbacks and same-SID newer owner protection. MCP publication can be gone. r8 verifies real automatic unsynced suffix/cursor and original timer stop after MCPdeath, before manualsync, within3s |
 | FEATURE-005 R4/R5; FEATURE-008 history | `unit/test_claude_import_activity.py`, `integration/test_claude_materialization.py`, `native/test_claude.py::test_imported_core_context` | Sealed projection/known writers, common admission/recovery/reuse, actual receiving prior context/new turn/prefix and normal finalization |
 | FEATURE-006 config | `unit/test_claude_configuration.py`, ordinary native case, clean installed-wheel check | Python-generated selective hooks, preserved unrelated entries, installed helper origin; native trust remains manual |
-| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Exact Linux aarch64/295 scope; both native gates refuse before lookup on other architectures |
+| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Exact Linux aarch64/295 scope; all native gates refuse before lookup on other architectures |
 
-The partial native manifest continues to reject native messaging admission,
-busy queue, nested layout and incoming migration routes. Explicit individual
-Claude tests cover their supported scopes without silently satisfying those
-separate release requirements.
+The maintained Channels case is `tests/native/test_claude.py::test_channels_existing_tui`,
+with `tests/native/claude/channel_*.py`. It uses the current Python package and
+fresh workspace, never a frozen product/wheel or prior report as an execution
+source. It combines accepted r7 idle/busy/no-extra-MAIN and r8 graph/finalization
+oracles. One ordinary explicit-opt-in TUI, one held fixed MAIN/at most one known
+TITLE, one never-firing1h timer/check1h, controller180s/audit200s. Native tests are
+explicit opt-in and excluded from portable runs. This promoted composition was
+source/portable checked; its actual evidence is the qualified r7/r8 executions,
+not a new native run during promotion.
 
-The Channels source candidate recognizes explicit development-channel selection
-at the start of native options, or after UUID `--session-id`, `--resume` or `-r`
-selection. Prompt text after `--`, option values and other ambiguous prefixes do
-not establish enablement. The documented ordinary invocation puts the channel
-flag first. This is a conservative source verification boundary, not a native
-compatibility claim or a new Core command option.
+The case refuses outside private Linux ARM64 Docker before client lookup. The
+private container must have canonical `api.anthropic.com` and
+`platform.claude.com` mapped to127.0.0.1 (Docker `--add-host`), capability to bind
+its loopback443 fixture, existing OpenSSL/tmux/strace, and the provisioned pin.
+No host DNS/hosts/trust is edited. TLS verification uses an ephemeral normal CA;
+normal startup/eligibility/policy responses are fixed locally. Synthetic audit
+control and non-loopback confinement checks precede Native. Native read buffers,
+argv/environment payloads and unrelated system/private text are not exported.
+
+Inside that confined provisioned environment, from works/, invoke the individual
+case through uv/pytest with `-o addopts= -m native --native-client claude
+--native-manifest /path/manifest.json tests/native/test_claude.py::test_channels_existing_tui`.
+The partial native manifest maps native delivery to this case but still refuses
+busy queue, nested launch layout and incoming migration routes. Busy deferral
+proves safe refusal, not queue admission; a nested selected auxiliary target is
+not nested native launch discovery. Whole adapter/acceptance gates remain
+incomplete. TASK-018/hosted release and twelve migration routes remain separate.
+
+Portable support tests cover strict HTTP/TLS request caps, normal consent and
+renderer, automatic suffix/prefix/source and worker refusal. Actual graph and
+content-free split-exit regressions live in `tests/fixtures/claude/` and
+`unit/test_claude_channel_native_proof.py`. They inspect metadata with current
+codec/parser, not an archived product. Original r8 driver/capsule FAILED remains
+preserved: its parser missed Native's unfinished/resumed exit_group(0). Separately
+reviewed raw actual state proves normal exit/automatic cleanup; the maintained
+parser requires matching PID/resume plus independent exit0 and handles that form.
+No Native rerun was used to repair an offline parser.
+
+Explicit development-channel selection must be at the start of native options,
+or after UUID `--session-id`, `--resume` or `-r`. Prompt text after `--`, option
+values and other ambiguous prefixes do not establish enablement. Put the native
+channel flag first; no new Core command option or automatic opt-in is introduced.
 
 
 ## Pi adapter acceptance

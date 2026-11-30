@@ -45,7 +45,8 @@
         "idle_wake": "tests/native/test_claude.py::test_owned_core_ordinary",
         "check": "tests/native/test_claude.py::test_owned_core_ordinary",
         "run_resume": "tests/native/test_claude.py::test_owned_core_ordinary",
-        "safe_cleanup": "tests/native/test_claude.py::test_owned_core_ordinary"
+        "safe_cleanup": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "native_delivery": "tests/native/test_claude.py::test_channels_existing_tui"
       },
       "routes": {}
     },

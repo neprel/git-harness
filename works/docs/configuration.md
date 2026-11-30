@@ -213,22 +213,45 @@ is unverified; configure that launch directory or arrange a native settings link
 The foreground helper owns one requested SID and saves its original registration
 receipt in memory. Only that helper finalizes at its child's OS exit: guarded sync,
 then stop of its workers. Direct startup remains delegated to the verified MCP
-child. The direct End source candidate independently checks the pinned Native
+child. Direct End independently checks the pinned Native
 parent PID/birth/UID, selected target, SID, cwd/profile and existing original
 owner/context before capturing a receipt. It can run after the MCP child has died,
 uses the parent's captured environment and leaves unpaired/newer owners alone.
 It attempts sync only when history is enabled, then worker stop even after sync
-failure, within the managed hook budget. This new path awaits native verification;
-the accepted owned-run lifecycle remains unchanged. After native
+failure, within the managed3s hook budget. Normal explicit-opt-in exit is verified
+after MCP termination; the owned-run lifecycle remains unchanged. After native
 `/clear`, delivery against the original registered SID refuses; no new activation
 or registration is invented. A cold `run` resumes saved context from its captured
 native home, without substituting the caller's ambient profile.
 
-Claude native Channels/socket admission and busy queuing remain unsupported.
-Common messages use verified safe tmux input at an ordinary idle manual-mode
-120x40 composer, preserving Unicode and multiline text. An unsent input, busy
-state, unsupported layout, changed owner or uncertain paste/submission defers or
-fails. This does not bypass a native approval prompt or invoke headless Claude.
+Configure the actual native launch directory with `git-harness config --harness
+claude`, then start an ordinary native TUI with:
+
+```sh
+claude --dangerously-load-development-channels server:git-harness
+```
+
+The native development-channel option comes first. Normal project trust, MCP
+consent, local-development confirmation and native Channels eligibility/policy
+still apply. Configuration preserves unrelated entries and installs no permission
+or entitlement override. An MCP connection without verified native selection is
+insufficient. Existing `git-harness run` argv stays unchanged; automatic native
+opt-in is deferred.
+
+For the verified explicit-opt-in Linux ARM64/Claude2.1.295 TUI, Core selects
+Channels first. Exact Unicode/multiline text and `--from` survive native receipt
+and portable history. A possible write returns `uncertain`/exit5 because the
+native protocol has no admission receipt. Busy input returns deferred/exit3;
+native busy queuing is unsupported. No retry or fallback follows a possible
+write. Definite pre-write unavailability can use the accepted safe tmux fallback
+at an ordinary idle manual-mode120x40 composer. Unsent/busy/unverified input,
+changed ownership or uncertain submission refuses or defers. Approval prompts
+remain native; no headless session or second Claude is launched by delivery.
+
+Direct normal-exit lifecycle and channel history were verified with fixed local
+mocks and normal native consent. This does not establish another platform/build,
+real-account eligibility, clear/resume re-enrollment or arbitrary native settings
+discovery. Unpaired or replaced callbacks never acquire current-owner authority.
 
 
 ## Pi0.80.6 on Linux ARM

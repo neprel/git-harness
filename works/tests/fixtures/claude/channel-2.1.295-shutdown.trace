@@ -1,0 +1,10 @@
+141   1796006551.049386 +++ killed by SIGTERM +++
+216   1796006551.110667 execve("/bin/sh", [REDACTED], [REDACTED])
+216   1796006551.112696 execve("/workspace/works/.venv/bin/python", [REDACTED], [REDACTED])
+216   1796006551.817710 kill(188, SIGTERM) = 0
+188   1796006551.817762 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=216, si_uid=0} ---
+188   1796006551.831304 exit_group(0)   = ?
+216   1796006551.842465 exit_group(0)   = ?
+61    1796006551.843819 wait4(216, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], WNOHANG, {ru_utime={tv_sec=0, tv_usec=357403}, ru_stime={tv_sec=0, tv_usec=77620}, ru_maxrss=327704, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=2795, ru_majflt=0, ru_nswap=0, ru_inblock=0, ru_oublock=1144, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=15179, ru_nivcsw=23}) = 216
+61    1796006551.862366 exit_group(0 <unfinished ...>
+61    1796006551.862434 <... exit_group resumed>) = ?

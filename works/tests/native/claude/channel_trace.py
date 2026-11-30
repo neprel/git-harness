@@ -1,0 +1,78 @@
+"""Content-free actual hook/process order, including split exit_group syscalls."""
+
+import re
+from decimal import Decimal
+
+
+def trace_rows(raw):
+    rows = []
+    for line in raw.splitlines():
+        match = re.match(r"\s*(\d+)\s+(\d+\.\d+)\s+(.+)", line)
+        if match:
+            rows.append((int(match[1]), Decimal(match[2]), match[3]))
+    return rows
+
+
+def exit_zero(rows, pid, *, confirmed_status):
+    """Accept split exit arguments only with a matching resume and independent status."""
+    assert confirmed_status == 0
+    for who, stamp, call in rows:
+        if who != pid:
+            continue
+        if "exit_group(0)" in call:
+            return stamp, "complete zero argument plus independent exit status"
+        if re.search(r"exit_group\(0\s+<unfinished \.\.\.>", call):
+            assert any(
+                who2 == pid and stamp2 > stamp and "<... exit_group resumed>" in call2
+                for who2, stamp2, call2 in rows
+            )
+            return stamp, "split zero argument/resumed plus independent exit status"
+    raise AssertionError("no positively observed zero exit argument")
+
+
+def lifecycle_ordering(trace, state):
+    rows = trace_rows(trace)
+    hooks = state["managed_hook_processes"]
+    assert len(hooks) == 1
+    hook = next(iter(hooks.values()))
+    parent = state["original_owner"]["process"]["pid"]
+    child = int(state["channel_endpoint"].split("/")[5])
+    worker = state["timer"]["pid"]
+    assert hook["ppid"] == parent
+    hook_start = min(stamp for pid, stamp, call in rows if pid == hook["pid"] and "execve(" in call)
+    wait_zero = next(
+        stamp
+        for pid, stamp, call in rows
+        if pid == parent and f"wait4({hook['pid']}," in call and "WEXITSTATUS(s) == 0" in call
+    )
+    hook_end, _ = exit_zero(rows, hook["pid"], confirmed_status=0)
+    parent_end, form = exit_zero(rows, parent, confirmed_status=state["native_exit"])
+    child_end = min(
+        stamp
+        for pid, stamp, call in rows
+        if pid == child and ("+++ killed by SIG" in call or "exit_group(0)" in call)
+    )
+    signal_worker = next(
+        stamp
+        for pid, stamp, call in rows
+        if pid == hook["pid"] and f"kill({worker}, SIGTERM) = 0" in call
+    )
+    worker_end = min(
+        stamp for pid, stamp, call in rows if pid == worker and "exit_group(0)" in call
+    )
+    assert any(
+        pid == worker and "--- SIGTERM" in call and f"si_pid={hook['pid']}" in call
+        for pid, _, call in rows
+    )
+    assert child_end < hook_start < signal_worker < worker_end < hook_end < wait_zero < parent_end
+    assert hook_start * 10**9 > state["exit_submitted_ns"]
+    assert hook_end - hook_start < 3
+    return {
+        "managed_hook": hook,
+        "managed_hook_seconds": str(hook_end - hook_start),
+        "parent_exit_syntax": form,
+        "original_worker_signalled_by_hook": True,
+        "child_death_before_hook": True,
+        "hook_exit_zero_before_parent": True,
+        "stdin_eof": "not inferred",
+    }

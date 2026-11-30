@@ -11,7 +11,9 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.parametrize("verified", [True, False])
-def test_exact_platform_support_excludes_unverified_native_admission(monkeypatch, verified):
+def test_exact_platform_support_includes_uncertain_send_without_native_admission(
+    monkeypatch, verified
+):
     monkeypatch.setattr(supervisor, "supported_platform", lambda: verified)
     spec = importlib.util.spec_from_file_location(
         "git_harness.harnesses.claude.support_fixture", adapter.__file__
@@ -25,6 +27,7 @@ def test_exact_platform_support_excludes_unverified_native_admission(monkeypatch
                 Capability.DISCOVER,
                 Capability.PROBE,
                 Capability.LAUNCH,
+                Capability.SEND,
                 Capability.READ_HISTORY,
                 Capability.WRITE_HISTORY,
                 Capability.CONFIGURE,
@@ -34,5 +37,5 @@ def test_exact_platform_support_excludes_unverified_native_admission(monkeypatch
         else frozenset()
     )
     assert capabilities.tested_versions == (("2.1.295",) if verified else ())
-    assert Capability.SEND not in capabilities.supported
+    assert (Capability.SEND in capabilities.supported) is verified
     assert not capabilities.activation_ownership
