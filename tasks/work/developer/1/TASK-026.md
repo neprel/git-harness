@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT configured busy existing-TUI check ready — developer/1
+
+ActualCorewriter64d72991 accepted94a16aba. New496input41283def case uses same
+b575e986/wheel48cc native configured path: currentCoreBUSY/safequeue/originalPID,
+installed differentHOME send while firstfixedMain held<=5s/TWO fixedresponses/
+orderedcontext/newreply/exactprefix/currentidleStop. No keyboard/draft prerequisite;
+no oldlegacybusy proof transfer or guessedstrategychange.347Linuxprep+localheldmock
+test PASS/Native0/QAremoved. Freshconfigured-busy-result/ONE45-60-85 under9b39973a.
+No newproductcode/caps/full026 claim. Draft/tmux/config/nested/exit remainlater.
+
+
 ## CURRENT actual Core writer/recovery/reuse/receiving suffix exit0 — developer/1
 
 [Result](../../../../probes/TASK-026/writer-results.md):8a7fd4ad/afeed850/b575e986 actualCore.write_history +
