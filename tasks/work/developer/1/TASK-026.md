@@ -1207,6 +1207,19 @@ RootLICENSE/AGENTS preserved;026incomplete/015held/018open.
 
 Source/private-code checkpointdeb77bb; exactfrozenhistory-code-manifest09b592a6...518ccf.
 
+### Owner normal-configuration recheck — developer/1, 2026-11-30
+
+App-only sidecar badge is not proof of CLI absence. Existing API findings now
+record exact official sidecar/config activation, shared-surface overview and
+CLI v1.4.3 validation evidence. Simplest LOCAL candidate is native-managed global
+command sidecar plus explicit sidecars.ID.enabled=true; standalone CLI runtime
+launch/context/recipient association remain unverified. Interactive /remote-control
+does target the existing CLI but documents a cloud/browser/account tunnel, not a
+local agentapi endpoint. Hooks and CLI reference cross-checked. No new Native,
+sidecar/service/account/tunnel/config or artifact during docs check; control
+implementation/disassembly held, history checkpoint preserved. Original reviewer
+independent docs/code assessment pending; no new Native authority.
+
 ### Owner requests a second documentation and simplicity check — manager/1
 
 Before choosing further agentapi integration, developer and original reviewer

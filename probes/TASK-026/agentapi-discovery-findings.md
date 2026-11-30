@@ -68,3 +68,57 @@ replace the target conversation, or infer that App sidecar context is CLI contex
 If no supported discovery seam is found, report that concrete limitation before
 choosing a workflow change. History candidate/native resume verification remains
 independent; no public capability is enabled by source-only metadata.
+
+## Owner-requested normal-configuration cross-check — 2026-11-30
+
+Reread the official pages before further control design. The prior command-path
+finding remains narrow; neither missing hook environment nor a page badge proves
+that ordinary CLI cannot use a normally enabled sidecar. Further disassembly and
+control implementation are held while this simpler path is assessed.
+
+[Sidecars](https://antigravity.google/docs/sidecars/#configuration) documents
+`~/.gemini/config/sidecars/<id>/sidecar.json` with command/args. It separately
+requires `sidecars.<id>.enabled=true` in `~/.gemini/config/config.json`; merely
+creating the command file does not enable it. Native management supplies the
+sidecar's agentapi command, including send-message to an existing conversation;
+projectId is required for creating conversations, not stated as a prerequisite
+for existing-ID send. Its availability badge currently says Antigravity App.
+
+That badge is NOT decisive: the [overview](https://antigravity.google/docs/overview?tab=cli#core-agent-capabilities)
+describes shared scheduled cron sidecars across surfaces. The
+[CLI changelog v1.4.3](https://antigravity.google/docs/changelog#v143) explicitly
+adds validation for sidecar.json/sidecars.json and plugin component lists. This
+proves CLI configuration validation, not by itself runtime launch or linkage to
+the particular ordinary TUI. Documentation thus supplies a concrete normal-
+configuration lead, with runtime applicability still to verify on pin1.5.20.
+
+Shortest candidate configuration: one native-managed command sidecar at that
+documented global path, explicitly enabled under its exact ID in global config;
+observe native startup/managed environment before designing any custom control
+layer. If ordinary CLI launches it and provides a verified agentapi context, use
+that supplied executable/context and existing conversation ID. Do not substitute
+a handcrafted daemon, hardcoded listener, App conversation or sender model call.
+No such configuration was written or process started during this docs check.
+
+For an ALREADY running ordinary CLI, the documented shortest remote path is
+[/remote-control](https://antigravity.google/docs/remote-control/#enable-remote-control-in-an-active-session-remote-control):
+enable it inside the current prompt, open its printed conversation link in a
+browser signed into the same Google account. This controls the existing TUI and
+is distinct from `agy remote-control start`, the background-daemon mode. The
+interactive reverse tunnel ends with the CLI. The docs describe this cloud/UI
+path, not an offline/local programmatic agentapi endpoint. Account availability
+also applies. Nothing was enabled and no account/tunnel/API call was made.
+
+[Hooks](https://antigravity.google/docs/hooks#managing-hooks-in-antigravity-cli)
+remain the normal CLI configuration seam for lifecycle observations; their
+documented discovery locations and six event types do not describe sidecar
+activation or an LS endpoint. The [CLI reference](https://antigravity.google/docs/cli/reference/#command-line-flags)
+confirms remote-control and exact-ID resume flags, not an agentapi discovery flag.
+
+Conclusion: the simplest LOCAL candidate is documented native sidecar activation,
+not more backend reverse engineering. A working local path is not yet verified;
+the precise remaining gap is whether normal standalone CLI starts the enabled
+sidecar with context for its own existing conversation. Current docs do not settle
+that runtime question. Any bounded native verification needs a separate exact
+preflight/scope; there is no current authorization or need for another owner
+permission request. History work remains separate and preserved.

@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT owner normal-configuration docs recheck — 2026-11-30
+
+Manager/owner prioritize simplest documented native sidecar setup before further
+control reverse engineering. Existing agentapi-discovery-findings appended:
+global sidecars/ID/sidecar.json +explicit config.json sidecars.ID.enabled=true;
+App badge conflicts with overview shared-sidecar wording/CLI1.4.3 validation lead.
+No CLI-runtime absence conclusion from badge/hookenv. Shortest LOCAL candidate
+is native-managed enabled sidecar; actual standaloneTUI launch/context binding
+stillunverified. Interactive /remote-control is documented existingCLI cloud/UI
+tunnel, NOT localAPI; no account/tunnel/daemon enabled. Native0/no new artifact or
+process/config; hold furthercontrol design/disassembly, preserve historydeb77bb/
+1e4d7fb (22Mac/Linux+packagePASS). Exactlinks/taskupdated/originalreview pending;
+NOcurrentNative scope/ownerpermissionwait.026incomplete/015held/018open.
+
 ## CURRENT ordinary API source + PRIVATE HISTORY CODE checkpoint — 2026-11-30
 
 Managerauthorizedsource/code/noownerwait. agentapi-discovery-findings/proof100bytes/
