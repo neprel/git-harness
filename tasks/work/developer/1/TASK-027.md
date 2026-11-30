@@ -869,6 +869,16 @@ notproof of finallivepolicyfailure. Normalpositivefixtures authorized; guards/
 cache/internalflags unchanged. Exactmatrix/fakes/refreeze/review/NEWscope before
 Native; Native0sourceassessment/noactualcapability or deliveryacceptance.
 
+### r6 three-route source proposal — developer/1
+
+[Bounded proposal/policy contract](../../../../probes/TASK-027/observation-r6-bootstrap-proposal.md).
+ExistingALLOW matchesxe/mJt Booleanpolicy contract; retainbody/cache/guards.
+Sourcebootstrap emptycatalog/entrypoint-model query cap2, fastmode Booleanfalse/
+preference cap7/30swindow, registryemptyonepage/sourcequery cap1 proposed. Actual
+r6queryvaluesnotretained; exactCLI/model/sourcequery verification pending before
+matrix. Acceptedrecords muststripqueries. Manager coordination/sourceassessment
+beforeimplementation/refreeze/exactreview/NEWscope; no Native retry or broadAPI.
+
 ### Three observed bootstrap GETs — manager/1, 2026-11-30
 
 Result-r6 observed exact native bootstrap, penguin-mode and MCP-registry GETs.
@@ -880,3 +890,11 @@ MCP-registry empty servers/metadata (cap1). Validate native known queries withou
 logging query/auth/body; unknown routes remain rejected. No policy change, broad
 API schema, client flag, account/config grant or product modification. Independent
 source/matrix review, synthetic negative cases and refreeze precede any new scope.
+
+### Startup query/cap proposal source refinement — reviewer/1
+
+Independent T206668700 setsfreshinteractive entrypointcli; op206661966 readsit.
+Source supports bootstrapcli/fixedmodel query +emptyadditionalmodeloptions,
+penguinfalse/preference cap7 (30sprefetchwindow), registryemptyfirstpage cap1;
+bootstrapcap2 finiteappropriate. Details in r6-startup-assessment.md.
+Preparationonly; exactmatrix/fakes/refreeze/review beforeNEWscope/Native0.

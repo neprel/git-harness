@@ -56,3 +56,26 @@ a minimal correction; do not infer a need to weaken guards from the banner.
 Exactcoherentmatrix/fakes/refreeze/originalreview and NEW managerONEscope before
 Native. OneTUI/oneMAIN/atmostoneTITLE/zero-worker bounds and known finalizer gap
 remain. No actual delivery/history/task/capability/cleanup acceptance.
+
+## Exact preparation proposal refinement
+
+Bootstrap entrypoint source was checked independently: op206661966 reads the
+validated CLAUDE_CODE_ENTRYPOINT; ordinary entrypoint initializer T206668700 sets
+it to cli for the fresh interactive path (sdk-cli only for its SDK/print branch).
+[Getter](reviewer-bootstrap-entrypoint.json),
+[initializer](reviewer-bootstrap-client-entrypoint.json). Together with R/ot and
+the explicit Haiku model, this supports exact cli/fixedmodel query preparation.
+The initializer's native environment assignment is ordinary behavior; the test
+need not force that variable. The exact trace/query fixture remains subject to
+review when submitted. Bootstrap200{additional_model_options:[]} is also valid
+under the same nullish schema and is equivalent in scope to empty model options.
+
+The proposed caps bootstrap2, fast-mode7 and registry1 are small finite ceilings.
+Fast-mode prefetch window30000ms can be reached up to seven inclusive boundaries
+inside the180s observation limit; this is a bound, not guaranteed actual calls.
+Registry empty first page has no cursor, so cap1 is sufficient for that fixed
+reply. Existing fresh-case bootstrap may fetch/reload, so cap2 is reasonable.
+No native call/census or requirement expansion is needed to select these caps.
+Manager authorizes preparation only; exact source/query/body/cap fakes and frozen
+manifest still precede new single-run scope. Positive mock eligibility bodies
+remain authorized; existing policy ALLOW unchanged.
