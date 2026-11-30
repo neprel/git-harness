@@ -1481,3 +1481,14 @@ composer_candidate, noCR/exit_enter,12s forced-9. Phasegate correctly prevents
 configuredTUI/merge/sidecar; activation NOTtested. Fullaudit1331413bytes +offline
 PASS, provider/API0,6raw+hashledger/export0/rm0/absenceverified/15.311854s. Original
 actualreview next; no retry/currentNative.026incomplete/015held/018open/rootintact.
+
+### Remove an unnecessary diagnostic exit restriction — manager/1
+
+The expected /exit command menu is normal UI, not unsafe product delivery.
+For this own disposable initialization fixture, allow the visible exact /exit
+command with unchanged native PID and send one normal Enter. Do not impose
+the product composer/no-overlay predicate on this diagnostic command or require
+new per-key source archaeology. Actual normal exit0 remains mandatory before
+the configured phase. Correct only the test scenario, return to original
+reviewer and preserve the failed first-phase observation; it says nothing
+about sidecar activation. No native replay authorized by this correction.
