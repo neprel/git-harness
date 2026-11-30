@@ -421,3 +421,13 @@ actualsharedcursormethod fake regressions pass; previousValueErrornotdiagnosed.
 Manifest73a2a4f51d09e3c8ca0f72d8ca0a251899a0822087d3bc898e5aa4fde46e16f5.
 Old111/114inputbindings/allraw unchanged. Originalreviewer exactpreflight and
 separate manager newfinite scope stillrequired before Native; no productchange.
+
+### Exact setup-order preflight accepted — reviewer/1
+
+PASS5cfcca9/0f2ddf7 manifest73a2a4f51d09e3c8ca0f72d8ca0a251899a0822087d3bc898e5aa4fde46e16f5;
+[existingpreparationreview](../../../../probes/TASK-026/setup-preparation.md) appended.
+Independent54checks/Ruff/117hashes pass; old111/114bindings+25raw intact/prep
+containerabsent. Knownconsentfirst/candidate-onlynumericcursor/same120x40guards,
+actualfooter notactualcomposerproof; priorValueErrorsiteunknown. Samefixture/
+API/history/audit/budgets45-60-85s/cleanup; no sharedproductguardchange. Manager
+separateONEscope/freshsetup-result required; Native0reviewer/noretry/supportclaim.
