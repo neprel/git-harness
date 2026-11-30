@@ -1741,3 +1741,14 @@ one read-onlyboundednativeclient/noinventedCSRF/nonemptyprecondition/model0..1/
 45-60-85/full audit/cleanup. No requiredcorrection; manager revisedscope now
 permitsONEfreshown-server-result withoutfurtherack. Old1f2d875 notauthorized;
 originalactualreviewnext/no retry/026incomplete.
+
+### Preserve useful native error diagnostics — manager/1
+
+The own-server result records one native metadata refusal, category unavailable.
+Do not infer unsupported API or missing token from that category alone. Retain
+bounded useful native error text in this private synthetic/no-account fixture,
+redacting actual credentials or tokens only. Blanket suppression of ordinary
+protocol/endpoint error explanations is unnecessary and prevents diagnosis.
+First recover from existing retained data if possible; otherwise prepare the
+minimum same-check diagnostic correction for original review, no new framework
+or architecture and no automatic native repeat.
