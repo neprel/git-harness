@@ -1596,3 +1596,13 @@ actual native confirmation/same PID-birth, then actual nonforced exit0 and
 complete audit/provider0 before configured launch. All existing bounds/config
 preservation/modelAPI0/cleanup remain. No further acknowledgement, automatic
 retry, extra launch or infrastructure. Actual evidence to original reviewer.
+
+### Exact explicit Ctrl+D confirmation preflight accepted — reviewer/1
+
+PASS7ce831b/manifest743a3320c62251dc0ecd3772782d9f4501af180742f0eed152a87a2de8b21adf;
+[review](../../../../probes/TASK-026/initialized-sidecar-preparation.md).13focused/
+Ruff/169hashes/166priorbindingsPASS/QAabsent/Native0. AtmostsecondCtrl+D onlyafter
+ownfirstkey/nativeconfirmation/samePIDbirth; actualcontroller testsboth immediate
+andconfirmedexit. Actualexit0/nonforced/audit/zeroprovider gate/R1fix unchanged.
+No requiredcorrection; manager conditionalONEscope appliesdirectly/freshinitialized-
+sidecar-confirm-result/actualreviewnext/no retry/026incomplete.

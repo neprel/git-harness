@@ -179,3 +179,23 @@ Native0/no clientcopy/QA 40c3170bd0e8bac6d0acafd51d5c02693cfb8bec9502c7fed925de6
 No metadata/input correction after this exact preparation. Fresh successor output
 initialized-sidecar-confirm-result. Original exact review/new finite scope precede
 Native. All previous raw failures and manifests preserved;026 incomplete.
+
+## Independent explicit-confirmation preflight accepted — reviewer/1, 2026-11-30
+
+PASS7ce831b/manifest743a3320c62251dc0ecd3772782d9f4501af180742f0eed152a87a2de8b21adf.
+Independent13focused/Ruff check-format/169hashes/all166priorbindings PASS; Native-
+free preparation container independently absent. Reviewed diff adds only one
+confirmation key after own firstCtrl+D/exact native confirmation phrase/same
+PIDbirth, plus manifest binding. No repeated-key loop or extra menu framework.
+Actual-controller tests cover immediate first-key exit and normal second-key
+confirmation; stale-owner regression and two-phase refusal tests remain.
+
+Same normal actualexit0/nonforced/fullaudit/zeroprovider gate before stopped-
+profile selective merge/configured launch; R1 ownership fix, config snapshots,
+12/25/85s/modelAPI0/audit/cleanup unchanged. Prior actual failures remain failures;
+sidecar activation and native control are not established. ReviewerNative0.
+
+Manager conditional scope now binds this exact source/manifest for ONE fresh
+initialized-sidecar-confirm-result after this PASS without further acknowledgement.
+No required correction. No retry, extra launch or product edits; original actual
+review next.026incomplete/015held/018open/historycheckpoint preserved.
