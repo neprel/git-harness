@@ -2848,3 +2848,8 @@ rows/codec2+canonical/cursor/cachebytesunchanged, but summarytitle/previewswap/
 lastuserindex0->-1/rawsummaryhashchanged independentlyverified/sentdeveloper.
 These factsare notcauseproof/no globalinitclaim afterforcedclose. Exactoffline
 comparisonneededbeforemorevariants; rawcommitpending/Native0/no retry/full026open.
+
+Exactinitializedactuald5d2cf6c bound:19committedrawhashes/ledger identical;
+reportdiffagrees/ALLextraNativeFTStablerows independentlyequalacross3snapshots.
+Pendingcommitnote superseded/actualreviewcomplete/wholeFAILkept/nocauseproof.
+Offlinecomparisonbeforeanynewcase/Native0/full026open.

@@ -46,3 +46,17 @@ setup, or that import is impossible. Follow manager direction for exact retained
 Native-created vs imported data/fieldtypes/workspace/cache/filter comparison
 before any next meaningful new-source/finite native gate. FullTASK026/writer/
 recovery/reuse/lifecycle remains incomplete; scope consumed/no retry.
+
+## Exact actual submission bound — reviewer/1
+
+Exactd5d2cf6c committed ledger is byte-identical and all19committed raw bytes
+hash-match the reviewed evidence. Read initialized-results.md and selected
+summary-diff report; field readback agrees with independent observations above.
+Pending-submission note superseded; actual review complete. Independently
+compared ALL extra Native table/FTS rows across initial/candidate/final snapshots
+(not only schema): all10extra tables identical. Actual narrow native-index
+preservation is qualified; admission/provider/receiving failure remains.
+
+No metadata/reset/shutdown cause asserted, no further native execution granted.
+Offline concrete comparison before another source-reviewed finite case; full
+TASK026/publicwriter/recovery/reuse/lifecycle remains incomplete. ReviewerNative0.
