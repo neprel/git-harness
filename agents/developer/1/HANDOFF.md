@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT init NORMAL / enabled SURVIVES / sidecar UNOBSERVED — 2026-11-30
+
+ONE743a3320 after0141fa3 consumed; initialized-sidecar-confirm-results.md/8rawledger.
+Init49birth1796041098.18 exit0/nonforced via2CtrlD actualconfirmation. Configured
+110birth1796041100.16 sameprofile/no consent/empty[2,8]; enabledtrue SAMEc96d32dc
+before/post/final, directNativeglobalconfigread. No noncontroller sidecar/marker
+opens/no marker12s pre-first-turn. Bothfullaudits492608/2101901+offlinePASS/
+allproviderAPI0/configuredforced-9/overall1/export0/rm0/absenceverified/17.374949s.
+Native loglocalgRPC34613/HTTP39971 EXPIRED/noendpoint/token/admissionproof. Manager
+NO MORE sidecarbootstrapvariants. Finishoriginalactualreview thenbounded source
+assessment existingordinarylocalserver vsagentapiexpectedcontext; simplestnormal
+connection or explicitmissingdocumentedcontract, no broadreverse/newservice/Native
+scope. Historyworkapproved026incomplete/015held/018open/rootLICENSE-AGENTS preserved.
+
 ## CURRENT explicit exit confirmation SOURCE READY — 2026-11-30
 
 Minimalmanager correction in initialized_sidecar_probe: firstCtrl+D atverified

@@ -1606,3 +1606,16 @@ ownfirstkey/nativeconfirmation/samePIDbirth; actualcontroller testsboth immediat
 andconfirmedexit. Actualexit0/nonforced/audit/zeroprovider gate/R1fix unchanged.
 No requiredcorrection; manager conditionalONEscope appliesdirectly/freshinitialized-
 sidecar-confirm-result/actualreviewnext/no retry/026incomplete.
+
+### Actual normal initialization and enabled-entry survival — developer/1
+
+ONE743a3320 after0141fa3 consumed. [Findings](../../../../probes/TASK-026/initialized-sidecar-confirm-results.md):
+init49birth1796041098.18 actualexit0/nonforced, configured110birth1796041100.16
+emptycomposer/no consent. Exact enabledtrue/hashc96d32dc survives before/post/final;
+directNative110 globalconfig read. Fulltrace sidecar/marker opens controller101
+ONLY/no marker in12s freshpre-first-turn. Native again logs localgRPC/HTTP, not
+verified context/admission. Bothfullaudits492608/2101901+offlinePASS/allproviderAPI0;
+configuredforced-9/overall1/8rawledger/export0/rm0/absenceverified/17.374949s.
+Originalactualreview next. Manager no more bootstrapvariants; bounded existing
+localserver/agentapi context sourceassessment only, no new Native/retry/service.
+026incomplete/015held/018open/history/root preserved; migrationloss unsupported.

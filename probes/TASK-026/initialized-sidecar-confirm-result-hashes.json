@@ -1,0 +1,10 @@
+{
+  "initialized-sidecar-confirm-result/capsule.json": "93500b3c6442d32c5ed7a846b261052782fb186d62c292beb74188c3382889c6",
+  "initialized-sidecar-confirm-result/configured.json": "56215b01d9ec3578a6745d5bc912d48f606a08bba18a58b32a23a1682d75ad4a",
+  "initialized-sidecar-confirm-result/configured.trace": "a7f845c2c32464aaee76af43a2f6aef50a5e8901a338ba2ee23cc2b4ff4bf72e",
+  "initialized-sidecar-confirm-result/driver.json": "3e545e1bd533af07680d63921fc6f63c862705ebb4642bffb3b875d6de165471",
+  "initialized-sidecar-confirm-result/driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "initialized-sidecar-confirm-result/driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "initialized-sidecar-confirm-result/initialize.json": "2d58292e515b9f269017c250d21abf3e8f6990d2bebc4a43dde9fd03d035f6de",
+  "initialized-sidecar-confirm-result/initialize.trace": "9ed0bd5d2f8b7d6c1c6cb135ed6c9f4d25257f7f9f31a74a99087386020a26b0"
+}
