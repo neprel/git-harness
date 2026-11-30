@@ -31,3 +31,15 @@ initialization. Only then use initialized_execute.py with required
 Old admission/reference scopes are consumed. No Native currently runs. Full
 public writer/Core recovery/reuse/lifecycle/TASK-026 remain incomplete. Owner
 root LICENSE/AGENTS edits unchanged; MIT notice updated without removing terms.
+
+## Successor rollback-custody correction
+
+Withdrawnf97425e4/3090427d was never activated. Original8a982997 records R1.
+See inactive-r1-correction.md: candidate byte/sidecar changes are now preserved
+on guard refusal. Same finite case/protocol/metadata; new exact source binding
+uses461inputs manifest1b4bb45c228271f54d99f8afda6ef46aa3a855df841937d434cab88c42d68401.
+Current full2954Mac/2954Linux,98focusedMac/Linux/import/Ruff/build/exact106sources
+PASS/QAremoved/Native0. New inactive-r1 package is in /tmp/task026-inactive-r1-dist;
+source runner paths updated. Earlier2952/96/source/artifact results describe the
+withdrawn predecessor only. Fresh original successor review/newfinitebinding
+before Native; no execution by this correction.

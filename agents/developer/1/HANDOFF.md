@@ -1,5 +1,43 @@
 # developer/1 handoff
 
+## CURRENT rollback custody R1 successor SOURCE READY — 2026-11-30
+
+Original8a982997 independentlyreproducesf974deletionofsameinodeNativeextension/WAL
+on guardabort. Narrowselectioncleanup nowONLYdeleteiforiginalbytes+inode andNO
+WAL/SHM/journal; preservechangedNativefile/sidecars. Newtests2,13selectionpass;
+no metadata/protocol/casescope change. f974/309conditional NOTactivated.
+inactive-r1-correction.md/full2954Mac/2954LinuxPASS89.94/90.06%100.45/120.01s;
+98focusedMac/Linux/import/Ruff/build/exact106source/29installedchecksPASS.
+Package wheeldbe0ccd630312472aa8477658fb62afbd3c6e18ecf3891346da3dd87dbf2d9e8/
+sdist74ed69c6f7863c9ed3236661125c9951ddfab740fa00656c707546ff7eebf314 at
+/tmp/task026-inactive-r1-dist. inactive-r1-manifestd5c2cce3/fullLinux/mac.log/pkg/
+distribution; currentinitialized_linux +manifest1b4bb45c228271f54d99f8afda6ef46aa3a855df841937d434cab88c42d68401/
+461inputs. Source runnerpathsupdatedr1pkg. Native0/allQAcontainersremoved.
+Sameproposedno-modelnormalprofileinit/deadowner/productpreservedexistingemptyindex/
+exactIDreceiverCore/message1/Main1/read4/actual101/prefix/secondfullyidleStop in
+TWOsequentialTUIs/ONE45total/60audited/85outer. Actualstartupconfoundhypothesisonly,
+no extrametadatavariants. No Source_Pub writer/capability/recovery/lifecycle/full026
+claim. Exactsuccessor originalreview+refreshedmanagerbindingnext; NO Nativecurrent.
+RootAGENTS/LICENSE untouched. Currentcorrectionabouttobecommitted; do notlose.
+
+## CURRENT UNCOMMITTED rollback-custody correction f974 withdrawn — 2026-11-30
+
+Managerf974/309conditional NOTactivated; reviewer+manager notified. Self-check
+foundcandidateinodecleanup mustpreserveNativebytes orSQLiteWAL/journaladded by
+writerthatbecameactiveaftercachepublish. Narrowselection.py fix tests2(bytes,
+wal)now13selectionPASS. No metadata/protocol/casescope change. Publicwriter/caps
+unsupported. CurrentfullMACsession65950 /tmp/task026-inactive-r1-portable-macos.log;
+fullLinuxsession15974 inactive_r1_prepare ->inactive-r1-linux.json pendingcheck.
+Newpkg /tmp/task026-inactive-r1-dist; inactive_r1_package exact106 PASS/wheeldbe0ccd6/
+sdist74ed69c6. 29installeddistribution session pending(inactive-r1-distribution).
+initialized_prepare/execute pathsupdatedr1pkg; manifest1b4bb45c228271f54d99f8afda6ef46aa3a855df841937d434cab88c42d68401/
+461inputs updatedallhashes/pkg.96oldfocused->98current expected(session25025
+focused+Native0prep pendinginspect). Needallresults/QAremoval; updateQA/source/
+taskdocuments, commit successor, originalexactreview+refreshedfinitebindingbefore
+ONE no-modelinit+inactivepublish/resume (twoTUIs/Main1/45-60-85). NoNativecurrent.
+RootAGENTS/LICENSE preserved; priorf974full2952Mac/Linux/96focused/29/exact106PASS
+but withdrawn beforeNative. Currentcorrection uncommitteddoNOTlose.
+
 ## CURRENT inactive publication + initialized gate SOURCE READY — 2026-11-30
 
 inactive-publication.md/startup-comparison.md/initialized-preparation+qa.md.

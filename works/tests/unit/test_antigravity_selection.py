@@ -255,3 +255,32 @@ def test_inactive_publication_refuses_fifo_metadata_without_blocking(tmp_path, n
         )
     assert time.monotonic() - started < 0.5
     assert not (profile / "conversations" / (SID + ".db")).exists()
+
+
+@pytest.mark.parametrize("mutation", ["bytes", "wal"])
+def test_rollback_preserves_candidate_touched_by_new_native_writer(tmp_path, mutation):
+    profile, original_cache = initialized(tmp_path)
+    before = rows(profile)
+    raw = candidate(tmp_path)
+    path = profile / "conversations" / (SID + ".db")
+    calls = []
+
+    def guard():
+        calls.append(1)
+        if len(calls) == 4:
+            if mutation == "bytes":
+                with path.open("ab") as stream:
+                    stream.write(b"native writer extension")
+            else:
+                Path(str(path) + "-wal").write_bytes(b"native writer WAL")
+            raise HistoryConflict("writer became active")
+
+    with pytest.raises(HistoryConflict, match="writer became active"):
+        selection.publish_inactive(profile, raw, SID, TRAJECTORY, tmp_path, TIME, 2, guard)
+    assert rows(profile) == before
+    assert path.exists()
+    assert (profile / "jetbox_summaries_proto.pb").read_bytes() == original_cache
+    if mutation == "bytes":
+        assert path.read_bytes() == raw + b"native writer extension"
+    else:
+        assert Path(str(path) + "-wal").read_bytes() == b"native writer WAL"

@@ -11,7 +11,7 @@ manifest_path = probe / "initialized-manifest.json"
 manifest = json.loads(manifest_path.read_text())
 assert (
     hashlib.sha256(
-        Path("/tmp/task026-inactive-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
+        Path("/tmp/task026-inactive-r1-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
     ).hexdigest()
     == manifest["product_wheel"]
 )
@@ -97,7 +97,7 @@ try:
             [
                 "docker",
                 "cp",
-                "/tmp/task026-inactive-dist/git_harness-1.0.0-py3-none-any.whl",
+                "/tmp/task026-inactive-r1-dist/git_harness-1.0.0-py3-none-any.whl",
                 container + ":/tmp/git_harness-1.0.0-py3-none-any.whl",
             ]
         )

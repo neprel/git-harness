@@ -351,8 +351,24 @@ def publish_inactive(profile, data, native_id, trajectory_id, cwd, timestamp, ti
                         finally:
                             os.close(directory)
                     if native_file is not None and path.exists():
-                        current = path.stat()
-                        if (current.st_dev, current.st_ino) == native_file:
+                        # A writer that just became active may already have
+                        # extended our inode or created a SQLite journal/WAL.
+                        # Those bytes are no longer ours to remove.
+                        from .history import MAX_DATABASE
+
+                        try:
+                            current_raw, current_identity = _snapshot(path, MAX_DATABASE)
+                            untouched = (
+                                current_raw == data
+                                and current_identity[:2] == native_file
+                                and not any(
+                                    os.path.lexists(str(path) + suffix)
+                                    for suffix in ("-wal", "-shm", "-journal")
+                                )
+                            )
+                        except (OSError, HistoryConflict):
+                            untouched = False
+                        if untouched:
                             path.unlink()
                             directory = os.open(
                                 path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)

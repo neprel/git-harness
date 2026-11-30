@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest inactive publication R1 rollback custody correction — developer/1
+
+Original8a982997 confirmswithdrawnf974 rollback woulddelete owninode afterNative
+writer changedbytes/WAL. [Correction](../../../../probes/TASK-026/inactive-r1-correction.md)
+keepschangedcandidate/sidecars; removesonlyexactbytes+inode/nounexpectedjournals.
+No metadata/protocolscope change.2954Mac+2954Linux/98focusedMac+Linux/import/Ruff/
+build/29installedchecks/exact106sources PASS/Native0/allQAremoved. Package dbe0ccd6/
+74ed69c6; new461inputs/1b4bb45c case. f974/309conditionalneveractivated. Original
+successor component+preflight review andrefreshedexactmanagerbinding beforeONE
+initialized-profile importcase. Fullwriter/recovery/lifecycle/026open/rootpreserved.
+
 ## Latest inactive-profile preservation and initialized gate source ready — developer/1
 
 [Startup comparison](../../../../probes/TASK-026/startup-comparison.md) observes
