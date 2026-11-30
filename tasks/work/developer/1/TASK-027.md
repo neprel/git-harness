@@ -694,3 +694,14 @@ No; coarsefullreplaybothvalid. Livefinalframe absent, no uniquecauseclaim.
 r4terminal-trace;5oldbundles/product837/wheel80d3/95runtime unchanged. Return
 originalexactreview before NEWmanagerONEscope/freshr5. No Native retry or
 eligibility/delivery/history/finalizer/task acceptance.
+
+### Renderer-only exact preflight — reviewer/1
+
+PASS exact356c507/manifest69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f.
+[Independent review/replays](../../../../probes/TASK-027/observation-review/renderer-preflight-review.md):
+38synthetic pass; actualchunkdriver echoon loseskeyquestion/echooff preserves
+question/No, renderers removed/Native0. Controlleddefect reproduced, notunique
+livecause.20inputs/unchanged wheel95runtime/all5oldbundles verified.
+Only catrenderer ECHO/ECHONL/finalframe diagnostic changes; consent unchanged.
+Fresh observation-native-result-r5 needs NEW manager ONEscope; otherbounds
+unchanged/directfinalizer absent/no whole-task or actualdelivery acceptance.
