@@ -604,3 +604,12 @@ No development/MCPconsent, eligibility/delivery/history/normalexit acceptance.
 Scopeconsumed. Preserve bundle; source-only finite eventlogging mock/disposition
 assessment before any matrixchange, with no telemetrydisable/internalbypass.
 Exactreview/refreeze/NEWmanager scope before furtherNative.
+
+### Normal telemetry acknowledgement preparation — reviewer/1
+
+[Independent unstartedpin assessment](../../../../probes/TASK-027/observation-review/telemetry-assessment.md):
+exporter exactPOST normalAPI/api/event_logging/v2/batch; success ack absent
+accepted_count defaults submittedcount, so fixed200{} adequate. No client
+telemetrydisable/authbypass/fullschema needed. Existingbody/readbounds, small
+finitecap (e.g.4; exhaustionfails), exacthost/path and negativechecks/refreeze
+for originalreview then NEWmanager scope. No actualNative authorized.
