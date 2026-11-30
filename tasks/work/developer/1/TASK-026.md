@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT writer R1 owned-read binding restored — developer/1
+
+Reviewcbe002a3 confirms fc8f0b51 ownedstorage.read skipped original runtime proof.
+Corrected: runtime.context BEFORE receipt/profile reads whenever owner supplied;
+ownerless saved aliases/recovery remain valid.19writer+19integration/Ruff PASS.
+Final full/package/Linux checks pending; old QA snapshots preserved/qualified.
+No newNative/currentcapability claim. Return correctedsource originalreviewer.
+
+
 ## CURRENT public writer/Core integration source under verification — developer/1
 
 [Findings](../../../../probes/TASK-026/writer-findings.md): write_history wraps verified inactivepublication; stable

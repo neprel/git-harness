@@ -16,6 +16,8 @@ from .history import MAX_DATABASE, decode
 
 def read(request):
     request = replace(request, session=read_context.resolve(request.session))
+    if request.session.owner is not None:
+        runtime.context(request.session)
     imported = read_context.origin(request.session)
     origin = {"home": str(read_context.home(request.session))}
     if request.dry_run:

@@ -51,3 +51,15 @@ its new suffix through Core, and preserve canonical prefix/no-op evidence. Use
 existing private Linux/fixed mock/finite runner and no additional inference at
 setup. Current-path busy/draft/ordinary+tmux/config/nested/original-owner exit
 requirements are separate remaining gates; old externalAPI proof is not transferred.
+
+
+## Writer R1 correction
+
+Original reviewer cbe002a3/review_writer_owner.py confirms fc8f0b51 lost the
+mandatory original runtime context check on owner-bearing storage reads. Restore
+runtime.context before reading a receipt/profile when owner is present; only
+ownerless saved history may use the captured read context independently. New
+lost-owner-proof regression plus prior ownerless alias/recovery tests pass:
+19writer+19integration checks. No weakening of immutable owner checks, no new
+interface or authorization. Prior QA snapshots remain qualified; final corrected
+source/package/Linux checks follow. Return to original reviewer/1.

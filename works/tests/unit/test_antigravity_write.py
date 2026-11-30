@@ -384,3 +384,14 @@ def test_core_recovers_saved_result_from_file_alias_with_different_caller_direct
     )
     assert recovered.direction in {"recover", "reuse"}
     assert len(list((profile / "conversations").glob("*.db"))) == 2
+
+
+def test_owner_bearing_read_requires_original_runtime_proof_before_receipt(destination):
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import RuntimeOwner
+
+    request, _, _ = destination
+    session = Adapter().write_history(request).session
+    owner = RuntimeOwner("", ProcessIdentity(123456, 1.0), "lost owner proof")
+    with pytest.raises(HistoryConflict, match="original owner"):
+        storage.read(ReadHistoryRequest(replace(session, owner=owner), 2))
