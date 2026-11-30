@@ -38,3 +38,32 @@ Original reviewer exact-source preflight is next, followed by manager finite
 TWO-phase execution authority. No automatic Native replay. Task026 remains
 incomplete;015 held/018 open. Root owner AGENTS/LICENSE edits remain unstaged and
 unchanged. Private history checkpoint deb77bb remains intact.
+
+## Independent preflight finding R1 — reviewer/1, 2026-11-30
+
+Required correction before execution. Reviewed6836f1a/finalmanifest942e9e7f;
+independent11focused tests PASS, but they do not cover configured-phase early
+sidecar startup against retained owner.json. ReviewerNative0.
+
+P2: initialized_sidecar_probe.controller leaves initialize's ROOT/owner.json in
+place until AFTER configured View construction returns (View near line289,
+publication near295). sidecar_marker.main waits only while owner.json is absent,
+then calls collect ONCE. If the managed command starts during configured View
+construction, it immediately consumes the exited initialization PID/birth. It
+can export failure/false origin before the new owner is published, causing a
+false startup-negative under the intended normal setup.
+
+Independently reproduced by invoking actual controller('configured') with isolated
+config/accepted initialize report and a fake View whose constructor reads owner.
+Initialization owner100/birth5 is visible inside construction; configured owner
+200/birth6 is published only after return. Old process absence was simulated;
+no native process was started. Existing11checks do not detect this race.
+
+Minimum correction: remove stale owner record after validating initialization
+owner absence and before configured spawn, so existing bounded marker wait sees
+only a fresh current-phase record. Add a focused configured-controller early-
+startup case verifying absence before spawn and current publication afterward.
+Do not add an ownership framework, retry, new service or extra native launch.
+Update exact source/input binding and submit to same reviewer. Manager's
+conditional execution scope requires PASS without correction, so it is not
+activated by this review. Task remains with original developer/1; no Native run.

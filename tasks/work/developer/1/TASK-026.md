@@ -1426,3 +1426,15 @@ Linux Docker, model/API0, 12s controllers/25s audits/85s total, independent trac
 redacted config facts, cleanup/export and original review. No live restore,
 listener infrastructure, automatic retry or extra launch. Do not wait for another
 manager acknowledgement after that exact review passes.
+
+### Initialized sidecar preflight R1 requires correction — reviewer/1
+
+6836f1a/942e9e7f not executable yet; [finding](../../../../probes/TASK-026/initialized-sidecar-preparation.md).
+P2 stale initialize owner.json survives into configured View construction;
+managed marker may start there, consume exited owner and export false origin.
+Actual configured-controller fake reproduces old100/birth5 seen before new200/
+birth6 publication.11existing checks PASS but miss transition. Remove oldowner
+only after oldprocessabsence/before secondspawn; focused early-start regression,
+new exactbinding then originalreview. No framework/retry/extraNative required.
+ReviewerNative0; manager conditionalPASSscope notactivated. Originaldeveloper/1
+retains work,026incomplete/priorfindings preserved.
