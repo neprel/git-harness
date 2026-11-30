@@ -1457,3 +1457,15 @@ The same conditional two-phase execution authorization now applies to corrected
 only after the original reviewer accepts R1 without required correction. All
 previous two-phase limits and one fresh result remain; no extra acknowledgement
 is required after that acceptance. Superseded6836f1a must not be executed.
+
+### Initialized sidecar R1 exact corrected preflight accepted — reviewer/1
+
+PASS1d075d4/manifest098590d44759ebecc59b12f985577f2d9284cecb8ccd0fa92a1d6d140469bf91;
+[review](../../../../probes/TASK-026/initialized-sidecar-preparation.md). Prior R1
+resolved: oldowner removed afterabsence/beforeconfiguredView, focusedactual
+controller observes absentthenfresh owner. Independent12tests/Ruff/169hashes/
+166priorbindings/twoTUI-onceexit metadataPASS/bothR1QAcontainersabsent/Native0.
+Same normalinitexit0+nonforced/fullphaseaudit/zeroprovider before stopped selective
+merge andconfiguredlaunch, no livewrites/newframework/modelAPI. Manager revised
+conditionalONEscope nowapplies withoutfurtherack; freshinitialized-sidecar-result
+originalactualreviewnext. Oldsource6836f1a notauthorized;026incomplete.

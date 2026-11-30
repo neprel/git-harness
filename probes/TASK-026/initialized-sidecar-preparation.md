@@ -87,3 +87,32 @@ preserve initialized-sidecar-r1-initial-manifest.json and -initial-linux.json.
 Final exact formatted source was checked again in Native-free Linux container.
 No Native execution, conditional scope not activated; original exact review next.
 Same two phases and limits; prior rejection and actual failures remain preserved.
+
+## Independent R1 corrected preflight accepted — reviewer/1, 2026-11-30
+
+PASS exact1d075d4, manifest098590d44759ebecc59b12f985577f2d9284cecb8ccd0fa92a1d6d140469bf91.
+Prior R1 finding is preserved and resolved: after checking initialization owner
+absence, configured controller unlinks its stale owner record before View spawn.
+The existing marker now waits for fresh current ownership. Independent12focused
+checks/Ruff check+format PASS, including actual configured-controller regression
+that observes no file during View construction and owner200/birth6 afterward.
+No added process/ownership framework or marker retry.
+
+Verified169 current input hashes and all166 previous bindings; final metadata
+correctly declares two ordinary launches and one /exit submit. Both R1 Linux QA
+containers independently absent; reviewerNative0. Retained earlier manifests and
+Linux ledgers remain historical, not current execution bindings.
+
+Full reviewed scope remains: initialize without sidecar, guarded fixed /exit once,
+require actual exit0/nonforced/complete audit/zero provider; only then stopped-
+profile selective merge preserving other keys and one configured relaunch. No
+live restore, new listener layer, model/API, seed, hooks or history collector.
+Independent phase audit traces and safe before/post-init/final config facts,
+12s each/25s audited each/85s total, existing cleanup/absence controls remain.
+Unknown composer/init failure refuses second phase. This is a controlled setup
+experiment, not product terminal attestation or full adapter acceptance.
+
+Manager updated conditional scope explicitly binds1d075d4/098590d4 and permits
+ONE fresh initialized-sidecar-result after this PASS without another message.
+Superseded6836f1a/942e9e7f remains unauthorized. No Native was run by reviewer;
+future actual facts need independent review.026incomplete/015held/018open.
