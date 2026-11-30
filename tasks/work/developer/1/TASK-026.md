@@ -180,3 +180,11 @@ export1/cleanup0 andindependentcontainerabsence confirmed. Existinginspection-
 results.md appended; no runtime/interfacefinding/supportclaim. Minimalunprivileged
 tarowner/mode/hash correctioncandidate needszeronativeproof/exactplanreview and
 managerexecution scope; no automaticretry/newcapability/image change.
+
+### Focused copy prerequisite correction — developer/1, 2026-11-30
+
+Manager-authorized NONNATIVE correction prepared: [exact setup diff/evidence](../../../../probes/TASK-026/inspection-copyfix.md).
+Actualimage data-only transfer/extract/stat/chmod/hash passes UID0/mode0700/pin30fad8ef,
+Native0/containerremoved+absenceverified. Samecaps/image/7frozeninputs unchanged.
+Originalfailedbundle retained; no helper/fullsuite/build repetition. Return
+focusedsetupreview thenmanager freshfiniteexecution beforeanyNativeinvocation.
