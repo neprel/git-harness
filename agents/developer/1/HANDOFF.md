@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT corrected writer full QA / actual Core receiving case ready — developer/1
+
+Sourceb575e986 R1accepted2fa40d0b.3018Mac89.84%+3018Linux89.97%/Ruff271/
+exact108wheel-sdist/import/29distribution PASS; QAremoved/Native0. Wheel48ccbdb8
+in/tmp/task026-writer-dist.490inputcaseafeed850/347Linuxprep/helperoffline PASS.
+ACTUAL Core import/completionfault/recorded recovery/reuse -> normal receivingHigh
+context/reply/executor/Stop ->ACTUAL Core suffix/no-op. Synthetic portable source
+only/no crossrouteclaim. Freshwriter-result/ONE45-60-85 under9b39973a; execute next
+without redundantapprovalgate. Previous19a0ef5f/456af888 remains accepted separately.
+CapsEMPTY/full026/busy-tmux/config/lifecycle stillopen.
+
+
 ## CURRENT writer R1 owned-read binding restored — developer/1
 
 Reviewcbe002a3 confirms fc8f0b51 ownedstorage.read skipped original runtime proof.

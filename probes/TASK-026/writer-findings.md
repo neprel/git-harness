@@ -63,3 +63,27 @@ lost-owner-proof regression plus prior ownerless alias/recovery tests pass:
 19writer+19integration checks. No weakening of immutable owner checks, no new
 interface or authorization. Prior QA snapshots remain qualified; final corrected
 source/package/Linux checks follow. Return to original reviewer/1.
+
+## Final corrected source QA and actual Core case
+
+R1 corrected sourceb575e986 independently accepted2fa40d0b. Full3018 macOS
+checks PASS/89.84%/96.09s and3018 Linux ARM PASS/89.97%/116.47s;12 explicitly
+native tests deselected/no skipped required checks. Ruff/format271 PASS. Final
+108-file wheel/sdist exact-source/import/capsEMPTY and29 isolated distribution
+checks PASS. Wheel48ccbdb88f753a5eed9d1e7a5c0f02e3aba000aa0634013b597bd044cacbb2d8,
+sdist0e9b0d32afb12e5129437514219a4bbe3ac208554631f45f3812aa9a198df4f4 at
+/tmp/task026-writer-dist. All QA containers removed and absence verified; Native0.
+Preliminary source/count failures and pre-R1 package/QA logs retained as writer-r*.
+
+New490-input writer-case-manifest.json SHA
+afeed85072ccd98a2fed692f9314371ced7932c688c8cbb297a14b96049d120c.
+writer-preflight.md/core_candidate.py/writer_probe.py use ACTUAL Core import,
+recorded-result interruption/recovery/reuse before Native receiving and ACTUAL
+Core suffix checkpoint/no-op after reply. Source input is explicitly synthetic
+portable fixture, not a TASK015 cross-route claim.347 exact Linux preparation
+checks/import/hash verification PASS; Native absent/QA removed. Exact helper also
+passes offline real writer/Core/files test. Known synthetic Core receipts/index/
+canonical bytes use the existing credential/size export checker. Same45/60/85
+private normal setup/current changed model/ONE fixed mock Main; fresh writer-result,
+no automatic repeat or uncertain product resend. Existing9b39973a applies; execute
+one sourcebound case next. Full026/currentpathbusy/tmux/config/lifecycle remain open.
