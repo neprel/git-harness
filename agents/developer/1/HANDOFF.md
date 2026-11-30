@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT actual Right PARTIAL UI / FAILED INCOMPLETE AUDIT — 2026-11-30
+
+ONE6ecec3a7 consumed: right-result/6raw+hashes/terms.json, right-results.md.
+Capsule-25SIGXFSZ/driver231, traceEXACT2097152 endsMIDsendmsg =>finalauditINCOMPLETE,
+NEVERclaimPASSfromretainedprefix. TUI49/birth...2114.82/themeDownRight->NEWmarker
+Done ([Previous] >Done), TermsEnter->trust exactwork->normalcomposer. Actualempty
+rowliteral>/trimlen1/SHA62b67e...221/cursor[2,8]/pasteactive; old❯oracleNOseed/model/
+hooks-ID/API/historycollector(notDBabsence).45s/forced-9/export0/rm0/absenceverified.
+NoNative/retry. ManagerauthorizesPREP minimumactual>+exactreadback andfinite16MiB
+trace-parent allowance (controller/Native2MiB remains) +explicitcompletion checks;
+no auditfilter/prefixpass/commonguardrelax/newUIarchaeology. Focusedtests/refreeze/
+originalreview thenmanagerONEscope. Alloldsource/raw/rootownerLICENSE-AGENTS intact.
+026incomplete/015held/018open; no bootstrappermissionwait.
+
 ## CURRENT single-Right PREPARATION — 2026-11-30 owner-resumed
 
 SOURCEf2e5111 verifiedbyoriginalreviewer: exacthash/ELFmodulebase+pcln+sparsehandler

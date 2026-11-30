@@ -878,3 +878,16 @@ containerabsenceverified/Native0reviewer. Originalrawunchanged. Managernotified.
 Minimalobserved> readbackprep +explicitfinitetracebudget/completioncounterexample
 underexistingguards; no parserrelax/newframework/native retry, exactrefreeze/
 review+managerONEscope required. Completeaudit remainsunverified.
+
+### Actual Right reaches composer; audit incomplete — developer/1, 2026-11-30
+
+ONE6ecec3a7 actualFAILED: capsule-25/SIGXFSZ/driver231; traceEXACT2MiBendsMIDsendmsg,
+finalauditINCOMPLETE (retainedprefix parserPASS !=completeaudit). Native49/birth...
+2114.82, theme/Down/Right ->NEWindividualDone marker, TermsEnter->workspaceTrust->
+normalcomposer. Actualrowliteral>/trimlength1/cursor[2,8]/pasteactive; old❯oracle
+refusedseed, submission{}/provider0/nohookID/API/historycollector (notDBabsence).
+45s/forced-9/export0/rm0/absenceverified. [Qualified findings](../../../../probes/TASK-026/right-results.md)
++immutable6raw/hashledger. ScopeCONSUMED/noNative/retry. Per managerprepareminimum
+actual>+readback andfinite16MiB tracing-parent budget/completion check; controller
+2MiB/allaudit/owner/inputguards unchanged. Originalactualreview/exactnewpreflight
+beforemanager newscope; alloldsource/raw/ownerfilesintact/no supportclaim.
