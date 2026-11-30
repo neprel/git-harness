@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT minimal public-button PREPARATION — 2026-11-30
+
+button_probe smallhelper/capsulewrapper/preflight/preparation prepared permanager.
+82Mac+82privateLinuxfakes/Ruff/importPASS, Native0/noclient/prepcontainergone.
+Manifest5eebcde9...c4e8c003/124inputs. Delegateunchangedtermscontroller/reportterms.json;
+freshhostbutton-result. ONLYnewlabelSourceSave&Continue ifactualfreshfocusedbutton
++samecheckeddata/hintConfirm/parent/protocol gates. ActualoldrowstillUNATTRIBUTED.
+BoundedpublicfocusedTermslabel allowed/redacted/no blankettext; unknownNOEnter.
+ExistingwholeprobeNative/model/API/audit/timebudgets unchanged. Needexactoriginal
+reviewer thenmanagernewONEscope; NOcurrentNativeauthority. Alloldsource/raw/
+ownerLICENSE-AGENTS preserved. Full026incomplete/015wait/018open/no bootstrap.
+
 ## CURRENT actual Terms-focus FAILED — 2026-11-30
 
 ONE2f647d65 consumed; terms-result/6raw+hashledger, terms-results.md authoritative.

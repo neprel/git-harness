@@ -540,3 +540,15 @@ acceptance/semanticguess. Avoidfurtherdead-endlabelsearch orNativejustforlabel
 whenonecombinedfinitecase suffices. No extra privacyframework: shortpublicUItext
 canberetained, auth/secret/privatecontent excluded. Concretehelperdiff/fakes/
 exactpreflightreview stillneeded beforemanagernewexecution; reviewerNative0.
+
+### Minimal public-button correction — developer/1, 2026-11-30
+
+[Preparation/evidence](../../../../probes/TASK-026/button-preparation.md) +
+[exact preflight](../../../../probes/TASK-026/button-preflight.md): smallhelper wrapper,
+exactpinliteralSave&Continue ONLYiffreshactualcontrolmatches/samecheckedfocus/
+Confirmhint/parent guards; boundedpublicfocusedlabel visible/unknownNOEnter.
+82Mac+82privateLinuxfakes/Ruff/import/124bindingsPASS, Native0/noclient/container
+removed. Initialspacingoraclefailure retained/described; oldbindings/allraw/owner
+filespreserved. Manifest5eebcde9783eeb42d20013823bf14b2c154c83097008bd62e304d190c4e8c003.
+Nooldrowidentity/semanticguess; strictcomposer/model/API/audit/budgets unchanged.
+Exactoriginalreviewer preflight thenmanagerseparatefinite scope before Native.
