@@ -3002,3 +3002,15 @@ Review current private ReceiverModel work against this clarification; report
 any unavailable current-launch provisioning before a new interface/workaround.
 Check other adapters for material conflicts without unrelated rewrites; no
 substantial correction is authorized by an inferred model-persistence policy.
+
+### Resolve actual receiving-launch model without historical authority — manager/1
+
+Bounded reviewer check finds no model in portable events and no concrete source-
+model override in the other four adapters. Same-model previous-reference tests
+do not satisfy current launch/changed-model/virgin-receiver provisioning. No
+native binding for53270749. Continue source/docs on native --model/config and
+current receiver metadata/catalog/config, without inference or hardcoded enum.
+A source-verified simple adapter-local native config read is not forbidden by
+prior cautions against speculative custom infrastructure; no generic transport,
+service or dependency is authorized. Report a material public-interface need
+before implementing it; continue independent approved work.
