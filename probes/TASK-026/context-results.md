@@ -55,3 +55,37 @@ unexpected request class; retain minimal diagnostics and strict budgets. A futur
 case should not queue its first prompt before normal setup/hook readiness is
 verified. Any corrected finite plan needs exact review/manager scope; no replay,
 wildcard response, guessed port, hidden account state or audit relaxation.
+
+## Independent qualified actual-result assessment — reviewer/1
+
+Verified7cf8238/ecb5f79: all6 raw result hashes match ledger; prior12inspection
+files and original failed setup driver remain unchanged. Driver binds exact
+b860039e manifest/one execution. Capsule1/controller1/driver1 is a functional
+FAILURE. Independent existing audit_network replay passes the entire actual
+trace (IPv4 destinations only127.0.0.1); no audit relaxation or outside endpoint
+response is inferred. Export0/removal0 and independent current Docker inspect
+confirm the recorded container is absent. Reviewer Native/model0.
+
+Actual context report: TUI54/birth1796023417.28, three normal terminal protocol
+responses, actions exactly[theme], fixed replies0/discovery0/acceptedrequests0,
+rejectedPOSTs2. Their literal paths demonstrate the unexpected default-model and
+malformed custom-model route; they do not identify auxiliary/title/warmup/main
+roles or authorize a response to either. Selected label propagation is supported
+by retained redacted log lines, not proof the generated URI is usable on1.5.20.
+
+Last retained frame is a color preview; its example compilation-error text is
+cosmetic, separate from actual request400 diagnostics. There is no retained
+post-theme frame showing request-time UI/readiness. No hook record/verifiedID/
+metadata call/history snapshot exists in the export; absent snapshot is not
+proof no native DB exists. Native exit-9/forcedtrue remains fixture cleanup,
+not normal End or lifecycle acceptance. No readiness/context/import proof.
+
+Continue bounded SOURCE-only URI parsing/selection and classification of the
+actual unexpected model request. Do not guess a replacement URI or allow a model
+by wildcard. A useful next finite plan should establish ordinary setup/composer
+readiness before supplying the seed, with source-supported request/response
+oracles. Do not add a requirement that SessionStart must precede user input:
+its documented pre-model timing and actual native initialization remain to be
+observed. No new native command/scope, copied account state, guessed port, audit
+relaxation, private flag, framework or product requirement from this review.
+Original failure preserved; return exact new preflight before manager execution.

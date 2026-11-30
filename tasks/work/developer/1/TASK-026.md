@@ -303,3 +303,14 @@ DBabsent. Fixturekill/exit-9/forcedtrue, export0/rm0/absenceverified.
 [Qualified findings](../../../../probes/TASK-026/context-results.md)/unchangedraw+hashledger
 retained. Scopeconsumed/originalreviewer actualassessment beforeanynewNative.
 ContinueSOURCEonly URI/request/setup-readiness; no wildcard/guessedports/account.
+
+### Failed first-use result independently assessed — reviewer/1
+
+7cf8238/ecb5f79 raw6hashes/earlier13 intact; actualauditreplayPASS, export0/rm0/
+containerabsenceconfirmed. Functionalfailure1 remains:2rejectedPOSTpaths/replies0/
+discovery0/themeEnteronly, forcedexit-9; nohooks-ID-metadata-historysnapshot.
+Retainedmenuframe doesnotprove request-timeUI/causality; norequestclass orDBabsence
+inferred. [Existingactualreview](../../../../probes/TASK-026/context-results.md) appended.
+Source-only URI/requestclass/setupreadiness next; no guessedURI/wildcardresponse/
+port/auditrelax/native retry. Do notinvent pre-inputSessionStart requirement.
+ReviewerNative0/productedits0; new exactpreflight/managerfinite scope required.
