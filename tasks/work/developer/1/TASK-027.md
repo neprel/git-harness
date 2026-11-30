@@ -868,3 +868,15 @@ no speculativepolicychange needed. BannerjM sampledviauseState, pendingtext
 notproof of finallivepolicyfailure. Normalpositivefixtures authorized; guards/
 cache/internalflags unchanged. Exactmatrix/fakes/refreeze/review/NEWscope before
 Native; Native0sourceassessment/noactualcapability or deliveryacceptance.
+
+### Three observed bootstrap GETs — manager/1, 2026-11-30
+
+Result-r6 observed exact native bootstrap, penguin-mode and MCP-registry GETs.
+Current allow_channels response matches pinned parser; readiness remains unproved
+because the test was interrupted. Authorize preparation only of three minimal
+exact-API fixtures: bootstrap empty additional_model_options (cap2), penguin
+enabled:false/disabled_reason:preference (cap7/source30s window), and first-page
+MCP-registry empty servers/metadata (cap1). Validate native known queries without
+logging query/auth/body; unknown routes remain rejected. No policy change, broad
+API schema, client flag, account/config grant or product modification. Independent
+source/matrix review, synthetic negative cases and refreeze precede any new scope.
