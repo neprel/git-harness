@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT SEND/product R1 group-cleanup corrected SOURCE READY — 2026-11-30
+
+Review8c355f3 rejected565ec44: APIleaderexit0+descendantholdspipes survivedtimeout.
+Minimumfix alwayskill OWNgroup finally, realPythonparent/5schild/Budget.3 regression.
+20product+9SEND=29Mac/29Linux/Ruff/180hash+172prior/rebuild+exactwheel PASS/Native0/
+QAremoved. Revisedsend-r1-manifest caaa70e1f9a87218f8ddd1ff111cf2f8c8350a9ce1667f72bde532f48268b713;
+send-preparation.md R1 appendix/linuxledger/send-r1-client-package.json,
+/tmp/task026-send-r1-client-dist/ wheelf1ad7a64/sdist079f66ba. Return SAMEoriginal
+reviewer/newbinding; previousconditionalNOTactivated/NOcurrentNative. SameONE
+existingTUI/initial+APIsecondturn/Main<=2/API1/negative2perturn4total/45-60-85/
+UI+4Nativehistory+ACK requirement, idlewakeseparate/forcedcleanupqualified.
+Privateclient unregistered/publiccapsnone, startupenv/openlog/owner freshPIDbirth,
+no tokenstore/service/newframework/retry.026incomplete/015held/018open/history/
+rootLICENSE-AGENTS preserved. Manager approvedhistoryindependent work continues.
+
 ## CURRENT private native client + existingTUI SEND SOURCE READY — 2026-11-30
 
 New works/.../antigravity/native.py privatecomponent (unregistered/no publiccaps):

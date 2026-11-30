@@ -83,9 +83,10 @@ No paid inference, API/model/terminal retry, dependency or common contract chang
 Fresh send-result only; full network.trace/terms.json/capsule.json/hook*.json plus
 outerledger/stdout/stderr/hashledger. No token/profile/DB/rawmetadata/systemprompt.
 
-19 product-client fakes cover actual target env/openlog, foreign/stale context,
+20 product-client fakes cover actual target env/openlog, foreign/stale context,
 expected owner/literal text/uncertainty/fresh PID sampling, bounded real Python
-stand-in children/refusal redaction/reaping, long log/captured address/platform.
+stand-in children/refusal redaction/reaping, including leader-exit/pipe-holding
+descendant cleanup (review8c355f3/R1), long log/captured address/platform.
 9 SEND checks cover context preservation, real mock two turns/negative4cap,
 Main2refusal before send readiness, actual controller exactlyoneAPI/two-history+
 TUI gating, capsule refusing ack-only/partialhistory/noUI/wrongidentity. Native0

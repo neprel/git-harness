@@ -230,3 +230,45 @@ def test_resamples_birth_instead_of_trusting_a_cached_process_object(current, mo
     monkeypatch.setattr(native, "_run", run)
     result = native.invoke(session, "get-conversation-metadata", 1)
     assert result.started and not result.complete and not result.ok
+
+
+def test_exited_leader_does_not_leave_pipe_holding_descendant_alive(tmp_path):
+    import contextlib
+    import signal
+    import time
+
+    from git_harness.activation import Budget
+
+    child_file = tmp_path / "standin-child.pid"
+    script = (
+        "import subprocess,sys,pathlib,json;"
+        "child=subprocess.Popen([sys.executable,'-c','import time;time.sleep(5)']);"
+        "pathlib.Path(sys.argv[1]).write_text(str(child.pid));"
+        "print(json.dumps({'response':{}}),flush=True)"
+    )
+    child_pid = None
+    try:
+        result = native._run(
+            [sys.executable, "-I", "-B", "-c", script, str(child_file)],
+            dict(os.environ),
+            tmp_path,
+            Budget(0.3),
+        )
+        assert result.started and not result.complete
+        child_pid = int(child_file.read_text())
+        deadline = time.monotonic() + 1
+        while time.monotonic() < deadline:
+            try:
+                if psutil.Process(child_pid).status() == psutil.STATUS_ZOMBIE:
+                    break
+            except psutil.NoSuchProcess:
+                break
+            time.sleep(0.01)
+        else:
+            pytest.fail("owned descendant survived native client timeout")
+    finally:
+        if child_pid is None and child_file.exists():
+            child_pid = int(child_file.read_text())
+        if child_pid is not None:
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(child_pid, signal.SIGKILL)

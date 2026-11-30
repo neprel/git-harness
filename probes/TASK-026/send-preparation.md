@@ -76,3 +76,24 @@ process-management framework, retry or broad cohort/native replay. Rebuild/rebin
 changed product artifact and return to original reviewer. Preserve earlier tests/
 source/evidence. Manager conditional scope requires PASS without correction and
 is not activated; task remains with original developer/1,026incomplete.
+
+## R1 pipe-holding descendant cleanup corrected
+
+Reviewer8c355f3 P2 fixed in product native._run: kill the OWN process group in
+finally even when its leader already exited. A real Python parent spawns5s child
+with inherited stdout/stderr and exits0; Budget0.3 times out and the test now
+verifies descendant dead/zombie, with defensive cleanup. No Native/helper service,
+registry, protocol or owner requirement introduced. No send/native scope consumed.
+
+20product+9SEND=29Mac PASS1.77s/29Linux PASS; Ruff checks/format PASS. Revised
+send-r1-manifest.json SHA256
+caaa70e1f9a87218f8ddd1ff111cf2f8c8350a9ce1667f72bde532f48268b713,
+180inputs/172prior frozen; [Linux ledger](send-r1-preparation-linux.json)
+Native0/no binarycopy/QAe99abc74bcd70df34deae76400a2b29275733e5d5aed78e3667c2c95813d927b removed/absenceverified. Normal build and
+[exact-wheel source/import](send-r1-client-package.json) PASS,
+/tmp/task026-send-r1-client-dist/ wheel
+f1ad7a6411a483fca6908e481e4416bd4437b22a2a8058e3812b374b82e9c837,
+sdist079f66ba2a40dbf682fe2dceb7d30ef76a2d1d9ac57b0a2a0b867c0d0d1808a1.
+Old565ec44 rejection/build/evidence kept. Same SEND objective/bounds/negative
+budget/main2/API1; return sameoriginalreviewer/newbinding. Old conditional NOT
+activated, no Nativecurrently. No new owner decision/framework/retry.026 open.

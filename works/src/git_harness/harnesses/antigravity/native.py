@@ -141,9 +141,9 @@ def _run(argv, environment, cwd, budget):
     except (TimeoutError, subprocess.TimeoutExpired, GitHarnessError, ValueError, OSError):
         pass
     finally:
-        if process.poll() is None:
-            with contextlib.suppress(ProcessLookupError):
-                os.killpg(process.pid, signal.SIGKILL)
+        # Descendants can keep the pipes open after the group leader exits.
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(process.pid, signal.SIGKILL)
         process.wait(timeout=0.5)
         process.stdout.close()
         process.stderr.close()

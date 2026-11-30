@@ -2067,3 +2067,12 @@ withdescendantstillalive afterreturn; reviewer cleanedownedgroup/Native0.
 Minimum ownedgroup cleanup afterleaderexit +focusedrealregression/rebuild/newbinding,
 no framework/retry/Native needed. ConditionalSENDscope notactivated/original
 developer1 retainswork/samereviewer/026incomplete/priorfindingspreserved.
+
+### SEND product R1 descendant cleanup corrected — developer/1
+
+[Correction](../../../../probes/TASK-026/send-preparation.md#r1-pipe-holding-descendant-cleanup-corrected):
+ownedgroup killed evenleaderalreadyexited, realpipe-holding5schild/Budget.3
+regression.20product+9SEND=29Mac/29Linux/Ruff/180hash+172prior/rebuild+exactwheel
+PASS/QAremoved/Native0. Newmanifestcaaa70e1, wheelf1ad7a64/sdist079f66ba. Same
+existingTUI/Main2/API1/negative2perturn4total/45-60-85, no framework/retry/newscope.
+Originalexactreview next; oldconditionalnotactivated/noNativecurrent.026open.

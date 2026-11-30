@@ -229,7 +229,7 @@ def test_capsule_does_not_confuse_native_ack_with_completed_existing_tui_turn(
     monkeypatch.setattr(probe, "guard", lambda: None)
     monkeypatch.setattr(probe.resource, "setrlimit", lambda *a: None)
     monkeypatch.setattr(probe, "__file__", str(tmp_path / "send_probe.py"))
-    (tmp_path / "send-manifest.json").write_text(json.dumps({"inputs": {}}))
+    (tmp_path / "send-r1-manifest.json").write_text(json.dumps({"inputs": {}}))
     monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
     observation = {
         "native_send": {
