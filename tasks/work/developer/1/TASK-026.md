@@ -371,3 +371,17 @@ NEGATIVE<=1 only/purposeunknown, discovery<=1, conditionalnativecontextmetadata
 <=1 unchanged. CandidateREST/layout unverified/mismatchrefuses/noinput, same
 audit/privateDNS/finitebounds/cleanup. No Native/model byreviewer; managerseparate
 ONEscope/freshready-result required, no fallback/retry/adapteracceptance.
+
+### Composer-first single observation authorized — manager/1, 2026-11-30
+
+Reviewer accepts exact260d8fa/6745e75 preflight:42independent checks,114inputs
+manifest0cde2337780bac785b4d1ed692b6b966efccf94c01c4f95cb787736ce03d074d
+and prior19raw files unchanged. Authorize ONE fresh ready-result with pinned1.5.20
+and reviewed private456Linux ARM image. One ordinary TUI/normal model selector,
+only verified empty composer may receive one paste/exact-readback/separate Enter.
+At most one exact-model fixed MAIN, one optional discovery and one exact-known
+negative response (unknown purpose), plus conditional read-only native metadata
+under unchanged verified Stop-context rules. Unverified layout/REST mapping must
+refuse, not broaden or retry. Keep45/60/85s, private DNS/audit/cleanup/export limits;
+no account/host/paid or outside calls, send-agentapi/body guessing or model fallback.
+Return actual qualified results to original reviewer; no adapter support implied.
