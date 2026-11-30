@@ -2,7 +2,7 @@
 
 Manager9b39973a supersedes per-case manager/exact-preflight wait for this already
 reviewed current-model/import case plus accepted diagnostic018d153a. Proceed once
-ordinary source-bound checks pass, using ONE fresh configured-catalog-result
+ordinary source-bound checks pass, using ONE fresh configured-label-result
 and finite budgets below; no automatic retry or product uncertain resend.
 Prior49ccb71c/ed52244a scope produced setup-only failure9106f97d; its original
 configured-result files and477-input manifest remain unchanged. Fresh diagnostic
@@ -71,3 +71,8 @@ built-in Gemini ID/label/disabled/model/alias facts only; no raw entries or cust
 endpoint/account/auth fields. Missing versus duplicate is observable. Native
 descriptors confirm direct field1 ClientModelConfig, ID21/ModelOrAlias2/disabled4;
 no nested response schema correction is justified offline. Product unchanged.
+
+Correction5d167bf2 resolves exact unique CURRENT status ID-or-label from Native
+catalog to canonical modelID/enum. Source producer branch verified; receiving
+status may use exact advertised B ID or label, but executor/readback still require
+canonicalB. No source/previous/default model. See configured-label-correction.md.

@@ -27,5 +27,8 @@ macOS150 focused product/helper checks PASS/1.50s; Ruff/format changed files PAS
 Tests include configured SEND with label selector ->canonical request, label
 ambiguity/ID-label collision/disabled/alias refusals, and canonical alternate
 exclusion. Build +exact106 wheel/sdist files/import/capsEMPTY PASS, package hashes
-in configured-label-package.json. Linux focused/package receiving QA follows;
+in configured-label-package.json. Linux ARM150 same focused checks +exact479 input hashes/controller import PASS;
+Native binary absent and QA container removed/absence verified. See
+configured-label-preparation.json; manifest61029664d604dd586491c9ab868d65308a28b046e8bf5725feb1793f2670ccc7.
+Fresh configured-label-result will bind the new wheel/source under manager9b39973a;
 Native executions0 for correction. No public capability/fullTASK026 acceptance.

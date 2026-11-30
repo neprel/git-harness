@@ -18,7 +18,9 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 to model.ID+DisplayName; resolver now unique exact catalog ID-or-label ->canonical
 ID/enum, retaining all guards/nohistory/default. Fixture excludescanonicalA/checks
 actualadvertised B ID-or-label; driver records fullsourcecommit. 150focusedMac/
-Ruff/build/exact106 wheel+sdist/import PASS; Linuxfocusednext/Native0/full026open.
+Ruff/build/exact106 wheel+sdist/import PASS; Linux150focused/479inputhashes/
+controllerimport PASS/QAremoved. New61029664manifest/configured-label-result
+sourcebound execution next under9b39973a; Native0 forcorrection/full026open.
 
 
 ## CURRENT actual catalog available; status selector mapping defect — developer/1

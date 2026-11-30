@@ -17,14 +17,14 @@ args.reviewed_source = subprocess.check_output(
     ["git", "rev-parse", "--verify", args.reviewed_source + "^{commit}"], cwd=root, text=True
 ).strip()
 probe = root / "probes/TASK-026"
-manifest_path = probe / "configured-catalog-manifest.json"
+manifest_path = probe / "configured-label-manifest.json"
 expected = args.manifest_sha256
 assert (
     subprocess.check_output(
         [
             "git",
             "show",
-            args.reviewed_source + ":probes/TASK-026/configured-catalog-manifest.json",
+            args.reviewed_source + ":probes/TASK-026/configured-label-manifest.json",
         ],
         cwd=root,
     )
@@ -36,9 +36,9 @@ for name, digest in manifest["inputs"].items():
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
 native = Path("/tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity")
 assert hashlib.sha256(native.read_bytes()).hexdigest() == manifest["native_sha256"]
-wheel = Path("/tmp/task026-configured-r1b-dist/git_harness-1.0.0-py3-none-any.whl")
+wheel = Path("/tmp/task026-configured-label-dist/git_harness-1.0.0-py3-none-any.whl")
 assert hashlib.sha256(wheel.read_bytes()).hexdigest() == manifest["product_wheel"]
-output = probe / "configured-catalog-result"
+output = probe / "configured-label-result"
 assert not output.exists()
 output.mkdir(mode=0o700)
 report = {
@@ -79,7 +79,7 @@ try:
                 archive.add(root / name, arcname=name, recursive=False)
             archive.add(
                 manifest_path,
-                arcname="probes/TASK-026/configured-catalog-manifest.json",
+                arcname="probes/TASK-026/configured-label-manifest.json",
                 recursive=False,
             )
         client_tar = directory / "native.tar"
@@ -179,7 +179,7 @@ try:
 from git_harness.harnesses import HARNESSES
 import git_harness
 assert '/site-packages/' in git_harness.__file__
-m=json.loads(pathlib.Path('/workspace/probes/TASK-026/configured-catalog-manifest.json').read_text())
+m=json.loads(pathlib.Path('/workspace/probes/TASK-026/configured-label-manifest.json').read_text())
 for n,h in m['inputs'].items():
  if n.startswith('works/src/git_harness/'):
   actual=pathlib.Path(git_harness.__file__).parent/pathlib.Path(n).relative_to('works/src/git_harness')
