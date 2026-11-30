@@ -2,6 +2,22 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 authorized r2 launched pinnedClaude1, failed normal startup connectivity
+beforeconsent/actions/CoreCLI: expectedHTTPall0/model0/unexpected_get; terminal
+api.anthropic.com404, localproxy503raw.githubusercontent.com/platform.claude.com.
+UnknownGETpathnotlogged; doNOTassert actualroute. observation-native-result-r2
+exported/containerremoved/forcedprivatecleanuptrue. Scopeconsumed/no retry.
+See probes/TASK-027/observation-r2-results.md. Source-only unstartedpininspection
+244101600 shows normalconcurrentGET API/api/hello +TOKENorigin/v1/oauth/hello,
+status200 required/bodiescancelled. Manager askedcoordinatenarrowtwohealthmocks/
+twoTLSnames+boundedrejectionmethod/pathlog (noquery/auth/body) BEFOREmatrixchange.
+No routechange implemented/newNativeauthorized. Need originalreview actualpartial
+then exactrevisedpreflight/newmanagerONEscope. Nativeeligibility/delivery/history/
+ordering unproved/finalizerabsent/taskincomplete. Product837/wheel80d3/priorbundles
+unchanged; rootLICENSE/AGENTS untouched.
+
+## Earlier isolated import correction (historical)
+
 TASK027 second authorized capsule r1 passed TLS/audit but controller isolated
 import tests failed before Scenario/NativePTY; allHTTP0,Native0/model0. Bundle
 exported/containerremoved; r1 scope consumed. Trace has one successful Python

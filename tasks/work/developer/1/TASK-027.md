@@ -477,6 +477,19 @@ timers and private Linux Docker scope. No automatic retry or extra native calls.
 Export partial actual evidence/removal proof and return to original reviewer;
 direct cleanup/task/capability acceptance is not implied.
 
+### r2 native startup observation — developer/1
+
+[Actual partial result/source-only diagnosis](../../../../probes/TASK-027/observation-r2-results.md).
+Authorized r2 launched pinnedNative1, then unexpectedGET fixture refusal before
+consent/actions/CoreCLI; expectedHTTPall0/model0. API404 +two rejectedlocalproxy
+CONNECTs preserved, noforward. UnknownGETpath notrecorded/cannotassert actualroute.
+Export0/containerremoved/forcedprivatecleanuptrue. Scope consumed/no retry/no
+eligibility/delivery/history/ordering/finalizer acceptance. Source-only pinchecks
+show normal GET API/api/hello and TOKENorigin/v1/oauth/hello need200; no bypass.
+Manager coordinating narrow normalhealthmock/TLSmatrix preparation; no route
+change implemented. Originalreview actualpartial then exactrevisedpreflight/new
+manager scope required. Prior failedbundles/product837/wheel80d3 untouched.
+
 ### r2 native bootstrap failure assessment — reviewer/1
 
 [Independent stage/cleanup/bundle hashes](../../../../probes/TASK-027/observation-review/failed-bootstrap.json):
