@@ -624,3 +624,13 @@ unverified.95Mac+95privateLinuxfakes/Ruff/import/127bindingsPASS; Native0/noclie
 prepcontainerremoved. Manifesta55db25a11d566ddce12d37e645fe2b1452e2728fb6c1853c0d136fed02fabc5.
 Oldbindings/allraw/ownerfilesunchanged. Exactoriginalpreflight andmanagerseparate
 finite scope required beforeNative. No widgetframework/preset/productchange.
+
+### Exact compound Done preflight accepted — reviewer/1
+
+PASS5533273/cc72cfc manifesta55db25a11d566ddce12d37e645fe2b1452e2728fb6c1853c0d136fed02fabc5;
+[review](../../../../probes/TASK-026/done-preparation.md): independent15focused/Ruff/
+127hashes pass, oldbindings+43raw intact/prepcontainerabsent; executor95Mac/Linux
+inspected/no repeated82cohort. ExactPrevious+[Done] actualrowunderalloldgates,
+reversed/extra/unbracketed/refused/noSavefallback. ONEguardedconfirmationcandidate,
+actualDoneeffectunverified/sameotherbudgets. Separate managerONEscope/freshdone-
+result required; Native0reviewer/no executionauthority/automaticretry/support.

@@ -50,3 +50,33 @@ still terms.json via explicit delegation, fresh HOST done-result. Exact original
 review then manager separate finite new scope required; no current Native
 execution authority, adapter acceptance, route/platform/hosted/release claim.
 FullTASK026 assigned/incomplete;015wait/018open.
+
+## Independent exact preflight assessment — reviewer/1
+
+PASS5533273/cc72cfc, manifesta55db25a11d566ddce12d37e645fe2b1452e2728fb6c1853c0d136fed02fabc5.
+Focused independent13new exact-row/privacy/host checks plus2existing real-Python
+delegate-controller confirmation/refusal regressions pass15in1.07s; Ruff lint/
+format2files pass. Earlier82unchanged checks are not repeated by reviewer;
+executor95Mac/Linux evidence inspected (Linux95pass14.07s). All127hashes match
+current/exact5533273 Git; old111/114/117/121/124bindings and43raw files intact.
+Reviewed privateLinux preparation/import evidence and independently confirmed
+the preparation container absent. ReviewerNative/model0; no product edits.
+
+Reviewed small button-to-done helper diff/capsule. Only exact observed compound
+Previous+[Done], normal whitespace/focus, with literal other_label/bracketed_label
+metadata. Reversed bracket selection, extra/unbracketed/unknown text refuses;
+no generic Done or old Save&Continue fallback. Fresh Terms/header/samecheckedsole
+data/solefocusedrow/Confirm/priorDown/once/stableframe/parent conditions remain.
+Public shortlabel diagnostics remain bounded; no blanket legal/private export.
+
+Observed bracketedDone+rowfocus/Confirm supports this ONE normal guarded
+confirmation attempt in a reviewed probe; actual transition/effect is still
+unverified and must be reported independently. No semantic claim is made that
+prior unknown hash or a bare Done establishes consent. Current composer/REST/
+hook/context/history/import also remain unverified. Same unchanged termscontroller,
+provider/API/history/audit/privacy/45-60-85s/cleanup and private456 setup; fresh
+done-result/rawterms.json explicit. No widget framework/setting/globalguard change.
+
+Ready for separate manager ONE finite execution against these exact bytes.
+PreflightPASS is not execution authority, completedconsent or adapter acceptance;
+unknown results remain unknown, failures preserved, no automaticretry/broadening.
