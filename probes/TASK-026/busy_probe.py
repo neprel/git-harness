@@ -38,7 +38,10 @@ DRAFT = "TASK026_UNSUBMITTED_DRAFT"
 
 def draft_composer(frame, cursor, output, expected):
     # Exact readback of our own fresh test draft, not a product safe-terminal claim.
-    if not composer_candidate(frame) or not paste_active(output):
+    # The idle oracle rejects this normal busy hint. Permit only that hint here;
+    # all real consent/approval/cancel modal exclusions remain in the old oracle.
+    candidate = re.sub(r"\besc to interrupt\b", "", frame, flags=re.I)
+    if not composer_candidate(candidate) or not paste_active(output):
         return False
     rows = frame.splitlines()
     x, y = cursor
@@ -375,7 +378,7 @@ def capsule():
     sys.path.insert(0, "/workspace/works")
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
-    manifest = json.loads(Path(__file__).with_name("busy-manifest.json").read_text())
+    manifest = json.loads(Path(__file__).with_name("busy-r1-manifest.json").read_text())
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
     enable_loopback()

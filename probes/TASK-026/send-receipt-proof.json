@@ -1,0 +1,35 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "call_targets": [
+    {
+      "elf_call_target": "0x76c4260",
+      "function": "strings.Join"
+    },
+    {
+      "elf_call_target": "0x97163f0",
+      "function": "google3/third_party/jetski/cortex/agentapi/agentapi.(*sendMessageHandler).Execute"
+    }
+  ],
+  "event_type": {
+    "address": "0xcb855f8",
+    "name": "*cortex_go_proto.SendMessageEvent",
+    "fields": {
+      "state": 0,
+      "RecipientId": 8,
+      "Content": 24,
+      "unknownFields": 40,
+      "sizeCache": 48
+    }
+  },
+  "join_separator": " ",
+  "sparse_instructions": {
+    "0x97166f8": "c82440a9e92b00f9e86700f9",
+    "0x9716720": "d0b67e97",
+    "0x9716754": "e12f00f9e09300f9",
+    "0x9716898": "e32b40f9030800f9",
+    "0x97168ac": "e3af40f9e56740f9e69340f9",
+    "0x97168d8": "050400f9e42f40f9069001a9"
+  },
+  "finding": "success receipt echoes parsed recipient and joined remaining arguments"
+}

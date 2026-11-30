@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest busy preflight R1 corrected — developer/1
+
+[Corrections](../../../../probes/TASK-026/busy-preparation.md): exact native
+content echo required/pinned source proof+wrong/empty text uncertainty checks;
+local controlled-draft predicate permits expected busy interrupt hint while
+retaining modal/exact-input/owner guards.79Mac/79Linux/Ruff/build/exactpackage
+PASS/190inputs manifest572c39ad/Native0/QAremoved. Same original R1 review then
+new manager finite binding; old fcec080b conditional did not activate/no native.
+No extra API/framework/capchange/public capability/task completion.
+
 ## Latest busy/partial native preparation — developer/1
 
 [Preparation](../../../../probes/TASK-026/busy-preparation.md): private native

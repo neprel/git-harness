@@ -32,7 +32,7 @@ def send(request):
         outcome.ok
         and isinstance(receipt, dict)
         and receipt.get("recipientId") == request.session.session_id
-        and isinstance(receipt.get("content"), str)
+        and receipt.get("content") == request.message
     ):
         return DeliveryResult(
             DeliveryStatus.ACCEPTED, "Antigravity native recipient confirmed admission", "native"

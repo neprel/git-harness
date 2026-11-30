@@ -1,5 +1,45 @@
 # Busy Unicode SEND and retained draft: preparation
 
+## CURRENT R1 corrected source
+
+Review ed0da81a correctly rejected the initial source; it was not executed.
+Both findings are fixed with no framework, extra API, cap or policy change:
+
+1. Native receipt content must equal request.message exactly, including Unicode
+   and newline, as well as matching the recipient. Wrong/empty/non-string text
+   remains UNCERTAIN with no retry. [Reproducible pinned source proof](send-receipt-proof.json)
+   from inspect_send_receipt.py confirms strings.Join over remaining positional
+   arguments with space delimiter, saved recipient/content pairs reused in the
+   success SendMessageEvent; reflected RecipientId+8/Content+24 fields. One single
+   argv message retains its internal whitespace. Go metadata names and sparse
+   dataflow bytes are checked against the pin; no full function body copied and
+   no Native executed. The old actual receipt remains shape-only, not retroactive
+   proof of echo equality.
+2. The local diagnostic draft predicate removes only the expected normal
+   `esc to interrupt` hint before the existing idle-layout exclusions. It keeps
+   the same header, consent/permission/cancel/modal refusal, exact current input,
+   cursor, bracketed-paste, original owner and stable capture checks. No product
+   safe-terminal policy changes. Regression exercises the real inherited
+   predicate with busy hint and empty/exact draft, and rejects modal text,
+   mismatch, duplicate composer or inactive paste mode.
+
+79focused macOS and79private Linux ARM PASS (33history/20client/13receipt/13busy),
+Ruff/check/format PASS. [New190input manifest](busy-r1-manifest.json) SHA
+`572c39ad299471b6890bbeb739d9b750de837f5661f50e7bfa4b27ab8fa9aaee`;
+[Linux ledger](busy-r1-preparation-linux.json) shows Native0/binary absent and
+owned QA container removed/absence verified. Normal build plus exact source
+bytes in wheel/sdist and direct wheel import PASS:
+[package evidence](busy-r1-client-package.json),
+wheel`eec7e75774398a2e52fa857dec3215fda88dce267e750c6a5a7c17fca1561d8d`,
+sdist`969426307e05f55511fb868b7c69a7482ff858a71abb6a16c3a676cdb0a7c237`.
+Artifacts /tmp/task026-busy-r1-client-dist/; corrected driver
+/tmp/task026-busy-r1-execute.py uses that exact manifest and freshbusy-result.
+Its source label will bind the correction commit. It must not execute before
+original R1 PASS and revised manager finite binding. Prior fcec080b/efe30dbe
+conditional never activated; earlier preparation and rejection remain below.
+All native hold/draft/Main2/API1/negative2perturn4total/45-60-85/full audit/cleanup
+limits and task-open qualifications are unchanged.
+
 Prepared source only. Manager authorized preparation of this remaining native
 queue/partial-input gate; no execution authority is inferred from preparation.
 Original exact source review and manager finite binding precede the one run.

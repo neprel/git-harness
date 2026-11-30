@@ -77,6 +77,21 @@ def test_provider_rejects_unsubmitted_draft_anywhere_and_duplicate_unicode(modul
         f.classify({"systemInstruction": {"parts": [{"text": f.DRAFT}]}})
 
 
+def test_real_draft_predicate_permits_busy_hint_and_keeps_modal_exact_input_guards(modules):
+    _, probe = modules
+    frame = "> " + probe.DRAFT + "\nGemini 3.8 Flash · low\nGemini API key\nesc to interrupt"
+    cursor = (2 + len(probe.DRAFT), 0)
+    paste = b"\x1b[?2004h"
+    assert probe.draft_composer(frame, cursor, paste, probe.DRAFT)
+    empty = frame.replace("> " + probe.DRAFT, "> ")
+    assert probe.draft_composer(empty, (2, 0), paste, "")
+    assert not probe.draft_composer(frame, cursor, paste, "different")
+    assert not probe.draft_composer(frame, cursor, b"", probe.DRAFT)
+    for modal in ("permission request", "esc to cancel", "terms of service", "approve"):
+        assert not probe.draft_composer(frame + "\n" + modal, cursor, paste, probe.DRAFT)
+    assert not probe.draft_composer(frame + "\n> duplicate", cursor, paste, probe.DRAFT)
+
+
 def test_actual_controller_sends_once_while_main_held_after_draft_readback(
     modules, monkeypatch, tmp_path
 ):
@@ -213,7 +228,7 @@ def test_capsule_keeps_queue_admission_distinct_from_completed_busy_turn(
     monkeypatch.setattr(probe, "guard", lambda: None)
     monkeypatch.setattr(probe.resource, "setrlimit", lambda *a: None)
     monkeypatch.setattr(probe, "__file__", str(tmp_path / "busy_probe.py"))
-    (tmp_path / "busy-manifest.json").write_text(json.dumps({"inputs": {}}))
+    (tmp_path / "busy-r1-manifest.json").write_text(json.dumps({"inputs": {}}))
     monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
     observation = {
         "native_send": {

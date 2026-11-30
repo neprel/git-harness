@@ -16,7 +16,7 @@ SESSION = NativeSession("antigravity", SID, Path("/workspace"), owner=OWNER)
 REQUEST = SendRequest(SESSION, "Привет\nλ🙂", 1.5, OWNER)
 
 
-def receipt(recipient=SID, content="native content"):
+def receipt(recipient=SID, content=REQUEST.message):
     return {"sendMessage": {"recipientId": recipient, "content": content}}
 
 
@@ -45,6 +45,8 @@ def test_exact_payload_and_owner_one_call_translated_to_common_admission(monkeyp
         native.Result(True, True, 0, None),
         native.Result(True, True, 0, {}),
         native.Result(True, True, 0, receipt("different-id")),
+        native.Result(True, True, 0, receipt(content="different text")),
+        native.Result(True, True, 0, receipt(content="")),
         native.Result(True, True, 0, receipt(content=None)),
         native.Result(True, True, 0, {"sendMessage": "invalid"}),
     ],

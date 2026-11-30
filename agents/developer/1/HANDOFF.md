@@ -1,5 +1,21 @@
 # developer/1 handoff
 
+## CURRENT busy R1 BOTH corrections SOURCE READY — 2026-11-30
+
+Originalreviewed0da81a rejects fcec080b: ANYstringreceipt vs exacteho +idlepredicate
+rejectsbusyinterrupt hint. Bothcorrected: content==request exact; inspect_send_receipt.py/
+send-receipt-proof.json sourceecho confirmedstrings.Join+sameinputpairs/sparsebytes/
+GoRTTIRecipientId8Content24/Native0. Localdraftpredicate stripsONLYnormalescinterrupt
+hint beforeoldmodal/headerguards; realpredicatebusy+empty/draft/modal regression.
+79Mac/79Linux/Ruff/build/exactwheel-sdist/importPASS/190inputs manifest572c39ad/
+QAremoved/Native0. busy-r1-client-package.json;/tmp/task026-busy-r1-client-dist/;
+/tmp/task026-busy-r1-execute.py PREPONLY exactmanifest/sourceplaceholderbindnextcommit.
+Return SAMEoriginalreviewer R1 +managernewfinitebinding beforeONEfreshbusy-result.
+Oldfcec/efeconditionalneveractivated/noNative/retry/capraise. Samehold5/age3/API1.5/
+Main2/negative2perturn4total/45-60-85/fullaudit/cleanup; admissionseparate/actual101/
+completedprefix/draftretainedrequired. Fulladapterprivate/026open/015held/018open/
+rootLICENSE-AGENTS ownereditsuntouched. Incomingcodec4f047177 acceptedd8b1f12e.
+
 ## CURRENT busy/partial Unicode SEND SOURCE READY — 2026-11-30
 
 busy-preparation.md: productdelivery.py common ACCEPTED only correlatedrecipient
