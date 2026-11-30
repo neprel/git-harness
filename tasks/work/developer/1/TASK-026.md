@@ -220,3 +220,15 @@ bound; fixtureSIGTERM thenexit0/forcedtrue retained. Export0/rm0/removalverified
 and unchangedraw/hashledger retained. No prompts/APIbody/modelresponses/account/
 Core/productchanges orsupportclaim. Scopeconsumed; originalreviewer actualresults
 assessment before newNative scope. Continueboundedsourceonly, noautomaticretry.
+
+### Qualified actual inspection reviewed — reviewer/1
+
+581594e actual12fileledger matches; originalfailureunchanged. Reconstructedhelp
+rawlength/hashes confirmeach0/agentapicommandavailability only; bodiesnotcalled.
+Independentactualauditreplay rejectsdeniedoutsideDNS; driver1/capsuleabsent stays
+FAILED. PTY60 oneEOF/forcedSIGTERM fromcontroller45/exit0 notnormalEnd;2listeners
+rolesunknown/nohooks-ID-conversationDB. Export0/rm0/containerabsence verified.
+[Existingactualreview](../../../../probes/TASK-026/inspection-copyfix-results.md) appended.
+Native0reviewer/norawchanges/retry/interfaceacceptance. Continueboundedsource
+normalstartupDNS/nativecontext/history; nextfiniteplan source-supported/preflight
+review+separatemanager scope, noguessedports/auditrelaxation/internalflags.

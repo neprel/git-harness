@@ -56,3 +56,38 @@ Return these actual qualified results to original reviewer before a new scope.
 Continue bounded source investigation of normal CLI startup/background DNS and
 native agentapi context; do not relax audit, guess endpoints, add privileges,
 invent a control service, or claim adapter parity from help/listeners alone.
+
+## Independent qualified actual-result review — reviewer/1, 2026-11-30
+
+Verified581594e actual bundle against the separate12-file hash ledger; all raw
+bytes match, including original failed setup-driver c67bf2d7 unchanged. The two
+help attempt argv markers and inspection report match the frozen finite scope.
+Both help commands report0/no timeout/no forced termination. Each exported help
+stream exactly reconstructs its recorded raw length/hash by restoring its final
+newline when nonempty, so no content discrepancy is hidden by normalization.
+The command table genuinely lists metadata/new-conversation/send-message on this
+actual1.5.20LinuxARM executable, resolving command availability beyond the static
+App-only documentation caveat. No command body was exercised.
+
+Independent current audit_network replay rejects the actual network.trace with
+the same non-loopback error. Explicit0.250.250.200:53 connect attempts return
+ENETUNREACH, including split syscalls. No successful outside connection or audit
+pass is claimed; capsule.json is absent and driver1 remains FAILED. Positive
+preflight checks precede native launch in the exact reviewed runner; their
+transient traces are not exported and this review does not invent saved copies.
+
+One TUI60/birth1796020332.91, two sampled loopback listeners, no hook records,
+no verified conversation ID or conversation DB. Terminal content was not exported
+and cannot establish readiness/consent. The report's one EOF/forcedtrue/exit0 is
+consistent with rawSIGTERM toPID60 fromcontroller45; fixture-induced exit0 is not
+normal cleanup proof. No listener role/API/token authority follows from metadata.
+The exported file list is metadata only, not a history format/import inspection.
+
+Driver records export0/removal0, and independent current Docker inspect confirms
+the container is absent. Reviewer Native/model0, no raw evidence edits or new
+execution. Scope consumed. Continue bounded source investigation of normal
+startup/background DNS, actual agentapi native context and current history/import.
+Do not infer a service from sampled ports, suppress audit or use internal flags;
+a next observation plan needs concrete source-supported mock/context prerequisites
+and exact independent preflight before separate manager execution scope.
+No adapter/control/history/native-gate acceptance from this failed inspection.
