@@ -1020,3 +1020,17 @@ Environment/boundedstop composition verifiedportably. No newcommonfield/store.
 Actualfullr7graph notretained; directNativeEnd/deadline/workercleanup/corrected
 actualUSERselection await exactpreflight+NEWmanager scope. No whole-task/caps/
 release acceptance; taskstaysdeveloper/1. ReviewerNative0/productedits0.
+
+### Corrected graph/direct-finalizer preflight preparation — manager/1, 2026-11-30
+
+Reviewer accepts source6943df3 (212focused/95package bytes). Prepare the minimum
+ordinary explicit-TUI native scenario for the remaining actual full graph and
+direct SessionEnd behavior. Retain complete synthetic native history; verify
+channel USER/assistant portability/prefix/source/no-op. One never-firing owned
+timer may prove automatic stop after MCP death. Finalization must append a real
+unsynced suffix and update cursor before any manual postquit sync; do not pre-sync
+and call a later no-op proof of finalizer. Observe bounded native hook/normal exit
+and actual state without inventing a hidden success acknowledgement. No accepted
+fallback, optional auto-opt-in or unrelated scenarios. Exact new package/scripts/
+fakes and original-reviewer preflight precede separate single execution scope.
+Preparation only, no native/model execution.
