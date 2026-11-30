@@ -1,0 +1,27 @@
+{
+  "bundle": "probes/TASK-027/observation-native-result-r1",
+  "stage": "controller import before Scenario/native PTY",
+  "error": "ModuleNotFoundError: No module named 'tests'",
+  "trace_note": "Python exec plus one cloned file utility lookup; four file exec attempts all ENOENT. No native executable.",
+  "native_launches": 0,
+  "http_counts": {
+    "eval": 0,
+    "policy": 0,
+    "head": 0,
+    "main": 0,
+    "title": 0
+  },
+  "export_exit": 0,
+  "removed": true,
+  "files_sha256": {
+    "capsule.json": "8fe92ed44a59117246a657af8547cc7a52fd3bd40a329eed82c57087de34c9b7",
+    "commands.json": "1372c8b4a7ef9850a33caf6a7cef5c159858a9987286440801830436149b1519",
+    "controller.stderr": "97af08f24af14815d08dd8573670704f87228119f0b3b2d4d414b9a1028af7a7",
+    "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.json": "fb6b7c157590bf86342ec33d4b07f9a5f02a5d629eef3c76f9157668e0deb62e",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "install.log": "805dc718d3659973fa98b0ce3320192c4331855dfb373ac1c3b0195997353858",
+    "observation.trace": "f0027128d280be86ab61cb8c2fe6789d407572e9b0b62ffbbc88939a5ea05748"
+  }
+}

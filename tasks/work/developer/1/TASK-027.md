@@ -428,3 +428,16 @@ All prior one-TUI/one-MAIN/at-most-one-TITLE/bounded-bootstrap/zero-worker Linux
 Docker observation limits remain. No automatic rerun, native extras, paid calls or
 finalizer/task/capability acceptance. Preserve partial evidence and cleanup proof;
 original reviewer verifies actual results.
+
+### r1 controller import failure — reviewer/1
+
+[Independent stage/bundle hashes](../../../../probes/TASK-027/observation-review/failed-import.json):
+controller.stderr proves observation_fixture import fails on tests.support under
+-I before Scenario/nativePTY. Trace shows Python and one cloned file-utility
+lookup (four ENOENT exec attempts), no native executable. HTTPall0, native/model0.
+TLSfixture entered; export0/rmforce0. Prior19fakes missed real -I controller
+import boundary. Initial peer notice incorrectly said singlePID/noclone;
+corrected after fulltrace assertion exposed file-utility lookup.
+No delivery/history/ordering acceptance. r1 scope consumed; minimum explicit
+test-support path correction plus real -I regression/refrozenmanifest needs
+exact review before any NEW manager scope.
