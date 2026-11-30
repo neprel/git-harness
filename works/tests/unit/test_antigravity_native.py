@@ -546,3 +546,36 @@ def test_catalog_model_alias_oneof_presence_conflict_is_definite_no_send(
     monkeypatch.setattr(native, "_unary", unary)
     assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
     assert calls == [native._MODEL_CONFIG]
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        b"HTTP/1.1 200 OK\r\nContent-Type: application/proto\r\nContent-Length: 0\r\n",
+        (
+            b"HTTP/1.1 200 OK\r\nContent-Type: application/proto\r\n"
+            b"Transfer-Encoding: chunked\r\n\r\n0\r\n"
+        ),
+    ],
+)
+def test_empty_body_requires_complete_headers_and_chunk_trailer(response):
+    import socketserver
+    import threading
+
+    from git_harness.activation import Budget
+
+    class Handler(socketserver.BaseRequestHandler):
+        def handle(self):
+            self.request.recv(4096)
+            self.request.sendall(response)
+
+    with socketserver.TCPServer(("127.0.0.1", 0), Handler) as server:
+        thread = threading.Thread(target=server.handle_request)
+        thread.start()
+        try:
+            assert native._unary(
+                "127.0.0.1", server.server_address[1], "local-only", native._SEND, b"", Budget(1)
+            ) == (True, None)
+        finally:
+            thread.join(1)
+            assert not thread.is_alive()

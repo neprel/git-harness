@@ -48,6 +48,28 @@ class ConfiguredSend:
     confirmed: bool = False
 
 
+class _CompleteLines:
+    """HTTP headers/chunk framing must end with a line, not premature EOF."""
+
+    def __init__(self, stream):
+        self.stream = stream
+
+    def readline(self, limit=-1):
+        line = self.stream.readline(limit)
+        if not line or not line.endswith(b"\n"):
+            raise http.client.IncompleteRead(line)
+        return line
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+
+class _CompleteResponse(http.client.HTTPResponse):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fp = _CompleteLines(self.fp)
+
+
 def _catalog_config(raw, selected):
     """Resolve only the current Native model ID; never read prior history."""
     catalog = fields(raw)
@@ -77,6 +99,7 @@ def _unary(host, port, credential, method, payload, budget):
     if method not in {_MODEL_CONFIG, _SEND}:
         raise ValueError("unreviewed native method")
     connection = http.client.HTTPConnection(host, port, timeout=budget.remaining())
+    connection.response_class = _CompleteResponse
     timer, started = None, False
     try:
         connection.connect()
