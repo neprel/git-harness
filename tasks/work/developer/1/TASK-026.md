@@ -588,3 +588,14 @@ parser ->NOconfirmation/prompt/providers/hookID/API/historycollector (notDBabsen
 +immutable6raw/hashledger. ScopeCONSUMED/noNative/retry; sourceonly minimalexact
 observedrow parser/fakes next, sameguards/no reversed/extra/unknownconfirmation.
 Oldsource/raw/ownerfilespreserved; actualDoneeffect notverified; originalreview next.
+
+### Exact public Terms-row observation assessed — reviewer/1
+
+9b7a296 raw6+prior37 intact/auditreplayPASS/export0/remove0/containerabsent.
+Actual26charpublic'  >  Previous       [Done]' recomputesolda865cec7hash; label
+identified/NOTSave&Continue. Rowfocus+Confirmhint/samecheckeddata, NOEnter/seed/
+provider/hookID/API/historycollector/forced-9/functionalFAIL1 retained. Existing
+[actualreview](../../../../probes/TASK-026/button-results.md) appended. Minimalexact
+compoundrowhelper mayprepare; reversedbrackets/extra/unknown/refused, notgeneric
+Doneacceptance. Continuationeffectunverified; oldguards/budgets unchanged.
+ReviewerNative0/newpreflight+managerfinite scope required/no automaticretry.

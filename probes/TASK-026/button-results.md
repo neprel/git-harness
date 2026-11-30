@@ -39,3 +39,34 @@ Done remain to be observed in a separately reviewed/authorized finite case.
 No generalized widget framework, privacy constraint, preset, bypass or model/path
 fallback is needed. Exact original reviewer assessment and manager finite scope
 precede any new Native. No adapter/capability/route/hosted acceptance follows.
+
+## Independent actual public-row assessment — reviewer/1
+
+Verified9b7a296 raw6file ledger; earlier37raw files unchanged. Independent
+audit_network replay passes actual trace. Functionaldriver/capsule/controller1
+staysFAILURE; export0/remove0/currentindependent Docker inspect confirms known
+container absent. Driverelapsed47.827953s, Native49/birth1796027046.77.
+ReviewerNative/model0; no evidence edits or retry.
+
+Fresh publictext '  >  Previous       [Done]' has exactlength26 and recomputed
+SHA256a865cec7770da515d71afe583cefcefcc748741e505c66a4151ab93d7206aa0f,
+equal to the earlier unknown focusedrow hash. This identifies its actual text
+without guesses; it is notSave&Continue. It is a compound Previous/bracketedDone
+row, not a single bare button. Rowfocus and Confirmhint are observed; consequences
+of confirming it have not been exercised. The parser's NOEnter remains correct
+under the consumed scope, not an observed native rejection of Done.
+
+Actualactions[theme,terms_focus], samecheckeddata, submission{}, providerall0/
+requests[]/rejections[], no callbacks/verifiedID/metadata/historycollector.
+Stagewaiting/forced-9 is bounded fixture termination, not normalEnd, composer/
+REST/nativecontext/import proof; missing collector is notDBabsence.
+
+Minimal next source/helper preparation may recognize ONLY the observed compound
+Previous+[Done] row under unchanged header/checkeddata/solefocus/priornavigation/
+Confirm/stableframe/parent gates. Reversed bracket selection, extra/unknown tokens
+or nofocus/hint must refuse; do not flatten arbitrary rows containing Done into
+acceptance. Actual continuation effects remain for a separately reviewed finite
+case. Keep boundedpubliclabel diagnostics and existing provider/API/history/
+audit/input/cleanup limits. No generic widget framework, hidden state, checkbox
+toggle/preseed, guessed keys/model fallback or newprivacy constraint needed.
+Exact new preflight and manager scope before Native; no automaticretry/support.
