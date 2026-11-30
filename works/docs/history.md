@@ -189,6 +189,13 @@ normal finalization are verified with a file-only canonical fixture. That fixtur
 is not a running source harness or proof of the twelve migration routes. Native
 metadata omissions and projection transformations remain explicit loss counters.
 
+The Claude reader recognizes the observed2.1.295 user/isMeta channel envelope
+from the managed git-harness server as literal user text. It keeps the normal
+active graph, sidechain and metadata rules. Codec cursors now use graph-v3.
+An ordinary graph-v2 prefix with unchanged interpretation can advance; an old
+prefix containing a recognized channel user refuses with a history conflict.
+It never silently backfills or rewrites an already committed canonical prefix.
+
 
 ## Pi captured tree history
 

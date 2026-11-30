@@ -116,13 +116,15 @@ def configure(request):
         ),
         (
             "git-harness run owns registration and original-receipt finalization.",
-            "Direct native hooks do not register or stop a session; use the owned run.",
+            "Direct native End attempts cleanup only for a pinned parent paired with its "
+            "existing original direct registration; unpaired callbacks do nothing.",
             "Hooks require normal native project trust; no trust setting is changed.",
             "Nested launches need native settings discovery or a local settings link.",
             "Channels requires native MCP consent. For ordinary native launch use "
             "claude --dangerously-load-development-channels server:git-harness; "
             "put this selection before other native options.",
-            "Channels admission, busy queuing and direct-native cleanup are not yet verified.",
+            "Channels writes have no admission receipt; busy input is deferred. "
+            "Direct cleanup remains subject to native verification.",
         ),
     )
     if not request.dry_run:

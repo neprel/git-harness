@@ -212,8 +212,14 @@ is unverified; configure that launch directory or arrange a native settings link
 
 The foreground helper owns one requested SID and saves its original registration
 receipt in memory. Only that helper finalizes at its child's OS exit: guarded sync,
-then stop of its workers. Direct native callbacks validate their payload but do not
-register, sync or stop sessions. They cannot adopt a newer label. After native
+then stop of its workers. Direct startup remains delegated to the verified MCP
+child. The direct End source candidate independently checks the pinned Native
+parent PID/birth/UID, selected target, SID, cwd/profile and existing original
+owner/context before capturing a receipt. It can run after the MCP child has died,
+uses the parent's captured environment and leaves unpaired/newer owners alone.
+It attempts sync only when history is enabled, then worker stop even after sync
+failure, within the managed hook budget. This new path awaits native verification;
+the accepted owned-run lifecycle remains unchanged. After native
 `/clear`, delivery against the original registered SID refuses; no new activation
 or registration is invented. A cold `run` resumes saved context from its captured
 native home, without substituting the caller's ambient profile.

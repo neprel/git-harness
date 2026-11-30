@@ -181,8 +181,8 @@ def main():
         code = 1
     finally:
         stopped.set()
-        # EOF only closes this child's ingress. Native exit/final cleanup remain
-        # with the existing owned helper; an unpaired hook cannot adopt a receipt.
+        # EOF only closes this child's ingress. Cleanup belongs to the original
+        # owned helper or a separately verified direct Native SessionEnd pair.
         thread.join(timeout=duration(DEFAULTS.timeout) + 1)
         if thread.is_alive():
             code = 1

@@ -61,7 +61,10 @@ Claude2.1.295 supports owned run/resume, read-only native observation, fresh
 history import/export and selective local hook configuration on verified Linux
 ARM64. Messages use safe tmux at the recognized ordinary idle120x40 manual-mode
 composer. Native messaging admission and busy queuing remain unsupported; busy
-or unverified input refuses. Direct callbacks do not acquire cleanup authority.
+or unverified input refuses. Unpaired callbacks do not acquire cleanup authority.
+The direct Channels source candidate pairs SessionEnd only with its verified
+Native parent and original direct owner; automatic cleanup still needs native
+verification before capability promotion.
 See [configuration](docs/configuration.md) and [history](docs/history.md) for
 captured profile, original receipt, clear and fresh-import boundaries.
 

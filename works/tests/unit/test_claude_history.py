@@ -428,7 +428,7 @@ def test_observed_295_graph_accepts_legacy_prefix_and_fresh_mixed_version_append
             item["version"] = "2.1.295"
     current = decode(initial + raw(addition), SID, CWD, old.cursor)
     assert len(current.events) == 2 and not current.losses
-    assert current.cursor.format_version == "claude-2.1.209+2.1.295-graph-v2"
+    assert current.cursor.format_version == "claude-2.1.209+2.1.295-graph-v3"
     all_current = records()
     for item in all_current:
         if "version" in item:

@@ -39,7 +39,8 @@ from ...history import (
 
 VERSION = "2.1.209"
 READ_VERSIONS = frozenset({"2.1.209", "2.1.295"})
-FORMAT = "claude-2.1.209+2.1.295-graph-v2"
+FORMAT = "claude-2.1.209+2.1.295-graph-v3"
+_PREVIOUS_FORMAT = "claude-2.1.209+2.1.295-graph-v2"
 
 
 def _pairs(pairs):
@@ -68,6 +69,41 @@ def _json(raw):
 
 def _dump(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+
+def _channel_user(record):
+    """Observed 2.1.295 channel input, not a general promotion of Native metadata.
+
+    Keep the exact literal envelope as user content. Normal branch, provenance
+    and partial-prefix rules still decide whether this record is selected.
+    """
+    message = record.get("message")
+    if (
+        record.get("version") != "2.1.295"
+        or record.get("type") != "user"
+        or record.get("isMeta") is not True
+        or any(
+            record.get(flag) is True
+            for flag in ("isSidechain", "isCompactSummary", "isVisibleInTranscriptOnly")
+        )
+        or not isinstance(message, dict)
+        or message.get("role") != "user"
+        or not isinstance(message.get("content"), str)
+    ):
+        return False
+    text = message["content"]
+    prefix, suffix = '<channel source="git-harness">\n', "\n</channel>"
+    return (
+        text.startswith(prefix)
+        and text.endswith(suffix)
+        and bool(text[len(prefix) : -len(suffix)].strip())
+    )
+
+
+def _conversation(record):
+    return record.get("type") in {"user", "assistant"} and (
+        record.get("isMeta") is not True or _channel_user(record)
+    )
 
 
 def session_id(value):
@@ -174,7 +210,7 @@ def _all(raw, native_id, cwd):
                 raise HistoryConflict("Claude history reuses a record UUID")
             by_uuid[key] = index
             last_record = key
-        if record.get("type") in {"user", "assistant"} and record.get("isMeta") is not True:
+        if _conversation(record):
             if record.get("isSidechain") is True:
                 continue
             if not isinstance(record.get("message"), dict) or "uuid" not in record:
@@ -269,7 +305,7 @@ def _all(raw, native_id, cwd):
             if metadata.get("preservedSegment"):
                 raise HistoryConflict("Claude preserved-segment compaction is not supported")
             continue
-        if record.get("type") not in {"user", "assistant"} or record.get("isMeta") is True:
+        if not _conversation(record):
             loss(index, "claude.native_metadata")
             continue
         message = record["message"]
@@ -399,12 +435,18 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
         if (
             cursor.harness != "claude"
             or cursor.session_id != native_id
-            or cursor.format_version != FORMAT
+            or cursor.format_version not in {FORMAT, _PREVIOUS_FORMAT}
             or type(cursor.byte_offset) is not int
             or cursor.byte_offset != len(prefix)
             or cursor.prefix_sha256 != hashlib.sha256(prefix).hexdigest()
         ):
             raise HistoryConflict("Claude physical history prefix changed")
+        if cursor.format_version == _PREVIOUS_FORMAT and any(
+            _channel_user(_json(line)) for line in current.lines[:start]
+        ):
+            # The old codec omitted these rows. Never silently reuse its cursor
+            # or backfill/rewrite already committed canonical events.
+            raise HistoryConflict("Claude cursor predates channel user history")
         previous = _all(prefix, native_id, cwd)
         if (
             cursor.branch_head != (previous.graph[-1] if previous.graph else None)

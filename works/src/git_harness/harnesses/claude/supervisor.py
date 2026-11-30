@@ -76,8 +76,8 @@ def runtime_id(target, cwd, home, sid, helper, child):
     )
 
 
-def finalize(receipt, adapters, environment):
-    """Only the in-memory original owner; stop runs even after failed sync."""
+def finalize(receipt, adapters, environment, *, timeout=None, stop_timeout=None):
+    """Captured original owner/source; stop runs even after failed sync."""
     clean = True
     try:
         synchronize(
@@ -85,7 +85,7 @@ def finalize(receipt, adapters, environment):
             adapters,
             environment,
             SyncRequest(
-                duration(DEFAULTS.timeout),
+                duration(DEFAULTS.timeout) if timeout is None else timeout,
                 expected_owner=receipt.owner,
                 expected_source=SourceIdentity("claude", receipt.session_id),
                 enable=False,
@@ -98,7 +98,7 @@ def finalize(receipt, adapters, environment):
         try:
             stop_workers(
                 receipt.target,
-                duration(DEFAULTS.stop_timeout),
+                duration(DEFAULTS.stop_timeout) if stop_timeout is None else stop_timeout,
                 agent_id=receipt.owner.agent_id,
                 session_id=receipt.session_id,
                 expected_owner=receipt.owner,
