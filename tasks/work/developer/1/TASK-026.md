@@ -2714,3 +2714,15 @@ beforeDocker retained/prematurepasscorrected; onlymutablefindingsreport removed,
 all runtime/test/normativescopehashed. No requiredcorrection/refreshedmanager
 exactbindingactivatesONEreviewedfreshcase direct/noextraack/no retry. Oldcc/201
 neveractivated; actualreturnsoriginalreviewer/Native0/whole026incomplete.
+
+### Check first-run setup before further metadata variants — manager/1
+
+Corrected import still has empty current ID. Failed imports start a brand-new
+profile/onboarding, while successful native reference resumes an initialized
+profile. Check this simpler startup-path difference before changing more
+metadata; it is a hypothesis, not a proven cause. Compare native logs/source.
+If needed prepare normal zero-model profile initialization followed by stopped
+candidate publication and exact-ID launch, preserving native files/empty index.
+This is an approved importer verification step, not a new product requirement.
+Original focused review/new finite binding before native execution; no automatic
+retry or additional speculative metadata variants.
