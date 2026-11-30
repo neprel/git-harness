@@ -220,3 +220,29 @@ SameoneordinaryTUI/Main0..1/API1/1.5s64KiB/45-60-85/oldauxcap/fullnetwork/cleanu
 Original exactfocusedreview thenmanagerfinite scope before Native; no other
 planning/owner permission needed. Prior2a65290/158d7d8 RPCauthfailure preserved;
 026incomplete/015held/018open/privatehistory/rootownerfiles intact.
+
+## Independent normal CSRF configuration preflight accepted — reviewer/1
+
+PASS325e03d/manifeste3603d759dfd95518e33394227b987d7251fd5effb068618057ded9fd87496a9.
+Independent17focused/Ruff check-format/172hashes/all166priorbindings PASS;
+QAcontainer independently absent. Reproduced hashguarded Go metadata/callsites and
+84 sparse bytes against pinned ELF load segments; Native0. No required correction.
+
+Pinned native SERVER_CSRF environment resolver/direct ordinary startup callsites
+support normal pre-start configuration. One secrets.token_urlsafe(32) value is
+supplied to both native server and native client environment before one spawn.
+Actual-controller test verifies single generation/same value/no generated file
+or report leakage. Encoded length is not a native requirement. This is permitted
+configuration of our own disposable local server, not guessing an existing token
+or introducing an auth store/bypass. Actual native acceptance remains the test.
+
+Current ownedHTTP/actualUUID/metadata1/1.5s64KiB/4096redactederrors/R1/model0..1/
+45-60-85/full audit/oldauxcap/cleanup unchanged. Native may consume/unset SERVER
+variable; client CSRF stays source-bound to supplied setting. Preserve refusal if
+existing config or native handling prevents acceptance. No secret value export,
+account/userinstance access, sidecar/service/framework/product changes.
+
+Manager conditional scope now binds325e03d/e3603d75 for ONE fresh
+own-server-csrf-result after this PASS without further acknowledgement. No retry;
+actual result still needs independent qualification, not full adapter acceptance.
+026incomplete/015held/018open/history and prior failures preserved.

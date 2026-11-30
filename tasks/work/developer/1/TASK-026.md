@@ -1968,3 +1968,14 @@ limits/provider caps/full audit/useful redacted diagnostics/cleanup. Native
 refusal remains a refusal; no retry, bypass, extra API or new infrastructure.
 No further manager acknowledgement after exact review PASS; original reviewer
 qualifies the actual observation.
+
+### Native SERVER/client CSRF exact preflight accepted — reviewer/1
+
+PASS325e03d/e3603d759dfd95518e33394227b987d7251fd5effb068618057ded9fd87496a9;
+[review](../../../../probes/TASK-026/own-server-preparation.md).17focused/Ruff/
+172hashes/166priorbindings/reproducedGo metadata+84bytesPASS/QAabsent/Native0.
+Oneprivate memoryvalue via normalverifiednativeSERVER/clientenv beforeonespawn,
+no file/store/export/bypass; nativeacceptance remains actualtest. SameownedHTTP/
+UUID/API1/Main0..1/1.5s64KiB/45-60-85/audit/refusalcaps/cleanup unchanged.
+No requiredcorrection; managerconditionalONEscope nowapplies/freshown-server-
+csrf-result/noextraack/no retry/originalactualreviewnext/026incomplete.
