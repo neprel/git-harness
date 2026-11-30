@@ -1,0 +1,193 @@
+{
+  "native_executions": 0,
+  "native_binary_copied": false,
+  "manifest_sha256": "6c049b467e74d851c48025a2e8bce415331536f9b7c95512f2b9755798b95931",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--dns",
+        "127.0.0.1",
+        "--init",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "256",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--workdir",
+        "/workspace/works",
+        "--entrypoint",
+        "/bin/sleep",
+        "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+        "infinity"
+      ],
+      "exit": 0,
+      "stdout": "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221"
+      ],
+      "exit": 0,
+      "stdout": "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221"
+      ],
+      "exit": 0,
+      "stdout": "[\n    {\n        \"Id\": \"51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221\",\n        \"Created\": \"2026-11-30T16:40:12.258619295Z\",\n        \"Path\": \"/bin/sleep\",\n        \"Args\": [\n            \"infinity\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 2131588,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-11-30T16:40:12.389851222Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221/51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221-json.log\",\n        \"Name\": \"/priceless_engelbart\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {\n                    \"max-file\": \"5\",\n                    \"max-size\": \"20m\"\n                }\n            },\n            \"NetworkMode\": \"none\",\n            \"PortBindings\": {},\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeDriver\": \"\",\n            \"VolumesFrom\": null,\n            \"ConsoleSize\": [\n                0,\n                0\n            ],\n            \"CapAdd\": null,\n            \"CapDrop\": [\n                \"ALL\"\n            ],\n            \"CgroupnsMode\": \"private\",\n            \"Dns\": [\n                \"127.0.0.1\"\n            ],\n            \"DnsOptions\": [],\n            \"DnsSearch\": [],\n            \"ExtraHosts\": null,\n            \"GroupAdd\": null,\n            \"IpcMode\": \"private\",\n            \"Cgroup\": \"\",\n            \"Links\": null,\n            \"OomScoreAdj\": 0,\n            \"PidMode\": \"\",\n            \"Privileged\": false,\n            \"PublishAllPorts\": false,\n            \"ReadonlyRootfs\": false,\n            \"SecurityOpt\": [\n                \"no-new-privileges\"\n            ],\n            \"UTSMode\": \"\",\n            \"UsernsMode\": \"\",\n            \"ShmSize\": 6299844608,\n            \"Runtime\": \"runc\",\n            \"Isolation\": \"\",\n            \"CpuShares\": 0,\n            \"Memory\": 2147483648,\n            \"NanoCpus\": 2000000000,\n            \"CgroupParent\": \"\",\n            \"BlkioWeight\": 0,\n            \"BlkioWeightDevice\": [],\n            \"BlkioDeviceReadBps\": [],\n            \"BlkioDeviceWriteBps\": [],\n            \"BlkioDeviceReadIOps\": [],\n            \"BlkioDeviceWriteIOps\": [],\n            \"CpuPeriod\": 0,\n            \"CpuQuota\": 0,\n            \"CpuRealtimePeriod\": 0,\n            \"CpuRealtimeRuntime\": 0,\n            \"CpusetCpus\": \"\",\n            \"CpusetMems\": \"\",\n            \"Devices\": [],\n            \"DeviceCgroupRules\": null,\n            \"DeviceRequests\": null,\n            \"MemoryReservation\": 0,\n            \"MemorySwap\": 4294967296,\n            \"MemorySwappiness\": null,\n            \"OomKillDisable\": null,\n            \"PidsLimit\": 256,\n            \"Ulimits\": null,\n            \"CpuCount\": 0,\n            \"CpuPercent\": 0,\n            \"IOMaximumIOps\": 0,\n            \"IOMaximumBandwidth\": 0,\n            \"MaskedPaths\": [\n                \"/proc/acpi\",\n                \"/proc/asound\",\n                \"/proc/interrupts\",\n                \"/proc/kcore\",\n                \"/proc/keys\",\n                \"/proc/latency_stats\",\n                \"/proc/sched_debug\",\n                \"/proc/scsi\",\n                \"/proc/timer_list\",\n                \"/proc/timer_stats\",\n                \"/sys/devices/virtual/powercap\",\n                \"/sys/firmware\"\n            ],\n            \"ReadonlyPaths\": [\n                \"/proc/bus\",\n                \"/proc/fs\",\n                \"/proc/irq\",\n                \"/proc/sys\",\n                \"/proc/sysrq-trigger\"\n            ],\n            \"Init\": true\n        },\n        \"Storage\": {\n            \"RootFS\": {\n                \"Snapshot\": {\n                    \"Name\": \"overlayfs\"\n                }\n            }\n        },\n        \"Mounts\": [],\n        \"Config\": {\n            \"Hostname\": \"51abfa97434f\",\n            \"Domainname\": \"\",\n            \"User\": \"\",\n            \"AttachStdin\": false,\n            \"AttachStdout\": true,\n            \"AttachStderr\": true,\n            \"Tty\": false,\n            \"OpenStdin\": false,\n            \"StdinOnce\": false,\n            \"Env\": [\n                \"PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"LANG=C.UTF-8\",\n                \"GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305\",\n                \"PYTHON_VERSION=3.12.12\",\n                \"PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4\",\n                \"UV_TOOL_BIN_DIR=/usr/local/bin\"\n            ],\n            \"Cmd\": [\n                \"infinity\"\n            ],\n            \"Image\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n            \"Volumes\": null,\n            \"WorkingDir\": \"/workspace/works\",\n            \"Entrypoint\": [\n                \"/bin/sleep\"\n            ],\n            \"Labels\": {\n                \"org.opencontainers.image.created\": \"2026-02-04T21:30:09.000Z\",\n                \"org.opencontainers.image.description\": \"An extremely fast Python package and project manager, written in Rust.\",\n                \"org.opencontainers.image.licenses\": \"Apache-2.0\",\n                \"org.opencontainers.image.revision\": \"ea4560831e503c6ce34d18739476a71ac6e9a9de\",\n                \"org.opencontainers.image.source\": \"https://github.com/astral-sh/uv\",\n                \"org.opencontainers.image.title\": \"uv\",\n                \"org.opencontainers.image.url\": \"https://github.com/astral-sh/uv\",\n                \"org.opencontainers.image.version\": \"0.9.30-python3.12-bookworm-slim\"\n            }\n        },\n        \"NetworkSettings\": {\n            \"SandboxID\": \"72a9d9d6921b5e685f3910cb50ba01167c6f4f8eef8e351433123ff00eee2680\",\n            \"SandboxKey\": \"/var/run/docker/netns/72a9d9d6921b\",\n            \"Ports\": {},\n            \"Networks\": {\n                \"none\": {\n                    \"IPAMConfig\": null,\n                    \"Links\": null,\n                    \"Aliases\": null,\n                    \"DriverOpts\": null,\n                    \"GwPriority\": 0,\n                    \"NetworkID\": \"916f3e207a3ea67df49193caffe96ad59ca82acb7164f7e7a4e69b9bba02fb34\",\n                    \"EndpointID\": \"8703cb2cd49fbfe00a583614d5bbf0bc0a6f56591ec360f11bf5f9645c936dbc\",\n                    \"Gateway\": \"\",\n                    \"IPAddress\": \"\",\n                    \"MacAddress\": \"\",\n                    \"IPPrefixLen\": 0,\n                    \"IPv6Gateway\": \"\",\n                    \"GlobalIPv6Address\": \"\",\n                    \"GlobalIPv6PrefixLen\": 0,\n                    \"DNSNames\": null\n                }\n            }\n        },\n        \"ImageManifestDescriptor\": {\n            \"mediaType\": \"application/vnd.oci.image.manifest.v1+json\",\n            \"digest\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n            \"size\": 3144,\n            \"platform\": {\n                \"architecture\": \"arm64\",\n                \"os\": \"linux\"\n            }\n        }\n    }\n]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task026-interface-qa-sl_yloh5/source.tar",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221:/tmp/interface-source.tar"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221",
+        "tar",
+        "--no-same-owner",
+        "-xf",
+        "/tmp/interface-source.tar",
+        "-C",
+        "/workspace"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/tmp/task026-interface-core-dist/git_harness-1.0.0-py3-none-any.whl",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221:/tmp/git_harness-1.0.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221",
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/workspace/works/.venv/bin/python",
+        "--no-deps",
+        "--offline",
+        "/tmp/git_harness-1.0.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Resolved 1 package in 0.83ms\nPrepared 1 package in 4ms\nUninstalled 1 package in 0.43ms\nInstalled 1 package in 1ms\n - git-harness==0.1.0 (from file:///workspace/works)\n + git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221",
+        "env",
+        "-i",
+        "HOME=/tmp",
+        "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "python",
+        "-I",
+        "-B",
+        "-c",
+        "import pathlib,json,hashlib\np=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/reference-manifest.json').read_text())\nfor n,h in m['inputs'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h,n\nassert not pathlib.Path('/opt/task026/agy').exists()\nprint(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))\n"
+      ],
+      "exit": 0,
+      "stdout": "{\"inputs_verified\": 452, \"native_absent\": true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221",
+        "env",
+        "-i",
+        "HOME=/tmp",
+        "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "pytest",
+        "tests/unit/test_antigravity_history.py",
+        "tests/unit/test_antigravity_native.py",
+        "tests/unit/test_antigravity_delivery.py",
+        "tests/unit/test_antigravity_selection.py",
+        "tests/unit/test_antigravity_integration.py",
+        "../probes/TASK-026/test_reference_preparation.py",
+        "--no-cov",
+        "-o",
+        "addopts=",
+        "-q"
+      ],
+      "exit": 1,
+      "stdout": "........................................................................ [ 82%]\n.FF....F....F..                                                          [100%]\n=================================== FAILURES ===================================\n______ test_native_origin_honors_parent_target_and_generation_withdrawal _______\n\nsource = namespace(work=PosixPath('/tmp/pytest-of-root/pytest-0/test_native_origin_honors_pare0/work'), home=PosixPath('/tmp/py...avity-cli/settings.json'), executable=PosixPath('/tmp/pytest-of-root/pytest-0/test_native_origin_honors_pare0/native'))\n\n    def test_native_origin_honors_parent_target_and_generation_withdrawal(source):\n        first = runtime.observe(source.payload).session\n        origin = runtime.context(first)\n        assert origin[\"target\"] == str(source.work / \".sessions/chosen.json\")\n        assert origin[\"home\"] == str(source.home)\n>       assert runtime.current(first, 1).status == Activity.IDLE\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/workspace/works/tests/unit/test_antigravity_integration.py:98: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nsession = NativeSession(harness='antigravity', session_id='11111111-1111-4111-8111-111111111111', launch_directory=PosixPath('/t...'antigravity:11111111-1111-4111-8111-111111111111:53f8e468a450426ca5b204e8e018646c'), invocation=None, enrollment=None)\ntimeout = 1\n\n    def current(session, timeout):\n        budget = Budget(timeout)\n        value = context(session)\n        if session.owner is None or asdict(session.owner.process) != value[\"process\"]:\n            raise HistoryConflict(\"Antigravity captured owner differs\")\n        if process_alive(session.owner.process) is False:\n            return ProbeResult(False, Activity.OFFLINE, \"original Antigravity process ended\")\n        process = _process(session.owner.process.pid)\n        if not native._same(process, session):\n>           raise HistoryConflict(\"Antigravity current native owner is unverified\")\nE           git_harness.history.HistoryConflict: Antigravity current native owner is unverified\n\n/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/runtime.py:226: HistoryConflict\n_ test_delayed_callback_does_not_replace_newer_view_and_disabled_integration_is_unknown _\n\nsource = namespace(work=PosixPath('/tmp/pytest-of-root/pytest-0/test_delayed_callback_does_not0/work'), home=PosixPath('/tmp/py...avity-cli/settings.json'), executable=PosixPath('/tmp/pytest-of-root/pytest-0/test_delayed_callback_does_not0/native'))\n\n    def test_delayed_callback_does_not_replace_newer_view_and_disabled_integration_is_unknown(source):\n        session = runtime.observe(source.payload).session\n        source.callback[0] -= 1\n        assert (\n            runtime.observe({**source.payload, \"conversation_id\": OTHER, \"session_id\": OTHER}) is None\n        )\n>       assert runtime.current(session, 1).status == Activity.IDLE\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/workspace/works/tests/unit/test_antigravity_integration.py:117: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nsession = NativeSession(harness='antigravity', session_id='11111111-1111-4111-8111-111111111111', launch_directory=PosixPath('/t...'antigravity:11111111-1111-4111-8111-111111111111:5d3df5bf640744dd8ea9b4f3148568f8'), invocation=None, enrollment=None)\ntimeout = 1\n\n    def current(session, timeout):\n        budget = Budget(timeout)\n        value = context(session)\n        if session.owner is None or asdict(session.owner.process) != value[\"process\"]:\n            raise HistoryConflict(\"Antigravity captured owner differs\")\n        if process_alive(session.owner.process) is False:\n            return ProbeResult(False, Activity.OFFLINE, \"original Antigravity process ended\")\n        process = _process(session.owner.process.pid)\n        if not native._same(process, session):\n>           raise HistoryConflict(\"Antigravity current native owner is unverified\")\nE           git_harness.history.HistoryConflict: Antigravity current native owner is unverified\n\n/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/runtime.py:226: HistoryConflict\n____ test_after_possible_admission_changed_view_is_uncertain_without_retry _____\n\nsource = namespace(work=PosixPath('/tmp/pytest-of-root/pytest-0/test_after_possible_admission_0/work'), home=PosixPath('/tmp/py...avity-cli/settings.json'), executable=PosixPath('/tmp/pytest-of-root/pytest-0/test_after_possible_admission_0/native'))\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffa40c70b0>\n\n    def test_after_possible_admission_changed_view_is_uncertain_without_retry(source, monkeypatch):\n        from git_harness.delivery import DeliveryResult, DeliveryStatus\n        from git_harness.harnesses.antigravity import delivery\n    \n        session = runtime.observe(source.payload).session\n        calls = []\n    \n        def admitted(request):\n            calls.append(request.message)\n            source.callback[0] += 1\n            runtime.observe({**source.payload, \"conversation_id\": OTHER, \"session_id\": OTHER})\n            return DeliveryResult(DeliveryStatus.ACCEPTED, \"exact echo\", \"native\")\n    \n        monkeypatch.setattr(delivery, \"send\", admitted)\n        result = Adapter().send(SendRequest(session, \"one attempt\", 1, session.owner))\n>       assert result.status == DeliveryStatus.UNCERTAIN and calls == [\"one attempt\"]\nE       AssertionError: assert (<DeliveryStat...: 'uncertain'> == <DeliveryStat...: 'uncertain'>\nE         \nE           uncertain and [] == ['one attempt']\nE         \nE         Right contains one more item: 'one attempt'\nE         Use -v to get more diff)\n\n/workspace/works/tests/unit/test_antigravity_integration.py:189: AssertionError\n__ test_product_status_bridge_persists_core_origin_and_withdraws_changed_view __\n\nsource = namespace(work=PosixPath('/tmp/pytest-of-root/pytest-0/test_product_status_bridge_per0/work'), home=PosixPath('/tmp/py...avity-cli/settings.json'), executable=PosixPath('/tmp/pytest-of-root/pytest-0/test_product_status_bridge_per0/native'))\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffa40cd160>\n\n    def test_product_status_bridge_persists_core_origin_and_withdraws_changed_view(source, monkeypatch):\n        import io\n    \n        import git_harness.session as sessions\n        from git_harness.harnesses.antigravity import registration\n        from git_harness.harnesses.base import ProbeRequest\n        from git_harness.session import Target, native_session, read_registration\n    \n        monkeypatch.setattr(sessions, \"process_alive\", lambda identity: True)\n        incoming = json.dumps(source.payload).encode()\n        monkeypatch.setattr(\n            registration.sys, \"stdin\", type(\"Input\", (), {\"buffer\": io.BytesIO(incoming)})()\n        )\n        seen = []\n        monkeypatch.setattr(registration, \"delegate\", lambda command, raw: seen.append((command, raw)))\n        registration.main([\"--delegate\", \"preserved original\"])\n        target = Target(source.work / \".sessions/chosen.json\", source.work)\n        data = read_registration(target)\n        session = native_session(target, data)\n        assert session.session_id == source.payload[\"conversation_id\"]\n        assert session.history_path is None  # Core restores only its bound opaque context.\n        assert runtime.context(session)[\"home\"] == str(source.home)\n        assert runtime.context(session)[\"target\"] == str(target.path)\n        assert seen == [(\"preserved original\", incoming)]\n>       assert (\n            Adapter().probe(ProbeRequest(session, 1, registration_path=target.path)).status\n            == Activity.IDLE\n        )\nE       AssertionError: assert <Activity.UNKNOWN: 'unknown'> == <Activity.IDLE: 'idle'>\nE         \nE         - idle\nE         + unknown\n\n/workspace/works/tests/unit/test_antigravity_integration.py:303: AssertionError\n=========================== short test summary info ============================\nFAILED tests/unit/test_antigravity_integration.py::test_native_origin_honors_parent_target_and_generation_withdrawal\nFAILED tests/unit/test_antigravity_integration.py::test_delayed_callback_does_not_replace_newer_view_and_disabled_integration_is_unknown\nFAILED tests/unit/test_antigravity_integration.py::test_after_possible_admission_changed_view_is_uncertain_without_retry\nFAILED tests/unit/test_antigravity_integration.py::test_product_status_bridge_persists_core_origin_and_withdraws_changed_view\n4 failed, 83 passed in 1.17s\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221"
+      ],
+      "exit": 0,
+      "stdout": "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221"
+      ],
+      "exit": 1,
+      "stdout": "[]\n",
+      "stderr": "error: no such object: 51abfa97434f5d0a402e518c1da2413da8307a66f3d1d29e21e20781b384e221\n"
+    }
+  ],
+  "result": "failed",
+  "error_type": "RuntimeError",
+  "error": "preparation command failed",
+  "container_removed": true,
+  "removal_verified": true
+}

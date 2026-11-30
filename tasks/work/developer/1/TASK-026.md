@@ -12,6 +12,20 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest native-created reference + normal resume source ready — developer/1
+
+[Comparison](../../../../probes/TASK-026/selection-comparison.md) agrees with MIT
+values/pinned descriptor fields but leaves actual1.5 filtering/runtime cache use
+unproved. [Reference source QA](../../../../probes/TASK-026/reference-qa.md):
+452inputs/fed18e1b/87Mac+87Linux PASS/Native0/QAremoved/unchanged product package.
+Minimum TWO sequential TUI reference+resume, Main2total; same45-60-85/audit/cleanup.
+Retain only checked known synthetic Nativeconversation/index bytes+WAL/backup
+before/after resume, no account/config/token export/framework. First Nativehook
+ID selects reference-file facts only; second send requires actualPRODUCT/Core
+newPID/currentID. Sourcefixture PID42 collision reproduced/corrected; prior four
+QA failures preserved. Originalreview+NEWtwoTUI finitebinding beforeNative.
+TASK-026/fullimport/writer/recovery/reuse/lifecycle remain open/root preserved.
+
 ## Latest indexed native resume not admitted — developer/1
 
 ONEf9620733 after47e48252/00e96b8a consumed. [Actual](../../../../probes/TASK-026/indexed-results.md):

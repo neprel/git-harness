@@ -44,7 +44,7 @@ def source(monkeypatch, tmp_path):
         stream.truncate(263738080)
     callback_birth, alive = [10.0], [True]
     parent = SimpleNamespace(
-        pid=42,
+        pid=os.getpid() + 100000,  # Keep the stand-in ancestor distinct from this test process.
         exe=lambda: str(executable),
         cwd=lambda: str(work),
         create_time=lambda: 5.0,

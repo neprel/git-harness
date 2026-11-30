@@ -1,5 +1,28 @@
 # developer/1 handoff
 
+## CURRENT native-created reference + normal resume SOURCE READY — 2026-11-30
+
+selection-comparison.md MIT/sourcevalues/descriptors agree; realNative-owned
+filter/values/cache use unknown ->manager e139d43f minimalreference preparation.
+reference_create/probe/prepare/execute/test_reference_preparation.py +reference-
+preparation/qa.md; manifestfed18e1b/452inputs/87Mac+87Linux/controllerimportPASS/
+Native0/QAremoved. First4Linux integrationfails retainedreference-linux-first:
+mockNativePID42 cancollidepytestPID ->callback1000; exactoldfixture simulated42
+reproreference-fixture-collision.json. TESTONLYnativepid=os.getpid()+100000 fix;
+product source/accepted4e0c375d+548a086b wheel/sdist/exact106sources unchanged.
+Propose ONEcapsule with TWOsequentialNativeTUIs and2MainTOTAL withinone45sdeadline/
+60audited/85outer. FirstrealtestSEED+reply+samePIDfullyidleStop createsreference;
+firstCore registrationrecorded ifavailable, hookIDDIAGNOSTICfilesONLY. Stopowned
+firstTUI/notEnd, retain ONLY knownchecked NativeDB/WAL/coherentbackup, summaryDB/
+WAL/backup, optionalcachePB/last_conversations.json; no account/config/token dump.
+SecondordinaryexactNativecreatedIDresume requiresNEWactualPID/currentPRODUCT/Core
+idleprobe thenONEinstalledmessage fromdifferentHOME/2ndMainpriorpair+reply/actual
+101+4canonical+prefix/sameSECOND PIDStop. FinalNative knownbytesretainedtoo after
+secretcheck foractual101fixture. Userstatus/customDIRFILE retained. No Native yet;
+needsoriginalreview+NEWexplicit2TUI managerfinitebinding (old1TUIscopeconsumed).
+Actualindexed6d1b38ed qualified031088b2+6bda6314, wholeFAIL/API0/IDemptypreserved.
+Full026/import/writer/recovery/lifecycle open/015held/018open/rootpreserved.
+
 ## CURRENT indexed actual NOTADMITTED / next real reference source — 2026-11-30
 
 ONEf9620733 afteroriginal47e48252+manager00e96b8a consumed; indexed-results.md,
