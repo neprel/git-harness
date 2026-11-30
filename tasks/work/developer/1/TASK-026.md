@@ -1619,3 +1619,16 @@ configuredforced-9/overall1/8rawledger/export0/rm0/absenceverified/17.374949s.
 Originalactualreview next. Manager no more bootstrapvariants; bounded existing
 localserver/agentapi context sourceassessment only, no new Native/retry/service.
 026incomplete/015held/018open/history/root preserved; migrationloss unsupported.
+
+### Initialized-profile actual independently verified — reviewer/1
+
+[Review](../../../../probes/TASK-026/initialized-sidecar-confirm-review.md) ofraw743a3320
+case:113rawhashes/bothfullaudits492608+2101901bytes/completionPASS/containerabsent.
+InitializeNative49 actualexit0/nonforced afterexplicitconfirmation; configured110
+runs afterward, selectedenabledtrue/hashc96d32dc retainedbefore/post/final.
+55noncontrollerglobalconfigreads/6direct110, zeroexactsidecar-markeropens/no marker.
+Normalinitialized activation remainsunobserved/overall1/configuredforced-9/modelAPI0;
+notmigrationloss/globalAPIabsence/End/admissionproof. Native localservice reports
+are positiveleads only/expiredportsnot targets. Managerclosesbootstrapvariants;
+next concise existingCLIagentapi context/sourcegap assessment, no newNative or
+architecture. ReviewerNative0/026incomplete/priorfindingspreserved.
