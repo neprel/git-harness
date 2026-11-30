@@ -1020,3 +1020,18 @@ NEWexactSEED/sameinitialrow-owner-header-mode-safeUI, postx0or29only, strictcolu
 oracle separatefromcontrolledexperiment, realonce/separateCR/noretry preserved.
 No productattestation/logicalcaretproofprerequisite; sameaudit/API/history/bounds.
 ManagerseparateONEscope/freshreadback-result required; Native0reviewer/supportunknown.
+
+### Controlled readback single initialization — manager/1, 2026-11-30
+
+Reviewer accepts exactcf4c332/95474e1 preflight:14focused checks,143inputs and
+manifestdd399e47b5e01ff50349190f06b898cda5b7defa2b4f8ed002623c7c4d193258.
+Authorize ONE fresh readback-result with pinned1.5.20/private456Linux ARM and exact
+readback_probe. Strict initial empty x2, one paste, new stable exact SEED on SAME
+original row/owner/header/mode/safe UI, post-paste observed x0or29 only; preserve
+old strict-column oracle separately from explicit controlled initialization.
+One CR maximum; no logical-caret or product safe-terminal attestation. Retain
+MAIN0..1/discovery0..1/known negative0..1/conditional read-only metadata0..1,
+45/60/85s, complete audit16MiB parent/2MiB controller-Native, isolation/privateDNS/
+export/cleanup bounds. No retry, extra native/model fallback, host/account/paid/
+outside calls. Preserve original failures; original reviewer assesses raw facts
+before any integration/capability claim.
