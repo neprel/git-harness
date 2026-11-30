@@ -431,3 +431,16 @@ containerabsent. Knownconsentfirst/candidate-onlynumericcursor/same120x40guards,
 actualfooter notactualcomposerproof; priorValueErrorsiteunknown. Samefixture/
 API/history/audit/budgets45-60-85s/cleanup; no sharedproductguardchange. Manager
 separateONEscope/freshsetup-result required; Native0reviewer/noretry/supportclaim.
+
+### Setup-order single observation — manager/1, 2026-11-30
+
+Reviewer accepts exact5cfcca9/0f2ddf7 preflight:54checks,117inputs and manifest
+73a2a4f51d09e3c8ca0f72d8ca0a251899a0822087d3bc898e5aa4fde46e16f5; all prior
+raw evidence and manifests preserved. Authorize ONE fresh setup-result using
+pinned1.5.20/private456Linux ARM image and exact setup_probe entrypoint. Known
+normal consent precedes composer-only cursor checks; actual footer is not itself
+readiness proof. Retain one ordinary TUI/one verified paste-readback-separateEnter,
+MAIN0..1/discovery0..1/known negative0..1/conditional read-only metadata0..1, same
+45/60/85s/audit/privateDNS/cleanup/export limits. No guess, guard relaxation,
+retry, extra native, host/account/paid/outside call or support claim. Actual
+qualified result returns to original reviewer before any next scope.
