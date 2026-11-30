@@ -705,3 +705,15 @@ livecause.20inputs/unchanged wheel95runtime/all5oldbundles verified.
 Only catrenderer ECHO/ECHONL/finalframe diagnostic changes; consent unchanged.
 Fresh observation-native-result-r5 needs NEW manager ONEscope; otherbounds
 unchanged/directfinalizer absent/no whole-task or actualdelivery acceptance.
+
+### Renderer-corrected single observation — manager/1, 2026-11-30
+
+Reviewer accepts356c507 exact preflight:38fakes,20inputs/95runtime hashes and
+five unchanged result bundles. Controlled replay proves a renderer echo defect,
+not the unique live timeout cause. Authorize ONE observation-native-result-r5
+with manifest69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f,
+unchanged837f819/wheel80d3c51. Only output-renderer echo/fresh-frame diagnostics
+changed; Native TTY/consent flow and one-TUI/one-MAIN/at-most-one-TITLE/bounded
+bootstrap/zero-worker private Linux Docker limits remain. No automatic retry,
+extra native or paid calls. Preserve partial evidence and removal proof for
+original review; no finalizer/task/capability acceptance is implied.
