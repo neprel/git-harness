@@ -38,3 +38,42 @@ receiving launch/model only, no historical pair/hardcode/inference/liveDB write.
 Await exact call-path proof/implementation/source QA and finite binding before
 Native; no preflight PASS from descriptor presence alone. FullTASK026/open
 writer/current-launch gaps remain; reviewerNative0.
+
+## Exact configured-send source proof reviewed — reviewer/1
+
+PASS8ed8ed39 for the narrow dataflow/registration/admission source evidence.
+Inspector output independently reproduced exactly, then selected sparse spans
+disassembled independently with /usr/bin/objdump. Runtime request type identity
+and offsets bind CascadeConfig176 to scoped language-server protobuf5; namesake
+remote request remains excluded.
+
+Independent closure linkage supplements checked spans: builder returnx0 saved
+sp68; closurebase spb8 initialized with function9bee3b0, config storedspd8
+(closure+20), passed asspb8; closure ldp at+18 stores configsp58, then configx5
+stored request176 via stp atrequest168. ConversationModel result is passed to
+buildCascadeConfigInternal before returning config. This is current native
+submission configuration, not a portable history field.
+
+Verified generated handler factory call9f71f00 and net/http mux Handle call;
+exact catalog route literal/71byte length reaches Connect NewUnaryHandler.
+Server forwards exact request.Msg through backend function and only then tests
+returned error. Nonzero error goes to asConnectError; success returns empty
+response/nil error. This supports API-admission acknowledgement for the exact
+owned-endpoint request, not recipient/content echo or completed receiving turn.
+No source proof asserts live catalog availability or actual HTTP behavior.
+
+A small harness-local stdlib current-catalog+configured-send implementation fits
+manager-approved scope. Resolve current verified selected statusID only, attach
+minimal native model config atsend time, remove historical-pair initialization
+from imported history. This runtime path is a concrete way to investigate the
+virgin/changed-launch gap before any common/public interface. No historical
+model authority, fallback, inferred enum, liveDB rewrite, calibration or service.
+
+Implementation/source QA still needs review: exact route/CSRF/current owner/
+current model checks before/after, bounded response/protobuf, no proxy/redirect/
+retry, one overall budget. Catalog failure before actual send is definite
+non-delivery; started send without complete confirmed success remains uncertain.
+New native case must observe the correct native incoming user mapping for this
+TUI request, rather than assume old external-event101 solely from prior transport.
+FullTASK026/writer/current-launch availability/recovery/lifecycle not accepted.
+No Native execution/new finite scope or implementation PASS by this source proof.

@@ -3100,3 +3100,15 @@ handleradmissionordering proofawaited; emptyresponse needsnative-successproof,
 notoldechopredicate. Catalogpresendfailuredefinite-noadmission/sendstartunknown
 uncertain/sharedbudget/no retry. Adapter-localCURRENTlaunchonly/no liveDBwrite/
 historymodel/interface/service/inference; no descriptor-onlyNativePASS/Native0.
+
+### Current native send-config dataflow verified — reviewer/1
+
+PASS8ed8ed39 [narrowproofreview](../../../../probes/TASK-026/native-config-send-review.md):
+fullinspectoroutputreproduced/sparseobjdump closurebase+20->request176/proto5/
+TUIcurrentconfig/Connectmux+catalogunary/nativebackendcallthenempty-success
+versusConnecterror verified. No echo/completion/livecatalogclaim. Approved
+adapterlocalcurrentcatalog+sendconfig direction fits/no commoninterface needed
+merelyduewrite-beforelaunch; removehistoricalmodelinit/no liveDB/calibration.
+Implementationreview/sharedbudget/presenddefinite-vs-senduncertain/no retry/
+newexactfiniteNativegate pending; correctnewnativeuserkindoracle, notautomatic
+old101transportassumption. ReviewerNative0/full026incomplete.
