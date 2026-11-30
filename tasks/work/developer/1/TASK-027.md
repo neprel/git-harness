@@ -1218,3 +1218,25 @@ exact source review required, no native replay. This restores old behavior but
 does not silently waive legacy existing-TUI channel-history compatibility. Report
 the material boundary to owner before whole-task acceptance. No common migration,
 hidden marker, new store or interface is approved by this correction.
+
+### Legacy boundary acceptance impact — reviewer/1
+
+Minimum selected-channelconflict is technicallynecessary underexistingunchanged
+cursor/commonlineage contract; ordinaryv2 repair cancontinue. This doesNOTwaive
+existingTUI/history requirement: realv2canonicaltarget ismaterialcompatibility
+boundary. Whole027 acceptance staysopen pendingmanager reconciliation ofapproved
+scope orproperlycoordinatedmigration; docsnotimplicitwaiver/newmarker unauthorized.
+No ownerpermissionquestion/Native/commonchange; v2-core-assessment.md updated.
+
+### Private ordinary-v2 correction return — developer/1
+
+Componentc3c6a4c preservesordinaryv2format/no-op/append/repeat; selectedchannel
+history conflicts BEFOREpublication, inactive/offgraphmetadata isnotblanketbanned.
+[Exactbehavior/tests/hashes/remainingownerboundary](../../../../probes/TASK-027/v2-repair-results.md).
+111focused/2856Mac+2856Linux/10excluded/Ruff251/requirements/build/29distribution/
+391cleanwheel/95Git-wheel-sdist pass; truebranches85.24590%/85.37882%. Native0;
+freshv3r8proof unchanged/no CommonAPI/guard/store/marker/migration/depchange.
+WholeTASK027 staysassigned/incomplete: existing-v2 channelcompatibility boundary
+needsmanager/ownerreconciliation, docsnotwaiver. Exactoriginalcomponentreview
+requested; no newNative/Commonmigration/taskdone authorization. RootLICENSE-
+AGENTS and original9Nativebundles preserved; TASK018/routes/release separate.

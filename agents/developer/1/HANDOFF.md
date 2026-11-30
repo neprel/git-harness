@@ -2,24 +2,28 @@
 
 ## CURRENT — 2026-11-30
 
-TASK027 ONEr8 executed/source6943df3/wheel6d642156/manifestd32da32f/evidencepending
-originalreview. Read probes/TASK-027/observation-r8-results.md and separate
-observation-r8-analysis.json/.py. OriginalbundlePRESERVEDFAILED: driver1/capsule
-min(empty) becauseNative61exit_group(0 unfinished/resumed) missedbyfrozenparser;
-controller0/actualNativeexit0/noforcedcleanup/export0/removedtrue. OFFLINEONLY
-analysis scope:3tests+Ruffpass/Native0analysis, no failedbundle relabel or retry.
-ActualheldCoreUSER1 ->unsyncedassistant ->genuineEnd canonicalUSER+assistant2/
-cursor10->20/exactliteral/source/prefix BEFOREmanualsync; manualexactevent/cursor
-noop/nativeunchanged. Full22rowgraph actual4attachmentparents/user5->assistant10;
-initialheldgraph3metadata beforeasyncflush, realCorebaseline10rows. ONE1htimer188
-runningbeforeexit; managedhook216 kills188SIGTERM/deadrecordsremoved/original
-descriptor unchanged. Rawchild141SIGTERMdeath6551.049386 <hook216exec.110667 <
-killtimer.817710 <timerexit0.831304 <hookexit0.842465 <Nativewait_hook0.843819 <
-Native61splitexit0.862366/resume.862434. Hook.731798s<3s; noEOFproved. MAIN1/
-TITLE0/allmockcaps/no rejects. R8scopeconsumed/NO furtherNative; originalreview
-qualifiedactualfacts+separateofflineparser before anyfinalpassclaim. Product
-sourcePASS2761Mac+Linux/29distribution/292wheel/95runtime unchanged. TASK027still
-assigned/incomplete/TASK018open/rootownerLICENSE-AGENTS untouched.
+TASK027 PRIVATEv2repair c3c6a4c ready originalcomponentreview (NOTwholetask).
+Read probes/TASK-027/v2-repair-results.md +final-v2-cursor-findings.md +original
+reviewer v2-core-assessment.md. RealCore founddecoder-onlyv2->v3compatfalse;
+minimumauthorizedfix keepsordinaryv2 format/noop/append/repeat, rejectsonlyselected
+channel interpretation BEFOREpublication, allowsvalidinactive/offgraphmetadata.
+No Commonchange/migration/marker/store/dep.111focused/2856Mac+2856Linuxportable/
+10nativeexcluded/truebranches85.24590Mac-85.37882Linux/Ruff251/requirements/build/
+29distribution/391cleanwheel/95exactGit-wheel-sdist pass. Newwheel042e0730/sdist
+5b31cf82 in works/dist/task027-v2-repair. NO Native thisphase; freshv3r8 unaffected.
+IMPORTANTexisting-v2targetchannel compatibility remainsMATERIAL boundary; docs
+NOTwaiver. Manager handlesownerreconciliation BEFOREwhole027acceptance. Keep
+TASK027assigned/incomplete; originalreviewer exactcomponentreview next; no further
+Native/currentCommon migration authorized. Source7bbc4be currentruntimeNative
+case/SEND/docs +9e87771 import-oraclefix alreadyinterimreviewed; final-* oldQA
+2853/29dist/388wheel/95runtime retained inclfirstLinux2852+staleassertfailure.
+Native9originalbundles untouched; r8driver1/capsuleFAILED preserved/parser-only;
+qualifiedactualEndUSER1->2/cursor10->20 beforemanualnoop/timer188killedbyhook216
+.731798s afterMCPdeath/normalexit0/exportremoved independentlyaccepted. Nativecase
+promotion source/portable only/no replay. native_deliverymappedonly; busyqueue/
+nestedlaunchmissing/fullgatefails/TASK018-routes-releaseopen/ownerLICENSE-AGENTS
+unchanged. Original v2 counterprobe against9e nowexpectsdefect and ishistorical;
+usemaintained realCoretest_claude_channel_history.py forcorrectedbehavior.
 
 ## Earlier three-route preflight (historical)
 
