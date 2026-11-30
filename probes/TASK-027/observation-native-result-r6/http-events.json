@@ -1,0 +1,39 @@
+[
+  {
+    "kind": "oauth_hello",
+    "method": "GET",
+    "path": "/v1/oauth/hello",
+    "time_ns": 1796002357652716460
+  },
+  {
+    "kind": "api_hello",
+    "method": "GET",
+    "path": "/api/hello",
+    "time_ns": 1796002357654149354
+  },
+  {
+    "kind": "policy",
+    "method": "GET",
+    "path": "/api/claude_code/policy_limits",
+    "time_ns": 1796002361202523533
+  },
+  {
+    "kind": "eval",
+    "method": "POST",
+    "path": "/api/eval/sdk-zAZezfDKGoZuXXKe",
+    "time_ns": 1796002361204348231,
+    "body_sha256": "6e0408656de49a169cab0dddaf544b1ff9a1f5eac4f544838606dc9666f12803"
+  },
+  {
+    "kind": "settings_absent",
+    "method": "GET",
+    "path": "/api/claude_code/settings",
+    "time_ns": 1796002361470653681
+  },
+  {
+    "kind": "policy",
+    "method": "GET",
+    "path": "/api/claude_code/policy_limits",
+    "time_ns": 1796002361846031537
+  }
+]

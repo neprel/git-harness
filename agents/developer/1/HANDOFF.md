@@ -2,6 +2,20 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 r6authorized739f9bb/be6d30b9 Native1/same9actions, settings_absent1/
+health1each/eval1/policy2. ThenactualGET/APIbootstrap,/api/claude_code_penguin_mode,
+/mcp-registry/v0/servers404 failstop. Lastmainprompt devchannelswaitingorgpolicy/
+messagesdropped; no readiness/devtransition proof, CoreCLI/history/model0. R6
+exported/containerremoved/forcedcleanuptrue/scopeconsumed/no retry. See probes/
+TASK-027/observation-r6-results.md. Manager SOURCEONLY bounded3actualpaths+normal
+allow_channels parser/load +adjacentordinary calls authorized. Positivefixed
+normaleligibility/policy mocks allowed ifsourceverified; NO realaccount/internal
+flag/cachepatch/broadAPI. Need originalsource/proposalreview thenmatrix/exact
+review/newONEscope; noNativecurrentauthority. Prior6bundles/product837/wheel80d3
+unchanged. Directfinalizerabsent/TASK027incomplete/rootLICENSE-AGENTS untouched.
+
+## Earlier coherent bootstrap preflight (historical)
+
 TASK027 PREPARATIONONLY coherentbootstrap matrixdone: exactAPI settingsGET404{}
 knownnegative<=1 (hourpollverified/no retry/no settingsgrant/cache), optional
 metrics_enabledGETBooleantrue0..1 +metricsPOST200{}0..2 pernormalinitializer/native

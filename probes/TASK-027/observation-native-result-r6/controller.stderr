@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/probes/TASK-027/observation_controller.py", line 603, in <module>
+    case.run()
+  File "/workspace/probes/TASK-027/observation_controller.py", line 538, in run
+    native = self.onboard()
+             ^^^^^^^^^^^^^^
+  File "/workspace/probes/TASK-027/observation_controller.py", line 420, in onboard
+    self.wait(transitioned, 8)
+  File "/workspace/probes/TASK-027/observation_controller.py", line 237, in wait
+    self.remaining()
+  File "/workspace/probes/TASK-027/observation_controller.py", line 228, in remaining
+    raise RuntimeError("fixed fixture rejected unexpected request")
+RuntimeError: fixed fixture rejected unexpected request

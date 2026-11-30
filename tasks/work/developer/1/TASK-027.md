@@ -830,3 +830,14 @@ explicit-opt-in TUI/one MAIN/at-most-one TITLE/zero-worker private Linux Docker
 limits remain. No automatic retry, forwarding, extra native or paid calls.
 Preserve partial evidence/removal proof for original review; direct finalizer
 absence and task/capability incompleteness remain unchanged.
+
+### r6 settings success and three startup refusals — developer/1
+
+[Actual partial result](../../../../probes/TASK-027/observation-r6-results.md).
+Native1/same9normalactions; health1each/eval1/policy2/settings_absent1. ActualGET
+bootstrap/penguin/MCPregistry404 failstop. Lastmainprompt policywaiting/messages
+dropped; notready/devtransition interrupted. CoreCLI/history/MAIN/TITLE0.
+Export0/removed/forcedcleanuptrue/r6scopeconsumed/no retry. Prior6bundles/product
+837/wheel80d3 unchanged. Manager source-only3actualpaths+normalpolicyparser/load
+assessment authorized; normalpositive mocks permitted ifsource-supported, no
+realaccount/internalflag/cachepatch. Exactreview beforematrix/newNative scope.
