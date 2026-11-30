@@ -1,5 +1,22 @@
 # developer/1 handoff
 
+## CURRENT busy actual FAIL BEFORE API / title-generation lead — 2026-11-30
+
+ONE572c39ad afteraf9ec82e consumed/source5a5d0013; busy-results.md/7rawhashledger.
+Native49birth1796048806.98/UUIDe07b3789; initialMain1held, Nativebusyhint'esc to
+cancel' stillblockedbylocalR1onlyallowinterrupt, no draft/API/secondturn/101witness.
+Thirdidentical847Bfirstbucketaux exhausts2=>RuntimeError/forced-9/overall1 retained.
+Nativelog nowEXPLICIT conversationtitlegeneration failed400: normalfixedtitle
+mocksourcelead, not capraise/newturn. FinalHistoryConflict typeONLY/precisecodec
+reasonnotcaptured/rowfactsdiscardedbycombinedsnapshot/privateDBremoved =>cannot
+infercause. Futureprobecapturestaticproductreason+independentrowfacts withoutbody.
+Full199720audit+offlinePASS/export0/rm0/absence/7.615843s. Actualoriginalreviewnext,
+NOcurrentNative/retry. Need minimalrealbusyhint/titlemock/diagnostics sourcecorrection,
+and approvedadapter continues; statuslineofficialdoclead independentlyreviewed
+b8d3f7c2 (current-ID/activity/300ms/5s, emptyIDbeforestart), NOTpinnedruntimeproof.
+Privateproductreceipt exactecho/sourceaccepted5a5d0013 and101codec4f047177/d8b1f12e
+unchanged;026open/015held/018open/rootLICENSE-AGENTS owneredits untouched.
+
 ## CURRENT busy R1 BOTH corrections SOURCE READY — 2026-11-30
 
 Originalreviewed0da81a rejects fcec080b: ANYstringreceipt vs exacteho +idlepredicate

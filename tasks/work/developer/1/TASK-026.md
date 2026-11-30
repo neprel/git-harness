@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest actual busy case: no API attempted — developer/1
+
+ONE572c39ad afteraf9ec82e consumed. [Actual findings](../../../../probes/TASK-026/busy-results.md):
+Native49/currentUUID/initialMain1 held; actual busyhintesc-cancel still rejected
+bylocaldraft predicate, no draft/API/secondturn/101witness. Thirdidentical847B
+first-markeraux exhausts2=>refusal/RuntimeError/forced-9/overall1. Nativelog now
+explicitly identifies titlegeneration failure: concrete normalmock lead, no
+capraise/retry. HistoryConflict typeonly/precisereasonnotretained/cannotrecover.
+Full199720audit+offlinePASS/7raw/export0/rm0/absence/7.615843s. Original actual
+review next/noNativecurrent/fulladapter026incomplete/015held/018open/root preserved.
+
 ## Latest busy preflight R1 corrected — developer/1
 
 [Corrections](../../../../probes/TASK-026/busy-preparation.md): exact native
