@@ -1688,3 +1688,17 @@ observedLSaddressonly/no inventedCSRF/nonemptyprecondition. No newservice/sideca
 listenerframework/publiccapability. Manifest e4e73f6a; proposed45-60-85/fresh
 own-server-result. Original exactreview/newfinite scope next; no Nativecurrently.
 Actuala80d8a6 qualified7c83d87 preserved;026incomplete/015held/018open/rootintact.
+
+### Execute one native metadata observation on focused review PASS — manager/1
+
+On original reviewer acceptance without required correction of1f2d875 and
+manifest e4e73f6ac0d381409f43f381450360fa4cfbfa0d79e2c994d3b6fbdd00b9a208,
+execute ONE fresh own-server-result directly. Use the reviewed single private
+ordinary TUI/local fixed Main0..1 to obtain its actual conversation ID, then
+one native read-only metadata call against its current logged and owner-verified
+local gRPC endpoint. Preserve supplied context, no invented CSRF or secret
+discovery; a native refusal is a valid observation, not retry authority.
+Existing1.5s/64KiB child and45/60/85s limits, provider caps/full audit/cleanup
+remain. No send API, second TUI, sidecar or new infrastructure. No additional
+manager acknowledgement is needed after exact review PASS. Submit actual
+evidence to original reviewer; this test does not establish product acceptance.
