@@ -2626,3 +2626,10 @@ Offlineexactrepro/commandfirstparsePASS; reviewerpreflightmissedfixtureerror.
 Fixfixtureargvonly/no publicCLIchange/no reference-onlynative replay. Actual
 summary status/source differences sentdeveloper/notcausalproof; wholeFAIL1/
 forcedclose-notEnd preserved/rawcommitpending/Native0/full026incomplete.
+
+Exactreferenceactual3106a687 bound: committedledger+all24rawhashes matchreview;
+reportqualificationconsistent/ALLnativeprefixrowsidentical/resumelogfactschecked.
+Actualsummaryprotofield20absent/priorconstructorCLI17 independentlyverified,
+notcauseproof. Pendingrawcommitnote superseded/actualreviewcomplete/wholeFAIL
+kept. Minimalactualsupported adaptation+offlinefixtureparser test nextmeaningful
+importgate only/newsource-review+finitebinding/Native0/full026incomplete.

@@ -47,3 +47,20 @@ concrete differences, not proof of which value caused indexed admission failure.
 Compare actual metadata before any product correction or next meaningful import
 gate; no blind cache variant/reference-only replay is authorized. WholeTASK026/
 portableimport/writer/recovery/reuse/lifecycle remain open.
+
+## Exact actual binding — reviewer/1
+
+Exact3106a687 ledger byte-identical; all24committed raw files independently
+hash-match this reviewed evidence. The pending-submission note above is now
+superseded. Read reference-results.md; its qualified first/second-owner and
+parser-failure account agrees with raw evidence. Independently verified all
+native rows before/final equal and retained native resume/found/redraw log
+diagnostics. Summary protobuf field20 is absent from actual native row and
+CLI17 in prior constructor, checked independently from known SQLite snapshots.
+This is another concrete difference, not admission-cause proof.
+
+Actual observation review complete; preserve wholeFAIL and parser defect.
+No reference-only syntax rerun or product CLI change. Next useful checkpoint is
+minimal actual-supported product adaptation with corrected fixture/parser test
+in a meaningful import gate, independently reviewed before any new finite
+native execution. FullTASK026 remains in work; reviewerNative0.
