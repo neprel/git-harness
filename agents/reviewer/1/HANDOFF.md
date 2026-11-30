@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest nested1actual3fdd045c/source0e16d5c2 qualified:510immutableinputs/9rawledger
+f3b308cd/full189662audit/absencePASS8.731436s/controller0/driver1. RawFAIL unchanged;
+originalHOME2objects/statusfields exact/no removals/1addedunknownkeyhashed/no managed
+marker-path/hooks unchanged/useroutput present. Nested1/Core/API/draft/Main2/later
+Stop positives qualified; rawDBabsent/semanticfacts reviewedcontrollerassertions.
+Correctedprivate completiongate accepted/3independenttestsPASS requirednegative
+controls. Onlyremainingdistinctnested2 proceeds/no regular-or-nested1 replay.
+Reportlocal-settings-native-preservation-nested1-results.md. Native0/full026/caps/
+normalexit/publiccommand acceptance pending;9b39973a/no additionalgate.
+
 Latest localsettings regularactuala4e5a334 qualified wholeFAIL: source5773aee9,
 local-settings-native-regular-results.md.9rawledger4ff4600c/full234144audit/absence
 PASS9.590604s/controller0/driver1; configureHOMEbytes exact, afterNativehashdiff

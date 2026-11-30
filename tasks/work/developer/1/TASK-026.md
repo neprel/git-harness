@@ -3766,3 +3766,16 @@ draft/context/laterStop positivefacts qualified/rawDBabsent. Manager669aec18:
 remainingnestedcases capturebounded usersemantics/no managedHOMEoverride, no extra
 regularreplay/blanketNative-byte requirement. Source/packageQA accepted narrowly;
 localNativepreservation/full026/caps/exit open/reviewerNative0/no new9b39973a gate.
+
+
+### Nested1 semantic facts qualified; obsolete private gate fixed — reviewer/1
+
+3fdd045c/source0e16d5c2 [review](../../../../probes/TASK-026/local-settings-native-preservation-nested1-results.md):
+510immutableinputs/9rawledgerf3b308cd/full189662audit+completion/controller0/driver1/
+absencePASS8.731436s. RawFAIL preserved. OriginalHOME2objects/allstatusfields exact/
+no removals/1unknownaddedkeyhashed/no marker-path/hooksunchanged/useroutput facts
+qualified; no addedkeymeaning claim. Actualnested1/Core/customtarget/API/Main2/draft/
+laterStop verified/rawDBabsentcontrollercodec facts. Correctedpreserved_completion
+3independenttestsPASS/requirednegativechecks retained. Privategatefix accepted,
+remainingdistinctnested2 only/no regular-or-nested1 replay. ReviewerNative0/full026/
+caps/normalexit/publiccommand acceptance pending/no added9b39973a gate.
