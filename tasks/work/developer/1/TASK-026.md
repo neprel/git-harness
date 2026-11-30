@@ -2166,3 +2166,14 @@ cleanup. Qualify admission separately; completion requires actual product-codec
 four-message history/prefix validation and retained draft. No retry, extra
 API, service, positive auxiliary response or public capability claim. No extra
 manager acknowledgement after exact review PASS; actual to original reviewer.
+
+### Busy/delivery preflight R1 requires correction — reviewer/1
+
+fcec080b/efe30dbe NOTPASS; [findings](../../../../probes/TASK-026/busy-preparation.md).
+76focused/Ruff/188hashes/182prior/package-source-wheelPASS/QAabsent/Native0.
+P2 receiptcontent is pinnednativeinputecho permanager/developer exactsourcelead;
+ANYstring acceptswrongpayload, requireexactrequestequality/wrongcontentUNCERTAIN
++focusedregression/sourceproof. P2 draftpredicate reusesidlecomposerrejecting
+expectedesc-interrupt busyhint; actualpredicatefake rejectsotherwiseexactdraft.
+Localcontrolledbusy-draft correction/test, no productguardrelax/framework/key
+archaeology. Rebuild/rebind/samereviewer, conditionalNative scope notactivated.

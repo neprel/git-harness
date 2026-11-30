@@ -92,3 +92,36 @@ this checkpoint commit is created. It must not execute before original review
 and manager exact finite authorization. Product setup, discovery/configuration,
 current-ID after switches, busy behavior, lifecycle and history admission remain
 unaccepted until their actual gates. TASK-026 incomplete/015held/018open.
+
+## Independent preflight R1 findings — reviewer/1
+
+Required corrections before fcec080b/efe30dbe execution. Independent76focused/
+Ruff checks PASS;188hashes/all182incoming-codec bindings/package hashes+source/
+exactwheel delivery import verified, QAcontainer independently absent. No Native
+or product edits by reviewer. Existing checks miss two semantic cases below.
+
+P2 receipt correlation: delivery.send accepts same recipient plus ANY string
+content, including existing test receipt('native content') for a different
+Unicode/multiline request. Developer's bounded pinned handler check confirms
+sendMessage.content is echoed joined input, not fixed status text. Therefore a
+mismatched content does not confirm this exact message and must remain UNCERTAIN,
+not ACCEPTED. Require equality to request.message; add exact Unicode/empty/wrong-
+content outcomes without retry. Retain bounded source facts for independent
+reproduction. This follows approved exact-text admission semantics; no new request
+challenge/API/protocol framework is requested.
+
+P2 busy draft predicate: busy_probe.draft_composer delegates composer_candidate
+which explicitly rejects 'esc to interrupt'. That is an idle-layout constraint
+inside a test whose first Main is intentionally held busy. Independently invoked
+actual predicate with exact empty > row/x2/paste mode/correct header and expected
+busy interrupt hint: false. Existing controller fakes do not exercise this inherited
+predicate, so the case can never reach draft/API on that busy layout. Permit the
+normal interrupt hint locally for this controlled own-draft experiment while
+retaining header/owner/exact-draft/stability/no actual modal confusion. Do not
+relax product safe-terminal guards or require new per-key source archaeology.
+
+Minimum focused fixes/source evidence/regressions/rebuild+exact new binding return
+to original reviewer. No new framework, extra native call or cap change. Manager
+conditional scope requires PASS without correction and is NOT activated. Work
+remains with original developer/1; previous findings/raw evidence preserved.
+026incomplete/015held/018open.
