@@ -764,3 +764,13 @@ limit notnativecountpromise. Adjacent metrics-enabled boolean/metricsPOSTsuccess
 and gatednotification/skills/Grove paths inspected together, notactualr5traffic.
 No broadAPI/forcedflags/telemetryoptout/newproduct requirement. Minimal settings
 fixture exactreview/refreeze/NEWscope beforeNative; allactualacceptance stillopen.
+
+### Adjacent ordinary metrics caller/guard assessment — reviewer/1
+
+[Independent source assessment](../../../../probes/TASK-027/observation-review/metrics-assessment.md):
+Mn->Ve->Ut/Te; native telemetry/customer gates retained; periodic interval
+>=300000ms beyond180scase, shutdownflush possible. Metrics-enabledGET requires
+Boolean; true allows normal metricsPOST whose axiossuccess needs no bodyshape.
+Source supports minimalexactpotentialpair ifcoordinated, notactualr5traffic;
+no forcedflags/cache/optout/fullschema or unrelatedgatedAPI. Exactmatrix/caps/
+fakes/refreeze/review/NEWscope beforeNative; Native0 assessment.
