@@ -405,3 +405,13 @@ wheel80d3c51/95runtime unchanged. New17input frozen manifest
 98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e.
 Await original reviewer exact correction assessment before NEW manager scope and
 fresh result destination. No retry/actual delivery or cleanup acceptance.
+
+### Corrected TLS transfer preflight — reviewer/1
+
+PASS exact97bbc06/manifest98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e.
+[Independent review/reproduction](../../../../probes/TASK-027/observation-review/tls-fix-review.md):
+19synthetic pass; Python-only exact-image old copy fails/new actualhelper
+SSLload succeeds with UID0/private0700/0600; container removed/Native0.
+17inputs/unchanged wheel95runtime hashes and original failedbundle preserved.
+Fresh observation-native-result-r1 needs NEW manager single-run scope. Bounds
+unchanged; finalizer absent/task incomplete; no newNative or acceptance claim.
