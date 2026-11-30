@@ -818,3 +818,14 @@ source-corroboratedinverse rendering ONLYafterRight, unknownNOEnter/oldallguards
 Native0/noclient/prepcontainergone. Manifest6ecec3a795db583a981fabb8133bcea0a5efb3d6df38d0c04b7317a11ec4d0a3.
 Alloldsource/raw/ownerfilespreserved. RuntimeRight/Done/completion/composerunproved;
 exactnewreview/managerONEscope beforeexecution. Progresscontinues/no bootstrapwait.
+
+### Exact source-supported Right preflight accepted — reviewer/1
+
+PASS41f4b37/a04c9b7 manifest6ecec3a795db583a981fabb8133bcea0a5efb3d6df38d0c04b7317a11ec4d0a3;
+[review](../../../../probes/TASK-026/right-preparation.md): independent11checks/Ruff/
+137hashes pass; oldbindings+55raw intact/prepcontainerabsent. ASTcontrollerdiff
+onlyRightdispatch/helper/style. OneDown+oneRight, NEWdirectDone orsource-tagged
+changedinverse candidate acceptableboundedexperiment, NOTbrackets-only/product
+selectedDoneproof. Actualeffectunverified/unknownNOEnter/stylesdiagnosticonly/
+sameotherguards-budgets. ManagerseparateONEscope/freshright-result required;
+reviewerNative0/no automaticretry/adapterclaim/broadzeromodelcase needed.
