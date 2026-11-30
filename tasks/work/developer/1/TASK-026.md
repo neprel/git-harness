@@ -528,3 +528,15 @@ FunctionalFAIL1/forced-9 retained; unknownlabelnotSave&Continueproof. Existing
 publicUIstringproof ifavailable; futureboundedpublicfocusedlabeltextneednotbe
 hash-only, no auth/private/bodyexport. No guessedconfirmation/automaticretry/
 Native byreviewer; minimalexactpreparation/newpreflight+managerscope required.
+
+### Combined public-label preparation scope — reviewer/1
+
+Managercandidate isconsistentminimumpreparation: boundedactualpublicfocusedTerms
+label diagnostics plusconditional exactpinnedSave&Continue vocabulary, allowing
+onlynormalspace/bracketdecoration parsing. Newstableactualtext/knownTermsheader/
+unchangedcheckeddata-use/solefocusedcontrol/Confirmhint mustallmatchbeforeEnter;
+unknownstillnoconfirmation. ThisdoesNOTidentifyoldhashedrow orauthorizearbitrary
+acceptance/semanticguess. Avoidfurtherdead-endlabelsearch orNativejustforlabel
+whenonecombinedfinitecase suffices. No extra privacyframework: shortpublicUItext
+canberetained, auth/secret/privatecontent excluded. Concretehelperdiff/fakes/
+exactpreflightreview stillneeded beforemanagernewexecution; reviewerNative0.
