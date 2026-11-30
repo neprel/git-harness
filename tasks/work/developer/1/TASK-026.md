@@ -3040,3 +3040,16 @@ writeracceptance. Virgin/nohistorypair andchangedmodel currentlaunchprovisioning
 gaps explicit/no calibration/hardcode/oldmodelrestore/newinterfaceworkaround.
 Boundedother4sourcecheckfoundnoportable/source-selectioncopy/materialconflict;
 notchanged-modelnativeacceptance/no unrelatedrewrites/Native0/full026open.
+
+### Inspect normal launch-time native model initialization — manager/1
+
+Source identifies read-only GetCascadeModelConfigData current catalog as a
+possible model-resolution source, without inference/history. Before proposing
+common write/launch interface changes, inspect the normal CLI --model/native
+apply-selection path: can the adapter apply the user's current selection via
+the native config API after import/launch and before message? This is runtime
+configuration, not portable history or permission to overwrite live native DB.
+A source-verified small adapter-local native call is a candidate implementation
+detail; no new service/process/calibration/common interface is presumed. Report
+exact native ordering or the concrete remaining gap before material changes.
+No new native execution authorized by source investigation.
