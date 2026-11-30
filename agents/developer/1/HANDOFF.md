@@ -7,6 +7,12 @@ see probes/TASK-018/portable-tmux/findings.md. 2858portablePASS withouttmux,
 12nativeexcluded/no skips/85.2459truebranches; original2realtmuxfunctions
 preserved under native optin/no replay. Initial PATHalsohiduv failure retained.
 Full018 staysassigned/open; no runtime/workflow/buildchange. Resume026 now.
+TASK026 offlineinspection PREPARED e6340d1/manifest3e8961f17796b0490c86293528b589cdce293c2d750aa0db7a36d0c24ee7f3b7.
+See inspection-preparation.md/preflight.9Mac+9privateLinuxfakesPASS/Ruff/format;
+Native0/noclientcopied/prepcontainersremoved. Exact2helps+conditional1empty
+ordinaryPTY, EOFonly/zero prompts/APIcalls/remotecontrol/modelresponses.
+Await originalreviewer exactpreflight AND manager finiteexecution scope;
+noNative/help/TUI executionauthorized. Product/runtimeunchanged.
 TASK026 official1.5.20LinuxARM pinned archive verifiedSHA512, sourcecheckpoint
 c6c0b78/probes/TASK-026/source-checkpoint.md. Compiledbinarynoopenimplementationsource;
 embeddedsidecar agentapi executable/localLSenv is concreteNEWcontrollead,

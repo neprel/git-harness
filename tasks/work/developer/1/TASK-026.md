@@ -122,3 +122,14 @@ retain native CSRF secret values. Exact command/TUI/time/output/cleanup bounds
 and original-reviewer preflight precede manager's single execution scope. Missing
 commands/nonzero help are observations, not permission to guess other invocations.
 Preparation only; no native execution authorized yet.
+
+## Offline inspection preflight — developer/1, 2026-11-30
+
+Prepared e6340d1 source; [exact preparation](../../../../probes/TASK-026/inspection-preparation.md)
+links manifest3e8961f1 and finite commands/prerequisites.9Mac+9privateLinux
+fake-boundary checks/Ruff/format pass, Native0/model0/no client copied during
+preparation; all containers removed. Two exact help commands plus conditional
+one empty ordinaryPTY startup, zero prompts/APIcalls/remotecontrol, metadataonly.
+Original reviewer exact preflight then manager scope are required before execution.
+Actual local delivery, ordinaryCLI hookenv, lifecycle and native importer remain
+unverified; no product implementation/capability is claimed.
