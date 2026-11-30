@@ -787,3 +787,11 @@ No BigQuery schema/service, internal flag, cache/account change, forwarding or
 broad route. Routes are source-supported potential requests, not observed r5
 facts. Synthetic host/path/budget checks, refrozen coherent matrix and original
 review are required before new execution scope. No native/model/product change.
+
+### Metrics initialization chain refinement — reviewer/1
+
+Additional source-only chain in metrics-assessment.md: Mnexport->initializeTelemetry
+240394496; ordinaryR223244000 invokesit/counters; SPe/h223249900 awaiteligible
+remote-settings settlement then once-onlyR. This supports coherentpotential
+metrics disposition after knownsettingsresponse, notactualmetrics traffic.
+Native0; no matriximplementation/execution scope.

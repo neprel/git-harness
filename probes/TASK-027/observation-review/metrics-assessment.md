@@ -40,3 +40,17 @@ Keep source-known potential calls distinguished from observed requests and from
 ordinary elapsed periodic polling. Existing settings normal404/empty disposition
 stands. Exactcoherentmatrix/fakes/refreeze/originalreview + NEW managerONEscope
 before Native; no execution authorization, delivery/history/task/cleanup pass.
+
+## Initialization through settings settlement
+
+Additional independent source inspection: module export240394496 aliases Mn to
+initializeTelemetry. Ordinary init wrapper R at223244000 dynamically imports that
+initializer, then installs metric counters. SPe at223249900 waits T7e() remote
+settings settlement when eligible, then calls h; h once-only calls R.
+[Export/caller locations](reviewer-metrics-external-caller-locations.json),
+[ordinary init wrapper](reviewer-metrics-external-callers.json),
+[settings settlement chain](reviewer-telemetry-init-after-settings.json).
+This explains why telemetry initialization may follow the known settings response
+in this normal startup path; it does not assert metrics requests already happened.
+One attempted alias lookup used an incorrect source range and returned no match;
+its retained metadata report records cleanup, and no inference depends on it.
