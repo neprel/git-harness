@@ -2043,3 +2043,17 @@ Freshsend-result proposed/originalexactreview+managerfinite scope next. Setup
 requiresSERVER/clientenv beforeuserlaunch/naturalfirstinputUUID; unconfiguredTUI/
 dynamictokenrotation/busy/lifecycle/import/fulladapterunverified.026incomplete/
 015held/018open/history/root preserved.
+
+### Execute focused existing-TUI native SEND after review — manager/1
+
+After original reviewer accepts exact565ec44 and send manifest
+5cea00bb82e3912f0fc2b822e902bc6bb4273c88c719eaf26ad8506616d86d7d
+without required correction, execute ONE fresh send-result directly using the
+reviewed private product-client case: one ordinary TUI, initial synthetic turn,
+one external native SEND to its verified current UUID/owner, second fixed mock
+turn. Preserve Main<=2, known negative auxiliary<=2/turn and4total, one API with
+1.5s/64KiB bound,45/60/85s limits, full audit/config preservation/cleanup.
+Require separate API/TUI/four ordered native message evidence and qualify idle
+wake only with actual native idle evidence. No retry/new session/new service/
+public capability claim; actual result to original reviewer. No additional
+manager acknowledgement is required after exact review PASS.
