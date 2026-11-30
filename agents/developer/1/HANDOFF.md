@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT actual HOME root READ / sidecar UNOBSERVED — 2026-11-30
+
+ONEd8917488 consumedafteroriginal7bd2611; sidecar-config-result6raw+hashledger/
+sidecar-config-results.md. Overall1/fullauditPASS2210655bytes/offlinePASS. Native49/
+birth...8572.04 DIRECTsuccessfulHOME/.gemini/config/config.json read; exactPython
+/markerexists-xbit-hash/configenabledBEFOREstartretained. Fulltrace0noncontroller
+exacttargetsidecar/markeropens/markerabsent/modelAPI0. Nativeglobalmigration and
+tempconfigwrite seen; POSTNativeenabledmapUNKNOWN. OrdinaryCLI logreports own
+localhost gRPC32785/HTTP45785 (EXPIRED, notliveownership/token/protocolproof).
+MissinghookenvNOTserverabsence! NoAPI/newservice/connectionattempt.12s/forced-9/
+export0/rm0/absenceverified/15.245034s. Needoriginalactualreview/manager minimum
+normalactivation/configsurvival decision; NOcurrentNative/retry/controlreverse
+engineering. Historydeb77bb/rootownerfiles intact.026incomplete/015held/018open.
+
 ## CURRENT corrected normal-HOME config/read/error witness PREP — 2026-11-30
 
 Manageralreadyauthorizedfocusedprep/noextra decisionwait. sidecar_config_probe/

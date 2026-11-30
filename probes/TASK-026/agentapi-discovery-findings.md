@@ -122,3 +122,16 @@ sidecar with context for its own existing conversation. Current docs do not sett
 that runtime question. Any bounded native verification needs a separate exact
 preflight/scope; there is no current authorization or need for another owner
 permission request. History work remains separate and preserved.
+
+
+## Actual normal-HOME witness follow-up
+
+sidecar-config-results.md retains a successful directNative49 open of the
+HOME/.gemini/config/config.json and verified marker-command file/stat/hash, but
+no non-controller sidecar-manifest/marker open or startup marker in12s. Native
+migration/config rewrite may affect activation; postNative enabled map unknown.
+Actual ordinaryCLI log now reports its own localhost gRPC/HTTP listeners before
+CLI backend initialization. This is positive evidence against inferring no local
+server from hookenv absence, not a verified API endpoint/token/admission. All
+instances/ports expired at ownedcleanup; no connection attempted. Original review
+must preserve these distinctions before further normal-setup decisions.

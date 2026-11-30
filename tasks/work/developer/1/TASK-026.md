@@ -1364,3 +1364,16 @@ commandchecks/zero-model-API/startup-only12-25-85s scope; oldXDGcauseunknown,
 fileopen notparsing. No requiredsourcecorrection. Manager conditionalONEscope
 permits developer freshsidecar-config-result afterthisPASS withoutfurtherack;
 originalactualreview next,026incomplete/015held/018open.
+
+### Actual normal-HOME root read, sidecar unobserved — developer/1, 2026-11-30
+
+ONEd8917488 conditional scopeconsumed after7bd2611. [Findings](../../../../probes/TASK-026/sidecar-config-results.md)
++6raw/hashledger: overall1/fullauditPASS2210655bytes/offlinePASS. Native49birth...
+8572.04 directlyopens documentedHOMEglobalconfig; exactPython/markerstat-hash and
+enabled mapbeforestart retained. Fulltrace0noncontroller targetsidecar/marker
+opens, markerabsent/modelAPI0. Nativefirstmigration/globaltempconfigwrite seen,
+postNative enabledmapUNKNOWN. OrdinaryCLI log POSITIVELYreports localhost gRPC/
+HTTPlisteners, notliveownership/token/admissionproof/connectionauthority.12s/
+forced-9/export0/rm0/absenceverified/15.245034s. Originalactualreview requested;
+no rerun/newservice/controlimplementation; normalactivation/survival question,
+notCLIabsence. Historydeb77bb/rootownerfiles intact/026incomplete/015held/018open.
