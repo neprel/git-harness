@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT draft oracle precondition failed; no draft/SEND — developer/1
+
+e9405be1/39832e98 FAILdeadline: firstMain1/title1/reject0, draftpaste0/SEND0.
+Savedempty>cursor[2,13]+prior>historyrow; oldprivate oracle wronglyrequires onlyONE
+>prefix acrossfullframe. No product/draftlossclaim.8raw/2631881audit/export0/rm0/
+absencePASS48.984449s. Correct exactcursor/composer-row oracle+usefulpredicatefacts
+offline, preserve other guards/failure. Currentbusyaccepted6b1520ff remainsvalid.
+
+
 ## CURRENT native configured draft preservation check ready — developer/1
 
 Currentbusy a5dde1c3 accepted6b1520ff. New502input39832e98/same b575e986+48cc:
