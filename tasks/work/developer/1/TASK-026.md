@@ -3078,3 +3078,14 @@ failure before send is definite non-delivery; an actual send start without
 confirmation remains uncertain/no retry. Preserve the overall operation budget.
 Original focused review/new finite binding precedes native execution; no
 additional owner/planning approval is needed for verified adapter implementation.
+
+### Native current-config send schema source checkpoint — reviewer/1
+
+[Sourcefacts](../../../../probes/TASK-026/native-config-send-review.md): pinned
+LS SendUserCascadeMessageRequest config5/cascade1/items2/EMPTYresponse verified;
+othernamesakeGCArequest uses deliverystrategy5. Fullyqualifiedmethodtypescope
+verified/developernotified/notunique-nameassumption. ExactTUI/config/Connect/
+handleradmissionordering proofawaited; emptyresponse needsnative-successproof,
+notoldechopredicate. Catalogpresendfailuredefinite-noadmission/sendstartunknown
+uncertain/sharedbudget/no retry. Adapter-localCURRENTlaunchonly/no liveDBwrite/
+historymodel/interface/service/inference; no descriptor-onlyNativePASS/Native0.
