@@ -1,16 +1,16 @@
 # TASK-027 one ordinary-TUI observation preflight
 
-CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. The first capsule failed at TLS
-setup; the second reached audited controller startup but failed on a support
-import before Native. Both scopes are consumed. New manager authorization is
-required after exact review of this correction. This is
-delivery/history/ordering observation, not lifecycle/task/release acceptance.
+CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. Two initial capsules failed before
+Native; r2 launched one Claude then stopped on a connectivity request before
+consent/Core/model work. All three scopes are consumed. New manager authorization
+is required after exact review of this normal health-matrix correction. This is
+an observation, not lifecycle/task/release acceptance.
 
 ## Frozen inputs
 
 - Accepted product837f819/source reviewb0f3b4d;95 runtime files equal Git/wheel.
 - [Manifest](observation-manifest.json) SHA256
-  `12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4`:
+  `ac8ef33dac99318f514f671590c5b36d344a787fb0ce68f5036c209cccd7ddc1`:
   17source/support/check hashes and all95 runtime hashes.
 - Wheel `works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl`, SHA256
   `80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415`.
@@ -33,7 +33,9 @@ mode starts no container/client. Root owner LICENSE/AGENTS.md are untouched.
 | Busy |Hold MAIN at most20s; actual Core busy check/DEFERRED message; no second MAIN or queue admission claim |
 | Rollout |4normal POST `/api/eval/sdk-zAZezfDKGoZuXXKe` |
 | Policy |4normal GET `/api/claude_code/policy_limits` |
-| Health |2HEAD `/` |
+| API connectivity |1GET api.anthropic.com `/api/hello`, fixed200 |
+| OAuth-origin connectivity |1GET platform.claude.com `/v1/oauth/hello`, fixed200 |
+| Legacy health |2HEAD `/` |
 | Rejecting proxy |4rejections; never resolve/forward/tunnel |
 | Workers/timers |0/0; automatic direct finalization is known unimplemented |
 | Time |Controller180s; audited child200s; outer capsule240s; bounded export/removal |
@@ -53,13 +55,14 @@ paid inference or a real account.
 2. Fresh Workspace HOME/XDG/Claude profile and selected DIR/FILE. Actual configure
    installs guarded MCP/hooks and preserves the fixture user-setting/observer.
    No grants/cache/policy, strict config, login exemption or Core-run auto-flag.
-3. Docker private --add-host maps api.anthropic.com to127.0.0.1. Existing OpenSSL
-   generates ephemeral SAN-matching CA/server keys; NODE_EXTRA_CA_CERTS retains
+3. Docker private --add-host maps api.anthropic.com and platform.claude.com
+   to127.0.0.1. Existing OpenSSL
+   generates ephemeral CA/server keys with both exact hostname SANs; NODE_EXTRA_CA_CERTS retains
    normal verification. Public certificate hashes are recorded, private keys
    never committed/exported. TLS files enter via tar --no-same-owner, preserving
    current-container ownership and private0700/0600 directory/key modes under
    the same dropped capabilities. No host DNS/CA/profile is changed. Native uses its
-   normal first-party API origin and dummy local-dummy key. No traffic/privacy/
+   normal first-party API and OAuth connectivity origins and dummy local-dummy key. No traffic/privacy/
    GrowthBook/internal override that could replace normal rollout fetch. Existing
    OfflineProvider/Step and reviewed TLS response shapes serve the bounded matrix.
    Other traffic is locally rejected, never forwarded.
@@ -87,7 +90,16 @@ Hook/trace timestamps are NOT receipt authority.0workers do not prove automatic
 cleanup; manual sync/forced fixture cleanup never becomes a finalizer pass.
 Normal exit alone is not TASK-027 acceptance. Direct cleanup remains open.
 
-## Isolated import correction
+## Current normal health-matrix correction
+
+[Exact source/matrix/checks](observation-health-preflight-results.md): two normal
+GET health pairs, one each, fixed200; wrong host/path/duplicates refuse. Two
+private TLS SANs preserve hostname verification. Unknown requests still reject;
+bounded method/path diagnostics omit queries/auth/body.27Mac+27exact-imageLinux
+checks pass. r2 rejected GET path remains unknown; source is not a recovered log.
+No new Native/model invocation or route/grant beyond that matrix is authorized.
+
+## Earlier isolated import correction
 
 [Failed r1 controller/import correction](observation-import-fix-results.md)
 records preserved stderr/trace, allHTTP0, one successful Python exec and failed
@@ -132,7 +144,7 @@ Freeze again only before review. Any changed input invalidates reviewed scope.
 **Proposed command AFTER original review and separate manager authorization:**
 
 ```sh
-uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha 12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4 --destination observation-native-result-r2
+uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha ac8ef33dac99318f514f671590c5b36d344a787fb0ce68f5036c209cccd7ddc1 --destination observation-native-result-r3
 ```
 
 NOT RUN. Always export partial evidence and remove the private container. Actual

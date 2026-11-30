@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import ssl
 import subprocess
 import sys
 import time
@@ -101,6 +102,64 @@ def test_unsupported_http_protocol_cannot_bypass_channel_request_budget(tmp_path
     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
         status, _ = tls.request(server, ca, "POST", "/v1/chat/completions", request())
         assert status == 404 and not server.requests and server.counts["main"] == 0
+
+
+@pytest.mark.parametrize("host,path", list(fixture.HEALTH))
+def test_normal_health_exact_host_path_tls_and_one_request_budget(tmp_path, host, path):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls.request(server, ca, "GET", path, hostname=host, request_host=host) == (
+            200,
+            {"status": "ok"},
+        )
+        assert tls.request(server, ca, "GET", path, hostname=host, request_host=host)[0] == 429
+        assert server.counts[fixture.HEALTH[(host, path)]] == 1
+        assert not server.requests and server.counts["main"] == server.counts["title"] == 0
+
+
+@pytest.mark.parametrize(
+    "host,path",
+    [
+        (tls.HOST, "/v1/oauth/hello"),
+        (fixture.AUTH_HOST, "/api/hello"),
+        ("other.invalid", "/api/hello"),
+    ],
+)
+def test_cross_host_health_route_is_refused(tmp_path, host, path):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls.request(server, ca, "GET", path, request_host=host)[0] == 404
+        assert server.counts["api_hello"] == server.counts["oauth_hello"] == 0
+
+
+def test_health_tls_hostname_verification_is_not_disabled(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        with pytest.raises(ssl.SSLCertVerificationError):
+            tls.request(server, ca, "GET", "/api/hello", hostname="other.invalid")
+        assert not any(server.counts.values())
+
+
+def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        for _ in range(6):
+            assert (
+                tls.request(
+                    server,
+                    ca,
+                    "GET",
+                    "/unknown?secret=QUERY_SECRET#FRAGMENT_SECRET",
+                    {"secret": "BODY_SECRET"},
+                    auth="AUTH_SECRET",
+                )[0]
+                == 404
+            )
+        raw = (tmp_path / "rejected-http.json").read_text()
+        rows = json.loads(raw)
+        assert len(rows) == 4
+        assert all(row["method"] == "GET" and row["path"] == "/unknown" for row in rows)
+        assert "SECRET" not in raw and not any(server.counts.values())
 
 
 def test_trace_extension_keeps_network_audit_and_hides_read_buffers():

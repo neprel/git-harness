@@ -515,6 +515,18 @@ login/policy exemption. Source fact does not prove the unrecorded rejected path.
 Independent source/matrix review, synthetic checks and refrozen preflight precede
 any separate single execution scope. No Claude/model/product changes authorized.
 
+### Normal connectivity corrected preflight — developer/1
+
+[Exact source/matrix/checks](../../../../probes/TASK-027/observation-health-preflight-results.md).
+Pin prod/defaultcn verified: API/api/hello and platform.claude.com/v1/oauth/hello
+normalGET200, max1each. Probe-only exacthost/path matrix/privateDNS/twoSANnormal
+TLS; unknownstillreject, bounded4method/pathdiagnostics/noquery-auth-body.27Mac+
+27exact-image Linux checks/Ruff pass, containers removed/Native0 duringprep.
+Product837/wheel80d3/95runtime/threepriorbundles unchanged.17input manifest
+ac8ef33dac99318f514f671590c5b36d344a787fb0ce68f5036c209cccd7ddc1.
+Await exactoriginalreview then NEW manager ONEscope/fresh r3destination. R2actual
+GETpath remainsunknown; no inference of eligibility/delivery or cleanupacceptance.
+
 ### Normal connectivity mock preparation assessment — reviewer/1
 
 Independent unstarted exactpin244101600 verifies parallel normalGET APIorigin

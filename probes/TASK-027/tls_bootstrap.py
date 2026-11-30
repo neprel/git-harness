@@ -3,6 +3,7 @@
 import hashlib
 import http.client
 import json
+import re
 import shutil
 import ssl
 import subprocess
@@ -21,7 +22,7 @@ ALLOW = {
 }
 
 
-def certificates(folder):
+def certificates(folder, *, hostnames=(HOST,)):
     """Existing OS OpenSSL generates disposable fixtures; no new installed dependency."""
     openssl = shutil.which("openssl")
     if openssl is None:
@@ -36,10 +37,12 @@ def certificates(folder):
         "subjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid:always\n"
     )
     server_config = folder / "server.cnf"
+    assert hostnames and all(re.fullmatch(r"[a-z0-9.-]+", name) for name in hostnames)
+    names = ",".join("DNS:" + name for name in hostnames)
     server_config.write_text(
         "[req]\ndistinguished_name=dn\nreq_extensions=req_ext\nprompt=no\n"
-        f"[dn]\nCN={HOST}\n[req_ext]\nsubjectAltName=DNS:{HOST}\n"
-        f"[ext]\nsubjectAltName=DNS:{HOST}\n"
+        f"[dn]\nCN={HOST}\n[req_ext]\nsubjectAltName={names}\n"
+        f"[ext]\nsubjectAltName={names}\n"
         "basicConstraints=critical,CA:FALSE\n"
         "keyUsage=critical,digitalSignature,keyEncipherment\n"
         "extendedKeyUsage=serverAuth\n"
@@ -164,7 +167,18 @@ def fixture(folder):
         assert not thread.is_alive(), "portable TLS fixture thread remains"
 
 
-def request(server, ca, method, path, body=None, *, hostname=HOST, auth="local-dummy", trust=True):
+def request(
+    server,
+    ca,
+    method,
+    path,
+    body=None,
+    *,
+    hostname=HOST,
+    auth="local-dummy",
+    trust=True,
+    request_host=HOST,
+):
     """Connect only to loopback while retaining normal hostname and chain verification."""
     context = ssl.create_default_context(cafile=str(ca) if trust else None)
     client = http.client.HTTPSConnection(hostname, server.server_port, context=context, timeout=3)
@@ -179,7 +193,7 @@ def request(server, ca, method, path, body=None, *, hostname=HOST, auth="local-d
             method,
             path,
             encoded,
-            headers={"Host": HOST, "x-api-key": auth, "Content-Type": "application/json"},
+            headers={"Host": request_host, "x-api-key": auth, "Content-Type": "application/json"},
         )
         response = client.getresponse()
         return response.status, json.loads(response.read())

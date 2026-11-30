@@ -15,7 +15,7 @@ import git_harness
 
 sys.path.insert(0, "/workspace/works")
 sys.path.insert(0, str(Path(__file__).parent))
-from observation_fixture import HOST, ROOT, fixture  # noqa: E402
+from observation_fixture import AUTH_HOST, HOST, ROOT, fixture  # noqa: E402
 
 from tests.support.native_isolation import enable_loopback, run_audited_client  # noqa: E402
 from tests.support.workspace import Workspace  # noqa: E402
@@ -129,7 +129,9 @@ def main():
     configured = json.loads(settings.read_text())
     assert configured["env"]["TASK027_USER_SETTING"] == "preserve"
     assert configured["hooks"]["SessionEnd"][0]["hooks"][0]["command"] == hook
-    assert socket.gethostbyname(HOST) == "127.0.0.1", "only private canonical-host mapping allowed"
+    assert all(socket.gethostbyname(host) == "127.0.0.1" for host in (HOST, AUTH_HOST)), (
+        "only private canonical-host mappings allowed"
+    )
     enable_loopback()
     proxy_rows = []
 
@@ -164,7 +166,8 @@ def main():
         }
     )
     environment.update(
-        NO_PROXY=HOST + ",127.0.0.1,localhost,::1", no_proxy=HOST + ",127.0.0.1,localhost,::1"
+        NO_PROXY=HOST + "," + AUTH_HOST + ",127.0.0.1,localhost,::1",
+        no_proxy=HOST + "," + AUTH_HOST + ",127.0.0.1,localhost,::1",
     )
     wire = json.loads(Path("/workspace/works/tests/native/claude/wire.json").read_text())
     server = None
@@ -195,6 +198,7 @@ def main():
                 server.counts["main"] == 1
                 and server.counts["eval"] >= 1
                 and server.counts["policy"] >= 1
+                and server.counts["api_hello"] == server.counts["oauth_hello"] == 1
             )
             assert not server.rejections and not OUTPUT.joinpath("unexpected-request").exists()
             state = json.loads(OUTPUT.joinpath("controller.json").read_text())

@@ -2,6 +2,21 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 managerauthorized PREPARATIONONLY two source-proven normalGEThealth
+pairs: api.anthropic.com/api/hello +platform.claude.com/v1/oauth/hello max1each,
+fixed200. Implementedprobeonly/private2DNS/SANnormalTLS/currentuser0700/0600;
+unknownstillreject, bound4method/pathdiagnostics stripsquery/auth/body. Pinmode
+prod/defaultcn origins independentlysourcechecked (offsetreports).27Mac+27exact
+Linuximagefakechecks/Ruff pass/allcontainersremoved/Native0 duringpreparation.
+Product837/wheel80d3/95runtime unchanged, threepriorpartialbundles untouched.
+New17inputmanifest ac8ef33dac99318f514f671590c5b36d344a787fb0ce68f5036c209cccd7ddc1;
+see probes/TASK-027/observation-health-preflight-results.md. Need exactoriginal
+review then NEW manager ONEscope/fresh observation-native-result-r3; noNativeyet.
+R2actualNative1/model0/actionsCLI0/unknownGETpathNOTrecovered. Directcleanup
+absent/TASK027assignedincomplete. RootLICENSE/AGENTS ownerchanges untouched.
+
+## Earlier r2 observation (historical)
+
 TASK027 authorized r2 launched pinnedClaude1, failed normal startup connectivity
 beforeconsent/actions/CoreCLI: expectedHTTPall0/model0/unexpected_get; terminal
 api.anthropic.com404, localproxy503raw.githubusercontent.com/platform.claude.com.

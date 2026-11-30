@@ -8,12 +8,15 @@ import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from tls_bootstrap import ALLOW, EVAL, FEATURES, HOST, POLICY
 
 from tests.support.offline_provider import Handler, OfflineProvider, Step
 
 ROOT = Path("/tmp/task027-observation")
+AUTH_HOST = "platform.claude.com"
+HEALTH = {(HOST, "/api/hello"): "api_hello", (AUTH_HOST, "/v1/oauth/hello"): "oauth_hello"}
 TARGET = ROOT / "work/selected/channel.json"
 SID = "27000000-0000-4000-8000-000000000001"
 TEXT = "/TASK027 世界\nexact literal second line"
@@ -21,7 +24,15 @@ BUSY = "TASK027_BUSY_MUST_NOT_BECOME_A_TURN"
 FIXED = "TASK027_FIXED_CHANNEL_REPLY"
 PAYLOAD = json.dumps({"from": str(TARGET), "message": TEXT}, ensure_ascii=False)
 ENVELOPE = '<channel source="git-harness">\n' + PAYLOAD + "\n</channel>"
-LIMITS = {"eval": 4, "policy": 4, "head": 2, "main": 1, "title": 1}
+LIMITS = {
+    "eval": 4,
+    "policy": 4,
+    "head": 2,
+    "api_hello": 1,
+    "oauth_hello": 1,
+    "main": 1,
+    "title": 1,
+}
 BODY_LIMIT = 1024 * 1024
 
 
@@ -65,6 +76,18 @@ class Normal(Handler):
 
     def reject(self, status, code):
         self.server.output.joinpath("unexpected-request").touch()
+        with self.server.lock:
+            if len(self.server.rejected_events) < 4:
+                try:
+                    path = urlsplit(self.path).path[:256]
+                except ValueError:
+                    path = "<invalid-path>"
+                self.server.rejected_events.append(
+                    {"method": self.command[:16], "path": path, "status": status, "code": code}
+                )
+                self.server.output.joinpath("rejected-http.json").write_text(
+                    json.dumps(self.server.rejected_events, indent=2)
+                )
         return super().reject(status, code)
 
     def record(self, kind, body=None):
@@ -97,6 +120,15 @@ class Normal(Handler):
             self.reject(429, "head_bound")
 
     def do_GET(self):
+        kind = HEALTH.get((self.headers.get("Host"), self.path))
+        if kind:
+            try:
+                self.record(kind)
+                return self.json({"status": "ok"})
+            except ValueError:
+                return self.reject(429, "health_bound")
+        if self.headers.get("Host") != HOST:
+            return self.reject(404, "unexpected_get_host")
         if self.path != POLICY:
             return self.reject(404, "unexpected_get")
         try:
@@ -177,6 +209,7 @@ def fixture(output, wire, certificate, key, *, port=443):
     server.RequestHandlerClass = Normal
     server.output, server.wire = output, wire
     server.counts, server.events = dict.fromkeys(LIMITS, 0), []
+    server.rejected_events = []
     thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.02})
     thread.start()
     try:

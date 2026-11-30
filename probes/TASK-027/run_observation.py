@@ -151,7 +151,7 @@ def execute(product, destination, manifest_sha):
             staging = Path(temporary)
             tls = staging / "tls"
             tls.mkdir(mode=0o700)
-            ca, cert, _ = certificates(tls)
+            ca, cert, _ = certificates(tls, hostnames=("api.anthropic.com", "platform.claude.com"))
             report["ephemeral_ca_sha256"], report["server_certificate_sha256"] = (
                 digest(ca),
                 digest(cert),
@@ -171,6 +171,8 @@ def execute(product, destination, manifest_sha):
                     "none",
                     "--add-host",
                     "api.anthropic.com:127.0.0.1",
+                    "--add-host",
+                    "platform.claude.com:127.0.0.1",
                     "--init",
                     "--cpus",
                     "2",
