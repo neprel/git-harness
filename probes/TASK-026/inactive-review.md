@@ -37,3 +37,38 @@ prefix required, no paste/prompt/retry or new metadata variant. Full network
 audit/resource/known synthetic export/owned cleanup stay unchanged. This scope
 is source-reviewed only; R1 successor exact package/manifests and refreshed
 manager binding are pending. ReviewerNative0.
+
+## Corrected component and exact preflight verdict — reviewer/1
+
+PASS exacte cea5a3a8 (identifier cea5a3a8) for private inactive publication
+component/R1 and initialized preflight, without required correction. R1 closed:
+rollback deletes only matching original bytes+inode with no WAL/SHM/journal;
+changed bytes/sidecars remain. Existing unchanged-own cleanup, foreign cache,
+row/schema preservation, lost-commit uncertainty and writer lifetime refusals
+continue to pass. No product/public CLI/metadata/native protocol expansion.
+
+Independent corrected98focused tests PASS/5.40s; Ruff check/format PASS. Verified
+441component hashes (d5c2cce3505319e3b2bff08d722e0db493a237a777f642db9dc488677432a0c2)
+and461case hashes
+1b4bb45c228271f54d99f8afda6ef46aa3a855df841937d434cab88c42d68401
+against exact committed/current source. Rebuilt wheel/sdist recorded hashes and
+all106source bytes independently match; extracted wheel registry import/empty
+capabilities verified. Corrected2954Mac/Linux full reports and29installed-check
+result read; both QA containers independently absent. Earlier2952independent
+full run remains baseline, not corrected-run evidence. Actual native index
+fixture provenance/transaction/guard source review above still applies.
+
+Preflight controller/initialization/publication/caller/parser/retention/Stop
+scope unchanged; driver only switches to corrected artifact path. Native
+initialization has no prompt/model, dead original owner is required, selective
+product mutation preserves native index/cache, second actual Core/idle before
+message1/differentHOME/Main1/read4/101/prefix/currentfullyIdleStop. At most2
+sequential TUIs/one45s total/60s audited/85s outer/full address audit/resource
+bounds/checked synthetic artifacts/owned cleanup. No metadata variant, replay
+reference, global census, new service or uncertain-write retry.
+
+Manager e73b97bb binds this exact successor and manifest. Conditional activates
+ONE freshinitialized-result directly/no further ack. Oldf97425e4/3090427d never
+activated. Return actual evidence to original reviewer. This accepts only the
+reviewed component/preparation, not actual native import/general Core writer/
+recovery/reuse/lifecycle/fullTASK026. ReviewerNative0.

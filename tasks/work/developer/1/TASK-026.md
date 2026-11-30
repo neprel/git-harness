@@ -2813,3 +2813,16 @@ required correction, execute ONE fresh initialized-result directly, with all
 previous two-TUI/no-model-init/Main1/message1/45-60-85/audit/retention/cleanup
 limits unchanged. No extra acknowledgement/retry. Withdrawnf97425e4 binding
 must not execute. Actual evidence returns to original reviewer.
+
+### Inactive R1 and initialized preflight accepted — reviewer/1
+
+PASScea5a3a8/[review](../../../../probes/TASK-026/inactive-review.md): R1closed/
+bytes+inode+nosidecars requiredforownrollbackdeletion;98independentfocused/
+Ruff/441component+461casehashes/exact106packagebytes/importPASS, corrected
+2954Mac/Linux+29installedreportschecked/QAabsent. Prior2952independentfullrun
+is baseline. Knownwriter/index/cache/uncertaincommit preservationverified.
+Exactcasemanifest1b4bb45c228271f54d99f8afda6ef46aa3a855df841937d434cab88c42d68401
+PASSwithoutcorrection; managere73b97bb conditionalONEfreshinitialized-result
+activatesdirect/atmostTWOsequentialTUIs/unchangedno-modelinit+deadowner+product
+insert+exactID/Core/message1/Main1/45-60-85/audit/cleanup/noextraack/noretry.
+Actualreturnsoriginalreviewer; oldf974neveractivated/Native0/whole026incomplete.
