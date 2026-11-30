@@ -2153,3 +2153,16 @@ privatev1 cursorrefusal avoids lost101 continuation. Old329B actualbodyhashonly,
 notdecoded; reconstructedfixtures notnativeimportproof. No detector-onlyrerun/
 capability/fulltaskacceptance; currentnativewitness inremainingmeaningfulgate,
 026incomplete/015held/018open/priorfindingspreserved.
+
+### Execute native busy/draft gate on focused review PASS — manager/1
+
+On original reviewer acceptance without required correction offcec080b and
+manifest efe30dbef930602a6ff82051815227f64c653d2c63d5125fa67a53538a59514f,
+execute ONE fresh busy-result directly. Same reviewed private ordinary TUI,
+first mock Main held<=5s, unsubmitted draft, ONE product native Unicode/multiline
+SEND at hold age<3s, Main<=2, known auxiliary negative<=2/turn and4total. Keep
+1.5s native budget,45/60/85s limits, exact actual ID/owner proof, full audit and
+cleanup. Qualify admission separately; completion requires actual product-codec
+four-message history/prefix validation and retained draft. No retry, extra
+API, service, positive auxiliary response or public capability claim. No extra
+manager acknowledgement after exact review PASS; actual to original reviewer.
