@@ -37,9 +37,10 @@ a later inspect verifies container absence. No source/product/owner-file changes
 The color preview itself contains sample code and an example compilation-error
 line; do not mislabel those cosmetic preview lines as the native failure. Actual
 redacted logs separately show model request error400 and unavailable marketplace
-lookups, plus a conversation update stream with its ID redacted. The seed's
-initial-prompt path can begin backend work while setup UI is visible; do not
-assume UI consent completion or hook readiness from the queued argv alone.
+lookups, plus a conversation update stream with its ID redacted. Requests occurred before the controller retained a later post-theme frame; the
+last captured color menu does not prove which UI state was active at request
+time. UI consent completion and hook readiness were not established by queued
+argv or this retained frame.
 
 ## Limits and next source work
 

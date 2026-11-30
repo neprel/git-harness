@@ -7,8 +7,8 @@ auditPASS/offlinereplayPASS. Seecontext-results.md/rawcontext-result/hashledger.
 TUI54/birth1796023417.28/color-menu/themeEnteronly; 2rejectedmodelPOSTpaths:
 gemini-3.1-flash-lite-preview +malformedhttp:/127.../models/task026-fixture;
 Main/discoveryreply0, nohkk-ID/API/historysnapshot (notDBabsenceclaim).
-Queuedinitialprompt beganbackendworkbeforeUIsetup readiness; nextcase mustnot
-assume setup/hookreadiness fromargv. CleanupSIGKILL/-9/forcedTRUE/export0/rm0/
+Post-themeUIstate atrequesttime UNVERIFIED(lastretainedframewasmenu); nextcase
+mustnotassume setup/hookreadiness fromargv. CleanupSIGKILL/-9/forcedTRUE/export0/rm0/
 absenceverified. No account/paid/send/secret/rawprofile/product. SCOPECONSUMED,
 NO furtherNative/retry. Returnactualoriginalreviewer+manager; continueSOURCE
 customURI/unexpectedrequest/setup, preservestrictmock/audit/oldfailures.
