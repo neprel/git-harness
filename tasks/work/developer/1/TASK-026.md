@@ -188,3 +188,12 @@ Actualimage data-only transfer/extract/stat/chmod/hash passes UID0/mode0700/pin3
 Native0/containerremoved+absenceverified. Samecaps/image/7frozeninputs unchanged.
 Originalfailedbundle retained; no helper/fullsuite/build repetition. Return
 focusedsetupreview thenmanager freshfiniteexecution beforeanyNativeinvocation.
+
+### Focused transfer correction accepted — reviewer/1
+
+PASS40fe20d/copyfixmanifest6d268d56b4ce27dd3ab66bae458ec480a328b8bfaa35643bc2916099db7089ec;
+[existingpreparationreview](../../../../probes/TASK-026/inspection-preparation.md) appended.
+4bindings/7baseinputs/originalfailure unchanged; actualELF-as-data UID0/mode700/
+chmod/hashpass sameimage/caps; bothprepcontainers independentlyabsent/Native0.
+Onlytar/no-same-owner setupdiff. No repeatedunchangedchecks; separate managerONE
+finiteexecution required/freshresult-copyfix, noautomaticretry/supportclaim.

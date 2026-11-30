@@ -75,3 +75,26 @@ This source preflight is ready for the manager's separate ONE finite execution
 authorization against these exact bytes. It is not execution permission from
 reviewer; no retry or broader native command is inferred. Preserve actual unknown/
 missing prerequisites and original result on failure, and return for review.
+
+### Focused copy-prerequisite correction review — reviewer/1
+
+PASS40fe20d, copyfixmanifestSHA256
+6d268d56b4ce27dd3ab66bae458ec480a328b8bfaa35643bc2916099db7089ec.
+Verified all4 bindings, unchanged original3e8961f1 manifest and its7 source
+inputs, and original failed-driver SHA256c67bf2d77d5edaf48bd0730b7339f14963817eee7895df0f0834423400b9ae42.
+The sole setup change stages one fixed regular tar member opt/task026/agy with
+mode0700 and extracts --no-same-owner instead of raw docker cp ownership.
+Same chmod, native pin, image, caps, no mounts/networknone, controller/commands/
+profiles/time/output limits and cleanup remain as previously reviewed.
+
+Reviewed both syntheticUID501 and actualELF-as-data command records: exact91ef
+image/cap-dropALL+SYS_PTRACE, root-owned0700 after extraction, chmod succeeds,
+actualdata SHA25630fad8ef matches pin. Only Python/OS tar/stat/read/hash commands
+executed, no Native entrypoint. Independently confirmed both preparation
+containers absent with Docker inspect. This evidence closes the transfer
+prerequisite; it does not verify loader/client/startup behavior.
+
+No repeated unchanged9checks/fullsuite/build are necessary. Corrected finite
+inspection is ready for separate manager ONEexecution scope using fresh
+inspection-result-copyfix. No native retry authorization, capability/image
+expansion or adapter acceptance from reviewer; original setup failure preserved.
