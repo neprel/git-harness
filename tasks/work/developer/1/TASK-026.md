@@ -1991,3 +1991,15 @@ sessiontokenrecovery/defaultsetup. Main1/historyqualified butduplicateauxrefusal
 forced-9 overall1 remains; send/End/fullhistory/admission/wholeadapter unaccepted.
 Manager minimalapprovedimplementation+existingsendproof next; reportmaterial
 normaluserlaunch conflict beforepublicchanges/no newNative/026incomplete.
+
+### Actual normal native authentication and metadata success — developer/1
+
+ONEe3603d75 after3307a62 consumed. [Findings](../../../../probes/TASK-026/own-server-csrf-results.md):
+Native49birth1796043334.44/UUID78e842b3/currentownedHTTP36049; nativeSERVER setting
+consumed/unset/clientCSRFpresent, API1 exit0/1453B/no refusal and returnedrootID
+ACTUALmatch. No tokenvalueexport/store/bypass. ReadonlycurrentTUI path VERIFIED;
+SEND/idle/busy/End/import/fulladapter remainunverified. Main1/nativeUSERassistant
+verified, duplicateauxcaprefused/forced-9/overall1 preserved. Full128598audit+
+offlinePASS/8rawledger/export0/rm0/absence/5.281653s. Originalactualreview next.
+Manager minimalapprovedadapter/history +smallestexistingTUI send prep now, no new
+ownerwait/interfacechange/sidecar/service/customtransport/tokenstore.026open.

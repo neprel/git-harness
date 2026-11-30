@@ -1,5 +1,22 @@
 # developer/1 handoff
 
+## CURRENT actual Native metadata SUCCESS / proceed minimal SEND+adapter — 2026-11-30
+
+ONEe3603d75 after3307a62 consumed. own-server-csrf-results.md/8rawledger:
+Native49birth1796043334.44/UUID78e842b3/ownedHTTP36049, normalnativeSERVER/client
+sameprivateinmemorytoken config accepted, SERVERenvgone/clientpresent. API1exit0/
+1453B/no refusal/rootConversationID actualmatch/shapeonly/no secretvalueexport.
+PROVEN readonly currentTUI nativeAPI path; SEND/idle/busy/End/import unverified.
+Main1/orderedNativeUSERassistantverified; duplicateauxcaprefused/forced-9/overall1
+preserved. Full128598audit+offlinePASS/export0/rm0/absence/5.281653s. Original
+actualreview next. Manager directs minimal approvedadapter/historyimplementation
++smallest existingTUI SEND acceptance (sameUUID/localmock/no secondagent), real
+normaluserlaunch setup documented/materialconflict beforeinterfacechanges.
+No newowner/planningwait/sidecar/service/customtransport/tokenstore/Nativecurrent.
+Normalstartup SERVER/clientCSRF env needed, registrationUUID firstuserturn;
+externalcaller target-env retrieval/source association needs proof beforeproduct
+claim.026incomplete/015held/018open/privatehistorydeb77bb/rootLICENSE preserved.
+
 ## CURRENT normal SERVER/client CSRF SOURCE READY — 2026-11-30
 
 Managerapproves source-native SERVER_CSRF config +sameclientCSRF atdisposable
