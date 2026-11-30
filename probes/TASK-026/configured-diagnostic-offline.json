@@ -1,0 +1,13 @@
+{
+  "audit_passed": true,
+  "complete_trace": true,
+  "trace_bytes": 93920,
+  "attempts": 1,
+  "whole_exit": 1,
+  "export_exit": 0,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "duration_seconds": 5.201084,
+  "cause": "current model is missing or ambiguous at native._catalog_config; zero versus duplicate exact matches not retained",
+  "native_retry": false
+}

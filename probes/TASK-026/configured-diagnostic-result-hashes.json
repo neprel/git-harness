@@ -1,0 +1,30 @@
+{
+  "capsule.json": {
+    "bytes": 365,
+    "sha256": "b9559e97e5cba5dd5b200b5e7fc5cacd796f3babf27f97aa97776f027d831f4a"
+  },
+  "driver.json": {
+    "bytes": 67698,
+    "sha256": "2fe75bf8cde0173a45fc10d53fe595f36efc973f3a7e32782f1404b3f0dba3be"
+  },
+  "driver.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "driver.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "initialization.json": {
+    "bytes": 1317,
+    "sha256": "e1db1f22db8c609b8804f98d7a2a0487ece2b14eab46e0351c3134caa3a1c399"
+  },
+  "network.trace": {
+    "bytes": 93920,
+    "sha256": "1af5915635e87d2f01e4ef44fca2ba3ba30309638fc6ac59cffef001e2eeae95"
+  },
+  "terms.json": {
+    "bytes": 6222,
+    "sha256": "69cc6eace69278f17695ac8ad1373a8bea02a9b920e21562d84197321a04c731"
+  }
+}

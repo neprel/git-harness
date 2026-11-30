@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT actual catalog model validation failure localized — developer/1
+
+[Result](../../../probes/TASK-026/configured-diagnostic-results.md): ONE2ec38d85/603cfb2f under9b39973a. Setup69
+catalog_alternate_selection ValueError "current model is missing or ambiguous"
+at native._catalog_config86; completeHTTP body reached validator. Exactmatch
+zero-versusduplicate unknown. No B/import/Core/SEND/provider. Sevenraw/93920audit/
+completion/export0/rm0/absence PASS/5.201084s. Next offline pinned statusmodel-ID/
+catalog semantics inspection; no guessed model/default/history fix. Full026 open.
+
+
 ## CURRENT fresh diagnostic receiving preflight ready — developer/1
 
 [Preparation](../../../probes/TASK-026/configured-diagnostic-preparation.md): diagnostic018d153a accepted27c7ca5a;
