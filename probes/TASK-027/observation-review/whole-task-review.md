@@ -55,3 +55,18 @@ no runtime/test changes after accepted9878de3. All seven task criteria verified
 against the linked independently assessed source and actual evidence. Owner scope
 clarification resolves the remaining acceptance blocker. TASK-027 moves atomically
 to tasks/done/developer/; manager may schedule TASK-015 through normal assignment.
+
+## Current-spec synchronization review
+
+Reviewer/1: PASS docs-only synchronization63a2ed1c3c6eb33fd9fe6748e2cae0c30cf65e44.
+FEATURE008 preserves original012 owned-fallback/history scope and records027's
+actual explicit ordinary LinuxARM2.1.295 mode, normal consent, UNCERTAIN/no retry,
+busyDEFERRED/no queue, graph-v3 and genuine parent/original-receipt End cleanup.
+It retains no automatic Core-run opt-in, unsupported unconfigured/other-platform
+modes, missing queue/nested/routes/hosted gates and original failed-parser result.
+The first-release internal-v2 migration exclusion matches the owner's recorded
+direct clarification; native cross-harness transfer remains required. FEATURE006
+merely records accepted parent/receipt/Environment behavior after MCP child death,
+without a new service, authority or implementation requirement. TASK planning and
+015 assignment agree with accepted027; no product/runtime/native changes.
+No new tests or replay are required for this documentation synchronization.
