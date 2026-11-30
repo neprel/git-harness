@@ -1,0 +1,66 @@
+{
+  "kind": "static_exact_handler_binding",
+  "native_executions": 0,
+  "native_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "text_relocation": {
+    "module_virtual": "0xd921c40",
+    "field_offset": "0xb0",
+    "relocation_type": 1027,
+    "text_base": "0x75920c0"
+  },
+  "handler": {
+    "gosym_relative": "0x34bcff0",
+    "elf_entry": "0xaa4f0b0",
+    "elf_end": "0xaa4fb60"
+  },
+  "state_slot": "[sp, #0x238] within this pinned function only",
+  "blocks": {
+    "down_decode": {
+      "elf_address": "0xaa4f3c0",
+      "length": 56,
+      "bytes_hex": "3f1c00f1213a0054010040b963a98cd2238fa8f23f00036b6109005403084079e4ed8ed27f00046be1080054031840397fb8017181080054"
+    },
+    "down_state_0_to_1_only": {
+      "elf_address": "0xaa4f4b8",
+      "length": 16,
+      "bytes_hex": "e11f41f9610000b5e10340b2e11f01f9"
+    },
+    "right_decode": {
+      "elf_address": "0xaa4f8b4",
+      "length": 24,
+      "bytes_hex": "63a98cd2234faaf223edccf2038deef23f0003eb01120054"
+    },
+    "right_state_1_to_2": {
+      "elf_address": "0xaa4f8d4",
+      "length": 20,
+      "bytes_hex": "e11f41f93f0400f161000054e1037fb2e11f01f9"
+    },
+    "tab_decode": {
+      "elf_address": "0xaa4f23c",
+      "length": 44,
+      "bytes_hex": "3f1800f1010c0054010040b963a98cd2238faaf23f00036ba145005401084079234c8cd23f00036b21450054"
+    },
+    "enter_state_split": {
+      "elf_address": "0xaa4f66c",
+      "length": 12,
+      "bytes_hex": "e51f41f9bf0400f1e1020054"
+    },
+    "enter_state_2_guard": {
+      "elf_address": "0xaa4f6d0",
+      "length": 8,
+      "bytes_hex": "bf0800f1a1210054"
+    },
+    "enter_completion_call": {
+      "elf_address": "0xaa4f800",
+      "length": 4,
+      "bytes_hex": "64fdff97"
+    }
+  },
+  "decoded_keys": {
+    "right": "KeyRight",
+    "down": "KeyDown",
+    "tab": "KeyTab"
+  },
+  "completion_call_target": "0xaa4ed90",
+  "raw_full_disassembly_committed": false
+}

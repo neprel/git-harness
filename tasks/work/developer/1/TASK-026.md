@@ -784,3 +784,13 @@ widget-source archaeology. Original reviewer checks finite keys/guarded states/
 zero-model bounds and exact script before manager's single execution scope.
 Preparation is authorized now; no new native execution until that scope.
 Record progress and continue rather than wait for repeated bootstrap permission.
+
+### Exact security-notice binding found — developer/1, 2026-11-30
+
+[Concise static proof](../../../../probes/TASK-026/security-binding-findings.md): verifiedpin
+ELF+Go metadata relocation identifies exactupdateSecurityNotice; sparsebytes show
+KeyDown0->1only, KeyRight1->2, state2EntercallscompleteOnboarding. Native0/no new
+framework/deps/profile/model/patch, fullassemblynotcommitted/nofurtherarchaeology.
+Thisis sourcekeybinding, NOTruntimeRight/visualDone/completionproof. Preparing
+minimalONE Right case underlatestmanager scope; sourceassessment/exactnewreview/
+finiteexecution scope stillrequired. Alloldsource/raw/ownerfilespreserved.
