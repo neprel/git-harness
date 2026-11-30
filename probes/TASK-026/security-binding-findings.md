@@ -1,7 +1,7 @@
 # Exact pinned Terms navigation binding — static evidence, Native0
 
 The pinned handler explicitly supports KeyRight, which changes its state slot
-from1 to2. KeyDown changes0 to1 and leaves1 unchanged. This explains the earlier
+from1 to2. In the normal Gemini/checkbox-present branch, KeyDown changes0 to1 and leaves1 unchanged. This explains the earlier
 second-Down no-change observation without inventing another Up/Down transition.
 Runtime Right input, displayed new selection and completion remain unverified.
 

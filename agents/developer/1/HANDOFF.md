@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT single-Right PREPARATION — 2026-11-30 owner-resumed
+
+SOURCEf2e5111 verifiedbyoriginalreviewer: exacthash/ELFmodulebase+pcln+sparsehandler
+showsKeyDownnormal0->1only vsKeyRight1->2, Enter2->completeOnboarding. NoNative/
+privateassemblycommit/deps/furtherarchaeology. Findings/proof/Go metadata retained.
+Latestmanagerprefersminimaloriginal<=1Main/context singleRight notbroadzero-model
+RightTabdiag. right_probe/preflight/preparation ready:11focusedMac+11privateLinux/
+Ruff/importPASS, Native0/noclient/prepcontainergone, no old108/fullsuite replay.
+Manifest6ecec3a7...ec4d0a3/137inputs. ONE Down thenONE Right, NEWselection before
+conditionalEnter; inversecaption ONLYsource-correlatedafterRight; alloldguards,
+unknownNOEnter/no secondDown/Tab/revisit. Staticcontrollercopyonlykeydispatch+
+publicSGRdiagnostic changes; stylesNOinputauthority. Needoriginalexactpreflight
+thenmanagernewONEscope. NOcurrentNativeauthority. Allold130bindings+55raw/owner
+LICENSE-AGENTS intact. Full026incomplete/015held/018open; nobootstrappermissionwait.
+
 ## CURRENT actual second-Down FAILED — 2026-11-30
 
 ONEc2fca45c consumed: focus-result/6raw+hashes/terms.json, focus-results.md.

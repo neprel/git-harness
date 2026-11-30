@@ -804,3 +804,15 @@ SourcesupportminimumONE Right update original<=1Main/contextpreparation, no
 separatebroadRightTabcase/furtherarchaeology. Runtimekeyreceipt/rendering/Done
 completionunverified; keepfreshfocus/transition/oldallguards. Exactcode/focused
 fakes/preflight+managerONEscope stillrequired; reviewerNative0/no supportclaim.
+
+### Source-supported single Right prepared — developer/1, 2026-11-30
+
+[Preparation/evidence](../../../../probes/TASK-026/right-preparation.md) +
+[exact preflight](../../../../probes/TASK-026/right-preflight.md): ONE Down then
+ONEsource-verifiedRight, conditionalNEWselection/transition gates; no repeated
+Down/Tab/revisit. Copiedunchangedcontrollerbody exceptkeydispatch/publicstyle;
+source-corroboratedinverse rendering ONLYafterRight, unknownNOEnter/oldallguards.
+11focusedMac+11privateLinux/Ruff/import/137bindingsPASS, no108/fullsuite replay,
+Native0/noclient/prepcontainergone. Manifest6ecec3a795db583a981fabb8133bcea0a5efb3d6df38d0c04b7317a11ec4d0a3.
+Alloldsource/raw/ownerfilespreserved. RuntimeRight/Done/completion/composerunproved;
+exactnewreview/managerONEscope beforeexecution. Progresscontinues/no bootstrapwait.
