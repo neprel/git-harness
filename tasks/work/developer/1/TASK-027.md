@@ -1263,3 +1263,14 @@ Native0/newstate-API-marker-store-migration-deps0; freshv3actualr8 unaffected.
 Correctedcomponent originalreview requested; WHOLE027assigned/incomplete pending
 manager/ownerlegacycompatibility reconciliation. No docswaiver/Nativeauthority/
 taskdone orCommonmigration inferred; rootLICENSE-AGENTS/9Nativebundles preserved.
+
+### Historical-v2 correction component accepted — reviewer/1
+
+PASS source9878de3/evidencea9a0a69 closes saved-prefix selection P1.
+[Independent review](../../../../probes/TASK-027/observation-review/v2-prefix-review.md):
+198focused inclactual837/currentCore control, oldnoop/laterleaf/repeat/recursive
+prefix pass; Ruff251 and95Git-wheel-sdist byteparity pass. Privatev2selection
+propagates current/saved/recursive; selectedchannel/commonformat/physical/branch
+guards intact, freshv3 unchanged. Native0/productedits0. Priorfindings preserved.
+Whole027 staysassigned/OPEN pendingmaterialexisting-v2 channelcompatibility
+manager/ownerreconciliation; componentPASS isnotwaiver/migration/taskacceptance.
