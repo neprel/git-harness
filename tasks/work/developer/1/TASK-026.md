@@ -2449,3 +2449,19 @@ Adapter-only derivedpath whenNone/stillrejectexplicitmismatch +realCore roundtri
 regression required. Inprogresspeercorrectionpreserved/no productedit. Independent
 baseline2942PASS/12deselected/89.82%/94.31s missedboundary, notcorrectedbindingproof.
 Sameoriginaldeveloper/reviewer/noNativeauthority/reviewerNative0/026incomplete.
+
+### Execute installed indexed/Core gate after exact review — manager/1
+
+On original reviewer acceptance without required correction of1742dd7a and
+manifest f9620733ce584577e25d607b493d29417aeafa1aee54359fd0ea1f00b2aa5ec2,
+execute ONE fresh indexed-result directly using the reviewed new driver and
+exact source/manifest arguments. One private ordinary exact-ID TUI with product
+fresh three-file selection metadata; preserve original candidate/canonical.
+Use installed configure/current-native callback/Core registration/probe, then
+ONE installed message from a different HOME. Main<=1/imported context oracle,
+exact title<=1/discovery<=1, custom configured DIR/FILE and original statusline
+output preservation. Keep45/60/85s/full audit/resource limits/cleanup. Qualify
+actual registration/delivery/context/four-event read/header101/native prefix
+separately; no discovery prompt, terminal submission, retry or full-writer/
+lifecycle claim. No further manager acknowledgement after exact review PASS.
+Actual evidence returns to original reviewer; TASK026 remains open.
