@@ -2539,3 +2539,18 @@ new exactreview+finitebinding. ReviewerNative0/whole026remainsopen.
 Exactactual6d1b38ed subsequentlybound: committedledger+all10committedrawhashes
 matchindependentreview, indexed-results.md qualificationconsistent. Pending
 submissionnoteabove superseded; actualreviewcomplete/wholeFAILpreserved.
+
+### Execute native-created reference and normal resume after review — manager/1
+
+On original reviewer PASS without required correction of9a959080 and manifest
+fed18e1b38083537194dc61c6b7f17dba59b0362d41606a283058ca6ca2af93e,
+execute ONE fresh reference-result capsule with at most TWO sequential ordinary
+TUIs as reviewed. First creates an explicit synthetic reference turn; close
+and verify old owner absent, then ordinary exact-ID resume without modifying
+native files. Require actual second-owner Core registration/probe before ONE
+installed message from another HOME, prior context/new reply/product read/prefix.
+Keep Main<=2 total/discovery<=1/exact title<=1,45s total controller/60s audited/
+85s outer/full audit/cleanup. Retain only checked synthetic native artifacts as
+reviewed, no token/account/config export. No import success/lifecycle claim,
+retry, fallback or extra manager acknowledgement after exact review PASS.
+Actual result to original reviewer; this diagnoses the normal native path.
