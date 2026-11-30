@@ -5,13 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
-Latest localsettings source550af56f accepted narrowly: local-settings-findings.md.
-PinnedinspectorsJSON+4asm independently reproduced/Native0. --settings session-only
-inline/file seam supports manager0638b904 localfile/run/prime/manual setup, keeping
-HOME/userstatus/hooks/nested/customDIRFILE/commonboundary. Actual statusLine/apply
-acceptance pending. Developer notified runtime.current HOME-onlymarker check must
-follow actuallocal launchconfig without dropping owner/view/config guards. No new
-interface/globalwrite/profile relocation/approvalgate;9b39973a applies.
+Latest localsettings product8300949a/proofff459bd2 accepted sourcecomponent:
+local-settings-findings.md/review-local-settings-source.json.167focused/Ruff/
+format264/3025independentfull89.86%99.95s PASS/all352trackedworks exactbytes.
+ExpandedpinJSON+4additionalasm reproduced/Native0. Actualcmdline localoverride/
+HOMEfallback onlyifno statusoverride/localconfig boundary/delegate disabled/nested
+fresh+exactIDargv sourcechecked. FinalLinux/package and Native regular+nested
+localconfig/useroutput/unchangedHOME remainpending; full026/caps/normalexit open.
+Existing9b39973a/no addedapprovalgate. PreserveownerAGENTS/LICENSE/peerwork.
 
 Latest actualtmux84432aa2/source06ed1abf accepted narrowly:
 configured-tmux-corrected-results.md.508sourcehashes/9rawledger7bc952cd/full236030

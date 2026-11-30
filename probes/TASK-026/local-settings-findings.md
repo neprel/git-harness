@@ -80,3 +80,33 @@ status source from the actual original process --settings arguments, and include
 closest project settings in exact-ID/fresh ordinary launch plans. No new common
 interface, profile location or service. Public capabilities remain empty.167
 Antigravity portable tests/Ruff pass; full final QA and Native composition pending.
+
+## Local product source independently accepted — reviewer/1
+
+Exact8300949a/product with ff459bd2 expanded source proof: no further source finding.
+Independently reran final pin-check inspector and reproduced JSON/statusLine field
+facts; independently disassembled four additional input/init/allowed-fields/main-
+input bodies byte-for-byte. Existing four source bodies were previously reproduced.
+User settings apply at a8d20f0 before session settings a8d2188; parseSessionSettings
+trims/reads file or JSON, validates sorted keys; reflected StatusLine is a known
+field. Native command execution and side-effect preservation remain actual checks.
+
+Inspected configure/local selection/current/launch implementation and tests:
+local resource stays inside selected config directory; native HOME is read only.
+Status properties, disabled state and original delegate are preserved; unrelated
+HOME hooks/settings are untouched. Runtime validates the original process's actual
+settings file/inline override and uses HOME only without a status override; bad
+provided overrides cannot fall back. Current owner/view checks remain. Closest
+configured ancestor supplies nested launch --settings; fresh argv fabricates no ID
+and exact resume retains --conversation. No common interface/boundary change.
+
+[Source/check record](review-local-settings-source.json),
+[independent full output](review-local-settings-full-macos.log):167Antigravity
+checks pass2.51s; Ruff/format264files pass. Exact isolated revision passes3025tests,
+12native deselected,89.86% coverage99.95s. All352tracked works/ files in tested
+snapshot independently equal committed8300949a bytes. ReviewerNative0.
+
+Source component accepted. Final installed package/Linux QA and actual generated
+local settings/current ID/user output/unchanged HOME in regular and nested launch
+remain pending. Public caps/fullTASK026/normal exit not accepted. Developer may
+continue ordinary9b39973a verification without additional approval/preflight pause.
