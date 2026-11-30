@@ -1,0 +1,106 @@
+{
+  "native_executions": 0,
+  "native_binary_copied": false,
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "inputs": {
+    "inspect_cli.py": "b5b9c736311414bca65cb57190ef0b66f6e5f268696b183c481e7541d39e4396",
+    "test_inspect_cli.py": "54187de9e1d02f2e458eda1ac52ad29f03f0ddfe745f45622157ad531686d990"
+  },
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--cap-drop",
+        "ALL",
+        "--cap-add",
+        "SYS_PTRACE",
+        "--security-opt",
+        "no-new-privileges",
+        "--workdir",
+        "/workspace/works",
+        "--entrypoint",
+        "/bin/sleep",
+        "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+        "infinity"
+      ],
+      "exit": 0,
+      "stdout": "dc8fc828d2e4c7435920e5e57677053afed0f6c0195d0a291e96ac67b14021dd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "dc8fc828d2e4c7435920e5e57677053afed0f6c0195d0a291e96ac67b14021dd"
+      ],
+      "exit": 0,
+      "stdout": "dc8fc828d2e4c7435920e5e57677053afed0f6c0195d0a291e96ac67b14021dd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "dc8fc828d2e4c7435920e5e57677053afed0f6c0195d0a291e96ac67b14021dd",
+        "mkdir",
+        "/tmp/task026-source"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-026/inspect_cli.py",
+        "dc8fc828d2e4c7435920e5e57677053afed0f6c0195d0a291e96ac67b14021dd:/tmp/task026-source/inspect_cli.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-026/test_inspect_cli.py",
+        "dc8fc828d2e4c7435920e5e57677053afed0f6c0195d0a291e96ac67b14021dd:/tmp/task026-source/test_inspect_cli.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "dc8fc828d2e4c7435920e5e57677053afed0f6c0195d0a291e96ac67b14021dd",
+        "env",
+        "-i",
+        "HOME=/tmp",
+        "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+        "uv",
+        "run",
+        "--locked",
+        "--no-sync",
+        "pytest",
+        "/tmp/task026-source/test_inspect_cli.py",
+        "--no-cov",
+        "-o",
+        "addopts=",
+        "-q"
+      ],
+      "exit": 0,
+      "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+      "stderr": ""
+    }
+  ],
+  "result": "passed",
+  "container_removed": true
+}
