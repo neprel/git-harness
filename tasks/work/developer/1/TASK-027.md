@@ -753,3 +753,14 @@ Choose a finite route bound consistent with native polling inside the existing
 experiment budget; unknown host/path/query remain rejected. Source/fake/refrozen
 preflight and original review precede any new execution scope. No native/model
 or product change is authorized by preparation.
+
+### Normal absent-settings/adjacent startup source assessment — reviewer/1
+
+[Independent unstartedpin assessment](../../../../probes/TASK-027/observation-review/settings-assessment.md):
+settingsGET204/404 explicitlysuccess emptysettings/none_configured; knownexact
+API404{} counter avoids unexpectedmarker with no grant/cache/schema. Success
+returns without errorretry; prefetch/background exists, finitecap is fixture
+limit notnativecountpromise. Adjacent metrics-enabled boolean/metricsPOSTsuccess
+and gatednotification/skills/Grove paths inspected together, notactualr5traffic.
+No broadAPI/forcedflags/telemetryoptout/newproduct requirement. Minimal settings
+fixture exactreview/refreeze/NEWscope beforeNative; allactualacceptance stillopen.
