@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT individual-button focus PREPARATION — 2026-11-30
+
+focus_probe/preflight/preparation prepared permanager/reviewer.108Mac+108private
+Linux/Ruff/importPASS, Native0/noclient/prepcontainergone. Manifestc2fca45c...e4217c6/
+130inputs. Existingterms_focus eventTWICE butdifferentverifiedstates: checkbox->
+Previous thenONEadditionalDown onlyexplicitPrevious+Navigate/Confirm. Count2NoThird
+Down/retry. EnterONLYNEWindividualmarkerbeforeDone/samecheckedsoledata/Terms/
+Confirm/stable/PID; brackets/rowfocus alone notproof. Fullmaskedpublicfooter rows.
+Delegateunchangedtermscontroller/terms.json/freshHOSTfocus-result. ActualDonefocus/
+effectunverified. Needexactoriginalreview THENmanagernewONEscope; NOcurrentNative.
+BoundedGoinspect_onboarding source/data read(native0) metadataonly/no semantics/
+no disassembly/frameworkarchaeology; note stored/notruntime. Alloldsource/raw/
+ownerLICENSE-AGENTS intact. Full026incomplete/015wait/018open; proposedroutepolicy
+stillnot026block/no routework/no repeatedbootstrap. Lastactualf49332eFAILEDkept.
+
 ## CURRENT actual composite Enter FAILED — 2026-11-30
 
 ONEa55db25a consumed: done-result/6raw+hashes/reportterms.json, done-results.md.

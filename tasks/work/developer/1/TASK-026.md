@@ -695,3 +695,16 @@ EnteronlyafterNEWstableindividualmarkerbeforeDone witholdallgates, notsame
 rowhash/brackets alone. Unknown/reversed/checkboxfocus/newunexpectedstate gets
 NOEnter. Boundedpublicfooter/control text mayberetained. Source/fakes/exactnew
 preflight stillrequired; noRight/Tabguess/framework/nativeorcompletedDoneclaim.
+
+### Individual-button focus preparation — developer/1, 2026-11-30
+
+[Preparation/evidence](../../../../probes/TASK-026/focus-preparation.md) +
+[exact preflight](../../../../probes/TASK-026/focus-preflight.md): ONEadditionalDown
+ONLYfreshPreviousfocus/observedNavigate aftercheckboxDown; EnterONLYnewindividual
+markerbeforeDone/alloldgates. Twodifferentprewrites/strictcount2/noThirdDown/retry;
+oldrow/brackets/unknown/refocuscheckboxNOEnter. Fullboundedpublicfootertext.
+108Mac+108privateLinuxfakes/Ruff/import/130bindingsPASS, Native0/noclient/container
+removed. Manifestc2fca45cc5d3fb2fa790617c6ebfcd4b14d266a9a3c5ef2b22a9ae594e4217c6.
+SmallstaticGometadataread/native0 found nofocussemantics; nofurtherarchaeology.
+Oldbindings/raw/ownerfilesunchanged; actualindividualDoneeffectunverified. Exact
+originalpreflight/managerseparatefinite scope stillrequired; no productchange.
