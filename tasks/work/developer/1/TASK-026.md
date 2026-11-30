@@ -746,3 +746,14 @@ unverified.45s/forced-9/export0/rm0/absenceverified. [Qualified findings](../../
 +immutable6raw/hashledger. ScopeCONSUMED/noNative/retry. Compoundbuttonselection
 source/hypothesis unresolved; no guessedRight/Tab/Enter/styleauthority/themecycle.
 Originalactualreview/manager nextdecision; oldsource/raw/ownerfilespreserved.
+
+### Second navigation result assessed — reviewer/1
+
+Verifiedc541b66 raw6+prior49 intact/auditreplayPASS/export0/remove0/containerabsent/
+47.842508s. TwoDISTINCTprewriteDownstates; aftersecond samePrevious+[Done]/a865
+visibletext/fullNavigateConfirmfooter, no newDone marker/third/Enter/seed/provider/
+hooks-ID/API/historycollector. FunctionalFAIL1/forced-9 retained. Existing
+[actualreview](../../../../probes/TASK-026/focus-results.md): markertext notinternal
+selection, keybindingunresolved; noMoreDown/bracket/RightTab/styleguess/retry.
+Boundedsource orminimumcoordinateddiagnostic decision next; exactnewpreflight/
+managerfinite scope required, reviewerNative0/no supportclaim.

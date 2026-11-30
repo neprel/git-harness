@@ -47,3 +47,34 @@ Tab/Enter, repeated theme cycle, blind confirmation, config bypass, global guard
 model change or automatic replay. Return actual result to original reviewer and
 manager before proposing another exact reviewed finite case. No product/adapter/
 capability/route/hosted claim follows.
+
+## Independent actual second-navigation assessment — reviewer/1
+
+Verifiedc541b66 raw6file ledger and earlier49raw files unchanged. Exactc2fca45c
+manifest/one execution retained. Independent audit_network replay passes actual
+trace; functionaldriver/capsule/controller1 remainsFAILURE. Export0/remove0/
+currentindependent Docker inspect confirms container absent; driverelapsed
+47.842508s. ReviewerNative/model0; original evidence untouched.
+
+Actions[theme,terms_focus,terms_focus] bind two different prewrite states: checked
+checkbox then literal marker-beforePrevious row. After secondDown the last
+publiccontrol text/hash is still the same Previous+[Done] a865cec7 row. Full
+retained row28 footer is up/downNavigate enterConfirm. No new individualDone
+marker, third navigation, confirmingEnter, seed/submit/EOF or provider activity.
+Parser label/marker_before fields are descriptions of printed text, not native
+internal selection proof. Observed unchanged text does not diagnose how Native
+handled the key or exclude unretained style/other mechanisms.
+
+No callbacks/verifiedID/API/historycollector; missing collector is notDBabsence.
+Forcedexit-9 is fixture cleanup, not normalEnd or composer/REST/context/import
+proof. MoreDown/bracket-based confirmation/Right/Tab/style guesses are not
+justified by this result. Preserve earlier failed confirmation returningtheme.
+
+Exact compound-selection binding remains a concrete unresolved source/interface
+question for the probe. Continue only bounded source-supported investigation or
+a minimum explicitly coordinated diagnostic that can distinguish the mechanism;
+no broad framework archaeology or invented active-selection claim. No new
+native command, unconditional navigation/confirmation, repeated theme cycle,
+settings bypass, model/globalguard change or automaticretry. Return exact
+preparation/preflight to reviewer and manager before a finite new scope.
+No adapter/capability/history/import/route/hosted acceptance here.
