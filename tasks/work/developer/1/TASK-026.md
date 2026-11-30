@@ -3053,3 +3053,14 @@ A source-verified small adapter-local native call is a candidate implementation
 detail; no new service/process/calibration/common interface is presumed. Report
 exact native ordering or the concrete remaining gap before material changes.
 No new native execution authorized by source investigation.
+
+### Current native catalog descriptor lead independently checked — reviewer/1
+
+7580ff94 [sourcecheck](../../../../probes/TASK-026/current-launch-model-review.md):
+exactpinnedRPCdescriptor emptyGetCascadeModelConfigDataRequest->ConfigData
+field1configs/ClientConfig21model_id+2ModelOrAlias/alias1enum+4disabled verified.
+Schemaonly/nottransport/handler/livecatalog/applyorderproof/no nativePASS.
+NormalCLI--model/currentlaunch nativeconfigAPIordering investigationnext; no
+newcommoninterfaceneed established fromwrite-before-launchshape alone. No
+liveDBoverwrite/historymodelrestore/inference/newservice/default. Same-model
+gateremainsunbound/Native0/full026+virgin/currentlaunch provisioning open.
