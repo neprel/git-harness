@@ -965,3 +965,17 @@ R7scope consumed; prior7bundles/product837/wheel80d3 unchanged. Manager source-o
 narrowactualrow codec +existingrecord/verifiedSessionEnd receipt route authorized;
 no newstore/commonfield/daemon/adoptnewdescriptor-as-oldauthority. Concreteproposal/
 originalassessment before productfix or newNative. Task staysassigned/incomplete.
+
+### r7 qualified actual review and correction proposal — reviewer/1
+
+[Independent review/evidence/necessity](../../../../probes/TASK-027/observation-review/r7-review.md):
+ordinaryTUI exactpayload/from UNCERTAIN5->MAIN1/busyDEFERRED3/no2nd/idle/normalexit0
+verified, noforcedcleanup/export0/rm0. Qualifieddelivery only, nottask/capscomplete.
+P1actualhistory: USERisMeta:true realchanneltext omitted, canonicalassistant1;
+independentreducedcodec regression fails. MinimumClaude-only realchannelUSER
+recognition/oldcursor safety, othermeta exclusions/nativeunchanged retained.
+Rawtrace childSIGINTdeath precedesSessionEndhook/nativeexit; no stdinEOFobserved.
+Known directfinalizer absent/zero workers/manualsync notcleanup pass. Proposed
+existing-record pairing to capturedactualNativeparent identity +existingReceipt/
+finalize/Environment guards, no callerJSONauthority/newstore/daemon/commonfield.
+Manager tocoordinate minimumsource/fakes beforecode; no newNative scope.
