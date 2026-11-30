@@ -1,5 +1,7 @@
 # Normal HOME config discovery and launcher witness preparation
 
+Source snapshot1ac3a6c.
+
 PREPARATION ONLY; manager authorized this focused correction, no new owner wait.
 [Exact preflight](sidecar-config-preflight.md) retains documented native sidecar
 setup/modelAPI0 and existing runner/consent/isolation. Prior a4b6184 remains a
