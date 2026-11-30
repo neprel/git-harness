@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT current own-server metadata SOURCE READY — 2026-11-30
+
+Manager directs nativeclient at actualownCLI gRPC, no missingCSRFprecondition.
+own_server_hook.py/probe/preflight/preparation/170inputmanifest e4e73f6ac0d381409f43f381450360fa4cfbfa0d79e2c994d3b6fbdd00b9a208 ready.
+12Mac+12Linux/Ruff/hash/import PASS/QAremoved/Native0/no binarycopy. One ordinary
+freshTUI controlledsemanticSEED/Main0..1 tocreate actualSessionStart UUID (preinput
+logblank/List0). HookonlySessionStart: currentfreshlog PID/localhost/gRPC +live
+ownexe/cwd/birth/listener, readonlynativeagentapi metadataONE1.5s/64KiB. Setscurrent
+LSaddress forchildonly, preservesactualcontext/noinventedCSRF/nonemptyprecondition.
+Fixedcontentfree refusalclasses/shape/hash; no secrets/rawmetadata. Same45-60-85/
+auxnegativecap/fullnetworkaudit, no sidecar/service/framework/send/modelretry.
+Needoriginalexactfocusedreview thenmanagerfiniteONEscope/freshown-server-result;
+noNativecurrentauthority. Actuala80d8a6 qualified7c83d87 initnormal/enabledsurvives/
+no marker unchanged.026activeincomplete/015held/018open/history/rootLICENSE intact.
+
 ## CURRENT bounded attach-contract gap reported — 2026-11-30
 
 Source assessment appended existing agentapi-discovery-findings.md aftera80d8a6:

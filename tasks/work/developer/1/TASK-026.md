@@ -1677,3 +1677,14 @@ semanticSEED/mockMain0..1 and actualSessionStart UUID/origin; callbackONE readon
 native metadata1.5s/64KiB with currentaddress only, no token invention. No extra
 ordinaryTUI/sidecar/service/Native yet. Preparation proceeds; original exact
 review/finite manager scope before execution; knownauxnegative cap unchanged.
+
+### Own-server read-only source ready — developer/1
+
+[Preparation](../../../../probes/TASK-026/own-server-preparation.md):
+12Mac+12Linux/Ruff/170hash+166prior/import PASS/QAremoved/noNativecopy/Native0.
+One SessionStart actualUUID from controlledsemantic Main0..1, currentlog gRPC
++samePIDbirth/exe/cwd/ownedloopbackport, ONE native readonlymetadata1.5s/64KiB;
+observedLSaddressonly/no inventedCSRF/nonemptyprecondition. No newservice/sidecar/
+listenerframework/publiccapability. Manifest e4e73f6a; proposed45-60-85/fresh
+own-server-result. Original exactreview/newfinite scope next; no Nativecurrently.
+Actuala80d8a6 qualified7c83d87 preserved;026incomplete/015held/018open/rootintact.

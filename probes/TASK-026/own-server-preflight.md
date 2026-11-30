@@ -1,0 +1,77 @@
+# Current ordinary CLI service: one native metadata read
+
+Preparation only; manager's minimum own-server direction, with actuala80d8a6/
+7c83d87 and source assessment c030f98/919deb1 limits preserved. No sidecar variant,
+new service/listener framework, credentials/account/tunnel or broad disassembly.
+
+## One actual conversation, one native read-only child
+
+One pinned1.5.20 ordinary TUI in private456LinuxARM, normal HOME/TMPDIR/noXDG.
+Reuse frozen semantic_fixture/semantic_probe controlled input semantics: one
+unique synthetic SEED paste and separate guardedCR in our fresh disposable TUI,
+Main0..1 fixed local mock response, discovery0..1/knownauxnegative<=1. No paid
+inference. Actual pre-input logs have ListConversations0/blankID, so this one
+controlled input is necessary to create/identify the actual conversation; an
+expired earlier UUID or fabricated ID cannot replace it. This is NOT a
+sender-side model call, new-conversation command or second ordinaryTUI.
+
+Own SessionStart hook receives actual UUID/workspace. Reuse verified_origin
+canonicalUUID/targetworkspace/nativeancestor/exepin/PIDbirth/cwd checks. Only
+that SessionStart may perform metadata; later Stop records lifecycle only.
+Stop is not process End. No registration/delivery capability is advertised.
+
+Read only the single fresh ordinary log under this private profile, <=64KiB.
+Require its reported language-server PID equals saved live owner, localhost host
+and exactly one HTTPS(gRPC) port. Check current same exe/cwd/PIDbirth and its
+loopback LISTEN on exactly that port, then recheck birth. These are observed
+current values; no stale port, log-latest selection, address/protocol guessing or
+separate listener inventory. No raw log/secret value is exported by the hook.
+
+Invoke SAME pinned executable `agentapi get-conversation-metadata ACTUAL_UUID`
+ONCE, with ANTIGRAVITY_LS_ADDRESS set only in that child environment to the
+current observed localhost:port. Preserve actually supplied native context.
+Do not require nonempty CSRF and do not invent one if absent. Let Native produce
+its normal metadata or refusal. This child is read-only, not another interactive
+agent/TUI or model. Reuse existing1.5s/64KiB pipe/owned process-group cleanup and
+exclusive metadata-attempt file; never repeat the read after timeout/refusal.
+Retain origin/UUID/port/ownership facts, exit/timeout/length/hash/JSONshape and
+fixed csrf/unauthenticated/permission-denied/unavailable/deadline/refused labels.
+No raw response/metadata/privatebody/token values, arbitrary exception messages
+or guessed CSRF defaults. Shape marks actual UUID matches without copying values.
+
+## Boundaries and results
+
+Existing semantic controller45s/audited60s/outer85s,16MiBtracer/2MiBcontrollerNative,
+normalconsent/inputPIDguards, strict unexpected-provider refusal, full grandchild/
+network audit/denials/complete newline finaltrace/freshreport remain. Loopback-
+only networknone/DNS127/init/resource/capdrop+ptrace/no-new-privileges/no mounts/
+ports/knowncontainer export-before-remove/absence verification unchanged.
+No common/provider/terminal product source changes. No higher aux budget: prior
+repeat-known-aux failure may recur and MUST remain failure. Metadata evidence
+may be qualified separately; a successful API observation never erases a failed
+controller/trace, refusal or forced cleanup. No model retries/send/edit API.
+
+own_server_probe.py copies frozen right controller with normalHOME/new hook and
+imports tested semantic submit/fixture. Capsule records one auditedcontroller,
+API attempt count/native-turns qualification; exit1 if API refused/timedout/
+missing or controller failed, even when other observations pass. Public acceptance
+remainsfalse. Success0 would still prove only this metadata diagnostic.
+
+Fresh own-server-result: network.trace/terms.json/capsule.json/hook-*.json and
+outerdriver/stdout/stderr, separate hashledger. No Native profile/DB/raw logs or
+metadata/token export. No extra help/version/debug binary invocation.
+
+## Exact preflight and preparation
+
+own_server_hook.py/own_server_probe.py/test_own_server_preparation.py plus this
+preflight bind in own-server-manifest.json; all166 preceding frozen source inputs
+kept, including MIT provenance/private history source.12focused checks cover
+current ownedport withoutCSRF, wrongPID/birth/host/port and multiplelogs refusal,
+actual boundedclient command/env/noinventedtoken/private response shape/one-call
+exclusive marker, SessionStart-only invocation and actual capsule preserving
+APIrefusal/controllerfailure. Tests use only Python stand-in children, never the
+Native binary. Linux preparation hashes/imports/focused checks only/Nativeabsent.
+No unchanged semantic19/history22/sidecar cohorts/full suite replay.
+Original reviewer exact review then manager finite ONEordinaryTUI/Main0..1/API1
+scope before Native. No current execution authority; no owner/planning approval
+wait is required for this preparation.
