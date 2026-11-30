@@ -1142,3 +1142,12 @@ PASS exact40e5c3b offlineanalysis/evidence.
 managed216status0 at.843819 independentlyconfirmed. Priorqualifiedactual
 history/directEnd acceptance afe3833 stands; originaldriver1/capsuleFAIL retained.
 No Native rerun/productfix requiredforparser; finaltask/caps audit separate.
+
+### Maintained native case-map assessment — reviewer/1
+
+[Assessment](../../../../probes/TASK-027/observation-review/acceptance-map-assessment.md):
+After exactpromotionreview, native_delivery maymaptest_channels_existing_tui.
+DEFERREDrefusal isnotbusy_queue; selectedauxpath isnotnestedlaunch. Leaveboth
+missing/wholeadaptergatefailing/TASK018+routesopen; no CASESwaiver/newgateAPI.
+Qualified027 scope separatefromwholehostedrelease. Currentpromotion mutable/
+notyetaccepted; no Native scope.
