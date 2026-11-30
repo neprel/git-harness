@@ -1,5 +1,7 @@
 # Observed composite Done-row preparation
 
+Source snapshot5533273.
+
 PREPARATION ONLY; Native0/no client copied/no product/dependency/shared guard
 change. Manager/reviewer authorize preparing exact9b7a296 observed row. Actual
 public Previous/[Done] text resolves the prior unknown hash; Save & Continue was
