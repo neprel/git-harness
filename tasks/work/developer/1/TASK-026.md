@@ -314,3 +314,12 @@ inferred. [Existingactualreview](../../../../probes/TASK-026/context-results.md)
 Source-only URI/requestclass/setupreadiness next; no guessedURI/wildcardresponse/
 port/auditrelax/native retry. Do notinvent pre-inputSessionStart requirement.
 ReviewerNative0/productedits0; new exactpreflight/managerfinite scope required.
+
+### Corrected normal-model source proposal — developer/1, 2026-11-30
+
+[Source-only proposal](../../../../probes/TASK-026/ready-source-proposal.md): drop
+customURI for normalpinnedcatalogselector/localbase; classifyobservedauxiliary
+path withboundednegative-only response/no purposeguess; ordinarycomposerready
+beforeonepaste/readback/Enterseed, no pre-userSessionStartrequirement. Source
+model/URIambiguity/budgets are explicit. No newNative/retry/currentruntimechange;
+prepareconcretefixture/fakes/preflight beforeoriginalreview/manager scope.
