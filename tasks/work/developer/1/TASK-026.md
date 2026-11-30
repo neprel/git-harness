@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest actual-summary product correction + import gate source ready — developer/1
+
+[Correction](../../../../probes/TASK-026/selection-native-correction.md): SQLstatus
+IDLE/sourceempty/proto20omitted matchesactual1.5 Nativeproducer; trajectory4/17
+unchanged. Real Native row/proto fixture regression; no cause/admission claim.
+Correct command-first fixture helper+actualparser test, no publicCLIchange or
+syntax-onlyreference replay. [QA](../../../../probes/TASK-026/admission-qa.md):
+454inputs/2014268a/86Mac+86Linux/Ruff/build/exact106source-package/import PASS,
+Native0/QAremoved. Proposed ONE corrected fresh product import/exact-ID existing
+TUI/Core/installedmessage/priorcontext/newreply/101/prefix gate/Main1, same bounds.
+Original component/source review+NEWfinitebinding beforeNative. Full026 open.
+
 ## Latest Native-created reference/resume succeeds; CLI fixture parse fails — developer/1
 
 ONEb5454421 after59d3c866/refreshed binding consumed. [Actual](../../../../probes/TASK-026/reference-results.md):

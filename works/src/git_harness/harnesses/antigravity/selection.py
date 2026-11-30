@@ -62,8 +62,8 @@ def render(data, native_id, trajectory_id, cwd, timestamp):
         + text_field(7, uri)
     )
     instant = integer_field(1, seconds)
-    # Native1.5.20 descriptors retain the MIT summary field map; add its verified
-    # CLI source17 / CASCADE type4 so the candidate is not an unspecified source.
+    # Native1.5.20's actual CLI summary omits source20 (default0). This differs
+    # from trajectory_meta.source=CLI17; do not copy that value into the summary.
     summary = (
         text_field(1, title)
         + integer_field(2, snapshot.cursor.record_count)
@@ -76,7 +76,6 @@ def render(data, native_id, trajectory_id, cwd, timestamp):
         + bytes_field(15, text_field(1, preview))
         + integer_field(16, last)
         + bytes_field(17, root)
-        + integer_field(20, 17)
         + integer_field(22, 4)
     )
     values = (
@@ -86,8 +85,8 @@ def render(data, native_id, trajectory_id, cwd, timestamp):
         snapshot.cursor.record_count,
         at,
         json.dumps([uri], ensure_ascii=False, separators=(",", ":")),
+        "CASCADE_RUN_STATUS_IDLE",
         "",
-        "antigravity-cli",
         "default-cli-project",
         "",
         "",

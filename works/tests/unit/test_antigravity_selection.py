@@ -56,7 +56,27 @@ def test_selection_matches_observed_15_schema_and_pinned_summary_subset(tmp_path
     summary = wire.fields(wire.one(entry, 2, 2))
     assert wire.one(summary, 4, 2).decode() == TRAJECTORY
     assert wire.one(summary, 5, 0) == 1
-    assert wire.one(summary, 20, 0) == 17 and wire.one(summary, 22, 0) == 4
+    reference = json.loads(
+        (
+            Path(__file__).parents[1]
+            / "fixtures/antigravity/native-1.5.20-selection-reference.json"
+        ).read_text()
+    )
+    native_summary = wire.fields(bytes.fromhex(reference["raw_summary_hex"]))
+    assert row[6] == reference["row"]["status"] == "CASCADE_RUN_STATUS_IDLE"
+    assert row[7] == reference["row"]["source"] == ""
+    assert (
+        wire.one(summary, 20, 0, required=False)
+        == wire.one(native_summary, 20, 0, required=False)
+        is None
+    )
+    assert wire.one(summary, 22, 0) == wire.one(native_summary, 22, 0) == 4
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.deserialize(raw)
+        assert db.execute("SELECT trajectory_type,source FROM trajectory_meta").fetchone() == (
+            4,
+            17,
+        )
     assert selection.render(raw, SID, TRAJECTORY, tmp_path, TIME) == (database, cache)
 
 

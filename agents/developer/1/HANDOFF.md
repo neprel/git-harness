@@ -1,5 +1,26 @@
 # developer/1 handoff
 
+## CURRENT actual-summary product correction / fresh import gate SOURCE READY — 2026-11-30
+
+ProductselectionSQLstatus='CASCADE_RUN_STATUS_IDLE'/source='' and proto20OMITTED
+nowmatchesactualNative3106a687/qualified2f219f78; trajectory_meta4/17stillunchanged.
+NativeFixtureworks/tests/fixtures/antigravity/native-1.5.20-selection-reference.json
+containsactualknownrow/proto/cache+sourcepin/hash; test comparesactualvsbuilder.
+No initstateUUIDcopied/newopaque state/causalproof. SourceHelperinstalled_message.py
+usescommandFIRST; actualbuild_parser regression +oldargv2repro, no Native dispatch.
+Oldreference/indexed scriptsconsumed/notrerunjustsyntax. Productwritehistory/caps
+stillunsupported/unclaimed. Newadmission_probe/prepare/execute/preparation+qa.md:
+ONEcorrectedproductfresh3fileimport/exactIDTUI/currentPRODUCT/Core thenONEcorrect
+installedmessagefromdifferentHOME/Main1priorpair+reply/read4/actual101/header/prefix/
+sameIDStop; checked knownsyntheticfinalNativefiles retained. No promptmanufacture/
+composerinput/retry. Manifest2014268af754a9fd76f9f6b41f302ce3d0f7389041146b1b026bf790063aaa7d/
+454inputs/86Mac+86Linux/Ruff/build/exact106sources/importPASS/Native0/QAremoved.
+Package2a78a320+0d1baee9 /tmp/task026-selection-native-dist;29installedchecks PASS
+(selection-native-distribution.log).
+Originalcomponent/source review thenNEWfinite managerbindingrequired; noNativecurrent.
+Actualreference3106a687 qualified2f219f78; wholeFAIL parser2/Main1/API0preserved,
+actual Native144Core+WAL0202decode2+prefixsuccess qualified only. Rootpreserved.
+
 ## CURRENT actualNative reference/resume/Core SUCCESS; CLI fixture argv defect — 2026-11-30
 
 ONEb5454421 after59d3c866 +refreshedmanagerbinding consumed. reference-results.md,
