@@ -1,0 +1,628 @@
+E501 Line too long (104 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:48:101
+   |
+47 | def main():
+48 |     assert sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").is_file()
+   |                                                                                                     ^^^^
+49 |     package = Path(git_harness.__file__).resolve().parent
+50 |     assert ".venv/lib/" in str(package), "installed wheel required"
+   |
+
+E501 Line too long (105 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:67:101
+   |
+65 |                        GIT_HARNESS_DIR="selected", GIT_HARNESS_FILE="channel.json",
+66 |                        NODE_EXTRA_CA_CERTS="/fixture-tls/ca.pem",
+67 |                        DISABLE_AUTOUPDATER="1", CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL="1")
+   |                                                                                                     ^^^^^
+68 |     # No traffic/privacy opt-out: it can disable the normal rollout fetch.
+69 |     assert all(name not in environment for name in (
+   |
+
+E501 Line too long (110 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:70:101
+   |
+68 |     # No traffic/privacy opt-out: it can disable the normal rollout fetch.
+69 |     assert all(name not in environment for name in (
+70 |         "DISABLE_GROWTHBOOK", "DISABLE_TELEMETRY", "DO_NOT_TRACK", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+   |                                                                                                     ^^^^^^^^^^
+71 |         "CLAUDE_INTERNAL_FC_OVERRIDES", "NODE_TLS_REJECT_UNAUTHORIZED", "ANTHROPIC_BASE_URL", "TMUX", "TMUX_PANE"))
+72 |     report = {"kind": "observation", "acceptance": False, "workers": 0, "timers": 0,
+   |
+
+E501 Line too long (115 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:71:101
+   |
+69 |     assert all(name not in environment for name in (
+70 |         "DISABLE_GROWTHBOOK", "DISABLE_TELEMETRY", "DO_NOT_TRACK", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+71 |         "CLAUDE_INTERNAL_FC_OVERRIDES", "NODE_TLS_REJECT_UNAUTHORIZED", "ANTHROPIC_BASE_URL", "TMUX", "TMUX_PANE"))
+   |                                                                                                     ^^^^^^^^^^^^^^^
+72 |     report = {"kind": "observation", "acceptance": False, "workers": 0, "timers": 0,
+73 |               "runtime": runtime, "client_sha256": PIN, "model_bound": {"main": 1, "title": 1},
+   |
+
+E501 Line too long (115 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:77:101
+   |
+75 |     settings = workspace.work / ".claude/settings.json"
+76 |     settings.parent.mkdir()
+77 |     hook = "exec " + shlex.join([sys.executable, "-I", "-B", str(Path(__file__).with_name("observation_hook.py"))])
+   |                                                                                                     ^^^^^^^^^^^^^^^
+78 |     settings.write_text(json.dumps({"env": {"TASK027_USER_SETTING": "preserve"}, "hooks": {
+79 |         "SessionEnd": [{"hooks": [{"type": "command", "command": hook, "timeout": 3}]}]}}))
+   |
+
+E501 Line too long (120 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:84:101
+   |
+82 |     from git_harness.invocation import installed_invocation
+83 |
+84 |     HARNESSES["claude"].configure(ConfigureRequest(workspace.work, workspace.work, environment, installed_invocation()))
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^
+85 |     configured = json.loads(settings.read_text())
+86 |     assert configured["env"]["TASK027_USER_SETTING"] == "preserve"
+   |
+
+E501 Line too long (130 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:109:101
+    |
+107 |     proxy_thread.start()
+108 |     url = f"http://127.0.0.1:{proxy.server_port}"
+109 |     environment.update({key: url for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy")})
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+110 |     environment.update(NO_PROXY=HOST + ",127.0.0.1,localhost,::1", no_proxy=HOST + ",127.0.0.1,localhost,::1")
+111 |     wire = json.loads(Path("/workspace/works/tests/native/claude/wire.json").read_text())
+    |
+
+E501 Line too long (110 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:110:101
+    |
+108 |     url = f"http://127.0.0.1:{proxy.server_port}"
+109 |     environment.update({key: url for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy")})
+110 |     environment.update(NO_PROXY=HOST + ",127.0.0.1,localhost,::1", no_proxy=HOST + ",127.0.0.1,localhost,::1")
+    |                                                                                                     ^^^^^^^^^^
+111 |     wire = json.loads(Path("/workspace/works/tests/native/claude/wire.json").read_text())
+112 |     server = None
+    |
+
+E501 Line too long (111 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:114:101
+    |
+112 |     server = None
+113 |     try:
+114 |         with fixture(OUTPUT, wire, Path("/fixture-tls/server.pem"), Path("/fixture-tls/server.key")) as server:
+    |                                                                                                     ^^^^^^^^^^^
+115 |             result = run_audited_client(
+116 |                 [sys.executable, "-I", "-B", str(Path(__file__).with_name("observation_controller.py")),
+    |
+
+E501 Line too long (104 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:116:101
+    |
+114 |         with fixture(OUTPUT, wire, Path("/fixture-tls/server.pem"), Path("/fixture-tls/server.key")) as server:
+115 |             result = run_audited_client(
+116 |                 [sys.executable, "-I", "-B", str(Path(__file__).with_name("observation_controller.py")),
+    |                                                                                                     ^^^^
+117 |                  str(OUTPUT), str(client)], environment=environment, cwd=workspace.work,
+118 |                 trace=OUTPUT / "observation.trace", strace=str(Path(__file__).with_name("observation_strace.py")), timeout=200)
+    |
+
+E501 Line too long (127 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:118:101
+    |
+116 |                 [sys.executable, "-I", "-B", str(Path(__file__).with_name("observation_controller.py")),
+117 |                  str(OUTPUT), str(client)], environment=environment, cwd=workspace.work,
+118 |                 trace=OUTPUT / "observation.trace", strace=str(Path(__file__).with_name("observation_strace.py")), timeout=200)
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+119 |             OUTPUT.joinpath("controller.stdout").write_bytes(result.stdout)
+120 |             OUTPUT.joinpath("controller.stderr").write_bytes(result.stderr)
+    |
+
+E501 Line too long (109 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_capsule.py:123:101
+    |
+121 |             report["controller_exit"] = result.returncode
+122 |             assert result.returncode == 0, "observation controller failed"
+123 |             assert server.counts["main"] == 1 and server.counts["eval"] >= 1 and server.counts["policy"] >= 1
+    |                                                                                                     ^^^^^^^^^
+124 |             assert not server.rejections and not OUTPUT.joinpath("unexpected-request").exists()
+125 |             state = json.loads(OUTPUT.joinpath("controller.json").read_text())
+    |
+
+E501 Line too long (106 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:134:101
+    |
+133 |     def tmux(self, *arguments, create=False):
+134 |         result = subprocess.run(["tmux", *([] if create else ["-N"]), "-S", str(self.socket), *arguments],
+    |                                                                                                     ^^^^^^
+135 |                                 env=self.environment, capture_output=True, timeout=2)
+136 |         if result.returncode:
+    |
+
+E501 Line too long (102 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:156:101
+    |
+155 |     def cursor(self):
+156 |         values = self.tmux("display-message", "-p", "-t", "render", "#{cursor_x} #{cursor_y}").split()
+    |                                                                                                     ^^
+157 |         x, y = map(int, values)
+158 |         if not (0 <= x < 120 and 0 <= y < 40):
+    |
+
+E501 Line too long (104 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:222:101
+    |
+220 |             native = native_session(self.target, data, owner)
+221 |             if (live is not True or owner is None or native.session_id != SID
+222 |                     or owner.process.pid != self.view.pid or owner.process.created_at != self.view.birth
+    |                                                                                                     ^^^^
+223 |                     or not owner.runtime_id.startswith("claude-channel-v1:")
+224 |                     or "tmux" in data):
+    |
+
+E501 Line too long (112 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:261:101
+    |
+259 |             elif "Securitynotes:" in compact and "security" not in done:
+260 |                 choice = ("security", b"\r")
+261 |             elif "Accessingworkspace:" in compact and "Yes,Itrustthisfolder" in compact and "trust" not in done:
+    |                                                                                                     ^^^^^^^^^^^^
+262 |                 assert str(self.target.launch_directory) in frame
+263 |                 if "❯No" in compact or "❯2.No" in compact:
+    |
+
+E501 Line too long (101 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:266:101
+    |
+264 |                     self.action("select-only-generated-workspace", b"\x1b[A")
+265 |                     self.wait(lambda: "❯Yes,Itrustthisfolder" in "".join(self.view.screen().split())
+266 |                               or "❯1.Yes,Itrustthisfolder" in "".join(self.view.screen().split()), 3)
+    |                                                                                                     ^
+267 |                 elif "❯Yes,Itrustthisfolder" not in compact and "❯1.Yes,Itrustthisfolder" not in compact:
+268 |                     continue
+    |
+
+E501 Line too long (105 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:267:101
+    |
+265 |                     self.wait(lambda: "❯Yes,Itrustthisfolder" in "".join(self.view.screen().split())
+266 |                               or "❯1.Yes,Itrustthisfolder" in "".join(self.view.screen().split()), 3)
+267 |                 elif "❯Yes,Itrustthisfolder" not in compact and "❯1.Yes,Itrustthisfolder" not in compact:
+    |                                                                                                     ^^^^^
+268 |                     continue
+269 |                 choice = ("trust", b"\r")
+    |
+
+E501 Line too long (113 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:270:101
+    |
+268 |                     continue
+269 |                 choice = ("trust", b"\r")
+270 |             elif "NewMCPserverfoundinthisproject:" in compact and "git-harness" in compact and "mcp" not in done:
+    |                                                                                                     ^^^^^^^^^^^^^
+271 |                 if (not all(label in compact for label in (
+272 |                     "UsethisMCPserver", "UsethisandallfutureMCPserversinthisproject",
+    |
+
+E501 Line too long (103 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:285:101
+    |
+283 |                 if ("1.Iamusingthisforlocaldevelopment" in compact and "2.Exit" in compact):
+284 |                     before = hashlib.sha256(frame.encode()).hexdigest()
+285 |                     self.action("normal-local-development-consent-once", b"1", expected=lambda current:
+    |                                                                                                     ^^^
+286 |                         all(label in "".join(current.split()) for label in (
+287 |                             "WARNING:Loadingdevelopmentchannels", "1.Iamusingthisforlocaldevelopment", "2.Exit")))
+    |
+
+E501 Line too long (114 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:287:101
+    |
+285 |                     self.action("normal-local-development-consent-once", b"1", expected=lambda current:
+286 |                         all(label in "".join(current.split()) for label in (
+287 |                             "WARNING:Loadingdevelopmentchannels", "1.Iamusingthisforlocaldevelopment", "2.Exit")))
+    |                                                                                                     ^^^^^^^^^^^^^^
+288 |                     def transitioned():
+289 |                         current = self.view.screen()
+    |
+
+B023 Function definition does not bind loop variable `before`
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:291:93
+    |
+289 |                         current = self.view.screen()
+290 |                         compact_current = "".join(current.split())
+291 |                         return (current and hashlib.sha256(current.encode()).hexdigest() != before
+    |                                                                                             ^^^^^^
+292 |                                 and "WARNING:Loadingdevelopmentchannels" not in compact_current
+293 |                                 and any(marker in compact_current for marker in (
+    |
+
+E501 Line too long (107 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:295:101
+    |
+293 |                                 and any(marker in compact_current for marker in (
+294 |                                     "?forshortcuts", "NewMCPserverfoundinthisproject:",
+295 |                                     "Accessingworkspace:", "Securitynotes:", "DoyouwanttousethisAPIkey?")))
+    |                                                                                                     ^^^^^^^
+296 |                     self.wait(transitioned, 8)
+297 |                     done.add("dev")
+    |
+
+E501 Line too long (105 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:328:101
+    |
+326 |                         and "TASK027" in block.get("text", "")
+327 |                     ] if isinstance(content, list) else [])
+328 |                     rows.append({key: value.get(key) for key in ("type", "isMeta", "uuid", "parentUuid")}
+    |                                                                                                     ^^^^^
+329 |                                 | {"message_role": message.get("role"), "synthetic_content": synthetic,
+330 |                                    "content_type": type(content).__name__,
+    |
+
+E501 Line too long (103 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:329:101
+    |
+327 |                     ] if isinstance(content, list) else [])
+328 |                     rows.append({key: value.get(key) for key in ("type", "isMeta", "uuid", "parentUuid")}
+329 |                                 | {"message_role": message.get("role"), "synthetic_content": synthetic,
+    |                                                                                                     ^^^
+330 |                                    "content_type": type(content).__name__,
+331 |                                    "line_sha256": hashlib.sha256(line).hexdigest()})
+    |
+
+E501 Line too long (121 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:332:101
+    |
+330 |                                    "content_type": type(content).__name__,
+331 |                                    "line_sha256": hashlib.sha256(line).hexdigest()})
+332 |         self.output.joinpath("synthetic-transcript-rows.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2))
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^
+333 |         self.report["history"]["native_rows"] = rows
+334 |         sync = self.core("sync", "--json", expected=None)
+    |
+
+E501 Line too long (105 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:356:101
+    |
+354 |         from git_harness.harnesses.claude.channel_binding import DEVELOPMENT_FLAG
+355 |
+356 |         if any(name in os.environ for name in ("TMUX", "TMUX_PANE", "_GIT_HARNESS_CLAUDE_REGISTRATION")):
+    |                                                                                                     ^^^^^
+357 |             raise RuntimeError("ordinary PTY must have no tmux/owned-run handoff")
+358 |         argv = [self.client, DEVELOPMENT_FLAG, "server:git-harness", "--model",
+    |
+
+E501 Line too long (114 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:369:101
+    |
+367 |             self.report["channel_endpoint"] = native.endpoints["url"]
+368 |             native_tty = os.readlink(f"/proc/{native.owner.process.pid}/fd/0")
+369 |             renderer_tty = self.view.renderer.tmux("display-message", "-p", "-t", "render", "#{pane_tty}").strip()
+    |                                                                                                     ^^^^^^^^^^^^^^
+370 |             renderer_pid = int(self.view.renderer.tmux("display-message", "-p", "-t", "render", "#{pane_pid}").strip())
+371 |             assert native_tty != renderer_tty
+    |
+
+E501 Line too long (119 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:370:101
+    |
+368 |             native_tty = os.readlink(f"/proc/{native.owner.process.pid}/fd/0")
+369 |             renderer_tty = self.view.renderer.tmux("display-message", "-p", "-t", "render", "#{pane_tty}").strip()
+370 |             renderer_pid = int(self.view.renderer.tmux("display-message", "-p", "-t", "render", "#{pane_pid}").strip())
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^
+371 |             assert native_tty != renderer_tty
+372 |             assert renderer_pid not in {process.pid for process in psutil.Process(native.owner.process.pid).parents()}
+    |
+
+E501 Line too long (118 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:372:101
+    |
+370 |             renderer_pid = int(self.view.renderer.tmux("display-message", "-p", "-t", "render", "#{pane_pid}").strip())
+371 |             assert native_tty != renderer_tty
+372 |             assert renderer_pid not in {process.pid for process in psutil.Process(native.owner.process.pid).parents()}
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^
+373 |             self.report["ordinary_terminal"] = {"native_tty": native_tty, "renderer_tty": renderer_tty,
+374 |                                                  "native_outside_renderer_pane": True, "tmux_endpoint": False}
+    |
+
+E501 Line too long (103 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:373:101
+    |
+371 |             assert native_tty != renderer_tty
+372 |             assert renderer_pid not in {process.pid for process in psutil.Process(native.owner.process.pid).parents()}
+373 |             self.report["ordinary_terminal"] = {"native_tty": native_tty, "renderer_tty": renderer_tty,
+    |                                                                                                     ^^^
+374 |                                                  "native_outside_renderer_pane": True, "tmux_endpoint": False}
+375 |             self.save()
+    |
+
+E501 Line too long (110 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:374:101
+    |
+372 |             assert renderer_pid not in {process.pid for process in psutil.Process(native.owner.process.pid).parents()}
+373 |             self.report["ordinary_terminal"] = {"native_tty": native_tty, "renderer_tty": renderer_tty,
+374 |                                                  "native_outside_renderer_pane": True, "tmux_endpoint": False}
+    |                                                                                                     ^^^^^^^^^^
+375 |             self.save()
+376 |             check = json.loads(self.core("check", "--json").stdout)
+    |
+
+E501 Line too long (106 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:385:101
+    |
+383 |             self.output.joinpath("release-main").touch()
+384 |             self.wait(lambda: FIXED in plain(self.view.output), 25)
+385 |             self.wait(lambda: json.loads(self.core("check", "--json").stdout).get("status") == "idle", 15)
+    |                                                                                                     ^^^^^^
+386 |             self.action("type-native-exit", b"/exit")
+387 |             self.wait(lambda: "❯/exit" in "".join(self.view.screen().split()), 5)
+    |
+
+E501 Line too long (112 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:394:101
+    |
+392 |             assert self.view.status == 0, "normal native exit was not observed"
+393 |             self.history(native)
+394 |             self.report.update(result="observation-complete", native_exit=0, parent_exit_seen_ns=time.time_ns())
+    |                                                                                                     ^^^^^^^^^^^^
+395 |         except Exception as error:
+396 |             self.report.update(result="failed", error=repr(error))
+    |
+
+E501 Line too long (106 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_fixture.py:70:101
+   |
+68 |                    "time_ns": time.time_ns()}
+69 |             if body is not None:
+70 |                 row["body_sha256"] = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+   |                                                                                                     ^^^^^^
+71 |             self.server.events.append(row)
+72 |             self.server.output.joinpath("http-events.json").write_text(json.dumps(self.server.events, indent=2))
+   |
+
+E501 Line too long (112 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_fixture.py:72:101
+   |
+70 |                 row["body_sha256"] = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+71 |             self.server.events.append(row)
+72 |             self.server.output.joinpath("http-events.json").write_text(json.dumps(self.server.events, indent=2))
+   |                                                                                                     ^^^^^^^^^^^^
+73 |
+74 |     def do_HEAD(self):
+   |
+
+E501 Line too long (102 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_fixture.py:127:101
+    |
+125 |             self.server.output.joinpath("main-held").touch()
+126 |             end = time.monotonic() + 20
+127 |             while not self.server.output.joinpath("release-main").exists() and time.monotonic() < end:
+    |                                                                                                     ^^
+128 |                 if self.server.release.wait(0.02):
+129 |                     break
+    |
+
+E501 Line too long (108 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_fixture.py:132:101
+    |
+130 |             if not self.server.output.joinpath("release-main").exists():
+131 |                 return self.reject(504, "busy_observation_deadline")
+132 |         return super()._messages(request, Step(text=FIXED if kind == "main" else "Fixture title"), sequence)
+    |                                                                                                     ^^^^^^^^
+
+E501 Line too long (101 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_hook.py:39:101
+   |
+37 |     except (OSError, ValueError, TypeError, KeyError):
+38 |         record["channel_child_alive"] = None
+39 |     descriptor = os.open(OUTPUT / "hook-events.jsonl", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+   |                                                                                                     ^
+40 |     try:
+41 |         os.write(descriptor, (json.dumps(record) + "\n").encode())
+   |
+
+E501 Line too long (103 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:22:101
+   |
+20 | SUPPORT = tuple("works/" + name for name in (
+21 |     "tests/__init__.py", "tests/support/__init__.py", "tests/support/native_isolation.py",
+22 |     "tests/support/offline_provider.py", "tests/support/workspace.py", "tests/native/claude/wire.json",
+   |                                                                                                     ^^^
+23 |     "tests/native/locks/claude.json"))
+   |
+
+E501 Line too long (109 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:40:101
+   |
+38 |             raw = archive.read(name)
+39 |             relative = "works/src/" + name
+40 |             assert subprocess.check_output(["git", "show", PRODUCT_COMMIT + ":" + relative], cwd=root) == raw
+   |                                                                                                     ^^^^^^^^^
+41 |             assert root.joinpath(relative).read_bytes() == raw
+42 |             runtime[name.removeprefix("git_harness/")] = hashlib.sha256(raw).hexdigest()
+   |
+
+E501 Line too long (105 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:46:101
+   |
+44 |     frozen = {"image": IMAGE, "native_sha256": PIN, "source": PRODUCT_COMMIT,
+45 |               "wheel": str(wheel.relative_to(root)), "wheel_sha256": digest(wheel),
+46 |               "runtime": runtime, "inputs": {name: digest(root / name) for name in (*SCRIPTS, *SUPPORT)},
+   |                                                                                                     ^^^^^
+47 |               "native_tuis": 1, "model_responses": {"main": 1, "title": 1}, "timers": 0, "workers": 0,
+48 |               "controller_seconds": 180, "audit_seconds": 200,
+   |
+
+E501 Line too long (102 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:47:101
+   |
+45 |               "wheel": str(wheel.relative_to(root)), "wheel_sha256": digest(wheel),
+46 |               "runtime": runtime, "inputs": {name: digest(root / name) for name in (*SCRIPTS, *SUPPORT)},
+47 |               "native_tuis": 1, "model_responses": {"main": 1, "title": 1}, "timers": 0, "workers": 0,
+   |                                                                                                     ^^
+48 |               "controller_seconds": 180, "audit_seconds": 200,
+49 |               "automatic_cleanup_accepted": False, "native_invocations_during_preparation": 0}
+   |
+
+E501 Line too long (103 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:70:101
+   |
+68 |     frozen = json.loads(frozen_file.read_text())
+69 |     verify(root, frozen)
+70 |     assert destination.parent == source and not destination.exists(), "fresh result directory required"
+   |                                                                                                     ^^^
+71 |     destination.mkdir(mode=0o700)
+72 |     report = {"kind": "observation", "acceptance": False, "frozen": frozen,
+   |
+
+E501 Line too long (105 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:89:101
+   |
+87 |             tls.mkdir(mode=0o700)
+88 |             ca, cert, _ = certificates(tls)
+89 |             report["ephemeral_ca_sha256"], report["server_certificate_sha256"] = digest(ca), digest(cert)
+   |                                                                                                     ^^^^^
+90 |             archive = staging / "fixture.tar"
+91 |             with tarfile.open(archive, "w") as tar:
+   |
+
+E501 Line too long (108 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:95:101
+   |
+93 |                     tar.add(root / name, arcname=name, recursive=False)
+94 |             report["fixture_archive_sha256"] = digest(archive)
+95 |             container = run(["docker", "create", "--platform", "linux/arm64", "--network", "none", "--init",
+   |                                                                                                     ^^^^^^^^
+96 |                              "--cpus", "2", "--memory", "2g", "--pids-limit", "256", "--cap-drop", "ALL",
+97 |                              "--cap-add", "SYS_PTRACE", "--cap-add", "NET_BIND_SERVICE",
+   |
+
+E501 Line too long (105 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:96:101
+   |
+94 |             report["fixture_archive_sha256"] = digest(archive)
+95 |             container = run(["docker", "create", "--platform", "linux/arm64", "--network", "none", "--init",
+96 |                              "--cpus", "2", "--memory", "2g", "--pids-limit", "256", "--cap-drop", "ALL",
+   |                                                                                                     ^^^^^
+97 |                              "--cap-add", "SYS_PTRACE", "--cap-add", "NET_BIND_SERVICE",
+98 |                              "--security-opt", "no-new-privileges", "--workdir", "/workspace/works",
+   |
+
+E501 Line too long (119 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:104:101
+    |
+102 |             assert inspection["Mounts"] == [] and inspection["HostConfig"]["NetworkMode"] == "none"
+103 |             run(["docker", "cp", str(archive), container + ":/tmp/fixture.tar"])
+104 |             run(["docker", "exec", container, "tar", "--no-same-owner", "-xf", "/tmp/fixture.tar", "-C", "/workspace"])
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^
+105 |             run(["docker", "cp", str(tls), container + ":/fixture-tls"])
+106 |             wheel = root / frozen["wheel"]
+    |
+
+E501 Line too long (107 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:108:101
+    |
+106 |             wheel = root / frozen["wheel"]
+107 |             run(["docker", "cp", str(wheel), container + ":/tmp/" + wheel.name])
+108 |             installed = run(["docker", "exec", container, "uv", "pip", "install", "--offline", "--no-deps",
+    |                                                                                                     ^^^^^^^
+109 |                              "--python", "/workspace/works/.venv/bin/python", "/tmp/" + wheel.name], timeout=60)
+110 |             destination.joinpath("install.log").write_text(installed.stdout + installed.stderr)
+    |
+
+E501 Line too long (112 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:109:101
+    |
+107 |             run(["docker", "cp", str(wheel), container + ":/tmp/" + wheel.name])
+108 |             installed = run(["docker", "exec", container, "uv", "pip", "install", "--offline", "--no-deps",
+109 |                              "--python", "/workspace/works/.venv/bin/python", "/tmp/" + wheel.name], timeout=60)
+    |                                                                                                     ^^^^^^^^^^^^
+110 |             destination.joinpath("install.log").write_text(installed.stdout + installed.stderr)
+111 |             # Only the disposable container's hosts file is changed. No DNS/proxy/
+    |
+
+E501 Line too long (118 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:114:101
+    |
+112 |             # trust setting or owner profile on the host is accessed or modified.
+113 |             setup = ("from pathlib import Path;import os;"
+114 |                      "p=Path('/etc/hosts');p.write_text(p.read_text()+chr(10)+'127.0.0.1 api.anthropic.com'+chr(10));"
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^
+115 |                      "Path('/evidence').mkdir(mode=0o700);"
+116 |                      "os.chmod('/workspace/probes/TASK-027/observation_strace.py',0o700)")
+    |
+
+E501 Line too long (105 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:122:101
+    |
+120 |                           "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+121 |                           "/workspace/works/.venv/bin/python", "-I", "-B",
+122 |                           "/workspace/probes/TASK-027/observation_capsule.py"], timeout=240, check=False)
+    |                                                                                                     ^^^^^
+123 |             destination.joinpath("driver.stdout").write_text(result.stdout)
+124 |             destination.joinpath("driver.stderr").write_text(result.stderr)
+    |
+
+E501 Line too long (107 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:131:101
+    |
+129 |         if container:
+130 |             try:
+131 |                 exported = run(["docker", "cp", container + ":/evidence/.", str(destination)], check=False)
+    |                                                                                                     ^^^^^^^
+132 |                 report["export_exit"] = exported.returncode
+133 |             except Exception as error:
+    |
+
+E501 Line too long (111 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:149:101
+    |
+147 |     parser = argparse.ArgumentParser()
+148 |     mode = parser.add_mutually_exclusive_group(required=True)
+149 |     mode.add_argument("--freeze", action="store_true", help="source-only manifest, no Docker/native execution")
+    |                                                                                                     ^^^^^^^^^^^
+150 |     mode.add_argument("--execute", action="store_true", help="only after exact reviewer/manager scope")
+151 |     parser.add_argument("--manifest-sha")
+    |
+
+E501 Line too long (103 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:150:101
+    |
+148 |     mode = parser.add_mutually_exclusive_group(required=True)
+149 |     mode.add_argument("--freeze", action="store_true", help="source-only manifest, no Docker/native execution")
+150 |     mode.add_argument("--execute", action="store_true", help="only after exact reviewer/manager scope")
+    |                                                                                                     ^^^
+151 |     parser.add_argument("--manifest-sha")
+152 |     parser.add_argument("--destination")
+    |
+
+E501 Line too long (101 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:159:101
+    |
+157 |         freeze(product)
+158 |         return 0
+159 |     assert args.manifest_sha and args.destination and Path(args.destination).name == args.destination
+    |                                                                                                     ^
+160 |     report = execute(product, product.parent / "probes/TASK-027" / args.destination, args.manifest_sha)
+161 |     return 0 if report.get("exit") == 0 and report.get("container_removed") and report.get("export_exit") == 0 else 1
+    |
+
+E501 Line too long (103 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:160:101
+    |
+158 |         return 0
+159 |     assert args.manifest_sha and args.destination and Path(args.destination).name == args.destination
+160 |     report = execute(product, product.parent / "probes/TASK-027" / args.destination, args.manifest_sha)
+    |                                                                                                     ^^^
+161 |     return 0 if report.get("exit") == 0 and report.get("container_removed") and report.get("export_exit") == 0 else 1
+    |
+
+E501 Line too long (117 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:161:101
+    |
+159 |     assert args.manifest_sha and args.destination and Path(args.destination).name == args.destination
+160 |     report = execute(product, product.parent / "probes/TASK-027" / args.destination, args.manifest_sha)
+161 |     return 0 if report.get("exit") == 0 and report.get("container_removed") and report.get("export_exit") == 0 else 1
+    |                                                                                                     ^^^^^^^^^^^^^^^^^
+
+Found 63 errors (5 fixed, 58 remaining).

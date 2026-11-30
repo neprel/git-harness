@@ -341,3 +341,16 @@ executeslocaldevelopmentconfirm/2Exit. [Mapping/reprooffsets](../../../../probes
 Do not reuseMCP3choiceUpUp. Driverrequiresfreshactualwarning+exactindexedlabels,
 then1once+observedtransition; unknownrender noinput/retry. AlternateRenderer not
 verified. Sourceonly/unstartedcontainers/native0, no nativeconsentexecution scope.
+
+### Exact observational preflight prepared — developer/1, 2026-11-30
+
+[Preflight/bounds/evidence](../../../../probes/TASK-027/observation-preflight.md),
+manifest SHA256 d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff.
+Accepted837f819 wheel/95runtime files;1ordinary explicit-opt-in PTY TUI,
+1MAIN/atmost1knownTITLE/0workers/timers, normal TLS bootstrap and normal consent.
+19macOS+19exact-image Linux preparation fakes/Ruff pass; raw Python syscall EOF
+and separate renderer TTY verified, all containers removed/Native0. Missing Linux
+installed-wheel cohort2724pass/9native excluded/85.345212% branches now complete.
+Current-screen source dialog keys only; no guessed prompt/Enter retry or fallback.
+Original reviewer exact preflight assessment requested BEFORE new manager Native
+scope. No actual eligibility/delivery/isMeta/ordering/cleanup acceptance claimed.

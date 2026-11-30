@@ -1,0 +1,42 @@
+E501 Line too long (101 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation_controller.py:417:101
+    |
+415 |                     self.action("confirm-mcp", choice[1], expected=lambda current:
+416 |                         "❯UsethisMCPserver" in "".join(current.split())
+417 |                         and "NewMCPserverfoundinthisproject:git-harness" in "".join(current.split()))
+    |                                                                                                     ^
+418 |                 else:
+419 |                     self.action("confirm-" + choice[0], choice[1])
+    |
+
+E501 Line too long (109 > 100)
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/run_observation.py:41:101
+   |
+39 |     )
+40 | )
+41 | CHECKS = ("probes/TASK-027/test_observation_preflight.py", "probes/TASK-027/observation_fake_linux_check.py")
+   |                                                                                                     ^^^^^^^^^
+
+E501 Line too long (147 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/test_observation_preflight.py:175:101
+    |
+173 | …
+174 | …
+175 | … this and all future MCP servers in this project\nContinue without using this MCP server"
+    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+176 | …
+177 | …els\n1. I am using this for local development\n2. Exit"
+    |
+
+E501 Line too long (113 > 100)
+   --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/test_observation_preflight.py:177:101
+    |
+175 | …         frame[0] = title + "❯ Use this MCP server\nUse this and all future MCP servers in this project\nContinue without using this…
+176 | …     elif raw == b"\r":
+177 | …         frame[0] = "WARNING: Loading development channels\n1. I am using this for local development\n2. Exit"
+    |                                                                                                   ^^^^^^^^^^^^^
+178 | …     elif raw == b"1":
+179 | …         frame[0] = "? for shortcuts"
+    |
+
+Found 4 errors.

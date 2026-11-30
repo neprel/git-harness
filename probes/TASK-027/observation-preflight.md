@@ -1,0 +1,120 @@
+# TASK-027 one ordinary-TUI observation preflight
+
+PREPARED FOR ORIGINAL REVIEW ONLY. No Claude/native client/model execution has
+occurred. Separate manager authorization is required after exact review. This is
+delivery/history/ordering observation, not lifecycle/task/release acceptance.
+
+## Frozen inputs
+
+- Accepted product837f819/source reviewb0f3b4d;95 runtime files equal Git/wheel.
+- [Manifest](observation-manifest.json) SHA256
+  `d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff`:
+  16source/support/check hashes and all95 runtime hashes.
+- Wheel `works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl`, SHA256
+  `80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415`.
+- Linux ARM image
+  `sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a`.
+  Claude2.1.295 SHA256
+  `cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b`.
+
+[Launcher](run_observation.py) requires `--execute`, exact manifest SHA and a new
+destination. It rechecks input/wheel hashes before container creation. Freeze-only
+mode starts no container/client. Root owner LICENSE/AGENTS.md are untouched.
+
+## Exact resource bounds
+
+| Resource | Maximum |
+| --- | --- |
+| Ordinary Native TUI |1fresh SID; explicit development flag first; no resume/clear/second launch or help/version lookup |
+| Channel MAIN |1exact synthetic sender/Unicode/newline/slash envelope;1fixed text response |
+| TITLE |At most1 retained source-known title template with exact payload/envelope; no unrelated auxiliary response |
+| Busy |Hold MAIN at most20s; actual Core busy check/DEFERRED message; no second MAIN or queue admission claim |
+| Rollout |4normal POST `/api/eval/sdk-zAZezfDKGoZuXXKe` |
+| Policy |4normal GET `/api/claude_code/policy_limits` |
+| Health |2HEAD `/` |
+| Rejecting proxy |4rejections; never resolve/forward/tunnel |
+| Workers/timers |0/0; automatic direct finalization is known unimplemented |
+| Time |Controller180s; audited child200s; outer capsule240s; bounded export/removal |
+| Bytes |HTTP1MiB; terminal2MiB; selected transcript4MiB; trace/descendant files16MiB |
+
+Unknown routes/content/model/protocol, duplicate MAIN/TITLE, exhausted budget,
+unknown dialog or absent transition fails with partial evidence. No automatic
+case/native/model retry or fallback. Every response is a local fixed mock, not
+paid inference or a real account.
+
+## Operations and truthful limits
+
+1. Private network-none/no-mount Docker,2CPU/2GiB/256PIDs, dropped caps except
+   existing SYS_PTRACE audit and NET_BIND_SERVICE for canonical HTTPS443. Install
+   the tested wheel offline, no new deps. Capsule/controller refuse wrong
+   Linux/ARM/container, runtime/pin/profile/cwd before Native start.
+2. Fresh Workspace HOME/XDG/Claude profile and selected DIR/FILE. Actual configure
+   installs guarded MCP/hooks and preserves the fixture user-setting/observer.
+   No grants/cache/policy, strict config, login exemption or Core-run auto-flag.
+3. Docker private --add-host maps api.anthropic.com to127.0.0.1. Existing OpenSSL
+   generates ephemeral SAN-matching CA/server keys; NODE_EXTRA_CA_CERTS retains
+   normal verification. Public certificate hashes are recorded, private keys
+   never committed/exported. No host DNS/CA/profile is changed. Native uses its
+   normal first-party API origin and dummy local-dummy key. No traffic/privacy/
+   GrowthBook/internal override that could replace normal rollout fetch. Existing
+   OfflineProvider/Step and reviewed TLS response shapes serve the bounded matrix.
+   Other traffic is locally rejected, never forwarded.
+4. Native owns its Python PTY, without TMUX/owned-run handoff or descriptor tmux
+   endpoint. A separate cat-only private tmux screen renders OUTPUT for fresh
+   current-screen inspection. Native TTY must differ from that pane's TTY, and
+   Native must not descend from its PID. No send-keys/paste/Native runs there.
+   This is test display machinery, not delivery fallback or product daemon.
+5. Only fresh known normal dialogs receive input. Development warning needs
+   exact displayed1local-development/2Exit choices; send1once and observe a fresh
+   transition. Unknown/alternate layouts get no guessed Enter/number retry.
+   MCP's separate three-choice approval selects THIS server, never all future
+   servers, and confirms only while the first choice remains selected. Preserve
+   normal native trust/auth/consent.
+6. Require actual Core owner/PID/birth/SID/endpoint and idle state. Public Core
+   message uses the same registered target as --from sender; require UNCERTAIN5
+   then actual MAIN. While held, require busy and DEFERRED3; release once, observe
+   fixed reply and idle. No message retry or terminal message payload.
+7. Normal /exit follows fresh actual echo. Read-only fixture hook plus raw-read
+   syscall trace record content-free SessionEnd/EOF/signal/child/parent ordering.
+   Capture cold synthetic native rows/isMeta/role/content, then actual manual Core
+   sync/export and native hashes before/after. No hypothetical codec change.
+
+Hook/trace timestamps are NOT receipt authority.0workers do not prove automatic
+cleanup; manual sync/forced fixture cleanup never becomes a finalizer pass.
+Normal exit alone is not TASK-027 acceptance. Direct cleanup remains open.
+
+## Preparation evidence
+
+- [19macOS fakes](observation-fakes-complete.log),
+  [19exact-image Linux fakes](observation-fake-linux-final/fakes.log),
+  [image report/removal/native0](observation-fake-linux-final/report.json).
+  Real Python PTY/current-screen replacement/different renderer TTY, verified TLS,
+  strict request limits, consent/no-retry, manifest/host refusal tested.
+- [Actual Python strace EOF events](observation-fake-linux-final/ordering.json)
+  retain mandatory positive child-loopback audit/egress-denial controls. No Claude.
+- [Ruff](observation-lint-final.log) passes. Initial renderer failure with a long
+  socket path remains in observation-fakes-initial.log; a short private socket
+  directory fixes it. Earlier cohorts remain separate.
+- Missing current product Linux installed-wheel check:
+  [2724pass/9nativeexcluded](correction-linux/full.log), branches85.345212%,
+  [removed/native0](correction-linux/linux-report.json). Coverage confirms actual
+  .venv/site-packages origin. Existing29distribution/190cleanwheel/95byte checks
+  were already complete; no unnecessary rebuild/package repeat.
+
+Reproduce from works with uv. Use fresh evidence directories for any replay:
+
+```sh
+uv run pytest ../probes/TASK-027/test_observation_preflight.py --no-cov -o addopts='' -q
+uv run python ../probes/TASK-027/run_observation.py --freeze
+```
+
+Freeze again only before review. Any changed input invalidates reviewed scope.
+**Proposed command AFTER original review and separate manager authorization:**
+
+```sh
+uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff --destination observation-native-result
+```
+
+NOT RUN. Always export partial evidence and remove the private container. Actual
+eligibility/compatibility/delivery/busy/isMeta/shutdown facts remain unproved until
+the separately scoped observation. No capability or acceptance claim is made.

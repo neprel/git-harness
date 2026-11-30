@@ -2,6 +2,53 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 exactOBSERVATION preflight PREPARED awaitingoriginalreview/newmanager
+ONEscope; doNOTexecuteNativeyet. probes/TASK-027/observation-preflight.md +manifest
+d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff freezes16inputs/
+95runtime files/wheel80d3c51/source837f819.1ordinaryexplicitoptinNativePTYTUI,
+1MAIN+<=1knownTITLEfixedreply/0workers0timers. Modelheld20s foractualCorebusy/
+DEFERRED/no secondMAIN; actualNativeisMeta/role/content/coldCoremanualsync compare;
+contentfreeSessionEnd/EOF/signals/parent-childexit ordering. No speculativecodec/
+pairing/store/autoflag. KnownautomaticdirectcleanupNOTimplemented, notacceptance.
+Driverusesseparatecat-onlyTmux OUTPUT renderer forFRESHcurrentframes (noNative
+in its pane/no sendkeys/paste), NativeownTTY+ancestry+absentTMUX/noendpoint asserted.
+Nativeinput onlynormalconsent +/exit; messagesonlyactualCoreChannels. Devconsent
+freshindexed1localdevelopment/2Exit ->1ONCE+freshtransition; unknownno retry.
+19Mac+19exactNativeimageLinuxFAKES pass (Nativeharness0), actualPythonPTYdifferent
+renderTTY/TLS/strictrequests/manifestguards/realstraceEOF. Fakescontainersremoved.
+MissingproductLinuxwheel837checks2724/9excluded/85.345212%/removednowdone;
+see correction-linux*. Product837unchanged/currentpkg95. RootLICENSE/AGENTS
+ownerchangesuntouched. NoClaude/native/modelexecution. Stageonlyownprobe files;
+neverpycache/reviewerprefixreports. NativecommandlistedpreflightisPROPOSEDNOTRUN.
+
+## Earlier preparation notes (historical)
+
+NEXT TASK027: manager authorizes PREPARATIONONLY of ONE finite ordinaryexplicit
+nativeTUI OBSERVATION aftersource837f819 PASS. Reviewer+manager nowchoose0workers/
+0timers,1channelMAINfixedreply/holdbusyCorecurrentDEFERRED/no secondMAIN; budget
+anysourceknown titleaux separately, normalTLSbootstrap/dummykey/consent only.
+ObserveactualisMeta/nativehistory/Corecomparison +contentfreeSessionEnd-hook/
+MCPchild/parentexit order. Directautomaticcleanup is NOTimplemented; do NOTclaim
+manualfixturecleanupasfinalization, no speculativepairing/store/daemon/codecfix/
+autoflag. Exactdrivers/fakes/wheel/hashmanifest/originalreviewbefore newmanager
+ONEexecution scope. NoNativeexecutionnow. Source inspections onlyUNSTARTEDimage.
+MissingLinux837 cohortnowPASS2724/9nativeexcluded/85.34521158%branch/installedwheel
+80d3c5; Python3.12.12/aarch64, image91efc293, containerremoved/native0. Driver/logs
+probes/TASK-027/correction-linux* needcommit/reportlinks. Nativepreflightdriver
+NOTcreatedyet. Boundedsourcehook/envelope inspectionreports untracked static-
+sessionend*/static-observation*/static-channel-envelope.json etc needrecord.
+Nativecallback Aht227818041 wraps<channel source=...>andisMeta:true; sourceNative
+shutdown214452650 drains cleanup(vut) BEFORESessionEndhooks but WHICHcleanup
+closesMCP notproved; don'tinferordering. UI devconsent source244062000 confirms
+WARNING: Loading development channels / I am using this for local development.
+NormalNativeonboarding from tests/native/claude/controller.py. Reuse existing
+OfflineProvider/Step/native_isolation and PythonPTY technique fromPi tests, no
+newframework. NeedactualplainPTY/noTMUXendpoint; noNativeCoreownedrun orfallback
+replay. Canonicalapi.anthropic.com TLS443 inprivateDocker viaephemeralCA/
+NODE_EXTRA_CA_CERTS; doNOTsuppressnormalrollout. NoNativeorhostaccounts touched.
+
+## Accepted source checkpoint (historical context)
+
 Original reviewer independently PASS exact837f819 sourcecomponent/P1P2 CLOSED.
 Task+probes/TASK-027/product-review/review.md updated byreviewer:78focused incl
 bothoriginalrepros/realqueuedpartialping,95Git/wheel/sdist bytes andchangedRuff.
