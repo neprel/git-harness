@@ -60,3 +60,27 @@ removed from runtime/test inputs; all product, test, fixture, controller,
 retention, parser and normative preparation sources remain hashed. Current453
 hashes/86Linux/import/removal PASS at b736a5c8. This does not relax input checks
 or alter the finite Native scope. Original manifest/report history is preserved.
+
+## Independent corrected preflight verdict — reviewer/1
+
+PASS exact373798f2 and manifest
+b736a5c8fcf13ab0b3fb55f69ba01b0b73f328c4376a87f1f0249e37a9e8b4d5 without
+required correction. R1 closed: current parentPID/fully_idletrue/no continuation
+are now checked with origin+exactID. Independent86focused tests/453hashes/
+Ruff check+format PASS; matching86Linux report read and actual QA container
+verified absent. Accepted product wheel pin unchanged; prior106source/package/
+actualfixture provenance component acceptance applies.
+
+Compared both manifests: only removed input is nonexecuted mutable component
+findings report; the only changed hashed input is admission_probe.py's three
+Stop checks. No code/test/fixture/parser/retention/normative-plan weakening.
+First failed preparation report preserved: AssertionError before any Docker
+command (commands0). Premature earlier Linux-pass note explicitly corrected.
+
+Old cc268daa/2014268a scope never activated. Manager refreshed exact373798f2/
+b736a5c8 conditional is recorded and activates ONE reviewed fresh import/
+receiving case directly. Same oneTUI/message1/Main1/priorpair/title1/discovery1/
+45-60-85/audit/checkedknownfiles/cleanup limits; no extra ack/retry/reference-only
+syntax replay/public CLI change. Return actual evidence to original reviewer.
+No actual native import/delivery/writer/lifecycle/fullTASK026 acceptance yet.
+ReviewerNative0.

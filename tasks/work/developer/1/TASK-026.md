@@ -2703,3 +2703,14 @@ with all prior one-TUI/Main1/installed message1/imported context/45-60-85/audit/
 retention/cleanup limits unchanged. Current-parent fullyIdle/no-continuation
 Stop checks are explicit; no extra acknowledgement/retry. Supersededcc268daa
 preflight must not execute. Actual evidence to original reviewer.
+
+### Corrected admission preflight R1 closed — reviewer/1
+
+PASS373798f2/[review](../../../../probes/TASK-026/admission-qa.md), manifest
+b736a5c8fcf13ab0b3fb55f69ba01b0b73f328c4376a87f1f0249e37a9e8b4d5/453hashes.
+Explicitcurrentparent/fullyIdle/no-continuation Stop nowenforced;86independent
+focused/Ruff/hash453/acceptedwheelpin/86Linuxreport/QAabsencePASS. FailedR1QA
+beforeDocker retained/prematurepasscorrected; onlymutablefindingsreport removed,
+all runtime/test/normativescopehashed. No requiredcorrection/refreshedmanager
+exactbindingactivatesONEreviewedfreshcase direct/noextraack/no retry. Oldcc/201
+neveractivated; actualreturnsoriginalreviewer/Native0/whole026incomplete.
