@@ -124,3 +124,25 @@ Same oneordinaryTUI/Main0..1/readonlyAPI1/1.5s64KiB/45-60-85/oldauxnegativecap,
 fresh own-server-error-result. No inferred TLS/CSRF/unsupported cause/newservice/
 protocol framework/retry. Original exactreview/newfinite scope before Native.
 Rootownerfiles/history unchanged;026incomplete/015held/018open.
+
+## Independent bounded native-error preflight accepted — reviewer/1
+
+PASSc2e3a84/manifest1a086f7b174df315522bd836e8b982f8c6a950a4abc6d57877dad89dd1e613ce.
+Independent15focused/Ruff check-format/170hashes/all166priorbindings PASS;
+preparation container independently absent, reviewerNative0. No required correction.
+
+Reviewed error extraction: JSON error:string, failing stderr/nonJSONstdout retained
+up to4096characters after actual environment credential-value replacements.
+Successful metadata values remain unexported. Generic protocol/address text is
+preserved. Explicit error text blocks success even at exit0, alongside prior
+refusal categories. Synthetic preface/EOF test text is not actual observed cause.
+
+Only diagnostics/result qualification and binding change. Current own endpoint/
+UUID/one readonly client/1.5s64KiB/controlledMain0..1/45-60-85/full audit/oldaux cap/
+cleanup limits remain. No CSRF precondition, token invention, alternate endpoint,
+protocol framework or native service added. Prior failure bytes remain unchanged.
+
+Manager conditional scope explicitly bindsc2e3a84/1a086f7b for ONE fresh
+own-server-error-result after this PASS without further acknowledgement. No retry;
+actual error and other run failures still need independent review. No full adapter
+acceptance,026incomplete/015held/018open/historycheckpoint preserved.

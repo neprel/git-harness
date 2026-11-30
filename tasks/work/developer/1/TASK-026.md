@@ -1796,3 +1796,13 @@ single TUI/Main0..1/one read-only native metadata call/current owner endpoint,
 error diagnostics change; actual credential values are redacted. No retry,
 additional API, new protocol/service or token requirement. No further manager
 acknowledgement after review PASS. Actual result returns to original reviewer.
+
+### Bounded native-error exact preflight accepted — reviewer/1
+
+PASSc2e3a84/manifest1a086f7b174df315522bd836e8b982f8c6a950a4abc6d57877dad89dd1e613ce;
+[review](../../../../probes/TASK-026/own-server-preparation.md).15focused/Ruff/
+170hashes/166priorbindingsPASS/QAabsent/Native0. Usefulerrorstring/failingstreams
+bounded4096/redactactualenvsecretVALUES, successfulmetadata remains shape/hash;
+error preventsAPIqualifier evenexit0/R1kept. Syntheticprotocoltest notactualcause.
+No scopeexpansion/correction; managerconditionalONEscope nowapplies directly/
+freshown-server-error-result/noextraack/no retry/originalactualreviewnext.
