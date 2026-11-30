@@ -1,5 +1,7 @@
 # Controlled first-use readback preparation
 
+Source snapshotcf4c332.
+
 PREPARATION ONLY. Manager/reviewer minimum controlled own-fresh-TUI experiment,
 not product safe-terminal attestation or a shared guard change. Source freezes
 [exact preflight](readback-preflight.md), readback_probe.py and14 focused tests.

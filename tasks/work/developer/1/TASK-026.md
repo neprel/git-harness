@@ -1008,3 +1008,5 @@ submission scope. Existing once/separateCR/MAIN/audit/cleanup unchanged, no prod
 terminalattestation/sharedguard change.14Mac+14privateLinux/Ruff/importPASS,
 Native0/nobinarycopy/prepcontainergone. Manifestdd399e47/143inputs/all140prior/
 66raw intact. Originalexactreview then managerseparateONEscope; noNativeyet.
+
+Readback preparation sourcecf4c332/manifestdd399e47...193258.
