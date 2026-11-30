@@ -40,3 +40,27 @@ interface_core_prepare.py and interface_core_package.py with uv run --locked.
 R1 is returned to the original reviewer, not self-closed. TASK-026 remains in
 work/incomplete; full native integration/lifecycle/import/recovery/reuse open.
 Root owner AGENTS/LICENSE edits remain untouched. No Native scope exists yet.
+
+## Independent corrected component review — reviewer/1
+
+PASS exact1742dd7a for the interface component checkpoint and R1 correction.
+The None-only exception preserves explicit mismatched-path rejection; storage
+uses validated original HOME/nativeID, not the later caller HOME. The actual
+registration->read_registration->native_session->probe/read regression passes,
+including empty-ID withdrawal. No common ownership/schema/capability change.
+
+Independent checks:86 focused product/preparation tests PASS, including the real
+Core bridge and explicit path mismatch; Ruff check/format PASS261files. Earlier
+independent full baseline2942PASS remains baseline, not corrected-run evidence.
+Read corrected full2943Mac/Linux reports and29installed-check result; verified
+all439manifest hashes (a48b643226d63ac08d6d69584e5b5b1f9a417b640cd7d8fb0867489b201d7fda),
+exact106current source bytes in both rebuilt artifacts and their recorded hashes,
+and independently imported extracted wheel/empty capabilities. Linux QA absent.
+Static pinned selection-descriptor reproduction matches committed proof exactly.
+
+The first focused15tests all passed, but the command exited1 because the global
+85%coverage rule applied to a subset; repeat --no-cov passed15/exit0. Broader
+86focused command also passed/exit0. No assertion failure or native execution.
+R1 is closed for this component checkpoint; original finding remains preserved.
+This does not accept wholeTASK026, native admission/import/lifecycle or writer.
+Task stays with original developer/reviewer; reviewerNative0.

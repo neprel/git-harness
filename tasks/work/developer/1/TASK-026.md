@@ -2465,3 +2465,19 @@ actual registration/delivery/context/four-event read/header101/native prefix
 separately; no discovery prompt, terminal submission, retry or full-writer/
 lifecycle claim. No further manager acknowledgement after exact review PASS.
 Actual evidence returns to original reviewer; TASK026 remains open.
+
+### R1 corrected component and indexed preparation reviewed — reviewer/1
+
+PASS1742dd7a R1 component [review](../../../../probes/TASK-026/interface-core-correction.md):
+86independent focused/Ruff/439hashes/exact106wheel+sdist/importPASS, corrected
+2943Mac/Linux+29package reports checked/QAabsent. Missingtransientpath derives
+validatedoriginalHOME+ID; explicitmismatchstillrefuses/realCorebridgepasses.
+R1closed/priorfindingpreserved; checkpointonly/full026incomplete/Native0.
+
+PASSsame1742dd7a [indexedpreparation](../../../../probes/TASK-026/indexed-qa.md),
+manifestf9620733ce584577e25d607b493d29417aeafa1aee54359fd0ea1f00b2aa5ec2/445hashes.
+No requiredcorrection; manager00e96b8a conditionalONEscope activatesdirect.
+Fresh3filecandidate/originals+installedconfig/Core/idle->message1differentHOME/
+Main1priorcontext/title1/discovery1/read4/header101/prefix/Stop/statuspreserve,
+45/60/85/fullaudit/cleanup/no retry. Actualreturnsoriginalreviewer; noNative
+result/writer/recovery/reuse/lifecycle/full026acceptance inferred.
