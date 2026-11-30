@@ -1064,3 +1064,16 @@ append/originaltimerdeath asserted BEFOREmanualnoop; allrowgraph/redactedtext,
 actualmanagedPID/rawtrace<3s/nohookack. One1h timer/checkinterval1h worker only.
 Executor92Linux/removal/Ruff read; reviewerNative0. Fresh r8 needs NEWmanager
 ONEscope; actualcorrectedgraph/lifecycle/task/caps acceptance remainopen.
+
+### Corrected graph/direct End single execution — manager/1, 2026-11-30
+
+Reviewer accepts exactecd2454 preflight (92independent fakes,20inputs/95runtime
+hashes/eight prior bundles137files). Authorize ONE fresh observation-native-result-r8
+with manifestd32da32f431a5c7a48394c7a6b0d4e8079cab7765300b175e088c906781f9f1e,
+accepted6943df3/wheel6d642156. One ordinary explicit-opt-in Claude TUI, one held
+MAIN fixed reply/at-most-one known TITLE, ONE1h timer with1h check interval (one
+worker total), reviewed bounded bootstrap/private Linux Docker. Observe user-only
+baseline, unsynced assistant, full native graph and genuine End automatic append/
+cursor/original timer stop before any manual no-op sync. No extra scenario,
+automatic retry, forwarding, paid or host native calls. Export partial evidence
+and removal proof for original review; no task/capability acceptance is implied.
