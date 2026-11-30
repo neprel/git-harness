@@ -1,6 +1,7 @@
 """Observed r7 channel USER shape in a reduced graph, not a full native capture."""
 
 import copy
+import hashlib
 import json
 from dataclasses import replace
 
@@ -302,3 +303,84 @@ def test_real_core_v2_unselected_channel_metadata_is_not_a_blanket_refusal(works
         == 0
     )
     assert store.snapshot() == after and path.read_bytes() == current
+
+
+def legacy_prefix_with_inactive_root(cwd):
+    ordinary = records(cwd)
+    ordinary[0]["isMeta"] = False
+    ordinary[0]["message"]["content"] = "ordinary prior context"
+    inactive = records(cwd)[0]
+    inactive.update(uuid="20000000-0000-4000-8000-000000000001", parentUuid=None)
+    prefix = raw([*ordinary, inactive])
+    portable = codec.decode(raw(ordinary), SID, cwd)
+    # Known prior-v2 cursor: non-meta assistant is the selected leaf; physical
+    # accounting still includes the following unrelated meta ROOT. This exact
+    # fixture also has an independent actual837-reader Core control in review.
+    cursor = replace(
+        portable.cursor,
+        format_version=codec._PREVIOUS_FORMAT,
+        record_count=3,
+        byte_offset=len(prefix),
+        prefix_sha256=hashlib.sha256(prefix).hexdigest(),
+        last_record_id=inactive["uuid"],
+        branch_head=ASSISTANT,
+    )
+    return prefix, portable.events, cursor
+
+
+def test_real_core_v2_checkpoint_inactive_root_noop_and_later_leaf_preserve_selection(
+    workspace, monkeypatch
+):
+    adapter, store, path, _ = core_source(workspace)
+    prefix, events, cursor = legacy_prefix_with_inactive_root(workspace.work)
+    path.write_bytes(prefix)
+    actual_read = adapter.read_history
+
+    def legacy_read(request):
+        observed = actual_read(replace(request, cursor=None))
+        return replace(
+            observed,
+            events=events,
+            cursor=cursor,
+            losses=(codec.LossCounter("claude.inactive_or_metadata_record", 1),),
+        )
+
+    monkeypatch.setattr(adapter, "read_history", legacy_read)
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 2
+    )
+    before = store.snapshot()
+    monkeypatch.setattr(adapter, "read_history", actual_read)
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
+    assert store.snapshot() == before
+    current = prefix + raw([{"type": "last-prompt", "leafUuid": ASSISTANT}])
+    path.write_bytes(current)
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
+    after = store.snapshot()
+    assert after.events == before.events and after.losses == before.losses
+    assert all(
+        checkpoint.cursor.format_version == codec._PREVIOUS_FORMAT
+        for checkpoint in after.sessions.values()
+    )
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
+    assert store.snapshot() == after and path.read_bytes() == current
+
+
+def test_v2_recursive_pending_prefix_keeps_original_selection_mode(tmp_path):
+    prefix, _, cursor = legacy_prefix_with_inactive_root(tmp_path)
+    pending = records(tmp_path)[0]
+    pending.update(uuid="20000000-0000-4000-8000-000000000002", parentUuid=ASSISTANT, isMeta=False)
+    pending["message"]["content"] = "ordinary pending child"
+    current = prefix + raw([pending, {"type": "last-prompt", "leafUuid": ASSISTANT}])
+    snapshot = codec.decode(current, SID, tmp_path, cursor)
+    assert not snapshot.events and snapshot.cursor == cursor

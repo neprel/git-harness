@@ -100,9 +100,9 @@ def _channel_user(record):
     )
 
 
-def _conversation(record):
+def _conversation(record, legacy=False):
     return record.get("type") in {"user", "assistant"} and (
-        record.get("isMeta") is not True or _channel_user(record)
+        record.get("isMeta") is not True or (not legacy and _channel_user(record))
     )
 
 
@@ -174,7 +174,7 @@ class _Decoded:
     omissions: tuple[tuple[int, str, int], ...]
 
 
-def _all(raw, native_id, cwd):
+def _all(raw, native_id, cwd, *, legacy=False):
     if not raw:
         return _Decoded((), (), (), None, ())
     if not raw.endswith(b"\n"):
@@ -210,7 +210,7 @@ def _all(raw, native_id, cwd):
                 raise HistoryConflict("Claude history reuses a record UUID")
             by_uuid[key] = index
             last_record = key
-        if _conversation(record):
+        if _conversation(record, legacy):
             if record.get("isSidechain") is True:
                 continue
             if not isinstance(record.get("message"), dict) or "uuid" not in record:
@@ -266,7 +266,7 @@ def _all(raw, native_id, cwd):
         boundary = min(deferred)
         if boundary <= max(by_uuid[node] for node in path):
             raise HistoryConflict("Claude pending branch has no stable physical prefix")
-        stable = _all(b"".join(lines[:boundary]), native_id, cwd)
+        stable = _all(b"".join(lines[:boundary]), native_id, cwd, legacy=legacy)
         if stable.graph != tuple(path):
             raise HistoryConflict("Claude branch selection is not durable in the stable prefix")
         return stable
@@ -305,7 +305,7 @@ def _all(raw, native_id, cwd):
             if metadata.get("preservedSegment"):
                 raise HistoryConflict("Claude preserved-segment compaction is not supported")
             continue
-        if not _conversation(record):
+        if not _conversation(record, legacy):
             loss(index, "claude.native_metadata")
             continue
         message = record["message"]
@@ -424,7 +424,9 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
     session_id(native_id)
     if not raw or not cwd.is_absolute():
         raise HistoryConflict("Claude history is empty or launch directory is relative")
-    current = _all(raw, native_id, cwd)
+    # A v2 checkpoint fixes historical selection as well as cursor lineage.
+    legacy = cursor is not None and cursor.format_version == _PREVIOUS_FORMAT
+    current = _all(raw, native_id, cwd, legacy=legacy)
     start = 0
     output_format = FORMAT
     previous = _Decoded((), (), (), None, ())
@@ -455,7 +457,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
             ):
                 raise HistoryConflict("Claude graph-v2 cursor cannot adopt channel user history")
             output_format = _PREVIOUS_FORMAT
-        previous = _all(prefix, native_id, cwd)
+        previous = _all(prefix, native_id, cwd, legacy=legacy)
         if (
             cursor.branch_head != (previous.graph[-1] if previous.graph else None)
             or cursor.last_record_id != previous.last_record
