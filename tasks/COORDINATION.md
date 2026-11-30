@@ -96,6 +96,16 @@ compatibility scope blocker is resolved; reviewed final source goes to original
 reviewer for whole TASK-027 acceptance. No further migration/common lineage work
 or native replay. TASK-015 becomes eligible only after027 is in done/.
 
+## Active resume — 2026-11-30
+
+Owner directs continuation. TASK-026 resumes with a small zero-model native UI
+investigation to learn Terms navigation, not another speculative source-binding
+search. Manager583e9c5 authorizes preparation of finite experimental navigation
+on the known fresh form; reviewer checks exact bounded script before one scoped
+execution. No model/API/send/account/egress or product guard changes. Earlier
+source-only/no experimental keys restrictions are superseded for this probe;
+all route work remains held until Antigravity acceptance.
+
 ## Current work
 
 TASK-027 is independently accepted75fd6ad (links8b298a4), source9878de3,

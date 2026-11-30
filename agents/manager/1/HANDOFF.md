@@ -1,5 +1,16 @@
 # Git Harness manager handoff
 
+## Current resume — 2026-11-30
+
+Owner says continue after stop. TASK026 blocked on test Terms navigation, not
+proved lack of native API. Latestmanager583e9c5 removes the overrestrictive demand
+to prove every harmless diagnostic key before experiment: prepare one finite
+zero-model disposable UI investigation (Right/Tab/observed Confirm group, at most
+one known benign Theme/Terms revisit), public control/footer/style snapshots.
+Exact bounded preflight reviewer then manager scope before native execution.
+No API/send/prompt/account/tool approval/egress/product guard relaxation. Stop
+source/widget archaeology, resume implementation of the small probe. Routesheld.
+
 ## Latest priority — Antigravity first, 2026-11-30
 
 Owner explicitly directs implementing Antigravity before route runs. Reviewed
