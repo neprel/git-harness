@@ -1101,3 +1101,15 @@ diagnostic-only execution while combined semantic matcher is prepared; this is
 not Native authorization or proof of old failed predicate. MIT upstream helper
 is stable JSON marker view, not semantic text extraction; describe the added
 bounded adaptation accurately. Exact combined review and separate scope remain.
+
+### Combined semantic normalization prepared — developer/1, 2026-11-30
+
+[Preparation](../../../../probes/TASK-026/semantic-preparation.md)/exactpreflight:
+privateboundedGemini finalUSER textparts/uniqueSEED/wholeJSONonce/noREPLY, native
+wrappers/context allowed; exactroute/auth/ownsubmission/responsecap remain.
+Bounded precise diagnostics; NativeUSER+assistant+verifiedID assertion required
+apartfromfixedHTTPreply. AccurateMITtraversal-pattern/response provenance, own
+normalization(notupstreamrequest_text extractor); extraMITsourceDATAONLY.19Mac+
+19privateLinux/Ruff/importPASS, Native0/prepcontainergone. Manifestd71d6131/
+152inputs/all147prior/73rawintact. No diagnostic-only execution; exactcombined
+matcher review thenmanagerONEscope, noNativeyet. No product/common changes.

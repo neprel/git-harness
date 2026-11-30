@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT combined semantic Gemini PREPARATION — 2026-11-30
+
+Manager78bc538/followup requirecombine diagnostics+semanticlastUSERtext bound,
+NOdiagnostic-onlyNative. semantic_fixture/probe/preflight/preparation ready:
+contents1..8/parts1..64/standardroles-text; uniqueSEEDinfinalUSER/wholeJSONonce/
+noREPLY, nativewrappers/contextallowed. Exactroute-auth/ownsubmittedinput/caps
+unchanged. Precisecontent-freefailurediagnostics. AdditionalnativeUSER+assistant/
+verifiedID required beforecontroller0 canyieldcapsule0; fixedreplyaloneinsufficient.
+19Mac+19privateLinux/Ruff/importPASS/Native0/nobinarycopy/prepcontainergone.
+Manifestd71d6131...945748/152inputs retains147prior+new4+MITtraversalsourcedata1;
+73raw/rootownerfiles intact. Accurateownextractor vsupstreamJSONserialization.
+Needoriginalexactcombinedreview thenmanagerONEscope/freshsemantic-result; NO
+currentNative/retry. OldMainrejectcauseunknown.026incomplete/015held/018open.
+
 ## CURRENT Main request DIAGNOSTIC PREPARATION — 2026-11-30
 
 Per managerrequest addboundedcontent-free rejectionstage/reason/structure/seed
