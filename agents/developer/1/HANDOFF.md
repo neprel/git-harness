@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT actual public-button FAILED — 2026-11-30
+
+ONE5eebcde9 consumed: button-result/6raw+hashes/reportterms.json, button-results.md.
+Functional1/auditPASS/offlinereplayPASS; TUI49/birth...7046.77/themeEnter+ONE Down.
+Actualpublicrow `  >  Previous       [Done]` length26/SHAa865...6aa0f resolvesold
+unknownlabel; NOTSave&Continue. Samecheckeddata/currentConfirmhint; NOEnter/seed/
+provider/hookID/API/historycollector (notDBabsence). Stagewaiting45s/forced-9/
+export0/rm0/absenceverified. NoNative/retry. Nextsourceonly minimalexactobserved
+Previous+[Done] row recognition, sameheader/checkedsolefocus/Confirm/PID/oldinput
+protections; reversedbrackets/extrabutton/unknown refuse. ActualDoneeffectunproved.
+Needoriginalactualreview thennewexactpreflight/managerfinite scope beforeNative.
+Alloldraw/source preserved/ownerLICENSE-AGENTS unchanged/026incomplete/015wait/
+018open/no repeatedbootstrap.
+
 ## CURRENT minimal public-button PREPARATION — 2026-11-30
 
 button_probe smallhelper/capsulewrapper/preflight/preparation prepared permanager.

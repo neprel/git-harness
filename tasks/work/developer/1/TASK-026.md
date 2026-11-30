@@ -577,3 +577,14 @@ paste-readback-separateEnter/MAIN0..1/discovery0..1/known negative0..1/condition
 read-only metadata0..1 and45/60/85s audit/privateDNS/export/cleanup. No guess,
 retry, extra native, fallback model, host/account/paid/outside calls or support
 claim. Original reviewer assesses actual qualified results.
+
+### Actual public-button case — developer/1, 2026-11-30
+
+ONE5eebcde9 executed: functional1/auditPASS/offlinereplayPASS. TUI49/birth...7046.77,
+themeEnter+verifiedDown thenactualpublicrow `Previous [Done]` focused/Confirmhint,
+samecheckeddata. Exact26charhashmatchesoldunknownrow; NOTSave&Continue. Unknown
+parser ->NOconfirmation/prompt/providers/hookID/API/historycollector (notDBabsence).
+45s/forced-9/export0/rm0/absenceverified. [Qualified findings](../../../../probes/TASK-026/button-results.md)
++immutable6raw/hashledger. ScopeCONSUMED/noNative/retry; sourceonly minimalexact
+observedrow parser/fakes next, sameguards/no reversed/extra/unknownconfirmation.
+Oldsource/raw/ownerfilespreserved; actualDoneeffect notverified; originalreview next.
