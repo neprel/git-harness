@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT observed HTTP counterpart SOURCE READY — 2026-11-30
+
+Managerdirects ONE currentownCLI separatelyloggedHTTP check after nativeplaintext
+transport68dc35a qualified61e2d18. own_server_hook selects exactHTTPline/endanchor,
+notHTTPS(gRPC), samePIDbirth/exe/cwd/ownedloopback; recordsreported_transportHTTP.
+16Mac+16Linux/Ruff/170hash+166prior PASS/QAremoved/Native0. Manifestown-server-http
+ df90d248c490233b6ebb7787b964f776b44b3e8a154cf2fc9bee92f6d283a695,
+freshown-server-http-result; needoriginalexactreview thenmanagerfiniteONEscope.
+SameoneordinaryTUI/Main0..1/actualSessionStartUUID/readonlyAPI1/1.5s64KiB/45-60-85/
+error4096/oldauxcap/fullnetwork/cleanup. No prerequisiteh2cproof/portsequence/new
+TLSclient/bridge/service/sidecar/retry/broadreverse. Priorbbf000a qualified2b0d653
+serverprefaceEOF/overall1/auditPASS preserved.026incomplete/015held/018open/history/
+rootLICENSE-AGENTS preserved; noNativecurrentauthority.
+
 ## CURRENT concrete transport mismatch source evidence — 2026-11-30
 
 ExistingAPIwindow resolves WithTransportCredentials option to insecureTC interface

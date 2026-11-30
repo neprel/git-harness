@@ -1,4 +1,4 @@
-# Current ordinary CLI service: one native metadata read
+# Current ordinary CLI HTTP counterpart: one native metadata read
 
 Preparation only; manager's minimum own-server direction, with actuala80d8a6/
 7c83d87 and source assessment c030f98/919deb1 limits preserved. No sidecar variant,
@@ -22,7 +22,7 @@ Stop is not process End. No registration/delivery capability is advertised.
 
 Read only the single fresh ordinary log under this private profile, <=64KiB.
 Require its reported language-server PID equals saved live owner, localhost host
-and exactly one HTTPS(gRPC) port. Check current same exe/cwd/PIDbirth and its
+and exactly one separately reported HTTP port. Check current same exe/cwd/PIDbirth and its
 loopback LISTEN on exactly that port, then recheck birth. These are observed
 current values; no stale port, log-latest selection, address/protocol guessing or
 separate listener inventory. No raw log/secret value is exported by the hook.
@@ -31,7 +31,10 @@ Invoke SAME pinned executable `agentapi get-conversation-metadata ACTUAL_UUID`
 ONCE, with ANTIGRAVITY_LS_ADDRESS set only in that child environment to the
 current observed localhost:port. Preserve actually supplied native context.
 Do not require nonempty CSRF and do not invent one if absent. Let Native produce
-its normal metadata or refusal. This child is read-only, not another interactive
+its normal metadata or refusal. Pinned agentapi uses insecure/plaintext gRPC credentials (68dc35a/61e2d18),
+whereas prior HTTPS(gRPC) attempt returned server-preface EOF. Manager directs
+this ONE observed HTTP-counterpart check; no prerequisite claim of h2c/method
+support, no alternating port sequence or custom TLS transport. This child is read-only, not another interactive
 agent/TUI or model. Reuse existing1.5s/64KiB pipe/owned process-group cleanup and
 exclusive metadata-attempt file; never repeat the read after timeout/refusal.
 Retain origin/UUID/port/ownership facts, exit/timeout/length/hash/JSONshape and
@@ -62,16 +65,16 @@ API attempt count/native-turns qualification; exit1 if API refused (including co
 missing or controller failed, even when other observations pass. Public acceptance
 remainsfalse. Success0 would still prove only this metadata diagnostic.
 
-Fresh own-server-error-result: network.trace/terms.json/capsule.json/hook-*.json and
+Fresh own-server-http-result: network.trace/terms.json/capsule.json/hook-*.json and
 outerdriver/stdout/stderr, separate hashledger. No Native profile/DB/raw logs or
 metadata/token export. No extra help/version/debug binary invocation.
 
 ## Exact preflight and preparation
 
 own_server_hook.py/own_server_probe.py/test_own_server_preparation.py plus this
-preflight bind in own-server-error-manifest.json; all166 preceding frozen source inputs
-kept, including MIT provenance/private history source.15focused checks cover
-current ownedport withoutCSRF, wrongPID/birth/host/port and multiplelogs refusal,
+preflight bind in own-server-http-manifest.json; all166 preceding frozen source inputs
+kept, including MIT provenance/private history source.16focused checks cover
+current ownedHTTPport withoutCSRF, separateHTTPSport refusal, wrongPID/birth/host/port and multiplelogs refusal,
 actual boundedclient command/env/noinventedtoken/private response shape/one-call
 exclusive marker, SessionStart-only invocation and actual capsule preserving
 APIrefusal/controllerfailure, including nativeexit0 with collected explicit

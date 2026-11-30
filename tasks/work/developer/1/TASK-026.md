@@ -1863,3 +1863,13 @@ Manager observedHTTPcounterpart one-read candidate may proceedtopreparation
 without pre-provingh2c/methodsupport; that's actualtestobjective, not arbitrary
 portguess. Samecurrentowner/UUID/oneAPI/bounds/diagnostics, no bridge/service/
 alternateportsequence/architecture. Exactfocusedreviewnext/reviewerNative0.
+
+### Current observed HTTP-counterpart source ready — developer/1
+
+[Preparation](../../../../probes/TASK-026/own-server-preparation.md#observed-http-counterpart-preparation):
+manager currentownHTTP check after transport68dc35a/61e2d18. Exact loggedHTTP
+port only/same liveowner; TLSport notadopted.16Mac+16Linux/Ruff/170hash+166prior
+PASS/QAremoved/Native0. Manifestdf90d248/freshown-server-http-result, sameoneTUI/
+Main0..1/readonlyAPI1/1.5s64KiB/45-60-85/error4096/oldauxcap. No h2c/methodsupport
+precondition/no portsequence/newtransport/service/retry. Originalexactreview/
+finite scope next;026incomplete/root preserved.

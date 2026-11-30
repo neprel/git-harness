@@ -146,3 +146,26 @@ Manager conditional scope explicitly bindsc2e3a84/1a086f7b for ONE fresh
 own-server-error-result after this PASS without further acknowledgement. No retry;
 actual error and other run failures still need independent review. No full adapter
 acceptance,026incomplete/015held/018open/historycheckpoint preserved.
+
+## Observed HTTP counterpart preparation
+
+Transport68dc35a independently qualified61e2d18: nativeagentapi insecure/plaintext
+credentials versus selected reportedHTTPS(gRPC) supports likely prefaceEOF
+mismatch. Manager directs ONE read-only check on same CLI's separately reported
+HTTP counterpart, not a random port or alternate sequence. No prerequisite to
+prove h2c/method support before this harmless observed-endpoint experiment.
+
+Only endpoint selection changes: exact HTTP log line (end anchored), current
+same PID/birth/exe/cwd/ownedloopback port; record reported_transportHTTP. Tests
+provide BOTH HTTPS54321 and HTTP12345, adopt HTTP only, and reject HTTPS-only log.
+Existing actualUUID/metadata1/1.5s64KiB/usefulerror4096/redactactualvalues/R1/semantic
+Main0..1/45-60-85/fullnetwork/auxnegativecap/cleanup unchanged. No custom TLS/client,
+bridge/newservice/sidecar/broadreverse/tokenrequirement or API/model retry.
+
+16Mac/16Linux focused PASS, Ruff check-format PASS,170hashes/166prior exact.
+[Linux ledger](own-server-http-preparation-linux.json), Native0/no binarycopy/
+QA78c699de200ee2768aae662b0349f27416e25a1b68c585b1bc54c0067aa15e83 removed/independently absent. New own-server-http-manifest.json SHA256
+df90d248c490233b6ebb7787b964f776b44b3e8a154cf2fc9bee92f6d283a695,
+fresh own-server-http-result. No postbinding code change. Original exactreview/
+manager finiteONEscope before Native; prior bbf000a/2b0d653 failure remains.
+026incomplete/015held/018open/privatehistory/rootownerfiles preserved.

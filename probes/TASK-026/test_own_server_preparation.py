@@ -31,7 +31,8 @@ def endpoint_fixture(hook, monkeypatch, *, birth=5, listener=12345, pid=100, hos
     text = (
         f"I server.go:2812] Starting language server process with pid {pid}\n"
         f"I server.go:1332] Language server will attempt to listen on host {host}\n"
-        "I server.go:1347] Language server listening on random port at 12345 for HTTPS (gRPC)\n"
+        "I server.go:1347] Language server listening on random port at 54321 for HTTPS (gRPC)\n"
+        "I server.go:1355] Language server listening on random port at 12345 for HTTP\n"
     )
     (directory / "cli-20261130_test.log").write_text(text)
     native = SimpleNamespace(
@@ -59,6 +60,7 @@ def test_exact_current_native_report_plus_owned_listener_without_csrf(hook, monk
         "birth": 5,
         "port": 12345,
         "native_log_and_listener_verified": True,
+        "reported_transport": "HTTP",
     }
 
 
@@ -160,7 +162,7 @@ def test_capsule_retains_native_refusal_and_controller_failure(
     monkeypatch.setattr(probe, "guard", lambda: None)
     monkeypatch.setattr(probe.resource, "setrlimit", lambda *a: None)
     monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
-    (tmp_path / "own-server-error-manifest.json").write_text(json.dumps({"inputs": {}}))
+    (tmp_path / "own-server-http-manifest.json").write_text(json.dumps({"inputs": {}}))
     calls = []
 
     def audited(argv, **kwargs):
@@ -215,3 +217,15 @@ def test_error_text_keeps_protocol_reason_but_redacts_actual_credentials(hook):
         hook.error_text(b'{"error":"native refusal"}', {}, stdout=True, failed=False)
         == "native refusal"
     )
+
+
+def test_reported_https_port_is_not_adopted_as_http_counterpart(hook, monkeypatch):
+    directory = endpoint_fixture(hook, monkeypatch)
+    path = directory / "cli-20261130_test.log"
+    path.write_text(
+        path.read_text().replace(
+            "I server.go:1355] Language server listening on random port at 12345 for HTTP\n", ""
+        )
+    )
+    with pytest.raises(ValueError):
+        hook.logged_endpoint()

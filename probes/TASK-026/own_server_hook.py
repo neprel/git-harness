@@ -77,9 +77,7 @@ def logged_endpoint():
     text = raw.decode(errors="replace")
     pids = re.findall(r"Starting language server process with pid (\d+)(?:\n|$)", text)
     hosts = re.findall(r"Language server will attempt to listen on host ([^\n]+)", text)
-    ports = re.findall(
-        r"Language server listening on random port at (\d+) for HTTPS \(gRPC\)", text
-    )
+    ports = re.findall(r"Language server listening on random port at (\d+) for HTTP(?:\n|$)", text)
     if pids != [str(native.pid)] or hosts != ["localhost"] or len(ports) != 1:
         raise ValueError("exact current native endpoint report required")
     port = int(ports[0])
@@ -97,6 +95,7 @@ def logged_endpoint():
         "birth": owner["birth"],
         "port": port,
         "native_log_and_listener_verified": True,
+        "reported_transport": "HTTP",
     }
 
 
