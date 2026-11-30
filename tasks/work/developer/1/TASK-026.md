@@ -1260,3 +1260,15 @@ validation/sharedcron counterevidence to App-only assumption. Simplest enabled
 native sidecar config was not tested by hooks-only cases; assess that lead before
 further backend archaeology. Remotecontrol is documented activeTUI tunnel/account
 workflow, not verified localagentapi. No Native scope/whole026acceptance.
+
+### Normal enabled native-sidecar startup prepared — developer/1, 2026-11-30
+
+[Preparation](../../../../probes/TASK-026/sidecar-preparation.md)/exactpreflight:
+documented global sidecarcommand/args/restartnever AND globalconfigenabledtrue,
+no projectId. ExistingprivateTUI/consent/renderer/isolation,12s/modelAPI0/no hooks/
+paste/seed/EOF; one-shot native-managed marker redactedenv/PATH/parent-origin and
+optional providedcontext ownership. Startup distinction from usableAPI explicit.
+12Mac+12privateLinux/Ruff/importPASS, Native0/nobinarycopy/prepcontainergone.
+Manifest33388947/162inputs/all158priorbindings/historycode/rootownerfiles intact.
+Exactfocused originalreview thenmanagerONEscope/freshsidecar-result; noNativeyet.
+No newservice/framework/controlintegration or fullcohort replay.

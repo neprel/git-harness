@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT normal enabled sidecar STARTUP PREPARATION — 2026-11-30
+
+Ownerdocsrecheck2dddd0b/reviewer agrees simplestnormalsetup. sidecar_probe/marker/
+preflight/preparation ready: global sidecars/ID/sidecar.json command+args with
+restartnever AND config.json sidecars.ID.enabled=true/no projectId. One12sordinary
+privateTUI, existingconsent/renderer/isolation; Main/API0/no hook/paste/seed/EOF/
+historycollector. Native-managedone-shotmarker recordsredactedenv/PATH/verified
+parentorigin/optionalprovidedloopbackownership, no secrets orAPI. Startupnotcontrol
+proof.12Mac+12Linux/Ruff/importPASS/Native0/nobinarycopy/prepcontainergone.
+Manifest33388947...d6c410/162inputs retains158prior/historydeb77bb/ownerfiles.
+Needoriginalexactfocusedreview thenmanagerONEscope/freshsidecar-result; NOcurrent
+Native/newservice/framework/controlreverseengineering/ownerpermissionwait.
+026incomplete/015held/018open.
+
 ## CURRENT owner normal-configuration docs recheck — 2026-11-30
 
 Manager/owner prioritize simplest documented native sidecar setup before further
