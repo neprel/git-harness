@@ -54,6 +54,11 @@ def test_selection_matches_observed_15_schema_and_pinned_summary_subset(tmp_path
     entry = wire.fields(wire.one(wire.fields(cache), 1, 2))
     assert wire.one(entry, 1, 2).decode() == SID
     summary = wire.fields(wire.one(entry, 2, 2))
+    # Native rewrites SQL preview from summary1 and title from annotations15.title.
+    # Distinct values catch the old reversal hidden by the equal-title reference.
+    assert wire.one(summary, 1, 2).decode() == row[2] == "Привет\nλ🙂"
+    annotations = wire.fields(wire.one(summary, 15, 2))
+    assert wire.one(annotations, 1, 2).decode() == row[1] == "Imported conversation"
     assert wire.one(summary, 4, 2).decode() == TRAJECTORY
     assert wire.one(summary, 5, 0) == 1
     reference = json.loads(

@@ -66,7 +66,7 @@ def render(data, native_id, trajectory_id, cwd, timestamp):
     # Native1.5.20's actual CLI summary omits source20 (default0). This differs
     # from trajectory_meta.source=CLI17; do not copy that value into the summary.
     summary = (
-        text_field(1, title)
+        text_field(1, preview)
         + integer_field(2, snapshot.cursor.record_count)
         + bytes_field(3, instant)
         + text_field(4, trajectory_id)
@@ -74,7 +74,7 @@ def render(data, native_id, trajectory_id, cwd, timestamp):
         + bytes_field(7, instant)
         + bytes_field(9, text_field(1, uri))
         + bytes_field(10, instant)
-        + bytes_field(15, text_field(1, preview))
+        + bytes_field(15, text_field(1, title))
         + integer_field(16, last)
         + bytes_field(17, root)
         + integer_field(22, 4)

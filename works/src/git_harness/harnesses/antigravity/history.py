@@ -330,6 +330,9 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
         db.execute("INSERT INTO trajectory_meta VALUES(?,?,4,17)", (trajectory_id, native_id))
         db.executemany("INSERT INTO steps VALUES(?,?,?,?,?,?,?,?,?,?,?)", rows)
         db.execute("INSERT INTO trajectory_metadata_blob VALUES('main',?)", (root_metadata,))
+        # Native 1.5.20 rejects existing version-zero databases as uninitialized.
+        # This fresh database uses its captured schema version; readers stay unchanged.
+        db.execute("PRAGMA user_version=1")
         db.commit()
         data = db.serialize()
     if len(data) > MAX_DATABASE:

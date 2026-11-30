@@ -54,6 +54,8 @@ def test_candidate_matches_captured_native_column_layout_and_ordered_text():
     raw = candidate()
     with sqlite3.connect(":memory:") as db:
         db.deserialize(raw)
+        # Existing Native .db loading refuses version zero before reading steps.
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 1
         for name, columns in fixture["tables"].items():
             assert [list(row) for row in db.execute(f'PRAGMA table_info("{name}")')] == columns
     snapshot = history.decode(raw, SID)
@@ -62,6 +64,15 @@ def test_candidate_matches_captured_native_column_layout_and_ordered_text():
     ]
     # This is a reconstructed fixture, not a claim to have retained original DB bytes.
     assert "not raw native database bytes" in fixture["provenance"]["kind"]
+
+
+def test_version_initialization_does_not_reject_previously_readable_histories():
+    original = candidate()
+    previous = edited(original, "PRAGMA user_version=0")
+    before, after = history.decode(previous, SID), history.decode(original, SID)
+    assert before.events == after.events
+    assert before.cursor == after.cursor
+    assert history.decode(original, SID, before.cursor).events == ()
 
 
 def test_candidate_is_deterministic_and_repeated_unicode_messages_keep_distinct_identity():
