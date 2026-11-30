@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT actual enabled sidecar MARKER ABSENT — 2026-11-30
+
+ONE33388947 consumed: sidecar-result6raw+hashledger/sidecar-results.md. Overall1/
+fullauditPASS738745bytes/offlinereplayPASS. Native49/birth...6913.87 knownnormal
+consent->emptycomposer[2,8], model/API/allprovider0/nohooks/seed/EOF. Sourcewrites
+bothdocumentedglobalfiles/enabledtrue beforeNative; NOsidecar-startmarkerexported.
+NOTproofCLIsidecarsabsent/launcherneverstarted: actualconfigread/globalroot/XDG
+overrides effect orcommandfailurelogs NOTretained.12s/forced-9/export0/rm0/absence
+verified/15.683947s/no normalEnd. Needoriginalactualreview/manager minimalnormal
+config-discovery/errorwitness decision; NOcurrentNative/retry/newservice/framework.
+Historydeb77bb/1e4d7fb androotownerfiles intact.026incomplete/015held/018open.
+
 ## CURRENT normal enabled sidecar STARTUP PREPARATION — 2026-11-30
 
 Ownerdocsrecheck2dddd0b/reviewer agrees simplestnormalsetup. sidecar_probe/marker/

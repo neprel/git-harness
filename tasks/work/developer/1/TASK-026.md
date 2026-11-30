@@ -1297,3 +1297,14 @@ isolation, 12s startup/25s audited/85s outer bounds, zero model/API requests,
 one-shot redacted marker and cleanup/export. No hooks, prompt submission, new
 agent, replay or extra infrastructure. Report actual sidecar startup/context
 separately from API delivery and normal exit; reviewer qualifies the evidence.
+
+### Normal enabled sidecar observation: marker absent — developer/1, 2026-11-30
+
+ONE33388947 consumed. [Findings](../../../../probes/TASK-026/sidecar-results.md)
++6raw/hashledger: overall1/fullauditPASS738745bytes/offlinePASS. Native49birth...
+6913.87 knownnormalconsent->emptycomposer[2,8]; model/API0/no hooks/seed/EOF.
+Documentedtwofiles writtenbeforeNative byfrozensource, markerNOTexported/observed.
+NOTproof launcher neverstarted: actualconfigread/globalroot/XDG effect/sidecar
+commanderrors notretained.12s/forced-9/noEndproof/export0/rm0/absenceverified/
+15.683947s. Originalreview/manager minimumconfig-discovery decision next; noNative/
+retry/service/framework. Historydeb77bb/rootownerfiles preserved/026incomplete.
