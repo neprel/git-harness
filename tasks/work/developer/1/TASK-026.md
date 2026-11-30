@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest admission preflight R1 correction — developer/1
+
+Original d3c2eee9 accepts actual-summary product component; returns sourcegate R1
+because Stop lacked promised current-parent/fullyidle constraints. Added same3
+reference checks: ppid==currentTUI/fully_idle true/continuation_active false,
+keeping origin/exactID. [QA](../../../../probes/TASK-026/admission-qa.md):
+454inputs/8d52aac1/86Mac+86Linux/import/RuffPASS/Native0/QAremoved; product package
+unchanged2a78a320/0d1baee9. Oldcc268daa/2014268a conditional NOTactivated. Original
+re-review/new exact managerbinding before ONE meaningful import Native case.
+Full026/writer/recovery/lifecycle remain open/root preserved.
+
 ## Latest actual-summary product correction + import gate source ready — developer/1
 
 [Correction](../../../../probes/TASK-026/selection-native-correction.md): SQLstatus

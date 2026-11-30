@@ -1,7 +1,7 @@
 # Corrected native-summary import gate source QA — no Native
 
 Frozen454inputs admission-manifest.json SHA256
-2014268af754a9fd76f9f6b41f302ce3d0f7389041146b1b026bf790063aaa7d.
+8d52aac1086be1766fdb7df72fa194475776cc22d2524b816f711852e6504802.
 See selection-native-correction.md and admission-preparation.md.
 
 86focused Mac/86Linux ARM tests PASS: codecs/client/receipt/fresh publication,
@@ -41,3 +41,12 @@ corrected exact binding. No product interface/requirement/new framework change.
 Original developer notified; manager conditionala4ea64db has NOT activated.
 Independent86tests/454committedhashes/Ruff/106packagebytes/QAabsence pass but do
 not close this source mismatch. No Native executed by reviewer.
+
+Original reviewer d3c2eee9 accepts the cc268daa summary component but returns
+preflight R1: promised Stop matching was weaker than the document. Successor
+source now requires actual current TUI parent PID, fully_idle is True and
+continuation_active is False, in addition to origin and exact ID. These are the
+same reference checks, not a protocol or product change. Both86focused Mac/Linux
+and controller import rerun PASS/QA removed. Old cc268daa/2014268a conditional
+never activated; successor exact source/manifest needs original review and a
+refreshed manager binding before Native.

@@ -340,6 +340,9 @@ def controller():
                                     row
                                     for row in stops
                                     if row.get("origin_verified")
+                                    and row.get("ppid") == view.pid
+                                    and row.get("fully_idle") is True
+                                    and row.get("continuation_active") is False
                                     and row.get("conversation_id") == send_state["native_id"]
                                 ]
                             )

@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT admission R1 corrected SOURCE READY — 2026-11-30
+
+Originald3c2eee9 productsummarycomponentPASS cc268daa, gateR1 requirespromised
+sameparentfullyidleStop. Correctedadmission_probe addsppid==view.pid,fully_idle
+True,continuation_activeFalse withorigin/exactID (sameasreference).
+Manifest8d52aac1086be1766fdb7df72fa194475776cc22d2524b816f711852e6504802/
+454inputs/86Mac+86Linux/Ruff/importPASS/Native0/QAremoved. Productpackageunchanged
+accepted2a78a320/0d1baee9/exact106sources/29installedchecks. Oldcc268daa/2014268a
+conditional NOTactivated. Originalsuccessorsource review+newexact managerbinding
+next; no currentNative. ONEnewfreshadmission-result onlyafterboth, notsyntax-only
+reference replay. Nativecurrentordinaryresume/Core144/WAL2knownactual; fullimport/
+writer/recovery/lifecycle/026open/015held/018open/rootpreserved.
+
 ## CURRENT actual-summary product correction / fresh import gate SOURCE READY — 2026-11-30
 
 ProductselectionSQLstatus='CASCADE_RUN_STATUS_IDLE'/source='' and proto20OMITTED
