@@ -3408,3 +3408,15 @@ hiddenloss1; ordered imported context+Unicode/newreply/Main1/currentfullyIdleSto
 Raw acceptancefalse and all old failures preserved. ReviewerNative0. Narrowcase
 accepted; full026/publicwriter/recovery/reuse/lifecycle remainopen, capabilities
 empty. Continue remaining implementation under9b39973a/no duplicate bindingwait.
+
+
+### Writer/Core source correction R1 — reviewer/1
+
+Exactfc8f0b51 [review](../../../../probes/TASK-026/writer-review.md): P2storage.read
+skips original owner proof checks after stablecontextsplit. Independent synthetic
+reproducer: runtime.context rejects lost ownerproof; same owner-bearing read
+returns2events+projection. Restore existing checks when owner supplied; preserve
+ownerless savedreads/recovery/filealias/no commoninterface expansion.37focused/
+Ruff/format PASS;3016full+exactCIfixture corrected1PASS/89.82%; reviewerNative0.
+Originaldeveloper corrects/returns to reviewer/1. Previous receiving456af888
+accepted separately; full026 remainsopen. FinalLinux/package evidence pending.

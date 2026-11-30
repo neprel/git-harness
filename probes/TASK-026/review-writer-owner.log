@@ -1,0 +1,2 @@
+runtime.context rejected: Antigravity captured original owner is missing
+REGRESSION: owner-bearing read returned 2 events; projection present: True
