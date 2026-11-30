@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT configured actual setup failure; offline diagnostics next — developer/1
+
+ONE exact49ccb71c/9a6f3baa/ed52244a after9bf5ba86+527a81b9 consumed.
+[Result](../../../../probes/TASK-026/configured-results.md): setup70 initializedFALSE/ValueError/type-only,
+no candidate/secondTUI/Core/SEND/provider. No exact cause/model-choice attribution
+possible from saved evidence. Full94087audit/completion/export0/rm0/absence PASS,
+5.707643s/sevenraw hashes. Reviewer35f2e38d concurs. No automatic Native repeat.
+Next smallest fixture-only bounded stage/reason/file-function-line traceback,
+using existing redaction/no locals/catalog/auth; focused offline verification.
+No product correction justified yet. TASK026/fullwriter/recovery/lifecycle open.
+
+
 ## CURRENT configured send R1/R2 corrected; exact preflight ready — developer/1
 
 Product9a6f3baa/ad05b6e3 supersedes rejected10ea5dac/16f0ceab. CURRENT status +

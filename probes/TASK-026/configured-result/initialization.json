@@ -1,0 +1,30 @@
+{
+  "actions": [
+    "theme",
+    "terms_focus",
+    "terms_right",
+    "terms",
+    "trust"
+  ],
+  "initialized": false,
+  "model_calls": 0,
+  "owner": {
+    "pid": 70,
+    "created_at": 1796071164.72
+  },
+  "cursor_diagnostic": {
+    "x": 2,
+    "y": 8,
+    "within_fixed_geometry": true
+  },
+  "error_type": "ValueError",
+  "last_frame": [
+    "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+    "? for shortcuts                                                                                   Gemini 3.8 Flash \u00b7 low",
+    "TASK026_USER_STATUS"
+  ],
+  "forced": true,
+  "exit": -9
+}
