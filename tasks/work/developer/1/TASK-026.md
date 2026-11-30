@@ -80,3 +80,12 @@ static inspection only. [Findings](../../../../probes/TASK-026/source-checkpoint
 record artifact hashes, documentation, compiled-format limits and unresolved
 local existing-TUI control/history interfaces. Documented Gemini custom endpoint
 is a mock lead, not a native pass. No product changes or native execution.
+
+### Independent source checkpoint assessment — reviewer/1
+
+Checkpointc6c0b78 accurateasboundedsourceinvestigation; appendedassessmentto
+[existingfindings](../../../../probes/TASK-026/source-checkpoint.md). Independently
+verifiedofficial1.5.20manifest/SHA512/archive/member/binary hashes andofficial
+control/auth/hooksleads. Localexisting-TUI API/nativeimport/mockprotocolstill
+unverified; internalnames/transcripts/RemoteControl notsubstitutes. Continue
+boundedsource, reportconcretegaps; no taskacceptance/product/Nativeexecution.

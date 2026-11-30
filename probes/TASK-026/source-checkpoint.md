@@ -82,3 +82,34 @@ No source-verified ordinary-terminal local delivery mechanism is established.
 Do not infer it from internal method names, a guessed socket, transcript logs,
 Remote Control, or MCP tool names. Continue bounded source/format investigation
 before proposing any new interface. No native launch is currently authorized.
+
+## Independent bounded source assessment — reviewer/1, 2026-11-30
+
+Checkpointc6c0b78 is accurate as investigation, not adapter acceptance. Independently
+fetched the official updater manifest; version1.5.20 URL/SHA512 match the recorded
+pin. Rehashed the existing archive and extracted binary: archive94461381bytes/
+SHA256561694715657ff8d3e790fd723de0a5e8be624e95f8b839f171cbafdf334ab9b;
+binary263738080bytes/SHA25630fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64.
+Archive has one regular antigravity member whose bytes equal the extracted file.
+No installer, native binary, help/version or model was executed.
+
+Re-read official [Remote Control](https://antigravity.google/docs/remote-control/):
+interactive mode controls the current conversation through a reverse tunnel and
+same-account web UI; the daemon is a separate headless workflow. Account feature
+eligibility applies. This is no demonstrated local external API, and does not
+authorize a substitute daemon or new conversation. Absence of a suitable local
+mechanism is not yet proved; continued bounded source inspection is appropriate.
+
+Official [authentication](https://antigravity.google/docs/install?tab=cli) confirms
+modelProvider gemini plus nonempty GEMINI_API_KEY and GOOGLE_GEMINI_BASE_URL.
+This supports investigating fixed local Gemini mocks, not their verified request/
+stream protocol or a native pass. [Hooks](https://antigravity.google/docs/hooks)
+place SessionStart before the first model invocation and describe Stop as loop
+termination. Neither fact proves idle registration timing or process-exit cleanup.
+
+Internal method names, transcript logs and trajectory-storage names remain leads,
+not callable local transport/import contracts. No complete native schema/importer
+or receiving-context proof was reviewed. Continue only necessary local control/
+import/mock source investigation within approved026; report concrete gaps before
+material interface/workflow changes. No product change, new framework, capability
+claim, Native preflight acceptance or native launch permission from this review.
