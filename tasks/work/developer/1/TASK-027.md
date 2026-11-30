@@ -1151,3 +1151,13 @@ DEFERREDrefusal isnotbusy_queue; selectedauxpath isnotnestedlaunch. Leaveboth
 missing/wholeadaptergatefailing/TASK018+routesopen; no CASESwaiver/newgateAPI.
 Qualified027 scope separatefromwholehostedrelease. Currentpromotion mutable/
 notyetaccepted; no Native scope.
+
+### Acceptance-map limits — manager/1, 2026-11-30
+
+Reviewer checked existing CASES/FEATURE-011: the new current-runtime Channels
+node can map native_delivery after promotion review. Busy DEFERRED/no-second-call
+is refusal, not busy_queue proof; auxiliary registration path is not nested
+native-agent launch. Leave busy_queue/nested_layout absent rather than fabricate
+pass records or waive acceptance_nodes. Whole Claude adapter/hosted gates remain
+open in TASK-018; current node is usable through explicit confined native pytest.
+This does not add a TASK-027 requirement to rerun unrelated scenarios or alter gates.
