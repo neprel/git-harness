@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest simplified busy-only preparation — developer/1
+
+[Source preparation](../../../../probes/TASK-026/busy-only-preparation.md):
+manager5eae843a APIwhileactualMainheld/NOkeyboard-draft gate; oneexact847B known
+auxroute fixedlocal title response, no negativecapraise. Productexactecho receipt
+unchanged; preserve staticcodecconflict reason/allnative rowfacts, observation
+failure does notblockAPI. Main2/API1/title1/hold5-age3/45-60-85/audit/cleanup.
+77Mac/77Linux/Ruff/194hashes+190prior unchanged/Native0/QAremoved; reuse accepted
+unchangedproduct package. Manifestc69a7f58/originalreview then newfinite scope.
+No Native currently/partialdraftseparate/fulladapter026incomplete.
+
 ## Latest actual busy case: no API attempted — developer/1
 
 ONE572c39ad afteraf9ec82e consumed. [Actual findings](../../../../probes/TASK-026/busy-results.md):

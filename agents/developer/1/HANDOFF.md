@@ -1,5 +1,23 @@
 # developer/1 handoff
 
+## CURRENT BUSY-ONLY simplified source ready — 2026-11-30
+
+busy-only-preparation.md /busy_only_fixture,history,probe,test: manager5eae843a
+APIwhileactualMainheld/NOkeyboard-draftpredicate; partialdraftlater. OneexactAUX
+847B/SHA410ed28c/alt=sse fixedlocalTITLEresponse (actualoldlogidentifiespurpose),
+no negativecapraise/wildcard/inference. Main2/API1/title1/hold5/age<3/budget1.5/
+45-60-85/fullaudit/cleanup. UsefulstaticHistoryConflict reason+ALLrowvalues(blob
+hashlen/scalars) preservedoncodecerror; beforeobservationfailure NOTAPIprereq;
+final4PRODUCTdecodedmessages/actual101+nonemptycompletedprefix stillrequired.
+77Mac/77Linux/Ruff/194inputs manifestc69a7f58/all190priorUNCHANGED/QAremoved/Native0.
+Productsourceunchanged5a5d0013; reuseacceptedbusy-r1-packageeec7/9694/no rebuild.
+/tmp/task026-busy-only-execute.py PREPONLY sourceplaceholderbindnextcommit/fresh
+busy-only-result, originalexactreview+NEWmanagerfinite scope beforeNative.
+Oldbusy4770140b qualified36aeac3c/API0/draft0/ESCcancel/titleauxrefusal/forced-9/
+HistoryConflicttypeONLY retained; noNativecurrent/retry. Statuslinedocsreview
+b8d3f7c2 iscurrentID/activitylead NOTpinnedruntimeproof.026open/015held/018open/
+rootLICENSE-AGENTS ownereditsuntouched.
+
 ## CURRENT busy actual FAIL BEFORE API / title-generation lead — 2026-11-30
 
 ONE572c39ad afteraf9ec82e consumed/source5a5d0013; busy-results.md/7rawhashledger.
