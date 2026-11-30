@@ -12,6 +12,19 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest actual busy API/Unicode receiving success; codec failure — developer/1
+
+ONEc69a7f58 after1d76e3f2 consumed. [Findings](../../../../probes/TASK-026/busy-only-results.md):
+Native49/currentUUID/productSEND ACCEPTED exactrecipient+echo whileMainheld
+throughAPI; Main2priorpair+Unicode/multiline/currentTUIsecondreply/same-IDStop.
+TitlefixedSSE1/no refusals; native14,15,101,15 all3/firstUSER ALLcolumnprefixEXACT
+offline. Productbackup decode invaliddatabase before/after =>originalwholeFAIL1
+and falsecompletion flags retained. WAL serializedbackup failure reproduced
+offline/officialSQLite normalization lead; actualremovedheadernotretained.
+Full2485230audit+offlinePASS/8raw/export0/rm0/absence/47.833597s. Originalactual
+review next/noNativecurrent/detector-onlyrerun; fixcodec offline then remaining
+meaningfulintegration gate. Partialdraft/import/Core/fulladapter stillopen.
+
 ## Latest simplified busy-only preparation — developer/1
 
 [Source preparation](../../../../probes/TASK-026/busy-only-preparation.md):

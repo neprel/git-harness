@@ -1,5 +1,23 @@
 # developer/1 handoff
 
+## CURRENT busy API/Unicode TURN SUCCESS / codec WAL lead — 2026-11-30
+
+ONEc69a7f58 after1d76e3f2/exact7128046c consumed. busy-only-results.md/8rawledger:
+Native49birth1796049397.93/UUID47cf2d41/productSEND ACCEPTED exactrecipient+echo,
+firstMainheldBEFORE+THROUGHAPI. Main2priorUSERassistant+exactUnicode/multiline,
+secondreplyvisible/same-IDStop117; titlefixedSSE1/no refusals. Native14,15,101,15
+all3/firstUSER ALLscalar+blobfactsEXACTprefix offline. Productcodec HistoryConflict
+invaliddatabase BEFORE+AFTER =>rawwholeFAIL1/completionflagsfalse preserved, no
+actual101productprojection/headerraw retained. Source-only realSQLiteWALbackup
+reproducesheader0202->deserializeCANTOPEN, normalizeONLYinputcopy18/19to0101 works,
+officialsqlite.org/c3ref/deserialize.html confirms. Actualremovedbackupheader
+unknown, doNOTretroactivelyclaimprovenWALcause/bodydecode. Nextofflineproductfix+
+realWALregression/sourceoriginalreview; actual101/headerwitness canjoinremaining
+meaningfulintegration/history gate, no detector-onlyreplay. Full2485230audit+
+offlinePASS/export0/rm0/absence/47.833597s/forced-9cleanup NOTEnd. Actualoriginal
+reviewnext/noNativecurrent/retry. Partialdraft/statusline/currentIDswitch/import/
+Core/fulladapter open;026incomplete/015held/018open/rootownerfilesuntouched.
+
 ## CURRENT BUSY-ONLY simplified source ready — 2026-11-30
 
 busy-only-preparation.md /busy_only_fixture,history,probe,test: manager5eae843a
