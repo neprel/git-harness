@@ -1,5 +1,7 @@
 # Individual Terms-button focus preparation
 
+Source snapshot1a9f43a.
+
 PREPARATION ONLY: Native0/no client copied/no product/dependency/shared renderer
 change. Manager/reviewer require actual individual focus after f49332e returned
 to theme; brackets/whole-row focus did not establish Done. The new plan uses only

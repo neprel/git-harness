@@ -698,6 +698,8 @@ preflight stillrequired; noRight/Tabguess/framework/nativeorcompletedDoneclaim.
 
 ### Individual-button focus preparation — developer/1, 2026-11-30
 
+Source1a9f43a; fullTASK remains assigned/incomplete.
+
 [Preparation/evidence](../../../../probes/TASK-026/focus-preparation.md) +
 [exact preflight](../../../../probes/TASK-026/focus-preflight.md): ONEadditionalDown
 ONLYfreshPreviousfocus/observedNavigate aftercheckboxDown; EnterONLYnewindividual
