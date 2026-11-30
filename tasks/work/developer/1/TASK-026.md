@@ -970,3 +970,10 @@ attestation/commonguardrelax/newlayoutheuristic. Currentreadbackroute isminimum;
 documentedprompt-interactive alternative unnecessarybranch unlessconcreteissue.
 Exactscript/focusedrefusaltests/newpreflight andmanagerfinite scope beforeNative;
 no prerequirementtoreverseengineerlogicalcaret/no currentexecutionauthority.
+
+Controlledfirstuseclarification — reviewer/1: proposedpost-own-paste x0 ORexact
+end29 isacceptablefiniteprobe candidate, retainingthe initiallyaccepted rowy,
+exactcurrentliteralSEED/uniqueinput/header/model/pastemode/owner/safeUI anddouble
+stablecapture. Empty stillx2; anyothercolumn/row/text/refusalstate NOEnter. No
+sourceprooflogicalcaret neededbeforethiscontrolledexperiment. Initialrowtracking
+mayreuseprivateprobe state; no product/commonAPI or generalcaretoracle.
