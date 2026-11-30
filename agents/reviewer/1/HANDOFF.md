@@ -3,18 +3,25 @@
 Identity: reviewer/1, thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
 Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
+Native discovery verified launch directories. No new thread or agent.
 
-TASK-023 accepted0f93f87; TASK-024 accepted2594f22. No review is currently
-submitted. TASK-013 minimal native integration is active with developer/1;
-its actual bridge is not yet independently accepted. Both peers confirmed full
-reading/application of the updated root AGENTS.md; consult that canonical file.
+TASK-026 remains with developer/1. Narrow actual receiving case19a0ef5f accepted:
+see probes/TASK-026/configured-notice-results.md. ActualLow1320->High1318,
+imported context/newUnicode/reply, Core4messages/exact2rowprefix/v3cursor2->5/
+hiddenloss1/currentfullyIdleStop;24committedhashes/full169977audit independently
+verified. ReviewerNative0. Source3c556d3c/H1 accepted e6c3a4c0. Publicwriter remains
+unsupported/capabilities empty; full026/recovery/reuse/lifecycle remain open.
+TASK-015 held/TASK-018 open. TASK-023/024 accepted; old restart issue resolved.
 
-Owner confirmed targeted stop plus stop --gc; accepted CHANGE-005 is synchronized
-and archived. Owner separately confirmed automatic exclusion of the watcher's
-own log with startup notice; TASK-006 policy blocker is resolved, work remains.
-CHANGE-004 stays approved/in progress; native capabilities remain subject to the
-actual task acceptance. Prior review findings and evidence are preserved in task
-history/probes. Replaced reviewer thread01a21d03-4eaa... is historical.
+Manager9b39973a supersedes per-case binding waits: developer may perform ordinary
+source-bound verification in existing private LinuxDocker/mock/finite scope.
+No unchanged-preflight pause/extra owner request. Remaining product work requires
+independent acceptance. No hostNative/paid inference/publication. No review queue
+files at last check. Preserve all old failures/findings and historical handoff.
+
+RootAGENTS.md/LICENSE are owner changes: never edit/stage them. Preserve peer
+changes/archives. Native messaging only; no tmux injection/newthreads/subagents.
+Canonical instructions/specifications/tasks apply.
 
 ---
 

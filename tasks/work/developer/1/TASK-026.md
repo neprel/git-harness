@@ -3383,3 +3383,16 @@ exactSECONDonly/loss1. Ordereduniquecontrolledcontext oraclepermitswrappers/no
 future reply; no lastrowrequirement. Old26rawhashes unchanged/2offline-sidecars
 qualified. Routineverification9b39973a/no duplicategates/actualindependentreview
 pending/Native0/full026+writer/recovery/lifecycleincomplete.
+
+
+### Changed receiving model/context actual accepted narrowly — reviewer/1
+
+Exact19a0ef5f/source dc42f039/product3c556d3c
+[review](../../../../probes/TASK-026/configured-notice-results.md): all24committed
+raw hashes/ledger2c234c7e/full169977audit+completion/export0/rm0/absencePASS,
+9.339418s. Bare candidate executor0; final actual protobuf High1318 differs from
+initialLow1320. Original2fullrows exact; Core/codec4messages/v3cursor2->5/delta2/
+hiddenloss1; ordered imported context+Unicode/newreply/Main1/currentfullyIdleStop.
+Raw acceptancefalse and all old failures preserved. ReviewerNative0. Narrowcase
+accepted; full026/publicwriter/recovery/reuse/lifecycle remainopen, capabilities
+empty. Continue remaining implementation under9b39973a/no duplicate bindingwait.
