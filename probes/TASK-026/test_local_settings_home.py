@@ -31,3 +31,29 @@ def test_new_native_keys_are_bounded_hashed_and_never_export_values_or_our_overr
     facts = compare_home(before, json.dumps(original).encode(), "/project/local.json")
     assert not facts["our_marker_absent"] and not facts["local_override_path_absent"]
     assert not facts["original_user_configuration_preserved"]
+
+
+def test_completion_qualifies_retained_nested_facts_without_replaying_native():
+    import copy
+
+    from local_settings_probe import preserved_completion
+
+    report = json.loads(
+        (
+            Path(__file__).parent / "local-settings-native-preservation-nested1-result/terms.json"
+        ).read_text()
+    )
+    assert not report["local_configuration"]["home_preserved_after_native"]
+    assert preserved_completion(report)
+    for key in ["home_preserved_after_configure", "native_hooks_unchanged"]:
+        changed = copy.deepcopy(report)
+        changed["local_configuration"][key] = False
+        assert not preserved_completion(changed)
+    changed = copy.deepcopy(report)
+    changed["local_configuration"]["home_semantics"]["original_user_configuration_preserved"] = (
+        False
+    )
+    assert not preserved_completion(changed)
+    changed = copy.deepcopy(report)
+    changed["saw_user_status"] = False
+    assert not preserved_completion(changed)

@@ -471,6 +471,24 @@ def frozen_manifest(workspace):
     return manifest
 
 
+def preserved_completion(observation):
+    config = observation.get("local_configuration", {})
+    return (
+        observation.get("native_send", {}).get("result", {}).get("status") == "accepted"
+        and observation.get("completed_send_turn") is True
+        and observation.get("draft_readback_before_send") is True
+        and observation.get("draft_retained_after_turns") is True
+        and observation.get("native_prefix_same") is True
+        and observation.get("saw_api_reply") is True
+        and observation.get("history", {}).get("codec", {}).get("events") == expected_turns()
+        and len(observation.get("verified_ids", [])) == 1
+        and config.get("home_preserved_after_configure") is True
+        and config.get("home_semantics", {}).get("original_user_configuration_preserved") is True
+        and config.get("native_hooks_unchanged") is True
+        and observation.get("saw_user_status") is True
+    )
+
+
 def capsule():
     guard()
     assert not OUTPUT.exists()
@@ -501,20 +519,7 @@ def capsule():
         observation = json.loads((OUTPUT / "terms.json").read_text())
         raw = trace.read_bytes()
         complete = semantic.complete_trace(raw, result.returncode, isinstance(observation, dict))
-        api_ok = observation.get("native_send", {}).get("result", {}).get("status") == "accepted"
-        delivered = (
-            api_ok
-            and observation.get("completed_send_turn") is True
-            and observation.get("draft_readback_before_send") is True
-            and observation.get("draft_retained_after_turns") is True
-            and observation.get("native_prefix_same") is True
-            and observation.get("saw_api_reply") is True
-            and observation.get("history", {}).get("codec", {}).get("events") == expected_turns()
-            and len(observation.get("verified_ids", [])) == 1
-            and observation.get("local_configuration", {}).get("home_preserved_after_native")
-            is True
-            and observation.get("saw_user_status") is True
-        )
+        delivered = preserved_completion(observation)
         report.update(
             controller_exit=result.returncode,
             trace_bytes=len(raw),

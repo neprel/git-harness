@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT nested1 preserves user fields / obsolete capsule gate FAIL — developer/1
+
+[Result](../../../../probes/TASK-026/local-settings-native-preservation-nested1-results.md): ONE0e16d5c2/a684d52e controller0/whole1.
+Original2HOMEobjects/allstatusproperties exact; +1unknownkey hashed/no value;
+noourmarker/path/HOMEconfigurebyteexact/hooksunchanged/userstatus/Core/API/draft/
+read4/prefix/lateridleStop PASS.9raw/189662audit/absencePASS8.731436s.
+Privatecapsule still used obsoletebytegate; rawFAIL retained, correctedfunction
+qualifies savedfacts/3offlinecontrols withoutNative replay. Finaldistinctnested2
+next afterfreshsourceprep; no regular/nested1retry, product8300949a unchanged.
+
+
 ## CURRENT remaining nested preservation cases ready — developer/1
 
 Manager669aec18/regularFAIL1cdecf77 qualification preserved, no regularreplay.
