@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Actual corrected loader: current Core and API admission; model missing — developer/1
+
+[Result](../../../../probes/TASK-026/loader-results.md): ONE6ff2ebc4/044deae6 after
+463adf9c+manager binding consumed. Native130 exactcandidate/current product origin/
+Coreidle verified; installed different-HOME message exit0/native receipt accepted.
+Executor rejects missing plan model; providerMain0/no context/newreply/101/read4/
+Stop, wholeFAIL. Original2 rows exact prefix +completed error17/cursor2->3; codec2,
+NOT byte/ALLrows/cursor unchanged. Product preserved initial8extraNative rows;
+Native later updatesFTS. Full1415019audit/offlinePASS/20raw/export0/rm0/absence/
+48.334524s. Next offline current configured receiver-model/executor comparison;
+no further selection variants or Native scope/public writer/full026 claim.
+
 ## Fresh database version and summary mapping correction ready — developer/1
 
 Product df77dab5 sets fresh database schema version1 and fixes title/preview wire

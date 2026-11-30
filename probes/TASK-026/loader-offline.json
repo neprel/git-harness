@@ -1,0 +1,142 @@
+{
+  "audit_network": "passed",
+  "trace_complete": true,
+  "trace_bytes": 1415019,
+  "raw_files": 20,
+  "user_version_original_final": [
+    1,
+    1
+  ],
+  "step_tables_counts_original_final": {
+    "trajectory_meta": [
+      1,
+      1
+    ],
+    "steps": [
+      2,
+      3
+    ],
+    "gen_metadata": [
+      0,
+      0
+    ],
+    "executor_metadata": [
+      0,
+      0
+    ],
+    "parent_references": [
+      0,
+      0
+    ],
+    "trajectory_metadata_blob": [
+      1,
+      1
+    ],
+    "battle_mode_infos": [
+      0,
+      0
+    ]
+  },
+  "original_rows_exact_prefix_preserved": true,
+  "final_step_headers": [
+    [
+      0,
+      14,
+      3
+    ],
+    [
+      1,
+      15,
+      3
+    ],
+    [
+      2,
+      17,
+      3
+    ]
+  ],
+  "portable_events_equal": true,
+  "cursor_record_count_original_final": [
+    2,
+    3
+  ],
+  "cursor_delta_events": 0,
+  "final_losses": [
+    {
+      "reason": "antigravity.omitted_auxiliary_records",
+      "count": 1
+    },
+    {
+      "reason": "antigravity.omitted_message_fields",
+      "count": 1
+    },
+    {
+      "reason": "antigravity.omitted_native_metadata",
+      "count": 3
+    },
+    {
+      "reason": "antigravity.unsupported_step",
+      "count": 1
+    }
+  ],
+  "original_candidate_byte_identical_to_final": false,
+  "product_preserved_initial_extra_native_tables": true,
+  "native_after_changed_extra_tables": [
+    "conversations_fts",
+    "conversations_fts_data",
+    "conversations_fts_idx",
+    "conversations_fts_content",
+    "conversations_fts_docsize"
+  ],
+  "extra_native_tables": 8,
+  "index_counts": [
+    0,
+    1,
+    1
+  ],
+  "summary_title_preview_index_original_final": [
+    [
+      "Imported conversation",
+      "TASK026_NATIVE_CONTEXT_SEED",
+      0
+    ],
+    [
+      "",
+      "TASK026_NATIVE_CONTEXT_SEED",
+      -1
+    ]
+  ],
+  "current_native_origin": {
+    "origin_verified": true,
+    "conversation_id": "02ebf022-8bdd-4719-8700-79baab77b6f1",
+    "native_pid": 130,
+    "native_birth": 1796063965.66,
+    "generation": "f562ca528ffd45b28e80353a9bf7eaeb",
+    "target": "/tmp/task026-context/work/.sessions/chosen.json",
+    "activity": "idle",
+    "core_registration": true
+  },
+  "installed_message_result": {
+    "status": "accepted",
+    "exit": 0,
+    "transport": "native",
+    "installed_common_message": true,
+    "different_caller_home": true,
+    "stdout": "/tmp/task026-context/work/.sessions/chosen.json: native accepted: Antigravity native recipient confirmed admission\n",
+    "stderr": ""
+  },
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [],
+    "fixed_auxiliary": []
+  },
+  "fully_idle_receiving_stop": false,
+  "whole_gate_exit": 1,
+  "driver_elapsed_seconds": 48.334524,
+  "export_exit": 0,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "limits": "load/current-ID/Core registration/native API admission verified; no provider context/new turn/delivery/101/End/full-task acceptance"
+}
