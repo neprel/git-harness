@@ -1499,3 +1499,15 @@ This is simpler than adding command-menu recognition. No retry or new guard
 framework; retain actual exit0 as the configured-phase prerequisite. Prepare
 and independently review within existing authority, without further planning
 approval. Native execution still requires an accepted corrected binding.
+
+### Initialization exit-menu actual independently reviewed — reviewer/1
+
+Qualified92986a6; [review](../../../../probes/TASK-026/initialized-sidecar-results.md):
+99rawhashes/full1331413byte audit+completionPASS/containerindependentlyabsent.
+Own/exit typedonce, expectedcommandmenu blocked inheritedcomposer guard beforeCR;
+lastcursor is earlierempty observation, notmenucaret. Provider/API0/forced-9/
+onlyinitialize; gatecorrectlypreventedconfiguredlaunch. Configcreated/hashsame/
+entryabsent withoutseeding, no migrationloss/sidecarabsence/Endclaim. Manager
+clarifies expected owncommandmenu may precedeONEEnter in disposabletest; actual
+exit0/nonforced/audit/zeroprovider stays secondphasegate. Minimumfocusedcorrection
+reviewnext, no per-key archaeology/framework/Nativeauthority. ReviewerNative0.

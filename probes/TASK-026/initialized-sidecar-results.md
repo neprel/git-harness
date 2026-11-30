@@ -50,3 +50,35 @@ composer guard, not a new control service or sidecar transport design. Source
 assessment can use this retained evidence; any successor execution requires exact
 review/new finite scope. Task026 incomplete/015held/018open; historydeb77bb and
 root owner LICENSE/AGENTS edits preserved.
+
+## Independent actual-result review — reviewer/1, 2026-11-30
+
+Qualified92986a6 facts accepted, initialization prerequisite FAILED. Independent99
+raw ledger hashes intact; full1,331,413byte address audit and explicit completion
+replay PASS, normal initialize controller1/fresh report/newline/below16MiB.
+Capsule has only initialize phase; configured files absent. Export0/remove0 and
+independent inspect confirm recorded10d61ae2...3f66762f absent. ReviewerNative0.
+
+Actual owner49/birth1796040580.5 and known consent reach initialempty[2,8]. Fixed
+/exit write is recorded once at row8, exit_enter absent. Last retained diagnostics
+show navigation/Enter Select/Tab Complete and esc-to-cancel footer; inherited
+composer_candidate rejects that overlay before the CR branch. Last_cursor[2,8]
+is the earlier empty-state observation, not a measured command-menu caret.
+No complete post-typing input row is retained; do not turn filtered diagnostics
+into exact selected-menu-item proof. No controller error, provider/API activity,
+EOF, second write or second phase. Native remained running until forced-9.
+
+Post-init and final safe config facts match hash7d2ed9f2...98ca75, entry absent/
+enablednull. Since sidecar config was intentionally not seeded in initialize,
+this does not establish loss by migration. Config creation is observed; normal
+initialization exit, configured merge/launch and sidecar activation remain untested.
+The prerequisite gate correctly prevents configured execution after failed exit.
+
+Manager confirms the no-overlay composer predicate is a probe assumption, not a
+requirement for the controlled own-/exit command attempt. Minimum correction may
+accept the expected slash-command menu after that exact own write/same process,
+then one normal Enter; actual exit0/nonforced/fullaudit/zero provider still gates
+phase two. No per-key source proof, new framework or control service is needed.
+Preserve this failure and exact scope consumption; review a concrete focused
+correction before a new run. No product guard or capability is changed by this
+probe correction;026incomplete/015held/018open/historycheckpoint preserved.
