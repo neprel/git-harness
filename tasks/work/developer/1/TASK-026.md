@@ -97,3 +97,15 @@ confirmed; officialSidecarsdocs markAppavailability, soordinaryCLI startup/hook
 context/admission remainsunverified. Existing[sourcecheckpoint](../../../../probes/TASK-026/source-checkpoint.md)
 recordsboundedassessment. Notnewauthority/API/product/nativepermission; continue
 approvedsourceinvestigation, no replacementconversation/App-onlysubstitution.
+
+### Offline CLI command inspection preparation — manager/1, 2026-11-30
+
+Verified embedded SidecarApp send-message is a concrete existing-ID lead, but
+official Sidecars documentation describes App context; ordinary CLI applicability
+remains unknown. Prepare a minimum private Linux Docker help inspection of exact
+verified1.5.20 to establish available commands (--help, agentapi --help; version
+only if needed). Use existing isolation, no network/accounts/model endpoints/host
+mounts, finite command/time/output bounds and owned-child cleanup. This is not a
+TUI/delivery/import claim. Exact short preflight/original review and manager scope
+precede invocation; preparation alone authorizes no native execution. Continue
+bounded source/history format investigation without guessing a local API.
