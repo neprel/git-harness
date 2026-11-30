@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT local regular functional pass / whole byte-gate FAIL — developer/1
+
+[Result](../../../probes/TASK-026/local-settings-native-regular-results.md): ONE5773aee9/1f0d7c8d controller0/whole1.
+HOMEexact afterconfigure but differenthash afterNative; semanticdiff NOTretained/
+causeunknown. LocalAPI/Core/Main2/userstatus/draft/read4/prefix/lateridleStop PASS.
+9raw/234144audit/export0/rm0/absencePASS9.590604s. PreservewholeFAIL; no regular
+replay. Manager directs remainingdistinctnestedcases with originalknownfields/
+userstatus semanticpreservation/changedkeyfacts/no managedHOMEoverride; product
+noHOMEwrite remains byteexact. No weakening realuserconfig preservation/fullclaim.
+
+
 ## CURRENT local settings final QA / three Native layouts ready — developer/1
 
 Source8300949a accepted96bb3620.3025Mac89.86%/3025Linux90.00%, Ruff271,
