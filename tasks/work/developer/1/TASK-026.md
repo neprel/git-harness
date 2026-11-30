@@ -634,3 +634,17 @@ inspected/no repeated82cohort. ExactPrevious+[Done] actualrowunderalloldgates,
 reversed/extra/unbracketed/refused/noSavefallback. ONEguardedconfirmationcandidate,
 actualDoneeffectunverified/sameotherbudgets. Separate managerONEscope/freshdone-
 result required; Native0reviewer/no executionauthority/automaticretry/support.
+
+### Observed Done single observation — manager/1, 2026-11-30
+
+Reviewer accepts exact5533273/cc72cfc preflight: focused15checks plus executor
+95Mac/Linux,127inputs and manifesta55db25a11d566ddce12d37e645fe2b1452e2728fb6c1853c0d136fed02fabc5.
+Prior raw/manifests preserved. Authorize ONE fresh done-result with pinned1.5.20
+and private456Linux ARM, exact done_probe entrypoint. One guarded confirmation
+attempt only on the actual Previous+[Done] compound row under row-focus/checked
+sole-data/Confirm/priorDown/stability/PID/once gates. Reversed/extra/unbracketed
+controls refuse; actual transition effect remains to be observed. Same ordinary
+TUI/composer paste-readback-separateEnter/MAIN0..1/discovery0..1/known negative0..1/
+conditional read-only metadata0..1 and45/60/85s audit/DNS/export/cleanup bounds.
+No retry, guessed input, extra native/model fallback or host/account/paid/outside
+calls. Original reviewer assesses qualified facts; no adapter support implied.
