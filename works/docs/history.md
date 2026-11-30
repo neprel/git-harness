@@ -191,10 +191,13 @@ metadata omissions and projection transformations remain explicit loss counters.
 
 The Claude reader recognizes the observed2.1.295 user/isMeta channel envelope
 from the managed git-harness server as literal user text. It keeps the normal
-active graph, sidechain and metadata rules. Codec cursors now use graph-v3.
-An ordinary graph-v2 prefix with unchanged interpretation can advance; an old
-prefix containing a recognized channel user refuses with a history conflict.
-It never silently backfills or rewrites an already committed canonical prefix.
+active graph, sidechain and metadata rules. Fresh cursors use graph-v3.
+Existing graph-v2 history keeps its v2 lineage for valid ordinary no-ops and
+appends. It cannot automatically become v3. A selected channel user in either an
+old prefix or new suffix reports a history conflict before canonical publication;
+unselected metadata alone does not cause blanket refusal. The Native bytes and
+committed canonical prefix remain unchanged. There is no implicit migration,
+relabeling or backfill of legacy history.
 The verified native graph connects the channel user through four attachment
 parents to its assistant; the reader retains those actual edges. Normal direct
 End appends a previously unsynced assistant and advances the original cursor

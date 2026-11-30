@@ -119,12 +119,12 @@ def test_channel_shape_does_not_change_selected_branch_or_promote_subagents(tmp_
         ]
 
 
-def test_ordinary_v2_prefix_upgrades_but_affected_v2_prefix_refuses(tmp_path):
+def test_ordinary_v2_prefix_retains_format_but_affected_v2_prefix_refuses(tmp_path):
     rows = records(tmp_path)
     original = raw(rows)
     current = codec.decode(original, SID, tmp_path)
     old = replace(current.cursor, format_version=codec._PREVIOUS_FORMAT)
-    with pytest.raises(HistoryConflict, match="predates channel"):
+    with pytest.raises(HistoryConflict, match="graph-v2.*channel"):
         codec.decode(original, SID, tmp_path, old)
     rows[0]["isMeta"] = False
     ordinary = raw(rows)
@@ -132,10 +132,10 @@ def test_ordinary_v2_prefix_upgrades_but_affected_v2_prefix_refuses(tmp_path):
     upgraded = codec.decode(
         ordinary, SID, tmp_path, replace(snapshot.cursor, format_version=codec._PREVIOUS_FORMAT)
     )
-    assert not upgraded.events and upgraded.cursor.format_version == codec.FORMAT
+    assert not upgraded.events and upgraded.cursor.format_version == codec._PREVIOUS_FORMAT
 
 
-def test_ordinary_legacy_prefix_can_receive_a_new_channel_turn_without_backfill(tmp_path):
+def test_ordinary_legacy_prefix_refuses_selected_channel_suffix_without_backfill(tmp_path):
     initial = records(tmp_path)
     initial[0]["isMeta"] = False
     initial[0]["message"]["content"] = "ordinary prior context"
@@ -144,12 +144,8 @@ def test_ordinary_legacy_prefix_can_receive_a_new_channel_turn_without_backfill(
     addition = records(tmp_path)
     addition[0].update(uuid="20000000-0000-4000-8000-000000000001", parentUuid=ASSISTANT)
     addition[1].update(uuid="20000000-0000-4000-8000-000000000002", parentUuid=addition[0]["uuid"])
-    current = codec.decode(before + raw(addition), SID, tmp_path, old)
-    assert [(event.role.value, event.content.text) for event in current.events] == [
-        ("user", TEXT),
-        ("assistant", "TASK027_FIXED_CHANNEL_REPLY"),
-    ]
-    assert not codec.decode(before + raw(addition), SID, tmp_path, current.cursor).events
+    with pytest.raises(HistoryConflict, match="graph-v2.*channel"):
+        codec.decode(before + raw(addition), SID, tmp_path, old)
 
 
 class CodecHarness(FakeHarness):
@@ -212,6 +208,97 @@ def test_core_old_omitted_prefix_cannot_rewrite_existing_canonical_history(works
     )
     previous = store.snapshot()
     monkeypatch.setattr(adapter, "read_history", actual_read)
-    with pytest.raises(HistoryConflict, match="predates channel"):
+    with pytest.raises(HistoryConflict, match="graph-v2.*channel"):
         synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
     assert store.snapshot() == previous and path.read_bytes() == before
+
+
+def legacy_core_source(workspace, monkeypatch):
+    adapter, store, path, _ = core_source(workspace)
+    ordinary = records(workspace.work)
+    ordinary[0]["isMeta"] = False
+    ordinary[0]["message"]["content"] = "ordinary prior context"
+    before = raw(ordinary)
+    path.write_bytes(before)
+    actual_read = adapter.read_history
+
+    def previous_codec(request):
+        result = actual_read(request)
+        return replace(result, cursor=replace(result.cursor, format_version=codec._PREVIOUS_FORMAT))
+
+    monkeypatch.setattr(adapter, "read_history", previous_codec)
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 2
+    )
+    monkeypatch.setattr(adapter, "read_history", actual_read)
+    return adapter, store, path, before, store.snapshot()
+
+
+def test_real_core_ordinary_v2_noop_and_append_keep_exact_legacy_lineage(workspace, monkeypatch):
+    adapter, store, path, before, previous = legacy_core_source(workspace, monkeypatch)
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
+    assert store.snapshot() == previous and path.read_bytes() == before
+    addition = records(workspace.work)
+    addition[0].update(
+        uuid="20000000-0000-4000-8000-000000000001", parentUuid=ASSISTANT, isMeta=False
+    )
+    addition[0]["message"]["content"] = "second ordinary context"
+    addition[1].update(uuid="20000000-0000-4000-8000-000000000002", parentUuid=addition[0]["uuid"])
+    current = before + raw(addition)
+    path.write_bytes(current)
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 2
+    )
+    after = store.snapshot()
+    assert after.events[: len(previous.events)] == previous.events
+    assert all(
+        checkpoint.cursor.format_version == codec._PREVIOUS_FORMAT
+        for checkpoint in after.sessions.values()
+    )
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
+    assert store.snapshot() == after and path.read_bytes() == current
+
+
+def test_real_core_v2_selected_channel_refuses_before_any_canonical_publication(
+    workspace, monkeypatch
+):
+    adapter, store, path, before, previous = legacy_core_source(workspace, monkeypatch)
+    addition = records(workspace.work)
+    addition[0].update(uuid="20000000-0000-4000-8000-000000000001", parentUuid=ASSISTANT)
+    addition[1].update(uuid="20000000-0000-4000-8000-000000000002", parentUuid=addition[0]["uuid"])
+    current = before + raw(addition)
+    path.write_bytes(current)
+    with pytest.raises(HistoryConflict, match="graph-v2.*channel"):
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
+    assert store.snapshot() == previous and path.read_bytes() == current
+
+
+def test_real_core_v2_unselected_channel_metadata_is_not_a_blanket_refusal(workspace, monkeypatch):
+    adapter, store, path, before, previous = legacy_core_source(workspace, monkeypatch)
+    inactive = records(workspace.work)[0]
+    inactive.update(uuid="20000000-0000-4000-8000-000000000001", parentUuid=None)
+    current = before + raw([inactive, {"type": "last-prompt", "leafUuid": ASSISTANT}])
+    path.write_bytes(current)
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
+    after = store.snapshot()
+    assert after.events == previous.events
+    assert all(
+        checkpoint.cursor.format_version == codec._PREVIOUS_FORMAT
+        for checkpoint in after.sessions.values()
+    )
+    assert (
+        synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+        == 0
+    )
+    assert store.snapshot() == after and path.read_bytes() == current

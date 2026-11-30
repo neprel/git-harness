@@ -248,8 +248,10 @@ at an ordinary idle manual-mode120x40 composer. Unsent/busy/unverified input,
 changed ownership or uncertain submission refuses or defers. Approval prompts
 remain native; no headless session or second Claude is launched by delivery.
 
-Direct normal-exit lifecycle and channel history were verified with fixed local
-mocks and normal native consent. This does not establish another platform/build,
+Direct normal-exit lifecycle and fresh graph-v3 channel history were verified
+with fixed local mocks and normal native consent. Existing graph-v2 canonical
+history continues ordinary reads/appends but conflicts on selected channel
+history; no automatic cursor migration or canonical rewrite is performed. This does not establish another platform/build,
 real-account eligibility, clear/resume re-enrollment or arbitrary native settings
 discovery. Unpaired or replaced callbacks never acquire current-owner authority.
 

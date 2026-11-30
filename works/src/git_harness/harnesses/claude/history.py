@@ -426,6 +426,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
         raise HistoryConflict("Claude history is empty or launch directory is relative")
     current = _all(raw, native_id, cwd)
     start = 0
+    output_format = FORMAT
     previous = _Decoded((), (), (), None, ())
     if cursor is not None:
         start = cursor.record_count
@@ -441,12 +442,19 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
             or cursor.prefix_sha256 != hashlib.sha256(prefix).hexdigest()
         ):
             raise HistoryConflict("Claude physical history prefix changed")
-        if cursor.format_version == _PREVIOUS_FORMAT and any(
-            _channel_user(_json(line)) for line in current.lines[:start]
-        ):
-            # The old codec omitted these rows. Never silently reuse its cursor
-            # or backfill/rewrite already committed canonical events.
-            raise HistoryConflict("Claude cursor predates channel user history")
+        if cursor.format_version == _PREVIOUS_FORMAT:
+            # Core preserves cursor format lineage. Keep ordinary legacy reads
+            # on v2; a v3 return would fail even for a valid no-op. A selected
+            # channel USER changes interpretation, but the old cursor cannot
+            # attest whether it was previously omitted. Never relabel or backfill
+            # that prefix. Unrelated inactive metadata does not change it.
+            selected = set(current.graph)
+            if any(
+                _channel_user(record) and record.get("uuid") in selected
+                for record in (_json(line) for line in current.lines)
+            ):
+                raise HistoryConflict("Claude graph-v2 cursor cannot adopt channel user history")
+            output_format = _PREVIOUS_FORMAT
         previous = _all(prefix, native_id, cwd)
         if (
             cursor.branch_head != (previous.graph[-1] if previous.graph else None)
@@ -466,7 +474,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
         NativeCursor(
             "claude",
             native_id,
-            FORMAT,
+            output_format,
             len(current.lines),
             hashlib.sha256(prefix).hexdigest(),
             len(prefix),

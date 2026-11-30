@@ -61,8 +61,9 @@ Claude2.1.295 supports owned run/resume, read-only observation, history import/
 export and selective configuration on verified Linux ARM64. In an ordinary TUI
 with explicit native Channels opt-in, messages use Channels first: possible
 writes return `uncertain` (exit5); busy input defers (exit3), without a native
-admission or queue claim. Normal direct End syncs enabled history and stops the
-original owner's workers after the MCP child dies. Safe tmux fallback retains
+admission or queue claim. Normal direct End syncs enabled graph-v3 history and
+stops the original owner's workers after the MCP child dies. Legacy graph-v2
+streams retain ordinary history and refuse channel interpretation changes. Safe tmux fallback retains
 the accepted idle120x40 manual composer checks and only follows definite native
 non-delivery. `run` keeps its existing argv; it does not automatically enable
 Channels. See [configuration](docs/configuration.md) and [history](docs/history.md)

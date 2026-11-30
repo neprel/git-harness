@@ -124,7 +124,7 @@ def configure(request):
             "claude --dangerously-load-development-channels server:git-harness; "
             "put this selection before other native options.",
             "Channels writes have no admission receipt; busy input is deferred. "
-            "Normal direct End syncs enabled history and stops only the captured owner's workers.",
+            "Direct End attempts guarded history sync and stops only the captured owner's workers.",
         ),
     )
     if not request.dry_run:
