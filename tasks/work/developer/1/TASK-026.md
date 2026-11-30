@@ -2575,3 +2575,14 @@ retentiononfailure. Manager8b908d2e conditionalnotactivated/newexactbindingneede
 452hashes/unchanged106package/Ruff/QAabsentPASS; oldPID42fixturecollision
 independentlyreproduced/test-onlyPIDfixjustified. Revisedsource14focusedPASS,
 awaitfinalexactsource+manifest/reviewerNative0/full026incomplete.
+
+### Reference persistence execution binding — manager/1
+
+The conditional native reference case now binds correctede9b5994a and manifest
+b54544219f6e86d20bfa65232a36892080f2580e2cac92c623680fb2c488e149.
+After original reviewer accepts this exact source without required correction,
+execute ONE fresh reference-result directly, all previous two-TUI/Main2total/
+message1/45-60-85/audit/retention/cleanup limits unchanged. Require persisted
+completed native rows and matching summary before closing the first TUI; no
+second launch if absent. No extra acknowledgement/retry. Withdrawn9a959080
+binding must not execute. Actual evidence returns to original reviewer.
