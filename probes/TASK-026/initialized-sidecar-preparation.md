@@ -137,3 +137,25 @@ no code/test change or repeated test needed for that documentation correction.
 Return exact source/preflight to original reviewer. New finite scope must bind
 this manifest and fresh output, then actual original review. No Native currently
 active/authorized, no new owner decision/service/listener/control design.026 open.
+
+## Independent empty-composer exit preflight accepted — reviewer/1, 2026-11-30
+
+PASS exact2f07e33/finalmanifestca20c299523ad59904a0bf934b57235020f2cf14d8eec7ad1cfb4b8a8e5a8d1f.
+Independent12focused/Ruff check+format PASS; verified169 hashes/all166 prior
+bindings, preparation container independently absent. Final and Linux-tested
+preparation bindings differ only in preflight output-directory documentation;
+controller/test bytes identical. Metadata accurately specifies2TUI/1Ctrl+D/
+0slash-submits/modelAPI0. No required correction, reviewerNative0.
+
+Actual initialize-controller fake now writes only one byte Ctrl+D at the verified
+empty composer, no /exit/CR/menu path. Same stable frame/owner/emptyx2/pastemode
+checks precede this controlled diagnostic key; no product terminal attestation.
+Actual exit0/nonforced/fullaudit/provider0 still gates stopped-profile selective
+merge and configured launch. R1 oldowner removal before configured spawn and
+regression remain intact. No live restore/new service/listener framework/retry.
+
+Ready for a new finite manager scope binding this exact source/manifest and fresh
+initialized-sidecar-exit-result. Previous execution is consumed and original
+/exit-menu failure preserved. No Native authorization is inferred from preflight
+acceptance; actual normal quit/sidecar startup and control remain unverified.
+TASK-026 incomplete/015held/018open; no product edits.

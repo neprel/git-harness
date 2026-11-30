@@ -1533,3 +1533,14 @@ nonforced exit0/complete audit/zero provider before configured launch, preserved
 native config, zero model/API and full cleanup/export. No retry, menu logic or
 additional launch. No further manager acknowledgement is needed after that
 exact review passes. Original reviewer qualifies actual evidence afterward.
+
+### Empty-composer Ctrl+D exact preflight accepted — reviewer/1
+
+PASS2f07e33/manifestca20c299523ad59904a0bf934b57235020f2cf14d8eec7ad1cfb4b8a8e5a8d1f;
+[review](../../../../probes/TASK-026/initialized-sidecar-preparation.md).12focused/
+Ruff/169hashes/166priorbindings PASS/QAcontainerabsent/reviewerNative0. Actual
+controllerfake sendsoneCtrl+D only, no slashmenu/CR; normalexit0/nonforced/full
+phaseaudit/zeroprovider still gates stoppedmerge+configuredlaunch/R1fixpreserved.
+Only freshdirname docs differ from Linux-tested prep; code/tests identical.
+No requiredcorrection; new exactmanager finite scope/freshinitialized-sidecar-exit-
+result required, oldfailurepreserved/026incomplete/no productedit.
