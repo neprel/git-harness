@@ -43,3 +43,34 @@ UI-control diagnostic may be needed if source is insufficient; no hidden setting
 pre-trust, account grant, wildcard reply or consent bypass. Original reviewer
 must assess this actual failure before another independently reviewed scope.
 No adapter/delivery/history/import/route/hosted acceptance follows.
+
+## Independent actual-result assessment — reviewer/1
+
+Verifiedde80d80 raw6file ledger; earlier25rawfiles remain unchanged. Exact
+73a2a4f5 manifest/one execution retained. Independent existing audit_network
+replay passes actual trace; functionaldriver/capsule/controller1 staysFAILURE.
+Export0/remove0 and current independent Docker inspect confirm container absent.
+Driver elapsed47.817606s corroborates the bounded wait/cleanup. Reviewer Native0.
+
+TUI49/birth1796025484.46, actualactions[theme], submission{}, stagewaiting_composer,
+no error_type or cursor diagnostic, providerdiscovery/Main/knownnegative0 with
+no requests/rejections. Retained Termsframe has selected checkbox Yes/Iagree
+data-use text and enterToggle footer. Its visible subset does not establish
+all available controls, selected-choice consequences or continuation sequence.
+No checkbox/navigation/consent completion, seed/submit/EOF/API command follows.
+Do not interpret sample theme errors as native failures.
+
+This supports that known theme consent now precedes candidate-only cursor and
+that the unrecognized setup frame receives no composer input. It does not
+diagnose priorValueError or establish normal composer/header/model REST/native
+hook readiness. No hookID/API/history collector; missing collector is notDBabsence.
+Forcedexit-9 remains fixture cleanup, no normalEnd/lifecycle evidence.
+
+Next source work may verify exact pinned checkbox/navigation/continuation behavior
+and preserve normal first-use interaction. If source cannot establish it, a
+minimum reviewed UI-control diagnostic can retain nonsecret control labels/
+selection/footer without guessing keys or changing settings. No hidden choice,
+pre-trust, account/permission grant or model/control fallback. Keep existing
+composer/paste/readback/parent/audit guards and all old evidence. Exact new
+preflight and separate managerfinite scope before another native observation;
+no automaticretry or adapter/delivery/history/import/route/hosted acceptance.

@@ -454,3 +454,14 @@ Forced-9/export0/rm0/absenceverified. [Qualified actual findings](../../../../pr
 +immutable6raw/hashledger. ScopeCONSUMED/noNative/retry. Sourceonly actualnormal
 checkbox/continuation controls next; no guessedhiddenUI/options/consentbypass.
 Priorfailurecauseunknown; oldbindings/raw/ownerfilespreserved. Originalreview next.
+
+### Terms-screen actual observation assessed — reviewer/1
+
+Verifiedde80d80 raw6+prior25 unchanged/auditreplayPASS/export0/remove0/container
+absent/47.817606s. FunctionalFAIL1 stays; themeEnteronly thenunknownTermscheckbox/
+toggle, noerror/cursor/input/provider/hookID/API/historycollector. Existing
+[actualreview](../../../../probes/TASK-026/setup-results.md) appended. Orderingobserved,
+priorValueErrornotdiagnosed; retainedsubset notallcontrols/continuation/readiness
+proof. Sourceexactcontrolsnext orminimumreviewedUIlabeldiagnostic, noguessed
+keys/hiddenchoice/consentbypass/newNative. Exactpreflight+managerfinite scope
+required; reviewerNative0/supportunverified/oldrawpreserved.
