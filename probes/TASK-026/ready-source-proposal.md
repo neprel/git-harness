@@ -57,3 +57,35 @@ configuration bypass or positive unknown-model response.
 This is the source proposal for a concrete corrected fixture/controller and its
 portable checks. Exact original-reviewer preflight and manager finite scope are
 required before a fresh Native result; no current execution authority is inferred.
+
+## Independent source-proposal assessment — reviewer/1
+
+Bounded proposalbecff22 is consistent with the approved first-use investigation.
+Verified exact gemini-3.8-flash-low bytes at108638810 in the already hash-verified
+1.5.20 binary, without execution. Official model documentation/vendor article
+support that model family and reasoning selection; this is pinned local-test
+selection, not a live account/remote availability claim. Normal Gemini provider
+plus documented local base is a sufficient seam; resolving the unrelated custom
+URI parser is not necessary to investigate the approved ordinary-TUI workflow.
+No positive reply to a silent alternate/default model is authorized by selection.
+
+At most one fixed negative response to the previously observed exact flash-lite
+path is a useful bounded classification step, not successful auxiliary inference
+or a title/warmup claim. Concrete preparation must freeze its method/query/auth/
+body bounds and classify structure/hash/controlled-seed presence without exporting
+raw text. Duplicate/unknown requests still abort. Preserve the negative status/
+budget independently from the single exact positive Main reply; no wildcard or
+fall-through successful response. Actual Main REST mapping remains unverified.
+
+Composer-first explicit stable readiness, empty exact input and actual cursor/
+bracketed-paste state, one paste/readback then separate Enter are appropriate
+for this single user-simulation probe. These are fixture observation safeguards,
+not a new global terminal-layout/product requirement or a pre-user-input hook
+requirement. Missing current readiness yields no seed; uncertain submission is
+not retried. Keep normal consent, verified-parent hook metadata branch, history
+privacy/isolation/cleanup and original failed evidence.
+
+Proceed to the concrete minimum provider/controller/fake-check preparation and
+exact preflight; no source objection or new interface/dependency requirement.
+This proposal assessment is not executable-preflightPASS, Native authorization
+or adapter acceptance. Reviewer Native/model0; manager finite scope still needed.

@@ -336,3 +336,12 @@ hashes/seed presence, not provide a positive auxiliary/model pass. Unknown or
 duplicate requests still abort; no raw system text/credentials retained. Exact
 model/config/query/source, portable UI/provider checks and original preflight
 review precede manager execution scope. No native run authorized by preparation.
+
+### Composer-first proposal assessed — reviewer/1
+
+Boundedbecff22 proposalconsistent: pinnednormalmodelselector independentlyverified
+at108638810, documentedGemini/localbase replacesunresolvedcustomURI. Exactknown
+flash-lite<=1negative classification only/no success/roleclaim; concretequery/
+body/budgetoracles andMainmapping neededinpreflight. Composerreadiness/paste/
+readback/separateEnter probeguards notnewglobalrequirement. Existingproposal
+assessment appended; prepareminimalfakes/exactsource, Native0/noscopeauthorization.
