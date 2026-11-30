@@ -1,5 +1,27 @@
 # developer/1 handoff
 
+## CURRENT pair-only correction exact QA/preflight ready — 2026-11-30
+
+Product5d934c81: runtime.observe records only model.id in existingownedview;
+selected_model reusescurrentprocess/context/view/config guard; dead/unknown/
+missing/changedrefuse. history.model_from_receiver completeIDboundbackup/latest
+executor plan_model1/model_name28 +exactselectedID; nofallback/slugderivation.
+serialize_candidate optional freshminimalExecutorMetadata10/Config1/plannerpair;
+noopaqueconfig/execID/prompt/permissioncopy. PurehelperdoesNOTgrantwriterauthority.
+modelpair-correction.md QA2967Mac89.94%99.55s/2967Linux90.08%114.86s;111focusedboth/
+Ruff/format261/build/exact106/import/29distributionPASS/Native0/allQAremoved.
+Wheel832dbad8/sdistd4e87aac /tmp/task026-modelpair-dist. Final476input manifest
+modelpair-case-manifest.json SHAaae246ecbfe4267bce0a927160939f415b0ff63dbbbfa810cc99c2f2cfb781c0.
+modelpair_probe/execute/prepare/candidate.py +receiver_reference.py; planmodelpair-
+preflight.md: explicitfixedmockreference/currentCore/statusmodel+executorpair,
+deadowner/productpreservesnonemptyindex, exactIDreceiving/model/Core/message/
+Main2total/context/read4/101/prefix/currentStop. SameONE45/60/85capsule/TWOsequential
+TUIs. TESTreference notproductcalibration; virginconfiguredreceiverwithoutNative
+history/executor remainsunsupportedfullwritergap, managerexplicitlyinformed.
+Proof6312ac9d independentlyd38739a0 qualified. No Native scope; await exactoriginal
+source/preflightPASS+managerfinitebinding thenexecuteONCEdirectwithoutnewack.
+Evidencecommit next; originalreviewer prelimsource caninspect5d934c81. Full026open.
+
 ## CURRENT actual loader passed selection/API; executor model missing — 2026-11-30
 
 ONE6ff2ebc4/source044deae6/productdf77dab5 afterreview463adf9c+managerbinding

@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Pair-only model correction and preflight ready — developer/1
+
+Product5d934c81/current selected-model observation +complete snapshot/latest
+executor pair-only transfer; no fallback/opaque config/public interface.
+[QA](../../../../probes/TASK-026/modelpair-correction.md):2967Mac+2967Linux,
+111focusedboth/Ruff/format/build/exact106sources/29distribution PASS. All QA
+removed/Native0. Final476input gateaae246ec retains currentCore/model correlation,
+explicit fixed-local test reference +import receiving (2Main), read101/prefix/
+fullyIdleStop/45-60-85. Test reference is not a product prerequisite; virgin
+receiver without Native history/executor model remains explicit full-writer gap.
+Original exact source/preflight verdict +new manager finite binding next.
+
 ## Receiver model provenance identified offline — developer/1
 
 [Findings](../../../../probes/TASK-026/receiver-model-findings.md) trace Native
