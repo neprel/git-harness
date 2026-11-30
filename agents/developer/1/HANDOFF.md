@@ -2,7 +2,7 @@
 
 ## CURRENT — 2026-11-30
 
-TASK027 P1privatev2selection correction9878de3 readyoriginalre-review. See probes/
+TASK027 P1privatev2selection correction9878de3 ACCEPTEDcomponent a7c7816. See probes/
 TASK-027/v2-prefix-results.md +originalv2-repair-review.md/test_v2_prefix_selection.py.
 Previousc3 outputv2 stilldecodedoldprefix usingv3; validoldcheckpoint ordinary+
 offgraphmetaROOT/laterordinarylastprompt falselyrewound. Fixhistoricalv2 mode
@@ -11,13 +11,16 @@ conflict/physical-prefix/branch/canonical/commonformat guards preserved; no new
 state/API/migration/marker/store/Native.115focused inclbothactual837control/current
 Corepass;2858Mac+2858Linux/10excluded/Ruff251/requirements/build/29distribution/
 393cleanwheel/95Git-wheel-sdist pass/truebranches85.24590-85.37882. Newwheel9807c1da/
-sdist6eb64406 works/dist/task027-v2-prefix. Correctedcomponent review next.
+sdist6eb64406 works/dist/task027-v2-prefix. Originalreviewer198focused/Ruff251/
+95Git-wheel-sdist pass; savedprefixP1closed. WHOLETASKnotaccepted.
 WHOLETASK027 STILLASSIGNED/INCOMPLETE: existing-v2channel adoption materialboundary
 needsmanager/ownerreconciliation; docsNOTwaiver/commonmigrationunapproved. No
 furtherNative. Freshv3r8/source6943 actualgraph+normalEnd/timer .731798s already
 qualifiedaccepted; originalr8driver1/capsuleFAILED preservedparser-only; original
 9bundles untouched. Source7bbc currentruntimeNativecase/SEND/docs+9e87771import
 oracle interimaccepted; wholeClaude gate stillmissingbusyqueue/nestedlaunch/routes.
+Queueaudit: TASK015blocked027; TASK016blocked015/018; TASK026plannedonly
+unapprovedCHANGE010/managerassignment. No eligible independentdeveloper work.
 TASK018/releaseopen/rootownerLICENSE-AGENTS unchanged. Priorc3+3b results preserved
 asRETURNED, notacceptedcompatibility. AllacceptedTask012/025 protections retained.
 
