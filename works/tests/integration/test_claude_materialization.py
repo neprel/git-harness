@@ -6,7 +6,6 @@ import pytest
 
 from git_harness.cli import main
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.base import Capability
 from git_harness.harnesses.claude import storage, supervisor
 from git_harness.history import (
     EventKind,
@@ -16,7 +15,7 @@ from git_harness.history import (
     Provenance,
     Role,
 )
-from git_harness.session import NativeSession, Target, register
+from git_harness.session import NativeSession, Target, read_registration, register
 from tests.support.history_harness import HistoryHarness
 
 pytestmark = pytest.mark.integration
@@ -87,7 +86,10 @@ def test_common_import_stays_unresolved_when_native_inactivity_is_unknown(
     assert len(list((home / ".git-harness-imports").glob("*.json"))) == 1
     assert len(list((home / "projects").glob("*/*.jsonl"))) == 1
     assert len(calls) == 1
-    assert Capability.SEND not in HARNESSES["claude"].capabilities.supported
+    # Global send support does not admit an unresolved imported candidate.
+    # The existing source registration remains intact until import admission.
+    data = read_registration(target)
+    assert data["harness"] == "alpha" and data["alpha"]["session_id"] == "A"
 
 
 def test_fresh_common_import_promotes_and_reuses_verified_projection(incoming, monkeypatch, capsys):
