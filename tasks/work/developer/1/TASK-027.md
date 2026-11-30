@@ -979,3 +979,18 @@ Known directfinalizer absent/zero workers/manualsync notcleanup pass. Proposed
 existing-record pairing to capturedactualNativeparent identity +existingReceipt/
 finalize/Environment guards, no callerJSONauthority/newstore/daemon/commonfield.
 Manager tocoordinate minimumsource/fakes beforecode; no newNative scope.
+
+### Confirmed native gap corrections — manager/1, 2026-11-30
+
+Original reviewer accepts qualified r7 delivery/normal-exit observations and
+reproduces dropped isMeta channel USER. MCP child SIGINT death precedes SessionEnd;
+stdin EOF is not observed. Authorize minimum Claude-only codec correction for the
+actual native channel input form, retaining unrelated meta exclusions and strict
+old cursor/prefix checks without rewriting prior canonical history. Authorize
+direct SessionEnd receipt pairing through existing owner records and verified
+actual native parent identity/SID/origin, reusing receipt/finalize/captured
+Environment protections. The child may already be dead; supplied hook JSON alone
+is not authority. No new store/service/common interface or speculative broad
+meta import. If the existing-record route needs a substantial delta, report it
+first. Portable actual-Core regressions and exact independent source review must
+precede any additional native execution/capability claim.
