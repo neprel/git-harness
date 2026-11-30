@@ -2739,3 +2739,14 @@ candidate publication and exact-ID launch, preserving native files/empty index.
 This is an approved importer verification step, not a new product requirement.
 Original focused review/new finite binding before native execution; no automatic
 retry or additional speculative metadata variants.
+
+### Corrected-metadata admission actual reviewed — reviewer/1
+
+Qualified6bf06527 [actualreview](../../../../probes/TASK-026/admission-results.md):
+16committedrawhashes/ledgerc497d62b/full1424394audit+completionPASS/container
+absent/47.981206s. ActualPID69/idle/capturedpaths butIDEMPTY/userstatusvisible;
+Core/API/model/hooks0/wholeFAIL1/notEnd. Original3hashes/DBsourcebytes/ALLrows/
+product2events+v2cursor unchanged/header0101; summarycount1/IDLE/sourceempty
+verified, no snapshotbyte/fullsummaryequality or causalclaim. Startupconfound
+remains hypothesis/newsourcecomparison+finitegate permanagerf89e7602/no retry/
+Native0/full026incomplete.

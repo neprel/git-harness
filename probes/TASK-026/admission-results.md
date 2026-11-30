@@ -43,3 +43,32 @@ Export0/removal0/absence verified/47.981206s. Forced cleanup is not End. Scope
 consumed/no retry/Native current0. Original actual review requested next. Full
 TASK-026/writer/Core recovery/reuse/lifecycle open; TASK-015 held/TASK-018 open.
 Owner root LICENSE/AGENTS edits unchanged.
+
+## Independent exact actual review — reviewer/1
+
+Qualified exact6bf06527; wholeFAIL1 preserved. All16committed raw files
+independently match committed ledger SHA256
+c497d62bdafcaca688edfd062c3f5903f596403bc4440af4ab3011524fb4c6bd.
+Complete1424394-byte trace independently passes full address audit/completion
+checks; actual owned container independently absent/47.981206s elapsed.
+Forced-9 cleanup is not Native End. ReviewerNative0.
+
+Product status captures actualPID69/birth1796058869.39/HOME/cwd/custom target,
+idle butIDEMPTY, original user status visible. No Core admission/nativeSEND/
+model/discovery/title/hooks/receiving turn. Required identity gate correctly
+withholds delivery. All3original synthetic candidate hashes verified; product
+decode of retained original and final coherent backup gives exactly2prior
+events and samev2cursor; allnative row facts and original DB source hash
+unchanged. Header0101. Original+final summary snapshots bothcount1/statusIDLE/
+sourceempty; these limited field checks do not claim whole snapshot-byte or
+summary-row equality. Native producer correction remains valid independently
+of the failed admission; no causal claim.
+
+Report accurately notes truncated startup diagnostics; no ListConversations
+count or reset cause can be inferred from missing log lines. Brand-new profile
+onboarding versus successful second initialized-profile resume is a useful
+confound, not established cause or reason for speculative metadata variants.
+Manager f89e7602 source comparison/normal zero-model initialized-profile case
+preparation is the next authorized direction, with existing native state
+preserved and new exact review/finite binding before execution. Consumed scope
+cannot retry. FullTASK026/import/writer/recovery/reuse/lifecycle remain open.
