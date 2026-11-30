@@ -807,3 +807,14 @@ Linuxfakes/Ruff pass/Native0/allremoved;6priorbundles/product837/wheel80d3 uncha
 20input manifestbe6d30b9316fae79be7aee18b38931c398a1dc8ca1765bbb07fa305f43f22d5d.
 Return originalexactreview before NEWmanagerONEscope/freshr6. No Native retry,
 completeddevtransition/eligibility/delivery/history/finalizer/task acceptance.
+
+### Coherent bootstrap exact preflight — reviewer/1
+
+PASS exact739f9bb/manifestbe6d30b9316fae79be7aee18b38931c398a1dc8ca1765bbb07fa305f43f22d5d.
+[Independent review](../../../../probes/TASK-027/observation-review/bootstrap-preflight-review.md):
+55synthetic pass;20inputs/unchanged wheel95runtime/all6oldbundles verified.
+Knownsettings404cap1/hourpoll independentlyconfirmed; optionalmetricsGET0..1
+Booleantrue/POST0..2 normalack/sourceguards retained. Executor55Linux/removal/
+Ruff read; reviewerNative0. Fresh observation-native-result-r6 needs NEWmanager
+ONEscope; otherbounds unchanged/directfinalizer absent/no actualdelivery or
+whole-task/capability/cleanup acceptance.
