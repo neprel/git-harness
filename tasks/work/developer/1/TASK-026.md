@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT native configured draft preservation check ready — developer/1
+
+Currentbusy a5dde1c3 accepted6b1520ff. New502input39832e98/same b575e986+48cc:
+firstcontrolledturncomplete -> exact emptycomposer -> ONE controlled unsubmitted
+draft paste/readback -> installed native Unicode API/secondturn -> exactdraftstill
+there/currentidleStop/context/read4/prefix; mock rejects draftcontent.347Linuxprep/
+fixtureunit/Ruff PASS/Native0/QAremoved. Freshconfigured-draft-result/ONE45-60-85
+under9b39973a; no newproductcode/caps/tmux/exit/full026 claim.
+
+
 ## CURRENT configured busy admission actual exit0 — developer/1
 
 [Result](../../../../probes/TASK-026/configured-busy-results.md): ONEa9fb8a18/41283def/b575e986 currentNative69/CoreBUSY
