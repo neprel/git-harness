@@ -670,3 +670,17 @@ Done !=activebutton/completedTerms, cause/timingunknown. Existing
 selection/fullboundedpublicfooterhints next, no guessedRight-Tab-Enter/themeloop/
 preseed/globalguardrelax. ReviewerNative0; newexactpreflight+managerfinite scope
 required/no automaticretry/adapteracceptance.
+
+### Reopened compound-control focus preparation — manager/1, 2026-11-30
+
+Actualf49332e confirmation returned to Theme; row-focus/bracketed Done did not
+prove individual Done selection. Preserve failure and reopen that premise.
+Prepare only minimum individual-control diagnostics/selection: all bounded public
+footer/control hints, no hash-only UI restriction. Consider one further Down
+under the already observed up/down Navigate hint after exact Previous-focus
+state; this is navigation only, not proof it reaches Done. No Right/Tab guessing.
+Enter requires a newly observed stable individual Done-focus marker plus checked
+Terms/Confirm/parent guards; unknown or returning checkbox gets no Enter. No
+theme loop, preseed, framework archaeology or assumed transition. Source/fakes/
+exact preflight and original review precede manager finite execution scope.
+No new native execution is authorized by preparation.
