@@ -128,3 +128,15 @@ later-external rejection and positive-preflight failure checks remain effective.
 [Independent findings and raw replay](../../../../probes/TASK-018/audit-options-review/review.md).
 Task remains assigned/open: no full native/hosted/all-route acceptance or adapter
 support claim. No native client or paid inference used; container removed.
+
+### Portable-suite inventory finding — reviewer/manager, 2026-11-30
+
+Reviewer independently confirms two default unit tests in
+test_claude_channel_native_suite require real tmux, contrary to FEATURE-011 R6.
+PATH-only reproduction fails before any native/model invocation; prior full QA
+environments had tmux. Evidence/reproduction:
+[existing inventory](../../../../probes/TASK-015/inventory-checkpoint.md).
+This does not invalidate accepted Channels native behavior. Manager will coordinate
+a minimum test-isolation correction at a safe TASK-026 checkpoint; Antigravity
+source investigation remains priority. No new task, portable prerequisite, required
+skip, framework or native replay is authorized.
