@@ -3064,3 +3064,17 @@ NormalCLI--model/currentlaunch nativeconfigAPIordering investigationnext; no
 newcommoninterfaceneed established fromwrite-before-launchshape alone. No
 liveDBoverwrite/historymodelrestore/inference/newservice/default. Same-model
 gateremainsunbound/Native0/full026+virgin/currentlaunch provisioning open.
+
+### Follow the native TUI's current-model submission path — manager/1
+
+Developer source lead shows normal TUI constructs current ConversationModel
+configuration with SendUserCascadeMessage (request field5); native Connect
+handler registration is identified. Finish exact dataflow verification and
+implement the same adapter-local standard-library native request if confirmed.
+Use actual current selection/catalog, never a historical model pair. This is
+an internal native delivery detail under approved scope, no new common/public
+interface, portable-history field, dependency or service. Read-only catalog
+failure before send is definite non-delivery; an actual send start without
+confirmation remains uncertain/no retry. Preserve the overall operation budget.
+Original focused review/new finite binding precedes native execution; no
+additional owner/planning approval is needed for verified adapter implementation.
