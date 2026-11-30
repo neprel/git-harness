@@ -454,3 +454,13 @@ corrected after fulltrace assertion exposed file-utility lookup.
 No delivery/history/ordering acceptance. r1 scope consumed; minimum explicit
 test-support path correction plus real -I regression/refrozenmanifest needs
 exact review before any NEW manager scope.
+
+### Isolated support import corrected preflight — reviewer/1
+
+PASS exact332ca91/manifest12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4.
+[Independent review/regression](../../../../probes/TASK-027/observation-review/import-fix-review.md):
+20synthetic pass; actual -I non-main import fails old/passes corrected without
+Native.17inputs/unchanged wheel95runtime verified; both failedbundle hashes
+preserved. Executor20Linux/audit/removal evidence inspected. ReviewerNative0.
+Fresh observation-native-result-r2 requires NEW manager single-run scope;
+allbounds unchanged, directfinalizer absent, task/capability/cleanup incomplete.

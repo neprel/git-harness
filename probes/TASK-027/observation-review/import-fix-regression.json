@@ -1,0 +1,14 @@
+[
+  {
+    "revision": "before",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pty,runpy,sys;pty.fork=lambda:sys.exit('unexpected Native PTY fork');runpy.run_path(sys.argv[1],run_name='preflight_import_only');print('ISOLATED_CONTROLLER_IMPORTED_WITHOUT_NATIVE')\n                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/git-harness-review-TASK-027-tls-fix/probes/TASK-027/observation_controller.py\", line 32, in <module>\n    from observation_fixture import BUSY, FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/git-harness-review-TASK-027-tls-fix/probes/TASK-027/observation_fixture.py\", line 14, in <module>\n    from tests.support.offline_provider import Handler, OfflineProvider, Step\nModuleNotFoundError: No module named 'tests'\n"
+  },
+  {
+    "revision": "after",
+    "exit": 0,
+    "stdout": "ISOLATED_CONTROLLER_IMPORTED_WITHOUT_NATIVE\n",
+    "stderr": ""
+  }
+]
