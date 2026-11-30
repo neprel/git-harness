@@ -72,3 +72,52 @@ Return actual source/context/history qualifications to original reviewer/manager
 No further Native authority remains. Next source decision concerns verified
 ordinary-TUI local API/ownership/lifecycle gap, not another UI bootstrap replay.
 Full026incomplete/015held/018open; rootownerLICENSE/AGENTS unchanged.
+
+## Independent actual-result review — reviewer/1, 2026-11-30
+
+Qualified result84c63f4 accepted as evidence, not whole TASK-026 acceptance.
+Independently checked81 raw ledger files; original setup failure remains separate.
+Replayed common address audit on the full140,794byte trace and explicit completion
+predicate: PASS, normal controller1/fresh report/newline/below16MiB. Capsule and
+outer driver also1. Export0/remove0; independent inspect confirms recorded
+773b06b8...a177d1 container absent. ReviewerNative executions0; no rerun.
+
+Retained controlled submission shows initial[2,8], new exact own-seed[0,8], one
+paste and one separate CR; strict oracle remains false under the explicit fresh
+initialization scope. One accepted exact gemini-3.8-flash stream route,41,139bytes,
+SHA c016f202e0d1d0851da7d84bd6df86a15d64c09db484bda2b30f3a8c3986041f,
+with one user/text part, seed present/reply absent. Bound reviewed matcher and
+MainReady gate supply the unique final-user seed/own-submission check; raw compiled
+text was not retained and cannot be independently reconstructed. New acceptance
+does not identify the unseen failed predicate of the previous Main request.
+
+Actual SessionStart94 and Stop102 both PPID49, verified origin and the same UUID
+640b163e-2339-435c-bd6a-5ee2300dfc8c, consistent with owner birth1796034768.43.
+SessionStart precedes the accepted Main receipt; one known negative precedes
+SessionStart. No universal callback/model ordering is inferred. Both callbacks
+lack nonempty usable LS/CSRF/source-metadata/agentapi values; false booleans do not
+distinguish absent from empty. context_verified=false and no metadata attempt.
+Stop is a callback, not parent exit or product End proof. This directly narrows
+the previously untested Stop-context seam; it does not prove all local control
+mechanisms impossible or justify guessing ports, credentials or another listener.
+
+Collector source and retained schema/wire metadata support idx0/type14/status3/
+format0 exact USER seed, then idx1/type15/status3/format0 exact assistant reply.
+The read-only snapshot is selected from the single verified-ID database, with
+integrity and distinct source/snapshot hashes recorded. These are actual native
+serialization observations beyond fixed HTTP success. Raw database was not
+exported, so independent byte re-parsing, complete codec/import/resume semantics
+and other payload fields remain unverified.
+
+One auxiliary847byte/hash410ed28c...a826417 negative is followed by an identical
+body-hash duplicate, rejected as duplicate known negative request. Its purpose
+remains unknown; no positive auxiliary response occurred. Refusal correctly keeps
+the original budget and triggers RuntimeError/forcedNative-9; no EOF or normal
+quit. Thus functional result remains FAIL1 even with native_turns_verified=true
+and audit PASS. Do not suppress refusal, raise the budget or replay bootstrap
+merely to obtain a green status.
+
+Minimum next step is a bounded source/evidence decision about ordinary-TUI local
+control and lifecycle feasibility. Preserve actual callback/history facts and
+all failures; no further Native authorization remains. No full adapter, terminal
+delivery, context API, End, native import or TASK-026 acceptance;015held/018open.

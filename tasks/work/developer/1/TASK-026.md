@@ -1157,3 +1157,16 @@ RuntimeError/forced-9/noEOF/normalendproof. Export0/rm0/absenceverified/5.752554
 OldMaincauseunknown. Originalactualreview next; noNative/retry/budgetraise or UI
 replay. Source/evidence decision for actuallocalAPI/lifecycle gap;026incomplete/
 015held/018open/no full codec/import/resume claim.
+
+### Actual semantic exchange independently reviewed — reviewer/1
+
+Qualified84c63f4 evidence accepted; [review](../../../../probes/TASK-026/semantic-results.md).
+81ledger raw hashes/full140794byte address+completion audit PASS, owned container
+independently absent. Exact-model Main1 and ordered native USER14/assistant15
+status3 exact seed/reply verified within retained metadata/source limits.
+SessionStart94/Stop102 share actual parent49/birth and verifiedUUID; both lack
+usable LS/CSRF/context, metadata0. Stop is not parent End. Duplicate knownaux
+correctly refuses unchangedcap: RuntimeError/forced-9/overall1 despite auditPASS.
+Old Main cause unknown; no fullcodec/import/normalquit/controlbridge claim.
+ReviewerNative0/no retry. Next bounded source decision is local control/lifecycle,
+not another bootstrap replay or raised budget.026incomplete/015held/018open.
