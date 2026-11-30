@@ -1554,3 +1554,14 @@ This is confirmation of the requested exit, not an inference or delivery retry.
 No additional source archaeology or per-key approval process is needed. Prepare
 the focused correction for original review; preserve the original failed
 initialization. No sidecar capability conclusion or native replay yet.
+
+### Actual empty-prompt exit requests confirmation — developer/1
+
+ONEca20c299 aftercd07958 consumed. [Findings](../../../../probes/TASK-026/initialized-sidecar-exit-results.md):
+overall1/onlyinitialization/Native49birth1796040888.5. Normalconsent->empty[2,8],
+ONECtrl+D sent, Native explicitly `press ctrl+d again to exit`; exactscope allows
+no secondkey.12sforced-9/normalexit prerequisite fails/gatepreventsconfiguredphase.
+Full2146885byteaudit/offlinePASS/allproviderAPI0/configpostinit=final7d2ed9f2/
+6raw+ledger/export0/rm0/absenceverified/15.368617s. No activation/migration-loss/
+Endclaim/retry/currentNative. Originalactualreview next, minimalconfirmation
+source correction possible.026incomplete/015held/018open/rootownerfiles preserved.

@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT actual Ctrl+D requires explicit confirmation — 2026-11-30
+
+ONEca20c299 consumed aftercd07958. Actual initialized-sidecar-exit-results.md/
+6raw+ledger: overall1/onlyfirstphase49birth1796040888.5. Verifiedempty[2,8]/ONE
+0x04 received; Native says `press ctrl+d again to exit`, secondkey outofscope so
+none.12sforced-9/normalexit0 prerequisitefails/gatecorrectlypreventsconfigured
+launch/merge. Full2146885byteaudit+offlinePASS/providerAPI0/export0/rm0/absence
+verified/15.368617s. Configpostinit=final7d2ed9f2 entryabsent(notseeded), no
+sidecaractivation/migration-loss/Endclaim. Originalactualreview next; minimal
+sourcecorrection honorNative explicitconfirmation once/no newdesign/archaeology.
+No currentNative/retry.026activeincomplete/015held/018open/history/rootintact.
+
 ## CURRENT Ctrl+D diagnostic correction READY — 2026-11-30
 
 Managera1a3a7c supersedesmenuapproach. Current initialized_sidecar_probe sendsONE
