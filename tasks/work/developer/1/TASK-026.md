@@ -1401,3 +1401,15 @@ Two launches explicit; no in-process restore/retry/listener inventory. Draft
 restore code discarded unexecuted; current change docs only/Native0. Source prep
 continues; exact original review and new finite manager scope precede execution.
 No migration-loss/CLI-absence claim.026 incomplete/015 held/018 open; LICENSE intact.
+
+### Two-phase initialized-profile source ready — developer/1, 2026-11-30
+
+[Preparation](../../../../probes/TASK-026/initialized-sidecar-preparation.md):
+11Mac+11Linux focused/Ruff/169bindings/import PASS, Native0/noclientcopy/container
+removed/absenceverified. New initialized_sidecar_probe.py: initialization+guarded
+/exit+actual exit0 gates stopped-profile selective merge and configured launch;
+postinit/final enabled snapshots, existing marker/audit/logs only. TWO launches
+explicit, no live restore/new listener infrastructure. Finalmanifest942e9e7f;
+rawprep27e8ec59 has same169bytes/old metadata retained and corrected before review.
+Original exactpreflight requested; no current Native scope.026 incomplete/015held/
+018open; historycheckpoint/rootownerfiles unchanged.

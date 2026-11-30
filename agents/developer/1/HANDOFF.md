@@ -1,19 +1,20 @@
 # developer/1 handoff
 
-## CURRENT initialized-profile normal launch preparation — 2026-11-30
+## CURRENT initialized-profile two-phase SOURCE READY — 2026-11-30
 
-Latest manager directs normal initialization BEFORE sidecar enablement/configured
-launch; no speculative live restore or new listener infrastructure. Official
-sidecar/customization reread finds no documented sidecar reload/watch; skills
-reload unrelated. Plan in agentapi-discovery-findings.md: TWO ordinary launches,
-first consent/empty composer/guarded /exit/actual exit0, then stopped-config merge
-preserving Native keys +same marker manifest, configured startup/post-init enabled
-snapshot. Failure of first phase prevents second. Proposed12s/phase25s audit/85s
-outer, model/API0; NOT Native authority. Unexecuted restore draft deleted. Continue
-focused source prep, exact original reviewer then manager finite scope. Latest
-actual071a73d/7930234 qualified bffbe22; migration seen/entry-loss UNKNOWN, local
-server logs positive/expired ports not targets. Historydeb77bb intact;026 sole
-active/incomplete/015held/018open. Root LICENSE/AGENTS owner edits unstaged.
+initialized_sidecar_probe.py/preflight/preparation/169inputmanifest942e9e7f ready:
+11Mac+11Linux/Ruff/hash/import PASS; QAremoved/absenceverified/noNativecopy/execution.
+TWO ordinary phases explicit: firstnormalconsent/stableexact /exit/actualexit0;
+then stopped-profile preservekeys enabledmerge+same marker/configuredlaunch.
+Missing/malformed config/forcedfirstexit/incompleteaudit forbidssecond. Existing
+markerorigin/fullnetwork+filetrace/logs only; no live restore/listener inventory.
+Postinit/final selectedenabledsnapshot; noAPI/model/seed/EOF/hooks.12sperphase/
+25sauditperphase/85stotal proposal, NOT Nativeauthority. Preparationmanifest27e8
+same169source retained: inherited1TUI/0submits corrected to2/1 metadata final942e;
+no replayneeded. Needoriginalexactreview thenmanagerfinite TWOphase scope. Latest
+actual071a73d/7930234 qualifiedbffbe22 migrationseen/entrylossUNKNOWN/localservice
+logspositive/expiredportsnotargets. historydeb77bb intact;026activeincomplete/
+015held/018open. RootLICENSE/AGENTS owner edits unstaged; no morecontrolarchaeology.
 
 ## CURRENT actual HOME root READ / sidecar UNOBSERVED — 2026-11-30
 

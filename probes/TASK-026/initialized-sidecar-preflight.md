@@ -1,0 +1,76 @@
+# Initialized-profile sidecar startup — source preflight
+
+Preparation only, following manager's normal setup decision and
+[documentation assessment](agentapi-discovery-findings.md#normal-initialization-before-configured-launch--preparation-decision).
+Actual071a73d/7930234 independently qualified bffbe22 remains unchanged: Native
+read global config and rewrote it; POSTinit enablement was not retained. This
+preflight does not assume migration removed the entry or CLI lacks sidecars.
+
+## Two ordinary phases, one private profile
+
+Use existing pinned LinuxARM1.5.20 client,456eb1 image, private normalHOME/TMPDIR,
+no XDG overrides, same ordinary PTY/View/renderer and normal consent logic.
+There are TWO intentional ordinary TUI launches, not a retry of a failed phase.
+
+1. initialize: generated private CLIsettings only; no sidecar manifest/global
+   sidecar enablement seeded. At stable normal composer capture only globalconfig
+   hash and selected entry presence/Boolean. Require exact sole empty > row,
+   cursorx2, active bracketed-paste mode, stable double frame/cursor recapture and
+   actual PID/birth. Write fixed /exit ONCE (5bytes). Require exact sole > /exit
+   row at samey and cursorx7 or observed carriage-originx0, stable recapture and
+   samePID/birth; send oneCR. No EOF, text/model prompt or retry. This is a
+   controlled fixture command, not product safe-terminal acceptance. Require
+   actual Native exit0, nonforced cleanup and fresh final config snapshot.
+2. configured: only after first controller0/full complete audit/zero model and
+   successful normal initialization. Also check previous PID/birth is absent.
+   While Native is stopped, parse initialized config (object/sidecars map/exact
+   entry object/Boolean/64KiB bound), selectively set only the exact selected
+   sidecar enabledtrue and preserve ALL other keys. Install SAME command manifest,
+   restartnever, no projectId. Retain safe selected-entry before/after facts,
+   config/manifest/Python/marker hashes and executable checks. Missing/malformed
+   config refuses. Start ordinary TUI once with SAME initialized HOME/workspace.
+   Newowner.json carries currentPID/birth for existing marker origin checks.
+   Observe12s, take post-init/final selected-entry snapshots, existing bounded
+   redacted logs and optional marker. No live configuration writes/restoration,
+   listener inventory, protocol guess, API call or sender agent.
+
+No second phase on initialization timeout, forced/nonzero exit, provider refusal,
+missing config/command, incomplete audit or exception. Each phase controller12s,
+run_audited_client25s, existing outer85s TOTAL. Two separate full traces and phase
+reports retained; existing16MiB parent/2MiB controllerNative limits unchanged.
+Normal exit is required only for the initialization prerequisite. Configured
+forced cleanup remains qualified; it cannot prove process End semantics.
+
+## Audit and evidence
+
+Use unchanged common native_isolation/positive-grandchild/full network audit and
+fixed file_witness_strace metadata shim. NO pathfilter/read/write/execve/envpayload
+tracing. Existing networknone/DNS127/init/resource/capdrop+ptrace/no-new-privileges/
+no mounts or ports/knowncontainer export-before-remove/absence verification.
+Each phase has an independent strict provider: positiveMain0/API0; no readiness
+signal, seed, hooks, history collector, account/cloudtunnel or paid inference.
+All unexpected/exhausted requests fail; known auxnegative<=1 PER phase as before.
+Full bounded normal tracer completion, valid finalreport and newline trace required;
+fulltrace authoritative beyond first128 open summary. Both phases must be complete.
+
+Fresh initialized-sidecar-result only, containing initialize.trace/initialize.json,
+configured.trace/configured.json if reached, capsule.json, optional sidecar-start.json
+and outer driver ledger/stdout/stderr. No raw globalconfig or tokens exported.
+Startup marker only proves qualified native-managed launch; public adapter,
+existing-TUI API delivery, registration and native history admission remain open.
+
+## Preparation checks and execution gate
+
+Focused tests cover preservation of native/plugin/other-sidecar fields, missing/
+false/true selected entry, malformed schemas refusing overwrite, strict initial
+exit predicate, capsule refusing second phase after forced exit, both independent
+trace reports and actual initialize controller's exact /exit/CR/no-sidecar path.
+No Native binary is copied or run in preparation. Existing shim privacy/network
+control evidence remains sidecar-config-preparation-linux.json; unchanged6/12/22
+cohorts/full suite are not rerun. Linux prep verifies all169 bindings, focused
+checks, View/Renderer prerequisites, and removes its Native-free container.
+
+Entrypoint initialized_sidecar_probe.py --capsule from works/ using same isolated
+outer driver pattern; manifest initialized-sidecar-manifest.json. Original reviewer
+must review exact source/preflight, then manager must authorize finite TWO-phase
+scope. No current Native authority; previous conditionalONE is already consumed.
