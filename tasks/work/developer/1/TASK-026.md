@@ -72,3 +72,11 @@ portable verification and original-reviewer preflight; no host user settings or
 paid subscriptions/tokens. No native launch is authorized by this assignment.
 TASK-015 retains its assigned executor/reviewer, waits for accepted026 and then
 verifies all20routes. Preserve existing history/evidence and first-release1.0.x.
+
+## Source checkpoint — developer/1, 2026-11-30
+
+Pinned official Linux ARM64 CLI1.5.20 archive and verified published SHA-512;
+static inspection only. [Findings](../../../../probes/TASK-026/source-checkpoint.md)
+record artifact hashes, documentation, compiled-format limits and unresolved
+local existing-TUI control/history interfaces. Documented Gemini custom endpoint
+is a mock lead, not a native pass. No product changes or native execution.

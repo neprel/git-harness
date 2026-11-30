@@ -1,0 +1,84 @@
+# TASK-026 source checkpoint — 2026-11-30
+
+Executor: developer/1. Investigation only. No `agy` execution, model call,
+product edit or capability claim. Root AGENTS.md and LICENSE remain untouched.
+
+## Official artifact pin
+
+The [official installation guide](https://antigravity.google/docs/getting-started/)
+links `https://antigravity.google/cli/install.sh`. Downloaded without execution;
+installer SHA-256:
+`62966c07365423bd4dc209355060744058fb30d60f5323e2d360e39de64e5042`.
+Its release base is
+`https://antigravity-cli-auto-updater-974169037036.us-central1.run.app`.
+The observed `/manifests/linux_arm64.json` identifies version **1.5.20**:
+
+- Artifact: `https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.20-6722198040346624/linux-arm/cli_linux_arm64.tar.gz`
+- Archive bytes: 94461381.
+- Published SHA-512, verified against downloaded bytes:
+  `03b1ead36217ab57eb10ab7ddeb2957133da12011b8b579786419a35c51a94757a66240af2cbd0e6de20a29020f9c8447d46baf8e812330f3f351e247f3755df`.
+- Archive SHA-256: `561694715657ff8d3e790fd723de0a5e8be624e95f8b839f171cbafdf334ab9b`.
+- Only member: regular file `antigravity`, 263738080 bytes.
+- Binary SHA-256: `30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64`.
+- `file`: stripped Linux AArch64 PIE ELF; interpreter
+  `/lib/ld-linux-aarch64.so.1`; build ID `c54f06c27aa7c01970abc82774a46123`.
+
+Artifact and extracted static inspection stay under `/tmp/git-harness-task026-*`,
+outside Git and user installation paths. The installer was not run. Initial
+archive extraction hit this host Python's unsupported `filter` parameter; no
+native code ran. Corrected extraction verifies the sole regular member and
+copies its bytes directly, without applying archive paths or mode bits.
+
+Reproduce with `curl -fsSL` to fetch the exact URLs above; verify SHA-512 before
+opening the archive. In Python `tarfile`, require one regular member named
+`antigravity`; read it using `extractfile`, rather than installing it. Run
+`file` and `strings` against these bytes. Do not execute the binary.
+
+## Mechanisms established by documentation
+
+- [CLI reference](https://antigravity.google/docs/cli/reference/) and
+  [resume guide](https://antigravity.google/docs/cli/commands/resume): exact-ID
+  selection uses `--conversation`; `--continue` selects the latest workspace
+  conversation. The last-conversation cache is not owner or history authority.
+- [Hooks](https://antigravity.google/docs/hooks): workspace `.agents/hooks.json`
+  and global `~/.gemini/config/hooks.json`; payload includes conversation ID,
+  workspace paths and transcript path. SessionStart is before the first model
+  invocation. Stop describes the execution loop, not native process exit.
+- [Remote Control](https://antigravity.google/docs/remote-control/): interactive
+  control uses an explicitly enabled reverse tunnel and the same signed-in
+  Google account. The separate daemon creates a persistent headless instance.
+  Neither documents a local external existing-TUI control API. Account feature
+  eligibility can reject Remote Control. Do not substitute the daemon or assume
+  this remote feature supplies local delivery.
+- [Authentication](https://antigravity.google/docs/cli/install/): documented
+  `modelProvider: "gemini"`, nonempty `GEMINI_API_KEY`, and
+  `GOOGLE_GEMINI_BASE_URL` offer a plausible fixed local Gemini mock path without
+  a signed-in account. This is documented feasibility, not a native observation.
+- [Settings](https://antigravity.google/docs/cli-settings): normal queuedMessages
+  defaults to queue; send-immediately interrupts. This proves a native user
+  policy exists, not an external admission API or adapter queue implementation.
+
+## Static binary evidence and remaining questions
+
+The pinned artifact is compiled Go, not an inspectable JS source bundle. Its
+retained Go function names include CLI ServerBackend.SendUserMessage,
+ImportConversation, SetRemoteControlSession, entrypoints.loadTrajectoryFromPath,
+conversation SQLite operations and cortex trajectory dbtrajectory storage.
+These names establish investigation leads only, not externally callable APIs.
+There is also ACP code, which is excluded as a replacement workflow.
+
+Native `strings` contains transcript and full-transcript log references. The
+separate SQLite trajectory store has step, parent-reference, generation and
+execution metadata operations. Therefore a transcript-only writer cannot yet
+claim native continuation. No schema/import implementation is verified yet.
+`go tool objdump` refused the stripped artifact (`no symbol section`); this is
+a static-tool limitation, not a native failure.
+
+Still required before implementation: an actual local existing-TUI delivery
+mechanism; registration before any discovery inference; actual profile/path
+selection and process/conversation binding; exit/switch timing; complete native
+trajectory schema and importer; exact fixed Gemini request/response protocol.
+No source-verified ordinary-terminal local delivery mechanism is established.
+Do not infer it from internal method names, a guessed socket, transcript logs,
+Remote Control, or MCP tool names. Continue bounded source/format investigation
+before proposing any new interface. No native launch is currently authorized.
