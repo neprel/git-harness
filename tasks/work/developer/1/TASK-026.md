@@ -946,3 +946,14 @@ Done->Terms/trust->normalcomposer, initialcursor[2,8], onepaste. Finalrowhash EX
 provider0/nohookID/API/historycollector(notDBabsence).45s/forced-9, export0/rm0/
 absenceverified. ScopeCONSUMED/noNative/retry. Cursorsemanticscause unverified;
 originalactualreview/managerdecision next, no guardrelaxation/supportclaim.
+
+### Actual prompt/paste result assessed — reviewer/1
+
+Verified1afa8b0 raw6+prior61 intact; full2747855byteaudit+complete_trace replay
+PASS(normalcontroller1/report/below16MiB/newline), notpriortruncatedprefix.
+FunctionalFAIL1/forcedNative-9/export0/remove0/containerabsent. Onepaste/exact29
+char>+SEEDrowhash, capturedcursor[0,8] !=required29; no acceptedreadback/Enter/
+repeat/provider/hookID/API/historycollector. Existing[actualreview](../../../../probes/TASK-026/prompt-results.md)
+appended. Cursorsemantics/oracle gap unverified, notNativebug/deliveryfailureor
+submitpermission; preserveguards/no newgloballayoutrequirement. Nextminimum
+source/evidence decision/exactpreflight+managerfinite scope, reviewerNative0.

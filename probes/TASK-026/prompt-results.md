@@ -42,3 +42,32 @@ request/time/cleanup bounds retained. No host/account/paid/outside calls or retr
 Return qualified facts to original reviewer and manager for the minimum next
 source/evidence decision. Further Native execution needs a new exact preflight
 and manager scope. TASK-026 incomplete, TASK-015 held, TASK-018 open.
+
+## Independent actual prompt-result assessment — reviewer/1
+
+Verified1afa8b0 six-file ledger and earlier61raw files unchanged. Exact889c82de
+manifest/one execution retained. Independent full2747855byte address audit replay
+passes; complete_trace replay also passes normalcontroller1/finalreport/below16MiB/
+fullnewline checks. Capsuleaudit_statuspassed/trace_complete true is supported
+for this run, unlike preserved901e035 incomplete trace. Functionaldriver/capsule/
+controller1 stillFAILURE. Export0/remove0/currentindependent Docker inspect confirms
+container absent. ReviewerNative/model0; raw evidence untouched.
+
+Native49/birth1796033224.99; actions theme/Down/Right/Terms/trust/paste. Initial
+acceptedempty frame/cursor[2,8] prewrite recorded, one bracketed seed paste.
+Offline exacthash independently confirms final29char row is '> '+controlledSEED.
+Current physical cursor[0,8] differs from required29; only initial readbackfalse
+observation exists. No submitted flag/acceptedreadback/separateEnter/repeatpaste/
+EOF/provider request or reply/callbackID/API/historycollector. The lack of history
+collector is notDBabsence. ForcedNativeexit-9 is fixturecleanup, not normalEnd.
+
+Exact visible row plus cursor0 establishes this probe's readback-oracle gap, not
+a diagnosed native cursor bug, dropped input, safe-submit authority or message
+incompatibility. Source/native render-cursor semantics remain unverified; no
+reason is invented from captured text alone. Any next minimal source/evidence
+preparation must distinguish those semantics while preserving exactcurrentrow/
+parent/header/mode/state and no blind/retried submission; no new global terminal
+layout or physical-cursor product requirement is inferred from this fixture.
+No guard relaxation solely from rowhash, extra key/model fallback, framework or
+paid/account/host/outside call. Exactnewpreflight and managerfinite scope before
+Native. No delivery/admission/context/history/import/adapter/route/hosted claim.
