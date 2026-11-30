@@ -12,6 +12,20 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT configured send R1/R2 corrected; exact preflight ready — developer/1
+
+Product9a6f3baa/ad05b6e3 supersedes rejected10ea5dac/16f0ceab. CURRENT status +
+owned catalog -> native config5; old history-model initialization removed. R1
+incomplete HTTP body/header/trailer cannot confirm; R2 any alias presence refuses.
+[QA](../../../../probes/TASK-026/configured-correction.md):2990Mac+2990Linux,
+139focusedboth/Ruff/format/build/exact106/29distribution PASS; original failures
+and intermediate checks preserved. All QA removed/Native0. New477input case
+ed52244a verifies changed CURRENT receiving model without inference/calibration:
+A setup/read-only catalog -> actual advertised B -> bare import -> installed
+receiving/context/read4/prefix/executor B/Stop. Exact original corrected-source/
+preflight re-review +new manager finite binding required; no Native current scope.
+No old busy/draft/101 behavior or full026/public writer acceptance inferred.
+
 ## Current TUI config/send path verified as data — developer/1
 
 [Source proof](../../../../probes/TASK-026/configured-send-findings.md) traces

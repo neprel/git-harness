@@ -1,5 +1,55 @@
 # developer/1 handoff
 
+## CURRENT configured send final R1/R2 QA + changed-launch gate ready — 2026-11-30
+
+Product10ea5dac initially implements approved CURRENT Nativecatalog/config5send,
+removes old-history modelconstructor (owner008413e2); sourceproof8ed8ed39 accepted
+5fec08d0. Reviewer16f0ceab findsR1 ContentLengthtruncationfalseACK +R2 model+alias0
+oneof conflict. Correctedad05b6e3 validatesdeclaredframing/read(), anyaliaspresence
+refuses. FurtherrealsocketEOFbeforeheaderteminator/zerochunktrailer discovered;
+final9a6f3baa addsnarrowstdlibresponse.line EOFguard/tworegressions. Originalreviewer
+interim134focused/Ruff+positiveemptyCL0/chunked PASS; FINALexactbindingnext.
+
+configured-correction.md records2990Mac89.92%96.32s/2990Linux90.06%114.46s,
+139focusedboth/Ruff/format261/build/exact106/29distribution PASS. ALLQAremoved,
+Native0. Wheel5d7288af8bdc819b07100bf299bbbc3938f986219067b921df4312c83160c216/
+sdist6664f73d9b737c2ddd0cf76c9db9aa2825bb4a4a215ec7c6b1f60e31c832e435 at
+/tmp/task026-configured-r1b-dist. Original10ea QA/repro/package preservedconfigured-r0-*;
+intermediatead05 checksconfigured-r1a-*; finalconfigured-r1b-*.
+
+NEW477inputs configured-case-manifest.json SHA
+ed52244ae17998a86f89534e36221c0fdd4cbff8c0a2791ab4e52ba59c0451c6.
+configured_probe/execute/prepare.py +configured_initialize.py +test_configured_
+preparation.py +configured-preflight.md. ONE45/60/85capsule/TWOsequentialTUIs:
+no-model normalsetupA/actualemptyIDmodelA view ->ONEownedreadonlycatalog selects
+ACTUALadvertised distinct enabled nonalias samefixedGemini-base B ->deadowner ->
+productbareimportVERSION1/executor0 intoactualpreservedemptyindex ->secondNative
+--modelB/exactcandidate/currentCore+statusB ->installedconfiguredsend/ONEfixedmock
+Main/context/Unicode/read4/prefix/currentStop +NativeexecutoractualB readback.
+No calibration/inference atfirstTUI; no guessedB/default/historymodel. Ifnoactual
+catalog/current/alternate failBEFOREsecondlaunch/no retry. CurrentnormalTUIAPI
+userkind expectedmustOBSERVE (likely14); don'tclaimoldexternal101/busy/draftproof.
+SourceNoNewprocess/service/interface/dependency/liveDBedit. PubliccapsEMPTY/full026
+writer/recovery/reuse/lifecycle remainopen. NO Native scope/currentbinding; wait
+exactoriginalR1/R2+component/preflightPASS+managerfinitebinding, thenexecuteONCE
+via configured_execute.py --reviewed-source EVIDENCECOMMIT --manifest-sha256above
+withoutanotherack. Oldmodelpair/initialconfiguredcases NEVERauthorized/executed.
+
+Productnative.send_configured uses runtime.selected_model +originalowned
+loopback listener/CSRFfromactualNativeenv; readonlycatalog maps CURRENTid21 to
+ModelOrAlias2.model1 only. Error/disabled/duplicate/alias0/missing refuse. NativeLS
+request exactCID1/items2(text1)/config5(planner1(plan_model1/model_name28)); scoped
+response EMPTY confirmsAPIadmissiononly, noecho/completionclaim. CatalogpreSEND
+failuredefiniteUNAVAILABLE; actualSENDstartedwithoutcurrentcompleteconfirmation
+UNCERTAIN/no retry. SharedBudget +OpenCodeowned-socket Timer shutdown/cancel/join
+pattern.No credentials/catalog/rawrequestbody persistence. payloadfree auditunchanged.
+
+Evidencecommit abouttobecreated/submitted. Allfrozeninputs match. Latestactual
+f60820cc oldNativeAPI loadedCID/Core+accepted butmissingmodel/Main0/error17;
+notrerun yet. RootownerAGENTS/LICENSE preserved. No currenttool sessions needed;
+QAthreads/shellsfinished. Originalreviewreproducerpreserved; correctedreplaywith
+currentnative.pySHA in configured-r1b-reproduction.json. TASK015held/TASK018open.
+
 ## CURRENT owner clarification / native current-model send source path — 2026-11-30
 
 Owner008413e2: NO model in portablehistory/commoncontext, user selects receiving

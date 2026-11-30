@@ -1,0 +1,55 @@
+# TASK-026 current-launch configured send: proposed finite installed gate
+
+Native0 preparation. Original corrected-source/component/preflight PASS and exact
+manager finite binding are required before ONE fresh configured-result. No retry.
+Old modelpair same-model gate and initial10ea5dac R1/R2 source are not authorized.
+
+Owner008413e2: model is excluded from portable/imported history and selected for
+the CURRENT receiving launch. Corrected source uses live current status model.id,
+owned Native catalog and normal TUI SendUserCascadeMessage config5. It copies no
+source/previous receiver model, adds no inference/calibration prerequisite, common
+interface, dependency, new process/service, or live DB mutation. Old history-model
+constructor option is removed. Read-only catalog failure prevents SEND; actual
+SEND start without complete current confirmation is uncertain/no retry. Scoped
+language-server success is EMPTY (not an echo). R1 HTTP completeness and R2 alias
+oneof conflicts must be independently closed before execution.
+
+ONE capsule/TWO sequential TUIs in ONE45controller/60audited/85outer-second budget:
+
+1. First TUI performs normal no-model theme/Terms/trust setup with its explicitly
+   configured existing test selector A. Verify empty-ID idle Native status/model,
+   exact original PID/birth/cwd/HOME/target and preserved user status. Perform ONE
+   read-only catalog request against its pinned, owned loopback listener; no Core
+   session/writer authority is inferred from the empty-ID stand-in used only for
+   existing endpoint ownership checks. Export only selected A/B enum+ID facts,
+   never catalog/auth/account bodies. B must be an actual distinct advertised,
+   enabled non-alias ID on the single fixed gemini-3.8-flash mock base; choose the
+   first lexical eligible ID. No advertised alternate/current match means fail,
+   no second launch or guessed model. First process dies before publication.
+2. Product publish_inactive inserts one bare imported USER/ASSISTANT pair into the
+   actual Native empty index, preserving existing FTS/extras/cache. Fresh database
+   has version1 and NO executor/model row. No source/history model is provisioned.
+3. Second TUI launches with exact fresh candidate ID and the advertised B selector.
+   Require actual current product origin/Core registration and status model B,
+   distinct from A. Installed common message runs from different caller HOME;
+   its corrected product path resolves B again from that CURRENT owned catalog,
+   submits exact CID/items/config5, and must receive complete empty native success.
+4. Exactly ONE fixed local mock Main must receive imported prior context and the
+   new controlled Unicode message and return the expected reply. Require product
+   readback4, exact imported row-prefix, second same-PID fully-idle Stop, and actual
+   Native executor readback enum/name B. This normal TUI API uses its actual native
+   user kind; do not automatically claim the old external-event USER101 route.
+
+Reuses existing installed-message argv helper, no-model setup, bare constructor,
+profile-preserving publication, strict one-response Gemini fixture and exact
+known-title auxiliary budget. Same pinned Linux ARM image/Native SHA and current
+wheel, network-none/no mounts/ports, owned fixed-loopback mock, matching CSRF roles
+only in memory, file/trace limits, complete positive/negative audit, known checked
+synthetic export and mandatory removal/absence. Trace remains payload-free with
+unchanged strace-s0 instrumentation. Force-close is cleanup, not End.
+
+Current catalog availability, advertised alternate resolution, HTTP/1 Connect,
+normal native API acceptance/context/model use and lifecycle remain unverified
+until this exact new case. No paid inference, source model restoration, default,
+calibration turn, terminal fallback or new model selection interface. Full writer,
+recovery/reuse/lifecycle/TASK-026 remain open even if this receiving gate passes.

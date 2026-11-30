@@ -1,0 +1,190 @@
+"""No-model setup and one owned catalog read; select a test alternate from actual Native data."""
+
+import hashlib
+import json
+import os
+import sqlite3
+import time
+from contextlib import closing
+from pathlib import Path
+
+import psutil
+import semantic_probe as semantic
+from right_probe import CLIENT, OUTPUT, ROOT, composer_candidate, consent, diagnostic, read_cursor
+
+from git_harness.activation import Budget
+from git_harness.harnesses.antigravity import native, runtime
+from git_harness.harnesses.antigravity.wire import fields, one
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner, process_alive
+
+
+def alternate_model(catalog, selected):
+    # Only actual advertised Native IDs on the single fixed mock Gemini base.
+    # No guessed preset, fallback, inference or cross-provider choice.
+    native._catalog_config(catalog, selected)
+    ids = []
+    for n, k, v in fields(catalog):
+        if (n, k) != (1, 2):
+            continue
+        item = fields(v)
+        raw = one(item, 21, 2, required=False)
+        if raw is None:
+            continue
+        value = raw.decode("utf-8")
+        if value != selected and value.startswith("gemini-3.8-flash-"):
+            try:
+                config = native._catalog_config(catalog, value)
+            except (ValueError, TypeError):
+                continue
+            planner = fields(one(fields(config), 1, 2))
+            ids.append((value, one(planner, 1, 0)))
+    if not ids:
+        raise ValueError("no advertised alternate on the fixed Gemini mock base")
+    value, number = sorted(ids)[0]
+    return {"id": value, "plan_model": number}
+
+
+def read_test_catalog(process, identity, target, value, deadline):
+    # Empty Native ID grants NO Core session or writer authority. This stand-in
+    # only reuses the existing native client's exact owned-listener checks.
+    session = NativeSession(
+        "antigravity",
+        "",
+        ROOT / "work",
+        owner=RuntimeOwner("", identity, "test-readonly-catalog"),
+    )
+    if not native._same(process, session):
+        raise ValueError("original setup process changed")
+    executable = Path(process.exe())
+    assert hashlib.sha256(executable.read_bytes()).hexdigest() == native.PIN
+    environment = process.environ()
+    home = Path(value["home"])
+    assert environment["HOME"] == str(home)
+    selected = value.get("model_id")
+    assert isinstance(selected, str) and selected
+    address = native._address(process, session, home)
+    port = int(address.rsplit(":", 1)[1])
+    hosts = sorted(
+        {
+            row.laddr.ip
+            for row in process.net_connections(kind="inet")
+            if row.status == psutil.CONN_LISTEN and row.laddr.port == port
+        },
+        key=lambda item: (":" in item, item),
+    )
+    assert hosts and all(__import__("ipaddress").ip_address(item).is_loopback for item in hosts)
+    started, body = native._unary(
+        hosts[0],
+        port,
+        environment["ANTIGRAVITY_CSRF_TOKEN"],
+        native._MODEL_CONFIG,
+        b"",
+        Budget(min(2, deadline - time.monotonic())),
+    )
+    assert started and body is not None
+    chosen = alternate_model(body, selected)
+    after = runtime._json(runtime._view_path(target, identity))
+    assert all(
+        after.get(key) == value.get(key)
+        for key in ["native_id", "process", "home", "target", "generation", "cwd", "model_id"]
+    ) and native._same(process, session)
+    config = fields(one(fields(native._catalog_config(body, selected)), 1, 2))
+    return {
+        "initial_model": {"id": selected, "plan_model": one(config, 1, 0)},
+        "next_model": chosen,
+        "catalog_read_confirmed": True,
+    }
+
+
+def executor_model(path):
+    """Only selected enum/name facts from the completed known receiving test DB."""
+    with (
+        closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.1)) as source,
+        closing(sqlite3.connect(":memory:")) as backup,
+    ):
+        source.execute("PRAGMA trusted_schema=OFF")
+        source.backup(backup)
+        row = backup.execute(
+            "SELECT data FROM executor_metadata ORDER BY idx DESC LIMIT 1"
+        ).fetchone()
+    if row is None:
+        raise ValueError("receiving executor metadata is missing")
+    config = fields(one(fields(row[0]), 10, 2))
+    planner = fields(one(config, 1, 2))
+    return {"id": one(planner, 28, 2).decode("utf-8"), "plan_model": one(planner, 1, 0)}
+
+
+def initialize(environment, target, selector, deadline, provider):
+    from tests.native.claude.channel_controller import View
+
+    report = {"actions": [], "initialized": False, "model_calls": 0}
+    view = View([str(CLIENT), "--model", selector], environment, ROOT / "work")
+    identity = ProcessIdentity(view.pid, view.birth)
+    report["owner"] = {"pid": view.pid, "created_at": view.birth}
+    (ROOT / "owner.json").write_text(json.dumps({"pid": view.pid, "birth": view.birth}))
+    replies = {
+        b"\x1b[?2026$p": b"\x1b[?2026;0$y",
+        b"\x1b[?2027$p": b"\x1b[?2027;0$y",
+        b"\x1b[?u": b"\x1b[?0u",
+    }
+    answered, latest = set(), ""
+    try:
+        while time.monotonic() < deadline and view.status is None:
+            view.pump()
+            for query, reply in replies.items():
+                if query in view.output and query not in answered:
+                    assert os.write(view.master, reply) == len(reply)
+                    answered.add(query)
+            frame = view.screen()
+            if not frame:
+                continue
+            latest = frame
+            assert psutil.Process(view.pid).create_time() == view.birth
+            action = consent(frame, report["actions"])
+            if action:
+                report["actions"].append(action)
+                if action in ("terms_focus", "terms_right"):
+                    key = b"\x1b[B" if action == "terms_focus" else b"\x1b[C"
+                    assert os.write(view.master, key) == len(key)
+                else:
+                    view.write(b"\r")
+                continue
+            assert provider.main == 0 and not provider.rejected
+            locator = runtime._view_path(target, identity)
+            if not locator.exists() or not composer_candidate(frame):
+                continue
+            value = runtime._json(locator)
+            if value["native_id"] != "" or value["state"] != "idle":
+                continue
+            cursor = read_cursor(view.renderer, report)
+            if (
+                {"theme", "terms", "trust"}.issubset(report["actions"])
+                and view.renderer.capture() == frame
+                and semantic.composer(frame, cursor, view.output, "")
+                and "TASK026_USER_STATUS" in frame
+                and value["process"] == report["owner"]
+                and value["home"] == environment["HOME"]
+                and value["target"] == str(target.path)
+            ):
+                report.update(
+                    read_test_catalog(psutil.Process(view.pid), identity, target, value, deadline)
+                )
+                assert report["initial_model"]["id"] != report["next_model"]["id"]
+                report["initialized"] = True
+                break
+    except Exception as error:
+        report["error_type"] = type(error).__name__
+    finally:
+        report["last_frame"] = diagnostic(latest)
+        report["forced"] = view.close()
+        report["exit"] = view.status
+        report["model_calls"] = provider.main
+        OUTPUT.joinpath("initialization.json").write_text(json.dumps(report, indent=2))
+    if (
+        not report["initialized"]
+        or report.get("error_type")
+        or process_alive(identity) is not False
+    ):
+        raise RuntimeError("normal no-model profile initialization did not complete")
+    return identity, report
