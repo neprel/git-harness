@@ -1161,3 +1161,60 @@ native-agent launch. Leave busy_queue/nested_layout absent rather than fabricate
 pass records or waive acceptance_nodes. Whole Claude adapter/hosted gates remain
 open in TASK-018; current node is usable through explicit confined native pytest.
 This does not add a TASK-027 requirement to rerun unrelated scenarios or alter gates.
+
+### Final promotion source checkpoint — developer/1
+
+Product7bbc4be adds verified-platformSEND metadata, current-runtime repo-only
+Channels nativecase (no frozenwheel/report), actualgraph/splitexit regressions,
+strictTLS/consent/oracle fakes and exactdocs. Onlynative_delivery mapped; busyqueue/
+nestedlaunch/routes remainmissing, no CASES/runner exemption. Mac2853/10excluded/
+Ruff251/build/requirements/29distribution/388cleanwheel/95Git-wheel-sdist pass.
+Linux firstcohort2852pass/1stalefailed globalnoSEND assertion in importtest;
+corrected toverify unresolvedimport preservesactualoriginalalpha/A registration,
+Mac4importcases pass. Productruntime unchanged; fresh fullLinuxportable rerun
+pending. Sdist intentionally excludes tests/scripts; extraattempttofindtesthelper
+there wasinvalid, packagingpolicy unchanged. Final evidence/map submission after
+Linuxverification; noNativepromotionexecution/taskcompletion/releaseclaim yet.
+
+### Final audit cursor compatibility defect — developer/1
+
+FinalMac2853+Linux2853portable/10excluded/29distribution/388wheel verified,
+but finalaudit confirmed reader-only ordinaryv2->v3 compatibility fails realCore
+unchanged-format lineage guard. [Counterexample/proposal](../../../../probes/TASK-027/final-v2-cursor-findings.md).
+OnePython-only actualCore reproduction preservescanonical/nativebytes; noNative.
+Do not submit fulltask/docs compatibilityclaim yet. Needmanager/originalreviewer
+minimumClaude-only legacyboundary decision; no common guard/API relaxation or
+historyrewrite inferred. Acceptedfreshv3/r7/r8/ownedfallback proof unaffected.
+
+### Final source checkpoint interim review — reviewer/1
+
+[Interim review/checks](../../../../probes/TASK-027/observation-review/promotion-interim-review.md):
+7bbc4be+9e87771 no sourceblocker found. Independent2853portable/10nativeexcluded
+pass; corrected4importcases/fullRuff/format251/nativecollectiononly1 pass;
+95finalGit-wheel-sdist byteparity. Existingr7/r8 qualifiedproof notrerun.
+Onlynative_delivery mapped; busyqueue/nested/routes/TASK018 remainopen.
+Completefinalsubmission/map audit pending; no whole-task acceptance yet.
+
+### Real Core legacy cursor compatibility reopened — reviewer/1
+
+[Independent assessment/ambiguity experiment](../../../../probes/TASK-027/observation-review/v2-core-assessment.md):
+realCoretest reproduces ordinaryv2->v3 lineageconflict; earlier decoder-only
+compatibilityPASS isreopened (other694/r8proofs stand). Native/canonicalunchanged.
+Samecompletev2cursor fields canrepresent oldomittedUSER vs newincludedUSER, so
+relabelingfirstnewchannelv2 cannot safelyrepeat underexistinginputs. Minimum
+Claude-only ordinaryv2 continuity/explicit affectedchannel conflict, no blanket
+v2-nativeunsupported rule/commonguard waiver/store/hiddenmarker. RealCore
+no-op/ordinaryappend/channelconflict+freshv3 tests/docs beforefinalacceptance.
+Native0; no rerun neededfor this sourceboundary.
+
+### Confirmed legacy-v2 correction and remaining decision — manager/1, 2026-11-30
+
+Reviewer independently reproduces Core lineage failure and identical old/new v2
+cursor ambiguity for omitted channel USER. Authorize minimum private correction:
+preserve ordinary v2 no-op/append format; reject only selected interpretation-
+changing channel/affected old prefix before publication, not unrelated offgraph
+metadata. Keep v3 verified behavior and common guards. Real Core regressions and
+exact source review required, no native replay. This restores old behavior but
+does not silently waive legacy existing-TUI channel-history compatibility. Report
+the material boundary to owner before whole-task acceptance. No common migration,
+hidden marker, new store or interface is approved by this correction.
