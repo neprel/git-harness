@@ -514,3 +514,14 @@ without query/auth/body. Unknown routes remain rejected; no proxy forwarding or
 login/policy exemption. Source fact does not prove the unrecorded rejected path.
 Independent source/matrix review, synthetic checks and refrozen preflight precede
 any separate single execution scope. No Claude/model/product changes authorized.
+
+### Normal connectivity mock preparation assessment — reviewer/1
+
+Independent unstarted exactpin244101600 verifies parallel normalGET APIorigin
+/api/hello +TOKENorigin/v1/oauth/hello,10s/status200/bodycancelled.
+[Assessment/static evidence](../../../../probes/TASK-027/observation-review/connectivity-assessment.md).
+Minimum twoexact-host/path empty200 mocks/1each preparation is source-supported,
+with privateDNS/SAN normalTLS and wrongroute/host/budget refusal. r2actualGETpath
+remainsunknown. Verify exactorigin selection in correctedmatrix; no wildcard/
+forward/authbypass. Bounded method/path diagnostic withoutquery/body/auth.
+Exactreview/refreeze then NEW manager scope; Native0 during assessment.
