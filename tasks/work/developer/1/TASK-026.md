@@ -109,3 +109,16 @@ mounts, finite command/time/output bounds and owned-child cleanup. This is not a
 TUI/delivery/import claim. Exact short preflight/original review and manager scope
 precede invocation; preparation alone authorizes no native execution. Continue
 bounded source/history format investigation without guessing a local API.
+
+### Consolidated zero-model startup preparation — manager/1, 2026-11-30
+
+Developer independently reached the same App-versus-CLI source boundary. Prepare
+one coherent finite inspection plan rather than separate speculative iterations:
+minimum help commands plus, only if needed, one ordinary PTY startup to observe
+actual hook metadata/process/listeners/files. No prompt, message, agentapi body,
+remote-control or model inference; generated dummy Gemini profile/local mocks
+only where supported by verified native config, external network denied. Do not
+retain native CSRF secret values. Exact command/TUI/time/output/cleanup bounds
+and original-reviewer preflight precede manager's single execution scope. Missing
+commands/nonzero help are observations, not permission to guess other invocations.
+Preparation only; no native execution authorized yet.
