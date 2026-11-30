@@ -1,0 +1,90 @@
+"""Selective native status command configuration; preserves delegated user output."""
+
+import shlex
+from pathlib import Path
+
+from ...configuration import invalid, json_edit
+from ...invocation import GUARD
+from ..base import ConfigurationChange, ConfigureResult
+from .runtime import MARKER
+
+DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
+
+
+def invocation(executable):
+    if len(executable) != 8 or executable[1:4] != ("-I", "-B", "-c") or executable[4] != GUARD:
+        raise invalid("Antigravity requires the verified installed Python invocation")
+    script = MARKER + GUARD.replace(
+        DISPATCH,
+        "from git_harness.harnesses.antigravity.registration import main\n"
+        "raise SystemExit(main(sys.argv[4:]))",
+    )
+    return (*executable[:4], script, *executable[5:])
+
+
+def original_command(command):
+    if MARKER not in command:
+        return command
+    try:
+        args = shlex.split(command)
+        if args[0] == "exec":
+            args.pop(0)
+        if args[1:4] != ["-I", "-B", "-c"] or not args[4].startswith(MARKER):
+            raise ValueError
+        if len(args) != 10 or args[8] != "--delegate":
+            raise ValueError
+        return args[9]
+    except (ValueError, IndexError):
+        raise invalid("Antigravity managed status command is malformed") from None
+
+
+def configure(request):
+    home = request.environment.get("HOME")
+    if not home or not Path(home).is_absolute():
+        raise invalid("Antigravity configuration requires its absolute native HOME")
+    home = Path(home).resolve()
+
+    def merge(value):
+        status = value.get("statusLine", {})
+        if not isinstance(status, dict):
+            raise invalid("Antigravity statusLine must be an object")
+        if status.get("type", "command") != "command":
+            raise invalid("Antigravity existing status command type is unsupported")
+        command = status.get("command", "")
+        if not isinstance(command, str) or "\0" in command:
+            raise invalid("Antigravity user status command is invalid")
+        original = original_command(command)
+        updated = dict(status)
+        updated["type"] = "command"
+        updated["command"] = "exec " + shlex.join(
+            (*invocation(request.executable), "--delegate", original)
+        )
+        if not status:
+            updated["stack_with_default"] = True
+        value["statusLine"] = updated
+        return value
+
+    edit = json_edit(home / ".gemini/antigravity-cli/settings.json", merge)
+    edit.validate()
+    result = ConfigureResult(
+        (
+            ConfigurationChange(
+                edit.path, edit.action, "Antigravity native current-ID status callback"
+            ),
+        ),
+        (
+            "Antigravity integration is under native/Core verification; "
+            "no capabilities are advertised yet.",
+            "Before a direct agy launch, use matching ANTIGRAVITY_SERVER_CSRF_TOKEN "
+            "and ANTIGRAVITY_CSRF_TOKEN values.",
+            "A fresh native ID exists only after the first natural user turn; "
+            "no discovery prompt is manufactured.",
+            "Existing status output/settings are preserved; "
+            "a disabled native status command must be enabled in the CLI.",
+            "Native Stop is not process exit; "
+            "use explicit sync/stop or owned run and existing stop --gc cleanup.",
+        ),
+    )
+    if not request.dry_run:
+        edit.apply()
+    return result

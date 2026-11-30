@@ -1,5 +1,47 @@
 # developer/1 handoff
 
+## CURRENT product interface/selection source ready — 2026-11-30
+
+interface-findings.md +439inputs interface-manifest504e3d52, interface-linux.json,
+interface-macos.log/package/distribution. 2942Mac/2942Linux portable PASS,
+coverage89.90/90.04%; Ruff/build/29installed-package checks/exact106source bytes.
+FirstLinux36environment failures preserved interface-linux-first.json; fixed
+snapshot workflows +offline exactcurrentwheel installation, no productrelaxation.
+Six newproductfiles+registry/config/selector underverification; capsEMPTY,
+write_history/freshrun/strictpreview Unsupported. GenerationinvalidJSON now
+HistoryConflict; psutildeath stilldelegates; launchclearUnsupported; postadmission
+viewchangeuncertain regression added. RootAGENTS/LICENSE untouched/QAremoved/
+Native0. Originalsource reviewnext; nextindexed native gate SOURCE WIP files
+indexed_candidate.py/indexed_probe.py NOTYETreviewed/manifestbound/executable.
+Must installcurrentwheel inNativecapsule and controller useinstalledpackage,
+not source-sys.path that disagreeswithGUARD. No currentNative scope.
+
+## CURRENT UNCOMMITTED product interface/selection WIP — 2026-11-30
+
+Afterc66f9f9c coldactual (reviewa2d6bb3a), productcoding nowunderway permanager:
+newworks/.../antigravity/{selection,runtime,configuration,registration,storage,
+adapter}.py; registryfifthchoiceadded butcapabilitiesEMPTY. Freshselection21col
+schema+MITsummary/map bytes (native1.5 descriptors/enums verified offline via
+newprobes/inspect_selection_schema.py +selection-schema-proof.json), fresh-only
+atomiccomplete OEXCL/hardlinkpublisher/no existingprofilewrite/nativeadmission.
+RuntimeNativeParent/cwd/HOME/customDIR-FILE, perPIDbirthcurrentview/generation,
+delayedcallbackrefusal/current-IDprobe/nativecommonreceipt/send/read coherentSQL
+backup/configselectivestatusline withoriginalusercommandmemfdexec. Legacyclear/
+switchconservative; freshRunUnsupportedno realSID; write_history/strictpreview
+Unsupported pendingproof; NO advertisedruntimecaps/newservice/credstore.
+Newunitselection3 +integration7, previous70 =80focusedMacPASS (afterfixturepath,
+ProcessIdentity.created_at, portablememfdtest fixes). Fullunitfirst2615PASS/1FAIL
+stalePi currentruntime95resourcecount; currentpackage106sources, updatedPi
+capsule/testcounter106, focused189PASScurrent. tests/unit/test_cli.py addschoice,
+historytest nowchecksEMPTYcaps notabsentregistry. MoreQA/fullportable/Linux/
+build/package/originalsource reviewNOTDONE; do notcommitunverifiedclaim.
+CurrentWIP extendsdocs/antigravity.md +THIRD_PARTY_NOTICESselectionattribution;
+rootAGENTS/LICENSE ownereditsstilluntouched. NO Native/currentexecutionauthority.
+NextsourcefinishCommonintegration QA +meaningfulfresh indexedresume viaPRODUCT
+selection publisher (summary21schemaobserved/pinnedproto17CLI4CASCADE1IDLE)
+AND PRODUCTconfig/current-ID/Core registration/probe/deliver/read if feasible;
+not probesindefinitely. Sameoriginalreviewer/newfinite scope beforeNative.
+
 ## CURRENT DB-only RESUME NOTADMITTED / summary21cols observed — 2026-11-30
 
 ONE7db315c8 after97f85b66/f8feddcf consumed; resume-results.md/13rawledger.

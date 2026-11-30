@@ -1,0 +1,175 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "descriptors": [
+    {
+      "name": "CascadeTrajectorySummary",
+      "offset": "0x6cf5b0f",
+      "bytes": 1867,
+      "sha256": "12f97cdbdedab5c45826e78f4ac4da9078033281af6a9c2c7cf37b6c59eca827",
+      "fields": [
+        {
+          "name": "summary",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "step_count",
+          "number": 2,
+          "type": 13
+        },
+        {
+          "name": "last_modified_time",
+          "number": 3,
+          "type": 11,
+          "type_name": ".google.protobuf.Timestamp"
+        },
+        {
+          "name": "trajectory_id",
+          "number": 4,
+          "type": 9
+        },
+        {
+          "name": "status",
+          "number": 5,
+          "type": 14,
+          "type_name": ".exa.cortex_pb.CascadeRunStatus"
+        },
+        {
+          "name": "created_time",
+          "number": 7,
+          "type": 11,
+          "type_name": ".google.protobuf.Timestamp"
+        },
+        {
+          "name": "workspaces",
+          "number": 9,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexWorkspaceMetadata"
+        },
+        {
+          "name": "last_user_input_time",
+          "number": 10,
+          "type": 11,
+          "type_name": ".google.protobuf.Timestamp"
+        },
+        {
+          "name": "last_user_input_step_index",
+          "number": 16,
+          "type": 13
+        },
+        {
+          "name": "annotations",
+          "number": 15,
+          "type": 11,
+          "type_name": ".exa.jetski_cortex_pb.ConversationAnnotations"
+        },
+        {
+          "name": "trajectory_metadata",
+          "number": 17,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexTrajectoryMetadata"
+        },
+        {
+          "name": "source",
+          "number": 20,
+          "type": 14,
+          "type_name": ".exa.cortex_pb.CortexTrajectorySource"
+        },
+        {
+          "name": "trajectory_type",
+          "number": 22,
+          "type": 14,
+          "type_name": ".exa.cortex_pb.CortexTrajectoryType"
+        }
+      ]
+    },
+    {
+      "name": "CortexTrajectoryMetadata",
+      "offset": "0x7102396",
+      "bytes": 1474,
+      "sha256": "2aecf94af5dfb287d8b26c505eabc23d90172ca4194533b23c53d6e2269d1c5f",
+      "fields": [
+        {
+          "name": "workspaces",
+          "number": 1,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexWorkspaceMetadata"
+        },
+        {
+          "name": "created_at",
+          "number": 2,
+          "type": 11,
+          "type_name": ".google.protobuf.Timestamp"
+        },
+        {
+          "name": "root_conversation_id",
+          "number": 6,
+          "type": 9
+        },
+        {
+          "name": "workspace_uris",
+          "number": 7,
+          "type": 9
+        },
+        {
+          "name": "project_id",
+          "number": 18,
+          "type": 9
+        }
+      ]
+    },
+    {
+      "name": "GetAllCascadeTrajectoriesResponse",
+      "offset": "0x70d3692",
+      "bytes": 291,
+      "sha256": "f06efb194b53202754f35cfb363634b13c47df5b67bcc66d4d39252296e8f7da",
+      "fields": [
+        {
+          "name": "trajectory_summaries",
+          "number": 1,
+          "type": 11,
+          "type_name": ".exa.language_server_pb.GetAllCascadeTrajectoriesResponse.TrajectorySummariesEntry"
+        }
+      ],
+      "map_entry": [
+        {
+          "name": "key",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "value",
+          "number": 2,
+          "type": 11
+        }
+      ]
+    },
+    {
+      "name": "CascadeRunStatus",
+      "offset": "0x712f017",
+      "bytes": 178,
+      "sha256": "9b445823fbf6007e4ec01e04c4ed933b0a18fe07afde75c7db1eaa949cb52e50",
+      "value": 1,
+      "value_name": "CASCADE_RUN_STATUS_IDLE"
+    },
+    {
+      "name": "CortexTrajectorySource",
+      "offset": "0x712df98",
+      "bytes": 999,
+      "sha256": "50d2bc097f7a1a458f30b8dcf8733eff2f18d49b21367fa957965c8aa875976f",
+      "value": 17,
+      "value_name": "CORTEX_TRAJECTORY_SOURCE_CLI"
+    },
+    {
+      "name": "CortexTrajectoryType",
+      "offset": "0x712e3ff",
+      "bytes": 1076,
+      "sha256": "0cab4b57e97aa881db6cc13b2da9bd1bdc30d262f5c3fa9102845eca995c08ac",
+      "value": 4,
+      "value_name": "CORTEX_TRAJECTORY_TYPE_CASCADE"
+    }
+  ],
+  "legacy_cache_filename_present": true,
+  "cache_runtime_use_verified": false
+}

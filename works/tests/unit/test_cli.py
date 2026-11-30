@@ -100,7 +100,7 @@ def test_config_defaults_and_repeated_selection():
     parser = build_parser()
     default = parser.parse_args(["config"])
     assert default.config_dir == DEFAULTS.config_dir
-    assert default.harness == ("codex", "claude", "opencode", "pi")
+    assert default.harness == ("codex", "claude", "opencode", "pi", "antigravity")
     assert not default.dry_run
     explicit = parser.parse_args(
         ["config", "--harness", "pi", "--harness", "codex", "--config-dir", "custom", "--dry-run"]

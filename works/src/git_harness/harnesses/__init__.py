@@ -1,5 +1,6 @@
 """Explicit harness registry; the only common module importing concrete adapters."""
 
+from .antigravity.adapter import Adapter as Antigravity
 from .base import Harness
 from .claude.adapter import Adapter as Claude
 from .codex.adapter import Adapter as Codex
@@ -11,6 +12,7 @@ HARNESSES: dict[str, Harness] = {
     "claude": Claude(),
     "opencode": OpenCode(),
     "pi": Pi(),
+    "antigravity": Antigravity(),
 }
 
 

@@ -1,0 +1,66 @@
+"""Installed native status command bridge; no API call/model or extra service."""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+import psutil
+
+from ...activation import Budget
+from ...defaults import DEFAULTS
+from ...errors import GitHarnessError
+from ...session import Target, register
+from ...validation import duration
+from . import runtime
+
+
+def delegate(command, raw):
+    """Keep the user's exact native stdin/stdout and shell semantics in this PID.
+
+    Linux memfd is anonymous memory, not a token/history store or helper process.
+    Exec leaves the native5s command deadline and process cleanup in force.
+    """
+    if not command:
+        print("")
+        return 0
+    fd = os.memfd_create("git-harness-status-input", os.MFD_CLOEXEC)
+    try:
+        with os.fdopen(os.dup(fd), "wb") as stream:
+            stream.write(raw)
+        os.lseek(fd, 0, os.SEEK_SET)
+        os.dup2(fd, sys.stdin.fileno(), inheritable=True)
+    finally:
+        os.close(fd)
+    os.execve("/bin/sh", ("sh", "-c", command), dict(os.environ))
+
+
+def main(arguments=None):
+    arguments = sys.argv[1:] if arguments is None else arguments
+    if len(arguments) != 2 or arguments[0] != "--delegate":
+        return 4
+    raw = sys.stdin.buffer.read(runtime.LIMIT + 1)
+    try:
+        if len(raw) > runtime.LIMIT:
+            raise ValueError
+        payload = json.loads(raw)
+        budget = Budget(min(duration(DEFAULTS.timeout), 1.0))
+        result = runtime.observe(payload, budget.remaining())
+        if result is not None:
+            from .adapter import Adapter
+
+            origin = runtime.context(result.session)
+            target = Target(Path(origin["target"]), result.session.launch_directory)
+            # Legacy Core refuses a replacement while its prior process is live.
+            # No current descriptor/owner is adopted by a delayed callback.
+            register(target, result.session, Adapter(), budget.remaining())
+    except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
+        print(
+            "git-harness: Antigravity native observation/registration is unverified",
+            file=sys.stderr,
+        )
+    return delegate(arguments[1], raw)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

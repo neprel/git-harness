@@ -12,6 +12,19 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest product interface / fresh-selection component — developer/1
+
+[Source and QA](../../../../probes/TASK-026/interface-findings.md): common registry
+choice/emptycaps, captured native-parent status/current-view/Core registration,
+selective installed config with original user output, conservative probe/send,
+coherent read and private exclusive fresh summary/cache publisher implemented.
+Pinned21cols/protobuf fields/enums verified offline; native admission unproved.
+2942Mac/2942Linux portable PASS/coverage89.90-90.04%, lint/format/build/29 installed
+package checks/exact106source bytes PASS. Linux first36environment failures
+preserved; corrected exactwheel/workflow snapshot passes. Native0/QA removed.
+Original source review next. Fullwriter/Core import/recovery/reuse/lifecycle and
+actual integration acceptance open;026incomplete/015held/018open/root preserved.
+
 ## Latest DB-only cold resume not admitted — developer/1
 
 ONE7db315c8 after97f85b66 consumed. [Actual](../../../../probes/TASK-026/resume-results.md):

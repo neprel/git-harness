@@ -1,0 +1,163 @@
+"""Antigravity interface integration under verification; no advertised capabilities yet."""
+
+import hashlib
+import secrets
+import shutil
+from dataclasses import replace
+from pathlib import Path
+
+import psutil
+
+from ...activation import Budget
+from ...delivery import DeliveryResult, DeliveryStatus
+from ...errors import GitHarnessError
+from ..base import Activity, Capabilities, Capability, LaunchPlan, ProbeResult, Unsupported
+from . import delivery, native, runtime
+from .history import session_id
+
+
+class Adapter:
+    name = "antigravity"
+    capabilities = Capabilities(
+        identity_environment=(
+            runtime.REGISTRATION,
+            "ANTIGRAVITY_CONVERSATION_ID",
+            "ANTIGRAVITY_LS_ADDRESS",
+        )
+    )
+
+    def discover(self, request):
+        if not native.SUPPORTED or not isinstance(request.hook_payload, dict):
+            return Unsupported(
+                Capability.DISCOVER, "Antigravity requires its configured native callback"
+            )
+        try:
+            result = runtime.observe(request.hook_payload)
+            if (
+                result is None
+                or result.session.launch_directory != request.launch_directory.resolve()
+            ):
+                raise ValueError
+            if request.session_id is not None and result.session.session_id != request.session_id:
+                raise ValueError
+            return result
+        except (OSError, ValueError, KeyError, psutil.Error, GitHarnessError):
+            return Unsupported(Capability.DISCOVER, "Antigravity callback origin is unverified")
+
+    def probe(self, request):
+        if not native.SUPPORTED:
+            return Unsupported(Capability.PROBE, "Antigravity native platform is unverified")
+        try:
+            value = runtime.context(request.session)
+            if (
+                request.registration_path is not None
+                and str(request.registration_path) != value["target"]
+            ):
+                raise ValueError
+            return runtime.current(request.session, request.timeout)
+        except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
+            return ProbeResult(
+                None, Activity.UNKNOWN, "Antigravity current-ID/original origin is unverified"
+            )
+
+    def send(self, request):
+        if not native.SUPPORTED:
+            return Unsupported(Capability.SEND, "Antigravity native platform is unverified")
+        if request.expected_owner != request.session.owner:
+            return DeliveryResult(
+                DeliveryStatus.UNAVAILABLE, "Antigravity original owner changed", "native"
+            )
+        try:
+            budget = Budget(request.timeout)
+            state = runtime.current(request.session, budget.remaining())
+        except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
+            return DeliveryResult(
+                DeliveryStatus.UNCERTAIN, "Antigravity current conversation is unverified", "native"
+            )
+        if state.available is False:
+            return DeliveryResult(
+                DeliveryStatus.UNAVAILABLE, "Antigravity native process ended", "native"
+            )
+        if state.available is not True or not state.safe_queue:
+            return DeliveryResult(
+                DeliveryStatus.DEFERRED,
+                "Antigravity native input is not currently verified",
+                "native",
+            )
+        outcome = delivery.send(replace(request, timeout=budget.remaining()))
+        if outcome.status == DeliveryStatus.ACCEPTED:
+            try:
+                after = runtime.current(request.session, budget.remaining())
+                if after.available is not True:
+                    raise ValueError
+            except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
+                return DeliveryResult(
+                    DeliveryStatus.UNCERTAIN,
+                    "Antigravity view changed after possible admission",
+                    "native",
+                )
+        return outcome
+
+    def launch(self, request):
+        if not native.SUPPORTED:
+            return Unsupported(Capability.LAUNCH, "Antigravity native platform is unverified")
+        if request.session_id is None:
+            return Unsupported(
+                Capability.LAUNCH,
+                "Antigravity assigns a fresh ID at the first natural user turn; "
+                "start its TUI directly",
+            )
+        sid = session_id(request.session_id)
+        executable = shutil.which("agy", path=request.environment.get("PATH"))
+        if not executable:
+            return Unsupported(Capability.LAUNCH, "pinned Antigravity executable is missing")
+        with Path(executable).open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != native.PIN:
+                return Unsupported(
+                    Capability.LAUNCH, "Antigravity executable version is unverified"
+                )
+        environment = dict(request.environment)
+        server, client = (
+            environment.get("ANTIGRAVITY_SERVER_CSRF_TOKEN"),
+            environment.get("ANTIGRAVITY_CSRF_TOKEN"),
+        )
+        if server is None and client is None:
+            server = client = secrets.token_urlsafe(32)
+        if (
+            not isinstance(server, str)
+            or not server
+            or server.strip() != server
+            or server != client
+        ):
+            return Unsupported(
+                Capability.LAUNCH,
+                "Antigravity requires matching normal native server/client configuration",
+            )
+        environment.update(ANTIGRAVITY_SERVER_CSRF_TOKEN=server, ANTIGRAVITY_CSRF_TOKEN=client)
+        environment[runtime.REGISTRATION] = str(request.registration_path)
+        return LaunchPlan(
+            (str(executable), "--conversation", sid), request.launch_directory, environment
+        )
+
+    def read_history(self, request):
+        if not native.SUPPORTED:
+            return Unsupported(Capability.READ_HISTORY, "Antigravity native platform is unverified")
+        from .storage import read
+
+        return read(request)
+
+    def write_history(self, request):
+        return Unsupported(
+            Capability.WRITE_HISTORY,
+            "Antigravity complete native import/Core admission remains under verification",
+        )
+
+    def configure(self, request):
+        if not native.SUPPORTED:
+            return Unsupported(Capability.CONFIGURE, "Antigravity native platform is unverified")
+        from .configuration import configure
+
+        return configure(request)
+
+    def configure_options(self):
+        return ()

@@ -331,7 +331,7 @@ def test_writer_reports_images_tools_and_timestamps_without_mutating_portable_so
 def test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability():
     from git_harness.harnesses import HARNESSES
 
-    assert "antigravity" not in HARNESSES
+    assert not HARNESSES["antigravity"].capabilities.supported
     with pytest.raises(HistoryConflict):
         history.serialize_candidate((event(0, "user"),), SID, SID, CWD, TIME)
     with pytest.raises(HistoryConflict):

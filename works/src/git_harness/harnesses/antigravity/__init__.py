@@ -1,1 +1,1 @@
-"""Private Antigravity format work; no registered or verified runtime capability."""
+"""Antigravity integration under verification; no advertised runtime capabilities."""

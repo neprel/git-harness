@@ -31,11 +31,12 @@ from the same pinned revision. It uses typed portable content, an explicit
 selected leaf, physical-prefix/lineage validation and completed tool linkage;
 it excludes opaque native context and never performs native storage writes.
 
-The private candidate codec in `src/git_harness/harnesses/antigravity/history.py`
-and `wire.py` adapts `formats/antigravity.py` from that same revision. Changes:
+The private candidate codecs in `src/git_harness/harnesses/antigravity/history.py`,
+`wire.py` and `selection.py` adapt `formats/antigravity.py` from that same revision. Changes:
 captured 1.5.20 column layout, bounded protobuf decoding, typed user/assistant
 text, exact native row-prefix cursors, explicit omission counters and bytes-only
-candidate construction. Native installation, complete resume state, tool/image
+candidate construction, current summary schema and fresh-only summary/cache
+publication. Native admission, existing-profile installation, tool/image
 mapping and runtime capabilities remain unverified; no upstream package is used
 at runtime. Isolated fixtures reconstruct the captured schema and known text
 fields; they are not copies of original native database bytes.

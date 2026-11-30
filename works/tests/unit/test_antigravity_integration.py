@@ -1,0 +1,276 @@
+"""Native callback/Core/config/contract tests with no native executable calls."""
+
+import json
+import os
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from git_harness.harnesses.antigravity import configuration, history, native, runtime, storage
+from git_harness.harnesses.antigravity.adapter import Adapter
+from git_harness.harnesses.base import (
+    Activity,
+    ConfigureRequest,
+    Harness,
+    LaunchRequest,
+    ReadHistoryRequest,
+    SendRequest,
+    Unsupported,
+)
+from git_harness.history import (
+    EventKind,
+    HistoryConflict,
+    MessageContent,
+    PortableEvent,
+    Provenance,
+    Role,
+    canonical_event_id,
+)
+from git_harness.invocation import installed_invocation
+
+SID = "11111111-1111-4111-8111-111111111111"
+OTHER = "22222222-2222-4222-8222-222222222222"
+
+
+@pytest.fixture
+def source(monkeypatch, tmp_path):
+    work, home = tmp_path / "work", tmp_path / "home"
+    work.mkdir(exist_ok=True)
+    home.mkdir(exist_ok=True)
+    executable = tmp_path / "native"
+    with executable.open("wb") as stream:
+        stream.truncate(263738080)
+    callback_birth, alive = [10.0], [True]
+    parent = SimpleNamespace(
+        pid=42,
+        exe=lambda: str(executable),
+        cwd=lambda: str(work),
+        create_time=lambda: 5.0,
+        uids=lambda: SimpleNamespace(real=os.geteuid()),
+        environ=lambda: {
+            "HOME": str(home),
+            "GIT_HARNESS_DIR": ".sessions",
+            "GIT_HARNESS_FILE": "chosen.json",
+        },
+    )
+    callback = SimpleNamespace(pid=1000, create_time=lambda: callback_birth[0])
+
+    def process(pid):
+        return callback if pid == os.getpid() else parent
+
+    monkeypatch.setattr(runtime, "_process", process)
+    monkeypatch.setattr(native, "_process", process)
+    monkeypatch.setattr(native, "SUPPORTED", True)
+    monkeypatch.setattr(runtime, "process_alive", lambda p: alive[0])
+    monkeypatch.setattr(
+        runtime.hashlib, "file_digest", lambda *a: SimpleNamespace(hexdigest=lambda: native.PIN)
+    )
+    config = home / ".gemini/antigravity-cli/settings.json"
+    config.parent.mkdir(parents=True)
+    config.write_text(
+        json.dumps({"statusLine": {"command": runtime.MARKER + "test", "enabled": True}})
+    )
+    payload = {
+        "version": "1.5.20",
+        "cwd": str(work),
+        "conversation_id": SID,
+        "session_id": SID,
+        "agent_state": "idle",
+    }
+    return SimpleNamespace(
+        work=work,
+        home=home,
+        payload=payload,
+        callback=callback_birth,
+        alive=alive,
+        config=config,
+        executable=executable,
+    )
+
+
+def test_native_origin_honors_parent_target_and_generation_withdrawal(source):
+    first = runtime.observe(source.payload).session
+    origin = runtime.context(first)
+    assert origin["target"] == str(source.work / ".sessions/chosen.json")
+    assert origin["home"] == str(source.home)
+    assert runtime.current(first, 1).status == Activity.IDLE
+    source.callback[0] += 1
+    runtime.observe({**source.payload, "conversation_id": "", "session_id": ""})
+    with pytest.raises(HistoryConflict, match="changed"):
+        runtime.current(first, 1)
+    source.callback[0] += 1
+    resumed = runtime.observe(source.payload).session
+    assert resumed.owner.runtime_id != first.owner.runtime_id
+    with pytest.raises(HistoryConflict):
+        runtime.current(first, 1)
+    assert runtime.current(resumed, 1).safe_queue
+
+
+def test_delayed_callback_does_not_replace_newer_view_and_disabled_integration_is_unknown(source):
+    session = runtime.observe(source.payload).session
+    source.callback[0] -= 1
+    assert (
+        runtime.observe({**source.payload, "conversation_id": OTHER, "session_id": OTHER}) is None
+    )
+    assert runtime.current(session, 1).status == Activity.IDLE
+    source.config.write_text(
+        json.dumps({"statusLine": {"enabled": False, "command": runtime.MARKER}})
+    )
+    with pytest.raises(HistoryConflict, match="disabled"):
+        runtime.current(session, 1)
+
+
+def test_adapter_contract_and_unknown_owner_refuse_without_native_input(source, monkeypatch):
+    from git_harness.delivery import DeliveryStatus
+
+    adapter = Adapter()
+    assert isinstance(adapter, Harness) and not adapter.capabilities.supported
+    session = runtime.observe(source.payload).session
+    monkeypatch.setattr(native, "invoke", lambda *a, **k: pytest.fail("no unverified input"))
+    source.callback[0] += 1
+    runtime.observe({**source.payload, "conversation_id": OTHER, "session_id": OTHER})
+    result = adapter.send(SendRequest(session, "message", 1, session.owner))
+    assert result.status == DeliveryStatus.UNCERTAIN
+
+
+def test_reader_uses_captured_history_not_later_home_and_returns_exact_events(source):
+    session = runtime.observe(source.payload).session
+    provenance = Provenance("codex", "source", 0)
+    event = PortableEvent(
+        canonical_event_id(provenance),
+        provenance,
+        EventKind.MESSAGE,
+        MessageContent("known"),
+        Role.USER,
+    )
+    raw, _ = history.serialize_candidate((event,), SID, OTHER, source.work, "2026-11-30T00:00:00Z")
+    session.history_path.parent.mkdir(parents=True)
+    session.history_path.write_bytes(raw)
+    result = storage.read(ReadHistoryRequest(session, 1))
+    assert [event.content.text for event in result.events] == ["known"]
+    assert storage.read(ReadHistoryRequest(session, 1, result.cursor)).events == ()
+    assert isinstance(storage.read(ReadHistoryRequest(session, 1, dry_run=True)), Unsupported)
+    with pytest.raises(HistoryConflict, match="path differs"):
+        storage.read(ReadHistoryRequest(replace(session, history_path=Path("/unrelated")), 1))
+
+
+def test_metadata_fifo_is_refused_without_blocking(source):
+    path = source.work / "fifo"
+    os.mkfifo(path)
+    with pytest.raises(HistoryConflict, match="regular file"):
+        runtime._json(path)
+
+
+def test_malformed_generation_is_a_history_conflict(source):
+    session = runtime.observe(source.payload).session
+    value = json.loads(session.history_context)
+    value["generation"] = "invalid"
+    with pytest.raises(HistoryConflict, match="generation"):
+        runtime.context(replace(session, history_context=json.dumps(value)))
+
+
+def test_after_possible_admission_changed_view_is_uncertain_without_retry(source, monkeypatch):
+    from git_harness.delivery import DeliveryResult, DeliveryStatus
+    from git_harness.harnesses.antigravity import delivery
+
+    session = runtime.observe(source.payload).session
+    calls = []
+
+    def admitted(request):
+        calls.append(request.message)
+        source.callback[0] += 1
+        runtime.observe({**source.payload, "conversation_id": OTHER, "session_id": OTHER})
+        return DeliveryResult(DeliveryStatus.ACCEPTED, "exact echo", "native")
+
+    monkeypatch.setattr(delivery, "send", admitted)
+    result = Adapter().send(SendRequest(session, "one attempt", 1, session.owner))
+    assert result.status == DeliveryStatus.UNCERTAIN and calls == ["one attempt"]
+
+
+def test_launch_refuses_missing_pin_or_mismatched_normal_native_configuration(source, monkeypatch):
+    request = LaunchRequest(source.work, source.work / "chosen.json", {}, SID)
+    monkeypatch.setattr("shutil.which", lambda *a, **k: None)
+    assert isinstance(Adapter().launch(request), Unsupported)
+    monkeypatch.setattr("shutil.which", lambda *a, **k: str(source.executable))
+    environment = {"ANTIGRAVITY_SERVER_CSRF_TOKEN": "one", "ANTIGRAVITY_CSRF_TOKEN": "two"}
+    assert isinstance(Adapter().launch(replace(request, environment=environment)), Unsupported)
+    plan = Adapter().launch(request)
+    assert plan.argv == (str(source.executable), "--conversation", SID)
+    assert (
+        plan.environment["ANTIGRAVITY_SERVER_CSRF_TOKEN"]
+        == plan.environment["ANTIGRAVITY_CSRF_TOKEN"]
+    )
+    assert plan.environment[runtime.REGISTRATION] == str(request.registration_path)
+
+
+def test_native_parent_loss_still_delegates_original_status_command(source, monkeypatch):
+    import io
+
+    import psutil
+
+    from git_harness.harnesses.antigravity import registration
+
+    def disappeared(*a):
+        raise psutil.NoSuchProcess(42)
+
+    raw = json.dumps(source.payload).encode()
+    monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
+    monkeypatch.setattr(runtime, "observe", disappeared)
+    seen = []
+    monkeypatch.setattr(
+        registration, "delegate", lambda command, data: seen.append((command, data))
+    )
+    registration.main(["--delegate", "user command"])
+    assert seen == [("user command", raw)]
+
+
+def test_selective_status_configuration_preserves_user_fields_command_and_noop(tmp_path):
+    home, work = tmp_path / "home", tmp_path / "work"
+    work.mkdir(exist_ok=True)
+    path = home / ".gemini/antigravity-cli/settings.json"
+    path.parent.mkdir(parents=True)
+    command = "printf 'user output; $(literal)'"
+    original = {
+        "modelProvider": "user-provider",
+        "hooks": {"user": [1]},
+        "statusLine": {"command": command, "padding": 2, "enabled": False},
+    }
+    path.write_text(json.dumps(original))
+    request = ConfigureRequest(work, work, {"HOME": str(home)}, installed_invocation())
+    preview = configuration.configure(replace(request, dry_run=True))
+    assert json.loads(path.read_text()) == original and preview.changes[0].action == "update"
+    configuration.configure(request)
+    value = json.loads(path.read_text())
+    assert (
+        value["modelProvider"] == original["modelProvider"] and value["hooks"] == original["hooks"]
+    )
+    assert value["statusLine"]["padding"] == 2 and value["statusLine"]["enabled"] is False
+    assert configuration.original_command(value["statusLine"]["command"]) == command
+    before = path.read_bytes()
+    assert configuration.configure(request).changes[0].action == "unchanged"
+    assert path.read_bytes() == before
+
+
+def test_actual_delegate_exec_preserves_stdin_and_user_stdout(tmp_path):
+    import subprocess
+    import sys
+
+    code = """import os,tempfile
+# Linux uses real memfd. The portable test supplies an anonymous fd on macOS;
+# exec/dup2/user stdin/stdout behavior remains actual, not mocked.
+if not hasattr(os,"memfd_create"):
+    keep=[]
+    def allocate(*args):
+        file=tempfile.TemporaryFile();keep.append(file)
+        return os.dup(file.fileno())
+    os.memfd_create=allocate
+    os.MFD_CLOEXEC=0
+from git_harness.harnesses.antigravity.registration import delegate
+delegate('/bin/cat', b'exact native input\\n')
+"""
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", code], capture_output=True, timeout=2
+    )
+    assert result.returncode == 0 and result.stdout == b"exact native input\n"
