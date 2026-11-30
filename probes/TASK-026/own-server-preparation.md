@@ -65,7 +65,7 @@ exit0. Observation/shape/hashes remain; no nonempty-CSRF precondition or new
 protocol parser. Added focused actual-capsule regression exit0+csrf refusal=>1;
 existing success/nativeexit1/controllerfailure behavior remains checked.
 
-13Mac PASS0.08s/13Linux PASS0.07s/Ruff check-format PASS. Revised exact
+13Mac/13Linux PASS, Ruff check-format PASS. Revised exact
 own-server-r1-manifest.json SHA256
 a3e1057aca07886024111f7ce4a290f06b7fe948f4d9b5d58e94f90fcf1198ef,
 170inputs/166prior exact. [Linux ledger](own-server-r1-preparation-linux.json)
