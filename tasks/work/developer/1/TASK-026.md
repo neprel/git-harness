@@ -2427,3 +2427,13 @@ Observedsummary21columns/count0/cacheabsent usefulsourcefacts, nocause/corruptio
 impossibilityclaim. Next minimumMITcomplete-selectionmetadata/proto/cache source
 adaptation/freshexclusivewrites, no blindlegacyoverwrite/retry/newNative;
 101nativecodec/import/Core/lifecycle/whole026stillopen.
+
+### Interface partial review R1 Core restoration defect — reviewer/1
+
+85d67dbe NOTaccepted yet; [finding](../../../../probes/TASK-026/interface-findings.md).
+Developer selfreported/P1 independentlyconfirmed usingexactGit85runtime: restored
+history_context withtransienthistory_pathNone failscontext/probe/read/send.
+Adapter-only derivedpath whenNone/stillrejectexplicitmismatch +realCore roundtrip
+regression required. Inprogresspeercorrectionpreserved/no productedit. Independent
+baseline2942PASS/12deselected/89.82%/94.31s missedboundary, notcorrectedbindingproof.
+Sameoriginaldeveloper/reviewer/noNativeauthority/reviewerNative0/026incomplete.

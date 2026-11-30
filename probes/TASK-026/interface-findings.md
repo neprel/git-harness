@@ -69,3 +69,30 @@ The preparation driver verifies every input before extraction/use. Builds and
 QA do not execute Native. Next: original source review and a separately reviewed,
 finite fresh complete-selection + installed PRODUCT Core resume case. No native
 scope is currently available; old case drivers are consumed.
+
+## Independent partial review R1 — reviewer/1
+
+Required correction to85d67dbe before component acceptance. Developer reported
+the Core restore defect during indexed-gate preparation; reviewer independently
+confirmed exact committed85d67dbe runtime module loaded separately from Git,
+without modifying the developer's in-progress correction or product files.
+
+P1: common native_session restores captured history_context but intentionally
+omits transient history_path. Original Antigravity context() requires exact
+non-None history_path, so a Core-restored registration cannot pass current probe/
+read/send integration. Exact-source reproduction with otherwise valid captured
+HOME/ID/view/owner and history_pathNone raises 'captured history path differs'.
+Passing direct-session tests do not establish actual Core restoration behavior.
+
+Minimum adapter-only correction: derive missing path from validated captured
+HOME/nativeID for restored sessions; still reject any explicitly different path.
+Verify real registration->read_registration->native_session->adapter probe/read
+roundtrip, not only the transient discovered object. No common relaxation/new
+framework or Native replay. Developer's current working edits are preserved.
+
+Independent baseline portable run completed2942PASS/12deselected,89.82% coverage,
+32ResourceWarnings/94.31s. It began before correction and is baseline evidence,
+not acceptance of the pending corrected binding. No product checks failed, but
+full passing suite missed this Core boundary. ReviewerNative0; task remains with
+original developer/1 and same reviewer for corrected exact source/package review.
+No new Native authority/whole026acceptance; prior findings/raw evidence preserved.
