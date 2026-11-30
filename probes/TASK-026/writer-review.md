@@ -57,3 +57,21 @@ Core-to-Native writer/recovery/reuse/suffix evidence remain separately pending;
 prior manually assembled receiving evidence is not transferred to those gates.
 FullTASK026/capabilities/lifecycle remain open. Routine verification proceeds under
 9b39973a without another binding/manager pause. ReviewerNative0/product unmodified.
+
+## Corrected final QA bound at 8a7fd4ad — reviewer/1
+
+[Independent QA binding](review-writer-final-qa.json): all485 QA and490 Native-case
+input SHA-256 values independently match exact committed8a7fd4ad bytes. Manifest
+SHA25626048124c89c3889d0f08c6c2d68505f166a83ea2d303cab06c52b0990df2169
+and afeed85072ccd98a2fed692f9314371ced7932c688c8cbb297a14b96049d120c.
+Both package artifact SHA-256 values match; every108 product source file in wheel
+and sdist equals committed source. Final3018macOS/89.84%/96.09s and
+3018Linux/89.97%/116.47s reports inspected,12native deselections;29distribution
+report PASS. Linux commands all succeed through test/import/removal, final inspect
+confirms absence; reviewer independently confirms that same QA container absent.
+
+Independent offline core_candidate test passes1/0.17s with actual Core/writer/files,
+including recorded-result recovery/reuse and suffix/no-op helper. No Native run by
+reviewer. Corrected source/package QA accepted narrowly. Actual receiving Core
+composition is running with developer and remains pending independent evidence;
+no transfer of the prior hand-built candidate proof and no whole-task acceptance.
