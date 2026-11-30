@@ -3640,3 +3640,15 @@ currentCore/differentHOME API/Main2/draftrequest0/reject0/exactdraft/lateridleSt
 verified. RawDBabsent/codec4+2prefixrows controllerfacts qualified. Initial110bcdc1
 3rawbytes/absence preserved; correctedloader508inputs offlinePASS. ReviewerNative0.
 No terminalfallback/normalexit/nestedconfig/full026/caps acceptance;9b39973a/no newgate.
+
+### Resolve local configuration through native session settings — manager/1
+
+Pinned source identifies native --settings as session-only JSON inline/file,
+never saved. Verify applySessionSettings and use it for a project-local generated
+settings file, launch arguments and exact prime/manual-native instructions if
+confirmed. No HOME mutation, profile relocation or common CLI/interface change.
+Preserve native user hooks/status output and configured DIR/FILE. Verify installed
+public config/run plus normal and nested native launch and unchanged HOME bytes
+in a meaningful case under existing9b39973a authorization. This fits approved
+local setup requirements; no new owner decision is required for verified
+implementation details. Do not claim actual native support from source alone.
