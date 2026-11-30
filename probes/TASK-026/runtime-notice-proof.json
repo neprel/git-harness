@@ -1,0 +1,43 @@
+{
+  "native_executions": 0,
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "descriptor": {
+    "offset": "0x712ca94",
+    "sha256": "f4567af3de8e6d0662ea1030e85b5009a303c15e8ff9a7fe8db5f52721249fb7",
+    "fields": [
+      {
+        "name": "sender",
+        "number": 3,
+        "type": 9
+      },
+      {
+        "name": "hide_from_user",
+        "number": 11,
+        "type": 8
+      },
+      {
+        "name": "content",
+        "number": 4,
+        "type": 9
+      }
+    ]
+  },
+  "corrected_projection": {
+    "source_sha256": "e741560136c1fc5834167de64d8e875cee045d43adb261887af9ac4f3ab15142",
+    "format": "antigravity-1.5.20-sqlite-step-prefix-v3",
+    "imported_prefix_verified": true,
+    "exact_new_user_only": true,
+    "initial_records": 2,
+    "final_records": 4,
+    "hidden_runtime_loss": 1
+  },
+  "known_notice": {
+    "snapshot_sha256": "541c04052557d73149c34a5e51fc02fbf656ec8548c251f1bfd4c185b0b85889",
+    "index": 3,
+    "sender": "system",
+    "hide_from_user": true,
+    "content_bytes": 249,
+    "content_sha256": "e74c2896f53a9a2db2d1a323f9e300a23cd3ab426aca07fe7d89cf032973383b"
+  },
+  "limits": "only hidden+system runtime note; not all hidden/external agent messages; no body export"
+}

@@ -33,9 +33,9 @@ from ...history import (
 from .wire import bytes_field, fields, integer_field, one, text_field
 
 VERSION = "1.5.20"
-# v1 checkpointed external input101 as unsupported. Reject those cursors so a
-# caller cannot silently retain the old omission after upgrading this reader.
-FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v2"
+# v1 omitted external input101; v2 also emitted hidden runtime-system notes as
+# USER. Reject those projection cursors rather than retain the old interpretation.
+FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v3"
 MAX_DATABASE = 256 * 1024 * 1024
 MAX_STEPS = 100_000
 
@@ -135,6 +135,13 @@ def _external_text(payload, losses):
     losses["antigravity.omitted_agent_message_fields"] += sum(
         number != 4 for number, _, _ in message
     )
+    hidden = one(message, 11, 0, required=False)
+    if hidden not in (None, 0, 1):
+        raise HistoryConflict("Antigravity agent message visibility is invalid")
+    sender = one(message, 3, 2, required=False)
+    if hidden == 1 and sender == b"system":
+        losses["antigravity.omitted_runtime_system_message"] += 1
+        return None
     return text
 
 
@@ -240,7 +247,8 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
         # Unknown message fields are counted, never flattened into portable text.
         losses.update(message_losses)
         if raw_text is None:
-            losses["antigravity.missing_message_text"] += 1
+            if not message_losses["antigravity.omitted_runtime_system_message"]:
+                losses["antigravity.missing_message_text"] += 1
             continue
         try:
             text = raw_text.decode("utf-8")

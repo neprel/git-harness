@@ -97,21 +97,31 @@ def validate_context(value, turn=0):
         return "\n".join(part["text"] for part in content["parts"] if "text" in part)
 
     encoded = json.dumps(value, ensure_ascii=False)
+    second_rows = [i for i, row in enumerate(contents) if text(row).count(SECOND) == 1]
     if (
-        contents[-1].get("role", "user") not in ("", "user")
-        or text(contents[-1]).count(SECOND) != 1
+        len(second_rows) != 1
+        or contents[second_rows[0]].get("role", "user") not in ("", "user")
         or marker_count(value, SECOND) != 1
         or SECOND_REPLY in encoded
     ):
         raise ValueError("unique second user required")
-    prior_user = any(
-        row.get("role", "user") in ("", "user") and text(row).count(SEED) == 1
-        for row in contents[:-1]
-    )
-    prior_model = any(
-        row.get("role") == "model" and text(row).count(REPLY) == 1 for row in contents[:-1]
-    )
-    if not prior_user or not prior_model or encoded.count(SEED) != 1 or encoded.count(REPLY) != 1:
+    seed_rows = [
+        i
+        for i, row in enumerate(contents)
+        if row.get("role", "user") in ("", "user") and text(row).count(SEED) == 1
+    ]
+    reply_rows = [
+        i
+        for i, row in enumerate(contents)
+        if row.get("role") == "model" and text(row).count(REPLY) == 1
+    ]
+    if (
+        len(seed_rows) != 1
+        or len(reply_rows) != 1
+        or not seed_rows[0] < reply_rows[0] < second_rows[0]
+        or encoded.count(SEED) != 1
+        or encoded.count(REPLY) != 1
+    ):
         raise ValueError("prior context required")
 
 
@@ -148,6 +158,15 @@ def classify(value):
                 "parts": [
                     {"text": isinstance(x.get("text"), str), "fields": len(x)} for x in parts
                 ],
+                "controlled_markers": {
+                    name: marker_count(row, marker)
+                    for name, marker in [
+                        ("seed", SEED),
+                        ("reply", REPLY),
+                        ("second", SECOND),
+                        ("second_reply", SECOND_REPLY),
+                    ]
+                },
             }
         )
     encoded = json.dumps(value, ensure_ascii=False)
@@ -249,6 +268,8 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, UnicodeError, RecursionError) as error:
             reasons = {
                 "contents required": "contents_required",
+                "unique second user required": "unique_second_user",
+                "prior context required": "prior_context",
                 "finite initial contents required": "finite_initial_contents",
                 "exact final synthetic user turn required": "exact_final_user_turn",
                 "no prior assistant turn authorized": "prior_assistant_turn",

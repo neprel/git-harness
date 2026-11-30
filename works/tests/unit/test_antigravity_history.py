@@ -267,14 +267,15 @@ def test_external_input_ambiguous_wrong_wire_or_invalid_utf8_is_conflict(system)
         history.decode(external_input(system), SID)
 
 
-def test_external_input_append_cursor_and_old_omission_cursor_refusal():
+@pytest.mark.parametrize("old_version", [1, 2])
+def test_external_input_append_cursor_and_old_omission_cursor_refusal(old_version):
     from dataclasses import replace
 
     raw = external_input(wire.bytes_field(4, wire.text_field(4, "external")))
     prefix = edited(raw, "DELETE FROM steps WHERE idx=1")
     cursor = history.decode(prefix, SID).cursor
     assert history.decode(raw, SID, cursor).events[0].role == Role.ASSISTANT
-    old = replace(cursor, format_version="antigravity-1.5.20-sqlite-step-prefix-v1")
+    old = replace(cursor, format_version=f"antigravity-1.5.20-sqlite-step-prefix-v{old_version}")
     with pytest.raises(HistoryConflict, match="prefix changed"):
         history.decode(raw, SID, old)
     changed = external_input(wire.bytes_field(4, wire.text_field(4, "changed")), raw=raw)
@@ -347,3 +348,24 @@ def test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability
         history.serialize_candidate((event(0, "user"),), SID, SID, CWD, TIME)
     with pytest.raises(HistoryConflict):
         history.serialize_candidate((event(0, "user"),), SID, TRAJECTORY, Path("relative"), TIME)
+
+
+@pytest.mark.parametrize(
+    "sender,hidden,omitted", [("system", 1, True), ("system", 0, False), ("external", 1, False)]
+)
+def test_only_hidden_system_runtime_note_is_omitted_with_loss_and_validated_prefix(
+    sender, hidden, omitted
+):
+    agent = wire.text_field(3, sender) + wire.integer_field(11, hidden)
+    agent += wire.text_field(4, "synthetic runtime context")
+    raw = external_input(wire.bytes_field(4, agent))
+    result = history.decode(raw, SID)
+    assert len(result.events) == (1 if omitted else 2)
+    assert result.cursor.record_count == 2
+    losses = {x.reason: x.count for x in result.losses}
+    assert losses.get("antigravity.omitted_runtime_system_message", 0) == int(omitted)
+    assert "antigravity.missing_message_text" not in losses
+    assert history.decode(raw, SID, result.cursor).events == ()
+    changed = external_input(wire.bytes_field(4, agent + wire.text_field(6, "changed")), raw=raw)
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        history.decode(changed, SID, result.cursor)

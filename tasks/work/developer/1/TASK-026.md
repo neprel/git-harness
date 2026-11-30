@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT narrow hidden-system notice correction ready — developer/1
+
+[Correction](../../../../probes/TASK-026/runtime-notice-correction.md): ONLY sender=system ANDhide1 omitted+explicitloss;
+hiddenexternalUSER/visiblesystem unchanged. Cursorv3 rejects oldv1/v2, rawprefix
+includes omittednotes. Retainedactualoffline delta yields exactSECONDonly/cursor2->4/
+hiddenloss1. Mockorderedunique controlledsubsequence permits Nativewrappers, no
+finalrow requirement.155Antigravity+172commonhistoryMac/Ruff/build/exact106package
+PASS; Native0/Linux327next. Old4a70c131 FAIL stays/full026open.
+
+
 ## CURRENT Low-to-High receiving/API works; hidden Native notice gap — developer/1
 
 [Actual](../../../../probes/TASK-026/configured-label-results.md):d07840f3/61029664 first69 actualstatusLABELLow1320 ->

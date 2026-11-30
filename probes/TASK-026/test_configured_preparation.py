@@ -194,3 +194,29 @@ def test_alternate_excludes_canonical_current_model_when_status_id_is_its_label(
         1, text_field(21, A) + text_field(1, label) + bytes_field(2, integer_field(1, 111))
     ) + entry(B, 777)
     assert alternate_model(raw, label) == {"id": B, "plan_model": 777}
+
+
+def test_context_oracle_allows_native_runtime_wrappers_and_preserves_order_and_uniqueness():
+    from resume_fixture import REPLY, SECOND, SECOND_REPLY, SEED, classify, validate_context
+
+    def row(role, text):
+        return {"role": role, "parts": [{"text": text}]}
+
+    rows = [
+        row("user", SEED),
+        row("model", REPLY),
+        row("user", SECOND),
+        row("user", "Synthetic runtime context after new message"),
+    ]
+    validate_context({"contents": rows}, 1)
+    facts = classify({"contents": rows})
+    assert facts["contents"][2]["controlled_markers"]["second"] == 1
+    for invalid in [
+        [rows[1], rows[0], *rows[2:]],
+        [rows[0], rows[2], rows[1]],
+        rows + [row("user", SECOND)],
+        [*rows[:2], row("model", SECOND), rows[3]],
+        rows + [row("user", SECOND_REPLY)],
+    ]:
+        with pytest.raises(ValueError):
+            validate_context({"contents": invalid}, 1)
