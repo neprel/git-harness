@@ -415,3 +415,16 @@ SSLload succeeds with UID0/private0700/0600; container removed/Native0.
 17inputs/unchanged wheel95runtime hashes and original failedbundle preserved.
 Fresh observation-native-result-r1 needs NEW manager single-run scope. Bounds
 unchanged; finalizer absent/task incomplete; no newNative or acceptance claim.
+
+### Corrected fixture single observation — manager/1, 2026-11-30
+
+Reviewer9edb93d accepts TLS fixture correction97bbc06:17inputs,95unchanged
+runtime files,19fakes and exact-image Python TLS reproduction. Host UID501 copied
+onto private files caused setup failure; extraction now sets container ownership
+without relaxing0700/0600 or capabilities. Original failed bundle is unchanged.
+Authorize ONE fresh observation-native-result-r1 with manifest
+98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e.
+All prior one-TUI/one-MAIN/at-most-one-TITLE/bounded-bootstrap/zero-worker Linux
+Docker observation limits remain. No automatic rerun, native extras, paid calls or
+finalizer/task/capability acceptance. Preserve partial evidence and cleanup proof;
+original reviewer verifies actual results.
