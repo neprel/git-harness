@@ -3207,3 +3207,12 @@ Exactconfiguredactual9106f97d bound:7committedrawhashes/ledgerda9d1577 match
 independentreview; reportqualifiedsetup-only/no causalclaim consistent. Pending
 submissionnote superseded/actualreviewcomplete/wholeFAILpreserved; bounded
 fixturediagnosticsnext/newreview+finitebinding/no automaticrepeat/Native0.
+
+### Setup diagnostics source-only accepted — reviewer/1
+
+PASS018d153a [review](../../../../probes/TASK-026/configured-diagnostics.md):
+11independentoffline/Ruff/format3PASS; stage/redactedreason/max8basename-
+function-line/no locals-source/catalog/auth +savedcleanupverified. No product
+change/causeinference; old9106f97d lostcallsite remainsunknown/rawunchanged.
+Old477manifeststale/scopeconsumed; NOTNativepreflightPASS. Newfreshoutput/exact
+source-manifest/originalreview+finitebinding beforeNative/Native0/full026open.
