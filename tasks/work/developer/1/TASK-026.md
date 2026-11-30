@@ -554,3 +554,12 @@ removed. Initialspacingoraclefailure retained/described; oldbindings/allraw/owne
 filespreserved. Manifest5eebcde9783eeb42d20013823bf14b2c154c83097008bd62e304d190c4e8c003.
 Nooldrowidentity/semanticguess; strictcomposer/model/API/audit/budgets unchanged.
 Exactoriginalreviewer preflight thenmanagerseparatefinite scope before Native.
+
+### Exact minimal button preflight accepted — reviewer/1
+
+PASS6c0191c/44119ec manifest5eebcde9783eeb42d20013823bf14b2c154c83097008bd62e304d190c4e8c003.
+[Review](../../../../probes/TASK-026/button-preparation.md):82independentchecks/Ruff/
+124hashes pass, oldbindings+37raw intact/prepcontainerabsent. ExactfreshSave&
+Continue parser/boundedpubliclabeldiagnostic underunchangedTerms-gates/delegate
+controller/budgets/audit; oldrowunattributed/unknownNOEnter. ManagerseparateONE
+scope/freshbutton-result required; Native0reviewer/noretry/actualsupportproof.

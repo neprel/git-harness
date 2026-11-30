@@ -52,3 +52,29 @@ record preserved. Owner root LICENSE/AGENTS unstaged and unchanged by this work.
 Exact original-reviewer preflight then new separate manager finite scope required
 before Native. FullTASK026 remains assigned/incomplete;015waits/018open. No new
 Native authority, adapter/native-interface/import/route/platform/release claim.
+
+## Independent exact preflight review — reviewer/1
+
+PASS6c0191c/44119ec, manifest5eebcde9783eeb42d20013823bf14b2c154c83097008bd62e304d190c4e8c003.
+Independent82checks pass14.40s; Ruff lint/format2files pass. All124input hashes
+match current/exact6c0191c Git; old111/114/117/121bindings and37raw evidence
+files unchanged. Pinned Save&Continue bytes at108243566 independently verified,
+without attributing old unknown row. Reviewed privateLinux82checks/import
+preparation and independently confirmed its container absent. ReviewerNative0.
+
+Inspected small helper/capsule wrapper: unchanged termscontroller executes with
+only private control/consent bindings extended. Fresh actual exactlabel with
+normal focus/bracket/padding must satisfy priorfocus/checkedsoledata/solefocused
+button/Confirm/stableframe/parent gates; no alias/account suffix/extra button
+or unknown label can confirm. No checkbox toggle or hidden state. Short actual
+public focusedcontrol text<=80 is bounded/redacted under knownTerms/checkeddata/
+Confirm conditions; unknown remains NOEnter, no blanket legal/private/auth text.
+Existing positive/negative-provider, cursor/paste/readback/uncertainty, native
+context/read-only metadata/history and audit/isolation/45-60-85s/cleanup bounds
+remain. Controller rawreport terms.json/freshhostbutton-result explicit. No
+shared renderer/product/default/dependency/interface change or source objection.
+
+Exact preflight is ready for separate manager ONE finite execution scope. This
+is not Native authorization, oldrowidentity, actualcontinuation/composer/REST/
+hook/control/history/import/adapter proof. Unknown or failed outcome remains
+qualified; preserve prior failures/no automaticretry or expanded mock/keys.
