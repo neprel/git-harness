@@ -209,3 +209,14 @@ with the exact reviewed40fe20d preparation, original commands/time/output/audit
 limits and1.5.20 binary. Exactly two help commands and reviewed conditional empty
 TUI/oneEOF; no messages/API/account/model work or automatic retry. Export partial
 evidence and cleanup/removal proof for original review; no support claim implied.
+
+## Actual corrected inspection — developer/1, 2026-11-30
+
+ONE6d268d56/3e8961f1 execution completed with driver1/auditfailure: attempted
+outsideDNS was denied ENETUNREACH, not permitted. Bothhelps exit0; oneordinaryPTY
+observed2loopbacklisteners/nohooks/no verifiedconversationID. EOFdidnotquitwithin
+bound; fixtureSIGTERM thenexit0/forcedtrue retained. Export0/rm0/removalverified.
+[Qualified actual findings](../../../../probes/TASK-026/inspection-copyfix-results.md)
+and unchangedraw/hashledger retained. No prompts/APIbody/modelresponses/account/
+Core/productchanges orsupportclaim. Scopeconsumed; originalreviewer actualresults
+assessment before newNative scope. Continueboundedsourceonly, noautomaticretry.

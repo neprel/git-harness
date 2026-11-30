@@ -1,0 +1,329 @@
+{
+  "acceptance": false,
+  "help": [
+    {
+      "arguments": [
+        "--help"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "forced": false,
+      "out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "err": {
+        "bytes": 3511,
+        "sha256": "94ca54ee157feac89656d32df4d91f02cdcba085e6bddf98c960ba10dbd07698"
+      }
+    },
+    {
+      "arguments": [
+        "agentapi",
+        "--help"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "forced": false,
+      "out": {
+        "bytes": 268,
+        "sha256": "77a08412f01e4721f9a425afac8140f829d77042999a38bd98083f2ed27de424"
+      },
+      "err": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "tui": {
+    "pid": 60,
+    "birth": 1796020332.91,
+    "exit": 0,
+    "forced": true,
+    "eof_sent": true,
+    "output_bytes": 3350,
+    "output_sha256": "0a4e54fa4cdde6a268c0418f5961707f9e8361dc7f7d4a70af3971a25e32dc75",
+    "listeners": [
+      {
+        "family": 2,
+        "address": [
+          "127.0.0.1",
+          37451
+        ]
+      },
+      {
+        "family": 2,
+        "address": [
+          "127.0.0.1",
+          46363
+        ]
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "help-0.err",
+      "bytes": 3511
+    },
+    {
+      "path": "help-0.out",
+      "bytes": 0
+    },
+    {
+      "path": "help-1.err",
+      "bytes": 0
+    },
+    {
+      "path": "help-1.out",
+      "bytes": 268
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/.checksum",
+      "bytes": 72
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/.manifest",
+      "bytes": 1657
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/keep.txt",
+      "bytes": 0
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/README.md",
+      "bytes": 15
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/assets/logo.svg",
+      "bytes": 9427
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/plugin.json",
+      "bytes": 131
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/README.md",
+      "bytes": 24142
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/app.js",
+      "bytes": 161000
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/board_cache.mjs",
+      "bytes": 35598
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/channels.mjs",
+      "bytes": 10421
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/gif.js",
+      "bytes": 17527
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.css",
+      "bytes": 44522
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.js",
+      "bytes": 112971
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/index.html",
+      "bytes": 17578
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/main.mjs",
+      "bytes": 64415
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js",
+      "bytes": 6593
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/package.json",
+      "bytes": 117
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/sidecar.json",
+      "bytes": 686
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/styles.css",
+      "bytes": 42694
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/SKILL.md",
+      "bytes": 5598
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/hooks.md",
+      "bytes": 15551
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/json_configs.md",
+      "bytes": 4904
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/mcp_servers.md",
+      "bytes": 3378
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/plugins.md",
+      "bytes": 4714
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/rules.md",
+      "bytes": 1757
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/skills.md",
+      "bytes": 2650
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/SKILL.md",
+      "bytes": 3742
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/app.md",
+      "bytes": 3733
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/cli.md",
+      "bytes": 1756
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/ide.md",
+      "bytes": 3399
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/sdk.md",
+      "bytes": 3130
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/automation/SKILL.md",
+      "bytes": 12607
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/conversations/SKILL.md",
+      "bytes": 7559
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/generative_ui/SKILL.md",
+      "bytes": 7999
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/mcp-app-development/SKILL.md",
+      "bytes": 13326
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings/SKILL.md",
+      "bytes": 10476
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/migrate-workflows/SKILL.md",
+      "bytes": 6039
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md",
+      "bytes": 20850
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/native_swarm/logo.svg",
+      "bytes": 9427
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/permissioned-github/SKILL.md",
+      "bytes": 8293
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/plugin/SKILL.md",
+      "bytes": 17208
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/run-workflow/SKILL.md",
+      "bytes": 10315
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/swarm_monitor/SKILL.md",
+      "bytes": 5784
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/swarm_narrator/SKILL.md",
+      "bytes": 11626
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/swarm_pane/SKILL.md",
+      "bytes": 2066
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation/SKILL.md",
+      "bytes": 3753
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/cache/default_project_id.txt",
+      "bytes": 19
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/cache/onboarding.json",
+      "bytes": 113
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/cli.log",
+      "bytes": 15371
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/conversation_summaries.db",
+      "bytes": 53248
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/installation_id",
+      "bytes": 36
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/jetski_state.pbtxt",
+      "bytes": 583
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/last_check.timestamp",
+      "bytes": 0
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/log/cli-20261130_063213.log",
+      "bytes": 15371
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/settings.json",
+      "bytes": 32
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/updater/update.lock",
+      "bytes": 0
+    },
+    {
+      "path": "home/.gemini/antigravity-cli/updater/update_status.json",
+      "bytes": 72
+    },
+    {
+      "path": "home/.gemini/config/.migrated",
+      "bytes": 0
+    },
+    {
+      "path": "home/.gemini/config/config.json",
+      "bytes": 65
+    },
+    {
+      "path": "home/.gemini/config/mcp_config.json",
+      "bytes": 0
+    },
+    {
+      "path": "home/.gemini/config/projects/default-cli-project.json",
+      "bytes": 87
+    },
+    {
+      "path": "work/.agents/hooks.json",
+      "bytes": 355
+    }
+  ]
+}

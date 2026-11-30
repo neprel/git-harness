@@ -2,6 +2,16 @@
 
 ## CURRENT — 2026-11-30
 
+TASK026 ONEcopyfix6d268d56 actualinspection DONE FAILEDaudit/driver1.
+See inspection-copyfix-results.md +unchangedinspection-result-copyfix/hashledger.
+Bothhelps0; agentapi commandsavailablebutNOTcalled. OneordinaryTUI60/birth...
+0332.91/twoactual127listeners(roleunknown), oneEOF thenfixtureSIGTERM atbound,
+exit0/forcedTRUE. No hooks/conversationID/historyDBverified. OutsideDNSattempts
+0.250.250.200:53 deniedENETUNREACH; strictauditrejectcorrectly. Export0/rm0/absence
+verified. No modelresponses/prompt/API/remotecontrol/account/product. Scopeconsumed,
+NO retry/newNative; sendactualoriginalreviewer+manager andcontinueSOURCEonly.
+Oldsetupfailure6f10e89 preserved.40fe20d data-onlycopyfixPASS unchangedcaps/image.
+
 TASK026 authorizedmanifest3e8961f1 inspection SETUPFAILED beforeNative:
 chmod0700copiedclient Operationnotpermitted; Native0/execution_attempts0/noaudit/
 help/TUI/model. probes/TASK-026/inspection-results.md +immutableinspection-result/
