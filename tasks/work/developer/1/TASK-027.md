@@ -613,3 +613,14 @@ accepted_count defaults submittedcount, so fixed200{} adequate. No client
 telemetrydisable/authbypass/fullschema needed. Existingbody/readbounds, small
 finitecap (e.g.4; exhaustionfails), exacthost/path and negativechecks/refreeze
 for originalreview then NEWmanager scope. No actualNative authorized.
+
+### Known event-logging fixture preparation — manager/1, 2026-11-30
+
+Result-r3 passed both health GETs, then rejected the recorded normal POST
+/api/event_logging/v2/batch before Channels/Core/model work. Preserve failure.
+Pinned source accepts200{} for this endpoint. Authorize preparation of at most
+16fixed local acknowledgements on the exact API host/path, retaining body-size
+bounds/read-discard and no query/auth/body logging or forwarding. No telemetry
+schema/framework or client-disable setting; all unknown/model routes remain
+strict. Independent source/matrix review, synthetic bounds checks and refreeze
+precede any new single execution scope. No native/model/product change authorized.
