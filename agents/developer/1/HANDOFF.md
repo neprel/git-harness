@@ -2,23 +2,25 @@
 
 ## CURRENT — 2026-11-30
 
-TASK027 WHOLE-TASKSUBMITTED tasks/review/reviewer/1/TASK-027.md tooriginalreviewer.
-Owner DECIDED NO v2->v3 migration (unreleased/no userhistory); managerupdated
-FEATURE008/task/coordination. OwnercompatblockerRESOLVED, no morelegacy/common
-migration work. Current source9878de3/evidencea9a0a69/componentPASSa7c7816 and
-wheel9807c1da/sdist6eb64406 unchanged; see probes/TASK-027/final-acceptance-map.md.
-Sevencriteria executorverified/2858Mac+2858Linux/10excluded/Ruff251/requirements/
-build/29distribution/393wheel/95runtime/truebranches85.24590-85.37882. Original
-reviewer198focused+95artifactparity; no repeatedpassedcohort/runtimechange/Native
-replay forownerdecision. V2ordinary current/saved/recursive continuity restored,
-selectedambiguouschannelconflict retained; currentv3Channels actualr7/r8 verified.
-Originalr8driver1/capsuleFAILED/parser-only preserved; qualifiednormalEnd actual
-USER1->2/cursor10->20 beforemanualnoop/originaltimerstop .731798s/MCPdeath-order
-independentlyaccepted. Native9bundles untouched. CurrentruntimeNativecase/SEND/
-docs/sourcecomponent reviewed. WHOLE-TASKacceptance PENDINGreviewer; doNOTselfclose.
-TASK015 dependency satisfiedONLYwhen027done; theninspecteligiblequeue.016depends
-015/018;026plannedunapproved/assignmentneeded;018routes/hostedreleaseopen. No
-newNative/Commonmigration scope. RootownerLICENSE-AGENTS untouched.
+TASK026 Antigravity SOLEACTIVE, assignedwork/developer/1/TASK-026.md. Owner
+APPROVEDCHANGE010 (8c6d0db/coherencereview) and prioritizesbeforeallroute runs.
+ReadapprovedCHANGE010/FEATURE012 +currentinterfaces; startofficial/pinnedartifact/
+existingagyTUIidentity-control-history/mockfeasibility SOURCEONLY. No Native/help/
+version/hostclient/model calls untilfiniteexactpreflight/manager scope. No ACP/
+headless/replacement, globalservice/deps/Commoninterface/publish inferred.
+TASK015 safecheckpoint: probes/TASK-015/inventory-checkpoint.md; read-onlyspec+
+code inventory only/no product/route/test/Native changes. Alloriginaldepsdone;
+nowwaitsaccepted026, fiveharnesses20routesinclAntigravity, repeatedcyclealsoagy.
+Assignment/historypreserved/no concurrenttaskmove. PotentialFEATURE011R6 default
+no-tmux vs2actualrendererunitasserts recorded; deferredcorrection/unrelatedscope.
+TASK027 WHOLEACCEPTED75fd6ad, acceptedlinkfix8b298a4, tasks/done/developer/.
+Finalsource9878de3/componenta7c7816/artifacts9807c1da-sdist6eb64406/2858Mac+Linux/
+393wheel/29dist/95runtime retained. OwnerNOinternalv2migration resolvesoldscope;
+no morecompatwork. All9Nativebundles/failurehistory unchanged; SourceNative modes
+remainqualified, busyqueue/nested/allroutes/hostedreleasegatesopen. TASK018open,
+TASK016 waits015/018. RootownerLICENSE-AGENTS untouched. Use nativecodex_tui only;
+no newagents/threads; self01a21d03-3f19-7911-80e5-44e8b2cc77cd, manager01a21d03-
+2e07-7d80-91ac-a4ee0cfc3481, reviewer01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
 
 ## Earlier three-route preflight (historical)
 
