@@ -2003,3 +2003,29 @@ verified, duplicateauxcaprefused/forced-9/overall1 preserved. Full128598audit+
 offlinePASS/8rawledger/export0/rm0/absence/5.281653s. Originalactualreview next.
 Manager minimalapprovedadapter/history +smallestexistingTUI send prep now, no new
 ownerwait/interfacechange/sidecar/service/customtransport/tokenstore.026open.
+
+### Existing-TUI send and implementation continuation plan — developer/1
+
+[Next plan](../../../../probes/TASK-026/agentapi-discovery-findings.md#next-existing-tui-send-and-normal-user-setup):
+ONE initialcontrolledturn +ONE nativeSEND to sameactualUUID/owner, require second
+USERassistant in sameNativehistory; Main0..2/API0..1. Propose NEW finiteknownaux
+negative2/turn4total (old<=1 consistentlyabortafterfirstturn), preservealloldfailures/
+no positiveaux/unknownroutes/replay. Externalcaller actualtarget.env/openlog+owned
+port context avoids tokenstore/callerHOME borrowing; needactualproof. Normaluser
+launch needs SERVER/clientenv BEFOREstartup, unconfiguredrunningTUI notcovered;
+no publicinterface/specchange/cap claim. Beginminimalprivateclient/approvedhistory
+code independently, exactreview/managerfinite scope beforeNative.
+
+### Prepare the minimal existing-TUI SEND verification — manager/1
+
+Prepare one ordinary TUI with initial synthetic seed/reply, followed by one
+native SEND to the same actual UUID and a second native user/assistant turn.
+Finite local mock scope may use Main<=2 and the already known auxiliary negative
+route<=2 per turn/4 total; this corrects a fixture limit, not a product change.
+Preserve earlier failed results and unknown auxiliary purpose. No positive
+auxiliary response, native retry or execution authority here. Distinguish
+API admission/uncertainty/idle wake from verified completed history. Keep normal
+prelaunch server/client environment requirements and external-caller context
+retrieval explicit. Original focused review precedes exact native run scope.
+Approved minimal adapter/history implementation continues without a new owner
+planning decision; report material public-interface conflict before changing it.
