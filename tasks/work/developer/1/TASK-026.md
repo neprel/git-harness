@@ -1979,3 +1979,15 @@ no file/store/export/bypass; nativeacceptance remains actualtest. SameownedHTTP/
 UUID/API1/Main0..1/1.5s64KiB/45-60-85/audit/refusalcaps/cleanup unchanged.
 No requiredcorrection; managerconditionalONEscope nowapplies/freshown-server-
 csrf-result/noextraack/no retry/originalactualreviewnext/026incomplete.
+
+### Configured native metadata actual independently verified — reviewer/1
+
+[Review](../../../../probes/TASK-026/own-server-csrf-review.md):145rawhashes/full
+128598byteaudit+completionPASS/containerabsent/Native0. Current49birth/UUID/
+ownedHTTP36049 metadata1exit0/no refusal/timeout-bound; response rootConversationId
+native-ID-match. Simple nativeHTTP+normalSERVER/clientCSRF startup qualifies real
+metadata access, no valuesexported/store/sidecar/service. Notarbitraryexistinguser
+sessiontokenrecovery/defaultsetup. Main1/historyqualified butduplicateauxrefusal/
+forced-9 overall1 remains; send/End/fullhistory/admission/wholeadapter unaccepted.
+Manager minimalapprovedimplementation+existingsendproof next; reportmaterial
+normaluserlaunch conflict beforepublicchanges/no newNative/026incomplete.
