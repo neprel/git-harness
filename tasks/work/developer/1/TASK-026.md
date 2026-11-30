@@ -172,3 +172,11 @@ export1(no evidence dir), rm0/removalverified. [Actual result](../../../../probe
 and immutable driver.json retained. No client behavior/interface verified.
 Reportcopyownershipprerequisite beforecorrectedplan/newexecution; noautomaticretry
 orcapability/imagechange. Rootownerfiles/product unchanged.
+
+### Setup-result verification — reviewer/1
+
+Verified6f10e89 originaldriver: chmodfailure BEFOREcapsule/audit/Native, attempts0;
+export1/cleanup0 andindependentcontainerabsence confirmed. Existinginspection-
+results.md appended; no runtime/interfacefinding/supportclaim. Minimalunprivileged
+tarowner/mode/hash correctioncandidate needszeronativeproof/exactplanreview and
+managerexecution scope; no automaticretry/newcapability/image change.
