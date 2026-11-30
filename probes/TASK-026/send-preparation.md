@@ -50,3 +50,29 @@ publicinterface change; report materialsetup conflicts throughmanager.
 Original exactsource/focusedreview then manager finiteONEscope before fresh
 send-result. No Nativecurrently authorized.026incomplete/015held/018open;
 rootownerAGENTS/LICENSE unchanged/unstaged.
+
+## Independent preflight finding R1 — reviewer/1, 2026-11-30
+
+Required product-client cleanup correction before acceptance of565ec44/5cea00bb.
+Independent28focused tests and Ruff check/format PASS, but they cover only the
+direct client being alive at timeout. ReviewerNative0/no product edits.
+
+P2: native._run finally signals the owned process group only when process.poll()
+is None. If the direct client exits0 while a descendant retains stdout/stderr,
+selector reaches the time limit and returns incomplete, but poll is already0:
+the group is never signaled and the descendant remains alive. Thus bounded owned
+cleanup can leak a child despite returning uncertainty.
+
+Independently reproduced actual _run with a Python stand-in: parent spawns a
+same-group5s sleeper inheriting pipes, writes its PID, exits0 immediately. With
+Budget(.3), _run returns Result(started=True,complete=False,returncode=0) and
+os.kill(descendant,0) succeeds after return. Reviewer then killed the owned group
+in finally; no Native executable or external resources used.
+
+Minimum correction: ensure owned group cleanup also covers surviving descendants
+after the leader exits, with existing narrow process-group ownership and bounded
+reaping/uncertainty semantics. Add this focused real stand-in regression; no
+process-management framework, retry or broad cohort/native replay. Rebuild/rebind
+changed product artifact and return to original reviewer. Preserve earlier tests/
+source/evidence. Manager conditional scope requires PASS without correction and
+is not activated; task remains with original developer/1,026incomplete.

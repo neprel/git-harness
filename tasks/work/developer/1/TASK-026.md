@@ -2057,3 +2057,13 @@ Require separate API/TUI/four ordered native message evidence and qualify idle
 wake only with actual native idle evidence. No retry/new session/new service/
 public capability claim; actual result to original reviewer. No additional
 manager acknowledgement is required after exact review PASS.
+
+### Product native client / SEND preflight R1 correction — reviewer/1
+
+565ec44/5cea00bb NOTPASS; [finding](../../../../probes/TASK-026/send-preparation.md).
+Independent28focused/Ruff PASS but P2 native._run onlykillsgroup whileleaderalive.
+ActualPythonstandin parentexit0/descendantholdspipes reproduces timeoutincomplete
+withdescendantstillalive afterreturn; reviewer cleanedownedgroup/Native0.
+Minimum ownedgroup cleanup afterleaderexit +focusedrealregression/rebuild/newbinding,
+no framework/retry/Native needed. ConditionalSENDscope notactivated/original
+developer1 retainswork/samereviewer/026incomplete/priorfindingspreserved.
