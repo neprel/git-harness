@@ -40,3 +40,14 @@ actual gate. Catalog availability/HTTP/current launch B/configured receiving are
 still unverified. Improve diagnostics offline before a new exact source review/
 finite binding, no automatic repeat. No inference/calibration/history model/
 selection variant/new public interface. FullTASK026/writer/recovery/lifecycle open.
+
+## Exact actual submission bound — reviewer/1
+
+Exact9106f97d committed ledger SHA256
+da9d1577addf59c5c7b0812e177f11bcc0470b25d0d582dbf9e342b069c6ddfe
+and all7committed raw hashes independently match the reviewed files above.
+Read configured-results.md/offline qualification: setup-only exception and
+causal limits agree; pending-submission note superseded/actual review complete.
+No product/model cause inferred; retain wholeFAIL and source R1/R2 closure
+separately. Next fixture diagnostics are source-only pending original review/
+new finite binding, no automatic Native repeat. ReviewerNative0/fullTASK026open.
