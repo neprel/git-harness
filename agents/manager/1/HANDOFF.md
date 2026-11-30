@@ -1,5 +1,16 @@
 # Git Harness manager handoff
 
+## Latest Antigravity connection result — 2026-11-30
+
+Own-server-csrf actual native metadata call returns exit0, no refusal and
+matching native conversation ID. Simple path: current CLI owned HTTP endpoint,
+normal ANTIGRAVITY_SERVER_CSRF_TOKEN and matching ANTIGRAVITY_CSRF_TOKEN.
+No sidecar/service/custom transport is needed for this read-only connection.
+Actual original-review qualification pending; send/busy/lifecycle/import and
+whole adapter remain incomplete. Developer continues approved minimal adapter/
+history implementation and prepares exact existing-TUI native send proof.
+Do not return to bootstrap variants or infer full acceptance from metadata.
+
 ## Current TASK-026 checkpoint — 2026-11-30
 
 Actual semantic exchange84c63f4 independently qualified a9e9978: fixed local
