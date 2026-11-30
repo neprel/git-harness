@@ -3323,3 +3323,15 @@ IDORlabel->canonicalID/no collision-disabled-aliasfallback.150independent
 focused/Ruff/106packagebytes/479hashes/Linux150report/QAabsencePASS. Routine
 verificationcontinues permanager9b39973a/no duplicatedbindingwait; actual
 Nativeacceptance/full026 remainsopen/reviewerNative0.
+
+### Keep native hidden runtime notes out of user history — manager/1
+
+Actual extra101 is a native restart notice with sender=system AND
+hide_from_user=1. Apply that narrow native classification as runtime-note
+omission with explicit loss/projection version handling; hidden alone must
+not omit real external USER events. No broad system-text filter. The mock
+context oracle verifies ordered unique imported USER/assistant/new USER,
+allowing native runtime wrappers rather than requiring our new USER last.
+This corrects decoder/test assumptions within existing context portability
+scope, not a new product requirement or source-model transfer. Continue
+ordinary verification/review; preserve original failed native result.
