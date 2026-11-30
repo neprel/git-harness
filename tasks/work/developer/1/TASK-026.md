@@ -1204,3 +1204,5 @@ source158inputs/152oldbindings/81raw intact, Native0/nobinarycopy/containergone.
 Focusedcheckpointexactoriginalreview requested, NOTfullTASKsubmission/acceptance;
 concretenativecontinuation/prerequisites incodecheckpoint, no currentNative scope.
 RootLICENSE/AGENTS preserved;026incomplete/015held/018open.
+
+Source/private-code checkpointdeb77bb; exactfrozenhistory-code-manifest09b592a6...518ccf.

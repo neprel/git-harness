@@ -1,5 +1,7 @@
 # Ordinary CLI agentapi discovery and lifecycle — bounded source checkpoint
 
+Source checkpointdeb77bb.
+
 Source-only, Native0/no host or capsule client invocation. Existing verified pin
 1.5.20 ELF SHA30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64.
 The previously executed agentapi --help already proves command availability in

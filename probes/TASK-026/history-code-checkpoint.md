@@ -1,5 +1,7 @@
 # Private Antigravity history code checkpoint
 
+Source checkpointdeb77bb.
+
 Manager authorized source/code adaptation; no new owner/native permission was
 requested or consumed. Product files are only under works/; codecs are PRIVATE
 and no Antigravity adapter/capability/CLI choice has been registered.
