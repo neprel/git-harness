@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Receiver model provenance identified offline — developer/1
+
+[Findings](../../../../probes/TASK-026/receiver-model-findings.md) trace Native
+ExecutorMetadata10 -> CascadeConfig1 -> planner plan_model1/model_name28; actual
+generator agrees. Observed enum is an opaque placeholder, so no hardcoded/default
+model or slug-to-enum derivation is valid. Candidate has no executor row. Proposed
+minimal source is actual owned receiving snapshot plus current selected model ID,
+then fresh pair-only metadata. No product change/Native scope yet; original
+source assessment and manager coordination next.
+
 ## Actual corrected loader: current Core and API admission; model missing — developer/1
 
 [Result](../../../../probes/TASK-026/loader-results.md): ONE6ff2ebc4/044deae6 after
