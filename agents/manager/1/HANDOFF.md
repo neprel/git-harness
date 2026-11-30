@@ -1,5 +1,16 @@
 # Git Harness manager handoff
 
+## Latest TASK-026 resume path — 2026-11-30
+
+Developer f2e5111 found exact pinned Terms handler Right1->2; Enter state2 calls
+completeOnboarding. Source evidence is under original independent assessment.
+Prepare minimal one-Right correction to prior finite first-use TUI/local MAIN<=1/
+context plan; separate broad zero-model navigation is unnecessary if confirmed.
+No more source archaeology/bootstrap waiting/routes. Exact script/fakes/frozen
+preflight review then manager single execution; no native execution yet. Earlier
+583e9c5 zero-model investigative option was to unblock unknown bindings and is
+superseded by this concrete source-supported path.
+
 ## Current resume — 2026-11-30
 
 Owner says continue after stop. TASK026 blocked on test Terms navigation, not

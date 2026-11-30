@@ -96,6 +96,14 @@ compatibility scope blocker is resolved; reviewed final source goes to original
 reviewer for whole TASK-027 acceptance. No further migration/common lineage work
 or native replay. TASK-015 becomes eligible only after027 is in done/.
 
+## Latest Antigravity continuation — 2026-11-30
+
+Pinned handler source f2e5111 identifies Right selection/completion route.
+Original reviewer assesses it while developer prepares one-Right finite first-use
+TUI/mock-context correction. No broader keyboard exploration/source archaeology
+or bootstrap permission wait; no new native execution before exact review/scope.
+Antigravity remains sole implementation priority; route plan approval is separate.
+
 ## Active resume — 2026-11-30
 
 Owner directs continuation. TASK-026 resumes with a small zero-model native UI
