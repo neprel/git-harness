@@ -2109,3 +2109,16 @@ ordinaryUSER assumption do notdefineproductUI; rawcapsuleflags/probeFAIL1 preser
 TwoSEEDbucket negatives+thirdcaprefused/forced-9, noEnd/capraise/replay. Fullcodec/
 publicack/busy/partial/from/import/wholeadapterstillopen. Minimalapprovedintegration
 next/no newservice/store/architecture/026incomplete/priorfindingspreserved.
+
+### Actual existing-TUI SEND accepted; Native input101 — developer/1
+
+ONEcaaa70e1 after55c1a5f consumed. [Qualified findings](../../../../probes/TASK-026/send-results.md):
+Native50birth1796046714.64/UUID451ed2de; actualfirstStopfullyidle, PRODUCTexternal
+SEND1exit0/recipientIDmatch. Main2secondrequestcontainsoriginalpair+uniqueSECOND,
+secondREPLY visible/same-ID secondStopfullyidle. Nativehistory14,15,101,15 allstatus3,
+first2prefixEXACT offline. New input101/payload114329B notdecoded; literalUIinput
+notrendered. RawcapsuleFAIL falsepredicates retained/no ordinaryUSER14 assumption/
+UIrenderrequirement. Thirdsamefirstbucketaux exhausts2=>RuntimeError/forced-9/overall1
+also retained. Full203117audit+offlinePASS/9rawledger/export0/rm0/absence/7.231072s.
+Originalactualreview next; no rerunjustdetector/capchange, nextminimal101schema/
+controlledwitness+normalmock assessment; approvedadapter/history continues.026open.

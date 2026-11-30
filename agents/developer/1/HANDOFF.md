@@ -1,5 +1,22 @@
 # developer/1 handoff
 
+## CURRENT Native SEND ACK0 / sameTUI secondturn / inputTYPE101 — 2026-11-30
+
+ONEcaaa70e1 after55c1a5f consumed. send-results.md/9rawledger:
+Native50birth1796046714.64/UUID451ed2de, firstStopfullyidletrue; PRODUCTexternal
+SEND1startedcompleteexit0/recipientIDmatch/noerror. Main2preservedpriorpair+unique
+SECOND finalUSER; SECOND_REPLY visible/sameUUIDsecondStopfullyidle. Nativehistory
+14,15,101,15/status3 andfirst2prefixEXACT offline. Newinput101/envelope114329B
+unparsed/rawbodynotretained; UIplainSECONDnotrendered. Oldprobe falselyexpects
+ordinaryUSER14+literalUIinput; rawcompleted/idlewakeflagsFALSE/caseFAIL1 preserved,
+qualifyAPI+UIreply/modelturn separately. Thirdidenticalfirstbucketaux exceeds2,
+RuntimeError/forced-9/originalfailure preserved. Full203117audit+offlinePASS/export0/
+rm0/absence/7.231072s. Originalactualreview next, no currentNative/retry/capraise/
+UI-detector-onlyrerun. Manager no inventedUIrenderrequirement; minimaloffline101/
+114schema+controlledinputwitness andnormaldeterministicauxmock assessment next,
+approvedadapter/historycontinues. Privateclientunregistered/nofullcaps;026open/
+015held/018open/rootLICENSE-AGENTS preserved.
+
 ## CURRENT SEND/product R1 group-cleanup corrected SOURCE READY — 2026-11-30
 
 Review8c355f3 rejected565ec44: APIleaderexit0+descendantholdspipes survivedtimeout.
