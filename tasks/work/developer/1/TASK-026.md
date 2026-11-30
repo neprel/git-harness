@@ -2216,3 +2216,22 @@ statechange/throttle/failure behavior. Useful simple existingTUI identitylead,
 notpinverifiedswitch/lifecycle/admission/End. Preserve configuredcommand/stdout/
 settings. No newNativevariant/interfacechange; remainingmeaningfulgate mayverify
 pinnedpayload/currentID transitions. ReviewerNative0/026incomplete.
+
+### Simplify the busy diagnostic and normal auxiliary mock — manager/1
+
+The busy result fails before native SEND while applying composer predicates
+to a working TUI. Native busy delivery does not require an empty terminal
+composer. Prepare a simple busy-only API case: verified first Main held, one
+native SEND, no diagnostic keyboard/draft manipulation. Preserve Unicode,
+actual product101 codec/history/prefix and admission/completion checks. Partial
+draft preservation remains required but can be a separate later observation;
+do not make it an invented prerequisite for testing busy native delivery.
+
+Repeated400 responses on the known auxiliary route are causing ordinary native
+retries. Prepare a normal fixed local auxiliary response for that exact observed
+route/request shape and controlled fixture context, with a finite bound. No
+real inference/account/tool response or arbitrary-route wildcard. The unknown
+auxiliary purpose remains unknown; do not label it without evidence. This mock
+correction is authorized preparation, replacing repeated cap-raising. Preserve
+all previous failures. Original focused review and new finite execution binding
+are required before another native run; no framework or architecture expansion.
