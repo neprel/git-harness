@@ -47,3 +47,36 @@ API response or full adapter support claim. Startup-only test failed/qualified.
 Original reviewer/manager assess bounded facts before a minimum next decision.
 No current Native authority/retry remains. Historydeb77bb checkpoint and all prior
 raw/ownerLICENSE remain preserved;026incomplete/015held/018open.
+
+## Independent actual-result review — reviewer/1, 2026-11-30
+
+Qualifieda4b6184 evidence accepted; startup-only observation FAILED, TASK-026 open.
+Independently verified87 retained raw ledger files, full738,745byte address-audit
+replay and explicit completion predicate. Normal controller1/fresh report/full-line
+trace below16MiB support audit PASS independently of marker absence. Capsule/
+controller/outer exit1; export0/remove0 and independent docker inspect confirm
+7844bd6e...15ecf51 absent. Outer15.683947s. ReviewerNative0/no replay.
+
+Raw owner49/birth1796036913.87, action sequence theme/Down/Right/Terms/trust and
+empty cursor[2,8] match the frozen ordinary-TUI startup. Submission state empty,
+provider discovery/Main/requests/rejected/knownnegative all0. No API or hook was
+invoked. Native forced-9 is cleanup, not normal quit or End. Exact frozen source
+writes enabled global sidecar and command manifests before spawn; generated
+configuration bytes and native config-read decisions were not exported.
+
+No sidecar-start.json exists in the six-file result. This verifies no retained
+startup marker, not that no sidecar process ever started or that correctly
+configured CLI support is absent. Early Python/import failure, actual effective
+configuration root, isolated XDG behavior and conditional/delayed startup remain
+unresolved. Filtered native logs contain no decisive sidecar launch/error witness;
+ordinary model/hook/plugin initialization and an empty composer do not settle
+native sidecar discovery. Optional API context/PATH/origin checks were not reached.
+
+Minimum next preparation should resolve effective native config discovery and
+bounded sidecar command/loader-error evidence using documented defaults and the
+existing disposable setup. Do not repeat onboarding, add services, guess endpoint
+values or broaden control architecture to explain missing evidence. Neither
+App-only page badge nor hooks-only missing LS/CSRF settles this configuration
+question. Any new native case still needs its concrete finite scope; the present
+ONE is consumed. Preserve all failures and history checkpoint;026incomplete/
+015held/018open, no control/import/native-resume capability acceptance.

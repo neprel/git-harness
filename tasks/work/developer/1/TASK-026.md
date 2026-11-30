@@ -1308,3 +1308,14 @@ NOTproof launcher neverstarted: actualconfigread/globalroot/XDG effect/sidecar
 commanderrors notretained.12s/forced-9/noEndproof/export0/rm0/absenceverified/
 15.683947s. Originalreview/manager minimumconfig-discovery decision next; noNative/
 retry/service/framework. Historydeb77bb/rootownerfiles preserved/026incomplete.
+
+### Enabled sidecar actual-result independently reviewed — reviewer/1
+
+Qualifieda4b6184; [review](../../../../probes/TASK-026/sidecar-results.md):87rawledger
+hashes/full738745byte audit+completionPASS, container independently absent.
+OneordinaryTUI/knownconsent/empty[2,8], submission/provider/API0. No retained marker;
+startup-onlyFAIL1/forced-9/noEnd. Frozen config writes verified as source, actual
+configread/root/XDG effect or early sidecar errors unobserved. No generalCLIabsence
+or localAPI impossibility conclusion. Minimum next is effective config discovery/
+bounded launcher-error evidence in existing setup, no onboarding replay/newservice.
+ReviewerNative0/no newscope;026incomplete/015held/018open/historycheckpoint preserved.
