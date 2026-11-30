@@ -3541,3 +3541,15 @@ orderedcontext/reply/current same-owner idleStop verified. Independentfixture1PA
 RawDBabsent: controllercodec4/onecompletedprefixrow facts qualified, no independent
 rowdecodeclaim. ReviewerNative0; no draft/tmux/config/nested/exit/caps/full026acceptance.
 Continue ordinary9b39973a verification/no newpause; prior proofs preserved.
+
+
+### Draft precondition failure independently qualified — reviewer/1
+
+Exact46de0286/sourcee9405be1 [review](../../../../probes/TASK-026/configured-draft-results.md):
+502sourcehashes/8rawledger91fa6c4e/full2631881audit+completion/export0/rm0/
+absencePASS48.984449s. WholeFAIL1/Main1/reject0/draftpaste0/SEND0 preserved.
+Independent offline check confirms all->row count rejects an otherwise valid
+composer after earlier history; actual otherpredicates unknown/no solecause or
+productdraftloss claim. Private exactcomposer/cursor predicate+boundeddiagnostics
+correction only; preserve modal/paste/origin guards.9b39973a/no addedgate/Native0;
+full026/draft/tmux/config/nested/exit remainopen.
