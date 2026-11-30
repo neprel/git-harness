@@ -54,3 +54,29 @@ not a new authorization mechanism. No product edit made by reviewer.
 Source seam checkpoint accepted narrowly, not runtime/local-config acceptance.
 Developer may implement and verify under9b39973a without further unchanged-source
 or owner approval pause. FullTASK026/capabilities/lifecycle remain open.
+
+## Field allowance and input path follow-up
+
+main reads registered settings string at globald687770 and calls parseSessionSettings
+acd6430. That function trims input, reads a file for the path form, unmarshals a
+map, sorts keys and validates them with the same ValidateSessionSetting. The
+CLI settings initialization call list includes applyUserSettings before
+applySessionSettings; the latter applies supplied override entries via Effective.
+This is field replacement, not arbitrary recursive object merge. Existing user
+statusLine properties must be copied into the generated local statusLine object
+before replacing the command with the preserving delegate wrapper.
+
+Lazy allowed-field map init.func1/func1.1 builds the field index by reflection.
+Exact reflected CliSetting descriptorcf8d628 has kindstruct/size576/43fields.
+Its field21 at byte232 is StatusLine with JSONtag statusLine,omitempty;
+field23 Overrides has JSONtag"-". Selected descriptor facts are reproduced by the
+updated pin-checking inspector and bounded relocation reads. Retained allowed-
+field/input/init/main-input bodies make these observations reviewable. This
+supports statusLine as a known native setting; actual command execution/session
+priority and unchanged HOME still require the new Native composition case.
+
+Product8300949a writes the local override resource, derives runtime's effective
+status source from the actual original process --settings arguments, and includes
+closest project settings in exact-ID/fresh ordinary launch plans. No new common
+interface, profile location or service. Public capabilities remain empty.167
+Antigravity portable tests/Ruff pass; full final QA and Native composition pending.

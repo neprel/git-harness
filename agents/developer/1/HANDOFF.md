@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT local session settings implemented / QA ongoing — developer/1
+
+Product8300949a local .agents override +original delegate; HOME neverwritten.
+Runtime.current validates actual originalNative --settings source (file/inline),
+run picks closestancestor/localfile for fresh/exactID/targetoverride.167focused/
+Ruff PASS; fullMac ongoing. Pin source --settings/knownStatusLine descriptor/
+per-key application proof expanded; Native0 fornewproduct. Linux/package/new
+Native regular+nested/config+run/HOMEpreservation verification next; capsEMPTY.
+Actualtmux84432aa2 accepted a71da483; no oldcase rerun/Endclaim.
+
+
 ## CURRENT local config composition gap — developer/1
 
 [Gap](../../../probes/TASK-026/local-config-gap.md): direct adapter proposes HOMEsettings outside selected configdir;

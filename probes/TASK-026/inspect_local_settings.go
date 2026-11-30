@@ -57,7 +57,7 @@ func main() {
 	}
 	found := []map[string]any{}
 	calls := []map[string]any{}
-	wanted := map[string]bool{"google3/third_party/jetski/cli/types/types.ValidateSessionSetting": true, "google3/third_party/jetski/cli/types/types.CliSetting.Effective": true, "main.init.2": true, "main.resolveCliSettingsPath": true, "google3/third_party/jetski/cli/store/store.(*Manager).applySessionSettings": true, "google3/third_party/jetski/cli/store/store.ParseSettingsFile": true, "google3/third_party/jetski/cli/store/store.parseSettingsJSON": true}
+	wanted := map[string]bool{"main.parseSessionSettings": true, "google3/third_party/jetski/cli/store/store.(*Manager).initCliSettings": true, "google3/third_party/jetski/cli/types/types.init.func1": true, "google3/third_party/jetski/cli/types/types.init.func1.1": true, "google3/third_party/jetski/cli/types/types.ValidateSessionSetting": true, "google3/third_party/jetski/cli/types/types.CliSetting.Effective": true, "main.init.2": true, "main.resolveCliSettingsPath": true, "google3/third_party/jetski/cli/store/store.(*Manager).applySessionSettings": true, "google3/third_party/jetski/cli/store/store.ParseSettingsFile": true, "google3/third_party/jetski/cli/store/store.parseSettingsJSON": true}
 	for _, fn := range table.Funcs {
 		if !wanted[fn.Name] {
 			continue
@@ -108,5 +108,59 @@ func main() {
 			panic("literal missing")
 		}
 	}
-	json.NewEncoder(os.Stdout).Encode(map[string]any{"native_executions": 0, "pin": fmt.Sprintf("%x", digest.Sum(nil)), "functions": found, "calls": calls, "literals": literals})
+	read := func(address, size uint64) []byte {
+		for _, section := range f.Sections {
+			if address >= section.Addr && address+size <= section.Addr+section.Size {
+				data, err := section.Data()
+				if err != nil {
+					panic(err)
+				}
+				return data[address-section.Addr : address-section.Addr+size]
+			}
+		}
+		panic("data span missing")
+	}
+	relocations := map[uint64]uint64{}
+	for i := 0; i+24 <= len(relocation); i += 24 {
+		if binary.LittleEndian.Uint64(relocation[i+8:])&0xffffffff == 1027 {
+			relocations[binary.LittleEndian.Uint64(relocation[i:])] = binary.LittleEndian.Uint64(relocation[i+16:])
+		}
+	}
+	pointer := func(address uint64) uint64 {
+		if value, ok := relocations[address]; ok {
+			return value
+		}
+		return binary.LittleEndian.Uint64(read(address, 8))
+	}
+	// Exact reflect.Type data argument in init.func1 at84d6e64..84.
+	const descriptor = uint64(0xcf8d628)
+	if read(descriptor+23, 1)[0]&31 != 25 || pointer(descriptor) != 576 || pointer(descriptor+64) != 43 {
+		panic("unexpected CliSetting descriptor")
+	}
+	structFields := []map[string]any{}
+	base := pointer(descriptor + 56)
+	for i := uint64(0); i < 43; i++ {
+		entry := base + i*24
+		data := read(pointer(entry), 300)
+		pos := 1
+		readString := func() string {
+			size, n := binary.Uvarint(data[pos:])
+			if n <= 0 {
+				panic("name varint")
+			}
+			pos += n
+			value := string(data[pos : pos+int(size)])
+			pos += int(size)
+			return value
+		}
+		name := readString()
+		tag := ""
+		if data[0]&2 != 0 {
+			tag = readString()
+		}
+		if name == "StatusLine" || name == "Overrides" {
+			structFields = append(structFields, map[string]any{"index": i, "name": name, "tag": tag, "offset": pointer(entry + 16), "field_type": fmt.Sprintf("0x%x", pointer(entry+8))})
+		}
+	}
+	json.NewEncoder(os.Stdout).Encode(map[string]any{"native_executions": 0, "pin": fmt.Sprintf("%x", digest.Sum(nil)), "functions": found, "calls": calls, "literals": literals, "selected_CliSetting_fields": structFields})
 }
