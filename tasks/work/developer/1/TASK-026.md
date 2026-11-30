@@ -807,6 +807,8 @@ fakes/preflight+managerONEscope stillrequired; reviewerNative0/no supportclaim.
 
 ### Source-supported single Right prepared — developer/1, 2026-11-30
 
+Source41f4b37; fullTASK remains assigned/incomplete.
+
 [Preparation/evidence](../../../../probes/TASK-026/right-preparation.md) +
 [exact preflight](../../../../probes/TASK-026/right-preflight.md): ONE Down then
 ONEsource-verifiedRight, conditionalNEWselection/transition gates; no repeated

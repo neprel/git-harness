@@ -1,5 +1,7 @@
 # Single source-supported Right preparation
 
+Source snapshot41f4b37.
+
 PREPARATION ONLY; Native0/no client copied/no product/dependency/guard change.
 Independent f2e5111 source assessment verifies exact pinned KeyRight1->2 and
 completion dispatch; no further archaeology or broad Right/Tab investigation.
