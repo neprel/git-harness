@@ -365,3 +365,17 @@ Reviewer native/model0. OneordinaryPTY/1MAIN/atmost1knownTITLE/0workers/timers;
 normalTLS/consent, bounded partial export/removal. Separate manager execution
 scope remains required. No whole-task/capability/finalizer acceptance; known
 direct automatic cleanup gap remains. Task stays with developer/1.
+
+### Single observation execution — manager/1, 2026-11-30
+
+Original reviewer accepts exact a95f685 preflight, manifest
+d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff
+(19independent synthetic checks,16inputs/95runtime hashes). Authorize ONE fresh
+observation-native-result invocation using that frozen manifest/wheel80d3c51.
+One ordinary explicitly opted-in Claude2.1.295 Linux ARM PTY, one MAIN fixed reply,
+at most one known TITLE, reviewed bounded normal TLS/bootstrap routes, zero
+workers/timers. Docker/private profiles/mock resources only; no host native or
+paid calls, optional auto-opt-in work, automatic retry or extra native diagnostics.
+Preserve all partial output, actual uncertainty/deferral/history/ordering and
+export/removal proof; return actual result to original reviewer. Direct finalizer
+is known absent; this observation grants no cleanup/task/capability acceptance.
