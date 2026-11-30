@@ -1565,3 +1565,14 @@ Full2146885byteaudit/offlinePASS/allproviderAPI0/configpostinit=final7d2ed9f2/
 6raw+ledger/export0/rm0/absenceverified/15.368617s. No activation/migration-loss/
 Endclaim/retry/currentNative. Originalactualreview next, minimalconfirmation
 source correction possible.026incomplete/015held/018open/rootownerfiles preserved.
+
+### Actual one-Ctrl+D confirmation independently reviewed — reviewer/1
+
+Qualified509398f; [review](../../../../probes/TASK-026/initialized-sidecar-exit-results.md).
+105rawhashes/full2146885byteaudit+completionPASS/containerindependentlyabsent.
+Actualsameowner/emptyinput/oneCtrl+D produces explicit press-again confirmation,
+no secondkey as scoped/forced-9/initializeonly. Gatecorrectlypreventsconfigured
+launch; modelAPI0/confighashsame/entrynotseeded, no activation/End/migrationloss
+claim. Minimum successor may honor explicitconfirmation once in sameownedempty
+state; actualexit0/nonforced/audit/zeroprovider staysgate. Exactcorrection/scope
+next, no newframework/per-keyarchaeology/reviewerNative0/026incomplete.

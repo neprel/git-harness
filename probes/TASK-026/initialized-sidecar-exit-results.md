@@ -28,3 +28,27 @@ No retry/current Native. Original actual review next; simplest source correction
 is honoring Native's explicit confirmation once, not a new exit design or key
 archaeology. Any actual successor needs exact review/new finite scope.026 open/
 015held/018open/historydeb77bb/root owner files preserved.
+
+## Independent actual-result review — reviewer/1, 2026-11-30
+
+Qualified509398f evidence accepted; initialization prerequisite FAIL1. Independent
+105 raw ledger hashes intact, full2,146,885byte address-audit replay and explicit
+completion PASS. Normal controller1/fresh report/newline/below16MiB, one initialize
+phase only; configured files absent. Export0/remove0 and independent inspect
+confirm894103f0...810d1c absent. ReviewerNative0/no rerun.
+
+Actual owner49/birth1796040888.5, scoped oneCtrl+D and exit_eoftrue are consistent
+with same emptycomposer[2,8]. Retained footer explicitly says press ctrl+d again
+to exit. No second key was sent; forced-9 after observation means no normal exit
+or End proof. Phase gate correctly prevents configuration merge/second launch.
+Provider discovery/Main/request/rejection/negative lists0/API0. Post-init/final
+safe config hashes match7d2ed9f2...98ca75 with selected entry absent by design;
+no configured entry was lost or tested. Sidecar activation remains untested.
+
+This is concrete normal confirmation behavior in this pin/state. Minimum successor
+can honor that explicit native confirmation once after the first own key/same
+process/empty input, still requiring actual exit0/nonforced/fullaudit/zero provider
+before phase two. No source archaeology, new exit framework or product guard
+change is required for that controlled fixture correction. Prior single-key scope
+is consumed; exact focused correction/new finite scope precede another run.
+TASK-026 remains incomplete;015held/018open/historycheckpoint preserved.
