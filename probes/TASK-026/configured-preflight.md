@@ -2,7 +2,7 @@
 
 Manager9b39973a supersedes per-case manager/exact-preflight wait for this already
 reviewed current-model/import case plus accepted diagnostic018d153a. Proceed once
-ordinary source-bound checks pass, using ONE fresh configured-label-result
+ordinary source-bound checks pass, using ONE fresh configured-notice-result
 and finite budgets below; no automatic retry or product uncertain resend.
 Prior49ccb71c/ed52244a scope produced setup-only failure9106f97d; its original
 configured-result files and477-input manifest remain unchanged. Fresh diagnostic
@@ -76,3 +76,9 @@ Correction5d167bf2 resolves exact unique CURRENT status ID-or-label from Native
 catalog to canonical modelID/enum. Source producer branch verified; receiving
 status may use exact advertised B ID or label, but executor/readback still require
 canonicalB. No source/previous/default model. See configured-label-correction.md.
+
+After actual4a70c131, correction3c556d3c omits ONLY typed sender=system+hide1
+runtime notes with explicit loss/cursorv3. Hidden externalUSER preserved. Mock
+verifies exact ordered unique controlled subsequence, permitting actual Native
+wrappers; no finalrow assumption. Same Main/context/newreply/read4/prefix/current
+fullyidleStop/actualHigh executor requirement, unchanged isolation/budgets.

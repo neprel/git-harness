@@ -7,11 +7,11 @@ from pathlib import Path
 
 root = Path.cwd().parent
 probe = root / "probes/TASK-026"
-manifest_path = probe / "configured-label-manifest.json"
+manifest_path = probe / "configured-notice-manifest.json"
 manifest = json.loads(manifest_path.read_text())
 assert (
     hashlib.sha256(
-        Path("/tmp/task026-configured-label-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
+        Path("/tmp/task026-configured-notice-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
     ).hexdigest()
     == manifest["product_wheel"]
 )
@@ -41,7 +41,7 @@ try:
             for name, digest in manifest["inputs"].items():
                 assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
                 output.add(root / name, arcname=name, recursive=False)
-            output.add(manifest_path, arcname="probes/TASK-026/configured-label-manifest.json")
+            output.add(manifest_path, arcname="probes/TASK-026/configured-notice-manifest.json")
         container = run(
             [
                 "docker",
@@ -97,7 +97,7 @@ try:
             [
                 "docker",
                 "cp",
-                "/tmp/task026-configured-label-dist/git_harness-1.0.0-py3-none-any.whl",
+                "/tmp/task026-configured-notice-dist/git_harness-1.0.0-py3-none-any.whl",
                 container + ":/tmp/git_harness-1.0.0-py3-none-any.whl",
             ]
         )
@@ -130,7 +130,7 @@ try:
             "--no-sync",
         ]
         check = """import pathlib,json,hashlib
-p=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/configured-label-manifest.json').read_text())
+p=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/configured-notice-manifest.json').read_text())
 for n,h in m['inputs'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h,n
 assert not pathlib.Path('/opt/task026/agy').exists()
 print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
@@ -140,6 +140,13 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
             prefix
             + [
                 "pytest",
+                "tests/unit/test_history_codec.py",
+                "tests/unit/test_history_store.py",
+                "tests/unit/test_history_rotation.py",
+                "tests/unit/test_history_preview.py",
+                "tests/integration/test_synchronization.py",
+                "tests/integration/test_sync_command.py",
+                "tests/integration/test_history_recovery.py",
                 "tests/unit/test_antigravity_history.py",
                 "tests/unit/test_antigravity_native.py",
                 "tests/unit/test_antigravity_delivery.py",
@@ -179,7 +186,7 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "configured-label-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (probe / "configured-notice-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)

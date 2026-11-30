@@ -29,5 +29,8 @@ useful bounded diagnostics, without raw request/auth/account body.
 macOS155 Antigravity/helper tests PASS/1.70s;172 shared history/sync/recovery
 regressions PASS/3.17s. Ruff/format changed files PASS. Build/exact106 wheel+sdist/
 import/capsEMPTY PASS; package hashes in configured-notice-package.json. Linux
-ordinary327-focused verification +fresh sourcebound native case next under9b39973a.
+ARM327 same focused checks/exact481 input hashes/controller import PASS; no Native
+binary copied/executed, QA removal/absence verified. configured-notice-preparation.json
+binds manifest8a1d9faab76388c027a46e252ec87d08fdee77e2d051f80214784812de201be9.
+Fresh configured-notice-result execution next under9b39973a.
 No full product/public writer/recovery/reuse/lifecycle/TASK026 acceptance.
