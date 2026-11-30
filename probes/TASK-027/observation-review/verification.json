@@ -1,0 +1,14 @@
+{
+  "revision": "a95f685",
+  "manifest_sha256": "d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff",
+  "wheel_sha256": "80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415",
+  "input_hashes_verified": 16,
+  "runtime_git_wheel_hashes_verified": 95,
+  "native_executions": 0,
+  "synthetic_tests": {
+    "command": "uv run --locked pytest ../probes/TASK-027/test_observation_preflight.py --no-cov -o addopts='' -q",
+    "cwd": "/tmp/git-harness-review-TASK-027-observation/works",
+    "result": "19 passed in 1.48s",
+    "exit": 0
+  }
+}

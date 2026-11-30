@@ -354,3 +354,14 @@ installed-wheel cohort2724pass/9native excluded/85.345212% branches now complete
 Current-screen source dialog keys only; no guessed prompt/Enter retry or fallback.
 Original reviewer exact preflight assessment requested BEFORE new manager Native
 scope. No actual eligibility/delivery/isMeta/ordering/cleanup acceptance claimed.
+
+### Exact observational preflight review — reviewer/1
+
+PASS a95f685 for bounded observation only: manifest
+`d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff`.
+[Review/independent evidence](../../../../probes/TASK-027/observation-review/review.md):
+19synthetic tests pass;16inputs and95Git/wheel runtime hashes verified.
+Reviewer native/model0. OneordinaryPTY/1MAIN/atmost1knownTITLE/0workers/timers;
+normalTLS/consent, bounded partial export/removal. Separate manager execution
+scope remains required. No whole-task/capability/finalizer acceptance; known
+direct automatic cleanup gap remains. Task stays with developer/1.
