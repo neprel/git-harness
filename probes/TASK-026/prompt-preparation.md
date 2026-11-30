@@ -54,3 +54,35 @@ files in prior nine hash ledgers remain identical, plus original failed setup
 driver retained. Root owner LICENSE/AGENTS edits remain unchanged and unstaged.
 No model/context/adapter support claim. Original exact review, then a new manager
 ONE finite execution scope, is required before any Native run.
+
+## Independent exact preflight assessment — reviewer/1
+
+PASS48df911/95b45a0, manifest889c82de8630754fd92c594707686c74b8a2f76709b4db99adaecc79f016e410.
+Independent14focused checks pass0.05s; Ruff lint/format2files pass. All140hashes
+match current/exact48df911 Git;137and earlier bindings plus61raw evidence files
+unchanged. Reviewed privateLinux14checks/import preparation; independently
+confirmed its container absent. No full/oldcohort repetition, Native or model.
+
+Observedliteral> predicate retains exactcurrent row/cursor2+expected length,
+header/model/no unsafe state/paste mode/unique prompt and real submit_step
+paste/laterliteralreadback/separateEnter/parent/uncertainty behavior. Capture
+trailing-space trimming is accounted for without accepting wrongglyph/partial
+input/cursor/multiple prompts. OriginalRight/consent/provider/API/history unchanged.
+
+Finite trace parent16MiB only; real unchanged controller first lowers its and
+Nativechildren's hard/soft file limit to2MiB before launch. Completequalification
+requires normal0or1 tracing status, completed fresh controller report, nonempty
+trace strictly below16MiB and newline ending, AFTER common address audit.
+SIGXFSZ/231/abnormal/empty/cap/midrecord/missingreport cases reject, including the
+previous prefixaccepted counterexample. External-attempt rejection still works;
+no common audit/parser/filter change. A normal functionalfailure1 may separately
+have complete address audit; it remains functionalFAILURE. Future actual full
+trace still needs verification, never inferred from these fakes.
+
+Small capsule/helper uses unchanged Right controller and oldsource bounds, no
+pacing/framework/product/globalguard change. Same oneTUI/fixedMain<=1/discovery
+<=1/negative<=1/conditionalnativecontextmetadata<=1/historyprivacy/45-60-85s/
+private456/DNS/positivepreflight/ownedcleanup/freshprompt-result/rawterms.json.
+Ready for separate managerONEfinite execution at exactbytes. Notexecution
+authority or actualsubmission/model/context/import/adapterproof; noautomatic
+retry/broadening. PriorRight remains FAILED/INCOMPLETEAUDIT unchanged.

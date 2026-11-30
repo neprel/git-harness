@@ -911,3 +911,12 @@ all137priorbindings;60priorraw hashes/rootownerfiles intact. Original exact revi
 requested; no current Native authority. Full026incomplete/015held/018open.
 
 Prompt preparation source48df911; exact manifest889c82de...16e410/140inputs.
+
+### Exact observed-prompt/complete-trace preflight accepted — reviewer/1
+
+PASS48df911/95b45a0 manifest889c82de8630754fd92c594707686c74b8a2f76709b4db99adaecc79f016e410;
+[review](../../../../probes/TASK-026/prompt-preparation.md): independent14/Ruff/140hashes
+pass, oldbindings+61raw intact/prepcontainerabsent. Actual>trim/exactcursor/
+readback guards, tracer16MiB vscontrollerNative2MiB, abnormal/cap/midrecord/
+missingreport rejectevenprefixPASS; commonauditunchanged. Sameotherbudgets;
+managerONEscope/freshprompt-result required, reviewerNative0/noretry/support.
