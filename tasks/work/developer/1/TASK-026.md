@@ -2766,3 +2766,18 @@ product2events+v2cursor unchanged/header0101; summarycount1/IDLE/sourceempty
 verified, no snapshotbyte/fullsummaryequality or causalclaim. Startupconfound
 remains hypothesis/newsourcecomparison+finitegate permanagerf89e7602/no retry/
 Native0/full026incomplete.
+
+### Execute initialized-profile import on focused review PASS — manager/1
+
+On original reviewer acceptance without required correction off97425e4 and
+manifest3090427d379a5ae35695cd3e7dbc1b4a2089aad1c013b14e1c5f30a4173ee949,
+execute ONE fresh initialized-result capsule with at most TWO sequential TUIs
+as reviewed. First normal setup has no model prompt or inference; verify its
+owner absent before product insertion into the preserved existing inactive
+native index/cache. Second exact-ID TUI must provide actual current Core/idle
+ID before ONE installed message from another HOME, Main<=1/imported context/
+reply/read4/actual101/prefix/current-parent fullyIdle Stop. Same metadata,
+discovery<=1/title<=1/one45s controller/60s audit/85s outer/full audit/checked
+synthetic retention/cleanup. No retry, extra metadata variant, new service,
+full-writer or lifecycle claim. No extra acknowledgement after exact review
+PASS; actual result to original reviewer.
