@@ -818,3 +818,15 @@ Booleantrue/POST0..2 normalack/sourceguards retained. Executor55Linux/removal/
 Ruff read; reviewerNative0. Fresh observation-native-result-r6 needs NEWmanager
 ONEscope; otherbounds unchanged/directfinalizer absent/no actualdelivery or
 whole-task/capability/cleanup acceptance.
+
+### Coherent-bootstrap single observation — manager/1, 2026-11-30
+
+Reviewer accepts739f9bb preflight:55independent fakes,20inputs/95runtime hashes,
+six preserved result bundles. Authorize ONE fresh observation-native-result-r6
+with manifestbe6d30b9316fae79be7aee18b38931c398a1dc8ca1765bbb07fa305f43f22d5d,
+unchanged837f819/wheel80d3c51. Known settings404 cap1 and optional guarded metrics
+GET0..1/POST0..2 join the reviewed bounded bootstrap. Existing one ordinary
+explicit-opt-in TUI/one MAIN/at-most-one TITLE/zero-worker private Linux Docker
+limits remain. No automatic retry, forwarding, extra native or paid calls.
+Preserve partial evidence/removal proof for original review; direct finalizer
+absence and task/capability incompleteness remain unchanged.
