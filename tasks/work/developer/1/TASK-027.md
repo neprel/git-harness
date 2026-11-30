@@ -558,3 +558,13 @@ Native0/containersremoved. No route/budget/productchange; priorbundles unchanged
 17input manifestcf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a.
 Return originalreviewer before NEW manager ONEscope/fresh r3; no Native retry.
 Knownfinalizer absent/TASK027 stillassignedincomplete.
+
+### Health-host correction exact preflight — reviewer/1
+
+PASS exactcb0a90d/manifestcf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a.
+P1CLOSED. [Review](../../../../probes/TASK-027/observation-review/health-host-fix-review.md):
+29independent synthetic pass including original verifiedTLS wronghostHEAD;
+17inputs/unchanged wheel95runtime and all3failedbundle hashes verified.
+Executor29Linux/removal/Ruff inspected; ReviewerNative/model0.
+Fresh observation-native-result-r3 needs NEW manager ONEscope; allbounds unchanged.
+No whole-task/capability/delivery/history/cleanup acceptance; finalizer absent.
