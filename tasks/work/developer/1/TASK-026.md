@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest DB-only cold resume not admitted — developer/1
+
+ONE7db315c8 after97f85b66 consumed. [Actual](../../../../probes/TASK-026/resume-results.md):
+Native49/exactcandidateUUIDargument but five1.5.20statusline callbacks IDempty,
+initializing/authenticating/idle; UUID-origin guard correctly sendsNOAPI/Main0.
+SyntheticoriginalDB+canonical2events retained/baselinecodec/header0101 valid;
+no actualnativeimport/context/101/headerWAL claim. Native summaryDB21columns/
+rowcount0/cachePBabsent captured; matchesMIT19+raw_summary/group_id extension,
+next minimal summary/proto/index adaptation sourcelead, not proven cause/sufficiency.
+Full1373737audit+offlinePASS/13raw/export0/rm0/absence/47.900001s/forced-9/overall1.
+Originalactualreview/noNativecurrent/retry; fulladapter026incomplete/root preserved.
+
 ## Latest exact-ID native resume preparation — developer/1
 
 [Preparation](../../../../probes/TASK-026/resume-preparation.md): fresh exclusive

@@ -1,5 +1,28 @@
 # developer/1 handoff
 
+## CURRENT DB-only RESUME NOTADMITTED / summary21cols observed — 2026-11-30
+
+ONE7db315c8 after97f85b66/f8feddcf consumed; resume-results.md/13rawledger.
+Native49birth1796051823.58/argUUIDea590015-1d23-4a92-8d28-e7f09c44e468, traj
+125d5498-0cc8-45cb-a1ff-ade7daa7fa57. FiveNative statusline directppid49 callbacks
+version1.5.20/cwd/aliasmatch/statesinitializing-authenticating-idle BUT IDsEMPTY.
+UUIDorigin guard raisesValueError/notverified soAPI0/Main0/hooks0/title0, TUIblank.
+Originalsyntheticcandidate.db49152B sha9b90c424 +candidate.jsonlbc492ee8 retained;
+baselineCODEC2events/header0101/provenance/cursor, NOTactualnativeadmission.
+Native-created conversation_summaries.db21colsexact inrawterms/count0; cachePB
+jetbox_summaries_proto.pbABSENT. MIT _SUMMARY_COLUMNS19 +raw_summary/group_id
+extension MATCHactualschema. Need minimalapplicableMITsummary_values/proto/cache
+adaptation withpinnedsourcefacts/freshpublication, no blindoldcache orcauseguess.
+ColdDBonlynotselectedthiscase; specificcause NOTproven. NativeloglegacyAppdir
+readerror+earlymodeloverridefailurethenresolved NOTprovedcause. ActualNativeDB
+aftercoldnotreadbecausehookIDsnone/profilegone, can'trecoverit. Nextprobeshould
+readOWNknowncandidatefileafterNative regardlessID asfactsONLY/notAPIauthority,
+retain usefulresume/summary/cachelinediagnostics; no detector-onlyrepeat.
+Full1373737audit/offlinePASS/export0/rm0/absence/47.900001s/forced-9/overall1.
+Actualoriginalreviewnext/noNativecurrent/retry. ProductWAL0ba2ef9b accepted5f276f1e;
+busyonly421bb353 qualified1699bc62; fulladapter/Core/import/partial/switch/End open,
+026incomplete/015held/018open/rootownerfilesuntouched.
+
 ## CURRENT exact-ID RESUME + context/101/header gate SOURCE READY — 2026-11-30
 
 resume-preparation.md/resume_candidate,fixture,probe,statusline,selection,test:

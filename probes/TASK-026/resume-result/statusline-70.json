@@ -1,0 +1,28 @@
+{
+  "pid": 70,
+  "ppid": 49,
+  "at_ns": 1796051824321300075,
+  "field_names": [
+    "agent_state",
+    "context_window",
+    "conversation_id",
+    "cwd",
+    "exceeds_200k_tokens",
+    "model",
+    "product",
+    "sandbox",
+    "session_id",
+    "terminal_width",
+    "transcript_path",
+    "version",
+    "workspace"
+  ],
+  "id_empty": true,
+  "alias_present": true,
+  "ids_agree": true,
+  "cwd_matches": true,
+  "version": "1.5.20",
+  "state": "initializing",
+  "state_value": "initializing",
+  "error_type": "ValueError"
+}
