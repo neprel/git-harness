@@ -22,7 +22,9 @@ There are TWO intentional ordinary TUI launches, not a retry of a failed phase.
    controlled fixture command, not product safe-terminal acceptance. Require
    actual Native exit0, nonforced cleanup and fresh final config snapshot.
 2. configured: only after first controller0/full complete audit/zero model and
-   successful normal initialization. Also check previous PID/birth is absent.
+   successful normal initialization. Also check previous PID/birth is absent; then remove the old owner.json BEFORE
+   constructing the configured View. This lets an early marker wait for the new
+   owner file instead of consuming the exited owner (review bf0e35c/R1).
    While Native is stopped, parse initialized config (object/sidecars map/exact
    entry object/Boolean/64KiB bound), selectively set only the exact selected
    sidecar enabledtrue and preserve ALL other keys. Install SAME command manifest,
@@ -64,13 +66,14 @@ existing-TUI API delivery, registration and native history admission remain open
 Focused tests cover preservation of native/plugin/other-sidecar fields, missing/
 false/true selected entry, malformed schemas refusing overwrite, strict initial
 exit predicate, capsule refusing second phase after forced exit, both independent
-trace reports and actual initialize controller's exact /exit/CR/no-sidecar path.
+trace reports, actual initialize controller's exact /exit/CR/no-sidecar path and
+actual configured controller exposing no stale owner during View construction.
 No Native binary is copied or run in preparation. Existing shim privacy/network
 control evidence remains sidecar-config-preparation-linux.json; unchanged6/12/22
 cohorts/full suite are not rerun. Linux prep verifies all169 bindings, focused
 checks, View/Renderer prerequisites, and removes its Native-free container.
 
 Entrypoint initialized_sidecar_probe.py --capsule from works/ using same isolated
-outer driver pattern; manifest initialized-sidecar-manifest.json. Original reviewer
+outer driver pattern; manifest initialized-sidecar-r1-manifest.json. Original reviewer
 must review exact source/preflight, then manager must authorize finite TWO-phase
 scope. No current Native authority; previous conditionalONE is already consumed.

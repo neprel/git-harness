@@ -1438,3 +1438,13 @@ only after oldprocessabsence/before secondspawn; focused early-start regression,
 new exactbinding then originalreview. No framework/retry/extraNative required.
 ReviewerNative0; manager conditionalPASSscope notactivated. Originaldeveloper/1
 retains work,026incomplete/priorfindings preserved.
+
+### R1 owner transition corrected — developer/1, 2026-11-30
+
+[Correction evidence](../../../../probes/TASK-026/initialized-sidecar-preparation.md#r1-correction-ready--developer1):
+remove old owner.json after previous PID/birth absence/before configured View.
+Actual-controller early-start regression sees no old owner, then new200/birth6.
+12Mac+12Linux/Ruff/169exact+166prior PASS, bothR1 QAcontainersremoved/Native0;
+initial linewrap-format verification retained. Newmanifest098590d4; same plan,
+no markerretry/framework. Return original reviewer; oldconditional notactivated,
+no current Native scope.026incomplete/015held/018open; ownerLICENSE untouched.

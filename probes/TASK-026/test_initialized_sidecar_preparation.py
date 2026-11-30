@@ -86,7 +86,7 @@ def test_capsule_gates_second_launch_and_retains_both_full_audits(
 
     script = tmp_path / "initialized_sidecar_probe.py"
     monkeypatch.setattr(probe, "__file__", str(script))
-    (tmp_path / "initialized-sidecar-manifest.json").write_text(json.dumps({"inputs": {}}))
+    (tmp_path / "initialized-sidecar-r1-manifest.json").write_text(json.dumps({"inputs": {}}))
     (tmp_path / "file_witness_strace.py").write_text("fake")
     monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
     calls = []
@@ -190,3 +190,55 @@ def test_initialization_controller_uses_normal_exit_before_sidecar_install(probe
     assert report["final_config"]["entry_present"] is False
     assert "PRIVATE" not in json.dumps(report)
     assert not (probe.ROOT / "home/.gemini/config/sidecars").exists()
+
+
+def test_configured_spawn_cannot_expose_previous_owner_to_early_sidecar(probe, monkeypatch):
+    from contextlib import contextmanager
+
+    probe.OUTPUT.mkdir()
+    write_config(probe, {"native": {"keep": 1}})
+    owner_file = probe.ROOT / "owner.json"
+    owner_file.write_text(json.dumps({"pid": 100, "birth": 5}))
+    previous = {
+        "exit": 0,
+        "forced": False,
+        "submission": {"exit_enter": True},
+        "final_config": {},
+        "owner": {"pid": 100, "birth": 5},
+    }
+    (probe.OUTPUT / "initialize.json").write_text(json.dumps(previous))
+    saw_gap = []
+
+    class View:
+        status, pid, birth = 0, 200, 6
+
+        def __init__(self, argv, env, cwd):
+            # Native can start its sidecar before the constructor returns. The
+            # unchanged marker waits for an absent file, not a stale owner file.
+            saw_gap.append(not owner_file.exists())
+            assert not owner_file.exists()
+
+        def close(self):
+            return False
+
+    @contextmanager
+    def fixture():
+        yield SimpleNamespace(
+            server_port=1, main=0, discovery=0, requests=[], rejected=[], negative=[]
+        )
+
+    def process(pid):
+        assert pid == 100
+        raise probe.psutil.NoSuchProcess(pid)
+
+    monkeypatch.setitem(
+        probe.sys.modules, "tests.native.claude.channel_controller", SimpleNamespace(View=View)
+    )
+    monkeypatch.setattr(importlib.import_module("ready_fixture"), "fixture", fixture)
+    monkeypatch.setattr(probe.psutil, "Process", process)
+    assert probe.controller("configured") == 0
+    assert saw_gap == [True]
+    assert json.loads(owner_file.read_text()) == {"pid": 200, "birth": 6}
+    assert json.loads((probe.ROOT / "home/.gemini/config/config.json").read_text())["native"] == {
+        "keep": 1
+    }

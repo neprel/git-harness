@@ -153,7 +153,9 @@ def capsule():
     sys.path.insert(0, "/workspace/works")
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
-    manifest = json.loads(Path(__file__).with_name("initialized-sidecar-manifest.json").read_text())
+    manifest = json.loads(
+        Path(__file__).with_name("initialized-sidecar-r1-manifest.json").read_text()
+    )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
     enable_loopback()
@@ -252,6 +254,7 @@ def controller(phase):
             pass
         else:
             assert owner.create_time() != previous["owner"]["birth"]
+        (ROOT / "owner.json").unlink()
 
     environment = dict(
         HOME=str(ROOT / "home"),

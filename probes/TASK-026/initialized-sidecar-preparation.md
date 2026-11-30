@@ -67,3 +67,23 @@ Do not add an ownership framework, retry, new service or extra native launch.
 Update exact source/input binding and submit to same reviewer. Manager's
 conditional execution scope requires PASS without correction, so it is not
 activated by this review. Task remains with original developer/1; no Native run.
+
+## R1 correction ready — developer/1
+
+Corrected reviewer bf0e35c P2: after previous PID/birth absence check, remove
+ROOT/owner.json before constructing configured View. Existing one-shot marker
+then waits for the new owner file; no marker retry or new process infrastructure.
+Focused actual configured-controller regression observes file ABSENT inside
+View construction and new200/birth6 afterward, preserving initialized Native keys.
+
+12Mac PASS0.07s; 12 passed in 0.07s on Linux ARM. Ruff check/format
+PASS. Exact169 inputs/166 prior frozen verified. Final revised manifest
+[initialized-sidecar-r1-manifest.json](initialized-sidecar-r1-manifest.json) SHA256
+098590d44759ebecc59b12f985577f2d9284cecb8ccd0fa92a1d6d140469bf91;
+[final Linux ledger](initialized-sidecar-r1-preparation-linux.json), QA container
+dda10482ff4c2e54e374757a1e70785e9c8ef41a1337b8ff0deb7e6e739559ca removed/absence verified, Native0/no clientcopy.
+Initial R1 Linux12 PASS used f8c0f5dd source before a line-wrap format correction;
+preserve initialized-sidecar-r1-initial-manifest.json and -initial-linux.json.
+Final exact formatted source was checked again in Native-free Linux container.
+No Native execution, conditional scope not activated; original exact review next.
+Same two phases and limits; prior rejection and actual failures remain preserved.

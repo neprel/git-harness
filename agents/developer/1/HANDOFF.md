@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT initialized sidecar R1 correction READY — 2026-11-30
+
+Reviewerbf0e35c rejected6836f1a startupowner race (oldowner visible inside second
+View before newPIDpublished). Minimalfix removes oldowner only after oldPIDbirth
+absence/before secondspawn. New actualconfiguredcontroller early-start regression
+sees absentfile, then new200/birth6.12Mac+12Linux/Ruff/169hash+166prior PASS;
+QAremoved/noNativecopy/execution. Revisedmanifest098590d44759ebecc59b12f985577f2d
+9284cecb8ccd0fa92a1d6d140469bf91; initialized-sidecar-preparation.md R1 evidence.
+Same2phases/modelAPI0/12-25-85, no markerretry/listener/service. Return exact same
+reviewer; prior conditional942e notactivated, NOcurrentNative. Need successor
+exactPASS/managerfinite2phase scope; no extra ownerdecision.026activeincomplete/
+015held/018open/historydeb77bb/rootownerfiles preserved.
+
 ## CURRENT initialized-profile two-phase SOURCE READY — 2026-11-30
 
 initialized_sidecar_probe.py/preflight/preparation/169inputmanifest942e9e7f ready:
