@@ -20,6 +20,17 @@ owner approval is pending, so the current four-harness matrix is unchanged.
 TASK-014 remains the sole active implementation. Existing acceptance/archives and
 review history remain intact. No product changes or native experiments in this audit.
 
+## Latest TASK-027 final phase — 2026-11-30
+
+Qualified r7 delivery and r8 corrected fullgraph/automatic End checkpoint/timer
+stop independently accepted. Source6943df3, nativewheel6d642156; original split-
+exit analyzer failure preserved and offline resolved, no rerun needed. Manager
+4810cbb authorizes final Linux ARM2.1.295 SEND metadata (UNCERTAIN5/busyDEFERRED3),
+truthful docs and reusable current-runtime test/parser promotion. No new common
+API/schema/dependency/daemon/optional auto-opt-in/native replay. Whole-task review
+then current-spec sync remains. TASK-015 awaits027;018/release open;026/CHANGE010
+proposal awaits owner approval. Older phase scopes below are historical.
+
 ## Current TASK-027 phase — 2026-11-30
 
 Portable ab1c32b independently accepted (26checks). Manager eea232a authorizes

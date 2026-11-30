@@ -93,10 +93,10 @@ whole-task acceptance remain required; TASK-018/routes/release stay open.
 TASK-014 is independently accepted434aad5 (submissionc5b61e8/productabb68c5),
 Linux ARM Pi0.80.6 seven capabilities with truthful UNCERTAIN SEND.
 CHANGE-004/009 are synchronized and archived; withdrawn009 R1 stays unimplemented.
-TASK-027 is the sole active developer work: minimum Claude-only Channels product
-source implementation after independent portable-prototype acceptance. Reuse
-existing contracts/receipts; no new common interface/dependency/daemon. Native/model
-execution remains unauthorized pending exact source/native-preflight review.
+TASK-027 is the sole active developer work: final metadata/docs and reusable
+current-runtime test promotion after qualified r7/r8 delivery/history/finalizer
+acceptance. SEND is truthful UNCERTAIN; busy is DEFERRED. No new common interface,
+dependency, daemon or native/model replay for promotion. Whole-task review pending.
 TASK-026 remains unassigned pending CHANGE-010 owner approval.
 TASK-015 awaits TASK-027; twelve routes remain current. TASK-018 and release remain open.
 Earlier execution-scope entries above are historical, consumed authorizations.
@@ -110,7 +110,7 @@ Earlier execution-scope entries above are historical, consumed authorizations.
 | TASK-012 | Accepted393a61a | Ordinary and import Core paths, current tests and final package verified for Linux ARM2.1.295 |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
 | TASK-014 | Accepted434aad5 | Linux ARM0.80.6; all prior failures and scoped native evidence preserved |
-| TASK-027 | Active product source | Minimal MCP/parent/ingress/config implementation; portable Core checks, no native/model execution |
+| TASK-027 | Final source promotion | Verified Channels/history/End; current-runtime tests/docs/metadata and final whole-task review |
 | TASK-025 | Accepted37beb40 | Captured Environment normalized; actual unsynced-suffix append and package independently verified, no native replay |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
@@ -138,9 +138,9 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 1. Preserve TASK-013 acceptance and its Linux-only scope; do not rerun completed
    native scenarios without a concrete reason.
 2. Preserve accepted TASK-006 watcher behavior and evidence; no pending corrections.
-3. Complete TASK-027 source-only protocol/feasibility assessment; report material
-   deltas before implementation. Preserve TASK-011/012/014 acceptance; no completed
-   native replays without a concrete unresolved requirement.
+3. Complete TASK-027 final source promotion and independent whole-task review.
+   Preserve TASK-011/012/014 and qualified channel native evidence; no completed
+   native replays merely for metadata/docs/test promotion.
 4. Continue remaining adapter/integration/release work by task dependencies.
 
 ## Verification and release
