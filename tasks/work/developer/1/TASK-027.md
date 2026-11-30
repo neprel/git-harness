@@ -774,3 +774,16 @@ Boolean; true allows normal metricsPOST whose axiossuccess needs no bodyshape.
 Source supports minimalexactpotentialpair ifcoordinated, notactualr5traffic;
 no forcedflags/cache/optout/fullschema or unrelatedgatedAPI. Exactmatrix/caps/
 fakes/refreeze/review/NEWscope beforeNative; Native0 assessment.
+
+### Coherent ordinary-bootstrap matrix preparation — manager/1, 2026-11-30
+
+Reviewer source assessment traces guarded ordinary metrics initialization and
+possible shutdown flush; native export interval is at least300s, beyond this180s
+case. Authorize preparation of the exact API GET organizations/metrics_enabled
+with fixed boolean metrics_logging_enabled:true and POST /api/claude_code/metrics
+with200{}, alongside known settings404. Use small explicit finite route bounds
+covering startup/shutdown, bounded opaque body discard and existing diagnostics.
+No BigQuery schema/service, internal flag, cache/account change, forwarding or
+broad route. Routes are source-supported potential requests, not observed r5
+facts. Synthetic host/path/budget checks, refrozen coherent matrix and original
+review are required before new execution scope. No native/model/product change.
