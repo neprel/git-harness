@@ -841,3 +841,18 @@ Export0/removed/forcedcleanuptrue/r6scopeconsumed/no retry. Prior6bundles/produc
 837/wheel80d3 unchanged. Manager source-only3actualpaths+normalpolicyparser/load
 assessment authorized; normalpositive mocks permitted ifsource-supported, no
 realaccount/internalflag/cachepatch. Exactreview beforematrix/newNative scope.
+
+### r6 actual adjacent bootstrap refusal — reviewer/1
+
+[Independent stage/screens/cleanup/hashes](../../../../probes/TASK-027/observation-review/failed-adjacent-bootstrap.json):
+NativeTUI1/9action screenhashes verified; settings1/health1each/eval1/policy2;
+CoreCLI/history/MAIN-TITLE/metrics0. Three recordedGET404s: bootstrap, penguinmode,
+MCPregistry exactpaths in report. Lastframe mainprompt says channels waiting
+organizationpolicy/messagesdropped; no channelreadiness/delivery proof.
+Devtransitionwait interrupted by globalrejection, not normalcompletion.
+SIGKILL resumed0/native death/export0/rmforce0 verified. Trace also has native
+childbinaryexec attempts; oneTUI is not a solebinaryexec claim. Initial local
+assertion missed resumedkill and was corrected before this record was committed.
+Scopeconsumed; minimum source-only threepath/policyresponse disposition
+assessment before matrixchange. Normal positive policy mocks are authorized
+fixtures, not realaccount grants; no internalflag/cache patch/newNative.
