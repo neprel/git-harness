@@ -1,0 +1,18 @@
+{
+  "source": "c3c6a4c",
+  "case": "valid v2 physical prefix ends with off-graph channel metadata; later last-prompt explicitly selects ordinary assistant",
+  "legacy_cursor": {
+    "harness": "claude",
+    "session_id": "27000000-0000-4000-8000-000000000001",
+    "format_version": "claude-2.1.209+2.1.295-graph-v2",
+    "record_count": 3,
+    "prefix_sha256": "473b672074e535ab3c7124b023daee30c27cd63eed4582cf2f8d5788bcb4bd18",
+    "byte_offset": 866,
+    "last_record_id": "10000000-0000-4000-8000-000000000003",
+    "branch_head": "10000000-0000-4000-8000-000000000002"
+  },
+  "legacy_continuation_events": 0,
+  "legacy_after_branch": "10000000-0000-4000-8000-000000000002",
+  "current": "rejected",
+  "error": "Claude active branch changed or rewound"
+}
