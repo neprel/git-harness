@@ -260,3 +260,38 @@ per-adapter/cycle proof; never relabel a single cycle as twenty pairwise passes.
 No new runtime interface/dependency/framework, session feature or paid inference.
 Antigravity TASK-026 remains the current implementation priority regardless of
 this verification decision; no route run is authorized by the proposal.
+
+### Independent verification-refinement review — reviewer/1
+
+Reviewed0335180: proposal is complete and technically coherent for owner decision,
+not yet approved. Adapters exchange one canonical portable model; twenty actual-
+Core/owning-codec synthetic combinations verify routing/projection/composition,
+while each native receiving oracle verifies its actual importer/context/newturn/
+export boundary. One all-five-and-back native cycle exercises accumulated state
+and repeated real integration. This is not proof twenty native pairs ran and
+does not require inventing pair-specific conversion infrastructure.
+
+For clarity, the proposed cycle means actual Core sync/run/switch composition
+with current registered adapters, native prior-context/new-turn and exported-
+suffix checks at each of its five switches, preserving prefix/provenance/losses,
+reuse/recovery/no duplicates. It must not be replaced by manually prepared target
+files or a synthetic cycle. Reuse accepted native component evidence when it
+still demonstrates the relevant implementation/pin/mode contract; no blanket
+replay. A concrete unresolved interaction can justify targeted additional native
+verification, rather than claiming composition alone removes that uncertainty.
+
+Minimum approval-dependent synchronization: FEATURE005R6 states twenty synthetic
+Core/codec combinations plus native per-adapter continuation/all-five cycle;
+FEATURE011R7 replaces universal pairwise native runs with these named native
+proofs and retains isolation/provider/oracle/no-required-skip rules. FEATURE011
+R1/R6 retain explicit twenty synthetic coverage; update maintained CHANGE010/
+FEATURE012/TASK015 matrix claims and real acceptance/CI mappings consistently.
+No new test framework or gate API is required by this planning review. Component
+queue/nested/layout/lifecycle/cleanup/fault/event/loss requirements and hosted
+release gates remain; local evidence never silently replaces hosted results.
+
+Owner approval must precede any current acceptance-criteria/gate relaxation.
+Present20synthetic+5adapter-native-proofs+1five-switch-native-cycle truthfully,
+not twenty native passes. Existing tasks/history/IDs and TASK026 priority stay
+unchanged. No code/current-spec/gate change, Native execution or owner permission
+question from reviewer; manager coordinates the pending decision.
