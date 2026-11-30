@@ -52,7 +52,7 @@ def controller():
     guard()
     sys.path[:0] = [str(Path(__file__).parent), "/workspace/works"]
     from busy_only_history import snapshot
-    from configured_initialize import executor_model, initialize
+    from configured_initialize import executor_model, failure_details, initialize
     from initialized_candidate import install
     from installed_message import argv as message_argv
     from ready_fixture import KEY, SELECTOR, fixture
@@ -417,8 +417,7 @@ def controller():
             report["last_frame"] = diagnostic(latest)
             report["exit_before_fixture_cleanup"] = view.status
         except Exception as error:
-            report["error_type"] = type(error).__name__
-            report["error"] = "controlled inspection failed; see redacted diagnostics"
+            report.update(failure_details(error, environment))
         finally:
             report["last_frame"] = diagnostic(latest)
             if view:

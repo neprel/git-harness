@@ -5,18 +5,43 @@ import json
 import os
 import sqlite3
 import time
+import traceback
 from contextlib import closing
 from pathlib import Path
 
 import psutil
 import semantic_probe as semantic
-from right_probe import CLIENT, OUTPUT, ROOT, composer_candidate, consent, diagnostic, read_cursor
+from right_probe import (
+    CLIENT,
+    OUTPUT,
+    ROOT,
+    composer_candidate,
+    consent,
+    diagnostic,
+    read_cursor,
+    redact,
+)
 
 from git_harness.activation import Budget
 from git_harness.harnesses.antigravity import native, runtime
 from git_harness.harnesses.antigravity.wire import fields, one
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, process_alive
+
+
+def failure_details(error, environment):
+    """Bounded reason and source locations only; never locals or source lines."""
+    frames = traceback.StackSummary.extract(
+        traceback.walk_tb(error.__traceback__), lookup_lines=False, capture_locals=False
+    )[-8:]
+    return {
+        "error_type": type(error).__name__,
+        "error_reason": redact(native._redact(str(error), environment)),
+        "error_locations": [
+            {"file": Path(frame.filename).name, "function": frame.name, "line": frame.lineno}
+            for frame in frames
+        ],
+    }
 
 
 def alternate_model(catalog, selected):
@@ -45,7 +70,7 @@ def alternate_model(catalog, selected):
     return {"id": value, "plan_model": number}
 
 
-def read_test_catalog(process, identity, target, value, deadline):
+def read_test_catalog(process, identity, target, value, deadline, report):
     # Empty Native ID grants NO Core session or writer authority. This stand-in
     # only reuses the existing native client's exact owned-listener checks.
     session = NativeSession(
@@ -54,6 +79,7 @@ def read_test_catalog(process, identity, target, value, deadline):
         ROOT / "work",
         owner=RuntimeOwner("", identity, "test-readonly-catalog"),
     )
+    report["stage"] = "catalog_original_owner"
     if not native._same(process, session):
         raise ValueError("original setup process changed")
     executable = Path(process.exe())
@@ -63,6 +89,7 @@ def read_test_catalog(process, identity, target, value, deadline):
     assert environment["HOME"] == str(home)
     selected = value.get("model_id")
     assert isinstance(selected, str) and selected
+    report["stage"] = "catalog_owned_endpoint"
     address = native._address(process, session, home)
     port = int(address.rsplit(":", 1)[1])
     hosts = sorted(
@@ -74,6 +101,7 @@ def read_test_catalog(process, identity, target, value, deadline):
         key=lambda item: (":" in item, item),
     )
     assert hosts and all(__import__("ipaddress").ip_address(item).is_loopback for item in hosts)
+    report["stage"] = "catalog_read"
     started, body = native._unary(
         hosts[0],
         port,
@@ -83,7 +111,9 @@ def read_test_catalog(process, identity, target, value, deadline):
         Budget(min(2, deadline - time.monotonic())),
     )
     assert started and body is not None
+    report["stage"] = "catalog_alternate_selection"
     chosen = alternate_model(body, selected)
+    report["stage"] = "catalog_original_owner_recheck"
     after = runtime._json(runtime._view_path(target, identity))
     assert all(
         after.get(key) == value.get(key)
@@ -118,7 +148,7 @@ def executor_model(path):
 def initialize(environment, target, selector, deadline, provider):
     from tests.native.claude.channel_controller import View
 
-    report = {"actions": [], "initialized": False, "model_calls": 0}
+    report = {"stage": "normal_setup", "actions": [], "initialized": False, "model_calls": 0}
     view = View([str(CLIENT), "--model", selector], environment, ROOT / "work")
     identity = ProcessIdentity(view.pid, view.birth)
     report["owner"] = {"pid": view.pid, "created_at": view.birth}
@@ -168,13 +198,16 @@ def initialize(environment, target, selector, deadline, provider):
                 and value["target"] == str(target.path)
             ):
                 report.update(
-                    read_test_catalog(psutil.Process(view.pid), identity, target, value, deadline)
+                    read_test_catalog(
+                        psutil.Process(view.pid), identity, target, value, deadline, report
+                    )
                 )
                 assert report["initial_model"]["id"] != report["next_model"]["id"]
+                report["stage"] = "setup_complete"
                 report["initialized"] = True
                 break
     except Exception as error:
-        report["error_type"] = type(error).__name__
+        report.update(failure_details(error, environment))
     finally:
         report["last_frame"] = diagnostic(latest)
         report["forced"] = view.close()

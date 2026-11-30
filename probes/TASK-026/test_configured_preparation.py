@@ -44,3 +44,121 @@ def test_alternate_is_actual_advertised_distinct_same_mock_base_not_a_default():
 def test_missing_disabled_or_cross_provider_alternate_fails_without_a_launch(raw):
     with pytest.raises(ValueError):
         alternate_model(raw, A)
+
+
+def test_failure_details_preserve_local_reason_and_locations_without_secret_or_locals():
+    from configured_initialize import failure_details
+
+    secret = "synthetic-short-secret"
+    try:
+        alternate_model(entry(A, 111), A)
+    except ValueError as error:
+        report = failure_details(error, {})
+    assert report["error_reason"] == "no advertised alternate on the fixed Gemini mock base"
+    assert report["error_locations"][-1]["function"] == "alternate_model"
+    assert report["error_locations"][-1]["file"] == "configured_initialize.py"
+    assert report["error_locations"][-1]["line"] > 0
+    assert set(report["error_locations"][-1]) == {"file", "function", "line"}
+    try:
+        raise ValueError("local failure " + secret)
+    except ValueError as error:
+        report = failure_details(error, {"ANTIGRAVITY_CSRF_TOKEN": secret})
+    assert secret not in str(report)
+    assert len(report["error_reason"]) <= 256
+    assert len(report["error_locations"]) <= 8
+
+
+def test_setup_exception_retains_stage_reason_locations_and_always_closes(tmp_path, monkeypatch):
+    import json
+    import time
+    from types import SimpleNamespace
+
+    import configured_initialize as case
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "works"))
+    from tests.native.claude import channel_controller
+
+    class FailedView:
+        pid = 123
+        birth = 456.0
+        status = None
+        closed = False
+
+        def __init__(self, *args):
+            pass
+
+        def pump(self):
+            raise ValueError("fixture terminal preparation failed")
+
+        def close(self):
+            self.closed = True
+            self.status = -9
+            return True
+
+    view = FailedView()
+    monkeypatch.setattr(channel_controller, "View", lambda *args: view)
+    monkeypatch.setattr(case, "ROOT", tmp_path)
+    monkeypatch.setattr(case, "OUTPUT", tmp_path)
+    monkeypatch.setattr(case, "process_alive", lambda _: False)
+    with pytest.raises(RuntimeError, match="initialization did not complete"):
+        case.initialize({}, None, A, time.monotonic() + 1, SimpleNamespace(main=0))
+    saved = json.loads((tmp_path / "initialization.json").read_text())
+    assert saved["stage"] == "normal_setup"
+    assert saved["error_type"] == "ValueError"
+    assert saved["error_reason"] == "fixture terminal preparation failed"
+    assert saved["error_locations"][-1]["function"] == "pump"
+    assert saved["initialized"] is False and saved["model_calls"] == 0
+    assert saved["forced"] is True and view.closed and saved["exit"] == -9
+
+
+@pytest.mark.parametrize("failure", ["endpoint", "catalog"])
+def test_catalog_failure_identifies_stage_and_callsite_offline(tmp_path, monkeypatch, failure):
+    import hashlib
+    import time
+    from types import SimpleNamespace
+
+    import configured_initialize as case
+
+    from git_harness.processes import ProcessIdentity
+
+    executable = tmp_path / "synthetic-executable-data"
+    executable.write_bytes(b"not an executable")
+    monkeypatch.setattr(case.native, "PIN", hashlib.sha256(executable.read_bytes()).hexdigest())
+    monkeypatch.setattr(case.native, "_same", lambda *args: True)
+
+    def address(*args):
+        if failure == "endpoint":
+            raise ValueError("current native endpoint unavailable")
+        return "localhost:12345"
+
+    monkeypatch.setattr(case.native, "_address", address)
+    monkeypatch.setattr(case.native, "_unary", lambda *args: (True, entry(B, 777)))
+    process = SimpleNamespace(
+        exe=lambda: str(executable),
+        environ=lambda: {"HOME": str(tmp_path), "ANTIGRAVITY_CSRF_TOKEN": "fixture-only"},
+        net_connections=lambda **kwargs: [
+            SimpleNamespace(
+                status=case.psutil.CONN_LISTEN,
+                laddr=SimpleNamespace(ip="127.0.0.1", port=12345),
+            )
+        ],
+    )
+    report = {}
+    with pytest.raises(ValueError) as caught:
+        case.read_test_catalog(
+            process,
+            ProcessIdentity(123, 456.0),
+            None,
+            {"home": str(tmp_path), "model_id": A},
+            time.monotonic() + 1,
+            report,
+        )
+    report.update(case.failure_details(caught.value, {}))
+    if failure == "endpoint":
+        assert report["stage"] == "catalog_owned_endpoint"
+        assert report["error_reason"] == "current native endpoint unavailable"
+        assert report["error_locations"][-1]["function"] == "address"
+    else:
+        assert report["stage"] == "catalog_alternate_selection"
+        assert report["error_reason"] == "current model is missing or ambiguous"
+        assert report["error_locations"][-1]["function"] == "_catalog_config"
