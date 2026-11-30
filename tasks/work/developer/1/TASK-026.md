@@ -1954,3 +1954,17 @@ callers/source84Bproof verified/Nativeacceptanceunverified.17Mac+17Linux/Ruff/
 sameenvvalue/no filepersist. Manifeste3603d75/freshown-server-csrf-result; sameoneTUI/
 Main0..1/API1/45-60-85/oldauxcap. Originalexactreview/newscope next/noNativecurrent.
 026incomplete/015held/018open/history/rootLICENSE preserved.
+
+### Verify normal native server/client token configuration — manager/1
+
+On original reviewer acceptance without required correction of325e03d and
+manifest e3603d759dfd95518e33394227b987d7251fd5effb068618057ded9fd87496a9,
+execute ONE fresh own-server-csrf-result directly. Configure the same private
+generated in-memory value through the verified native SERVER_CSRF_TOKEN and
+client CSRF_TOKEN environment variables, no token export/store/account. Use
+the existing current owned HTTP endpoint/actual conversation ID and one native
+read-only metadata call. Preserve single TUI/Main0..1/1.5s-64KiB child/45-60-85s
+limits/provider caps/full audit/useful redacted diagnostics/cleanup. Native
+refusal remains a refusal; no retry, bypass, extra API or new infrastructure.
+No further manager acknowledgement after exact review PASS; original reviewer
+qualifies the actual observation.
