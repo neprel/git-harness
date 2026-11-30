@@ -1,5 +1,18 @@
 # Git Harness manager handoff
 
+## Latest priority — Antigravity first, 2026-11-30
+
+Owner explicitly directs implementing Antigravity before route runs. Reviewed
+CHANGE-010/FEATURE-012 now owner-approved; manager records approval and assigns
+TASK-026 to developer/1/original reviewer/1. Start actual source/pin/existing agy
+TUI control/history/mock feasibility, then minimum adapter implementation. No ACP,
+headless replacement, new agent to send, generic service/dependencies/interfaces.
+Exact bounded private Linux Docker native preflight needed before launches.
+TASK-015 preserves assignment/history but waits on026 and now covers20routes/five
+harnesses. No twelve-route run first.027/014 accepted,018/release open. Internal
+pre-release checkpoint migration excluded. Older four-harness/026pending statuses
+below are historical; latest task locations and owner priority govern.
+
 ## Current implementation — 2026-11-30
 
 TASK-027 independently accepted75fd6ad/links8b298a4; task in done/developer.

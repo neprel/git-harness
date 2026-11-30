@@ -1,7 +1,8 @@
 # Antigravity CLI integration
 
-Proposed by CHANGE-010. This file is a target specification, not a compatibility
-claim. It becomes current through the normal approval/implementation lifecycle.
+Owner-approved supplement under CHANGE-010 (2026-11-30). This is an implementation
+target, not a compatibility claim. Synchronize it into current specifications
+after the related implementation is independently accepted.
 
 ## R1 - Interactive sessions and identity
 

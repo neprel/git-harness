@@ -3,10 +3,10 @@ id: TASK-026
 title: Implement Antigravity CLI interactive-session adapter
 role: developer
 review_role: reviewer
-developer: null
-reviewer: null
+developer: developer/1
+reviewer: reviewer/1
 priority: 1
-specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006", "git-harness/FEATURE-011"]
+specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-005", "git-harness/FEATURE-006", "git-harness/FEATURE-011", "CHANGE-010"]
 depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 ---
 
@@ -14,9 +14,9 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 ## Authorization and objective
 
-PLANNED ONLY. Do not start implementation until owner approval of CHANGE-010 and
-manager assignment. Specification preparation is not implementation approval.
-Pi TASK-014 remains active. Proposed requirements:
+Owner approved CHANGE-010 implementation2026-11-30 and prioritized Antigravity
+before route execution. Assigned developer/1 and original reviewer/1. Applicable
+approved requirements:
 [CHANGE-010](../../../../specs/changes/CHANGE-010-antigravity-cli/CHANGE.md) and
 [FEATURE-012](../../../../specs/changes/CHANGE-010-antigravity-cli/FEATURE-012.md).
 
@@ -55,3 +55,20 @@ or new agent launch during message/check.
 
 Record execution, limitations and independent findings here after assignment.
 Existing task IDs, accepted evidence and archive history remain unchanged.
+
+## Assignment — manager/1, 2026-11-30
+
+TASK-026 is the sole active implementation, superseding TASK-015 scheduling.
+All listed dependencies are accepted. Begin with actual official native source/
+artifact/version and existing-TUI control/history/mock feasibility; inspect
+existing code/tests before adding implementation. Keep harness logic in the
+Antigravity package, reuse existing Core/contracts/providers and selective config.
+Report actual missing mechanisms/material contract or dependency decisions to
+manager before scope expansion. No invented ACP/headless replacement, global
+service/registry or full native policy resolver.
+
+Prepare exact finite private Linux Docker/native mock test scope after source/
+portable verification and original-reviewer preflight; no host user settings or
+paid subscriptions/tokens. No native launch is authorized by this assignment.
+TASK-015 retains its assigned executor/reviewer, waits for accepted026 and then
+verifies all20routes. Preserve existing history/evidence and first-release1.0.x.

@@ -102,10 +102,11 @@ TASK-027 is independently accepted75fd6ad (links8b298a4), source9878de3,
 Claude2.1.295 Linux ARM explicit Channels, truthful UNCERTAIN/busy DEFERRED,
 full history and direct SessionEnd finalization. Owner excludes internal
 pre-release checkpoint migration. TASK-014 remains accepted434aad5.
-TASK-015 is the sole active developer task: inventory existing coverage, implement
-approved integration gaps and prepare finite twelve-route mock/native plan.
-No additional native launch is authorized without that concrete reviewed plan.
-TASK-026 remains proposed/unassigned; TASK-018 and release remain open.
+TASK-026 Antigravity is the sole active developer task under owner-approved
+CHANGE-010/FEATURE-012. TASK-015 keeps its assignment/history but waits for026;
+its approved matrix is now twenty routes across five harnesses. Start026 source/
+existing-TUI/native import/mock feasibility; no native launch without concrete
+reviewed preflight. TASK-018 and release remain open.
 Earlier phase/execution authorizations above are historical and consumed.
 
 | Task | State | Next step |
@@ -118,7 +119,8 @@ Earlier phase/execution authorizations above are historical and consumed.
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
 | TASK-014 | Accepted434aad5 | Linux ARM0.80.6; all prior failures and scoped native evidence preserved |
 | TASK-027 | Accepted75fd6ad | Explicit Channels/history/End; native_delivery only, queue/nested/full gates remain open |
-| TASK-015 | Active | Twelve-route integration/roundtrip/nested cleanup; source inventory and finite execution plan |
+| TASK-026 | Active | Approved Antigravity existing-TUI adapter; source verification before bounded mock native tests |
+| TASK-015 | Waiting for026 | Twenty-route integration/roundtrip/nested cleanup after Antigravity acceptance |
 | TASK-025 | Accepted37beb40 | Captured Environment normalized; actual unsynced-suffix append and package independently verified, no native replay |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
@@ -146,9 +148,9 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 1. Preserve TASK-013 acceptance and its Linux-only scope; do not rerun completed
    native scenarios without a concrete reason.
 2. Preserve accepted TASK-006 watcher behavior and evidence; no pending corrections.
-3. Complete TASK-015 integration using existing current adapters and mocks.
-   Prepare exact finite twelve-route native plan before new launches; preserve
-   accepted native evidence and do not repeat unrelated adapter scenarios.
+3. Complete TASK-026 Antigravity before route runs per owner priority.
+   Then complete TASK-015 twenty-route integration; prepare exact finite native
+   plans and preserve accepted evidence without unrelated scenario replay.
 4. Continue remaining adapter/integration/release work by task dependencies.
 
 ## Verification and release

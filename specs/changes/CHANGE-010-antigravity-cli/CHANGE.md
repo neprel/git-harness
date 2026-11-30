@@ -1,7 +1,6 @@
 # CHANGE-010: Add Antigravity CLI interactive-session support
 
-Status: proposed; owner requested specification preparation. Independent review
-and approval of this concrete change precede implementation.
+Status: owner-approved for implementation; related tasks and independent acceptance pending.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-026.
 Date: 2026-11-29.
 
@@ -194,3 +193,17 @@ submission during partial input/approval is refused without rejecting verified
 safe native queuing. The wording finding above is CLOSED. Final proposal/source
 review PASS; ready for owner decision. Owner approval, assignment and
 implementation remain pending. No product or native checks were performed.
+
+## Owner approval and priority — manager/1, 2026-11-30
+
+After independent proposal review and correction closure, owner explicitly
+directed implementing Antigravity before running the cross-harness routes.
+This authorizes CHANGE-010/FEATURE-012 implementation in TASK-026, followed by
+the twenty-route integration scope of TASK-015. Native existing-TUI parity,
+normal configuration/consent, native-primary/safe-tmux-fallback and no replacement
+ACP/headless session remain the reviewed target. Unknown native control/import/
+mock mechanisms must be verified, not invented. Manager assigns developer/1 and
+original reviewer/1; TASK-015 keeps its identity/assignment/history but waits for
+accepted026. No new dependencies/common interfaces, paid resources or publication
+is authorized. Exact bounded native test scope follows source verification.
+Current feature synchronization/archive occurs after implementation acceptance.

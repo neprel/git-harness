@@ -1,5 +1,9 @@
 # Implementation graph
 
+Approved CHANGE-010 adds Antigravity before route execution: TASK-026 is active,
+TASK-015 waits for it and covers twenty ordered routes after acceptance. Current
+feature documents plus approved CHANGE-010/FEATURE-012 define that scope.
+
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
 ```mermaid
@@ -29,6 +33,13 @@ graph TD
   A24["TASK-024: Clean orphan watcher and timer processes"]
   A25["TASK-025: Correct Claude shutdown history environment"]
   A27["TASK-027: Complete Claude Channels primary delivery"]
+  A26["TASK-026: Implement Antigravity CLI"]
+  A1 --> A26
+  A4 --> A26
+  A9 --> A26
+  A10 --> A26
+  A17 --> A26
+  A26 --> A15
   A12 --> A25
   A4 --> A27
   A10 --> A27
@@ -110,11 +121,12 @@ CHANGE-008 is synchronized and archived. TASK-012 is independently accepted
 for pinned Linux ARM Claude2.1.295. TASK-014 is independently accepted434aad5 for Linux ARM Pi0.80.6.
 TASK-027 is independently accepted75fd6ad for the explicitly enabled ordinary
 Claude Channels TUI on Linux ARM2.1.295. Accepted TASK-012 covers the owned tmux
-fallback. TASK-015 is active after all dependencies, including027, are accepted.
+fallback. TASK-015 retains its assignment but waits on TASK-026 under the owner
+priority; TASK-027 is accepted.
 The owner excludes migration of internal development checkpointv2 tov3 for first
 release; native cross-harness history transfer remains TASK-015 scope. Native capability claims
 remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
-is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative; proposed Antigravity TASK-026 is blocked on
-CHANGE-010 approval, and adds no current route-matrix support.
+is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative; Antigravity TASK-026 implements owner-approved CHANGE-010; future route
+acceptance covers twenty directions without claiming current verified support.

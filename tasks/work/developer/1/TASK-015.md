@@ -7,7 +7,7 @@ developer: developer/1
 reviewer: reviewer/1
 priority: 1
 specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-004", "git-harness/FEATURE-005", "git-harness/FEATURE-006", "git-harness/FEATURE-011"]
-depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-014", "TASK-027"]
+depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-014", "TASK-027", "TASK-026"]
 ---
 
 # Integrate lifecycle and cross-harness history
@@ -20,14 +20,14 @@ Integrate all adapters and execute cross-harness route matrix and crash/concurre
 
 ## Acceptance criteria
 
-- [ ] All 12 routes tested with native resume oracle; unsupported routes block advertised support.
-- [ ] Repeated OpenCode -> Codex -> Claude -> Pi -> OpenCode preserves portable history without duplicates.
+- [ ] All 20 routes tested with native resume oracle; unsupported routes block advertised support.
+- [ ] Repeated OpenCode -> Codex -> Claude -> Pi -> Antigravity -> OpenCode preserves portable history without duplicates.
 - [ ] Nested two-instance workflow and foreground/background cleanup tested.
 - [ ] All integration tests use synthetic fixtures or a loopback mock provider. No paid inference.
 
 - [ ] Verify the source layout and common interfaces; register a fake harness without changing core services.
 
-- [ ] Run all 12 synthetic routes and all 12 native resume routes. Verify required tests do not skip. Record exact client versions and offline-provider request evidence. Verify no real model requests.
+- [ ] Run all 20 synthetic routes and all 20 native resume routes. Verify required tests do not skip. Record exact client versions and offline-provider request evidence. Verify no real model requests.
 
 ## Execution
 
@@ -62,3 +62,14 @@ Preserve all accepted adapter evidence and reuse it where applicable. Prepare a
 finite route execution plan and exact source/mock/native preflight for reviewer
 and manager before any additional native launch; Codex/Claude only private Linux
 Docker with mocks, never host or paid resources. No release/publication action.
+
+## Owner priority and approved matrix — manager/1, 2026-11-30
+
+Owner directs Antigravity before route runs, approving CHANGE-010. TASK-026 is
+now the active implementation; this task waits on accepted026. Keep developer/1
+and reviewer/1 assignments and all previous inventory/history. Do not run the
+former four-harness matrix first. Scope is five harnesses/twenty ordered routes
+(the original twelve plus eight Antigravity directions); verify a repeated cycle
+including Antigravity. Prior twelve-route planning statements above are history.
+No route/native execution is currently authorized; prepare the updated finite
+plan after026 acceptance using current adapters and isolated fixed mocks.
