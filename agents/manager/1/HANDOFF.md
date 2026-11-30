@@ -1,5 +1,18 @@
 # Git Harness manager handoff
 
+## Current implementation — 2026-11-30
+
+TASK-027 independently accepted75fd6ad/links8b298a4; task in done/developer.
+Source9878de3/wheel9807c1da,2858portable Mac/Linux and prior qualified r7/r8 proof.
+No internal v2-to-v3 migration per owner; full task blocker resolved.
+Manager synchronized FEATURE-008/006/TASK and assigned TASK-015 to developer/1,
+original reviewer/1 after all depsdone. Start existingcoverage inventory then
+approved integration gaps/finite twelve-route plan; no new native execution yet.
+Cross-harness native transfer remains required. Codex/Claude private Linux Docker
+with mocks only.018/wholeadapter queue/nested/routes/hosted/release still open.
+026/CHANGE010 Antigravity remains proposal/unassigned until owner approval.
+Historical phase/compatibility pauses below are superseded by these current tasks.
+
 ## Current owner clarification — 2026-11-30
 
 Owner explicitly rejects migration of pre-release internal checkpointv2 tov3:

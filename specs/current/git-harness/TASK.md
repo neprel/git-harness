@@ -108,8 +108,11 @@ CHANGE-006/007 are synchronized and archived. TASK-006 is independently accepted
 TASK-011 is independently accepted for pinned Linux ARM Codex0.165.0;
 CHANGE-008 is synchronized and archived. TASK-012 is independently accepted
 for pinned Linux ARM Claude2.1.295. TASK-014 is independently accepted434aad5 for Linux ARM Pi0.80.6.
-TASK-027 is active source-only work for the owner-required Claude Channels primary
-path; accepted TASK-012 covers tmux fallback, not completion of that path. Native capability claims
+TASK-027 is independently accepted75fd6ad for the explicitly enabled ordinary
+Claude Channels TUI on Linux ARM2.1.295. Accepted TASK-012 covers the owned tmux
+fallback. TASK-015 is active after all dependencies, including027, are accepted.
+The owner excludes migration of internal development checkpointv2 tov3 for first
+release; native cross-harness history transfer remains TASK-015 scope. Native capability claims
 remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification

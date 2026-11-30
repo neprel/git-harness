@@ -3,8 +3,8 @@ id: TASK-015
 title: Integrate lifecycle and cross-harness history
 role: developer
 review_role: reviewer
-developer: null
-reviewer: null
+developer: developer/1
+reviewer: reviewer/1
 priority: 1
 specs: ["git-harness/FEATURE-002", "git-harness/FEATURE-003", "git-harness/FEATURE-004", "git-harness/FEATURE-005", "git-harness/FEATURE-006", "git-harness/FEATURE-011"]
 depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-014", "TASK-027"]
@@ -43,3 +43,22 @@ TASK-014 is accepted. TASK-027 closes the owner-required Claude Channels primary
 path before full integration/support claims; TASK-012 fallback acceptance is
 preserved. The current matrix remains twelve routes. Proposed Antigravity scope
 and eight additional routes await CHANGE-010 owner approval.
+
+## Assignment — manager/1, 2026-11-30
+
+TASK-027 is independently accepted75fd6ad (accepted-location links8b298a4).
+All metadata dependencies are in done/. Assign developer/1 and original reviewer/1.
+Start with an inventory of existing synthetic/native route and lifecycle tests,
+then implement only gaps against FEATURE-005/011 and this task. Use current
+registry/Core paths, native formats inside owning adapters and existing test
+foundation/providers. No duplicated framework, new dependencies/interfaces or
+invented queue/nested claims. Report material requirement/contract conflicts
+before substantial changes.
+
+Current scope is four harnesses/twelve ordered routes; Antigravity CHANGE-010 is
+still proposed. Internal development v2-to-v3 checkpoint migration is excluded by
+owner decision; native cross-harness history transfer remains this task's scope.
+Preserve all accepted adapter evidence and reuse it where applicable. Prepare a
+finite route execution plan and exact source/mock/native preflight for reviewer
+and manager before any additional native launch; Codex/Claude only private Linux
+Docker with mocks, never host or paid resources. No release/publication action.

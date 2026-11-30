@@ -98,16 +98,15 @@ or native replay. TASK-015 becomes eligible only after027 is in done/.
 
 ## Current work
 
-TASK-014 is independently accepted434aad5 (submissionc5b61e8/productabb68c5),
-Linux ARM Pi0.80.6 seven capabilities with truthful UNCERTAIN SEND.
-CHANGE-004/009 are synchronized and archived; withdrawn009 R1 stays unimplemented.
-TASK-027 is the sole active developer work: final metadata/docs and reusable
-current-runtime test promotion after qualified r7/r8 delivery/history/finalizer
-acceptance. SEND is truthful UNCERTAIN; busy is DEFERRED. No new common interface,
-dependency, daemon or native/model replay for promotion. Whole-task review pending.
-TASK-026 remains unassigned pending CHANGE-010 owner approval.
-TASK-015 awaits TASK-027; twelve routes remain current. TASK-018 and release remain open.
-Earlier execution-scope entries above are historical, consumed authorizations.
+TASK-027 is independently accepted75fd6ad (links8b298a4), source9878de3,
+Claude2.1.295 Linux ARM explicit Channels, truthful UNCERTAIN/busy DEFERRED,
+full history and direct SessionEnd finalization. Owner excludes internal
+pre-release checkpoint migration. TASK-014 remains accepted434aad5.
+TASK-015 is the sole active developer task: inventory existing coverage, implement
+approved integration gaps and prepare finite twelve-route mock/native plan.
+No additional native launch is authorized without that concrete reviewed plan.
+TASK-026 remains proposed/unassigned; TASK-018 and release remain open.
+Earlier phase/execution authorizations above are historical and consumed.
 
 | Task | State | Next step |
 |---|---|---|
@@ -118,14 +117,15 @@ Earlier execution-scope entries above are historical, consumed authorizations.
 | TASK-012 | Accepted393a61a | Ordinary and import Core paths, current tests and final package verified for Linux ARM2.1.295 |
 | TASK-013 | Acceptedf2a070c | Linux2.0.23 verified; native evidence qualified, Mac unsupported |
 | TASK-014 | Accepted434aad5 | Linux ARM0.80.6; all prior failures and scoped native evidence preserved |
-| TASK-027 | Final source promotion | Verified Channels/history/End; current-runtime tests/docs/metadata and final whole-task review |
+| TASK-027 | Accepted75fd6ad | Explicit Channels/history/End; native_delivery only, queue/nested/full gates remain open |
+| TASK-015 | Active | Twelve-route integration/roundtrip/nested cleanup; source inventory and finite execution plan |
 | TASK-025 | Accepted37beb40 | Captured Environment normalized; actual unsynced-suffix append and package independently verified, no native replay |
 | TASK-018 | Final gates incomplete | Native adapters, migration routes and CI verification |
 
 TASK-011, TASK-012 and TASK-014 are in done/developer after final independent acceptance. Current reviewer thread:
 01a220e2-cf30-7a21-bd3d-cc2b16bdf087. The replaced reviewer thread
 01a21d03-4eaa-7d81-8922-13e0a74fe2ec is historical.
-Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/012/013/014/017/019/023/024/025.
+Accepted developer tasks: TASK-001/002/003/004/005/006/007/008/009/010/011/012/013/014/017/019/023/024/025/027.
 Manager assessments TASK-020/021/022 remain accepted with their recorded limits.
 Current requirements apply; CHANGE-004/005/006/007/008/009 are synchronized and archived.
 Owner approved CHANGE-008 on2026-11-29: Codex run owns native app-server+TUI,
@@ -146,9 +146,9 @@ Product source/tests/docs/scripts/config live in works/. Run product commands th
 1. Preserve TASK-013 acceptance and its Linux-only scope; do not rerun completed
    native scenarios without a concrete reason.
 2. Preserve accepted TASK-006 watcher behavior and evidence; no pending corrections.
-3. Complete TASK-027 final source promotion and independent whole-task review.
-   Preserve TASK-011/012/014 and qualified channel native evidence; no completed
-   native replays merely for metadata/docs/test promotion.
+3. Complete TASK-015 integration using existing current adapters and mocks.
+   Prepare exact finite twelve-route native plan before new launches; preserve
+   accepted native evidence and do not repeat unrelated adapter scenarios.
 4. Continue remaining adapter/integration/release work by task dependencies.
 
 ## Verification and release

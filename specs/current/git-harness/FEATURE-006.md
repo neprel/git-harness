@@ -29,6 +29,12 @@ workers despite native uncertainty. Pi's same-SID reload preserves its current
 owner/socket replacement and workers; normal exit sync/stop uses its captured
 original receipt.
 
+Claude's verified explicitly enabled Channels mode follows FEATURE-008: the
+native-owned MCP child may already be terminated when SessionEnd runs. The managed
+hook must independently bind its original verified native parent/owner and reuse
+the captured receipt/history Environment; neither MCP EOF nor incoming hook JSON
+alone authorizes cleanup. Preserve the existing owned-run finalizer and fallback.
+
 ## R4 - Nested and regular projects
 
 No role names or directory conventions beyond target resolution in core. Test standard repo and repo/agents/role/1 and /2 with common config. Register each launch directory independently, never the config root. Where discovery is not inherited, config must report the required local link/config and provide exact tested instructions. Do not recursively modify arbitrary nested directories. Existing agent role skills remain optional consumers.

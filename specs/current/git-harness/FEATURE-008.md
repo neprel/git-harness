@@ -60,10 +60,43 @@ a public input requirement. Direct native admission/queueing, other platforms,
 native nested integration, all cross-harness routes and hosted release gates
 are not accepted by this task.
 
-The accepted TASK-012 delivery evidence covers the owned tmux fallback, NOT the
-required Channels primary path or arbitrary plain-terminal attachment. TASK-027
-tracks that remaining requirement. Preserve TASK-012's actual acceptance and
-history; do not describe the fallback as completed native Channels support.
+TASK-027 is independently accepted75fd6ad (submission6c6d918, final source
+9878de3/wheel9807c1da). It verifies Claude2.1.295 on Linux ARM in an ordinary
+configured TUI with explicit native development-channel opt-in and normal native
+consent/policy. TASK-012 remains the accepted owned tmux fallback/history scope.
+Neither task claims arbitrary unconfigured window attachment or other platforms.
+
+Channels use a Claude-spawned Python MCP stdio resource declared by an owned
+project .mcp.json entry. Selectively merge configuration and preserve unrelated
+servers/hooks/settings. Verify actual native parent PID/birth/UID, pinned client,
+SID/cwd/profile and selected target; environment or supplied JSON alone does not
+provide ownership. The same child has a bounded local ingress; there is no generic
+daemon, common interface extension or new runtime dependency. Public native opt-in
+and policy/consent remain required. Core run does not automatically enable the
+development-channel flag or override native MCP configuration precedence.
+
+Native notification writes do not provide admission acknowledgements. Verified
+possible delivery returns UNCERTAIN (exit5), with no retry/fallback. Exact
+Unicode/newline/slash/--from delivery and idle wake are verified; busy returns
+DEFERRED (exit3) without a second model request. This does not prove busy queuing.
+Safe tmux is fallback only on definite native non-delivery and its verified input
+contract; keep the TASK-012 recognizer's actual layout limitations scoped to it.
+
+Current graph-v3 history preserves the actual channel USER and assistant through
+attachment parents, retaining native prefix/provenance and exact canonical suffix.
+SessionEnd can occur after Claude has terminated its MCP child. Verify the genuine
+native parent/SID against the original existing owner record, construct the exact
+captured receipt and reuse bounded finalization/captured Environment. MCP EOF or
+child death alone cannot stop workers. Actual native End appended an unsynced
+assistant before manual no-op sync, stopped the original timer, and exited within
+the configured hook budget; replacement/unpaired callbacks retain refusal.
+
+Reusable acceptance is tests/native/test_claude.py::test_channels_existing_tui
+using current product code and existing isolated mock support. Its map proves
+native_delivery only; busy_queue and nested native launch remain open in TASK-018.
+Cross-harness routes and hosted/release gates remain TASK-015/018/016. Qualified
+native evidence preserves all original failed runs and separate offline correction
+of the split-syscall exit parser; no native replay was required for that parser.
 
 ### First-release checkpoint scope
 
