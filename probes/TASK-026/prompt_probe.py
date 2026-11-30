@@ -1,0 +1,109 @@
+"""Observed > composer and finite complete-trace qualification; no Native on import."""
+
+import hashlib
+import json
+import re
+import resource
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import right_probe as prior  # noqa: E402
+
+TRACE_LIMIT = 16 * 1024 * 1024
+CONTROLLER_LIMIT = 2 * 1024 * 1024
+
+
+def composer(frame, cursor, output, expected=""):
+    if not prior.case.composer_candidate(frame) or not prior.case.paste_active(output):
+        return False
+    rows = frame.splitlines()
+    x, y = cursor
+    if not 0 <= y < len(rows):
+        return False
+    literal = "> " + expected
+    if rows[y].rstrip() != literal.rstrip() or x != len(literal):
+        return False
+    if sum(bool(re.match(r"^>(?: |$)", row)) for row in rows) != 1:
+        return False
+    return not (not expected and "TASK026_NATIVE_CONTEXT_" in frame)
+
+
+def install():
+    prior.install()
+    prior.case.composer = composer
+
+
+def complete_trace(raw, tracer_exit, controller_report):
+    """Prefix parsing cannot replace normal completion and a finite intact trace."""
+    return (
+        tracer_exit in (0, 1)
+        and controller_report
+        and 0 < len(raw) < TRACE_LIMIT
+        and raw.endswith(b"\n")
+    )
+
+
+def capsule():
+    prior.case.guard()
+    output = prior.case.OUTPUT
+    assert not output.exists()
+    output.mkdir(mode=0o700)
+    # The tracer is owned by this parent. The unchanged controller lowers its
+    # own and Native children's limits back to2MiB before any TUI work.
+    resource.setrlimit(resource.RLIMIT_FSIZE, (TRACE_LIMIT, TRACE_LIMIT))
+    sys.path.insert(0, "/workspace/works")
+    from tests.support.native_isolation import enable_loopback, run_audited_client
+
+    manifest = json.loads(Path(__file__).with_name("prompt-manifest.json").read_text())
+    for name, expected in manifest["inputs"].items():
+        assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == expected, (
+            name
+        )
+    enable_loopback()
+    report = {
+        "acceptance": False,
+        "trace_limit_bytes": TRACE_LIMIT,
+        "controller_file_limit_bytes": CONTROLLER_LIMIT,
+        "audit_status": "failed_or_unknown",
+    }
+    trace = output / "network.trace"
+    try:
+        result = run_audited_client(
+            [sys.executable, "-I", "-B", str(Path(__file__)), "--controller"],
+            environment={"HOME": "/tmp", "PATH": "/workspace/works/.venv/bin:/usr/bin:/bin"},
+            cwd=Path("/tmp"),
+            trace=trace,
+            strace="/usr/bin/strace",
+            timeout=60,
+        )
+        raw = trace.read_bytes()
+        try:
+            controller_report = isinstance(json.loads((output / "terms.json").read_text()), dict)
+        except (OSError, ValueError):
+            controller_report = False
+        complete = complete_trace(raw, result.returncode, controller_report)
+        report.update(
+            controller_exit=result.returncode,
+            trace_bytes=len(raw),
+            trace_complete=complete,
+            audit_status="passed" if complete else "incomplete",
+            exit=result.returncode if complete else 1,
+            stdout_bytes=len(result.stdout),
+            stderr_bytes=len(result.stderr),
+        )
+    except Exception as error:
+        report.update(exit=1, error_type=type(error).__name__)
+    if trace.exists():
+        report["trace_bytes"] = trace.stat().st_size
+    output.joinpath("capsule.json").write_text(json.dumps(report, indent=2))
+    return report["exit"]
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--capsule"]:
+        raise SystemExit(capsule())
+    if sys.argv[1:] == ["--controller"]:
+        install()
+        raise SystemExit(prior.controller())
+    raise SystemExit("explicit private capsule mode required")

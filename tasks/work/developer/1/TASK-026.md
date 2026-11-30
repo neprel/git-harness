@@ -898,3 +898,14 @@ beforemanager newscope; alloldsource/raw/ownerfilesintact/no supportclaim.
 FAILED/INCOMPLETEAUDIT qualification andseparateUIprogress/no submission-provider-
 contextproof. Originalreviewstands; exactglyph/finitecomplete-traceprep review
 next/no extraUIcase/nativeoradapteracceptance.
+
+### Observed prompt and complete-trace preparation — developer/1, 2026-11-30
+
+[Preparation](../../../../probes/TASK-026/prompt-preparation.md) and exact preflight:
+actual >trim/cursor/readback; separate16MiB tracing parent, unchanged controller/
+Native2MiB; explicit abnormal/cap/midrecord/report-absence rejection. Existing
+common syscall/address audit and all ownership/request/context guards unchanged.
+14macOS+14privateLinux focused checks/Ruff/importPASS; Native0/no binary copied,
+preparation container removed/absence verified. Manifest889c82de/140inputs retains
+all137priorbindings;60priorraw hashes/rootownerfiles intact. Original exact review
+requested; no current Native authority. Full026incomplete/015held/018open.

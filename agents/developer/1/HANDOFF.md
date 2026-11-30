@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT observed prompt / complete-trace PREPARATION — 2026-11-30
+
+prompt_probe/preflight/preparation ready: actual>trim/physicalcursor/exactreadback,
+separatefinite16MiB tracingparent; unchangedrealcontroller/Native2MiB. Reject
+abnormaltracerstatus/caphit/midrecord/missingreport evenifprefixparserPASS. Common
+address/syscallaudit unchanged.14Mac+14privateLinuxfocused/Ruff/importPASS, Native0/
+nobinarycopy/containergone. Manifest889c82de...16e410/140inputs, all137oldbindings/
+60rawhashes/rootownerLICENSE-AGENTS intact. Needoriginalexactreview thenmanagerONE
+scope; NOcurrentNative/retry. Actualright-result staysFAILED/INCOMPLETEAUDIT, no
+seed/provider/contextproof.026incomplete/015held/018open; nobootstraprepeat.
+
 ## CURRENT actual Right PARTIAL UI / FAILED INCOMPLETE AUDIT — 2026-11-30
 
 ONE6ecec3a7 consumed: right-result/6raw+hashes/terms.json, right-results.md.
