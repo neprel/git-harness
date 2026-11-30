@@ -86,7 +86,7 @@ manager+originalreviewer assessment BEFOREimplementation. Accepted012/025untouch
 Assessed exactd31de4c; officialChannels/MCP docs andexactunstartedbinary independently
 checked,0native/model/containerstarted. Same-native-child MCPstdio+boundedlocal
 HTTPingress matchesofficialexample/existing008; no commonAPI/newdaemon/dependency
-need established. [Assessment/primarysources](../../../../probes/TASK-027/source-assessment-review.md).
+need established. [Assessment/primarysources](../../../probes/TASK-027/source-assessment-review.md).
 Positivepermittedfixedmockbootstrap remainsUNRESOLVED dueactualrollout/eligibility;
 no forcedflags/cachegrants/auth bypass. Specifyminimalingress/binding/config and
 trace normalbootstrap source-only beforeimplementation/nativepreflight. Current
@@ -113,7 +113,7 @@ Originalreviewer/manager assessment before productcode; no deps/commonAPIchanged
 Exact8925500 normalmockcandidate source-supported; pinnedPOST/feature/policyparsers
 independentlychecked inUNSTARTEDimage,0native. OfficialcustomCA supportsminimal
 privatecanonicalTLSfixture withverification/normalresponses, notrealentitlement
-orproductnetworkconstraint. [Assessment](../../../../probes/TASK-027/bootstrap-binding-assessment-review.md).
+orproductnetworkconstraint. [Assessment](../../../probes/TASK-027/bootstrap-binding-assessment-review.md).
 Samechildstdio+localHTTP/parentmetadata/ownedreceipt planfits008/no commonAPIgap.
 DirectSessionEnd-MCPordering/pairing unresolved; EOFnotquit. isMeta persistence
 riskunconfirmed/no codecchange. Nextboundedprobes portableMCP/identity/config/
@@ -136,7 +136,7 @@ reviewer before coordinated product/native phase.
 ## Portable prototype checkpoint — developer/1, 2026-11-30
 
 26 portable cases and Ruff lint/format pass under authorized `3bacfe5` scope.
-[Results, reproduction and design limits](../../../../probes/TASK-027/portable-results.md).
+[Results, reproduction and design limits](../../../probes/TASK-027/portable-results.md).
 Real Python stdio handshake, injected parent/scope/config cases, actual common
 delivery with fake native/fallback transports and verified loopback TLS tested.
 Initial three failures preserved; fixture endpoint and certificate extensions
@@ -149,7 +149,7 @@ product/native phase; task remains assigned and incomplete. TASK-018 stays open.
 ## Portable checkpoint review — reviewer/1
 
 PASS exactab1c32b bounded3bacfe5probe: independent26cases/Ruffcheck-format.
-[Review/raw/nextboundary](../../../../probes/TASK-027/portable-review/review.md).
+[Review/raw/nextboundary](../../../probes/TASK-027/portable-review/review.md).
 RealPythonstdio+Corefake-routing+verifiedTLS demonstrated, injectedidentity remains
 fake/nativebootstrap-unproved. Recommendmanager-scoped smallClaude-only product
 child/realparent/boundedingress/configupgrade+receipt-preservingpublication and
@@ -179,7 +179,7 @@ At reviewer's request, confirmed final dynamic-after-ordinary merge at startup
 and interactive reconnect, after native policy filters. Enterprise-exclusive
 config can still refuse/drop a dynamic entry before onboarding; blindly adding
 --mcp-config is not a transparent fallback-preserving solution.
-[Offsets, reports and limits](../../../../probes/TASK-027/explicit-config-source.md).
+[Offsets, reports and limits](../../../probes/TASK-027/explicit-config-source.md).
 No product change or native execution. Conditional launch decision stays pending.
 
 ### Source phase enablement finding — developer/1
@@ -197,7 +197,7 @@ from rollout/policy eligibility, which remains unproved even when the flag exist
 
 Existing supervisor argvhasSID/resume only. Minimalofficial developmentchannel
 selection forrecognizedinstalledmanagedMCPentry fitsowner-required008primary/
-managerproductscope; no newownerdecision/publicCLI/dependency. [Decision](../../../../probes/TASK-027/owned-launch-optin-assessment.md).
+managerproductscope; no newownerdecision/publicCLI/dependency. [Decision](../../../probes/TASK-027/owned-launch-optin-assessment.md).
 Preservenativeconfirmation/policy/eligibility; no autoaccept/auth/rollout bypass.
 Unconfiguredownedargv/fallback preserved; actualnativeprojectscope/managedentry
 validation only/no guessedancestor or launch-timeconfigrewrite. Portableargvcases
@@ -217,7 +217,7 @@ unchanged while the minimal exact-selection decision is coordinated.
 ### Product source checkpoint — developer/1, 2026-11-30
 
 Source `802ee42`: Claude-only MCP/actual-parent/serialized ingress/selective config
-and actual Core routing tests. [Results, reproduction, hashes and limits](../../../../probes/TASK-027/product-source-results.md).
+and actual Core routing tests. [Results, reproduction, hashes and limits](../../../probes/TASK-027/product-source-results.md).
 2714 macOS portable passes/9native excluded, true branches85.220687%, Ruff241,
 29distribution checks/180clean installed-wheel passes/95exact runtime files.
 Initial stale91-file failure and below-threshold branch cohort preserved.
@@ -255,7 +255,7 @@ NOTACCEPTED sourcecomponent yet: independent166focused checks pass,2newsource
 counterexamplesfail. P1 partialresponsewrite leavesMCPready/subsequentframeallowed;
 poisonallresponse/notificationoutput inclqueuedwriters. P2 optinmatcher accepts
 flag-lookingprompt afternative-- ; respectoption/valueboundaries, ambiguousunknown.
-[Concreteevidence/repro](../../../../probes/TASK-027/product-review/review.md).
+[Concreteevidence/repro](../../../probes/TASK-027/product-review/review.md).
 Originaldeveloper corrects/returns exactsource; no productedit/nativecallbyreviewer.
 Optionalautoflag NOTmandatory: keeplegacyargv/fallbackwhen selectionunresolved.
 MCPgethealthchecks/non-strictexplicitconfigenterprise-refusal confirmed; no full
@@ -266,7 +266,7 @@ lifecycle/isMeta remainopen; no codec/caps/wholeacceptance ornewnativescope.
 
 Product `837f819` corrects every response/notification output failure and queued
 writer poisoning, and rejects ambiguous native option/value/prompt selection.
-[Exact changes, evidence and reproduction](../../../../probes/TASK-027/correction-results.md).
+[Exact changes, evidence and reproduction](../../../probes/TASK-027/correction-results.md).
 78focused checks including both original reviewer repros pass;2724full macOS/
 9native excluded; true branches85.233853%;Ruff241;29distribution/190cleanwheel/
 95exact runtime files. Supported opt-in prefix and unknown refusal are documented.
@@ -278,7 +278,7 @@ Return source component to original reviewer; task remains assigned/incomplete.
 
 PASS exact837f819/returna86c299, P1/P2CLOSED. Independent78focused inclbothoriginal
 regressions/realqueuedpartialresponse pass;95Git/wheel/sdist runtimebytes exact,
-changedsourceRuffpass. [Correction/raw](../../../../probes/TASK-027/product-review/review.md).
+changedsourceRuffpass. [Correction/raw](../../../probes/TASK-027/product-review/review.md).
 Allresponse/notification outputpoison underexistinglock; conservative documented
 flagfirst/UUIDprefix optin refusesprompt/--/values. No nativecompat/wholeacceptance.
 OptionalCoreautoflag deferred/legacyargvfallback retained; noresolverclone needed.
@@ -313,7 +313,7 @@ Claude/native/model execution.
 
 Sourceconfirms ordinarySessionEnd hooksnoop/MCPcloseonly: directautomaticreceipt
 cleanup NOTimplemented. Pinnedteardown snippets do notproveouterhook ordering;
-no speculativepairing/store/daemon. [Minimumobservation](../../../../probes/TASK-027/direct-shutdown-observation-assessment.md).
+no speculativepairing/store/daemon. [Minimumobservation](../../../probes/TASK-027/direct-shutdown-observation-assessment.md).
 Recommendexactpreflight for1explicitordinaryTUI/1channelMAINfixedreply, current
 busyrefusal/no secondreply, actualisMeta persistence andhook/MCP/parentexit ordering.
 0workersinitially; manualfixturecleanup neverautomaticfinalizeracceptance.
@@ -337,14 +337,14 @@ review precede separate manager single execution scope. Preparation only.
 
 Exactpinstatic chainverified: DevChannelsDialog244061650 -> sharedor230615045
 confirmfirst/defaultfocused, cancelFirstfalse -> ordinaryindexedSelect numeric1
-executeslocaldevelopmentconfirm/2Exit. [Mapping/reprooffsets](../../../../probes/TASK-027/dev-dialog-key-assessment.md).
+executeslocaldevelopmentconfirm/2Exit. [Mapping/reprooffsets](../../../probes/TASK-027/dev-dialog-key-assessment.md).
 Do not reuseMCP3choiceUpUp. Driverrequiresfreshactualwarning+exactindexedlabels,
 then1once+observedtransition; unknownrender noinput/retry. AlternateRenderer not
 verified. Sourceonly/unstartedcontainers/native0, no nativeconsentexecution scope.
 
 ### Exact observational preflight prepared — developer/1, 2026-11-30
 
-[Preflight/bounds/evidence](../../../../probes/TASK-027/observation-preflight.md),
+[Preflight/bounds/evidence](../../../probes/TASK-027/observation-preflight.md),
 manifest SHA256 d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff.
 Accepted837f819 wheel/95runtime files;1ordinary explicit-opt-in PTY TUI,
 1MAIN/atmost1knownTITLE/0workers/timers, normal TLS bootstrap and normal consent.
@@ -359,7 +359,7 @@ scope. No actual eligibility/delivery/isMeta/ordering/cleanup acceptance claimed
 
 PASS a95f685 for bounded observation only: manifest
 `d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff`.
-[Review/independent evidence](../../../../probes/TASK-027/observation-review/review.md):
+[Review/independent evidence](../../../probes/TASK-027/observation-review/review.md):
 19synthetic tests pass;16inputs and95Git/wheel runtime hashes verified.
 Reviewer native/model0. OneordinaryPTY/1MAIN/atmost1knownTITLE/0workers/timers;
 normalTLS/consent, bounded partial export/removal. Separate manager execution
@@ -387,7 +387,7 @@ Capsule PermissionError13 occurs during fixture context entry: server remains
 None (no http_counts), before run_audited_client/controller. No trace/controller/
 HTTP events exist. Thus native launches0/model requests0; outer attempts1 counts
 capsule invocation, not a native launch. Export0 and docker rm force0 verified.
-[Bundle hashes/stage evidence](../../../../probes/TASK-027/observation-review/failed-setup.json).
+[Bundle hashes/stage evidence](../../../probes/TASK-027/observation-review/failed-setup.json).
 Exact failing syscall is not recorded; copied TLS ownership is a diagnosis
 candidate, not an established cause. No delivery/history/ordering acceptance.
 Manager single-run scope is consumed. Minimum fixture correction and negative
@@ -395,7 +395,7 @@ Python-only reproduction need exact review before any new execution scope.
 
 ### Failed setup diagnosis and corrected preflight — developer/1
 
-[Original failure/minimal TLS correction/evidence](../../../../probes/TASK-027/observation-tls-fix-results.md).
+[Original failure/minimal TLS correction/evidence](../../../probes/TASK-027/observation-tls-fix-results.md).
 First capsule invocation exported/removed,Native0/model0 per original review;
 scope consumed. Python-only exact-image negative reproduces copied hostUID501
 0700 TLS directory denial under droppedDAC. Actual corrected launcher helper
@@ -409,7 +409,7 @@ fresh result destination. No retry/actual delivery or cleanup acceptance.
 ### Corrected TLS transfer preflight — reviewer/1
 
 PASS exact97bbc06/manifest98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e.
-[Independent review/reproduction](../../../../probes/TASK-027/observation-review/tls-fix-review.md):
+[Independent review/reproduction](../../../probes/TASK-027/observation-review/tls-fix-review.md):
 19synthetic pass; Python-only exact-image old copy fails/new actualhelper
 SSLload succeeds with UID0/private0700/0600; container removed/Native0.
 17inputs/unchanged wheel95runtime hashes and original failedbundle preserved.
@@ -431,7 +431,7 @@ original reviewer verifies actual results.
 
 ### Isolated controller import correction — developer/1
 
-[Preserved r1 failure/minimal fix/evidence](../../../../probes/TASK-027/observation-import-fix-results.md).
+[Preserved r1 failure/minimal fix/evidence](../../../probes/TASK-027/observation-import-fix-results.md).
 TLS/audit passed; controller -I import tests failed before Scenario/NativePTY.
 AllHTTP0/Native0/model0/export0/removed; r1scope consumed. Trace has Python exec
 plus oneclone/failed file-utility probes, not nofork evidence. Explicitcopiedworks
@@ -444,7 +444,7 @@ or actual delivery/finalization/task acceptance. RootLICENSE/AGENTS preserved.
 
 ### r1 controller import failure — reviewer/1
 
-[Independent stage/bundle hashes](../../../../probes/TASK-027/observation-review/failed-import.json):
+[Independent stage/bundle hashes](../../../probes/TASK-027/observation-review/failed-import.json):
 controller.stderr proves observation_fixture import fails on tests.support under
 -I before Scenario/nativePTY. Trace shows Python and one cloned file-utility
 lookup (four ENOENT exec attempts), no native executable. HTTPall0, native/model0.
@@ -458,7 +458,7 @@ exact review before any NEW manager scope.
 ### Isolated support import corrected preflight — reviewer/1
 
 PASS exact332ca91/manifest12ec5c0a6f2f887316b00814776fed62d16451ffc384de3368d115462bdaf4d4.
-[Independent review/regression](../../../../probes/TASK-027/observation-review/import-fix-review.md):
+[Independent review/regression](../../../probes/TASK-027/observation-review/import-fix-review.md):
 20synthetic pass; actual -I non-main import fails old/passes corrected without
 Native.17inputs/unchanged wheel95runtime verified; both failedbundle hashes
 preserved. Executor20Linux/audit/removal evidence inspected. ReviewerNative0.
@@ -479,7 +479,7 @@ direct cleanup/task/capability acceptance is not implied.
 
 ### r2 native startup observation — developer/1
 
-[Actual partial result/source-only diagnosis](../../../../probes/TASK-027/observation-r2-results.md).
+[Actual partial result/source-only diagnosis](../../../probes/TASK-027/observation-r2-results.md).
 Authorized r2 launched pinnedNative1, then unexpectedGET fixture refusal before
 consent/actions/CoreCLI; expectedHTTPall0/model0. API404 +two rejectedlocalproxy
 CONNECTs preserved, noforward. UnknownGETpath notrecorded/cannotassert actualroute.
@@ -492,7 +492,7 @@ manager scope required. Prior failedbundles/product837/wheel80d3 untouched.
 
 ### r2 native bootstrap failure assessment — reviewer/1
 
-[Independent stage/cleanup/bundle hashes](../../../../probes/TASK-027/observation-review/failed-bootstrap.json):
+[Independent stage/cleanup/bundle hashes](../../../probes/TASK-027/observation-review/failed-bootstrap.json):
 one actual Claude exec verified; actions/CoreCLI/history empty; expectedHTTPall0,
 MAIN/TITLE0. Fixture unexpected_get lacks path. Terminal404 does notidentify
 endpoint. ProxyCONNECTs locally503/notforwarded. Controller forcedcleanuptrue;
@@ -517,7 +517,7 @@ any separate single execution scope. No Claude/model/product changes authorized.
 
 ### Normal connectivity corrected preflight — developer/1
 
-[Exact source/matrix/checks](../../../../probes/TASK-027/observation-health-preflight-results.md).
+[Exact source/matrix/checks](../../../probes/TASK-027/observation-health-preflight-results.md).
 Pin prod/defaultcn verified: API/api/hello and platform.claude.com/v1/oauth/hello
 normalGET200, max1each. Probe-only exacthost/path matrix/privateDNS/twoSANnormal
 TLS; unknownstillreject, bounded4method/pathdiagnostics/noquery-auth-body.27Mac+
@@ -531,7 +531,7 @@ GETpath remainsunknown; no inference of eligibility/delivery or cleanupacceptanc
 
 Independent unstarted exactpin244101600 verifies parallel normalGET APIorigin
 /api/hello +TOKENorigin/v1/oauth/hello,10s/status200/bodycancelled.
-[Assessment/static evidence](../../../../probes/TASK-027/observation-review/connectivity-assessment.md).
+[Assessment/static evidence](../../../probes/TASK-027/observation-review/connectivity-assessment.md).
 Minimum twoexact-host/path empty200 mocks/1each preparation is source-supported,
 with privateDNS/SAN normalTLS and wrongroute/host/budget refusal. r2actualGETpath
 remainsunknown. Verify exactorigin selection in correctedmatrix; no wildcard/
@@ -542,7 +542,7 @@ Exactreview/refreeze then NEW manager scope; Native0 during assessment.
 
 Exacte176c0a/manifestac8ef33d:27independent fakes pass;17inputs/wheel/threeoldbundle
 hashes verified. Production origins independently confirmed from unstartedpin.
-[Review/P1counterexample](../../../../probes/TASK-027/observation-review/health-preflight-review.md):
+[Review/P1counterexample](../../../probes/TASK-027/observation-review/health-preflight-review.md):
 verifiedTLS HEAD / on platform.claude.com returns200 without rejection because
 legacyHEAD lacksHostcheck, contrary authorigin singleGET matrix. Add APIHost
 check + wronghostHEAD refusal regression/refreeze; return original reviewer.
@@ -551,7 +551,7 @@ stands; knownfinalizer/task/capability acceptance remains open.
 
 ### Health preflight P1 correction — developer/1
 
-[Fix/regressions/frozen evidence](../../../../probes/TASK-027/observation-health-host-fix-results.md).
+[Fix/regressions/frozen evidence](../../../probes/TASK-027/observation-health-host-fix-results.md).
 LegacyHEAD now requiresAPIHost; verifiedTLS regressions APIHEAD200/head1 and
 AUTHHEAD404/head0/unexpectedflag.29Mac+29exact-imageLinux fakes/Ruff pass,
 Native0/containersremoved. No route/budget/productchange; priorbundles unchanged.
@@ -562,7 +562,7 @@ Knownfinalizer absent/TASK027 stillassignedincomplete.
 ### Health-host correction exact preflight — reviewer/1
 
 PASS exactcb0a90d/manifestcf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a.
-P1CLOSED. [Review](../../../../probes/TASK-027/observation-review/health-host-fix-review.md):
+P1CLOSED. [Review](../../../probes/TASK-027/observation-review/health-host-fix-review.md):
 29independent synthetic pass including original verifiedTLS wronghostHEAD;
 17inputs/unchanged wheel95runtime and all3failedbundle hashes verified.
 Executor29Linux/removal/Ruff inspected; ReviewerNative/model0.
@@ -584,7 +584,7 @@ capability incompleteness are unchanged.
 
 ### r3 actual connectivity and event-route refusal — developer/1
 
-[Actual partial result](../../../../probes/TASK-027/observation-r3-results.md).
+[Actual partial result](../../../probes/TASK-027/observation-r3-results.md).
 OnepinnedNative; bothnormalGEThealth1 succeed, confirm-theme1. Then actualbounded
 POST /api/event_logging/v2/batch404 ->fixturefailstop. Eval/policy/head/MAIN/TITLE0,
 CoreCLI/history0; no channelpayload/modelresponse. Export0/removed/forcedprivate
@@ -595,7 +595,7 @@ and exactpreflight/newmanager scope required for further Native.
 
 ### Source-only event acknowledgement proposal — developer/1
 
-[Source chain/minimum bounded proposal](../../../../probes/TASK-027/observation-event-proposal.md).
+[Source chain/minimum bounded proposal](../../../probes/TASK-027/observation-event-proposal.md).
 Pin209050500/209062700/209066700 proves defaultAPIeventpath/axiosPOSTsuccess/
 optionalaccepted_count fallback; fixed200{} supported withoutingestschema.
 Proposed exactAPIhost/path max16localacks/Content-Length1..1MiB/read-discard,
@@ -605,7 +605,7 @@ Native0/unstartedcontainersremoved. No furtherNative authorization or retry.
 
 ### r3 actual partial observation — reviewer/1
 
-[Independent evidence/cleanup/hashes](../../../../probes/TASK-027/observation-review/failed-telemetry.json):
+[Independent evidence/cleanup/hashes](../../../probes/TASK-027/observation-review/failed-telemetry.json):
 actualClaudeexec1; both exacthealthGETs1; one confirm-theme action/screenhash
 verified; CoreCLI/history0 and MAIN/TITLE0. Exact recorded POST
 /api/event_logging/v2/batch gets404 unexpected_post, then existingfailstop.
@@ -617,7 +617,7 @@ Exactreview/refreeze/NEWmanager scope before furtherNative.
 
 ### Normal telemetry acknowledgement preparation — reviewer/1
 
-[Independent unstartedpin assessment](../../../../probes/TASK-027/observation-review/telemetry-assessment.md):
+[Independent unstartedpin assessment](../../../probes/TASK-027/observation-review/telemetry-assessment.md):
 exporter exactPOST normalAPI/api/event_logging/v2/batch; success ack absent
 accepted_count defaults submittedcount, so fixed200{} adequate. No client
 telemetrydisable/authbypass/fullschema needed. Existingbody/readbounds, small
@@ -637,7 +637,7 @@ precede any new single execution scope. No native/model/product change authorize
 
 ### Bounded event acknowledgement preflight — developer/1
 
-[Source/exact matrix/checks](../../../../probes/TASK-027/observation-event-preflight-results.md).
+[Source/exact matrix/checks](../../../probes/TASK-027/observation-event-preflight-results.md).
 Manager preparation scope implemented: exactAPIhost/event POST <=16fixed200{},
 positiveContent-Length<=1MiB/complete read-discard/no body-auth-queryretention.
 No schema/forward/trafficdisable; unknown/modelroutes unchanged.37Mac+37exactimage
@@ -649,7 +649,7 @@ manager ONEscope/fresh r4; no Native retry or finalizer/task/capability acceptan
 ### Bounded event acknowledgement exact preflight — reviewer/1
 
 PASS exact82abc54/manifestce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75.
-[Independent review](../../../../probes/TASK-027/observation-review/event-preflight-review.md):
+[Independent review](../../../probes/TASK-027/observation-review/event-preflight-review.md):
 37synthetic pass;17inputs/unchanged wheel95runtime/all4oldbundles verified.
 ExactAPIhost/eventPOST max16fixed200{}, boundedread/discard/negativehost-query-
 method-length-budget checks. Executor37Linux/removal/Ruff read; reviewerNative0.
@@ -671,7 +671,7 @@ review; known finalizer absence/task/capability incompleteness remain unchanged.
 
 ### r4 actual onboarding timeout — reviewer/1
 
-[Independent partial/candidate assessment](../../../../probes/TASK-027/observation-review/onboarding-assessment.md):
+[Independent partial/candidate assessment](../../../probes/TASK-027/observation-review/onboarding-assessment.md):
 Native1/health1each/eventack1/norejections; themeonlyaction, Core/model/history0.
 Rawterminal reached dummyAPIkey prompt/No selected; no key/dev/MCPaction.
 SIGKILLnative death/export0/rmforce0 verified; scopeconsumed. Savedthemeframe
@@ -682,8 +682,8 @@ Exactreview/refreeze/NEWscope before anotherNative; finalizer/task stillopen.
 
 ### Renderer-only correction and qualified replay — developer/1
 
-[r4 actual partial](../../../../probes/TASK-027/observation-r4-results.md),
-[minimum fix/replay/checks](../../../../probes/TASK-027/observation-renderer-preflight-results.md).
+[r4 actual partial](../../../probes/TASK-027/observation-r4-results.md),
+[minimum fix/replay/checks](../../../probes/TASK-027/observation-renderer-preflight-results.md).
 Per manager renderer-only preparation scope, ECHO/ECHONL cleared only on catpane
 TTY before NativePTY; final stable/error frame now retained beforecleanup.
 Accepted012 normalUp/Enter keyflow unchanged/freshstate required. Fourrecorded
@@ -698,7 +698,7 @@ eligibility/delivery/history/finalizer/task acceptance.
 ### Renderer-only exact preflight — reviewer/1
 
 PASS exact356c507/manifest69cb590f78b0d748c7441916db9e7ddd54f721c0249b632557071c61964f0b3f.
-[Independent review/replays](../../../../probes/TASK-027/observation-review/renderer-preflight-review.md):
+[Independent review/replays](../../../probes/TASK-027/observation-review/renderer-preflight-review.md):
 38synthetic pass; actualchunkdriver echoon loseskeyquestion/echooff preserves
 question/No, renderers removed/Native0. Controlleddefect reproduced, notunique
 livecause.20inputs/unchanged wheel95runtime/all5oldbundles verified.
@@ -720,7 +720,7 @@ original review; no finalizer/task/capability acceptance is implied.
 
 ### r5 normal consent and settings-route refusal — developer/1
 
-[Actual partial evidence](../../../../probes/TASK-027/observation-r5-results.md).
+[Actual partial evidence](../../../probes/TASK-027/observation-r5-results.md).
 PinnedNative1/ninefreshnormalactions includingTHISMCP/numeric1developmentONCE;
 health1each/policy1/eval1. Then actualGET/api/claude_code/settings404 failstop
 while waitingdevtransition; CoreCLI/history/MAIN/TITLE0. Lastframeblankstable,
@@ -731,7 +731,7 @@ policygrant/Coreautoflag work or eligibility/delivery/finalizer acceptance.
 
 ### r5 actual normal consent inputs/settings rejection — reviewer/1
 
-[Independent stage/screens/cleanup/hashes](../../../../probes/TASK-027/observation-review/failed-settings.json):
+[Independent stage/screens/cleanup/hashes](../../../probes/TASK-027/observation-review/failed-settings.json):
 Native1; all9freshaction screenhashes verified. DummykeyYes/generatedworkspace
 trust/MCPTHIS-only selected beforeconfirmation; devwarning exact1local/2Exit
 input1ONCE. Rejection interrupts wait(transitioned): no completeddevtransition/
@@ -756,7 +756,7 @@ or product change is authorized by preparation.
 
 ### Normal absent-settings/adjacent startup source assessment — reviewer/1
 
-[Independent unstartedpin assessment](../../../../probes/TASK-027/observation-review/settings-assessment.md):
+[Independent unstartedpin assessment](../../../probes/TASK-027/observation-review/settings-assessment.md):
 settingsGET204/404 explicitlysuccess emptysettings/none_configured; knownexact
 API404{} counter avoids unexpectedmarker with no grant/cache/schema. Success
 returns without errorretry; prefetch/background exists, finitecap is fixture
@@ -767,7 +767,7 @@ fixture exactreview/refreeze/NEWscope beforeNative; allactualacceptance stillope
 
 ### Adjacent ordinary metrics caller/guard assessment — reviewer/1
 
-[Independent source assessment](../../../../probes/TASK-027/observation-review/metrics-assessment.md):
+[Independent source assessment](../../../probes/TASK-027/observation-review/metrics-assessment.md):
 Mn->Ve->Ut/Te; native telemetry/customer gates retained; periodic interval
 >=300000ms beyond180scase, shutdownflush possible. Metrics-enabledGET requires
 Boolean; true allows normal metricsPOST whose axiossuccess needs no bodyshape.
@@ -798,7 +798,7 @@ Native0; no matriximplementation/execution scope.
 
 ### Coherent bootstrap exact preflight — developer/1
 
-[Source/matrix/checks](../../../../probes/TASK-027/observation-bootstrap-preflight-results.md).
+[Source/matrix/checks](../../../probes/TASK-027/observation-bootstrap-preflight-results.md).
 Manager preparation scope: normalAPIsettings404 knownnegative cap1/hourpoll,
 optionalmetricsBooleantrueGET0..1/opaquePOST200{}0..2 perguardednativeinitializer.
 No settingsgrant/cache/flags/optout/accountchange; metricsnotobservedr5. Opaque
@@ -811,7 +811,7 @@ completeddevtransition/eligibility/delivery/history/finalizer/task acceptance.
 ### Coherent bootstrap exact preflight — reviewer/1
 
 PASS exact739f9bb/manifestbe6d30b9316fae79be7aee18b38931c398a1dc8ca1765bbb07fa305f43f22d5d.
-[Independent review](../../../../probes/TASK-027/observation-review/bootstrap-preflight-review.md):
+[Independent review](../../../probes/TASK-027/observation-review/bootstrap-preflight-review.md):
 55synthetic pass;20inputs/unchanged wheel95runtime/all6oldbundles verified.
 Knownsettings404cap1/hourpoll independentlyconfirmed; optionalmetricsGET0..1
 Booleantrue/POST0..2 normalack/sourceguards retained. Executor55Linux/removal/
@@ -833,7 +833,7 @@ absence and task/capability incompleteness remain unchanged.
 
 ### r6 settings success and three startup refusals — developer/1
 
-[Actual partial result](../../../../probes/TASK-027/observation-r6-results.md).
+[Actual partial result](../../../probes/TASK-027/observation-r6-results.md).
 Native1/same9normalactions; health1each/eval1/policy2/settings_absent1. ActualGET
 bootstrap/penguin/MCPregistry404 failstop. Lastmainprompt policywaiting/messages
 dropped; notready/devtransition interrupted. CoreCLI/history/MAIN/TITLE0.
@@ -844,7 +844,7 @@ realaccount/internalflag/cachepatch. Exactreview beforematrix/newNative scope.
 
 ### r6 actual adjacent bootstrap refusal — reviewer/1
 
-[Independent stage/screens/cleanup/hashes](../../../../probes/TASK-027/observation-review/failed-adjacent-bootstrap.json):
+[Independent stage/screens/cleanup/hashes](../../../probes/TASK-027/observation-review/failed-adjacent-bootstrap.json):
 NativeTUI1/9action screenhashes verified; settings1/health1each/eval1/policy2;
 CoreCLI/history/MAIN-TITLE/metrics0. Three recordedGET404s: bootstrap, penguinmode,
 MCPregistry exactpaths in report. Lastframe mainprompt says channels waiting
@@ -859,7 +859,7 @@ fixtures, not realaccount grants; no internalflag/cache patch/newNative.
 
 ### Three normal startup paths/current policy assessment — reviewer/1
 
-[Independent unstartedpin assessment](../../../../probes/TASK-027/observation-review/r6-startup-assessment.md):
+[Independent unstartedpin assessment](../../../probes/TASK-027/observation-review/r6-startup-assessment.md):
 bootstrap optionalfieldsschema admits200{}; fastmode consumer Booleanenabled/
 optionalreason; registry200emptyservers/no nextcursor terminatesonepage, with
 source-definedqueries. Prepare threeboundednormalmocks together/no fullAPI.
@@ -871,7 +871,7 @@ Native; Native0sourceassessment/noactualcapability or deliveryacceptance.
 
 ### r6 three-route source proposal — developer/1
 
-[Bounded proposal/policy contract](../../../../probes/TASK-027/observation-r6-bootstrap-proposal.md).
+[Bounded proposal/policy contract](../../../probes/TASK-027/observation-r6-bootstrap-proposal.md).
 ExistingALLOW matchesxe/mJt Booleanpolicy contract; retainbody/cache/guards.
 Sourcebootstrap emptycatalog/entrypoint-model query cap2, fastmode Booleanfalse/
 preference cap7/30swindow, registryemptyonepage/sourcequery cap1 proposed. Actual
@@ -918,7 +918,7 @@ No Native/matrixexecution scope.
 
 ### Three-route exact preflight — developer/1
 
-[Source/matrix/checks](../../../../probes/TASK-027/observation-adjacent-preflight-results.md).
+[Source/matrix/checks](../../../probes/TASK-027/observation-adjacent-preflight-results.md).
 Manager preparation: APIbootstrap<=2emptyadditionalmodels/fixedmodel+optional
 boundedentrypoint/no dupunknownkeys; penguin<=7false/preference/30swindow;
 registry<=1emptyfirstpage/exactnativequery. Acceptedrecordsstripquery; strict
@@ -932,7 +932,7 @@ finalizer/task acceptance. OneTUIlaunch doesnotclaim soleNativebinaryexec.
 ### Three startup GET exact preflight — reviewer/1
 
 PASS exact6a41759/manifestcc6514605b117a1fb5863a838daa81eda7a9e91c5893b394f6e7a82b89738440.
-[Independent review](../../../../probes/TASK-027/observation-review/adjacent-preflight-review.md):
+[Independent review](../../../probes/TASK-027/observation-review/adjacent-preflight-review.md):
 72synthetic pass;20inputs/unchanged wheel95runtime/all7oldbundles verified.
 Bounded3exactAPIroutes/sourcequeries/optionalentrypoint/redactedrecordspaths;
 policy/controller/launcher/modeloracle unchanged. Executor72Linux/removal/Ruff
@@ -954,7 +954,7 @@ readiness, finalizer, task or capability acceptance is implied.
 
 ### r7 bounded observation complete — developer/1
 
-[Actual results/history defect/shutdown order](../../../../probes/TASK-027/observation-r7-results.md).
+[Actual results/history defect/shutdown order](../../../probes/TASK-027/observation-r7-results.md).
 OneordinaryTUI verifiesnativeowner/child/noTMUX; Coreidle/exactpayloadUNCERTAIN5
 thenMAIN1; busyDEFERRED3/no secondMAIN; fixedreply/idle/normalexit0. TITLE0,
 allmockbounds/no rejections/export0/removed/forcedcleanupfalse. Native USERisMeta
@@ -968,7 +968,7 @@ originalassessment before productfix or newNative. Task staysassigned/incomplete
 
 ### r7 qualified actual review and correction proposal — reviewer/1
 
-[Independent review/evidence/necessity](../../../../probes/TASK-027/observation-review/r7-review.md):
+[Independent review/evidence/necessity](../../../probes/TASK-027/observation-review/r7-review.md):
 ordinaryTUI exactpayload/from UNCERTAIN5->MAIN1/busyDEFERRED3/no2nd/idle/normalexit0
 verified, noforcedcleanup/export0/rm0. Qualifieddelivery only, nottask/capscomplete.
 P1actualhistory: USERisMeta:true realchanneltext omitted, canonicalassistant1;
@@ -1000,7 +1000,7 @@ precede any additional native execution/capability claim.
 Source `6943df3`: observed295channel USER literal/graph-v3 with strict affected
 old-prefix refusal, verified actual Native-parent/existing owner/context receipt
 pairing and captured Environment finalization after MCP child death.
-[Changes, qualifications, checks, artifact hashes and reproduction](../../../../probes/TASK-027/repair-results.md).
+[Changes, qualifications, checks, artifact hashes and reproduction](../../../probes/TASK-027/repair-results.md).
 2761Mac+2761Linux portable pass/9native excluded; truebranches85.23936%/85.37234%;
 Ruff243/build/requirements/29distribution/292cleanwheel/95exactGit-wheel-sdist.
 No Native/model/newcaps/deps/commonAPI/store/daemon. Fullactualnativegraph not
@@ -1012,7 +1012,7 @@ Task staysassigned/incomplete/TASK018open/ownerLICENSE-AGENTS untouched.
 ### History/direct End source component review — reviewer/1
 
 PASS product6943df3/evidence34ef4cc SOURCE ONLY.
-[Independent review/checks](../../../../probes/TASK-027/observation-review/repair-source-review.md):
+[Independent review/checks](../../../probes/TASK-027/observation-review/repair-source-review.md):
 212focused pass incloriginalreducedr7regression/realworkers-with-fakeNativefacts;
 fullRuffpass/95Git-wheel-sdist parity newwheel6d642156. P1capturedshape codec
 closed; v3/oldprefixsafeconflict, parent-existingrecord Receipt/finalize/captured
@@ -1045,7 +1045,7 @@ Source-supportedpreparationonly, no extraMAIN/Native scope; see repair-source-re
 
 ### Corrected graph/direct End exact preparation — developer/1
 
-[Concrete minimum scenario, evidence, controls and limits](../../../../probes/TASK-027/observation-repair-preflight-results.md).
+[Concrete minimum scenario, evidence, controls and limits](../../../probes/TASK-027/observation-repair-preflight-results.md).
 Manifest `d32da32f431a5c7a48394c7a6b0d4e8079cab7765300b175e088c906781f9f1e`, source6943df3/wheel6d642156/95runtime/20inputs.
 92Mac+92exactLinuxPythonfakes/Ruffpass/Native0/allremoved/eightpriorbundles137files
 unchanged. OneheldMAIN userbaseline->unsyncedassistant End append BEFOREmanualsync;
@@ -1057,7 +1057,7 @@ Nativeauthorization/taskcompletion/capschange/rootLICENSE-AGENTS modification.
 ### Corrected graph/direct End exact preflight — reviewer/1
 
 PASS exactecd2454/manifestd32da32f431a5c7a48394c7a6b0d4e8079cab7765300b175e088c906781f9f1e.
-[Independent review/freeze](../../../../probes/TASK-027/observation-review/repair-preflight-review.md):
+[Independent review/freeze](../../../probes/TASK-027/observation-review/repair-preflight-review.md):
 92synthetic pass;20inputs/accepted6943df3-wheel6d642156/95runtime/all8oldbundles
 137files verified. SingleheldMAIN USERbaseline->unsyncedassistant->End automatic
 append/originaltimerdeath asserted BEFOREmanualnoop; allrowgraph/redactedtext,
@@ -1093,7 +1093,7 @@ rerun or task/capsacceptance. Full22rowgraph retained including intermediarypare
 
 ### r8 qualified actual proof and separate offline analysis — developer/1
 
-[Original failure, exact actual facts and reproduction](../../../../probes/TASK-027/observation-r8-results.md).
+[Original failure, exact actual facts and reproduction](../../../probes/TASK-027/observation-r8-results.md).
 OriginalcapsuleFAILED/driver1 unchanged: splitNativezeroexit missedbyfrozenparser.
 Separateofflineanalysis3tests/Ruffpass/Native0; rawchild141death<hook216exec /
 SIGTERMoriginaltimer188 /exit0 /Nativewait0 <parent61splitexit0; hook0.731798s<3s.
@@ -1106,7 +1106,7 @@ fulltask/capsacceptance or current-spec/product changes. TASK027assigned/incompl
 
 ### r8 independent qualified actual review — reviewer/1
 
-[Review/offline verifier/raw hashes](../../../../probes/TASK-027/observation-review/r8-review.md):
+[Review/offline verifier/raw hashes](../../../probes/TASK-027/observation-review/r8-review.md):
 QUALIFIEDfunctionalPASS correctedactualgraph USER5->4attachmentparents->assistant10;
 automatic USER1->USER+assistant2/cursor10->20 BEFOREmanualsync; manual0/nochange.
 Actualmanagedhook216 killsoriginaltimer188; MCP141SIGTERMdeath<hookexec/exit0
@@ -1136,7 +1136,7 @@ replay merely for promotion. TASK-018/routes/release remain separate.
 ### r8 offline qualification review — reviewer/1
 
 PASS exact40e5c3b offlineanalysis/evidence.
-[Review](../../../../probes/TASK-027/observation-review/r8-offline-parser-review.md):
+[Review](../../../probes/TASK-027/observation-review/r8-offline-parser-review.md):
 3independenttests pass inclactualfrozenparserfailure/splitresume negatives;
 31originalr8filehashes unchanged; analysisJSON matchesfunction. RawNativewait4
 managed216status0 at.843819 independentlyconfirmed. Priorqualifiedactual
@@ -1145,7 +1145,7 @@ No Native rerun/productfix requiredforparser; finaltask/caps audit separate.
 
 ### Maintained native case-map assessment — reviewer/1
 
-[Assessment](../../../../probes/TASK-027/observation-review/acceptance-map-assessment.md):
+[Assessment](../../../probes/TASK-027/observation-review/acceptance-map-assessment.md):
 After exactpromotionreview, native_delivery maymaptest_channels_existing_tui.
 DEFERREDrefusal isnotbusy_queue; selectedauxpath isnotnestedlaunch. Leaveboth
 missing/wholeadaptergatefailing/TASK018+routesopen; no CASESwaiver/newgateAPI.
@@ -1180,7 +1180,7 @@ Linuxverification; noNativepromotionexecution/taskcompletion/releaseclaim yet.
 
 FinalMac2853+Linux2853portable/10excluded/29distribution/388wheel verified,
 but finalaudit confirmed reader-only ordinaryv2->v3 compatibility fails realCore
-unchanged-format lineage guard. [Counterexample/proposal](../../../../probes/TASK-027/final-v2-cursor-findings.md).
+unchanged-format lineage guard. [Counterexample/proposal](../../../probes/TASK-027/final-v2-cursor-findings.md).
 OnePython-only actualCore reproduction preservescanonical/nativebytes; noNative.
 Do not submit fulltask/docs compatibilityclaim yet. Needmanager/originalreviewer
 minimumClaude-only legacyboundary decision; no common guard/API relaxation or
@@ -1188,7 +1188,7 @@ historyrewrite inferred. Acceptedfreshv3/r7/r8/ownedfallback proof unaffected.
 
 ### Final source checkpoint interim review — reviewer/1
 
-[Interim review/checks](../../../../probes/TASK-027/observation-review/promotion-interim-review.md):
+[Interim review/checks](../../../probes/TASK-027/observation-review/promotion-interim-review.md):
 7bbc4be+9e87771 no sourceblocker found. Independent2853portable/10nativeexcluded
 pass; corrected4importcases/fullRuff/format251/nativecollectiononly1 pass;
 95finalGit-wheel-sdist byteparity. Existingr7/r8 qualifiedproof notrerun.
@@ -1197,7 +1197,7 @@ Completefinalsubmission/map audit pending; no whole-task acceptance yet.
 
 ### Real Core legacy cursor compatibility reopened — reviewer/1
 
-[Independent assessment/ambiguity experiment](../../../../probes/TASK-027/observation-review/v2-core-assessment.md):
+[Independent assessment/ambiguity experiment](../../../probes/TASK-027/observation-review/v2-core-assessment.md):
 realCoretest reproduces ordinaryv2->v3 lineageconflict; earlier decoder-only
 compatibilityPASS isreopened (other694/r8proofs stand). Native/canonicalunchanged.
 Samecompletev2cursor fields canrepresent oldomittedUSER vs newincludedUSER, so
@@ -1232,7 +1232,7 @@ No ownerpermissionquestion/Native/commonchange; v2-core-assessment.md updated.
 
 Componentc3c6a4c preservesordinaryv2format/no-op/append/repeat; selectedchannel
 history conflicts BEFOREpublication, inactive/offgraphmetadata isnotblanketbanned.
-[Exactbehavior/tests/hashes/remainingownerboundary](../../../../probes/TASK-027/v2-repair-results.md).
+[Exactbehavior/tests/hashes/remainingownerboundary](../../../probes/TASK-027/v2-repair-results.md).
 111focused/2856Mac+2856Linux/10excluded/Ruff251/requirements/build/29distribution/
 391cleanwheel/95Git-wheel-sdist pass; truebranches85.24590%/85.37882%. Native0;
 freshv3r8proof unchanged/no CommonAPI/guard/store/marker/migration/depchange.
@@ -1244,7 +1244,7 @@ AGENTS and original9Nativebundles preserved; TASK018/routes/release separate.
 ### Private v2 correction returned — reviewer/1
 
 RETURN c3c6a4c/3b20260 P1savedprefix interpretedwithv3candidate rules.
-[Review/reproducer](../../../../probes/TASK-027/observation-review/v2-repair-review.md):
+[Review/reproducer](../../../probes/TASK-027/observation-review/v2-repair-review.md):
 128focused/Ruff251/artifact95parity pass, but realoldv2 Corecontrol passes while
 newreader fails unchangedordinarybranch with offgraphmeta alreadyincheckpoint
 thenexplicitlastprompt appended. No activechannel or datarewind; previous=_all
@@ -1256,7 +1256,7 @@ No Common/marker/store/Native changes. Wholelegacyownerreconciliation stillopen.
 
 Source9878de3 correctsc3 saved-prefix selection return. Historicalv2 modeapplies
 current+saved+recursive stableprefix; selectedchannel/physical/branch/commonformat
-guards remain. [Exactfix/repro/QA/hashes/remainingownerdecision](../../../../probes/TASK-027/v2-prefix-results.md).
+guards remain. [Exactfix/repro/QA/hashes/remainingownerdecision](../../../probes/TASK-027/v2-prefix-results.md).
 115focused inclbothoriginalactual837/currentCore controlpass;2858Mac+2858Linux/
 10excluded/Ruff251/build/requirements/29distribution/393cleanwheel/95Git-wheel-sdist.
 Native0/newstate-API-marker-store-migration-deps0; freshv3actualr8 unaffected.
@@ -1267,7 +1267,7 @@ taskdone orCommonmigration inferred; rootLICENSE-AGENTS/9Nativebundles preserved
 ### Historical-v2 correction component accepted — reviewer/1
 
 PASS source9878de3/evidencea9a0a69 closes saved-prefix selection P1.
-[Independent review](../../../../probes/TASK-027/observation-review/v2-prefix-review.md):
+[Independent review](../../../probes/TASK-027/observation-review/v2-prefix-review.md):
 198focused inclactual837/currentCore control, oldnoop/laterleaf/repeat/recursive
 prefix pass; Ruff251 and95Git-wheel-sdist byteparity pass. Privatev2selection
 propagates current/saved/recursive; selectedchannel/commonformat/physical/branch
@@ -1311,7 +1311,7 @@ or native replay is required solely for this clarification.
 Owner explicitly removesdevelopmentv2->v3migration requirement (unreleased/no
 userhistory); blocker resolved/currentFEATURE008 updated bymanager. Reviewed
 source9878de3/artifacts9807c1da/evidencea9a0a69/componentPASSa7c7816 unchanged.
-[Seven-criterion final evidence map and scope](../../../../probes/TASK-027/final-acceptance-map.md).
+[Seven-criterion final evidence map and scope](../../../probes/TASK-027/final-acceptance-map.md).
 2858Mac+2858Linux/10excluded/truebranches85.24590-85.37882/Ruff251/requirements/
 build/29distribution/393cleanwheel/95Git-wheel-sdist verified; alloriginalqualified
 r7/r8/failedcapsule/corrections preserved. No runtimechange/repeatedcohort/Native
