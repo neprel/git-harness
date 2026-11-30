@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT initialized phase exit BLOCKED / actual frozen — 2026-11-30
+
+ONE098590d4 consumed afterf70ab0b/managerrevised scope. Findings initialized-
+sidecar-results.md +6raw/ledger. Overall1/firstNative49birth1796040580.5 forced-9;
+no configuredphase/merge/sidecarlaunch. Normalconsent->empty[2,8]; actualglobal
+configcreated/postinit=final7d2ed9f2/selectedentryabsent(notseeded). /exit typedonce
+opens command-navigation esc-cancel footer; inheritedcomposer_candidate rejects,
+noCR/exit_enter/normalexit;12scleanup gatecorrectlypreventsphase2. NotCLI-sidecar
+absence or migration-loss proof. Full1331413byteaudit+offlinePASS/modelAPIall0/
+export0/rm0/absenceverified/15.311854s. Originalactualreview next; no retry/current
+Native/controlframework. Minimal sourceassessment remaining normal /exit menu vs
+no-overlaycomposer guard, use retainedfacts.026incomplete/015held/018open/
+historydeb77bb/rootLICENSE-AGENTS preserved. Earlier R1corrected1d075d4 exact
+preflight f70ab0b remains; no more staleowner race claim.
+
 ## CURRENT initialized sidecar R1 correction READY — 2026-11-30
 
 Reviewerbf0e35c rejected6836f1a startupowner race (oldowner visible inside second

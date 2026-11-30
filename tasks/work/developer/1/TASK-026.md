@@ -1469,3 +1469,15 @@ Same normalinitexit0+nonforced/fullphaseaudit/zeroprovider before stopped select
 merge andconfiguredlaunch, no livewrites/newframework/modelAPI. Manager revised
 conditionalONEscope nowapplies withoutfurtherack; freshinitialized-sidecar-result
 originalactualreviewnext. Oldsource6836f1a notauthorized;026incomplete.
+
+### Actual initialization exit guard stopped configured launch — developer/1
+
+ONE098590d4 consumed after f70ab0b/revisedmanager scope.
+[Actual findings](../../../../probes/TASK-026/initialized-sidecar-results.md):
+overall1, initialization only/Native49birth1796040580.5/normalconsent->empty[2,8].
+Globalconfig created/postinit=final SHA7d2ed9f2 selectedentryabsent (notseeded).
+Fixed /exit typedonce; command-navigation/esc-cancel footer blocks inherited
+composer_candidate, noCR/exit_enter,12s forced-9. Phasegate correctly prevents
+configuredTUI/merge/sidecar; activation NOTtested. Fullaudit1331413bytes +offline
+PASS, provider/API0,6raw+hashledger/export0/rm0/absenceverified/15.311854s. Original
+actualreview next; no retry/currentNative.026incomplete/015held/018open/rootintact.
