@@ -1920,3 +1920,15 @@ here, but metadata/admission/send notaccepted. Main1/nativeUSERassistant qualifi
 duplicateauxrefusal/forced-9 overall1. Manager permits minimalownsynthetic local
 server tokencreation/handoff/source inspection/noaccountvalues/export/invention/
 newframework/service; originalfollowupreview/no newNative/026incomplete.
+
+### Actual HTTP RPC authentication: missing CSRF — developer/1
+
+ONEdf90d248 after735fec3 consumed. [Findings](../../../../probes/TASK-026/own-server-http-results.md):
+current49birth1796042784.34/UUID76fd624f/currentownedHTTP35535/API1 =>exit1,
+actualNative `Unauthenticated ... missing CSRF token`/112B/notimeout. Correct
+endpoint/transport now reachesRPCauth, notAPIsuccess/metadata/delivery. No token
+invented/exported. Main1/orderedNativeUSERassistant +duplicateauxcaprefused/
+forced-9/overall1. Full125934audit+offlinePASS/8rawledger/export0/rm0/absence/
+5.458557s. Originalactualreview; manager permits actualOWN synthetic localtoken
+normalhandoff/profile/log/config sourceprep, no account/userinstance/authframework/
+service/sidecar/Nativecurrent/retry.026incomplete/015held/018open/root preserved.

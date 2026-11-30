@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT HTTP reaches native auth; actual CSRF needed — 2026-11-30
+
+ONEdf90d248 after735fec3 consumed. own-server-http-results.md/8rawledger:
+current49birth1796042784.34/UUID76fd624f/ownedHTTP35535, API1 exit1 ACTUALerror
+`rpc error: code = Unauthenticated desc = unauthenticated: missing CSRF token`.
+Correctendpoint+transport reachesRPCauth; notAPIsuccess/metadata/delivery. No token
+invented/exported/notimeout. Main1/orderednativeUSERassistant+duplicateauxcaprefused/
+forced-9/overall1/full125934audit+offlinePASS/export0/rm0/absence/5.458557s.
+Originalactualreview next. Manager EXPLICITLY allows actualOWN disposable synthetic
+server token source/normalhandoff/profile/log/config inspection, not userinstances/
+accountcredentials. Prefer normalprovisioning, no inventedtoken/exportvalues/new
+store/authframework/service/sidecar. Prepare smallestfollowup fororiginalreview;
+noNativecurrently/retry.026incomplete/015held/018open/history/root preserved.
+
 ## CURRENT observed HTTP counterpart SOURCE READY — 2026-11-30
 
 Managerdirects ONE currentownCLI separatelyloggedHTTP check after nativeplaintext
