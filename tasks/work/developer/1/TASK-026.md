@@ -1060,3 +1060,18 @@ Native0/nobinarycopy/prepcontainergone. Manifest6fc5f0b1/147inputs/all143prior/
 73raw intact. Exactoriginalreview/newmanagerONEscope next/noNativeyet.
 
 Request diagnostic preparation sourcec71fd94/manifest6fc5f0b1...6772d6b.
+
+### First native context and Gemini fixture normalization preparation — manager/1
+
+readback-result now contains a verified SessionStart/conversation ID and actual
+SQLite USER with exact synthetic seed; native hook does not provide LS/CSRF
+context, so agentapi applicability remains open. Primary expected-model POST was
+rejected by generic validation without precise stage/structure. Preserve failure;
+do not assert an unrecorded cause. Prepare minimum source-reviewed MIT-derived
+Gemini text normalization instead of requiring the complete final-user object
+to equal one raw text part. Keep exact route/auth/submission, bounded standard
+contents/parts and unique literal seed in last user text; native wrappers/context
+may be present, no fixture REPLY. Record bounded reason/structure/hash, no raw
+system/private bodies. A fixed reply is not proof of conversation handling: native
+assistant/history assertions still required. Exact matcher/source/fakes and
+original review precede new scope; no native or product changes authorized now.
