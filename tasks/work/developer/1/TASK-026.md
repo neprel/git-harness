@@ -2826,3 +2826,14 @@ PASSwithoutcorrection; managere73b97bb conditionalONEfreshinitialized-result
 activatesdirect/atmostTWOsequentialTUIs/unchangedno-modelinit+deadowner+product
 insert+exactID/Core/message1/Main1/45-60-85/audit/cleanup/noextraack/noretry.
 Actualreturnsoriginalreviewer; oldf974neveractivated/Native0/whole026incomplete.
+
+### Initialized actual evidence qualified — reviewer/1
+
+[Review](../../../../probes/TASK-026/initialized-actual-review.md):19rawhashes/
+ledger628151e0/full1445435audit+completionPASS/containerabsent/48.147750s.
+Observednormalno-modelinit69/deadowner->PRODUCTinsert; actual native schema/FTS
+preserved/count0->1->1. Second130IDEMPTY/Core/provider0/wholeFAIL1. DBhash/ALL
+rows/codec2+canonical/cursor/cachebytesunchanged, but summarytitle/previewswap/
+lastuserindex0->-1/rawsummaryhashchanged independentlyverified/sentdeveloper.
+These factsare notcauseproof/no globalinitclaim afterforcedclose. Exactoffline
+comparisonneededbeforemorevariants; rawcommitpending/Native0/no retry/full026open.
