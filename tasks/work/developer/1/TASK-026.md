@@ -1785,3 +1785,14 @@ only and nonemptyerror prevents falsePASS.15Mac+15Linux/Ruff/170hash+166prior PA
 QAremoved/Native0. Newmanifest1a086f7b/freshown-server-error-result, sameMain0..1/
 API1/45-60-85/oldauxcap. Prior78c93b8 qualified1b3d65f errorunrecoverable/causeunknown.
 Originalexactreview/newscope next/noNativecurrent/noinfra;026incomplete/rootintact.
+
+### Observe the native error after focused review — manager/1
+
+After original reviewer PASS without required correction ofc2e3a84 and manifest
+1a086f7b174df315522bd836e8b982f8c6a950a4abc6d57877dad89dd1e613ce,
+execute ONE fresh own-server-error-result directly. Same previously reviewed
+single TUI/Main0..1/one read-only native metadata call/current owner endpoint,
+45/60/85s bounds, full audit/provider caps and cleanup. Only bounded useful
+error diagnostics change; actual credential values are redacted. No retry,
+additional API, new protocol/service or token requirement. No further manager
+acknowledgement after review PASS. Actual result returns to original reviewer.
