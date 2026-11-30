@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Offline loader mismatch found — developer/1
+
+[Version-gate evidence](../../../../probes/TASK-026/selection-filter-findings.md)
+verifies pinned Native's existing `.db` loader rejects `user_version=0` as
+uninitialized. Retained Native reference is 1; original/final candidate are 0.
+Sparse ELF assertions and SQLite/header checks reproduce offline, Native0.
+Separate title/preview mapping error remains confirmed; opaque initialization
+metadata and extra caches are not justified fixes. No sole-cause or corrected
+admission claim. Minimal constructor correction and original review next;
+new Native case still requires exact source/preflight and manager finite binding.
+
 ## Latest initialized-profile actual: insertion preserved; resume not admitted — developer/1
 
 ONE1b4bb45c afterf7d07ea6/e73b97bb consumed. [Actual](../../../../probes/TASK-026/initialized-results.md):

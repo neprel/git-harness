@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT offline existing-database version gate found — 2026-11-30
+
+selection-filter-findings.md / inspect_selection_filter.py / selection-filter-proof.json
+reproduce Native0: exact pinned loadSummaryFromFile .db -> dbtrajectory.Load ->
+openSQLiteStore(create=false) -> getUserVersion zero -> error interface with text
+"trajectory db is not initialized". Actual reference version1; original/final
+candidate version0 (SQLite+original header agree). Constructor omitsversion.
+Minimal fresh-constructor version1 correction justified; no stricter input reader
+or cursor change implied. Separate confirmed summary title/preview reversal.
+AppDataDir matches; no evidence for opaque initUUID/mode/caches variants. Native
+admission after fix untested/no sole-cause claim. No Native scope; exactsource/
+originalpreflight+managerbinding before case. FullTASK026/publicwriter stillopen.
+
 ## CURRENT no-model initialized import NOTADMITTED / offline filter comparison — 2026-11-30
 
 ONE1b4bb45c afterf7d07ea6+e73b97bb sourcecea5a3a8 consumed. initialized-results.md,
