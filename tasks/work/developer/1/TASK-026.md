@@ -3216,3 +3216,21 @@ function-line/no locals-source/catalog/auth +savedcleanupverified. No product
 change/causeinference; old9106f97d lostcallsite remainsunknown/rawunchanged.
 Old477manifeststale/scopeconsumed; NOTNativepreflightPASS. Newfreshoutput/exact
 source-manifest/originalreview+finitebinding beforeNative/Native0/full026open.
+
+### Remove redundant manager pauses for routine authorized tests — manager/1
+
+Routine TASK026 native verification is already authorized in isolated Linux
+Docker with private synthetic state and fixed local mocks. Earlier per-case
+manager-binding waits are superseded for the current receiving-model/import
+work within the existing finite runner budgets and isolation. The reviewed
+current-launch case plus accepted diagnostic-only018d153a may proceed with a
+fresh source-bound output after ordinary checks; do not wait for another
+manager acknowledgement or repeat an unchanged preflight review. Preserve
+source/evidence/failure history and report facts separately from acceptance.
+A new fresh diagnostic case after a meaningful correction is not a product
+message retry; actual uncertain deliveries still must never be resent.
+Independent reviewer acceptance of product work remains required. Material
+requirement/interface expansion still goes to the owner; host native instances,
+real accounts/paid inference/publication remain outside this authorization.
+Continue implementation and necessary verification instead of cycling planning
+artifacts for each diagnostic correction.
