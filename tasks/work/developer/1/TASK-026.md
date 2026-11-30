@@ -241,3 +241,17 @@ actualagentapihelp-vs-unverifiednativecontext and licensedGeminiJSON/SSE mocklea
 No newNative call/settingschange orDNS-host attribution. Prepareboundednormal
 first-use/mock/hook-context case withminimalredacteddiagnostics, notguessedports/
 blankhash/blindEnter/account/flags/auditrelaxation. Allpreviousraw unchanged.
+
+### Native context/history first-use preparation — manager/1, 2026-11-30
+
+Qualified inspection confirms agentapi commands but not their ordinary-TUI
+context. Prepare one finite normal first-use TUI with documented auto-update
+disabled, source-supported local Gemini fixed mock and minimum initial prompt
+needed for actual hooks/conversation/history. Reuse licensed upstream mock ideas
+with exact path/body gates. Propose explicit request/TUI/time/cleanup bounds.
+Conditional read-only get-conversation-metadata requires actual native-provided
+verified context/ID, never guessed listener ports or persisted/exported CSRF.
+No agentapi send, remote-control/account or headless replacement. Capture useful
+bounded synthetic frames/history metadata; private loopback resolver may avoid
+external DNS attempts without relaxing audit. Exact preflight/source checks and
+original review precede manager execution scope. Preparation only, no native run.
