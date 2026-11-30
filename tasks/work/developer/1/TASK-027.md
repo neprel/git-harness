@@ -1034,3 +1034,11 @@ and actual state without inventing a hidden success acknowledgement. No accepted
 fallback, optional auto-opt-in or unrelated scenarios. Exact new package/scripts/
 fakes and original-reviewer preflight precede separate single execution scope.
 Preparation only, no native/model execution.
+
+### Minimum baseline/suffix preparation source check — reviewer/1
+
+Claude complete-prefixread has no idlerequirement; commonactivityprobe gates
+import, notcheckpoint. ExistingheldsingleMAIN may permit actualUSER baseline
+sync beforefixedassistantrelease, then nativeappendedsuffix/Endfinalsync before
+manualpostexit sync. Actualfullgraph/baseline mustbe observed, notassumed.
+Source-supportedpreparationonly, no extraMAIN/Native scope; see repair-source-review.md.

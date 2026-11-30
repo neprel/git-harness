@@ -61,3 +61,17 @@ Native lifecycle. Avoid replaying unrelated accepted fallback/platform/context
 cases. Exact corrected package/scripts/mock bounds/source-fake results and
 original reviewer preflight precede a new separate manager execution scope.
 No such native execution is authorized by this source review.
+
+## Minimum baseline/suffix preparation check
+
+Read-only source inspection finds Claude storage.read209..269 reads a complete
+physical prefix and validates file identity; it has no idle-only requirement.
+Common history's native activity probe is for import planning, not checkpoint
+reading. Therefore the existing held single MAIN can support a baseline sync
+after native USER publication but before fixed assistant release, followed by a
+Native-appended assistant suffix and genuine End before any manual postexit sync.
+This is a source-supported preflight approach, not a claim that the missing full
+actual ancestry has already passed. The fixture must observe/validate the real
+baseline; if native graph/persistence differs, retain partial evidence and stop.
+It avoids an extra MAIN solely for finalizer evidence. Existing timeout/hold
+budget and independent exact preflight review still apply; no Native authorized.
