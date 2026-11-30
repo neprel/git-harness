@@ -2601,3 +2601,16 @@ originalreviewer; reviewerNative0/full026/import/writer/lifecycleincomplete.
 
 Manager ef50c7b8 exactsuccessorbinding nowverified; precedingneedforbinding
 is satisfied. ONEreviewedfreshcase activatesdirect/no extraack; actualnext.
+
+### Native reference actual qualified, fixture message parser defect — reviewer/1
+
+[Review](../../../../probes/TASK-026/reference-actual-review.md):24rawhashes/
+ledgerdd0da1ef/full1450821audit+completionPASS/containerabsent/48.609825s.
+Native69createsactualpair/fullyIdleStop; normalexactIDnative144 has actual
+PRODUCTCore/idle/ownerID. Independentlydecodebefore+final0202WALsnapshots2events/
+samecursor. FirstCorefalse preserved; no secondreceivingturn/101/deliveryclaim.
+Installedmessageattempt failsparser2 beforedispatch: probe flagsbeforecommand.
+Offlineexactrepro/commandfirstparsePASS; reviewerpreflightmissedfixtureerror.
+Fixfixtureargvonly/no publicCLIchange/no reference-onlynative replay. Actual
+summary status/source differences sentdeveloper/notcausalproof; wholeFAIL1/
+forcedclose-notEnd preserved/rawcommitpending/Native0/full026incomplete.
