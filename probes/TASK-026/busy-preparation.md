@@ -165,3 +165,33 @@ to original reviewer. No new framework, extra native call or cap change. Manager
 conditional scope requires PASS without correction and is NOT activated. Work
 remains with original developer/1; previous findings/raw evidence preserved.
 026incomplete/015held/018open.
+
+## Independent R1 corrected busy/delivery preflight accepted — reviewer/1
+
+PASS5a5d0013/manifest572c39ad299471b6890bbeb739d9b750de837f5661f50e7bfa4b27ab8fa9aaee.
+Both prior R1 findings preserved/resolved. Independent79focused/Ruff check-format
+PASS.190hashes/all182incoming-codec bindings verified; preparation container
+independently absent. Rebuilt wheel/sdist hashes/4module source bytes/directwheel
+import PASS; reviewerNative0/no product edits.
+
+Reproduced pinned receipt proof JSON from ELF as data: Go strings.Join target,
+single-argv preservation, SendMessageEvent RTTI RecipientId+8/Content+24 and sparse
+saved-pair success stores match. Exact request text now required alongside exact
+recipient, with wrong/empty/nonstring content UNCERTAIN/no retry. Earlier actual
+receipt shape alone remains insufficient for retroactive echo-equality proof.
+This enforces existing exact-text semantics without a new challenge protocol.
+
+Local draft predicate removes only normal interrupt hint before existing modal/
+header checks. Real-predicate tests cover busyempty/exactdraft and refuse modal,
+wrongtext/duplicatecomposer/pastemode failures. Product terminal guard unchanged.
+Held first request max5s/age<3before1.5sAPI and explicit finallyrelease still ensure
+busy overlap is evidence, not fabricated status. Product codec witness includes
+actual101 content and completed-prefix validation; draft must remain unsubmitted
+and present. SameUUID/reply/history/admission evidence stays separate. No native
+UI literal-user-text requirement or mutable-assistant-prefix assumption returns.
+
+SameoneTUI/API1/Main2/negative2perturn4total/45-60-85/full audit/cleanup; no caps or
+infra changes. Manager revised conditional scope bindsexact5a5d0013/572c39ad for
+ONE freshbusy-result after this PASS without extra acknowledgement. Oldfcec080b
+is unauthorized. No requiredcorrection/retry/fulladapteracceptance; actual review
+next/026incomplete/015held/018open.

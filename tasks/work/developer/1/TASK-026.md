@@ -2196,3 +2196,14 @@ After original reviewer accepts both R1 corrections without required correction,
 execute directly with all prior finite case limits unchanged. No extra manager
 acknowledgement or retry. Supersededfcec080b must not be executed. Actual
 evidence returns to original reviewer.
+
+### Busy/delivery R1 exact corrected preflight accepted — reviewer/1
+
+PASS5a5d0013/572c39ad299471b6890bbeb739d9b750de837f5661f50e7bfa4b27ab8fa9aaee;
+[review](../../../../probes/TASK-026/busy-preparation.md). BothR1fixed: pinnedreceipt
+proof reproduced/exactpayload+ID required, wrongcontentUNCERTAIN; localbusyhint
+allowed/realmodal-exactdraftrefusals retained.79focused/Ruff/190hashes/182prior/
+package-source-wheelPASS/QAabsent/Native0. Samehold-age/API/Main2/caps/audit/draft/
+product101codec/prefix limits; no productsafe-terminalchange. No requiredcorrection;
+revisedmanagerONEscope appliesdirect/freshbusy-result/noextraack/no retry,
+actualreviewnext/026incomplete. Officialstatusline lead separate sourcechecknext.
