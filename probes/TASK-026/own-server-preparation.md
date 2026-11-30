@@ -75,3 +75,29 @@ payload and reran; no Native launch. Prior rejected source/ledger retained.
 Same one ordinaryTUI/Main0..1/readonlyAPI1/45-60-85/freshown-server-result.
 Return same original reviewer; old conditional NOT activated, corrected finite
 scope required. No framework/scope expansion/retry/rootownerfile change.
+
+## Independent R1 corrected own-server preflight accepted — reviewer/1
+
+PASS exactc770d65/manifest a3e1057aca07886024111f7ce4a290f06b7fe948f4d9b5d58e94f90fcf1198ef.
+Prior R1 resolved: either stream's collected refusal prevents api_ok even at
+nativeexit0; actual capsule regression now returns1. Independent13focused/Ruff
+check-format/170hashes/all166priorbindings PASS; QAcontainer independently absent.
+No required correction; reviewerNative0. Prior finding and source are preserved.
+
+Reviewed current native log/PIDbirth/exe/cwd/ownedloopback association, actual
+SessionStart UUID/origin and one exclusive bounded metadata child. Only this
+child receives its current observed LS address; no invented CSRF, nonempty-token
+precondition, expired-port reuse or new listener layer. No sidecar variant/send
+API/account/dependency/product changes.1.5s/64KiB stdout+stderr limit, group cleanup,
+fixed refusal labels/shape-only response and exclusive attempt remain finite.
+
+One ordinaryTUI/controlled local Main0..1 is necessary here for the actual new
+SessionStart ID; it is not a new sender agent. Existing45/60/85s/input/audit/
+auxnegative/refusal/cleanup bounds remain. Capsule success is only a diagnostic
+qualifier; actual response shape/ID/refusal and native history/controller failures
+still require independent review. No public delivery, End or full adapter claim.
+
+Manager revised conditional scope explicitly bindsc770d65/a3e1057a and activates
+ONE fresh own-server-result after this PASS without further acknowledgement.
+Superseded1f2d875/e4e73f6a is not authorized. No retry; actual review next;
+026incomplete/015held/018open/historycheckpoint preserved.
