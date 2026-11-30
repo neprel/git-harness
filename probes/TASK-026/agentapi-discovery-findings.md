@@ -302,3 +302,55 @@ service/listener framework, account/cloud path, public capability or send call.
 Focused origin/port/native-client/refusal tests and original exact preflight plus
 manager finite scope precede any Native execution. The extra mock turn is needed
 only to create/identify the actual target and is explicit in this proposed plan.
+
+## Minimum transport diagnosis — exact pinned client, Native0
+
+Likely cause of actual bbf000a/2b0d653 preface EOF: the native agentapi client is
+configured for plaintext gRPC, while the test selected the ordinary CLI port
+explicitly reported as HTTPS(gRPC). This is source-backed transport mismatch
+inference, not a demonstrated TLS handshake capture or token rejection.
+
+Reused the existing private HandleAgentAPI assembler window; inspected ONLY its
+two constructed DialContext options. [Reproducible stdlib inspector](inspect_transport.go)
+reads the pinned ELF as DATA/hash-guards/text-base-checks, resolves exact Go
+function metadata and interface relocations. [Sparse proof](agentapi-transport-proof.json)
+retains92bytes at two narrowly selected sites plus metadata, not proprietary
+function bodies. Reproduce from works/:
+
+```
+go run ../probes/TASK-026/inspect_transport.go /tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity
+```
+
+At0xaca0910..0930 the option closure is
+`grpc.WithTransportCredentials.func1` (0x7bad4b0, dialoptions.go441), capturing
+interface0xd01a368 and zero-sized data. Five exact interface function relocations
+resolve to `credentials/insecure.(*insecureTC).ClientHandshake/Clone/Info/
+OverrideServerName/ServerHandshake`; not TLS credentials. The second option
+closure0x7ba9cb0 is WithUnaryInterceptor.func1, with agentapi csrfUnaryInterceptor
+closure0xaca0ef0. At0xaca0a44..0a80 these TWO options are supplied to grpc.DialContext.
+No client/server code was changed and no TLS bypass/custom client was introduced.
+
+The upstream [grpc-go insecure API](https://pkg.go.dev/google.golang.org/grpc/credentials/insecure)
+documents disabled transport security. That establishes the meaning of this
+credentials implementation, not an exact Google fork version guarantee. Combined
+with the pinned interface targets, it directly identifies the client's non-TLS
+transport choice. CSRF interceptor presence does not establish that its value
+must be nonempty or explain a connection-preface failure before normal RPC.
+
+For the server, current retained runtime reports distinct localhost
+HTTPS(gRPC) and HTTP listeners. Bounded ELF metadata locates exact
+setUpServerPortListeners at0xa5d7490..0xa5d78f0/server.go1331 and
+setUpHTTPServeMux at0xa5da780..0xa5dd000/server.go2101. A transport-only direct-call
+metadata check of those/constructor sites does NOT establish that the HTTP
+listener accepts plaintext gRPC/h2c or agentapi's methods. Method/handler/server
+negotiation on that port remains unverified. Do not switch to a guessed alternate
+port or assume every HTTP listener serves gRPC. No further server body expansion,
+new service, TLS bridge, bypass, binary patch, account or metadata rerun occurred.
+
+Concrete conclusion to manager: selecting reported HTTPS with this native
+insecure-credentials client is inconsistent and likely explains EOF. A corrected
+normal connection needs a source-confirmed plaintext gRPC receiving endpoint for
+that CLI, or a verified supported TLS mode of the native client. The existing
+logged HTTP counterpart is a concrete native lead, not yet a verified gRPC route.
+Do not infer no native API or missing token. Preserve all actual failures and
+source/data provenance;026/fullhistory admission remain open.

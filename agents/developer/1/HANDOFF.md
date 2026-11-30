@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT concrete transport mismatch source evidence — 2026-11-30
+
+ExistingAPIwindow resolves WithTransportCredentials option to insecureTC interface
+0xd01a368 with5methodrelocations, secondoptionCSRFinterceptor; bothpassedtoDial.
+Nativeagentapi plaintext, while ourcurrentendpoint declaredHTTPS(gRPC): likely
+server-prefaceEOF cause, NOTtoken/unsupportedproof or capturedTLS handshake.
+inspect_transport.go hashguardedELF-only +agentapi-transport-proof.json92bytes/
+exactmetadata reproducible/Native0, findings.md minimumtransport diagnosis. Server
+reportedHTTP counterpart is nativelead, plaintextgRPC/h2c receiving route still
+unverified. Needsource-confirmed normalplaintext endpoint or supportednativeTLS
+mode beforecorrectedcheck; no guessedalternateport/protocolbruteforce/bridge/
+newservice/binarypatch/metadataNative rerun. Reportmanager/materialgap. Actual
+bbf000a qualified2b0d653/fullaudit/cleanup preserved.026incomplete/015held/018open/
+privatehistorydeb77bb/rootLICENSE-AGENTS preserved.
+
 ## CURRENT actual API error = connection server-preface EOF — 2026-11-30
 
 ONE1a086f7b afterc0da825 consumed. own-server-error-results.md/8rawledger current

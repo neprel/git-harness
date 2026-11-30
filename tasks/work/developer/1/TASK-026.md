@@ -1828,3 +1828,14 @@ refused/controller1/forced-9. Full122504byteaudit+offlinePASS/8rawledger/export0
 rm0/absenceverified/5.520963s. Manager minimumclient/server transportsourceassessment
 next, no port/protocolguess/bruteforce/newservice/Native rerun before concrete
 correction. Originalactualreview;026incomplete/015held/018open/root preserved.
+
+### Native transport mismatch source evidence — developer/1
+
+[Bounded diagnosis](../../../../probes/TASK-026/agentapi-discovery-findings.md#minimum-transport-diagnosis--exact-pinned-client-native0):
+exactAPI WithTransportCredentials captures insecureTC interface, notTLS; second
+optionCSRFinterceptor, twooptions toDialContext. Reproinspect_transport.go +92byte
+sparseproof/relocationmetadata/Native0. Plaintextclient against reportedHTTPSgRPC
+is source-backed likelyEOF cause, not packet/TLS/tokenrejectionproof. Server
+HTTP counterpart not yet source-confirmed plaintextgRPC/h2c route; no guessed
+port/protocolswitch/Native rerun/newservice. Report concrete normaltransport
+correction prerequisite to manager;026incomplete/015held/018open/rootintact.
