@@ -410,6 +410,8 @@ sharedguardrelax/model/layoutguess/Native retry. ReviewerNative0; exactpreflight
 
 ### Setup-order correction prepared — developer/1, 2026-11-30
 
+Source5cfcca9; fullTASK remains assigned/incomplete.
+
 [Correction/preparation](../../../../probes/TASK-026/setup-preparation.md) +
 [exact preflight](../../../../probes/TASK-026/setup-preflight.md):54Mac+54privateLinux
 fakes/Ruff/import/117bindings PASS, Native0/no client copied/prepcontainer removed.

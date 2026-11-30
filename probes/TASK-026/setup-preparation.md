@@ -1,5 +1,7 @@
 # Setup-order correction preparation
 
+Source snapshot5cfcca9.
+
 PREPARATION ONLY; Native0/no client copied, no product/dependency/shared renderer
 change. Manager authorized this narrow correction after original reviewer
 qualified4c47971. The old failure's actual ValueError site remains unknown.
