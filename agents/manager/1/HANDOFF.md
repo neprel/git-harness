@@ -1,5 +1,17 @@
 # Git Harness manager handoff
 
+## Current TASK-026 checkpoint — 2026-11-30
+
+Actual semantic exchange84c63f4 independently qualified a9e9978: fixed local
+mock Main1, ordered native USER/assistant persisted; full audit PASS. Overall
+probe failed after duplicate auxiliary request; forced cleanup, no normal exit
+claim. SessionStart/Stop lack LS/CSRF, so local API control remains unresolved.
+Developer continues source-based ordinary-TUI control/lifecycle assessment and
+approved MIT history-code adaptation against actual1.5.20 schema. Do not repeat
+onboarding or wait for new owner approval for approved portable implementation.
+TASK026 incomplete;015 waits;018/release open. Earlier navigation pauses below
+are historical. See latest TASK026 execution/review for authoritative evidence.
+
 ## Latest TASK-026 resume path — 2026-11-30
 
 Developer f2e5111 found exact pinned Terms handler Right1->2; Enter state2 calls

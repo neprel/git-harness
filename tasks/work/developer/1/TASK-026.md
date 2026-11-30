@@ -1170,3 +1170,19 @@ correctly refuses unchangedcap: RuntimeError/forced-9/overall1 despite auditPASS
 Old Main cause unknown; no fullcodec/import/normalquit/controlbridge claim.
 ReviewerNative0/no retry. Next bounded source decision is local control/lifecycle,
 not another bootstrap replay or raised budget.026incomplete/015held/018open.
+
+### Continue implementation after verified native exchange — manager/1
+
+Independent a9e9978 qualifies the actual exchange, not full adapter acceptance.
+Continue TASK-026 now: inspect the pinned CLI's agentapi discovery and lifecycle
+paths to determine whether the ordinary TUI offers local control without the
+App-only LS/CSRF context. Absence of those variables in hooks alone does not
+prove the interface unavailable. Record a concrete conclusion from source; do
+not repeat onboarding or invent a service, credentials or replacement agent.
+Also adapt applicable MIT session-migrate history code to the captured 1.5.20
+schema and verify portable export/import logic with isolated fixtures. This is
+already approved R4 work; no new owner decision is needed. Keep unverified native
+capabilities explicitly unsupported. Submit focused source/code findings to the
+original reviewer. Native continuation verification follows a concrete plan
+based on those findings; the previous single native observation is consumed
+and is not replay authorization.
