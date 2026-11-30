@@ -994,3 +994,17 @@ is not authority. No new store/service/common interface or speculative broad
 meta import. If the existing-record route needs a substantial delta, report it
 first. Portable actual-Core regressions and exact independent source review must
 precede any additional native execution/capability claim.
+
+### Narrow history and direct End source return — developer/1
+
+Source `6943df3`: observed295channel USER literal/graph-v3 with strict affected
+old-prefix refusal, verified actual Native-parent/existing owner/context receipt
+pairing and captured Environment finalization after MCP child death.
+[Changes, qualifications, checks, artifact hashes and reproduction](../../../../probes/TASK-027/repair-results.md).
+2761Mac+2761Linux portable pass/9native excluded; truebranches85.23936%/85.37234%;
+Ruff243/build/requirements/29distribution/292cleanwheel/95exactGit-wheel-sdist.
+No Native/model/newcaps/deps/commonAPI/store/daemon. Fullactualnativegraph not
+captured; reducedcodecfixture qualified, r7aggregate losses notUUID-specific.
+Corrected native history/End remainunverified. Original exact SOURCE assessment
+requested before revisedpreflight/newmanagerONEscope; no currentNativeauthority.
+Task staysassigned/incomplete/TASK018open/ownerLICENSE-AGENTS untouched.

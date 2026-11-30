@@ -2,21 +2,22 @@
 
 ## CURRENT — 2026-11-30
 
-TASK027 r7 cc651460/6a41759 OBSERVATIONCOMPLETE: plainordinaryTUI owner61/child142
-verified/noTMUX; Coreidle/exactUnicode-newline-slashpayloadUNCERTAIN5->MAIN1;
-busycheck/DEFERRED3/no secondMAIN, fixedreply/idle/normalexit0. TITLE0/allmockcaps/
-no rejections/export0/rmtrue/forcedcleanupfalse. CRITICAL actualNativeUSERisMeta
-true channelstring; coldmanualCore synconlyassistant1/useromitted metadata1/
-nativeunchanged. RawtraceNative61SIGINTchild142 .097901, childkilled .135768
-BEFOREhook217enter .574056407/exit .575143451 BEFOREparentexit0 .653422 at
-1796003094.*. NoEOFproved (normalizerSIGTERM/explicitEOFonly); preserveoriginal.
-See probes/TASK-027/observation-r7-results.md +r7-ordering.json +r7rawbundle.
-R7scopeconsumed/no furtherNative. Manager SOURCEONLY narrowactualchannel-row
-codec ID +existingrecord/directverifiedNativeSessionEnd receipt route afterMCP
-childdeath authorized. No newstore/commonfield/daemon/no adoptingreplacement
-recordasoldauthority. Need concretebinding/historyproposal+originalassessment
-BEFOREproductfix. Knownfinalizerabsent/TASK027assignedincomplete/no capsclaim.
-Product837/wheel80d3/95runtime/7priorbundles/rootLICENSE-AGENTS unchanged.
+TASK027 product repair6943df3 ready for original exact SOURCE review, not task
+acceptance. See probes/TASK-027/repair-results.md: narrow actual295channel USER
+literal recognition/graph-v3/unaffected-v2 compatibility/affected-old-prefix
+conflict, and verified actual Native-parent/existing direct record End Receipt
+pairing/captured Environment/guarded sync+stop after MCP death. No new common
+interface/store/dependency/caps. Real Core/worker portable regressions:2761Mac+
+2761Linux/9native excluded; true branches85.23936%/85.37234%;29distribution/
+292cleanwheel/95exact Git-wheel-sdist bytes;Ruff243/build/requirements pass.
+Newwheel6d642156/sdistd8ba41a2 in works/dist/task027-repair. Native0 this phase.
+Actual r7 fullgraph not captured, reduced fixture explicitly qualified; source
+preserves ordinarygraph so corrected native history/End still unverified.
+R7 rawbundle preserved; selectedloss aggregate not UUID-specific. R7 delivered
+exactpayload viaordinaryTUI/UNCERTAIN5/busyDEFERRED3/MAIN1/normalexit0 and showed
+MCP SIGINTdeath beforeSessionEnd, noEOF proof. All8bundles retained. Needoriginal
+SOURCE PASS, revised exact preflight and NEWmanagerONEscope BEFORE newNative.
+TASK027assigned/incomplete/TASK018open/rootLICENSE-AGENTS owner changes untouched.
 
 ## Earlier three-route preflight (historical)
 

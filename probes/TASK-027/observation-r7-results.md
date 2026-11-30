@@ -32,13 +32,15 @@ No extra Native/model invocation or scenario retry occurred.
 contain one user row with isMeta:true, message role user and a string containing
 the exact git-harness channel envelope, plus the fixed assistant reply. Cold
 manual Core sync succeeded but added only one canonical assistant event. It
-omitted the channel user row as claude.inactive_or_metadata_record1, alongside
-15 ordinary metadata omissions. Native JSONL hash was unchanged by sync.
+omitted the channel user row. Aggregate source losses include
+claude.inactive_or_metadata_record1 and claude.native_metadata15; they do not
+map an individual UUID to a reason or retain complete native ancestry. Native
+JSONL hash was unchanged by sync.
 
 This proves an actual channel user-history omission; do not promote all Native
-metadata or invent a general isMeta interpretation. No codec change has been
-implemented. The manager authorized source-only identification/proposal for this
-transport-proven row. Manual sync is not automatic finalization.
+metadata or invent a general isMeta interpretation. The observation checkpoint
+contained no codec change. Subsequent repair work uses this transport-proven
+shape and preserves the full-graph qualification. Manual sync is not automatic finalization.
 
 ## Actual shutdown order and limit
 

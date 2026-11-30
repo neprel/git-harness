@@ -1,0 +1,47 @@
+...........FF........................................................... [ 92%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_actual_codec_core_sync_preserves_user_and_assistant_without_native_rewrite _
+
+workspace = <tests.support.workspace.Workspace object at 0x1075c7200>
+
+    def test_actual_codec_core_sync_preserves_user_and_assistant_without_native_rewrite(workspace):
+        adapter, store, path, before = core_source(workspace)
+        result = synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2))
+        assert result.added_count == 2
+>       events = store.read().events
+                 ^^^^^^^^^^
+E       AttributeError: 'HistoryStore' object has no attribute 'read'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_history.py:160: AttributeError
+____ test_core_old_omitted_prefix_cannot_rewrite_existing_canonical_history ____
+
+workspace = <tests.support.workspace.Workspace object at 0x107876190>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107306150>
+
+    def test_core_old_omitted_prefix_cannot_rewrite_existing_canonical_history(workspace, monkeypatch):
+        adapter, store, path, before = core_source(workspace)
+        actual_read = adapter.read_history
+    
+        def previous_codec(request):
+            snapshot = actual_read(request)
+            return replace(
+                snapshot,
+                events=snapshot.events[1:],
+                cursor=replace(snapshot.cursor, format_version=codec._PREVIOUS_FORMAT),
+            )
+    
+        monkeypatch.setattr(adapter, "read_history", previous_codec)
+        assert (
+            synchronize(store, {"claude": adapter}, workspace.environment, SyncRequest(2)).added_count
+            == 1
+        )
+>       previous = store.read()
+                   ^^^^^^^^^^
+E       AttributeError: 'HistoryStore' object has no attribute 'read'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_history.py:189: AttributeError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_channel_history.py::test_actual_codec_core_sync_preserves_user_and_assistant_without_native_rewrite
+FAILED tests/unit/test_claude_channel_history.py::test_core_old_omitted_prefix_cannot_rewrite_existing_canonical_history
+2 failed, 76 passed in 0.32s
