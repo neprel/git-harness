@@ -101,3 +101,26 @@ Manager revised conditional scope explicitly bindsc770d65/a3e1057a and activates
 ONE fresh own-server-result after this PASS without further acknowledgement.
 Superseded1f2d875/e4e73f6a is not authorized. No retry; actual review next;
 026incomplete/015held/018open/historycheckpoint preserved.
+
+## Minimum useful native-error text diagnostic ready
+
+Manager directs retaining the actual native failure explanation from the private
+synthetic fixture. No exported raw error exists for prior78c93b8/1b3d65f;156B hash/
+shape cannot recover it. New hook retains Native JSON error:string and failing
+stderr/nonJSONstdout <=4096characters after replacing only actual environment
+credential/token values. Generic protocol/address/error words stay. Successful
+metadata remains shape/hash only. Nonempty collected error text cannot qualify
+API success even at nativeexit0; R1 fixed refusal handling preserved.
+
+15Mac/15Linux focused PASS, Ruff check-format PASS. New tests retain generic
+protocol explanation/redact actual secret/cap4096/suppress successful metadata
+values/collect JSONerror evenexit0, plus actual capsule error-text=>failure.
+Protocol example in the fake test is SYNTHETIC, not recovered Native failure.
+No Native copied/executed, QA7096ae616b16345b0661dd43eaef2592407c4d95b0dc92291d351d9768a0db55 removed/absenceverified. Exact
+[Linux ledger](own-server-error-preparation-linux.json),170hashes/166prior PASS.
+New own-server-error-manifest.json SHA256
+1a086f7b174df315522bd836e8b982f8c6a950a4abc6d57877dad89dd1e613ce.
+Same oneordinaryTUI/Main0..1/readonlyAPI1/1.5s64KiB/45-60-85/oldauxnegativecap,
+fresh own-server-error-result. No inferred TLS/CSRF/unsupported cause/newservice/
+protocol framework/retry. Original exactreview/newfinite scope before Native.
+Rootownerfiles/history unchanged;026incomplete/015held/018open.

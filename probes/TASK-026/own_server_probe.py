@@ -242,7 +242,7 @@ def capsule():
     sys.path.insert(0, "/workspace/works")
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
-    manifest = json.loads(Path(__file__).with_name("own-server-r1-manifest.json").read_text())
+    manifest = json.loads(Path(__file__).with_name("own-server-error-manifest.json").read_text())
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
     enable_loopback()
@@ -273,7 +273,10 @@ def capsule():
             and not attempts[0]["metadata"].get("timed_out")
             and not attempts[0]["metadata"].get("output_bound")
             and not any(
-                attempts[0]["metadata"].get(stream, {}).get("refusal_categories")
+                (
+                    attempts[0]["metadata"].get(stream, {}).get("refusal_categories")
+                    or attempts[0]["metadata"].get(stream, {}).get("error_text")
+                )
                 for stream in ("stdout", "stderr")
             )
         )

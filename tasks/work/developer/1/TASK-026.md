@@ -1775,3 +1775,13 @@ knownauxnegative1 then repeatcaprefused =>controller1/forced-9. Fullaudit125496+
 offlinePASS/8rawledger/export0/rm0/absenceverified/5.433757s. Originalactualreview
 next. Manager minimalboundederror-textdiagnosticcorrection, no newinfra/Native
 current/retry.026incomplete/015held/018open/history/root preserved.
+
+### Bounded native-error text diagnostic prepared — developer/1
+
+[Preparation](../../../../probes/TASK-026/own-server-preparation.md#minimum-useful-native-error-text-diagnostic-ready):
+retain actualNative JSONerror/failingstderr-nonJSONstdout4096chars, redactactual
+credential/tokenVALUES only/preservegeneric explanation; successmetadata shape
+only and nonemptyerror prevents falsePASS.15Mac+15Linux/Ruff/170hash+166prior PASS/
+QAremoved/Native0. Newmanifest1a086f7b/freshown-server-error-result, sameMain0..1/
+API1/45-60-85/oldauxcap. Prior78c93b8 qualified1b3d65f errorunrecoverable/causeunknown.
+Originalexactreview/newscope next/noNativecurrent/noinfra;026incomplete/rootintact.

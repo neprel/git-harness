@@ -144,7 +144,7 @@ def test_only_verified_session_start_gets_one_observed_address_read(hook, monkey
 
 @pytest.mark.parametrize(
     "controller_exit,api_exit,refusal,expected",
-    [(0, 0, False, 0), (0, 1, False, 1), (1, 0, False, 1), (0, 0, True, 1)],
+    [(0, 0, False, 0), (0, 1, False, 1), (1, 0, False, 1), (0, 0, True, 1), (0, 0, "text", 1)],
 )
 def test_capsule_retains_native_refusal_and_controller_failure(
     monkeypatch, tmp_path, controller_exit, api_exit, refusal, expected
@@ -160,7 +160,7 @@ def test_capsule_retains_native_refusal_and_controller_failure(
     monkeypatch.setattr(probe, "guard", lambda: None)
     monkeypatch.setattr(probe.resource, "setrlimit", lambda *a: None)
     monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
-    (tmp_path / "own-server-r1-manifest.json").write_text(json.dumps({"inputs": {}}))
+    (tmp_path / "own-server-error-manifest.json").write_text(json.dumps({"inputs": {}}))
     calls = []
 
     def audited(argv, **kwargs):
@@ -175,7 +175,10 @@ def test_capsule_retains_native_refusal_and_controller_failure(
                         "exit": api_exit,
                         "timed_out": False,
                         "output_bound": False,
-                        "stdout": {"refusal_categories": ["csrf"] if refusal else []},
+                        "stdout": {
+                            "refusal_categories": ["csrf"] if refusal is True else [],
+                            "error_text": "native refusal" if refusal == "text" else "",
+                        },
                     }
                 }
             )
@@ -187,3 +190,28 @@ def test_capsule_retains_native_refusal_and_controller_failure(
     report = json.loads((output / "capsule.json").read_text())
     assert report["audit_status"] == "passed" and report["metadata_attempts"] == 1
     assert report["acceptance"] is False and len(calls) == 1
+
+
+def test_error_text_keeps_protocol_reason_but_redacts_actual_credentials(hook):
+    raw = json.dumps(
+        {
+            "response": {},
+            "error": (
+                "rpc error: Unavailable: error reading server preface: EOF; csrf=ACTUAL_SECRET"
+            ),
+        }
+    ).encode()
+    value = hook.error_text(
+        raw, {"ANTIGRAVITY_CSRF_TOKEN": "ACTUAL_SECRET"}, stdout=True, failed=True
+    )
+    assert "error reading server preface: EOF" in value and "csrf=" in value
+    assert "ACTUAL_SECRET" not in value and "[credential redacted]" in value
+    assert len(hook.error_text(b"x" * 5000, {}, stdout=False, failed=True)) == 4096
+    assert (
+        hook.error_text(b'{"response":{"private":"DO_NOT_EXPORT"}}', {}, stdout=True, failed=False)
+        == ""
+    )
+    assert (
+        hook.error_text(b'{"error":"native refusal"}', {}, stdout=True, failed=False)
+        == "native refusal"
+    )

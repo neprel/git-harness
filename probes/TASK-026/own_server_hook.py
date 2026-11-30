@@ -112,6 +112,28 @@ def shape(value, sid, depth=0):
     return type(value).__name__
 
 
+def error_text(raw, environment, *, stdout, failed):
+    text = raw.decode(errors="replace")
+    if stdout:
+        try:
+            value = json.loads(text)
+        except ValueError:
+            if not failed:
+                return ""
+        else:
+            text = value.get("error", "") if isinstance(value, dict) else ""
+            if not isinstance(text, str):
+                return ""
+    elif not failed:
+        return ""
+    for name, value in environment.items():
+        if value and re.search(
+            r"(?:_TOKEN|_API_KEY|_SECRET|_PASSWORD|_CREDENTIALS?|AUTHORIZATION)$", name, re.I
+        ):
+            text = text.replace(value, "[credential redacted]")
+    return text[:4096]
+
+
 def metadata(sid, environment):
     guard()
     marker = ROOT / "metadata-attempt"
@@ -178,6 +200,14 @@ def metadata(sid, environment):
             )
             if needle in normalized
         ]
+        diagnostic = error_text(
+            raw,
+            environment,
+            stdout=suffix == "stdout",
+            failed=result["exit"] != 0 or bool(result[suffix]["refusal_categories"]),
+        )
+        if diagnostic:
+            result[suffix]["error_text"] = diagnostic
         if suffix == "stdout" and not result["output_bound"]:
             with contextlib.suppress(ValueError, UnicodeError):
                 result["json_shape"] = shape(json.loads(raw), sid)

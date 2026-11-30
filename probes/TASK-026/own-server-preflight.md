@@ -36,8 +36,13 @@ agent/TUI or model. Reuse existing1.5s/64KiB pipe/owned process-group cleanup an
 exclusive metadata-attempt file; never repeat the read after timeout/refusal.
 Retain origin/UUID/port/ownership facts, exit/timeout/length/hash/JSONshape and
 fixed csrf/unauthenticated/permission-denied/unavailable/deadline/refused labels.
-No raw response/metadata/privatebody/token values, arbitrary exception messages
-or guessed CSRF defaults. Shape marks actual UUID matches without copying values.
+Retain up to4096characters of Native JSON error:string and failing stderr/nonJSON
+stdout. Redact ONLY actual environment credential/token values before truncation;
+preserve generic protocol/endpoint failure explanation. No successful rawmetadata/
+privatebody/token values or guessed CSRF defaults. Shape marks actual UUID matches
+without copying values. Nonempty native error text also prevents API-success
+qualification even when the native process exits0. Exact prior156B error text
+was not exported and cannot be recovered offline (78c93b8/1b3d65f).
 
 ## Boundaries and results
 
@@ -57,20 +62,21 @@ API attempt count/native-turns qualification; exit1 if API refused (including co
 missing or controller failed, even when other observations pass. Public acceptance
 remainsfalse. Success0 would still prove only this metadata diagnostic.
 
-Fresh own-server-result: network.trace/terms.json/capsule.json/hook-*.json and
+Fresh own-server-error-result: network.trace/terms.json/capsule.json/hook-*.json and
 outerdriver/stdout/stderr, separate hashledger. No Native profile/DB/raw logs or
 metadata/token export. No extra help/version/debug binary invocation.
 
 ## Exact preflight and preparation
 
 own_server_hook.py/own_server_probe.py/test_own_server_preparation.py plus this
-preflight bind in own-server-r1-manifest.json; all166 preceding frozen source inputs
-kept, including MIT provenance/private history source.12focused checks cover
+preflight bind in own-server-error-manifest.json; all166 preceding frozen source inputs
+kept, including MIT provenance/private history source.15focused checks cover
 current ownedport withoutCSRF, wrongPID/birth/host/port and multiplelogs refusal,
 actual boundedclient command/env/noinventedtoken/private response shape/one-call
 exclusive marker, SessionStart-only invocation and actual capsule preserving
 APIrefusal/controllerfailure, including nativeexit0 with collected explicit
-refusal (review d6eb53c/R1). Tests use only Python stand-in children, never the
+refusal (review d6eb53c/R1), retained native-error text and exact credential-value
+redaction preserving protocol explanation. Tests use only Python stand-in children, never the
 Native binary. Linux preparation hashes/imports/focused checks only/Nativeabsent.
 No unchanged semantic19/history22/sidecar cohorts/full suite replay.
 Original reviewer exact review then manager finite ONEordinaryTUI/Main0..1/API1

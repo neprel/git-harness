@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT bounded native-error TEXT source READY — 2026-11-30
+
+Manager directs minimum useful actualerror; prior78c93b8 qualified1b3d65f hash/
+shape156B cannotrecover text(driver0/trace-s0). own_server_hook nowretains JSON
+error/failingstderr-nonJSONstdout <=4096chars, redacts actualenvironment credential/
+tokenVALUES ONLY/preservesgenericprotocol/endpoint explanation. Successmetadata
+shape/hash only; nonemptyerrortext disqualifiesapi_ok evenexit0/R1kept.15Mac/
+15Linux/Ruff/170hash+166prior PASS/QAremoved/Native0. own-server-error-manifest
+1a086f7b174df315522bd836e8b982f8c6a950a4abc6d57877dad89dd1e613ce.
+SameoneTUI/Main0..1/readonlyAPI1/45-60-85/fullnetwork/oldauxcap; freshown-server-
+error-result. Need originalexactreview/newfinite scope beforeNative. No missing
+CSRF/TLS/unsupportedcause inference/newinfra/sidecar/retry.026incomplete/015held/
+018open/historydeb77bb/rootLICENSE-AGENTS preserved.
+
 ## CURRENT own-endpoint metadata REFUSED / exact error missing — 2026-11-30
 
 ONEa3e1057a after848a12e consumed. own-server-results.md/8rawledger: native49birth
