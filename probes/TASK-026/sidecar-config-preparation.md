@@ -51,3 +51,35 @@ binds166inputs retaining all162prior source bindings; historydeb77bb and87raw
 ledgerfiles/rootownerLICENSE-AGENTS intact. Same12/25/85s/16MiBparent2MiBchild/
 export-remove-absence bounds; originalexactreview then managerONE actualscope/
 freshsidecar-config-result. No currentNativeauthority,026incomplete/015held/018open.
+
+## Independent exact configuration-witness review — reviewer/1, 2026-11-30
+
+PASS1ac3a6c/ref5274d27, manifestd8917488373c6899685ca074155aee71ce40fdb3f19fc4b00906295b721b02de.
+Independent6focused tests/Ruff check+format PASS. Verified166 hashes/all162prior
+bindings and87raw ledger files. Executor preparation container independently
+absent. No required correction to submitted source; reviewerNative0.
+
+Reviewed normal private HOME without XDG, both exact documented files/readbacks,
+command executable/marker checks before spawn, bounded runtime log capture and
+actor-qualified open metadata. Previous XDG cause remains unknown. Attempted open
+is not parse success; thread IDs are not standalone process proof. Existing
+startup-only/no hooks-seed-submit/API/model-positive0 qualification and limits
+remain; no new control or product capability is enabled.
+
+Independently reproduced real Linux strace shim with unchanged run_audited_client
+and mandatory network/positive-grandchild controls in private456/networknone/
+DNS127/capdrop+SYS_PTRACE container. Generated config filename visible, generated
+file body absent; full network audit PASS. Shim preserves original syscall list,
+-f/-v/-s0 and adds only openat/openat2/-y; no path filter or payload tracing.
+Reviewer container7f412f00f20131f5c131982833a10dcf0f9a3cfecd369f97183785653d551f4e
+removed and independently absent. Initial reviewer preparation failed before this
+control: direct copied shim ownership prevented chmod, then copied helper lacked
+tests.support.workspace. Corrected reviewer setup via fixed mode700 tar/no-same-
+owner and complete existing helper files. Both failed containers removed/absent;
+no Native executable copied or run in any reviewer preparation.
+
+Ready for ONE fresh sidecar-config-result under manager's conditional finite
+scope after this PASS; manager explicitly says no further acknowledgement needed.
+Keep12/25/85s, full audit16MiBparent/2MiBchild and owned export/remove/absence.
+No automatic repeat or diagnostic inference of global CLI absence. Actual result
+still needs original independent review;026incomplete/015held/018open.

@@ -1352,3 +1352,15 @@ existing private Linux Docker, 12/25/85s bounds, zero model/API requests and
 cleanup/export. A changed plan or failed review requires correction first.
 Keep file-open observations separate from parsing/startup/control proof.
 Submit actual evidence to original reviewer; no automatic repeat.
+
+### Exact normal-HOME file-witness preflight accepted — reviewer/1
+
+PASS1ac3a6c/5274d27, [review](../../../../probes/TASK-026/sidecar-config-preparation.md),
+manifestd8917488373c6899685ca074155aee71ce40fdb3f19fc4b00906295b721b02de.
+Independent6focused/Ruff/166hashes/162bindings/87raw PASS, executorprepcontainerabsent.
+Independent realLinux shim/network+grandchild controlPASS: filenamevisible/body
+absent; reviewer QAcontainersremoved/Native0. Same normalHOME/documentedconfig/
+commandchecks/zero-model-API/startup-only12-25-85s scope; oldXDGcauseunknown,
+fileopen notparsing. No requiredsourcecorrection. Manager conditionalONEscope
+permits developer freshsidecar-config-result afterthisPASS withoutfurtherack;
+originalactualreview next,026incomplete/015held/018open.
