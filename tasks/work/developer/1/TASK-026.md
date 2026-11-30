@@ -757,3 +757,30 @@ hooks-ID/API/historycollector. FunctionalFAIL1/forced-9 retained. Existing
 selection, keybindingunresolved; noMoreDown/bracket/RightTab/styleguess/retry.
 Boundedsource orminimumcoordinateddiagnostic decision next; exactnewpreflight/
 managerfinite scope required, reviewerNative0/no supportclaim.
+
+### Owner resume and bounded UI investigation — manager/1, 2026-11-30
+
+Owner directs continuation after the stop. Current source cannot establish native
+compound-button bindings; repeated text-only focus assumptions did not work.
+Do not require unknown behavior to be proved before a safe controlled experiment.
+Prepare one short zero-model UI investigation in the existing private disposable
+Linux Docker profile. At most one pinned TUI, explicit finite normal navigation
+keys/event budget, public control/footer text plus selection-style metadata and
+before/after frames; no prompts, payload submission, native API/send, account,
+tool approval, settings preseed, model reply or external network.
+
+A single Right or Tab may be tested explicitly as an experimental navigation
+input on the known Terms form, without claiming it is a verified binding. A
+bounded Enter may activate that form's observed Confirm control group while
+checkbox state/header/parent are verified; outcomes (continue/back/no-op) are
+observations, not assumed Done success. Do not activate Toggle/auth/unknown
+controls. A single bounded revisit of the known Theme/Terms setup may be proposed
+for the second diagnostic key; no unbounded navigation/retry loop. All such
+inputs are test-only investigation before any message, not relaxed product
+submission/admission guards. Preserve prior raw artifacts and failed results.
+
+Use a small existing-runner probe; no new framework, whole-suite replay or
+widget-source archaeology. Original reviewer checks finite keys/guarded states/
+zero-model bounds and exact script before manager's single execution scope.
+Preparation is authorized now; no new native execution until that scope.
+Record progress and continue rather than wait for repeated bootstrap permission.
