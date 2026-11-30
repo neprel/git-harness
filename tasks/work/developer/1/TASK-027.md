@@ -656,3 +656,15 @@ method-length-budget checks. Executor37Linux/removal/Ruff read; reviewerNative0.
 Fresh observation-native-result-r4 needs NEW manager ONEscope; controller/
 launcher/otherbounds unchanged. Directfinalizer absent/taskincomplete; noactual
 delivery/history/capability/cleanup acceptance.
+
+### Event-mock single observation — manager/1, 2026-11-30
+
+Reviewer accepts82abc54 exact preflight:37independent fakes,17inputs/95runtime
+hashes, four unchanged prior result bundles. Authorize ONE fresh
+observation-native-result-r4 with manifest
+ce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75, unchanged
+837f819/wheel80d3c51. Existing one explicit-opt-in ordinary TUI/one MAIN/at-most-one
+TITLE/zero-worker private Linux Docker bounds remain; exact API event POST has
+at most16fixed local200{} acknowledgements. No forwarding, extra native, paid
+calls or automatic retry. Preserve partial evidence/removal proof for original
+review; known finalizer absence/task/capability incompleteness remain unchanged.
