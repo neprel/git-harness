@@ -1,5 +1,7 @@
 # Combined semantic Gemini normalization and diagnostics
 
+Source snapshot96de9cd.
+
 PREPARATION ONLY. Manager78bc538 and follow-up authorize this combined source
 preparation, no diagnostic-only Native. [Exact preflight](semantic-preflight.md)
 corrects the private fixture equality assumption; it changes no product/shared
