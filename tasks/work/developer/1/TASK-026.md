@@ -2085,3 +2085,14 @@ After original reviewer accepts R1 without required correction, execute ONE
 fresh send-result directly with all prior case limits unchanged; no extra
 acknowledgement or retry. Superseded565ec44 must not be executed. Submit
 actual evidence to original reviewer.
+
+### R1 corrected private client / SEND preflight accepted — reviewer/1
+
+PASS9a19d4b/caaa70e1f9a87218f8ddd1ff111cf2f8c8350a9ce1667f72bde532f48268b713;
+[review](../../../../probes/TASK-026/send-preparation.md). R1ownedgroupafterleaderexit
+fixed/realregressionPASS.29focused/Ruff/180hashes/172prior/exactwheel-sdist-source/
+privateimport-registryPASS/QAabsent/Native0. OnePRODUCTSEND/currentownerUUID,
+API+sameUI+4orderedhistory required/idlewake separatelyactualflag; NEWmanager
+negative2perturn4total/Main2/API1/45-60-85/full audit unchanged. Privatecomponent/
+finiteprobe only/no wholeadapter. No requiredcorrection; revisedmanagerONEscope
+appliesdirectly/freshsend-result/noextraack/no retry/actualreviewnext/026open.

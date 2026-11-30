@@ -97,3 +97,36 @@ sdist079f66ba2a40dbf682fe2dceb7d30ef76a2d1d9ac57b0a2a0b867c0d0d1808a1.
 Old565ec44 rejection/build/evidence kept. Same SEND objective/bounds/negative
 budget/main2/API1; return sameoriginalreviewer/newbinding. Old conditional NOT
 activated, no Nativecurrently. No new owner decision/framework/retry.026 open.
+
+## Independent R1 corrected client and SEND preflight accepted — reviewer/1
+
+PASS9a19d4b/manifestcaaa70e1f9a87218f8ddd1ff111cf2f8c8350a9ce1667f72bde532f48268b713.
+R1 resolved: finally signals owned group after leader exit; independent real
+pipe-holding-descendant regression passes.29focused tests/Ruff check+format PASS.
+Verified180inputhashes/all172priorbindings, executor QAcontainer independently
+absent. Exact wheel/sdist hashes and native.py source bytes match; independent
+wheel import resolves from artifact and Antigravity remains unregistered.
+ReviewerNative0/no product edits. Prior finding/source/artifacts preserved.
+
+Reviewed private client's target startup environment/open-current-log/ownedHTTP/
+fresh ProcessIdentity/exe/uid/cwd/pin rechecks and bounded one-child result. It
+requires separately bound current conversation/expected owner; this is not
+registration, busy policy or admission authority. Source-known normal SERVER/
+client configuration remains necessary before startup, with no store/export or
+claim for arbitrary default already-running sessions. Unicode/multiline literal
+argv tests are stand-ins, not native compatibility proof for every payload.
+
+SEND candidate invokes PRODUCTclient once after verified same-ID first Stop and
+first native user/reply. PositiveAPI alone cannot pass: same-TUI secondUSER+reply,
+ordered four-message native history and one verifiedUUID are required. Snapshot
+prefix equality is separate; idlewake only actualfullyIdletrue. Model fixture
+requires prior context/current unique second input and readiness; twoMain ceiling.
+NEW negative cap2percontrolledturn/4total is explicitly manager-scoped, all fixed400/
+unknownpurpose; old failures/caps remain preserved. No retry/extraagent/service.
+
+Same45/60/85s/fullnetwork+completion/16MiBparent2MiBchild/ownedexport-remove-absence.
+Forced ownedTUI cleanup does not prove End. This accepts private component and
+finite SEND preparation only, not fulltask/capability/busy/import/admission.
+Manager revised conditional scope bindsexact9a19d4b/caaa70e1 for ONE fresh
+send-result after this PASS without further acknowledgement; old565ec44 remains
+unauthorized. No required correction; actual originalreview next/026incomplete.
