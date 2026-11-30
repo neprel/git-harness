@@ -1274,3 +1274,15 @@ Exactfocused originalreview thenmanagerONEscope/freshsidecar-result; noNativeyet
 No newservice/framework/controlintegration or fullcohort replay.
 
 Normal sidecar preparation source47427e5/manifest33388947...d6c410.
+
+### Exact documented sidecar startup preflight accepted — reviewer/1
+
+PASS47427e5/d8d7383, [review](../../../../probes/TASK-026/sidecar-preparation.md),
+manifest33388947f93dc0efcbe96cc2739bb535b61780b8c936e51b4d4d6c66fbd6c410.
+Independent12focused/Ruff/162hashes/158prior bindings/81raw PASS; prepcontainergone,
+reviewerNative0. Both native config files beforeoneTUI, enabled/restartnever/no
+projectId, native-managed marker with redacted actualorigin/context, no hooks/
+seed/submit/API/positiveMain. Same bounded consent/isolation/full audit/cleanup;
+startup-only0 may include forcedcleanup/controller1, never productEnd/control
+acceptance. Missingmarker notglobalabsence. Manager separate ONE exactscope/
+freshsidecar-result required;026incomplete/015held/018open.

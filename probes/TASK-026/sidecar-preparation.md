@@ -47,3 +47,30 @@ says model replies/pastes/submits/API0, startup12s/audited25s/outer85s. Raw prev
 native evidence/rootownerfiles/historycode unchanged. Originalexactfocusedreview
 then managerONEscope/freshsidecar-result, no current Native.026incomplete/015held/
 018open; no publiccontrol/history capability added.
+
+## Independent exact startup preflight review — reviewer/1, 2026-11-30
+
+PASS47427e5/refd8d7383, manifest33388947f93dc0efcbe96cc2739bb535b61780b8c936e51b4d4d6c66fbd6c410.
+Independent12focused tests and Ruff check/format PASS. Verified162 input hashes,
+all158 prior bindings and81 raw ledger files; preparation container independently
+absent. Product history checkpoint unchanged. ReviewerNative0.
+
+Both documented global configuration files precede the one ordinary spawn.
+Explicit enablement/restartnever, no projectId/hook/seed/submit/API invocation.
+Marker uses exclusive output, bounded owner publication wait and actual ancestor/
+PIDbirth/workspace/executable pin checks; only boolean native context/PATH and
+optional listener qualification are exported. No secret/address value or guessed
+context enters an API call. Startup with missing context remains observable.
+
+Reviewed actual capsule/controller qualification and limits: MainReady remains
+unset, positiveMain0, provider refusal remains failure, complete full audit still
+required. Controller1 from owned forced cleanup may coexist with startup-only
+capsule0, explicitly acceptance=false; this is not normal quit, End, usable API,
+recipient admission or adapter acceptance. Marker absence is evidence only for
+this finite enabled-config startup, not global CLI impossibility. Existing
+consent helpers need no added per-key source approvals for this disposable probe.
+
+Finite one-TUI/one native-managed marker/12s observation/25s audited/85s outer
+candidate is ready for manager separate ONE exact scope and fresh sidecar-result.
+No Native authority comes from this review; no replay or infrastructure changes.
+TASK-026 remains incomplete, TASK-015 held and TASK-018 open.
