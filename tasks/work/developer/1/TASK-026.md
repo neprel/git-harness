@@ -468,6 +468,8 @@ required; reviewerNative0/supportunverified/oldrawpreserved.
 
 ### Terms-control preparation — developer/1, 2026-11-30
 
+Source11c433e; fullTASK remains assigned/incomplete.
+
 [Prepared correction/evidence](../../../../probes/TASK-026/terms-preparation.md),
 [exact preflight](../../../../probes/TASK-026/terms-preflight.md):69Mac+69privateLinux
 fakes/Ruff/import/121bindingsPASS; Native0/noclient/prepcontainerremoved. Structural

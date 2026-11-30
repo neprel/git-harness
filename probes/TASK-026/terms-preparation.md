@@ -1,5 +1,7 @@
 # Terms control preparation verification
 
+Source snapshot11c433e.
+
 PREPARATION ONLY: Native0/no client copied, no product/dependency/shared guard
 change. Prior de80d80 remains FAILED/forced; complete continuation controls were
 not retained there. [Source assessment](terms-source-assessment.md) records the
