@@ -2803,3 +2803,13 @@ Initialfull2952PASS/12deselected/89.84%/98.56s is prepatchbaseline;96initial/
 27correctedfocusedPASS/initial441+461committedhashes/106packagebytes/QAabsent/
 nativefixturebyteprovenancePASS. Newexactsource/package/manifests/scopepending.
 No Native/reviewerproductedits/full026acceptance.
+
+### Initialized-profile R1 execution binding — manager/1
+
+The conditional initialized-profile case now binds correctedcea5a3a8 and
+manifest1b4bb45c228271f54d99f8afda6ef46aa3a855df841937d434cab88c42d68401.
+After original reviewer accepts both product R1 and exact preflight without
+required correction, execute ONE fresh initialized-result directly, with all
+previous two-TUI/no-model-init/Main1/message1/45-60-85/audit/retention/cleanup
+limits unchanged. No extra acknowledgement/retry. Withdrawnf97425e4 binding
+must not execute. Actual evidence returns to original reviewer.
