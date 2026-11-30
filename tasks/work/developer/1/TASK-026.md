@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest exact-ID native resume preparation — developer/1
+
+[Preparation](../../../../probes/TASK-026/resume-preparation.md): fresh exclusive
+MIT-adapted candidate/priorcanonical+nativebytes retained, ordinary exact-ID TUI,
+actualstatuslineID/idle/source proof then ONEproductAPI continuation/Main1/title1.
+Require receivingpriorcontext/newreply/PRODUCT4events+header/provenance/losses/
+original2rowcursor/prefix; no promptfordiscovery/legacycache guesses. Bounded
+native-generated picker/cache schema/hash facts only, notwriter/Core acceptance.
+83Mac/83Linux/Ruff/200inputs/Native0/QAremoved; unchangedacceptedWALpackage reused.
+Manifest7db315c8/originalfocusedreview then newfinitebinding/freshresume-result.
+Fulladapter026incomplete/015held/018open/rootLICENSE-AGENTS owner edits untouched.
+
 ## Latest offline WAL reader correction — developer/1
 
 [Correction](../../../../probes/TASK-026/wal-reader-findings.md): real complete

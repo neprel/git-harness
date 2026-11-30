@@ -1,5 +1,23 @@
 # developer/1 handoff
 
+## CURRENT exact-ID RESUME + context/101/header gate SOURCE READY — 2026-11-30
+
+resume-preparation.md/resume_candidate,fixture,probe,statusline,selection,test:
+freshO_EXCL0600 candidate2UUID/productMITwriter2priorUSERassistant; preserveexact
+constructorcandidate.db+candidate.jsonl (NOopaqueNative runtime export). Ordinary
+agy--conversation exactID/no discoveryprompt, actualstatuslinecurrentID+idle+
+parentPIDbirth/exepin/cwd proof thenONEPRODUCTnativeAPIUnicode/Main1/title1same
+exact847Bknownroute/hash. Requirepriorcontext/newUIreply/sameIDStop/4PRODUCTevents+
+actualWALheader/provenance/losses/original2rowcursor+ALLcolumnprefix. No legacy1.4
+cachecopy; Native mayinitializeownselectionstate, recordtwoMITknownpathsschema/
+count/hashONLY. Ifnativecoldloadfails preservefailure/no fallback/cacheguess.
+83Mac/83Linux/Ruff/200inputs manifest7db315c8/193priorunchanged+helperprovenance+
+6newsource/QAremoved/Native0. ProductunchangedacceptedWAL0ba2ef9b/5f276f1e/package
+dda5d841/f93d7b0e reused. /tmp/task026-resume-execute.py PREPONLY sourceplaceholder
+bindnextcommit/freshresume-result; exactoriginalreview+NEWmanagerfinitebinding
+beforeONE Native. Fulladapter/Corewriter/recovery/reuse/partialdraft/switch/End
+stillopen;026incomplete/015held/018open/rootownerLICENSE-AGENTS editsuntouched.
+
 ## CURRENT offline WAL reader fix SOURCE READY — 2026-11-30
 
 wal-reader-findings.md: completeSQLITEWALbackup0202 realreprodeserializeCANTOPEN,

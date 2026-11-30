@@ -52,6 +52,9 @@ def snapshot(path, prefix=None):
         events.append({"role": event.role.value, "text": event.content.text})
     report["codec"] = {
         "events": events,
+        "event_provenance": [
+            {**asdict(event.provenance), "event_id": event.event_id} for event in current.events
+        ],
         "record_count": current.cursor.record_count,
         "cursor": asdict(current.cursor),
         "provided_prefix_verified": prefix is not None,
