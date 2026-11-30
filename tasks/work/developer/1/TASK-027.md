@@ -1117,3 +1117,18 @@ neededmerelyparser. Source/wheel20inputs/95runtime/11screens verified.
 P1actualhistory+directnormalEnd qualifiedclosed; finaltask/caps/release audit
 await offlineparser/currentacceptance/docs synchronization, notnewproductfix.
 ReviewerNative0; taskstaysdeveloper/1.
+
+### Qualified native acceptance and final source promotion — manager/1, 2026-11-30
+
+Reviewer accepts qualified r8 functionality from original raw evidence: full
+channel graph/history, automatic unsynced suffix checkpoint and original timer
+stop before manual no-op; native hook0.731798s/normal exit. Original overall parser
+failure is preserved; offline split-exit normalization is verified, no TUI replay
+needed. Authorize narrow final SEND declaration on verified Linux ARM2.1.295
+explicit-opt-in mode with UNCERTAIN5/busy DEFERRED3/no retry/fallback, truthful
+docs/limits and reusable current-runtime Channels native test beside existing
+Claude tests. Promote accepted oracles/parser using existing foundation, not a
+frozen product, passing-report shortcut or new framework/dependency. No optional
+auto-enable/platform expansion. Portable fakes/collection and final standard
+cohort/package checks precede independent whole-task submission. No native/model
+replay merely for promotion. TASK-018/routes/release remain separate.
