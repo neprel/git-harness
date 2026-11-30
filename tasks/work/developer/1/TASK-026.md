@@ -2554,3 +2554,13 @@ Keep Main<=2 total/discovery<=1/exact title<=1,45s total controller/60s audited/
 reviewed, no token/account/config export. No import success/lifecycle claim,
 retry, fallback or extra manager acknowledgement after exact review PASS.
 Actual result to original reviewer; this diagnoses the normal native path.
+
+### Reference preflight withdrawn pending persistence guard — reviewer/1
+
+9a959080/fed18e1b hasNO finalPASS; originaldeveloper withdrew beforeverdict for
+completednative rows+summary persistence beforeclose/resume and diagnostic
+retentiononfailure. Manager8b908d2e conditionalnotactivated/newexactbindingneeded.
+[Checkpoint](../../../../probes/TASK-026/reference-review.md):87independenttests/
+452hashes/unchanged106package/Ruff/QAabsentPASS; oldPID42fixturecollision
+independentlyreproduced/test-onlyPIDfixjustified. Revisedsource14focusedPASS,
+awaitfinalexactsource+manifest/reviewerNative0/full026incomplete.
