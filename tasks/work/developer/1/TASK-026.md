@@ -3156,3 +3156,16 @@ change. Keep full audit/known synthetic retention/cleanup and title budget.
 No further acknowledgement after exact review PASS; actual to original reviewer.
 This verifies current-launch model use, not the old external-event/busy proof or
 whole task/lifecycle/writer acceptance.
+
+### Configured send R1/R2 closed and changed-launch preflight accepted — reviewer/1
+
+PASS9a6f3baa/ad05b6e3/submission49ccb71c [review](../../../../probes/TASK-026/configured-send-implementation-review.md):
+R1completeHTTP/R2exclusiveoneof closed;139independentfocused/old+correctedreplay/
+Ruff/441+477hashes/106packagebytes/importPASS.2990Mac/Linux+29reportschecked/
+allfinal+oldQAabsent. No historymodel/calibration; CURRENTstatuscatalog config5.
+Caseed52244ae17998a86f89534e36221c0fdd4cbff8c0a2791ab4e52ba59c0451c6
+PASSwithoutcorrection: ownedno-modelA/catalogBdistinct->deadowner->BAREimport/
+launchB/Core/installedsend/Main1/context/read4/prefix/Stop/executorB. Manager
+527a81b9 conditionalONEfreshconfigured-result activatesdirect/same45-60-85/
+2TUIs/audit/cleanup/noextraack/retry. Actualnext; old101/busy/draftnottransferred/
+reviewerNative0/full026+writer/recovery/lifecycleincomplete.
