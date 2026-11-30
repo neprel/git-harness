@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT remaining nested preservation cases ready — developer/1
+
+Manager669aec18/regularFAIL1cdecf77 qualification preserved, no regularreplay.
+New a684d52e manifest/510inputs/same8300949a+72241e3f; originalcontrolledHOMEfields/
+statusproperties exact +noourmarker/path +configurebyteexact; semantic/byte/key
+facts bounded/no Nativevalues.2offline/357Linuxprep+loader/Ruff PASS/Native0/removed.
+Two distinctnested1/nested2 ONEeach45-60-85 under9b39973a. Newpreservationoutputs;
+execute nested1 next. Publicconfig/run composition/actualexit/full026/caps open.
+
+
 ## CURRENT local regular functional pass / whole byte-gate FAIL — developer/1
 
 [Result](../../../../probes/TASK-026/local-settings-native-regular-results.md): ONE5773aee9/1f0d7c8d controller0/whole1.

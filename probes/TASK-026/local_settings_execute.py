@@ -10,7 +10,7 @@ from pathlib import Path
 parser = argparse.ArgumentParser()
 parser.add_argument("--reviewed-source", required=True)
 parser.add_argument("--manifest-sha256", required=True)
-parser.add_argument("--case", required=True, choices=("regular", "nested1", "nested2"))
+parser.add_argument("--case", required=True, choices=("nested1", "nested2"))
 args = parser.parse_args()
 root = Path.cwd().parent
 assert Path.cwd() == root / "works"
@@ -18,14 +18,14 @@ args.reviewed_source = subprocess.check_output(
     ["git", "rev-parse", "--verify", args.reviewed_source + "^{commit}"], cwd=root, text=True
 ).strip()
 probe = root / "probes/TASK-026"
-manifest_path = probe / "local-settings-native-manifest.json"
+manifest_path = probe / "local-settings-preservation-manifest.json"
 expected = args.manifest_sha256
 assert (
     subprocess.check_output(
         [
             "git",
             "show",
-            args.reviewed_source + ":probes/TASK-026/local-settings-native-manifest.json",
+            args.reviewed_source + ":probes/TASK-026/local-settings-preservation-manifest.json",
         ],
         cwd=root,
     )
@@ -39,7 +39,7 @@ native = Path("/tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity")
 assert hashlib.sha256(native.read_bytes()).hexdigest() == manifest["native_sha256"]
 wheel = Path("/tmp/task026-local-settings-dist/git_harness-1.0.0-py3-none-any.whl")
 assert hashlib.sha256(wheel.read_bytes()).hexdigest() == manifest["product_wheel"]
-output = probe / ("local-settings-native-" + args.case + "-result")
+output = probe / ("local-settings-native-preservation-" + args.case + "-result")
 assert not output.exists()
 output.mkdir(mode=0o700)
 report = {
@@ -80,7 +80,7 @@ try:
                 archive.add(root / name, arcname=name, recursive=False)
             archive.add(
                 manifest_path,
-                arcname="probes/TASK-026/local-settings-native-manifest.json",
+                arcname="probes/TASK-026/local-settings-preservation-manifest.json",
                 recursive=False,
             )
         client_tar = directory / "native.tar"
@@ -180,7 +180,7 @@ try:
 from git_harness.harnesses import HARNESSES
 import git_harness
 assert '/site-packages/' in git_harness.__file__
-m=json.loads(pathlib.Path('/workspace/probes/TASK-026/local-settings-native-manifest.json').read_text())
+m=json.loads(pathlib.Path('/workspace/probes/TASK-026/local-settings-preservation-manifest.json').read_text())
 for n,h in m['inputs'].items():
  if n.startswith('works/src/git_harness/'):
   actual=pathlib.Path(git_harness.__file__).parent/pathlib.Path(n).relative_to('works/src/git_harness')

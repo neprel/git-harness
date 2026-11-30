@@ -157,6 +157,7 @@ def controller():
                 }
             )
         )
+        hook_before = hooks.read_bytes()
         try:
             report["stage"] = "spawn"
             view = View(
@@ -411,6 +412,12 @@ def controller():
                 "rejected": provider.rejected,
                 "fixed_auxiliary": provider.fixed_auxiliary,
             }
+    from local_settings_home import compare_home
+
+    report["local_configuration"]["home_semantics"] = compare_home(
+        native_before, config.read_bytes(), local
+    )
+    report["local_configuration"]["native_hooks_unchanged"] = hooks.read_bytes() == hook_before
     report["local_configuration"]["home_preserved_after_native"] = (
         config.read_bytes() == native_before
     )
@@ -457,7 +464,7 @@ def controller():
 
 def frozen_manifest(workspace):
     manifest = json.loads(
-        Path(__file__).with_name("local-settings-native-manifest.json").read_text()
+        Path(__file__).with_name("local-settings-preservation-manifest.json").read_text()
     )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((workspace / name).read_bytes()).hexdigest() == digest, name
@@ -472,7 +479,8 @@ def capsule():
     sys.path.insert(0, "/workspace/works")
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
-    frozen_manifest(Path("/workspace"))
+    manifest = frozen_manifest(Path("/workspace"))
+    assert LAYOUT in manifest["cases"]
     enable_loopback()
     report = {
         "acceptance": False,
