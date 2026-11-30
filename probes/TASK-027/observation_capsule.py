@@ -44,6 +44,58 @@ def ordering(trace, child, parent):
     return events
 
 
+def lifecycle_ordering(trace, state):
+    """Actual sampled managed PID plus content-free syscall timing, never an ack."""
+    hooks = state.get("managed_hook_processes", {})
+    assert len(hooks) == 1, "one actual managed End invocation must be sampled"
+    hook = next(iter(hooks.values()))
+    parent = state["original_owner"]["process"]["pid"]
+    from git_harness.harnesses.claude.channel import endpoint
+
+    _, child, _ = endpoint(state["channel_endpoint"])
+    assert hook["ppid"] == parent
+    rows = []
+    for line in trace.splitlines():
+        match = re.match(r"\s*(\d+)\s+(\d+\.\d+)\s+(.+)", line)
+        if match and int(match[1]) in {hook["pid"], parent, child}:
+            call = match[3]
+            if "execve(" in call:
+                event = "exec-attempt"
+            elif "exit_group(0)" in call or "+++ exited with 0 +++" in call:
+                event = "exit-zero"
+            elif "+++ killed" in call:
+                event = "signal-death"
+            else:
+                continue
+            rows.append({"pid": int(match[1]), "time": float(match[2]), "event": event})
+    start = min(
+        row["time"] for row in rows if row["pid"] == hook["pid"] and row["event"] == "exec-attempt"
+    )
+    end = min(
+        row["time"] for row in rows if row["pid"] == hook["pid"] and row["event"] == "exit-zero"
+    )
+    child_end = min(
+        row["time"]
+        for row in rows
+        if row["pid"] == child and row["event"] in {"exit-zero", "signal-death"}
+    )
+    parent_end = min(
+        row["time"] for row in rows if row["pid"] == parent and row["event"] == "exit-zero"
+    )
+    assert child_end < start < end < parent_end
+    assert start * 1e9 >= state["exit_submitted_ns"]
+    assert 0 < end - start < 3, "managed End exceeded native3s deadline"
+    return {
+        "managed_hook": hook,
+        "events": rows,
+        "duration_seconds": end - start,
+        "child_dead_before_managed_end": True,
+        "managed_exit_zero": True,
+        "normal_parent_exit_after_hook": True,
+        "stdin_eof": "not inferred",
+    }
+
+
 def main():
     assert (
         sys.platform == "linux"
@@ -97,12 +149,12 @@ def main():
     report = {
         "kind": "observation",
         "acceptance": False,
-        "workers": 0,
-        "timers": 0,
+        "workers_bound": 1,
+        "timers_bound": 1,
         "runtime": runtime,
         "client_sha256": PIN,
         "model_bound": {"main": 1, "title": 1},
-        "automatic_direct_cleanup": "not implemented",
+        "automatic_direct_cleanup": "corrected candidate, asserted before manual sync",
     }
     settings = workspace.work / ".claude/settings.json"
     settings.parent.mkdir()
@@ -207,6 +259,9 @@ def main():
             from git_harness.harnesses.claude.channel import endpoint
 
             _, child, _ = endpoint(state["channel_endpoint"])
+            report["managed_lifecycle"] = lifecycle_ordering(
+                OUTPUT.joinpath("observation.trace").read_text(), state
+            )
             report["ordering"] = ordering(
                 OUTPUT.joinpath("observation.trace").read_text(),
                 child,

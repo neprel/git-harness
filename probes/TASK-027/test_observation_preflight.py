@@ -690,3 +690,164 @@ def test_current_plain_pty_is_separate_from_cat_only_renderer(tmp_path):
         assert view.status == 0
     finally:
         assert not view.close()
+
+
+def automatic_fixture():
+    user = {"role": "user", "content": {"text": controller.channel_envelope()}}
+    assistant = {"role": "assistant", "content": {"text": fixture.FIXED}}
+    before = {
+        "events": [user],
+        "source": {"harness": "claude", "session_id": fixture.SID},
+        "sessions": {"native": {"cursor": 1}},
+    }
+    after = {
+        **copy.deepcopy(before),
+        "events": [user, assistant],
+        "sessions": {"native": {"cursor": 2}},
+    }
+    report = {
+        "history": {
+            "baseline_sync_exit": 0,
+            "before_reply": before,
+            "before_exit_unsynced": copy.deepcopy(before),
+        },
+        "timer_alive_before_exit": True,
+        "timer_after_end": {"same_process_alive": False, "records": []},
+        "original_descriptor": {"agent_id": "original"},
+        "descriptor_after_end": {"agent_id": "original"},
+    }
+    return report, after
+
+
+def test_automatic_oracle_requires_actual_unsynced_assistant():
+    report, after = automatic_fixture()
+    controller.validate_automatic(report, after)
+    after["events"].pop()
+    with pytest.raises(AssertionError, match="unsynced assistant"):
+        controller.validate_automatic(report, after)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "presynced",
+        "no_cursor",
+        "wrong_user",
+        "rewrite",
+        "wrong_source",
+        "live_worker",
+        "worker_record",
+        "replacement",
+    ],
+)
+def test_automatic_oracle_rejects_masked_finalizer_or_replacement(change):
+    report, after = automatic_fixture()
+    if change == "presynced":
+        report["history"]["before_reply"] = copy.deepcopy(after)
+        report["history"]["before_exit_unsynced"] = copy.deepcopy(after)
+    elif change == "no_cursor":
+        after["sessions"] = report["history"]["before_reply"]["sessions"]
+    elif change == "wrong_user":
+        after["events"][0] = {"role": "user", "content": {"text": "wrong"}}
+    elif change == "rewrite":
+        after["events"][0] = {"role": "user", "content": {"text": "rewrite"}}
+    elif change == "wrong_source":
+        after["source"]["session_id"] = "different"
+    elif change == "live_worker":
+        report["timer_after_end"]["same_process_alive"] = True
+    elif change == "worker_record":
+        report["timer_after_end"]["records"] = [{"status": "unknown"}]
+    else:
+        report["descriptor_after_end"]["agent_id"] = "newer"
+    with pytest.raises(AssertionError):
+        controller.validate_automatic(report, after)
+
+
+def test_complete_graph_retains_nonconversation_parent_and_redacts_other_text():
+    values = [
+        {
+            "type": "user",
+            "uuid": "user",
+            "parentUuid": None,
+            "isMeta": True,
+            "version": "2.1.295",
+            "cwd": "/private",
+            "sessionId": fixture.SID,
+            "message": {"role": "user", "content": fixture.ENVELOPE},
+        },
+        {
+            "type": "progress",
+            "uuid": "middle",
+            "parentUuid": "user",
+            "data": "private progress",
+            "message": {"role": "system", "content": "TASK027 private"},
+        },
+        {
+            "type": "assistant",
+            "uuid": "assistant",
+            "parentUuid": "middle",
+            "message": {"role": "assistant", "content": [{"type": "text", "text": fixture.FIXED}]},
+        },
+        {"type": "last-prompt", "leafUuid": "assistant"},
+    ]
+    raw = b"".join(json.dumps(value).encode() + b"\n" for value in values)
+    rows = controller.graph_rows(raw)
+    assert len(rows) == 4 and [row["index"] for row in rows] == list(range(4))
+    assert rows[1]["parentUuid"] == "user" and rows[2]["parentUuid"] == "middle"
+    assert rows[3]["leafUuid"] == "assistant"
+    assert rows[0]["synthetic_content"] == fixture.ENVELOPE == controller.channel_envelope()
+    assert rows[2]["synthetic_content"] == [{"type": "text", "text": fixture.FIXED}]
+    assert "private progress" not in json.dumps(rows)
+    assert "TASK027 private" not in json.dumps(rows)
+    assert "data" in rows[1]["omitted_fields_sha256"]
+
+
+@pytest.mark.parametrize("raw", [b"{}", b"[]\n", b"x" * (4 * 1024 * 1024 + 1), b"{}\n" * 4097])
+def test_graph_capture_rejects_incomplete_oversize_or_nonobject(raw):
+    with pytest.raises(ValueError):
+        controller.graph_rows(raw)
+
+
+def lifecycle_fixture():
+    state = {
+        "managed_hook_processes": {"30": {"pid": 30, "birth": 9, "ppid": 10}},
+        "original_owner": {"process": {"pid": 10}},
+        "channel_endpoint": "http://127.0.0.1:1234/claude-channel/v1/20/9.0/" + "a" * 32,
+        "exit_submitted_ns": 100_000_000_000,
+    }
+    trace = "\n".join(
+        [
+            "20 100.100 +++ killed by SIGINT +++",
+            '30 100.200 execve("/bin/sh", [""...], [""...]) = 0',
+            "30 100.900 exit_group(0) = ?",
+            "10 101.000 exit_group(0) = ?",
+        ]
+    )
+    return state, trace
+
+
+def test_managed_end_actual_sampled_pid_timing_after_sigint_no_eof_claim():
+    state, trace = lifecycle_fixture()
+    result = capsule.lifecycle_ordering(trace, state)
+    assert result["child_dead_before_managed_end"] and result["managed_exit_zero"]
+    assert result["duration_seconds"] == pytest.approx(0.7)
+    assert result["stdin_eof"] == "not inferred"
+
+
+@pytest.mark.parametrize("change", ["slow", "live_child", "wrong_parent", "unsampled", "signal"])
+def test_managed_end_timing_refuses_unproved_or_late_invocation(change):
+    state, trace = lifecycle_fixture()
+    if change == "slow":
+        trace = trace.replace("100.900", "104.000").replace("101.000", "105.000")
+    elif change == "live_child":
+        trace = trace.replace("20 100.100", "20 100.500")
+    elif change == "wrong_parent":
+        state["managed_hook_processes"]["30"]["ppid"] = 99
+    elif change == "unsampled":
+        state["managed_hook_processes"] = {}
+    else:
+        trace = trace.replace(
+            "30 100.900 exit_group(0) = ?", "30 100.900 +++ killed by SIGTERM +++"
+        )
+    with pytest.raises((AssertionError, ValueError)):
+        capsule.lifecycle_ordering(trace, state)

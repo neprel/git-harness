@@ -12,7 +12,7 @@ from run_observation import IMAGE, SCRIPTS, SUPPORT, digest
 def main():
     product = Path.cwd()
     root = product.parent
-    output = root / "probes/TASK-027/observation-adjacent-fake-linux"
+    output = root / "probes/TASK-027/observation-repair-fake-linux"
     output.mkdir()
     container, commands = None, []
     report = {"image": IMAGE, "native_client_invocations": 0}
@@ -78,7 +78,7 @@ def main():
                     "/workspace",
                 ]
             )
-            wheel = next(product.joinpath("dist/task027-correction").glob("*.whl"))
+            wheel = next(product.joinpath("dist/task027-repair").glob("*.whl"))
             report["wheel_sha256"] = digest(wheel)
             run(["docker", "cp", str(wheel), container + ":/tmp/" + wheel.name])
             output.joinpath("install.log").write_text(
@@ -92,6 +92,7 @@ def main():
                         "install",
                         "--offline",
                         "--no-deps",
+                        "--reinstall",
                         "--python",
                         "/workspace/works/.venv/bin/python",
                         "/tmp/" + wheel.name,

@@ -2,22 +2,20 @@
 
 ## CURRENT — 2026-11-30
 
-TASK027 product repair6943df3 ready for original exact SOURCE review, not task
-acceptance. See probes/TASK-027/repair-results.md: narrow actual295channel USER
-literal recognition/graph-v3/unaffected-v2 compatibility/affected-old-prefix
-conflict, and verified actual Native-parent/existing direct record End Receipt
-pairing/captured Environment/guarded sync+stop after MCP death. No new common
-interface/store/dependency/caps. Real Core/worker portable regressions:2761Mac+
-2761Linux/9native excluded; true branches85.23936%/85.37234%;29distribution/
-292cleanwheel/95exact Git-wheel-sdist bytes;Ruff243/build/requirements pass.
-Newwheel6d642156/sdistd8ba41a2 in works/dist/task027-repair. Native0 this phase.
-Actual r7 fullgraph not captured, reduced fixture explicitly qualified; source
-preserves ordinarygraph so corrected native history/End still unverified.
-R7 rawbundle preserved; selectedloss aggregate not UUID-specific. R7 delivered
-exactpayload viaordinaryTUI/UNCERTAIN5/busyDEFERRED3/MAIN1/normalexit0 and showed
-MCP SIGINTdeath beforeSessionEnd, noEOF proof. All8bundles retained. Needoriginal
-SOURCE PASS, revised exact preflight and NEWmanagerONEscope BEFORE newNative.
-TASK027assigned/incomplete/TASK018open/rootLICENSE-AGENTS owner changes untouched.
+TASK027 source6943df3 independentlyPASS (212focused/Ruff/95runtime). Corrected
+PREPARATIONONLY graph/directEnd preflight ready originalreview; see probes/
+TASK-027/observation-repair-preflight-results.md. 92Mac+92exactLinuxPythonfakes/
+Ruffpass/Native0/removed. Newmanifestd32da32f431a5c7a48394c7a6b0d4e8079cab7765300b175e088c906781f9f1e
+20inputs/95runtime/newwheel6d642156. OneordinaryTUI/oneMAIN/fixed20shold; ONE
+neverfiring1h Coretimer/worker total; heldUSERCorebaseline ->unsyncedfixedreply ->
+normalEnd mustappendassistant/cursor andstoporiginalworker BEFOREmanualnoop.
+Allrowgraphmetadata+exactsyntheticcontent/no privateNativeprompts; sampledactual
+managedhookPID/rawtrace verifiesMCPdeath-beforehookexec, exit0<Nativeexit0,<3s;
+noEOFinference/wrapper/ack. Original8bundles137files verifiedunchanged. NoNative
+authorized; needexactoriginalpreflightreview+NEWmanagerONEscope before freshr8.
+SourceMac2761/Linux2761/9excluded/branches85.23936/85.37234%;29distribution/
+292cleanwheel/95Git-wheel-sdist. Actualfullgraph/Endstillunverified/TASK027assigned
+incomplete/TASK018open/rootLICENSE-AGENTS owner changes untouched.
 
 ## Earlier three-route preflight (historical)
 

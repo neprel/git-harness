@@ -24,19 +24,133 @@ import psutil
 
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.claude.channel import endpoint
-from git_harness.history import HistoryStore
+from git_harness.history import HistoryStore, encode_event
+from git_harness.processes import read_workers
 from git_harness.session import Target, native_session, read_registration, registered_owner
 
 # Test-only support; product always resolves from the installed wheel.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "works"))
 sys.path.insert(0, str(Path(__file__).parent))
-from observation_fixture import BUSY, FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402
+from observation_fixture import FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402
 
 
 def plain(raw):
     text = raw.decode("utf-8", errors="replace")
     text = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", text)
     return re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+
+
+def channel_envelope():
+    return (
+        '<channel source="git-harness">\n'
+        + json.dumps({"from": str(TARGET), "message": TEXT}, ensure_ascii=False)
+        + "\n</channel>"
+    )
+
+
+def graph_rows(raw):
+    if len(raw) > 4 * 1024 * 1024 or not raw.endswith(b"\n"):
+        raise ValueError("finite complete transcript required")
+    lines = raw.splitlines()
+    if len(lines) > 4096:
+        raise ValueError("finite graph row bound")
+    rows = []
+    fields = (
+        "type",
+        "uuid",
+        "parentUuid",
+        "logicalParentUuid",
+        "leafUuid",
+        "sessionId",
+        "cwd",
+        "version",
+        "isMeta",
+        "isSidechain",
+        "isCompactSummary",
+        "isVisibleInTranscriptOnly",
+        "subtype",
+        "timestamp",
+    )
+    envelope = channel_envelope()
+    for index, line in enumerate(lines):
+        value = json.loads(line)
+        if not isinstance(value, dict):
+            raise ValueError("graph envelope")
+        row = {key: value[key] for key in fields if key in value}
+        row.update(
+            index=index,
+            line_sha256=hashlib.sha256(line).hexdigest(),
+            keys=sorted(value),
+            omitted_fields_sha256={
+                key: hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()
+                for key, item in value.items()
+                if key not in fields and key != "message"
+            },
+        )
+        message = value.get("message")
+        if isinstance(message, dict):
+            content = message.get("content")
+            row.update(
+                message_role=message.get("role"),
+                content_type=type(content).__name__,
+                content_sha256=hashlib.sha256(
+                    json.dumps(content, sort_keys=True).encode()
+                ).hexdigest(),
+            )
+            # Exact controlled content only. Unrelated Native strings and system
+            # instructions are never exported, even if they contain TASK027.
+            if content in (envelope, FIXED):
+                row["synthetic_content"] = content
+            elif isinstance(content, list):
+                row["synthetic_content"] = [
+                    block
+                    for block in content
+                    if isinstance(block, dict) and block == {"type": "text", "text": FIXED}
+                ]
+        rows.append(row)
+    return rows
+
+
+def canonical_state(snapshot):
+    if snapshot is None:
+        return {"events": [], "source": None, "sessions": {}}
+    return {
+        "events": [json.loads(encode_event(event)) for event in snapshot.events],
+        "source": asdict(snapshot.source) if snapshot.source else None,
+        "sessions": {key: asdict(value) for key, value in snapshot.sessions.items()},
+    }
+
+
+def process_alive(pid, birth):
+    try:
+        process = psutil.Process(pid)
+        return process.create_time() == birth and process.status() != psutil.STATUS_ZOMBIE
+    except psutil.NoSuchProcess:
+        return False
+
+
+def validate_automatic(report, automatic):
+    history = report["history"]
+    before = history["before_reply"]
+    assert history["baseline_sync_exit"] == 0, "held-user sync did not establish history"
+    assert [event.get("role") for event in before["events"]] == ["user"]
+    assert history["before_exit_unsynced"] == before
+    assert automatic["events"][: len(before["events"])] == before["events"]
+    suffix = automatic["events"][len(before["events"]) :]
+    assert suffix and any(
+        event.get("role") == "assistant" and event.get("content", {}).get("text") == FIXED
+        for event in suffix
+    ), "End did not append actual unsynced assistant"
+    assert any(
+        event.get("role") == "user" and event.get("content", {}).get("text") == channel_envelope()
+        for event in automatic["events"]
+    ), "actual channel user missing"
+    assert automatic["source"] == {"harness": "claude", "session_id": SID}
+    assert automatic["sessions"] != before["sessions"], "End did not advance cursor"
+    assert report["timer_alive_before_exit"] is True
+    assert report["timer_after_end"]["same_process_alive"] is False
+    assert not report["timer_after_end"]["records"]
+    assert report["descriptor_after_end"] == report["original_descriptor"]
 
 
 class View:
@@ -214,7 +328,7 @@ class Scenario:
             "native_tuis": 0,
             "workers": 0,
             "timers": 0,
-            "automatic_direct_cleanup": "not implemented",
+            "automatic_direct_cleanup": "corrected candidate, not yet observed",
             "actions": [],
             "cli": [],
             "history": {},
@@ -440,68 +554,107 @@ class Scenario:
                 raise RuntimeError("TUI exited during normal consent")
         raise TimeoutError("normal consent/readiness was not completed")
 
-    def history(self, native):
+    def transcript(self, label):
+        """Retain every graph row, but no Native system/private message content."""
         home = Path(os.environ["CLAUDE_CONFIG_DIR"])
-        rows, before = [], {}
-        for path in (home / "projects").glob("*/" + SID + ".jsonl"):
-            raw = path.read_bytes()
-            before[str(path)] = hashlib.sha256(raw).hexdigest()
-            if len(raw) > 4 * 1024 * 1024:
-                raise ValueError("finite transcript bound exceeded")
-            for line in raw.splitlines():
-                value = json.loads(line)
-                message = value.get("message")
-                if not isinstance(message, dict):
-                    continue
-                content = message.get("content")
-                encoded = json.dumps(content, ensure_ascii=False)
-                if "TASK027" in encoded:
-                    synthetic = (
-                        [content]
-                        if isinstance(content, str)
-                        else [
-                            block.get("text", "")
-                            for block in content
-                            if isinstance(block, dict) and "TASK027" in block.get("text", "")
-                        ]
-                        if isinstance(content, list)
-                        else []
-                    )
-                    rows.append(
-                        {key: value.get(key) for key in ("type", "isMeta", "uuid", "parentUuid")}
-                        | {
-                            "message_role": message.get("role"),
-                            "synthetic_content": synthetic,
-                            "content_type": type(content).__name__,
-                            "line_sha256": hashlib.sha256(line).hexdigest(),
-                        }
-                    )
-        self.output.joinpath("synthetic-transcript-rows.json").write_text(
+        files = list((home / "projects").glob("*/" + SID + ".jsonl"))
+        assert len(files) == 1, "one selected Native transcript required"
+        raw = files[0].read_bytes()
+        rows = graph_rows(raw)
+        self.output.joinpath(label + "-native-graph.json").write_text(
             json.dumps(rows, ensure_ascii=False, indent=2)
         )
-        self.report["history"]["native_rows"] = rows
-        sync = self.core("sync", "--json", expected=None)
-        self.report["history"]["sync_exit"] = sync.returncode
-        try:
-            snapshot = HistoryStore(self.target).snapshot()
-            self.report["history"]["canonical_events"] = len(snapshot.events) if snapshot else None
-            self.report["history"]["synthetic_canonical"] = (
-                [
-                    {"role": event.role, "text": event.content.text}
-                    for event in snapshot.events
-                    if hasattr(event.content, "text") and "TASK027" in event.content.text
-                ]
-                if snapshot
-                else []
-            )
-            self.report["history"]["source"] = asdict(snapshot.source) if snapshot else None
-        except Exception as error:
-            self.report["history"]["canonical_error"] = type(error).__name__
-        after = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in before}
-        self.report["history"]["native_hashes_before_sync"] = before
-        self.report["history"]["native_unchanged_by_manual_sync"] = before == after
-        self.report["history"]["manual_sync_is_not_finalization"] = True
+        return {
+            "path": str(files[0]),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "bytes": len(raw),
+            "rows": len(rows),
+        }
+
+    def canonical(self, label):
+        snapshot = HistoryStore(self.target).snapshot()
+        result = canonical_state(snapshot)
+        self.report["history"][label] = result
         self.save()
+        return result
+
+    def start_timer(self):
+        assert not read_workers(self.target, "timers")
+        assert not read_workers(self.target, "watchers")
+        self.core(
+            "timer",
+            "--every",
+            "1h",
+            "--check-interval",
+            "1h",
+            "--background",
+            "--name",
+            "TASK027-never-fires",
+        )
+        records = read_workers(self.target, "timers")
+        assert len(records) == 1 and records[0]["status"] == "running"
+        record = records[0]
+        assert record["agent_id"] == self.report["original_owner"]["agent_id"]
+        self.report.update(workers=1, timers=1, timer=record)
+        self.save()
+
+    def sample_hooks(self, native):
+        # Read-only evidence of the actual managed invocation; never wraps the
+        # product hook, changes its parent or treats observer output as an ack.
+        known = self.report.setdefault("managed_hook_processes", {})
+        try:
+            children = psutil.Process(native.owner.process.pid).children()
+        except psutil.Error:
+            return
+        for child in children:
+            try:
+                args = child.cmdline()
+                if any("# git-harness:managed-claude-hook:v1" in arg for arg in args):
+                    known[str(child.pid)] = {
+                        "pid": child.pid,
+                        "birth": child.create_time(),
+                        "ppid": child.ppid(),
+                        "observed_ns": time.time_ns(),
+                    }
+            except psutil.Error:
+                continue
+
+    def history(self, native):
+        # All automatic results are captured BEFORE any manual post-quit sync.
+        after = self.transcript("after-exit")
+        self.report["history"]["after_native"] = after
+        automatic = self.canonical("after_automatic_end")
+        timer = self.report["timer"]
+        self.report["timer_after_end"] = {
+            "same_process_alive": process_alive(timer["pid"], timer["created_at"]),
+            "records": read_workers(self.target, "timers"),
+        }
+        self.report["descriptor_after_end"] = read_registration(self.target)
+        raw = Path(after["path"]).read_bytes()
+        baseline = self.report["history"]["baseline_native"]
+        self.report["history"]["native_original_prefix_preserved"] = (
+            hashlib.sha256(raw[: baseline["bytes"]]).hexdigest() == baseline["sha256"]
+        )
+        self.report["history"]["automatic_cursors_match_native_prefix"] = all(
+            checkpoint["cursor"]["prefix_sha256"]
+            == hashlib.sha256(raw[: checkpoint["cursor"]["byte_offset"]]).hexdigest()
+            and checkpoint["cursor"]["session_id"] == SID
+            for checkpoint in automatic["sessions"].values()
+        )
+        self.save()
+        validate_automatic(self.report, automatic)
+        assert self.report["history"]["native_original_prefix_preserved"]
+        assert self.report["history"]["automatic_cursors_match_native_prefix"]
+        sync = self.core("sync", "--json", expected=None)
+        self.report["history"]["post_exit_sync_exit"] = sync.returncode
+        repeated = self.canonical("after_manual_noop")
+        self.report["history"]["native_unchanged_by_manual_sync"] = (
+            hashlib.sha256(Path(after["path"]).read_bytes()).hexdigest() == after["sha256"]
+        )
+        self.save()
+        assert sync.returncode == 0 and repeated["events"] == automatic["events"]
+        assert repeated["source"] == automatic["source"]
+        assert self.report["history"]["native_unchanged_by_manual_sync"]
 
     def run(self):
         from git_harness.harnesses.claude.channel_binding import DEVELOPMENT_FLAG
@@ -537,6 +690,7 @@ class Scenario:
             self.report["native_tuis"] = 1
             native = self.onboard()
             self.report["original_owner"] = asdict(native.owner)
+            self.report["original_descriptor"] = read_registration(self.target)
             self.report["channel_endpoint"] = native.endpoints["url"]
             native_tty = os.readlink(f"/proc/{native.owner.process.pid}/fd/0")
             renderer_tty = self.view.renderer.tmux(
@@ -560,21 +714,32 @@ class Scenario:
             self.save()
             check = json.loads(self.core("check", "--json").stdout)
             assert check["available"] is True and check["status"] == "idle"
+            self.start_timer()
             self.core("message", TEXT, "--from", str(TARGET), expected=5)
             self.wait(lambda: self.output.joinpath("main-held").exists(), 20)
-            check = json.loads(self.core("check", "--json").stdout)
-            assert check["available"] is True and check["status"] == "busy"
-            self.core("message", BUSY, expected=3)
+            self.report["history"]["baseline_native"] = self.transcript("held-user")
+            baseline_sync = self.core("sync", "--json", expected=None)
+            self.report["history"]["baseline_sync_exit"] = baseline_sync.returncode
+            self.canonical("before_reply")
             self.output.joinpath("release-main").touch()
             self.wait(lambda: FIXED in plain(self.view.output), 25)
             self.wait(
                 lambda: json.loads(self.core("check", "--json").stdout).get("status") == "idle", 15
             )
+            self.report["history"]["reply_native"] = self.transcript("reply-unsynced")
+            self.canonical("before_exit_unsynced")
+            timer = self.report["timer"]
+            self.report["timer_alive_before_exit"] = process_alive(
+                timer["pid"], timer["created_at"]
+            )
+            self.report["exit_submitted_ns"] = time.time_ns()
+            self.save()
             self.action("type-native-exit", b"/exit")
             self.wait(lambda: "❯/exit" in "".join(self.view.screen().split()), 5)
             self.action("submit-native-exit", b"\r")
             until = time.monotonic() + self.remaining(15)
             while self.view.status is None and time.monotonic() < until:
+                self.sample_hooks(native)
                 self.view.pump()
             assert self.view.status == 0, "normal native exit was not observed"
             self.history(native)

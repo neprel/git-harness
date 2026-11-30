@@ -1042,3 +1042,14 @@ import, notcheckpoint. ExistingheldsingleMAIN may permit actualUSER baseline
 sync beforefixedassistantrelease, then nativeappendedsuffix/Endfinalsync before
 manualpostexit sync. Actualfullgraph/baseline mustbe observed, notassumed.
 Source-supportedpreparationonly, no extraMAIN/Native scope; see repair-source-review.md.
+
+### Corrected graph/direct End exact preparation — developer/1
+
+[Concrete minimum scenario, evidence, controls and limits](../../../../probes/TASK-027/observation-repair-preflight-results.md).
+Manifest `d32da32f431a5c7a48394c7a6b0d4e8079cab7765300b175e088c906781f9f1e`, source6943df3/wheel6d642156/95runtime/20inputs.
+92Mac+92exactLinuxPythonfakes/Ruffpass/Native0/allremoved/eightpriorbundles137files
+unchanged. OneheldMAIN userbaseline->unsyncedassistant End append BEFOREmanualsync;
+ONEneverfiring1h Coretimer/worker stop, fullallrowgraphmetadata/exactsynthetictext,
+actualsampledmanagedPID+trace deadline/order/noEOFinference. Newcase ispreparation
+only; originalexactpreflightreview +NEWmanagerONEscope before fresh r8. No current
+Nativeauthorization/taskcompletion/capschange/rootLICENSE-AGENTS modification.

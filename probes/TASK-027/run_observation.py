@@ -13,7 +13,7 @@ from tls_bootstrap import certificates
 
 IMAGE = "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a"
 PIN = "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
-PRODUCT_COMMIT = "837f819"
+PRODUCT_COMMIT = "6943df3"
 SCRIPTS = tuple(
     "probes/TASK-027/" + name
     for name in (
@@ -54,7 +54,7 @@ def digest(path):
 
 def freeze(product):
     root = product.parent
-    wheel = next(product.joinpath("dist/task027-correction").glob("*.whl"))
+    wheel = next(product.joinpath("dist/task027-repair").glob("*.whl"))
     runtime = {}
     with zipfile.ZipFile(wheel) as archive:
         for name in sorted(archive.namelist()):
@@ -79,8 +79,8 @@ def freeze(product):
         "inputs": {name: digest(root / name) for name in (*SCRIPTS, *SUPPORT, *CHECKS)},
         "native_tuis": 1,
         "model_responses": {"main": 1, "title": 1},
-        "timers": 0,
-        "workers": 0,
+        "timers": 1,
+        "workers": 1,
         "controller_seconds": 180,
         "audit_seconds": 200,
         "automatic_cleanup_accepted": False,
