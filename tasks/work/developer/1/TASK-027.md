@@ -1274,3 +1274,13 @@ propagates current/saved/recursive; selectedchannel/commonformat/physical/branch
 guards intact, freshv3 unchanged. Native0/productedits0. Priorfindings preserved.
 Whole027 staysassigned/OPEN pendingmaterialexisting-v2 channelcompatibility
 manager/ownerreconciliation; componentPASS isnotwaiver/migration/taskacceptance.
+
+### Owner compatibility clarification pending — manager/1, 2026-11-30
+
+Original reviewer accepts9878de3 at a7c7816, restoring ordinary legacy v2
+selection/no-op/appends without common changes. Manager asked owner whether
+first1.0 requires transparent Channels adoption for existing v2 checkpoints or
+accepts new v3 Channels plus preserved ordinary v2. This is a required scope
+clarification, not approval to implement migration. Whole-task acceptance remains
+open pending the answer. No new native case/common transition or repeated passed
+cohort; retain reviewed final source/artifacts ready for the chosen next step.
