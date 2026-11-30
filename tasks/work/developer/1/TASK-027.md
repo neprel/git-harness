@@ -1132,3 +1132,13 @@ frozen product, passing-report shortcut or new framework/dependency. No optional
 auto-enable/platform expansion. Portable fakes/collection and final standard
 cohort/package checks precede independent whole-task submission. No native/model
 replay merely for promotion. TASK-018/routes/release remain separate.
+
+### r8 offline qualification review — reviewer/1
+
+PASS exact40e5c3b offlineanalysis/evidence.
+[Review](../../../../probes/TASK-027/observation-review/r8-offline-parser-review.md):
+3independenttests pass inclactualfrozenparserfailure/splitresume negatives;
+31originalr8filehashes unchanged; analysisJSON matchesfunction. RawNativewait4
+managed216status0 at.843819 independentlyconfirmed. Priorqualifiedactual
+history/directEnd acceptance afe3833 stands; originaldriver1/capsuleFAIL retained.
+No Native rerun/productfix requiredforparser; finaltask/caps audit separate.
