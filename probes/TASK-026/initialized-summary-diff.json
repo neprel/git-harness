@@ -1,0 +1,511 @@
+{
+  "native": {
+    "row": {
+      "conversation_id": "58cf20ee-c53c-4c5a-929d-bda5aaa5b9fd",
+      "title": "TASK026 local title",
+      "preview": "TASK026 local title",
+      "step_count": 2,
+      "last_modified_time": "2026-11-30 16:49:21.227628776+00:00",
+      "workspace_uris": "[\"file:///tmp/task026-context/work\"]",
+      "status": "CASCADE_RUN_STATUS_IDLE",
+      "source": "",
+      "project_id": "default-cli-project",
+      "agent_name": "",
+      "parent_conversation_id": "",
+      "nesting_depth": 0,
+      "battle_id": "",
+      "winning_conversation_id": "",
+      "not_fully_idle": 0,
+      "killed": 0,
+      "last_user_input_time": "2026-11-30 16:49:20.824731434+00:00",
+      "last_user_input_step_index": -1,
+      "app_data_dir": "antigravity-cli",
+      "group_id": ""
+    },
+    "raw_summary_bytes": 365,
+    "raw_summary_sha256": "37a878bc6dd8d7a9b3ea16bbc68f703f926867f68def4f2fd68546b810d43e43",
+    "fields": [
+      [
+        1,
+        2,
+        {
+          "bytes": 19
+        }
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        2,
+        {
+          "bytes": 11
+        }
+      ],
+      [
+        4,
+        2,
+        {
+          "bytes": 36
+        }
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        7,
+        2,
+        {
+          "bytes": 12
+        }
+      ],
+      [
+        9,
+        2,
+        {
+          "bytes": 36
+        }
+      ],
+      [
+        10,
+        2,
+        {
+          "bytes": 12
+        }
+      ],
+      [
+        15,
+        2,
+        {
+          "bytes": 21
+        }
+      ],
+      [
+        16,
+        0,
+        0
+      ],
+      [
+        17,
+        2,
+        {
+          "bytes": 187
+        }
+      ],
+      [
+        22,
+        0,
+        4
+      ],
+      [
+        28,
+        0,
+        4
+      ]
+    ],
+    "nested": {
+      "9": [
+        [
+          1,
+          2,
+          "file:///tmp/task026-context/work"
+        ],
+        [
+          3,
+          2,
+          ""
+        ]
+      ],
+      "15": [
+        [
+          1,
+          2,
+          "TASK026 local title"
+        ]
+      ],
+      "17": [
+        [
+          1,
+          2,
+          {
+            "bytes": 36,
+            "sha256": "db548bd24ef215f53ef231abb8e9bd50c8749ab9cc06f0598856ea93f5ba9dfd"
+          }
+        ],
+        [
+          2,
+          2,
+          {
+            "bytes": 12,
+            "sha256": "80b90a8e35cae742a658dcc76e20873f3c3c557b025c86ee988d4f45322299fd"
+          }
+        ],
+        [
+          3,
+          2,
+          {
+            "bytes": 36,
+            "sha256": "16d692c20fa433a47b06c0e4f6da0c6e4fc46a914ba319dc54d9a78059379f8a"
+          }
+        ],
+        [
+          6,
+          2,
+          {
+            "bytes": 36,
+            "sha256": "1af663cdc94c65191284f5af350d38ca713a767207c60692ba48fb5325634edc"
+          }
+        ],
+        [
+          7,
+          2,
+          {
+            "bytes": 32,
+            "sha256": "770e19d1ea54666a168ea1b521a2218ee3a54e49acc125e1e97734225d9b3973"
+          }
+        ],
+        [
+          18,
+          2,
+          {
+            "bytes": 19,
+            "sha256": "31f9f362eeb86456e8dd4a3892f825bbcb090a5e19683e05d5b5847c13e1ee91"
+          }
+        ],
+        [
+          25,
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "candidate": {
+    "row": {
+      "conversation_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+      "title": "Imported conversation",
+      "preview": "TASK026_NATIVE_CONTEXT_SEED",
+      "step_count": 2,
+      "last_modified_time": "2026-11-30 00:00:00+00:00",
+      "workspace_uris": "[\"file:///tmp/task026-context/work\"]",
+      "status": "CASCADE_RUN_STATUS_IDLE",
+      "source": "",
+      "project_id": "default-cli-project",
+      "agent_name": "",
+      "parent_conversation_id": "",
+      "nesting_depth": 0,
+      "battle_id": "",
+      "winning_conversation_id": "",
+      "not_fully_idle": 0,
+      "killed": 0,
+      "last_user_input_time": "2026-11-30 00:00:00+00:00",
+      "last_user_input_step_index": 0,
+      "app_data_dir": "antigravity-cli",
+      "group_id": ""
+    },
+    "raw_summary_bytes": 304,
+    "raw_summary_sha256": "60831981b3b7b1ec0abf336e1f9c836bd6c1e568d93dd1374609badc50dfc5ed",
+    "fields": [
+      [
+        1,
+        2,
+        {
+          "bytes": 21
+        }
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        2,
+        {
+          "bytes": 6
+        }
+      ],
+      [
+        4,
+        2,
+        {
+          "bytes": 36
+        }
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        7,
+        2,
+        {
+          "bytes": 6
+        }
+      ],
+      [
+        9,
+        2,
+        {
+          "bytes": 34
+        }
+      ],
+      [
+        10,
+        2,
+        {
+          "bytes": 6
+        }
+      ],
+      [
+        15,
+        2,
+        {
+          "bytes": 29
+        }
+      ],
+      [
+        16,
+        0,
+        0
+      ],
+      [
+        17,
+        2,
+        {
+          "bytes": 138
+        }
+      ],
+      [
+        22,
+        0,
+        4
+      ]
+    ],
+    "nested": {
+      "9": [
+        [
+          1,
+          2,
+          "file:///tmp/task026-context/work"
+        ]
+      ],
+      "15": [
+        [
+          1,
+          2,
+          "TASK026_NATIVE_CONTEXT_SEED"
+        ]
+      ],
+      "17": [
+        [
+          2,
+          2,
+          {
+            "bytes": 6,
+            "sha256": "e212a9c7d7caed12353bdd8984dca65669389123a6739c14e2deac938b6f733b"
+          }
+        ],
+        [
+          6,
+          2,
+          {
+            "bytes": 36,
+            "sha256": "8d9b52fa3d58553461d1ed9e84e96421772b4e3df5ae8de8a8415f8b412dab7f"
+          }
+        ],
+        [
+          18,
+          2,
+          {
+            "bytes": 19,
+            "sha256": "31f9f362eeb86456e8dd4a3892f825bbcb090a5e19683e05d5b5847c13e1ee91"
+          }
+        ],
+        [
+          1,
+          2,
+          {
+            "bytes": 34,
+            "sha256": "a8ab4a01c34adc02658cef2512d06c803aeb95f530b6b4eed62bd90375ff42f0"
+          }
+        ],
+        [
+          7,
+          2,
+          {
+            "bytes": 32,
+            "sha256": "770e19d1ea54666a168ea1b521a2218ee3a54e49acc125e1e97734225d9b3973"
+          }
+        ]
+      ]
+    }
+  },
+  "after": {
+    "row": {
+      "conversation_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+      "title": "TASK026_NATIVE_CONTEXT_SEED",
+      "preview": "Imported conversation",
+      "step_count": 2,
+      "last_modified_time": "2026-11-30 00:00:00+00:00",
+      "workspace_uris": "[\"file:///tmp/task026-context/work\"]",
+      "status": "CASCADE_RUN_STATUS_IDLE",
+      "source": "",
+      "project_id": "default-cli-project",
+      "agent_name": "",
+      "parent_conversation_id": "",
+      "nesting_depth": 0,
+      "battle_id": "",
+      "winning_conversation_id": "",
+      "not_fully_idle": 0,
+      "killed": 0,
+      "last_user_input_time": "2026-11-30 00:00:00+00:00",
+      "last_user_input_step_index": -1,
+      "app_data_dir": "antigravity-cli",
+      "group_id": ""
+    },
+    "raw_summary_bytes": 304,
+    "raw_summary_sha256": "6ddafdd36560e4541e82b57060ca8cf65b78c8d237af1b7fb03031cafadfd9c1",
+    "fields": [
+      [
+        1,
+        2,
+        {
+          "bytes": 21
+        }
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        2,
+        {
+          "bytes": 6
+        }
+      ],
+      [
+        4,
+        2,
+        {
+          "bytes": 36
+        }
+      ],
+      [
+        5,
+        0,
+        1
+      ],
+      [
+        7,
+        2,
+        {
+          "bytes": 6
+        }
+      ],
+      [
+        9,
+        2,
+        {
+          "bytes": 34
+        }
+      ],
+      [
+        10,
+        2,
+        {
+          "bytes": 6
+        }
+      ],
+      [
+        15,
+        2,
+        {
+          "bytes": 29
+        }
+      ],
+      [
+        16,
+        0,
+        0
+      ],
+      [
+        17,
+        2,
+        {
+          "bytes": 138
+        }
+      ],
+      [
+        22,
+        0,
+        4
+      ]
+    ],
+    "nested": {
+      "9": [
+        [
+          1,
+          2,
+          "file:///tmp/task026-context/work"
+        ]
+      ],
+      "15": [
+        [
+          1,
+          2,
+          "TASK026_NATIVE_CONTEXT_SEED"
+        ]
+      ],
+      "17": [
+        [
+          1,
+          2,
+          {
+            "bytes": 34,
+            "sha256": "a8ab4a01c34adc02658cef2512d06c803aeb95f530b6b4eed62bd90375ff42f0"
+          }
+        ],
+        [
+          2,
+          2,
+          {
+            "bytes": 6,
+            "sha256": "e212a9c7d7caed12353bdd8984dca65669389123a6739c14e2deac938b6f733b"
+          }
+        ],
+        [
+          6,
+          2,
+          {
+            "bytes": 36,
+            "sha256": "8d9b52fa3d58553461d1ed9e84e96421772b4e3df5ae8de8a8415f8b412dab7f"
+          }
+        ],
+        [
+          7,
+          2,
+          {
+            "bytes": 32,
+            "sha256": "770e19d1ea54666a168ea1b521a2218ee3a54e49acc125e1e97734225d9b3973"
+          }
+        ],
+        [
+          18,
+          2,
+          {
+            "bytes": 19,
+            "sha256": "31f9f362eeb86456e8dd4a3892f825bbcb090a5e19683e05d5b5847c13e1ee91"
+          }
+        ]
+      ]
+    }
+  }
+}

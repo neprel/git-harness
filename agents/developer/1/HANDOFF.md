@@ -1,5 +1,33 @@
 # developer/1 handoff
 
+## CURRENT no-model initialized import NOTADMITTED / offline filter comparison — 2026-11-30
+
+ONE1b4bb45c afterf7d07ea6+e73b97bb sourcecea5a3a8 consumed. initialized-results.md,
+initialized-result19raw/hashledger/offlinePASS. Native69birth1796060666.49 normal
+theme/Terms/trust/emptycomposer+emptyIDidle/userstatus/noModel ->forceclose/dead.
+Productpublish_inactive candidateb8715995-d2b3-4a1c-ad90-141efb4f587e/traj4f5a8ffd-
+fc35-4450-a532-0f571cc84dd9, summary0->1->1/allNativeFTS+extratablesrows preserved.
+Native130birth1796060668.7 exactID/noConsent butcurrentPRODUCTIDempty=>NO Core/
+API/message/provider/reply/101. NativeListConversations0/emptyredraw. Candidate
+DB22b3e270/ALLrows/currentcursor/codec2/cache SAME. SUMMARYrowNOTsame: titleImported
+conversation->SEED, previewSEED->Importedconversation, last_user_input_index0->-1,
+rawsummary304B SHAchanged. initialized-summary-diff.json selectedRow+wire facts.
+Input protofield1=Importedconversation; annotations15.title=SEED ->nativeSQLtitle
+fromannotations15 andpreviewfromtop1 (concretemapping mismatch, NOTList0cause).
+Nativeactualreferenceworkspace9 includes1URI +3emptystring (oursURIonly), root
+initstateUUID/interactionmode1 vsabsent, latesttermination4 vsabsent. No copying
+opaqueIDs/addingvariantsbyguess. Manager requiresOFFLINEfullDB/summary/cache +
+filtersemantics beforemoreNative. No new scope/retry. Forceclose meansno universal
+first-run disproof. Full1445435audit+offlinePASS/export0/rm0/absence48.14775s.
+Originalactualreview935ead88 preliminary ->exactcommitbindingnext. ProductR1helper
+cea5a3a8 acceptedf7d07ea6/package dbe0ccd6/74ed69c6/full2954Mac/Linux/98focused.
+OFFLINE underway: Goobjdump directpinnedELF failsnosymbolsection (notNativeexec).
+TempGo metadata derivativeinspect_agentapi queries ListConversations/GetAllCascade
+Trajectories, CURRENTshellsession47690 outputpending; saves/tmp/task026-list-function-
+metadata.json. Need obtain functionranges/calls via existingGo metadata thenApple
+objdump ELF range/dataonly asneeded; no fullvendorbodycommit/no Nativehelp/version.
+CurrentNative0/allcontainersremoved/rootpreserved/full026/writer/recoveryopen.
+
 ## CURRENT rollback custody R1 successor SOURCE READY — 2026-11-30
 
 Original8a982997 independentlyreproducesf974deletionofsameinodeNativeextension/WAL

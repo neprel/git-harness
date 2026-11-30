@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest initialized-profile actual: insertion preserved; resume not admitted — developer/1
+
+ONE1b4bb45c afterf7d07ea6/e73b97bb consumed. [Actual](../../../../probes/TASK-026/initialized-results.md):
+Native69 normalno-modelsetup/dead; PRODUCTappend existingindex/FTSrows preserved/
+summary0->1->1. Native130 exactID butPRODUCTviewIDempty/Core/API/provider0/wholeFAIL.
+Candidatebytes/ALLrows/cursor/codec2/cache unchanged; SUMMARYrow changes title/
+preview swapped/index0->-1/rawsummaryhash (not unchanged).1445435audit+offlinePASS/
+19raw/export0/rm0/absence/48.14775s/forcednotEnd. No universalfirstrun/causeclaim.
+Next exactofflineDB/summary/proto/workspace/initrefs/nativefiltercomparison before
+any moreNativevariants. No currentNative/retry/publicwriter/full026acceptance.
+
 ## Latest inactive publication R1 rollback custody correction — developer/1
 
 Original8a982997 confirmswithdrawnf974 rollback woulddelete owninode afterNative
