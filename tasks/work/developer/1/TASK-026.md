@@ -855,3 +855,14 @@ space handling for empty/current exact readback, retaining model/header/state/
 parent/cursor/paste and separate Enter guards. Do not infer a general layout or
 product terminal attestation. Focused tests/refrozen exact review precede another
 single execution scope; no new native run is authorized by preparation.
+
+### Right-result audit qualification and finite trace preparation — manager/1
+
+Reviewer identifies network.trace at exactly2MiB, ending mid-sendmsg, with
+SIGXFSZ/capsule failure. Prefix parser success is NOT a complete final audit.
+Preserve original raw/overall failure and qualify all reports accordingly.
+Prepare observed > composer handling plus an explicit larger finite trace limit
+(e.g16MiB using existing fixture budget); keep complete syscall/egress audit and
+all other request/time/cleanup bounds. Never truncate a trace into a passing
+result or waive required endpoints/death records. Focused limit/completion tests
+and revised exact preflight review precede any new single Native scope.
