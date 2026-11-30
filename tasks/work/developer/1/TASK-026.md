@@ -1340,3 +1340,15 @@ Native0/no binarycopy/prepcontainergone. Manifestd8917488/166inputs/all162prior/
 noautomaticrerun/newframework/controlimplementation/ownerpermissionwait.
 
 Corrected config-witness source1ac3a6c/manifestd8917488...721b02de.
+
+### Continue the minimal configuration check on review acceptance — manager/1
+
+After the original reviewer accepts exact1ac3a6c and manifest
+d8917488373c6899685ca074155aee71ce40fdb3f19fc4b00906295b721b02de with no
+required correction, developer may execute ONE fresh sidecar-config-result
+without waiting for another manager acknowledgement. This authorization applies
+only to that reviewed normal-HOME configuration/read/error observation, with
+existing private Linux Docker, 12/25/85s bounds, zero model/API requests and
+cleanup/export. A changed plan or failed review requires correction first.
+Keep file-open observations separate from parsing/startup/control proof.
+Submit actual evidence to original reviewer; no automatic repeat.
