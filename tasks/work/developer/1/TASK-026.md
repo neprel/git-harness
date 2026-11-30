@@ -2132,3 +2132,14 @@ UIrenderrequirement. Thirdsamefirstbucketaux exhausts2=>RuntimeError/forced-9/ov
 also retained. Full203117audit+offlinePASS/9rawledger/export0/rm0/absence/7.231072s.
 Originalactualreview next; no rerunjustdetector/capchange, nextminimal101schema/
 controlledwitness+normalmock assessment; approvedadapter/history continues.026open.
+
+### External-input101 private codec independently reviewed — reviewer/1
+
+Qualified4f047177 [checkpoint](../../../../probes/TASK-026/incoming-codec-findings.md)
+acceptedcomponentonly:53focused/Ruff/182hashes/reproduceddescriptorJSON/package-
+source/wheelv2importPASS/QAabsent/Native0. Pinned114/agent4/content4 and101enum
+supportUSERmapping/systemtextseparation/oneofconflicts/omissions/provenance;
+privatev1 cursorrefusal avoids lost101 continuation. Old329B actualbodyhashonly,
+notdecoded; reconstructedfixtures notnativeimportproof. No detector-onlyrerun/
+capability/fulltaskacceptance; currentnativewitness inremainingmeaningfulgate,
+026incomplete/015held/018open/priorfindingspreserved.

@@ -56,3 +56,29 @@ switch/exit or Core integration is claimed. Earlier SEND wholeprobeFAIL,
 auxiliary refusal/forced exit and actual reviewer qualification remain intact.
 No current Native scope or retry. TASK-026 remains assigned; TASK-015 held and
 TASK-018 open. Owner root LICENSE/AGENTS edits are untouched.
+
+## Independent private-code checkpoint review — reviewer/1
+
+Qualified4f047177 accepted as source/component checkpoint, not whole TASK-026.
+Independent53focused tests/Ruff check-format PASS. Reproduced hashguarded pinned
+ELF descriptor extraction: exact selected names/numbers/types/oneof/hash JSON
+matches incoming-schema-proof.json. Step114/SystemMessage.agent4/AgentMessage.
+content4 and101 enum evidence is source-bound. ReviewerNative0/no product edits.
+
+Verified all182manifestinputs, SHA07c7eb4c44563f166c04c83f38542d4c68ac2f459641c203c663826180bbcc34;
+178prior bindings unchanged, only known history/test revisions plus2newsource
+facts. Linux preparation container independently absent. Exact package hashes/
+wheel source bytes and direct wheel v2 import PASS; tests/probes excluded.
+
+Reviewed distinction between SystemMessage.message and AgentMessage content,
+USER/provenance mapping, content/step_payload oneof conflict, singular/wire/UTF8
+refusal and explicit metadata/unsupported-content losses. Existing full native
+row-prefix hash remains authoritative. Private v1 cursor rejection prevents
+silently carrying forward its101 omission; no public migration interface claim.
+
+Reconstructed test fixtures prove these decoder mechanics, not contents of old
+hash-only329byte native payload. Current actual SEND receipt/idlewake and original
+prefix preservation stay independently qualified; direct current101 product
+codec witness can be included in a remaining meaningful native gate, without a
+detector-only rerun. Native writer/import/resume/Core/adapter/busy/lifecycle remain
+open. No new Native scope/capability/task completion;026incomplete/015held/018open.
