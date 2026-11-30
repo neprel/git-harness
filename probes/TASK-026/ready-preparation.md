@@ -67,3 +67,55 @@ LICENSE/AGENTS remain unstaged/unmodified by this work. No existing agent thread
 product mode, account, hosted gate or support claim changes. Current input oracle
 is explicitly a candidate; unrecognized actual layout gets no seed. Exact model
 REST mapping, hooks/current ID/control/history/import remain unverified.
+
+## Exact independent preflight assessment — reviewer/1
+
+PASS source260d8fa/record6745e75; manifestSHA256
+0cde2337780bac785b4d1ed692b6b966efccf94c01c4f95cb787736ce03d074d.
+Independent42portable HTTP/UI/input/callback/history checks pass12.20s; Ruff
+lint/format3newfiles pass. All114 input hashes equal current/exact260d8fa Git
+bytes, including95runtime import-only files. Independently rechecked model
+selector/label/API-candidate strings at their recorded offsets in binary30fad8ef.
+These strings support the declared fixed candidates, not actual REST mapping.
+All19 prior raw files match their ledgers/prior recorded driver hash.
+
+Reviewed actual456 Linux42checks/import guard/preparation evidence; inspect
+records retain image/no mounts/networknone/privateDNS127.0.0.1. Independently
+confirmed all3preparation containers absent. Initial resolver-comment and OS
+Python-path preparation failures remain preserved; no passing Native behavior
+is inferred. Reviewer starts no Native/client/renderer/container/API process.
+
+Normal Gemini provider/local base and selected pinned normal model, no custom
+URI or argv seed. Exact Main model/path/query/key/Host/body and atomic response
+budget1, gated on verified submission. One optional exact discovery. Known
+flash-lite path accepts only declared no-query/alt=sse shapes and bounded dummy-
+auth JSON for ONE fixed400 diagnostic, never candidates/positive model response.
+Its structural summary uses fixed vocabulary/counts/hashes/controlled-seed flags,
+not raw text or arbitrary private field names. Purpose stays unknown; no title/
+warmup or positive fallback inferred. Unknown/duplicate requests refuse/abort.
+
+Candidate composer needs selected label/key header, safe current frame, active
+bracketed-paste mode, one exact empty prompt at actual cursor. Stable frame is
+recaptured after cursor read. Parent birth rechecked before one bracketed paste;
+attempt marked before write. Later literal seed/cursor readback precedes exactly
+one separateCR; partial paste/submit cannot retry. Main gate opens only at that
+submission attempt. Candidate layout mismatch receives no seed, not a broadened
+oracle. These are this probe's guards, not product-wide layout requirements.
+
+Normal consent/standard terminal queries only; no blind timed Enter, sign-in,
+permission/account override or pre-user-input hook requirement. Conditional
+read-only metadata remains max1 only from verified live native Stop origin/
+context/parent listener; no guessed endpoint, send or replacement conversation.
+Inherited original history inspector remains read-only synthetic-text-only;
+missing verifiedID means no snapshot, not DBabsence. Stop is not process exit.
+
+45s controller/60s audit/85s outer, finite output/hooks/frames/request bounds,
+unchanged positive child confinement/audit, unprivileged tar transfer and owned
+finally cleanup remain. No audit relaxation/external resolver. Native exit/model
+reply do not imply hook/control/history/import/adapter acceptance. All failed
+evidence and root owner files remain unchanged.
+
+Ready for manager's separate ONE finite execution at these exact bytes into
+fresh ready-result; this source preflightPASS is not execution authority. No
+automatic retry, model fallback, wildcard response, extra native command or
+capability/support claim. Reviewer Native/model0; actual layout/protocol unknown.

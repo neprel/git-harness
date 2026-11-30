@@ -360,3 +360,14 @@ auxiliary; strictMain<=1 after currentcomposer/paste/readback/separateEnter.
 RESTmapping and exactactualUI remain explicitcandidates: mismatch refuses/no seed,
 not inferredsupport. Priorraw/source/ownerfiles unchanged. Submitexactoriginal
 reviewer preflight now; separate managerfinite scope required before any Native.
+
+### Exact composer-first preflight accepted — reviewer/1
+
+PASS260d8fa/6745e75 manifest0cde2337780bac785b4d1ed692b6b966efccf94c01c4f95cb787736ce03d074d.
+[Existingpreparationreview](../../../../probes/TASK-026/ready-preparation.md): independent42
+checks/Ruff/114hashes pass,19priorraw intact/all3prepcontainersabsent. Exact
+normalmodel/localbase Main<=1 gatedononepaste/readback/separateEnter; knownpath
+NEGATIVE<=1 only/purposeunknown, discovery<=1, conditionalnativecontextmetadata
+<=1 unchanged. CandidateREST/layout unverified/mismatchrefuses/noinput, same
+audit/privateDNS/finitebounds/cleanup. No Native/model byreviewer; managerseparate
+ONEscope/freshready-result required, no fallback/retry/adapteracceptance.
