@@ -476,3 +476,16 @@ one fixed MAIN, at most one known TITLE, bounded normal bootstrap, zero workers/
 timers and private Linux Docker scope. No automatic retry or extra native calls.
 Export partial actual evidence/removal proof and return to original reviewer;
 direct cleanup/task/capability acceptance is not implied.
+
+### r2 native bootstrap failure assessment — reviewer/1
+
+[Independent stage/cleanup/bundle hashes](../../../../probes/TASK-027/observation-review/failed-bootstrap.json):
+one actual Claude exec verified; actions/CoreCLI/history empty; expectedHTTPall0,
+MAIN/TITLE0. Fixture unexpected_get lacks path. Terminal404 does notidentify
+endpoint. ProxyCONNECTs locally503/notforwarded. Controller forcedcleanuptrue;
+trace confirms kill(-nativePID,SIGKILL)0 and native death; export0/rmforce0.
+No normalexit/consent/eligibility/delivery/history/ordering acceptance.
+Scope consumed. Bounded source/evidence diagnosis and minimum rejected-request
+method/path capture (noauth/query/body) precede any proposed route change.
+Do not infer endpoint or allowunknown routes. Any corrected exactpreflight
+needs original review/refreeze and NEW manager scope; no extraNativediagnostic.
