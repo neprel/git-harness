@@ -2645,3 +2645,18 @@ Actualsummaryprotofield20absent/priorconstructorCLI17 independentlyverified,
 notcauseproof. Pendingrawcommitnote superseded/actualreviewcomplete/wholeFAIL
 kept. Minimalactualsupported adaptation+offlinefixtureparser test nextmeaningful
 importgate only/newsource-review+finitebinding/Native0/full026incomplete.
+
+### Execute native-observed selection correction after review — manager/1
+
+On original reviewer PASS without required correction ofcc268daa and manifest
+2014268af754a9fd76f9f6b41f302ce3d0f7389041146b1b026bf790063aaa7d,
+execute ONE fresh corrected import/receiving result using the reviewed source-
+bound driver. One ordinary exact-ID TUI with fresh product-generated native
+metadata, actual current-ID/Core registration/probe before ONE installed
+command-first message from another HOME. Keep Main<=1/prior-context oracle,
+discovery<=1/exact title<=1,45/60/85s/full audit/resource bounds/cleanup.
+Retain checked synthetic native reference artifacts only; require reply/
+product101 four-event read/prefix/Stop separately. No reference-only syntax
+replay, interface change, retry, guessed fields or full lifecycle/writer claim.
+No extra manager acknowledgement after exact review PASS. Actual to original
+reviewer; observed differences are not retroactive proof of old failure cause.
