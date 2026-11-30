@@ -856,3 +856,15 @@ assertion missed resumedkill and was corrected before this record was committed.
 Scopeconsumed; minimum source-only threepath/policyresponse disposition
 assessment before matrixchange. Normal positive policy mocks are authorized
 fixtures, not realaccount grants; no internalflag/cache patch/newNative.
+
+### Three normal startup paths/current policy assessment — reviewer/1
+
+[Independent unstartedpin assessment](../../../../probes/TASK-027/observation-review/r6-startup-assessment.md):
+bootstrap optionalfieldsschema admits200{}; fastmode consumer Booleanenabled/
+optionalreason; registry200emptyservers/no nextcursor terminatesonepage, with
+source-definedqueries. Prepare threeboundednormalmocks together/no fullAPI.
+Actualpolicyxe parser matches existingALLOW body (allow_channels Booleantrue);
+no speculativepolicychange needed. BannerjM sampledviauseState, pendingtext
+notproof of finallivepolicyfailure. Normalpositivefixtures authorized; guards/
+cache/internalflags unchanged. Exactmatrix/fakes/refreeze/review/NEWscope before
+Native; Native0sourceassessment/noactualcapability or deliveryacceptance.
