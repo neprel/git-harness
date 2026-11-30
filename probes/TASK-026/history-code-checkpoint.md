@@ -97,3 +97,33 @@ issued two; do not change the current<=1 cap or suppress prior overall failure.
 No native replay is currently authorized. Once requirements are source-bound,
 submit exact finite script/matcher/cleanup preflight to original reviewer and
 manager rather than ask owner again for already-approved history implementation.
+
+## Independent partial source/code review — reviewer/1, 2026-11-30
+
+Qualified checkpointdeb77bb accepted for continued implementation, not TASK-026
+completion or native capability. Independent22focused tests/Ruff PASS; all158
+input hashes/152 prior bindings verified. Reproduced Go metadata from pinned ELF
+as data only; retained100 sparse bytes match ELF load segments and hashes.
+Decoded both os.Getenv calls, CBNZ over the missing-LS path to0xaca0854 and
+os.Exit at0xaca084c. This supports only the recorded command-path limitation;
+no broader local-service impossibility or Close/End inference is accepted.
+
+Reviewed private SQLite/wire code, prefix validation, pending-step hold, typed
+message identities and content-free omission counters. Captured fixture columns
+match actual semantic-result metadata. Reconstruction/roundtrip remain distinct
+from native loading; candidate metadata and complete selection state still need
+native verification. No installer/Core capability/registry entry is introduced.
+Known omitted tools/images/context and full adapter integration remain open.
+
+Exact wheel/sdist hashes match recorded package check; modules and complete MIT
+notice are in the wheel, tests/probes excluded, imports independently resolve
+from that exact wheel. Preparation container independently absent. ReviewerNative0,
+no host native commands, no product edits. Initial package-check assertion used
+uppercase Antigravity against a lowercase path in the notice; corrected that
+review assertion and independently verified actual notice bytes/import origin.
+
+Current-docs recheck in source-checkpoint.md adds a simpler unresolved lead:
+properly enabled native-managed sidecar configuration has not been exercised.
+App-only badge and missing hook env must not be treated as proof that ordinary
+CLI sidecar startup/injection is impossible. Assess documented config before
+expanding backend investigation. No native continuation authorization here.

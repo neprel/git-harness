@@ -168,3 +168,41 @@ Any future exact native preflight must identify that actual context/mechanism an
 include required native subcommands explicitly. Do not substitute App/headless
 workflow, guess an endpoint, introduce a broker or invent authority. No interface
 implementation, Native launch authorization or full adapter acceptance here.
+
+### Independent current-docs configuration recheck — reviewer/1, 2026-11-30
+
+Re-read official [Sidecars](https://antigravity.google/docs/sidecars),
+[CLI reference](https://antigravity.google/docs/cli/reference),
+[Hooks](https://antigravity.google/docs/hooks),
+[Remote Control](https://antigravity.google/docs/remote-control),
+[overview](https://antigravity.google/docs/overview?tab=cli),
+[CLI changelog](https://antigravity.google/docs/changelog) and plugin guides.
+The App-only Sidecars badge is not sufficient evidence of CLI impossibility:
+the CLI v1.4.3 entry explicitly adds sidecar manifest validation, and the overview
+includes cron sidecars in shared capabilities. Validation/shared marketing alone
+also do not prove ordinary-TUI startup or endpoint injection. Preserve both facts.
+
+The simplest documented sidecar configuration is a command/args manifest under
+~/.gemini/config/sidecars/<id>/sidecar.json plus sidecars.<id>.enabled=true in
+~/.gemini/config/config.json. Plugin sidecars are another documented location;
+sidecars are disabled until enabled. projectId is documented for creating new
+conversations, not as a prerequisite for sending to an existing ID. The documented
+native-managed executable is agentapi. Prior experiments configured hooks, not
+this enabled sidecar setup. Thus missing hook LS/CSRF does not settle whether a
+properly enabled native sidecar receives context in an ordinary CLI.
+
+Minimum next candidate is this exact native-managed configuration in disposable
+state, observing whether the CLI starts it and supplies native endpoint/ownership
+context. Do not insert guessed LS/CSRF values, add an external broker or replace
+the recipient. A native experiment still needs an exact finite preflight/scope;
+no execution was performed by this docs review. A new-conversation call is not
+needed to test the existing-recipient configuration lead.
+
+Remote Control explicitly supports an already active TUI through /remote-control,
+with bidirectional browser/TUI synchronization, a reverse tunnel and same-account
+browser sign-in. It is not documented there as an offline local agentapi setup;
+no tunnel/account feature was enabled. CLI reference confirms --conversation,
+interactive hooks and /exit; hooks document CLI discovery but no LS/CSRF injection
+configuration or process-End event. Docs establish supported configuration leads,
+not recipient admission or current pinned native runtime success. Avoid more
+backend archaeology before assessing this simple enabled-sidecar lead.

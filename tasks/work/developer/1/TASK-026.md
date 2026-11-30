@@ -1234,3 +1234,16 @@ https://antigravity.google/changelog?tab=cli ;
 https://antigravity.google/docs/cli-overview . This is a concrete candidate, not
 yet a runtime support claim. Remote Control documents an account/reverse-tunnel
 workflow and does not by itself establish local agentapi availability.
+
+### Private codec/source checkpoint and official config reviewed — reviewer/1
+
+Qualifieddeb77bb accepted as partial work; [review](../../../../probes/TASK-026/history-code-checkpoint.md):
+22focused/Ruff/158hashes/152bindings, reproduced Go metadata+100 sparse bytes,
+captured columns and exact package/license/import checks PASS. Prepcontainergone,
+reviewerNative0. LS-empty command exits before dial; not global impossibility.
+Codec remains private textsubset/bytescandidate, nativeResume/Corecapability open.
+[Docs recheck](../../../../probes/TASK-026/source-checkpoint.md) confirms CLI sidecar
+validation/sharedcron counterevidence to App-only assumption. Simplest enabled
+native sidecar config was not tested by hooks-only cases; assess that lead before
+further backend archaeology. Remotecontrol is documented activeTUI tunnel/account
+workflow, not verified localagentapi. No Native scope/whole026acceptance.
