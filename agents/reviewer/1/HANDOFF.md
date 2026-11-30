@@ -5,6 +5,12 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Current configured busyactuala5dde1c3 narrowly accepted: see
+configured-busy-results.md.496sourcehashes/8raw/full158670audit/absencePASS8.063266s;
+firstMainheldthrough differentHOME APIadmission/current69/CoreBUSY/Main2/reply/
+sameownerIdleStop. RawDBabsent; codec4/oneprefixrow are controllerfacts only.
+Independentfixture1PASS/Native0. Draft/tmux/config/nested/exit/full026 stillopen.
+
 TASK-026 writer/Core sourceR1 closedb575e986/2fa40d0b; corrected finalQA8a7fd4ad
 accepted a5ea9acf (485QA/490case hashes/108package bytes/3018Mac+Linux).
 Actual64d72991 Corewriter/recorded-result recovery/reuse/receiving suffix accepted

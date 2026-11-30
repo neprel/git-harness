@@ -3510,3 +3510,15 @@ Pending/receipt/importedprojection/context match; finalCore adds2/canonical4,
 repeat0+indexunchanged. Syntheticfixture only/not crossroute; reviewerNative0/
 rawfalse preserved. Narrowcomposition accepted; full026/busy/draft/tmux/config/
 nested/exit/capabilities remainopen. Continue9b39973a/no extra bindinggate.
+
+
+### Current configured busy admission/completion accepted narrowly — reviewer/1
+
+Exacta5dde1c3/sourcea9fb8a18 [review](../../../../probes/TASK-026/configured-busy-results.md):
+496committedinputhashes/8rawledgerae968f76/full158670audit+completion/export0/rm0/
+absencePASS8.063266s. Existing69/currentCoreBUSY+safequeue; firstMain held through
+installeddifferentHOME Unicode APIadmissionexit0. Main2/known847Btitle1/reject0/
+orderedcontext/reply/current same-owner idleStop verified. Independentfixture1PASS.
+RawDBabsent: controllercodec4/onecompletedprefixrow facts qualified, no independent
+rowdecodeclaim. ReviewerNative0; no draft/tmux/config/nested/exit/caps/full026acceptance.
+Continue ordinary9b39973a verification/no newpause; prior proofs preserved.
