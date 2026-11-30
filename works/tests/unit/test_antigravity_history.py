@@ -1,0 +1,210 @@
+"""Private candidate codec: isolated SQLite, observed schema, no Native process."""
+
+import json
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from git_harness.harnesses.antigravity import history, wire
+from git_harness.history import (
+    EventKind,
+    HistoryConflict,
+    MessageContent,
+    PortableEvent,
+    Provenance,
+    Role,
+    canonical_event_id,
+)
+
+SID = "11111111-1111-4111-8111-111111111111"
+TRAJECTORY = "22222222-2222-4222-8222-222222222222"
+CWD = Path("/private/generated-workspace")
+TIME = "2026-11-30T00:00:00Z"
+
+
+def event(index, text, role=Role.USER):
+    provenance = Provenance("codex", "source", index)
+    return PortableEvent(
+        canonical_event_id(provenance), provenance, EventKind.MESSAGE, MessageContent(text), role
+    )
+
+
+def candidate(events=None):
+    if events is None:
+        events = (
+            event(0, "TASK026_NATIVE_CONTEXT_SEED"),
+            event(1, "TASK026_NATIVE_CONTEXT_REPLY", Role.ASSISTANT),
+        )
+    return history.serialize_candidate(events, SID, TRAJECTORY, CWD, TIME)[0]
+
+
+def edited(raw, sql, parameters=()):
+    with sqlite3.connect(":memory:") as db:
+        db.deserialize(raw)
+        db.execute(sql, parameters)
+        db.commit()
+        return db.serialize()
+
+
+def test_candidate_matches_captured_native_column_layout_and_ordered_text():
+    fixture = json.loads(
+        (Path(__file__).parents[1] / "fixtures/antigravity/native-1.5.20-schema.json").read_text()
+    )
+    raw = candidate()
+    with sqlite3.connect(":memory:") as db:
+        db.deserialize(raw)
+        for name, columns in fixture["tables"].items():
+            assert [list(row) for row in db.execute(f'PRAGMA table_info("{name}")')] == columns
+    snapshot = history.decode(raw, SID)
+    assert [(x.role.value, x.content.text) for x in snapshot.events] == [
+        (x["synthetic"][0]["role"], x["synthetic"][0]["text"]) for x in fixture["observed_steps"]
+    ]
+    # This is a reconstructed fixture, not a claim to have retained original DB bytes.
+    assert "not raw native database bytes" in fixture["provenance"]["kind"]
+
+
+def test_candidate_is_deterministic_and_repeated_unicode_messages_keep_distinct_identity():
+    events = (event(0, "Привет\nλ🙂"), event(1, "Привет\nλ🙂"), event(2, "完了", Role.ASSISTANT))
+    raw = candidate(events)
+    assert candidate(events) == raw
+    snapshot = history.decode(raw, SID)
+    assert [x.content.text for x in snapshot.events] == ["Привет\nλ🙂", "Привет\nλ🙂", "完了"]
+    assert len({x.event_id for x in snapshot.events}) == 3
+    assert history.decode(raw, SID, snapshot.cursor).events == ()
+
+
+def test_append_cursor_is_exact_native_row_prefix_not_text_deduplication():
+    original = candidate()
+    cursor = history.decode(original, SID).cursor
+    extended = candidate(
+        (
+            event(0, "TASK026_NATIVE_CONTEXT_SEED"),
+            event(1, "TASK026_NATIVE_CONTEXT_REPLY", Role.ASSISTANT),
+            event(2, "new"),
+        )
+    )
+    assert [x.content.text for x in history.decode(extended, SID, cursor).events] == ["new"]
+    mutated = edited(
+        original, "UPDATE steps SET metadata=? WHERE idx=0", (b"changed-opaque-metadata",)
+    )
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        history.decode(mutated, SID, cursor)
+    rewind = edited(original, "DELETE FROM steps WHERE idx=1")
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        history.decode(rewind, SID, cursor)
+
+
+def test_pending_step_does_not_advance_checkpoint():
+    raw = candidate()
+    pending = edited(raw, "UPDATE steps SET status=2 WHERE idx=1")
+    snapshot = history.decode(pending, SID)
+    assert snapshot.cursor.record_count == 1 and len(snapshot.events) == 1
+    resumed = history.decode(raw, SID, snapshot.cursor)
+    assert len(resumed.events) == 1 and resumed.events[0].role == Role.ASSISTANT
+
+
+@pytest.mark.parametrize(
+    "sql,args",
+    [
+        ("UPDATE steps SET step_type=15 WHERE idx=0", ()),
+        ("UPDATE steps SET idx=3 WHERE idx=1", ()),
+        ("UPDATE steps SET has_subtrajectory=1 WHERE idx=0", ()),
+        ("UPDATE steps SET step_format=1 WHERE idx=0", ()),
+        ("UPDATE steps SET metadata=? WHERE idx=0", ("not-a-blob",)),
+        ("ALTER TABLE steps ADD COLUMN unverified TEXT", ()),
+        ("UPDATE trajectory_meta SET cascade_id=?", (TRAJECTORY,)),
+    ],
+)
+def test_unverified_storage_identity_schema_or_envelope_is_conflict(sql, args):
+    with pytest.raises(HistoryConflict):
+        history.decode(edited(candidate(), sql, args), SID)
+
+
+def test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening():
+    raw = edited(
+        candidate(),
+        "UPDATE steps SET step_type=132,step_payload=? WHERE idx=1",
+        (b"PRIVATE_UNSUPPORTED_BYTES",),
+    )
+    snapshot = history.decode(raw, SID)
+    assert len(snapshot.events) == 1 and snapshot.cursor.record_count == 2
+    assert any(x.reason == "antigravity.unsupported_step" and x.count == 1 for x in snapshot.losses)
+    assert "PRIVATE" not in repr(snapshot)
+
+
+def test_private_response_fields_are_counted_not_portable_text():
+    message = wire.text_field(1, "public") + wire.text_field(3, "PRIVATE_THINKING")
+    envelope = wire.integer_field(1, 15) + wire.integer_field(4, 3) + wire.bytes_field(20, message)
+    raw = edited(candidate(), "UPDATE steps SET step_payload=? WHERE idx=1", (envelope,))
+    snapshot = history.decode(raw, SID)
+    assert snapshot.events[-1].content.text == "public"
+    assert any(x.reason == "antigravity.omitted_message_fields" for x in snapshot.losses)
+    assert "PRIVATE_THINKING" not in repr(snapshot)
+
+
+@pytest.mark.parametrize(
+    "raw", [b"\x08\x80\x00", b"\x0a\x05x", b"\x00", b"\x0b", b"\x08" + b"\xff" * 9 + b"\x02"]
+)
+def test_malformed_or_noncanonical_wire_is_rejected(raw):
+    with pytest.raises(HistoryConflict):
+        wire.fields(raw)
+
+
+def test_duplicate_singular_text_is_not_silently_chosen():
+    message = wire.text_field(2, "first") + wire.text_field(2, "second")
+    envelope = wire.integer_field(1, 14) + wire.integer_field(4, 3) + wire.bytes_field(19, message)
+    raw = edited(candidate(), "UPDATE steps SET step_payload=? WHERE idx=0", (envelope,))
+    with pytest.raises(HistoryConflict, match="ambiguous"):
+        history.decode(raw, SID)
+
+
+def test_invalid_database_is_conflict_not_absent_history():
+    with pytest.raises(HistoryConflict):
+        history.decode(b"not-a-database", SID)
+
+
+def test_writer_reports_images_tools_and_timestamps_without_mutating_portable_source():
+    from dataclasses import replace
+
+    from git_harness.history import Image, ToolCallContent, ToolResultContent
+
+    user = replace(
+        event(0, "user"),
+        content=MessageContent("user", (Image("image/png", "eA=="),)),
+        timestamp=TIME,
+    )
+    call_source = Provenance("codex", "source", 1)
+    result_source = Provenance("codex", "source", 2)
+    call = PortableEvent(
+        canonical_event_id(call_source),
+        call_source,
+        EventKind.TOOL_CALL,
+        ToolCallContent("call", "tool", {}),
+        Role.ASSISTANT,
+    )
+    result = PortableEvent(
+        canonical_event_id(result_source),
+        result_source,
+        EventKind.TOOL_RESULT,
+        ToolResultContent("call", "result"),
+        Role.TOOL,
+    )
+    source = (user, call, result)
+    data, losses = history.serialize_candidate(source, SID, TRAJECTORY, CWD, TIME)
+    counts = {x.reason: x.count for x in losses}
+    assert counts["antigravity.omitted_images"] == 1
+    assert counts["antigravity.omitted_timestamp"] == 1
+    assert counts["antigravity.unsupported_event"] == 2
+    assert history.decode(data, SID).events[0].content == MessageContent("user")
+    assert user.content.images and user.timestamp == TIME
+
+
+def test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability():
+    from git_harness.harnesses import HARNESSES
+
+    assert "antigravity" not in HARNESSES
+    with pytest.raises(HistoryConflict):
+        history.serialize_candidate((event(0, "user"),), SID, SID, CWD, TIME)
+    with pytest.raises(HistoryConflict):
+        history.serialize_candidate((event(0, "user"),), SID, TRAJECTORY, Path("relative"), TIME)

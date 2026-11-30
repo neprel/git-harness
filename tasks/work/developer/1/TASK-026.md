@@ -1186,3 +1186,21 @@ capabilities explicitly unsupported. Submit focused source/code findings to the
 original reviewer. Native continuation verification follows a concrete plan
 based on those findings; the previous single native observation is consumed
 and is not replay authorization.
+
+### Ordinary API source and private history code checkpoint — developer/1, 2026-11-30
+
+[API source](../../../../probes/TASK-026/agentapi-discovery-findings.md): exact
+HandleAgentAPI os.Getenv LS/CSRF; emptyLS path prints error/exits1 beforegrpcDial.
+No automatic discovery on this command path; ordinaryCLI backend construction/
+Close metadata does NOT prove no other service or nativeEnd. Sparse100byteproof/
+pin+PCmetadata retained, no Native executed/privateassembler committed.
+
+[History code](../../../../probes/TASK-026/history-code-checkpoint.md): private
+MIT SQLite/wire textsubset, exact observed1.5columns/envelopes, prefixcursor and
+explicitomissions; bytes-only freshcandidate(notinstaller), fullnative metadata/
+resume/Coreadmission/tools-images-context stillunverified/unsupported. No registry
+or publiccapabilities.22Mac+22privateLinux/Ruff/build/exactwheelimport/licensePASS,
+source158inputs/152oldbindings/81raw intact, Native0/nobinarycopy/containergone.
+Focusedcheckpointexactoriginalreview requested, NOTfullTASKsubmission/acceptance;
+concretenativecontinuation/prerequisites incodecheckpoint, no currentNative scope.
+RootLICENSE/AGENTS preserved;026incomplete/015held/018open.

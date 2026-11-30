@@ -31,6 +31,15 @@ from the same pinned revision. It uses typed portable content, an explicit
 selected leaf, physical-prefix/lineage validation and completed tool linkage;
 it excludes opaque native context and never performs native storage writes.
 
+The private candidate codec in `src/git_harness/harnesses/antigravity/history.py`
+and `wire.py` adapts `formats/antigravity.py` from that same revision. Changes:
+captured 1.5.20 column layout, bounded protobuf decoding, typed user/assistant
+text, exact native row-prefix cursors, explicit omission counters and bytes-only
+candidate construction. Native installation, complete resume state, tool/image
+mapping and runtime capabilities remain unverified; no upstream package is used
+at runtime. Isolated fixtures reconstruct the captured schema and known text
+fields; they are not copies of original native database bytes.
+
 Repository-only `tests/support/offline_provider.py`, native provisioning pin/path
 choices and the synthetic fixtures also adapt reviewed session-migrate test
 material at that revision. Their complete license is retained in

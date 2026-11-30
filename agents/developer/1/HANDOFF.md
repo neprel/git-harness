@@ -1,5 +1,21 @@
 # developer/1 handoff
 
+## CURRENT ordinary API source + PRIVATE HISTORY CODE checkpoint — 2026-11-30
+
+Managerauthorizedsource/code/noownerwait. agentapi-discovery-findings/proof100bytes/
+metadata+inspect_agentapi.go: pinnedHandleAgentAPI getLS/CSRFenv, emptyLS exits1
+beforegrpcDial; noauto-discoverythere, ordinarybackendconstructor/Close metadata
+NOTimpossibility/nativeEndproof. Native0/no proprietaryassemblercommitted.
+Productprivateantigravity history.py/wire.py/MITnotice +capturedschemafixture:
+text14/19/2+15/20/1, exactrowprefix/holdpending/losses, bytes-onlycandidate. Complete
+1.5metadata/index/resume/Coreadmission/tools-images/context UNVERIFIED; noadapter/
+registry/publiccapability.22Mac+22Linux/Ruff/build/exactwheelimportPASS; source
+history-code-manifest09b592a6/158inputs keeps152oldbindings/81raw/rootownerfiles.
+QAcontainersremoved/no clientcopy. Wheelbc1447bb...c2ac/sdistf5aabc81...3fc6.
+Needoriginalsource/codecheckpoint review thenconcretefinite nativecontinuation
+prerequisites/plan inhistory-code-checkpoint; NOcurrentNative/onboardingreplay/new
+service/retry. Full026incomplete/015held/018open. Scope isnotfulltasksubmission.
+
 ## CURRENT actual semantic Native exchange / API context GAP — 2026-11-30
 
 ONEd71d6131 consumed: semantic-result8raw+hashledger/semantic-results.md. Overall1/
