@@ -489,3 +489,15 @@ Scope consumed. Bounded source/evidence diagnosis and minimum rejected-request
 method/path capture (noauth/query/body) precede any proposed route change.
 Do not infer endpoint or allowunknown routes. Any corrected exactpreflight
 needs original review/refreeze and NEW manager scope; no extraNativediagnostic.
+
+### Normal connectivity fixture preparation — manager/1, 2026-11-30
+
+Result-r2 launched one Claude but stopped before consent/Core/model work on an
+unrecorded unexpected GET. Preserve failure/forced cleanup; no delivery claim.
+Pinned source identifies normal GET /api/hello and /v1/oauth/hello on two native
+hosts, each requiring200. Authorize minimum fixture preparation for at most one
+each, normal private DNS/SAN-verified TLS and bounded method/path diagnostics
+without query/auth/body. Unknown routes remain rejected; no proxy forwarding or
+login/policy exemption. Source fact does not prove the unrecorded rejected path.
+Independent source/matrix review, synthetic checks and refrozen preflight precede
+any separate single execution scope. No Claude/model/product changes authorized.
