@@ -323,3 +323,16 @@ path withboundednegative-only response/no purposeguess; ordinarycomposerready
 beforeonepaste/readback/Enterseed, no pre-userSessionStartrequirement. Source
 model/URIambiguity/budgets are explicit. No newNative/retry/currentruntimechange;
 prepareconcretefixture/fakes/preflight beforeoriginalreview/manager scope.
+
+### Composer-first normal-model preparation — manager/1, 2026-11-30
+
+Prepare the source-supported correction to failed7cf8238 first-use observation:
+use an official pinned normal model with local Gemini base, no custom URI or model
+fallback. Launch ordinary TUI without argv seed; after verified current empty
+composer, paste/readback one synthetic seed and send separate Enter. No requirement
+for SessionStart before user input. Observed flash-lite request role is unknown;
+at most one exact-path fixed negative response may classify bounded structure/
+hashes/seed presence, not provide a positive auxiliary/model pass. Unknown or
+duplicate requests still abort; no raw system text/credentials retained. Exact
+model/config/query/source, portable UI/provider checks and original preflight
+review precede manager execution scope. No native run authorized by preparation.
