@@ -207,3 +207,24 @@ original reviewer/1; TASK-015 keeps its identity/assignment/history but waits fo
 accepted026. No new dependencies/common interfaces, paid resources or publication
 is authorized. Exact bounded native test scope follows source verification.
 Current feature synchronization/archive occurs after implementation acceptance.
+
+### Approval/planning coherence review — reviewer/1, 2026-11-30
+
+PASS revision8c6d0db: recorded owner approval applies the previously reviewed
+FEATURE-012 existing-TUI scope without new requirements. TASK-026 retains its
+identifier/history, developer/1 and original reviewer/1; all five prerequisites
+are in done/. TASK-015 retains its assignments and prior history, now waits for
+accepted026, and covers twenty directed routes including eight Antigravity
+directions. Current TASK graph and scheduling agree. Independent metadata check:
+27 unique task IDs, all references resolve and dependencies are acyclic.
+
+Native-primary delivery to the same ordinary/tmux TUI, selective configuration,
+original-owner lifecycle, real native import/new-turn proof, uncertainty/no retry
+and safe fallback remain required. Source/control/import/mock feasibility is
+unverified implementation work, not support acceptance or permission for a
+native launch. No ACP/headless replacement, new service/interface/dependency,
+paid inference or publication is inferred. Earlier audit/proposal statements in
+this change are historical snapshots; accepted TASK-027 remains authoritative
+for current Claude Channels support. Current feature documents plus this approved
+supplement govern development until independent completion/synchronization.
+No product/native changes or new specification requirements in this review.
