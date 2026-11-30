@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT foreground final QA / command smoke channel correction — developer/1
+
+9b52b349 source accepted e739754e. Macfull3038recheck89.77%/Linuxfull3038
+89.93%, Ruff273/exact109wheel-sdist/import/29distribution PASS. InitialMac1s
+inerttmux timeout preserved; exacttest+fullsame-source recheckPASS/no causeclaim.
+Wheelc278f868 in/tmp/task026-foreground-dist. LinuxwrapperoverallFAIL onlyprivate
+smokerequiredwarningonstdout; commonwarningsusestderr. Preserve9cb4ca16 report/
+source; fixprivatecheck+runcommandsmoke/PythonPTYprep only/nofullLinuxrepeat.
+Native0/QAremoved. Actual publicrun/normalexit/workers and otherfull026 items next.
+
+
 ## CURRENT foreground original-owner run source implemented — developer/1
 
 Harness-local foreground helper/oneNativechild/in-memory firstreceipt; actualexit
