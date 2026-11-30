@@ -3335,3 +3335,16 @@ allowing native runtime wrappers rather than requiring our new USER last.
 This corrects decoder/test assumptions within existing context portability
 scope, not a new product requirement or source-model transfer. Continue
 ordinary verification/review; preserve original failed native result.
+
+### Changed-label receiving actual qualified; hidden runtime USER defect H1 — reviewer/1
+
+Qualified4a70c131 [review](../../../../probes/TASK-026/configured-label-results.md):
+26committedhashes/ledger9d9de1f2/full156549audit+completionPASS/containerabsent
+9.133511s. ActualLowlabel->canonical1320, High1318/current135/Core/APIaccepted
+verified; rejectedproviderPOST4roles/priorpair markers, no completedMain/reply/
+executorB/Stop. Original14+15prefixexact/new14SECONDidx2+101idx3; directcodec
+wronglyemits249byte runtimeUSER. P1H1 actualAgent sender3system+hide11=1 and
+pinneddescriptorverified; narrowomit+loss/projectionversionrequired, hiddenalone
+externalUSERretained/no broadsystemfilter. Ordereduniquecontextfixturefixwithin
+managerclarification; correctionreview/ordinaryverification9b39973a/no duplicate
+bindingwait/no uncertainresend/reviewerNative0/full026open.
