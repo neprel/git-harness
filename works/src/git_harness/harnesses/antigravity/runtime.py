@@ -259,3 +259,33 @@ def current(session, timeout):
         "native current-ID observation",
         safe_queue=state in {"idle", "working"},
     )
+
+
+def require_inactive_profile(target, home, owners=()):
+    """Check actual known original owners/views for this target/profile only.
+
+    No global process census, new registry or file-existence inactivity claim.
+    An unstarted TUI with an empty ID is still a writer while its process lives.
+    """
+    from ...session import read_registration, registered_owner
+
+    def inactive(identity):
+        if process_alive(identity) is not False:
+            raise HistoryConflict("Antigravity known native writer is active or unknown")
+
+    for identity in owners:
+        inactive(identity)
+    for path in target.runtime_directory.glob("antigravity-*.json"):
+        value = _json(path)
+        if value.get("home") != str(home.resolve()):
+            continue
+        process = value.get("process")
+        if not isinstance(process, dict) or set(process) != {"pid", "created_at"}:
+            raise HistoryConflict("Antigravity known writer metadata is invalid")
+        inactive(ProcessIdentity(**process))
+    if target.path.exists():
+        data = read_registration(target)
+        if data["harness"] == "antigravity":
+            owner, alive = registered_owner(target, data)
+            if owner is None or alive is not False:
+                raise HistoryConflict("Antigravity registered writer is active or unknown")

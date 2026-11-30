@@ -328,3 +328,21 @@ def test_product_status_bridge_persists_core_origin_and_withdraws_changed_view(s
         == Activity.UNKNOWN
     )
     assert read_registration(target) == data
+
+
+def test_inactive_profile_guard_checks_empty_id_known_owner_and_unknown_lifetime(
+    source, monkeypatch
+):
+    from git_harness.session import Target
+
+    session = runtime.observe(source.payload).session
+    target = Target(Path(runtime.context(session)["target"]), source.work)
+    source.callback[0] += 1
+    runtime.observe({**source.payload, "conversation_id": "", "session_id": ""})
+    with pytest.raises(HistoryConflict, match="active or unknown"):
+        runtime.require_inactive_profile(target, source.home, (session.owner.process,))
+    source.alive[0] = False
+    runtime.require_inactive_profile(target, source.home, (session.owner.process,))
+    monkeypatch.setattr(runtime, "process_alive", lambda identity: None)
+    with pytest.raises(HistoryConflict, match="active or unknown"):
+        runtime.require_inactive_profile(target, source.home)

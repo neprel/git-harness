@@ -30,8 +30,10 @@ parity is not yet accepted.
 
 History reads use complete coherent SQLite backups, exact native-row cursors,
 portable provenance and explicit losses. Strict WAL previews remain unsupported.
-The private summary/cache publisher accepts only fresh inactive profile files,
-refuses every existing destination and does not establish Core writer authority.
+The private summary/cache publisher supports fresh files and selective insertion
+into an existing inactive native index. It preserves existing records, extra
+tables and unknown cache entries, and requires checks of known Native/Core
+writers. It does not establish Core writer authority or native admission.
 `write_history` remains unsupported pending complete native import/admission,
 recovery and reuse verification. No lossless tool/image/compaction or complete
 adapter claim follows from text codec tests.

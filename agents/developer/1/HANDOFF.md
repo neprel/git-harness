@@ -1,5 +1,65 @@
 # developer/1 handoff
 
+## CURRENT inactive publication + initialized gate SOURCE READY — 2026-11-30
+
+inactive-publication.md/startup-comparison.md/initialized-preparation+qa.md.
+Productselection.publish_inactive MITBEGINIMMEDIATE/privateinactiveexistingindex
+insertion, existingrows/searchFTS/indexes/unknowncachebytes/modepreserved; fresh
+exclusivefile/fsync/guard/fileidentity, own-only rollback; potentiallycommitted
+candidatepreservedifconfirmationlost/no retry/readback. runtime.require_inactive_
+profile checksactualknownowner/views(emptyIDtoo)/Corelifetimes, no census/store.
+Publicwritehistory/caps stillunverified/unsupported. Nativeactual53KBindex fixture
+and11selectiontests+13integration inclknownwriter guard;24focused PASS.
+Full2952Mac/2952LinuxPASS/89.92/90.06%/97.80/110.60s.96focusedMac/Linux/importPASS/
+Ruff/build/exact106sources/29installedchecksPASS. Package9d80f17d/679ca9d8
+/tmp/task026-inactive-dist. inactive-linux/mac.log+manifest/package/distribution,
+initialized-linux/manifest3090427d379a5ae35695cd3e7dbc1b4a2089aad1c013b14e1c5f30a4173ee949/
+461inputs. AllNative0/QAremoved. RootAGENTS/LICENSE untouched/updatedMITnotices.
+Newinitialize_profile normaltheme/Terms/trust+exactemptycomposer/currentemptyIDidle
++userstatus/noModel, ownedclose/deadPID; initialized_candidate usesPRODUCTappend,
+initialized_probe twoTUI one45sdeadline(60audited/85outer): initnoModel, guardknown
+writers, retaincheckedemptyindex/cache, appendnewcandidate preservingNativefiles,
+normalexactSID receiver/currentPRODUCT/Core beforeinstalledmessageMain1/priorpair+
+reply/read4/actual101/header/provenance/prefix/currentparentfullyidleStop. No input
+inreceiver/no metadata variants. Hypothesisfirst-run confoundNOTcauseproof.
+Originalexactcomponent/preflight review+NEWtwoTUI finitebindingnext; NO Nativecurrent.
+Actual6bf06527 qualified9bd14af3 wholeFAIL IDempty/API0preserved; priorreference
+3106a687/2f219f78 actualNative144Core/WAL2qualifiedonly/full026open.
+
+## CURRENT UNCOMMITTED inactive-profile publication + no-model init WIP — 2026-11-30
+
+Admissionactual6bf06527 qualified9bd14af3; no Native authority/scopeconsumed.
+Managerf89e7602 nextstartup-comparison/no-model normalinitialize theninactive
+publish/resume. Newstartup-comparison.md observedtable/hypothesisonly/no variants.
+UNCOMMITTEDproductselection.py publish_inactive adaptedMIT: existingcanonical
+21colNativeDB BEGINIMMEDIATE reservefreshSID, exclusive fsyncedcandidate file,
+insertrow/preserveNativeextratables/records, appendPBmapentry preservingunknown
+cachebytes/mode, compareidentity/guardstoppedwriters, cacheconditionalrollback/
+removeonlyownfile beforecommit, preservecompletecandidateonlostcommitconfirmation,
+readbackrow/cache/file. No publicwrite_history/capability/admission claim.
+Runtime.require_inactive_profile actualknownowner/view(emptyIDtoo)/Corewriter
+lifetimes, no census/newregistry. ActualNative53KBindexfixture copiedtoworks
+fixtures(native-1.5.20-index-reference.db),11selectiontests includingexisting
+FTS/rows/cache unknownpreserve, emptyindex/collision/rollbackforeign/no clobber,
+realcommitlostconfirmation/FIFO; integration+1knownemptyIDinactiveguard.
+24focused MacPASS. Full2952MacPASS/89.92%/97.80s. FullLinuxQA CURRENTsession46926
+inactive_prepare.py ->inactive-linux.json pending/resultinspect; manifestcreated
+inactive-manifest.json. Package /tmp/task026-inactive-dist rebuiltafterMITnotice/
+docs updates;inactive_package.py PASS exact106files/wheel9d80f17d/sdist679ca9d8.
+No Nativebinarycopied/Native0; QAcontainerremovalpendingdriverfinally.
+Newprobes initialize_profile.py normaltheme/Terms/trust+exactemptycomposer/current
+nativeempty-IDidle/userstatus/noModel, ownedclose/deadPID. initialized_candidate
+usesproductinactivepublisher, initialized_probe usesONE45stotal twoNativeTUIs:
+init noModel then guardedappend thenordinaryexactSID/currentCore/message/Main1/
+4events/101/prefix/secondPIDStop. No prompt or input inreceiver; no metadatavariant.
+initialized_execute/prepare +initialized-preparation.md/test_initialized_preparation
+(oneactualNativeempty-index SQLite workflowPASS) readyWIP; manifestNOTBUILTyet/
+QA/source/package/review/finitebinding NOTDONE. Need currentfullLinuxresult,
+normal29distributionchecks(currentpkg), ownSourceFindings/manifestcase +Native0
+prepQA thencommit/sourceOriginalreview+newTWO-TUI finitebindingbeforeNative.
+THIRD_PARTY_NOTICES/docs now describeprivateinactivepublication, originalMIT/root
+LICENSE preserved. Productimplementationcommandscontinuefromworks/. No newthreads.
+
 ## CURRENT correctedmetadata fresh-profile import NOTADMITTED — 2026-11-30
 
 ONEb736a5c8 aftere31c8c05+27f5f00e consumed. admission-results.md +admission-result

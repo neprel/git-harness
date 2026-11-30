@@ -12,6 +12,22 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest inactive-profile preservation and initialized gate source ready — developer/1
+
+[Startup comparison](../../../../probes/TASK-026/startup-comparison.md) observes
+first-use vs second initializedprofile, hypothesisnotcause. Product selective
+[inactive publication](../../../../probes/TASK-026/inactive-publication.md) adapts
+MITtransaction/cache preservation; knownNative/Corelive-or-unknown guards include
+emptyID. PreservesactualNativeFTS/rows/unknowncache, own-only rollback, lostcommit
+confirmationkeepscompletecandidate/no retry; publicwriter/capabilitiesunverified.
+[QA](../../../../probes/TASK-026/initialized-qa.md):2952Mac+2952Linux/coverage89.92-
+90.06%,96focusedMac/Linux/Ruff/build/29installedchecks/exact106sources PASS,
+461inputs/3090427d/Native0/allQAremoved. Proposed TWO sequentialTUI no-modelnormal
+initialize->oldownerdead->productappendexistingemptyindex->exactID/Core/message/
+Main1/priorcontext+reply/read4/101/prefix/samePIDStop; one45/60/85 bounds. Original
+component/source review +NEWfinitebindingbeforeNative; no metadatavariants/
+resetcause/publicwriter/full026claim/root preserved.
+
 ## Latest corrected import still not admitted in first-run profile — developer/1
 
 ONEb736a5c8 aftere31c8c05/27f5f00e consumed. [Actual](../../../../probes/TASK-026/admission-results.md):

@@ -35,11 +35,12 @@ The private candidate codecs in `src/git_harness/harnesses/antigravity/history.p
 `wire.py` and `selection.py` adapt `formats/antigravity.py` from that same revision. Changes:
 captured 1.5.20 column layout, bounded protobuf decoding, typed user/assistant
 text, exact native row-prefix cursors, explicit omission counters and bytes-only
-candidate construction, current summary schema and fresh-only summary/cache
-publication. Native admission, existing-profile installation, tool/image
-mapping and runtime capabilities remain unverified; no upstream package is used
-at runtime. Isolated fixtures reconstruct the captured schema and known text
-fields; they are not copies of original native database bytes.
+candidate construction, current summary schema, fresh publication and selective
+inactive-index/cache transactions preserving existing entries. Actual native
+admission, Core writer integration, tool/image mapping and runtime capabilities
+remain unverified; no upstream package is used at runtime. Isolated fixtures
+include reconstructed schema/text and checked known synthetic Native-produced
+reference data; no account, configuration or credentials are included.
 
 Repository-only `tests/support/offline_provider.py`, native provisioning pin/path
 choices and the synthetic fixtures also adapt reviewed session-migrate test
