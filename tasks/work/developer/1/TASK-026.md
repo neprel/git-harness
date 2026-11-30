@@ -2864,3 +2864,15 @@ Exactinitializedactuald5d2cf6c bound:19committedrawhashes/ledger identical;
 reportdiffagrees/ALLextraNativeFTStablerows independentlyequalacross3snapshots.
 Pendingcommitnote superseded/actualreviewcomplete/wholeFAILkept/nocauseproof.
 Offlinecomparisonbeforeanynewcase/Native0/full026open.
+
+### Offline native SQLite version gate verified — reviewer/1
+
+PASScfc2ca8f [narrowevidencereview](../../../../probes/TASK-026/selection-filter-review.md):
+inspectoroutput reproduced exactly; independentsparseobjdump verifies.db->Load/
+zerooptions->store/getUserVersion/zero->sameuninitializederrorinterface/literal.
+Nativepragma+headeruser_version1 versus original/finalcandidate0 independently
+verified. Demonstratedconstructorincompatibility/minimalfreshversion1+observed
+title/previewmappingfix justified, no solecause/correctedNativeadmissionclaim.
+Oldreadability/cursors remain/no opaqueauxstatecopy. Originaldeveloperprepares
+fix; component+meaningfulcase newreview/finitebinding beforeNative/Native0/
+priorFAILspreserved/full026incomplete.
