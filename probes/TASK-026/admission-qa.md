@@ -1,7 +1,7 @@
 # Corrected native-summary import gate source QA — no Native
 
-Frozen454inputs admission-manifest.json SHA256
-8d52aac1086be1766fdb7df72fa194475776cc22d2524b816f711852e6504802.
+Frozen453inputs admission-manifest.json SHA256
+b736a5c8fcf13ab0b3fb55f69ba01b0b73f328c4376a87f1f0249e37a9e8b4d5.
 See selection-native-correction.md and admission-preparation.md.
 
 86focused Mac/86Linux ARM tests PASS: codecs/client/receipt/fresh publication,
@@ -13,7 +13,7 @@ Current artifacts also pass29 isolated installed distribution checks
 Artifacts selection-native-package.json: wheel2a78a32021d3087f4e2c1768b3dea699ea1e1d6a311b9021b4e8c3894585a156,
 sdist0d1baee91df4f7b67385c36039c4eb178663b94c9a7d9ebf1cef0a37cec53f4d.
 
-admission-linux.json verifies all454source hashes, installs the exact wheel
+admission-linux.json verifies all453source hashes, installs the exact wheel
 locally/offline/no-deps and imports the controller. Native artifact absent/
 0executions; network none/no mounts/ports; container removed/absence verified.
 Reproduce from works/: build to /tmp/task026-selection-native-dist, then
@@ -50,3 +50,13 @@ same reference checks, not a protocol or product change. Both86focused Mac/Linux
 and controller import rerun PASS/QA removed. Old cc268daa/2014268a conditional
 never activated; successor exact source/manifest needs original review and a
 refreshed manager binding before Native.
+
+QA bookkeeping correction after1a945cb3: the first R1 Linux preparation aborted
+before creating a container because the reviewer added the component verdict to
+selection-native-correction.md, a mutable findings report unnecessarily included
+in the execution inputs. Preserve admission-linux-r1-first.json. The earlier
+R1 note claiming the Linux rerun had passed was premature. Only this report was
+removed from runtime/test inputs; all product, test, fixture, controller,
+retention, parser and normative preparation sources remain hashed. Current453
+hashes/86Linux/import/removal PASS at b736a5c8. This does not relax input checks
+or alter the finite Native scope. Original manifest/report history is preserved.

@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT R1 final QA source binding corrected — 2026-11-30
+
+1a945cb3 threeStopchecks unchanged. Its Linuxrerun actuallyabortedbeforeDocker
+on reviewer-added verdict inhashedselection-native-correction.md report; prior
+passclaimpremature/corrected inQA/task. admission-linux-r1-first.jsonpreserved.
+RemoveONLYmutable nonexecuted findingsMD fromruntimeinputs; allcode/test/fixture/
+retention/parser/normative scope hashed. Finalmanifestb736a5c8fcf13ab0b3fb55f69ba01b0b73f328c4376a87f1f0249e37a9e8b4d5/
+453inputs/86Linux/importPASS/QAremoved, Mac86PASS already/noNative. Productpackage
+unchangedaccepted2a78a320/0d1baee9/exact106/29installed. Need exactsuccessor original
+sourcePASS+refreshedmanagerbinding; noNativeauthority/cc268daa conditionalnever
+activated. NativegateR1notselfclosed, full026open/rootpreserved.
+
 ## CURRENT admission R1 corrected SOURCE READY — 2026-11-30
 
 Originald3c2eee9 productsummarycomponentPASS cc268daa, gateR1 requirespromised

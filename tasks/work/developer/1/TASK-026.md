@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## Latest R1 source QA binding corrected — developer/1
+
+FinalR1 code from1a945cb3 unchanged; [QA](../../../../probes/TASK-026/admission-qa.md)
+now453inputs/b736a5c8/86Linux+controllerimport/removal PASS, Mac86 alreadyPASS.
+PreviousR1 Linuxattempt aborted beforeDocker on reviewer-updated mutable findings
+MD hash; failedreport preserved and prematurepass note corrected. Remove only
+that nonexecuted findings report from runtime/testinputs; code/tests/fixtures/
+parser/retention/normative scope remainfullyhashed. Newexactoriginalreview+
+managerbinding needed; no Native current/no previousconditional activation.
+
 ## Latest admission preflight R1 correction — developer/1
 
 Original d3c2eee9 accepts actual-summary product component; returns sourcegate R1

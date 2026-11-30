@@ -1,0 +1,9 @@
+{
+  "native_executions": 0,
+  "native_binary_copied": false,
+  "manifest_sha256": "8d52aac1086be1766fdb7df72fa194475776cc22d2524b816f711852e6504802",
+  "commands": [],
+  "result": "failed",
+  "error_type": "AssertionError",
+  "error": "probes/TASK-026/selection-native-correction.md"
+}

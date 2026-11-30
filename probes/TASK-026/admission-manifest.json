@@ -63,7 +63,6 @@
     "probes/TASK-026/security-binding-findings.md": "d8a69bfd05260cb057806660f9fd7dea67d55812aca4c56e5f59e5a7dd807117",
     "probes/TASK-026/security-binding-metadata.json": "0673cac08007936b375f36e1e054b168439afbac5912fa39d3d7b9c907d8d544",
     "probes/TASK-026/security-binding-proof.json": "518d99a9800f1e20de1347e605a322a86b0568220ff6b2751daee5466b7d303e",
-    "probes/TASK-026/selection-native-correction.md": "745d5e02692da5c763d89f85eaa834d7fe920b85067474300b482572b4c2ce0e",
     "probes/TASK-026/selection-schema-proof.json": "9045ba3a332d874d9d7faf104b5a97439e5122e37d5763f4ded9bc095f51d1f9",
     "probes/TASK-026/semantic-preflight.md": "4720f0c0285844cfd5eeb3c723111881df30e8f8e06db51a068676f2e84f4ef4",
     "probes/TASK-026/semantic_fixture.py": "a0c139deebe39848c45a21afb74919a34d3113165464c07f99ba9a3194cb15b4",
