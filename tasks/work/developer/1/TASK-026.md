@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT final distinct nested2 case ready — developer/1
+
+717c51fc manifest/511inputs/same8300949a+72241e3f. Actual preserved_completion
+function nowexercised with retainednested1 report+negativecontrols;358Linuxprep/
+Ruff/actualfrozenloader PASS/Native0/removed. Driver+manifest allowONLYnested2;
+ONE45-60-85 under9b39973a, freshpreservation-nested2-result. No regular/nested1
+replay/rawrewrite. Publicconfig/run/finalexit/full026/caps stillopen.
+
+
 ## CURRENT nested1 preserves user fields / obsolete capsule gate FAIL — developer/1
 
 [Result](../../../../probes/TASK-026/local-settings-native-preservation-nested1-results.md): ONE0e16d5c2/a684d52e controller0/whole1.

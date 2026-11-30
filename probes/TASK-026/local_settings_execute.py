@@ -10,7 +10,7 @@ from pathlib import Path
 parser = argparse.ArgumentParser()
 parser.add_argument("--reviewed-source", required=True)
 parser.add_argument("--manifest-sha256", required=True)
-parser.add_argument("--case", required=True, choices=("nested1", "nested2"))
+parser.add_argument("--case", required=True, choices=("nested2",))
 args = parser.parse_args()
 root = Path.cwd().parent
 assert Path.cwd() == root / "works"
