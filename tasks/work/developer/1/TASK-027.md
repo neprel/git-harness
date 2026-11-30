@@ -645,3 +645,14 @@ Linux fakes/Ruff pass/Native0/allremoved;4oldbundles/sourceackreports preserved.
 17input manifestce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75.
 Product837/wheel80d3/95runtime unchanged. Returnexactoriginalreview before NEW
 manager ONEscope/fresh r4; no Native retry or finalizer/task/capability acceptance.
+
+### Bounded event acknowledgement exact preflight — reviewer/1
+
+PASS exact82abc54/manifestce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75.
+[Independent review](../../../../probes/TASK-027/observation-review/event-preflight-review.md):
+37synthetic pass;17inputs/unchanged wheel95runtime/all4oldbundles verified.
+ExactAPIhost/eventPOST max16fixed200{}, boundedread/discard/negativehost-query-
+method-length-budget checks. Executor37Linux/removal/Ruff read; reviewerNative0.
+Fresh observation-native-result-r4 needs NEW manager ONEscope; controller/
+launcher/otherbounds unchanged. Directfinalizer absent/taskincomplete; noactual
+delivery/history/capability/cleanup acceptance.
