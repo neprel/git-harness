@@ -920,3 +920,18 @@ pass, oldbindings+61raw intact/prepcontainerabsent. Actual>trim/exactcursor/
 readback guards, tracer16MiB vscontrollerNative2MiB, abnormal/cap/midrecord/
 missingreport rejectevenprefixPASS; commonauditunchanged. Sameotherbudgets;
 managerONEscope/freshprompt-result required, reviewerNative0/noretry/support.
+
+### Observed prompt/complete trace single observation — manager/1
+
+Reviewer accepts exact48df911/95b45a0:14focused checks,140inputs and manifest
+889c82de8630754fd92c594707686c74b8a2f76709b4db99adaecc79f016e410.
+Authorize ONE fresh prompt-result with pinned1.5.20/private456Linux ARM and exact
+prompt_probe. Actual > composer/trim handling retains current cursor, exact
+readback and separate Enter. Tracing parent has finite16MiB; real controller/
+Native children retain2MiB. Complete normal tracer/controller report and bounded
+full-line trace are required; prefix audit alone never passes. Preserve common
+address audit and all prior one TUI/one composer input/MAIN0..1/discovery0..1/known
+negative0..1/conditional read-only metadata0..1 and45/60/85s isolation/DNS/export/
+cleanup bounds. No retry, new keys, model fallback, extra native or host/account/
+paid/outside calls. Return actual raw qualifications to original reviewer; no
+adapter or route support implied.
