@@ -86,7 +86,7 @@ def test_capsule_gates_second_launch_and_retains_both_full_audits(
 
     script = tmp_path / "initialized_sidecar_probe.py"
     monkeypatch.setattr(probe, "__file__", str(script))
-    (tmp_path / "initialized-sidecar-exit-manifest.json").write_text(json.dumps({"inputs": {}}))
+    (tmp_path / "initialized-sidecar-confirm-manifest.json").write_text(json.dumps({"inputs": {}}))
     (tmp_path / "file_witness_strace.py").write_text("fake")
     monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
     calls = []
@@ -117,8 +117,9 @@ def test_capsule_gates_second_launch_and_retains_both_full_audits(
     assert all(x["trace_complete"] and x["audit_status"] == "passed" for x in report["phases"])
 
 
-def test_initialization_controller_uses_one_eof_at_empty_composer_before_sidecar_install(
-    probe, monkeypatch
+@pytest.mark.parametrize("confirmation", [False, True])
+def test_initialization_controller_uses_bounded_normal_exit_before_sidecar_install(
+    probe, monkeypatch, confirmation
 ):
     from contextlib import contextmanager
 
@@ -127,7 +128,7 @@ def test_initialization_controller_uses_one_eof_at_empty_composer_before_sidecar
 
     class Renderer:
         def capture(self):
-            return "> "
+            return "> \npress ctrl+d again to exit" if confirmation and writes else "> "
 
     class View:
         status, pid, birth, master = None, 100, 5, 77
@@ -159,7 +160,7 @@ def test_initialization_controller_uses_one_eof_at_empty_composer_before_sidecar
     def write(fd, raw):
         assert fd == 77
         writes.append(raw)
-        if raw == b"\x04":
+        if raw == b"\x04" and (not confirmation or len(writes) == 2):
             view.status = 0
         return len(raw)
 
@@ -186,7 +187,7 @@ def test_initialization_controller_uses_one_eof_at_empty_composer_before_sidecar
     monkeypatch.setattr(probe, "paste_active", lambda output: True)
     monkeypatch.setattr(probe, "read_cursor", lambda *a: (7 if writes else 2, 0))
     assert probe.controller("initialize") == 0
-    assert writes == [b"\x04"]
+    assert writes == [b"\x04"] * (2 if confirmation else 1)
     report = json.loads((probe.OUTPUT / "initialize.json").read_text())
     assert probe.initialization_ready(report)
     assert report["final_config"]["entry_present"] is False

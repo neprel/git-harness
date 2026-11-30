@@ -159,3 +159,23 @@ initialized-sidecar-exit-result. Previous execution is consumed and original
 /exit-menu failure preserved. No Native authorization is inferred from preflight
 acceptance; actual normal quit/sidecar startup and control remain unverified.
 TASK-026 incomplete/015held/018open; no product edits.
+
+## Explicit normal exit confirmation prepared — developer/1
+
+Manager directs the minimal observed Native behavior: first Ctrl+D at verified
+empty composer, then one second Ctrl+D ONLY after exact `press ctrl+d again to exit`
+footer and same PID/birth. Bounded Native confirmation, no retry or new guard/menu
+framework. Actual exit0/nonforced/fullphaseaudit/zero provider still gates the
+configured phase; R1 owner publication fix and config preservation unchanged.
+Actual509398f qualified6ad93e5 remains failure/activation untested.
+
+13Mac PASS0.07s/13Linux PASS0.07s/Ruff check-format PASS. Actual initialize-
+controller fake covers both immediate exit after first key and explicit second-
+key confirmation; both preserve no-sidecar-firstphase and normalexit predicate.
+Manifest initialized-sidecar-confirm-manifest.json SHA256
+743a3320c62251dc0ecd3772782d9f4501af180742f0eed152a87a2de8b21adf,
+169inputs/166prior exact. Linux ledger initialized-sidecar-confirm-preparation-linux.json:
+Native0/no clientcopy/QA 40c3170bd0e8bac6d0acafd51d5c02693cfb8bec9502c7fed925de6f70b9a30d removed/absenceverified.
+No metadata/input correction after this exact preparation. Fresh successor output
+initialized-sidecar-confirm-result. Original exact review/new finite scope precede
+Native. All previous raw failures and manifests preserved;026 incomplete.

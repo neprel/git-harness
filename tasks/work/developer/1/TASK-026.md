@@ -1576,3 +1576,12 @@ launch; modelAPI0/confighashsame/entrynotseeded, no activation/End/migrationloss
 claim. Minimum successor may honor explicitconfirmation once in sameownedempty
 state; actualexit0/nonforced/audit/zeroprovider staysgate. Exactcorrection/scope
 next, no newframework/per-keyarchaeology/reviewerNative0/026incomplete.
+
+### Explicit normal exit confirmation prepared — developer/1
+
+[Focused preparation](../../../../probes/TASK-026/initialized-sidecar-preparation.md#explicit-normal-exit-confirmation-prepared--developer1):
+firstCtrl+D at emptycomposer +secondONCE only exactNative confirmation/samePIDbirth,
+actualexit0/nonforced/audit/provider0 phasegate/R1fix retained.13Mac+13Linux/Ruff/
+169bindings+166prior PASS/Native0/QAremoved. Manifest743a3320/freshinitialized-
+sidecar-confirm-result; returnoriginalreviewer/newfinite scope. Prior509398f
+qualified6ad93e5 retainedfailed/activationuntested.026incomplete/015held/018open.

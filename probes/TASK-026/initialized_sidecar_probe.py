@@ -154,7 +154,7 @@ def capsule():
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
     manifest = json.loads(
-        Path(__file__).with_name("initialized-sidecar-exit-manifest.json").read_text()
+        Path(__file__).with_name("initialized-sidecar-confirm-manifest.json").read_text()
     )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
@@ -390,6 +390,16 @@ def controller(phase):
                         submission["exit_eof"] = True
                         if os.write(view.master, b"\x04") != 1:
                             raise OSError("partial normal exit key; no retry")
+                    elif (
+                        phase == "initialize"
+                        and submission.get("exit_eof")
+                        and not submission.get("exit_confirm")
+                        and "press ctrl+d again to exit" in frame
+                    ):
+                        assert psutil.Process(view.pid).create_time() == view.birth
+                        submission["exit_confirm"] = True
+                        if os.write(view.master, b"\x04") != 1:
+                            raise OSError("partial exit confirmation; no retry")
                 if provider.refused.is_set():
                     raise RuntimeError("strict provider refused unexpected request")
             report["last_frame"] = diagnostic(latest)

@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT explicit exit confirmation SOURCE READY — 2026-11-30
+
+Minimalmanager correction in initialized_sidecar_probe: firstCtrl+D atverified
+emptycomposer, secondONCE only exactNative `press ctrl+d again to exit` and same
+PIDbirth; no retries/framework/menu handling. Normalexit0/nonforced/audit/provider0
+stillgate configuredphase/R1ownerfix kept.13Mac+13Linux/Ruff/169hash+166prior PASS/
+QAremoved/Native0. Manifest743a3320c62251dc0ecd3772782d9f4501af180742f0eed152a87a2de8b21adf;
+initialized-sidecar-preparation.md appendix, freshinitialized-sidecar-confirm-result.
+Returnoriginalreviewer thennewfinite scope; noNativecurrently. Actual509398f
+qualified6ad93e5 remainsfailedsinglekey/phase2notstarted.026activeincomplete/
+015held/018open/historydeb77bb/rootownerLICENSE-AGENTS preserved.
+
 ## CURRENT actual Ctrl+D requires explicit confirmation — 2026-11-30
 
 ONEca20c299 consumed aftercd07958. Actual initialized-sidecar-exit-results.md/
