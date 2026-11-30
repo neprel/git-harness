@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT foreground original-owner run source implemented — developer/1
+
+Harness-local foreground helper/oneNativechild/in-memory firstreceipt; actualexit
+then original sync+stopfinally. No Stop=End/newservice/interface. Freshnaturalthurn
+ID can arriveafterwarning; resume restores single capturedHOME/cwd.39focused/Ruff
+PASS; wider272pre-finalHOMEguard PASS. One newmodule/Pi inventory109 necessary.
+CONFIGUREonly fa04f40f accepted a6686bba; localsettings8300949a Native accepted
+06cbe53d. Finalfull/package/Linux and actualpublic config/run/normalexit/worker
+composition remain next. No newNative yet; Nativeclear/full026/018 open/015held.
+
+
 ## CURRENT nested2 local settings full case exit0 — developer/1
 
 [Result](../../../../probes/TASK-026/local-settings-native-preservation-nested2-results.md): ONE2641da4e/717c51fc/same8300949a+72241e3f.

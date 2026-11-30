@@ -198,14 +198,24 @@ def test_after_possible_admission_changed_view_is_uncertain_without_retry(source
 
 
 def test_launch_refuses_missing_pin_or_mismatched_normal_native_configuration(source, monkeypatch):
-    request = LaunchRequest(source.work, source.work / "chosen.json", {}, SID)
+    request = LaunchRequest(source.work, source.work / "chosen.json", {"HOME": str(source.home)})
     monkeypatch.setattr("shutil.which", lambda *a, **k: None)
     assert isinstance(Adapter().launch(request), Unsupported)
     monkeypatch.setattr("shutil.which", lambda *a, **k: str(source.executable))
-    environment = {"ANTIGRAVITY_SERVER_CSRF_TOKEN": "one", "ANTIGRAVITY_CSRF_TOKEN": "two"}
+    environment = {
+        "HOME": str(source.home),
+        "ANTIGRAVITY_SERVER_CSRF_TOKEN": "one",
+        "ANTIGRAVITY_CSRF_TOKEN": "two",
+    }
     assert isinstance(Adapter().launch(replace(request, environment=environment)), Unsupported)
     plan = Adapter().launch(request)
-    assert plan.argv == (str(source.executable), "--conversation", SID)
+    assert plan.argv[-5:] == (
+        str(request.registration_path),
+        str(source.work),
+        str(source.executable),
+        "",
+        "",
+    )
     assert (
         plan.environment["ANTIGRAVITY_SERVER_CSRF_TOKEN"]
         == plan.environment["ANTIGRAVITY_CSRF_TOKEN"]
@@ -402,18 +412,13 @@ def test_run_finds_configured_project_settings_from_nested_native_directory(sour
     nested = source.work / "agents/developer/1"
     nested.mkdir(parents=True)
     monkeypatch.setattr("shutil.which", lambda *a, **k: str(source.executable))
-    request = LaunchRequest(nested, nested / "custom/chosen.json", {}, SID)
+    request = LaunchRequest(nested, nested / "custom/chosen.json", {"HOME": str(source.home)})
     plan = Adapter().launch(request)
-    assert plan.argv[-2:] == ("--settings", str(source.work / configuration.LOCAL_SETTINGS))
+    assert plan.argv[-1] == str(source.work / configuration.LOCAL_SETTINGS)
     assert plan.cwd == nested and plan.environment[runtime.REGISTRATION] == str(
         request.registration_path
     )
-    fresh = Adapter().launch(replace(request, session_id=None))
-    assert fresh.argv == (
-        str(source.executable),
-        "--settings",
-        str(source.work / configuration.LOCAL_SETTINGS),
-    )
+    assert plan.argv[-2] == ""  # No fabricated fresh native ID.
     local = source.work / configuration.LOCAL_SETTINGS
     local.write_text('{"statusLine":{"command":"unmanaged"}}')
     assert isinstance(Adapter().launch(request), Unsupported)

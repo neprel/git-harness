@@ -11,7 +11,7 @@ import psutil
 from ...activation import Budget
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...errors import GitHarnessError
-from ..base import Activity, Capabilities, Capability, LaunchPlan, ProbeResult, Unsupported
+from ..base import Activity, Capabilities, Capability, ProbeResult, Unsupported
 from . import delivery, native, read_context, runtime
 from .history import VERSION, session_id
 
@@ -120,7 +120,13 @@ class Adapter:
         if not native.SUPPORTED:
             return Unsupported(Capability.LAUNCH, "Antigravity native platform is unverified")
         sid = session_id(request.session_id) if request.session_id is not None else None
-        executable = shutil.which("agy", path=request.environment.get("PATH"))
+        from .foreground import plan, route
+
+        try:
+            cwd, environment = route(request)
+        except (OSError, ValueError, TypeError, GitHarnessError):
+            return Unsupported(Capability.LAUNCH, "Antigravity saved native origin is unverified")
+        executable = shutil.which("agy", path=environment.get("PATH"))
         if not executable:
             return Unsupported(Capability.LAUNCH, "pinned Antigravity executable is missing")
         with Path(executable).open("rb") as stream:
@@ -128,7 +134,6 @@ class Adapter:
                 return Unsupported(
                     Capability.LAUNCH, "Antigravity executable version is unverified"
                 )
-        environment = dict(request.environment)
         server, client = (
             environment.get("ANTIGRAVITY_SERVER_CSRF_TOKEN"),
             environment.get("ANTIGRAVITY_CSRF_TOKEN"),
@@ -150,15 +155,17 @@ class Adapter:
         from .configuration import find_local_settings
 
         try:
-            settings = find_local_settings(request.launch_directory)
+            settings = find_local_settings(cwd)
         except (OSError, ValueError, TypeError, GitHarnessError):
             return Unsupported(Capability.LAUNCH, "Antigravity local settings are unverified")
-        arguments = (str(executable),)
-        if sid is not None:
-            arguments += ("--conversation", sid)
-        if settings is not None:
-            arguments += ("--settings", str(settings))
-        return LaunchPlan(arguments, request.launch_directory, environment)
+        return plan(
+            request.registration_path,
+            cwd,
+            environment,
+            Path(executable).resolve(),
+            sid,
+            settings,
+        )
 
     def read_history(self, request):
         if not native.SUPPORTED:

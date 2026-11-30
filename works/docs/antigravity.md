@@ -29,7 +29,11 @@ Legacy registration remains conservative on same-process clear/fork/switch:
 changed/empty identity withdraws the old view; an unpaired callback cannot adopt
 a newer Core owner. No terminal safety is attested. Unconfirmed admission remains
 uncertain with no resend. Native Stop means an execution loop stopped, not process
-exit. Existing workers check their original process binding; explicit sync/stop
+exit. Optional run now uses one foreground child and an in-memory original receipt;
+after actual child exit it attempts final sync, then original-owner stop even when
+sync fails. This foreground composition is under native verification. Exact-ID
+resume restores the single captured workspace/HOME instead of a later caller's
+profile. Existing workers check their original process binding; explicit sync/stop
 and stop --gc remain available. Automatic final checkpoint/clear/switch/lifecycle
 parity is not yet accepted.
 
