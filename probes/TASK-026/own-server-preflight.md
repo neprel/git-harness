@@ -53,7 +53,7 @@ controller/trace, refusal or forced cleanup. No model retries/send/edit API.
 
 own_server_probe.py copies frozen right controller with normalHOME/new hook and
 imports tested semantic submit/fixture. Capsule records one auditedcontroller,
-API attempt count/native-turns qualification; exit1 if API refused/timedout/
+API attempt count/native-turns qualification; exit1 if API refused (including collected explicit refusal with exit0)/timedout/
 missing or controller failed, even when other observations pass. Public acceptance
 remainsfalse. Success0 would still prove only this metadata diagnostic.
 
@@ -64,12 +64,13 @@ metadata/token export. No extra help/version/debug binary invocation.
 ## Exact preflight and preparation
 
 own_server_hook.py/own_server_probe.py/test_own_server_preparation.py plus this
-preflight bind in own-server-manifest.json; all166 preceding frozen source inputs
+preflight bind in own-server-r1-manifest.json; all166 preceding frozen source inputs
 kept, including MIT provenance/private history source.12focused checks cover
 current ownedport withoutCSRF, wrongPID/birth/host/port and multiplelogs refusal,
 actual boundedclient command/env/noinventedtoken/private response shape/one-call
 exclusive marker, SessionStart-only invocation and actual capsule preserving
-APIrefusal/controllerfailure. Tests use only Python stand-in children, never the
+APIrefusal/controllerfailure, including nativeexit0 with collected explicit
+refusal (review d6eb53c/R1). Tests use only Python stand-in children, never the
 Native binary. Linux preparation hashes/imports/focused checks only/Nativeabsent.
 No unchanged semantic19/history22/sidecar cohorts/full suite replay.
 Original reviewer exact review then manager finite ONEordinaryTUI/Main0..1/API1

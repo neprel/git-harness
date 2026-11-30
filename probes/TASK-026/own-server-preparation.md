@@ -56,3 +56,22 @@ make nonempty CSRF a launch precondition. Native refusal remains valid evidence.
 Preserve all raw bytes/source snapshots; revised exact binding returns to same
 reviewer. Manager conditional scope requires PASS without correction and is not
 activated. No native rerun/API call or product code edits;026incomplete.
+
+## R1 explicit-refusal qualification corrected
+
+Reviewer d6eb53c P2 resolved: capsule api_ok now refuses success when either
+stdout/stderr contains a collected fixed refusal category, even with native
+exit0. Observation/shape/hashes remain; no nonempty-CSRF precondition or new
+protocol parser. Added focused actual-capsule regression exit0+csrf refusal=>1;
+existing success/nativeexit1/controllerfailure behavior remains checked.
+
+13Mac PASS0.08s/13Linux PASS0.07s/Ruff check-format PASS. Revised exact
+own-server-r1-manifest.json SHA256
+a3e1057aca07886024111f7ce4a290f06b7fe948f4d9b5d58e94f90fcf1198ef,
+170inputs/166prior exact. [Linux ledger](own-server-r1-preparation-linux.json)
+Native0/no binarycopy/QA24464c7527f2d52dc56bd3e015e34ba7cc04504d653a3cc90bc0ebc7838f78be removed/absenceverified. Initial local regression
+edit omitted the fixture refusal field and failed1/12passed, then corrected test
+payload and reran; no Native launch. Prior rejected source/ledger retained.
+Same one ordinaryTUI/Main0..1/readonlyAPI1/45-60-85/freshown-server-result.
+Return same original reviewer; old conditional NOT activated, corrected finite
+scope required. No framework/scope expansion/retry/rootownerfile change.

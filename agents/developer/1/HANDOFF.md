@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT own-server R1 explicit-refusal correction READY — 2026-11-30
+
+Reviewd6eb53c rejects1f2d875 api_ok ignoring collectedrefusal atnativeexit0.
+Minimumfixed: any collected stdout/stderr refusal =>API notsuccess, rawshape/hash
+observationskept. No nonemptyCSRFprecondition/protocolframework. Actualcapsule
+regression+13Mac/13Linux/Ruff/170hash+166prior PASS/QAremoved/Native0. Revised
+own-server-r1-manifest a3e1057aca07886024111f7ce4a290f06b7fe948f4d9b5d58e94f90fcf1198ef.
+SameONEordinaryTUI/controlledsemanticMain0..1/actualSessionStartUUID/currentown
+loggRPC+PIDbirth/listener/ONEreadonlyAPI1.5s64KiB/45-60-85/fullnetwork/oldauxcap.
+Return sameoriginalreviewer thencorrectedfinite scope/freshown-server-result;
+previousconditionalNOTactivated/noNativecurrent.026incomplete/015held/018open/
+privatehistory/rootLICENSE-AGENTS preserved; no sidecar/service/newframework.
+
 ## CURRENT current own-server metadata SOURCE READY — 2026-11-30
 
 Manager directs nativeclient at actualownCLI gRPC, no missingCSRFprecondition.

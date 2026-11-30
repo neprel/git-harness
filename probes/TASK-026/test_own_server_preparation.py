@@ -142,9 +142,12 @@ def test_only_verified_session_start_gets_one_observed_address_read(hook, monkey
     assert calls == ([SID] if event == "SessionStart" else [])
 
 
-@pytest.mark.parametrize("controller_exit,api_exit,expected", [(0, 0, 0), (0, 1, 1), (1, 0, 1)])
+@pytest.mark.parametrize(
+    "controller_exit,api_exit,refusal,expected",
+    [(0, 0, False, 0), (0, 1, False, 1), (1, 0, False, 1), (0, 0, True, 1)],
+)
 def test_capsule_retains_native_refusal_and_controller_failure(
-    monkeypatch, tmp_path, controller_exit, api_exit, expected
+    monkeypatch, tmp_path, controller_exit, api_exit, refusal, expected
 ):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[2] / "works"))
     monkeypatch.syspath_prepend(str(Path(__file__).parent))
@@ -157,7 +160,7 @@ def test_capsule_retains_native_refusal_and_controller_failure(
     monkeypatch.setattr(probe, "guard", lambda: None)
     monkeypatch.setattr(probe.resource, "setrlimit", lambda *a: None)
     monkeypatch.setattr(native_isolation, "enable_loopback", lambda: None)
-    (tmp_path / "own-server-manifest.json").write_text(json.dumps({"inputs": {}}))
+    (tmp_path / "own-server-r1-manifest.json").write_text(json.dumps({"inputs": {}}))
     calls = []
 
     def audited(argv, **kwargs):
@@ -166,7 +169,16 @@ def test_capsule_retains_native_refusal_and_controller_failure(
         kwargs["trace"].write_bytes(b"1 connect(AF_UNIX) = 0\n")
         (output / "terms.json").write_text("{}")
         (output / "hook-SessionStart-1.json").write_text(
-            json.dumps({"metadata": {"exit": api_exit, "timed_out": False, "output_bound": False}})
+            json.dumps(
+                {
+                    "metadata": {
+                        "exit": api_exit,
+                        "timed_out": False,
+                        "output_bound": False,
+                        "stdout": {"refusal_categories": ["csrf"] if refusal else []},
+                    }
+                }
+            )
         )
         return SimpleNamespace(returncode=controller_exit)
 
