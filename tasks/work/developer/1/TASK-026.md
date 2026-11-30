@@ -1217,3 +1217,20 @@ Prefer a documented existing-TUI connection over additional infrastructure.
 Record concise conclusions and official links in existing source findings; no
 new process/artifact. Approved history implementation continues. Read-only
 documentation/source verification does not authorize another native launch.
+
+### Documentation recheck identifies a missed normal setup — manager/1
+
+Manager and reviewer reread official docs. CLI v1.4.3 changelog includes sidecar
+validation and the overview claims shared cron sidecars; the App-only badge
+alone is inconclusive. The documented minimal setup is a global sidecar.json
+with command/args plus config.json sidecars.<id>.enabled=true. projectId is
+documented for new-conversation, not required by existing send-message. Prior
+hook-only observations did not exercise this setup. Prepare one minimal private
+Linux Docker sidecar-start/context observation with the existing runner and
+fixed mocks. Original reviewer checks the focused plan before native execution;
+no new framework, guessed environment or per-keystroke source-approval process.
+Official links: https://antigravity.google/docs/sidecars ;
+https://antigravity.google/changelog?tab=cli ;
+https://antigravity.google/docs/cli-overview . This is a concrete candidate, not
+yet a runtime support claim. Remote Control documents an account/reverse-tunnel
+workflow and does not by itself establish local agentapi availability.
