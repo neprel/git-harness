@@ -55,8 +55,10 @@ opening the archive. In Python `tarfile`, require one regular member named
   `GOOGLE_GEMINI_BASE_URL` offer a plausible fixed local Gemini mock path without
   a signed-in account. This is documented feasibility, not a native observation.
 - [Settings](https://antigravity.google/docs/cli-settings): normal queuedMessages
-  defaults to queue; send-immediately interrupts. This proves a native user
-  policy exists, not an external admission API or adapter queue implementation.
+  defaults to queue. Its description of send-immediately conflicts with the
+  official 1.5.16 release correction (join after the current step, rather than
+  interrupt). Pin-specific behavior remains unverified. Neither description
+  proves an external admission API or adapter queue implementation.
 
 ## Static binary evidence and remaining questions
 
@@ -113,3 +115,29 @@ or receiving-context proof was reviewed. Continue only necessary local control/
 import/mock source investigation within approved026; report concrete gaps before
 material interface/workflow changes. No product change, new framework, capability
 claim, Native preflight acceptance or native launch permission from this review.
+
+## Additional static leads after the checkpoint
+
+The [official GitHub repository](https://github.com/google-antigravity/antigravity-cli)
+at tree `461050d898841425e602823fafef8ca6148fea56` contains README/changelog,
+issue templates, a demo, and statusline/title shell examples; its complete tree
+contains no CLI implementation source. The official
+[1.5.20 release](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20)
+exists and its Linux ARM64 asset size matches the pinned archive. No source
+license or runtime reuse is inferred from this documentation repository.
+
+The pinned binary also embeds sidecar SDK code that invokes a native executable
+with `agentapi send-message <conversationId> <message>` and retrieves conversation
+metadata. It expects native-injected `ANTIGRAVITY_AGENTAPI_EXE`,
+`ANTIGRAVITY_LS_ADDRESS`, and `ANTIGRAVITY_CSRF_TOKEN`; the binary retains
+cmd/agentapi.HandleAgentAPI and sendMessageHandler.Execute names. This is a
+concrete executable/control lead, stronger than an agent tool name, but **not
+verified as available in an ordinary existing CLI TUI**. The sidecar code also
+supports new-conversation, which is not the requested delivery workflow.
+
+Next bounded source questions: whether ordinary CLI startup opens the native
+local service, whether hooks receive these native values, and whether this
+command delivers into its already selected conversation with verified admission.
+Do not use an embedded fallback port, enable remote-control/account features,
+start a replacement, invent a service, or execute this native subcommand under
+source-only authorization. Native scope must include it explicitly if required.

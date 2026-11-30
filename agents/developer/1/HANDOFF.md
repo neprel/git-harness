@@ -2,6 +2,17 @@
 
 ## CURRENT — 2026-11-30
 
+TASK018 minimumtmux TESTONLY correction submitted for originalreviewer:
+see probes/TASK-018/portable-tmux/findings.md. 2858portablePASS withouttmux,
+12nativeexcluded/no skips/85.2459truebranches; original2realtmuxfunctions
+preserved under native optin/no replay. Initial PATHalsohiduv failure retained.
+Full018 staysassigned/open; no runtime/workflow/buildchange. Resume026 now.
+TASK026 official1.5.20LinuxARM pinned archive verifiedSHA512, sourcecheckpoint
+c6c0b78/probes/TASK-026/source-checkpoint.md. Compiledbinarynoopenimplementationsource;
+embeddedsidecar agentapi executable/localLSenv is concreteNEWcontrollead,
+not verified ordinaryCLI/TUI. Need actualstartup/hookenv/control/import proof;
+NO Native allowed. No localport guessing/accountRemoteControl/newreplacement.
+
 TASK026 Antigravity SOLEACTIVE, assignedwork/developer/1/TASK-026.md. Owner
 APPROVEDCHANGE010 (8c6d0db/coherencereview) and prioritizesbeforeallroute runs.
 ReadapprovedCHANGE010/FEATURE012 +currentinterfaces; startofficial/pinnedartifact/

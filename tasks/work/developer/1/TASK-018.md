@@ -151,3 +151,14 @@ replay. Preserve accepted TASK-027 evidence and product runtime. Verify original
 PATH-only counterexample and meaningful portable checks without tmux; no package
 rebuild/retest for unchanged runtime. Record results for original reviewer, then
 resume Antigravity immediately; routes remain waiting.
+
+### Portable tmux correction — developer/1, 2026-11-30
+
+Manager-authorized test-only correction `50e25534a3a0b3b19b028302000cc3126ee3a00a` replaces default real-tmux
+checks with renderer/PTY boundary fakes; original real observations preserved
+under existing explicit native marker. Original2node reproduction and83focused
+pass; full default withouttmux2858pass/12deselected/zero skips, truebranches
+85.24590163934427%. Initial invocation hid uv too; corrected PATH/fullpass and
+all limitations are preserved in [findings](../../../../probes/TASK-018/portable-tmux/findings.md).
+Ruff/format/requirement-map pass. No runtime/build/native/workflow changes.
+Submitted as interim component for original reviewer; full018 remains open.
