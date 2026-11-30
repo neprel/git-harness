@@ -1413,3 +1413,16 @@ explicit, no live restore/new listener infrastructure. Finalmanifest942e9e7f;
 rawprep27e8ec59 has same169bytes/old metadata retained and corrected before review.
 Original exactpreflight requested; no current Native scope.026 incomplete/015held/
 018open; historycheckpoint/rootownerfiles unchanged.
+
+### Execute normal initialization and configured launch after review — manager/1
+
+After original reviewer accepts exact6836f1a and initialized-sidecar manifest
+942e9e7fa1e9c9cbe55fc2d34ef71bf7e7456fce51cfe98a1f0a65e4d774e8f8
+without required correction, execute ONE fresh initialized-sidecar-result using
+the reviewed two-phase plan. First ordinary TUI must exit normally with exit0
+and complete audit before merging the selected enabled entry into the stopped
+profile and starting the configured TUI. Preserve other settings. Keep private
+Linux Docker, model/API0, 12s controllers/25s audits/85s total, independent traces,
+redacted config facts, cleanup/export and original review. No live restore,
+listener infrastructure, automatic retry or extra launch. Do not wait for another
+manager acknowledgement after that exact review passes.
