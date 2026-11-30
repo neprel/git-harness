@@ -67,7 +67,7 @@ def _catalog_config(raw, selected):
         raise ValueError("current model is disabled")
     choice = fields(one(entry, 2, 2))
     model = one(choice, 1, 0, required=False)
-    if model is None or not 0 < model < 2**31 or one(choice, 2, 0, required=False) not in (None, 0):
+    if model is None or not 0 < model < 2**31 or one(choice, 2, 0, required=False) is not None:
         raise ValueError("current native model enum is unavailable")
     return bytes_field(1, integer_field(1, model) + text_field(28, selected))
 
@@ -112,9 +112,30 @@ def _unary(host, port, credential, method, payload, budget):
             or response.getheader("Content-Encoding", "identity") != "identity"
         ):
             return started, None
-        body = response.read(_MAX_CONFIG + 1)
+        lengths = response.headers.get_all("Content-Length", [])
+        transfers = response.headers.get_all("Transfer-Encoding", [])
+        if (
+            len(lengths) > 1
+            or len(transfers) > 1
+            or lengths
+            and transfers
+            or transfers
+            and transfers[0].lower() != "chunked"
+        ):
+            return started, None
+        length = None
+        if lengths:
+            if not lengths[0].isascii() or not lengths[0].isdecimal():
+                return started, None
+            length = int(lengths[0])
+            if length > _MAX_CONFIG:
+                return started, None
+        # read(amt) may return a short declared-length response without raising.
+        # A validated finite Content-Length permits read() to enforce exact EOF.
+        # Chunked/close-delimited bodies remain bounded and deadline-controlled.
+        body = response.read() if length is not None else response.read(_MAX_CONFIG + 1)
         budget.remaining()
-        if len(body) > _MAX_CONFIG:
+        if len(body) > _MAX_CONFIG or length is not None and len(body) != length:
             return started, None
         return started, body
     except (OSError, http.client.HTTPException, GitHarnessError, ValueError):

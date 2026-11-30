@@ -475,3 +475,74 @@ def test_catalog_error_does_not_silently_use_a_partial_or_cached_match():
     catalog = catalog_entry("current-model", 777) + text_field(6, "native catalog unavailable")
     with pytest.raises(ValueError, match="catalog reported an error"):
         native._catalog_config(catalog, "current-model")
+
+
+@pytest.mark.parametrize("truncated", ["catalog", "ack"])
+def test_real_socket_truncated_framing_never_confirms_or_uses_partial_catalog(
+    selected_current, monkeypatch, truncated
+):
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    (session, process, _, log, _), _ = selected_current
+    requests = []
+    catalog = catalog_entry("current-model", 777)
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            requests.append(self.path)
+            payload = catalog if self.path.endswith(native._MODEL_CONFIG) else b""
+            missing = int(truncated == "catalog" or self.path.endswith(native._SEND))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/proto")
+            self.send_header("Content-Length", str(len(payload) + missing))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(payload)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=lambda: server.serve_forever(poll_interval=0.01))
+    thread.start()
+    log.write_text(log.read_text().replace("12345", str(server.server_port)))
+    process.net_connections = lambda **kw: [
+        SimpleNamespace(
+            status=psutil.CONN_LISTEN,
+            laddr=SimpleNamespace(ip="127.0.0.1", port=server.server_port),
+        )
+    ]
+    try:
+        result = native.send_configured(session, "one actual attempt", session.owner, 1)
+        assert result == native.ConfiguredSend(truncated == "ack", False)
+        assert requests == [native._SERVICE + native._MODEL_CONFIG] + (
+            [native._SERVICE + native._SEND] if truncated == "ack" else []
+        )
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(1)
+        assert not thread.is_alive()
+
+
+@pytest.mark.parametrize("alias_first", [False, True])
+def test_catalog_model_alias_oneof_presence_conflict_is_definite_no_send(
+    selected_current, monkeypatch, alias_first
+):
+    from git_harness.harnesses.antigravity.wire import bytes_field, integer_field, text_field
+
+    (session, _, _, _, _), _ = selected_current
+    model, alias = integer_field(1, 777), integer_field(2, 0)
+    choice = alias + model if alias_first else model + alias
+    catalog = bytes_field(1, text_field(21, "current-model") + bytes_field(2, choice))
+    calls = []
+
+    def unary(host, port, credential, method, payload, budget):
+        calls.append(method)
+        return True, catalog
+
+    monkeypatch.setattr(native, "_unary", unary)
+    assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
+    assert calls == [native._MODEL_CONFIG]
