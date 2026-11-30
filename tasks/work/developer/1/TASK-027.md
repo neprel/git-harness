@@ -728,3 +728,16 @@ notready. Export0/removed/forcedprivatecleanuptrue; r5scopeconsumed/no retry.
 Prior5bundles/product837/wheel80d3 unchanged. Source-only exactsettingsresponse/
 nearbybootstrap assessment permanager beforeanymatrix/newreview/newscope; no
 policygrant/Coreautoflag work or eligibility/delivery/finalizer acceptance.
+
+### r5 actual normal consent inputs/settings rejection — reviewer/1
+
+[Independent stage/screens/cleanup/hashes](../../../../probes/TASK-027/observation-review/failed-settings.json):
+Native1; all9freshaction screenhashes verified. DummykeyYes/generatedworkspace
+trust/MCPTHIS-only selected beforeconfirmation; devwarning exact1local/2Exit
+input1ONCE. Rejection interrupts wait(transitioned): no completeddevtransition/
+readiness proof. Lastframe40newlines blank despite stableflag, notreadiness.
+Health/eval/policy1each; exactGET/api/claude_code/settings404 unexpected_get.
+CoreCLI/history/MAIN/TITLE0. TraceSIGKILLdeath/export0/rmforce0 verified.
+Scopeconsumed; no delivery/history/normalexit/capability acceptance. Source-only
+minimumsettingsresponse assessment before matrixchange, no policygrant/
+autoflagresolver/newNative. Exactreview/refreeze/NEWscope beforeanotherNative.
