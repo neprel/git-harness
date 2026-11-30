@@ -496,7 +496,9 @@ def capsule():
     sys.path.insert(0, "/workspace/works")
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
-    manifest = json.loads(Path(__file__).with_name("configured-case-manifest.json").read_text())
+    manifest = json.loads(
+        Path(__file__).with_name("configured-diagnostic-manifest.json").read_text()
+    )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
     enable_loopback()

@@ -1,7 +1,13 @@
 # TASK-026 current-launch configured send: proposed finite installed gate
 
-Native0 preparation. Original corrected-source/component/preflight PASS and exact
-manager finite binding are required before ONE fresh configured-result. No retry.
+Manager9b39973a supersedes per-case manager/exact-preflight wait for this already
+reviewed current-model/import case plus accepted diagnostic018d153a. Proceed once
+ordinary source-bound checks pass, using ONE fresh configured-diagnostic-result
+and finite budgets below; no automatic retry or product uncertain resend.
+Prior49ccb71c/ed52244a scope produced setup-only failure9106f97d; its original
+configured-result files and477-input manifest remain unchanged. Fresh diagnostic
+manifest binds the same case with bounded stage/reason/source locations; no model,
+import, request or product correction is inferred from the unrecoverable old cause.
 Old modelpair same-model gate and initial10ea5dac R1/R2 source are not authorized.
 
 Owner008413e2: model is excluded from portable/imported history and selected for
@@ -53,3 +59,8 @@ normal native API acceptance/context/model use and lifecycle remain unverified
 until this exact new case. No paid inference, source model restoration, default,
 calibration turn, terminal fallback or new model selection interface. Full writer,
 recovery/reuse/lifecycle/TASK-026 remain open even if this receiving gate passes.
+
+Diagnostic-only delta: normal setup/owner/endpoint/catalog/alternate/recheck stage;
+existing credential-value and line redaction plus at most8 basename/function/line
+frames on failure, without source lines/locals/catalog/auth body. First failure
+terminates the case and cleanup remains mandatory; no automatic repeat.
