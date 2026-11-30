@@ -2,6 +2,17 @@
 
 ## CURRENT — 2026-11-30
 
+TASK026 ONEb860039e actualFIRSTUSE DONE FAILEDfunctional/driver-capsule-controller1,
+auditPASS/offlinereplayPASS. Seecontext-results.md/rawcontext-result/hashledger.
+TUI54/birth1796023417.28/color-menu/themeEnteronly; 2rejectedmodelPOSTpaths:
+gemini-3.1-flash-lite-preview +malformedhttp:/127.../models/task026-fixture;
+Main/discoveryreply0, nohkk-ID/API/historysnapshot (notDBabsenceclaim).
+Queuedinitialprompt beganbackendworkbeforeUIsetup readiness; nextcase mustnot
+assume setup/hookreadiness fromargv. CleanupSIGKILL/-9/forcedTRUE/export0/rm0/
+absenceverified. No account/paid/send/secret/rawprofile/product. SCOPECONSUMED,
+NO furtherNative/retry. Returnactualoriginalreviewer+manager; continueSOURCE
+customURI/unexpectedrequest/setup, preservestrictmock/audit/oldfailures.
+
 TASK026 FIRSTUSEcontext PREPARED3124af8/manifestb860039e1944a49f2e8bd155b5c5f93149fc989ceefa208b59f2e8b7b4999da2.
 Seecontext-preparation.md/preflight.22Mac+22privateLinuxfakes/Ruff/import/binding
 PASS; Native0/noclientcopied/prepcontainersremoved.111inputs incl95runtimefor

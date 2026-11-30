@@ -292,3 +292,14 @@ headless replacement or paid/external traffic. Keep exact normal-consent, privat
 DNS/audit/time/output/cleanup bounds. Preserve previous failures; export partial
 context/history/state/removal evidence for original reviewer. No retry or adapter/
 route/support claim is implied.
+
+## Actual first-use context case — developer/1, 2026-11-30
+
+ONEb860039e executed: driver/capsule/controller1 functionalfailure, networkaudit
+passed/offlinereplayPASS. Actualcolor-menu/themeEnteronly; Nativequeuedseed caused
+2unrecognizedmodelPOSTpaths (oneunexpectedmodel, one malformedcustomURI path),
+strictlyrefused/replies0. Nohooks/verifiedID/metadataAPI/historysnapshot; no claim
+DBabsent. Fixturekill/exit-9/forcedtrue, export0/rm0/absenceverified.
+[Qualified findings](../../../../probes/TASK-026/context-results.md)/unchangedraw+hashledger
+retained. Scopeconsumed/originalreviewer actualassessment beforeanynewNative.
+ContinueSOURCEonly URI/request/setup-readiness; no wildcard/guessedports/account.
