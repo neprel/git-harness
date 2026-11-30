@@ -2366,3 +2366,14 @@ Qualify actual context/native101/header/four-message/prefix separately from API
 admission and direct-ID selection; picker/Core admission/whole adapter remain
 open. No new service/interface/token store or extra manager acknowledgement
 after exact review PASS. Actual evidence to original reviewer.
+
+### Exact-ID fresh resume preflight accepted — reviewer/1
+
+PASSf8feddcf/7db315c8387dbce7b2ffeddd15021650bc25a9aeee0d0a4dbbc33b47876e1d7e;
+[review](../../../../probes/TASK-026/resume-preparation.md).83focused/Ruff/200hashes/
+193unchanged+1diag+6newPASS/QAabsent/Native0/productunchanged/WALpackage reused.
+FreshOEXCLcandidate+canonicaloriginals preserved, ordinaryexactID/statuslineactual
+ownerID thenAPI1/Main1priorcontext; sameUI/Stop/productevents/header/provenance/
+original2rowcursor-prefix required, no picker/cacheguess/Coreacceptance claim.
+No requiredcorrection; managerconditionalONEscope appliesdirect/freshresume-result/
+noextraack/no retry/actualreviewnext/026incomplete.

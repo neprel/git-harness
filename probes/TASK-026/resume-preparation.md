@@ -78,3 +78,36 @@ and manager exact finite scope precede ONE run.
 Private component/direct-native evidence only. Public adapter/registration,
 Core writer admission/recovery/reuse, partial draft, switches and actual End
 remain unaccepted;026incomplete/015held/018open/root owner files untouched.
+
+## Independent exact-ID cold-load preflight accepted — reviewer/1
+
+PASSf8feddcf/manifest7db315c8387dbce7b2ffeddd15021650bc25a9aeee0d0a4dbbc33b47876e1d7e.
+Independent83focused/Ruff check-format PASS.200hashes verified:193unchanged prior
+inputs, one known helper provenance addition/six new probe sources. Product bytes
+unchanged; accepted WAL package checks reused. QAcontainer independently absent.
+ReviewerNative0/no product edits/no required correction.
+
+Reviewed O_EXCL0600/fsync fresh candidate publication plus exact generated sourceDB
+and canonical JSONL preservation. Native only receives a fresh own profile and
+exact-ID ordinary --conversation launch. No existing history/profile overwrite,
+legacy cache write or headless/replacement selection. Native-generated summary/
+cache observations retain only bounded schema/count/hash facts.
+
+Statusline command is native-configured in this fresh profile with default output
+stacked; callback validates actual original parent/PIDbirth/exepin/workspace and
+matching current candidate ID/alias before API. No account/quota/token payload
+export. Candidate argv or readable bytes alone cannot trigger dispatch. Native
+ID/activity timing remains the actual test, not a presumed runtime fact.
+
+One productSEND/exactecho and one fixedMain must include imported prior pair plus
+unique new Unicode input. SameTUI reply/currentStop/four product events/header/
+provenance/two-row original cursor+all-column prefix distinguish successful native
+resume from mere API acknowledgement. Exact observed title request fixedcap1/
+unknown-refusal/fullnetwork/bounds/cleanup remain. Generated originals can be
+independently checked in the actual result. DirectID cold selection only, not
+picker/Core reuse/writer admission/End/public capability or wholeTASK acceptance.
+
+Manager conditional scope bindsexactf8feddcf/7db315c8 for ONE freshresume-result
+after this PASS without further acknowledgement. SameoneTUI/API1/Main1/45-60-85/
+ownedexport-remove-absence; no retry/cacheguess/service/extraNative. Actual review
+next, including productWAL/header/101 witness;026incomplete/015held/018open.
