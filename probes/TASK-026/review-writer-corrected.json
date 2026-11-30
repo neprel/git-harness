@@ -1,0 +1,17 @@
+{
+  "revision": "b575e986ec7e3219a5eb64a4ed3f5c892fd52503",
+  "exact_snapshot_files": 352,
+  "native_executions": 0,
+  "writer_integration": {
+    "passed": 38,
+    "seconds": 4.93
+  },
+  "antigravity_history": {
+    "passed": 270,
+    "seconds": 3.78
+  },
+  "ruff": "passed",
+  "format_files": 14,
+  "independent_reproducer": "passed",
+  "full_task_acceptance": false
+}

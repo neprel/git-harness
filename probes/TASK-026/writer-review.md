@@ -38,3 +38,22 @@ the required repository fixtures; no product regression is attributed to that
 setup failure. The focused independent reproducer exposes R1 outside those tests.
 Reviewer Native executions0. Developer final Linux/package evidence is pending;
 not accepted by inference. No product edits. RootAGENTS/LICENSE/peer changes intact.
+
+## R1 closed at b575e986 — reviewer/1
+
+Exact `b575e986ec7e3219a5eb64a4ed3f5c892fd52503` restores runtime.context when
+owner is present, before receipt/profile reads. The ownerless stable saved-read
+path remains available. Independently reran the original reproduction:
+[corrected output](review-writer-owner-corrected.log), exit0.38 writer/integration
+tests pass4.93s (including recovery/reuse/deleted restore/unknown-result no-repeat,
+Native enrollment context, saved alias and negative missing-owner proof);
+270 Antigravity/history checks pass3.78s. Ruff/format14files pass.
+
+[Binding/check record](review-writer-corrected.json): independently compared all
+352 tracked works/ files in the tested isolated snapshot with committed b575e986
+bytes. R1 is closed; no further source finding. This accepts the reviewed writer/
+Core source component only. Developer final corrected Linux/package QA and actual
+Core-to-Native writer/recovery/reuse/suffix evidence remain separately pending;
+prior manually assembled receiving evidence is not transferred to those gates.
+FullTASK026/capabilities/lifecycle remain open. Routine verification proceeds under
+9b39973a without another binding/manager pause. ReviewerNative0/product unmodified.

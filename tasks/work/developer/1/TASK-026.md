@@ -3429,3 +3429,15 @@ ownerless savedreads/recovery/filealias/no commoninterface expansion.37focused/
 Ruff/format PASS;3016full+exactCIfixture corrected1PASS/89.82%; reviewerNative0.
 Originaldeveloper corrects/returns to reviewer/1. Previous receiving456af888
 accepted separately; full026 remainsopen. FinalLinux/package evidence pending.
+
+
+### Writer/Core R1 closed at exact corrected source — reviewer/1
+
+PASSb575e986 [review](../../../../probes/TASK-026/writer-review.md): conditional
+runtime.context before receipt/profile read restores ownerproof checks; ownerless
+saved reads/recovery/alias preserved. Original independent reproducer nowexit0;
+38focused+270Antigravity/history/Ruff/format PASS. All352trackedworks snapshot
+bytes independently match committedsource. R1closed/no further sourcefinding;
+sourcecomponent accepted, final correctedLinux/package and actualCorewriter/
+recovery/reuse/suffix Nativecase remainpending. No whole026/capabilities/lifecycle
+acceptance or extra9b39973a bindingwait. ReviewerNative0.

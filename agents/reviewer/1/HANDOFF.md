@@ -5,12 +5,11 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
-TASK-026 writer/Core sourcefc8f0b51 returned for P2R1 in cbe002a3:
-probes/TASK-026/writer-review.md/review_writer_owner.py. storage.read must retain
-existing original runtime proof checks when owner supplied; ownerless saved
-import/recovery/filealias reads remain required. Independent37focused/Ruff/format
-PASS; full3016+rootworkflowfixture corrected1PASS/89.82%. Developer/manager
-notified via native messaging. Await corrected source; no new managergate.
+TASK-026 writer/Core R1 closed at b575e986: see writer-review.md and
+review-writer-corrected.json.38focused+270Antigravity/history/Ruff/format PASS;
+originalreproducer nowPASS/all352trackedworks exactbytesbound. Sourcecomponent
+accepted only; final correctedLinux/package and actualCorewriter/recovery/reuse/
+suffix Nativeevidence pending. Existing9b39973a applies/no extra bindinggate.
 
 TASK-026 remains with developer/1. Narrow actual receiving case19a0ef5f accepted:
 see probes/TASK-026/configured-notice-results.md. ActualLow1320->High1318,
