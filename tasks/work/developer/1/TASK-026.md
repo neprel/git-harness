@@ -2076,3 +2076,12 @@ regression.20product+9SEND=29Mac/29Linux/Ruff/180hash+172prior/rebuild+exactwhee
 PASS/QAremoved/Native0. Newmanifestcaaa70e1, wheelf1ad7a64/sdist079f66ba. Same
 existingTUI/Main2/API1/negative2perturn4total/45-60-85, no framework/retry/newscope.
 Originalexactreview next; oldconditionalnotactivated/noNativecurrent.026open.
+
+### R1 native SEND execution binding — manager/1
+
+The same conditional single SEND case now binds corrected9a19d4b and
+send-r1 manifest caaa70e1f9a87218f8ddd1ff111cf2f8c8350a9ce1667f72bde532f48268b713.
+After original reviewer accepts R1 without required correction, execute ONE
+fresh send-result directly with all prior case limits unchanged; no extra
+acknowledgement or retry. Superseded565ec44 must not be executed. Submit
+actual evidence to original reviewer.
