@@ -829,3 +829,18 @@ changedinverse candidate acceptableboundedexperiment, NOTbrackets-only/product
 selectedDoneproof. Actualeffectunverified/unknownNOEnter/stylesdiagnosticonly/
 sameotherguards-budgets. ManagerseparateONEscope/freshright-result required;
 reviewerNative0/no automaticretry/adapterclaim/broadzeromodelcase needed.
+
+### Source-backed Right single observation — manager/1, 2026-11-30
+
+Owner resume is active. Reviewer accepts exact41f4b37/a04c9b7 preflight:11focused
+checks,137inputs and manifest6ecec3a795db583a981fabb8133bcea0a5efb3d6df38d0c04b7317a11ec4d0a3.
+Authorize ONE fresh right-result with pinned1.5.20/private456Linux ARM and exact
+right_probe. One source-backed Down then one Right, no secondDown/Tab/revisit.
+Enter only on new direct Done focus or exact changed inverse caption after that
+sequence, plus prior stable Terms/checked-state/Confirm/parent gates; this is a
+bounded experiment, not product focus attestation. Unknown unchanged state refuses.
+Keep original one ordinary TUI/composer single paste-readback-separateEnter,
+MAIN0..1/discovery0..1/known negative0..1/conditional read-only metadata0..1 and
+45/60/85s audit/privateDNS/export/cleanup. No automatic retry, extra native/model
+fallback or host/account/paid/outside calls. Preserve prior raw and return actual
+qualified facts to original reviewer; no adapter/route support implied.
