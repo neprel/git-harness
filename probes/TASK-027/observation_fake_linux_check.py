@@ -12,7 +12,7 @@ from run_observation import IMAGE, SCRIPTS, SUPPORT, digest
 def main():
     product = Path.cwd()
     root = product.parent
-    output = root / "probes/TASK-027/observation-health-host-fake-linux"
+    output = root / "probes/TASK-027/observation-event-fake-linux"
     output.mkdir()
     container, commands = None, []
     report = {"image": IMAGE, "native_client_invocations": 0}

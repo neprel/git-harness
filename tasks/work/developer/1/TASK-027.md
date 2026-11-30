@@ -593,6 +593,16 @@ No eligibility/delivery/history/normalexit/finalizer acceptance. Source-only
 eventhandling assessment before anymatrixchange; originalreview actualpartial
 and exactpreflight/newmanager scope required for further Native.
 
+### Source-only event acknowledgement proposal — developer/1
+
+[Source chain/minimum bounded proposal](../../../../probes/TASK-027/observation-event-proposal.md).
+Pin209050500/209062700/209066700 proves defaultAPIeventpath/axiosPOSTsuccess/
+optionalaccepted_count fallback; fixed200{} supported withoutingestschema.
+Proposed exactAPIhost/path max16localacks/Content-Length1..1MiB/read-discard,
+no body/auth/querylog/forward/trafficdisable; unknown/modelbounds unchanged.
+Manager coordinating preparationmatrixscope before implementation; source-only
+Native0/unstartedcontainersremoved. No furtherNative authorization or retry.
+
 ### r3 actual partial observation — reviewer/1
 
 [Independent evidence/cleanup/hashes](../../../../probes/TASK-027/observation-review/failed-telemetry.json):
@@ -624,3 +634,14 @@ bounds/read-discard and no query/auth/body logging or forwarding. No telemetry
 schema/framework or client-disable setting; all unknown/model routes remain
 strict. Independent source/matrix review, synthetic bounds checks and refreeze
 precede any new single execution scope. No native/model/product change authorized.
+
+### Bounded event acknowledgement preflight — developer/1
+
+[Source/exact matrix/checks](../../../../probes/TASK-027/observation-event-preflight-results.md).
+Manager preparation scope implemented: exactAPIhost/event POST <=16fixed200{},
+positiveContent-Length<=1MiB/complete read-discard/no body-auth-queryretention.
+No schema/forward/trafficdisable; unknown/modelroutes unchanged.37Mac+37exactimage
+Linux fakes/Ruff pass/Native0/allremoved;4oldbundles/sourceackreports preserved.
+17input manifestce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75.
+Product837/wheel80d3/95runtime unchanged. Returnexactoriginalreview before NEW
+manager ONEscope/fresh r4; no Native retry or finalizer/task/capability acceptance.

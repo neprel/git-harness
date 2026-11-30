@@ -185,6 +185,83 @@ def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):
         assert "SECRET" not in raw and not any(server.counts.values())
 
 
+def test_known_event_ack_is_fixed_bounded_and_does_not_retain_body(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        for _ in range(16):
+            assert tls.request(
+                server,
+                ca,
+                "POST",
+                fixture.EVENT_PATH,
+                {"opaque": "EVENT_BODY_SECRET"},
+                auth="EVENT_AUTH_SECRET",
+            ) == (200, {})
+        assert tls.request(server, ca, "POST", fixture.EVENT_PATH, {"last": True})[0] == 429
+        assert server.counts["event_ack"] == 16
+        assert not server.requests and server.counts["main"] == server.counts["title"] == 0
+        for path in tmp_path.glob("*.json"):
+            assert "SECRET" not in path.read_text()
+
+
+@pytest.mark.parametrize(
+    "host,method,path,status",
+    [
+        (fixture.AUTH_HOST, "POST", fixture.EVENT_PATH, 400),
+        (tls.HOST, "POST", fixture.EVENT_PATH + "?secret=QUERY_SECRET", 404),
+        (tls.HOST, "GET", fixture.EVENT_PATH, 404),
+    ],
+)
+def test_event_ack_rejects_wrong_host_query_or_method(tmp_path, host, method, path, status):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert (
+            tls.request(
+                server,
+                ca,
+                method,
+                path,
+                {"opaque": True},
+                hostname=host,
+                request_host=host,
+            )[0]
+            == status
+        )
+        assert not any(server.counts.values())
+        assert "QUERY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
+
+
+@pytest.mark.parametrize("length", ["0", "-1", "invalid", str(fixture.BODY_LIMIT + 1)])
+def test_event_ack_requires_a_bounded_content_length(tmp_path, length):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        client = http.client.HTTPSConnection(
+            tls.HOST,
+            server.server_port,
+            context=ssl.create_default_context(cafile=str(ca)),
+            timeout=3,
+        )
+        client._create_connection = lambda address, timeout, source_address=None: (
+            socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)
+        )
+        try:
+            client.request(
+                "POST",
+                fixture.EVENT_PATH,
+                body=b"",
+                headers={
+                    "Host": tls.HOST,
+                    "Content-Length": length,
+                },
+            )
+            response = client.getresponse()
+            assert response.status == 400
+            response.read()
+        finally:
+            client.close()
+        assert not any(server.counts.values())
+
+
 def test_trace_extension_keeps_network_audit_and_hides_read_buffers():
     args = audit.arguments(
         [

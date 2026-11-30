@@ -16,6 +16,7 @@ from tests.support.offline_provider import Handler, OfflineProvider, Step
 
 ROOT = Path("/tmp/task027-observation")
 AUTH_HOST = "platform.claude.com"
+EVENT_PATH = "/api/event_logging/v2/batch"
 HEALTH = {(HOST, "/api/hello"): "api_hello", (AUTH_HOST, "/v1/oauth/hello"): "oauth_hello"}
 TARGET = ROOT / "work/selected/channel.json"
 SID = "27000000-0000-4000-8000-000000000001"
@@ -30,6 +31,7 @@ LIMITS = {
     "head": 2,
     "api_hello": 1,
     "oauth_hello": 1,
+    "event_ack": 16,
     "main": 1,
     "title": 1,
 }
@@ -142,6 +144,25 @@ class Normal(Handler):
     def do_POST(self):
         if self.headers.get("Host") != HOST:
             return self.reject(400, "unexpected_host")
+        if self.path == EVENT_PATH:
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if (
+                    self.headers.get("Transfer-Encoding") is not None
+                    or not 0 < length <= BODY_LIMIT
+                ):
+                    raise ValueError("event body bound")
+                if len(self.rfile.read(length)) != length:
+                    raise ValueError("incomplete event body")
+                # Native transport accepts 200{}; discard bounded opaque event
+                # data without capture or a duplicate ingest schema.
+            except (ValueError, TypeError, TimeoutError, OSError):
+                return self.reject(400, "unexpected_event_body")
+            try:
+                self.record("event_ack")
+                return self.json({})
+            except ValueError:
+                return self.reject(429, "event_bound")
         if self.path != EVAL:
             if self.path != self.server.wire["path"]:
                 return self.reject(404, "unexpected_post")

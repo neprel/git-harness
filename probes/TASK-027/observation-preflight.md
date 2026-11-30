@@ -1,16 +1,16 @@
 # TASK-027 one ordinary-TUI observation preflight
 
 CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. Two initial capsules failed before
-Native; r2 launched one Claude then stopped on a connectivity request before
-consent/Core/model work. All three scopes are consumed. New manager authorization
-is required after exact review of this normal health-matrix correction. This is
-an observation, not lifecycle/task/release acceptance.
+Native; r2 stopped at connectivity and r3 passed health/theme but stopped on the
+recorded event POST before Core/model work. All four scopes are consumed. New
+manager authorization is required after exact review of this bounded normal
+event acknowledgement correction. This is observation, not task acceptance.
 
 ## Frozen inputs
 
 - Accepted product837f819/source reviewb0f3b4d;95 runtime files equal Git/wheel.
 - [Manifest](observation-manifest.json) SHA256
-  `cf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a`:
+  `ce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75`:
   17source/support/check hashes and all95 runtime hashes.
 - Wheel `works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl`, SHA256
   `80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415`.
@@ -33,6 +33,7 @@ mode starts no container/client. Root owner LICENSE/AGENTS.md are untouched.
 | Busy |Hold MAIN at most20s; actual Core busy check/DEFERRED message; no second MAIN or queue admission claim |
 | Rollout |4normal POST `/api/eval/sdk-zAZezfDKGoZuXXKe` |
 | Policy |4normal GET `/api/claude_code/policy_limits` |
+| Events |16POST api.anthropic.com `/api/event_logging/v2/batch`, fixed200{};1MiB complete read/discard, no body retention |
 | API connectivity |1GET api.anthropic.com `/api/hello`, fixed200 |
 | OAuth-origin connectivity |1GET platform.claude.com `/v1/oauth/hello`, fixed200 |
 | Legacy health |2HEAD api.anthropic.com `/` only |
@@ -90,7 +91,15 @@ Hook/trace timestamps are NOT receipt authority.0workers do not prove automatic
 cleanup; manual sync/forced fixture cleanup never becomes a finalizer pass.
 Normal exit alone is not TASK-027 acceptance. Direct cleanup remains open.
 
-## Current HEAD host correction
+## Current event acknowledgement correction
+
+[Source/exact matrix/checks](observation-event-preflight-results.md): one exact
+API POST path, at most16 fixed200{} local acknowledgements. Positive bounded
+Content-Length/complete read, discard opaque bytes with no body/auth/query
+retention. Wrong host/query/method/length and exhausted budget refuse.37Mac+
+37exact-imageLinux checks pass. No Native/model invocation during preparation.
+
+## Earlier HEAD host correction
 
 [Original-review P1 correction](observation-health-host-fix-results.md): legacy
 HEAD now requires the API Host. Verified-TLS auth-host HEAD refuses before any
@@ -151,7 +160,7 @@ Freeze again only before review. Any changed input invalidates reviewed scope.
 **Proposed command AFTER original review and separate manager authorization:**
 
 ```sh
-uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha cf1e2addbd6a2340c8653997b943ecf100ab6916288994fea08644595f9cb38a --destination observation-native-result-r3
+uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha ce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75 --destination observation-native-result-r4
 ```
 
 NOT RUN. Always export partial evidence and remove the private container. Actual

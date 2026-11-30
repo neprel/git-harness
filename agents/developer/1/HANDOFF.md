@@ -2,6 +2,20 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 managerauthorizedPREPARATIONONLY exactAPI POST/event_logging/v2/batch
+<=16fixed200{} perverifiednativesource/defaultendpoint/axios/B0 fallback. Probe
+nowpositiveContent-Length<=1MiB/complete read-discard/no body-auth-queryretention;
+wronghost/query/method/length/exhaustion reject.37Mac+37exactLinuximagefakes/Ruff
+pass/allcontainersremoved/Native0duringprep. Fourpriorbundles/sourceackreports
+preserved. See probes/TASK-027/observation-event-preflight-results.md. New17input
+manifestce34bcc4c04d0ed6e822ab2c936bf2f1bc05ab34527002074847e7163e9c2c75;
+product837/wheel80d3/95runtime unchanged. Returnexactoriginalreview THEN newmanager
+ONEscope/fresh observation-native-result-r4; NO newNative authorized. R3Native1/
+health1each/theme1/model0/CLI0 preserved6712f01. Directcleanupabsent/taskincomplete;
+rootLICENSE/AGENTS ownerchanges untouched.
+
+## Earlier r3 actual observation (historical)
+
 TASK027 r3authorizedcb0a90d/cf1e2add ranNative1: bothnormalGEThealth1 succeed,
 normalconfirm-theme1 then fixture rejectsactualPOST/api/event_logging/v2/batch404.
 Boundedrejected-http.json capturespath; noquery/auth/body. Eval/policy/head/MAIN/
