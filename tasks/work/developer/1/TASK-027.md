@@ -928,3 +928,13 @@ cc6514605b117a1fb5863a838daa81eda7a9e91c5893b394f6e7a82b89738440.
 7oldbundles/product837/wheel80d3/95runtime unchanged. Returnoriginalexactreview
 before NEWmanagerONEscope/freshr7; no Native retry/readiness/delivery/history/
 finalizer/task acceptance. OneTUIlaunch doesnotclaim soleNativebinaryexec.
+
+### Three startup GET exact preflight — reviewer/1
+
+PASS exact6a41759/manifestcc6514605b117a1fb5863a838daa81eda7a9e91c5893b394f6e7a82b89738440.
+[Independent review](../../../../probes/TASK-027/observation-review/adjacent-preflight-review.md):
+72synthetic pass;20inputs/unchanged wheel95runtime/all7oldbundles verified.
+Bounded3exactAPIroutes/sourcequeries/optionalentrypoint/redactedrecordspaths;
+policy/controller/launcher/modeloracle unchanged. Executor72Linux/removal/Ruff
+read; ReviewerNative0. Fresh observation-native-result-r7 needs NEWmanager
+ONEscope; otherbounds unchanged/readinessunproved/finalizer absent/taskincomplete.
