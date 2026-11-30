@@ -32,3 +32,33 @@ Native binary absent and QA container removed/absence verified. See
 configured-label-preparation.json; manifest61029664d604dd586491c9ab868d65308a28b046e8bf5725feb1793f2670ccc7.
 Fresh configured-label-result will bind the new wheel/source under manager9b39973a;
 Native executions0 for correction. No public capability/fullTASK026 acceptance.
+
+## Independent exact correction review — reviewer/1
+
+PASS product5d167bf2/ordinary evidence bindingd07840f3 for this narrow product
+correction. Reproduced complete configured-status-model-proof.json exactly;
+independent sparse objdump confirms same selected string pointer/length loaded
+fromsource+58 and stored ID0/length8 and DisplayName16/length24, then Model80.
+Go runtime types bind those field offsets. Legitimate label-valued status branch
+therefore invalidates ID-only assumption independently of omitted actual literal.
+
+Current raw token matches exact unique catalog ID21 OR label1 across entries;
+canonical nonempty ID21 goes into planner name. No case/punctuation conversion,
+source/previous model, ambiguous ID-label preference, disabled/alias fallback.
+Current process/status rechecks and HTTP R1/R2 protections unchanged.
+
+Independent150focused tests PASS/1.54s and Ruff/format PASS. Exact106wheel/sdist
+source bytes and recorded hashes independently match current source. Verified
+ALL479current/committedd07840f3 case hashes, manifest
+61029664d604dd586491c9ab868d65308a28b046e8bf5725feb1793f2670ccc7; matching150
+Linux source QA report read and its actual container independently absent.
+Previous2990full reports remain baseline; no full-suite new-run claim here.
+
+Fixture excludes canonical initialA when choosing actual advertisedB, permits
+receiving raw B ID/advertised label but retains both raw/canonical facts and
+requires executorB; product independently resolves actual current token again.
+No weakened owner checks/model-history/calibration or scope expansion.
+Continue authorized source-bound ordinary verification under manager9b39973a
+without duplicate gate/binding wait. This component PASS is not actual new
+receiving/current-model/fullTASK026/writer/recovery/lifecycle acceptance.
+ReviewerNative0; old failed evidence remains unchanged.

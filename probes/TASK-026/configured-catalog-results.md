@@ -25,3 +25,19 @@ catalog model_id for planner.model_name, retaining ambiguity/disabled/alias refu
 and current-origin guards; never slug derivation/old history/default. This source
 path is a verified independent functional defect; the exact selected literal in
 this actual remains omitted, so do not equate inference with observed value.
+
+## Independent exact actual assessment — reviewer/1
+
+Qualified939c6f19: all7committed raw hashes independently match ledgerSHA
+873004ea164bbba3af19c54e60077cc3e9dcd293ae63a8d565d58edc6af0c360.
+Full93654-byte address audit/finite completion PASS; actual owned container
+independently absent/5.219976s. Saved catalog facts independently read:25entries,
+current exact-ID matches0, advertised enabled/noalias Low1320/High1318/Medium1319.
+Selected raw literal absent; no claim it was a label or why this exact run
+failed. No alternate/import/Core/SEND/provider; wholeFAIL preserved/Native0.
+
+Driver's raw source='HEAD' is a metadata limitation. Independently checked ALL
+478frozen input hashes against exact214c7a45 Git archive; actual source can be
+bound despite the symbolic label. No raw metadata rewritten. Successor driver
+now resolves symbolic input to immutable full commit before checking/recording.
+This is narrow evidence assessment, not Native model/receiving acceptance.
