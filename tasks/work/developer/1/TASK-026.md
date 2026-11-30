@@ -909,3 +909,5 @@ common syscall/address audit and all ownership/request/context guards unchanged.
 preparation container removed/absence verified. Manifest889c82de/140inputs retains
 all137priorbindings;60priorraw hashes/rootownerfiles intact. Original exact review
 requested; no current Native authority. Full026incomplete/015held/018open.
+
+Prompt preparation source48df911; exact manifest889c82de...16e410/140inputs.

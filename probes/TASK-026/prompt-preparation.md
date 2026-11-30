@@ -1,5 +1,7 @@
 # Observed prompt and complete-trace preparation
 
+Source snapshot48df911.
+
 PREPARATION ONLY. No Native execution or binary copy, product changes, dependencies,
 source archaeology or broad test replay. Original right-result remains FAILED /
 INCOMPLETE AUDIT; its raw six files and ledger are unchanged.
