@@ -1,0 +1,63 @@
+# Actual composer-first observation — failed, scope consumed
+
+ONE manager-authorized0cde2337 case ran with exact260d8fa source/114bindings,
+1.5.20 binary30fad8ef and private456Linux ARM image. Driver/capsule/controller
+exit1; functional result FAILED. Strict final network audit PASSED, independently
+replayed offline against unchanged network.trace. No retry/new Native authority.
+Raw ready-result/6files and ready-result-hashes.json are immutable evidence.
+
+## Observed facts
+
+- One ordinary Native TUI PID49, birth1796024946.63. Terminal2026/2027/Kitty
+  queries were actually received/replied. No help/version/API sender/new session.
+- Retained stable color-scheme screen; actions[], submission{}, no consent Enter,
+  seed paste, submit or EOF. The controller caught ValueError and stopped. Its
+  sanitized exception does not retain the exact raising call/message, so do not
+  assert actual cursor coordinates or that Native itself crashed.
+- Last successfully recorded cursor was[0,0], empty-row SHA/length0 and inactive
+  paste mode. These fields precede the later retained theme frame; they do NOT
+  establish the theme frame's actual cursor/mode. No composer readiness or input
+  was verified. Theme's sample compilation failure/pressEnter is preview content.
+- Theme footer actually displays `Gemini 3.8 Flash · low`. This differs from the
+  fixture's exact candidate label `Gemini 3.8 Flash (Low)` and is a concrete UI
+  lead, not proof of a normal composer layout/current input.
+- Provider discovery0/Main0/known auxiliary negative0, requests[]/rejected[]; no
+  HTTP/model response or known auxiliary classification. REST mapping/query/
+  authentication and one-turn/hook behavior remain unverified by this case.
+- No callback record/verified conversation ID/native metadata call. History
+  collector not run, NOT a claim that history files do not exist.
+- Native logs first reject the model override before catalog initialization,
+  then twice propagate label `Gemini 3.8 Flash (Low)` to backend. Preserve both;
+  this is neither permanent model rejection nor a completed inference test.
+- Logs mention backend path home/.gemini/antigravity/conversations and loaded0
+  named hooks at that startup point. These are investigation leads. The later
+  workspace/setup discovery, actual hook integration, complete history root and
+  registration/current ID are not established; do not silently change paths.
+- Fixture close forced Native exit-9; normal session exit unverified. Export0,
+  docker rm0, absence verified. No host account/profile access, paid inference,
+  source/product/configuration edits, provider forwarding or outside traffic.
+
+Driver started/finished1796024944316084000/1796024948465880000ns. The early
+controller exception ended the case before45s; this is not a timeout/readiness
+success. Native Stop/session exit are not equated. All prior raw/source and
+owner root AGENTS/LICENSE hashes remain unchanged.
+
+## Source-only next lead, not a diagnosed actual coordinate
+
+New controller reads Renderer.cursor() before processing any setup consent.
+That reused helper raises ValueError for coordinates outside its fixed geometry;
+other possible ValueError sites remain. The report stores only the error type,
+so this is a source-supported candidate cause, not confirmed actual fault data.
+Unlike composer input, the previously reviewed normal theme consent needs a
+stable recognized current frame, not a usable input cursor. A minimal future
+preparation can process that unchanged consent first, keep actual cursor checks
+only for composer input, record a bounded failure stage/coordinate status without
+raw text, and refuse unknown layout/input. Do not relax the shared renderer or
+invent actual readiness/model fallback. The observed footer can inform an exact
+candidate label; actual composer syntax remains unknown.
+
+Return this actual result to original reviewer/manager before another finite
+case. No Core control, adapter/capability, lifecycle/history/import/route/hosted
+acceptance follows. Earlier failed inspection and first-use bundles remain
+unaltered. Initial offline replay helper mistakenly passed a Path to a str API;
+corrected read_text replay passes without any Native execution or evidence edits.

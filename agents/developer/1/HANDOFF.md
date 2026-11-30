@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT actual composer-first FAILED — 2026-11-30
+
+ONE0cde2337scope consumed: ready-result/6raw+hashes; ready-results.md authoritative.
+Driver/capsule/controller1, auditPASS/offlinereplayPASS. OneTUI49/birth...4946.63;
+stabletheme thenValueError BEFOREanyconsent/seed/input/EOF, allproviderbudgets0;
+nohookID/API/historycollector (notDBabsenceclaim). Forcedkill/exit-9/export0/rm0/
+absenceverified. No retry/Nativeauthority. Actualfooter Gemini3.8Flash middot low
+vsparenthesislabelcandidate. Sourcelead cursor()unconditionallybeforeconsent can
+ValueError, exactcause/actualcoordsUNRETAINED/UNVERIFIED. Futureminimalprep may
+processnormalstableconsent beforecomposer-onlycursorchecks, boundedfailurestage,
+no guessedactualinput orsharedguardrelax. Needoriginalreview actualresult+manager
+beforeanynewNative. Preservealloldraw/currentfrozenmanifest/source/ownerfiles.
+
 ## CURRENT composer-first PREPARATION — 2026-11-30
 
 Nativebootstrap roundtrip reverified bymanager; do not repeat aftercompaction.

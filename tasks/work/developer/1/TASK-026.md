@@ -385,3 +385,14 @@ under unchanged verified Stop-context rules. Unverified layout/REST mapping must
 refuse, not broaden or retry. Keep45/60/85s, private DNS/audit/cleanup/export limits;
 no account/host/paid or outside calls, send-agentapi/body guessing or model fallback.
 Return actual qualified results to original reviewer; no adapter support implied.
+
+### Actual composer-first case — developer/1, 2026-11-30
+
+ONE0cde2337 executed: functionaldriver/capsule/controller1; auditPASS/offlinereplay
+PASS. OneTUI49/birth1796024946.63, stablethemeframe thencaughtValueError before
+anyconsent/input; providerMain/discovery/knownnegative0. No hookID/API/history
+snapshot (collector notrun, no DBabsenceclaim). Fixtureforcedkill/exit-9/export0/
+rm0/absenceverified. [Qualified findings](../../../../probes/TASK-026/ready-results.md)
++unchanged6raw/hashledger. ScopeCONSUMED/noNative/retry. Originalreviewer actual
+assessment next; sourceonly currentcursor/consent/UI-footermodel lead, no guessed
+actualcoordinates/layout or model/path fallback. Ownerfiles/priorraw unchanged.
