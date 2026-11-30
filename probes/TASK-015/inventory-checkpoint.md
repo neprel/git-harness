@@ -46,3 +46,39 @@ route or native permission is inferred. Native Codex/Claude stay private Linux
 Docker/fixed mocks; no host settings, paid inference, new interface/dependency or
 publishing. Current internal v2 migration is excluded by owner; real cross-harness
 session transfer remains required. TASK018/release gates stay open.
+
+## Independent default-suite finding — reviewer/1, 2026-11-30
+
+CONFIRMED P2: two unit-marked renderer checks require installed tmux, contrary
+to approved FEATURE-011 R6 (default pytest runs without installed harnesses or
+tmux). Exact accepted9878de3 file is unchanged in current source. At lines597
+and623 of works/tests/unit/test_claude_channel_native_suite.py the tests assert
+shutil.which("tmux") before starting their Renderer/View. The module's autouse
+fixture restores discovered host tools; it supplies no fake renderer binary.
+Default pyproject addopts excludes only native, so these unit tests are included.
+The existing portable workflow calls default pytest and does not provision tmux.
+No specific hosted-runner failure is claimed; absence is expressly supported by
+the specification and the local reproduction is sufficient.
+
+Minimal reproduction from frozen exacta9a0a69 works at
+/tmp/git-harness-review-TASK-027-prefix/works (same accepted9878de3 product/tests):
+
+```sh
+PATH=/usr/bin:/bin:/usr/sbin:/sbin /Users/neprel/.local/bin/uv run --locked pytest tests/unit/test_claude_channel_native_suite.py::test_output_renderer_query_replies_cannot_echo_into_current_frame tests/unit/test_claude_channel_native_suite.py::test_current_plain_pty_is_separate_from_cat_only_renderer --no-cov -o addopts='' -q --tb=short
+```
+
+This Mac has tmux only at /opt/homebrew/bin/tmux. Removing that optional tool
+directory leaves system commands and the existing absolute uv available. Result:
+2failed in0.64s, assert None at597 and assert None with existing-tmux-required
+message at623. No tmux process, harness, Native client or model starts. An initial
+venv-Python invocation gave the identical2failures; uv reproduces the same result.
+Previous full cohorts passed because their environments contained tmux.
+
+Manager should schedule a small test-isolation correction at a safe TASK026
+checkpoint: separate actual renderer-binary checks from tool-independent default
+oracles using existing opt-in/isolation mechanisms. Do not install tmux as a new
+portable prerequisite, silently skip required tests, weaken the default contract
+or erase actual r7/r8 renderer evidence. Exact correction remains developer work
+with independent focused verification. No reviewer product edits, new task or
+Native execution; this finding neither blocks Antigravity source investigation
+nor invalidates independently verified TASK027 delivery/history/lifecycle proof.
