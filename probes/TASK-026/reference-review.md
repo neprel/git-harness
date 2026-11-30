@@ -56,3 +56,6 @@ scope before execution. That successor conditional, once recorded, can activate
 the reviewed one freshreference-result directly without another reviewer ack.
 Actual evidence returns to original reviewer; fullTASK026 remains incomplete.
 ReviewerNative0. No actual resume/import/Core/lifecycle acceptance yet.
+
+Manager successor scope ef50c7b8 is now recorded for exacte9b5994a/b5454421.
+The conditional activates ONE reviewed fresh case directly; no further ack.
