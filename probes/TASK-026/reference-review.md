@@ -24,7 +24,7 @@ No native import/writer/lifecycle acceptance inferred by this reference.
 
 Known synthetic DB/index/WAL/coherent snapshots/cache/last-conversation files
 are the only raw export allowlist, with generated-token/JWT/bearer/size checks;
-no config/account/whole-profile dump. Original owner authorization permits this
+no config/account/whole-profile dump. Manager e139d43f explicitly permits this
 synthetic evidence. Same native/wheel pins, installed-byte check, network-none/
 no-mount/port/full trace audit, bounded files and owned cleanup remain.
 
@@ -32,3 +32,27 @@ Interim revised source focused14tests/Ruff pass. Final submitted correction and
 new frozen manifest remain pending at this checkpoint. Prior failures and
 evidence stay preserved. No product edits, owner AGENTS/LICENSE changes or
 Native execution by reviewer. FullTASK026 remains incomplete.
+
+## Successor final source verdict — reviewer/1
+
+PASS exacte9b5994a and reference-manifest SHA256
+b54544219f6e86d20bfa65232a36892080f2580e2cac92c623680fb2c488e149, without
+required correction. Independently checked all452input hashes/exact committed
+manifest/unchanged accepted wheel pin,87focused tests PASS/exit0, changed source
+Ruff check+format PASS; read matching87Linux report and verified QA absent.
+Earlier106wheel/sdist equality and complete unchanged code/scope review apply.
+
+The first fullyIdle Stop/visible reply now waits for at least two completed
+persisted native rows and its exact summary entry before closure. Missing
+projection is not mistaken for missing persisted rows; known reference bytes
+are retained after owned close on diagnostic failure and no second TUI starts
+without complete reference persistence. Optional cache is not a prerequisite.
+New source changes no product implementation/package/native transport/limits.
+
+Withdrawn9a959080/fed18e1b has not activated and must not be executed. This final
+PASS supersedes its pending-source note, but does not reuse manager8b908d2e's
+old exact binding. Manager must bind e9b5994a/b5454421 to the finite two-TUI
+scope before execution. That successor conditional, once recorded, can activate
+the reviewed one freshreference-result directly without another reviewer ack.
+Actual evidence returns to original reviewer; fullTASK026 remains incomplete.
+ReviewerNative0. No actual resume/import/Core/lifecycle acceptance yet.
