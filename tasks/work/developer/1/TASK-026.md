@@ -2269,3 +2269,17 @@ HistoryConflict precise reason/rowfacts absent/unrecoverable, no101causeguess.
 Manager nextheldMainAPI-only/NOkeyboardprereq, partialdraftseparate, boundednormal
 exacttitlemock+usefulcontentfreecodecdiagnostic sourceprep; newfocusedreview/scope
 beforeNative/no capraise/replay/framework/026incomplete/prioridleproofpreserved.
+
+### Execute simplified busy API case after focused review — manager/1
+
+On original reviewer PASS without required correction of7128046c and manifest
+c69a7f5816afec3bc52998a46adb89b4d2318769793623d720edb1d5045e8ecb,
+execute ONE fresh busy-only-result directly. One ordinary private TUI, held
+first Main<=5s/API at age<3s, ONE native Unicode/multiline SEND, Main<=2 and
+one exact recorded auxiliary title request with fixed local response/cap1.
+No keyboard/draft gate or wildcard; partial draft remains a separate gate.
+Keep1.5s/64KiB API and45/60/85s bounds/full audit/cleanup/useful diagnostics.
+Qualify admission/busy receipt/completion separately; completed product101
+history and exact prefix remain required observations, not hidden API
+prerequisites. No retry/extra API/new service/public claim. No further manager
+acknowledgement after exact review PASS; actual to original reviewer.
