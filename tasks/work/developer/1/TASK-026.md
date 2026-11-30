@@ -1585,3 +1585,14 @@ actualexit0/nonforced/audit/provider0 phasegate/R1fix retained.13Mac+13Linux/Ruf
 169bindings+166prior PASS/Native0/QAremoved. Manifest743a3320/freshinitialized-
 sidecar-confirm-result; returnoriginalreviewer/newfinite scope. Prior509398f
 qualified6ad93e5 retainedfailed/activationuntested.026incomplete/015held/018open.
+
+### Run corrected normal exit confirmation after review — manager/1
+
+On original reviewer PASS without required correction of7ce831b and manifest
+743a3320c62251dc0ecd3772782d9f4501af180742f0eed152a87a2de8b21adf,
+execute ONE fresh initialized-sidecar-confirm-result directly. Same private
+two-phase plan: first Ctrl+D at verified empty composer, second once only on
+actual native confirmation/same PID-birth, then actual nonforced exit0 and
+complete audit/provider0 before configured launch. All existing bounds/config
+preservation/modelAPI0/cleanup remain. No further acknowledgement, automatic
+retry, extra launch or infrastructure. Actual evidence to original reviewer.
