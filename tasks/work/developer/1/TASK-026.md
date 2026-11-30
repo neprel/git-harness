@@ -844,3 +844,14 @@ MAIN0..1/discovery0..1/known negative0..1/conditional read-only metadata0..1 and
 45/60/85s audit/privateDNS/export/cleanup. No automatic retry, extra native/model
 fallback or host/account/paid/outside calls. Preserve prior raw and return actual
 qualified facts to original reviewer; no adapter/route support implied.
+
+### Observed composer marker correction preparation — manager/1, 2026-11-30
+
+Manager reads actual right-result: Terms/trust actions reached composer_input;
+paste mode active, cursor[2,8], visible row length1/leading >, no submission or
+provider requests. Preserve overall failed result/cleanup; original reviewer
+checks qualified facts. Prepare minimum observed > marker and renderer trailing-
+space handling for empty/current exact readback, retaining model/header/state/
+parent/cursor/paste and separate Enter guards. Do not infer a general layout or
+product terminal attestation. Focused tests/refrozen exact review precede another
+single execution scope; no new native run is authorized by preparation.
