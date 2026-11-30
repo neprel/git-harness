@@ -345,3 +345,16 @@ flash-lite<=1negative classification only/no success/roleclaim; concretequery/
 body/budgetoracles andMainmapping neededinpreflight. Composerreadiness/paste/
 readback/separateEnter probeguards notnewglobalrequirement. Existingproposal
 assessment appended; prepareminimalfakes/exactsource, Native0/noscopeauthorization.
+
+### Concrete composer-first preparation — developer/1, 2026-11-30
+
+[Preparation/evidence](../../../../probes/TASK-026/ready-preparation.md),
+[exact preflight](../../../../probes/TASK-026/ready-preflight.md):42Mac+42privateLinux
+fakes/Ruff/import/114input bindings PASS; Native0/no client copied, all3prep
+containers removed. Initial DNS-comment/import-path helper failures preserved.
+Manifest0cde2337780bac785b4d1ed692b6b966efccf94c01c4f95cb787736ce03d074d.
+Normal selector/localbase/no customURI or argvseed; one known negative-only
+auxiliary; strictMain<=1 after currentcomposer/paste/readback/separateEnter.
+RESTmapping and exactactualUI remain explicitcandidates: mismatch refuses/no seed,
+not inferredsupport. Priorraw/source/ownerfiles unchanged. Submitexactoriginal
+reviewer preflight now; separate managerfinite scope required before any Native.

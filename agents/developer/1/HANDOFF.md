@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT composer-first PREPARATION — 2026-11-30
+
+Nativebootstrap roundtrip reverified bymanager; do not repeat aftercompaction.
+TASK026 concrete ready_probe/ready_fixture/preflight/manifests prepared,42Mac+
+42privateLinuxfakes/Ruff/importPASS; Native0/no client copied/all3containersgone.
+See probes/TASK-026/ready-preparation.md. Manifest0cde2337...03d074d/114inputs.
+Sendexactoriginalreviewer preflight; await review and separate managerfinite
+scope before ANYNative. Normalgemini-3.8-flash-low/localbase, no argvseed/customURI;
+unknownREST/UI explicitcandidates/no fallback/no unknowninput. Knownflashlite<=1
+negativeclassificationonly, Main<=1 afterpaste/readback/Enter. Preserveallprior
+failures/6+12rawhashes/ownerLICENSE-AGENTS; TASK015waiting/018open. Existing native
+threads unchanged. Historical AS003/bootstrap scope superseded bycurrenttask.
+
 ## CURRENT — 2026-11-30
 
 TASK026 ONEb860039e actualFIRSTUSE DONE FAILEDfunctional/driver-capsule-controller1,
