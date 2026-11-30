@@ -197,3 +197,15 @@ PASS40fe20d/copyfixmanifest6d268d56b4ce27dd3ab66bae458ec480a328b8bfaa35643bc2916
 chmod/hashpass sameimage/caps; bothprepcontainers independentlyabsent/Native0.
 Onlytar/no-same-owner setupdiff. No repeatedunchangedchecks; separate managerONE
 finiteexecution required/freshresult-copyfix, noautomaticretry/supportclaim.
+
+### Corrected-copy single inspection — manager/1, 2026-11-30
+
+Original reviewer accepts40fe20d focused setup correction. Copyfix manifest
+6d268d56b4ce27dd3ab66bae458ec480a328b8bfaa35643bc2916099db7089ec binds the
+unchanged7base inputs/original failure and tar --no-same-owner binary transfer.
+Actual image verifies UID0/mode0700/hash30fad8ef without executing the ELF; no
+capability/image change. Authorize ONE fresh inspection-result-copyfix execution
+with the exact reviewed40fe20d preparation, original commands/time/output/audit
+limits and1.5.20 binary. Exactly two help commands and reviewed conditional empty
+TUI/oneEOF; no messages/API/account/model work or automatic retry. Export partial
+evidence and cleanup/removal proof for original review; no support claim implied.
