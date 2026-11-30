@@ -15,7 +15,8 @@ import psutil
 
 sys.path.insert(0, str(Path(__file__).parent))
 import semantic_probe as semantic  # noqa: E402
-from busy_probe import DRAFT, draft_composer  # noqa: E402
+from busy_probe import DRAFT
+from draft_oracle import inspect_composer  # noqa: E402
 from right_probe import (  # noqa: E402
     CLIENT,
     OUTPUT,
@@ -223,13 +224,16 @@ def controller():
                             cursor = read_cursor(view.renderer, report)
                             if view.renderer.capture() != frame:
                                 continue
+                            expected = DRAFT if report.get("draft_pasted") else ""
+                            facts = inspect_composer(frame, cursor, view.output, expected)
+                            report["draft_oracle_before"] = facts
                             if not report.get("draft_pasted"):
-                                if draft_composer(frame, cursor, view.output, ""):
+                                if facts["verified"]:
                                     value = b"\x1b[200~" + DRAFT.encode() + b"\x1b[201~"
                                     assert os.write(view.master, value) == len(value)
                                     report["draft_pasted"] = True
                                 continue
-                            if not draft_composer(frame, cursor, view.output, DRAFT):
+                            if not facts["verified"]:
                                 continue
                             report["draft_readback_before_send"] = True
                             try:
@@ -320,7 +324,9 @@ def controller():
                             )
                             if current.get("codec", {}).get("events") == expected_turns():
                                 cursor = read_cursor(view.renderer, report)
-                                if not draft_composer(frame, cursor, view.output, DRAFT):
+                                facts = inspect_composer(frame, cursor, view.output, DRAFT)
+                                report["draft_oracle_after"] = facts
+                                if not facts["verified"]:
                                     continue
                                 report["draft_retained_after_turns"] = True
                                 report["completed_send_turn"] = True
@@ -420,7 +426,7 @@ def capsule():
     sys.path.insert(0, "/workspace/works")
     from tests.support.native_isolation import enable_loopback, run_audited_client
 
-    manifest = json.loads(Path(__file__).with_name("configured-draft-manifest.json").read_text())
+    manifest = json.loads(Path(__file__).with_name("configured-draft-corrected-manifest.json").read_text())
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((Path("/workspace") / name).read_bytes()).hexdigest() == digest, name
     enable_loopback()

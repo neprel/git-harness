@@ -18,3 +18,10 @@ Reuse the existing private draft readback oracle, not a product safe-terminal
 attestation. Source/controller failure exports bounded reason/locations. New
 fixture unit checks draft exclusion; exact-source/import/portable checks before
 execution. No tmux/config/nested/exit/fullTASK026 acceptance or capability change.
+
+Correction after46de0286: private initial-screen >prefix uniqueness rejected
+normal history rows, before any draft or SEND. New draft_oracle.py validates exact
+cursor/literal/unique EXACT composer row while allowing prior nonmatching history;
+keeps modal/paste/current-origin safeguards, saves every predicate/count. Two
+offline regressions prove historical rows allowed and modal/duplicate/wrongtext/
+wrongcursor/disabledpaste refused. Fresh corrected result only; old failure intact.

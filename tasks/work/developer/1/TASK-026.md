@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT private draft oracle corrected / fresh case ready — developer/1
+
+503input4307bb79: exactcursor/literal/uniqueEXACTcomposer row; earlier nonmatching
+history rows allowed, modal/paste/origin guards unchanged. Perpredicate diagnostics
+saved before/after;2offline tests +348Linuxprep/Ruff PASS/Native0/QAremoved.
+Sameb575e986/48cc, no productchange. Freshconfigured-draft-corrected-result ONE
+45-60-85 under9b39973a, old46de0286 failure untouched/SEND0. Execute next.
+
+
 ## CURRENT draft oracle precondition failed; no draft/SEND — developer/1
 
 e9405be1/39832e98 FAILdeadline: firstMain1/title1/reject0, draftpaste0/SEND0.
