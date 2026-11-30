@@ -537,3 +537,14 @@ with privateDNS/SAN normalTLS and wrongroute/host/budget refusal. r2actualGETpat
 remainsunknown. Verify exactorigin selection in correctedmatrix; no wildcard/
 forward/authbypass. Bounded method/path diagnostic withoutquery/body/auth.
 Exactreview/refreeze then NEW manager scope; Native0 during assessment.
+
+### Two-host health preflight returned — reviewer/1
+
+Exacte176c0a/manifestac8ef33d:27independent fakes pass;17inputs/wheel/threeoldbundle
+hashes verified. Production origins independently confirmed from unstartedpin.
+[Review/P1counterexample](../../../../probes/TASK-027/observation-review/health-preflight-review.md):
+verifiedTLS HEAD / on platform.claude.com returns200 without rejection because
+legacyHEAD lacksHostcheck, contrary authorigin singleGET matrix. Add APIHost
+check + wronghostHEAD refusal regression/refreeze; return original reviewer.
+No newroute/productchange/Native scope. Other source/TLS/GETmatrix assessment
+stands; knownfinalizer/task/capability acceptance remains open.
