@@ -1,0 +1,13 @@
+{
+  "acceptance": false,
+  "observation": "one_no_model_initialized_profile_import_and_core_continuation",
+  "audit_status": "passed",
+  "exit": 0,
+  "controller_exit": 0,
+  "trace_bytes": 170151,
+  "trace_complete": true,
+  "native_send_attempted": true,
+  "completed_send_turn": true,
+  "native_resume_context_verified": true,
+  "native_turns_verified": true
+}

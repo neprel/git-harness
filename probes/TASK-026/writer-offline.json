@@ -1,0 +1,34 @@
+{
+  "native_executions": 0,
+  "actual_exit": 0,
+  "audit_passed": true,
+  "trace_complete": true,
+  "trace_bytes": 170151,
+  "artifacts": 31,
+  "original_prefix_verified": true,
+  "portable_messages": 4,
+  "delta_messages": 2,
+  "cursor_records": [
+    2,
+    5
+  ],
+  "hidden_runtime_loss": 1,
+  "actual_receiving_model": {
+    "id": "gemini-3.8-flash-high",
+    "plan_model": 1318
+  },
+  "fully_idle_current_stop": true,
+  "mock_main": 1,
+  "mock_rejected": 0,
+  "export_exit": 0,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "duration_seconds": 9.923996,
+  "core_recorded_result_recovery": true,
+  "core_reuse_one_native_write": true,
+  "core_canonical_prefix_verified": true,
+  "core_suffix_added": 2,
+  "core_repeat_added": 0,
+  "core_repeat_index_bytes_unchanged": true,
+  "full_task_acceptance": false
+}

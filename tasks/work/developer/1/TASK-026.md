@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual Core writer/recovery/reuse/receiving suffix exit0 — developer/1
+
+[Result](../../../../probes/TASK-026/writer-results.md):8a7fd4ad/afeed850/b575e986 actualCore.write_history +
+completionfault -> recorded-result recovery/reuse ONEcandidate f209d7ed.../sameID/
+canonical2unchanged/pendingclear; Native134 currentHigh1318 vsLow1320/Core/API/
+Main1/Unicode/reply/Stop/read4/executorHigh. Nativeprefix2exact/v3cursor2->5/hiddenloss1.
+ACTUAL Core suffixadds2/canonical4/originalprefixexact/repeat0+indexbytesunchanged.
+31raw/170151audit/export0/rm0/absencePASS9.923996s. Synthetic portable sourceonly,
+not routeproof. Originalactualreviewnext; QAa5ea9acf acceptedseparately. Nativeclear/
+capsEMPTY/full026/currentpathbusy-draft-tmux/config/nested/exit stillopen.
+
+
 ## CURRENT corrected writer full QA / actual Core receiving case ready — developer/1
 
 Sourceb575e986 R1accepted2fa40d0b.3018Mac89.84%+3018Linux89.97%/Ruff271/
