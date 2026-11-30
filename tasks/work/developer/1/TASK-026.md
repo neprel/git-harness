@@ -1702,3 +1702,13 @@ Existing1.5s/64KiB child and45/60/85s limits, provider caps/full audit/cleanup
 remain. No send API, second TUI, sidecar or new infrastructure. No additional
 manager acknowledgement is needed after exact review PASS. Submit actual
 evidence to original reviewer; this test does not establish product acceptance.
+
+### Own-server preflight R1 result-classification correction — reviewer/1
+
+1f2d875/e4e73f6a NOTPASS yet; [finding](../../../../probes/TASK-026/own-server-preparation.md).
+12focused/Ruff/170hashes/166priorbindingsPASS/QAabsent/Native0. P2 actualcapsule
+fake: metadataexit0+collectedcsrfrefusal+JSONerror returns0, contrarypreflight
+APIrefusal=>1. Endpoint/currentowner/read-only scope acceptable; no nonemptyCSRF
+prerequisite. Minimum classify explicitcollectedrefusal as unsuccessfuldiagnostic
+andfocusedcapsule regression, no new schema/framework. Originaldeveloper/1 retains
+work/samereviewer afternewbinding/conditionalNative scope notactivated.

@@ -32,3 +32,27 @@ plus ONE read-only native child. No native execution authority currently active.
 Original exact focusedreview and manager finite scope precede actual; no extra
 owner/planning permission needed for preparation. RootLICENSE/AGENTS untouched;
 026incomplete/015held/018open/historydeb77bb preserved.
+
+## Independent preflight finding R1 — reviewer/1, 2026-11-30
+
+Required correction to result classification before Native. Reviewed1f2d875/
+e4e73f6a; independent12focused/Ruff/170hashes/166priorbindings PASS, preparation
+container independently absent. Endpoint/owner/read-only bounds are acceptable;
+no requirement for nonempty CSRF or a new provisioning mechanism is introduced.
+
+P2: own_server_probe.capsule api_ok checks only metadata exit0/notimeout/notbound.
+It ignores retained refusal diagnostics. Existing metadata stand-in already emits
+exit0 JSON containing error:'csrf required' and collects csrf refusal_categories.
+Independently invoked actual capsule with fake tracer/controller0 and metadata
+exit0/stdout.refusal_categories=['csrf']/json_shape.error='string': capsule returns0.
+This contradicts preflight's explicit exit1 for API refusal and can label an
+observed native refusal as successful diagnostic. No Native was executed.
+
+Minimum fix: keep the metadata observation and recorded refusal, but ensure a
+collected explicit API refusal cannot satisfy the success qualifier even if the
+native process exits0. Add focused capsule regression using that actual metadata
+result; do not turn this into a general metadata schema/protocol framework or
+make nonempty CSRF a launch precondition. Native refusal remains valid evidence.
+Preserve all raw bytes/source snapshots; revised exact binding returns to same
+reviewer. Manager conditional scope requires PASS without correction and is not
+activated. No native rerun/API call or product code edits;026incomplete.
