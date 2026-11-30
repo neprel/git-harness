@@ -267,3 +267,14 @@ Minimalredacteddiagnostics/currentSQLitevisible-syntheticmetadata; no secrets/
 send/headless/pretrust/account/auditrelax. PrivateDNSloopback/docupdaterofftrue.
 Originalreviewer exactpreflight thenmanager finiteexecution scope beforeanyNative.
 Previousactualfailure/evidenceunchanged; no product/adapteracceptance claimed.
+
+### Exact first-use preflight accepted — reviewer/1
+
+PASS3124af8/591f8b4 manifestb860039e1944a49f2e8bd155b5c5f93149fc989ceefa208b59f2e8b7b4999da2;
+[existingpreparationreview](../../../../probes/TASK-026/context-preparation.md) appended.
+Independent22portablechecks/Ruff/111inputhashes match; priorrawunchanged/prep
+containersabsent. Oneinteractiveargvseed/onefixedGeminiMain<=1/discovery<=1,
+normalcurrentconsent, optionalmetadata<=1 onlyverifiedliveStop nativecontext/
+parentlistener. Sameaudit/loopbackDNS/privateimage456/finitebounds/cleanup.
+Actualfirstuse-model-hook-context-history unverified; no control/import/support
+claim/Native byreviewer. Separate managerONEscope required/no automaticretry.
