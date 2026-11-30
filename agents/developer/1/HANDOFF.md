@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT actual catalog available; status selector mapping defect — developer/1
+
+[Result](../../../probes/TASK-026/configured-catalog-results.md):214c7a45/0269955e has25actualconfigs/selectedIDmatches0,
+Low1320/High1318/Medium1319 enabled/nonalias present. Selected literal omitted by
+IDallowlist; exactvalue not observed. WholeFAILbeforeimport/SEND/provider,
+93654audit/cleanupPASS5.219976s/sevenraw. Offline Native producer writes SAME
+selected text to ID+DisplayName in fallback branch; current strictIDonly product
+cannot resolve it. Implement exact unique catalog label-or-ID ->canonicalID, no
+guess/history/default, preserve guards. Full026 remains open.
+
+
 ## CURRENT bounded catalog mismatch facts ready — developer/1
 
 [Preparation](../../../probes/TASK-026/configured-catalog-preparation.md): exact current-ID/count/wire-shape +builtin

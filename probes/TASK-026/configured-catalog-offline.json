@@ -1,0 +1,13 @@
+{
+  "audit_passed": true,
+  "complete_trace": true,
+  "trace_bytes": 93654,
+  "attempts": 1,
+  "whole_exit": 1,
+  "export_exit": 0,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "duration_seconds": 5.219976,
+  "cause": "catalog has25 configs, exact selected-ID matches0; builtin Low canonical ID+enum1320 exists; selected literal omitted by allowlist",
+  "native_retry": false
+}
