@@ -957,3 +957,16 @@ repeat/provider/hookID/API/historycollector. Existing[actualreview](../../../../
 appended. Cursorsemantics/oracle gap unverified, notNativebug/deliveryfailureor
 submitpermission; preserveguards/no newgloballayoutrequirement. Nextminimum
 source/evidence decision/exactpreflight+managerfinite scope, reviewerNative0.
+
+### Controlled first-use submission preparation assessed — reviewer/1
+
+Managercandidate isreasonable minimumown-disposable-TUI experiment: retain
+acceptedinitialemptycomposer/PID/header/model/mode, oneauthorizedpaste, thenNEW
+stableexact>+SEED readback onsame knownrow/sameowner/state/mode withnoextra
+prompt/approval/busy state mayprecedeONEcontrolledEnter withoutclaimingphysical
+x0logicalcaretauthority. Keepcapturedphysicalcolumnasdiagnostic, no blindtimer/
+secondpaste/retry. Thisisexplicitfirstuseprobe scope, NOTproductsafermuxterminal
+attestation/commonguardrelax/newlayoutheuristic. Currentreadbackroute isminimum;
+documentedprompt-interactive alternative unnecessarybranch unlessconcreteissue.
+Exactscript/focusedrefusaltests/newpreflight andmanagerfinite scope beforeNative;
+no prerequirementtoreverseengineerlogicalcaret/no currentexecutionauthority.
