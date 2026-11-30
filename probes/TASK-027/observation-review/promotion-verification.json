@@ -1,0 +1,25 @@
+{
+  "source": "7bbc4be",
+  "integration_correction": "9e87771",
+  "snapshot": "/tmp/git-harness-review-TASK-027-promotion/works",
+  "full_portable": {
+    "command": "uv run --locked pytest -m 'not native' --no-cov -o addopts='' -q",
+    "passed": 2853,
+    "deselected": 10,
+    "warnings": 4,
+    "seconds": 84.65
+  },
+  "corrected_import_tests": {
+    "passed": 4,
+    "seconds": 0.31
+  },
+  "focused_promotion": {
+    "passed": 112,
+    "review_snapshot_missing_github_failure": 1,
+    "missing_workflow_test_after_snapshot_repair": "1 passed in0.54s"
+  },
+  "ruff": "pass",
+  "format_files": 251,
+  "native_collection_only": "test_channels_existing_tui collected1; notexecuted",
+  "reviewer_native_executions": 0
+}

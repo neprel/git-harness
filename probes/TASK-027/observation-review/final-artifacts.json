@@ -1,0 +1,10 @@
+{
+  "source_runtime": "7bbc4be",
+  "test_correction": "9e87771",
+  "wheel_sha256": "ab9ca5203f1f8a359783b4a5d33d20b5c81ecb8c5ea2f2266ab05713fc717aff",
+  "sdist_sha256": "cf9feadf9fcd647d84ed77f88e59b7388d2276482d1b298acbb39ed00061b3e2",
+  "runtime_git_wheel_sdist_verified": 95,
+  "graph_fixture_byte_exact": true,
+  "shutdown_fixture": "8 exact rows plus2 explicit argv/environment-redacted exec rows with unchanged PID/time/path",
+  "reviewer_native_executions": 0
+}
