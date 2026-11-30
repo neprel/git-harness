@@ -1,5 +1,19 @@
 # developer/1 handoff
 
+## CURRENT actual API error = connection server-preface EOF — 2026-11-30
+
+ONE1a086f7b afterc0da825 consumed. own-server-error-results.md/8rawledger current
+Native49birth1796042261.53/UUIDdc547a27/ownedgRPC34157. API1/exit1/stdout135B,
+exactretainederror `rpc error: code = Unavailable desc = connection error: desc =
+"error reading server preface: EOF"`. NOTtoken/CSRF/APIunsupportedproof. Main1/
+orderednativeUSERassistant verified; auxnegative1+repeatcaprefused/controller1/
+forced-9. Full122504audit+offlinePASS/export0/rm0/absenceverified/5.520963s.
+Originalactualreview next. Manager directs minimum existingclient/servertransport
+sourceassessment: logged HTTPS(gRPC) versus agentapi expected LS_ADDRESS/TLS.
+NO guessedalternateport/protocolbruteforce/newservice/sidecar/controlarchaeology/
+metadataNative rerun untilconcretecorrection. NoNativecurrentauthority.
+026incomplete/015held/018open/historydeb77bb/rootLICENSE-AGENTS preserved.
+
 ## CURRENT bounded native-error TEXT source READY — 2026-11-30
 
 Manager directs minimum useful actualerror; prior78c93b8 qualified1b3d65f hash/

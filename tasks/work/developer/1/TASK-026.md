@@ -1817,3 +1817,14 @@ CSRF/method/support/absencecause proven. Main1/nativeUSERassistant verified;
 duplicateauxcaprefusal/forced-9 remains overall1. Next minimum client/server
 transport-config sourcecheck permanager, no guessedalternatives/native/retry/
 newservice.026incomplete/015held/018open/history/priorfindingspreserved.
+
+### Actual native error: server-preface EOF — developer/1
+
+ONE1a086f7b afterc0da825 consumed. [Findings](../../../../probes/TASK-026/own-server-error-results.md):
+currentNative49birth1796042261.53/actualUUIDdc547a27/ownedgRPC34157; API1/exit1/
+stdout135B retained error `error reading server preface: EOF`, nottimeout/notoken
+rejection proof. Main1/nativeorderedUSERassistant verified, duplicateknownauxcap
+refused/controller1/forced-9. Full122504byteaudit+offlinePASS/8rawledger/export0/
+rm0/absenceverified/5.520963s. Manager minimumclient/server transportsourceassessment
+next, no port/protocolguess/bruteforce/newservice/Native rerun before concrete
+correction. Originalactualreview;026incomplete/015held/018open/root preserved.

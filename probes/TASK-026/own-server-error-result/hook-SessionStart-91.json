@@ -1,0 +1,54 @@
+{
+  "event": "SessionStart",
+  "pid": 91,
+  "ppid": 49,
+  "at_ns": 1796042263148888797,
+  "native_env_present": {
+    "ANTIGRAVITY_LS_ADDRESS": false,
+    "ANTIGRAVITY_CSRF_TOKEN": false,
+    "ANTIGRAVITY_CONVERSATION_ID": true,
+    "ANTIGRAVITY_SOURCE_METADATA": false,
+    "ANTIGRAVITY_AGENTAPI_EXE": false
+  },
+  "payload_keys": [
+    "artifactDirectoryPath",
+    "conversationId",
+    "cwd",
+    "hookEventName",
+    "lastUserInput",
+    "modelName",
+    "transcriptPath",
+    "workspacePaths"
+  ],
+  "origin_verified": true,
+  "conversation_id": "dc547a27-f9d3-4678-b458-f522e2d7b58a",
+  "endpoint": {
+    "pid": 49,
+    "birth": 1796042261.53,
+    "port": 34157,
+    "native_log_and_listener_verified": true
+  },
+  "metadata": {
+    "attempted": true,
+    "timed_out": false,
+    "output_bound": false,
+    "exit": 1,
+    "stdout": {
+      "bytes": 135,
+      "sha256": "527eb416a8a4bda2a66581c4bc701426adea686728fe5b64b9fa8f56e7c10f81",
+      "refusal_categories": [
+        "unavailable"
+      ],
+      "error_text": "rpc error: code = Unavailable desc = connection error: desc = \"error reading server preface: EOF\""
+    },
+    "json_shape": {
+      "response": {},
+      "error": "string"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "refusal_categories": []
+    }
+  }
+}
