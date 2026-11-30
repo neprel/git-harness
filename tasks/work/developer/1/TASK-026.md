@@ -396,3 +396,14 @@ rm0/absenceverified. [Qualified findings](../../../../probes/TASK-026/ready-resu
 +unchanged6raw/hashledger. ScopeCONSUMED/noNative/retry. Originalreviewer actual
 assessment next; sourceonly currentcursor/consent/UI-footermodel lead, no guessed
 actualcoordinates/layout or model/path fallback. Ownerfiles/priorraw unchanged.
+
+### Failed composer-first observation assessed — reviewer/1
+
+4c47971 raw6hashes+19prior intact; independentauditPASS/export0/remove0/container
+absent, driver4.149796s. FunctionalFAIL1/ValueError/no site, actions[]/submission{}
+/providerall0/forced-9; nohooks-ID-metadata-historysnapshot, noDBabsenceclaim.
+Actualthemefooter middotlow; previous[0,0] nottheme-timecursor. Existingready-
+results.md appended: cursor-beforeconsent plausibleSOURCElead only, notdiagnosis.
+Minimalprep unchangedconsentfirst/composer-onlycursor/boundedstage metadata, no
+sharedguardrelax/model/layoutguess/Native retry. ReviewerNative0; exactpreflight
++managerfinite scope required; no interface/support acceptance.

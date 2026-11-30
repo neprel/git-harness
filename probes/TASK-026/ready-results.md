@@ -61,3 +61,34 @@ case. No Core control, adapter/capability, lifecycle/history/import/route/hosted
 acceptance follows. Earlier failed inspection and first-use bundles remain
 unaltered. Initial offline replay helper mistakenly passed a Path to a str API;
 corrected read_text replay passes without any Native execution or evidence edits.
+
+## Independent actual-result/source assessment — reviewer/1
+
+Verified4c47971: all6ready-result hashes match; earlier19rawfiles unchanged.
+Exact manifest0cde2337/one execution retained. Independent audit_network replay
+passes actual network.trace. Driver/capsule/controller1 is functionalFAILURE,
+not readiness/model compatibility proof. Export0/remove0/currentindependent
+Docker inspect confirms recorded42b420c8 container absent. Driver lifetime
+4.149796s corroborates early abort rather than45s readiness timeout.
+
+Native49/birth1796024946.63, actions[]/submission{}, providerMain/discovery/
+knownnegative0/requests[]/rejections[]. ValueError is captured without message/
+site; no evidence diagnoses which call raised or says Native crashed. Actual
+last retained theme footer is Gemini3.8Flash middot low. Earlier[0,0] cursor
+and empty-row state are not bound to that later theme frame. No consent, seed,
+submit, EOF, hookID, conditionalmetadata or history snapshot. Missing snapshot
+is not DBabsence. Forcedexit-9 remains fixture termination, no normalEnd proof.
+
+Reviewed exact ready_probe source and shared Renderer.cursor. The probe asks
+for a cursor before processing the known stable consent frame. Shared cursor
+parsing/range checks can raise ValueError; other sites can too. This supports
+a minimal preparation candidate, not an actual fault diagnosis: process unchanged
+recognized normal consent first, require cursor only for composer input, and
+record bounded failure stage/coordinate status. Preserve shared geometry/input
+guards. The observed footer can refine a candidate label, never fabricate actual
+composer readiness or relax model/header/cursor/paste/readback verification.
+
+No code or native execution by reviewer, rawbytes unchanged. Continue only the
+manager-scoped minimal source/fake correction; exact preflight before another
+finite execution. No blind keys/model fallback/guessed layout/port or control/
+import/adapter claim. Scope consumed; original failure remains retained.
