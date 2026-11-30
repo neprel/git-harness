@@ -1,6 +1,7 @@
 # Composer-first preparation verification
 
 PREPARATION ONLY: Native0, no client copied, no product/dependency change.
+Source snapshot260d8fa.
 Exact proposed scope is [ready-preflight.md](ready-preflight.md), following
 [assessed source proposal](ready-source-proposal.md). Original reviewer must
 verify the concrete preflight before a separate manager finite execution scope.

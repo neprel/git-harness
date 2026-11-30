@@ -348,6 +348,8 @@ assessment appended; prepareminimalfakes/exactsource, Native0/noscopeauthorizati
 
 ### Concrete composer-first preparation — developer/1, 2026-11-30
 
+Source260d8fa; fullTASK remains assigned/incomplete.
+
 [Preparation/evidence](../../../../probes/TASK-026/ready-preparation.md),
 [exact preflight](../../../../probes/TASK-026/ready-preflight.md):42Mac+42privateLinux
 fakes/Ruff/import/114input bindings PASS; Native0/no client copied, all3prep
