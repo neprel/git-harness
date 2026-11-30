@@ -49,3 +49,15 @@ cursor/mode/owner/header/unsafe guards, plus explicit full-trace completion/sign
 limit checks. No another broad UI/key investigation or extra source archaeology.
 Focused changed tests/new freeze/original exact review/manager new scope before
 any replay. All previous source/raw and owner root LICENSE/AGENTS preserved.
+
+## Final writeup cross-check — reviewer/1
+
+Verified901e035 final six-file ledger equals the independently captured9746e82
+inventory exactly; raw files remain byte-for-byte unchanged. Final writeup
+correctly distinguishes observedRight->individualDone->Terms/trust->native>
+composer from no submission/model/context proof, forcedNativeexit and FAILED/
+INCOMPLETE final audit. SIGXFSZ/cap-hit/mid-record suffix is not an auditPASS;
+retained-prefix parser success cannot close it. Existing9746e82 actual review
+stands; this final cross-check adds no Native run or adapter acceptance.
+Minimum manager-scoped observedglyph/readback plus explicit finite separate
+trace/completion preparation is appropriate; exact review/newscope stillneeded.

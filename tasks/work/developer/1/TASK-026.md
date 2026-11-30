@@ -891,3 +891,10 @@ refusedseed, submission{}/provider0/nohookID/API/historycollector (notDBabsence)
 actual>+readback andfinite16MiB tracing-parent budget/completion check; controller
 2MiB/allaudit/owner/inputguards unchanged. Originalactualreview/exactnewpreflight
 beforemanager newscope; alloldsource/raw/ownerfilesintact/no supportclaim.
+
+### Final Right writeup matched — reviewer/1
+
+901e035 ledger equalsindependent9746e82sixrawinventory. right-results.md retains
+FAILED/INCOMPLETEAUDIT qualification andseparateUIprogress/no submission-provider-
+contextproof. Originalreviewstands; exactglyph/finitecomplete-traceprep review
+next/no extraUIcase/nativeoradapteracceptance.
