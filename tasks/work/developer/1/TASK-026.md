@@ -1075,3 +1075,18 @@ may be present, no fixture REPLY. Record bounded reason/structure/hash, no raw
 system/private bodies. A fixed reply is not proof of conversation handling: native
 assistant/history assertions still required. Exact matcher/source/fakes and
 original review precede new scope; no native or product changes authorized now.
+
+### Controlled Enter actual-result independently reviewed — reviewer/1
+
+Qualified70dede0 facts accepted; [review](../../../../probes/TASK-026/readback-results.md):
+74raw hashes intact, complete98,967byte audit/completionPASS, recorded container
+independently absent. Actual SessionStart ancestry/UUID and collector-reported
+exact native USER seed verified within retained evidence limits. No usable
+LS/CSRF bridge, Stop/API/assistant turn or full codec/import proof. One controlled
+paste/CR is not product safe-terminal attestation. Main exact model route refused,
+positive0; failed predicate remains unknown without rejected-body diagnostics.
+Literal compiled-user equality is a fixture assumption, not a product requirement.
+Bounded reason/structure diagnostics are the next minimum preparation; preserve
+refusal and controlled-seed/nativeUSER/exact-model budget binding. No raw system
+retention, arbitrary wildcard or new Native authority. ReviewerNative0;
+026incomplete/015held/018open. New request preparation is a separate review.

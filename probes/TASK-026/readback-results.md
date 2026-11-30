@@ -64,3 +64,41 @@ Return actual qualified callback/history/input/mock facts to original reviewer.
 Next minimum source/evidence decision can identify the rejected body shape with
 bounded content-free diagnostics while retaining refusal; no new execution is
 authorized by these findings. Full026 incomplete/015held/018open.
+
+## Independent actual-result review — reviewer/1, 2026-11-30
+
+Qualified evidence accepted for submission70dede0, not TASK-026 completion.
+Independently checked all74 retained raw hashes, complete98,967byte newline-ended
+trace, common address-audit replay and explicit completion predicate. Normal
+controller1/fresh report are consistent with functional failure and audit PASS.
+Export0/remove0 and independent inspect confirm the recorded container is absent.
+Reviewer Native executions:0. Prior failures and raw evidence remain unchanged.
+
+Actual callbackPID92/PPID49 and recorded parent birth bind SessionStart and UUID
+a1cfc02f-e17c-44f5-a78b-7c48cee5669b to this native process. Environment booleans
+show a nonempty conversation-ID value; LS/CSRF/source metadata/agentapi values are
+not usable. They do not distinguish missing from empty variables, prove equality
+of the unexported environment ID, or establish a local control bridge. No Stop,
+metadata call or completed assistant turn was observed.
+
+The bound read-only collector reports one native USER step with exact controlled
+seed (type14/status3/format0, wire19/text2). Schema, counts and source/snapshot
+hashes support this limited serialization observation. Raw SQLite bytes were not
+exported, so independent re-parsing, a full codec and import/resume compatibility
+remain unverified. One own paste and one separate CR are controlled experiment
+evidence; strict logical-caret/product safe-terminal acceptance remains false.
+
+Exact normal model Main route was observed but refused; positive Main0 and no
+reply. The rejected Main body was not retained, so its failed predicate remains
+unknown. Auxiliary seed-bearing fixed400 is a known negative, not a successful
+turn or established title/warmup purpose. Do not infer its purpose or Main shape.
+
+The literal final compiled-user dictionary equality is a frozen fixture assumption,
+not an approved product requirement. Normal native context wrappers may differ.
+Next minimum preparation may record a bounded fixed rejection reason, structure,
+counts, lengths, hashes and controlled-seed presence while preserving refusal.
+Any later positive-oracle decision must bind the actual submitted text/native USER,
+controlled seed and exact-model Main within the existing budget; neither raw-system
+retention nor an arbitrary wildcard is justified. Exact preflight and a separate
+manager ONE scope are required before another Native execution. TASK-026 remains
+incomplete; TASK-015 is held and TASK-018 remains open.
