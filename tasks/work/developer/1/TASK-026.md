@@ -977,3 +977,24 @@ exactcurrentliteralSEED/uniqueinput/header/model/pastemode/owner/safeUI anddoubl
 stablecapture. Empty stillx2; anyothercolumn/row/text/refusalstate NOEnter. No
 sourceprooflogicalcaret neededbeforethiscontrolledexperiment. Initialrowtracking
 mayreuseprivateprobe state; no product/commonAPI or generalcaretoracle.
+
+### Exact-text controlled first-submit preparation — manager/1, 2026-11-30
+
+Actual prompt-result has complete audit, one exact visible >+SEED insertion on
+the original input row, terminal cursor[0,8], no Enter/provider requests. Physical
+terminal column is not established as the editor's logical caret. Prepare a
+minimum controlled first-use submission experiment in the same fresh owned TUI:
+keep strict empty-state/pre-paste guard, one literal paste, current stable exact
+whole input text on the original row, normal header/mode/no dialog, same native
+PID/birth and one separate CR. Do not claim logical-caret verification from x0.
+Record strict old oracle outcome separately from experimental submit authority;
+never falsely mark an unverified cursor as verified. Unknown/partial/different
+text/row/owner still refuses, and no retry.
+
+This is a scoped bootstrap experiment to observe exact MAIN/context/history, not
+product safe-terminal transport acceptance. Do not change shared renderer/common
+delivery guards or add a universal x0 exception. Existing one fixed MAIN/request/
+audit/time/cleanup bounds remain. Focused changed tests/exact original preflight
+review precede manager execution; preparation alone authorizes no native launch.
+The documented interactive argv prompt is an alternative if it gives a simpler
+source-supported bootstrap without changing native consent or provider oracles.
