@@ -2,6 +2,23 @@
 
 ## CURRENT — 2026-11-30
 
+TASK027 first authorized observation-native-result capsule FAILED before audited
+controller/Native/model startup with PermissionError13; scope consumed. Original
+bundle exported/container removed. Original reviewer independently confirms
+native0/model0 by exact control flow; no actual delivery/history/ordering proved.
+Python-only exact-image reproduction: docker cp retains hostUID501 on0700 TLS
+folder; containerUID0 with droppedDAC cannot traverse. Corrected launcher uses
+private tar --no-same-owner extraction (UID0,dir0700/key0600), samecaps/no bypass.
+Actual launcher helper tested Python-only positive+negative, allcontainersremoved.
+19Mac fakes/Ruff pass; wheel837f819/80d3c51/95runtime unchanged. New manifest
+98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e freezes17inputs.
+See probes/TASK-027/observation-tls-fix-results.md and updated preflight. Need exact
+original review then NEW manager one-run scope/newdestination; NO retry yet.
+Known directcleanup absent/TASK027 stillassigned/incomplete. RootLICENSE/AGENTS
+ownerchanges untouched.
+
+## Earlier frozen preflight (historical)
+
 TASK027 exactOBSERVATION preflight PREPARED awaitingoriginalreview/newmanager
 ONEscope; doNOTexecuteNativeyet. probes/TASK-027/observation-preflight.md +manifest
 d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff freezes16inputs/

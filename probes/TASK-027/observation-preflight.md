@@ -1,15 +1,16 @@
 # TASK-027 one ordinary-TUI observation preflight
 
-PREPARED FOR ORIGINAL REVIEW ONLY. No Claude/native client/model execution has
-occurred. Separate manager authorization is required after exact review. This is
+CORRECTED PREFLIGHT FOR ORIGINAL REVIEW ONLY. The first authorized capsule failed
+before Native/controller startup. Its single-run scope is consumed. A new manager
+authorization is required after exact review of this correction. This is
 delivery/history/ordering observation, not lifecycle/task/release acceptance.
 
 ## Frozen inputs
 
 - Accepted product837f819/source reviewb0f3b4d;95 runtime files equal Git/wheel.
 - [Manifest](observation-manifest.json) SHA256
-  `d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff`:
-  16source/support/check hashes and all95 runtime hashes.
+  `98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e`:
+  17source/support/check hashes and all95 runtime hashes.
 - Wheel `works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl`, SHA256
   `80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415`.
 - Linux ARM image
@@ -54,7 +55,9 @@ paid inference or a real account.
 3. Docker private --add-host maps api.anthropic.com to127.0.0.1. Existing OpenSSL
    generates ephemeral SAN-matching CA/server keys; NODE_EXTRA_CA_CERTS retains
    normal verification. Public certificate hashes are recorded, private keys
-   never committed/exported. No host DNS/CA/profile is changed. Native uses its
+   never committed/exported. TLS files enter via tar --no-same-owner, preserving
+   current-container ownership and private0700/0600 directory/key modes under
+   the same dropped capabilities. No host DNS/CA/profile is changed. Native uses its
    normal first-party API origin and dummy local-dummy key. No traffic/privacy/
    GrowthBook/internal override that could replace normal rollout fetch. Existing
    OfflineProvider/Step and reviewed TLS response shapes serve the bounded matrix.
@@ -82,6 +85,14 @@ paid inference or a real account.
 Hook/trace timestamps are NOT receipt authority.0workers do not prove automatic
 cleanup; manual sync/forced fixture cleanup never becomes a finalizer pass.
 Normal exit alone is not TASK-027 acceptance. Direct cleanup remains open.
+
+## Failed setup and correction
+
+[Failure and minimal fix](observation-tls-fix-results.md) preserves the first
+observation-native-result bundle, permission reproduction and actual corrected
+transfer-helper check. This correction changes only test TLS transfer ownership;
+all Native bounds, product/wheel and capsule/controller remain unchanged. No
+second Claude/native/model invocation has occurred.
 
 ## Preparation evidence
 
@@ -112,7 +123,7 @@ Freeze again only before review. Any changed input invalidates reviewed scope.
 **Proposed command AFTER original review and separate manager authorization:**
 
 ```sh
-uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha d65dbb7a498247ea8fb7445067e71483728cf1aeab93ab5e034de3aa1ea277ff --destination observation-native-result
+uv run python ../probes/TASK-027/run_observation.py --execute --manifest-sha 98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e --destination observation-native-result-r1
 ```
 
 NOT RUN. Always export partial evidence and remove the private container. Actual

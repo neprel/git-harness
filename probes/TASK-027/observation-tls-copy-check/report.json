@@ -1,0 +1,6 @@
+{
+  "native_client_invocations": 0,
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+  "error": "RuntimeError('Traceback (most recent call last):\\n  File \"<string>\", line 7, in <module>\\n  File \"/usr/local/lib/python3.12/pathlib.py\", line 840, in stat\\n    return os.stat(self, follow_symlinks=follow_symlinks)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nPermissionError: [Errno 13] Permission denied: \\'/fixture-tls/server.pem\\'\\n')",
+  "container_removed": true
+}

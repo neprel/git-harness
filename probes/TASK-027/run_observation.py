@@ -41,6 +41,7 @@ SUPPORT = tuple(
 CHECKS = (
     "probes/TASK-027/test_observation_preflight.py",
     "probes/TASK-027/observation_fake_linux_check.py",
+    "probes/TASK-027/observation_tls_copy_check.py",
 )
 
 
@@ -93,6 +94,29 @@ def verify(root, frozen):
     assert frozen["native_sha256"] == PIN
     for name, expected in frozen["inputs"].items():
         assert digest(root / name) == expected, name
+
+
+def install_tls(run, folder, staging, container):
+    # Docker cp can retain the host UID on this private 0700 directory. With
+    # dropped DAC_OVERRIDE the container cannot read it. Extract as the current
+    # container user, retaining the 0700 directory and 0600 key permissions.
+    archive = staging / "fixture-tls.tar"
+    with tarfile.open(archive, "w") as tar:
+        tar.add(folder, arcname="fixture-tls")
+    run(["docker", "cp", str(archive), container + ":/tmp/fixture-tls.tar"])
+    run(
+        [
+            "docker",
+            "exec",
+            container,
+            "tar",
+            "--no-same-owner",
+            "-xf",
+            "/tmp/fixture-tls.tar",
+            "-C",
+            "/",
+        ]
+    )
 
 
 def execute(product, destination, manifest_sha):
@@ -187,7 +211,7 @@ def execute(product, destination, manifest_sha):
                     "/workspace",
                 ]
             )
-            run(["docker", "cp", str(tls), container + ":/fixture-tls"])
+            install_tls(run, tls, staging, container)
             wheel = root / frozen["wheel"]
             run(["docker", "cp", str(wheel), container + ":/tmp/" + wheel.name])
             installed = run(

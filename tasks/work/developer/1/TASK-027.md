@@ -392,3 +392,16 @@ Exact failing syscall is not recorded; copied TLS ownership is a diagnosis
 candidate, not an established cause. No delivery/history/ordering acceptance.
 Manager single-run scope is consumed. Minimum fixture correction and negative
 Python-only reproduction need exact review before any new execution scope.
+
+### Failed setup diagnosis and corrected preflight — developer/1
+
+[Original failure/minimal TLS correction/evidence](../../../../probes/TASK-027/observation-tls-fix-results.md).
+First capsule invocation exported/removed,Native0/model0 per original review;
+scope consumed. Python-only exact-image negative reproduces copied hostUID501
+0700 TLS directory denial under droppedDAC. Actual corrected launcher helper
+extracts --no-same-owner/currentUID;SSL load succeeds with dir0700/key0600,
+samecaps/no weakening. Containers removed;19Mac fakes/Ruff pass. Product837f819/
+wheel80d3c51/95runtime unchanged. New17input frozen manifest
+98243dd38cbacb66418cb7bd2571b79852a42530ea1e92756b51e93271f9018e.
+Await original reviewer exact correction assessment before NEW manager scope and
+fresh result destination. No retry/actual delivery or cleanup acceptance.
