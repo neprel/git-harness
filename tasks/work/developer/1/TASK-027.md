@@ -741,3 +741,15 @@ CoreCLI/history/MAIN/TITLE0. TraceSIGKILLdeath/export0/rmforce0 verified.
 Scopeconsumed; no delivery/history/normalexit/capability acceptance. Source-only
 minimumsettingsresponse assessment before matrixchange, no policygrant/
 autoflagresolver/newNative. Exactreview/refreeze/NEWscope beforeanotherNative.
+
+### Normal absent-settings fixture preparation — manager/1, 2026-11-30
+
+Result-r5 records9native input actions but not the final development-dialog
+transition; exact settings GET404 stopped observation before Core/model work.
+Pinned source accepts204/404 as normal none-configured settings with no retry.
+Authorize minimum exact API GET /api/claude_code/settings404{} known-negative
+fixture accounting, without settings grants/cache/schema or policy changes.
+Choose a finite route bound consistent with native polling inside the existing
+experiment budget; unknown host/path/query remain rejected. Source/fake/refrozen
+preflight and original review precede any new execution scope. No native/model
+or product change is authorized by preparation.
