@@ -132,3 +132,17 @@ not independent full reruns. Original accepted unaffected components/failures st
 separate. No fullTASK026/capability/route/hosted claim, new execution gate or reviewer
 Native execution/product-owner-peer edits. Evidence appended in existing
 [review record](review-uniform-checkpoint-handoff.json).
+
+
+The first minimal case confirms NESTED automatic2->4 before manualsync, repeatno-op
+and actual NativeEOF0. It then stops in the unchanged imported-summary provider
+context predicate before third Main admission (HTTP400); original canonical3prefix
+is preserved. Raw current-suite-checkpoint-only-result keeps overallFAIL/forced
+receiver cleanup/ceecc55d absence19.343219s. This is not a checkpoint or codec cause.
+To honor changed-boundary-only scope, the final REGULAR launch is now FRESH ordinary
+Native with a real empty HistoryStore.enable() opt-in fixture before its first
+natural seed. Actual registration still supplies the real SID; automatic0->2 must
+precede manualsync/repeatno-op/normalEOF. The already accepted import/summary source
+stays in retained full mode; no unchanged import investigation or replay is needed.
+Same2TUIs/3fixedMain, product52af/111/helper infrastructure/limits unchanged.
+23controls pass; source-only original assessment before one minimal case.

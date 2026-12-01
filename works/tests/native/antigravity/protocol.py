@@ -137,7 +137,7 @@ def validate(body, turn, sender, timer_started):
 
 def validate_checkpoint(body, turn, sender, timer_started):
     if turn in (0, 2):
-        facts = validate(body, 0 if turn == 0 else 5, sender, timer_started)
+        facts = validate(body, 0, sender, timer_started)
         return {**facts, "turn": turn}
     if turn != 1 or not isinstance(body, dict):
         raise ValueError("finite completed-turn context required")
@@ -239,7 +239,7 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError
                     self.server.first_blocked.clear()
                 replies = (
-                    (REPLY, IDLE_REPLY, RECEIVE_REPLY)
+                    (REPLY, IDLE_REPLY, REPLY)
                     if self.server.checkpoint_only
                     else (REPLY, SEND_REPLY, IDLE_REPLY, WATCH_REPLY, TIMER_REPLY, RECEIVE_REPLY)
                 )

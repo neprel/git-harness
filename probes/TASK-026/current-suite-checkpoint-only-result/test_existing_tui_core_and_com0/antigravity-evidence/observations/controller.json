@@ -1,0 +1,104 @@
+{
+  "native_limit": 2,
+  "fixed_main_limit": 3,
+  "checkpoint_only": true,
+  "diagnostic_managed_wrapper": false,
+  "stage": "receiving-checkpoint",
+  "disabled_history_not_created": true,
+  "nested_automatic_checkpoint_before_explicit_sync": true,
+  "nested_public_sync_repeat_noop": true,
+  "primary_sid": "61955b02-c2c9-4144-b1d1-d78fdb7717ee",
+  "primary_reply_sources": {
+    "TASK026_NATIVE_CONTEXT_REPLY": "native_history",
+    "TASK026_CURRENT_IDLE_REPLY": "native_history"
+  },
+  "primary_native_exit": 0,
+  "result": "failed",
+  "error_type": "AssertionError",
+  "error_line": 591,
+  "managed_results": [],
+  "managed_error_counts": {
+    "status_unverified": 0,
+    "checkpoint_unverified": 0
+  },
+  "final_read_facts": {
+    "status_state": "idle",
+    "status_callback": [
+      1796123398.39,
+      266
+    ],
+    "checkpoint_captured": true,
+    "pending_stop_present": false,
+    "pending_stop_callback": null,
+    "checkpoint_owner_matches_core": true,
+    "checkpoint_full_owner_matches_core": true,
+    "core_owner_alive": true,
+    "checkpoint_native_id_matches": true,
+    "captured_callback": [
+      1796123398.39,
+      266
+    ],
+    "observer_callback": [
+      1796123385.27,
+      57
+    ],
+    "owned_run_environment": false,
+    "selected_target_matches_fixture": true,
+    "worker_statuses": [],
+    "history_enabled": true,
+    "view_generation_matches_core": true,
+    "native_read_type": "ReadHistoryResult",
+    "persisted_native_event_count": 4,
+    "persisted_native_record_count": 5,
+    "view_unchanged_during_read": true
+  },
+  "actor": {
+    "reply_sources": {},
+    "sid": "29bee2c6-bcaf-498a-b398-d318ab0df4cd",
+    "pid": 239,
+    "birth": 1796123397.57,
+    "consent_actions": [
+      "trust"
+    ],
+    "submission": {
+      "pasted": true,
+      "submitted": true
+    },
+    "cursor": [
+      0,
+      17
+    ],
+    "stop_count": 0,
+    "canonical_event_count": 3
+  },
+  "forced": true,
+  "provider": {
+    "main": 2,
+    "aux": 1,
+    "requests": [
+      {
+        "bytes": 42188,
+        "sha256": "4bc2eb2c8429cf81cda5677719b9dc3d5bb321cc71f00a9aa94469f7700f3207",
+        "facts": {
+          "turn": 0,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 42488,
+        "sha256": "dc8a38eda11bd433e71855572a9e68e1a5473282acf4f24939dba494bd28697e",
+        "facts": {
+          "turn": 1,
+          "original_user_occurrences": 1
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent",
+        "reason": "route, context or response budget refused"
+      }
+    ]
+  }
+}

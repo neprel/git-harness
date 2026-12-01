@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT minimal nested checkpoint+EOF PASS; regular proof isolated from import — developer/1
+
+Firstminimalcase nesteddisabled->explicit2->AUTO4 BEFOREmanualsync/repeatnoop/actual
+EOF0 PASS. Regularimport branch HTTP400 BEFOREthirdMainadmission; originalCore3
+preserved/no checkpoint-codec causeclaim; wholeFAIL/raw/ceeccabsence19.343219s retained.
+Finalchanged-boundary-only regular isFRESHordinary Native with REALempty enabled
+HistoryStore fixture ->firstnaturalSeed AUTO0->2 BEFOREmanualsync/noop/EOF. Noimport/
+summary/from/busy/triggers replay; their acceptedsource staysfullmode. Same2TUIs/
+3Main/product52af111/limits;23controlsPASS/sourceoriginalreview then minimalcase.
+
+
 ## CURRENT final native execution narrowed to changed checkpoint only — developer/1
 
 [Scope](../../../probes/TASK-026/checkpoint-uniform-handoff.md): permanager5357 stopunchangedwatcher/

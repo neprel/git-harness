@@ -40,8 +40,9 @@ quit confirmation; post-submit progress does not require full-frame reply text.
 The default final checkpoint case skips the already accepted sender/busy/watcher/
 timer phases. A nested natural seed turn proves disabled history; explicit sync
 enables it, then a second natural user turn must checkpoint automatically before
-manual sync. A regular receiving launch proves summary/new-turn automatic append,
-repeat no-op and both actual normal Native exits. Prior full-component source and
+manual sync. A fresh regular launch with a real empty enabled HistoryStore proves first-turn
+automatic append, repeat no-op and both actual normal Native exits. Compatible
+import/summary context belongs to the separate accepted history component. Prior full-component source and
 qualified evidence remain separate; this minimal case does not reopen those gaps.
 
 The portable input adapter and synthetic source are test fixtures. All Antigravity

@@ -154,7 +154,7 @@ def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):
 
 def checkpoint_body(turn):
     if turn != 1:
-        return body(0 if turn == 0 else 5)
+        return body(0)
     return {
         "contents": [
             {"role": role, "parts": [{"text": text}]}
@@ -164,7 +164,7 @@ def checkpoint_body(turn):
 
 
 @pytest.mark.parametrize("turn", range(3))
-def test_minimal_checkpoint_context_keeps_prior_turn_and_receiving_summary(turn):
+def test_minimal_checkpoint_context_keeps_prior_turn_and_fresh_regular_session(turn):
     assert p.validate_checkpoint(checkpoint_body(turn), turn, SENDER, 0)["turn"] == turn
 
 

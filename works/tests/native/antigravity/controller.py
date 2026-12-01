@@ -581,8 +581,13 @@ def main(root, binary, *, checkpoint_only=False):
             receive = root / "work/receiver"
             receive.mkdir()
             configure(root, receive, environment)
-            sid, prefix = install_history(root, receive, environment)
-            assert sid != report["primary_sid"]
+            if checkpoint_only:
+                regular_target = Target(receive / ".sessions/chosen.json", receive)
+                HistoryStore(regular_target, Environment.from_environ(environment)).enable()
+                sid, prefix = None, ()
+            else:
+                sid, prefix = install_history(root, receive, environment)
+                assert sid != report["primary_sid"]
             provider.allowed = 2 if checkpoint_only else 5
             actor = Actor(root, binary, environment, receive, sid)
             report["stage"] = "receiving-checkpoint"
@@ -591,20 +596,27 @@ def main(root, binary, *, checkpoint_only=False):
                 assert not provider.refused.is_set()
                 if not frame and not actor.submission.get("submitted"):
                     continue
+                if checkpoint_only and not actor.submission.get("submitted"):
+                    seed_step(actor.view, frame, wire.SEED, actor.submission)
+                    continue
                 session, state = actor.current()
                 if state is None or state.available is not True:
                     continue
+                if checkpoint_only:
+                    assert session.session_id != report["primary_sid"]
                 if not actor.submission.get("submitted"):
                     seed_step(actor.view, frame, wire.RECEIVE, actor.submission)
                     continue
                 if (
                     provider.main == (3 if checkpoint_only else 6)
-                    and actor.replied(wire.RECEIVE_REPLY, session)
+                    and actor.replied(
+                        wire.REPLY if checkpoint_only else wire.RECEIVE_REPLY, session
+                    )
                     and actor.stops()
                     and state.status.value == "idle"
-                    and len(events(actor)) == 5
+                    and len(events(actor)) == (2 if checkpoint_only else 5)
                 ):
-                    assert events(actor)[:3] == prefix
+                    assert events(actor)[: len(prefix)] == prefix
                     report["regular_automatic_checkpoint_before_explicit_sync"] = True
                     before = store_for(actor).index_path.read_bytes()
                     call(

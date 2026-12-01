@@ -309,8 +309,9 @@ Normal Native PID/birth/executable/cwd, configured target and captured HOME are
 verified independently of later public callers.
 
 The final changed-boundary scenario covers disabled-history preservation, nested
-automatic completed-turn checkpoint before manual sync, then real Core import/reuse
-and regular-launch summary context/new turn/automatic checkpoint/repeated no-op.
+automatic completed-turn checkpoint before manual sync, then a fresh regular launch with real empty enabled history, first-turn automatic
+checkpoint and repeated no-op. Accepted import/summary and sender/trigger behavior
+remain separate unchanged components.
 Reply evidence comes from coherent same-session Native assistant history. UI
 predicates apply only to consent, literal seed input and normal quit confirmation.
 Fresh phase completion uses actual Stop and a newer verified idle publication;
