@@ -7,6 +7,7 @@ import shlex
 import socket
 import sys
 import threading
+import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -206,9 +207,9 @@ def exercise(request, monkeypatch, output, root):
                 output.joinpath("controller.stdout").write_bytes(result.stdout)
                 output.joinpath("controller.stderr").write_bytes(result.stderr)
                 report["controller_exit"] = result.returncode
-                assert result.returncode == 0, "current Channels controller failed"
                 state = json.loads(output.joinpath("controller.json").read_text())
                 report["controller"] = state
+                assert result.returncode == 0, "current Channels controller failed"
                 assert state["result"] == "observation-complete" and state["native_exit"] == 0
                 assert not state["forced_fixture_cleanup"] and not state["forced_worker_cleanup"]
                 assert state["workers"] == state["timers"] == 1
@@ -223,12 +224,21 @@ def exercise(request, monkeypatch, output, root):
                 report["rejections"] = server.rejections
         report["result"] = "passed"
     except Exception as error:
-        report.update(result="failed", error=repr(error))
+        report.update(
+            result="failed",
+            error=repr(error),
+            error_type=type(error).__name__,
+            error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
+            error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
+        )
     finally:
         if proxy is not None:
             proxy.shutdown()
             proxy.server_close()
             proxy_thread.join(timeout=3)
         report["proxy_rejections"] = proxy_rows
+        from tests.support.native_isolation import record_failure
+
+        report["failure_facts"] = record_failure(output, "claude-channels", report)
         output.joinpath("channel-report.json").write_text(json.dumps(report, indent=2))
     return report

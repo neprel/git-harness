@@ -474,3 +474,14 @@ replaces.85walltime without runtime change or subsecondplatform guarantee.
 No source blocker for corrected ordinarypush/existing acceptedfinitepreflight;
 actualhostedcauses/closure/native/whole018OPEN. ReviewerNative/model/push/tag/
 publish/account0; priorfailures/ownerfiles/peerchanges preserved.
+
+### First actual hosted all-five gate and targeted diagnostic source — developer/1
+
+CI46748484335/head2e42441d actual11nodes:7FAIL/4PASS/0skip; six count/hash
+reports exported. [Baseline facts](../../../../probes/TASK-018/hosted-2e/findings.md).
+PASS globalallfivecycle57.63s, OCsend/cold, Agycheckpoint; preserve these.
+Known OCfixture partialJSON publication race corrected; realinterleavingoldFAIL/
+newPASS. No other cause inferred. [Bounded failurefinally source and exact7node/
+5container diagnostic preflight](../../../../probes/TASK-018/hosted-2e/diagnostic-source.md).
+88controls/Ruffformat299/actionlint/18Nativecollectonly PASS; fullcheck pending.
+No correctedNative/push/blanketretry; finalhostedgates/whole018 OPEN.

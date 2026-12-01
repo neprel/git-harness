@@ -78,9 +78,10 @@ def drain():
 
 
 def route(phase, sid, hydrate):
-    Path(os.environ["TASK013_FAMILY_ROUTE"]).write_text(
-        json.dumps({"phase": phase, "sid": sid, "hydrate": hydrate})
-    )
+    command = Path(os.environ["TASK013_FAMILY_ROUTE"])
+    temporary = command.with_suffix(".pending")
+    temporary.write_text(json.dumps({"phase": phase, "sid": sid, "hydrate": hydrate}))
+    temporary.replace(command)
     deadline = time.monotonic() + 5
     while time.monotonic() < deadline:
         path = out / "routes.jsonl"

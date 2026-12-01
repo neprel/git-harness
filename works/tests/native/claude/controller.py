@@ -11,6 +11,7 @@ import stat
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import psutil
@@ -745,7 +746,13 @@ def main():
     try:
         scenario.run()
     except Exception as error:
-        scenario.state.update(result="failed", error=repr(error))
+        scenario.state.update(
+            result="failed",
+            error=repr(error),
+            error_type=type(error).__name__,
+            error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
+            error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
+        )
     finally:
         scenario.cleanup()
     print(json.dumps(scenario.state, indent=2))

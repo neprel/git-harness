@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import git_harness
@@ -15,7 +16,12 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ConfigureRequest
 from git_harness.harnesses.pi import native
 from git_harness.invocation import installed_invocation
-from tests.support.native_isolation import enable_loopback, run_audited_client, verify_isolation
+from tests.support.native_isolation import (
+    enable_loopback,
+    record_failure,
+    run_audited_client,
+    verify_isolation,
+)
 from tests.support.offline_provider import Handler, Step, offline_provider
 from tests.support.workspace import Workspace
 
@@ -203,8 +209,9 @@ def exercise(request, monkeypatch, out, workspace_root):
                 )
                 (out / "controller.stdout").write_bytes(result.stdout)
                 (out / "controller.stderr").write_bytes(result.stderr)
-                assert result.returncode == 0
                 controller = json.loads((out / "controller.json").read_text())
+                report["controller"] = controller
+                assert result.returncode == 0
                 assert controller["result"] == "passed" and not controller["forced_kill"]
                 assert len(controller["views"]) == 2 and all(
                     v["normal_exit"] for v in controller["views"]
@@ -233,7 +240,13 @@ def exercise(request, monkeypatch, out, workspace_root):
                     json.dumps(provider.rejections, indent=2)
                 )
     except Exception as error:
-        report.update(result="failed", error=repr(error))
+        report.update(
+            result="failed",
+            error=repr(error),
+            error_type=type(error).__name__,
+            error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
+            error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
+        )
         if isinstance(error, subprocess.TimeoutExpired):
             for name, value in (("stdout", error.stdout), ("stderr", error.stderr)):
                 if isinstance(value, str):
@@ -254,5 +267,6 @@ def exercise(request, monkeypatch, out, workspace_root):
                     shutil.copytree(sessions, out / "native-sessions-final", dirs_exist_ok=True)
         except Exception as error:
             report.update(result="failed", evidence_export_error=repr(error))
+        record_failure(out, "pi", report)
         (out / "report.json").write_text(json.dumps(report, indent=2, default=str))
     return report

@@ -11,6 +11,48 @@ from tests.support.native_isolation import IsolationUnavailable, audit_network, 
 pytestmark = pytest.mark.unit
 
 
+def test_failure_export_keeps_only_source_locations_and_scalar_process_facts(tmp_path):
+    output = tmp_path / "case" / "private"
+    output.mkdir(parents=True)
+    secret = "NEVER_EXPORT_PRIVATE_BUFFER"
+    facts = native_isolation.record_failure(
+        output,
+        "codex",
+        {
+            "result": "failed",
+            "provider_body": secret,
+            "controller": {
+                "error": f"AssertionError({secret})",
+                "traceback": (
+                    f'File "/private/{secret}/controller.py", line 386, in finish\n{secret}'
+                ),
+                "closing_worker": {
+                    "pid": 71,
+                    "alive": True,
+                    "birth_matches": True,
+                    "status": "zombie",
+                    "argv": secret,
+                },
+            },
+        },
+        stderr=secret.encode(),
+    )
+    encoded = (output.parent / "native-failure.json").read_text()
+    assert len(encoded.encode()) <= 2048 and secret not in encoded
+    assert json.loads(encoded) == facts
+    assert facts["frames"] == [{"file": "controller.py", "line": 386, "function": "finish"}]
+    assert facts["closing_worker"] == {
+        "pid": 71,
+        "alive": True,
+        "birth_matches": True,
+        "status": "zombie",
+    }
+    passed = tmp_path / "passed" / "private"
+    passed.mkdir(parents=True)
+    assert native_isolation.record_failure(passed, "codex", {"result": "passed"}) == {}
+    assert not (passed.parent / "native-failure.json").exists()
+
+
 def test_os_confinement_is_explicit_and_never_falls_back_to_unconfined():
     command = ["/python", "native.py"]
     mac = confinement_command("darwin", command, {"sandbox-exec": "/sandbox-exec"})
@@ -247,3 +289,38 @@ def test_sendmmsg_later_external_destination_refuses_even_after_partial_success(
     )
     with pytest.raises(IsolationUnavailable, match="non-loopback"):
         audit_network(trace)
+
+
+def test_family_fixture_never_exposes_partial_command_to_its_native_reader(tmp_path, monkeypatch):
+    import ast
+    import os
+    import time
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "native/opencode/family_controller.py"
+    module = ast.parse(source.read_text())
+    function = next(
+        node for node in module.body if isinstance(node, ast.FunctionDef) and node.name == "route"
+    )
+    namespace = {"Path": Path, "os": os, "time": time, "json": json, "out": tmp_path}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), namespace)
+    command = tmp_path / "command.json"
+    command.write_text(json.dumps({"phase": "initial"}))
+    (tmp_path / "routes.jsonl").write_text(json.dumps({"phase": "child"}) + "\n")
+    monkeypatch.setenv("TASK013_FAMILY_ROUTE", str(command))
+    observations = []
+
+    def interrupted_write(path, data, **kwargs):
+        # Observe at the actual truncate-before-write boundary that caused EOF.
+        with path.open("w") as stream:
+            observations.append(json.loads(command.read_text()))
+            return stream.write(data)
+
+    monkeypatch.setattr(Path, "write_text", interrupted_write)
+    namespace["route"]("child", "fixture-sid", ["root", "child"])
+    assert observations == [{"phase": "initial"}]
+    assert json.loads(command.read_text()) == {
+        "phase": "child",
+        "sid": "fixture-sid",
+        "hydrate": ["root", "child"],
+    }

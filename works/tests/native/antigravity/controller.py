@@ -698,6 +698,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 result="failed",
                 error_type=type(error).__name__,
                 error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
+                error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
             )
         finally:
             provider.release_first.set()

@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 import git_harness
-from tests.support.native_isolation import run_audited_client, verify_isolation
+from tests.support.native_isolation import record_failure, run_audited_client, verify_isolation
 from tests.support.offline_provider import Handler, Step, offline_provider
 from tests.support.provisioning import CLIENTS, NODE_VERSION, sha256
 from tests.support.workspace import Workspace
@@ -133,7 +133,15 @@ def _exercise(request, monkeypatch, scenario):
                 timeout=100,
             )
             if result.returncode:
-                pytest.fail(result.stdout.decode() + result.stderr.decode(), pytrace=False)
+                controller_path = out / "controller.json"
+                state = json.loads(controller_path.read_text()) if controller_path.is_file() else {}
+                facts = record_failure(
+                    out,
+                    "opencode-" + scenario,
+                    {"result": "failed", "controller": state, "controller_exit": result.returncode},
+                    result.stderr,
+                )
+                pytest.fail(json.dumps(facts), pytrace=False)
             report = json.loads((out / "controller.json").read_text())
             assert report["result"] == "passed" and not report["forced_tui"]
             if scenario in {"family", "send"}:

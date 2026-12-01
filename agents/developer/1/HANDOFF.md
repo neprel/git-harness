@@ -1,3 +1,26 @@
+# CURRENT TASK-018 actual first Native gate FAIL; targeted7-node source preflight
+
+Canonical2e42441d pushed after original9ace residual acceptance2e42441d.
+CI46748484335: Linux3all/mac3.11+3.12portablePASS, mac3.13queued; all4foundationPASS.
+Nativejob143004759334 ran11nodes once:4PASS7FAIL/0skip,6summaryexports. PASS actual
+allfivecycle57.63s/OCsend+cold/Agycheckpoint4Main. Preserve/no diagnosticreplay.
+Release46748483984 PRcorrectly skipsNative/artifactbuild; portablepending.
+
+probes/TASK-018/hosted-2e baseline/failurefacts/failed-nodes and diagnostic-source.md:
+7failed nodes only,5private containers planned; no newNative yet. Minimal bounded
+source/phase/exception/process facts in failurefinally, existingrunner shallow
+aggregate; no raw buffers/bodies/profiles. OCroute fixtureatomicpublication fix,
+realoldEOF/newPASS interleaving; othercausesunknown/notweakened.88controlsPASS,
+Ruffformat299/actionlint/18collectonly. Fullsourcecheck pending. Data-only image
+preparation recipe uses retainedbase456... with existinguv0.9.30 qualifiedlocal,
+currentwheel237d/111exactbytes/newprivatecombinedpinspath. Old50cachegonehistory
+preserved. Original exact source preflight +dataimage/provenance beforeexecution.
+
+No fullglobalcycle replay/automaticretry/newframework/model/pin/budget/runtimefix.
+Finalgenuinehostedgates stillrequired; whole018OPEN;016waits018;015done.
+Native manager/reviewerverified, samecurrentthread; no newagents/threads.
+Everycommit--onlyexactownedpaths; preserve ownerAGENTS/LICENSE and peerfiles.
+
 # CURRENT TASK-018 residual portable corrections await original source assessment
 
 Native source17dee8d6 preflight d189e08e, eventdelta0455af6b independently270c7996:

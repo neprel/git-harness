@@ -15,6 +15,7 @@ from pathlib import Path
 import git_harness
 from tests.support.native_isolation import (
     enable_loopback,
+    record_failure,
     run_audited_client,
     verify_audit,
     verify_isolation,
@@ -347,5 +348,6 @@ def exercise(request, monkeypatch, out, workspace_root):
             proxy_thread.join(2)
         report["proxy_requests"] = proxy_requests
         (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
-    assert report["result"] == "passed", json.dumps(report, indent=2)
+    facts = record_failure(out, "codex", report)
+    assert report["result"] == "passed", json.dumps(facts)
     return report

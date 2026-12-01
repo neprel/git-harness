@@ -17,6 +17,7 @@ import sys
 import tempfile
 import termios
 import time
+import traceback
 from dataclasses import asdict
 from pathlib import Path
 
@@ -761,7 +762,13 @@ class Scenario:
                 result="observation-complete", native_exit=0, parent_exit_seen_ns=time.time_ns()
             )
         except Exception as error:
-            self.report.update(result="failed", error=repr(error))
+            self.report.update(
+                result="failed",
+                error=repr(error),
+                error_type=type(error).__name__,
+                error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
+                error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
+            )
             raise
         finally:
             self.output.joinpath("release-main").touch()

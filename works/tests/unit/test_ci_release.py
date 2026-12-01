@@ -411,3 +411,74 @@ def test_report_cli_enforces_actual_branch_floor_at_boundary(
     report = json.loads(output.read_text())
     assert report["branch_coverage"] == covered / 100
     assert report["tests"] == 1 and report["failures"] == report["errors"] == report["skipped"] == 0
+
+
+def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_removed(
+    monkeypatch, tmp_path
+):
+    from types import SimpleNamespace
+
+    from scripts import run_native
+    from tests.support import acceptance, native_isolation
+
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    monkeypatch.setattr(run_native.tempfile, "gettempdir", lambda: str(tmp_path))
+    monkeypatch.setattr(acceptance, "acceptance_nodes", lambda client: ["fixture-node"])
+    roots = []
+
+    def pytest_main(arguments):
+        root = Path(arguments[arguments.index("--basetemp") + 1])
+        roots.append(root)
+        output = root / "case" / "private"
+        output.mkdir(parents=True)
+        native_isolation.record_failure(
+            output,
+            "codex",
+            {
+                "result": "failed",
+                "controller_exit": 1,
+                "controller": {"error_type": "AssertionError", "error_line": 386},
+            },
+        )
+        junit = Path(arguments[arguments.index("--junitxml") + 1])
+        junit.write_text(
+            '<testsuites><testsuite><testcase><failure message="PRIVATE" />'
+            "</testcase></testsuite></testsuites>"
+        )
+        return 1
+
+    monkeypatch.setitem(run_native.sys.modules, "pytest", SimpleNamespace(main=pytest_main))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "node": {"version": "fixture", "sha256": "0" * 64, "archive_sha256": "0" * 64},
+                "clients": {"codex": {"version": "fixture", "sha256": "0" * 64}},
+            }
+        )
+    )
+    output = tmp_path / "report.json"
+    assert (
+        run_native.main(
+            [
+                "--inside",
+                "--client",
+                "codex",
+                "--manifest",
+                str(manifest),
+                "--suite",
+                "acceptance",
+                "--report",
+                str(output),
+            ]
+        )
+        == 1
+    )
+    report = json.loads(output.read_text())
+    assert report["tests"] == report["failures"] == report["exit"] == 1
+    assert report["failure_facts"][0]["error_line"] == 386
+    assert "PRIVATE" not in output.read_text()
+    assert not roots[0].exists()

@@ -70,46 +70,54 @@ def main(argv=None):
             )
 
             junit = Path(tempfile.gettempdir()) / "native-junit.xml"
-            result = pytest.main(
-                [
-                    "-o",
-                    "addopts=",
-                    "-m",
-                    "native",
-                    "--strict-markers",
-                    "-q",
-                    "--junitxml",
-                    str(junit),
-                    "--native-manifest",
-                    str(args.manifest.resolve()),
-                    "--native-client",
-                    args.client,
-                    *nodes,
-                ]
-            )
-            if args.report:
-                from scripts.report_ci import summarize
+            with tempfile.TemporaryDirectory(prefix="native-tests-") as directory:
+                result = pytest.main(
+                    [
+                        "-o",
+                        "addopts=",
+                        "-m",
+                        "native",
+                        "--strict-markers",
+                        "-q",
+                        "--junitxml",
+                        str(junit),
+                        "--basetemp",
+                        directory,
+                        "--native-manifest",
+                        str(args.manifest.resolve()),
+                        "--native-client",
+                        args.client,
+                        *nodes,
+                    ]
+                )
+                if args.report:
+                    from scripts.report_ci import summarize
 
-                report = summarize(junit)
-                report.update(client=args.client, suite=args.suite, exit=int(result))
-                manifest = json.loads(args.manifest.read_text())
-                pin = manifest["clients"][args.client]
-                report["pin"] = {
-                    key: pin[key]
-                    for key in ("version", "sha256", "lock_sha256", "pin_sha256")
-                    if key in pin
-                }
-                if args.suite == "cycle":
-                    report["clients"] = {
-                        name: {key: record[key] for key in ("version", "sha256")}
-                        for name, record in manifest["clients"].items()
+                    report = summarize(junit)
+                    paths = list(Path(directory).glob("*/native-failure.json"))
+                    if len(paths) > 11 or any(path.stat().st_size > 2048 for path in paths):
+                        raise ValueError("native failure summaries exceed the finite case bounds")
+                    report["failure_facts"] = [json.loads(path.read_text()) for path in paths]
+                    report.update(client=args.client, suite=args.suite, exit=int(result))
+                    manifest = json.loads(args.manifest.read_text())
+                    pin = manifest["clients"][args.client]
+                    report["pin"] = {
+                        key: pin[key]
+                        for key in ("version", "sha256", "lock_sha256", "pin_sha256")
+                        if key in pin
                     }
-                report["node"] = {
-                    key: manifest["node"][key] for key in ("version", "sha256", "archive_sha256")
-                }
-                args.report.parent.mkdir(parents=True, exist_ok=True)
-                args.report.write_text(json.dumps(report, indent=2) + "\n")
-            return result
+                    if args.suite == "cycle":
+                        report["clients"] = {
+                            name: {key: record[key] for key in ("version", "sha256")}
+                            for name, record in manifest["clients"].items()
+                        }
+                    report["node"] = {
+                        key: manifest["node"][key]
+                        for key in ("version", "sha256", "archive_sha256")
+                    }
+                    args.report.parent.mkdir(parents=True, exist_ok=True)
+                    args.report.write_text(json.dumps(report, indent=2) + "\n")
+                return result
         tools = {
             name: path
             for name in ("sandbox-exec", "unshare", "sudo")

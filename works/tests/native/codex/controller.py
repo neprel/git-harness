@@ -383,7 +383,19 @@ class View:
         )
         assert self.state["exit"] == expected, self.state
         assert process_alive(self.owner.process) is False and process_alive(self.tui) is False
-        assert self.timer is None or process_alive(self.timer) is False
+        timer_alive = process_alive(self.timer) if self.timer is not None else False
+        if timer_alive is not False:
+            worker = {"pid": self.timer.pid, "alive": timer_alive, "birth_matches": None}
+            try:
+                observed = psutil.Process(self.timer.pid)
+                worker.update(
+                    birth_matches=observed.create_time() == self.timer.created_at,
+                    status=observed.status(),
+                )
+            except psutil.Error:
+                pass
+            report["closing_worker"] = worker
+        assert timer_alive is False
         assert not Path(self.native.endpoints["socket"]).is_symlink()
         assert not self.endpoint.physical.exists()
         assert not Path(self.native.endpoints["socket"]).parent.exists()

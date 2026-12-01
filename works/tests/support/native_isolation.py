@@ -16,6 +16,54 @@ class IsolationUnavailable(RuntimeError):
     pass
 
 
+def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -> dict:
+    """Persist only bounded source locations and scalar failure facts, never buffers."""
+    if report.get("result") == "passed":
+        return {}
+    state = report.get("controller", {})
+    if not isinstance(state, dict):
+        state = {}
+    error = state.get("error_type") or state.get("error") or report.get("error", "unknown")
+    kind = re.match(r"[A-Za-z_][A-Za-z_0-9]{0,63}", str(error))
+    trace = str(state.get("traceback") or report.get("traceback", ""))[-65536:]
+    trace += stderr[-65536:].decode(errors="replace")
+    frames = re.findall(r'File "([^"\n]+)", line (\d+), in ([\w<>]+)', trace)[-4:]
+    facts = {
+        "case": case,
+        "error_type": kind.group() if kind else "unknown",
+        "frames": [
+            {"file": Path(path).name[:80], "line": int(line), "function": name[:80]}
+            for path, line, name in frames
+        ],
+    }
+    for key in ("stage", "error_line", "controller_exit", "audited_exit"):
+        value = state.get(key, report.get(key))
+        if (
+            isinstance(value, (int, bool))
+            or value is None
+            or (key == "stage" and re.fullmatch(r"[A-Za-z_ -]{1,64}", str(value)))
+        ):
+            facts[key] = value
+    source_file = state.get("error_file", report.get("error_file"))
+    if isinstance(source_file, str) and re.fullmatch(
+        r"[A-Za-z_][A-Za-z_0-9]{0,75}\.py", source_file
+    ):
+        facts["error_file"] = source_file
+    worker = state.get("closing_worker", {})
+    facts["closing_worker"] = {
+        key: value
+        for key, value in worker.items()
+        if key in {"pid", "birth_matches", "alive"}
+        and (isinstance(value, (int, bool)) or value is None)
+    }
+    if worker.get("status") in {"running", "sleeping", "zombie", "dead", "stopped"}:
+        facts["closing_worker"]["status"] = worker["status"]
+    encoded = json.dumps(facts, separators=(",", ":"))
+    assert len(encoded.encode()) <= 2048
+    (output.parent / "native-failure.json").write_text(encoded + "\n")
+    return facts
+
+
 def confinement_command(
     platform: str, command: list[str], tools: dict[str, str], *, linux_sudo=False
 ) -> list[str]:

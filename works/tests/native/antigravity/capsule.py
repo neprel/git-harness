@@ -9,7 +9,12 @@ import tempfile
 from pathlib import Path
 
 import git_harness
-from tests.support.native_isolation import enable_loopback, run_audited_client, verify_isolation
+from tests.support.native_isolation import (
+    enable_loopback,
+    record_failure,
+    run_audited_client,
+    verify_isolation,
+)
 
 
 def digest(path):
@@ -84,5 +89,8 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
         report["result"] = (
             "passed" if result.returncode == 0 and state.get("result") == "passed" else "failed"
         )
+    report["failure_facts"] = record_failure(
+        out, "antigravity-delivery" if delivery_only else "antigravity-checkpoint", report
+    )
     (out / "report.json").write_text(json.dumps(report, indent=2))
     return report

@@ -1,0 +1,97 @@
+{
+  "conclusion": "failure",
+  "headSha": "7ad1939c56b21daa45ad7b06eee43c7d0371ea9f",
+  "jobs": [
+    {
+      "databaseId": 142988929581,
+      "name": "Required native acceptance pi",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988930293,
+      "name": "Required native acceptance opencode",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988930353,
+      "name": "Required native acceptance claude",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988930395,
+      "name": "Required native acceptance codex",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988930542,
+      "name": "native-foundation / Native foundation opencode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988930835,
+      "name": "native-foundation / Native foundation codex",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988930938,
+      "name": "portable / workflow-lint",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988930955,
+      "name": "native-foundation / Native foundation pi",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988931062,
+      "name": "native-foundation / Native foundation claude",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988931161,
+      "name": "portable / macos-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988931196,
+      "name": "portable / ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988931310,
+      "name": "portable / ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988931322,
+      "name": "portable / macos-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988931571,
+      "name": "portable / ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988931688,
+      "name": "portable / macos-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "cancelled"
+    }
+  ],
+  "status": "completed"
+}
