@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestcontextloss0ec63653 sourceaccepted:planner-media-findings.md.112focused
+PASS0.83s; assistantonlycontextcounter2 withallnative/portableimages retained.
+Independentold6a/new0ec NativeDB/events/cursor/readlosses identical. Existing
+WriteHistoryResult/commonCLI source-projectionomission output propagatescounter.
+Docsnarrowtesteddefault/no universalunsupported/rolebridge/serializerchange.
+NewQApackage/meaningfulactualimagecontext-newturn pending; Native0review/noedits.
+
 LatestimageQAab483 verified518inputs/dc3ee/exact109package+hash/3098MacLinux/
 29dist/QAabsence.98ad4cdc runtimeomission qualified:16raw570inputs295260audit/
 absence11.037601s(actualraw;report11.037501typo), candidate3images decodedexact;

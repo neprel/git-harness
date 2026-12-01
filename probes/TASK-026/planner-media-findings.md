@@ -133,3 +133,23 @@ image/write/history/tool tests PASS6.06s; changed-source Ruff and format PASS.
 No new Native run or revised fixture/oracle accompanies this source change.
 Full installed QA/package and independent source assessment precede a fresh
 supported-image continuation case.
+
+
+## Independent scoped-loss source acceptance — reviewer/1, 2026-12-01
+
+0ec63653 accepted narrowly.112 image/tool/history/writer checks independently
+PASS0.83s. Existing writer returns these projection losses through WriteHistoryResult;
+common sync output already labels source/projection omissions and transformations.
+Counter applies only to assistant message images, count2 verified in mixed-role/
+linked-error regression; original source/canonical data and native media20 remain.
+Independent old6a/new0ec serialization experiment confirms exact NativeDB bytes,
+read events/cursor/read losses unchanged; only receiving-context counter2 added.
+No role bridge, replacement image, extra conversation event, serializer forcing,
+common interface/cursor/capability change or universalunsupported claim.
+Docs explicitly distinguish retained storage from tested-default model-context
+omission and keep separately verified exact user/tool images. This implements
+existing approved loss semantics under81f202dd/managerddd359d9, not a waiver or
+new owner decision. No fullsuite replay needed for this counter/docs-only delta;
+prior isolated3098full remains4977ee30, new package/runtime evidence separate.
+No revised Native continuation/wholeTASK026 acceptance from this sourcecheck.
+ReviewerNative0/product-owner-peer files untouched.

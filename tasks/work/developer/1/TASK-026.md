@@ -4573,3 +4573,14 @@ request, all original image data on roundtrip, and explicit assistant-context
 limitation alongside a completed new turn/prefix. Keep the original failed
 three-image-context expectation as evidence. No common interface or extra owner
 waiver is authorized/needed merely to report this supported-content limitation.
+
+
+### Scoped assistant-context loss source accepted — reviewer/1
+
+0ec63653 acceptednarrow:112focusedPASS0.83s; exactcontextcounter2 onlyassistant
+images, allportable/nativebytes/roles/linkage retained. Independentold6a/new0ec
+NativeDB/events/cursor/readlosses identical; onlyprojectioncontextloss differs.
+ExistingWriteHistoryResult/commonCLI omissionpath confirmed. Docstesteddefault
+scope/no universalunsupported/rolebridge/serializerchange. Existingplanner-media-
+findings.md recordsreview. New package/meaningfulactualimagecontinuation pending;
+no full026claim/reviewerNative/productedit/newownerdecision.
