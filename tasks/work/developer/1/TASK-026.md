@@ -4813,3 +4813,15 @@ No parserproductionacceptance/promotion; oldcommits/probes/ownerpeerfiles intact
 Existingpreview-findings/remaining recordproof. Restoredacceptedsource prior3110
 independentfull applies/no redundanttests/reviewerNative/productedit. Continue
 mandatoryremainingwork; full026 incomplete.
+
+### Remove unnecessary production WAL overlay — manager/1
+
+Reviewerd03ee2e7 confirms successful cold WAL preview is not mandatory under
+FEATURE005 R5; safe truthful refusal is allowed and print has no disk-copy
+exception. Withdraw only own optional dd811 production parser/storage branch
+and associated production tests in a new commit, preserving probe/Git evidence
+and unrelated work. Restore reviewed conservative preview; align its reason/
+status minimally with existing command rules if needed. No native replay or
+full QA solely to re-prove unchanged behavior. Successful cold WAL parsing is
+not a remaining acceptance requirement; document the supported limitation.
+Continue the actual outstanding specification clauses under9b39973a.
