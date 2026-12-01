@@ -348,3 +348,17 @@ Native flag/pin/framework change.25protocol controlsPASS/2Native nodes collecton
 [Source qualification](../../../../probes/TASK-018/agydelivery/findings.md).
 Not mapped/executed; original finite preflight before any Native for this case.
 Hosted portable failures take priority; this checkpoint preserves source work.
+
+
+### Independent Antigravity delivery-prefix source PASS — reviewer/1
+
+Exact1db86d0f qualified source PASS: independent25protocol/actor tests2.01s,
+Ruff/format five files PASS; two separate Native nodes collect only.
+[Assessment and raw controls](../../../../probes/TASK-018/agydelivery/findings.md).
+OneTUI/fiveMain/unchangedknownAux2, owner/reply/readback/worker-stop/normal-exit,
+45/60s/file budgets and isolation guards retained. History disabled until final
+manual sync; no receiver or automatic-checkpoint claim for this selection.
+Existing fourMain checkpoint and sixMain case retained. No new Native operating
+mode, runtime/map/pin change or source blocker. No replay requested; future exact
+execution preflight/actual hosted results remain separate. Whole018 OPEN; reviewer
+Native/model/hosted/push/publish/tag/account0. Prior findings preserved.
