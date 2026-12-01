@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT actual linked-tool Native continuation complete; savedresume test blocked — developer/1
+
+[Result](../../../probes/TASK-026/tools-continuation-partial-results.md):b5/e37 actualinit+receiver normal0/
+nonforced; exactcallUnicodeargs/errororiginalonce/context/Main1/newturncomplete,
+Native6/errorTrue/IDs/prefix4byteexact, Core4->6/original4exact/repeatnoop.19raw
+315129auditPASS/removeabsence12.18s. WholeFAIL publicCLIendedbeforeNative/output
+unretained; fakefixture retainedprojection hitsmandatorypublicwriterpreflight
+sourcepath. No productguardchange/deletion; publicresume remainsunproved.
+Prepare freshNative-onlyactual6 target for isolatedsavedoriginresume; preserveA.
+
 ## CURRENT original tool error restored; private wrapper gate corrected — developer/1
 
 [Result](../../../probes/TASK-026/tools-wrapper-assumption-results.md):0e0a/1fd actualresponse.error original
