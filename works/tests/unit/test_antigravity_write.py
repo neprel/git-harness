@@ -397,3 +397,65 @@ def test_owner_bearing_read_requires_original_runtime_proof_before_receipt(desti
     owner = RuntimeOwner("", ProcessIdentity(123456, 1.0), "lost owner proof")
     with pytest.raises(HistoryConflict, match="original owner"):
         storage.read(ReadHistoryRequest(replace(session, owner=owner), 2))
+
+
+def test_core_imports_linked_error_tool_projection_and_reuses_without_duplicate_native_history(
+    destination,
+):
+    from git_harness.history import SourceIdentity, ToolCallContent, ToolResultContent
+
+    request, profile, _ = destination
+    source = HistoryHarness("source", profile.parent / "portable-source")
+    values = list(events())
+    for index, kind, content in [
+        (2, EventKind.TOOL_CALL, ToolCallContent("call-A", "read", {"path": "λ/世界"})),
+        (
+            3,
+            EventKind.TOOL_RESULT,
+            ToolResultContent("call-A", "controlled failure", is_error=True),
+        ),
+    ]:
+        provenance = Provenance("source", "original", index)
+        values.append(PortableEvent(canonical_event_id(provenance), provenance, kind, content))
+    source.create("original", values)
+    target = runtime.selected(request.launch_directory, request.environment)
+    prior = source.read_history(
+        ReadHistoryRequest(NativeSession("source", "original", request.launch_directory), 2)
+    )
+    store = HistoryStore(target)
+    with store.writer(create=True) as writer:
+        writer.checkpoint(
+            SourceIdentity("source", "original"),
+            prior.events,
+            prior.cursor,
+            initialize_source=True,
+        )
+    before = store.snapshot().events
+    registry = {"source": source, "antigravity": Adapter()}
+    result = synchronize(
+        store, registry, request.environment, SyncRequest(2, harness="antigravity")
+    )
+    assert result.target_session_id != OLD
+    assert store.snapshot().events == before
+    assert any(
+        x.reason == "antigravity.tool_role_normalized" and x.count == 2
+        for x in result.projection_losses
+    )
+    entry = store.snapshot().sessions[SourceIdentity("antigravity", result.target_session_id).key]
+    native_session = NativeSession(
+        "antigravity",
+        result.target_session_id,
+        request.launch_directory,
+        history_context=entry.history_context,
+    )
+    read = storage.read(ReadHistoryRequest(native_session, 2))
+    assert [e.content for e in read.events] == [e.content for e in before]
+    assert read.events[-1].content.is_error
+    files = sorted((profile / "conversations").glob("*.db"))
+    index = store.index_path.read_bytes()
+    reused = synchronize(
+        store, registry, request.environment, SyncRequest(2, harness="antigravity")
+    )
+    assert reused.target_session_id == result.target_session_id and reused.direction == "reuse"
+    assert store.index_path.read_bytes() == index
+    assert sorted((profile / "conversations").glob("*.db")) == files

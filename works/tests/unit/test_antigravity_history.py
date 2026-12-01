@@ -184,7 +184,7 @@ def test_unverified_storage_identity_schema_or_envelope_is_conflict(sql, args):
 def test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening():
     raw = edited(
         candidate(),
-        "UPDATE steps SET step_type=132,step_payload=? WHERE idx=1",
+        "UPDATE steps SET step_type=999,step_payload=? WHERE idx=1",
         (b"PRIVATE_UNSUPPORTED_BYTES",),
     )
     snapshot = history.decode(raw, SID)
@@ -267,7 +267,7 @@ def test_external_input_ambiguous_wrong_wire_or_invalid_utf8_is_conflict(system)
         history.decode(external_input(system), SID)
 
 
-@pytest.mark.parametrize("old_version", [1, 2])
+@pytest.mark.parametrize("old_version", [1, 2, 3])
 def test_external_input_append_cursor_and_old_omission_cursor_refusal(old_version):
     from dataclasses import replace
 
@@ -304,7 +304,7 @@ def test_invalid_database_is_conflict_not_absent_history():
         history.decode(b"not-a-database", SID)
 
 
-def test_writer_reports_images_tools_and_timestamps_without_mutating_portable_source():
+def test_writer_preserves_tools_and_reports_image_timestamp_losses_without_source_mutation():
     from dataclasses import replace
 
     from git_harness.history import Image, ToolCallContent, ToolResultContent
@@ -335,7 +335,12 @@ def test_writer_reports_images_tools_and_timestamps_without_mutating_portable_so
     counts = {x.reason: x.count for x in losses}
     assert counts["antigravity.omitted_images"] == 1
     assert counts["antigravity.omitted_timestamp"] == 1
-    assert counts["antigravity.unsupported_event"] == 2
+    assert "antigravity.unsupported_event" not in counts
+    assert [value.kind for value in history.decode(data, SID).events] == [
+        EventKind.MESSAGE,
+        EventKind.TOOL_CALL,
+        EventKind.TOOL_RESULT,
+    ]
     assert history.decode(data, SID).events[0].content == MessageContent("user")
     assert user.content.images and user.timestamp == TIME
 

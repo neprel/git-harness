@@ -14,12 +14,17 @@ def inspect(path):
     raw = path.read_bytes()
     assert hashlib.sha256(raw).hexdigest() == PIN
     wanted = {
-        "Step": {5, 20, 140},
+        "Step": {5, 14, 20, 28, 47, 127, 140},
         "CortexStepMetadata": {4},
         "CortexStepPlannerResponse": {1, 6, 7},
         "ChatToolCall": {1, 2, 3, 4, 5, 6, 7},
         "CortexStepGeneric": {1, 2},
         "GenericStepResult": {1, 2, 4, 10, 11},
+        "CortexStepRunCommand": {4, 5, 21, 26},
+        "RunCommandOutput": {1, 2, 3},
+        "CortexStepViewFile": {4, 9},
+        "CortexStepShellExec": {3, 4},
+        "CortexStepMcpTool": {2, 3, 8},
     }
     result = []
     for name, numbers in wanted.items():
@@ -52,6 +57,10 @@ def inspect(path):
     for name, value in [
         ("CortexStepType", 15),
         ("CortexStepType", 132),
+        ("CortexStepType", 8),
+        ("CortexStepType", 21),
+        ("CortexStepType", 38),
+        ("CortexStepType", 112),
         ("CortexStepStatus", 3),
         ("CortexStepStatus", 7),
     ]:
@@ -73,7 +82,7 @@ def inspect(path):
         "artifact_sha256": PIN,
         "native_executions": 0,
         "descriptors": result,
-        "generic_tool_shape_only": True,
+        "tool_shapes_only": True,
         "native_import_runtime_verified": False,
     }
 

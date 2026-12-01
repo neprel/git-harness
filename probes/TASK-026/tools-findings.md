@@ -1,0 +1,51 @@
+# Linked tool projection and native candidate source — developer/1
+
+Approved FEATURE-012 R4/R5 + FEATURE-005 R3/R4; adapted applicable MIT
+session-migrate fefb719088dc0157b16f071065daa30434a0b980 builder282..378 and
+reader1087..1330. Required notice remains in history.py/THIRD_PARTY_NOTICES.
+Current1.5.20 descriptor proof expanded with inspect_tool_schema.py/data-only
+artifact pin: planner15/field20 repeatedcall7, ChatToolCall1ID/2name/3JSON;
+resultmetadata4; generic132/payload140/result2/text1; view8/14, run21/28,
+MCP38/47, shell112/127 and exact output fields; DONE3/ERROR7. No native code copy,
+new dependency/module/public method or tool privilege emulation.
+
+Reader preserves text plus linked tool calls, object JSON arguments, result text,
+error flag, native ordering and stable blockprovenance. Results match explicit
+call identity/arguments from metadata or MCP payload; never FIFO. Conflicting
+known identities, duplicates, invalid JSON and argument changes refuse. Optional
+metadata copies need not be byte-identical; known tool identity must agree when
+both exist. Standalone full result-side identity reconstructs a linked pair with
+an explicit counter. Unlinked internal/context steps are explicit loss and cannot
+adopt a pending call. Unknown/private/signature/media fields remain omitted with
+content-free counters; no URI fetch/private reasoning flattening.
+
+A planner row containing unresolved calls is not checkpointed (nor its text or
+completed sibling results) until all pairs are complete. Thus incomplete/native
+mutable suffix cannot split portable tool linkage. New cursorformatv4 rejects old
+text-only v3 rather than silently omit newly representable events; v1/v2 remain
+rejected. Native raw bytes/prefix remain authoritative. Auxiliary first-read
+losses are not repeated for a cursor at record0.
+
+Writer emits planner calls and native generic result rows, including metadata4
+replay linkage and terminal error7, exact IDs/name/arguments/text. It refuses
+incomplete/orphan pairs and same-source ID reuse. Valid same-ID calls in different
+portable source scopes get deterministic unique native IDs and explicit rename
+loss; linked result follows that mapping. Optional unspecified portable tool roles
+normalize to Native assistant/tool with explicit loss. No portable event mutates;
+source model/executor state remains absent. Image/timestamp omissions still count;
+image/compatiblecompaction work remains, so this is not full R4 acceptance.
+
+149 focused checks PASS plus Ruff. New manual pin-shape fixtures cover multi-call
+rows/out-of-order results/error7/blockIDs, pending-pair cursor hold, malformed/
+nonfinite/duplicateJSON and bool-v-number arguments, metadata conflict/optional
+copies, built-in/MCP fields, truncated output loss, orphan reconstruction, raw
+prefix rewrite, writer linkage/incomplete refusal/cross-source ID collisions.
+Actual Core/adapter/SQLite import/readback/reuse with linked error tool + role
+normalization also passes, preserving canonical bytes and avoiding duplicate
+Native publication. These are portable checks, NOT current Native continuation.
+
+Full portable/Linux/package and independent source review precede a bounded
+new receiving native tool-context turn. Reuse actual Core import/current receiving
+model mechanisms; no initializer model prompt or inferred saved-origin authority,
+no sender inference, no universal lossless tool or capability claim. Directworker
+exit d2b42eff accepted0cbdb953 remains separate; no-worker Stop mode awaitsowner.

@@ -1,9 +1,9 @@
-"""Private SQLite/protobuf text codec candidate; not native resume support.
+"""SQLite/protobuf projection; linked-tool additions require native continuation proof.
 
 Adapted from session-migrate formats/antigravity.py, revision
 fefb719088dc0157b16f071065daa30434a0b980, copyright(c)2026 xhluca, MIT;
 see THIRD_PARTY_NOTICES.md. Changes: captured 1.5.20 column layout, typed
-portable messages, exact row-prefix cursors, explicit omissions and bytes-only
+portable messages/linked tool pairs, complete-prefix cursors, explicit omissions and bytes-only
 candidate construction. Installation, native selection and writer authority are
 deliberately outside this codec and remain unverified/unsupported.
 """
@@ -18,6 +18,7 @@ from datetime import datetime
 from pathlib import Path
 from uuid import UUID
 
+from ...errors import GitHarnessError
 from ...history import (
     EventKind,
     HistoryConflict,
@@ -27,15 +28,17 @@ from ...history import (
     PortableEvent,
     Provenance,
     Role,
+    ToolCallContent,
+    ToolResultContent,
     canonical_event_id,
     encode_event,
 )
 from .wire import bytes_field, fields, integer_field, one, text_field
 
 VERSION = "1.5.20"
-# v1 omitted external input101; v2 also emitted hidden runtime-system notes as
-# USER. Reject those projection cursors rather than retain the old interpretation.
-FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v3"
+# v1/v2 had external/system text defects; v3 omitted tool pairs. A new complete-
+# pair projection must reject those cursors rather than silently skip their tools.
+FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v4"
 MAX_DATABASE = 256 * 1024 * 1024
 MAX_STEPS = 100_000
 
@@ -145,6 +148,229 @@ def _external_text(payload, losses):
     return text
 
 
+def _text(items, number, *, required=True):
+    value = one(items, number, 2, required=required)
+    try:
+        return value.decode("utf-8") if value is not None else None
+    except UnicodeError as error:
+        raise HistoryConflict("Antigravity tool text is invalid") from error
+
+
+def _tool_call(raw):
+    value = fields(raw)
+    identity, name = _text(value, 1), _text(value, 2)
+
+    def pairs(items):
+        result = {}
+        for key, item in items:
+            if key in result:
+                raise ValueError
+            result[key] = item
+        return result
+
+    def constant(_):
+        raise ValueError
+
+    try:
+        argument_text = _text(value, 3, required=False)
+        if not argument_text and any(one(value, n, 2, required=False) for n in (4, 5)):
+            raise ValueError
+        arguments = json.loads(
+            argument_text or "{}",
+            object_pairs_hook=pairs,
+            parse_constant=constant,
+        )
+        if not identity or not name or not isinstance(arguments, dict):
+            raise ValueError
+        json.dumps(arguments, sort_keys=True, ensure_ascii=False, allow_nan=False)
+        content = ToolCallContent(identity, name, arguments)
+    except (ValueError, TypeError, RecursionError, GitHarnessError) as error:
+        raise HistoryConflict("Antigravity tool call is invalid") from error
+    return content, sum(number not in (1, 2, 3) for number, _, _ in value)
+
+
+def _same_call(left, right):
+    return (
+        left.call_id == right.call_id
+        and left.name == right.name
+        and json.dumps(left.arguments, sort_keys=True, ensure_ascii=False, allow_nan=False)
+        == json.dumps(right.arguments, sort_keys=True, ensure_ascii=False, allow_nan=False)
+    )
+
+
+def _event(trajectory, native_id, index, kind, content, role, block=None):
+    provenance = Provenance("antigravity", native_id, index, f"{trajectory}:{index}", block)
+    event = PortableEvent(canonical_event_id(provenance), provenance, kind, content, role)
+    encode_event(event)
+    return event
+
+
+def _tool_output(step_type, payload, losses):
+    if step_type == 132:
+        result = fields(one(payload, 2, 2))
+        losses["antigravity.omitted_tool_fields"] += sum(n != 1 for n, _, _ in result)
+        losses["antigravity.omitted_tool_fields"] += sum(n not in (1, 2) for n, _, _ in payload)
+        return _text(result, 1, required=False) or ""
+    if step_type == 38:
+        losses["antigravity.omitted_tool_fields"] += sum(n not in (2, 3) for n, _, _ in payload)
+        return _text(payload, 3, required=False) or ""
+    if step_type == 8:
+        content = _text(payload, 4, required=False)
+        selected = 4 if content is not None else 9
+        losses["antigravity.omitted_tool_fields"] += sum(n != selected for n, _, _ in payload)
+        return content if content is not None else (_text(payload, 9, required=False) or "")
+    if step_type == 21:
+        for number in (21, 26):
+            raw = one(payload, number, 2, required=False)
+            if raw is not None:
+                output = fields(raw)
+                full = _text(output, 1, required=False)
+                if full is None:
+                    full = _text(output, 2, required=False)
+                    if full is not None:
+                        losses["antigravity.truncated_tool_result"] += 1
+                losses["antigravity.omitted_tool_fields"] += sum(n != number for n, _, _ in payload)
+                losses["antigravity.omitted_tool_fields"] += sum(
+                    n not in (1, 2) for n, _, _ in output
+                )
+                return full or ""
+        numbers = (4, 5)
+    else:  # source-verified shell_exec output and error_message
+        numbers = (3, 4)
+    values = [_text(payload, n, required=False) for n in numbers]
+    losses["antigravity.omitted_tool_fields"] += sum(n not in numbers for n, _, _ in payload)
+    if all(v is not None for v in values):
+        losses["antigravity.tool_output_channels_encoded"] += 1
+        return json.dumps(
+            dict(
+                zip(
+                    ("stdout", "stderr") if step_type == 21 else ("output", "error_message"),
+                    values,
+                    strict=True,
+                )
+            ),
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+    return next((v for v in values if v is not None), "")
+
+
+def _project_rows(rows, native_id, trajectory):
+    """Adapt MIT projection using exact current metadata IDs, not FIFO guesses.
+
+    A planner row and all its completed results form one checkpointable prefix.
+    Native raw rows remain cursor authority; block identities keep multi-call rows distinct.
+    """
+    pending, seen, projected = {}, set(), []
+    payload_fields = {14: 19, 15: 20, 101: 114, 132: 140, 8: 14, 21: 28, 38: 47, 112: 127}
+    for index, row in enumerate(rows):
+        events, losses = [], Counter()
+        projected.append((events, losses))
+        losses["antigravity.omitted_native_metadata"] += sum(v is not None for v in row[4:9])
+        if row[1] not in payload_fields:
+            losses["antigravity.unsupported_step"] += 1
+            continue
+        outer = fields(row[9])
+        if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
+            raise HistoryConflict("Antigravity row and protobuf envelope disagree")
+        payload = fields(one(outer, payload_fields[row[1]], 2))
+        if row[1] in (14, 15, 101):
+            if row[1] == 101:
+                raw_text = _external_text(payload, losses)
+            else:
+                allowed = 2 if row[1] == 14 else 1
+                raw_text = one(payload, allowed, 2, required=False)
+                losses["antigravity.omitted_message_fields"] += sum(
+                    n not in ((1, 7) if row[1] == 15 else (2,)) for n, _, _ in payload
+                )
+            if raw_text is not None:
+                try:
+                    text = raw_text.decode("utf-8")
+                except UnicodeError as error:
+                    raise HistoryConflict("Antigravity message text is invalid") from error
+                events.append(
+                    _event(
+                        trajectory,
+                        native_id,
+                        index,
+                        EventKind.MESSAGE,
+                        MessageContent(text),
+                        Role.ASSISTANT if row[1] == 15 else Role.USER,
+                    )
+                )
+            elif not losses["antigravity.omitted_runtime_system_message"] and not (
+                row[1] == 15 and any(n == 7 for n, _, _ in payload)
+            ):
+                losses["antigravity.missing_message_text"] += 1
+            if row[1] == 15:
+                if any(n == 7 and k != 2 for n, k, _ in payload):
+                    raise HistoryConflict("Antigravity planner tool encoding is invalid")
+                for block, raw in enumerate(v for n, k, v in payload if (n, k) == (7, 2)):
+                    call, omitted = _tool_call(raw)
+                    if call.call_id in seen:
+                        raise HistoryConflict("Antigravity tool call identity is repeated")
+                    seen.add(call.call_id)
+                    pending[call.call_id] = (index, call)
+                    losses["antigravity.omitted_tool_fields"] += omitted
+                    events.append(
+                        _event(
+                            trajectory,
+                            native_id,
+                            index,
+                            EventKind.TOOL_CALL,
+                            call,
+                            Role.ASSISTANT,
+                            block,
+                        )
+                    )
+            continue
+        metadata = one(outer, 5, 2, required=False)
+        native_call = one(fields(metadata), 4, 2, required=False) if metadata is not None else None
+        column_call = one(fields(row[4]), 4, 2, required=False) if row[4] is not None else None
+        if (
+            native_call is not None
+            and column_call is not None
+            and not _same_call(_tool_call(native_call)[0], _tool_call(column_call)[0])
+        ):
+            raise HistoryConflict("Antigravity tool metadata columns disagree")
+        native_call = column_call if column_call is not None else native_call
+        mcp_call = one(payload, 2, 2, required=False) if row[1] == 38 else None
+        if native_call is None and mcp_call is None:
+            # Internal context steps can have no tool identity. Never guess a pending call.
+            losses["antigravity.unlinked_tool_step"] += 1
+            continue
+        call, omitted = _tool_call(native_call if native_call is not None else mcp_call)
+        if (
+            native_call is not None
+            and mcp_call is not None
+            and not _same_call(_tool_call(mcp_call)[0], call)
+        ):
+            raise HistoryConflict("Antigravity tool result identities disagree")
+        planned = pending.pop(call.call_id, None)
+        if planned is not None:
+            if not _same_call(planned[1], call):
+                raise HistoryConflict("Antigravity completed tool differs from its call")
+            block = None
+        elif call.call_id in seen:
+            raise HistoryConflict("Antigravity tool result identity is repeated")
+        else:
+            seen.add(call.call_id)
+            losses["antigravity.reconstructed_tool_call"] += 1
+            events.append(
+                _event(trajectory, native_id, index, EventKind.TOOL_CALL, call, Role.ASSISTANT, 0)
+            )
+            block = 1
+        losses["antigravity.omitted_tool_fields"] += omitted
+        content = ToolResultContent(
+            call.call_id, _tool_output(row[1], payload, losses), is_error=row[2] == 7
+        )
+        events.append(
+            _event(trajectory, native_id, index, EventKind.TOOL_RESULT, content, Role.TOOL, block)
+        )
+    end = min((index for index, _ in pending.values()), default=len(rows))
+    return projected, end
+
+
 def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> Snapshot:
     """Decode a complete immutable SQLite backup; never open a native profile.
 
@@ -197,9 +423,10 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
             raise HistoryConflict("Antigravity linked trajectory or step encoding is unsupported")
         if any(value is not None and not isinstance(value, bytes) for value in row[4:10]):
             raise HistoryConflict("Antigravity native blob storage is invalid")
-        if row[2] != 3:
+        if row[2] not in (3, 7):
             end = index
             break  # Do not checkpoint a mutable/incomplete step or anything after it.
+    projected, end = _project_rows(rows[:end], native_id, trajectory_id)
     start = 0
     if cursor is not None:
         if (
@@ -217,53 +444,11 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
             raise HistoryConflict("Antigravity native prefix changed")
         start = cursor.record_count
     events, losses = [], Counter()
-    if start == 0:
+    if cursor is None:
         losses["antigravity.omitted_auxiliary_records"] += auxiliary_records
-    for index, row in enumerate(rows[:end]):
-        if index >= start:
-            losses["antigravity.omitted_native_metadata"] += sum(
-                value is not None for value in row[4:9]
-            )
-        if row[1] not in (14, 15, 101):
-            if index >= start:
-                losses["antigravity.unsupported_step"] += 1
-            continue
-        outer = fields(row[9])
-        if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
-            raise HistoryConflict("Antigravity row and protobuf envelope disagree")
-        payload = fields(one(outer, {14: 19, 15: 20, 101: 114}[row[1]], 2))
-        # Validate all completed known records, including the checkpointed prefix.
-        message_losses = Counter()
-        if row[1] == 101:
-            raw_text = _external_text(payload, message_losses)
-        else:
-            allowed = 2 if row[1] == 14 else 1
-            raw_text = one(payload, allowed, 2, required=False)
-            message_losses["antigravity.omitted_message_fields"] += sum(
-                number != allowed for number, _, _ in payload
-            )
-        if index < start:
-            continue
-        # Unknown message fields are counted, never flattened into portable text.
-        losses.update(message_losses)
-        if raw_text is None:
-            if not message_losses["antigravity.omitted_runtime_system_message"]:
-                losses["antigravity.missing_message_text"] += 1
-            continue
-        try:
-            text = raw_text.decode("utf-8")
-        except UnicodeError as error:
-            raise HistoryConflict("Antigravity message text is invalid") from error
-        provenance = Provenance("antigravity", native_id, index, f"{trajectory_id}:{index}")
-        event = PortableEvent(
-            canonical_event_id(provenance),
-            provenance,
-            EventKind.MESSAGE,
-            MessageContent(text),
-            Role.ASSISTANT if row[1] == 15 else Role.USER,
-        )
-        encode_event(event)
-        events.append(event)
+    for additions, omitted in projected[start:end]:
+        events.extend(additions)
+        losses.update(omitted)
     return Snapshot(
         tuple(events),
         NativeCursor(
@@ -290,39 +475,114 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
         seconds = int(parsed.timestamp())
     except (ValueError, TypeError, AttributeError, OverflowError) as error:
         raise HistoryConflict("Antigravity candidate timestamp or workspace is invalid") from error
-    rows, losses = [], Counter()
-    for event in events:
-        encode_event(event)
-        if event.kind != EventKind.MESSAGE or event.role not in (Role.USER, Role.ASSISTANT):
-            losses["antigravity.unsupported_event"] += 1
-            continue
-        text = event.content.text
-        losses["antigravity.omitted_images"] += len(event.content.images)
-        if event.timestamp is not None:
-            losses["antigravity.omitted_timestamp"] += 1
+    rows, losses, pending, seen, native_ids = [], Counter(), {}, set(), set()
+
+    def append(step_type, payload_field, message, *, status=3, call=None):
         if len(rows) == MAX_STEPS:
             raise HistoryConflict("Antigravity candidate has too many steps")
         index = len(rows)
-        step_type, payload_field, text_number = (
-            (14, 19, 2) if event.role == Role.USER else (15, 20, 1)
-        )
         reference = (
             text_field(1, trajectory_id) + integer_field(2, index) + text_field(4, native_id)
         )
         metadata = bytes_field(20, reference)
-        message = text_field(text_number, text)
-        if event.role == Role.ASSISTANT:
-            identity = UUID(
-                bytes=hashlib.sha256(f"{native_id}:{index}".encode()).digest()[:16], version=4
-            )
-            message += text_field(6, str(identity))
+        if call is not None:
+            metadata = bytes_field(4, call) + metadata
         envelope = (
             integer_field(1, step_type)
-            + integer_field(4, 3)
+            + integer_field(4, status)
             + bytes_field(5, metadata)
             + bytes_field(payload_field, message)
         )
-        rows.append((index, step_type, 3, 0, metadata, None, None, None, None, envelope, 0))
+        rows.append((index, step_type, status, 0, metadata, None, None, None, None, envelope, 0))
+
+    def call_bytes(call):
+        return (
+            text_field(1, call.call_id)
+            + text_field(2, call.name)
+            + text_field(
+                3,
+                json.dumps(
+                    call.arguments,
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    allow_nan=False,
+                ),
+            )
+        )
+
+    def message_id():
+        return str(
+            UUID(bytes=hashlib.sha256(f"{native_id}:{len(rows)}".encode()).digest()[:16], version=4)
+        )
+
+    for event in events:
+        encode_event(event)
+        if event.kind not in (EventKind.MESSAGE, EventKind.TOOL_CALL, EventKind.TOOL_RESULT):
+            losses["antigravity.unsupported_event"] += 1
+            continue
+        if event.timestamp is not None:
+            losses["antigravity.omitted_timestamp"] += 1
+        if event.kind == EventKind.MESSAGE:
+            losses["antigravity.omitted_images"] += len(event.content.images)
+            if event.role == Role.USER:
+                append(14, 19, text_field(2, event.content.text))
+            else:
+                append(15, 20, text_field(1, event.content.text) + text_field(6, message_id()))
+        elif event.kind == EventKind.TOOL_CALL:
+            call = event.content
+            key = (event.provenance.harness, event.provenance.session_id, call.call_id)
+            if key in seen:
+                raise HistoryConflict("Antigravity candidate tool call identity is repeated")
+            seen.add(key)
+            identifier, attempt = call.call_id, len(seen)
+            while identifier in native_ids:
+                identifier = f"{call.call_id}-git-harness-{attempt}"
+                attempt += 1
+            if identifier != call.call_id:
+                losses["antigravity.renamed_tool_call_id"] += 1
+                call = ToolCallContent(identifier, call.name, call.arguments)
+            native_ids.add(identifier)
+            pending[key] = call
+            append(15, 20, text_field(6, message_id()) + bytes_field(7, call_bytes(call)))
+            if event.role is None:
+                losses["antigravity.tool_role_normalized"] += 1
+        else:
+            result = event.content
+            key = (event.provenance.harness, event.provenance.session_id, result.call_id)
+            call = pending.pop(key, None)
+            if call is None:
+                raise HistoryConflict("Antigravity candidate tool result has no linked call")
+            args = b"".join(
+                bytes_field(
+                    1,
+                    text_field(1, key)
+                    + text_field(
+                        2,
+                        json.dumps(
+                            value,
+                            ensure_ascii=False,
+                            sort_keys=True,
+                            separators=(",", ":"),
+                            allow_nan=False,
+                        ),
+                    ),
+                )
+                for key, value in sorted(call.arguments.items())
+            )
+            # Adapt MIT generic result and result-side metadata4 replay linkage.
+            append(
+                132,
+                140,
+                args + bytes_field(2, text_field(1, result.text)),
+                status=7 if result.is_error else 3,
+                call=call_bytes(call),
+            )
+            losses["antigravity.omitted_images"] += len(result.images)
+            if event.role is None:
+                losses["antigravity.tool_role_normalized"] += 1
+    if pending:
+        raise HistoryConflict("Antigravity candidate requires completed tool pairs")
     if not rows or not any(row[1] == 14 for row in rows) or len(rows) > MAX_STEPS:
         raise HistoryConflict("Antigravity candidate requires a bounded user history")
     uri = cwd.as_uri()

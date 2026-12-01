@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT linked-tool codec source implemented — developer/1
+
+history.py adaptsMIT+current1.5.20 proof: explicitlinkedID/JSON/results/error7,
+blockprovenance/multi-call ordering, wholepair prefixhold; cursorv4 rejectsoldtextv3.
+Nativegenericwriter metadata4 replaylink, scopedIDcollision rename/roleloss;
+unknown/private fields counted/no FIFO/URI fetch.149focused+Ruff PASS, including
+actualCore SQL import/readback/reuse. No currentNative toolcontinuation yet;
+fullMac/Linux/package+originalsource review next. Images/compatiblecompact/whole026
+remainopen; directworkers actualaccepted0cbdb953, no-worker modeownerpending.
+
 ## CURRENT direct Native worker final checkpoint observed — developer/1
 
 [Result](../../../probes/TASK-026/worker-exit-bound-results.md): ONE40224920/4c8e2337 sameae39af68+4e3 exit0/nonforced.
