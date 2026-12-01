@@ -1,0 +1,31 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________ test_start_callback_handoff_rechecks_previous_adapter[False] _________
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_registration.py:488: in test_start_callback_handoff_rechecks_previous_adapter
+    result = bridge.register_start(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/codex/registration.py:232: in register_start
+    return register(target, native, Adapter(), duration(DEFAULTS.timeout))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:755: in register
+    data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:868: in _prepare_registration
+    raise GitHarnessError(
+E   git_harness.errors.GitHarnessError: previous runtime is unverified
+_________ test_start_callback_handoff_rechecks_previous_adapter[None] __________
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_registration.py:497: in test_start_callback_handoff_rechecks_previous_adapter
+    assert len(calls) >= 1
+E   assert 0 >= 1
+E    +  where 0 = len([])
+_________ test_start_callback_handoff_rechecks_previous_adapter[True] __________
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_registration.py:495: in test_start_callback_handoff_rechecks_previous_adapter
+    assert error.value.exit_code == (5 if previous_available is None else 6)
+E   AssertionError: assert <ExitCode.UNCERTAIN: 5> == 6
+E    +  where <ExitCode.UNCERTAIN: 5> = GitHarnessError('previous runtime is unverified').exit_code
+E    +    where GitHarnessError('previous runtime is unverified') = <ExceptionInfo GitHarnessError('previous runtime is unverified') tblen=4>.value
+=========================== short test summary info ============================
+FAILED tests/unit/test_codex_registration.py::test_start_callback_handoff_rechecks_previous_adapter[False]
+FAILED tests/unit/test_codex_registration.py::test_start_callback_handoff_rechecks_previous_adapter[None]
+FAILED tests/unit/test_codex_registration.py::test_start_callback_handoff_rechecks_previous_adapter[True]
+3 failed, 61 deselected in 0.18s

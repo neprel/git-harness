@@ -61,6 +61,7 @@ def main(arguments=None):
         stage = "observe"
         result = runtime.observe(payload, budget.remaining())
         if result is not None:
+            from .. import HARNESSES
             from .adapter import Adapter
 
             stage = "context"
@@ -69,7 +70,14 @@ def main(arguments=None):
             # Legacy Core refuses a replacement while its prior process is live.
             # No current descriptor/owner is adopted by a delayed callback.
             stage = "register"
-            data = register(target, result.session, Adapter(), budget.remaining())
+            adapter = Adapter()
+            data = register(
+                target,
+                result.session,
+                adapter,
+                budget.remaining(),
+                adapters={**HARNESSES, adapter.name: adapter},
+            )
             from .checkpoint import after_status, capture
 
             stage = "capture"

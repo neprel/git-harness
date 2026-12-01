@@ -229,7 +229,16 @@ def register_start(request):
             Environment.from_environ(environment),
             create=True,
         )
-    return register(target, native, Adapter(), duration(DEFAULTS.timeout))
+    from .. import HARNESSES
+
+    adapter = Adapter()
+    return register(
+        target,
+        native,
+        adapter,
+        duration(DEFAULTS.timeout),
+        adapters={**HARNESSES, adapter.name: adapter},
+    )
 
 
 def _unpaired_end_guard(operation):

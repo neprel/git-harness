@@ -1,5 +1,22 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 r7 three switches pass; remaining callback registry fixes reviewed next
+
+R7 reviewed wheel990/OpenCode fix: Codex->Claude->OpenCode->Pi three switches pass
+context/newturn/suffix/Core4/6/8/prefix/noop/foreground0/original owners gone.
+Agy consent passes but no current init before user/Main; wholeFAIL/audit/export/
+remove0/absence retained. Particular callback error/branch unretained/unproved.
+Same missing predecessor map demonstrated with six real-Core/kernel red cases in
+Agy status +Codex SessionStart callbacks. Minimal registry copy/own adapter fixes;
+owned Codex/Claude/Pi already full maps. Inactive accepts, unknown/busy refuse,
+old descriptors/IDs/delegate/global registry preserved. No common/native guard,
+pin/protocol/deadline/feature/dependency change. Existing injection mock signature
+updated; original failure log retained.304owningPASS5.93s; full3277PASS104.37s/
+89.85%/16Nativeexcluded; Ruffformat299/29clean dist/111exact wheelcebabde4/sdist6cb9767c.
+Current391manifest/package, image50eda unchanged. Original source/package/r7 review
+then SAMEfinitecycle,391+installed111 BEFORE Native; no extra diagnostic/pair.
+No corrected-product Native yet. See remaining-registry-handoffs.md. LICENSE preserved.
+
 ## CURRENT TASK-015 real OpenCode helper dispatch fix verified; package review next
 
 Uninstrumented fixture OC startup also registered/public idle/HTTP0 (no recorder),

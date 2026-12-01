@@ -206,8 +206,9 @@ class Cycle:
                 self.responses.add(query)
         frame = self.view.screen()
         phases = self.report.get("phases", [])
-        if name == "opencode" and (
-            getattr(self, "opencode_observation", False)
+        if name in {"opencode", "antigravity"} and (
+            name == "opencode"
+            and getattr(self, "opencode_observation", False)
             or phases
             and phases[-1]["stage"] == "starting"
         ):
@@ -215,7 +216,7 @@ class Cycle:
             for key, value in self.env.items():
                 if key.endswith(("_API_KEY", "_TOKEN")) and value:
                     public = public.replace(value, "[fixture credential]")
-            self.report["opencode_startup_view"] = [row[:120] for row in public.splitlines()[:40]]
+            self.report[name + "_startup_view"] = [row[:120] for row in public.splitlines()[:40]]
         self.report["last_frame"] = {
             "harness": name,
             "sha256": hashlib.sha256(frame.encode()).hexdigest(),

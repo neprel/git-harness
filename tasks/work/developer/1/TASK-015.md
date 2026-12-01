@@ -21,23 +21,21 @@ cleanup and bootstrap directory-FD fix accepted37569391.
 [Plan](../../../../probes/TASK-015/execution-plan.md),
 [Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md).
 
-Actual r5/r6 prove initial Codex and ONE Codex->Claude switch, including nested
-launch, prior context/new fixed turn/exported suffix, prefix/no-op, normal exit0
-and owner gone (bounded acceptance9fd3baf3). Later OpenCode no-init remains an
-incomplete whole cycle. Both instrumented and uninstrumented zero-Main fixture
-OpenCode startups register; these do not prove the actual Claude-source route or
-particular r6 cause. All raw failures/audit/export/remove/absence stay retained.
+Actual r7 with accepted OpenCode dispatch fix verifies THREE Core Native switches
+Codex->Claude->OpenCode->Pi: prior context/new turn/suffix, prefix/no-op, normal0
+and owner gone. Agy startup then lacks confirmed registration; wholecycle remains
+FAILED/incomplete. No particular Agy callback branch is claimed from that run.
+All raw evidence, bounded positives and audit/export/remove/absence are retained.
 
-A real-Core regression proves owning OpenCode helper supplied no previous-harness
-adapter during handoff. Minimal existing registry copy plus owning pipe override
-now routes the required fresh predecessor probe; inactive passes, unknown/busy
-retain refusal and unchanged descriptors. Cleanup uses the same verified map.
-[Findings/red-green/package](../../../../probes/TASK-015/opencode-registry-handoff.md).
-187owningPASS; full3270PASS/89.85%; Ruffformat298 and29clean distribution checks
-PASS. Wheel990bb61a/sdistb8238f43 contain111 exact runtime files;390 inputs frozen.
-Original changed-source/package review precedes SAME finite cycle with the current
-wheel over the same prepared Linux ARM image. No corrected-product Native yet.
-Whole-task acceptance and TASK-018 hosted/release gates remain OPEN.
+Six real-Core/kernel regressions demonstrate the same absent-predecessor-map
+problem in Agy status and Codex SessionStart callbacks. Minimal existing registry
+copy+own adapter overrides now route inactive/unknown/busy correctly, preserving
+guards/old descriptor/delegate; other relevant entry points were audited.
+[Current red-green/r7/package](../../../../probes/TASK-015/remaining-registry-handoffs.md).
+304owningPASS; full3277PASS/89.85%; Ruffformat299/29clean distribution checks PASS.
+111runtime bytes exact wheelcebabde4/sdist6cb9767c;391 inputs frozen. Original
+source/package review precedes SAME finite cycle on unchanged prepared image.
+No corrected-product Native yet. Whole015 and TASK-018 hosted/release remain OPEN.
 
 ## Objective
 
@@ -490,3 +488,12 @@ service0/exportremove0/actualabsence/current-idleHTTP0 boundedproof verified;
 fixture2vsClaude4/actualr6cause unresolved. SAMEfinitecorrectedcycle readycoordinated
 withcurrentwheeloverlay+390/111checks BEFORENative; no extra diagnostic/newgate/
 full015acceptance. ReviewerNative0/ownerproductLICENSEuntouched.
+
+### Remaining callback dispatch corrections and r7 — developer/1
+
+Manager-authorized owning Agy map fix and audited Codex start callback correction
+are source-verified by six real-Core/kernel old failures.304owningPASS5.93s,
+full3277PASS104.37s/89.85%,Ruffformat299/29distribution/111exact new archives.
+Current391 manifest/package frozen. R7 three-switch bounded positive and later
+Agy startup failure stay qualified; no retroactive cause claim. Original minimal
+source/package review next; SAME finite cycle follows, no extra diagnostic/pair.

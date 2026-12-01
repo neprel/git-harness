@@ -411,7 +411,8 @@ def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_p
     assert "zero Main; no cycle" in case.report["scope"]
 
 
-def test_controlled_opencode_startup_view_is_bounded_and_redacts_fixture_credentials(tmp_path):
+@pytest.mark.parametrize("name", ["opencode", "antigravity"])
+def test_controlled_startup_view_is_bounded_and_redacts_fixture_credentials(tmp_path, name):
     import json
 
     token = "PRIVATE_FIXTURE_TOKEN"
@@ -426,15 +427,15 @@ def test_controlled_opencode_startup_view_is_bounded_and_redacts_fixture_credent
         screen=lambda: frame,
         renderer=SimpleNamespace(capture=lambda: frame),
     )
-    assert case.frame("opencode", [], {}) == frame
-    public = case.report["opencode_startup_view"]
+    assert case.frame(name, [], {}) == frame
+    public = case.report[name + "_startup_view"]
     assert token not in json.dumps(case.report)
     assert len(public) == 40 and all(len(row) <= 120 for row in public)
     assert public[0] == "public startup error [fixture credential]"
     case.report["phases"][-1]["stage"] = "registered"
-    del case.report["opencode_startup_view"]
-    case.frame("opencode", [], {})
-    assert "opencode_startup_view" not in case.report
+    del case.report[name + "_startup_view"]
+    case.frame(name, [], {})
+    assert name + "_startup_view" not in case.report
 
 
 @pytest.mark.parametrize("with_observer", [False, True])

@@ -264,7 +264,7 @@ def test_status_pipeline_failure_identifies_stage_without_exception_text(
         registration, "delegate", lambda command, data: seen.append((command, data))
     )
 
-    def failed(*args):
+    def failed(*args, **kwargs):
         raise ValueError("PRIVATE transcript/auth/path must not appear")
 
     monkeypatch.setattr(registration if stage == "register" else checkpoint, stage, failed)

@@ -403,3 +403,95 @@ def test_end_private_entry_reaches_both_guards(monkeypatch, capsys):
     output = capsys.readouterr()
     assert output.out == ""
     assert "history sync refused" in output.err and "trigger stop refused" in output.err
+
+
+@pytest.mark.parametrize("previous_available", [False, None, True])
+def test_start_callback_handoff_rechecks_previous_adapter(
+    workspace, processes, monkeypatch, previous_available
+):
+    import sys
+    from dataclasses import asdict
+
+    import git_harness.session as core
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.processes import ProcessIdentity
+    from tests.support.history_harness import HistoryHarness
+
+    target = Target(workspace.work / "chosen.json", workspace.work)
+    previous_adapter = HistoryHarness("previous", workspace.root / "native")
+    monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
+    old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    core.register(
+        target,
+        core.NativeSession(
+            "previous",
+            "old-session",
+            workspace.work,
+            owner=core.RuntimeOwner(
+                "",
+                ProcessIdentity(old.pid, psutil.Process(old.pid).create_time()),
+                "previous-runtime",
+            ),
+        ),
+        previous_adapter,
+        1,
+    )
+    old.terminate()
+    old.wait(timeout=3)
+    previous, before = read_registration(target), target.path.read_bytes()
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    native = core.NativeSession(
+        "codex",
+        str(uuid4()),
+        workspace.work,
+        owner=core.RuntimeOwner(
+            "",
+            ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()),
+            "modeled-native-start",
+        ),
+    )
+    parent = psutil.Process()
+    core.atomic_json(
+        target.runtime_directory / "launch.json",
+        {
+            "version": 1,
+            "boot": core.local_boot(),
+            "previous": core._digest(previous),
+            "harness": "codex",
+            "session_id": native.session_id,
+            "child": asdict(native.owner.process),
+            "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
+        },
+    )
+    calls = []
+
+    def old_probe(request):
+        calls.append(request)
+        assert request.session.harness == "previous"
+        assert request.session.session_id == "old-session"
+        assert request.registration_path == target.path
+        return ProbeResult(
+            previous_available,
+            Activity.OFFLINE
+            if previous_available is False
+            else Activity.UNKNOWN
+            if previous_available is None
+            else Activity.BUSY,
+            "synthetic previous backend",
+        )
+
+    monkeypatch.setattr(previous_adapter, "probe", old_probe)
+    monkeypatch.setattr(bridge, "discover_start", lambda request: SimpleNamespace(session=native))
+    request = DiscoverRequest(workspace.work, {bridge.REGISTRATION: str(target.path)})
+    if previous_available is False:
+        result = bridge.register_start(request)
+        assert result["harness"] == "codex"
+        assert result["previous"]["session_id"] == "old-session"
+        assert result["codex"]["session_id"] == native.session_id
+    else:
+        with pytest.raises(GitHarnessError) as error:
+            bridge.register_start(request)
+        assert error.value.exit_code == (5 if previous_available is None else 6)
+        assert target.path.read_bytes() == before
+    assert len(calls) >= 1

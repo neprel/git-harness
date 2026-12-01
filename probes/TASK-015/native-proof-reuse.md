@@ -38,3 +38,10 @@ verify real-Core inactive/unknown/busy predecessor guards and preserved pipe own
 Native payload/codec/protocol/pins remain unchanged; actual corrected cycle/package
 verification remains pending. Earlier bounded native proofs are not relabeled as
 new-version execution or cause closure.
+
+The same real-Core predecessor-dispatch defect is now corrected in Antigravity
+status registration and Codex SessionStart callback; owned Codex launch already
+used the full map. [Remaining callback handoff evidence](remaining-registry-handoffs.md)
+retains six old-source failures and inactive/unknown/busy guards. No native format,
+pin, discovery, owned launch or deadline change. Actual corrected Native cycle
+and independent whole-task acceptance remain pending.
