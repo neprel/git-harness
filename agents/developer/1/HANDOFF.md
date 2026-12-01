@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 observed default MCP refusal source ready for original review
+
+OneClaude/noCodexTUI startup observation completed OBSERVED/HTTP0, exactpublic
+beforeafter0.5s bothselectedContinue; no ignoredkey/laterstate causeclaim. Explicit
+forceddiagnosticcleanup/fullaudit/exportremove0/absence7.064992s retained.
+Manager confirms historycycle neednotenableMCP/Channels; acceptedChannels separate.
+Minimalnormalcycle: EnterONCE exactobserved selectedContinue onmanaged3optionmenu,
+no arrowguess/futurepermission/unknownoption. FreshView.screen beforeinput; actual
+Core/nativeowner/emptycomposer/historysuffix guards intact. Actualpublicmenufixture
+sourceSHA/pin;121focusedPASS0.63s/Ruffformat2. Current390manifest/package,
+111runtime/wheeld817/image50eda unchanged. Originalminimal source/actualobservation
+review then SAMEfinitecorrectedcycle; no additionalNativeyet. See MCPdeclinefindings.
+
 ## CURRENT TASK-015 stop full-cycle menu repeats; bounded startup observation prepared
 
 R4 initialCodexPASS, Claude MCPtimeout afteroneUp/allHTTP0; samer3frameSHA but

@@ -380,3 +380,13 @@ r4nine raw/full2600485audit/65.39195s/exportremove0/actualabsence verified; same
 r3frameSHA, selectedoption/keycauseunproved/HTTP0forced.389exacte8ffbc36/runtime
 wheelimageunchanged. Oneauthorizedboundedobservation ready coordination under
 existingchecks; no fullcycleretry/actualdiagnosticresult/full015acceptance/Native0.
+
+### Actual bounded MCP observation and default-refusal correction — developer/1
+
+Single one-Claude observation completed observed/HTTP0; exact public beforeafter
+at0.5s both selected Continue, not an ignored-key/later-state cause proof. Forced
+closure/audit/exportremove0/absence retained. Manager confirms history cycle need
+not enable Channels/MCP. [Minimal actual-default refusal](../../../../probes/TASK-015/native-cycle-mcp-decline.md): Enter once only exact observed selected Continue on managed known menu; other choices/server/unknown refuse. Fresh View.screen readback before input; Core/native identity, emptycomposer/context/suffix/product guards unchanged.
+Actual public menu fixture preserves source SHA/pin;121focusedPASS0.63s/Ruffformat2.
+Current390 frozen inputs,111runtime/wheel/image unchanged. Return original reviewer
+source/observed evidence before samefinitecycle; no more Native yet.

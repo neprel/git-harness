@@ -59,30 +59,27 @@ def test_claude_consent_requires_the_generated_workspace(tmp_path):
     assert claude_consent(frame, [], tmp_path) == ("trust-select", b"\x1b[A")
 
 
-def test_mcp_consent_observes_each_existing_selection_and_never_confirms_future(tmp_path):
-    heading = "New MCP server found in this project: git-harness\n"
-    options = [
-        "Use this MCP server",
-        "Use this and all future MCP servers in this project",
-        "Continue without using this MCP server",
-    ]
+def test_history_cycle_declines_mcp_on_actual_observed_default_only(tmp_path):
+    import json
+    from pathlib import Path
 
-    def frame(selected):
-        return heading + "\n".join(
-            ("❯ " if index == selected else "  ") + label for index, label in enumerate(options)
-        )
-
-    assert claude_consent(frame(1), [], tmp_path) is None
-    assert claude_consent(frame(2), [], tmp_path) == ("mcp-select", b"\x1b[A")
-    assert claude_consent(frame(2), ["mcp-select"], tmp_path) is None
-    assert claude_consent(frame(1), ["mcp-select"], tmp_path) == ("mcp-select-first", b"\x1b[A")
-    assert claude_consent(frame(1), ["mcp-select", "mcp-select-first"], tmp_path) is None
-    assert claude_consent(frame(0), ["mcp-select", "mcp-select-first"], tmp_path) == ("mcp", b"\r")
-    assert claude_consent(frame(0), ["mcp-select", "mcp-select-first", "mcp"], tmp_path) is None
-    assert (
-        claude_consent(frame(0).replace(options[2], "unknown option"), ["mcp-select"], tmp_path)
-        is None
+    value = json.loads((Path(__file__).parents[1] / "fixtures/claude/mcp-menu.json").read_text())
+    frame = "\n".join(value["region"])
+    assert claude_consent(frame, [], tmp_path) == ("mcp-decline", b"\r")
+    assert claude_consent(frame, ["mcp-decline"], tmp_path) is None
+    future = frame.replace("  ❯ Continue", "    Continue").replace(
+        "    Use this and all future", "  ❯ Use this and all future"
     )
+    assert claude_consent(future, [], tmp_path) is None
+    first = frame.replace("  ❯ Continue", "    Continue").replace(
+        "    Use this MCP server", "  ❯ Use this MCP server"
+    )
+    assert claude_consent(first, [], tmp_path) is None
+    assert claude_consent(frame.replace("git-harness", "unrelated"), [], tmp_path) is None
+    assert claude_consent(frame.replace("Use this MCP server", "unknown"), [], tmp_path) is None
+    # Retained diagnostic still reproduces only its original one-arrow observation.
+    assert claude_consent(frame, [], tmp_path, observe=True) == ("mcp-select", b"\x1b[A")
+    assert claude_consent(frame, ["mcp-select"], tmp_path, observe=True) is None
 
 
 def test_consumed_but_still_visible_modal_cannot_be_treated_as_editor(tmp_path):

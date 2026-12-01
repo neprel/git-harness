@@ -1,0 +1,17 @@
+{
+  "source": "probes/TASK-015/native-claude-menu-observation/task015-evidence/test_claude_startup_menu_obser0/cycle-evidence/observations/controller.json",
+  "source_sha256": "f6a59eafb042e9577a5f1744d03ced4c92858b977c6c8569b3719caf7528cd1f",
+  "client_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+  "region": [
+    "  New MCP server found in this project: git-harness",
+    "",
+    "  MCP servers may execute code or access system resources. All tool calls require approval. Learn more in the MCP",
+    "  documentation.",
+    "",
+    "    Use this MCP server",
+    "    Use this and all future MCP servers in this project",
+    "  ❯ Continue without using this MCP server",
+    "",
+    "  Enter to confirm · Esc to cancel"
+  ]
+}

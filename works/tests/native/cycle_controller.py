@@ -117,7 +117,7 @@ def mcp_region(frame):
     return []
 
 
-def claude_consent(frame, actions, cwd):
+def claude_consent(frame, actions, cwd, *, observe=False):
     """The accepted pinned consent choices; unknown screens receive no key."""
     compact = "".join(frame.split())
     if "Choosethetextstyle" in compact and "theme" not in actions:
@@ -147,16 +147,12 @@ def claude_consent(frame, actions, cwd):
             )
         ):
             return None
-        if "mcp-select" not in actions and "❯ContinuewithoutusingthisMCPserver" in compact:
-            return "mcp-select", b"\x1b[A"
-        if (
-            "mcp-select" in actions
-            and "mcp-select-first" not in actions
-            and "❯UsethisandallfutureMCPserversinthisproject" in compact
-        ):
-            return "mcp-select-first", b"\x1b[A"
-        if "mcp-select" in actions and "mcp" not in actions and "❯UsethisMCPserver" in compact:
-            return "mcp", b"\r"
+        if "❯ContinuewithoutusingthisMCPserver" in compact:
+            if observe and "mcp-select" not in actions:
+                return "mcp-select", b"\x1b[A"
+            if not observe and "mcp-decline" not in actions:
+                return "mcp-decline", b"\r"
+        return None
     if (
         "WARNING:Loadingdevelopmentchannels" in compact
         and "dev" not in actions
@@ -238,7 +234,9 @@ class Cycle:
             return frame
         choice = None
         if name == "claude":
-            choice = claude_consent(frame, actions, self.cwd)
+            choice = claude_consent(
+                frame, actions, self.cwd, observe=getattr(self, "startup_observation", False)
+            )
         elif name == "antigravity":
             choice = gemini_consent(frame, actions, self.cwd)
         elif name == "pi" and "Trust project folder?" in frame:
@@ -261,7 +259,7 @@ class Cycle:
                 choice = "trust", b"\r"
         if choice:
             label, data = choice
-            assert self.view.renderer.capture() == frame, "consent frame changed"
+            assert self.view.screen() == frame, "consent frame changed"
             if label == "mcp-select" and getattr(self, "startup_observation", False):
                 self.report["mcp_before"] = mcp_region(frame)
                 seen["mcp_written"] = time.monotonic()
