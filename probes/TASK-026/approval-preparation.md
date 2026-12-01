@@ -10,7 +10,9 @@ Pinned Linux ARM1.5.20 ELF SHA30fad8ef is read as data only. Reproduce:
 `go run ../probes/TASK-026/inspect_approval_labels.go PIN` from works/. Their JSON
 outputs, selected function hashes/calls and bounded objdump ranges are retained
 beside this document. The tool converter reflects the pointer at0xbe54b78 at
-PC0x9730b44; struct0xcddcf28 has nine fields. There is no SafeToAutoRun field.
+PC0x9730b44; struct0xcddcf28 has nine fields and no SafeToAutoRun field. This proves only
+that reflected struct, not the final advertised schema; see
+[actual schema findings](approval-advertised-schema-findings.md).
 Conditional fields must match the actual model request's declaration before any
 response. BypassSandbox is never true, and skip-permissions is never enabled.
 

@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT actual advertised schema differs; strict refusal retained — developer/1
+
+[Findings](../../../probes/TASK-026/approval-advertised-schema-findings.md):db22/22bf actual41137B request hasrun_command1/knownfour fields,
+oneunrecordedrequiredfield/Cwdabsent; reflectedstruct isNOTfinalschema proof.
+Mainresponse0/no dialog/API. Full147108audit/exportremove0/absence4.87s preserved.
+Addboundedpublicargumentidentifiers/types only, no descriptions; strict gates unchanged.
+ElevencontrolsPASS1.20s; fresh Native0/source-bound diagnostic next; product unchanged.
+
 ## CURRENT first seed exact readback submitted; strict declaration refusal — developer/1
 
 [Failure](../../../probes/TASK-026/approval-declaration-failure.md):5d3f/505f actual Native67 exactfreshpaste/readback2,8to29,8/separate

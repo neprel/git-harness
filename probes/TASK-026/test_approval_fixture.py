@@ -57,10 +57,14 @@ def test_actual_declaration_bounds_and_false_bypass():
 def test_declaration_diagnostic_contains_only_known_shapes():
     value = request()
     schema = value["tools"][0]["functionDeclarations"][0]["parameters"]
-    schema["properties"]["PRIVATE_UNKNOWN"] = {"type": "private", "description": "PRIVATE_BODY"}
+    schema["properties"]["NativePublicArgument"] = {
+        "type": "BOOLEAN",
+        "description": "PRIVATE_BODY",
+    }
     facts = case.declaration_facts(value)
     assert facts["schema"][0]["unknown_fields"] == 1
     assert facts["schema"][0]["fields"]["WaitMsBeforeAsync"] == "INTEGER"
+    assert facts["schema"][0]["additional_public_fields"] == {"NativePublicArgument": "BOOLEAN"}
     assert "PRIVATE" not in json.dumps(facts)
 
 

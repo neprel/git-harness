@@ -6,6 +6,7 @@ The command writes one synthetic marker only inside the owned container workdir.
 
 import hashlib
 import json
+import re
 from contextlib import contextmanager
 from urllib.parse import urlsplit
 
@@ -58,6 +59,17 @@ def declaration_facts(request):
                             else "other"
                         )
                     row["unknown_fields"] = len(properties.keys() - known)
+                    # These are public selected-tool argument identifiers from
+                    # Native's declaration, never descriptions or user content.
+                    row["additional_public_fields"] = {
+                        name: str(prop.get("type", "")).upper()
+                        for name, prop in list(properties.items())[:32]
+                        if name not in known
+                        and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,63}", name)
+                        and isinstance(prop, dict)
+                        and str(prop.get("type", "")).upper()
+                        in {"STRING", "INTEGER", "NUMBER", "BOOLEAN", "OBJECT", "ARRAY"}
+                    }
                 if isinstance(required, list):
                     row["required"] = sorted(
                         x for x in required if isinstance(x, str) and x in known
@@ -65,6 +77,11 @@ def declaration_facts(request):
                     row["unknown_required"] = sum(
                         not isinstance(x, str) or x not in known for x in required
                     )
+                    row["additional_public_required"] = [
+                        name
+                        for name in required[:32]
+                        if isinstance(name, str) and name in row.get("additional_public_fields", {})
+                    ]
                 facts["schema"].append(row)
     return facts
 
