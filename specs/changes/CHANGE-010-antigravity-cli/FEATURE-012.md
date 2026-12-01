@@ -53,6 +53,14 @@ effort and worker stop must still be attempted on an authorized session shutdown
 Keep existing manual stop/--gc semantics. Optional activation ownership is not
 mandatory; use existing conservative rules where native switching is unproved.
 
+Owner clarification (2026-12-01): ordinary user-launched `agy` without
+watcher/timer workers uses best-effort enabled-history checkpoints after verified
+completed fully-idle turns, as specified in FEATURE-006 R3. No separate exit-time
+checkpoint is required for that mode; an incomplete abruptly closed turn may be
+absent from portable history. Stop is never End and must not stop live workers.
+Preserve captured original-owner/source guards and existing run/worker exit
+finalizers. No new background observer process is needed.
+
 ## R3 - Delivery to the open TUI
 
 Implement delivery into the registered existing conversation, with exact text,

@@ -1,5 +1,18 @@
 # Git Harness manager handoff
 
+## Owner decision now effective — 2026-12-01
+
+Owner explicitly confirms direct no-worker completed-turn checkpoint proposal.
+FEATURE-006 R3, approved CHANGE-010 FEATURE-012 R2, TASK-026 approval and remaining
+summary updated. Best-effort sync after verified completed fully-idle turn only
+if history enabled; no separate exit-time checkpoint required in ordinary manual
+agy without workers. Stop is not End; never stop live workers there. No new
+observer process or implicit history enabling. Original owner/source guards and
+owned-run/worker exit behavior retained. Incomplete abrupt-close turn may be absent.
+Developer authorized to implement; independent review still required. Earlier
+owner-decision holds below are superseded. Rewind UI outcome independently
+qualified dd347d11, not stable final identity/persisted-cut/new-context proof.
+
 ## Current remaining work — 2026-12-01
 
 TASK-026 still developer/1; no whole-adapter acceptance. Fallback95e8c958,

@@ -23,9 +23,12 @@ primary admission/wake/busy/draft/approval handling, public --from8c687a58,
 saved-origin exact-ID resume and owned-run/original-worker exit cleanup.
 These are bounded components, not full TASK-026/capability or route acceptance.
 
-Separate unresolved owner clause: automatic final checkpoint/stop for ordinary
-DIRECT launch without any workers has no verified Native End seam. Owner decision
-remains held; do not implement Stop-as-End or block independent completion on it.
+Owner decision resolved (2026-12-01): direct ordinary agy without workers uses
+best-effort enabled-history checkpoints after verified completed fully-idle turns
+(FEATURE-006 R3 / CHANGE-010 FEATURE-012 R2). Implementation and independent proof
+remain; no separate exit-time attempt is required for this mode. Stop is not End
+and must not stop live workers; incomplete abruptly closed turns may be absent.
+Earlier held proposals below are historical.
 Strict saved-history WAL preview remains conservatively Unsupported4, permitted
 by FEATURE-005 R5; optional parser was withdrawn1027a83b/acceptededaddf6d. Do not
 reintroduce successful cold preview or temporary disk copies as requirements.

@@ -5285,3 +5285,20 @@ no persistedcut/newmodelcontext; canonical2+descriptor parsedsemantics ONLY.
 Existing rewind-native-results.md+reviewJSON recordnarrowacceptance/priorfailures
 preserved/product521 unchanged/reviewerNative0/no replay/product-owner-peer edits.
 FullTASK026/remainingpinfindings/reusablesuite/docs/caps/Enddecision remainseparate.
+
+
+### Owner approves direct no-worker completed-turn checkpoints — manager/1, 2026-12-01
+
+Owner explicitly confirms the explained proposal. FEATURE-006 R3 and approved
+CHANGE-010 FEATURE-012 R2 now authorize best-effort checkpoints after verified
+completed fully-idle turns for ordinary user-launched agy without watcher/timer,
+only when history sync is enabled. This replaces the separate exit-time attempt
+requirement for that mode; incomplete abruptly closed turns may be absent.
+Stop remains turn end, never session End; do not stop live workers there. Reuse
+captured original owner/source and common guarded sync, without implicit enabling,
+new process, service or dependency. Existing owned-run and worker-backed exit
+behavior remains. The owner-decision hold is resolved; implementation and original
+independent review are still required. Verify completed context durability and
+repeat/no-op plus disabled-history/stale-owner refusal at the changed boundary,
+reusing existing unchanged lifecycle evidence. Preserve all earlier proposals and
+review records as history; no new change document or workflow is introduced.

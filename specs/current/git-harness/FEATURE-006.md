@@ -35,6 +35,16 @@ hook must independently bind its original verified native parent/owner and reuse
 the captured receipt/history Environment; neither MCP EOF nor incoming hook JSON
 alone authorizes cleanup. Preserve the existing owned-run finalizer and fallback.
 
+For ordinary user-launched Antigravity CLI without watcher/timer workers,
+verified completed fully-idle turns trigger best-effort checkpoints when history
+synchronization is enabled. This owner-approved mode does not require a separate
+exit-time checkpoint: no verified native exit callback is available. A turn-end
+Stop is not session exit and must not stop live workers. An incomplete turn on
+abrupt closure may be absent from portable history. Reuse the existing guarded
+synchronization with the captured original runtime/source; do not enable history
+implicitly or add an observer process. Owned-run exit and existing-worker exit
+finalization retain their verified behavior.
+
 ## R4 - Nested and regular projects
 
 No role names or directory conventions beyond target resolution in core. Test standard repo and repo/agents/role/1 and /2 with common config. Register each launch directory independently, never the config root. Where discovery is not inherited, config must report the required local link/config and provide exact tested instructions. Do not recursively modify arbitrary nested directories. Existing agent role skills remain optional consumers.
