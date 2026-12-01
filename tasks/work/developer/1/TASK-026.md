@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual approval source and finite private case prepared — developer/1
+
+[Preparation](../../../../probes/TASK-026/approval-preparation.md): pinned run_command schema and numbered cancel dispatch verified
+as data only. No SafeToAutoRun guess or permission bypass. Eight private controls
+pass; real owned tmux dialog/API disposition/unsafe-terminal refusal case prepared.
+Linux Native0 preparation132/loader/installed109 checks passed; container removed.
+Actual execution remains pending. Product exact08abfee7,
+wheel90836 unchanged; no actual approval, positive fallback or full-task claim.
+
 ## CURRENT optional WAL production work withdrawn; approved baseline restored — developer/1
 
 [Scope](../../../../probes/TASK-026/preview-findings.md):55ab/d03ee2e7 confirms existingUnsupported4 conforms;
