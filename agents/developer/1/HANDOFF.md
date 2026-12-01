@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT actual fresh adopted clear changes identity and withdraws old target — developer/1
+
+[Result](../../../probes/TASK-026/clear-native-results.md):2b45/cb33 Native73 samePIDbirth/cwd/HOME/target, fresh adopted
+SIDba8ee626 to3bea015b/newgeneration afterexact /clear/oneTab/readback/separateEnter.
+PostEntercallback185+normalemptyUI observed; oldprobe/checkunknown5/message5refused,
+descriptor+canonicalprefix2 preserved/Main1. DirectNativeEOF0/nonforced;8raw/full263818
+audit/exportremove0/absence10.315169s. Originalreviewnext; no assumedemptyID/newadoption/
+whole026/Endclaim. Legacycapsule completed_send_turn is notactualsecondturn.
+
 ## CURRENT fresh adopted clear observation ready — developer/1
 
 [Readiness](../../../probes/TASK-026/clear-native-preparation.md):633-inputcb33ded3/15LinuxNative0 controls+actualpublicconfig/

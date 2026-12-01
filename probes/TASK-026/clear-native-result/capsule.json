@@ -1,0 +1,13 @@
+{
+  "acceptance": false,
+  "observation": "one_fresh_adopted_native_clear_observation",
+  "audit_status": "passed",
+  "exit": 0,
+  "controller_exit": 0,
+  "trace_bytes": 263818,
+  "trace_complete": true,
+  "native_send_attempted": false,
+  "completed_send_turn": true,
+  "direct_native_identity_case_completed": true,
+  "clear_observation_verified": true
+}

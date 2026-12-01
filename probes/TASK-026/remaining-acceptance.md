@@ -1,5 +1,12 @@
 # Remaining approved TASK-026 acceptance — developer/1
 
+Fresh adopted clear now actually changes SID/generation in the same process;
+old probe/check unknown and old message refused, prefix/descriptor preserved.
+[Evidence](clear-native-results.md), original review pending. This supersedes
+historical clear-unretained wording. Fork withdrawal already accepted6617dc25;
+switch/rewind/actual compaction identity and final reusable acceptance remain.
+
+
 Actual public watcher/timer triggers are now observed: real file-created event and
 8s scheduled tick into same ordinary-terminal Native, exact JSON/Unicode/context,
 completed replies/fresh verified Stops, public exact worker stop/no residue/direct
