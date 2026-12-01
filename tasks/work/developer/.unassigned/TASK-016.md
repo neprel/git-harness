@@ -25,7 +25,7 @@ Finalize documentation, compatibility table, licenses, build and install tests. 
 - [ ] All release gates pass or blockers explicitly reported.
 - [ ] Wheel includes executable plugins/extensions and license notices. No JSON hook templates.
 - [ ] PyPI name checked; clean install verified.
-- [ ] No publish until explicit owner approval.
+- [ ] Prepare exact tested artifacts for the owner's manual first publication; after that, document Trusted Publishing setup for automatic subsequent version-tag releases. Agents do not perform the initial upload.
 
 - [ ] Verify that all harness-local integration resources are included in the wheel and can be installed from it.
 
@@ -33,7 +33,7 @@ Finalize documentation, compatibility table, licenses, build and install tests. 
 
 - [ ] CI passes on the required Linux/macOS Python matrix. Required Linux native acceptance gates pass. Record macOS native compatibility evidence and any limitations.
 - [ ] Verify requirement-to-test map and at least 85% branch coverage. Verify wheel and sdist clean-install smoke tests.
-- [ ] Verify release workflow build-only dry run and artifact handoff. Verify OIDC permission separation and owner approval gate without publishing.
+- [ ] Verify release workflow build-only dry run and artifact handoff. Verify OIDC permission separation and nonpublishing bootstrap/build-only paths without publishing; subsequent configured version tags publish automatically without a required manual environment approval.
 - [ ] Give the owner the exact repository and workflow values for PyPI Trusted Publishing. List manual actions. Do not create a release tag or publish.
 
 ## Execution
@@ -43,3 +43,11 @@ Record commit, test commands, results and limitations.
 ## Review
 
 Record independent findings and acceptance or rejection.
+
+
+### Owner publication sequence — manager/1, 2026-12-01
+
+The owner publishes 1.0.0 manually from tested artifacts, then configures the
+project's Trusted Publisher. Later releases publish automatically via GitHub
+Actions after version-tag release gates/build pass. Follow current FEATURE-011 R9
+and PUBLISHING.md; no agent upload, tag or account action is authorized now.

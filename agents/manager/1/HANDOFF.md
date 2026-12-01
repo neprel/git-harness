@@ -1,5 +1,16 @@
 # Git Harness manager handoff
 
+## Owner release publication sequence — 2026-12-01
+
+Owner manually uploads first1.0.0 tested artifacts; THEN sets project Trusted
+Publishing. Subsequent owner-controlled version tags publish automatically after
+successful release checks/build, no per-release environment manual approval.
+Current011R9/PUBLISHING and018/016criteria updated; peers notified. No actual
+agent upload/tag/account action authorized. OrdinaryCI/manualbuildonly never
+publish; exactartifact/version/branch/test/OIDC requirements retained. Developer
+aligns works/PUBLISHING/workflow at018 boundary, not during015 finalreview.
+Earlier pendingpublisher/per-releaseapproval plan below is historical.
+
 ## Route refinement OWNER APPROVED — 2026-12-01
 
 Owner explicitly says согласен after twenty-synthetic/per-adapter-native/onecycle

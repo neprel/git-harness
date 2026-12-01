@@ -65,8 +65,17 @@ Use the official setup-uv action. Pin all external actions to reviewed full comm
 
 ## R9 - GitHub release and Trusted Publishing
 
+Owner publication sequence: the owner manually publishes the first version,
+1.0.0, using the exact tested wheel and sdist from a build-only workflow run.
+The owner then configures Trusted Publishing for the existing PyPI project.
+Subsequent owner-controlled release tags trigger automatic publication after
+all release checks and the build pass. No additional manual deployment approval
+is required for those configured automatic releases. This does not authorize
+agents to publish the initial version, create tags or change account settings.
+Ordinary CI and manual build-only runs never publish.
+
 Add `.github/workflows/release.yml` at the repository root. Build and test from `works/`; use `works/pyproject.toml` for the version and `works/dist/` for distribution artifacts. Trigger publication only on a pushed version tag vX.Y.Z (or a documented valid prerelease tag). Allow a manual build-only dry run without publication. Verify the tag equals the package version and its commit belongs to the protected default branch. Require successful tests for the exact release commit, including the native acceptance gates for the advertised support. Build wheel and sdist with uv build. Verify metadata, licenses, entry points and TypeScript resources. Install and smoke-test both distributions in clean environments. Upload the exact tested distributions as one workflow artifact.
 
-Use a separate publish job on ubuntu-latest. Depend on all release gates. Use the GitHub environment pypi with required owner approval and restricted version tags. The publish job alone has id-token: write. Download only the distributions from this workflow run. Use the official PyPA pypi-publish action with a reviewed full commit SHA. Do not rebuild, check out or execute project code in the publishing job. Do not configure a PyPI API token. Keep publishing attestations enabled. Do not overwrite or silently skip an existing release version. Prevent concurrent publication of the same version. Create a GitHub Release only after successful publication, if the owner requests it.
+Use a separate publish job on ubuntu-latest. Depend on all release gates. Use the GitHub environment pypi restricted to owner-controlled version tags; after the owner completes bootstrap/Trusted Publishing setup, publication runs automatically without a required manual environment approval. The publish job alone has id-token: write. Download only the distributions from this workflow run. Use the official PyPA pypi-publish action with a reviewed full commit SHA. Do not rebuild, check out or execute project code in the publishing job. Do not configure a PyPI API token. Keep publishing attestations enabled. Do not overwrite or silently skip an existing release version. Prevent concurrent publication of the same version. Create a GitHub Release only after successful publication, if the owner requests it.
 
-Document the setup in this specification package's PUBLISHING.md and `works/PUBLISHING.md`. The owner creates the GitHub environment and the PyPI Trusted Publisher. Do not publish, create a release tag, or change account settings without explicit owner approval. Verify the package name before publishing. Report pending owner actions separately from implementation completion.
+Document the setup in this specification package's PUBLISHING.md and `works/PUBLISHING.md`. The owner performs the initial manual upload, then creates the GitHub environment and configures the existing project's PyPI Trusted Publisher. Subsequent configured version-tag publications follow the automatic release policy above. Agents must not manually publish, create release tags or change account settings without explicit owner authorization. Verify the package name before publishing. Report pending owner actions separately from implementation completion.

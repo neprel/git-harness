@@ -24,7 +24,7 @@ Create CI and release workflows as specified in FEATURE-011 R8-R9. Add the owner
 - [ ] Native CI provisions pinned clients and runs the required isolated mock-provider tests with no real credentials.
 - [ ] CI reports failures and unexpected skips. No real transcript or secret artifacts.
 - [ ] Release verifies tag, commit, test gates and distribution contents. Build-only manual run cannot publish.
-- [ ] Separate publish job uses pypi environment, owner approval, job-level OIDC and exact tested artifacts. No long-lived PyPI token.
+- [ ] First release is owner-uploaded from tested build-only artifacts; after owner setup, the separate automatic version-tag publish job uses pypi environment, job-level OIDC and exact tested artifacts without a required per-release manual environment approval or long-lived PyPI token.
 - [ ] Pin action SHAs and uv version. Test workflow syntax and build-only path. Do not create a release tag or publish.
 
 ## Execution
@@ -182,3 +182,16 @@ CI requirements with those named proofs when integrating TASK-015; never label
 one cycle as twenty native pairs. Isolation, no-required-skip, queue/nested/
 lifecycle/cleanup/fault/event/loss and hosted release gates remain unchanged.
 No new gate API/framework or publication is authorized.
+
+
+### Owner specifies first manual publication, then automatic releases — manager/1
+
+Owner will manually publish the first package version (1.0.0), then configure
+Trusted Publishing for the existing project. Subsequent owner-controlled version
+tags automatically publish after successful release checks/build; no additional
+per-release manual environment approval is required. Current FEATURE-011 R9 and
+spec PUBLISHING.md define this sequence. Align works/PUBLISHING.md/workflow/tests
+at the next TASK-018 boundary; do not interrupt TASK-015 final review. Initial
+manual upload, tags and account setup remain owner actions, not authorized agent
+publication. Ordinary CI/manual build-only stays nonpublishing; exact artifacts,
+version/branch/isolation/test/OIDC checks remain. Preserve earlier setup history.
