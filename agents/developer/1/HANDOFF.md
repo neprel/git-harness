@@ -1,3 +1,27 @@
+# CURRENT TASK018 2remaining observation source/image ready, preflight pending
+
+Actual134/f2664nodepass2PASS(Channels/Pi)/2FAIL(ordinaryClaude/Agy),0skip/all3
+export-rm0/absenceTRUE; evidence0ebc3f6e/reviewfb0590df. Nine distinctpositives
+preserved/excludednext inclglobalcycle. Claude40rows120x40/cursor2,9/noexpected
+bottomcomposer/no publicprobestages; existingcurrentrawscreens were notexported
+and containersdeleted. AgyNativeSQLite7steps/3completedplanners/lastUSER14status3/
+WATCH_REPLY0 matchesmissingportablemarker, notprovenlossincodec/Stop/admission.
+
+Sourceaeb4efc5 onlyAgyfixedturn afteranswerwrite/OSError observercounters +driver
+privatecopy existingcontrolledlastClaude/Agy screen8KiB max to/tmp only (dir700/
+files600), beforecontainerremoval; no rawpublic/profile/providerbody/newinput.
+106controlsPASS3.16s/Ruff299; initialmissingpytestfilename0tests saved. Exact
+image07a5358cc7db38b98ca880c7e2d4451b47d40068e94528af94ecc1e49026f58a verified
+391works/111runtime/wheel237d/fivepins/Node/Piaddon/ARM/offlineNative0,2collectonly
+0.02s/innerprogramcompile. Originalsource/imageassessmentrequested; no Nativeyet.
+
+Next run_remaining_two.py selectsONLYordinaryClaude+Agy2nodes2containers360/90,
+9positives/globalcycleexcluded/no retry. OriginalPASS before execution, routine
+managerauthorization applies/no newownergate. Inspectprivateactualscreens and
+providerwritefacts before any correction.018OPEN/016waits/finalhosted/manualbuild
+only stillrequired. PreserveownerAGENTS/LICENSE+peerfiles, commit--onlyexactown
+paths/no newagents/threads/tags/publish/accounts/push.
+
 # CURRENT TASK018 remaining4 source134afb2f/imagef266 preflight pending
 
 Actualpriorac3/9d845nodepass:CodexPASS, other4FAIL,0skip/all4export-rm0/absenceTRUE.

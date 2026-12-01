@@ -42,6 +42,6 @@ Offline source-only image07a5358cc7db38b98ca880c7e2d4451b47d40068e94528af94ecc1e
 verified391worksfiles exactaeb4efc5/111installedruntime/currentwheel237d/allfive
 pins/Node/Piaddon/ARM; localuv0.9qualified, notCI0.13. Retained
 review_fixture_image.py adapted revision/image/output/ownabsencecheck. Exact2
-collectonly0.05s/innerprogramcompile/ownabsenceverified, Native0; see remaining-
+collectonly0.02s/innerprogramcompile/ownabsenceverified, Native0; see remaining-
 two-image.json/provenance.json/build.log/image-collection.log. Ruffformat299.
 Originalsource/imageassessment pending before exactfinite2caseexecution.
