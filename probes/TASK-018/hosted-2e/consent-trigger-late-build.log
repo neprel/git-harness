@@ -1,0 +1,45 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-remaining-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#5 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.62MB 0.0s done
+#4 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.078 111 current installed runtime files exact
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:31ac0457a9ed7c3f68388c28087cecb67cd9f21ac702fe582083b5646c7de5fe
+#9 exporting manifest sha256:31ac0457a9ed7c3f68388c28087cecb67cd9f21ac702fe582083b5646c7de5fe 0.0s done
+#9 exporting config sha256:41da9347336fefbb6897939a394bd96afd345e4585939641a17d9afdb0cc362c 0.0s done
+#9 exporting attestation manifest sha256:dfcf56f48acb6d0f87ca4a81d4101916657ca59c377fd9463495dfc50be8e831 0.0s done
+#9 exporting manifest list sha256:1cd4c89b4c62811225663ef4a6775fdfa3a6e8b5451a161c197fd1e73cbbf449
+#9 exporting manifest list sha256:1cd4c89b4c62811225663ef4a6775fdfa3a6e8b5451a161c197fd1e73cbbf449 0.0s done
+#9 naming to docker.io/library/git-harness-task018-consent-trigger-late:current done
+#9 unpacking to docker.io/library/git-harness-task018-consent-trigger-late:current 0.0s done
+#9 DONE 0.3s

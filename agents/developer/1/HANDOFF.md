@@ -1,3 +1,25 @@
+# CURRENT TASK018 D1lateMCP corrected1843bd3e/image1cd4, preflight pending
+
+Originalreview8b3cb243 returned82ce/77ba: knownMCP dialog mayappearafteronboard
+returnswait_empty. No Nativeexecuted onrejectedsource. Source1843bd3e shares
+sameverifiedadvance_managed_mcp helper/state across BOTHonboard/startupwait_empty,
+resetsstateonceperlaunch; noresend onunchangedrow/EnterONLYfreshTHIS/unknown/
+skipped/initialfuture refuses. Two actualmethod late/midsequence regressions;
+88controlsPASS2.65s/Ruff299. Agyqualified82ce source unchanged: accepted026 exact
+UIreply/freshoriginalStop/currentownerSIDidle; productcheckpointunchanged; final
+postnormalexit exact10Native=Corehistory/prefix6/fullvalidatednotifications/replies.
+
+Offline image1cd4c89b4c62811225663ef4a6775fdfa3a6e8b5451a161c197fd1e73cbbf449 verified
+391works/111runtime/wheel237d/fivepins/Node/Piaddon/ARM/2collectonly/innerprogram
+compile Native0. OriginalD1closure/imagepreflightrequested; no newNativeyet.
+Next run_consent_trigger_late.py ONLY2nodes2containers360/90, excludes9prior
+positives/globalcycle/no retry. PrivateUI8KiB only/tmp; pointernew
+/tmp/task018-consent-trigger-late-private-location afterexecution. Alloldfails/
+image/source/evidence retained. Routineexecutionafteroriginalreview no ownGate.
+018OPEN/016waits/finalactualhosted/manualbuildonly required. OwnerAGENTS/LICENSE
++peerfiles preserved/commit--onlyexactownpaths/no newagents/threads/push/tag/
+publish/accounts.
+
 # CURRENT TASK018 corrected2nodes source82ce1d54/image77ba preflight pending
 
 Prioractualaeb/07a2FAIL export/private/rm0/absenceTRUE recordede4858427/review178ebfc0.
