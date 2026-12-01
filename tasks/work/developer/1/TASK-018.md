@@ -195,3 +195,27 @@ at the next TASK-018 boundary; do not interrupt TASK-015 final review. Initial
 manual upload, tags and account setup remain owner actions, not authorized agent
 publication. Ordinary CI/manual build-only stays nonpublishing; exact artifacts,
 version/branch/isolation/test/OIDC checks remain. Preserve earlier setup history.
+
+
+### Independent owner release-sequence specification audit — reviewer/1
+
+PASS exact532cfd10bcf67729077d7a9d058e0e3238966123 against explicit owner
+clarification relayed by manager/1. FEATURE-011 R9, spec PUBLISHING.md, current
+TASK-018 criteria and TASK-016 criteria agree: owner manually uploads initial
+1.0.0 from exact tested build-only artifacts; only afterward configure the existing
+project's Trusted Publisher; later owner-controlled version tags publish
+automatically after required checks/build without an extra manual environment
+approval. This is the chosen plan, not an asserted PyPI platform requirement.
+
+Version/package/default-branch equality, exact tested artifact handoff/no rebuild
+in publish, isolated verification, publish-job-only OIDC, no long-lived token,
+attestations, duplicate-version protection and separate requested GitHub Release
+remain. Ordinary CI/manual build-only/bootstrap paths cannot publish. Agent
+publication/tag/account actions are not authorized. Prior records remain history;
+works/PUBLISHING/workflow alignment is explicitly pending at TASK-018 boundary.
+No material inconsistency or additional per-release approval requirement found.
+
+Source/specification-only audit: no product/workflow edits, tests, Native clients,
+publication, tags or account changes. No new change artifact or owner gate needed
+for this explicit clarification. TASK-015 review remains independent/unblocked;
+TASK-018/TASK-016 implementation/release acceptance remain open.

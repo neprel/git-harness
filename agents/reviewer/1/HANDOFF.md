@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT releaseclarification532cfd10 auditPASS; recordedTASK018review. OwnerFIRST
+manual1.0.0exacttestedbuildartifacts ->THENexistingprojectTP ->laterownercontrolled
+tags automaticaftergates/build, NOextraenvironmentmanualapproval. Versionbranch/
+exactartifact/OIDC/othergates preserved/no actualtaguploadaccountaction. Product
+worksPUBLISHING/workflowalignlater018boundary;015reviewunblocked. Native/tests0
+for specificationaudit; releaseimplementation/018/016 acceptanceOPEN.
+
 CURRENT TASK015finalsource/mapc9f7a02d+editorial8a7e875d qualifiedPASS27controls
 0.15s/Ruffformat5; shared20synthetic+1native refscollect, perclientCASESunchanged/
 no cycleperclient. Reporter4/completeFalse Claude/Agycase+018hostedgaps explicit.
