@@ -435,3 +435,37 @@ def test_controlled_opencode_startup_view_is_bounded_and_redacts_fixture_credent
     del case.report["opencode_startup_view"]
     case.frame("opencode", [], {})
     assert "opencode_startup_view" not in case.report
+
+
+def test_opencode_startup_observation_reuses_readonly_fixture_without_other_tui(
+    tmp_path, monkeypatch
+):
+    from pathlib import Path
+
+    from tests.native import cycle_controller as controller
+
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.target = tmp_path / "work", {}, object()
+    case.cwd.mkdir(exist_ok=True)
+    case.workspace = SimpleNamespace(root=tmp_path)
+    case.report, case.server = {}, SimpleNamespace(requests=[])
+    monkeypatch.setattr(controller, "seed_source", lambda *args: None)
+    observed = []
+
+    class BeforeNative(Exception):
+        pass
+
+    def launch(argv, environment, cwd):
+        observed.append(argv)
+        raise BeforeNative
+
+    monkeypatch.setattr(controller, "View", launch)
+    with pytest.raises(BeforeNative):
+        case.observe_opencode_startup()
+    assert len(observed) == 1 and observed[0][-2:] == ["--harness", "opencode"]
+    assert "zero Main; no cycle" in case.report["scope"]
+    source = Path(controller.__file__).with_name("opencode") / "cases_fixture.ts"
+    assert (
+        case.cwd / ".opencode/plugins/aaa-launch-cases/tui.ts"
+    ).read_bytes() == source.read_bytes()
+    assert case.env["TASK013_EVIDENCE"] == str(tmp_path / "opencode-observation")

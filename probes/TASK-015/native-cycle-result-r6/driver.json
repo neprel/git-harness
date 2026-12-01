@@ -1,0 +1,200 @@
+{
+  "mode": "execute",
+  "scope": "five-switch cycle",
+  "started_at_ns": 1796140284824354000,
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--dns",
+        "127.0.0.1",
+        "--init",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "256",
+        "--cap-drop",
+        "ALL",
+        "--cap-add",
+        "SYS_PTRACE",
+        "--security-opt",
+        "no-new-privileges",
+        "--workdir",
+        "/workspace/works",
+        "--entrypoint",
+        "/bin/sleep",
+        "sha256:50eda45ce4a212354a8dfe94296bfd99e5df26bf8e6d74742fa2dbf7eff2863d",
+        "infinity"
+      ],
+      "exit": 0,
+      "stdout": "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805"
+      ],
+      "exit": 0,
+      "stdout": "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805"
+      ],
+      "exit": 0,
+      "stdout": "[\n    {\n        \"Id\": \"1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805\",\n        \"Created\": \"2026-12-01T15:51:24.994932811Z\",\n        \"Path\": \"/bin/sleep\",\n        \"Args\": [\n            \"infinity\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 2615771,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-12-01T15:51:25.156011617Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:50eda45ce4a212354a8dfe94296bfd99e5df26bf8e6d74742fa2dbf7eff2863d\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805/1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805-json.log\",\n        \"Name\": \"/quirky_buck\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {\n                    \"max-file\": \"5\",\n                    \"max-size\": \"20m\"\n                }\n            },\n            \"NetworkMode\": \"none\",\n            \"PortBindings\": {},\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeDriver\": \"",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task015-cycle-current-a4g02nu3/source.tar",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805:/tmp/current-source.tar"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805",
+        "tar",
+        "--no-same-owner",
+        "-xf",
+        "/tmp/current-source.tar",
+        "-C",
+        "/workspace"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/tmp/task015-cycle-dist-nested/git_harness-1.0.0-py3-none-any.whl",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805:/tmp/git_harness-1.0.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805",
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/workspace/works/.venv/bin/python",
+        "--no-deps",
+        "--offline",
+        "--reinstall",
+        "/tmp/git_harness-1.0.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Resolved 1 package in 1ms\nPrepared 1 package in 5ms\nUninstalled 1 package in 5ms\nInstalled 1 package in 2ms\n ~ git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805",
+        "/workspace/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport hashlib,json,pathlib,git_harness\np=pathlib.Path(git_harness.__file__).parent\nassert 'site-packages' in p.parts\nm=pathlib.Path('/workspace/probes/TASK-015/cycle-source-manifest.json')\nassert hashlib.sha256(m.read_bytes()).hexdigest()=='b8339d2c71d7eaa7182bfbad1d07b4899f194440453abf33b4d9a1a24508f896'\ninputs=json.loads(m.read_text())['inputs']\nfor n,h in inputs.items():\n assert hashlib.sha256((pathlib.Path('/workspace')/n).read_bytes()).hexdigest()==h,n\nfiles={n:h for n,h in inputs.items() if n.startswith('works/src/git_harness/')}\nfor n,h in files.items():\n local=p/pathlib.Path(n).relative_to('works/src/git_harness')\n assert hashlib.sha256(local.read_bytes()).hexdigest()==h,n\nprint(json.dumps({'installed_exact_sources':len(files),'native_invocations':0}))\n"
+      ],
+      "exit": 0,
+      "stdout": "{\"installed_exact_sources\": 111, \"native_invocations\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805",
+        "/workspace/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import resource,runpy,sys;resource.setrlimit(resource.RLIMIT_FSIZE,(16*1024**2,)*2);sys.path.insert(0,'/workspace/works');sys.argv=['pytest','-o','addopts=','-q','--tb=short','-m','native','tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch','--native-manifest','/opt/task015/manifest.json','--basetemp=/task015-evidence'];runpy.run_module('pytest',run_name='__main__')"
+      ],
+      "exit": 1,
+      "stdout_bytes": 1018,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805:/task015-evidence",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-015/native-cycle-result-r6"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "-f",
+        "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805"
+      ],
+      "exit": 0,
+      "stdout": "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--filter",
+        "id=1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805",
+        "--format",
+        "{{.ID}}"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "manifest_sha256": "b8339d2c71d7eaa7182bfbad1d07b4899f194440453abf33b4d9a1a24508f896",
+  "native_attempts": 1,
+  "result": "failed",
+  "prepared_image_manifest_sha256": "226043336de94b2a3b7d49090d6e067e5c24a0e552193482bd693083d6a1e416",
+  "container": {
+    "id": "1a783b010c63345ab5bc77252871cc82fd513b61a23a9e95be419ec655d99805",
+    "image": "sha256:50eda45ce4a212354a8dfe94296bfd99e5df26bf8e6d74742fa2dbf7eff2863d",
+    "mounts": [],
+    "network": "none"
+  },
+  "pytest_exit": 1,
+  "export_exit": 0,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "finished_at_ns": 1796140358630017000
+}

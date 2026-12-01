@@ -14,7 +14,9 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--mode", choices=("build", "execute"), required=True)
 parser.add_argument("--output", required=True)
 parser.add_argument("--build-report", type=Path)
-parser.add_argument("--observe-claude-startup", action="store_true")
+observations = parser.add_mutually_exclusive_group()
+observations.add_argument("--observe-claude-startup", action="store_true")
+observations.add_argument("--observe-opencode-startup", action="store_true")
 args = parser.parse_args()
 root = Path.cwd().parent
 assert Path.cwd() == root / "works"
@@ -31,7 +33,9 @@ output = probe / args.output
 output.mkdir(mode=0o700)
 report = {
     "mode": args.mode,
-    "scope": "Claude startup observation only"
+    "scope": "OpenCode startup observation only"
+    if args.observe_opencode_startup
+    else "Claude startup observation only"
     if args.observe_claude_startup
     else "five-switch cycle",
     "started_at_ns": time.time_ns(),
@@ -224,7 +228,9 @@ print(json.dumps({'installed_exact_sources':len(files),'native_invocations':0}))
 """.replace("EXPECTED", repr(report["manifest_sha256"]))
         run([*python, "-c", verify])
         node = "tests/native/test_cross_harness_cycle.py::" + (
-            "test_claude_startup_menu_observation"
+            "test_opencode_startup_observation"
+            if args.observe_opencode_startup
+            else "test_claude_startup_menu_observation"
             if args.observe_claude_startup
             else "test_one_core_cycle_loads_context_and_appends_at_each_switch"
         )
@@ -241,7 +247,11 @@ print(json.dumps({'installed_exact_sources':len(files),'native_invocations':0}))
         report.update(
             pytest_exit=result.returncode,
             result=(
-                ("observed" if args.observe_claude_startup else "passed")
+                (
+                    "observed"
+                    if (args.observe_claude_startup or args.observe_opencode_startup)
+                    else "passed"
+                )
                 if result.returncode == 0
                 else "failed"
             ),

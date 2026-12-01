@@ -30,7 +30,10 @@ audit/export/remove/actual-absence evidence and qualifications are retained.
 [Current result and exact accepted OpenCode profile correction](../../../../probes/TASK-015/native-cycle-opencode-profile.md).
 
 Minimal fixture correction reuses current OpenCode settings/warming contract;
-bounded controlled startup facts replace hash-only diagnosis.122 focused/owning
+bounded controlled startup facts replace hash-only diagnosis. Actual r6 displays
+imported context and a Core no-init warning; cause remains unproved. A single
+zero-Main OpenCode startup observation with the existing read-only fixture is
+prepared; see [init findings](../../../../probes/TASK-015/native-cycle-opencode-init.md).123 focused/owning
 checks pass. Current390-input manifest and111-file wheel are frozen; same prepared
 Linux ARM image reused. Original review of changed profile/result precedes the
 same finite cycle. No product guard/capability change, new pair or blanket retry.
@@ -418,3 +421,13 @@ Qualifiedeb672a3c SOURCEPASS122controls1.89s/Ruffformat3: exact accepted current
 OCsettings/warmingrecipe +boundedstartupfacts/redaction.390exactb8339d2c/runtime
 111wheelimagebudgetsunchanged. SAMEfinitecorrectedcycle readycoordinated/existing
 checks; no completedOC/fullcycle/whole015acceptance. ReviewerNative0.
+
+### Actual r6 no-init warning and bounded OpenCode observation — developer/1
+
+Current findings preserve r6 imported native UI/context and no-init warning with
+whole FAIL/audit/exportremove0/actualabsence. Provider settings correction is not
+called an init-cause fix. Existing non-Git local setup remains supported; do not
+invent a Git prerequisite. One zero-Main OpenCode-only actual Core fixture import
+startup with byte-identical existing SDK/console recorder is prepared, not executed.
+123focusedPASS0.60s/Ruffformat4/3nodes collect. Current390/111wheel/image binding;
+original diagnostic/result review next. Whole015 remains open.

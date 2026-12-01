@@ -28,7 +28,8 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def exercise(request, tmp_path, *, observe_startup=False):
+def exercise(request, tmp_path, *, observe_startup=False, observe_opencode=False):
+    assert not (observe_startup and observe_opencode)
     assert (
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
     ), "private Linux ARM Docker required before any native lookup"
@@ -69,7 +70,9 @@ def exercise(request, tmp_path, *, observe_startup=False):
     out = tmp_path / "cycle-evidence"
     out.mkdir()
     report = {
-        "scope": "Claude startup observation only"
+        "scope": "OpenCode startup observation only"
+        if observe_opencode
+        else "Claude startup observation only"
         if observe_startup
         else "one five-switch Core cycle",
         "current_runtime": before,
@@ -97,7 +100,13 @@ def exercise(request, tmp_path, *, observe_startup=False):
                     str(root),
                     str(evidence),
                     str(manifest_path),
-                    *(["--observe-claude-startup"] if observe_startup else []),
+                    *(
+                        ["--observe-opencode-startup"]
+                        if observe_opencode
+                        else ["--observe-claude-startup"]
+                        if observe_startup
+                        else []
+                    ),
                 ],
                 environment={
                     "HOME": directory,
@@ -112,7 +121,13 @@ def exercise(request, tmp_path, *, observe_startup=False):
             report["controller_exit"] = result.returncode
             assert result.returncode == 0
             state = json.loads((evidence / "controller.json").read_text())
-            if observe_startup:
+            if observe_opencode:
+                assert state["result"] == "observed" and not state["phases"]
+                assert state["main"] == state["aux"] == [0] * 6
+                assert state["model_discovery"] == 0 and not state["provider_rejections"]
+                assert state["observation_service_stop"] == 0
+                report["result"] = "observed"
+            elif observe_startup:
                 assert state["result"] == "observed" and not state["phases"]
                 assert state["main"] == state["aux"] == [0] * 6
                 assert state["model_discovery"] == 0 and not state["provider_rejections"]
@@ -145,3 +160,7 @@ def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_pa
 
 def test_claude_startup_menu_observation(request, tmp_path):
     exercise(request, tmp_path, observe_startup=True)
+
+
+def test_opencode_startup_observation(request, tmp_path):
+    exercise(request, tmp_path, observe_opencode=True)

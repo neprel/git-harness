@@ -206,7 +206,11 @@ class Cycle:
                 self.responses.add(query)
         frame = self.view.screen()
         phases = self.report.get("phases", [])
-        if name == "opencode" and phases and phases[-1]["stage"] == "starting":
+        if name == "opencode" and (
+            getattr(self, "opencode_observation", False)
+            or phases
+            and phases[-1]["stage"] == "starting"
+        ):
             public = frame
             for key, value in self.env.items():
                 if key.endswith(("_API_KEY", "_TOKEN")) and value:
@@ -457,6 +461,84 @@ class Cycle:
             )
             assert result.returncode == 0
 
+    def observe_opencode_startup(self):
+        self.opencode_observation = True
+        self.report["scope"] = "one OpenCode startup observation; zero Main; no cycle"
+        evidence = self.workspace.root / "opencode-observation"
+        evidence.mkdir()
+        self.env.update(TASK013_LAUNCH_CASE="TASK015-startup", TASK013_EVIDENCE=str(evidence))
+        observer = self.cwd / ".opencode/plugins/aaa-launch-cases/tui.ts"
+        observer.parent.mkdir(parents=True)
+        observer.write_bytes(
+            (Path(__file__).with_name("opencode") / "cases_fixture.ts").read_bytes()
+        )
+        seed_source(self.target, self.env)
+        assert not self.server.requests
+
+        def rows():
+            path = evidence / "cases.jsonl"
+            if not path.exists():
+                return []
+            assert path.stat().st_size <= 65536
+            text = path.read_text()
+            if text and not text.endswith("\n"):
+                return []
+            for key, value in self.env.items():
+                if key.endswith(("_API_KEY", "_TOKEN")) and value:
+                    text = text.replace(value, "[fixture credential]")
+            return [json.loads(line) for line in text.splitlines()]
+
+        actions, seen = [], {}
+        self.view = View(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "git_harness",
+                "run",
+                "--target",
+                str(self.cwd),
+                "--harness",
+                "opencode",
+            ],
+            self.env,
+            self.cwd,
+        )
+        try:
+            until = min(self.deadline, time.monotonic() + 55)
+            try:
+                self.wait(
+                    "opencode",
+                    actions,
+                    seen,
+                    lambda frame: (
+                        (any("error" in value for value in rows()) or self.current("opencode"))
+                        if frame
+                        else None
+                    ),
+                    until,
+                )
+            except TimeoutError:
+                self.report["startup_observation_timeout"] = True
+            self.report["opencode_observations"] = rows()
+            self.report["opencode_registered"] = self.current("opencode") is not None
+            assert not self.server.requests and not any(self.server.state.main)
+            assert not any(self.server.state.aux) and self.server.discoveries == 0
+            self.report["result"] = "observed"
+        finally:
+            self.report["forced_cleanup"] = self.view.close()
+            self.view = None
+            stopped = subprocess.run(
+                [str(self.workspace.bin / "opencode"), "service", "stop"],
+                cwd=self.cwd,
+                env=self.env,
+                capture_output=True,
+                timeout=15,
+            )
+            self.report["observation_service_stop"] = stopped.returncode
+            assert stopped.returncode == 0
+
     def observe_claude_startup(self):
         self.startup_observation = True
         self.report["scope"] = "one Claude startup menu observation; zero Main; no cycle"
@@ -616,7 +698,10 @@ def main():
     assert "site-packages" in Path(git_harness.__file__).parts
     assert len(sys.argv) in {4, 5}
     observe_startup = len(sys.argv) == 5
-    assert not observe_startup or sys.argv[4] == "--observe-claude-startup"
+    assert not observe_startup or sys.argv[4] in {
+        "--observe-claude-startup",
+        "--observe-opencode-startup",
+    }
     root, out, manifest_path = map(Path, sys.argv[1:4])
     out.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(manifest_path.read_text())
@@ -624,7 +709,9 @@ def main():
     with provider() as server:
         try:
             case = Cycle(root, out, manifest, server)
-            if observe_startup:
+            if observe_startup and sys.argv[4] == "--observe-opencode-startup":
+                case.observe_opencode_startup()
+            elif observe_startup:
                 case.observe_claude_startup()
             else:
                 case.run()

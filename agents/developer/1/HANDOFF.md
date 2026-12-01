@@ -1,5 +1,20 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 OpenCode init diagnostic ready; no further full-cycle repeat
+
+R6 Codex source and Codex->Claude switch pass again. Actual OpenCode UI loads four
+controlled messages/model/nested cwd but Core warns init not confirmed; no OC HTTP.
+Whole FAIL/forced cleanup/full audit/export/remove0/absence retained. Exact cause
+unproved; provider settings correction is valid, not a proven init fix. Existing
+source/evidence allows non-Git local setup, so no invented Git requirement.
+Prepared ONE zero-Main OpenCode-only Core startup with existing fixture source,
+byte-identical cases_fixture.ts SDK/console observer, no source/Claude TUI or new
+user turn. Separate explicit diagnostic node reports observed only; instrumented
+success remains qualified. Existing55s observation, explicit forced view cleanup/
+private service stop, source/pin/audit/export/absence checks.123focusedPASS0.60s/
+Ruffformat4/3nodes collected, current390manifest/111runtime/wheel/image unchanged.
+Original diagnostic+r6 review next; no diagnostic Native yet. See init findings.
+
 ## CURRENT TASK-015 actual Claude switch PASS; OpenCode profile correction review
 
 R5 initialCodex +one actualCore Codex->Claude switch PASS: nested actualowner/

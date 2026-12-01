@@ -1,0 +1,154 @@
+{
+  "scope": "one five-switch Core cycle; no native pair matrix",
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [],
+      "sid": "66bcd2b4-cb1d-4b2a-a63a-19349839b10c",
+      "native_pid": 104,
+      "native_birth": 1796140289.26,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [
+        "theme",
+        "key-select",
+        "key",
+        "security",
+        "trust-select",
+        "trust",
+        "mcp-decline"
+      ],
+      "sid": "e426f4d3-e4b7-4f00-9ac2-8d74c928aa02",
+      "native_pid": 249,
+      "native_birth": 1796140297.17,
+      "canonical_events": 4,
+      "native_events": 4,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 2,
+      "harness": "opencode",
+      "stage": "starting",
+      "before_events": 4,
+      "consent_actions": []
+    }
+  ],
+  "last_frame": {
+    "harness": "opencode",
+    "sha256": "33fd0bf13c1f9fe61ef4893930ec0b690562a9958ba7e5eec1e1dc592b44eaf3",
+    "consent_actions": [],
+    "known_labels": []
+  },
+  "last_current_error": "GitHarnessError",
+  "last_current_code": "invalid_registration",
+  "last_probe": {
+    "harness": "codex",
+    "available": true,
+    "activity": "idle"
+  },
+  "last_cli": {
+    "command": "sync",
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "claude_receiving_state": {
+    "oracle": "exact-pin native metadata; no public probe/safe-terminal claim",
+    "status": "idle"
+  },
+  "opencode_startup_view": [
+    "   Imported session              +",
+    "",
+    "  \u2503",
+    "  \u2503  TASK015_USER_C0_\u4e16\u754c",
+    "  \u2503  repeated \u03bb\ud83d\ude42",
+    "  \u2503",
+    "",
+    "     TASK015_ASSISTANT_C0_\u4e16\u754c",
+    "",
+    "     Build \u00b7 unknown/unknown",
+    "",
+    "  \u2503",
+    "  \u2503  TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "  \u2503",
+    "",
+    "     TASK015_ASSISTANT_C1_\u4e16\u754c",
+    "",
+    "     Build \u00b7 unknown/unknown \u00b7 68ms",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "  \u2503",
+    "  \u2503  warning: native integration did not confirm init; configure its first-start hook or extension",
+    "  \u2503",
+    "  \u2503  Build \u00b7 test fixture",
+    "  \u2579\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580",
+    "  /tmp/gh-cycle-brtp530i/native/work/agents/developer/1                              shift+tab agents  ctrl+p commands",
+    ""
+  ],
+  "result": "failed",
+  "error_type": "TimeoutError",
+  "error_site": [
+    "wait",
+    320
+  ],
+  "forced_cleanup": true,
+  "main": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [
+    {
+      "phase": 1,
+      "harness": "claude",
+      "ordered_controlled_messages": 3
+    }
+  ],
+  "provider_rejections": [],
+  "model_discovery": 0,
+  "provider_json_facts": [
+    {
+      "endpoint": "/v1/messages?beta=true",
+      "normalized_body_sha256": "225f38b1bc6cf97f5e321237fd84854db3626e1ccc11e998869d8ab7d5cf8ece"
+    }
+  ]
+}
