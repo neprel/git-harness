@@ -31,6 +31,8 @@ from tests.support.workspace import Workspace
 
 def prepare(root, manifest, provider_url):
     workspace = Workspace(root)
+    workspace.work = workspace.work / "agents/developer/1"
+    workspace.work.mkdir(parents=True)
     env = workspace.environment
     for name, record in manifest["clients"].items():
         (workspace.bin / ("agy" if name == "antigravity" else name)).symlink_to(

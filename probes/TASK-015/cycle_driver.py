@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import time
 from pathlib import Path
@@ -58,6 +59,7 @@ def run(argv, *, timeout=60, ok=True, log=None):
 
 try:
     if args.mode == "build":
+        shutil.copyfile(manifest_path, output / "input-manifest.json")
         base_tag = "task015-native-base:" + manifest["base_image"].removeprefix("sha256:")[:16]
         run(["docker", "tag", manifest["base_image"], base_tag])
         base = json.loads(run(["docker", "image", "inspect", base_tag]).stdout)[0]
@@ -103,7 +105,23 @@ try:
     else:
         assert args.build_report, "use the frozen data-only build report"
         prepared = json.loads(args.build_report.read_text())
-        assert prepared["manifest_sha256"] == report["manifest_sha256"]
+        built_path = args.build_report.parent / "input-manifest.json"
+        assert hashlib.sha256(built_path.read_bytes()).hexdigest() == prepared["manifest_sha256"]
+        built = json.loads(built_path.read_text())
+        data_inputs = [
+            "probes/TASK-015/provision_cycle.py",
+            "works/tests/support/provisioning.py",
+            "works/src/git_harness/harnesses/pi/native.py",
+            "works/tests/native/antigravity/pin.json",
+            *[
+                "works/tests/native/locks/" + name + ".json"
+                for name in ("codex", "claude", "opencode", "pi")
+            ],
+        ]
+        assert all(built["inputs"][name] == manifest["inputs"][name] for name in data_inputs)
+        assert built["base_image"] == manifest["base_image"]
+        assert built["antigravity_sha256"] == manifest["antigravity_sha256"]
+        report["prepared_image_manifest_sha256"] = prepared["manifest_sha256"]
         image = prepared["image_id"]
         container = (
             run(
@@ -147,6 +165,43 @@ try:
         assert metadata["HostConfig"]["Dns"] == ["127.0.0.1"]
         assert not metadata["HostConfig"]["PortBindings"]
         report["container"] = {"id": container, "image": image, "mounts": [], "network": "none"}
+        with tempfile.TemporaryDirectory(prefix="task015-cycle-current-") as temporary:
+            archive = Path(temporary) / "source.tar"
+            with tarfile.open(archive, "w") as source:
+                for name in manifest["inputs"]:
+                    source.add(root / name, arcname=name, recursive=False)
+                source.add(manifest_path, arcname="probes/TASK-015/cycle-source-manifest.json")
+            run(["docker", "cp", str(archive), container + ":/tmp/current-source.tar"])
+            run(
+                [
+                    "docker",
+                    "exec",
+                    container,
+                    "tar",
+                    "--no-same-owner",
+                    "-xf",
+                    "/tmp/current-source.tar",
+                    "-C",
+                    "/workspace",
+                ]
+            )
+            run(["docker", "cp", str(wheel), container + ":/tmp/" + wheel.name])
+            run(
+                [
+                    "docker",
+                    "exec",
+                    container,
+                    "uv",
+                    "pip",
+                    "install",
+                    "--python",
+                    "/workspace/works/.venv/bin/python",
+                    "--no-deps",
+                    "--offline",
+                    "--reinstall",
+                    "/tmp/" + wheel.name,
+                ]
+            )
         python = ["docker", "exec", container, "/workspace/works/.venv/bin/python", "-I", "-B"]
         verify = """
 import hashlib,json,pathlib,git_harness
@@ -154,8 +209,10 @@ p=pathlib.Path(git_harness.__file__).parent
 assert 'site-packages' in p.parts
 m=pathlib.Path('/workspace/probes/TASK-015/cycle-source-manifest.json')
 assert hashlib.sha256(m.read_bytes()).hexdigest()==EXPECTED
-files={n:h for n,h in json.loads(m.read_text())['inputs'].items()
-       if n.startswith('works/src/git_harness/')}
+inputs=json.loads(m.read_text())['inputs']
+for n,h in inputs.items():
+ assert hashlib.sha256((pathlib.Path('/workspace')/n).read_bytes()).hexdigest()==h,n
+files={n:h for n,h in inputs.items() if n.startswith('works/src/git_harness/')}
 for n,h in files.items():
  local=p/pathlib.Path(n).relative_to('works/src/git_harness')
  assert hashlib.sha256(local.read_bytes()).hexdigest()==h,n

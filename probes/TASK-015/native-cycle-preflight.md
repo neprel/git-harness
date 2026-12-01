@@ -168,3 +168,30 @@ and all111 runtime sources in both archives, plus exact pinned Agy ELF hash.
 Manifest226043336de94b2a3b7d49090d6e067e5c24a0e552193482bd693083d6a1e416.
 No Native execution. Completed prepared image/result/installed-image parity still
 pending; this check does not accept a final runtime or authorize an invocation.
+
+## Prepared image and nested source binding — developer/1
+
+Data-only build-r2 succeeded: immutable Linux ARM image
+sha256:50eda45ce4a212354a8dfe94296bfd99e5df26bf8e6d74742fa2dbf7eff2863d.
+All five pinned clients were installed without native invocation; build record,
+raw logs and exact original22604333 input manifest are retained in
+native-cycle-image-build-r2/. Native/model attempts remain zero.
+
+Manager authorized the SAME six views/five switches from the generated nested
+work/agents/developer/1 cwd to address the concrete Claude nested-launch gap.
+Only Workspace.work changes; all configure/target/native-launch paths derive from
+it. No extra view/pair/model/config-root expansion. The existing data-only image
+is reused: provision helpers, Pi data inspection source, all four locks, Agy pin,
+base and ELF hash must match its original manifest. Before any client execution,
+the driver overlays all current frozen source/test inputs and reinstalls the exact
+current wheel offline, then verifies every input and all111 installed runtime files.
+
+Changed-layout controls:41PASS0.35s and Ruff PASS. Full source475 portable run:
+3250PASS101.75s/89.85%,14native deselected; native-cycle-portable.log. The full run
+precedes the two-line nested-layout change; focused controls verify that change.
+Rebuilt wheel d817a140 and sdist377492ec are unchanged;111 source bytes verified
+in both (tests intentionally excluded from distributions, frozen separately).
+Current389-input manifest ca782e4cf0066956d5b3597550c3719cd632f2de8f622d66dfc3553b6852062b.
+Original reviewer checks changed layout/source bindings and completed image data;
+installed-source parity executes in the SAME forthcoming container before Native.
+No actual cycle result or whole-task acceptance is claimed.

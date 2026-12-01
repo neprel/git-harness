@@ -28,6 +28,11 @@ Concurrency/cycle component accepted37569391; full3209portablePASS103.14s/89.85%
 and current-runtime entry/controller/provider are prepared;41mock/control checks
 pass, no Native execution. Exact frozen image/wheel/source preparation and original
 Native-source review precede the single actual cycle.
+Prepared Linux ARM image50eda45c contains all five pinned clients, Native0.
+Manager-approved same-cycle nested launch and current source overlay are ready;
+41focusedPASS, frozen389manifestca782e4c, unchanged111-file wheel/sdist verified.
+See preflight prepared-image section and build-r2 records. Changed-source original
+review precedes execution; no extra views or reprovisioning.
 No Native/model execution under015. Whole-task acceptance remains OPEN.
 
 ## Objective

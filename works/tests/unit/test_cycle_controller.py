@@ -33,6 +33,7 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
         {"clients": clients, "node": {"directory": str(tmp_path / "node")}},
         "http://127.0.0.1:12345",
     )
+    assert workspace.work.relative_to(workspace.root).as_posix() == "work/agents/developer/1"
     assert secret not in str(workspace.environment)
     assert workspace.environment["ANTHROPIC_API_KEY"] == "local-dummy"
     assert "OPENAI_API_KEY" not in workspace.environment
