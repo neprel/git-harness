@@ -100,4 +100,45 @@ def test_diagnostic_retains_no_raw_unknown_body_values():
     encoded = json.dumps(facts)
     assert "sentinel" not in encoded and "private unknown" not in encoded
     assert facts["contents"][1]["parts"][1]["functionCall"]["expected_name"] is False
-    assert facts["marker_counts"] == [1, 1, 1, 0, 1, 0]
+    assert facts["marker_counts"] == {
+        "prior_user": 1,
+        "prior_assistant": 1,
+        "new_user": 1,
+        "new_assistant": 0,
+        "tool_call_input": 1,
+        "tool_result_text": 0,
+    }
+
+
+@pytest.mark.parametrize("wrapper", ["Native wrapper [%s]", "Native wrapper\n%s\n"])
+def test_native_error_wrapper_is_not_a_portable_content_requirement(wrapper):
+    value = body()
+    value["contents"][2]["parts"][0]["functionResponse"]["response"] = {
+        "error": wrapper % case.TOOL_OUTPUT
+    }
+    assert case.validate(value)["result_marker_exact"]
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        {"result": case.TOOL_OUTPUT},
+        {"error": case.TOOL_OUTPUT * 2},
+        {"error": case.TOOL_OUTPUT, "output": case.TOOL_OUTPUT},
+    ],
+)
+def test_original_error_semantics_and_exactly_once_content_remain_required(response):
+    value = body()
+    value["contents"][2]["parts"][0]["functionResponse"]["response"] = response
+    with pytest.raises(ValueError, match="exact imported tool error result required"):
+        case.validate(value)
+
+
+def test_bounded_isolated_error_reason_redacts_actual_known_secret():
+    value = body()
+    response = value["contents"][2]["parts"][0]["functionResponse"]["response"]
+    response["error"] = "Native failure: task026-actual-secret " + case.TOOL_OUTPUT
+    facts = case.diagnostic(value, {"ANTIGRAVITY_CSRF_TOKEN": "task026-actual-secret"})
+    retained = facts["contents"][2]["parts"][0]["functionResponse"]["isolated_native_error_value"]
+    assert "task026-actual-secret" not in retained
+    assert "[credential redacted]" in retained and case.TOOL_OUTPUT in retained

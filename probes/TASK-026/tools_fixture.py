@@ -14,7 +14,7 @@ CALL_ID = "task026-import-call"
 TOOL_NAME = "echo_marker"
 TOOL_INPUT = "TASK026_TOOL_INPUT_λ世界"
 TOOL_OUTPUT = "TASK026_TOOL_RESULT"
-ERROR_PREFIX = "Encountered error in step execution: "
+ERROR_PREFIX = "Encountered error in tool execution: "
 
 
 def validate(value):
@@ -60,7 +60,13 @@ def validate(value):
                     or not isinstance(result.get("response"), dict)
                 ):
                     raise ValueError("imported tool response required")
-                if result["response"] != {"error": ERROR_PREFIX + TOOL_OUTPUT}:
+                response = result["response"]
+                error = response.get("error")
+                if (
+                    not isinstance(error, str)
+                    or error.count(TOOL_OUTPUT) != 1
+                    or base.marker_count(response, TOOL_OUTPUT) != 1
+                ):
                     raise ValueError("exact imported tool error result required")
                 logical.append(("result", TOOL_NAME))
     expected = [
@@ -89,12 +95,25 @@ def validate(value):
     }
 
 
-def diagnostic(value):
-    """Known synthetic marker counts and bounded public part kinds; no body values."""
-    markers = (SEED, REPLY, SECOND, SECOND_REPLY, TOOL_INPUT, TOOL_OUTPUT)
+def diagnostic(value, environment=None):
+    """Named synthetic counts and <=512-byte isolated Native error, with known secrets redacted."""
+    markers = dict(
+        zip(
+            (
+                "prior_user",
+                "prior_assistant",
+                "new_user",
+                "new_assistant",
+                "tool_call_input",
+                "tool_result_text",
+            ),
+            (SEED, REPLY, SECOND, SECOND_REPLY, TOOL_INPUT, TOOL_OUTPUT),
+            strict=True,
+        )
+    )
 
     def counts(item):
-        return [base.marker_count(item, marker) for marker in markers]
+        return {name: base.marker_count(item, marker) for name, marker in markers.items()}
 
     result = {"marker_counts": counts(value), "contents": []}
     contents = value.get("contents") if isinstance(value, dict) else None
@@ -152,8 +171,12 @@ def diagnostic(value):
                 if isinstance(error, str):
                     info["error_bytes"] = len(error.encode())
                     info["error_sha256"] = hashlib.sha256(error.encode()).hexdigest()
-                    if error in (ERROR_PREFIX, ERROR_PREFIX + TOOL_OUTPUT):
-                        info["safe_synthetic_error_value"] = error
+                    if len(error.encode()) <= 512:
+                        from git_harness.harnesses.antigravity.native import _redact
+
+                        redacted = _redact(error, environment or {})
+                        if len(redacted.encode()) <= 512:
+                            info["isolated_native_error_value"] = redacted
                 info["response_known_keys"] = [
                     k
                     for k in ("output", "result", "error", "text", "content")
@@ -188,7 +211,7 @@ class Handler(base.Handler):
             if len(raw) != length:
                 raise ValueError
             value = json.loads(raw)
-            self.request_diagnostic = diagnostic(value)
+            self.request_diagnostic = diagnostic(value, self.server.redaction_environment)
             self.request_diagnostic.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
             facts = validate(value)
         except (ValueError, UnicodeError, RecursionError) as error:
@@ -208,6 +231,7 @@ class Handler(base.Handler):
                 "bytes": len(raw),
                 "sha256": hashlib.sha256(raw).hexdigest(),
                 "structure": facts,
+                "diagnostic": self.request_diagnostic,
                 "received_at_ns": time.time_ns(),
             }
         )
@@ -222,4 +246,5 @@ class Handler(base.Handler):
 @contextmanager
 def fixture():
     with base.fixture(handler=Handler) as server:
+        server.redaction_environment = {}
         yield server

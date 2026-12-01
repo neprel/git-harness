@@ -173,6 +173,7 @@ def controller():
     target = Target(work / ".sessions/chosen.json", work)
     report = {"acceptance": False, "stage": "setup", "normal_same_source_token": True}
     with fixture() as provider:
+        provider.redaction_environment = {"ANTIGRAVITY_CSRF_TOKEN": token, "GEMINI_API_KEY": KEY}
         environment["GOOGLE_GEMINI_BASE_URL"] = f"http://127.0.0.1:{provider.server_port}"
         config = ROOT / "home/.gemini/antigravity-cli/settings.json"
         config.parent.mkdir(parents=True)

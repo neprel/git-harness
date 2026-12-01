@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT original tool error restored; private wrapper gate corrected — developer/1
+
+[Result](../../../probes/TASK-026/tools-wrapper-assumption-results.md):0e0a/1fd actualresponse.error original
+TOOL_OUTPUTonce+callnameargs exact. WholeFAIL because privateexpectedstep-prefix;
+o completedturn/suffix/resume.16raw286138auditPASS/removeabsence10.94s preserved.
+Offlinepublicliteral+retainedhash proves exactactualtool-prefix value/Native0.
+Managerclarifieswrappernotrequirement; no productchanges. Namedcounts/errorflag/
+exactoriginalonce/linkage/order oracle +boundedsecretredactedreason,15controlsPASS;
+25LinuxNative0PASS. e37ff102/562inputs freshcontinuationcase next9b39973a.
+
 ## CURRENT short_error source accepted; corrected fullQA/Native0 ready — developer/1
 
 [QA](../../../probes/TASK-026/tools-short-qa-results.md):f94b809f accepted2a5c07b2;
