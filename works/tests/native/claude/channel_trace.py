@@ -30,6 +30,26 @@ def exit_zero(rows, pid, *, confirmed_status):
     raise AssertionError("no positively observed zero exit argument")
 
 
+def wait_child_zero(rows, parent, child):
+    """Bind a complete or split zero wait result to the exact parent and child."""
+    prefix = f"wait4({child},"
+    returned_child = re.compile(rf"= {child}$")
+    for index, (pid, stamp, call) in enumerate(rows):
+        if pid != parent or not call.startswith(prefix):
+            continue
+        if "<unfinished ...>" in call:
+            for other, resumed_stamp, resumed in rows[index + 1 :]:
+                if other == parent and resumed.startswith("<... wait4 resumed>"):
+                    assert "WEXITSTATUS(s) == 0" in call + resumed
+                    assert returned_child.search(resumed)
+                    assert resumed_stamp > stamp
+                    return resumed_stamp
+            raise AssertionError("no matching parent wait resume")
+        if "WEXITSTATUS(s) == 0" in call and returned_child.search(call):
+            return stamp
+    raise AssertionError("no positively observed exact-child zero wait")
+
+
 def lifecycle_ordering(trace, state):
     rows = trace_rows(trace)
     hooks = state["managed_hook_processes"]
@@ -40,11 +60,7 @@ def lifecycle_ordering(trace, state):
     worker = state["timer"]["pid"]
     assert hook["ppid"] == parent
     hook_start = min(stamp for pid, stamp, call in rows if pid == hook["pid"] and "execve(" in call)
-    wait_zero = next(
-        stamp
-        for pid, stamp, call in rows
-        if pid == parent and f"wait4({hook['pid']}," in call and "WEXITSTATUS(s) == 0" in call
-    )
+    wait_zero = wait_child_zero(rows, parent, hook["pid"])
     hook_end, _ = exit_zero(rows, hook["pid"], confirmed_status=0)
     parent_end, form = exit_zero(rows, parent, confirmed_status=state["native_exit"])
     child_end = min(

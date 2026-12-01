@@ -220,9 +220,33 @@ def exercise(request, monkeypatch, output, root):
                 assert state["current_runtime_hashes"] == runtime
                 assert server.counts["main"] == 1 and not server.rejections
                 assert not output.joinpath("unexpected-request").exists()
-                report["managed_lifecycle"] = lifecycle_ordering(
-                    output.joinpath("channel.trace").read_text(), state
-                )
+                raw_trace = output.joinpath("channel.trace").read_text()
+                try:
+                    report["managed_lifecycle"] = lifecycle_ordering(raw_trace, state)
+                except (AssertionError, StopIteration, ValueError):
+                    from tests.native.claude.channel_trace import trace_rows
+
+                    rows = trace_rows(raw_trace)
+                    parent = state["original_owner"]["process"]["pid"]
+                    hook = next(iter(state["managed_hook_processes"].values()))["pid"]
+                    calls = [call for pid, _, call in rows if pid == parent]
+                    state["failure_observation"] = {
+                        "parent_wait_explicit_hook": sum(
+                            call.startswith(f"wait4({hook},") for call in calls
+                        ),
+                        "parent_wait_unfinished": sum(
+                            call.startswith("wait4(") and "<unfinished" in call for call in calls
+                        ),
+                        "parent_wait_resumed_zero": sum(
+                            call.startswith("<... wait4 resumed>") and "WEXITSTATUS(s) == 0" in call
+                            for call in calls
+                        ),
+                        "parent_wait_any_child": sum(
+                            call.startswith("wait4(-1,") for call in calls
+                        ),
+                        "parent_waitid_calls": sum(call.startswith("waitid(") for call in calls),
+                    }
+                    raise
             finally:
                 report["http_counts"] = server.counts
                 report["rejections"] = server.rejections

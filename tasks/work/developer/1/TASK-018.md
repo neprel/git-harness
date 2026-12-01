@@ -601,3 +601,28 @@ StopIteration. Claudeordinary normalactions sent/footerabsent. Piprimarypostrelo
 coherentsnapshot refusal, quitfactsfromcleanup. Agymain4/aux1/watcher1accepted0
 deferred/errors/Nativeidle/runningworker; heldreadback-or-freshStop predicate, not
 admissionfailure. No runtime/budgetchange/retry orpositiveOC/globalcycle replay.
+
+
+### Independent actual remaining5 evidence assessment — reviewer/1
+
+Qualified5FAIL/0PASS/error-skip across4f49containers verified exactselection/
+perclientaggregate/driver/innerexit; exports/rm0/recordedabsenceTRUE, independent
+exactimageinventory empty. [Assessment/input hashes](../../../../probes/TASK-018/hosted-2e/remaining-source.md).
+Codeximportedclose originalaliveFAIL preserved despite54mslaterdeath; Channels
+controller0 distinctfrom tracewait4zero matcherStopIteration; Claudeemptycomposer
+unproved; Piprimarypostreloadcoherentreadrefusal/quitfactsfromcleanup; AgyMain4/
+acceptedwatcher narrows remainingreadback-or-freshStop gate without provingcause.
+No sourcecorrection/hostedclosure/budgetincrease preapproved; all6positives/global
+cycle preserved. ReviewerNative/model/push/publish/account0. Taskappend leftwith
+peerpendingevidence for developercommit, own3reviewpaths only committed.
+
+### Source-linked fixture corrections and decisive Agy predicate observation
+
+[Exactchanges/proposedscope/evidence](../../../../probes/TASK-018/hosted-2e/fixture-corrections-source.md).
+Codexexactdeathwithinold12s; Claudeactualemptyprobeafterknownconsent; Pipositively
+changedsnapshot-onlypollretry; actualPython-onlysplitwait4zero oldoracleFAIL/new
+trace-onlyPASS withstrictparent/child/status/time/order andnegativecontrols.
+Agyrecordsactualreplycount/readconflict vsfreshStop/idlepredicate, no guard or
+call/workload/timingrelaxation.188controls/full3401PASS/85.097truebranch/report0,
+Ruffformat299/actionlint/18collectonly. No newNative/push; originalsource/image
+preflightfor4correctednodes+1decisiveAgyobservation, all6positivesexcluded.

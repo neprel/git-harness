@@ -1,0 +1,5 @@
+FROM git-harness-task018-remaining-diagnostics:current
+WORKDIR /workspace/works
+COPY works /workspace/works
+# Existing installed runtime/pins remain; source-only fixture/observation refresh.
+RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"

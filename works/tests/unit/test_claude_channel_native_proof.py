@@ -75,3 +75,124 @@ def test_current_parser_rejects_missing_or_foreign_evidence(bad):
         state["timer"]["pid"] = 999
     with pytest.raises((AssertionError, ValueError, StopIteration)):
         channel_trace.lifecycle_ordering(trace, state)
+
+
+@pytest.mark.parametrize("split", [False, True])
+def test_zero_parent_wait_requires_the_exact_child_result(split):
+    if split:
+        raw = (
+            "10 1.0 wait4(11, <unfinished ...>\n"
+            "11 1.1 exit_group(0) = ?\n"
+            "10 1.2 <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 11\n"
+        )
+    else:
+        raw = "10 1.2 wait4(11, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 11\n"
+    assert str(channel_trace.wait_child_zero(channel_trace.trace_rows(raw), 10, 11)) == "1.2"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    ["foreign_parent", "foreign_child", "nonzero", "no_resume", "wrong_result", "earlier_resume"],
+)
+def test_split_wait_never_borrows_foreign_status_or_incomplete_evidence(bad):
+    raw = (
+        "10 1.0 wait4(11, <unfinished ...>\n"
+        "11 1.1 exit_group(0) = ?\n"
+        "10 1.2 <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 11\n"
+    )
+    if bad == "foreign_parent":
+        raw = raw.replace("10 1.2", "99 1.2")
+    elif bad == "foreign_child":
+        raw = raw.replace("wait4(11,", "wait4(99,")
+    elif bad == "nonzero":
+        raw = raw.replace("WEXITSTATUS(s) == 0", "WEXITSTATUS(s) == 1")
+    elif bad == "no_resume":
+        raw = "\n".join(row for row in raw.splitlines() if "resumed>" not in row)
+    elif bad == "earlier_resume":
+        raw = raw.replace("10 1.2", "10 0.9")
+    else:
+        raw = raw.replace(" = 11", " = 99")
+    with pytest.raises(AssertionError):
+        channel_trace.wait_child_zero(channel_trace.trace_rows(raw), 10, 11)
+
+
+@pytest.mark.parametrize("ready", [True, False])
+def test_ordinary_known_consent_requires_actual_empty_probe_without_footer(ready):
+    import time
+    from types import SimpleNamespace
+
+    from tests.native.claude import controller as ordinary
+
+    screens = iter(
+        [
+            {
+                "text": "Accessing workspace: /generated Yes, I trust this folder",
+                "fields": ["1", "0"],
+            },
+            {"text": "controlled composer without the old footer", "fields": ["1", "0"]},
+        ]
+    )
+    actions, probes = [], []
+    expected = object()
+
+    def probe(*, startup):
+        probes.append(startup)
+        if not ready:
+            raise TimeoutError("exact empty input remains unverified")
+        return expected
+
+    case = SimpleNamespace(
+        deadline=time.monotonic() + 1,
+        launch_started=time.monotonic(),
+        target=SimpleNamespace(launch_directory=Path("/generated")),
+        state={},
+        screen=lambda: next(screens),
+        keys=lambda *args: actions.append(args),
+        wait_empty=probe,
+    )
+    if ready:
+        assert ordinary.Scenario.onboard(case) is expected
+    else:
+        with pytest.raises(TimeoutError, match="unverified"):
+            ordinary.Scenario.onboard(case)
+    assert actions == [("confirm-generated-workspace-trust", "Enter")]
+    assert probes == [True]
+
+
+def test_pi_fixture_retries_only_a_positively_changed_descriptor(tmp_path):
+    import ast
+    from types import SimpleNamespace
+
+    from git_harness.errors import ExitCode, GitHarnessError
+
+    source = Path(__file__).parents[1] / "native/pi/controller.py"
+    tree = ast.parse(source.read_text())
+    function = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "state")
+    code = compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec")
+    path = tmp_path / "selected"
+    path.touch()
+    for changed, error_code in (
+        (True, "invalid_registration"),
+        (False, "invalid_registration"),
+        (True, "owner_changed"),
+    ):
+        error = GitHarnessError(error_code, "controlled snapshot refusal", ExitCode.INVALID)
+        values = iter([{"generation": 1}, {"generation": 2 if changed else 1}])
+
+        def refuse(*args, captured=error):
+            raise captured
+
+        namespace = {
+            "target": SimpleNamespace(path=path),
+            "read_registration": lambda target, values=values: next(values),
+            "registered_owner": lambda *args: (object(), True),
+            "native_session": refuse,
+            "GitHarnessError": GitHarnessError,
+        }
+        exec(code, namespace)
+        if changed and error_code == "invalid_registration":
+            assert namespace["state"]() is None
+        else:
+            with pytest.raises(GitHarnessError) as raised:
+                namespace["state"]()
+            assert raised.value is error

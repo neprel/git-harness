@@ -20,6 +20,7 @@ from pathlib import Path
 
 from git_harness.defaults import Environment
 from git_harness.delivery import DeliveryStatus, deliver
+from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.pi import native, read_context
 from git_harness.history import EventKind, HistoryStore, SourceIdentity
@@ -211,7 +212,11 @@ class View:
                 previous_frame = renderer.capture()
                 visible = renderer.capture()
                 x, y = renderer.cursor()
-                report["failure_observation"] = {
+                observation = {
+                    "ui_observation_cleanup": cleanup_deadline is not None,
+                    "kitty_query_seen": b"\x1b[?u" in self.output,
+                    "sync_output_query_seen": b"\x1b[?2026$p" in self.output,
+                    "grapheme_query_seen": b"\x1b[?2027$p" in self.output,
                     "frame_stable": visible == previous_frame,
                     "quit_visible": "/quit" in visible,
                     "reload_visible": "/reload" in visible,
@@ -221,8 +226,9 @@ class View:
                     "cursor_row": y,
                     "visible_characters": len(visible),
                 }
+                report.setdefault("failure_observation", observation)
             except Exception:
-                report["failure_observation"] = {"renderer_failed": True}
+                report.setdefault("failure_observation", {"renderer_failed": True})
             finally:
                 if renderer is not None:
                     with suppress(Exception):
@@ -285,7 +291,14 @@ def state():
     owner, alive = registered_owner(target, data)
     if owner is None or alive is not True:
         return None
-    session = native_session(target, data, owner)
+    try:
+        session = native_session(target, data, owner)
+    except GitHarnessError as error:
+        # Reload can replace the descriptor between the two snapshot reads.
+        # Retry only that positively observed change inside the existing poll.
+        if error.code == "invalid_registration" and read_registration(target) != data:
+            return None
+        raise
     result = HARNESSES["pi"].probe(ProbeRequest(session, budget(2), registration_path=target.path))
     return (session, result) if result.available is True else None
 

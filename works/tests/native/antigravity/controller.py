@@ -67,6 +67,7 @@ class Actor:
         self.actions, self.submission, self.terminal_replies = [], {}, set()
         self.exit_requested = self.exit_confirmed = False
         self.reply_sources = {}
+        self.watch_facts = {}
         self.view = View(
             [
                 str(binary),
@@ -162,9 +163,24 @@ class Actor:
         try:
             result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
         except HistoryConflict:
+            if marker == wire.WATCH_REPLY:
+                self.watch_facts.update(watch_history_conflict=True, watch_reply_read_success=False)
             return False  # Finite wait; never a synthetic reply or message retry.
         assert result.session.session_id == self.sid
         source = reply_evidence(marker, result.events)
+        if marker == wire.WATCH_REPLY:
+            self.watch_facts.update(
+                watch_history_conflict=False,
+                watch_reply_read_success=True,
+                watch_reply_event_count=len(result.events),
+                watch_reply_count=sum(
+                    event.content.text.count(marker)
+                    for event in result.events
+                    if event.kind == EventKind.MESSAGE
+                    and event.role == Role.ASSISTANT
+                    and isinstance(event.content, MessageContent)
+                ),
+            )
         if source:
             self.reply_sources[marker] = source
         return source is not None
@@ -180,9 +196,18 @@ class Actor:
 
     def completed_idle(self, session, since):
         view = runtime._json(Path(runtime.context(session)["view"]))
-        return view.get("state") == "idle" and fresh_completed_idle(
-            self.stops(), view.get("callback"), since
+        stops = self.stops()
+        callback = view.get("callback")
+        fresh = fresh_completed_idle(stops, callback, since)
+        self.watch_facts.update(
+            watch_stop_count=len(stops),
+            watch_stop_floor=since,
+            completion_fresh_stop=len(stops) > since,
+            completion_idle_view=view.get("state") == "idle",
+            completion_callback_is_list=isinstance(callback, list),
+            completion_idle_after_stop=fresh,
         )
+        return view.get("state") == "idle" and fresh
 
     def close_normally(self, deadline):
         while time.monotonic() < deadline and self.view.status is None:
@@ -743,6 +768,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     observed["watcher_errors"] = sum(
                         line.startswith("git-harness:") for line in lines
                     )
+                observed.update(actor.watch_facts)
                 report["failure_observation"] = observed
             if actor is not None:
                 (root / "evidence/last-screen.txt").write_text(getattr(actor, "last_frame", ""))

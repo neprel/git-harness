@@ -447,7 +447,9 @@ class Scenario:
                     time.sleep(0.35)
                 self.keys("confirm-generated-workspace-trust", "Enter")
                 done.add("trust")
-            elif "?forshortcuts" in compact:
+            elif "?forshortcuts" in compact or "trust" in done:
+                # After normal generated-workspace consent, readiness is the
+                # existing exact-owner/actual-empty-input probe, not footer text.
                 return self.wait_empty(startup=True)
             if row["fields"][1] == "1":
                 raise RuntimeError("Core launch ended before ordinary startup")

@@ -1,0 +1,6 @@
+{
+  "actual_python_status": 0,
+  "old_oracle": "expected StopIteration on actual zero wait",
+  "corrected_exact_child_wait_timestamp": "1796165094.064855",
+  "native_invocations": 0
+}
