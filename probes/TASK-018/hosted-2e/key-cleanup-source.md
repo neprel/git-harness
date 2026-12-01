@@ -43,3 +43,12 @@ included. InitialRufflongfixtureline corrected; no currentfullsuite claim. All
 provenance/2collectonly/innercompile thenoriginalpreflight beforeNative.
 Allpriorfailedrecords/images/source retained; finalgenuinehosted/defaultMac/
 manualbuildonly/whole018 stillOPEN. No push/publish/tag/account/newagents.
+
+## Exact source-only image alignment — developer/1
+
+Image3feae9c507d640710a2f70e1ba246a50049e3cebfc69bde2387677a2a69acb33 matches
+391trackedworks exactda94a1e2/111installedruntime/currentwheel237d/fivepins/Node/
+Piaddon/ARM. Retainedreview_fixture_image.py adaptedrevision/image/output/own
+absencecheck, Native0. key-cleanup-image/provenance/build/collection retainresult;
+2collectonly/innerprogramcompile/ownabsenceverified, Ruffformat299. Localuv0.9
+qualified, CI0.13unchanged. Originalsource/imageD2closure pendingbeforeNative.

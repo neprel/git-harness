@@ -1,3 +1,26 @@
+# CURRENT TASK018 D2observation/CSIup sourceda94a1e2/image3fea preflight pending
+
+Prior1843/1cd42FAIL0skip,exports/private/rm0/absenceTRUE8e3885c7/review2da306db.
+Ninepositives/globalcycleexcluded. ClaudeMCPContinueunchanged/noEnter, Agyall5
+replies+exitdisplay butEMPTYfailurefacts/no final10historyproof. Originalreview
+D2actualPythonRenderer/Actorclose provespostclosefailurefinallycursor/doubleclose
+canmaskoriginalerror/preventcontrollerJSON. No Nativecause/positiveclaimed.
+
+Sourceda94a1e2: Python-onlyactualtmuxapplicationcursor symbolicUp=SS3hex1b4f41 vs
+acceptedChannelsMCP rawCSI1b5b41; reuseexactCSIoneUp via-l, samefreshselection/
+noresend/THISonly/olddeadlines. DoesnotproveNativeSS3rejection. DeferAgyView
+resourceclose untilafterpostexitchecks at3successretirementpoints; failurefinally
+stillcursor/closeonce, NativeEOF0/full10history guards unchanged. RealFDerror
+retentionregression. JUnitsourceonly fallback ifcapsulefactsabsent, no rawbody/
+message/path; privacycontrol.119controlsPASS3.77s/Ruff299/checkpointregs.
+
+Offline image3feae9c507d640710a2f70e1ba246a50049e3cebfc69bde2387677a2a69acb33 verified
+391works/111runtime/wheel237d/fivepins/Node/Piaddon/ARM/2collectonly/innerprogram
+compile Native0. Originalsource/imageD2closure requested. Next run_key_cleanup.py
+ONLY2nodes2containers360/90/exclude9positives/globalcycle/no retry. No Nativeyet.
+018OPEN/016waits/finalgenuinehosted/manualbuildonly required; ownerAGENTS/LICENSE
++peerfiles preserved/commit--onlyownpaths/no agents/threads/push/tag/publish/accounts.
+
 # CURRENT TASK018 D1lateMCP corrected1843bd3e/image1cd4, preflight pending
 
 Originalreview8b3cb243 returned82ce/77ba: knownMCP dialog mayappearafteronboard
