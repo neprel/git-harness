@@ -5,6 +5,19 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 fixtureb50bc524 exactSOURCE PASS/1ebIMAGE verified, FINAL
+EVOLVINGTREEalignment pendingAgy nonidle no-Stop-read restoration+refreshedimage.
+148controls4.83s/4existingwarnings/Ruffformat299/actionlint/18collectonlyPASS.
+RetainedactualPython splitwait oldFAIL/newexactresumePASS; strictPID/child/status/
+completiontimestamp/order retained. Codexactualdeathsame12limit/Claudeexisting
+strictactualemptyafterknowntrust/Pinarrowpositivelychangeddescriptorpoll valid.
+Agyfactsuseexistingevent/Stopmetadata; developerrestoringoriginalshortcircuit.
+Exact1ebimage391b50works/111runtime/wheel237d/fivepins/Node/addon/f49ARMbase
+Python-onlyverified; localuv0.9qualified. Existingfixture-source/task+5reviewfiles
+record. Same5unresolvednodes4containers120/360/180/90 excludeall6positives/global
+cycle, no blanketretry/currentdirtytree authorization. ReviewerNative/model/push/
+publish/account0; --only explicitownedpaths, preservepeerAgyedit.
+
 CURRENT TASK018 actualf49remaining5 qualifiedevidenceassessment complete.
 5FAIL/0PASS/0error-skip/4containers exactselection/perclientaggregate/driverexits
 coherent,exports/rm0/absenceTRUE; independent exactimageinventoryempty. Codex

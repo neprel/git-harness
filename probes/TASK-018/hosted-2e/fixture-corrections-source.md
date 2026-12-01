@@ -70,3 +70,61 @@ localuv0.9qualification (notCI0.13/hostedpass). Source/imageprovenance and origi
 preflight beforeNative; managercoordinates anynecessaryfiniteexecution. Final
 actualhostedgates/manualbuildonly remainrequired,018OPEN. No tag/upload/account/
 rootLICENSE change, newagent/thread, broadframework or guessedruntimefix.
+
+## Independent exact b50 source assessment — reviewer/1
+
+Qualified exact `b50bc524bd10dd6bdee3b6c3f7d7d08cc994fa08` source PASS. Assessment
+binds only this revision and verified1eb image below. A subsequent uncommitted
+Agy completed_idle short-circuit restoration is being prepared by developer;
+it and its refreshed image are not covered by the present exact-source result.
+No Native execution preflight is transferred automatically to an edited tree.
+
+Codex now requires actual same-birth old-worker death within the original close
+limit. Observed f49 additional54ms death supports bounded observation, not an
+instantaneous OS-exit guarantee or retroactive pass. Original Core/owner/TUI/
+endpoint assertions remain; no signal, deadline or model allowance is added.
+Claude after known generated-workspace trust delegates to existing exact-owner/
+public safe-terminal/actual-empty probe under the original startup15s cap.
+Consent/footer absence alone cannot pass; positive/unknown controls verify this.
+Pi catches only invalid_registration with positively different second descriptor,
+returns not-ready into the existing poll, and still raises same-data/other errors.
+Existing owner/SID/reload/deadline requirements remain. Cleanup renderer facts are
+labeled and do not replace primary failure evidence.
+
+Channels complete/split wait matcher retains exact parent/opening child/returned
+child/zero status, requires resumed timestamp later than opening, and returns the
+completion timestamp to existing hook/worker/parent ordering checks. Independent
+replay of retained actual Linux Python-only trace: old source predicate raises
+StopIteration, corrected predicate returns1796165094.064855
+([replay](review-fixture-wait.json)). No new process or Native run for replay.
+Negative controls reject foreign parent/child, wrong return, nonzero/incomplete/
+early resume; retained r8 lifecycle fixture remains checked by the cohort.
+This proves the trace-form correction, not that unexported f49 trace had that form.
+
+Agy reads watch reply counts from the existing returned events and records exact
+Stop/idle comparison facts, retaining owner/readback/freshness assertions. b50
+completed_idle evaluates Stop metadata even for non-idle view; pending developer
+edit restores the original short circuit. No extra Native/history/model invocation
+is added by this metadata-only difference. Review the final restoration and image
+alignment before the next exact finite execution; no cause/guard relaxation is
+inferred from existing Main4/acceptedwatcher evidence.
+
+Independent isolated `/tmp/task018-review-fixtures-b50bc524/works`:
+148targeted controls PASS4.83s/4existing warnings ([controls](review-fixture-controls.log)),
+Ruff check/format299 PASS, pinned actionlint1.7.12 exits0
+([log](review-fixture-actionlint.log)),18Native nodes collect only. Executor
+full3401/85.097truebranch evidence remains qualified executor evidence; reviewer
+did not repeat full suite for this test-only source delta. Runtime111/wheel237d
+remain unchanged from prior independent package verification.
+
+Exact image `sha256:1eb84cef7c17c3f4e2ea2187d3f5a4d7c65139418c1a08ad39ad7b864749762a`
+independently inspected offlinePython-only:391tracked works files matchb50,
+111installed runtime bytes/source/wheel237d full SHA, fivepins/locks/Agy pin,
+Node22.19/Piaddon and ARM64/f49base layer prefix match
+([provenance](review-fixture-image.json), [reproducer](review_fixture_image.py)).
+D1 cleanup AST matches accepted7405 except exact output filenames; reuse actual
+fourPython failure controls. Control container removed/inventory restored.
+Existing5unresolved nodes/4containers120/360/180/90 excludeall6positive nodes/
+globalcycle. No blanket retry, actual result or final hosted/wholeTASK018 pass.
+Manager coordinates finite execution after final reviewed source/image alignment.
+ReviewerNative/model/push/publication/account0; owner/peer changes preserved.

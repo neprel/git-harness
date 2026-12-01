@@ -1,0 +1,31 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-fixtures-b50bc524/works
+      Built git-harness @ file:///private/tmp/task018-review-fixtures-b50bc524/works
+Installed 15 packages in 36ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-fixtures-b50bc524/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 148 items
+
+tests/unit/test_claude_channel_native_proof.py .................         [ 11%]
+tests/unit/test_native_isolation.py .............................        [ 31%]
+tests/unit/test_ci_release.py .............................              [ 50%]
+tests/unit/test_antigravity_acceptance_protocol.py ..................... [ 64%]
+....                                                                     [ 67%]
+tests/unit/test_claude_native_gate.py .....                              [ 70%]
+tests/unit/test_codex_native_gate.py .........                           [ 77%]
+tests/unit/test_pi_native_suite.py ..................................    [100%]
+
+=============================== warnings summary ===============================
+tests/unit/test_pi_native_suite.py::test_private_python_pty_normal_quit_uses_separate_submission
+tests/unit/test_pi_native_suite.py::test_owned_python_pty_failed_case_is_reaped_and_marked_failed
+tests/unit/test_pi_native_suite.py::test_quit_waits_for_observed_new_echo_beyond_old_fixed_delay
+tests/unit/test_pi_native_suite.py::test_unknown_typed_input_gets_no_enter_or_cleanup_retyping
+  /Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/pty.py:95: DeprecationWarning: This process (pid=32651) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+    pid, fd = os.forkpty()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 148 passed, 4 warnings in 4.83s ========================

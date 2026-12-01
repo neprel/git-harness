@@ -626,3 +626,17 @@ Agyrecordsactualreplycount/readconflict vsfreshStop/idlepredicate, no guard or
 call/workload/timingrelaxation.188controls/full3401PASS/85.097truebranch/report0,
 Ruffformat299/actionlint/18collectonly. No newNative/push; originalsource/image
 preflightfor4correctednodes+1decisiveAgyobservation, all6positivesexcluded.
+
+
+### Independent exact b50 fixture source assessment — reviewer/1
+
+Qualifiedb50bc524 sourcePASS:148independentcontrols4.83s/Ruffformat299/actionlint/
+18collectonlyPASS; retainedactualPython splitwait oldFAIL/newexactresumePASS.
+[Assessment and provenance](../../../../probes/TASK-018/hosted-2e/fixture-corrections-source.md).
+BoundedCodexdeath/same12limit, strictClaudeactualemptyafterknowntrust, narrowPi
+positivelychangeddescriptor retry and strictChannelsPID/zero/order checks valid.
+Exact1ebimage391works/111runtime/wheel237d/fivepins/Node/addon/f49ARMbase verified
+Python-onlyoffline. D1cleanupAST unchangedexceptoutputnames. Pending Agy nonidle
+short-circuit restoration/refreshed image needs narrow final alignment review;
+currentdirtytree NOT covered automatically. Same5nodes4containers excludesall6
+positives/globalcycle. ReviewerNative/model/push/publish/account0; whole018OPEN.
