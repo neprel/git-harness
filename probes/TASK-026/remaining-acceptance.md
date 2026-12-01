@@ -259,3 +259,13 @@ claim, synthetic user/tool bridge or extra context is authorized by this note.
 If a proposal remaps assistant media to another role/event, adds context, or
 changes a required parity promise, that is a material semantic choice for owner
 approval rather than private oracle adjustment. No such action is requested.
+
+
+350b0b1a consumer proof independently reproduced (3JSON+2boundeddisassemblies).
+Defaultserializer planner directreturn omits media; olderconverter/Gemini codec
+can carry it, staticreachability is not runtimepathselection. Existingomission
+clauses suffice for truthful testedmode-specific counts/warnings/sourcepreservation,
+not universalunsupported/allimageparity acceptance. Canonical/storedreadback and
+modelcontext must staydistinct. No newownerdecision merelyforactualomission
+reporting; rolebridge/extracontent/forcedserializer/paritywaiver remainsmaterial
+ownerchoice. Detailed independent assessment in planner-media-findings.md.

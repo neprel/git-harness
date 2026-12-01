@@ -76,3 +76,40 @@ content, forced serializer option, field guess, unchanged replay or loss waiver.
 Original reviewer assesses the supported-images/actual-omissions requirement
 against FEATURE-005R3 and CHANGE-010R4 before any product representation decision.
 Compatible-compaction and other independent TASK026 work can continue.
+
+
+## Independent consumer and requirements assessment — reviewer/1, 2026-12-01
+
+350b0b1a source-evidence assessment accepted with its stated limits. Reproduced
+all3 Go metadata/direct-call JSON outputs and both bounded objdump texts EXACTLY
+against pinned ELF as DATA; Native0. Independently disassembled type15 branch
+0x8d72f9c through0x8d73028: compare15/b.eq/call plannerResponseToMessage/directRET
+confirmed, bypassing later populateMediaData. Reviewed complete planner formatter
+and media helper entry: no planner media transfer appears in this constructed
+message path; directcaller scans establish static integration reachability only.
+Old converter's transfer and Gemini assistant media path prevent a universal
+assistant-image/native-format impossibility conclusion. Actual runtime stack or
+all serializer options were not captured. Raw request98ad4cdc remains the direct
+proof of missing assistant image in the tested receiving launch, with separate
+positive exact user/tool image evidence.
+
+FEATURE-005R3 and CHANGE-010 FEATURE-012R4 require supported images plus actual
+omission/transformation counts/reasons and source preservation, not invented
+image-role relocation. Existing approved scope is sufficient to report this
+observed-mode limitation explicitly and implement its content-free loss/warning/
+qualified support documentation while keeping canonical/source image data. That
+is not a requirement waiver and does not require another owner decision merely
+to report true omissions. Stored/readback fidelity and model-context fidelity
+must be distinguished; current source/media roundtrip alone cannot support a
+zero-loss/full assistant-image claim. Do not report allimages unsupported.
+
+This evidence does NOT establish all possible assistant representations/options
+unsupported or accept full image parity/TASK026. A proposal to force another
+Native serializer, relocate assistant media into a synthetic user/tool event,
+add conversation content, or weaken an approved parity requirement is a material
+semantic/interface choice requiring manager/owner decision before implementation.
+No such action is authorized here. Meaningful continuation testing may keep
+user/tool exact checks and explicitly qualify known assistant-context omission;
+all claimed support still needs ordinary independent source/runtime verification.
+No product/common/fixture/spec changes, owner question, field trial or replay by
+reviewer. Previous raw failures/support positives remain unchanged.
