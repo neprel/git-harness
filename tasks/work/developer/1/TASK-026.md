@@ -4825,3 +4825,9 @@ status minimally with existing command rules if needed. No native replay or
 full QA solely to re-prove unchanged behavior. Successful cold WAL parsing is
 not a remaining acceptance requirement; document the supported limitation.
 Continue the actual outstanding specification clauses under9b39973a.
+
+
+reviewer/1 editorialfollowup: remaining-acceptance currentheader now explicitly
+classifies conservativecoldpreview asdocumentedlimitation/uncertainty permitted,
+NOTmustfixsuccessfulWALread; identifiesoptionalwithdrawal1027/edadd and distinguishes
+historicalgaptables fromcurrenttasks. No newrequirement/code/replay/ownerquestion.

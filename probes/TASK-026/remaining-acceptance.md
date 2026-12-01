@@ -1,11 +1,14 @@
 # Remaining approved TASK-026 acceptance — developer/1
 
-Current developer update: toolcontext/newturn/checkpoint acceptedf6087804;
-public directory-target saved-origin resume observed3d14/82c and awaiting review.
-Actual saved-history `run --print` exitsUnsupported4 because strictWALpreview
-is not implemented; do not infer preview acceptance from normal run. Images and
-compatiblecompaction remain approved work; no-workerEnd ownerdecision held.
-Historical reviewer source-gap tables below retain their original checkpoints.
+Current preview limitation: saved-history `run --print` conservatively returns
+Unsupported4. Successful cold WAL preview is NOT a mandatory fix under
+FEATURE-005 R5; uncertainty is permitted when safe cold reading is unavailable.
+Print/strict dry-run must not write or launch; no temporary-disk-copy exception.
+Optional parser production changes were withdrawn in1027a83b and independently
+verified inedaddf6d. Keep truthful limitation/status wording without reintroducing
+a successful-preview requirement. Current component acceptances are recorded in
+TASK-026; historical source-gap tables below retain their original checkpoints
+and are not the current must-fix list. No-workerEnd ownerdecision remains held.
 
 Checkpoint5672bcda after the successful optional-run exit observation. This is a
 finite list of unmet approved clauses, not new scope or a whole-task acceptance.
