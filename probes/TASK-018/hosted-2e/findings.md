@@ -209,3 +209,28 @@ This can prevent controller.json/failurefacts export and hide original failure.
 Correct observation cleanup and safe bounded pytest-source fallback before
 furtherNative; no inference of finalhistory/runtime failurecause yet.
 Safeconsent-trigger-lateJSON/results/driverlog/hashes preservealloutcomes.
+
+## Actual key/cleanupda94/image3fea:2FAIL with original Agyfailure retained
+
+0PASS/2FAIL/0error-skip; bothsafe/privateexports/rm0/actualabsenceTRUE,driver1.
+All9positives/globalcycleexcluded/no retry. ClaudeMCPContinue remains, onboard546
+timeout. CSIpacket alone didnotresolve; no SS3causeclaim. Actualprivateframe
+replayedPython-only through exacthelper: headerconditionTRUE/selected2/emitsone
+CSIUp/stateprevious2expected1. ExistingactualcontrollerMCPstate/actions were not
+exported byboundedfacts; do not pretend the replay proves Nativeconsumption.
+
+Agy now reaches final-sync/oracle138 exact10history assertion, preservingoriginal
+error after observationcleanup correction. Main5/Aux1/write5/0writeerrors; both
+workers started/stopped/no remaining, freshverifiedStop/currentidle proof passed,
+normalNativeexit0 verified by close_normally before final-sync, deadline NOT
+exhausted. Publicsync0 returned; directNativehistory check prefix6 passed137,
+but exact10count/IDs assertion138 fails. ReadonlySQLitestill7steps/3completed
+planners/lastUSER14status3/noWATCH_REPLY evenafter normalexit. No Native/Core
+equality or final10PASS claimed (laterequality guard not reached).
+
+This is now Native persisted-history vs renderedtrigger-replies difference at
+completedboundary, not decoderloss or a worker/admission failure. Manager
+contractcomparison needed: approvedtriggerproof vs addedexact10persistencetest;
+retain actualNative/Core equality, fullavailableprefix/uniqueIDs and explicit
+Native omissions, no silenttaildiscard/UI-derivedDB/syntheticrepair. No runtime
+fix/unconditionalNativepersistence guarantee proposed.

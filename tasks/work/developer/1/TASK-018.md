@@ -927,3 +927,12 @@ actualPythonRenderer originalerror retained+closeonce/exact391works111runtime
 pins. Existingauthorized exact2nodes2containers360/90 starts once, excludes9
 positives/globalcycle/no retry. StrictactualEOF/full10history/THIS-only guards
 unchanged; no push/newownergate/runtimecauseclaim.
+
+### Actual key/cleanup2node result — developer/1
+
+0PASS/2FAIL0error-skip, bothsafe/privateexports/rm0/absenceTRUE,driver1.
+[Facts](../../../../probes/TASK-018/hosted-2e/findings.md). ClaudeMCPContinuestill/
+onboard546; no packetcauseclaim. Agyactualtrigger/freshStop/workerstop/normalEOF0/
+publicsync0 reached, prefix6 passes, exact10Nativehistory failsoracle138: Native
+SQLite7/lastUSER afterexit. No decoderloss/Coreequality/10PASS claimed. Report
+managercontractcomparison; no nextNative/guardguess/retry/push,9positives kept.
