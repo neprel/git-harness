@@ -59,3 +59,49 @@ PASS; uvbuild and existing clean distribution29checks PASS;111runtimefiles exact
 source/wheel/sdist. Wheel237d698b and sdist3bf34ad7 full hashes package.json.
 Release macOS3.11 also records only SQLite1.089460s/metadata0.986255s vs old0.85
 assertion (release-mac311.log); no additional failure category.
+
+## Independent residual test component accepted — reviewer/1
+
+Qualified exact `9ace66d862691b9b12869176fedc0bd222692438` component ACCEPTED.
+Inspected exact archive `/tmp/task018-review-residual-9ace66d8/works`, four test
+file changes, actual hosted timing diagnostics and current timeout/cleanup code.
+No runtime/config/dependency/pin change. Whole TASK-018 remains open.
+
+Ready markers precede kernel argv capture in the two worker fixtures; immutable
+ownership proof and positive/refusal/worker-change assertions remain intact.
+Channels publication fixture uses existing15s public operation budget; dedicated
+deadline/refusal controls are unchanged. Codex `_stop(False)` includes forced or
+not-yet-reaped termination, so bounded actual-death observation within the original
+one-second total is valid; the0.2s runtime call and final total assertion remain.
+Hosted diagnostics record kill then eventual-9, not a new runtime guarantee.
+
+The SQLite test keeps a real exclusive WAL lock,0.5s request and UNCERTAIN5.
+It now asserts the actual driver timeout is positive and no greater than the
+metadata-entry remaining budget, below0.5s. Its old0.85s wall-time test threshold
+is replaced with existing15s outer completion bound; this tests allowance
+propagation rather than claiming a strict subsecond platform-driver guarantee.
+No product timeout was increased. Independent in-memory mutation of metadata's
+SQLite allowance to1s is rejected at the new assertion:1.0<=0.418731 fails
+([expected refusal](review-reset-allowance.log), [reproducer](review_reset_allowance.py)).
+The mutation ran after the unmodified full suite; no product files were changed.
+Run reproducer through locked Python from isolated works/; expected pytest failure
+is the control's successful outcome. Hosted driver/activation causes and actual
+corrected hosted closure remain unproved.
+
+Independent locked default suite3387PASS106.81s,18Native deselected/51existing
+warnings, no failures/errors/skips ([full result](review-full.log)). Existing
+report_ci exits0 ([report](review-report.json)); truebranches4551/5348
+=85.09723261032161%, combined90.52 separately; per-file sums/denominator/excluded47
+checked ([totals](review-coverage-totals.json)). Ruff check/format299 PASS.
+uv build and29 clean distribution checks PASS ([distribution](review-distribution.log));
+all111 runtime files match exact source/wheel/sdist and both rebuilt artifact
+hashes match submitted package.json ([independent package](review-package.json)).
+Reproduce from works/: locked pytest --junitxml=/tmp/task018-review-residual.xml
+--cov-report=json:/tmp/task018-review-residual-coverage.json, existing report_ci
+with those paths, uv build and locked python scripts/verify_distribution.py.
+
+No source blocker for the corrected ordinary push with accepted finite event
+preflight270c7996/d189e08e. No new Native/model/replay/push/tag/publication/account
+action by reviewer. Original failed hosted logs and prior source verdicts remain;
+actual hosted matrix/native acceptance and whole018 remain open. Owner LICENSE/
+AGENTS and peer changes untouched. Commit only explicit reviewer record paths.
