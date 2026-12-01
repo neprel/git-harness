@@ -1,0 +1,18 @@
+$ uv run --locked ruff check tests/native/cycle_controller.py tests/native/cycle_profiles.py tests/native/cycle_provider.py tests/native/test_cross_harness_cycle.py tests/unit/test_cycle_controller.py tests/unit/test_cycle_protocol.py ../probes/TASK-015/cycle_driver.py
+All checks passed!
+
+$ uv run --locked ruff format --check tests/native/cycle_controller.py tests/native/cycle_profiles.py tests/native/cycle_provider.py tests/native/test_cross_harness_cycle.py tests/unit/test_cycle_controller.py tests/unit/test_cycle_protocol.py ../probes/TASK-015/cycle_driver.py
+7 files already formatted
+
+$ uv run --locked pytest --no-cov -q tests/unit/test_cycle_controller.py tests/unit/test_cycle_protocol.py
+...................................................................      [100%]
+67 passed in 0.48s
+
+$ uv run --locked pytest --no-cov -m native --collect-only -q tests/native/test_cross_harness_cycle.py
+tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch
+tests/native/test_cross_harness_cycle.py::test_claude_startup_menu_observation
+tests/native/test_cross_harness_cycle.py::test_opencode_startup_observation
+tests/native/test_cross_harness_cycle.py::test_codex_completion_observation
+
+4 tests collected in 0.01s
+

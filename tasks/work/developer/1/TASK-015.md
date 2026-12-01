@@ -21,21 +21,16 @@ cleanup and bootstrap directory-FD fix accepted37569391.
 [Plan](../../../../probes/TASK-015/execution-plan.md),
 [Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md).
 
-Actual r7 with accepted OpenCode dispatch fix verifies THREE Core Native switches
-Codex->Claude->OpenCode->Pi: prior context/new turn/suffix, prefix/no-op, normal0
-and owner gone. Agy startup then lacks confirmed registration; wholecycle remains
-FAILED/incomplete. No particular Agy callback branch is claimed from that run.
-All raw evidence, bounded positives and audit/export/remove/absence are retained.
-
-Six real-Core/kernel regressions demonstrate the same absent-predecessor-map
-problem in Agy status and Codex SessionStart callbacks. Minimal existing registry
-copy+own adapter overrides now route inactive/unknown/busy correctly, preserving
-guards/old descriptor/delegate; other relevant entry points were audited.
-[Current red-green/r7/package](../../../../probes/TASK-015/remaining-registry-handoffs.md).
-304owningPASS; full3277PASS/89.85%; Ruffformat299/29clean distribution checks PASS.
-111runtime bytes exact wheelcebabde4/sdist6cb9767c;391 inputs frozen. Original
-source/package review precedes SAME finite cycle on unchanged prepared image.
-No corrected-product Native yet. Whole015 and TASK-018 hosted/release remain OPEN.
+Actual r8 verifies ALL FIVE Core Native switches with exact prior context,
+completed new turn, Native suffix, canonical2->12, retained prefix and repeat no-op.
+First five views normal0/owners gone. Final Codex checkpointed12, then an extra
+Responses request was refused during close; final normal exit unverified.
+Whole run FAILED/forced cleanup; audit/export/remove0/actualabsence retained.
+No title/operator cause is established. [r8 and narrow final-Codex diagnostic](../../../../probes/TASK-015/codex-close-diagnostic.md).
+Manager authorizes targeted prior10/oneMain observation, no five-switch replay.
+67focusedPASS/Ruffformat;391inputs frozen82495ed9; unchanged wheelcebabde4.
+Original source assessment precedes that single diagnostic. No diagnostic Native
+invocation yet. Whole015 and TASK-018 hosted/release remain OPEN.
 
 ## Objective
 

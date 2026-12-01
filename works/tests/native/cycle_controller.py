@@ -43,6 +43,13 @@ from tests.native.cycle_protocol import ORDER, REPLIES, USERS
 from tests.native.cycle_provider import provider
 
 
+def controlled_view(frame, environment):
+    for key, value in environment.items():
+        if key.endswith(("_API_KEY", "_TOKEN")) and value:
+            frame = frame.replace(value, "[fixture credential]")
+    return [row[:120] for row in frame.splitlines()[:40]]
+
+
 class View(ClaudeView):
     """Use the existing PTY/renderer with this cycle's finite input vocabulary."""
 
@@ -212,11 +219,7 @@ class Cycle:
             or phases
             and phases[-1]["stage"] == "starting"
         ):
-            public = frame
-            for key, value in self.env.items():
-                if key.endswith(("_API_KEY", "_TOKEN")) and value:
-                    public = public.replace(value, "[fixture credential]")
-            self.report[name + "_startup_view"] = [row[:120] for row in public.splitlines()[:40]]
+            self.report[name + "_startup_view"] = controlled_view(frame, self.env)
         self.report["last_frame"] = {
             "harness": name,
             "sha256": hashlib.sha256(frame.encode()).hexdigest(),
@@ -410,12 +413,28 @@ class Cycle:
             self.wait(name, actions, seen, self.claude_empty_input, until)
         if name == "antigravity":
             self.wait(name, actions, seen, lambda frame: input_equals(self.view, frame, ""), until)
+        closing = None
+        if not paste:
+            closing = {
+                "harness": name,
+                "command": value,
+                "actions": [],
+                "before": controlled_view(self.view.screen(), self.env),
+            }
+            self.report.setdefault("close_inputs", []).append(closing)
         raw = b"\x1b[200~" + value.encode() + b"\x1b[201~" if paste else value.encode()
         self.view.write(raw)
+        if closing is not None:
+            closing["actions"].append("typed")
         self.wait(
             name, actions, seen, lambda frame: value in frame, min(until, time.monotonic() + 5)
         )
+        if closing is not None:
+            closing["actions"].append("echo observed")
+            closing["typed_view"] = controlled_view(self.view.screen(), self.env)
         self.view.write(b"\r")
+        if closing is not None:
+            closing["actions"].append("Enter sent")
 
     def completed(self, native, phase):
         try:
@@ -461,6 +480,63 @@ class Cycle:
                 timeout=15,
             )
             assert result.returncode == 0
+
+    def observe_codex_completion(self):
+        self.report["scope"] = "one final-Codex completion/close; prior10 fixture; no cycle"
+        seed_source(self.target, self.env, prior_turns=5)
+        assert not self.server.requests
+        # One Main + one existing known title + one rejected diagnostic request.
+        # Admission guards still allow at most one Main and one known title.
+        self.server.max_requests = 3
+        self.view = View(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "git_harness",
+                "run",
+                "--target",
+                str(self.cwd),
+                "--harness",
+                "codex",
+            ],
+            self.env,
+            self.cwd,
+        )
+        actions, seen = [], {}
+        until = min(self.deadline, time.monotonic() + 55)
+        native = self.wait(
+            "codex", actions, seen, lambda frame: self.current("codex") if frame else None, until
+        )
+        # Diagnostic-only prior-context fixture; no preceding Native turns are claimed.
+        with self.server.state.lock:
+            self.server.state.phase, self.server.state.sid = 5, native.session_id
+        try:
+            self.report["diagnostic_stage"] = "entering fixed Main"
+            self.enter("codex", actions, seen, USERS[5], until)
+            self.report["diagnostic_stage"] = "waiting for owning readback and idle"
+            readback = self.wait(
+                "codex", actions, seen, lambda frame: self.completed(native, 5), until
+            )
+            self.cli("sync", "--target", str(self.cwd), "--json")
+            assert neutral(readback.events) == pairs(5)
+            assert neutral(self.store.snapshot().events) == pairs(5)
+            self.report["completion_checkpointed"] = True
+            self.report["diagnostic_stage"] = "closing normally"
+            self.close_normally("codex", actions, seen, until)
+            self.report["normal_close"] = True
+            self.report["known_original_owner_gone"] = process_alive(native.owner.process) is False
+            assert self.report["known_original_owner_gone"]
+            self.report["diagnostic_stage"] = "closed normally"
+        except (AssertionError, TimeoutError):
+            if not self.server.refusal_facts:
+                raise
+            self.report["diagnostic_refusal_observed"] = True
+        assert not any(self.server.state.main[:5]) and self.server.state.main[5] <= 1
+        assert not any(self.server.state.aux[:5]) and self.server.state.aux[5] <= 1
+        assert self.server.discoveries == 0
+        self.report["result"] = "observed"
 
     def observe_opencode_startup(self, *, with_observer=False):
         self.opencode_observation = True
@@ -704,6 +780,7 @@ def main():
     assert not observe_startup or sys.argv[4] in {
         "--observe-claude-startup",
         "--observe-opencode-startup",
+        "--observe-codex-completion",
     }
     root, out, manifest_path = map(Path, sys.argv[1:4])
     out.mkdir(parents=True, exist_ok=True)
@@ -712,7 +789,9 @@ def main():
     with provider() as server:
         try:
             case = Cycle(root, out, manifest, server)
-            if observe_startup and sys.argv[4] == "--observe-opencode-startup":
+            if observe_startup and sys.argv[4] == "--observe-codex-completion":
+                case.observe_codex_completion()
+            elif observe_startup and sys.argv[4] == "--observe-opencode-startup":
                 case.observe_opencode_startup()
             elif observe_startup:
                 case.observe_claude_startup()
@@ -739,6 +818,7 @@ def main():
                     aux=server.state.aux,
                     provider_facts=server.state.facts,
                     provider_rejections=server.rejections,
+                    protocol_refusals=server.refusal_facts,
                     model_discovery=server.discoveries,
                 )
                 case.report["provider_json_facts"] = [

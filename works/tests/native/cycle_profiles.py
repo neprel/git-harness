@@ -167,8 +167,14 @@ def prepare(root, manifest, provider_url):
     return workspace
 
 
-def seed_source(target, environment):
+def seed_source(target, environment, *, prior_turns=1):
     """Native-format fixture, then actual Core launch; no fake registration owner."""
+    assert prior_turns in {1, 5}
+    entries = tuple(
+        pair
+        for turn in range(prior_turns)
+        for pair in ((USERS[turn], Role.USER), (REPLIES[turn], Role.ASSISTANT))
+    )
     values = tuple(
         PortableEvent(
             f"fixture-{index}",
@@ -177,12 +183,16 @@ def seed_source(target, environment):
             MessageContent(body),
             role,
         )
-        for index, (body, role) in enumerate(((USERS[0], Role.USER), (REPLIES[0], Role.ASSISTANT)))
+        for index, (body, role) in enumerate(entries)
     )
     adapter = HARNESSES["codex"]
     written = adapter.write_history(
         WriteHistoryRequest(
-            target.launch_directory, environment, values, ProjectionBoundary(0, 2, "fixture-1"), 10
+            target.launch_directory,
+            environment,
+            values,
+            ProjectionBoundary(0, len(values), values[-1].event_id),
+            10,
         )
     )
     assert written.verified
@@ -196,5 +206,5 @@ def seed_source(target, environment):
             initialize_source=True,
             history_context=written.session.history_context,
         )
-    assert len(snapshot.events) == 2
+    assert len(snapshot.events) == len(values)
     return written.session.session_id

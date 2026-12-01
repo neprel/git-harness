@@ -1,5 +1,22 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 r8 all five turns verified; final close diagnostic source ready
+
+r8 allfive actual Core switches/context/newturn/owning suffix/canonical12/prefix/noop
+PASS. Firstfive views normal0/owners gone; finalCodex checkpointed12 then rejected
+extraResponses request duringclose. WholeFAIL/forcedcleanup; no title/quit cause
+proved.1757527audit/50.578329s/exportremove0/actualabsence retained. Manager allows
+one finalCodex-only prior10/oneMain diagnostic and targeted close evidence withr8;
+no allfive repeat/newownergate. Source adds refusal structuralflags/static site and
+bounded close inputframes/actions; strict Main/title/context guards unchanged.
+Transport3=1Main+1existing optionaltitle+1rejected diagnostic, no new admission.
+67controlsPASS/Ruffformat7/4Native nodes collected none executed. Frozen391manifest
+82495ed9/current wheelcebabde4 unchanged. Source review before single
+--observe-codex-completion execute; findings codex-close-diagnostic.md. No current
+Native container. Whole015/018 open; LICENSE preserved. Native peers/currentIDs as
+previous handoff; no newagents/threads. Prior history follows.
+
+
 ## CURRENT TASK-015 r7 three switches pass; remaining callback registry fixes reviewed next
 
 R7 reviewed wheel990/OpenCode fix: Codex->Claude->OpenCode->Pi three switches pass

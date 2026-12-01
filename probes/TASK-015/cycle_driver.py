@@ -17,6 +17,7 @@ parser.add_argument("--build-report", type=Path)
 observations = parser.add_mutually_exclusive_group()
 observations.add_argument("--observe-claude-startup", action="store_true")
 observations.add_argument("--observe-opencode-startup", action="store_true")
+observations.add_argument("--observe-codex-completion", action="store_true")
 args = parser.parse_args()
 root = Path.cwd().parent
 assert Path.cwd() == root / "works"
@@ -33,7 +34,9 @@ output = probe / args.output
 output.mkdir(mode=0o700)
 report = {
     "mode": args.mode,
-    "scope": "OpenCode startup observation only"
+    "scope": "Final Codex completion observation only"
+    if args.observe_codex_completion
+    else "OpenCode startup observation only"
     if args.observe_opencode_startup
     else "Claude startup observation only"
     if args.observe_claude_startup
@@ -228,7 +231,9 @@ print(json.dumps({'installed_exact_sources':len(files),'native_invocations':0}))
 """.replace("EXPECTED", repr(report["manifest_sha256"]))
         run([*python, "-c", verify])
         node = "tests/native/test_cross_harness_cycle.py::" + (
-            "test_opencode_startup_observation"
+            "test_codex_completion_observation"
+            if args.observe_codex_completion
+            else "test_opencode_startup_observation"
             if args.observe_opencode_startup
             else "test_claude_startup_menu_observation"
             if args.observe_claude_startup
@@ -249,7 +254,11 @@ print(json.dumps({'installed_exact_sources':len(files),'native_invocations':0}))
             result=(
                 (
                     "observed"
-                    if (args.observe_claude_startup or args.observe_opencode_startup)
+                    if (
+                        args.observe_claude_startup
+                        or args.observe_opencode_startup
+                        or args.observe_codex_completion
+                    )
                     else "passed"
                 )
                 if result.returncode == 0

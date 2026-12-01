@@ -14,6 +14,54 @@ from tests.native.cycle_profiles import prepare
 from tests.native.cycle_protocol import UNRELATED
 
 
+@pytest.mark.parametrize("prior_turns", [1, 5])
+def test_controlled_codex_seed_round_trips_actual_codec_and_core(
+    tmp_path, monkeypatch, prior_turns, codex_import_provider
+):
+    from git_harness.harnesses.codex import adapter as codex_adapter
+    from git_harness.history import HistoryStore
+    from git_harness.session import Target
+    from tests.native.cycle_controller import neutral, pairs
+    from tests.native.cycle_profiles import seed_source
+    from tests.support.workspace import Workspace
+
+    workspace = Workspace(tmp_path / "private")
+    # Only platform availability is modeled; no Native support claim on macOS.
+    monkeypatch.setattr(codex_adapter, "supported_platform", lambda: True)
+    target = Target(workspace.work / ".sessions/cycle.json", workspace.work)
+    monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("Native process"))
+    sid = seed_source(target, workspace.environment, prior_turns=prior_turns)
+    snapshot = HistoryStore(target).snapshot()
+    assert neutral(snapshot.events) == pairs(prior_turns - 1)
+    assert len(snapshot.events) == 2 * prior_turns
+    assert any(mapping.source.session_id == sid for mapping in snapshot.sessions.values())
+
+
+def test_completion_diagnostic_launches_only_codex_with_ten_fixture_messages(tmp_path, monkeypatch):
+    from tests.native import cycle_controller as controller
+
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.target = tmp_path, {}, object()
+    case.report, case.server = {}, SimpleNamespace(requests=[])
+    seeds, launches = [], []
+    monkeypatch.setattr(controller, "seed_source", lambda *a, **k: seeds.append(k))
+
+    class BeforeNative(Exception):
+        pass
+
+    def launch(argv, environment, cwd):
+        launches.append(argv)
+        raise BeforeNative
+
+    monkeypatch.setattr(controller, "View", launch)
+    with pytest.raises(BeforeNative):
+        case.observe_codex_completion()
+    assert seeds == [{"prior_turns": 5}]
+    assert len(launches) == 1 and launches[0][-2:] == ["--harness", "codex"]
+    assert "prior10 fixture; no cycle" in case.report["scope"]
+    assert case.server.max_requests == 3  # Main, existing known title, rejected diagnostic.
+
+
 def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, monkeypatch):
     secret = "FORBIDDEN_HOST_CREDENTIAL"
     monkeypatch.setenv("ANTHROPIC_API_KEY", secret)

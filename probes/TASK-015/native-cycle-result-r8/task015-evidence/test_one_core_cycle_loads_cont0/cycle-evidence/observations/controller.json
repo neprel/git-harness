@@ -1,0 +1,302 @@
+{
+  "scope": "one five-switch Core cycle; no native pair matrix",
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [],
+      "sid": "0b17c156-8b84-4400-b62c-0c6682ac65b8",
+      "native_pid": 105,
+      "native_birth": 1796146900.78,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [
+        "theme",
+        "key-select",
+        "key",
+        "security",
+        "trust-select",
+        "trust",
+        "mcp-decline"
+      ],
+      "sid": "f6632759-a490-453b-bff6-3f7bba23b2af",
+      "native_pid": 253,
+      "native_birth": 1796146908.74,
+      "canonical_events": 4,
+      "native_events": 4,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 2,
+      "harness": "opencode",
+      "stage": "closed",
+      "before_events": 4,
+      "consent_actions": [],
+      "sid": "ses_c6fb0d42efab4f829bc4a7d896e5d852",
+      "native_pid": 509,
+      "native_birth": 1796146918.06,
+      "canonical_events": 6,
+      "native_events": 6,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 3,
+      "harness": "pi",
+      "stage": "closed",
+      "before_events": 6,
+      "consent_actions": [
+        "trust-select",
+        "trust"
+      ],
+      "sid": "9bc46165-f8c5-4307-984a-0fbd6f215aa6",
+      "native_pid": 739,
+      "native_birth": 1796146926.69,
+      "canonical_events": 8,
+      "native_events": 8,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 4,
+      "harness": "antigravity",
+      "stage": "closed",
+      "before_events": 8,
+      "consent_actions": [
+        "theme",
+        "terms_focus",
+        "terms_right",
+        "terms",
+        "trust"
+      ],
+      "sid": "62de89c1-e4d8-478e-8b3c-956fc457032f",
+      "native_pid": 908,
+      "native_birth": 1796146935.77,
+      "canonical_events": 10,
+      "native_events": 10,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 5,
+      "harness": "codex",
+      "stage": "checkpointed",
+      "before_events": 10,
+      "consent_actions": [],
+      "sid": "500aa65a-6aeb-45e8-8d9e-8dd58827065b",
+      "native_pid": 1076,
+      "native_birth": 1796146943.79,
+      "canonical_events": 12,
+      "native_events": 12,
+      "prefix_preserved": true,
+      "repeat_noop": true
+    }
+  ],
+  "last_frame": {
+    "harness": "codex",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "consent_actions": [],
+    "known_labels": []
+  },
+  "last_current_error": "GitHarnessError",
+  "last_current_code": "invalid_registration",
+  "last_probe": {
+    "harness": "codex",
+    "available": true,
+    "activity": "idle"
+  },
+  "last_cli": {
+    "command": "sync",
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "claude_receiving_state": {
+    "oracle": "exact-pin native metadata; no public probe/safe-terminal claim",
+    "status": "idle"
+  },
+  "opencode_startup_view": [
+    "   Imported session              +",
+    "",
+    "  \u2503",
+    "  \u2503  TASK015_USER_C0_\u4e16\u754c",
+    "  \u2503  repeated \u03bb\ud83d\ude42",
+    "  \u2503",
+    "",
+    "     TASK015_ASSISTANT_C0_\u4e16\u754c",
+    "",
+    "     Build \u00b7 unknown/unknown",
+    "",
+    "  \u2503",
+    "  \u2503  TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "  \u2503",
+    "",
+    "     TASK015_ASSISTANT_C1_\u4e16\u754c",
+    "",
+    "     Build \u00b7 unknown/unknown \u00b7 55ms",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "  \u2503",
+    "  \u2503",
+    "  \u2503",
+    "  \u2503  Build \u00b7 test fixture",
+    "  \u2579\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580",
+    "  /tmp/gh-cycle-gpaf7m43/native/work/agents/devel \u280b Finishing startup\u2026               shift+tab agents  ctrl+p commands",
+    ""
+  ],
+  "antigravity_startup_view": [
+    "warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.",
+    "warning: Destination projection reports losses; canonical originals remain available.",
+    "",
+    "      \u2584\u2580\u2580\u2584        Antigravity CLI 1.5.20",
+    "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/gh-cycle-gpaf7m43/native/work/agents/developer/1",
+    "  \u2584\u2580\u2580      \u2580\u2580\u2584",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "> TASK015_USER_C0_\u4e16\u754c",
+    "  repeated \u03bb\ud83d\ude42",
+    "",
+    "  TASK015_ASSISTANT_C0_\u4e16\u754c",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "> TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "",
+    "  TASK015_ASSISTANT_C1_\u4e16\u754c",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "> TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "",
+    "  TASK015_ASSISTANT_C2_\u4e16\u754c",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "> TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "",
+    "  TASK015_ASSISTANT_C3_\u4e16\u754c",
+    "",
+    "\u26a0 Invalid Project",
+    "  \u23bf  The project associated with this conversation is no longer valid.",
+    "Use /fork to continue in a new project.",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    ">",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "? for shortcuts                                                                                     Gemini 3.1 Pro \u00b7 low",
+    "",
+    ""
+  ],
+  "result": "failed",
+  "error_type": "AssertionError",
+  "error_site": [
+    "wait",
+    314
+  ],
+  "forced_cleanup": true,
+  "main": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [
+    {
+      "phase": 1,
+      "harness": "claude",
+      "ordered_controlled_messages": 3
+    },
+    {
+      "phase": 2,
+      "harness": "opencode",
+      "ordered_controlled_messages": 5
+    },
+    {
+      "phase": 3,
+      "harness": "pi",
+      "ordered_controlled_messages": 7
+    },
+    {
+      "phase": 4,
+      "harness": "antigravity",
+      "ordered_controlled_messages": 9
+    },
+    {
+      "phase": 5,
+      "harness": "codex",
+      "ordered_controlled_messages": 11
+    }
+  ],
+  "provider_rejections": [
+    "cycle_context_refused"
+  ],
+  "model_discovery": 0,
+  "provider_json_facts": [
+    {
+      "endpoint": "/v1/messages?beta=true",
+      "normalized_body_sha256": "3b3141ff2fd61de714cb6f35862bdda50bde60e91ef4feb64df6b6e8b77885e1"
+    },
+    {
+      "endpoint": "/v1/chat/completions",
+      "normalized_body_sha256": "e59f53a3a67b881315b748ed617b7ad9b4537cf95c9a73ceb81793771f236683"
+    },
+    {
+      "endpoint": "/v1/chat/completions",
+      "normalized_body_sha256": "2e9fcfa5fab5ae71a940043b052825737082c78bddf821bda3558dabe3bda915"
+    },
+    {
+      "endpoint": "/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent?alt=sse",
+      "normalized_body_sha256": "2cb7e322bd2ac3b9619cc2737afa50ff2e5e4447c12926ce995212fff2758b1d"
+    },
+    {
+      "endpoint": "/v1/responses",
+      "normalized_body_sha256": "47a46474d8ceeb174ea2008bf81dc273e36af66a203cc8829b37615916390b79"
+    },
+    {
+      "endpoint": "/v1/responses",
+      "normalized_body_sha256": "d7a714420d2477121a83368a5a38af1cd06b18954cc66509a66dd4e033e51782"
+    }
+  ]
+}

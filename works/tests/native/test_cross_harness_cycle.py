@@ -28,8 +28,10 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def exercise(request, tmp_path, *, observe_startup=False, observe_opencode=False):
-    assert not (observe_startup and observe_opencode)
+def exercise(
+    request, tmp_path, *, observe_startup=False, observe_opencode=False, observe_codex=False
+):
+    assert sum((observe_startup, observe_opencode, observe_codex)) <= 1
     assert (
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
     ), "private Linux ARM Docker required before any native lookup"
@@ -70,7 +72,9 @@ def exercise(request, tmp_path, *, observe_startup=False, observe_opencode=False
     out = tmp_path / "cycle-evidence"
     out.mkdir()
     report = {
-        "scope": "OpenCode startup observation only"
+        "scope": "Final Codex completion observation only"
+        if observe_codex
+        else "OpenCode startup observation only"
         if observe_opencode
         else "Claude startup observation only"
         if observe_startup
@@ -101,7 +105,9 @@ def exercise(request, tmp_path, *, observe_startup=False, observe_opencode=False
                     str(evidence),
                     str(manifest_path),
                     *(
-                        ["--observe-opencode-startup"]
+                        ["--observe-codex-completion"]
+                        if observe_codex
+                        else ["--observe-opencode-startup"]
                         if observe_opencode
                         else ["--observe-claude-startup"]
                         if observe_startup
@@ -121,7 +127,19 @@ def exercise(request, tmp_path, *, observe_startup=False, observe_opencode=False
             report["controller_exit"] = result.returncode
             assert result.returncode == 0
             state = json.loads((evidence / "controller.json").read_text())
-            if observe_opencode:
+            if observe_codex:
+                assert state["result"] == "observed" and not state["phases"]
+                assert not any(state["main"][:5]) and state["main"][5] <= 1
+                assert not any(state["aux"][:5]) and state["aux"][5] <= 1
+                assert state["model_discovery"] == 0
+                assert state.get("protocol_refusals") or (
+                    state.get("completion_checkpointed")
+                    and state.get("normal_close")
+                    and state.get("known_original_owner_gone")
+                    and not state["provider_rejections"]
+                )
+                report["result"] = "observed"
+            elif observe_opencode:
                 assert state["result"] == "observed" and not state["phases"]
                 assert state["main"] == state["aux"] == [0] * 6
                 assert state["model_discovery"] == 0 and not state["provider_rejections"]
@@ -164,3 +182,7 @@ def test_claude_startup_menu_observation(request, tmp_path):
 
 def test_opencode_startup_observation(request, tmp_path):
     exercise(request, tmp_path, observe_opencode=True)
+
+
+def test_codex_completion_observation(request, tmp_path):
+    exercise(request, tmp_path, observe_codex=True)

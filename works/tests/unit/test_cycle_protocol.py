@@ -212,6 +212,11 @@ def test_loopback_envelope_returns_fixed_reply_and_refuses_duplicate(phase):
             urllib.request.urlopen(request, timeout=2)
         assert error.value.code == 400 and server.state.main[phase] == 1
         assert server.rejections
+        if phase != 4:
+            assert len(server.refusal_facts) == 1
+            fact = server.refusal_facts[0]
+            assert fact["phase"] == phase and fact["protocol"] == protocol
+            assert fact["error_type"] == "ValueError" and fact["error_site"]
 
 
 def test_verified_destination_model_discovery_is_metadata_only_and_bounded():
@@ -228,3 +233,52 @@ def test_verified_destination_model_discovery_is_metadata_only_and_bounded():
         with pytest.raises(urllib.error.HTTPError):
             urllib.request.urlopen(request, timeout=2)
         assert server.discoveries == 1 and not any(server.state.main)
+
+
+@pytest.mark.parametrize(
+    "last,field",
+    [
+        (p.USERS[5], "last_user_known"),
+        (p.TITLE_PREFIX + p.USERS[5], "title_prompt_known"),
+        (p.USERS[5] + "/quit", "last_user_known_plus_quit"),
+        ("/quit", "last_user_is_quit"),
+    ],
+)
+def test_refusal_facts_classify_only_fixed_templates_without_exporting_body(last, field):
+    from tests.native.cycle_provider import refusal_shape
+
+    value, protocol = body(5)
+    secret = "NEVER_EXPORT_BODY_OR_ERROR"
+    value["input"][-1]["content"][0]["text"] = last
+    value["private"] = secret
+    try:
+        raise ValueError(secret)
+    except ValueError as error:
+        fact = refusal_shape(value, protocol, 2, state_for(5), error)
+    assert fact[field] == (True if field == "last_user_is_quit" else [5])
+    assert fact["current_root"] and fact["model_matches"]
+    assert (
+        fact["error_site"][0]
+        == "test_refusal_facts_classify_only_fixed_templates_without_exporting_body"
+    )
+    serialized = json.dumps(fact)
+    assert secret not in serialized and last not in serialized
+    assert p.USERS[5] not in serialized and "current" not in fact.values()
+
+
+def test_refusal_facts_accept_malformed_shapes_without_exposing_unknown_values():
+    from tests.native.cycle_provider import refusal_shape
+
+    secret = "NEVER_EXPORT_UNKNOWN_VALUES"
+    value = {
+        "input": [{"role": [secret]}, {"role": "user", "content": {secret: secret}}],
+        "client_metadata": {"x-codex-turn-metadata": json.dumps({"thread_source": [secret]})},
+    }
+    fact = refusal_shape(value, "responses", 2, state_for(5), ValueError(secret))
+    assert fact["input_roles"] == ["other", "user"]
+    assert fact["thread_source"] == "other"
+    assert not fact["last_user_known"] and not fact["title_prompt_known"]
+    assert secret not in json.dumps(fact)
+    value["client_metadata"] = [secret]
+    value["input"] = secret
+    assert refusal_shape(value, "responses", 2, state_for(5), ValueError())["input_roles"] == []
