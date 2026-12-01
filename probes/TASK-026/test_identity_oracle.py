@@ -87,3 +87,37 @@ def test_partial_command_write_fails_without_retry(endpoint, monkeypatch):
     with pytest.raises(OSError, match="partial command paste; no retry"):
         command_step(v, FRAME, (2, 1), "/clear", state)
     assert attempted == [b"\x1b[200~/clear\x1b[201~"] and not state.get("pasted")
+
+
+def test_exact_completion_tab_once_then_ordinary_readback_enter(endpoint):
+    v, reader = endpoint
+    state = {}
+    command_step(v, FRAME, (2, 1), "/fork", state)
+    os.read(reader, 1024)
+    menu = (
+        "Gemini API key\n> /fork\n↑/↓ Navigate · enter Select · tab Complete\n"
+        "esc to cancel     Gemini 3.1 Pro · low"
+    )
+    command_step(v, menu, (7, 1), "/fork", state)
+    assert os.read(reader, 1024) == b"\t"
+    assert state["completion_requested"] and not state.get("submitted")
+    command_step(v, menu, (7, 1), "/fork", state)
+    no_bytes(reader)
+    ordinary = FRAME.replace("> ", "> /fork ")
+    command_step(v, ordinary, (8, 1), "/fork", state)
+    assert os.read(reader, 1024) == b"\r" and state["submitted"]
+
+
+@pytest.mark.parametrize(
+    "changed", ["approve", "permission request", "esc to interrupt", "onboarding"]
+)
+def test_completion_hint_never_authorizes_another_modal(endpoint, changed):
+    v, reader = endpoint
+    state = {"pasted": True}
+    menu = (
+        "Gemini API key\n> /fork\n↑/↓ Navigate · enter Select · tab Complete\n"
+        "esc to cancel     Gemini 3.1 Pro · low\n" + changed
+    )
+    command_step(v, menu, (7, 1), "/fork", state)
+    no_bytes(reader)
+    assert not state.get("completion_requested") and not state.get("submitted")

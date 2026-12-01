@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT own-command completion case ready — developer/1
+
+3c90053e/540inputs unchanged9b52b349+c278. Private exactknowncommand+NativeTab
+hint=>oneTab, then freshordinaryexactreadback+separateEnter; modals/othermenus
+refused/no producttransport change.12realI/O/offlineguards+393LinuxNative0prep/
+loader/sharedchecker PASS/removed. Prior520ed110 FAIL retained. ONEfreshcompletion
+identitycase45-60-85 under9b39973a next. Tools adaptation priority follows.
+
 ## CURRENT identity command completion blocks Enter — developer/1
 
 ONE4ef6cd65/216d0151 exactguard pastes/fork, Native openscommandcompletion with

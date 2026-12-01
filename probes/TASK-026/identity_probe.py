@@ -508,7 +508,7 @@ def completed_lifecycle(report):
 
 def frozen_manifest(workspace):
     manifest = json.loads(
-        Path(__file__).with_name("identity-corrected-native-manifest.json").read_text()
+        Path(__file__).with_name("identity-completion-native-manifest.json").read_text()
     )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((workspace / name).read_bytes()).hexdigest() == digest, name
