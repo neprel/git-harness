@@ -1,0 +1,14 @@
+{
+  "native_invocations": 0,
+  "application_cursor_mode": true,
+  "controls": [
+    {
+      "fixture": "symbolic",
+      "packet_hex": "1b4f41"
+    },
+    {
+      "fixture": "accepted_csi",
+      "packet_hex": "1b5b41"
+    }
+  ]
+}

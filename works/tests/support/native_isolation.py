@@ -16,6 +16,31 @@ class IsolationUnavailable(RuntimeError):
     pass
 
 
+def junit_failure_locations(path: Path) -> list[dict]:
+    """Source locations only when a capsule failed before saving its report."""
+    from xml.etree import ElementTree
+
+    assert path.stat().st_size <= 16 * 1024**2
+    result = []
+    for failure in ElementTree.parse(path).getroot().iter():
+        if failure.tag not in {"failure", "error"}:
+            continue
+        locations = re.findall(
+            r"([A-Za-z_0-9./-]+\.py):(\d+): ([A-Za-z_][A-Za-z_0-9]{0,63})",
+            failure.text or "",
+        )[-4:]
+        result.append(
+            {
+                "error_type": locations[-1][2] if locations else "unknown",
+                "frames": [
+                    {"file": Path(name).name[:80], "line": int(line)} for name, line, _ in locations
+                ],
+            }
+        )
+    assert len(result) <= 11 and len(json.dumps(result).encode()) <= 2048
+    return result
+
+
 def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -> dict:
     """Persist only bounded source locations and scalar failure facts, never buffers."""
     if report.get("result") == "passed":

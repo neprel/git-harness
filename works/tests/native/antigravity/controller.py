@@ -239,7 +239,7 @@ class Actor:
                 self.exit_requested = True
                 assert os.write(self.view.master, b"\x04") == 1
         assert self.view.status == 0 and self.exit_requested and self.exit_confirmed
-        assert self.view.close() is False
+        # Keep observer resources for post-exit checks and original-error cleanup.
 
 
 def call(cwd, environment, arguments):
@@ -559,6 +559,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         actor.close_normally(deadline)
                         report["primary_reply_sources"] = actor.reply_sources
                         report["primary_native_exit"] = 0
+                        assert actor.view.close() is False
                         actor = None
                         break
                     report["stage"] = "watcher"
@@ -661,6 +662,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     )
                     report["primary_reply_sources"] = actor.reply_sources
                     report["primary_native_exit"] = 0
+                    assert actor.view.close() is False
                     actor = None
                     break
             assert actor is None and report.get("primary_native_exit") == 0
@@ -742,6 +744,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         actor.close_normally(deadline)
                         report["receiving_reply_sources"] = actor.reply_sources
                         report["receiving_native_exit"] = 0
+                        assert actor.view.close() is False
                         actor = None
                         break
                 assert actor is None and report.get("receiving_native_exit") == 0

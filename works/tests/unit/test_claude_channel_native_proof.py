@@ -217,8 +217,8 @@ def test_managed_mcp_consent_checks_each_transition_and_never_resends(monkeypatc
     assert ordinary.Scenario.onboard(case) == "verified empty"
     assert actions == [
         ("confirm-generated-workspace-trust", "Enter"),
-        ("select-this-managed-mcp-server", "Up"),
-        ("select-this-managed-mcp-server", "Up"),
+        ("select-this-managed-mcp-server", "-l", "\x1b[A"),
+        ("select-this-managed-mcp-server", "-l", "\x1b[A"),
         ("confirm-this-managed-mcp-server", "Enter"),
     ]
     with pytest.raises(RuntimeError, match="server"):
@@ -343,8 +343,8 @@ def test_late_managed_mcp_dialog_reuses_state_in_actual_startup_wait(
     assert ordinary.Scenario.onboard(case) == "verified native"
     assert actions == [
         ("confirm-generated-workspace-trust", "Enter"),
-        ("select-this-managed-mcp-server", "Up"),
-        ("select-this-managed-mcp-server", "Up"),
+        ("select-this-managed-mcp-server", "-l", "\x1b[A"),
+        ("select-this-managed-mcp-server", "-l", "\x1b[A"),
         ("confirm-this-managed-mcp-server", "Enter"),
     ]
     assert probes == [True] and clock[0] < 15

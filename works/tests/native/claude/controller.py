@@ -78,7 +78,9 @@ def advance_managed_mcp(text, state, keys):
         keys("confirm-this-managed-mcp-server", "Enter")
         consent["expected"] = None
     else:
-        keys("select-this-managed-mcp-server", "Up")
+        # Match the pinned client's accepted Channels MCP-consent packet.
+        # Symbolic tmux Up uses SS3 when application-cursor mode is active.
+        keys("select-this-managed-mcp-server", "-l", "\x1b[A")
         consent["expected"] = selected - 1
     consent["previous"] = selected
 

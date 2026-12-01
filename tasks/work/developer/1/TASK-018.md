@@ -893,3 +893,13 @@ AST reproduces postclosecursorRuntimeError beforecontrollerJSON. Correctcloseonc
 nonmaskingfailureexport+boundedpytestfallback, preserveactualhistory assertions;
 purePythonfaultcontrol and exactsource/image review beforeNative. D1closedkept.
 Ninepositives/failures preserved; reviewerNative/model/push/publish/account0.
+
+### Same accepted Up packet and postexit observation correction source
+
+[Scope](../../../../probes/TASK-018/hosted-2e/key-cleanup-source.md). Python-only
+tmuxcontrol confirms symbolicSS3 vsacceptedChannelsCSI; reuseexactCSI Up with
+samefreshTHIS-only transitions. DeferAgyViewresourceclose untilpostexitchecks
+finish so failurefinally observes/closesonce; realFD regression. AddJUnit
+source-only fallback when capsulefactsabsent, privacycontrol.119controlsPASS/
+Ruff299; no Native/runtimecause/newpassclaimed. Originalsource/imagepreflight
+before2nodes360/90, excludes9positives/globalcycle/no retry.

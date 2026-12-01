@@ -326,3 +326,24 @@ def test_family_fixture_never_exposes_partial_command_to_its_native_reader(tmp_p
         "sid": "fixture-sid",
         "hydrate": ["root", "child"],
     }
+
+
+def test_junit_fallback_retains_only_bounded_source_locations(tmp_path):
+    import json
+    from xml.etree import ElementTree
+
+    from tests.support.native_isolation import junit_failure_locations
+
+    root = ElementTree.Element("testsuite")
+    failure = ElementTree.SubElement(root, "failure", message="private profile/body")
+    failure.text = (
+        "private raw buffer\n/tmp/private/test_capsule.py:87: FileNotFoundError\n"
+        "private authentication payload"
+    )
+    path = tmp_path / "junit.xml"
+    ElementTree.ElementTree(root).write(path)
+    facts = junit_failure_locations(path)
+    assert facts == [
+        {"error_type": "FileNotFoundError", "frames": [{"file": "test_capsule.py", "line": 87}]}
+    ]
+    assert "private" not in json.dumps(facts)

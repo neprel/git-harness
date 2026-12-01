@@ -228,6 +228,43 @@ def test_trigger_completion_retains_current_idle_and_original_stop_identity(tmp_
     assert not actor.completed_idle(object(), 0)
 
 
+def test_normal_native_exit_keeps_observer_resources_for_postexit_failure():
+    import os
+    from types import SimpleNamespace
+
+    from tests.native.antigravity.controller import Actor
+
+    read_fd, write_fd = os.pipe()
+    closes = []
+
+    def cursor():
+        os.fstat(read_fd)  # This exact operation failed after premature cleanup.
+        return 0, 0
+
+    def close():
+        os.close(read_fd)
+        closes.append(True)
+        return False
+
+    actor = Actor.__new__(Actor)
+    actor.view = SimpleNamespace(status=0, renderer=SimpleNamespace(cursor=cursor), close=close)
+    actor.exit_requested = actor.exit_confirmed = True
+    try:
+        actor.close_normally(0)
+        try:
+            raise AssertionError("original postexit history refusal")
+        except AssertionError as error:
+            facts = {"error": str(error), "cursor": actor.view.renderer.cursor()}
+        finally:
+            assert actor.view.close() is False
+        assert facts == {"error": "original postexit history refusal", "cursor": (0, 0)}
+        assert closes == [True]
+    finally:
+        os.close(write_fd)
+        if not closes:
+            os.close(read_fd)
+
+
 @pytest.mark.parametrize("role,expected", [("assistant", "native_history"), ("user", None)])
 def test_reply_evidence_requires_exact_assistant_native_text(role, expected):
     from types import SimpleNamespace
