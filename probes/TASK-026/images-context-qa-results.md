@@ -66,3 +66,17 @@ QA inputs source-reproduced. Package source bytes/artifactSHAs are independently
 verified above; product source and artifacts are unaffected by this provenance
 qualification. Executor asked to identify/qualify helper input; no wholeQA or
 Native replay requested. Final Native source-bound result is separate/pending.
+
+## Frozen package-helper qualification
+
+Original review found517/518 manifest inputs match the final source; the package
+helper was frozen before its output-label correction. Exact frozen bytes are now
+preserved in images-context-qa-package-helper.py; their SHA equals the original
+manifest input for probes/TASK-026/images_package.py. Difference from final helper
+is solely the package report output path: old images-package.json versus explicit
+images-context-package.json. It does not change109-byte comparisons, extracted
+wheel import, artifacts or Linux pytest source. The correct final helper generated
+images-context-package.json independently; old report restored exactly. Do not
+claim every QA manifest input is byte-identical to final source. Reconstruct the
+original QA snapshot by placing retained helper bytes at that one manifest path.
+No test/Native replay is required to recover this source attribution.

@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT supported-image Native continuation complete, explicit assistant loss — developer/1
+
+[Result](../../../../probes/TASK-026/images-context-native-results.md):e42b9cfe/5e821699 currentNative/API0/Main1
+exactuser+linkederror-toolPNG/assistantcontextabsence reported1; all3originalimages
+Native/canonicalstorage preserved. Completedturn6/nativeprefix4byteexact/Core4to6/
+repeatnoop/normalboth0/nonforced.19raw302106fullauditPASS/exportremove0/absence11.64s.
+Originalreviewnext; no all3modelvisibility/full026/caps claim. Old3-imageFAILunchanged.
+Compaction source-onlyd8afea02 summaryconsumer found; boundaryselection/codec next.
+
 ## CURRENT context-loss source accepted/fullQA; fresh Native ready — developer/1
 
 [QA](../../../../probes/TASK-026/images-context-qa-results.md):0ec accepted9e3;3098Mac89.88%/3098Linux90.05%/

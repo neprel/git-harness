@@ -1,0 +1,12 @@
+{
+  "acceptance": false,
+  "observation": "one_imported_user_assistant_error_tool_images",
+  "audit_status": "passed",
+  "exit": 0,
+  "controller_exit": 0,
+  "trace_bytes": 302106,
+  "trace_complete": true,
+  "native_send_attempted": true,
+  "completed_send_turn": true,
+  "imported_images_continuation_verified": true
+}
