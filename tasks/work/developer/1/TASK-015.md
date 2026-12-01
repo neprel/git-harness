@@ -12,6 +12,17 @@ depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-0
 
 # Integrate lifecycle and cross-harness history
 
+## Current planning checkpoint — developer/1
+
+TASK-026 acceptedb358a54b; dependencies satisfied. Read-only five-adapter coverage
+inventory refreshed. [Finite execution plan](../../../../probes/TASK-015/execution-plan.md)
+proposes twenty real-codec portable routes/repeated cycle/nested cleanup and the
+current twenty Native receiving-route baseline, subject to pending owner scope
+and original source/mock preflight. No route cases, test cohort, product changes
+or Native/model execution started. Prior portable tmux finding corrected50e25534
+under TASK-018; preserve its historical evidence. Native scope is not inferred
+from026 acceptance. Manager/original reviewer notified for plan assessment.
+
 ## Objective
 
 Product root: `works/`. Run product commands there. Store investigations in `probes/TASK-015/`.
