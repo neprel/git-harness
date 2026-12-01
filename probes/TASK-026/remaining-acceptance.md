@@ -1,5 +1,12 @@
 # Remaining approved TASK-026 acceptance — developer/1
 
+Actual public watcher/timer triggers are now observed: real file-created event and
+8s scheduled tick into same ordinary-terminal Native, exact JSON/Unicode/context,
+completed replies/fresh verified Stops, public exact worker stop/no residue/direct
+Native exit0. [Evidence](trigger-native-results.md), original review pending.
+Historical trigger-unverified rows below are superseded by this bounded result.
+
+
 Current fallback status: product521f213a source accepted a59f1016; actual installed
 positive fallback now observed with exact same-SID completed reply/fresh idle Stop,
 new-attestor draft/popup refusal and normal nonforced fixture quit. See

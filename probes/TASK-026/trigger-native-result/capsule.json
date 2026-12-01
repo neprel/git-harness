@@ -1,0 +1,11 @@
+{
+  "acceptance": false,
+  "exit": 0,
+  "kind": "actual_native_public_worker_triggers",
+  "controller_exit": 0,
+  "controller_stderr": [],
+  "trace_bytes": 552679,
+  "trace_complete": true,
+  "audit_status": "passed",
+  "worker_triggers_verified": true
+}
