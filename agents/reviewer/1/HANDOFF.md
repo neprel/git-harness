@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT whole TASK-026 ACCEPTED, exact87bcaeb4; task at tasks/done/developer/TASK-026.md.
+Final acceptance map + review-uniform-checkpoint-handoff.json whole_task_final_review
+retain exact artifact hashes, independent3179PASS/89.83%/100.33s/29distribution,
+Ruffformat290 and freshbuild byte-identical. Four exact root workflow files fix
+reviewer snapshot omission; original setup-failure log retained. Native0review.
+All prior component findings/limitations remain, including initial registration
+window, unexplained registered miss and unknown automatic-compaction identity.
+No route/hosted/release acceptance or owner/LICENSE/product edits. Manager handles
+specsync/CHANGE010archive; TASK015 dependency now satisfied. Historical pending
+entries below are superseded by this final verdict; review queues checked next.
+
 Latest7a0dde05 BOUNDEDregisteredcheckpointpositive accepted: existinguniformreport/
 JSON.13rawitems/359696d/installed111exact/full493106audit/absence23.448747s/
 controllerpytestcapsule0/4Main2titles/no reject/actualNativeSIDs-PIDs73-236.

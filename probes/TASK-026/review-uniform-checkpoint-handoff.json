@@ -249,5 +249,38 @@
     "bounded_positive_component_accepted": true,
     "docs_96634991_initial_window_and_best_effort_qualified": true,
     "no_further_native_case_requested": true
+  },
+  "whole_task_final_review": {
+    "source": "87bcaeb402772fc17179f8cfea229fb5b6f08d85",
+    "frozen_inputs": 359,
+    "manifest_sha256": "76d3af83d77dd62e6e13972b0ed63da27cd9a665809acf383a3f302cf8b8334b",
+    "tracked_works_byte_verified": 378,
+    "exact_final_wheel_sdist_sources": 111,
+    "artifacts": {
+      "git_harness-1.0.0-py3-none-any.whl": "af866a91849c347e6a2bc1aa486a48cca7babc7b36f6cdaa2b526186d81a45ea",
+      "git_harness-1.0.0.tar.gz": "cabd2ffd9e86b0160be6c45eeebedb21ba71012a5f061babb2edfdd46076ab37"
+    },
+    "owner_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+    "reviewer_native_executions": 0,
+    "exact_root_workflow_files": 4,
+    "initial_snapshot_failure": "omitted root .github workflows: CI matrix test KeyError _portable; initial3178passed/1setupfailure/89.83percent",
+    "installed_distribution_checks_passed": 29,
+    "whole_ruff_checks_passed": true,
+    "whole_ruff_format_files": 290,
+    "portable_passed": 3179,
+    "native_tests_deselected": 13,
+    "portable_seconds": 100.33,
+    "coverage_percent": 89.83,
+    "existing_warnings": 51,
+    "capability_metadata_supported_branch_checked": true,
+    "capability_metadata_unsupported_branch_checked": true,
+    "capability_metadata_branch_check_is_not_native_runtime_execution": true,
+    "compaction_scope_ruling": "a0c23e278d41993e8f6449c2820ca49f614d75c2; unknown auto-identity remains limitation, no induced trigger required",
+    "native_evidence_reused_with_limits": true,
+    "source_functional_delta_from_accepted_0ee": "only seven-interface metadata and docstring in owning adapter; docs/tests updated",
+    "whole_task_accepted": true,
+    "independent_build_passed": true,
+    "independent_build_artifacts_byte_identical": true,
+    "no_blocking_product_findings": true
   }
 }

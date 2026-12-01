@@ -1,4 +1,4 @@
-# TASK-026 final acceptance map (current work, no whole-task acceptance)
+# TASK-026 final acceptance map — accepted by reviewer/1
 
 Final submission: Linux ARM64 / Antigravity CLI1.5.20 advertises the seven
 existing interfaces only on its verified platform. Final wheelaf866a918/sdistcabd2ffd contain111 exact current Python/TypeScript
@@ -40,3 +40,45 @@ history. Missing hooks/discovery or failed persistence cannot be inferred from a
 synthetic callback pass. No routes/hosted CI/other platforms or whole TASK-026
 acceptance follows from this map. TASK-015 waits; TASK-018 remains open.
 Root owner LICENSE remains SHAfac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341.
+
+## Independent whole-task verdict — reviewer/1, 2026-12-01
+
+ACCEPT exact submission `87bcaeb402772fc17179f8cfea229fb5b6f08d85` against
+approved CHANGE-010 and the task criteria. No blocking product findings remain.
+The preceding component boundaries remain in force; their historical pending
+statements describe their original review stage. This verdict accepts TASK-026,
+without accepting TASK-015 routes or TASK-018 hosted/release work.
+
+Independent exact snapshot: 378 tracked works files plus four tracked root
+workflow files; 359 frozen inputs and 111 packaged sources match submission.
+From isolated works: `uv run --locked pytest` passes 3179, deselects 13 native,
+89.83% coverage, 51 existing warnings, 100.33s. Initial snapshot omitted root
+workflows and caused one CI-matrix setup failure; correcting the snapshot yields
+the full pass, with no product change. The retained initial log records that
+reviewer setup error. Ruff check and format pass for 290 files. Independent
+installed-distribution verification passes 29 checks. `uv build` produces wheel
+and sdist byte-identical to the submitted artifacts. Supported/unsupported
+capability metadata branches match the seven existing interfaces; those branch
+checks are portable checks, not native runtime evidence. Reviewer Native runs: 0.
+
+Reproduction: export exact revision including root workflows into an isolated
+checkout; run the above pytest, `uv run --locked ruff check .`,
+`uv run --locked ruff format --check .`, `uv build`, and
+`uv run --locked python scripts/verify_distribution.py` from its works directory.
+See [portable log](review-final-portable.log),
+[initial snapshot log](review-final-snapshot-setup.log),
+[distribution log](review-final-distribution.log), [build log](review-final-build.log),
+and `whole_task_final_review` in
+[review record](review-uniform-checkpoint-handoff.json) for source/artifact hashes.
+
+Accepted scope is Linux ARM64 / pinned CLI1.5.20. The initial unpaired Stop can
+remain Native-only until manual sync or a later paired turn, including clean exit.
+Prior registered checkpoint failure remains unexplained; bounded later success
+is not a cause closure, budget fix or unconditional durability guarantee. Optional
+activation ownership stays false; legacy identity changes withdraw old authority.
+Actual selected rewind and compatible-summary continuation are verified; automatic
+native compaction identity remains unknown under manager scope ruling a0c23e27.
+Exact-prefix/source/owner refusal rules remain enforced. Assistant-image omission
+is explicit; cold-WAL refusal, terminal layout, modal/admission and history limits
+remain as stated above. No route, release, publication or hosted CI acceptance.
+Root LICENSE and peer changes are untouched; all previous findings are retained.
