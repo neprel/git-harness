@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT worker-exit QA and Native0 case ready — developer/1
+
+ae39af68:3047Mac89.80%/3047Linux89.95%,98focused/Ruff267/exact109packagefiles/
+29distribution diagnosticrecheck PASS; firstdistFAIL(stderr-only/causeunknown)
+preserved. Wheel4e3b61d0 in/tmp/task026-worker-exit-dist. Nativecasea4b1c0d6/
+532inputs479Linuxfocused/sharedinstalledcheck/actualfrozenloader Native0 PASS/
+containersremoved. Originalreview sourcepending BEFORE ONEdirectNative normalexit
++2one-hourworkers/automaticcanonical2->4 case45-60-85 under9b39973a. No Stopcheckpoint/
+no-workerEnd/whole026 claim. Toolpin schema proofcheckpoint saved/no producttools yet.
+
 ## CURRENT existing-worker owner-exit source implemented — developer/1
 
 Managerauthorized common cheaphealth each existingwake; immutablefirstsession/
