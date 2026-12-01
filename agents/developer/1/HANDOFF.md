@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT corrected approval report: later registration and actual message/terminal actions — developer/1
+
+[Corrected results](../../../probes/TASK-026/approval-native-results.md): prior e099report misread EARLY registration_pending as final
+absence. Fullraw b651/ab71 instead records laterregistration/busy/deferred3/API1,
+realTmuxdeferred/ops[]/bothdialogpreserved/NoCancel4. Separatee099/37a records actual
+acceptedAPI/modalpreservation+sameunsafeTmuxrefusal/cancel. Bothpostcancelreply gates
+FAIL/forcedcleanup, no queuedinference/normalexit/full-task claim. Allraw preserved;
+manager/reviewer assessment requested; product08ab unchanged, LICENSE preserved.
+
 ## CURRENT first-turn dialog registration absent in bounded run; existing-conversation case prepared — developer/1
 
 [Findings](../../../probes/TASK-026/approval-first-turn-registration-findings.md):b651/ab71 genuinependingdialog45s, ownerboundviewIDpresent/tool_use/
