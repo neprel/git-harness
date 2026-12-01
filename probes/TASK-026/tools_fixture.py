@@ -88,6 +88,75 @@ def validate(value):
     }
 
 
+def diagnostic(value):
+    """Known synthetic marker counts and bounded public part kinds; no body values."""
+    markers = (SEED, REPLY, SECOND, SECOND_REPLY, TOOL_INPUT, TOOL_OUTPUT)
+
+    def counts(item):
+        return [base.marker_count(item, marker) for marker in markers]
+
+    result = {"marker_counts": counts(value), "contents": []}
+    contents = value.get("contents") if isinstance(value, dict) else None
+    if not isinstance(contents, list):
+        return result
+    result["contents_count"] = len(contents)
+    for content in contents[:16]:
+        if not isinstance(content, dict):
+            result["contents"].append({"object": False})
+            continue
+        role = content.get("role")
+        row = {
+            "role": role if role in ("user", "model", "tool", "assistant", "") else "other",
+            "parts": [],
+        }
+        parts = content.get("parts")
+        if not isinstance(parts, list):
+            result["contents"].append(row)
+            continue
+        row["parts_count"] = len(parts)
+        for part in parts[:32]:
+            if not isinstance(part, dict):
+                row["parts"].append({"object": False})
+                continue
+            item = {
+                "marker_counts": counts(part),
+                "part_kinds": [
+                    k
+                    for k in ("text", "functionCall", "functionResponse", "inlineData", "thought")
+                    if k in part
+                ],
+                "other_fields": len(
+                    set(part)
+                    - {"text", "functionCall", "functionResponse", "inlineData", "thought"}
+                ),
+            }
+            for key in ("functionCall", "functionResponse"):
+                tool = part.get(key)
+                if not isinstance(tool, dict):
+                    continue
+                name = tool.get("name")
+                info = {"expected_name": name == TOOL_NAME, "display_name": name == "EchoMarker"}
+                if isinstance(name, str):
+                    info.update(
+                        name_bytes=len(name.encode()),
+                        name_sha256=hashlib.sha256(name.encode()).hexdigest(),
+                    )
+                arguments = tool.get("args")
+                info["expected_arguments"] = arguments == {"text": TOOL_INPUT}
+                response = tool.get("response")
+                info["response_type"] = type(response).__name__
+                info["response_marker_counts"] = counts(response)
+                info["response_known_keys"] = [
+                    k
+                    for k in ("output", "result", "error", "text", "content")
+                    if isinstance(response, dict) and k in response
+                ]
+                item[key] = info
+            row["parts"].append(item)
+        result["contents"].append(row)
+    return result
+
+
 class Handler(base.Handler):
     def do_POST(self):
         if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
@@ -110,8 +179,16 @@ class Handler(base.Handler):
             raw = self.rfile.read(length)
             if len(raw) != length:
                 raise ValueError
-            facts = validate(json.loads(raw))
-        except (ValueError, UnicodeError, RecursionError):
+            value = json.loads(raw)
+            self.request_diagnostic = diagnostic(value)
+            self.request_diagnostic.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+            facts = validate(value)
+        except (ValueError, UnicodeError, RecursionError) as error:
+            if hasattr(self, "request_diagnostic"):
+                # validate() raises fixed local conditions; parse errors are not exported.
+                self.request_diagnostic["condition"] = (
+                    str(error) if type(error) is ValueError else "parse"
+                )
             return self.reject("tool context validation failed")
         with self.server.budget:
             if self.server.main >= 1 or not self.server.send_ready.is_set():

@@ -88,3 +88,16 @@ def test_no_main_before_owned_send():
         with pytest.raises(HTTPError):
             post(server, body())
         assert server.main == 0
+
+
+def test_diagnostic_retains_no_raw_unknown_body_values():
+    value = body()
+    value["contents"][1]["parts"][1]["functionCall"]["name"] = "private sentinel unknown name"
+    value["contents"][2]["parts"][0]["functionResponse"]["response"] = {
+        "private key sentinel": "private unknown value"
+    }
+    facts = case.diagnostic(value)
+    encoded = json.dumps(facts)
+    assert "sentinel" not in encoded and "private unknown" not in encoded
+    assert facts["contents"][1]["parts"][1]["functionCall"]["expected_name"] is False
+    assert facts["marker_counts"] == [1, 1, 1, 0, 1, 0]

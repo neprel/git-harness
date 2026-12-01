@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT actual Core tool import/API accepted; provider context oracle refused — developer/1
+
+[Result](../../../probes/TASK-026/tools-context-refusal-results.md):304b/04b zero-modelinitnormal0,
+Core4event interruption/recovery/reuse passed; receivingNative167 sameID/current
+idle/APIaccepted0. Request reaches3.1 but strictoracle rejectsunknowncondition
+beforefixedresponse; no toolcontext/suffix/publicresumeproof.16raw316155auditPASS/
+removeabsence10.97s/forcedreceivingwhole1. Private knownmarkercount/partkind/static
+condition diagnostics added (oracleunchanged),19LinuxNative0+actualentry/shared
+checkerPASS.7d10915a/559inputs freshdiagnosticcase next9b39973a; productunchanged.
+
 ## CURRENT zero-model tool initialization observer failed; corrected — developer/1
 
 [Failure](../../../probes/TASK-026/tools-initialization-failure-results.md):ca454/b32 actualNative74
