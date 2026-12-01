@@ -1,0 +1,6 @@
+{
+  "acceptance": false,
+  "exit": 1,
+  "kind": "actual_native_permission_no_terminal_input",
+  "error_type": "FileNotFoundError"
+}

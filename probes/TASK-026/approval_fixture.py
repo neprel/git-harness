@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 import foreground_fixture as base
 
-SEED, SELECTOR, KEY = base.SEED, base.SELECTOR, base.KEY
+SEED, SELECTOR, KEY, LABEL = base.SEED, base.SELECTOR, base.KEY, base.LABEL
 REPLY = "TASK026_PERMISSION_REJECTED_REPLY"
 SECOND = "TASK026_PERMISSION_MESSAGE_Привет\nλ🙂"
 COMMAND = "printf TASK026_PERMISSION_MARKER > .permission-marker"

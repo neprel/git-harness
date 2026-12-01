@@ -95,7 +95,7 @@ def controller():
         )
         target = Target(ROOT / "work/.sessions/chosen.json", ROOT / "work")
         hooks = ROOT / "work/.agents/hooks.json"
-        hooks.parent.mkdir()
+        hooks.parent.mkdir(exist_ok=True)
         command = "exec " + shlex.join(
             [sys.executable, "-I", "-B", str(Path(__file__).with_name("send_hook.py"))]
         )
@@ -112,7 +112,15 @@ def controller():
         try:
             report["stage"] = "spawn"
             view = View(
-                [str(CLIENT), "--model", SELECTOR, "--mode", "accept-edits"],
+                [
+                    str(CLIENT),
+                    "--model",
+                    SELECTOR,
+                    "--mode",
+                    "accept-edits",
+                    "--settings",
+                    str(ROOT / "work/.agents/git-harness-antigravity-settings.json"),
+                ],
                 environment,
                 ROOT / "work",
             )
@@ -329,6 +337,10 @@ def capsule():
             strace="/usr/bin/strace",
             timeout=60,
         )
+        report["controller_exit"] = result.returncode
+        report["controller_stderr"] = [
+            redact(line) for line in result.stderr.decode(errors="replace").splitlines()[-24:]
+        ]
         observation = json.loads((OUTPUT / "terms.json").read_text())
         raw = trace.read_bytes()
         complete = semantic.complete_trace(raw, result.returncode, isinstance(observation, dict))

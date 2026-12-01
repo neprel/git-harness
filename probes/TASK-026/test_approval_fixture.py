@@ -2,8 +2,11 @@
 
 import copy
 import json
+import subprocess
+import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 import approval_fixture as case
 import pytest
@@ -101,3 +104,41 @@ def test_cancel_requires_exact_command_public_choices_not_current_selection():
         frame + "\n2. No, cancel",
     ):
         assert dialog(changed) is None
+
+
+def test_configured_controller_setup_native0(tmp_path):
+    # Real configure writes .agents before the probe adds its own hooks. Execute
+    # setup in a subprocess because controller intentionally lowers RLIMIT_FSIZE.
+    code = r"""
+import json,sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+import approval_probe as p
+import native_tmux_view
+from git_harness.harnesses.antigravity import native
+native.SUPPORTED=True
+class NoNative:
+    def __init__(self,argv,*args,**kwargs):
+        assert argv[-2]=='--settings'
+        assert Path(argv[-1]).is_file()
+        raise RuntimeError('Native0 deliberate stop before launch')
+native_tmux_view.NativeTmuxView=NoNative
+p.ROOT=Path(sys.argv[2])/'root'
+p.OUTPUT=Path(sys.argv[2])/'out'
+p.OUTPUT.mkdir()
+p.guard=lambda:None
+assert p.controller()==1
+value=json.loads((p.OUTPUT/'terms.json').read_text())
+assert value['stage']=='spawn'
+assert value['error_reason']=='Native0 deliberate stop before launch'
+assert value['provider']['main']==0
+print('configured setup Native0 PASS')
+"""
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", code, str(Path(__file__).parent), str(tmp_path)],
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "configured setup Native0 PASS"

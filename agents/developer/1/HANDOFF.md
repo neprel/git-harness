@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT approval setup failure preserved and private correction verified — developer/1
+
+[Failure/correction](../../../probes/TASK-026/approval-startup-failure.md):4ab/3b6 ended before controller report; originalstderr
+unretained, no actual dialog/API/Main or complete-audit claim. Container removed
+in3.04s. Native0 reproduces .agents mkdir collision; fixed private setup/current
+explicit --settings and diagnostic capture. Nine controls pass1.34s; fresh Linux
+preparation next. Product exact08ab/wheel90836 unchanged; no approval/full-task claim.
+
 ## CURRENT actual approval source and finite private case prepared — developer/1
 
 [Preparation](../../../probes/TASK-026/approval-preparation.md): pinned run_command schema and numbered cancel dispatch verified
