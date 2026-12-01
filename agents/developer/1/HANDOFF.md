@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT zero-model tool initialization observer failed; corrected — developer/1
+
+[Failure](../../../probes/TASK-026/tools-initialization-failure-results.md):ca454/b32 actualNative74
+normalconsent/default3.1/emptycomposer, combinedreadyfalse/conditionnotretained,
+noEOF/forced-9/whole1/Main0/API0/Core0.6raw3191463auditPASS/removeabsence48.56s.
+Privateobserver reports identitychecks/filepresence separately; optionalcache no
+readinessgate; perphaseknownownerfile addedforStopprobe.34e70859/558inputs
+16LinuxNative0+actualentry/sharedcheckerPASS/removed; freshcase next9b39973a.
+Product7d85 unchanged; originalFAILs preserved/no tool/full026 claim.
+
 ## CURRENT tool case private entrypoint failed before Native; corrected — developer/1
 
 [Failure](../../../probes/TASK-026/tools-entry-failure-results.md):0caeddea/150f

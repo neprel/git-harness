@@ -181,7 +181,7 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "tools-entry-native-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (probe / "tools-ready-native-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)

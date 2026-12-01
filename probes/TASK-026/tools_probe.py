@@ -226,6 +226,9 @@ def controller():
             except BaseException:
                 phase["forced"] = view.close()
                 raise
+            (ROOT / "owner.json").write_text(
+                json.dumps({"pid": view.pid, "birth": view.birth, "launch_directory": str(work)})
+            )
             stopped = ProcessIdentity(view.pid, view.birth)
 
             def initialized(frame):
@@ -234,18 +237,21 @@ def controller():
                 if not locator.exists():
                     return False
                 value = runtime._json(locator)
-                valid = (
-                    value["native_id"] == ""
-                    and value["state"] == "idle"
-                    and value["process"] == asdict(stopped)
-                    and value["home"] == environment["HOME"]
-                    and value["target"] == str(target.path)
-                    and "TASK026_USER_STATUS" in frame
-                    and (ROOT / "home/.gemini/antigravity-cli/conversation_summaries.db").is_file()
-                    and (ROOT / "home/.gemini/antigravity-cli/jetbox_summaries_proto.pb").is_file()
-                )
-                phase["empty_current_view_verified"] = valid
-                return valid
+                checks = {
+                    "empty_id": value["native_id"] == "",
+                    "idle": value["state"] == "idle",
+                    "original_process": value["process"] == asdict(stopped),
+                    "original_home": value["home"] == environment["HOME"],
+                    "original_target": value["target"] == str(target.path),
+                    "user_status": "TASK026_USER_STATUS" in frame,
+                }
+                phase["initialization_checks"] = checks
+                phase["selection_file_presence"] = {
+                    name: (ROOT / "home/.gemini/antigravity-cli" / name).is_file()
+                    for name in ("conversation_summaries.db", "jetbox_summaries_proto.pb")
+                }
+                phase["empty_current_view_verified"] = all(checks.values())
+                return phase["empty_current_view_verified"]
 
             pump(view, phase, deadline, provider, initialized)
             assert phase.get("empty_current_view_verified") and provider.main == 0
@@ -276,6 +282,9 @@ def controller():
             except BaseException:
                 phase["forced"] = view.close()
                 raise
+            (ROOT / "owner.json").write_text(
+                json.dumps({"pid": view.pid, "birth": view.birth, "launch_directory": str(work)})
+            )
             caller = dict(environment, HOME=str(ROOT / "caller-home"))
 
             def receiving(frame):
@@ -361,6 +370,9 @@ def controller():
                 native_cwd=work,
             )
             phase["owner"] = view.facts
+            (ROOT / "owner.json").write_text(
+                json.dumps({"pid": view.pid, "birth": view.birth, "launch_directory": str(work)})
+            )
 
             def resumed(frame):
                 current = current_native(target, view, sid)
