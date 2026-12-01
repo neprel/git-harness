@@ -1,9 +1,9 @@
-# Antigravity integration under verification
+# Antigravity integration
 
-The `antigravity` choice advertises verified local configuration only on Linux
-ARM64; other capabilities remain under native/Core verification. The artifact pin is Linux ARM64
-Antigravity CLI1.5.20. Other platforms/builds refuse native operations. No extra
-runtime dependency is used.
+The `antigravity` adapter supports configured discovery, probe, launch/resume,
+native delivery, history read/write and selective configuration on Linux ARM64
+Antigravity CLI1.5.20. Other platforms/builds refuse native operations. The modes
+and limitations below bound that support. No extra runtime dependency is used.
 
 The implementation uses the existing TUI's native local API and a managed native
 status command for current conversation identity. It captures the native
@@ -16,7 +16,7 @@ Stop command in the launch directory's `.agents/hooks.json`, preserving user hoo
 nested directories. Run configuration in each actual Native launch directory
 so its local completed-turn hook is installed. Optional run selects the closest configured ancestor file.
 The local session-settings path is verified from regular and nested Native launch
-directories; whole adapter lifecycle acceptance remains pending. Disabled status-line
+directories. Disabled status-line
 configuration stays disabled and cannot attest an active conversation.
 
 Primary native API delivery requires the normal native variables
@@ -56,8 +56,7 @@ verified paired completed Stop hands its receipt to a newer idle status callback
 for the guarded checkpoint. Publication, original ownership, history and worker
 checks can refuse the attempt; completed-turn durability is best effort. There is
 no separate guaranteed exit-time checkpoint; an incomplete turn on abrupt closure
-may be absent from portable history. This owner-approved integration is undergoing
-independent verification. Existing owned-run and worker exit finalizers remain.
+may be absent from portable history. Existing owned-run and worker exit finalizers remain.
 Verification also observed a missed checkpoint in an already registered session:
 Native history advanced while portable history retained its prior prefix despite
 a later idle publication. Its cause is unresolved; a separate regular/nested case
@@ -77,8 +76,8 @@ recovery, same-candidate reuse and receiving prior context/new-turn completion.
 Supported completed linked tools, user/tool inline images and compatible
 summaries have independent receiving-context verification. Unsupported native
 fields have explicit omission counters; original native files and canonical
-prefixes remain preserved. These bounded checks do not establish complete
-adapter or cross-route acceptance. Actual automatic-compaction identity has not
+prefixes remain preserved. These bounded checks do not establish cross-route
+acceptance. Actual automatic-compaction identity has not
 been observed; compatible-summary continuation is a separate verified behavior.
 
 The pinned default serializer omits assistant images from model context. The

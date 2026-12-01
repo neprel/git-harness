@@ -1,4 +1,4 @@
-"""Antigravity adapter; local configuration verified, remaining interfaces in review."""
+"""Pinned Linux ARM64 Antigravity integration; see documented mode limits."""
 
 import hashlib
 import secrets
@@ -19,7 +19,7 @@ from .history import VERSION, session_id
 class Adapter:
     name = "antigravity"
     capabilities = Capabilities(
-        supported=frozenset({Capability.CONFIGURE}) if native.SUPPORTED else frozenset(),
+        supported=frozenset(Capability) if native.SUPPORTED else frozenset(),
         tested_versions=(VERSION,) if native.SUPPORTED else (),
         identity_environment=(
             runtime.REGISTRATION,

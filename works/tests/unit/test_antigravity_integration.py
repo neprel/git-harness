@@ -131,7 +131,6 @@ def test_adapter_contract_and_unknown_owner_refuse_without_native_input(source, 
 
     adapter = Adapter()
     assert isinstance(adapter, Harness)
-    assert adapter.capabilities.supported <= {Capability.CONFIGURE}
     session = runtime.observe(source.payload).session
     monkeypatch.setattr(native, "invoke", lambda *a, **k: pytest.fail("no unverified input"))
     source.callback[0] += 1
@@ -531,9 +530,9 @@ def test_inline_and_relative_settings_resolve_only_original_native_cwd(source):
     assert runtime.current(session, 1).available is True
 
 
-def test_only_verified_configuration_is_advertised_on_the_pinned_native_platform():
+def test_verified_interfaces_are_advertised_only_on_the_pinned_native_platform():
     assert Adapter.capabilities == Capabilities(
-        supported=frozenset({Capability.CONFIGURE}) if native.SUPPORTED else frozenset(),
+        supported=frozenset(Capability) if native.SUPPORTED else frozenset(),
         tested_versions=(history.VERSION,) if native.SUPPORTED else (),
         identity_environment=(
             runtime.REGISTRATION,

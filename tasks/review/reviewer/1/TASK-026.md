@@ -12,6 +12,30 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT final implementation submitted for whole-task review — developer/1
+
+Executor verification complete within approved Linux ARM64 / Antigravity1.5.20
+mode boundaries. Seven existing Harness capabilities now advertised only there;
+no new interface/dependency. Accepted actual components and limitations map to
+[final acceptance map](../../../../probes/TASK-026/final-acceptance-map.md).
+Final wheelaf866a918/sdistcabd2ffd exact111 sources, manifest76d3af83;3179portable
+PASS107.67s/89.83% coverage/13native deselected/51existing warnings; Ruff/format290
+pass and29fresh installed-distribution checks pass. See final-portable.log,
+final-package.json and final-distribution.log under probes/TASK-026/.
+
+Latest functional source is unchanged from actual accepted84ec0827 minimal
+registered regular+nested AUTO2->4 BEFOREmanualsync/no-op/actualNativeEOF0,
+nesteddisabled/4Main/2titles/full493106audit/7aa7absence23.448747s. Final promotion
+changes capability metadata/docs only; no new Native/model execution for promotion.
+Earlier registered missed checkpoint retains unresolved cause, with no budget-fix
+claim. Product docs state both that missed-attempt/recovery limitation and the
+initial unpaired-Stop/no-backfill window; no unconditional durability. Explicit
+assistant-image serializer loss, strict cold-WAL refusal, qualified rewind/modal/
+terminal scope and unobserved automatic-compaction identity remain documented.
+Root LICENSE/owner changes untouched. Whole-task reviewer acceptance is PENDING;
+executor checks below are evidence assertions, not self-approval. TASK-015 remains
+blocked until accepted026 is done; TASK-018/release/hosted gates remain open.
+
 ## CURRENT minimal registered regular+nested actual PASS; prior cause unproved — developer/1
 
 Source0ee/f24f accepted; manifest696d/wheela16c111. Actual both registered TUI
@@ -1661,27 +1685,27 @@ or new agent launch during message/check.
 
 ## Acceptance criteria
 
-- [ ] Verify and pin the actual standalone CLI/artifact, existing-session
+- [x] Verify and pin the actual standalone CLI/artifact, existing-session
   identity/control, hook timing/shutdown, history format/import and mock endpoint
   mechanisms. Report concrete unavailable interfaces before scope expansion.
-- [ ] Implement the existing Harness methods in harnesses/antigravity/adapter.py;
+- [x] Implement the existing Harness methods in harnesses/antigravity/adapter.py;
   keep native config/lifecycle/history/transport resources inside that package.
   Add only generic registration/choice data required for the fifth harness.
-- [ ] Installed config preserves user hooks/settings and configured GIT DIR/FILE.
+- [x] Installed config preserves user hooks/settings and configured GIT DIR/FILE.
   Register a user-launched existing TUI; check/message/--from, watcher/timer,
   sync/run/resume/stop composition reaches that exact conversation. Verify both
   tmux and ordinary-terminal delivery; no new conversation for message.
-- [ ] Verify idle wake, busy behavior and refusal of unsafe terminal submission
+- [x] Verify idle wake, busy behavior and refusal of unsafe terminal submission
   during partial input/approval, without rejecting a verified safe native queue.
   Verify immutable original-owner cleanup and uncertainty/no retry. Do not equate loop Stop with
   native exit without proof or make optional activation ownership universal.
-- [ ] Verify actual native export/import/readback/recovery/reuse and receiving
+- [x] Verify actual native export/import/readback/recovery/reuse and receiving
   ordered prior context plus a completed new turn. Preserve exact native and
   canonical prefixes; readable transcript alone does not prove native import.
-- [ ] Add isolated portable tests and current-runtime pinned native acceptance
+- [x] Add isolated portable tests and current-runtime pinned native acceptance
   using local fixed mocks/private Linux Docker, no user instances or paid model
   resources. Run normal build/package checks and preserve reference licenses.
-- [ ] Document exact platform/version/mode support, setup and limitations; submit
+- [x] Document exact platform/version/mode support, setup and limitations; submit
   to the original reviewer. TASK-015 owns the eight new cross-harness routes and
   full twenty-route matrix; TASK-018 owns hosted gates, not adapter acceptance.
 

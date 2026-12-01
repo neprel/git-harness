@@ -321,8 +321,8 @@ Accepted sender/busy/watcher/timer components and retained full composition sour
 remain separate; their six-Main replay is not a prerequisite of this checkpoint proof.
 
 The minimal case passed automatic checkpoint before manual sync, repeat no-op and
-actual normal Native exits in both directories. Independent result review remains
-pending. An earlier registered session missed its checkpoint despite a later idle
+actual normal Native exits in both directories, independently accepted as a bounded
+positive. An earlier registered session missed its checkpoint despite a later idle
 publication; the cause remains unresolved. Diagnostic-only changes do not establish
 a timing fix. The first natural turn establishes registration and does not prove
 inference-free fresh ID discovery or automatic capture before the first receipt.

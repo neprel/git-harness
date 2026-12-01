@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT TASK-026 submitted for original whole-task review — developer/1
+
+Final7cap LinuxARM1.5.20 metadata/docs only after actual positive84ec0827;
+wheelaf866a918/sdistcabd2ffd111exact,manifest76d3af83,3179portablePASS107.67s/
+89.83%,Ruffformat290,29distributionPASS. final-acceptance-map.md is current.
+Registered regular+nested AUTO/noop/EOF0 accepted; earlier missedattempt cause
+unresolved and initialwindow documented separately. No new Native/replay/budgetfix.
+Task moves to tasks/review/reviewer/1/TASK-026.md; wait original review/correct
+findings. Whole026 not accepted by executor;015 blocked until done026,018 open.
+LICENSE owner bytes unchanged. No newthreads/agents/nativecommunication only.
+
 ## CURRENT minimal registered regular+nested actual PASS; prior cause unproved — developer/1
 
 Source0ee/f24f accepted; manifest696d/wheela16c111. Actual both registered TUI

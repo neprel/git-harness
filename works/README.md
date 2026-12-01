@@ -75,9 +75,18 @@ for native consent, original receipt, clear and captured-profile boundaries.
 | Claude |2.1.295 glibc, Linux aarch64 | Owned idle safe tmux; busy refusal |
 | OpenCode |2.0.23, Linux aarch64 | Configured owned native queue |
 | Pi |0.80.6, Linux aarch64 | Existing TUI idle/busy follow-up; always uncertain admission (exit5) |
+| Antigravity |1.5.20, Linux aarch64 | Configured existing TUI native idle/busy delivery; narrow safe tmux fallback |
 
 These scopes do not establish support on other platforms/builds, all migration
 routes or hosted release acceptance. Native test fixtures provision Node22.19.0.
+
+Antigravity uses its pinned standalone artifact, configured native status command
+and local hooks. It supports exact-ID resume and native history transfer with
+explicit losses. Ordinary no-worker checkpoints are best effort: both initial
+registration and an observed missed registered attempt can leave context only in
+Native history until explicit sync or a later paired turn. See
+[Antigravity setup and limitations](docs/antigravity.md), including the exact
+terminal layout and unobserved automatic-compaction identity boundary.
 
 ```sh
 uv sync --locked --dev

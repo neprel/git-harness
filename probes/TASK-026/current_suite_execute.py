@@ -149,8 +149,8 @@ m=json.loads(pathlib.Path('/workspace/probes/TASK-026/current-suite-manifest.jso
 files={n:h for n,h in m['inputs'].items() if n.startswith('works/src/git_harness/')}
 for n,h in files.items():
  assert hashlib.sha256((p/pathlib.Path(n).relative_to('works/src/git_harness')).read_bytes()).hexdigest()==h,n
-assert HARNESSES['antigravity'].capabilities.supported=={Capability.CONFIGURE}
-print(json.dumps({'installed_exact_sources':len(files),'configure_only':True,'native_invocations':0}))
+assert HARNESSES['antigravity'].capabilities.supported==frozenset(Capability)
+print(json.dumps({'installed_exact_sources':len(files),'verified_pinned_capabilities':True,'native_invocations':0}))
 """
         run([*python, "-c", verification])
         native = Path(manifest["native_path"])
