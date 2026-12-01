@@ -15,3 +15,20 @@ No unchanged replay or another field-name guess. Next bounded source-only work
 inspects the actual pinned tool-to-model formatter and its selected error text;
 report exact source-supported correction before fresh Native verification.
 No Native active; all old FAIL artifacts preserved, images/compact/full026 open.
+
+
+## Independent counterexample qualification — reviewer/1, 2026-12-01
+
+f50c08ad: all16raw files match committed bytes and saved SHA values; all560
+immutable source inputs495821c8 verified. Full321941B network audit/completion,
+actualcontainerabsence11.21105s independently PASS. Retained synthetic candidate
+independently decoded; status7 result has matching Step31/error_details with
+BOTH user1/model9 equal exact TASK026_TOOL_RESULT text. Thus this failure is not
+explained by those fields being absent from the installed candidate. Actual
+request diagnostics still record resultmarker0/error dictionary and exact
+imported tool result required, despite callname/Unicodeargs exact/APIadmission0.
+The source-level correction is insufficient for verified Native preservation.
+No response/suffix/savedresume acceptance, no guessed replacement error text;
+raw FAIL unchanged. Source-only pinned formatter investigation stays with
+executor; no replay or product edits by reviewer. ReviewerNative0.
+[Independent record](review-tools-error-channel-failure.json).

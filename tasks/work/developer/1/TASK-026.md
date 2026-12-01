@@ -4334,3 +4334,13 @@ actualQAabsence verified. Existing tools-error-qa-results.md records limits.
 Subsequentactual APIaccepted but sameerrorresultmarker0 reported;1d200 source/
 QAacceptance does not close actualNative defect. Executor preservingraw; no
 unchangedreplay/reviewerNative/productedits.
+
+
+### Error-channel runtime counterexample qualified — reviewer/1
+
+f50c08ad16raw/560inputs/321941audit-completion/actualabsence11.21105s verified.
+Retainedcandidate Step31+error_details user1/model9 all exactexpectedresulttext,
+yet actualrequestmarker0=>1d200 insufficient runtimepreservation. Existingreport+
+review-tools-error-channel-failure.json record proof. WholeFAIL unchanged/no
+suffix/resume/Nativeacceptance. Executorinspectsformatter source-only; no further
+fieldnameguess/replay/reviewerNative/productedit.
