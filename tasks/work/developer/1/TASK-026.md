@@ -5604,3 +5604,11 @@ append-noop/replacement-disabled-worker-gen tested. No polling/file-process-prox
 budgetchange/exactturnrequirement. Existing checkpoint-uniform-handoff.md+reviewJSON
 recordSOURCEacceptance; actualcorrectedunwrappedregular-normalEOFproofpending/
 no full026cap/newgate/reviewerNative/product-owner-peer edits.
+
+
+Reviewer source follow-up: e1756c84/all358 exact6d628861 inputs checked.
+Only read-only observer adds generation equality against captured Core session
+context before its same existing Native read. No predicate, checkpoint handler,
+product source, pin/package or callback authority change. This diagnostic bool
+is not a current-owner proof. Prior98db source acceptance remains scoped; actual
+unwrapped result still pending. No new execution gate or repeated controls needed.
