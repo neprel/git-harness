@@ -6,7 +6,7 @@ from urllib.error import HTTPError
 
 import pytest
 
-sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).resolve().parents[2] / "works")]
+sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).resolve().parents[0] / "works")]
 import compaction_fixture as case  # noqa: E402
 from test_tools_fixture import post  # noqa: E402
 
@@ -14,8 +14,6 @@ from test_tools_fixture import post  # noqa: E402
 def body():
     return {
         "contents": [
-            {"role": "user", "parts": [{"text": case.SEED}]},
-            {"role": "model", "parts": [{"text": case.REPLY}]},
             {"role": "user", "parts": [{"text": "Known native wrapper\n" + case.SUMMARY}]},
             {"role": "user", "parts": [{"text": case.SECOND}]},
         ]
@@ -32,22 +30,27 @@ def test_summary_context_permits_exactly_one_fixed_http_main():
 
 
 @pytest.mark.parametrize(
-    "change", ["missing", "duplicate", "wrongsummary", "role", "order", "image"]
+    "change",
+    ["missing", "duplicate", "wrongsummary", "role", "order", "image", "rawprefix", "newtext"],
 )
 def test_invalid_summary_context_refuses_before_main(change):
     value = body()
     if change == "missing":
-        value["contents"].pop(2)
+        value["contents"].pop(0)
     elif change == "duplicate":
-        value["contents"][2]["parts"][0]["text"] += case.SUMMARY
+        value["contents"][0]["parts"][0]["text"] += case.SUMMARY
     elif change == "wrongsummary":
-        value["contents"][2]["parts"][0]["text"] = "unrelated summary"
+        value["contents"][0]["parts"][0]["text"] = "unrelated summary"
     elif change == "role":
-        value["contents"][2]["role"] = "model"
+        value["contents"][0]["role"] = "model"
     elif change == "order":
-        value["contents"][1], value["contents"][2] = value["contents"][2], value["contents"][1]
+        value["contents"][1], value["contents"][0] = value["contents"][0], value["contents"][1]
+    elif change == "newtext":
+        value["contents"][1]["parts"][0]["text"] += " unexpected"
+    elif change == "rawprefix":
+        value["contents"].insert(0, {"role": "user", "parts": [{"text": case.SEED}]})
     else:
-        value["contents"][2]["parts"].append(
+        value["contents"][0]["parts"].append(
             {"inlineData": {"mimeType": "image/png", "data": "eA=="}}
         )
     with case.fixture() as server:
@@ -55,3 +58,7 @@ def test_invalid_summary_context_refuses_before_main(change):
         with pytest.raises(HTTPError):
             post(server, value)
         assert server.main == 0 and server.refused.is_set() and not server.requests
+        count = server.rejected[0]["diagnostic"]["public_summary_occurrences"]
+        assert count == (
+            0 if change in ("missing", "wrongsummary") else 2 if change == "duplicate" else 1
+        )

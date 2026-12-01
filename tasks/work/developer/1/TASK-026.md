@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual Native compacted model prefix; private oracle corrected — developer/1
+
+[FAIL/source/fix](../../../../probes/TASK-026/compaction-context-failure-results.md):2aa/8aa receiver/API0;3request
+contents/olduser+assistant0/newuser1; oldprivate>=4alltexts gate wrong. SUMMARYcount
+unretained, no summaryvisibilityclaim.16raw251301auditPASS/exportremove0/absence10.27s.
+Pinnedreversewalk checkpoint->finalize->RET verified; reviewer134a allows exactsummary
+replacement+originalstoredprefix. Strictsummaryonce/newuser/order+diagnostic/11tests
+PASS4.81s. c253d6a3/580inputs157LinuxNative0+entry/checkerPASS/removed; ONEcorrected
+case next9b39973a, product08ab/wheel90836 unchanged. No full026/caps/automaticcompact.
+
 ## CURRENT private summary comparison optional-role correction — developer/1
 
 [FAIL/fix](../../../../probes/TASK-026/compaction-projection-failure-results.md):b068/e69 normalinit/Core3import

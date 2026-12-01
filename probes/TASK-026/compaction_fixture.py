@@ -13,7 +13,7 @@ def validate(value):
     if not isinstance(value, dict) or not isinstance(value.get("contents"), list):
         raise ValueError("contents required")
     contents = value["contents"]
-    if not 4 <= len(contents) <= 16:
+    if not 2 <= len(contents) <= 16:
         raise ValueError("bounded summary context required")
     logical = []
     for content in contents:
@@ -27,23 +27,33 @@ def validate(value):
                 raise ValueError("text-only imported summary context required")
             for marker in (SEED, REPLY, SUMMARY, SECOND):
                 if marker in part["text"]:
+                    if marker == SECOND and part["text"] != SECOND:
+                        raise ValueError("exact new user text required")
                     logical.append((marker, content["role"]))
-    if logical != [(SEED, "user"), (REPLY, "model"), (SUMMARY, "user"), (SECOND, "user")]:
+    if logical != [(SUMMARY, "user"), (SECOND, "user")]:
         raise ValueError("ordered imported public summary required")
-    if any(
-        base.base.marker_count(value, marker) != 1 for marker in (SEED, REPLY, SUMMARY, SECOND)
-    ) or base.base.marker_count(value, SECOND_REPLY):
+    if any(base.base.marker_count(value, marker) != 1 for marker in (SUMMARY, SECOND)) or any(
+        base.base.marker_count(value, marker) for marker in (SEED, REPLY, SECOND_REPLY)
+    ):
         raise ValueError("exact imported public summary required")
     return {
         "contents": len(contents),
         "public_summary_exact_once": True,
-        "ordered_prior_context": True,
+        "ordered_compacted_summary_context": True,
         "new_user_exact": True,
+    }
+
+
+def diagnostic(value, environment=None):
+    return {
+        **base.diagnostic(value, environment),
+        "public_summary_occurrences": base.base.marker_count(value, SUMMARY),
     }
 
 
 class Handler(base.Handler):
     validator = staticmethod(validate)
+    diagnose = staticmethod(diagnostic)
 
 
 @contextmanager
