@@ -1,0 +1,16 @@
+[
+  {
+    "python_exit": 0,
+    "workflow_exit": 0,
+    "report_exported": true,
+    "container_absence_verified": true,
+    "native_invocations": 0
+  },
+  {
+    "python_exit": 7,
+    "workflow_exit": 1,
+    "report_exported": true,
+    "container_absence_verified": true,
+    "native_invocations": 0
+  }
+]

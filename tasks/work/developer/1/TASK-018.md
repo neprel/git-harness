@@ -244,3 +244,18 @@ versionbranch-SHA/exactartifact/OIDC/pinnedaction/attestation/concurrency and
 nonpublishingordinaryCI/buildonly rules preserved. No productruntime/Native/
 hosted/tag/upload/account action or whole018acceptance. Remainingfive-client
 case/provision/hostedrelease gates OPEN;015acceptedrecordsinsamecommit separate.
+
+
+### Hosted Docker-only foundation source correction — developer/1
+
+Pre-push inspection finds old foundation runs Codex/Claude version checks in
+hosted unshare rather than required privateDocker. No hosted run was triggered.
+Manager authorizes correction using existing base/tools/client pins/provisioner,
+no new dependency/framework. Data-only image preparation and explicit offline
+Docker execution now separate; childaudit/deny/version checks remain, report/inner
+exit/cleanup/absence failures propagate.27focusedPASS/style/actionlint and actual
+Python-only container exits0/7 exercise export/removal; Native0.
+[Source/control qualification](../../../../probes/TASK-018/docker-foundation/findings.md),
+including initial wrong-entrypoint control and old prepared image-cache cleanup.
+Original source review precedes approved ordinary push/hosted CI/build-only; no
+new owner gate or tag/publish/account action. Whole018 remains OPEN.

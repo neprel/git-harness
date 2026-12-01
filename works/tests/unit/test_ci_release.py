@@ -341,6 +341,28 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert "native-acceptance" not in release["jobs"]["build"]["needs"]
 
 
+def test_native_foundation_never_executes_clients_outside_offline_docker():
+    workflow = json.loads((WORKFLOWS / "_native-foundation.yml").read_text())
+    steps = workflow["jobs"]["native-foundation"]["steps"]
+    runs = [step["run"] for step in steps if "run" in step]
+    assert len(runs) == 2
+    build, execute = runs
+    assert "docker build" in build and "NATIVE_CLIENT=$NATIVE_CLIENT" in build
+    assert "scripts/run_native.py" not in build
+    assert "docker create --network none" in execute
+    assert "--cap-drop ALL --cap-add SYS_PTRACE" in execute
+    assert "--security-opt no-new-privileges" in execute
+    assert "--entrypoint /usr/local/bin/uv" in execute
+    assert "--inside" in execute and "--suite foundation" in execute
+    assert "docker start --attach" in execute and "trap finish EXIT" in execute
+    assert "docker rm --force" in execute and "docker inspect" in execute
+    assert "{{.State.ExitCode}}" in execute
+    assert "--mount" not in execute and "--volume" not in execute
+    dockerfile = (PRODUCT / "tests/native/Dockerfile.foundation").read_text()
+    assert "scripts/provision_native.py" in dockerfile
+    assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
+
+
 @pytest.mark.parametrize("covered,expected", [(8499, 1), (8500, 0), (8501, 0)])
 def test_report_cli_enforces_actual_branch_floor_at_boundary(
     tmp_path, monkeypatch, covered, expected
