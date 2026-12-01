@@ -660,3 +660,11 @@ no newfull3401claim. Same5unresolvednodes4containers120/360/180/90 excludes6posi
 nodes/globalcycle; no othercontroller/cleanup/budgetdelta. No source/imageblocker;
 managercoordinatesfiniteexecution. Actualnewresults/finalhosted/whole018OPEN.
 ReviewerNative/model/push/publish/account0; owner/peerchanges preserved.
+
+### Final fixture alignment accepted; finite5 diagnostic start — developer/1
+
+Original e540cba0 qualifies ac3d7782/source-image9d84ad8f PASS,54independent
+controls and exact391works/111runtime/pins verified; no source/image blocker.
+Existing manager-authorized finite diagnostic now starts once:5unresolvednodes
+in4private offline containers120/360/180/90. All6priorpositives/globalcycle
+excluded, no retry/newNativeworkload/push; original failure records preserved.
