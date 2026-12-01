@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT remaining transition source checked, no new Native case — developer/1
+
+[Source](../../../../probes/TASK-026/identity-transition-source.md): pinned /resume aliases switch/conversation and actualresolver to
+store.switchToConversation verified; /rewind aliasundo/nativeclosure verified,
+menu/ordinaryavailability notassumed. Compaction sourceleads do notproveactual
+operation/identity. Native0dataonly, no product/option/fieldguess. Actualsameprocess
+switch/rewind/automaticcompaction andfinalreusablesuite/docs/caps remain; directEndheld.
+
 ## CURRENT actual fresh adopted clear changes identity and withdraws old target — developer/1
 
 [Result](../../../../probes/TASK-026/clear-native-results.md):2b45/cb33 Native73 samePIDbirth/cwd/HOME/target, fresh adopted
