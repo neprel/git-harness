@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT public --from composition prepared; accepted approval modal-safety preserved — developer/1
+
+[Preparation](../../../../probes/TASK-026/from-preparation.md): real ordinary-terminal Native/actualregistration, installed
+message --from . fromotherHOME, exacttwofieldJSON/Unicode/newline inactual model
+context, sameSID/freshStop/normalexit required. Sender isactualrecipientregistration;
+no distinctsender/crossharnessroute claim.9controlsPASS1.23s/Ruffformat; LinuxNative0
+preparation602inputs beforeactual. Product08ab/wheel90836 unchanged. f133f349 accepts
+qualifiedapproval MODALSAFETY; duplicateapprovalNative held, no postcancelinference claim.
+
 ## CURRENT corrected approval report: later registration and actual message/terminal actions — developer/1
 
 [Corrected results](../../../../probes/TASK-026/approval-native-results.md): prior e099report misread EARLY registration_pending as final
