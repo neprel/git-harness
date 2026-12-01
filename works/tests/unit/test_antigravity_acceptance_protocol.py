@@ -165,7 +165,6 @@ def test_reply_evidence_requires_exact_assistant_native_text(role, expected):
 
 def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):
     import os
-    import sys
     from pathlib import Path
     from types import SimpleNamespace
 
@@ -176,7 +175,7 @@ def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):
     # Native0: only this test's existing Python process and a display placeholder.
     view = SimpleNamespace(pid=os.getpid(), birth=psutil.Process().create_time(), pump=lambda: None)
     monkeypatch.setattr(controller, "View", lambda *a: view)
-    actor = controller.Actor(tmp_path, Path(sys.executable).resolve(), {}, Path.cwd())
+    actor = controller.Actor(tmp_path, Path(psutil.Process().exe()).resolve(), {}, Path.cwd())
     assert callable(actor.replied)
     assert isinstance(actor.terminal_replies, set)
 

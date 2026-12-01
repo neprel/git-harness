@@ -284,6 +284,26 @@ def test_aliases_and_local_file_share_full_rules_not_current_offset(workspace, m
 
     from git_harness import timers
 
+    # A runner may expose aliases from different TZDB versions/encodings.
+    # Equivalence here means the same resolved full rules, not matching names.
+    rules = {
+        name: next(
+            Path(root) / name for root in zoneinfo.TZPATH if (Path(root) / name).is_file()
+        ).read_bytes()
+        for name in ("America/New_York", "America/Panama", "UTC")
+    }
+    controlled = workspace.root / "zones"
+    for alias, original in {
+        "America/New_York": "America/New_York",
+        "US/Eastern": "America/New_York",
+        "America/Panama": "America/Panama",
+        "UTC": "UTC",
+        "Etc/UTC": "UTC",
+    }.items():
+        path = controlled / alias
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(rules[original])
+    monkeypatch.setattr(zoneinfo, "TZPATH", (str(controlled),))
     named, identity = load_zone("America/New_York")
     assert load_zone("US/Eastern")[1] == identity
     assert load_zone("UTC")[1] == load_zone("Etc/UTC")[1]

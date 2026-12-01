@@ -350,7 +350,7 @@ def test_metadata_reads_committed_wal_without_writing_database_or_wal(native):
         writer.close()
 
 
-def test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock(native):
+def test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock(native, monkeypatch):
     import time
 
     selected, request, _, _ = native
@@ -361,6 +361,25 @@ def test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock(native):
 
     gc.collect()
     lock = sqlite3.connect(selected["database"])
+    timings = []
+    original_call, original_metadata = cold._call, cold.metadata
+
+    def observed_call(cli, arguments, environment, cwd, path, budget):
+        started = time.monotonic()
+        try:
+            return original_call(cli, arguments, environment, cwd, path, budget)
+        finally:
+            timings.append((arguments[:2], time.monotonic() - started))
+
+    def observed_metadata(*args, **kwargs):
+        started = time.monotonic()
+        try:
+            return original_metadata(*args, **kwargs)
+        finally:
+            timings.append(("metadata", time.monotonic() - started))
+
+    monkeypatch.setattr(cold, "_call", observed_call)
+    monkeypatch.setattr(cold, "metadata", observed_metadata)
     try:
         lock.execute("PRAGMA locking_mode=EXCLUSIVE")
         lock.execute("BEGIN EXCLUSIVE")
@@ -368,7 +387,11 @@ def test_cold_read_obeys_remaining_budget_under_real_exclusive_wal_lock(native):
         with pytest.raises(GitHarnessError) as error:
             read.read(ReadHistoryRequest(written.session, 0.5))
         elapsed = time.monotonic() - started
-        assert error.value.exit_code == 5 and elapsed < 0.85
+        assert error.value.exit_code == 5 and elapsed < 0.85, {
+            "elapsed": elapsed,
+            "stages": timings,
+            "cause_type": type(error.value.__cause__).__name__,
+        }
     finally:
         lock.rollback()
         lock.close()

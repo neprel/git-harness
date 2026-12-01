@@ -1499,8 +1499,13 @@ def test_matching_captured_callback_may_stop_only_its_verified_worker(
     current = native()
     data = register(target, adapter, current)
     enrolled = service.binding(target, data)
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;print('ready',flush=True);time.sleep(60)"]
+    )
+    # A framework launcher can still exec Python.app after Popen returns.
+    assert child.stdout.readline().strip() == b"ready"
     live = psutil.Process(child.pid)
+    stable_argv = live.cmdline()
     owned = workers.WorkerRecord(
         uuid.uuid4().hex,
         "timers",
@@ -1519,7 +1524,7 @@ def test_matching_captured_callback_may_stop_only_its_verified_worker(
         workers,
         "_load",
         lambda path: {
-            "argv": live.cmdline(),
+            "argv": stable_argv,
             "owner": asdict(service.runtime_owner(enrolled)),
             "enrollment": asdict(enrolled),
         },

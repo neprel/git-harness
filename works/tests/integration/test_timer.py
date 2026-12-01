@@ -128,7 +128,7 @@ def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(target, wor
     assert str(record["pid"]).encode() in stdout and record["id"].encode() in stdout
     assert record["cwd"] == str(workspace.work)
     assert record["created_at"] == psutil.Process(record["pid"]).create_time()
-    assert record["command"][0] == sys.executable
+    assert record["command"][0] == psutil.Process(record["pid"]).cmdline()[0]
     assert "--worker-bootstrap" not in record["command"]
     assert record["command"][1] == str(PROGRAM)
     duplicate = spawn(processes, target, "--every", "60m", "--name", "other", "--quiet")

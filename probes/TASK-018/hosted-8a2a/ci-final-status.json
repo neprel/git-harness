@@ -1,0 +1,82 @@
+{
+  "conclusion": "failure",
+  "headSha": "8a2a651b661b01c64d83e8d211c9602c9cf00714",
+  "jobs": [
+    {
+      "name": "Required native acceptance codex",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Required native acceptance pi",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Required native acceptance opencode",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / macos-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "name": "Required native acceptance claude",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / workflow-lint",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-foundation / Native foundation opencode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "portable / macos-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / macos-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "name": "native-foundation / Native foundation codex",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-foundation / Native foundation pi",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "portable / ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "native-foundation / Native foundation claude",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "status": "completed"
+}

@@ -409,7 +409,7 @@ def test_endpoint_cleanup_does_not_remove_a_replacement_or_unrelated_files(works
     directory.rmdir()
 
 
-def test_real_python_child_forced_cleanup_is_bounded(processes):
+def test_real_python_child_forced_cleanup_is_bounded(processes, monkeypatch):
     child = processes.spawn(
         [
             sys.executable,
@@ -420,9 +420,20 @@ def test_real_python_child_forced_cleanup_is_bounded(processes):
         ]
     )
     assert child.stdout.readline().strip() == b"ready"
+    kill, kills = child.kill, []
+
+    def observed_kill():
+        kills.append(time.monotonic())
+        return kill()
+
+    monkeypatch.setattr(child, "kill", observed_kill)
     started = time.monotonic()
     assert launch._stop(child, 0.2) is False
-    assert child.poll() is not None and time.monotonic() - started < 1
+    assert child.poll() is not None and time.monotonic() - started < 1, {
+        "elapsed": time.monotonic() - started,
+        "kill_issued": [instant - started for instant in kills],
+        "exit": child.poll(),
+    }
 
 
 def test_cleanup_masks_interrupts_only_during_bounded_finally():

@@ -37,7 +37,9 @@ def worker_arguments(argv):
         return None
     if Path(argv[0]).name == "git-harness":
         args = argv[1:]
-    elif re.fullmatch(r"(?:python|pypy)(?:\d+(?:\.\d+)*)?", Path(argv[0]).name):
+    elif Path(argv[0]).name == "Python" or re.fullmatch(
+        r"(?:python|pypy)(?:\d+(?:\.\d+)*)?", Path(argv[0]).name
+    ):
         index = 1
         # Python options precede its one script/module/code operand. Never look
         # through a different program's argv (for example uv run git-harness).

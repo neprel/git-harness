@@ -362,3 +362,27 @@ Existing fourMain checkpoint and sixMain case retained. No new Native operating
 mode, runtime/map/pin change or source blocker. No replay requested; future exact
 execution preflight/actual hosted results remain separate. Whole018 OPEN; reviewer
 Native/model/hosted/push/publish/tag/account0. Prior findings preserved.
+
+
+### Actual hosted8a2a baseline — developer/1
+
+Canonical remote now8a2a651b. Superseded282521 runs cancelled; current
+CI46734701636/Release46734701954 actually run. Four privateDocker foundation
+jobsPASS in both (version/provision/confinement only); Release identityPASS,
+nonpublishingPR conditions preserved. Map4 stillrefuses before hostNative.
+PortableLinux timeralias fixture fails; macOSframework argv/name assumptions
+trigger GC/fixture failures; boundedcleanup/SQLite timings remainunexplained.
+[Actual metadata/logs and qualifications](../../../../probes/TASK-018/hosted-8a2a/findings.md).
+Manager authorizes minimal exactPythonbasename recognition retaining allproof
+guards, realprocess-derived fixture values and controlledTZPATH aliasdata.
+Investigate timings before anybudgetchange; no publication/tag/account action.
+
+### Hosted portable corrections submitted for component review — developer/1
+
+Exact framework Python candidate spelling; actual-process argv/exe and ready
+fixture corrections; controlled TZPATH equivalent-rule fixture. All runtime
+ownership guards and timing limits unchanged. Two bounded failures remain
+unexplained with diagnostic-only assertions. [Findings and evidence](../../../../probes/TASK-018/hosted-portable-fixes/findings.md).
+Local3380PASS/85.0972truebranch/report0, Ruff/format299,29clean packagechecks and
+111exact runtimefiles PASS. Original source assessment/actual hosted rerun pending;
+whole018 OPEN, no Native/model/publication/tag/account action.

@@ -354,3 +354,35 @@ def test_actual_uv_launcher_and_child_cleanup_has_no_bogus_unknown(live_workers,
     assert not workers.read_workers(target, "timers")
     launcher.communicate(timeout=3)
     assert native.poll() is None
+
+
+@pytest.mark.parametrize("operand", ["module", "script", "unrelated_module", "unmarked_code"])
+def test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint(operand):
+    # Observed macOS framework argv[0], not a claim of ownership by basename.
+    python = (
+        "/Library/Frameworks/Python.framework/Versions/3.12/"
+        "Resources/Python.app/Contents/MacOS/Python"
+    )
+    args = {
+        "module": [
+            python,
+            "-I",
+            "-B",
+            "-m",
+            "git_harness",
+            "timer",
+            "--target",
+            "/fixture/agent.json",
+        ],
+        "script": [python, "/fixture/bin/git-harness", "watcher", "--path", "*.py"],
+        "unrelated_module": [python, "-m", "unrelated", "timer"],
+        "unmarked_code": [python, "-c", "print('timer')"],
+    }[operand]
+    expected = (
+        ["timer", "--target", "/fixture/agent.json"]
+        if operand == "module"
+        else ["watcher", "--path", "*.py"]
+        if operand == "script"
+        else None
+    )
+    assert gc.worker_arguments(args) == expected

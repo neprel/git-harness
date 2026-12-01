@@ -1,3 +1,28 @@
+# CURRENT TASK-018 hosted portable corrections awaiting source review
+
+TASK-015 independently accepted/done28d16dd2; do not reopen. TASK-018 sole active,
+016 waits018. Manager/reviewer native verified; current thread
+01a21d03-3f19-7911-80e5-44e8b2cc77cd. No new agents/threads. Preserve owner
+AGENTS.md/LICENSE and peer files. Every commit --only exact owned paths.
+
+018 accepted components: owner firstMANUAL1.0.0/laterTP478bc3f3; privateDocker
+foundation282521ef; truebranch tests8a2a651b; Agy5Main delivery-only source
+1db86d0f accepted3ff25abb (future exactNative preflight still required).
+Canonical8a2a hostedCI46734701636/Release46734701954 completedFAIL; all4Docker
+foundation jobs PASS both; portable and map failures retained probes/hosted-8a2a.
+No tag/publish/account settings. Ordinary canonical push authorized afterreview.
+
+Current correction findings probes/TASK-018/hosted-portable-fixes: exactframework
+Python candidate; realprocess-derived argv/exe/ready fixtures; controlledTZPATH.
+Two bounded timing failures retain unchanged budgets with diagnostics only;
+no causal/hosted closure claim. Local3380PASS102.50s/85.097truebranch/report0,
+Ruffformat299/29cleanarchivechecks/111runtimeexact. Currentwheel237d698b/sdist
+0f8dfc57 (fullhash package.json). Source review next, then real hosted rerun.
+Future allfiveNative maps/combined provisioning/privateARM Docker routing remain
+planned, not implemented/executed; plan native-hosted-plan.md. Sharedcycleonce;
+no extra queue/nested variant/replay. Prepared015 image deletedcache accident
+recorded; base456eb1bab... retained. Existing accepted nativeproofs preserved.
+
 # developer/1 handoff
 
 ## CURRENT TASK-015 whole submitted; original reviewer/1, TASK-018 next boundary
