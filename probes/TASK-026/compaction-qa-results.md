@@ -41,3 +41,22 @@ Objectives: actual summary context/new completedturn5, rawNativeprefix3exact,
 canonical3to5/original3exact/repeatnoops and normalEOFboth. Source+manifest frozen
 at commit before execution; originalfailures preserved. No automatic compaction/
 rewindidentity/continuity repair/directEnd/filealias/routes/full026/capabilityclaim.
+
+
+## Independent QA/oracle verification — reviewer/1, 2026-12-01
+
+b0680b8b QA/package verified for08abfee7. ALL519 inputs and6d939d8a manifestSHA
+independently match committedsource. Wheel90836aa6/sdista108317b SHA values verify;
+all109 product Python/TS files in BOTH artifacts equal committed08abfee7. Retained
+Mac3110/89.90%102.97s/Linux3110/90.06%124.67s/29distribution PASS reports checked.
+Linux QA and Native0 preparation actualcontainers absent independently verified.
+Independent fullsource3110/107.02s remains6a8ab6ac; no repeated fullsuite required.
+
+Eight private HTTP/Core checks independently PASS8.45s. Exact publicsummary once/
+priororder/newuser/role/text-only controls and missing/duplicate/wrongsummary/role/
+order/image refusal inspected. Core helper preserves original3canonicalevents,
+normalizationloss1/recovery/reuse, source prefix and no duplicatepublication.
+This private oracle verifies supported imported summary, not Native automatic
+compaction generation/rewind or adapter-created replacement user content. Actual
+receiving summary/context/newturn/prefix remains separately pending committed
+result. ReviewerNative0/no product-owner-peer edits/no newgate or replay request.
