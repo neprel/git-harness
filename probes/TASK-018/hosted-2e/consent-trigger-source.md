@@ -191,3 +191,55 @@ D1 cleanup AST equals accepted7405 except output filenames. Exact2nodes/
 2containers360/90 excludesall9positives/globalcycle, no automaticretry. No source/
 image blocker for that finite selection; manager coordinates execution. Actual
 newresults/finalhosted/manualbuildonly/whole018 remain open. Ownerfiles preserved.
+
+## Independent actual1843/1cd evidence and export defect D2 — reviewer/1
+
+Qualified actual result remains2FAIL/zeroPASS/errors/skips, two selected private
+containers. Exact1cd/selection/per-client summaries/aggregate/parsed driver log/
+inner exits1/safe-private exports0/removals0/recorded absence are consistent.
+Independent inventory finds no exact1cd container remaining. Private directory
+0700/files0600/<=8KiB/hash bounds verified ([actual review](review-late-actual.json)).
+Agy failure_facts is empty despite one failed testcase; preserve this evidence gap.
+No Native replay or model call by reviewer.
+
+Current privateClaude screen remains the exact managed MCP dialog with Continue
+without selected, timeout at onboard544. This is not an unknown-server permission
+or actual-empty pass. Independent Python-only private tmux/PTY application-cursor
+control observes semantic Up bytes1b4f41 (SS3) versus literal/rawCSI1b5b41;
+accepted Channels recipe uses rawCSI. [Packets](review-key-packets.json),
+[reproducer](review_key_packets.py). This establishes mode-dependent packet
+inequality, not that previous Native had that exact mode or rejected SS3. A
+source-linked rawCSI correction must retain fresh selection/oneUp/no resend/
+THIS-only Enter and original readiness checks; no new Native input is authorized
+by this assessment alone. All control containers removed/inventory restored.
+
+Current privateAgy screen has each of five fixed replies once plus resume-command
+exit display. It does not prove Native process exit0, controller success or actual
+final10Native/Core history; no pass or completed suffix inferred. The original
+safe capture still lacks decisive post-close failure facts.
+
+### D2 — post-close failure-finally can mask original failure before export
+
+Source close_normally closes View/master/Renderer after requiring EOF0. If a later
+sync/history assertion fails while actor remains assigned, failure-finally builds
+report.actor with unguarded renderer.cursor(), then calls view.close() again,
+before writing evidence/controller.json. Closed renderer query raises and can
+prevent original failure export. Independent actual Python-only Renderer + exact
+Actor.close_normally + exact final report.actor AST reproduces RuntimeError from
+closed renderer before controller JSON write ([result](review-postclose-mask.json),
+[reproducer](review_postclose_mask.py)). No Native process/inference involved;
+private renderer/control container removed and inventory restored. This proves
+a masking path, not which original Native/final-history failure happened here.
+
+Correct lifecycle bookkeeping/observation cleanup so close happens once and
+post-close diagnostics cannot replace original exception or block safe final
+report. Add a bounded source/type-only fallback for actual pytest failure when
+capsule facts are absent; do not export raw console/body/profile. Pure Python
+post-close fault/control should preserve original failure and safe export before
+another Native run. Keep final realNative/Core10event suffix checks strict and
+all budgets/keys/guards unchanged. Original D1 remains CLOSED; this is distinct D2.
+New exact source/image review remains required; current code is under correction.
+
+Nine positives/globalcycle, all earlier failures and actual2FAIL remain intact.
+No source/runtime/budget/history correction or hosted/whole018 acceptance inferred.
+Reviewer push/tag/publication/account0; owner AGENTS/LICENSE and peer edits preserved.

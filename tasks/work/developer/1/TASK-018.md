@@ -879,3 +879,17 @@ or push; actualresults/export/privatecopy/rm/absence recorded before nextwork.
 stillContinue/controller544; Agyall5fixedreplies+exitdisplay butfailurefacts
 empty, no finalhistoryPASSclaimed. Inspect semanticUp vsacceptedCSIrecipe and
 postnormalclose cleanupmasking before any newNative. Ninepositives preserved.
+
+
+### Independent actual1843/1cd and post-close export D2 — reviewer/1
+
+Qualified2FAIL/0PASS/error-skip/exact1cd2containers verified safe-privateexports0/
+rm0/absenceTRUE/privatebounds/hash+independentemptyimageinventory. Agyfailurefacts
+EMPTY remainsgap. [Assessment/reproductions](../../../../probes/TASK-018/hosted-2e/consent-trigger-source.md).
+ClaudeMCPContinueunchanged; Python-onlyapplicationcursor packetcontrol semanticUp
+SS3 vsrawCSI differs, not priorNativecauseproof. Agyfivefixedreplies/resumedisplay
+notEOF0/final10historyproof. D2actualPython-onlyclosedRenderer+exactclose/report
+AST reproduces postclosecursorRuntimeError beforecontrollerJSON. Correctcloseonce/
+nonmaskingfailureexport+boundedpytestfallback, preserveactualhistory assertions;
+purePythonfaultcontrol and exactsource/image review beforeNative. D1closedkept.
+Ninepositives/failures preserved; reviewerNative/model/push/publish/account0.

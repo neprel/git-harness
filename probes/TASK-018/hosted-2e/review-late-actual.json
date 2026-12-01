@@ -1,0 +1,30 @@
+{
+  "tests": 2,
+  "passed": 0,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "containers": 2,
+  "no_remaining_exact_image_containers": true,
+  "private_directory_mode": "0700",
+  "private_screens": {
+    "claude": {
+      "bytes": 737,
+      "sha256": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef",
+      "mode": "0600"
+    },
+    "antigravity": {
+      "bytes": 2710,
+      "sha256": "41f3b5db4ebddebd669c45e61a0d748ef2b2c672c4aae2ea2eaed9c972f67fd4",
+      "mode": "0600"
+    }
+  },
+  "antigravity_failure_facts_missing": true,
+  "native_replays_by_reviewer": 0,
+  "sha256": {
+    "consent-trigger-late-results.json": "57cb280d39cfc4cbc28868419713541902768926931d7bedcab72d5b5b948e76",
+    "consent-trigger-late-driver.log": "57cb280d39cfc4cbc28868419713541902768926931d7bedcab72d5b5b948e76",
+    "consent-trigger-late-claude.json": "dad39aa47f1c3bc116eadd6b4b3528edc26ecd1a1e6faebb6bc37d67c2119762",
+    "consent-trigger-late-antigravity.json": "ed519e07d7ff11451f69189cf3216fa6f717432a607d92720abbaf415c96ebcd"
+  }
+}

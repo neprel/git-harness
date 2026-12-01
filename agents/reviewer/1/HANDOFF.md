@@ -5,6 +5,19 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actual1843/1cdtwo remains2FAIL/0PASS/error-skip, exactsafe-
+privateexports/rm0/absenceTRUE+independentimageinventoryempty/privateboundsverified.
+ClaudeMCPContinueunchanged; reviewerPython-onlyapplicationcursor tmuxsemanticUp
+SS3(1b4f41) vsrawCSI(1b5b41), not priorNativemode/causeproof. Agy5fixedrepliesonce/
+resumedisplay butfailurefactsEMPTY/noEOF0/final10historyproof. NEWD2 postclose
+failuremask: close_normally closesView/Renderer, laterfinallycursor/doubleclose
+beforecontrollerJSON canmaskoriginalpostexitfailure. ActualPython-onlyRenderer+
+exactmethod/reportAST reproducesRuntimeError; controlsremoved/inventoryrestored.
+Existingconsent-trigger-source/task+5reviewfilesrecord. Requestcloseonce/nonmasking
+boundedexport+pytestsourcefallback/Pythonfaultcontrols; exactnewsource/image review
+beforeNative. D1stillCLOSED; ninepositives/globalcycle/allfailures preserved.
+ReviewerNative/model/push/publish/account0; preservepeerpendingcode/ownerfiles.
+
 CURRENT TASK018 lateconsent1843bd3e D1CLOSED/finalSOURCE+IMAGEpreflightPASS.
 Sharedhelperonboard+startupwait beforepending, stateinitializedonceperlaunch/
 preservedhandoff; exactTHIS/freshtransitions/noresend/unknownrefusals/deadlines/
