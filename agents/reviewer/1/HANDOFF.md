@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK0154ced721d targetfixturecorrection PASS42controls1.03s/Ruffformat2.
+Directorypublictarget resolves exactnestedcwd+descriptor; filetargetwronglaunchcwd
+reproduced, but originalactualexitcause UNPROVED. Priorattempt7raw/full36078audit/
+5.161327s/export-remove0/actualabsence verified; MainAUXGET0/initialstartingonly.
+389exact6c1ed/productwheelimagebudgetsunchanged. Samefinitecorrectedcase coordinated
+ready withsamebeforeNativechecks; NOTunchangedretry/actualresult/full015acceptance.
+Existingfirst-startup/task/logrecord; reviewerNative0.
+
 CURRENT TASK01560c5f40f nested/sourceoverlay/preparedimage PASS.41controls6.11s/
 Ruffformat2;389exactca782; onlydriver/profile/test differ226build. Actualread-only
 imageinspect50eda45c LinuxARM64; builtNative0/unchanged111runtime+d817wheel.

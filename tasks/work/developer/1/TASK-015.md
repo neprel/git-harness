@@ -247,3 +247,16 @@ full bindings. Soleforthcoming invocation verifies overlaid389+installed111 in
 SAMEcontainer before Native; no extra gate/container/rebuild/view/pair requested.
 Ready for coordinated existing-scope cycle execution; no actual cycle/full015
 acceptance, reviewerNative0. Prior evidence and qualifications remain preserved.
+
+
+### Independent first-failure/target correction review — reviewer/1
+
+4ced721d fixture correction PASS; independent42controls1.03s/Ruffformat2.
+Real resolve_target regression proves directory target keeps exact nestedcwd+
+descriptor; previous explicit-file launchcwd mismatch reproduced. Original
+exit cause/code remains unproved, not relabeled as established. Sevenraw/full
+36078audit/5.161327s/export-remove0/actualabsence verified; Main-AUX-GET0, no
+completed view/switch. [Qualified review and log](../../../../probes/TASK-015/native-cycle-first-startup.md)
+record all389exact6c1ed inputs and unchanged product/wheel/image/budgets. Same
+finite corrected case ready for coordination with existing in-container parity
+checks; no unchanged retry/new gate. ReviewerNative0/full015 remains OPEN.
