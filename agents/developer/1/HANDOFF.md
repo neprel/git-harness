@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 actual Claude switch PASS; OpenCode profile correction review
+
+R5 initialCodex +one actualCore Codex->Claude switch PASS: nested actualowner/
+pinmetadata, strictpriorcontext+1Main/reply, Native4/Core2->4/prefix/noop,
+normalforeground0/originalownergone. PublicUNKNOWN notrelabeled. OpenCodestartup
+then timeoutbeforeitsHTTP; wholeFAIL/forcedcleanup/audit/exportremove0/absence.
+Current native-cycle-opencode-profile.md/rawr5 preserves exactbounds/limitations.
+Concretefixture mismatch: acceptedcurrenttest_opencode uses provider.settings
+(notoptions) andwarming:false. Correctedexactknownprofile only, no product/pin
+change. Bounded40x120 controlledOCstartup UI/fixturesecretredaction nowretained.
+122focusedPASS0.66s/Ruffformat3; current390manifest/runtime111/wheeld817/image50eda.
+Originalminimalprofile/facts/result review then samefinitecycle, no unchangedretry.
+
 ## CURRENT TASK-015 observed default MCP refusal source ready for original review
 
 OneClaude/noCodexTUI startup observation completed OBSERVED/HTTP0, exactpublic

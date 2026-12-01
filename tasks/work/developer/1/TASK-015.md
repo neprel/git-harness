@@ -14,34 +14,27 @@ depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-0
 
 ## Current implementation checkpoint — developer/1
 
-Approved refinementc15c8a65:20synthetic actualCore/codecs +reuse accepted adapter
-Native proofs +ONE Native cycle Codex->Claude->OpenCode->Pi->Antigravity->Codex.
-[Plan](../../../../probes/TASK-015/execution-plan.md) is current; old20Native
-baseline Git-only. Twenty rich routes/accounting fixes acceptedb70743ba (188owning
-+165independent common checks). Portable requested cycle twice and nested two-
-instance foreground/background cleanup now pass. That composition exposed a
-confirmed ready/bootstrap-directory race; minimal directory-FD retention fixes
-it without protocol/ownership/durability/timeouts changes. Deterministic red/green
-and134owningPASS6.73s in [findings](../../../../probes/TASK-015/bootstrap-readiness-race.md).
-Concurrency/cycle component accepted37569391; full3209portablePASS103.14s/89.85%.
-[Native cycle source/mock proposal](../../../../probes/TASK-015/native-cycle-preflight.md)
-and current-runtime entry/controller/provider are prepared;41mock/control checks
-pass, no Native execution. Exact frozen image/wheel/source preparation and original
-Native-source review precede the single actual cycle.
-Prepared Linux ARM image50eda45c contains all five pinned clients, Native0.
-Manager-approved same-cycle nested launch and current source overlay are ready;
-41focusedPASS, frozen389manifestca782e4c, unchanged111-file wheel/sdist verified.
-See preflight prepared-image section and build-r2 records. Changed-source original
-review precedes execution; no extra views or reprovisioning.
-[Accepted per-adapter Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md) records exact scope and retained limits.
-First actual cycle FAILS before initial registration/Main: all model/discovery
-counts0, no completed views. Export/remove0/actualabsence verified, runtime
-unchanged. [Qualified finding and concrete target correction](../../../../probes/TASK-015/native-cycle-first-startup.md): explicit FILE target changed public launchcwd to .sessions; directory target preserves actual configured nestedcwd.42controlsPASS; no product change/unchanged retry. Original correction review pending.
-Corrected target run-r1 also FAILS before initial registration, Main/AUX/GET0:
-reused Claude-only PTY write guard rejects cycle inputs. Native child survived
-Core-group cleanup; exact private pinned PID/birth terminated once, then
-export/remove0/absence verified. [Qualified transport correction](../../../../probes/TASK-015/native-cycle-terminal-guard.md) adds finite cycle-only write vocabulary and captured-descendant failure cleanup;44controlsPASS incl real separate-session child. No product change; original review pending.
-Whole-task acceptance remains OPEN.
+Approved refinement: twenty synthetic actual-Core/owning-codec routes, reuse of
+accepted per-adapter Native proofs, and one five-switch Core Native cycle.
+Twenty rich routes accepted b70743ba; repeated portable cycles, nested two-instance
+foreground/background cleanup and the bootstrap directory-FD race fix accepted
+37569391. Full portable checkpoint:3250PASS/89.85%; Native remains opt-in.
+[Plan](../../../../probes/TASK-015/execution-plan.md) and
+[accepted adapter proof reuse](../../../../probes/TASK-015/native-proof-reuse.md).
+
+Actual corrected r5 verifies initial Codex and ONE Codex->Claude switch, including
+nested launch, receiving prior context/new fixed turn, exact exported suffix,
+canonical prefix/no-op, normal foreground0 and original owner gone. OpenCode then
+times out before its request; whole cycle remains FAILED/incomplete. All failures,
+audit/export/remove/actual-absence evidence and qualifications are retained.
+[Current result and exact accepted OpenCode profile correction](../../../../probes/TASK-015/native-cycle-opencode-profile.md).
+
+Minimal fixture correction reuses current OpenCode settings/warming contract;
+bounded controlled startup facts replace hash-only diagnosis.122 focused/owning
+checks pass. Current390-input manifest and111-file wheel are frozen; same prepared
+Linux ARM image reused. Original review of changed profile/result precedes the
+same finite cycle. No product guard/capability change, new pair or blanket retry.
+Whole-task acceptance and TASK-018 hosted/release gates remain OPEN.
 
 ## Objective
 
@@ -403,3 +396,12 @@ verified; public beforeafter bothContinue/output7153->7243/HTTP0forceddiagnostic
 No keycause/cycle/normalexit claim.390exact5f73a127/runtime111wheelimagebudgets
 unchanged. SAMEfinitecycle ready coordinated/existingchecks; no extra diagnostic
 requested/full015acceptance/reviewerNative0.
+
+### Actual r5 Claude switch and OpenCode profile correction — developer/1
+
+Bounded Codex->Claude switch proof and incomplete full result are in the current
+OpenCode-profile findings. Correct only the demonstrated fixture mismatch against
+accepted current native test settings/warming.122focusedPASS0.66s/Ruffformat3;
+bounded controlled OpenCode startup UI with fixture-secret redaction added.
+390input/111runtime/wheel/image bindings remain explicit. Original changed-source/
+result review next; no additional Native or whole-task acceptance.

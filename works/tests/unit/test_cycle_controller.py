@@ -34,6 +34,15 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
         "http://127.0.0.1:12345",
     )
     assert workspace.work.relative_to(workspace.root).as_posix() == "work/agents/developer/1"
+    import json
+
+    native_config = json.loads((workspace.work / "opencode.json").read_text())
+    assert native_config["warming"] is False
+    assert native_config["providers"]["fixture"]["settings"] == {
+        "apiKey": "local-dummy",
+        "baseURL": "http://127.0.0.1:12345/v1",
+    }
+    assert "options" not in native_config["providers"]["fixture"]
     assert secret not in str(workspace.environment)
     assert workspace.environment["ANTHROPIC_API_KEY"] == "local-dummy"
     assert "OPENAI_API_KEY" not in workspace.environment
@@ -400,3 +409,29 @@ def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_p
     assert observed[0][-2:] == ["--harness", "claude"]
     assert case.report["startup_actions"] == []
     assert "zero Main; no cycle" in case.report["scope"]
+
+
+def test_controlled_opencode_startup_view_is_bounded_and_redacts_fixture_credentials(tmp_path):
+    import json
+
+    token = "PRIVATE_FIXTURE_TOKEN"
+    frame = "public startup error " + token + "\n" + "\n".join(["x" * 200] * 45)
+    case = object.__new__(Cycle)
+    case.cwd, case.responses = tmp_path, set()
+    case.env = {"ANTIGRAVITY_CSRF_TOKEN": token}
+    case.report = {"phases": [{"stage": "starting"}]}
+    case.view = SimpleNamespace(
+        pump=lambda: None,
+        output=b"",
+        screen=lambda: frame,
+        renderer=SimpleNamespace(capture=lambda: frame),
+    )
+    assert case.frame("opencode", [], {}) == frame
+    public = case.report["opencode_startup_view"]
+    assert token not in json.dumps(case.report)
+    assert len(public) == 40 and all(len(row) <= 120 for row in public)
+    assert public[0] == "public startup error [fixture credential]"
+    case.report["phases"][-1]["stage"] = "registered"
+    del case.report["opencode_startup_view"]
+    case.frame("opencode", [], {})
+    assert "opencode_startup_view" not in case.report

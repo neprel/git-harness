@@ -88,11 +88,12 @@ def prepare(root, manifest, provider_url):
         json.dumps(
             {
                 "model": "fixture/test",
+                "warming": False,
                 "disabled_providers": ["opencode"],
                 "providers": {
                     "fixture": {
                         "package": "@opencode/ai/providers/openai-compatible",
-                        "options": {"apiKey": "local-dummy", "baseURL": provider_url + "/v1"},
+                        "settings": {"apiKey": "local-dummy", "baseURL": provider_url + "/v1"},
                         "models": {"test": {"limit": {"context": 64000, "output": 4096}}},
                     }
                 },
