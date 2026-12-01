@@ -1,0 +1,22 @@
+{
+  "source": "4ab9390b444f2170f3525ac6698088f200731d32",
+  "failed_case_inputs": 595,
+  "raw_hashes": {
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capsule.json": "0f9672cb88f00ef8b674432712104fa0483d612f547d0d91063576590b144f81",
+    "driver.json": "60b73970db1a13585bad2f3652f0235cd90908db83f87d938dd9d7bca8db0102",
+    "network.trace": "cfbf7fb312b18a1399b519579143a4f68f83fc997fc00bff54829ec93ed026b8"
+  },
+  "trace_bytes": 121,
+  "elapsed_seconds": 3.035611,
+  "container_absent": true,
+  "full_trace_completion_accepted": false,
+  "actual_approval_behavior_accepted": false,
+  "reviewer_native_executions": 0,
+  "fixed_preparation_source": "42fec69e",
+  "fixed_inputs": 596,
+  "private_checks_passed": 9,
+  "private_seconds": 1.58,
+  "private_setup_correction_accepted": true
+}

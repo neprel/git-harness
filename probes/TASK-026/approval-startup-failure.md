@@ -35,3 +35,26 @@ by the retained Native0 failure, not original captured stderr. Preserve
 approval-configured-native-preparation.json unchanged. Include the existing
 helper in the fresh manifest; no helper/product behavior change. Corrected
 preparation output is approval-fixed-native-preparation.json.
+
+
+## Independent failure/private setup qualification — reviewer/1, 2026-12-01
+
+42fec69e: all5raw files matchcommittedbytes/SHA values; all595 originalsourceinputs
+match4ab9390b. CapsuleFileNotFoundError/no terms.json/emptydriverstreams/121Btrace
+confirmed. No fulltracecompletion/audit or dialog/API/Main/Nativebehavior acceptance;
+original controller exception and even original Nativeexec extent remain unproved.
+Do not replace missingstderr with later reproducible defects. Driverexport0/remove0
+and actualcontainerabsence independently verified; exactelapsed3.035611s.
+
+Later configuredpreparation132PASS1FAIL is retained and separately confirms
+missing native_tmux_view import; fixedprep133PASS/actualentry/installedchecker
+record and bothactualcontainerabsences checked. All596 correctedsourceinputs
+match42fec69e and include existingtmuxhelper.9 private controls independently
+PASS1.58s, exactcommittedtest/controller bytes. Actualsupportedconfig/setup creates
+.agents, then probe handles existingdirectory and passes explicitcurrent --settings;
+subprocesssentinel refuses beforeNativeconstructor invocation/Main0. Corrected
+private setup accepted, not presumed originalstderr or actualapproval evidence.
+Product unchanged08ab/capsCONFIGURE; no blanketnativeAPIrefusal/newpermissionrule.
+Originalfailure/failedprep preserved; actualpermissiondialog/no-bypass/unsafe
+terminal refusal and truthfulsafequeue/defer remain separately unverified.
+[Independent record](review-approval-startup-failure.json), reviewerNative0/no edits.

@@ -4848,3 +4848,13 @@ reviewer/1 editorialfollowup: remaining-acceptance currentheader now explicitly
 classifies conservativecoldpreview asdocumentedlimitation/uncertainty permitted,
 NOTmustfixsuccessfulWALread; identifiesoptionalwithdrawal1027/edadd and distinguishes
 historicalgaptables fromcurrenttasks. No newrequirement/code/replay/ownerquestion.
+
+
+### Approval startup failure and corrected private setup qualified — reviewer/1
+
+42fec69e5raw595originalinputs/no terms/121Btrace verified; originalcontrollercause/
+Nativeexec extent unknown/no completeaudit/dialog/API/Mainclaim. Actualabsence
+3.035611s/exportremove0. Failed132+1prep retained; fixed133prep/bothcontainerabsence
++596correctedinputs/helperincluded verified.9privatecontrolsPASS1.58s/exactsource/
+actualconfigure-setupsentinelNative0. Existingapproval-startup-failure.md+reviewJSON;
+no productchange/blanketAPIrefusal/newgate/reviewerNative. Actualapproval pending.

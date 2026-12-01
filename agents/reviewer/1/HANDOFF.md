@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestapproval42fec69e failure+privatefix qualified:approval-startup-failure.md+
+review-approval-startup-failure.json.5raw595originalinputs/no terms/121Btrace;
+originalcause/Nativeexec unknown/no fullaudit-dialogAPIclaims. Absence3.035611s.
+Failed132+1prep retained/fixed133+596inputs/helperinclude/bothabsence checked.
+9privatecontrolsPASS1.58s/exactconfiguredsetupsentinelNative0/.agents-existing+
+explicitsettings. Product08ab unchanged/actualapprovalpending/no blanketAPIrefusal.
+Otherapprovedwork continues/no newgate/Native0review/ownerpeer-productuntouched.
+
 Latestpreviewwithdrawal1027a83b independentlyaccepted: ALLworks EXACT08abfee7,
 5reversedpaths onlysame5owneddd811paths, retainedoptionalpatch byteexactoriginal
 Gitdiff. ddcommit/probes preserved/parseroutsideproduction/unaccepted, strict
