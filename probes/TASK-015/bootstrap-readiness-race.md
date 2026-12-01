@@ -53,7 +53,7 @@ were corrected; neither is claimed as a product defect.
 
 [134 owning checks](bootstrap-cycle-owning.log) pass6.73s: registration, real worker
 lifecycle, interrupted history publication/recovery, synchronization and all22
-Core/codec cases. Ruff/format4 pass. Full portable verification is in progress;
+Core/codec cases. Ruff/format4 pass. Full portable3209PASS103.14s/89.85% coverage (portable-current.log);
 wholeTASK-015 and actual Native cycle remain open. Original independent component
 review follows; no Native replay is requested merely for this concurrency fix.
 
