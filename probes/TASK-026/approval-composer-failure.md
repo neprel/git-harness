@@ -25,3 +25,16 @@ hint, real approval text, duplicate prompt, wrong cursor and disabled paste refu
 Patch the existing semantic/private callbacks only in the explicit controller.
 Fresh manifest/Linux Native0 preparation and source-bound commit precede one
 corrected meaningful case; all previous source/manifests/failures remain intact.
+
+
+## Independent no-submission qualification — reviewer/1, 2026-12-01
+
+f809630c retained6raw files matchcommittedbytes/SHA values; all596 inputs match
+42fec69e. Full2120051B audit/completion/actualcontainerabsence independently PASS.
+Rawdriver started-to-finished interval48.276438s (executorreport48.274436s retained
+as reported; no different timing interval established). Submissionempty/Main0/
+discovery0/forcedexit-9 verified; no API/dialog/command/normalexit acceptance.
+Source privatecandidate expected3.8 vsactualdefault3.1 and exactpublichint was
+mistaken for generic approvaltext/extra prompt. This explains oracle refusal,
+not any actualapprovalbehavior. Laterplaceholder interpretation is qualified
+separately; all originalraw/sourcebytes unchanged. ReviewerNative0.

@@ -1,0 +1,41 @@
+{
+  "reviewer_native_executions": 0,
+  "cases": {
+    "approval-configured-native-result": {
+      "source": "42fec69e5cd1f7a4f32d6bb5956d31a49eeeff11",
+      "inputs": 596,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "dd1d62940709355472f9833ade81063c8b2e011ec4cbee16b974bafad586dc31",
+        "terms.json": "d4b3d0f983818ab4a6c0772ac623b33e81f0c56c866112cd76ce01c0db08d6fe",
+        "driver.json": "3003a7bbbcb7443f3553fd64e0c8a5fef3c36dffcf0f7feb4f801712a942b666",
+        "network.trace": "9daf69d5c0e63c6e5c10a7b0267225c748af7ce91d5f6f5660a317f12d233592"
+      },
+      "trace_bytes": 2120051,
+      "elapsed_seconds": 48.276438,
+      "container_absent": true,
+      "actual_approval_accepted": false
+    },
+    "approval-composer-native-result": {
+      "source": "f809630cd685927d7d3ba5b3328628baceaefd91",
+      "inputs": 596,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "3471fa08abf5078003a58161c817b4c0f0d57dde42fe080026c2fab41c9ecd4c",
+        "terms.json": "1ada31073c98625aefe50cf4832f3fe8efcaaaf2b19c84c07e9c2c128c0e0bdf",
+        "driver.json": "34d2eb6d88c1405193f62de333c04e2c34516393f84ecd364c227b5841f2131d",
+        "network.trace": "382904f54cc4baca17866f98c987be0cc5fba7c28b3aeeb97117c7d0b676fb61"
+      },
+      "trace_bytes": 3142331,
+      "elapsed_seconds": 47.937623,
+      "container_absent": true,
+      "actual_approval_accepted": false
+    }
+  },
+  "private_source": "5d3fa0f0",
+  "placeholder_correction_accepted": true,
+  "private_checks_passed": 10,
+  "private_seconds": 1.22
+}

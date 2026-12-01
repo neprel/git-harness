@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestapprovalcomposer5d3fa0f0 correctionaccepted/2failuresqualified:
+approval-composer-failure.md+approval-placeholder-failure.md+reviewJSON. First
+f8096raw596inputs2120051audit/absence raw48.276438s(reported48.274436kept);
+second5d3 6raw596inputs3142331audit/absence47.937623s. Bothsubmissionempty/Main0/
+forced-9/no actualapproval.10controlsPASS1.22s/exactsource: exactplaceholder->
+prompt preservesrows/cursor/readback/unique/paste/modals. Product08ab unchanged/
+no productterminalattestation/capsclaim; actualapprovalpending/Native0review.
+
 Latestapproval42fec69e failure+privatefix qualified:approval-startup-failure.md+
 review-approval-startup-failure.json.5raw595originalinputs/no terms/121Btrace;
 originalcause/Nativeexec unknown/no fullaudit-dialogAPIclaims. Absence3.035611s.
