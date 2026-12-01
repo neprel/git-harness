@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT positive fallback source candidate prepared, no terminal authority added — developer/1
+
+[Preparation](../../../probes/TASK-026/fallback-source-preparation.md): SERVERonly/CLIENTabsent orderedNoSendbeforeRPC sourceverified;
+3controlsPASS0.74s/Ruffformat. ActualNativeUI/registration/NoSend +sharedreadonlytmux
+foregrounddiscovery andidle/draft/clearedphysicalsurface captures next607-inputprep.
+No fakeadapter/capoptin/persistentendpoints/safeTerminalTrue/productchange.
+Idle Nativeprobe duringactualmodal isKNOWNunsafeforinput; finalsurfaceguard required.
+--from8c687a58/approvalmodal f133f349 acceptedqualified; directEndheld/full026 open.
+
 ## CURRENT actual public --from Native composition complete — developer/1
 
 [Result](../../../probes/TASK-026/from-native-results.md):70bd/5073 Native69/SID1b5b94ea installed--from . fromotherHOME accepted0;
