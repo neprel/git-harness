@@ -33,6 +33,7 @@ Manager-approved same-cycle nested launch and current source overlay are ready;
 41focusedPASS, frozen389manifestca782e4c, unchanged111-file wheel/sdist verified.
 See preflight prepared-image section and build-r2 records. Changed-source original
 review precedes execution; no extra views or reprovisioning.
+[Accepted per-adapter Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md) records exact scope and retained limits.
 No Native/model execution under015. Whole-task acceptance remains OPEN.
 
 ## Objective
