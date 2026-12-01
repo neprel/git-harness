@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestsummaryprivatefailure2aa75691 qualified:14raw577inputs156665audit/
+absence7.086780s; compaction-projection-failure-results.md+reviewJSON. Initnormal0/
+Core3publicsummaryimportdecodeexact thenKeyErroroptionalrole before receiving/
+API/Main; wholeFAILpreserved. Private.getrole/mandatorykind-content correction
+accepted2Core-projectiontestsPASS0.18s/exactbytes. Productoracle/v6 unchanged;
+correctedactualcase pending/no newgate/Native0review. b068QA519exactinputs/pkg109
+verified76d9a00e. ActualNative summarycontext/newturn remainsunaccepted.
+
 Latestcompaction08abfee7 sourcecomponent accepted:compaction-findings.md+
 review-compaction-source.json/full-macos.log.124focused1.12s/Ruffformat270/
 3110isolatedfull89.90%107.02s/all358works exactbytes. Pincompactionschema+consumer

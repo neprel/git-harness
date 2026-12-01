@@ -4680,3 +4680,13 @@ actualQA-prepabsence verified.8privateHTTP-CorePASS8.45s/strictsummaryonce-order
 role-types/refusal/recovery-prefix-loss-reuse checked. Existingcompaction-qa-results
 recordsreview. Actualreceiving summary/newturn/prefix pendingcommittedresult;
 no automaticcompaction/rewind/full026claim/reviewerNative/productedit/newgate.
+
+
+### Private optional-role failure qualified / comparison corrected — reviewer/1
+
+2aa75691 acceptedprivatefix+failurequalification:14raw577inputs156665audit/
+actualabsence7.086780s. Independentcandidate3contents/publicsummary decodeexact;
+initnormal0/CoreimportthenKeyErrorrole before receiving/API/Main. WholeFAIL
+preserved/noNativecontextclaim.2Core/projectiontestsPASS0.18s/exactcommittedsource:
+optionalrole.get/mandatorykind-content unchanged/productoracleunmodified.
+Existingreport+review-compaction-projection-failure.json;Native0review/no edits.

@@ -29,3 +29,22 @@ maps to explicitNone and missingcontent still raises. Nine privateHTTP/Core/
 actual-controller checks PASS8.35s. Strictsummarycontext oracle/product08ab/wheel
 90836aa6 unchanged. Fresh8aa33371/577input preparation passes155 LinuxNative0 checks/actualentry/frozenloader/sharedchecker; Native absent/containerremoved/absenceverified; ready for a separate
 compaction-projection-native-result; no consuming model-context claim yet.
+
+
+## Independent failure/correction qualification — reviewer/1, 2026-12-01
+
+2aa75691: all14raw bytes/SHA values match commit; all577 immutable inputs match
+b0680b8b. Full156665B network audit/completion and actualcontainerabsence PASS
+7.086780s. Retained syntheticcandidate independently decodes to exact three
+canonical contents including publicsummary. Initial Native normal0/nonforced,
+Core import/recovery/reuse and normalizationloss1 remain narrow facts. Exact
+KeyError role stack/source is a private comparison assumption: canonical summary
+role is optional/omitted. No receivingNative/API/MAIN; wholeFAIL unchanged and
+no Native summary-context/newturn acceptance inferred.
+
+Private correction source accepted: role.get handles absent role asNone, while
+kind/content remain mandatory. Both real-Core and actual event_record/controller
+projection tests independently PASS0.18s against exact committedbytes, including
+missingcontent refusal. Product, strictsummaryprovider and formatv6 unchanged;
+source/package acceptance remain independently scoped. No fieldtrial/recovery
+edit/replay or reviewerNative execution. [Independent evidence](review-compaction-projection-failure.json).
