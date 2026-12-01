@@ -19,3 +19,12 @@ remove0/absence verified; elapsed3.229993s. Hashesworker-exit-exec-race-hashes.j
 Original bd1ff01d transaction-observer failure also unchanged. This case did not
 reach the corrected worker completion barrier. Fresh source-bound corrected
 output only after useful private correction under9b39973a, no uncertain resend.
+
+## Independent qualification — reviewer/1, 2026-12-01
+
+Verified7edd0265: all6 raw SHA values and committed bytes, all533 source inputs
+fe950271, full8612B network audit/completion and container absence3.229993s.
+Assertion at controller218 precedes direct_native/owner/lifecycle records;
+forcedTrue/exit-9/MAIN0. Which exe/cwd conjunct failed is not recorded. Native
+exec remains unverified; neither never-executed nor bootstrap-failure is proved.
+Corrected worker completion barrier was not reached. OriginalFAIL preserved.

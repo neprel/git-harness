@@ -4141,3 +4141,14 @@ bytes+artifactSHAs/QAabsence verified. FirstdistFAIL unknowncause preserved;
 message-only diagnostic sameconditions29PASS. Sourcecomponent accepted; ONEactual
 directNative longinterval+2workers proof pending/no-workerStop/successor race/
 triggerdelivery/whole026 notaccepted. ReviewerNative0/no additional9b39973a gate.
+
+
+### Independent private worker observation review — reviewer/1
+
+bd1ff01d9raw/532inputs/194968trace and7edd0265 6raw/533inputs/8612trace match
+commits; audits/completion/absence independently PASS. Original Nativeexit0
+snapshot-before-workerexit HistoryConflict and later unverifiedexec/forcedspawn
+FAIL remain qualified in existing reports. fe950271 completion barrier accepted
+narrowly;2real-I/O/finite tests PASS0.16s, no snapshot/recovery before BOTHoriginal
+PIDbirth ended+records0. Corrected actual success pending; whole026 not accepted.
+ReviewerNative0/product and ownerfiles unchanged.

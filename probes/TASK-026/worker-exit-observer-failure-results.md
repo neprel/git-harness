@@ -26,3 +26,14 @@ observation. Do not catch/repair/ignore a persistent journal; final snapshot mus
 still pass all canonical/prefix/descriptor/offline/no-op checks. Add a finite
 private barrier test; same product and fresh source-bound corrected output under
 9b39973a, preserving this originalFAIL/no delivery retry or whole-task acceptance.
+
+## Independent qualification — reviewer/1, 2026-12-01
+
+Verified bd1ff01d: all9 raw SHA values and committed bytes, all532 immutable
+source inputs a28e7aae, full194968B network audit/completion and container absence.
+Elapsed12.044966s. Actual Native73/birth1796085599.46 exits0/nonforced after2
+MAIN/current API turns. Before exit canonical2 and original timer183/watcher187
+are recorded. Source reads snapshot before PID barrier; exact HistoryConflict
+stack501/54/905 is retained. No final canonical4 or worker-end proof, persistent
+product failure or harmless-transient conclusion is established. OriginalFAIL
+and raw files remain unchanged; no recovery edits or reviewer Native execution.

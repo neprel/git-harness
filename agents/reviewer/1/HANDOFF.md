@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest privateworker observation: fe950271 BOTHoriginalPIDbirthended+records0
+barrier beforecanonicalread independently accepted/2testsPASS0.16s. bd1ff01d
+9raw532inputs194968audit/absence12.044966s qualified: actualNativeexit0/nonforced,
+snapshotbeforeworkerexit raisesHistoryConflict/no final4proof. 7edd0265 6raw533
+inputs8612audit/absence3.229993s: immediateexec/cwdassert/forced-9, Nativeexec
+unverified/no lifecycle; privateexecwait correction WIP/current5testsPASS2.71s,
+await exactcommit. No productchange/Native0; all originalFAILs preserved.
+
 Latest genericworker sourceae39af68/QAa28e7aae accepted component:
 worker-exit-findings.md/review-worker-exit-source.json.122focused/Ruff/format267/
 3047independentfull89.80%97.23s/all355works exactbytes.497QA+532prep hashes/109exact

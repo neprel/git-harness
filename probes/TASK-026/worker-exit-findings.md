@@ -68,3 +68,17 @@ long-interval two-worker case proceeds separately; no actual death/checkpoint/
 sibling cleanup acceptance from simulations alone. No worker-trigger delivery,
 no-worker Stop checkpoint, successor Native race or wholeTASK026/capability claim.
 ReviewerNative0/no product or owner-file edits/no additional9b39973a approval gate.
+
+## Private observation correction — reviewer/1, 2026-12-01
+
+fe950271 barrier independently accepted narrowly: wait<=5s for BOTH original
+PID/birth identities ended AND records empty, then snapshot once. Source does
+not catch, repair or ignore a pending transaction after that barrier. Worker
+own-record close precedes finish, so records alone cannot establish completion.
+Two committed regression cases reproduced PASS0.16s: real Python child holds a
+published HistoryStore journal while snapshot refuses it, then commits/exits;
+empty records cannot substitute for positive process exit. Current file also
+has three pending exec-binding cases; these separately pass in current5-test
+run2.71s but source binding awaits developer commit. No product change/Native
+execution/new framework or approval gate. Failed original and spawn cases are
+qualified in their existing reports; fullTASK026 remains with developer/1.
