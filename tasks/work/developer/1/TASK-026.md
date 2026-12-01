@@ -5756,3 +5756,17 @@ turn; fourMain/twoTUIs/registeredcase only/no fabricatedowner/baselinecatchupcla
 Independent24PASS2.61s/Ruff9 on c014 +one-line773sourceclosure verified. Corrected
 SOURCEaccepted; actualregisteredregular/nestedproofpending/no full026cap/newgate/
 extraNative0loop/reviewerNative. Existinguniformhandoff/reviewJSON preserveevidence.
+
+
+### Registered failure qualified; status diagnostic source accepted — reviewer/1
+
+0ee2e9be prior14rawitems/359087e/full823815audit/absence49.123552s verified: nested
+AUTO-noop-EOF0; regularFIRSTbeforeturn/Native4-Core2/pending341/neweridle350/samegen/
+fullowner/live/enabled/no workers =>registeredcheckpointfailureUNRESOLVED, NOTstartup
+window. Genericzeroerrors notpipelineproof/exactsite-causeUNPROVEN/regularforced.
+New359696d/a16cwheel-0a24sdist exact111/independent312PASS5.43s/Ruff27. ONLYstderr
+stage-class-sourceSite-budgetstate-PID diagnostics/no exceptiontext; same1s/guards/
+sync/delegate. FDredirect changesstderrDESTINATIONonly/no wrapper/process/Stopchange;
+completionfactnotappendproof/expiredflagnotcausealone. Existinguniformreport/JSON
+recordSOURCEacceptance; minimal4Main2TUIactualproofpending/no setup-loop/newgate/
+full026cap/reviewerNative/product-owner-peer edits.

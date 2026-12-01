@@ -290,3 +290,35 @@ Final docs must state first-context may remainNative-only until explicitsync/lat
 pairedturn, including cleanexit before portablecheckpoint; existingruling9b9 applies.
 Reviewer Native0/no product/owner/peer edits; evidence retained in existing
 [review record](review-uniform-checkpoint-handoff.json).
+
+## Independent registered failure and status-diagnostic source assessment
+
+Prior14raw items (including current symlink target) match0ee2e9be;359inputs/exact
+087ea9ec match7730. Full823815-byte audit independently passes/exportremove0/actual
+absence49.123552s. NestedAUTO/noop/directEOF0 retained. Regular FIRSToriginalreceipt
+is established before secondturn;4Main/2titles/no rejection/native-only new replies
+verify. Final regular Native4/Core2/pending341/neweridle350/samegen/fullowner/live/
+enabled/no workers establish an UNRESOLVED registered-session checkpoint failure.
+This is not the allowed startup/unpaired window. Actual failing status-pipeline
+stage is absent; zero generic counts are not success evidence. RegularEOF unreached/
+forced. No timeout, internalNative, registration or history cause inferred.
+
+0ee2e9be diagnostic SOURCEcomponent accepted. All359inputs/exact696ddaca verify;
+a16c6192wheel/0a243e4esdist SHAs and111source bytes exact. Independent isolated312
+owning checks pass5.43s/Ruffformat27, including stage/class/private-text suppression,
+real expiredBudget classification and original raw-input delegation. Product src
+changes ONLY registration diagnostics; callback observe/register/capture/after_status
+order, actual1s budget, guards/SyncRequest and delegate arguments remain unchanged.
+Source logs fixed stage/class/function-line/deadline-state/PID to stderr, no exception
+message/session/auth data. A complete fact is pipeline completion, not append proof;
+expired flag alone is not causal diagnosis without actual error/site context.
+
+Fixture redirects original status command stderr FD to a private file. Python argv,
+exec/PID/ancestry/stdin/stdout and generated Stop command are unchanged; stderr
+DESTINATION changes and raw stream is not exported. Bounded known-schema facts are
+exported without any sync/repair call or new authority/process. Account for that
+diagnostic routing in interpreting results; no product success/capability follows
+from source checks. Same minimal2TUI4Main changed-boundary case remains pending,
+no worker/import/busy replay, new setup loop or execution gate. Reviewer Native0/
+no product-owner-peer edits; failures retained in existing
+[review record](review-uniform-checkpoint-handoff.json).

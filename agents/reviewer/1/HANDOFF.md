@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest0ee2e9be statusdiagnosticSOURCEaccepted: existinguniformreport/JSON. Prior14raw
+items/359087e/full823815audit/absence49.123552s/nestedAUTO-noop-EOF0; regularGENUINE
+FIRSTbeforeturn/Native4-Core2/pending341/neweridle350/samegen-fullowner-live-enabled-
+noworkers=>UNRESOLVEDregisteredfailure NOTstartupwindow. Stage/causeUNPROVEN/regular
+forced. New359696d/a16cwheel-0a24sdist exact111/independent312PASS5.43s/Ruff27.
+ONLYstderrstage-class-site-budgetstate-PID/no privateerror text/same1s-guards-sync-
+delegate. FDchangesstderrDESTINATIONonly/no wrapper-process-Stopchange; complete
+factNOTappendproof/expiredflagNOTcausealone. Minimal4Main2TUIactualproofpending/
+no setup-loop-newgate-full026cap/Native0review/product-owner-peer edits.
+
 Latest7730a015 closes2557 newregularreplygate/SOURCEaccepted: all359087e/productc040-
 52afunchanged. c014readonlyFIRSTreceipt/fullowner+SID prerequisitebeforeEACHnext
 naturalturn; 2TUIs4Main/registeredcaseonly/no ownerfabrication-baselinecatchupclaim.
