@@ -63,7 +63,7 @@ class Actor:
     def __init__(self, root, binary, environment, cwd, sid=None):
         self.root, self.cwd, self.environment = root, cwd, environment
         self.target = Target(cwd / ".sessions/chosen.json", cwd)
-        self.actions, self.submission, self.replied = [], {}, set()
+        self.actions, self.submission, self.terminal_replies = [], {}, set()
         self.exit_requested = self.exit_confirmed = False
         self.reply_sources = {}
         self.view = View(
@@ -112,9 +112,9 @@ class Actor:
             (b"\x1b[?2027$p", b"\x1b[?2027;0$y"),
             (b"\x1b[?u", b"\x1b[?0u"),
         ):
-            if query in self.view.output and query not in self.replied:
+            if query in self.view.output and query not in self.terminal_replies:
                 assert os.write(self.view.master, reply) == len(reply)
-                self.replied.add(query)
+                self.terminal_replies.add(query)
         frame = self.view.screen()
         if frame:
             self.last_frame = frame

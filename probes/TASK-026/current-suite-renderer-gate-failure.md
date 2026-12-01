@@ -41,3 +41,11 @@ No product behavior or acceptance criterion changes. Configuration preservation,
 actual current ownership, exact payload/context, fresh phase completion, canonical
 readback, generated-hook durability and real normal EOF remain required. Literal UI
 checks remain solely for consent, seed input readback and quit confirmation.
+
+
+Original reviewer ec5f379c blocked634e8244 BEFORE Native execution: terminal-query
+set self.replied shadowed the new reply method. Rename only that state member to
+terminal_replies; a Native0 test constructs the ACTUAL Actor with the test's already
+running Python/display placeholder and checks real method lookup.19controls pass;
+no Native client or extra container/control iteration is invoked. Other genuine
+predicates and product remain unchanged. Prior returned source stays in Git.

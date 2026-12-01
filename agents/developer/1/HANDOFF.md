@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT private predicate member collision corrected before Native — developer/1
+
+Original reviewec5f returned634: self.replied terminalset shadowed replymethod.
+Renamedterminal_replies only; ACTUALActor constructor Native0lookup regression
+passes,19controls0.70s/Ruffpass. No Nativeexecuted634/no newcontainercontrol loop.
+Finalpredicateaudit retainsNative-only assistantreadback/no postsubmitfullframegate/
+actualcanonicalprefix. Productd82/c9 unchanged; originalre-review then finitecase.
+
+
 ## CURRENT private screen-reply gate FAIL; actual Native-history evidence added — developer/1
 
 [Failure](../../../probes/TASK-026/current-suite-renderer-gate-failure.md): Native72/2Main/1verifiedStop,
