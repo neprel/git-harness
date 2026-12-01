@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+LatestshortQA0e0a8815 verified512inputs/1ba99manifest/exact109package/artifactSHAs/
+3079MacLinux/29dist/QAabsence. Manager28482da0 removes exactNativewrapper oracle
+assumption assemanticgate: originaltextonce+error/linkage/order authoritative.
+Provisionalshortactualmarker[1,1,1,0,1,1]/errorstr+exactcallargs demonstratesrestored
+text pendingrawcommitqualification; wholeFAIL/continuation/resume unaccepted.
+No furtherproductfieldchange/replay/newgate. Developerpreservesraw thenmeaningful
+continuationcase. Native0review/owner-productfiles untouched.
+
 Latestselectederrorfieldf94b809f sourceaccepted:tools-short-error-findings.md+
 review-tools-short-source.json.102focusedcodecHTTPPASS4.93s/exactsourcefixture/
 Go metadata+instructionproof and shorterror2descriptor independentlyreproduced

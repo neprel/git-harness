@@ -27,3 +27,22 @@ image-schema-proof.json verify exact current UserInput.media9/legacyimages5,
 Planner.media20, GenericResult.media4, Media MIME1/inlinebytes2 with native data
 oneof/blobref3 and URI5; legacyImageData base64string1/MIME2. No URI fetch,
 product image code or runtime support claim. Native image continuation is pending.
+
+
+## Independent QA verification — reviewer/1, 2026-12-01
+
+0e0a8815 QA verified forf94b809f. All512 immutable inputs match committed
+source and1ba99af7 manifest SHA. Both wheel8622bbe2/sdist99e88902 SHA values
+verify; all109 packaged Python/TS files in BOTH artifacts equal committedsource.
+Retained full reports show3079Mac89.83%102.47s/Linux90.00%117.34s and29distPASS;
+Linux QA actualcontainerabsence independently confirmed. Prior independent
+102focusedcodec+HTTP/source proof remains2a5c07b2. ReviewerNative0.
+
+Manager28482da0 clarifies portable content is authoritative; the previous exact
+Native wrapper requirement was a private oracle assumption, not an additional
+acceptance criterion. Error text must occur once with error semantics/linkage/
+order preserved; actual wrapper variation alone does not justify product changes.
+Shorterror actualoutput reported/provisionally checked marker vector1,1,1,0,1,1
+with exactcallname/Unicodeargs, errorstr and responsemarker1. WholeFAIL remains
+preserved; committedraw qualification and continuation/resume remain pending.
+No added wrapper gate/field change or unchanged replay is requested.

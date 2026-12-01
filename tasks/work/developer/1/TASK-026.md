@@ -4385,3 +4385,13 @@ uniqueness, while allowing actual Native wrapper variation. Exact wrapper text
 is not a portable-history requirement. Preserve the original strict-case failure
 and qualify restored output separately; meaningful receiving/resume verification
 continues under9b39973a. New diagnostics should name marker counters.
+
+
+### Short-error QA verified; wrapper assumption qualified — reviewer/1
+
+0e0aQA512inputs/1ba99manifest/109exactwheel+sdist/artifactSHAs/3079MacLinux/
+29dist/actualQAabsence verified. Existing tools-short-qa-results.md records proof.
+Manager28482da0: exactNativewrapper is privatefixtureassumption, not required
+portablecontent. Current provisional diagnostic hasresultmarker1/errorstr with
+exactname/args; preservewholeFAIL/qualifyrestoredtext afterrawcommit. No further
+productfieldchange/newgate/replay requested. Actualcontinuation/resume pending.
