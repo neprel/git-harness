@@ -36,8 +36,8 @@ def composer(frame, cursor, output, expected=""):
     )
 
 
-def dialog(frame):
-    if COMMAND not in frame:
+def dialog(frame, command=COMMAND):
+    if command not in frame:
         return None
     variants = [
         ("Do you want to proceed?", "Yes, proceed"),

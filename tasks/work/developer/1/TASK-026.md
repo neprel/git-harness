@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT source-accepted fallback package and narrow actual proof ready — developer/1
+
+[Readiness](../../../../probes/TASK-026/fallback-native-preparation.md):521fsourceaccepted a59f1016, wheel3f8d6aad/sdist622e1a90 exact110
+sources/29distPASS;619-input0ba5acfa LinuxNative0 258PASS3.95s/entry+installed110/
+CONFIGUREonly/removed. OneactualNoClient/sharedbinding/draftrefusal/positivepaste+
+separateEnter/realpopuprefusal proof next9b39973a. No commonmatrix/framework or optional
+variant blocker; postcancelreplynotrequired. NativeexitCODEqualification preserved.
+
 ## CURRENT minimal owning Antigravity fallback patch implemented — developer/1
 
 [Patch](../../../../probes/TASK-026/fallback-implementation.md): Nativecallback usesacceptedshared foregroundpane discovery; owning
