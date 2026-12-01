@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT identity command completion blocks Enter — developer/1
+
+ONE4ef6cd65/216d0151 exactguard pastes/fork, Native openscommandcompletion with
+TabComplete/escCancel. Composer modalguard correctlyrefusesEnter. No submit/ID/
+clear/Endproof; whole1/forcedcleanup/Main1/API0/workers0. Raw8/2610843audit/
+completion/removeabsence48.777308s preserved identity-completion-failure-results.md.
+Next only exactknown-command completion thenordinaryreadback, no modalguard
+weakening/keyboardexploration/unchangedreplay. Product9b52b349/c278 unchanged.
+
 ## CURRENT corrected identity PTY case ready — developer/1
 
 216d0151/540inputs/product9b52b349+c278 unchanged. Exactguardedos.write replaces

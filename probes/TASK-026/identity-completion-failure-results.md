@@ -1,0 +1,24 @@
+# Native command completion blocks Enter — developer/1
+
+ONE4ef6cd65/216d0151, unchanged9b52b349/c278. Native direct nested ordinary TUI
+creates natural seed/reply, currentidle and canonical2. Exact private empty
+composer guard pastes /fork. Native displays its completion menu with public
+↑/↓ Navigate · enter Select · tab Complete and esc to cancel footer. Existing
+composer guard refuses modal input; command state has pasted=True but no submitted
+or exact-command-frame hash. No Enter is issued, no fork/clear/native ID outcome
+verified. Whole/controller FAIL1 after finite bound and forced -9 cleanup.
+MAIN1/known847Btitle1/reject0/API0/workers0. No product regression or terminal
+fallback acceptance follows; this is a newly observed private UI transition.
+
+Eight raw files remain unchanged in identity-corrected-native-result (exact
+count/hashes in identity-completion-failure-hashes.json). Full2610843-byte trace
+audit/completion PASS; export0/remove0/absence verified; elapsed48.777308s.
+Raw terminal not retained; diagnostic records public completion hints only,
+not exact menu selection or command cursor. Do not infer selected menu item.
+
+Next meaningful correction may use only exact controlled command text and the
+actual public tab Complete hint to complete the known command, then require a
+fresh ordinary composer/exact text/cursor/paste/PID readback before separate
+Enter. It must not relax modal/approval guards or treat arbitrary completion
+menus as safe. Add no speculative keyboard exploration. No unchanged replay,
+uncertain send retry or direct End/whole-task/capability claim.9b39973a applies.
