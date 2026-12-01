@@ -7,8 +7,11 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+label = sys.argv[1] if len(sys.argv) > 1 else "images"
+assert label in ("images", "images-context")
+
 root = Path.cwd()
-artifacts = Path("/tmp/task026-images-dist")
+artifacts = Path(f"/tmp/task026-{label}-dist")
 wheel = next(artifacts.glob("*.whl"))
 sdist = next(artifacts.glob("*.tar.gz"))
 with zipfile.ZipFile(wheel) as w, tarfile.open(sdist) as s:
@@ -47,7 +50,7 @@ report = {
     "wheel_import": True,
     "native_executions": 0,
 }
-(root.parent / "probes/TASK-026/images-package.json").write_text(
+(root.parent / f"probes/TASK-026/{label}-package.json").write_text(
     json.dumps(report, indent=2) + "\n"
 )
 print(json.dumps(report))

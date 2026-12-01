@@ -116,6 +116,20 @@ def install(root, output, guard, timeout, target, environment):
     assert not store.import_path.exists()
     after = store.snapshot()
     assert after.events == before.events and len(after.events) == 4
+    checkpoint_entry = [
+        entry
+        for entry in after.sessions.values()
+        if entry.source == SourceIdentity("antigravity", sid)
+    ]
+    assert len(checkpoint_entry) == 1
+    context_omissions = [
+        asdict(loss)
+        for loss in checkpoint_entry[0].projection_losses
+        if loss.reason == "antigravity.default_assistant_image_context_omitted"
+    ]
+    assert context_omissions == [
+        {"reason": "antigravity.default_assistant_image_context_omitted", "count": 1}
+    ]
     raw = (profile / "conversations" / (sid + ".db")).read_bytes()
     readback = decode(raw, sid)
     assert readback.cursor.record_count == 4
@@ -152,6 +166,7 @@ def install(root, output, guard, timeout, target, environment):
         "canonical_prefix_unchanged": True,
         "reuse_index_bytes_unchanged": True,
         "pending_cleared": True,
+        "context_omissions": context_omissions,
         "source": "synthetic portable fixture only; not a cross-harness route",
     }
     exclusive(output / "core-import.json", (json.dumps(evidence, indent=2) + "\n").encode())

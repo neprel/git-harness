@@ -17,7 +17,14 @@ import semantic_probe as semantic  # noqa: E402
 from configured_initialize import failure_details  # noqa: E402
 from foreground_oracle import composer_candidate, inspect_composer  # noqa: E402
 from images_core_candidate import checkpoint, install  # noqa: E402
-from images_fixture import KEY, SECOND, SECOND_REPLY, fixture  # noqa: E402
+from images_fixture import (  # noqa: E402
+    KEY,
+    SECOND,
+    SECOND_REPLY,
+)
+from images_fixture import (  # noqa: E402
+    default_serializer_fixture as fixture,
+)
 from images_history import snapshot  # noqa: E402
 from initialized_candidate import exclusive  # noqa: E402
 from right_probe import (  # noqa: E402

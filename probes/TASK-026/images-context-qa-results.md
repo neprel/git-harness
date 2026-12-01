@@ -1,0 +1,47 @@
+# Explicit assistant context-loss QA and supported-image case — developer/1
+
+Product0ec63653 independently accepted9e3e5642: all original portable/native
+image data retained, default assistant model-context omission counted explicitly.
+No image role bridge, serializer switch, common change or capability promotion.
+
+Full macOS3098/12deselected/89.88%98.20s and installed LinuxARM3098/12/90.05%
+118.81s PASS.109 exact wheel+sdist sources, extracted-wheel import and29distribution
+checks PASS. Linux publicCONFIG/prime three layouts/controller import PASS;
+Native absent/Native0/container removed and absence verified. QA518 input manifest
+595cab5538401e8e6a960d1c41017630b7a55aa6b46df936faf9c208024120eb.
+All relevant changed source/private helper Ruff and formatting checks pass.
+
+Fresh wheel `/tmp/task026-images-context-dist/git_harness-1.0.0-py3-none-any.whl`
+SHA23ccf87beb1f5441c152416f3c78aeca2d05bb1a7fb0f271f836506c0be3e68e;
+sdistb6e4f1f621a1a9d1e0bfde358b98e2fb02e9136fbd0c047eae5b58e378837510.
+Version/cursorv5 unchanged because no storage/projection byte change. QA helpers
+accept an explicit images-context output label to preserve previous images QA.
+The first package-report label omission was corrected and the prior report was
+restored byte-for-byte before staging; original QA artifacts remain unchanged.
+
+Private default serializer oracle requires exact ordered user PNG and linked
+error-tool PNG MIME/data/role/attachment, original text/callargs/error once, and
+absence of assistant image in this tested mode. Original all3-image oracle and
+controls remain; the qualified original failed Native case is unchanged. Seven
+additional HTTP controls prove the expected default case plus missing/corrupted/
+wrongMIME/order/unlinked/unexpectedassistant refusal before Main. Fourteen private
+HTTP/real-Core checks PASS7.02s. Actual Core helper asserts durableprojection
+context-loss1 before receiving launch, completeoriginal3-image canonical/native
+readback, interruption recovery/reuse and unchangedindex onrepeat. This is explicit
+limitation accounting, not a generic weak image matcher or lossless claim.
+
+Initial33971bd4 frozen Native0 preparation passed148/12.45s and was retained
+separately; final manifest fixes descriptive product_source/output/case/purpose
+metadata without source/oracle changes. Final5e821699445292a5573df3c860f819e134e02ca33364b4f2388b2b7725d8d7b7
+570inputs also passes148 LinuxNative0 checks, actual isolated entrypoint/frozen
+loader/shared installed-product checker. Both containers removed/absence verified.
+No Native was copied or invoked during preparation.
+
+Next ONE meaningful continuation under9b39973a: zero-modelnormalinit/Core4event
+import+explicitloss/recovery/reuse/current API/Main1/exact supported imagecontext,
+newcompletedturn6, native rawprefix4exact/canonical4to6/prefix/noop and normalEOF.
+2TUIs/workers0/45controller-60audited-85outer/16MiBtrace/2MiBreports, same private
+Linux networknone/known mocks/complete audit/export/removal/absence. Fresh output
+images-context-native-result; source+manifest frozen at commit before execution.
+No publicresume replay, compaction implementation, no-workerEnd waiver, whole026
+acceptance or capability claim. Original failures and ownerfiles preserved.

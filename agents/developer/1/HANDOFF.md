@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT context-loss source accepted/fullQA; fresh Native ready — developer/1
+
+[QA](../../../probes/TASK-026/images-context-qa-results.md):0ec accepted9e3;3098Mac89.88%/3098Linux90.05%/
+109exactpackage/29dist/Native0removed. Wheel23ccf87b/cursorv5. Fresh5e821699/570inputs
+148LinuxNative0+actualentry/checkerPASS/removed. ONEexactuser+error-toolPNG context/
+explicitassistantcontextloss1/all3imagesstorage+canonical/newturn/prefix/noop/normalEOF
+next9b39973a. Original3-imageFAIL preserved; no full026/caps/directEndclaim.
+Compaction source-onlyd8afea02 foundsummary5/actualconsumer; boundarysemantics pending.
+
 ## CURRENT explicit default assistant-image context loss — developer/1
 
 [Source](../../../probes/TASK-026/planner-media-findings.md): after81f202dd writer retains allnative/portable

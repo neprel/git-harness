@@ -5,6 +5,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+label = sys.argv[1] if len(sys.argv) > 1 else "images"
+assert label in ("images", "images-context")
+
 product = Path.cwd()
 probe = product.parent / "probes/TASK-026"
 files = (
@@ -21,12 +24,14 @@ with tempfile.TemporaryDirectory(prefix="task026-images-distribution-") as tempo
     artifacts = root / "works/dist"
     artifacts.mkdir()
     for name in ["git_harness-1.0.0-py3-none-any.whl", "git_harness-1.0.0.tar.gz"]:
-        shutil.copyfile(Path("/tmp/task026-images-dist") / name, artifacts / name)
+        shutil.copyfile(Path(f"/tmp/task026-{label}-dist") / name, artifacts / name)
     script = root / "works/scripts/verify_distribution.py"
     text = script.read_text()
     needle = "assert result.returncode == 0, result.stderr"
     assert needle in text
-    script.write_text(text.replace(needle, "assert result.returncode == 0, result.stdout + result.stderr"))
+    script.write_text(
+        text.replace(needle, "assert result.returncode == 0, result.stdout + result.stderr")
+    )
     result = subprocess.run(
         [sys.executable, "scripts/verify_distribution.py"],
         cwd=root / "works",
@@ -34,7 +39,7 @@ with tempfile.TemporaryDirectory(prefix="task026-images-distribution-") as tempo
         text=True,
         timeout=120,
     )
-    (probe / "images-distribution.log").write_text(result.stdout + result.stderr)
+    (probe / f"{label}-distribution.log").write_text(result.stdout + result.stderr)
     print(
         json.dumps({"exit": result.returncode, "native_executions": 0, "isolated_snapshot": True})
     )

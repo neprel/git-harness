@@ -112,3 +112,33 @@ class Handler(base.Handler):
 def fixture():
     with base.fixture(handler=Handler) as server:
         yield server
+
+
+def default_serializer_validate(value):
+    """Exact supported images and the separately reported pinned planner omission."""
+    facts = base.validate(value)
+    parts = images(value)
+    if (
+        [p.get("known_picture") for p in parts] != ["prior_user", "tool_result"]
+        or any(not p.get("mime_png") or p.get("invalid") for p in parts)
+        or [p["role"] for p in parts] != ["user", "model"]
+    ):
+        raise ValueError("exact default-serializer user and tool images required")
+    if parts[-1]["location"] != "functionResponse":
+        raise ValueError("linked tool response image required")
+    return {
+        **facts,
+        "ordered_user_tool_images": True,
+        "assistant_image_absent_in_tested_default_context": True,
+        "images": parts,
+    }
+
+
+class DefaultSerializerHandler(Handler):
+    validator = staticmethod(default_serializer_validate)
+
+
+@contextmanager
+def default_serializer_fixture():
+    with base.fixture(handler=DefaultSerializerHandler) as server:
+        yield server

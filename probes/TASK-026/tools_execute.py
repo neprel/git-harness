@@ -36,9 +36,9 @@ for name, digest in manifest["inputs"].items():
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
 native = Path("/tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity")
 assert hashlib.sha256(native.read_bytes()).hexdigest() == manifest["native_sha256"]
-wheel = Path("/tmp/task026-images-dist/git_harness-1.0.0-py3-none-any.whl")
+wheel = Path("/tmp/task026-images-context-dist/git_harness-1.0.0-py3-none-any.whl")
 assert hashlib.sha256(wheel.read_bytes()).hexdigest() == manifest["product_wheel"]
-output = probe / "images-native-result"
+output = probe / "images-context-native-result"
 assert not output.exists()
 output.mkdir(mode=0o700)
 report = {

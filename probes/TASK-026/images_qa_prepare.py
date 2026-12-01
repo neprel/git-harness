@@ -1,17 +1,21 @@
 import hashlib
 import json
 import subprocess
+import sys
 import tarfile
 import tempfile
 from pathlib import Path
 
+label = sys.argv[1] if len(sys.argv) > 1 else "images"
+assert label in ("images", "images-context")
+
 root = Path.cwd().parent
 probe = root / "probes/TASK-026"
-manifest_path = probe / "images-qa-manifest.json"
+manifest_path = probe / f"{label}-qa-manifest.json"
 manifest = json.loads(manifest_path.read_text())
 assert (
     hashlib.sha256(
-        Path("/tmp/task026-images-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
+        Path(f"/tmp/task026-{label}-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
     ).hexdigest()
     == manifest["product_wheel"]
 )
@@ -41,7 +45,7 @@ try:
             for name, digest in manifest["inputs"].items():
                 assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
                 output.add(root / name, arcname=name, recursive=False)
-            output.add(manifest_path, arcname="probes/TASK-026/images-qa-manifest.json")
+            output.add(manifest_path, arcname=f"probes/TASK-026/{label}-qa-manifest.json")
         container = run(
             [
                 "docker",
@@ -97,7 +101,7 @@ try:
             [
                 "docker",
                 "cp",
-                "/tmp/task026-images-dist/git_harness-1.0.0-py3-none-any.whl",
+                f"/tmp/task026-{label}-dist/git_harness-1.0.0-py3-none-any.whl",
                 container + ":/tmp/git_harness-1.0.0-py3-none-any.whl",
             ]
         )
@@ -130,12 +134,12 @@ try:
             "--no-sync",
         ]
         check = """import pathlib,json,hashlib
-p=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/images-qa-manifest.json').read_text())
+p=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/QA_LABEL-qa-manifest.json').read_text())
 for n,h in m['inputs'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h,n
 assert not pathlib.Path('/opt/task026/agy').exists()
 print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
 """
-        run(prefix + ["python", "-I", "-B", "-c", check])
+        run(prefix + ["python", "-I", "-B", "-c", check.replace("QA_LABEL", label)])
         run(
             prefix
             + [
@@ -171,7 +175,7 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "images-linux.json").write_text(json.dumps(report, indent=2) + "\n")
+    (probe / f"{label}-linux.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)

@@ -11,7 +11,7 @@ manifest_path = probe / "tools-native-manifest.json"
 manifest = json.loads(manifest_path.read_text())
 assert (
     hashlib.sha256(
-        Path("/tmp/task026-images-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
+        Path("/tmp/task026-images-context-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
     ).hexdigest()
     == manifest["product_wheel"]
 )
@@ -97,7 +97,7 @@ try:
             [
                 "docker",
                 "cp",
-                "/tmp/task026-images-dist/git_harness-1.0.0-py3-none-any.whl",
+                "/tmp/task026-images-context-dist/git_harness-1.0.0-py3-none-any.whl",
                 container + ":/tmp/git_harness-1.0.0-py3-none-any.whl",
             ]
         )
@@ -186,7 +186,9 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "images-bound-native-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (probe / "images-context-native-preparation.json").write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)
