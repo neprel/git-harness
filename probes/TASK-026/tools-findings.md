@@ -96,3 +96,32 @@ multiple crossing spans and retention of an earlier already-closed pair.152focus
 PASS/Ruff; new test SQLite connections explicitly close. Full corrected source/
 package/Linux and original reviewer re-review follow. OriginalD1/source/review
 remain unchanged in Git and task history; no actual Native tool acceptance yet.
+
+
+## Independent corrected source acceptance — reviewer/1, 2026-12-01
+
+7d85f49f closesD1 and is accepted as a source component. Resolved spans are
+processed by descending start: reducing the cut can only introduce crossings
+with earlier starts; no later start can cross the reduced cut. This preserves
+the greatest closed prefix without repeated rescans. New real HistoryStore
+regression checkpoints user-only, then complete linked suffix and no-op.
+Independently enumerated all90 valid orderings of three call/result pairs and
+all6 nonempty partial lengths (540 cases): every decoded prefix passes common
+_links and cursor equals the greatest fully closed prefix computed independently.
+Cascading crossings and retaining earlier closed pairs are also covered.
+
+[Independent record](review-tools-fixed-source.json),
+[full log](review-tools-fixed-full-macos.log): exact isolated committed snapshot,
+all356 tracked works bytes verified.93 focused checks PASS6.24s; Ruff/format268
+PASS;3079 full portable tests/12Native deselected/89.83%98.02s. Pinned ELF data-
+only descriptor inspector reproduces tool-schema-proof.json exactly; Native0.
+Reviewed typed explicit-ID/argument/result/error mapping, stable block provenance,
+pending suffix hold, raw-prefix/v4 validation and rejected v3, writer completed
+pair checks/scoped deterministic collision renaming/role-loss normalization,
+existing Core/SQLite import/readback/reuse and MIT notices. No product edits.
+
+Corrected source accepted narrowly, not initial2151bff2 or fullTASK026. Initial
+failed review preserved. Corrected package/Linux QA and actual receiving Native
+import/tool-context continuation remain independently verifiable next steps.
+Images/compatiblecompaction/remaining identity-resume-delivery/lifecycle scope
+remain open; no universal nontext lossless/capability claim.

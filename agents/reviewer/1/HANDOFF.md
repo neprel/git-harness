@@ -5,7 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
-Latest tools2151bff2 R1 RETURNED D1: crossing plannerA/plannerB/resultA whileB
+Latest tools7d85f49f R2sourcecomponent accepted:tools-findings.md +review-tools-
+fixed-source.json/full-macos.log. D1closed/93focused6.24s/Ruffformat268/3079isolated
+full89.83%98.02s/all356works exactbytes.540threecall interleavings greatestclosed
+prefix+commonlinksPASS/pin descriptorJSON reproduced data-only. CorrectedLinux/
+package/actualNative importedtools pending; images/compact/full026 open. Native0.
+
+Prior tools2151bff2 R1 RETURNED D1: crossing plannerA/plannerB/resultA whileB
 pending yields cursor2/user+callA withoutresult, common_links refuses incomplete.
 Exactsource checked/90focusedPASS1.21s. tools-findings.md+TASK026 reproduction;
 expectprefixcursor1 until wholecrossingpair completes. Developercorrection then

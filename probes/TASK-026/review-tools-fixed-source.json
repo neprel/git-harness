@@ -1,0 +1,24 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "7d85f49fa79d6bac0a952568f91bf5fa70646d9e",
+  "native_executions": 0,
+  "exact_tracked_works_files": 356,
+  "focused": {
+    "passed": 93,
+    "seconds": 6.24
+  },
+  "full": {
+    "passed": 3079,
+    "native_deselected": 12,
+    "coverage_percent": 89.83,
+    "seconds": 98.02
+  },
+  "ruff": "passed",
+  "format_files": 268,
+  "interleaved_three_call_prefixes_verified": 540,
+  "pin_schema_proof_exactly_reproduced": true,
+  "D1": "closed",
+  "source_component_accepted": true,
+  "native_continuation_accepted": false,
+  "whole_task_accepted": false
+}
