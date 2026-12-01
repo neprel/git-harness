@@ -58,6 +58,12 @@ checks can refuse the attempt; completed-turn durability is best effort. There i
 no separate guaranteed exit-time checkpoint; an incomplete turn on abrupt closure
 may be absent from portable history. This owner-approved integration is undergoing
 independent verification. Existing owned-run and worker exit finalizers remain.
+Verification also observed a missed checkpoint in an already registered session:
+Native history advanced while portable history retained its prior prefix despite
+a later idle publication. Its cause is unresolved; a separate regular/nested case
+passed. Use explicit `sync` to export retained Native context; a later paired
+completed turn can also attempt the checkpoint again. A normal exit alone does
+not guarantee recovery of a missed attempt.
 After same-process clear/switch, an old captured generation cannot revive merely
 because the original native ID returns.
 

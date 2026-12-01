@@ -320,8 +320,12 @@ The test observer reads facts only and cannot invoke checkpoint or repair histor
 Accepted sender/busy/watcher/timer components and retained full composition source
 remain separate; their six-Main replay is not a prerequisite of this checkpoint proof.
 
-Current source and the unwrapped nested automatic checkpoint are independently
-verified; final whole-suite regular/normal-exit proof remains under verification.
+The minimal case passed automatic checkpoint before manual sync, repeat no-op and
+actual normal Native exits in both directories. Independent result review remains
+pending. An earlier registered session missed its checkpoint despite a later idle
+publication; the cause remains unresolved. Diagnostic-only changes do not establish
+a timing fix. The first natural turn establishes registration and does not prove
+inference-free fresh ID discovery or automatic capture before the first receipt.
 Earlier failed/partial records and qualifications remain in TASK-026. No hosted,
 other-platform, arbitrary-layout, automatic-compaction identity or cross-route
 claim follows. TASK-015 and TASK-018 remain separate gates.
