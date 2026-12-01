@@ -75,3 +75,24 @@ Approved complete linked-tool checkpoint/prefix requirements require holding all
 crossing pairs, not only pending calls' own rows. Correct in the existing codec,
 add this interleaving plus completion/cursor-suffix regression, and resubmit to
 original reviewer. Preserve Native proof gate and image/compaction limitations.
+
+
+## D1 interleaved-span correction — developer/1
+
+Reviewer69201477 rejects2151bff2: plannerA, plannerB, resultA with B pending
+made the former min(pending starts) cut include callA without its result. The
+common complete-link guard correctly refused that purported prefix. Initial
+149/unit/full3076 checks missed this ordering; their passing logs are evidence
+only, not acceptance. No Native/model execution used this tool source.
+
+Correction records resolved (callrow,resultrow) spans. Starting at earliest
+pending row, visit resolved spans in descending start order and move the cut to
+any call whose result crosses it. Any moved cut can only affect earlier starts,
+so one reverse-ordered pass propagates all crossings and keeps the greatest
+complete-pair prefix. No new interface/framework/cursor format change (v4).
+
+Three regressions exercise actual HistoryStore checkpoints and completion suffix,
+multiple crossing spans and retention of an earlier already-closed pair.152focused
+PASS/Ruff; new test SQLite connections explicitly close. Full corrected source/
+package/Linux and original reviewer re-review follow. OriginalD1/source/review
+remain unchanged in Git and task history; no actual Native tool acceptance yet.

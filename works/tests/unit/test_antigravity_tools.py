@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -40,7 +41,7 @@ def fixture(rows):
     """Manual native fields verified in probes/TASK-026/tool-schema-proof.json."""
     user = event(EventKind.MESSAGE, MessageContent("seed"), Role.USER)
     raw = history.serialize_candidate((user,), SID, TRAJECTORY, Path("/generated"), TIME)[0]
-    with sqlite3.connect(":memory:") as db:
+    with closing(sqlite3.connect(":memory:")) as db:
         db.deserialize(raw)
         for index, (step_type, status, payload, linked) in enumerate(rows, 1):
             payload_number = {15: 20, 132: 140, 8: 14, 21: 28, 38: 47, 112: 127}[step_type]
@@ -179,7 +180,7 @@ def test_writer_native_result_replay_link_and_error_status_preserve_complete_por
     decoded = history.decode(raw, SID)
     assert [e.content for e in decoded.events] == [e.content for e in values]
     assert not losses
-    with sqlite3.connect(":memory:") as db:
+    with closing(sqlite3.connect(":memory:")) as db:
         db.deserialize(raw)
         row = db.execute("SELECT status,metadata,step_payload FROM steps WHERE idx=2").fetchone()
     assert row[0] == 7
@@ -250,7 +251,7 @@ def test_metadata_link_agrees_semantically_without_requiring_unknown_fields_iden
     a = call("A")
     raw = fixture([planner(a), generic(a)])
     metadata = wire.bytes_field(4, call("B") if mismatch else a) + wire.integer_field(99, 1)
-    with sqlite3.connect(":memory:") as db:
+    with closing(sqlite3.connect(":memory:")) as db:
         db.deserialize(raw)
         db.execute("UPDATE steps SET metadata=? WHERE idx=2", (metadata,))
         db.commit()
@@ -265,7 +266,7 @@ def test_metadata_link_agrees_semantically_without_requiring_unknown_fields_iden
 @pytest.mark.parametrize("missing", ["column", "envelope"])
 def test_tool_identity_from_present_metadata_copy_does_not_require_optional_duplication(missing):
     raw = fixture([planner(call("A")), generic(call("A"))])
-    with sqlite3.connect(":memory:") as db:
+    with closing(sqlite3.connect(":memory:")) as db:
         db.deserialize(raw)
         if missing == "column":
             db.execute("UPDATE steps SET metadata=NULL WHERE idx=2")
@@ -279,3 +280,53 @@ def test_tool_identity_from_present_metadata_copy_does_not_require_optional_dupl
         db.commit()
         changed = db.serialize()
     assert history.decode(changed, SID).events[-1].content.call_id == "A"
+
+
+def test_interleaved_calls_hold_crossing_resolved_span_and_commit_complete_suffix(tmp_path):
+    from git_harness.history import HistoryStore, SourceIdentity
+    from git_harness.session import Target
+
+    a, b = call("A"), call("B")
+    prefix_rows = [planner(a), planner(b), generic(a)]
+    pending = history.decode(fixture(prefix_rows), SID)
+    assert pending.cursor.record_count == 1
+    assert [e.kind for e in pending.events] == [EventKind.MESSAGE]
+    store = HistoryStore(Target(tmp_path / "agent.json", tmp_path))
+    source = SourceIdentity("antigravity", SID)
+    with store.writer(create=True) as writer:
+        writer.checkpoint(source, pending.events, pending.cursor)
+    complete = fixture([*prefix_rows, generic(b)])
+    suffix = history.decode(complete, SID, pending.cursor)
+    assert [e.kind for e in suffix.events] == [
+        EventKind.TOOL_CALL,
+        EventKind.TOOL_CALL,
+        EventKind.TOOL_RESULT,
+        EventKind.TOOL_RESULT,
+    ]
+    with store.writer() as writer:
+        value = writer.checkpoint(
+            source, suffix.events, suffix.cursor, validated_from=pending.cursor
+        )
+    assert len(value.events) == 5 and suffix.cursor.record_count == 5
+    assert history.decode(complete, SID, suffix.cursor).events == ()
+
+
+def test_safe_prefix_propagates_through_multiple_crossing_pairs():
+    a, b, c = call("A"), call("B"), call("C")
+    value = history.decode(
+        fixture([planner(a), planner(b), planner(c), generic(a), generic(b)]), SID
+    )
+    assert value.cursor.record_count == 1 and len(value.events) == 1
+
+
+def test_safe_prefix_keeps_earlier_closed_pair_while_holding_later_crossing_pair():
+    a, b, c = call("A"), call("B"), call("C")
+    value = history.decode(
+        fixture([planner(a), generic(a), planner(b), planner(c), generic(b)]), SID
+    )
+    assert value.cursor.record_count == 3
+    assert [e.kind for e in value.events] == [
+        EventKind.MESSAGE,
+        EventKind.TOOL_CALL,
+        EventKind.TOOL_RESULT,
+    ]

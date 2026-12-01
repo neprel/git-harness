@@ -261,7 +261,7 @@ def _project_rows(rows, native_id, trajectory):
     A planner row and all its completed results form one checkpointable prefix.
     Native raw rows remain cursor authority; block identities keep multi-call rows distinct.
     """
-    pending, seen, projected = {}, set(), []
+    pending, seen, projected, completed = {}, set(), [], []
     payload_fields = {14: 19, 15: 20, 101: 114, 132: 140, 8: 14, 21: 28, 38: 47, 112: 127}
     for index, row in enumerate(rows):
         events, losses = [], Counter()
@@ -350,6 +350,7 @@ def _project_rows(rows, native_id, trajectory):
         if planned is not None:
             if not _same_call(planned[1], call):
                 raise HistoryConflict("Antigravity completed tool differs from its call")
+            completed.append((planned[0], index))
             block = None
         elif call.call_id in seen:
             raise HistoryConflict("Antigravity tool result identity is repeated")
@@ -368,6 +369,11 @@ def _project_rows(rows, native_id, trajectory):
             _event(trajectory, native_id, index, EventKind.TOOL_RESULT, content, Role.TOOL, block)
         )
     end = min((index for index, _ in pending.values()), default=len(rows))
+    # A resolved call can also cross this cut. Descending starts propagate any
+    # earlier cut through all enclosing/interleaved pairs without splitting one.
+    for start, finish in sorted(completed, reverse=True):
+        if start < end <= finish:
+            end = start
     return projected, end
 
 

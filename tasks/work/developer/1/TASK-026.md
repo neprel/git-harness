@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT linked-tool D1 crossing-prefix corrected — developer/1
+
+Reviewer69201477: old2151 minpendingcut can strand resolvedcallA acrosspendingB.
+Nowresolvedspans descendingstart propagatecut toearliestcrossingcall; 3actualCore/
+completion-suffix/cascading/earlierclosed regressions,152focused+Ruff PASS.
+Initial3076Mac/Linux+109package Native0 QA preserved/NOTsourceacceptance; oldwheel
+4e2104f6 mustnot beused forNative. NewfullQA/build+originalre-review next.
+No actualNative tools yet/images-compact/full026 pending; no-workerStopheldowner.
+
 ## CURRENT linked-tool codec source implemented — developer/1
 
 history.py adaptsMIT+current1.5.20 proof: explicitlinkedID/JSON/results/error7,
