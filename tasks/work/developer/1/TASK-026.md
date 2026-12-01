@@ -4168,3 +4168,15 @@ reviewer/1:40224920 privateexec barrier independently source-qualified; exact
 testedhelper+5cases/533committedinputs/4c8e2337manifest verified.5PASS2.71s,
 originalPIDbirth+positiveexe/cwd beforeowner/input. Actualboundcase pending;
 no Nativeexecution/productedit/full026 acceptance by reviewer.
+
+### Owner decision pending only for direct launch with no workers — manager/1
+
+Direct Native with existing workers now has a successful original-owner exit
+checkpoint/cleanup observation; independent review pending. For direct Native
+with NO workers, the literal exit checkpoint lacks a verified native event.
+Owner was asked whether completed-turn checkpoints (history enabled) are
+acceptable in that mode, preserving actual-exit sync for owned run/workers and
+adding no observer process. No-worker Stop checkpoint implementation/spec
+clarification must wait for the answer; Stop must never stop live workers or
+mean End. This does not block tools/images/compaction, public resume, identity,
+approval/fallback or other approved work. No additional change artifact.
