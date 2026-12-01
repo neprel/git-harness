@@ -345,3 +345,15 @@ Only replaces paired-Up batch with observed existing Continue->Future->This stat
 Enter only This, no resend/implicit future consent/unknownmenu acceptance.
 119focusedPASS0.53s/Ruffformat2. Original minimal correction/result review next;
 no further Native/unchanged retry, product/pin/wheel/image unchanged.
+
+
+### Independent MCP transition source review — reviewer/1
+
+Qualified79fdd02d PASS119independentcontrols1.00s/Ruffformat2. Existing three
+labels/observed Continue->Future->This/oneUppertransition/onlyThisEnter verified;
+no unknown/future confirmation or same-screen resend. [Review and log](../../../../probes/TASK-015/native-cycle-mcp-transition.md).
+Prior r3 nine raw/full2584533audit/65.416529s/exportremove0/actualabsence verified;
+initialCodex2/prefix-noop/normal0-ownergone retained. Claude knownMCPstarting/
+no confirmation/HTTP0/forcedcleanup; actualselectedoption and causeunproved.
+389exactdbbaaf78/111runtimewheelimagebudgetsunchanged. Samefinitecorrectedcase
+ready coordinated underexistingchecks; no completedClaude/cycle/full015/Native0.

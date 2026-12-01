@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK01579fdd02d MCPtransition sourcePASS119controls1.00s/Ruffformat2.
+Known3labels/oneUpthenobserveFuture/oneUpthenThis-onlyEnter/no resendconfirmed.
+r3nine raw/full2584533audit/65.416529s/exportremove0/actualabsence verified; initial
+Codex2-prefix-noop-normal0-ownergone retained. ClaudeMCPstarting/no confirm/HTTP0/
+forcedcleanup; actualselectedoption/keycauseUNPROVED, metadataoraclenotreached.
+389exactdbbaaf78/runtimewheelimagebudgetunchanged. ExistingMCPfindings/task/log.
+Samefinitecorrectedcase readycoordinated/no actualresult/full015/reviewerNative0.
+
 CURRENT TASK0150b91c9e9 ClaudeprivateNative-oracle sourcePASS135controls1.19s/
 Ruffformat2. ExactcurrentownedSIDlive/helper+pinmetadata/beforeafter guards; no
 publicUNKNOWNidle claim. Knownemptycomposer+actualcursor/consent required. Prior

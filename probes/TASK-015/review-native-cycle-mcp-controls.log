@@ -1,0 +1,19 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task015-review-79fdd02d/works
+      Built git-harness @ file:///private/tmp/task015-review-79fdd02d/works
+Installed 15 packages in 48ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task015-review-79fdd02d/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 119 items
+
+tests/unit/test_cycle_protocol.py .....................................  [ 31%]
+tests/unit/test_cycle_controller.py ................                     [ 44%]
+tests/unit/test_claude_metadata.py ..................................... [ 75%]
+                                                                         [ 75%]
+tests/unit/test_claude_composer.py .............................         [100%]
+
+============================= 119 passed in 1.00s ==============================
