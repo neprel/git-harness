@@ -1,3 +1,29 @@
+## CURRENT minimal registered Native case PASS; prior failure cause unproved — developer/1
+
+Source0ee2e9be acceptedf24f8a23; exact359-input manifest696ddaca/wheela16c6192/111.
+[Actual result](current-suite-status-pipeline-result/driver.json): two ordinary
+Native processes/four fixed Main/two known title requests/no rejection. Nested
+history disabled before explicitsync2, then next natural turn AUTO4 BEFOREmanualsync;
+repeat no-op and actualNativeEOF0. Regular ACTUALFIRST full original-owner receipt
+BEFORE second natural turn; explicitsync2 then AUTO4 BEFOREmanualsync, repeat no-op,
+actualNativeEOF0. Both new assistant replies verified from coherent Native history.
+Original generated Stop unwrapped; only original status stderr destination changed.
+Full493106-byte audit passes; installed111/current-runtime unchanged, exportremove0,
+7aa76b698cedfb145db21ac7fa69cb2bd4d3ae5d2da756baf05d8fdcb5f11eba absence verified,
+23.448747s. Driver acceptanceFalse is its static default; pytest/controller/capsule
+exit0 and resultpassed are actual observations, independent acceptance pending.
+
+Prior registered Native4/Core2/pending341/neweridle350 failure is preserved and its
+specific cause remains UNPROVED. This case did not reproduce it. Success cleanup
+sets actorNone, so existing failure-only diagnostic exporter did not retain status
+facts; no stage/class/deadline outcome is claimed for this successful case. There
+was NO budget increase or speculative functional fix. This proves a bounded
+positive completed-turn case, not unconditional durability or a cause-based closure
+of the prior failure. Initial unpaired-Stop/no-backfill window remains explicitly
+allowed/documented separately. No unchanged triggers/import/from/busy replay,
+wholeTASK026/capability promotion, route/hosted claim or new execution gate.
+Original reviewer must assess this actual result alongside preserved failures.
+
 ## CURRENT registered regular checkpoint failure; bounded status diagnostics — developer/1
 
 Latest [registered case](current-suite-registered-four-main-result/driver.json)

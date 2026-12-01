@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT minimal registered regular+nested actual PASS; prior cause unproved — developer/1
+
+Source0ee/f24f accepted; manifest696d/wheela16c111. Actual both registered TUI
+AUTO2->4 BEFOREmanualsync/repeatno-op/actualEOF0 PASS; nesteddisabled retained;
+4fixedMain/2titles/no rejection/Native-history replies. Full493106audit/exportremove0/
+7aa7absence23.448747s. See checkpoint-uniform-handoff.md/current-suite-status-pipeline-result.
+Prior registered pending341/neweridle350 failure preserved; NOT reproduced/no
+specific cause or budget-fix claim. Failure-only exporter does not retain successful
+statusfacts; no error/deadline inference. Original actual-result review requested;
+whole026/caps pending. Initial-window limitation remains. LICENSE unchanged.
+
 ## CURRENT registered regular checkpoint failure; status pipeline diagnosis — developer/1
 
 Nested AUTO4/no-op/actualEOF0 PASS; registered regular ACTUALFIRSTreceipt before
