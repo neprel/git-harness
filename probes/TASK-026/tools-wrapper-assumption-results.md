@@ -33,3 +33,26 @@ Fresh562input manifest e37ff1021f3542c47cdc8632a297302689060cb197ed7dde81485bca8
 new tools-wrapper-native-result, same3TUI/Main1/45-60-85 under9b39973a. Purpose is
 actual new-turn/suffix/resume completion with corrected private gate, not another
 field trial or uncertain send retry. ProductfullQA/sourceacceptances unchanged.
+
+
+## Independent restored-text qualification — reviewer/1, 2026-12-01
+
+b5e8351e evidence verified:16raw exact committed bytes/SHA values, all561 source
+inputs0e0a8815, full286138B network audit/completion and actualcontainerabsence
+10.938016s. RawwholeFAIL remains unchanged. Exactcallname/Unicodeargs and logical
+order plus response.error string/originalTOOL_OUTPUTonce are explicit diagnostic
+facts. Independent offline recovery reproduces JSON exactly:16203 bounded
+literal candidates, unique SHA/56B match `Encountered error in tool execution:
+TASK026_TOOL_RESULT`. No Native execution. This establishes restored original
+error text within this request; no completed response/suffix/savedresume follows.
+
+Corrected private oracle accepted: exact committed fixture/tests independently
+run15PASS4.18s. Original error text exactly once across response, error string
+key, call/name/arguments/order and global marker counts stay mandatory. Wrapper
+variation alone is allowed; missing/nonerror/duplicate/altered/order/name/args
+negative controls refuse. Named diagnostic counters and bounded known-secret
+redaction inspected. No product change required or inferred. The former exact
+step-wrapper assumption is explicitly superseded by approved portable semantics.
+Original earlier missing-marker failures remain real and unchanged. Actual new-
+turn/suffix/savedresume proof remains pending with executor, no addedgate/replay.
+[Independent evidence](review-tools-wrapper-assumption.json), reviewerNative0.

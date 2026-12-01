@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestwrappercorrectionb5e8351e qualified:16raw561inputs286138audit/absence
+10.938016s. tools-wrapper-assumption-results.md+review-tools-wrapper-assumption.json.
+Originalerroronce/exactcallname-Unicodeargs/order/errorstr acceptednarrow;16203
+literalcandidates uniquehash56Btool-executionwrapper recovery reproduced.15oracle
+controlsPASS4.18s/exactcommittedfixture:wrappervariation allowed, content/error/
+link/order required. No productchange/Native0; priorFAILs unchanged. Actualfresh
+continuation/suffix/savedresume pendingdeveloper9b39973a/no addedgate.
+
 LatestshortQA0e0a8815 verified512inputs/1ba99manifest/exact109package/artifactSHAs/
 3079MacLinux/29dist/QAabsence. Manager28482da0 removes exactNativewrapper oracle
 assumption assemanticgate: originaltextonce+error/linkage/order authoritative.
