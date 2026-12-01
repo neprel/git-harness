@@ -1,6 +1,17 @@
 # developer/1 handoff
 
-## CURRENT TASK-015 r8 all five turns verified; final close diagnostic source ready
+## CURRENT TASK-015 first close diagnostic finds wrapped-title fixture mismatch
+
+ONE finalCodex/prior10/oneMain observed checkpoint12 then known title refused at
+State.admit144 lenmessages1: actual roles developer/developer/user/user; exacttitle
+schema/model/lastUserPrefixU5/thread_title/differentroot. Close typed only, noEnter.
+Observed/forced,168400audit/6.935798s/exportremove0/absence. No productfault orquit
+cause; originalr8unknownDTO not retrodecoded. Correct ONLY fixture finaluser
+recognition like accepted Codex oracle, coherent metadata/exactpayload/schema/oneaux
+retained.68controlsPASS; corrected-title Native0, originalsource review next then
+ONE targeted close, nofullcycle. Fullportable3285PASS105.59s89.85%. See findings.
+
+## Previous checkpoint: r8 all five turns verified; diagnostic source ready
 
 r8 allfive actual Core switches/context/newturn/owning suffix/canonical12/prefix/noop
 PASS. Firstfive views normal0/owners gone; finalCodex checkpointed12 then rejected

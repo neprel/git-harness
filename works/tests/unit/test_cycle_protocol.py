@@ -184,6 +184,48 @@ def test_unknown_gemini_auxiliary_bytes_cannot_consume_main_or_aux_budget():
     assert not state.main[4] and not state.aux[4]
 
 
+def test_codex_known_wrapped_title_keeps_exact_last_user_identity_and_ceiling():
+    value, protocol = body(5)
+    metadata = value["client_metadata"]
+    metadata["thread_id"] = metadata["session_id"] = "title-thread"
+    turn = json.loads(metadata["x-codex-turn-metadata"])
+    turn.update(thread_id="title-thread", session_id="title-thread", thread_source="thread_title")
+    metadata["x-codex-turn-metadata"] = json.dumps(turn)
+    value["text"] = p.TITLE_FORMAT
+    value["input"] = [
+        {"role": "developer", "content": "native wrapper modeled; never main context"},
+        {"role": "developer", "content": "native wrapper modeled"},
+        {"role": "user", "content": "native environment modeled"},
+        {
+            "type": "message",
+            "role": "user",
+            "content": [{"type": "input_text", "text": p.TITLE_PREFIX + p.USERS[5]}],
+        },
+    ]
+    state = state_for(5)
+    assert state.admit(value, protocol) == p.TITLE_REPLY
+    assert state.main[5] == 0 and state.aux[5] == 1
+    with pytest.raises(ValueError, match="ceiling"):
+        state.admit(value, protocol)
+    for change in ("payload", "type", "schema", "root", "source", "last_user"):
+        altered = copy.deepcopy(value)
+        if change == "payload":
+            altered["input"][-1]["content"][0]["text"] += "/quit"
+        elif change == "type":
+            altered["input"][-1]["content"][0]["type"] = "output_text"
+        elif change == "schema":
+            altered["text"] = {}
+        elif change == "root":
+            altered["client_metadata"]["session_id"] = "current"
+        elif change == "source":
+            turn["thread_source"] = "other"
+            altered["client_metadata"]["x-codex-turn-metadata"] = json.dumps(turn)
+        else:
+            altered["input"].append({"role": "user", "content": "/quit"})
+        with pytest.raises(ValueError):
+            state_for(5).admit(altered, protocol)
+
+
 @pytest.mark.parametrize("phase", [1, 2, 3, 4, 5])
 def test_loopback_envelope_returns_fixed_reply_and_refuses_duplicate(phase):
     from tests.native.cycle_provider import provider

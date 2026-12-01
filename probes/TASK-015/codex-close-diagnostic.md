@@ -125,3 +125,42 @@ ONE manager-authorized final-Codex diagnostic ready for coordination under
 existing isolation/audit/export/cleanup/finite limits. No new pair/broad replay/
 gate or actual diagnostic/full TASK-015/hosted/release acceptance. All earlier
 failures and original-owner/registration/serializer qualifications preserved.
+
+## First targeted observation (actual; cause classified)
+
+[Driver](native-codex-close-observation/driver.json), controller and audit report
+under its task015-evidence. One finalCodex/prior10 fixture/oneMain completed and
+checkpointed12. Known title request then rejected at State.admit line144:
+model/schema exact, thread_source thread_title, different root, last user exactly
+TITLE_PREFIX+USERS5, roles developer/developer/user/user. No quit/combined input
+match. Close typed /quit but no echo/Enter was reached before strict rejection.
+This demonstrates the cycle's len(messages)==1 title guard rejected the normal
+wrapper-bearing title DTO, not an extra Main or demonstrated operator sequencing
+fault. Existing accepted Codex protocol recognizes the last user title with the
+same metadata/schema; no len(all inputs)==1 rule. Root/title metadata checks
+passed before the rejected payload guard. No raw wrapper/body/auth exported.
+
+Observation only, final close still unverified; forced cleanup. Main only phase5=1,
+aux0/rejection1/GET0. Audit168400bytes/runtimeunchanged,6.935798s/exportremove0/actual
+absence. No extra TUI or fullcycle replay. Original r8 cause is now consistent with
+this observed fixture mismatch but its unknown request is not retroactively decoded.
+Next correction is fixture-only recognition of this verified title's final user
+message, retaining current title identity/schema/payload/oneaux cap and exact Main
+context checks. No product/authority/quota change. Original source review before
+one corrected targeted close verification.
+
+Full portable [regression](codex-close-diagnostic-portable.log):3285PASS105.59s/
+89.85%,17Native deselected/51existingwarnings. No skip or Native call.
+
+## Fixture correction ready for original source review
+
+Only cycle_protocol.py title branch changed: select final user as in the accepted
+Codex title classifier, retaining exact message/input_text/prefix+U5, title schema,
+model, different title root and coherent metadata. Oneaux ceiling, full exact
+Main context and all transports/quotas/product source remain unchanged. No
+arbitrary prompt or unknown auxiliary is accepted. Synthetic wrappers are modeled,
+not exported Native body. New regression accepts wrapper-bearing known title,
+rejects duplicate/payload+quit/wrong blocktype/schema/root/source/lateruser.
+[Controls](codex-title-wrapper-controls.log):68PASS/Ruffformat2.
+Frozen391manifest 742394298045017ccf1802afc9ce199944e318c6856a62882f1cd73bd8e98667, unchanged wheelcebabde4/image50eda.
+No corrected-title Native execution yet.

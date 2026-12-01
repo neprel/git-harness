@@ -28,9 +28,11 @@ Responses request was refused during close; final normal exit unverified.
 Whole run FAILED/forced cleanup; audit/export/remove0/actualabsence retained.
 No title/operator cause is established. [r8 and narrow final-Codex diagnostic](../../../../probes/TASK-015/codex-close-diagnostic.md).
 Manager authorizes targeted prior10/oneMain observation, no five-switch replay.
-67focusedPASS/Ruffformat;391inputs frozen82495ed9; unchanged wheelcebabde4.
-Original source assessment precedes that single diagnostic. No diagnostic Native
-invocation yet. Whole015 and TASK-018 hosted/release remain OPEN.
+First targeted observation identifies known wrapped title refused by single-input
+fixture guard; close still unverified/forced. Fixture now selects exact final user
+with unchanged identity/schema/oneaux/Main guards.68focusedPASS; current391 frozen;
+unchanged wheelcebabde4. Original correction source assessment precedes one targeted
+close verification. Full portable3285PASS/89.85%. Whole015 and TASK-018 hosted/release remain OPEN.
 
 ## Objective
 

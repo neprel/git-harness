@@ -137,9 +137,15 @@ class State:
             title = False
             if name == "codex" and body.get("text") == TITLE_FORMAT:
                 self._codex_identity(body, title=True)
+                # The verified pin wraps title input in developer/environment
+                # messages. Like the accepted Codex oracle, recognize its final
+                # user message, not the total number of native wrappers.
+                users = [message for message in messages if message.get("role") == "user"]
                 if (
-                    len(messages) != 1
-                    or text(messages[0]["content"]) != TITLE_PREFIX + USERS[phase]
+                    not users
+                    or users[-1].get("type") != "message"
+                    or users[-1].get("content")
+                    != [{"type": "input_text", "text": TITLE_PREFIX + USERS[phase]}]
                 ):
                     raise ValueError("unexpected Codex title payload")
                 title = True

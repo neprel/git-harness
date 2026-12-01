@@ -1,0 +1,10 @@
+$ uv run --locked ruff check tests/native/cycle_protocol.py tests/unit/test_cycle_protocol.py
+All checks passed!
+
+$ uv run --locked ruff format --check tests/native/cycle_protocol.py tests/unit/test_cycle_protocol.py
+2 files already formatted
+
+$ uv run --locked pytest --no-cov -q tests/unit/test_cycle_controller.py tests/unit/test_cycle_protocol.py
+....................................................................     [100%]
+68 passed in 5.06s
+
