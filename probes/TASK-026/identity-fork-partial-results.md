@@ -30,3 +30,41 @@ learn behavior, not impose empty ID. Do not relabel missing facts as verificatio
 or repeat unchanged case. Source correction only next, then linked-tool history
 priority per manager. No new Native/model run during qualification or next code
 read. Continue9b39973a; whole026/directEnd/clear/resume/018 remain open.
+
+
+## Independent fork facts and whole failure review — reviewer/1
+
+Exact2ba1bef9/sourcee8acaa38/product9b52b349: all540 immutable input hashes match
+manifest3c90053e471ab1fa56dc05206110a981e90f1292d63ca019a43720715d049b8f and
+frozen driver inputs. All8 raw files equal committed bytes/ledger hashes; ledger
+SHA2564bdb4f94d08e9f8c0b7b5a6cb67043d41363eefb9bc39f49422d0447ecca2adb.
+Full2493562-byte audit/completion/export0/remove0/owned container independently
+absent/48.903927s. Whole/controller/driver FAIL1 and forced cleanup preserved.
+
+Inspected exact private completion helper: allowlisted command, original birth,
+unique literal/cursor/paste, exact public Complete/cancel footer and all other
+modal exclusions; at most one Tab, fresh ordinary exact readback then separate
+Enter. No menu Enter or product safe-terminal attestation. Current private oracle
+regressions13PASS0.11s include real I/O, inherited refusal, completion/modal
+negatives and observer-only helper. That does not add actual clear evidence.
+
+Independently compared retained original/fork views: same process73/birth
+1796084370.6/cwd/HOME/target; ID e6d567cf-6b68-4458-ad38-7beba981f0ee changes to
+d9f03270-57f6-44c8-92ef-dd917dd13bef with new generation. Old probe/check unknown5,
+safe_queue=false/safe_terminal=false, message5 refused and unchanged old descriptor
+are source-bound positive facts. MAIN1/API0/no workers. Accept this narrow actual
+fork identity change/conservative old-target refusal; no new-ID adoption/delivery,
+new branch history or general switching claim. View/descriptor/probe facts remain
+controller observations; raw Native DB/terminal not retained.
+
+Both fork/clear command states show verified Enter. Clear's resulting latest view
+is absent, so empty/same/new ID, generation, no-op or defect cannot be inferred.
+It was also tested after fork had already invalidated the old registration; that
+is not an independent proof of withdrawing a currently adopted clear target.
+Observer correction3b6e806c saves latest values, but its success predicate still
+requires both ID and generation change. Approved R1 asks to learn which events
+change identity: unchanged-ID behavior must be reported separately, not assumed
+a product failure. No actual clear/full lifecycle acceptance yet. Preserve all
+three failed cases; no unchanged replay or new Native run by reviewer. Continue
+bounded source correction then approved priorities under9b39973a, Native0/no extra
+permission gate/fullTASK026 and TASK018 remain open.

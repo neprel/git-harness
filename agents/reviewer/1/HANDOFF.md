@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest identitysequence387e6714/520ed110/2ba1bef9 qualified together in reportfiles:
+each540inputs/8raw/full172316/2610843/2493562audit/absence. Firstbeforewritefailure,
+secondcompletion-noEnter, thirdactualfork newSID+gen same73/birth with oldtarget
+unknown5/refused5/queue-terminalfalse/unchangeddescriptor acceptednarrow. WholeFAILs
+preserved/clear latestview absent/new-IDadoption unproved.13private testsPASS/Native0.
+Observer3b6e806c nowretainslatest butstillrequiresID+genchange; recordunchangedID
+truthfully, priorfork targetalreadyunknown so no independent adopted-clearproof.
+No newNative now/unchangedreplay. ManagerauthorizedexistingworkerWAKE healthcheck+
+postOWNleaseclose guardedSYNC-only (notstop_workers), positiveoriginaldeath;
+developerWIP productfiles untouched/unreviewed untilsubmission. Source tools
+schema proof pending implementation. Remainingfull026/clear/resume/018 open.
+
 Latest successful optionalpublicforeground5672bcda/sourcece57d9a4 accepted narrow:
 foreground-native-default-results.md/review-foreground-native-default.json.
 527inputs/9rawledgerd74c3d58/full208898audit/all0/nonforced/absence15.040279s.

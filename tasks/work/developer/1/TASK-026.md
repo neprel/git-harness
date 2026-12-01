@@ -4062,3 +4062,17 @@ death on their existing bounded wakeups. This avoids self/sibling stop cycles.
 Immutable startup capture, expected-owner/source, positive-death-only and
 changed/unknown refusal remain. Coordinate exact sync/cleanup order in source
 review; no new public method/process is needed.
+
+
+### Identity failure sequence and actual fork qualified — reviewer/1
+
+387e6714/520ed110/2ba1bef9 reports independentlyqualified: each540immutableinputs/
+8rawhashes/full172316/2610843/2493562audits+completion/absence;7.391734/48.777308/
+48.903927s. FirstbaseView rejects beforewrite; secondpastes/failscompletionguard
+beforeEnter; thirdactualfork changesSID/generation samePIDbirth, oldcheckunknown5/
+message5refused/queue-terminalfalse/descriptorunchanged acceptednarrowly. Allraw
+FAILs preserved/no productfailure or new-IDadoption claim. Clear submitted but
+latestview absent/no outcome; priorfork already invalidated oldtarget. Current
+private13testsPASS/Native0; observerfixstillrequiresID+genchange so unchangedID
+mustbeobservedtruthfullyunderR1. No newNative planned/replay/whole026/clear/resume/
+018 acceptance. PeerworkerWIP preserved;9b39973a/no newapprovalgate.

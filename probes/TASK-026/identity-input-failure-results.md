@@ -17,3 +17,16 @@ empty/readback/modal/paste/cursor/originalPID guards, with separate verified Ent
 and partial-write refusal/no retry. Add actual base-View refusal reproduction and
 real-I/O command-byte test, not only permissive fake writer. Fresh source-bound
 corrected output under9b39973a after Native0 prep; no uncertain delivery resend.
+
+
+## Independent qualification — reviewer/1
+
+Exact387e6714/source41ca1567: all540 immutable input hashes and8 raw committed
+files verify; ledger SHA25657e75a60962d21f1efe91e4ed086744b89b068f97c3049505728b595496422e5.
+Full172316-byte audit/completion/export0/remove0/owned container independently
+absent/7.391734s. Whole FAIL1/forced cleanup preserved. Saved error stack matches
+identity_oracle16 -> baseView195 before os.write; no command identity outcome.
+Independent7 real pipe/baseView refusal/partial-write/guard checks passed0.12s for
+initial correction. No product failure, Native exit or fallback proof follows.
+ReviewerNative0. Later completion/fork cases are separately qualified below in
+their own reports; no original bytes changed or original case replayed by review.

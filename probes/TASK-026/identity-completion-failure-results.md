@@ -22,3 +22,17 @@ fresh ordinary composer/exact text/cursor/paste/PID readback before separate
 Enter. It must not relax modal/approval guards or treat arbitrary completion
 menus as safe. Add no speculative keyboard exploration. No unchanged replay,
 uncertain send retry or direct End/whole-task/capability claim.9b39973a applies.
+
+
+## Independent qualification — reviewer/1
+
+Exact520ed110/source4ef6cd65: all540 immutable input hashes and8 raw committed
+files verify; ledger SHA25644882c5e46c4256b2a9c352462352f437c87895807782510e78f30edc75582f4.
+Full2610843-byte audit/completion/export0/remove0/owned container independently
+absent/48.777308s. Raw FAIL1/forced result unchanged. Actual /fork pasted=True,
+no submitted/exact-readback hash/identity result. Saved frame contains public
+completion and esc-to-cancel hints; selection/current command cursor unretained.
+Independent controlled readback passes without hints and refuses with this
+completion/cancel hint. No selected item, Enter, fork, clear or product failure
+is inferred. Subsequent exact own-command Tab completion is a private test-only
+correction, not relaxation of product modal/terminal fallback guards. Native0.
