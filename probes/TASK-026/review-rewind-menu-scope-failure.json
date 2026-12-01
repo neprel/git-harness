@@ -1,0 +1,28 @@
+{
+  "source": "4064414c59a14bf63b107d65e542c1e0425659aa",
+  "inputs": 656,
+  "manifest": "3c165aa369405708aa4d3c7eaf9535190084f8a178d9601833c45f456f1638b5",
+  "raw_hashes": {
+    "hook-SessionStart-125.json": "b21ed0ffa1827213cdb47610ff1e3b919ea9220c15888ff0ed6e5618b274c3f7",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capsule.json": "d663788eb1c239b5002d6e80064b474523d7c9017c766898eed929f5e3557194",
+    "hook-Stop-135.json": "81f469aad67c0e29116d3fadf6ab28707d7952c6eeea9737758560ccfeb81535",
+    "terms.json": "c3c9d2cb93a19daec80ab7ee4766117b4e99fe8ec73e6d65d016b62e8b379689",
+    "driver.json": "f957ad8f60fcf42bf841c4e8d313159206a97725c9f4388c0a3baa7cc9306132",
+    "network.trace": "407b0856a51a490973950921109902ffa67aefdb8b5f7edf71454ac4110889c2"
+  },
+  "trace_bytes": 2547262,
+  "elapsed_seconds": 49.453859,
+  "container_absent": true,
+  "reviewer_native_executions": 0,
+  "menu_open_only": true,
+  "whole_frame_duplicate_refusal_verified": true,
+  "raw_row_positions_exported": false,
+  "rewind_action_observed": false,
+  "post_rewind_identity_accepted": false,
+  "normal_exit_verified": false,
+  "full_task_accepted": false,
+  "preparation_native_executions": 0,
+  "preparation_container_absence_verified": true
+}

@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestrewind6f2644ca/4064414c failurequalified: rewind-menu-scope-failure.md+
+reviewJSON.8raw656inputs/exact3c16/full2547262audit/absence49.453859s/FAIL1forced-9.
+PreparationNative0/actualabsence. Exactslashreadback/Enter opensmenu;wholeframe
+count2 rejects so NOmenuEnter/action. SameID/genMENUOPENonly/no postrewindchecks/
+history/normalEOF/rowpositionproof. PrivatecorrectionWIP notaccepted/product521
+unchanged/no productdefect/full026claim/reviewerNative0. Originalrawpreserved.
+
 LatestexactIDswitchdfa22794 sourceb349 componentaccepted: switch-native-results.md+
 review-switch-native.json.8raw645inputs/exact589a/full335233audit/absence13.152537s.
 3checksPASS0.05s+1Linuxskip/recordedLinux4Native0/prepabsence. SameNative73origin,

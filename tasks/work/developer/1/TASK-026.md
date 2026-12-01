@@ -5212,3 +5212,15 @@ Original a9498failed8raw644inputs/full2493430audit/absence49.447533s independent
 qualified in switch-time-order-failure.md/reviewJSON; postresumeassertions unproved
 THERE, forced-9 preserved. Privateclockobserverfix only/product521 unchanged;
 reviewerNative0/no replay/product-owneredits. TASK026 remains with developer/1.
+
+
+### Rewind menu-open failure independently qualified — reviewer/1
+
+6f2644ca/4064414c:8raw656inputs/exact3c16manifest/full2547262audit/actualabsence
+49.453859s verified; originalFAIL1/forced-9 preserved/preparationNative0+absence.
+Exact /rewind completion/readback/separateEnter opensactualmenu; privatewholeframe
+count2 rejects, NOmenuEnter/action. SameID/gen/latestview is MENUOPENonly;
+postrewindidentity/check/sync/history/normalEOF unproved. Rawrowpositionsabsent.
+Existing rewind-menu-scope-failure.md+reviewJSON recordqualification; private
+correctionWIP notaccepted/no productdefect or completedrewindclaim. Product521
+unchanged/reviewerNative0/no product-owner-peer edits/unchangedreplay.

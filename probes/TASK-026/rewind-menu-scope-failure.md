@@ -35,3 +35,23 @@ hypothetical display-removal condition. All product guards unchanged; one change
 meaningful case may reach previously unobserved action checks. No unchanged replay
 or repeated accepted identity components. Original independent review requested;
 fullTASK026/actualcompactionidentity/End/caps remain separate.
+
+## Independent evidence qualification — reviewer/1
+
+All eight raw files match6f2644ca; all656 frozen inputs match4064414c and exact
+3c165aa3 manifest. Complete2547262-byte trace passes network audit; original
+controller/driver1/forced-9, export/remove0 and actual container absence verify
+at49.453859s. Native0 preparation/removal records and actual preparation-container
+absence checked. Original command source requires exact readback then separate
+Enter; recorded menu header/hint/two seed rows explain its whole-frame duplicate
+refusal. No menu Enter is recorded, and source does not send one after refusal.
+
+Latest view matches original ID/generation/origin while menu is open. This cannot
+establish rewind identity, mutation, history preservation, post-action readiness
+or normal EOF. Raw row positions are absent; assigning each seed row to a screen
+region remains an interpretation. Do not promote this failed case to completed
+rewind or product defect. A private menu-region correction can target the actual
+observed boundary; no product guard change or repeated accepted identity proof is
+required. Correction WIP is not accepted by this assessment. All product source
+remains521f213a; reviewer Native executions0. Previous findings/raw stay intact.
+[Independent evidence](review-rewind-menu-scope-failure.json).
