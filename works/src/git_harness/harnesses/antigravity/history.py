@@ -22,6 +22,7 @@ from uuid import UUID
 
 from ...errors import GitHarnessError
 from ...history import (
+    CompactionContent,
     EventKind,
     HistoryConflict,
     Image,
@@ -39,9 +40,9 @@ from ...history import (
 from .wire import bytes_field, fields, integer_field, one, text_field
 
 VERSION = "1.5.20"
-# v1/v2 had external/system text defects; v3 omitted tools and v4 omitted images.
+# v1/v2 had external/system text defects; v3 omitted tools, v4 images, v5 summaries.
 # Reject older projections rather than silently skip newly supported content.
-FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v5"
+FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v6"
 MAX_DATABASE = 256 * 1024 * 1024
 MAX_STEPS = 100_000
 
@@ -324,7 +325,7 @@ def _project_rows(rows, native_id, trajectory):
     Native raw rows remain cursor authority; block identities keep multi-call rows distinct.
     """
     pending, seen, projected, completed = {}, set(), [], []
-    payload_fields = {14: 19, 15: 20, 101: 114, 132: 140, 8: 14, 21: 28, 38: 47, 112: 127}
+    payload_fields = {14: 19, 15: 20, 23: 30, 101: 114, 132: 140, 8: 14, 21: 28, 38: 47, 112: 127}
     for index, row in enumerate(rows):
         events, losses = [], Counter()
         projected.append((events, losses))
@@ -336,6 +337,30 @@ def _project_rows(rows, native_id, trajectory):
         if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
         payload = fields(one(outer, payload_fields[row[1]], 2))
+        if row[1] == 23:
+            if row[2] != 3:
+                losses["antigravity.unsuccessful_compaction"] += 1
+                continue
+            summary = one(payload, 5, 2, required=False)
+            losses["antigravity.omitted_compaction_fields"] += sum(n != 5 for n, _, _ in payload)
+            if summary is None:
+                losses["antigravity.compaction_without_session_summary"] += 1
+            else:
+                try:
+                    summary = summary.decode("utf-8")
+                except UnicodeError as error:
+                    raise HistoryConflict("Antigravity compaction summary is invalid") from error
+                events.append(
+                    _event(
+                        trajectory,
+                        native_id,
+                        index,
+                        EventKind.COMPACTION,
+                        CompactionContent(summary),
+                        None,
+                    )
+                )
+            continue
         if row[1] in (14, 15, 101):
             image_formats = (
                 {5: True, 9: False} if row[1] == 14 else {20: False} if row[1] == 15 else {}
@@ -555,6 +580,7 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
     except (ValueError, TypeError, AttributeError, OverflowError) as error:
         raise HistoryConflict("Antigravity candidate timestamp or workspace is invalid") from error
     rows, losses, pending, seen, native_ids = [], Counter(), {}, set(), set()
+    checkpoints = 0
 
     def append(step_type, payload_field, message, *, status=3, call=None, error=None):
         if len(rows) == MAX_STEPS:
@@ -599,12 +625,24 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
 
     for event in events:
         encode_event(event)
-        if event.kind not in (EventKind.MESSAGE, EventKind.TOOL_CALL, EventKind.TOOL_RESULT):
+        if event.kind not in (
+            EventKind.MESSAGE,
+            EventKind.TOOL_CALL,
+            EventKind.TOOL_RESULT,
+            EventKind.COMPACTION,
+        ):
             losses["antigravity.unsupported_event"] += 1
             continue
         if event.timestamp is not None:
             losses["antigravity.omitted_timestamp"] += 1
-        if event.kind == EventKind.MESSAGE:
+        if event.kind == EventKind.COMPACTION:
+            # Portable summaries carry no native cut/branch/index metadata.
+            # Preserve every earlier row; never infer a rewind or delete a prefix.
+            append(23, 30, integer_field(1, checkpoints) + text_field(5, event.content.summary))
+            checkpoints += 1
+            losses["antigravity.compaction_boundary_normalized"] += 1
+            losses["antigravity.compaction_role_normalized"] += event.role is not None
+        elif event.kind == EventKind.MESSAGE:
             if event.role == Role.USER:
                 append(
                     14,

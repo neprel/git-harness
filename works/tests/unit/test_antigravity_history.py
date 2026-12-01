@@ -267,7 +267,7 @@ def test_external_input_ambiguous_wrong_wire_or_invalid_utf8_is_conflict(system)
         history.decode(external_input(system), SID)
 
 
-@pytest.mark.parametrize("old_version", [1, 2, 3, 4])
+@pytest.mark.parametrize("old_version", [1, 2, 3, 4, 5])
 def test_external_input_append_cursor_and_old_omission_cursor_refusal(old_version):
     from dataclasses import replace
 

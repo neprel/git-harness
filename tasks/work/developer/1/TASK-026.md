@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT compatible checkpoint summary codec implemented — developer/1
+
+[Source](../../../../probes/TASK-026/compaction-findings.md): completedcheckpoint23/payload30/summary5 projects
+CompactionContent; newwriter onlypublicsummary+localordinal, explicitboundary/role
+normalization, no forgedcuts/privatecopy/priorrowsremoved. Missing/failedsummary
+counted, malformedrefused, completepairprefix applies. Cursorv6 rejectsoldv1-v5.
+124focusedinclrealCore summary+error-tools/images reuse/RuffformatPASS. Original
+source review/fullQA nextbeforeactualNative. Imagecomponent accepted833fe1f2;
+no full026/caps/directEndclaim, sourceonlysummary untilruntimeverified.
+
 ## CURRENT supported-image Native continuation complete, explicit assistant loss — developer/1
 
 [Result](../../../../probes/TASK-026/images-context-native-results.md):e42b9cfe/5e821699 currentNative/API0/Main1

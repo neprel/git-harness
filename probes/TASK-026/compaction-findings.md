@@ -35,9 +35,42 @@ Reproduce from works/:
 
 ```sh
 uv run --locked python ../probes/TASK-026/inspect_compaction_schema.py /tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity
-go run ../probes/TASK-026/inspect_planner_media.go /tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity '(CortexStepCheckpoint\)\.(GetSessionSummary|GetIncludedStepIndexStart|GetIncludedStepIndexEnd|GetCheckpointIndex)|DefaultSerializer\.(checkpointToMessage|formatContinuationSummary|resolvePrefix)|hooks\.(NextCheckpointIndex|LastCheckpointStepIndex|newContextSummaryHook.func1))'
+go run ../probes/TASK-026/inspect_planner_media.go /tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity '(CortexStepCheckpoint\)\.(GetSessionSummary|GetIncludedStepIndexStart|GetIncludedStepIndexEnd|GetCheckpointIndex)|DefaultSerializer\.(checkpointToMessage|resolvePrefix)|serializers\.formatContinuationSummary|hooks\.(NextCheckpointIndex|LastCheckpointStepIndex|newContextSummaryHook.func1))'
 /usr/bin/objdump --disassemble --start-address=0x7caa840 --stop-address=0x7caa900 /tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity
 ```
 
 These inspect artifact data only. No source claims from old upstream omission
 policy, no Native run, no new dependency or requirements change.
+
+## Compatible summary source implementation
+
+The owning codec now reads completedstatus3 checkpoint23/payload30/session_summary5
+as ordered CompactionContent with native row provenance. Unknown/other checkpoint
+fields are omitted with content-free counters, never flattened; missing summaries
+and failedstatus7 checkpoints have separate omission reasons. Invalid/duplicate
+summary encoding refuses. Existing complete-tool-pair prefix closure applies to
+summaries too, so a summary cannot advance a cursor past an unresolved call.
+
+New candidates write status3/type23/payload30 with only publicsummary5 and local
+checkpoint ordinal1. NextCheckpointIndex inspection proves the first ordinal0
+and last-completedordinal+1 convention. Portable events have no native branch/cut
+metadata: no original includedindices/ranges/private auxiliary state is invented
+or copied, and no prior native row is removed or changed. A content-free
+compaction_boundary_normalized counter records that transformation, plus optional
+assistant role normalization. The existing boundedUSERhistory admission remains;
+no artificial user/bootstrap/modelturn is added to support a summary-only file.
+
+Projection cursorv6 rejects v1-v5 because old readers omitted summaries. The
+owner's pre-release migration exclusion applies; no released-state migration is
+claimed. Candidate storage bytes for histories without summaries remain unchanged
+apart from cursor format metadata; prior component evidence remains tied to its
+original product/cursor version. New current Native acceptance is still required.
+
+Manual pinned-wire tests cover metadata isolation, summary/no-summary/failure,
+malformedUTF8/wire/duplicates, append/rewrite/oldcursor refusal, pendingtool closure,
+ordered writer/readback/localordinals/no forgedcuts. RealCore import/readback/reuse
+covers summaries together with linked errored tools and both with/without images.
+124 focused tests and wholeAntigravity source/test Ruff/format pass. Independent
+source review and full installed QA/build precede any fresh actualNative summary
+context/newturn/prefix case; no implementation or runtime support claim from an
+old-upstream omission or descriptor alone.

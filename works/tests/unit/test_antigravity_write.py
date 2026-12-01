@@ -400,11 +400,19 @@ def test_owner_bearing_read_requires_original_runtime_proof_before_receipt(desti
 
 
 @pytest.mark.parametrize("with_images", [False, True])
+@pytest.mark.parametrize("with_compaction", [False, True])
 def test_core_imports_linked_error_tool_projection_and_reuses_without_duplicate_native_history(
     destination,
     with_images,
+    with_compaction,
 ):
-    from git_harness.history import Image, SourceIdentity, ToolCallContent, ToolResultContent
+    from git_harness.history import (
+        CompactionContent,
+        Image,
+        SourceIdentity,
+        ToolCallContent,
+        ToolResultContent,
+    )
 
     request, profile, _ = destination
     source = HistoryHarness("source", profile.parent / "portable-source")
@@ -421,6 +429,16 @@ def test_core_imports_linked_error_tool_projection_and_reuses_without_duplicate_
     ]:
         provenance = Provenance("source", "original", index)
         values.append(PortableEvent(canonical_event_id(provenance), provenance, kind, content))
+    if with_compaction:
+        provenance = Provenance("source", "original", 4)
+        values.append(
+            PortableEvent(
+                canonical_event_id(provenance),
+                provenance,
+                EventKind.COMPACTION,
+                CompactionContent("public summary λ"),
+            )
+        )
     source.create("original", values)
     target = runtime.selected(request.launch_directory, request.environment)
     prior = source.read_history(
@@ -454,7 +472,13 @@ def test_core_imports_linked_error_tool_projection_and_reuses_without_duplicate_
     )
     read = storage.read(ReadHistoryRequest(native_session, 2))
     assert [e.content for e in read.events] == [e.content for e in before]
-    assert read.events[-1].content.is_error
+    assert read.events[3].content.is_error
+    if with_compaction:
+        assert read.events[-1].content == CompactionContent("public summary λ")
+        assert any(
+            v.reason == "antigravity.compaction_boundary_normalized" and v.count == 1
+            for v in result.projection_losses
+        )
     files = sorted((profile / "conversations").glob("*.db"))
     index = store.index_path.read_bytes()
     reused = synchronize(
