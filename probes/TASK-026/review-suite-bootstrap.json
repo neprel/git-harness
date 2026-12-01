@@ -1,0 +1,36 @@
+{
+  "source": "d1593b53ef3e3586d41ad1b5b9e747e2fa8c0d09",
+  "inputs": 358,
+  "manifest_sha256": "e053d6a535dd9b0008a7c8ecc1c23f47c934b5d8291482e795d510f712a95ebd",
+  "works_unchanged_since_f4ac81a2": true,
+  "reviewer_native_executions": 0,
+  "results": {
+    "current-suite-native-result": {
+      "raw_files": {
+        "driver.json": "89fe5f6365a16e5699e3267caae2bc5a7b210c6ff2fad44dc3a7b31cf8a569f2"
+      },
+      "native_attempts": 0,
+      "container_absent": true,
+      "elapsed_seconds": 1.92101,
+      "exit": 1,
+      "export_exit": 1,
+      "remove_exit": 0
+    },
+    "current-suite-preparation-r4": {
+      "raw_files": {
+        "pytest.stdout": "793172cea1a3c0ec9a4a66e92a7dcf526149750b8b093a927afc5027b01537bc",
+        "driver.json": "8e240865ff07fc719b5bf1d95e8fdfa71c3fff581e7adbc91e6a87d0b3f38a69",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native_attempts": 0,
+      "container_absent": true,
+      "elapsed_seconds": 4.081856,
+      "exit": 0,
+      "export_exit": 0,
+      "remove_exit": 0
+    }
+  },
+  "retained_executor_portable_log_passed": 3152,
+  "full_task_accepted": false,
+  "actual_native_durability_accepted": false
+}

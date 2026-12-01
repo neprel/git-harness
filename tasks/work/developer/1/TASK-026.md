@@ -5393,3 +5393,15 @@ persistnested4->6/regularprefix3->5 BEFOREexplicitlatersync. Existing reusable-
 suite-plan.md+reviewJSON recordfinite2TUIs/6fixedMain/currentproduct scope. Actual
 runtime durability/disabled/noop/normalEOF and fullportablepost-Pifix rerun still
 pending; no full026/cap/compaction-route-hosted claim or newexecutiongate/Native0review.
+
+
+### Bootstrap artifact correction accepted; no Native ran — reviewer/1
+
+d1593b53 all358inputs/exacte053manifest/worksbyteexactf4 verified. Originalchmod
+EPERM beforeprovision-pytest =>Nativeattempts0; missingexport1 preserved/remove0/
+actualabsence1.921010s. Explicitroot0/mode0700 singleartifacttar/--no-same-owner
+reusesknownloader; r4data-onlyactualinstalledpin provision0/13controls0.56s/
+installed111configureonly/imports/rawexact/exportremove0/actualabsence4.081856s.
+Existing current-suite-bootstrap-failure.md+reviewJSON recordcorrectionONLY;
+retainedexecutor3152portablePASS89.85% checked, no independentfullrerun. Native
+suiteactualproof stillpending/no replay-productreview/full026-capclaim/Native0review.

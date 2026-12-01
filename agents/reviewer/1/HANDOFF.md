@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestbootstrapd1593b53 acceptedONLYdriver correction: current-suite-bootstrap-
+failure+reviewJSON/all358/exacte053/worksbyteexactf4. FirstchmodEPERM beforeprovision/
+pytest=>Native0/missingexport1/absence1.921010s preserved. Root0-mode0700 single
+pinartifacttar/--no-same-owner; r4data-onlyinstalledpin/13PASS0.56/install111/import/
+configureonly/rawexact/absence4.081856s. Executor3152fullPASS89.85 logreviewed,
+NOT independentfullrerun. ActualNativeproof pending/no replay/full026/Native0review.
+
 Latestreusablesuitesourcef4ac81a2 componentaccepted: reusable-suite-plan+reviewJSON.
 Final358committedinputs/exactf536 closes8cachea3c;9e actualprior.events fixturefix.
 13independentprotocolPASS0.59s/data-onlypin/Picount111checkPASS5.69s/Ruffformat10;
