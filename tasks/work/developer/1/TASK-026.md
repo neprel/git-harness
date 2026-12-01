@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual same-process original-ID resume preserves stale-generation refusal — developer/1
+
+[Result](../../../../probes/TASK-026/switch-native-results.md):b349/589a Native73 sameorigin; /resume ORIGINAL_UUID afternecessaryclear
+restoresSIDeda8f22b+seed/replyUI withnewgeneration00c46de4, callback228>189 afterEnterread.
+Oldprobe/checkunknown5/message5refused BOTHphases/prefix2+descriptorsemanticpreserved/Main1.
+DirectNativeEOF0/nonforced;8raw/full335233audit/exportremove0/absence13.152537s.
+Originalreviewnext; faileda949 retained/coarsebirthcomparisoninformational/productunchanged.
+
 ## CURRENT corrected ordinal switch observer ready — developer/1
 
 [Readiness](../../../../probes/TASK-026/switch-ordinal-native-preparation.md): LinuxCLOCK_TICKS100/psutil7.2.2 verifies10msbirthresolution.

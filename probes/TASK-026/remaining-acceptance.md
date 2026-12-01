@@ -1,10 +1,13 @@
 # Remaining approved TASK-026 acceptance — developer/1
 
-Current remaining work is limited to actual same-process switch/rewind/compaction
+Current remaining work is limited to actual rewind/compaction
 identity outcomes, reusable current-runtime native acceptance, accurate docs and
 capability staging, and independent whole-task submission. Source checkpoint
 [resume/rewind](identity-transition-source.md) records exact current pinned names;
 no speculative implementation or optional variants are required.
+
+Same-process exact-ID switch is now observed with restored context/new generation,
+old-target refusal and normal EOF; [original review pending](switch-native-results.md).
 
 Completed components include linked tools/images/compatible summaries, native
 primary admission/wake/busy/draft/approval handling, public --from8c687a58,
