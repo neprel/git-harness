@@ -4460,3 +4460,14 @@ normalexit0/nonforced beforepublicresume. WholeFAIL preserved/publicresume
 NOTaccepted: CLIendedbeforeNative, diagnosticunretained; allprojectionguard+
 unsupportedfixture index confirmed as sourcefact, no guard/indexchangejustified.
 Existingreport+review-tools-continuation-partial.json;Native0review/full026open.
+
+
+### Public directory saved-origin resume accepted — reviewer/1
+
+a1160784 narrowaccepted:8raw563inputs311305audit/actualabsence13.160755s/whole0.
+PublicCLI76-Native80 thenCLI204-Native208/newbirth/exactsameSID/originalHOME+
+nestedcwd/currentCore/canonical2 unchanged/differentcaller verified.1MAINtotal/
+known847Btitle/no extraMAIN/normal0nonforced both. No fakeSource/registry/index/
+receiptretarget. Existingpublic-saved-results.md+review-public-saved.json record
+controllerfacts/rawDBabsent limits. Savedprint4 strictWALpreviewunsupported remains
+gap; no filealias/routes/directEnd/image-compact/full026 claim. ReviewerNative0.

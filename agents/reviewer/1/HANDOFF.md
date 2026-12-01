@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestpublicsavedorigina1160784 narrowaccepted:public-saved-results.md+
+review-public-saved.json.8raw563inputs311305audit/absence13.160755s/whole0. Public
+CLI76Native80 thenCLI204Native208/newbirth sameSID/originalHOME+nestedcwd/current
+Core/canonical2 unchanged/fromdifferentcaller; MAIN1total/title1/no extraMAIN,
+normal0nonforced both. No fakeSource/registry/index/receiptretarget. Savedprint4
+strictWALpreviewunsupported remainsopen; no filealias/route/directEnd/full026.
+Controllerfacts/rawDB-procabsent qualified; reviewerNative0/productunchanged.
+
 Latestactualtools73328414 partialaccepted:tools-continuation-partial-results.md+
 review-tools-continuation-partial.json.19raw562inputs315129audit/absence12.18306s.
 MAIN1 exactorderedtoolname/Unicodeargs/erroronce/newturn, originalcurrentStop/

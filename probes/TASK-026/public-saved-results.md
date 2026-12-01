@@ -29,3 +29,28 @@ static staging field, not independent acceptance.
 8rawfiles public-saved-native-result, complete311305-byte network audit PASS,
 export0/remove0/absence13.160755s. No full raw nativeDB/profile/systemprompt/auth
 export. Original toolcomponent/oldfailedcases preserved; reviewer assessment next.
+
+
+## Independent narrow acceptance — reviewer/1, 2026-12-01
+
+a1160784 public DIRECTORY-target saved-origin resume accepted. All8raw files
+match committed bytes/SHA values; all563 sourceinputs match3d14ee79. Full311305B
+network audit/completion and actualcontainerabsence PASS13.160755s; controller/
+capsuleexit0, staticacceptancefalse preserved. ReviewerNative0/no product edits.
+
+Source-bound ordinary first publicCLI76/Native80 normal0/nonforced creates real
+Native-only canonical2 by explicit sync0; no fake source/import/index manipulation.
+Second actual publicCLI204/Native208/newbirth from different callerHOME/cwd
+reopens exactIDc3d7a363-fa14-4e90-ab30-f779f4647386 with originalHOME/nestedcwd,
+currentCoreidle and canonical2 unchanged. NormalEOF/confirmation0/nonforced;
+provider totalMAIN1/known847Btitle1/reject0/discovery0, so resume adds no MAIN.
+These are source-bound controller/runtime assertions; raw NativeDB/proc/profile
+not exported. Frozen source inspected: no capability/registry monkeypatch or
+receipt retarget. OrdinaryTTYfirstsubmission is not API delivery evidence.
+
+Firstprint0 verified; savedprint4 with retained unsupported native history
+reading is unsupported and known strictWALpreview flag confirmed. Existing
+storage source refuses strict WAL preview; this gap remains open. Actual resume
+success does not imply preview/filealias/cross-harness routes/directEnd/history
+image-compaction/fullTASK026 acceptance. Earlier unsupportedfixture resumeFAIL
+is distinct and unchanged. [Independent record](review-public-saved.json).
