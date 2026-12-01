@@ -33,5 +33,39 @@
   "source_component_accepted": true,
   "recording_is_not_sync_authority": true,
   "both_marker_publication_orders_tested": true,
-  "unwrapped_corrected_native_proof_pending": true
+  "unwrapped_corrected_native_proof_pending": true,
+  "minimal_case_source_followup": {
+    "source": "5ed87b0f67026ffae2d2afabf8ea63488f06c8fa",
+    "prior_raw_hashes": {
+      "pytest.stdout": "2f954f66e9d3b948803be2ceb3bdd7d7763bc4b1f52390ae9b443856b0936a71",
+      "driver.json": "dea7918e0fc3a9616902b7349c5a2680200150a9db3a023e1d3425ac14937de0",
+      "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "225d82a79795e39513ff43813b2029bc952b24f2e017ecb0ff3c4611073d54cb",
+      "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "4623e3718fd83f0592f1b2cec42a1b1f69b071e96574398ffbbc7f97fc22009a",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-184.json": "3ce5d0a875322be0777b363588354348432d6e1800c21ac9fc5012e30396c82d",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-122.json": "06961cba038739726e8f97f5315af6536571f8827c486f62056d25fedd44fd71",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/last-screen.txt": "35524b5fd24980a35bf61214dc34a94ffd4ebbd99e1186646a98ef03a8a8fa10",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "a16f63963a694103f62aeb4afc1a4a1b059cad709bc958666ac6a629025e7778",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-231.json": "da84c10993c466c3e74bf45243b49a4f1a70ab3f495327ffda95fef16e7521a8",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-152.json": "674df69484c2c8d8b7736de87f79b7e014c0726b2275e38fe91fba4d1998f928"
+    },
+    "prior_seconds": 48.919702,
+    "prior_container_absent": true,
+    "prior_trace_bytes": 625630,
+    "prior_unwrapped_nested_autoappend_preserved": true,
+    "prior_watcher_cause_unproved": true,
+    "current_committed_inputs": 359,
+    "current_manifest_sha256": "d6fc1603bee7482a761e24a91c60089253c75b5328194befa29b89302e4f3301",
+    "product_sources_unchanged_c04054fd": true,
+    "reviewer_native_executions": 0,
+    "six_main_replay_required": false,
+    "corrected_minimal_native_proof_pending": true,
+    "full_task_accepted": false,
+    "source_component_accepted": true,
+    "full_prior_network_audit_passed": true,
+    "independent_portable_checks_passed": 23,
+    "independent_portable_seconds": 6.77,
+    "ruff_checks_passed": true,
+    "ruff_format_files": 9
+  }
 }

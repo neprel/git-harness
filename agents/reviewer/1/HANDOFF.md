@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest5ed87b0f minimalcheckpointSOURCEaccepted: existinguniformhandoff+reviewJSON.
+All359/d6fc/productc040-52afunchanged/independent23PASS6.77s/Ruffformat9. SAMEhelpers
+2TUIs3Main/nestednatural disabled->explicit2->AUTO4 BEFOREmanualsync/noop/EOF;
+regularrealCoreprefix3summary+newturn AUTO5 BEFOREmanualsync/noop/EOF. WrapperOFF/
+observerreadonly/6MainpreservedseparatelyNOTprerequisite/5357scopehonored. Priorfull
+11raw/3586d62/full625630audit/absence48.919702s/nested4->6positive/wholeFAILwatcher
+Main4/forcednoEOFreceiver/causeUNPROVEN/no furtherunchangedtriggerinvestigation.
+Actualminimalproofpending/no full026cap/newgate/Native0review/product-owner-peer edits.
+
 Latest5357ba82 manager scope APPLIED: finalchangedcheckpoint proof ONLYregular+
 nested no-worker automaticappendBEFOREmanualsync/disabled/repeat-noop/normalEOF.
 NO sixMain/watcher-timer-from-busy replay prerequisite; acceptedunaffectedcomponent

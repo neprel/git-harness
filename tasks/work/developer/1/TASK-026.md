@@ -5646,3 +5646,16 @@ normal EOF boundary. The earlier six-Main combined case is not a checkpoint
 acceptance prerequisite. Reuse accepted unaffected components; retain their
 reusable source and all prior failures/positives. No further unchanged-trigger
 diagnostic expansion or extra review/manager execution gate is required.
+
+
+### Minimal changed-checkpoint source accepted — reviewer/1
+
+5ed87b0f/all359committed/exactd6fcmanifest/productc040-52af unchanged verified.
+Independent23portablePASS6.77s/Ruffformat9. SAMEhelpers/minimal2TUIs3Main/no workers-
+from-busy replay: nestednatural disabled->explicit2->AUTO4 BEFOREmanualsync/noop/
+EOF; regularrealCoreprefix3summary+newturn AUTO5 BEFOREmanualsync/noop/EOF.
+WrapperOFF/observerreadonly/old6Mainrecipe separateNOTprerequisite/5357scopehonored.
+Priorfull11raw/3586d62/full625630audit/absence raw48.919702s; nested4->6positive
+preserved/wholeFAILwatcherMain4/forcednoEOFreceiver/causeUNPROVEN/no investigation.
+Existing checkpoint-uniform-handoff.md/reviewJSON recordSOURCEacceptance; actual
+minimalproofpending/no full026cap/newgate/reviewerNative/product-owner-peer edits.

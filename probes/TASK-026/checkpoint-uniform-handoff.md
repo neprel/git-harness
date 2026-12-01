@@ -101,3 +101,34 @@ runtime; no new framework, resource ceiling, layout or manager execution gate.
 23portablecontrols verify finite minimalHTTP/context/summary in addition to prior
 source controls. No extra Native0 container iteration. Original source review then
 one meaningful minimal case. WholeTASK026/capability/route/hosted acceptance pending.
+
+## Independent minimal changed-boundary source acceptance — reviewer/1
+
+Reviewed5ed87b0f against5357/f91scope. All359committed inputs/exactd6fc1603 manifest
+verify; allproduct src byteexactc04054fd/current52af111 package. Independent isolated
+23portable controls pass6.77s; Ruff passes/9files formatted. No new setup/container
+loop requested. Existing controller/capsule/protocol add only checkpoint_only
+selection,3fixedMain/two actual ordinary processes, no busy/from/workers/triggers.
+Retained six-Main recipe/source is separate and is NOT an acceptance prerequisite.
+
+Nested actual seed verifies disabledhistory, explicit sync establishes2; second
+natural input preserves prior context and must automatically reach4 before any
+later explicit sync, repeatindexbyte-noop and normalEOF. Regular actor loads REAL
+Core-created canonical3/summary candidate, verifies prior summary/new user once,
+automatic5 before explicitsync, repeatnoop and normalEOF. Both use same installed
+product/original binding helpers, unwrapped managed hook and read-only observer.
+Controller records natural input only through existing literal-readback/Enter;
+backend reply proof remains actual coherent same-SID assistant text. No new product
+predicate/authority/budget/process/dependency or scope expansion. Actual outcome
+remains pending; this is SOURCEcomponent acceptance only.
+
+Prior fullcase11raw files match5ed;358originalinputs/exact6d628861 matche175.
+Full625630-byte audit independently passes/exportremove0/actualabsence verified;
+raw driver interval48.919702s. Unwrapped nested4->6/disabled positive is preserved;
+wholeFAIL/forced at watcher, Main4, no regular/normalEOF. Role/storage/resource cause
+is UNPROVEN. No further unchanged-trigger investigation or six-Main replay is
+required. Retained executor3170portable/89.82% and29distribution logs reviewed,
+not independent full reruns. Original accepted unaffected components/failures stay
+separate. No fullTASK026/capability/route/hosted claim, new execution gate or reviewer
+Native execution/product-owner-peer edits. Evidence appended in existing
+[review record](review-uniform-checkpoint-handoff.json).
