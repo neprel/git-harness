@@ -435,3 +435,16 @@ releaseartifactbuild, portablebuild/install retained. Manual/tagRelease retain
 allgates/exactartifactbuild; manualneverpublishes. Original17dee/d189two-caller
 verdict preserved; narrow source/event/actionlint check pending before push.
 Native/model0; unchangeddata/pins/budgets/cleanup controls reused.
+
+
+### Independent event correction SOURCE/PREFLIGHT PASS — reviewer/1
+
+Exact0455af6b PASS:28controls5.51s/Ruffformat1/actionlint1.7.12 PASS.
+[Event assessment](../../../../probes/TASK-018/native-hosted/event-selection.md).
+PR: CI11nodes/sixcontainers/onecycle; Release zeroNative/no releaseartifactbuild,
+portable sixbuild/install checks retained. Manual/tag Release all required gates
+and exactartifactbuild remain; manualneverpublish unchanged. Native selection/
+pins/budgets/Dockerloop unchanged, reuse d189e08e independentPythoncontrols.
+Prior two-caller verdict preserved historically; no source blocker at corrected
+scope. Actualnative/hostedportable/whole018 OPEN. ReviewerNative/model/push/
+tag/publication/account0; owner/peer files untouched.

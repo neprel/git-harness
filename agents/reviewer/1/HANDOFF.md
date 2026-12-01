@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 eventcorrection0455af6b qualifiedSOURCE/PREFLIGHT PASS.
+28controls5.51s/Ruffformat1/actionlint1.7.12 PASS. PR CIONLY11nodes6containers/
+oneglobalcycle; ReleasePRnative+releaseartifactbuildSKIP, portable6build/install
+retained. Manual/tagReleaseallgates/exactartifactbuild11nodes6containers1cycle,
+manualneverpublish/initial1.0.0policyunchanged. Nativecontroller/pin/budget/Docker
+loop unchanged; reusesd189e08e18Pythoncontrols/no newNative orreplay. Eventfindings/
+task/2reviewlogsrecord. Prior17dee two-workflowtopologyhistorical; exactcorrected
+source noblocker, actualNative/hostedportable/whole018OPEN; --only ownedpaths.
+
 CURRENT TASK018 nativehosted17dee8d6 finiteSOURCE/PREFLIGHT PASS.
 78independentcontrols/Ruffformat299/actionlint1.7.12/18NativecollectonlyPASS.
 Exact6cases11uniqueNodes PERworkflow; CIandReleaseeachinvokesgate. ClaudeDEFERRED3/
