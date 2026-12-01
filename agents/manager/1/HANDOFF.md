@@ -1,5 +1,31 @@
 # Git Harness manager handoff
 
+## Latest TASK-026 acceptance checkpoint — 2026-12-01
+
+TASK026 remains developer/1 work; reviewer/1 independently accepted narrow
+components, not the whole adapter. Current-launch model choice/no model in
+portable history is verified. Core import/recovery/reuse/suffix/noop, linked
+tools including original errors, and supported image continuation are accepted.
+All original images remain stored; tested-mode assistant model-context omission
+is explicit loss1 (833fe1f2), not a universal Native format or lossless claim.
+Public local config/prime in regular+two nested layouts, native API in tmux,
+busy/draft, directory saved-origin public resume, owned-run normal exit and
+direct Native exit with long-interval original workers are accepted components.
+No extra observer process was added. Public capabilities still staged narrowly.
+
+Developer now implements compatible checkpoint compaction (native23/payload30/
+summary5); source/runtime acceptance pending. Remaining clauses include actual
+clear/switch/rewind outcomes (fork refusal only qualified), approval-safe native
+queue/unsafe terminal refusal, safe tmux fallback, --from/real triggers, strict
+WAL preview, native reusable suite/docs/caps/final review. No-worker direct-exit
+mode is awaiting owner answer: proposed completed-turn checkpoint, NOT Stop=End;
+do not implement that proposal or introduce a daemon without the decision.
+Routine fixed-mock private Linux verification9b39973a needs no repeated manager
+binding; keep actual product uncertainty/no resend. Root owner AGENTS/LICENSE
+remain dirty and untouched. TASK015 waits026; route-policy refinement still
+awaits owner, TASK018/release open; release1.0.x/no publish without approval.
+Older handoff sections below are historical where they conflict with this block.
+
 ## Current Antigravity receiving milestone — 2026-12-01
 
 Actual19a0ef5f/configured-notice-result exits0: bare imported model-free
