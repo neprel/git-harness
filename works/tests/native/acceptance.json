@@ -15,8 +15,7 @@
         "run_resume": "tests/native/test_opencode.py::test_cold_history_and_core_resume",
         "safe_cleanup": "tests/native/test_opencode.py::test_send_queue_and_retirement",
         "nested_layout": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets"
-      },
-      "routes": {}
+      }
     },
     "codex": {
       "cases": {
@@ -32,8 +31,7 @@
         "run_resume": "tests/native/test_codex.py::test_owned_core_composition",
         "safe_cleanup": "tests/native/test_codex.py::test_owned_core_composition",
         "nested_layout": "tests/native/test_codex.py::test_owned_core_composition"
-      },
-      "routes": {}
+      }
     },
     "claude": {
       "cases": {
@@ -47,8 +45,7 @@
         "run_resume": "tests/native/test_claude.py::test_owned_core_ordinary",
         "safe_cleanup": "tests/native/test_claude.py::test_owned_core_ordinary",
         "native_delivery": "tests/native/test_claude.py::test_channels_existing_tui"
-      },
-      "routes": {}
+      }
     },
     "pi": {
       "cases": {
@@ -64,8 +61,14 @@
         "run_resume": "tests/native/test_pi.py::test_owned_core_composition",
         "safe_cleanup": "tests/native/test_pi.py::test_owned_core_composition",
         "nested_layout": "tests/native/test_pi.py::test_owned_core_composition"
-      },
-      "routes": {}
+      }
+    },
+    "antigravity": {
+      "cases": {}
     }
+  },
+  "integration": {
+    "synthetic_routes": "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
+    "native_cycle": "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
   }
 }

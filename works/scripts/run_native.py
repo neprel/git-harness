@@ -62,7 +62,7 @@ def main(argv=None):
             from tests.support.acceptance import acceptance_nodes
 
             nodes = (
-                acceptance_nodes(args.client, include_routes=args.suite == "acceptance")
+                acceptance_nodes(args.client)
                 if args.suite in {"adapter", "acceptance"}
                 else [str(ROOT / "tests/native/test_pinned_version.py")]
             )

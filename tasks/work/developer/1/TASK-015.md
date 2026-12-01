@@ -14,26 +14,31 @@ depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-0
 
 ## Current implementation checkpoint — developer/1
 
-Approved scope: twenty synthetic Core/owning-codec routes, accepted per-adapter
-Native proof reuse and one five-switch Core Native cycle. Rich routes accepted
-b70743ba; repeated portable cycles, nested two-instance foreground/background
-cleanup and bootstrap directory-FD fix accepted37569391.
-[Plan](../../../../probes/TASK-015/execution-plan.md),
-[Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md).
+All local TASK-015 criteria are verified; whole-task review is pending. Approved
+scope is twenty synthetic actual-Core/owning-codec directions, accepted current-pin
+per-adapter Native proof reuse and one composed five-switch Native Core cycle.
+Rich routes accepted b70743ba; repeated cycles/nested cleanup/bootstrap correction
+accepted37569391. OpenCode registry dispatch accepted e9c06fe8; remaining Agy/Codex
+callbacks accepted97b10d8a. The actual r8 allfive context/newturn/suffix/canonical12/
+prefix/noop proof is accepted b098cd60 with its whole-run final-close failure kept.
+Targeted corrected finalCodex close accepted85542303: oneMain/oneknownTitle/normal0/
+original owner gone/no rejection or forced cleanup. Manager explicitly allows this
+composition; no full replay or twenty-native-pair claim.
 
-Actual r8 verifies ALL FIVE Core Native switches with exact prior context,
-completed new turn, Native suffix, canonical2->12, retained prefix and repeat no-op.
-First five views normal0/owners gone. Final Codex checkpointed12, then an extra
-Responses request was refused during close; final normal exit unverified.
-Whole run FAILED/forced cleanup; audit/export/remove0/actualabsence retained.
-No title/operator cause is established. [r8 and narrow final-Codex diagnostic](../../../../probes/TASK-015/codex-close-diagnostic.md).
-Manager authorizes targeted prior10/oneMain observation, no five-switch replay.
-First targeted observation identifies known wrapped title refused by single-input
-fixture guard; close still unverified/forced. Fixture now selects exact final user
-with unchanged identity/schema/oneaux/Main guards.68focusedPASS; current391 frozen;
-unchanged wheelcebabde4. Original correction source accepted b64ca6fc; one corrected targeted close now
-verifies checkpoint12/oneMain/oneknownTitle/normal0/original owner gone, no rejection
-or forced cleanup,185929audit/10.374161s/exportremove0/absence. Evidence review pending. Full portable3285PASS/89.85%. Whole015 and TASK-018 hosted/release remain OPEN.
+[Acceptance trace and independent TASK-018 gaps](../../../../probes/TASK-015/acceptance-map.md),
+[Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md),
+[r8/targeted close evidence](../../../../probes/TASK-015/codex-close-diagnostic.md).
+Final map/docs/test alignment removes obsolete pairwise-native maps, declares five
+clients, separates one shared cycle/twenty synthetic cohort from unchanged CASES.
+Missing Claude busy_queue/nested_layout and Agy map entries remain explicit018 gaps;
+accepted nested receiving/Channels behavior is preserved, not erased by map labels.
+No new native variant, inference expectation, framework, requirement or CI claim.
+
+Final portable3291PASS100.65s/89.85%/17Native deselected/51existingwarnings; Ruffformat299
+PASS. Final package/build records and isolated distribution results linked from map.
+111runtime bytes unchanged; root LICENSE preserved. Exact source/map/docs component
+assessment precedes whole-task submission to original reviewer/1. TASK-018 hosted/
+release/publication remain OPEN; all executor Native containers are removed.
 
 ## Objective
 
@@ -43,15 +48,15 @@ Integrate all adapters and execute cross-harness route matrix and crash/concurre
 
 ## Acceptance criteria
 
-- [ ] All 20 synthetic actual-Core/owning-codec combinations verified with independent target parsing; unsupported directions block the corresponding support claim.
-- [ ] Each adapter has valid native import/export, prior-context/new-turn and exported-suffix proof; reuse accepted current-pin/mode evidence.
-- [ ] One real Core native cycle Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex verifies context/new turn/exported suffix at all five switches, preserving prefix/provenance/loss accounting without duplicates.
-- [ ] Nested two-instance workflow and foreground/background cleanup tested.
-- [ ] All integration tests use synthetic fixtures or a loopback mock provider. No paid inference.
+- [x] All 20 synthetic actual-Core/owning-codec combinations verified with independent target parsing; unsupported directions block the corresponding support claim.
+- [x] Each adapter has valid native import/export, prior-context/new-turn and exported-suffix proof; reuse accepted current-pin/mode evidence.
+- [x] One real Core native cycle Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex verifies context/new turn/exported suffix at all five switches, preserving prefix/provenance/loss accounting without duplicates.
+- [x] Nested two-instance workflow and foreground/background cleanup tested.
+- [x] All integration tests use synthetic fixtures or a loopback mock provider. No paid inference.
 
-- [ ] Verify the source layout and common interfaces; register a fake harness without changing core services.
+- [x] Verify the source layout and common interfaces; register a fake harness without changing core services.
 
-- [ ] Verify required synthetic/per-adapter/cycle tests do not skip. Record exact client versions and offline-provider request evidence; no paid inference or external provider requests. Add another native pair only for a concrete unresolved integration issue. Do not report one cycle as twenty native pair passes.
+- [x] Verify required synthetic/per-adapter/cycle tests do not skip. Record exact client versions and offline-provider request evidence; no paid inference or external provider requests. Add another native pair only for a concrete unresolved integration issue. Do not report one cycle as twenty native pair passes.
 
 ## Execution
 
@@ -550,3 +555,16 @@ ruling, approvedlocalcycleproof is covered; r8wholeFAIL/unknownDTO remain and no
 20nativepair claim. No extra fullreplay required. Whole015 still OPEN for final
 acceptance-map/docs/tests alignment and submission/review;018hosted/release separate.
 ReviewerNative0/no product-owner-peer edits.
+
+
+### Final local verification and map alignment — developer/1
+
+[Final trace](../../../../probes/TASK-015/acceptance-map.md) covers every criterion,
+approved source, accepted component, concrete test, evidence and limit. Full3291
+portablePASS/89.85%; no required skips. Global integration references name the
+20synthetic cohort/one Native cycle; individual lifecycle cases remain unchanged.
+Current runner does not multiply the shared cycle per client. Reporter exit4
+retains missing map labels; exact requirement/proof/map/hosted gaps are separated.
+No invented queue admission or missing-nested blanket claim. All Native evidence
+and earlier failures retained, no newNative after accepted targetedclose.
+Source/map/docs component review next; whole task not self-approved or moved yet.

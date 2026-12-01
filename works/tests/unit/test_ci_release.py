@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -7,7 +8,7 @@ import pytest
 from scripts.report_ci import main as report_main
 from scripts.report_ci import summarize, verify_requirement_map
 from scripts.verify_release import release_identity, verify_owner_guards, verify_repository
-from tests.support.acceptance import CASES, CLIENTS, acceptance_nodes
+from tests.support.acceptance import CASES, CLIENTS, acceptance_nodes, integration_nodes
 
 pytestmark = pytest.mark.unit
 PRODUCT = Path(__file__).resolve().parents[2]
@@ -103,11 +104,6 @@ def test_incomplete_native_cases_cannot_be_replaced_with_version_only_tests(tmp_
         acceptance_nodes("codex", root=tmp_path)
     entry = {
         "cases": dict.fromkeys(CASES, "tests/native/test_pinned_version.py::test_version"),
-        "routes": {
-            name: "tests/native/test_pinned_version.py::test_version"
-            for name in CLIENTS
-            if name != "codex"
-        },
     }
     path.write_text(json.dumps({"schema_version": 1, "clients": {"codex": entry}}))
     (folder / "test_pinned_version.py").touch()
@@ -115,42 +111,76 @@ def test_incomplete_native_cases_cannot_be_replaced_with_version_only_tests(tmp_
         acceptance_nodes("codex", root=tmp_path)
     (folder / "test_actual.py").write_text("def test_acceptance(): pass\n")
     entry["cases"] = dict.fromkeys(CASES, "tests/native/test_actual.py::test_acceptance")
-    entry["routes"] = dict.fromkeys(entry["routes"], "tests/native/test_actual.py::test_acceptance")
     path.write_text(json.dumps({"schema_version": 1, "clients": {"codex": entry}}))
     assert acceptance_nodes("codex", root=tmp_path) == [
         "tests/native/test_actual.py::test_acceptance"
     ]
 
 
-def test_adapter_nodes_do_not_satisfy_cross_harness_release_acceptance():
-    nodes = acceptance_nodes("opencode", include_routes=False)
+def test_lifecycle_cases_and_shared_integration_are_independent_gates():
+    nodes = acceptance_nodes("opencode")
     assert set(nodes) == {
         "tests/native/test_opencode.py::test_root_family",
         "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
         "tests/native/test_opencode.py::test_send_queue_and_retirement",
         "tests/native/test_opencode.py::test_cold_history_and_core_resume",
     }
-    with pytest.raises(ValueError, match="route:codex->opencode"):
-        acceptance_nodes("opencode")
-    assert acceptance_nodes("codex", include_routes=False) == [
-        "tests/native/test_codex.py::test_owned_core_composition"
+    assert acceptance_nodes("codex") == ["tests/native/test_codex.py::test_owned_core_composition"]
+    assert acceptance_nodes("pi") == ["tests/native/test_pi.py::test_owned_core_composition"]
+    assert CLIENTS == ("codex", "claude", "opencode", "pi", "antigravity")
+    assert integration_nodes() == [
+        "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
+        "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
     ]
-    with pytest.raises(ValueError, match="route:claude->codex"):
-        acceptance_nodes("codex")
-    assert acceptance_nodes("pi", include_routes=False) == [
-        "tests/native/test_pi.py::test_owned_core_composition"
-    ]
-    with pytest.raises(ValueError, match="route:codex->pi"):
-        acceptance_nodes("pi")
-    for client in ("claude",):
+    for client in ("claude", "antigravity"):
         with pytest.raises(ValueError, match="incomplete"):
-            acceptance_nodes(client, include_routes=False)
+            acceptance_nodes(client)
 
 
-@pytest.mark.parametrize("suite,include_routes", [("adapter", False), ("acceptance", True)])
-def test_native_runner_dispatch_preserves_explicit_route_gate(
-    monkeypatch, tmp_path, suite, include_routes
-):
+@pytest.mark.parametrize("change", ["missing", "version", "wrong_group", "outside"])
+def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(tmp_path, change):
+    value = json.loads((PRODUCT / "tests/native/acceptance.json").read_text())
+    for node in value["integration"].values():
+        path = tmp_path / node.split("::")[0]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    if change == "missing":
+        value["integration"].pop("native_cycle")
+    elif change == "version":
+        node = "tests/native/test_pinned_version.py::test_version"
+        (tmp_path / node.split("::")[0]).touch()
+        value["integration"]["native_cycle"] = node
+    elif change == "wrong_group":
+        value["integration"]["native_cycle"] = value["integration"]["synthetic_routes"]
+    else:
+        outside = tmp_path / "elsewhere.py"
+        outside.touch()
+        value["integration"]["native_cycle"] = "tests/native/../../elsewhere.py::test_other"
+    (tmp_path / "tests/native/acceptance.json").write_text(json.dumps(value))
+    with pytest.raises(ValueError, match="native_cycle"):
+        integration_nodes(root=tmp_path)
+
+
+def test_native_release_report_preserves_unverified_fifth_client_and_queue_blockers():
+    result = subprocess.run(
+        [sys.executable, "scripts/check_native_acceptance.py"],
+        cwd=PRODUCT,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    report = json.loads(result.stdout)
+    assert result.returncode == 4 and report["complete"] is False
+    assert any(
+        "claude" in item and "busy_queue" in item and "nested_layout" in item
+        for item in report["requirements"]
+    )
+    assert any("antigravity" in item and "startup" in item for item in report["requirements"])
+    assert not any("route:" in item for item in report["requirements"])
+
+
+@pytest.mark.parametrize("suite", ["adapter", "acceptance"])
+def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(monkeypatch, tmp_path, suite):
     from types import SimpleNamespace
 
     from scripts import run_native
@@ -184,7 +214,7 @@ def test_native_runner_dispatch_preserves_explicit_route_gate(
         )
         == 0
     )
-    assert selections == [("opencode", {"include_routes": include_routes})]
+    assert selections == [("opencode", {})]
     assert calls[0][-1] == "tests/native/test_opencode.py::test_root_family"
 
 

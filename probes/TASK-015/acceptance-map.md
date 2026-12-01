@@ -24,9 +24,48 @@ without weakening common ownership/uncertainty guards:
 regressions are retained. The later r8 is actual five-switch evidence on current
 cebabde4 wheel; prior r7 three-switch proof and earlier failures are not relabelled.
 
-Native queue, per-adapter support boundaries, clean/nested layouts, hosted CI,
-release and publication requirements remain independent gates. In particular,
-Claude busy DEFERRED is not queue admission. Existing four-client acceptance
-route maps are legacy empty maps: they must be aligned to the approved composed
-verification scope without turning missing queue/nested/hosted evidence into a
-pass. TASK-018 remains open. No tag, account setting or publication is authorized.
+## Final alignment and independent TASK-018 gaps
+
+The executable manifest now declares all five clients and retains every existing
+CASES requirement. The obsolete empty per-client native-pair maps are removed.
+A global integration entry names the independent20synthetic cohort and ONE exact
+shared Native cycle. `integration_nodes` checks those references; per-client
+runners select lifecycle cases only, so they do not replay the shared cycle per
+adapter. Reference validation is never execution evidence. No CI/account/tag/
+publication change. Current27 focused map/native-gate checks pass, including
+missing/version/wrong-group/outside references and real reporter exit4.
+
+- FEATURE-011 R7 requires each adapter lifecycle/delivery/check/run/cleanup and
+  clean/nested layouts. Claude's nested receiving/registration is now directly
+  verified by accepted r8 actual Core launch from generated developer/1 cwd;
+  the old TASK-027 absence statement is scoped to that earlier component. The
+  `nested_layout` map is still unfilled. This is a mapping/current-case selection
+  gap, not blanket absence of nested behavior or a new native variant requirement.
+- FEATURE-008 R2 accepted Channels behavior is UNCERTAIN5 without admission
+  acknowledgement, busy DEFERRED3/no extra Main. It explicitly does not claim
+  native queue acceptance, and its `busy_queue` case remains open in TASK-018.
+  Reuse that exact approved behavior when comparing the clause; do not add a
+  generic queued-inference requirement or call DEFERRED proven queue admission.
+- Antigravity accepted TASK-026 and r8 components already prove their qualified
+  native behaviors. The global lifecycle manifest's Antigravity cases are not
+  yet mapped to maintained current-runtime entry points. Its missing-case report
+  is a map/promotion gap; it does not erase accepted evidence or authorize new
+  Native runs solely to change labels.
+- FEATURE-011 R8/R9 require actual hosted verification and release gates for the
+  exact supported artifact. Existing hosted provisioning/job composition covers
+  four npm clients, with no hosted all-five cycle job or separate Antigravity
+  artifact provisioning. Those are TASK-018 execution/pipeline gaps, distinct
+  from locally accepted TASK-015 proofs. They remain open; no publication claim.
+
+[Final portable](final-portable.log):3291PASS100.65s/89.85%,17Native deselected,
+51existingwarnings. Ruff/format299 files pass. Clean isolated wheel/sdist checks
+are in [distribution log](final-distribution-isolated.log). Initial shared dist
+verification refused multiple historical artifact versions (no deletion); an
+isolated scaffold then used system Python without tomllib. Both failed scaffolds
+are preserved, and the corrected isolated verifier uses the uv-managed interpreter.
+Current111runtime files match both archives exactly. Final metadata is in
+[package record](final-package.json); root LICENSE remains unchanged.
+
+This is the executor's whole-task submission map. Components and targeted local
+cycle proof are independently accepted; whole TASK-015 review remains required.
+TASK-018, queue capability boundaries and hosted publication remain independent.

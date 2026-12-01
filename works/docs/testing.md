@@ -12,8 +12,8 @@ uv run --locked python scripts/verify_distribution.py
 ```
 
 The default pytest selection runs `unit` and synthetic `integration` tests and
-excludes the explicit `native` marker. The native foundation currently checks
-the provisioned executable version/integrity, not adapter compatibility. Missing
+excludes the explicit `native` marker. The version foundation checks executable version/integrity. Separate adapter and
+shared integration cases check compatibility within their verified boundaries. Missing
 native prerequisites fail instead of skipping. Both runtime and collection
 skips fail the session; deliberate deselection of native tests in the default
 suite is not a skip. No synthetic test result certifies native compatibility.
@@ -34,7 +34,7 @@ that subprocess coverage is not merged into the parent coverage report.
 | FEATURE-001 R3 errors | `unit/test_cli.py::test_common_error_mapping`, `unit/test_values.py::test_delivery_results_preserve_uncertain_and_deferred_outcomes` | Exit codes and stderr mapping; real transport policy follows TASK-004. |
 | FEATURE-001 R6 defaults | `unit/test_cli.py`, `unit/test_values.py` | Every current parser default, explicit overrides, required/conflicting options, durations, cron/zone validation, help, environment snapshots/empty/invalid values and fixed policy values. Automatic discovery remains absent until verified. |
 | FEATURE-003 R1 adapter extension | `integration/test_interfaces.py` | Complete typed fake harness flow, native unsupported results and parser options from an adapter. No concrete native imports in core. |
-| FEATURE-005 R1–R4/R7 storage | `unit/test_history_codec.py`, `unit/test_history_store.py`, `unit/test_history_rotation.py`, `integration/test_history_recovery.py`; `integration/test_interfaces.py` | Strict versioned codecs, repeated identities, complete source-qualified tools/images/compaction, private-content allowlists, disabled/read-only status, exact native cursors/import projections and loss accounting; default/override/invalid size, UTC/numeric/oversized/rollback rotation; journal/data/index/import interruption, unknown tails and malformed indexes, shared cross-process lease. Native formats and all-route native resume remain later tasks. |
+| FEATURE-005 R1–R4/R7 storage | `unit/test_history_codec.py`, `unit/test_history_store.py`, `unit/test_history_rotation.py`, `integration/test_history_recovery.py`; `integration/test_interfaces.py` | Strict versioned codecs, repeated identities, complete source-qualified tools/images/compaction, private-content allowlists, disabled/read-only status, exact native cursors/import projections and loss accounting; default/override/invalid size, UTC/numeric/oversized/rollback rotation; journal/data/index/import interruption, unknown tails and malformed indexes, shared cross-process lease. Owning native formats, twenty synthetic routes and the composed native cycle are traced below. |
 | FEATURE-005 R4/R5/R7 sync | `integration/test_synchronization.py`, `integration/test_sync_command.py`, `unit/test_history_preview.py`, `unit/test_import_candidate.py` | Shared checkpoint/materialization, repeated-text and prefix identity, source/target loss accounting, missing histories, divergence, corrupt/failed readback, known/unknown import recovery, hook ownership and memory-only dry-run. |
 | FEATURE-002 R4 launch | `integration/test_run_command.py`, `integration/test_launch_handoff.py`, `unit/test_launch.py`, `unit/test_identity_environment.py` | Real owned Python foreground children, new/same/cross-harness resume through synthetic adapters, read-only print, separate duplicate lease, init registration without deadlock, fresh restored-owner handoff probe, stale/PID-reuse rejection, inherited cwd/config and stripped identity, native exit/signal status and missing-init warning without child lifetime bound. No real harness or inference. |
 | FEATURE-006 R1/R2/R4-R6 config/prime | `unit/test_configuration.py`, `unit/test_invocation.py`, `integration/test_config_command.py`, `integration/test_prime.py` | Managed text/ignore blocks, literal custom names and persistent history visibility, selective owned-hook/resource upgrade with unrelated matcher/order preservation, invalid JSON/structures/paths and collision refusal, symlinks/modes and file races, dry-run/repeated installs, supported/default/explicit selection, custom shared config plus independent nested launch instructions, isolated runtime version/origin/code guard, <=200-word parser-checked prime, clean-wheel installed fixture/resources/guard checks. Native trust/timeouts/inheritance remain per-adapter verification. |
@@ -131,9 +131,19 @@ confinement:
 uv run --locked python scripts/run_native.py --suite adapter --client opencode --manifest /tmp/NEW_NATIVE_ROOT/manifest.json
 ```
 
-`--suite acceptance` still requires all incoming native migration
-routes; adapter tests alone cannot satisfy release acceptance. Claude, Pi and
-the route manifest remain incomplete. Shell discovery without the owned native
+`--suite adapter` and `--suite acceptance` select each client's independent lifecycle
+cases. The obsolete incoming-native-pair maps are replaced by one shared native
+cycle and a separate twenty-route synthetic cohort in `tests/native/acceptance.json`.
+The shared cycle is not launched once per client job. `check_native_acceptance.py`
+checks these executable references and all five clients' lifecycle mappings; it
+currently fails for unfilled Claude busy_queue/nested_layout and Antigravity mappings.
+The local cycle already verifies Claude nested receiving/registration in its
+tested mode. A missing map entry is not proof of missing behavior; TASK-018 must
+compare accepted evidence with each exact case requirement before promotion. A map
+reference is not execution evidence. Hosted all-five provisioning and the shared
+cycle job remain TASK-018 work; the existing four-client npm runner does not
+provision the separate Antigravity artifact. Adapter cases alone do not close
+release acceptance. Shell discovery without the owned native
 plugin channel stays unsupported. macOS native support remains unadvertised and
 subject to its local verification gate.
 
@@ -237,10 +247,10 @@ Inside that confined provisioned environment, from works/, invoke the individual
 case through uv/pytest with `-o addopts= -m native --native-client claude
 --native-manifest /path/manifest.json tests/native/test_claude.py::test_channels_existing_tui`.
 The partial native manifest maps native delivery to this case but still refuses
-busy queue, nested launch layout and incoming migration routes. Busy deferral
+busy queue and nested launch layout. Shared history verification is separate. Busy deferral
 proves safe refusal, not queue admission; a nested selected auxiliary target is
 not nested native launch discovery. Whole adapter/acceptance gates remain
-incomplete. TASK-018/hosted release and twelve migration routes remain separate.
+incomplete. TASK-018/hosted release and the shared history composition remain separate.
 
 Portable support tests cover strict HTTP/TLS request caps, normal consent,
 renderer boundaries with fakes, automatic suffix/prefix/source and worker refusal.
@@ -329,3 +339,48 @@ inference-free fresh ID discovery or automatic capture before the first receipt.
 Earlier failed/partial records and qualifications remain in TASK-026. No hosted,
 other-platform, arbitrary-layout, automatic-compaction identity or cross-route
 claim follows. TASK-015 and TASK-018 remain separate gates.
+
+
+## Cross-harness integration
+
+The approved verification strategy has three parts: twenty synthetic actual-Core/
+owning-codec directions; accepted native import/export, prior-context/new-turn
+and suffix proofs for each adapter at its current pin/mode; and one actual-Core
+five-switch native cycle Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex.
+These are not twenty native pair passes. Reuse valid independently accepted
+per-adapter evidence. Add a targeted pair only for a concrete unresolved issue.
+
+`tests/integration/test_cross_harness_routes.py` runs all twenty directions in
+default pytest. Real Core synchronization and independently parsed destination
+formats preserve rich events, repeated Unicode, linked tools, supported images,
+compatible summary, provenance, IDs and explicit losses. External native process/
+API boundaries are modeled. Two repeated all-five codec cycles and independent
+nested foreground/background targets test prefix/candidate reuse and cleanup.
+Existing history fault/recovery and extension tests remain required.
+
+`tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch`
+is the shared native cycle, using current installed product bytes and all five
+clients. It creates private nested profiles, launches actual public Core run/sync
+paths in ordinary PTYs, validates exact ordered receiving context and completed
+new Native replies, owning readback/canonical suffix, original prefix/event IDs,
+repeat sync no-op, normal exits and original owner cleanup. Startup wrappers and
+known title requests never substitute for a Main turn or history proof.
+
+Exact verified Linux ARM64 pins are Codex0.165.0, Claude2.1.295, OpenCode2.0.23,
+Pi0.80.6 and Antigravity1.5.20. Provisioning is separate from execution. Native
+execution requires private network-none Docker, controlled HOME/cwd/credentials,
+fixed loopback responses, finite request/time bounds, verified non-loopback denial
+including descendants, syscall audit and actual container removal. Never launch
+Codex or Claude on the host. Other platforms and hosted support remain unclaimed.
+Missing prerequisites or required skips fail; diagnostics are separate opt-in
+nodes and never an implicit extra replay. No paid inference is used.
+
+Local TASK-015 evidence combines the independently accepted r8 five-switch
+context/newturn/suffix/prefix/no-op proof with separately verified final Codex
+normal close after correction of a known wrapped-title fixture guard. The r8
+whole-run failure remains preserved; the targeted close is not relabelled as a
+full rerun. See [acceptance trace](../../probes/TASK-015/acceptance-map.md) and
+[qualified native evidence](../../probes/TASK-015/codex-close-diagnostic.md).
+Queue admission, clean/nested native layouts, lifecycle, fault/event/loss coverage
+and hosted release requirements remain independent. Claude busy deferral is not
+queue admission. TASK-018 and publication remain open.

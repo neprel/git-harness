@@ -1,5 +1,21 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 local criteria verified; final map/docs source review next
+
+Approved composed local Native proof independently accepted85542303: r8 allfive
+switch context/newturn/suffix/canonical12/prefix/noop plus corrected targetfinal
+Codex normal0/original owner gone/no rejection-forced. r8FAIL/unknownDTO preserved;
+no fullreplay/20Nativepairclaim. Maps now globally name20synthetic cohort+onecycle;
+perclient runner CASES unchanged, CLIENTS5, emptyAgycases honest. Sharedcycle not
+multipliedperclient. ReporterFAIL4 preserves Claudequeue/nested+Agy mappings;
+actualr8Claude nestedreceiving/registration andacceptedChannelsDEFERRED evidence
+remainvalid, missinglabels aren'tmissingbehavior. Compare exactrequirement/proof/
+map/hostedgaps in acceptance-map.md. Hostedallfivejob/provision remains018.
+Full3291PASS100.65s89.85%/17Nativeexcluded/Ruffformat299;111runtimewheelceba unchanged.
+Finalsource/manifest/package/docs/logs review then whole015submission to original
+reviewer, no newNative. Productallcurrent/finite containersgone/rootLICENSEpreserved.
+No newagents/threads. Prior history follows.
+
 ## CURRENT TASK-015 first close diagnostic finds wrapped-title fixture mismatch
 
 ONE finalCodex/prior10/oneMain observed checkpoint12 then known title refused at

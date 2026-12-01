@@ -6,11 +6,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tests.support.acceptance import CLIENTS, acceptance_nodes  # noqa: E402
+from tests.support.acceptance import CLIENTS, acceptance_nodes, integration_nodes  # noqa: E402
 
 
 def main():
     missing = []
+    try:
+        integration_nodes()
+    except ValueError as exc:
+        missing.append(str(exc))
     for client in CLIENTS:
         try:
             acceptance_nodes(client)

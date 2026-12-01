@@ -51,4 +51,4 @@ def test_channel_delivery_map_preserves_unverified_queue_and_nested_gates():
     assert cases["native_delivery"] == "tests/native/test_claude.py::test_channels_existing_tui"
     assert "busy_queue" not in cases and "nested_layout" not in cases
     with pytest.raises(ValueError, match="busy_queue, nested_layout"):
-        acceptance_nodes("claude", include_routes=False)
+        acceptance_nodes("claude")

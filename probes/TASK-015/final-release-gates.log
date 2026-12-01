@@ -1,0 +1,3 @@
+$ uv run --locked python scripts/check_native_acceptance.py
+{"complete": false, "requirements": ["native acceptance incomplete for claude: busy_queue, nested_layout", "native acceptance incomplete for antigravity: discovery, configuration, startup, shutdown, registration, native_delivery, idle_wake, busy_queue, check, run_resume, safe_cleanup, nested_layout"]}
+exit4 (expected independent TASK-018 blockers)
