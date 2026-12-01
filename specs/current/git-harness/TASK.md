@@ -1,9 +1,9 @@
 # Implementation graph
 
 TASK-026 is independently accepted; current FEATURE-012 defines Antigravity.
-TASK-015 is eligible and covers twenty ordered routes. A separately reviewed
-verification-refinement proposal remains pending owner approval; current route
-requirements apply until that decision. TASK-018 and release gates remain open.
+TASK-015 is eligible: owner-approved verification uses twenty synthetic Core/
+codec combinations, accepted per-adapter native proofs and one all-five native
+cycle. TASK-018 and release gates remain open.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -131,6 +131,7 @@ remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
 is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative. Accepted Antigravity requirements are in
-current FEATURE-012; CHANGE-010 remains open for related integration and the
-pending verification decision. Future route acceptance covers twenty directions
-under current requirements without claiming current verified route support.
+current FEATURE-012; CHANGE-010 remains open for related integration. Its reviewed
+verification refinement is owner-approved: twenty synthetic combinations plus
+native per-adapter/all-five-cycle proofs, not twenty native pair runs. No pending
+route verification is claimed complete.

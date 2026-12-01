@@ -1,6 +1,6 @@
 # CHANGE-010: Add Antigravity CLI interactive-session support
 
-Status: adapter TASK-026 independently accepted; accepted adapter requirements synchronized into current FEATURE-012. Related integration and proposed verification refinement remain open.
+Status: adapter TASK-026 independently accepted and synchronized; verification refinement owner-approved 2026-12-01 and synchronized. Related integration remains open.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-026.
 Date: 2026-11-29.
 
@@ -229,7 +229,18 @@ for current Claude Channels support. Current feature documents plus this approve
 supplement govern development until independent completion/synchronization.
 No product/native changes or new specification requirements in this review.
 
-## Proposed verification refinement — owner decision pending
+## Verification refinement — owner-approved 2026-12-01
+
+Owner explicitly agrees to the reviewed plan below after the explanation of
+20 synthetic combinations, reuse of valid per-adapter native proof and one
+all-five native cycle. Current FEATURE-005 R6, FEATURE-011 R7, FEATURE-012 and
+TASK-015 reflect this approval. TASK-018 must use the actual named proofs in
+acceptance/CI mapping. Native pairwise runs are no longer universal gates;
+concrete unresolved issues may justify targeted pairs. Related integration is
+still unfinished, so this change remains open.
+
+Original proposal and independent review below are retained as historical
+pre-approval records; their pending/unapproved statements describe that time.
 
 Owner questioned the need for twenty native source/destination runs because all
 adapters integrate through the same portable history. Manager proposes the
@@ -306,3 +317,12 @@ eligible. This does not accept routes, hosted gates or release. Keep CHANGE-010
 open: related integration is unfinished and the separately reviewed verification
 refinement above still awaits the owner. Do not silently apply that proposal or
 archive pending requirements; preserve all original approvals and history.
+
+
+## Verification refinement synchronized — manager/1, 2026-12-01
+
+Owner approval now supersedes the earlier pending-decision status. Current
+specifications/task acceptance use the reviewed twenty synthetic + native
+per-adapter + one five-switch cycle plan. Developer/reviewer notified. This is
+requirement approval, not acceptance of unexecuted integration/hosted/release
+work; archive only after the related work is independently accepted.

@@ -171,3 +171,14 @@ Independent83affectedunitchecks passwithtmuxabsent; originalrealrenderer2ASTs
 unchanged/nativeoptin/defaultdeselected, Ruffpass. Executor2858/12deselected/
 zeroskips/85.24590truebranches inspected. Test/doconly; no runtime/package/native
 replay. TASK018assignedOPEN/fullnative-routes-hostedgates unchanged;026resumes.
+
+
+### Owner-approved route verification alignment — manager/1, 2026-12-01
+
+FEATURE-005 R6 / FEATURE-011 R7 now use twenty synthetic actual-Core/owning-codec
+combinations, valid per-adapter native proofs and one real all-five native cycle,
+replacing universal twenty native pair runs. Align native acceptance mappings and
+CI requirements with those named proofs when integrating TASK-015; never label
+one cycle as twenty native pairs. Isolation, no-required-skip, queue/nested/
+lifecycle/cleanup/fault/event/loss and hosted release gates remain unchanged.
+No new gate API/framework or publication is authorized.

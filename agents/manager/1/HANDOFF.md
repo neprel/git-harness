@@ -1,5 +1,20 @@
 # Git Harness manager handoff
 
+## Route refinement OWNER APPROVED — 2026-12-01
+
+Owner explicitly says согласен after twenty-synthetic/per-adapter-native/onecycle
+explanation. Current005R6/011R1,R7/012/TASK and TASK015 criteria synchronized;
+TASK018 alignment noted. CHANGE010 reviewed proposal now approved, still OPEN
+for related integration. All earlier pending statements below are superseded.
+Native cycle Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex uses actual
+Core sync/run/switch, receiving context/new turn/exported suffix each switch.
+20 synthetic actual-Core/owning-codec combinations still required; reuse valid
+accepted native adapter evidence. Target extra native pair only for concretegap.
+No twenty-native-pair universal gate or relabeling cycle as20native passes.
+Developer continues015; originalreviewer audits requirement sync. All existing
+queue/nested/lifecycle/cleanup/event/fault/hosted gates stay;018/releaseopen.
+No new interfaces/deps/framework/paidinference/publication/newagents.
+
 ## TASK-026 accepted; TASK-015 eligible — 2026-12-01
 
 Independent whole-task acceptance b358a54b at87bcaeb4;026 is done/developer.

@@ -145,10 +145,12 @@ Acceptance must demonstrate:
   checks with exact supported version/platform/mode documented. Unsupported
   interfaces are explicit limitations, not substitutes for the requested parity.
 
-TASK-026 owns this adapter's direct acceptance. TASK-015 owns the eight additional
-ordered routes to/from the four existing harnesses, bringing the complete matrix
-to twenty. TASK-018 owns hosted gates; no hosted/platform/route claim follows
-from documentation or a synthetic pass.
+TASK-026 owns this adapter's direct acceptance. TASK-015 owns all twenty synthetic
+Core/owning-codec combinations, including eight Antigravity directions, reuse of
+valid per-adapter native evidence and the one all-five native cycle under
+FEATURE-005 R6 / FEATURE-011 R7. This does not require twenty native pair runs.
+TASK-018 owns hosted gates; no hosted/platform/native-route claim follows from
+documentation or a synthetic pass.
 
 
 ## R6 - Verified support boundary

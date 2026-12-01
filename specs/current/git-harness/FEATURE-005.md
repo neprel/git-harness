@@ -64,7 +64,24 @@ use fresh native activity checks. No arbitrary client census is required.
 
 ## R6 - Verification
 
-Test all 20 ordered cross-harness routes with native fixtures, repeated switches, identical messages, large records, rotation, compaction and interrupted publication. Compare portable content, linked tool IDs and loss counters. A native resume oracle must prove the receiving client loads imported context and adds a turn. Use isolated mock model endpoint where possible. Do not promise full context restoration or unchanged token costs.
+Test all 20 ordered source/destination combinations through actual Core and
+owning adapter codecs with synthetic native fixtures and independent target
+parsing. Cover direction, projection, provenance, identical messages, large
+records, rotation, compaction, interrupted publication, recovery/no-op and no
+duplicates. Compare portable content, linked tool IDs and explicit loss counters.
+
+For each adapter, native evidence must prove export/import through the common
+model, receiving prior context, a new completed mocked turn and correct exported
+suffix. Reuse accepted current-version/mode evidence where it proves these
+requirements. Execute one real Core sync/run/switch cycle through all five
+harnesses and back to the first, checking native prior context/new turn/exported
+suffix at each of its five switches, prefix/provenance/losses and no duplicates.
+Use Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex. Do not substitute
+manually prepared destination files or relabel this cycle as 20 native pair runs.
+Add a native pair only for a concrete unresolved integration issue. Keep existing
+lifecycle, queue, nested, cleanup, event and transaction-fault verification at its
+appropriate boundary. Use isolated mock endpoints, never paid inference. Do not
+promise full context restoration or unchanged token costs.
 ## R7 - Source ownership
 
 The shared history.py owns the portable event model, JSONL storage, rotation, index, synchronization direction, transaction recovery and conflict detection. The sync command calls these common operations. The run command uses the same operations before launch. The shared module MUST NOT parse or generate native harness formats. Each Harness implementation provides read_history and write_history. Put all adapted session-migrate native readers and writers inside the corresponding harness package. Put only harness-neutral model and validation code in the common module. Preserve applicable upstream copyright and license notices. Both native and common components exchange typed portable records and cursor results. Do not create a second native adapter registry.

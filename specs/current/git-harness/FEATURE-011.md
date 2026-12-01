@@ -2,7 +2,7 @@
 
 ## R1 - Test strategy
 
-Use pytest with temporary homes, mock executable commands, fake clock and fake adapter. Unit tests must not need AI credentials. Test malformed input, symlink aliases, hidden globs, atomic writes, stale PID reuse, concurrent init/stop, delayed hooks, duplicate triggers, approval states, timeouts, uncertain delivery, offline recovery and session switching. Use process-level tests for foreground/background and worker cleanup. Verify no LLM invocation by infrastructure. Use the native acceptance suite in R7. Do not use paid inference in any test. Test all 20 cross-harness migration routes and repeat round trips. Record evidence and explicit omissions. Never use user transcripts or secrets as test fixtures.
+Use pytest with temporary homes, mock executable commands, fake clock and fake adapter. Unit tests must not need AI credentials. Test malformed input, symlink aliases, hidden globs, atomic writes, stale PID reuse, concurrent init/stop, delayed hooks, duplicate triggers, approval states, timeouts, uncertain delivery, offline recovery and session switching. Use process-level tests for foreground/background and worker cleanup. Verify no LLM invocation by infrastructure. Use the native acceptance suite in R7. Do not use paid inference in any test. Test all 20 synthetic Core/codec routes and the native per-adapter/all-five cycle proofs in R7. Record evidence and explicit omissions. Never use user transcripts or secrets as test fixtures.
 
 ## R2 - Documentation
 
@@ -43,7 +43,15 @@ Run actual pinned harness executables against a deterministic loopback HTTP prov
 
 Provision exact harness versions and any native prerequisites on clean GitHub runners. Use verified download sources and hashes where available. Do not depend on preinstalled user harnesses. Use an isolated tmux server or PTY where necessary. Deny non-loopback network access for the native test execution, including child processes. Verify the deny rule. Separate dependency installation from offline execution. If a platform cannot enforce isolation, do not run the native harness there; report this limitation. Do not pass real credentials, OAuth state or provider secrets to tests. Fail if a test attempts an external provider connection. Terminate all child processes after each test.
 
-For each of Codex, Claude, OpenCode, Pi and Antigravity, verify discovery, config installation, hook/plugin startup and shutdown, registration, native delivery, idle wake, busy queue, check, run/resume and safe cleanup. Verify actual native loading and appending for all 20 cross-harness routes. Use a receiving harness matrix if useful. Test clean and nested project layouts. Required native gates must not silently skip. An unavailable interface or unprovisionable harness blocks the corresponding support claim and release until resolved or the owner approves a scope change. A synthetic pass is not proof of native compatibility.
+For each of Codex, Claude, OpenCode, Pi and Antigravity, verify discovery, config installation, hook/plugin startup and shutdown, registration, native delivery, idle wake, busy queue, check, run/resume and safe cleanup. Verify each adapter's native export/import, prior-context loading, completed
+mocked turn and exported suffix; reuse accepted current-pin/mode evidence where
+applicable. Execute the one five-switch native Core cycle in FEATURE-005 R6,
+checking those actual receiving/suffix semantics at every switch. Twenty synthetic
+Core/owning-codec combinations plus these per-adapter and cycle native proofs
+replace universal pairwise native runs. Report them under their actual names,
+never as twenty native pair passes. Add a targeted native pair only for a concrete
+unresolved integration issue. Preserve queue, nested, lifecycle, cleanup, fault,
+event/loss and hosted release gates; no blanket native replay is required. Test clean and nested project layouts. Required native gates must not silently skip. An unavailable interface or unprovisionable harness blocks the corresponding support claim and release until resolved or the owner approves a scope change. A synthetic pass is not proof of native compatibility.
 
 Optional local smoke tests may use installed OpenCode and Pi on macOS and an explicitly configured local model. Run them only on request, with no cloud fallback. They are not required for CI or release and must not access the user's real history. No test may spend paid inference tokens.
 

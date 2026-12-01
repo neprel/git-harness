@@ -31,14 +31,15 @@ Integrate all adapters and execute cross-harness route matrix and crash/concurre
 
 ## Acceptance criteria
 
-- [ ] All 20 routes tested with native resume oracle; unsupported routes block advertised support.
-- [ ] Repeated OpenCode -> Codex -> Claude -> Pi -> Antigravity -> OpenCode preserves portable history without duplicates.
+- [ ] All 20 synthetic actual-Core/owning-codec combinations verified with independent target parsing; unsupported directions block the corresponding support claim.
+- [ ] Each adapter has valid native import/export, prior-context/new-turn and exported-suffix proof; reuse accepted current-pin/mode evidence.
+- [ ] One real Core native cycle Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex verifies context/new turn/exported suffix at all five switches, preserving prefix/provenance/loss accounting without duplicates.
 - [ ] Nested two-instance workflow and foreground/background cleanup tested.
 - [ ] All integration tests use synthetic fixtures or a loopback mock provider. No paid inference.
 
 - [ ] Verify the source layout and common interfaces; register a fake harness without changing core services.
 
-- [ ] Run all 20 synthetic routes and all 20 native resume routes. Verify required tests do not skip. Record exact client versions and offline-provider request evidence. Verify no real model requests.
+- [ ] Verify required synthetic/per-adapter/cycle tests do not skip. Record exact client versions and offline-provider request evidence; no paid inference or external provider requests. Add another native pair only for a concrete unresolved integration issue. Do not report one cycle as twenty native pair passes.
 
 ## Execution
 
@@ -130,3 +131,17 @@ CHANGE-010 remains open for related integration and the pending owner decision;
 no premature archive. No material inconsistency found. This source/document
 audit runs no product tests or Native/model executions and changes no product
 code, requirements, acceptance criteria or owner files.
+
+
+### Owner approves verification refinement — manager/1, 2026-12-01
+
+Owner explicitly agrees after the explanation of twenty synthetic combinations,
+accepted per-adapter native reuse and one all-five native cycle. This supersedes
+earlier twenty-native-pair planning/criteria, preserving all historical records.
+Current FEATURE-005 R6 / FEATURE-011 R7 / FEATURE-012 and this task now agree.
+Continue twenty synthetic actual-Core/owning-codec cases and revise the native
+plan to the single five-switch cycle above. Use actual Core sync/run/switch and
+receiving prior-context/new-turn/exported-suffix checks at each switch; no manual
+destination substitution. Reuse accepted current native evidence. Existing
+queue/nested/cleanup/lifecycle/event/fault and hosted gates remain. No new runtime
+interface, dependency, framework, paid inference or publication is authorized.
