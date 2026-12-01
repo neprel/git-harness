@@ -1,5 +1,31 @@
 # Git Harness manager handoff
 
+## Current remaining work — 2026-12-01
+
+TASK-026 still developer/1; no whole-adapter acceptance. Fallback95e8c958,
+actual watcher/timer29127931, fresh clear01666442 and exact-ID same-process
+resume a24c5bf9 independently accepted, narrowly as recorded in task/reports.
+Do not rerun these or common transport matrix. Product521f213a owning fallback
+source accepted a59f1016; shared transport unchanged, current wheel3f8d6aad.
+
+Developer has submitted actual selected-prompt rewind evidence for original
+review: prompt style/readback before Enter, menu closes/prompt prefilled/reply
+removed; initial view same identity but later public check UNKNOWN5. Final view
+was not retained, so no stable final-ID/change-cause or persisted-cut claim.
+Prior menu-open/current-selection-close failures retained; no inferred success
+from misleading capsule labels. Developer consolidates bounded compaction
+findings then reusable current-runtime suite/docs/capabilities and final review.
+Do not create optional UI variants or new test-only precision/count gates.
+
+Owner explicitly asked what no-worker exit issue means. Explained: ordinary
+manual agy without workers has no verified exit callback; proposed enabled-history
+checkpoint after each completed turn, preserving completed context before exit,
+with incomplete turn possibly absent. Owner agreement requested but NOT received.
+Do not treat continue as approval; this clause alone held, independent work runs.
+TASK015 waits026, route-policy refinement still pending;018/release open.
+No publication, paid inference, host Codex/Claude, new agents or owner-file edits.
+Task reports and original reviewer verdicts override historical sections below.
+
 ## Current coordination checkpoint — 2026-12-01
 
 Owner says continue. TASK-026 remains developer/1 work; whole adapter NOT
