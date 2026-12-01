@@ -5347,3 +5347,16 @@ staleCoreownerrefusal verified plus selective-idempotentlocalhook merge. Existin
 turn-checkpoint-implementation.md+reviewJSON recordsourceONLYacceptance. Actual
 installedregular/nestedNativehook durability/repeat/disabled stillpending;
 reusablesuiteWIP unreviewed/no full026-cappromotion/reviewerNative/product-owneredits.
+
+
+### Reusable suite preflight correction — reviewer/1
+
+b92cca98 source inspection/protocol13PASS0.59s/Ruffformat8 complete; wheel/sdist111
+sources exact/Native0 preparation actualabsence2.495176s verified. Frozen56d075c8
+manifest has358 committed inputs plus8ignored pytest-cache inputs under
+works/tests/.pytest_cache and works/tests/integration/.pytest_cache; git show
+b92cca98:works/tests/.pytest_cache/.gitignore fails. Local8 bytes match manifest
+but clean committed source cannot reproduce it. Exclude cache artifacts from the
+refreeze already needed for developer-found fixture-prefix correction. Preserve
+originalpreflight; no productdefect/newNativegate/commonmatrix. Corrected exact
+source/preflight assessment pending; reviewerNative0/no product-owner-peer edits.
