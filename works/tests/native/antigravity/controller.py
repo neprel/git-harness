@@ -196,6 +196,15 @@ class Actor:
 
     def completed_idle(self, session, since):
         view = runtime._json(Path(runtime.context(session)["view"]))
+        if view.get("state") != "idle":
+            self.watch_facts.update(
+                completion_idle_view=False,
+                completion_stop_count=None,
+                completion_stop_floor=since,
+                completion_fresh_stop=None,
+                completion_idle_after_stop=False,
+            )
+            return False  # Preserve the original no-Stop-read short circuit.
         stops = self.stops()
         callback = view.get("callback")
         fresh = fresh_completed_idle(stops, callback, since)

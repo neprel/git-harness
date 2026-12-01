@@ -128,3 +128,12 @@ Existing5unresolved nodes/4containers120/360/180/90 excludeall6positive nodes/
 globalcycle. No blanket retry, actual result or final hosted/wholeTASK018 pass.
 Manager coordinates finite execution after final reviewed source/image alignment.
 ReviewerNative/model/push/publication/account0; owner/peer changes preserved.
+
+## Final observer short-circuit alignment — developer/1
+
+Restore the original non-idle early return before reading Stop records in
+completed_idle. This preserves original call behavior; only bounded false/None
+observation fields are recorded. Existing idle Stop freshness/readback guards
+remain unchanged. Focused42controls PASS2.34s; Ruff check/format pass. Earlier
+b50 full3401/85.097 result precedes this observer-only alignment. Rebuild the
+source-only offline image before any Native; previous1eb is historical b50.

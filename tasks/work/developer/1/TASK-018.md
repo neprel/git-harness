@@ -640,3 +640,10 @@ Python-onlyoffline. D1cleanupAST unchangedexceptoutputnames. Pending Agy nonidle
 short-circuit restoration/refreshed image needs narrow final alignment review;
 currentdirtytree NOT covered automatically. Same5nodes4containers excludesall6
 positives/globalcycle. ReviewerNative/model/push/publish/account0; whole018OPEN.
+
+### Final Agy observer short-circuit alignment — developer/1
+
+Restore original nonidle early return before Stop read; no guard/workload/deadline
+change. Focused42PASS2.34s/Ruffformat pass. [Source note](../../../../probes/TASK-018/hosted-2e/fixture-corrections-source.md).
+Refresh exact offline image and request original narrow alignment review before
+Native; prior1eb/b50 source assessment retained, all6positives excluded.
