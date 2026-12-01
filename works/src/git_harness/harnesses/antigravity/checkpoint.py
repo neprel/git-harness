@@ -7,7 +7,13 @@ from pathlib import Path
 
 from ...activation import Budget
 from ...defaults import Environment
-from ...history import HistoryConflict, HistoryStore, SourceIdentity, SyncRequest, synchronize
+from ...history import (
+    HistoryConflict,
+    HistoryStore,
+    SourceIdentity,
+    SyncRequest,
+    synchronize,
+)
 from ...processes import ProcessIdentity, read_workers
 from ...session import (
     NativeSession,
@@ -63,7 +69,47 @@ def _skip(reason):
     return None
 
 
-def on_stop(payload, timeout):
+def _pending(session, budget, value, *, expected=None):
+    origin = runtime.context(session)
+    target = Target(Path(origin["target"]), session.launch_directory)
+    with mutation_lock(target, budget.remaining()):
+        path = Path(origin["view"])
+        view = runtime._json(path)
+        if any(
+            view[key] != origin[key]
+            for key in ("native_id", "process", "home", "target", "generation")
+        ):
+            raise HistoryConflict("Antigravity pending checkpoint generation changed")
+        previous = view.get("pending_stop")
+        if expected is not None and previous != expected:
+            return
+        if value is not None:
+            if previous and tuple(previous["callback"]) >= tuple(value["callback"]):
+                return
+            view["pending_stop"] = value
+        else:
+            view.pop("pending_stop", None)
+        atomic_json(path, view)
+
+
+def after_status(observed, timeout):
+    """Retry a verified original Stop only after a newer Native idle publication."""
+    origin = runtime.context(observed)
+    view = runtime._json(Path(origin["view"]))
+    pending = view.get("pending_stop")
+    if pending is None or view.get("state") != "idle":
+        return None
+    if tuple(view["callback"]) <= tuple(pending["callback"]):
+        return None
+    if (
+        pending["generation"] != origin["generation"]
+        or pending["payload"]["conversationId"] != observed.session_id
+    ):
+        raise HistoryConflict("Antigravity pending Stop original generation differs")
+    return on_stop(pending["payload"], timeout, expected_pending=pending)
+
+
+def on_stop(payload, timeout, *, expected_pending=None):
     if (
         not isinstance(payload, dict)
         or payload.get("fullyIdle") is not True
@@ -108,6 +154,13 @@ def on_stop(payload, timeout):
         history_context=captured["history_context"],
     )
     context = runtime.context(session)
+    if expected_pending is not None and (
+        view.get("pending_stop") != expected_pending
+        or expected_pending["generation"] != context["generation"]
+        or expected_pending["payload"] != payload
+        or tuple(expected_pending["callback"]) >= (callback.create_time(), callback.pid)
+    ):
+        raise HistoryConflict("Antigravity pending Stop receipt changed or is not newer")
     if original.process != identity or Path(context["home"]) != home:
         raise HistoryConflict("Antigravity completed-turn original runtime differs")
     if any(
@@ -125,11 +178,28 @@ def on_stop(payload, timeout):
     if not store.index_path.exists() and not store.journal.exists():
         return _skip("history_disabled")
     state = runtime.current(session, budget.remaining())
-    if state.available is not True or state.status is not Activity.IDLE:
+    if state.available is not True:
+        return _skip("current_not_idle")
+    if state.status is not Activity.IDLE:
+        if expected_pending is None:
+            _pending(
+                session,
+                budget,
+                {
+                    "generation": context["generation"],
+                    "callback": [callback.create_time(), callback.pid],
+                    "payload": {
+                        "conversationId": payload["conversationId"],
+                        "workspacePaths": [str(cwd)],
+                        "fullyIdle": True,
+                        "continuationActive": False,
+                    },
+                },
+            )
         return _skip("current_not_idle")
     from .. import HARNESSES
 
-    return synchronize(
+    result = synchronize(
         store,
         HARNESSES,
         environment,
@@ -141,3 +211,7 @@ def on_stop(payload, timeout):
             require_owner=True,
         ),
     )
+    pending = expected_pending or view.get("pending_stop")
+    if pending is not None and tuple(pending["callback"]) < (callback.create_time(), callback.pid):
+        _pending(session, budget, None, expected=pending)
+    return result

@@ -149,6 +149,8 @@ def observe(payload, timeout=1.0):
         if previous and "checkpoint" in previous:
             # First original Core authority stays immutable across same-process switches.
             value["checkpoint"] = previous["checkpoint"]
+        if previous and previous["generation"] == generation and "pending_stop" in previous:
+            value["pending_stop"] = previous["pending_stop"]
         atomic_json(path, value)
     if not sid:
         return None

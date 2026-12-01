@@ -35,6 +35,14 @@ def delegate(command, raw):
     os.execve("/bin/sh", ("sh", "-c", command), dict(os.environ))
 
 
+def report_checkpoint(result):
+    if result is not None:
+        print(
+            "git-harness: Antigravity checkpoint synchronized: added=" + str(result.added_count),
+            file=sys.stderr,
+        )
+
+
 def main(arguments=None):
     arguments = sys.argv[1:] if arguments is None else arguments
     if arguments == ["--completed-turn"]:
@@ -56,9 +64,10 @@ def main(arguments=None):
             # Legacy Core refuses a replacement while its prior process is live.
             # No current descriptor/owner is adopted by a delayed callback.
             data = register(target, result.session, Adapter(), budget.remaining())
-            from .checkpoint import capture
+            from .checkpoint import after_status, capture
 
             capture(result.session, data, budget.remaining())
+            report_checkpoint(after_status(result.session, budget.remaining()))
     except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
         print(
             "git-harness: Antigravity native observation/registration is unverified",
@@ -75,12 +84,7 @@ def completed_turn():
         if len(raw) > runtime.LIMIT:
             raise ValueError
         result = on_stop(json.loads(raw), min(duration(DEFAULTS.timeout), 1.0))
-        if result is not None:
-            print(
-                "git-harness: Antigravity checkpoint synchronized: added="
-                + str(result.added_count),
-                file=sys.stderr,
-            )
+        report_checkpoint(result)
     except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError) as error:
         print(
             "git-harness: Antigravity completed-turn checkpoint is unverified: "

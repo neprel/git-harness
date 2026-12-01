@@ -49,7 +49,7 @@ from tests.support.history_harness import HistoryHarness  # noqa: E402
 
 # Temporary diagnostic composition; final acceptance must use the generated
 # command without this shell wrapper. It forwards exact stdin/command/output.
-DIAGNOSTIC_MANAGED_WRAPPER = True
+DIAGNOSTIC_MANAGED_WRAPPER = False
 
 
 class Actor:

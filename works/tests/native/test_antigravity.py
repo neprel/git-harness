@@ -11,6 +11,7 @@ def test_existing_tui_core_and_completed_turns(request, tmp_path):
     result = exercise(request, tmp_path / "antigravity-evidence")
     assert result["result"] == "passed"
     state = result["controller"]
+    assert state["diagnostic_managed_wrapper"] is False
     assert state["provider"]["main"] == 6 and not state["provider"]["rejected"]
     assert state["nested_automatic_checkpoint_before_explicit_sync"]
     assert state["regular_automatic_checkpoint_before_explicit_sync"]

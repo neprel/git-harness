@@ -93,6 +93,7 @@ def test_ineligible_or_delayed_event_never_adopts_current_descriptor(paired, mon
 
 def test_native_parent_environment_and_original_owner_source_are_used(paired, monkeypatch):
     source, _, saved, payload, store = paired
+    native_turns(source, 2)
     store.enable()
     calls = []
     monkeypatch.setattr(checkpoint, "synchronize", lambda *args: calls.append(args))
@@ -228,7 +229,8 @@ def test_current_busy_turn_withdraws_completed_event_checkpoint(paired, monkeypa
 
 
 def test_replaced_core_owner_cannot_receive_old_captured_checkpoint(paired):
-    _, target, _, payload, store = paired
+    source, target, _, payload, store = paired
+    native_turns(source, 2)
     store.enable()
     before = store.index_path.read_bytes()
     value = sessions.read_registration(target)
@@ -253,3 +255,103 @@ def test_stop_entry_reports_content_free_real_sync_result(monkeypatch, capsys, a
     output = capsys.readouterr()
     assert output.out == "{}\n"
     assert output.err == f"git-harness: Antigravity checkpoint synchronized: added={added}\n"
+
+
+def native_turns(source, count):
+    events = []
+    for index in range(count):
+        provenance = Provenance("fixture", "pending", index)
+        events.append(
+            PortableEvent(
+                canonical_event_id(provenance),
+                provenance,
+                EventKind.MESSAGE,
+                MessageContent("controlled " + str(index)),
+                Role.USER if index % 2 == 0 else Role.ASSISTANT,
+            )
+        )
+    raw, _ = history.serialize_candidate(
+        tuple(events), SID, OTHER, source.work, "2026-12-01T00:00:00Z"
+    )
+    path = source.home / ".gemini/antigravity-cli/conversations" / (SID + ".db")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(raw)
+
+
+def publish(source, state="idle", sid=SID):
+    source.callback[0] += 1
+    return runtime.observe(
+        {**source.payload, "conversation_id": sid, "session_id": sid, "agent_state": state}
+    ).session
+
+
+def test_fresh_idle_status_completes_original_pending_stop_and_incremental_prefix(paired):
+    source, _, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    publish(source, "working")
+    assert checkpoint.on_stop(payload, 1) is None
+    path = Path(runtime.context(saved)["view"])
+    marker = json.loads(path.read_text())["pending_stop"]
+    assert marker["payload"]["conversationId"] == SID
+    assert len(store.snapshot().events) == 0
+    assert checkpoint.after_status(saved, 1) is None  # Same/working publication cannot sync.
+    idle = publish(source)
+    first = checkpoint.after_status(idle, 1)
+    assert first.added_count == 2
+    prefix = store.snapshot().events
+    assert "pending_stop" not in json.loads(path.read_text())
+    before = store.index_path.read_bytes()
+    assert checkpoint.after_status(publish(source), 1) is None
+    assert store.index_path.read_bytes() == before
+    native_turns(source, 4)
+    publish(source, "working")
+    assert checkpoint.on_stop(payload, 1) is None
+    second = checkpoint.after_status(publish(source), 1)
+    assert second.added_count == 2 and store.snapshot().events[:2] == prefix
+    assert len(store.snapshot().events) == 4
+
+
+@pytest.mark.parametrize("change", ["disabled", "worker", "owner", "generation"])
+def test_pending_stop_never_bypasses_original_guards(paired, monkeypatch, change):
+    source, target, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    publish(source, "working")
+    assert checkpoint.on_stop(payload, 1) is None
+    path = Path(runtime.context(saved)["view"])
+    assert "pending_stop" in json.loads(path.read_text())
+    before = store.index_path.read_bytes()
+    if change == "generation":
+        publish(source, sid=OTHER)
+        assert "pending_stop" not in json.loads(path.read_text())
+        assert checkpoint.after_status(publish(source), 1) is None
+    elif change == "owner":
+        value = sessions.read_registration(target)
+        value["agent_id"] = "new-owner"
+        sessions.atomic_json(target.path, value)
+        with pytest.raises(HistoryConflict):
+            checkpoint.after_status(publish(source), 1)
+    else:
+        if change == "disabled":
+            store.index_path.unlink()
+        else:
+            monkeypatch.setattr(checkpoint, "read_workers", lambda *a: [{"status": "running"}])
+        monkeypatch.setattr(checkpoint, "synchronize", lambda *a: pytest.fail("guard bypass"))
+        assert checkpoint.after_status(publish(source), 1) is None
+    if change == "disabled":
+        assert not store.index_path.exists()
+    else:
+        assert store.index_path.read_bytes() == before
+
+
+def test_pending_stop_can_checkpoint_later_completed_same_session_prefix(paired):
+    source, _, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    publish(source, "working")
+    assert checkpoint.on_stop(payload, 1) is None
+    native_turns(source, 4)
+    result = checkpoint.after_status(publish(source), 1)
+    assert result.added_count == 4 and len(store.snapshot().events) == 4
+    assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())

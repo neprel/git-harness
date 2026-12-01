@@ -12,6 +12,20 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT proven readiness mismatch; minimal deferred idle fix prepared — developer/1
+
+[Fix](../../../../probes/TASK-026/checkpoint-readiness-fix.md): decisive managedStop history_disabled then
+current_not_idle (NOsync), while actualNative6 alreadyavailable and finalNEWERidle
+callback227/Core4. No missingpersistence/nativeinternalcause claim; full741096audit/
+exportremove0/f5b90absence48.912304s, wholeFAIL/forced/unreachedlaterbranches preserved.
+Fix: oneexisting-view pendingStop ->nextactuallynewer SAMEgeneration idlecallback,
+FIRSTowner/source+worker/history/currentidle/commonprefixguards unchanged. No new
+file/process/polling/dependency/exact-turnSHAproxy. Latervalidsame-session prefixallowed.
+295owningPASS3.18s incl25checkpoint/realSQLite2->4/no-op/guardtests. Current111-file
+wheelc9da5479/sdistd3ebaa7e/manifest31ad9335; wrapperOFF, Native0/source reviewnext,
+then requiredunwrapped regular+nested proof. No actualcorrected outcome/full026/caps.
+
+
 ## CURRENT wrapped diagnostic stillFAIL; decisive branch/read facts prepared — developer/1
 
 [Findings](../../../../probes/TASK-026/checkpoint-diagnostic-findings.md): actualNative72/3Main/2Stop,
