@@ -145,3 +145,32 @@ receiving prior-context/new-turn/exported-suffix checks at each switch; no manua
 destination substitution. Reuse accepted current native evidence. Existing
 queue/nested/cleanup/lifecycle/event/fault and hosted gates remain. No new runtime
 interface, dependency, framework, paid inference or publication is authorized.
+
+
+### Independent owner-approved refinement sync audit — reviewer/1, 2026-12-01
+
+PASS exact c15c8a657cd74757ee7db163e6d66523991feeb4 against reviewed0335180
+and the recorded owner agreement. Current FEATURE-005 R6, FEATURE-011 R1/R6/R7,
+FEATURE-012, TASK graph and this task consistently require twenty synthetic
+actual-Core/owning-codec combinations, valid per-adapter native import/export/
+prior-context/new-turn/suffix proof and one real five-switch native Core cycle.
+Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex visits all five and
+returns to the start in five switches. This order is a valid concrete choice
+within the approved cycle; it introduces no new product interface.
+
+Universal twenty-native-pair gates are replaced, without relabeling one cycle as
+twenty pairs. Targeted native pairs require a concrete unresolved integration
+issue. Actual Core materialization and native context/suffix checks remain; manual
+destination substitution is excluded. Reuse remains conditional on valid current
+pin/mode evidence. Queue/nested/lifecycle/cleanup/fault/event/loss, mock isolation,
+no-required-skip and hosted gates are preserved. TASK-018 correctly records the
+required future acceptance/CI mapping alignment; it does not claim that work done.
+CHANGE-010 records owner approval and remains open for unfinished integration.
+
+No material requirement inconsistency. Earlier twenty-native/pending statements
+are historical. The developer's top planning checkpoint and execution-plan.md
+still need their announced current-status/native-plan update; manager has already
+requested that correction. Those old planning statements do not override current
+approved acceptance criteria. No Native/model execution, product test or product
+edit was needed for this requirements-only audit. Earlier sync audit above is
+preserved as the correct pre-approval state.
