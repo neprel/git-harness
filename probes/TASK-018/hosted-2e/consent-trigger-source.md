@@ -60,3 +60,57 @@ output/exactownedabsencecheck, Native0; see consent-trigger-provenance.json,
 image.json/build.log/image-collection.log. Exact2collectonly/innerprogramcompile/
 ownabsenceverified. Retainedlocaluv0.9 remains diagnostic-only, notCI0.13/hosted.
 Originalsource/imagepreflight pending before finiteexecution; no newresults.
+
+## Independent consent/trigger preflight — reviewer/1: D1 correction required
+
+Exact `82ce1d546c09611bbb0b3216b68abcf848e992e2`: hold next Native execution for
+D1 below. Task remains with originaldeveloper/1; no product change/new owner
+approval needed. Nine positives and all original failures remain preserved.
+
+### D1 — known MCP consent is not handled after startup enters wait_empty
+
+Scenario.onboard processes managed MCP only inside its own loop. After normal
+trust, any intervening non-dialog startup frame takes `return self.wait_empty`
+because trust is done. If the exact known MCP dialog appears on the next frame,
+wait_empty has no consent handler and loops until actual-empty timeout. Thus
+handling the authorized prompt depends on its rendering before that one handoff.
+
+Independent controlled source reproduction executes actual onboard and actual
+wait_empty methods: generated workspace trust -> transient startup frame -> exact
+managedgit-harness MCP dialog with Continuewithout selected. With valid private
+startup still pending,80known-dialog frames are observed, zeroMCP actions occur,
+and unchanged15s logical deadline yields TimeoutError. Only normal trust Enter
+was sent in the Python-only control. [Result](review-late-mcp-control.log),
+[reproducer](review_late_mcp_control.py). This is a deterministic controller
+transition defect, not a claim that the exact previous Native timing was retained.
+An initial local scaffold lacked tests import path; corrected explicit works path
+before this reproduction. No Native/model/UI process or product file modification.
+
+Minimal correction: make the same verified managed-dialog state machine reachable
+through startup readiness waiting as well as onboarding, preserving exact managed
+server/options, Continue->Future->THIS transitions, no resend on unchanged frame,
+Enter only on freshly verifiedTHIS, original deadline/actual-empty/owner guards.
+Regress the delayed-dialog handoff plus existing unknown/skipped/initialfuture
+refusals without another Native run. Do not broaden consent or add startup keys.
+
+Other reviewed portions qualified PASS: Agy trigger completion reuses accepted026
+rendered exact fixedreply line once/stable current owner frame +new strict verified
+Stop/currentidle. Removes only eagerprestopSQLite/test-observerchronology; retains
+origin PID-birth/SID, fullyIdle/noncontinuation/phaseStop floor and product runtime/
+checkpoint bytes unchanged. After exactworkers stop and normalNativeEOF0, final
+manualsync requires originalSID/native-Core equality/prefix6/exact10uniqueIDs/
+full4eventtypedalternating suffix/exactnotifications+replies. Missing/replaced/
+duplicate/wrongrole/body controls refuse; no synthetic repair/suffix discard.
+No runtime callback fix or unconditional durability guarantee.
+
+Independent exact archive `/tmp/task018-review-consent-82ce1d54/works`:
+86controls PASS2.98s including29product checkpoint regressions
+([log](review-consent-controls.log)); Ruff check/format299 and pinnedactionlint
+PASS ([log](review-consent-actionlint.log)). Existing nominal consent controls
+pass but omit D1 handoff. No full-suite claim for this test-only delta.
+Exact77ba image independently inspected offlinePython-only:391tracked works files
+match82ce,111installed runtime/source bytes, wheel237d fullSHA/fivepins/locks orAgy
+pin/Node/Piaddon/ARMf49base layerprefix match ([provenance](review-consent-image.json)).
+Image-control removed/inventory restored, Native0; image must align with corrected
+source before execution. Existing two-node2container360/90 selection excludes
+all9positives/globalcycle, no retry/actualresult/hostedclosure. Ownerfiles preserved.

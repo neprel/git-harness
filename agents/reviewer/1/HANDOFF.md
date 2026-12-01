@@ -5,6 +5,19 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 consenttrigger82ce1d54 preflightHELD D1lateMCPstartuphandoff.
+KnownmanagedMCP handleronlyonboard; trust->transientframe returnswait_empty;
+exactdialogappearingthere isunhandled. Actualmethods/Python-only80knownframes/
+zeroMCPactions/TimeoutError logical15s reproduced; notoldNativecauseclaim.
+Existingconsent-trigger-source/task+5reviewfilesrecord. RequestsameverifiedMCP
+state machine startupwaitreachability, preserveTHISonly/freshtransitions/noresend/
+unknownrefusal/deadline/actualempty, Python-onlylatehandoffregression.86controls
+2.98s/Ruffformat299/actionlintPASS; Agyacceptedtrigger+postnormalEOF10history
+sourcequalified/productcheckpointbytesunchanged. Exact77ba image39182ceworks/
+111runtime/wheel237d/pins/Node/addon/f49ARMbase verifiedbut needs correctedsource
+alignment. No NativebeforeD1closure, no ownergate; ninepositives/failures preserved.
+ReviewerNative/model/push/publish/account0; --only exactownedpaths.
+
 CURRENT TASK018 managertrigger chronology ruling independentlyconfirmed.
 Accepted026/003/004/012 require actualreply/currentownerSID+idle/newverifiedfully
 Idle/noncontinuationStop phaseassociation, NOTstatuscallbacknewerthanTESTobserver

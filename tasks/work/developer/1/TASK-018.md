@@ -824,3 +824,18 @@ testobserverchronology predicates. Productcheckpoint guards unchanged. Final
 postnormalexit native/Corehistory verifiesprefix6/exact10uniqueevents/full
 notifications+replies.86controlsPASS2.60s/Ruff; originalsource/imagepreflight
 before2nodes360/90/exclude9positives/no retry. No Native/newresult yet.
+
+
+### Consent fixture D1 requires correction — reviewer/1
+
+Exact82ce1d54 preflightHELD: managedMCP handler onlyonboard loop; trust->transient
+frame enterswait_empty, laterexactknownMCPdialog neverhandled/actualemptytimeout.
+[Concrete source control and assessment](../../../../probes/TASK-018/hosted-2e/consent-trigger-source.md).
+Actualmethods/Python-only control sees80knownMCPframes/zeroMCPactions/TimeoutError;
+not retrospectiveNativecause claim. Make sameverifiedstate machine reachable in
+startupwait, retain transitions/noresend/THISonly/deadline/actualempty; regress
+latehandoff and refusal variants.86controls2.98s/Ruffformat299/actionlintPASS,
+Agytrigger/finalpersisted10history portionqualified; productcheckpoint unchanged.
+Exact77ba image391works/111runtime/wheel/pins independentlyverified but corrected
+source/imagealignment required. No nextNativeuntilclosure; no newownerrequest.
+ReviewerNative/model/push/publish/account0, ninepositives/failures preserved.
