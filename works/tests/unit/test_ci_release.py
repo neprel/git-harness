@@ -355,6 +355,7 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     assert "--entrypoint /usr/local/bin/uv" in execute
     assert "--inside" in execute and "--suite foundation" in execute
     assert "docker start --attach" in execute and "trap finish EXIT" in execute
+    assert "mkdir -p reports || harness_result=1" in execute
     assert "docker rm --force" in execute and "docker inspect" in execute
     assert "{{.State.ExitCode}}" in execute
     assert "--mount" not in execute and "--volume" not in execute

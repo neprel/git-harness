@@ -2,6 +2,7 @@
   {
     "python_exit": 0,
     "workflow_exit": 0,
+    "report_path_regular_file": false,
     "report_exported": true,
     "container_absence_verified": true,
     "native_invocations": 0
@@ -9,7 +10,16 @@
   {
     "python_exit": 7,
     "workflow_exit": 1,
+    "report_path_regular_file": false,
     "report_exported": true,
+    "container_absence_verified": true,
+    "native_invocations": 0
+  },
+  {
+    "python_exit": 0,
+    "workflow_exit": 1,
+    "report_path_regular_file": true,
+    "report_exported": false,
     "container_absence_verified": true,
     "native_invocations": 0
   }

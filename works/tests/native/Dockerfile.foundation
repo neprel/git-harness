@@ -5,7 +5,7 @@ WORKDIR /workspace/works
 # The existing setup-uv action supplies the already pinned 0.13.0 tools for
 # this runner's architecture. The inherited base tool is not used.
 COPY .native-tools/uv .native-tools/uvx /usr/local/bin/
-RUN test "$(uv --version)" = "uv 0.13.0"
+RUN python -c "import subprocess; assert subprocess.check_output(['uv', '--version'], text=True).split()[:2] == ['uv', '0.13.0']"
 COPY . /workspace/works
 RUN uv sync --locked --dev --no-install-project
 RUN uv build --wheel --out-dir /tmp/current-wheel && uv pip install --python .venv/bin/python --no-deps /tmp/current-wheel/*.whl

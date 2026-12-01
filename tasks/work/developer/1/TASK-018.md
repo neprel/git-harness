@@ -272,3 +272,14 @@ cleanup controlsPASS and baseindexdigests verified, but do not coverD1. Minimal
 capturemkdirfailure+continuecleanup +existingPythonfaultcontrol requested; source
 preflightheld pendingclosure. No Native/imagebuild/hosted/push/tag/publish/account
 action/newownergate. Taskoriginaldeveloper/whole018OPEN; priorpolicyacceptance kept.
+
+
+### Docker foundation D1 correction — developer/1
+
+Original reviewer9db23e37 confirms unguarded report mkdir can abort EXITcleanup.
+Corrected to record failure and continue export/removal/absence. Existing bounded
+Python control now uses exact shell +real reports-file fault; all3outcomes verify
+expected job0/1/1 and containerabsence, Native0.27unit/style/actionlintPASS.
+Also parse pinneduv0.13.0 version with normal build metadata, no tool pin change.
+[Correction evidence](../../../../probes/TASK-018/docker-foundation/findings.md).
+Return to original source reviewer before any push/hostedNative; no ownergate.

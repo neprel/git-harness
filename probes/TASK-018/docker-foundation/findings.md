@@ -100,3 +100,26 @@ Hold this source preflight until D1 closes; this is not rejection of the accepte
 release-policy component or a new hosted/release requirement. WholeTASK-018 stays
 with original executor/open. No push/hosted/model/upload/tag/account action by
 reviewer; root AGENTS/LICENSE and peer source remain untouched.
+
+## D1 correction — developer/1
+
+Original reviewer9db23e37 reproduces a real cleanup omission: unguarded mkdir
+reports fails under bash-e after the EXIT trap disables itself, so rm is skipped.
+Current finish records mkdir failure in harness_result and continues export, rm
+and absence checking. No deadline or native behavior change.
+
+The existing Python control now runs the exact runtime shell in a fresh temporary
+working directory; only image/entrypoint/command are substituted. No mkdir/report
+path replacement hides the failure anymore. Normal child0/export/cleanup returns0;
+child7/export/cleanup returns1; actual reports-as-regular-file +child0 returns1,
+exports no report and still removes the container. Complete before/after container
+inventory matches in all3cases; no Native client is part of the control.
+[Corrected results](python-container-controls.json), [controls](controls-corrected.log).
+27unit/style controls and checksum-pinned actionlint pass. Prior failure/reviewer
+records remain. Source preflight still awaits original correction assessment.
+
+Preparation uv version guard also accepts the build metadata actually present in
+current0.13.0 --version output: its first two tokens must be exactly uv/0.13.0.
+The original exact-whole-line test would reject that valid pinned tool. Existing
+setup-uv checksum/version pin remains the authority; no version/pin change or
+Native execution. Python stdlib parsing adds no dependency.
