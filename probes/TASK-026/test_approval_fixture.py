@@ -10,7 +10,7 @@ from pathlib import Path
 
 import approval_fixture as case
 import pytest
-from approval_oracle import dialog
+from approval_oracle import MODE_HINT, composer, dialog
 
 
 def request():
@@ -104,6 +104,21 @@ def test_cancel_requires_exact_command_public_choices_not_current_selection():
         frame + "\n2. No, cancel",
     ):
         assert dialog(changed) is None
+
+
+def test_observed_mode_hint_preserves_exact_cursor_and_permission_refusal():
+    frame = "Gemini API key\nGemini 3.1 Pro · low\n" + MODE_HINT + "\n> "
+    output = b"\x1b[?2004h"
+    assert composer(frame, (2, 3), output)
+    for changed in (
+        frame + "\nDo you want to approve command?",
+        frame.replace(MODE_HINT, MODE_HINT + " changed"),
+        frame + "\n> ",
+    ):
+        assert not composer(changed, (2, 3), output)
+    assert not composer(frame, (0, 3), output)
+    assert not composer(frame, (2, 2), output)
+    assert not composer(frame, (2, 3), b"\x1b[?2004l")
 
 
 def test_configured_controller_setup_native0(tmp_path):

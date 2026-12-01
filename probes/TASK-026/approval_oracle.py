@@ -3,6 +3,36 @@
 import re
 
 from approval_fixture import COMMAND
+from foreground_oracle import composer_candidate as default_candidate
+from right_probe import paste_active
+
+MODE_HINT = "> Accept-edits mode: file edits auto-approved (shift+tab to cycle)"
+
+
+def input_frame(frame):
+    # Exact public line observed in42fec/d927, not a general approval filter.
+    # Preserve row indices for the independently read physical cursor.
+    return "\n".join("" if line == MODE_HINT else line for line in frame.splitlines())
+
+
+def composer_candidate(frame):
+    return default_candidate(input_frame(frame))
+
+
+def composer(frame, cursor, output, expected=""):
+    normalized = input_frame(frame)
+    if not composer_candidate(frame) or not paste_active(output):
+        return False
+    rows = normalized.splitlines()
+    x, y = cursor
+    literal = "> " + expected
+    return (
+        0 <= y < len(rows)
+        and rows[y].rstrip() == literal.rstrip()
+        and x in ((0, len(literal)) if expected else (2,))
+        and sum(bool(re.match(r"^>(?: |$)", row)) for row in rows) == 1
+        and not (not expected and "TASK026_NATIVE_CONTEXT_" in normalized)
+    )
 
 
 def dialog(frame):

@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT actual tmux composer refusal preserved; private oracle corrected — developer/1
+
+[Failure/correction](../../../probes/TASK-026/approval-composer-failure.md):42fec/d927 reached real Native67 normal3.1 screen,
+submission/discovery/Main/API0;45s deadline/forced cleanup. Full2120051-byte audit
+passed; export/remove0/absence48.27s. Privatewrong3.8header/auto-approved hint gate
+corrected only for exact observed publicline;10 adversarial controls pass1.54s.
+Fresh Linux preparation next. No actual approval/fallback/normalexit/full-task claim.
+
 ## CURRENT approval setup failure preserved and private correction verified — developer/1
 
 [Failure/correction](../../../probes/TASK-026/approval-startup-failure.md):4ab/3b6 ended before controller report; originalstderr

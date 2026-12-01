@@ -15,12 +15,11 @@ import psutil
 
 sys.path[:0] = [str(Path(__file__).parent), "/workspace/works"]
 import semantic_probe as semantic  # noqa: E402
-from approval_oracle import dialog  # noqa: E402
+from approval_oracle import composer, composer_candidate, dialog  # noqa: E402
 from right_probe import (  # noqa: E402
     CLIENT,
     OUTPUT,
     ROOT,
-    composer_candidate,
     consent,
     diagnostic,
     guard,
@@ -368,6 +367,9 @@ if __name__ == "__main__":
         raise SystemExit(capsule())
     if sys.argv[1:] == ["--controller"]:
         semantic.install()
+        semantic.composer = composer
+        semantic.prior.case.composer = composer
+        semantic.prior.case.composer_candidate = composer_candidate
         import approval_fixture
 
         sys.modules["ready_fixture"] = approval_fixture
