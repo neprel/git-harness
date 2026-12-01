@@ -1,0 +1,44 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-remaining-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#5 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.62MB 0.0s done
+#4 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.068 111 current installed runtime files exact
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:2cf3575372fba0a90f6b0bd68eecddc51ef86d3b0313735fc933fb22003f5f97
+#9 exporting manifest sha256:2cf3575372fba0a90f6b0bd68eecddc51ef86d3b0313735fc933fb22003f5f97 done
+#9 exporting config sha256:001529396a32803caa6e6d0def559c02ce27fabe4a58d22366c46b6a14fa5046 done
+#9 exporting attestation manifest sha256:4613f76c0eebba2b7f17598fa55652636d0e7c3a04a89201c24fc1fc1dbbdd17 done
+#9 exporting manifest list sha256:77ba5b8a41f193613119c85d30b008c04faf8313759c5c62127ec16c4c8dfb98 done
+#9 naming to docker.io/library/git-harness-task018-consent-trigger:current done
+#9 unpacking to docker.io/library/git-harness-task018-consent-trigger:current 0.0s done
+#9 DONE 0.1s

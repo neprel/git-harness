@@ -1,3 +1,29 @@
+# CURRENT TASK018 corrected2nodes source82ce1d54/image77ba preflight pending
+
+Prioractualaeb/07a2FAIL export/private/rm0/absenceTRUE recordede4858427/review178ebfc0.
+Ninepositives/globalcycle preserved/excluded. PrivateUI/tmp pointer
+/tmp/task018-two-private-location: Claude managedgit-harness MCPconsent Continue
+withoutselected; AgyWATCH_REPLY renderedonce/provider4writes0errors whileSQLite7
+lastUSER/no marker. Hashespubliconly. No realauth/profile/providerbody export.
+
+Source82ce1d54 verifiedmanagedMCP Continue→Future→THIS eachfreshselectedrow,
+oneUp aftertransition/EnterONLYTHIS/unchangedwaitnoresend/unknownrefuse old15s.
+Manager+reviewerc2ab confirm extra triggerSQLite/testobserverchronology predicates
+notapproved003/004/012/026. ReuseactualstableUIreply+freshoriginalPID/SID fullyIdle
+noncontinuationStop/currentowner-generation/idle; productcheckpointnewer
+publication guards unchanged. After exactworkerstops/NORMALNativeexit publicsync
+verifiesnative=Core/prefix6/exact10unique/fullnotification+replysuffix. No UI→DB
+inference/missingtailwaiver; negativescoverdrop/dupe/role/notification/reply/prefix.
+86controlsPASS2.60s/Ruff299. No runtime/pin/budget/model change.
+
+Source-onlyoffline image77ba5b8a41f193613119c85d30b008c04faf8313759c5c62127ec16c4c8dfb98
+verified391works/111runtime/wheel237d/fivepins/Node/Piaddon/ARM/2collectonly/inner
+programcompile Native0. Originalsource/imagepreflight requested; no newNativeyet.
+run_consent_trigger.py ONLY2nodes2containers360/90, excludes9positives/globalcycle
+/no retry. Routineexecution afterreview no newownergate.018OPEN/016waits/final
+genuinehosted/manualbuildonly stillrequired. PreserveownerAGENTS/LICENSE/peer
+files; commit--onlyexactownedpaths. No agents/threads/tags/publish/accounts/push.
+
 # CURRENT TASK018 2remaining observation source/image ready, preflight pending
 
 Actual134/f2664nodepass2PASS(Channels/Pi)/2FAIL(ordinaryClaude/Agy),0skip/all3

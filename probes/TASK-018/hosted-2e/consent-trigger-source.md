@@ -50,3 +50,13 @@ pins/2collectonly/innerprogramcompile andoriginalpreflight beforeNative.
 Driver D1finally/privatecopy sameaccepted00d3 exceptoutputnames/privateprefix;
 allpriorfailures/privatehashes remain. Finalgenuinehosted/defaultMac/manualbuild
 only gates stillrequired;018OPEN, no push/publish/tag/accounts.
+
+## Exact offline source image — developer/1
+
+Image77ba5b8a41f193613119c85d30b008c04faf8313759c5c62127ec16c4c8dfb98 matches
+391tracked worksfiles exact82ce1d54,111installedruntime/currentwheel237d/allfive
+pins/Node/Piaddon/ARM. Retainedreview_fixture_image.py adapted source/image/
+output/exactownedabsencecheck, Native0; see consent-trigger-provenance.json,
+image.json/build.log/image-collection.log. Exact2collectonly/innerprogramcompile/
+ownabsenceverified. Retainedlocaluv0.9 remains diagnostic-only, notCI0.13/hosted.
+Originalsource/imagepreflight pending before finiteexecution; no newresults.
