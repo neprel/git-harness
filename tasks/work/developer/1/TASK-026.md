@@ -4625,3 +4625,9 @@ Existingreport+review-images-context-actual.json. Assistantmodelimage notclaimed
 oldFAILs unchanged/full026pending. QA518thhelperorigin CLOSED: exactretainedbytes
 matchmanifest, onlyreportdestinationdelta; all518accounted/oldmanifestunchanged.
 ReviewerNative0/no product-owneredits/no furtherreplay.
+
+
+reviewer/1: manager R3 clarification applied editorially to remaining-acceptance
+approval shorthand. FEATURE003R3 permits verifiedsafe nativequeue; permission
+bypass/unsafeTERMINAL input forbidden, uncertainoutcomes mustdefer/failtruthfully.
+No blanketnativeAPIrefusal requirement added; no code/newscope/approvalrequest.
