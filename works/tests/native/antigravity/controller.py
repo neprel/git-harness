@@ -18,6 +18,7 @@ import psutil
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from git_harness.defaults import Environment  # noqa: E402
 from git_harness.harnesses import HARNESSES  # noqa: E402
+from git_harness.harnesses.antigravity import runtime  # noqa: E402
 from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest  # noqa: E402
 from git_harness.history import (  # noqa: E402
     CompactionContent,
@@ -43,7 +44,7 @@ from git_harness.session import (  # noqa: E402
 )
 from tests.native.antigravity import protocol as wire  # noqa: E402
 from tests.native.antigravity.hook import read_facts  # noqa: E402
-from tests.native.antigravity.oracle import consent, input_equals, seed_step  # noqa: E402
+from tests.native.antigravity.oracle import consent, fresh_completed_idle, input_equals, seed_step  # noqa: E402
 from tests.native.claude.channel_controller import View  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
 
@@ -148,6 +149,12 @@ class Actor:
             and value.get("fully_idle") is True
             and value.get("continuation_active") is False
         ]
+
+    def completed_idle(self, session, since):
+        view = runtime._json(Path(runtime.context(session)["view"]))
+        return view.get("state") == "idle" and fresh_completed_idle(
+            self.stops(), view.get("callback"), since
+        )
 
     def close_normally(self, deadline):
         while time.monotonic() < deadline and self.view.status is None:
@@ -378,6 +385,7 @@ def main(root, binary):
             report["stage"] = "seed-primary"
             sent = enabled = False
             watch = timer = None
+            watch_stop_floor = timer_stop_floor = None
             while time.monotonic() < deadline:
                 frame = actor.frame()
                 assert not provider.refused.is_set()
@@ -471,13 +479,19 @@ def main(root, binary):
                     rows = workers(actor)
                     assert len(rows) == 1 and rows[0]["status"] == "running"
                     watch = rows[0]
+                    watch_stop_floor = len(actor.stops())
                     (cwd / "trigger.watched").write_text("controlled event\n")
                     continue
                 if timer is None:
-                    if provider.main != 4 or wire.WATCH_REPLY not in frame:
+                    if (
+                        provider.main != 4
+                        or wire.WATCH_REPLY not in frame
+                        or not actor.completed_idle(session, watch_stop_floor)
+                    ):
                         continue
                     assert workers(actor)[0]["status"] == "running"
                     stopped(actor, watch, caller)
+                    timer_stop_floor = len(actor.stops())
                     report["stage"] = "timer"
                     provider.allowed, provider.timer_started = 4, time.time()
                     call(
@@ -500,11 +514,17 @@ def main(root, binary):
                     assert len(rows) == 1 and rows[0]["status"] == "running"
                     timer = rows[0]
                     continue
-                if provider.main == 5 and wire.TIMER_REPLY in frame:
+                if (
+                    provider.main == 5
+                    and wire.TIMER_REPLY in frame
+                    and actor.completed_idle(session, timer_stop_floor)
+                ):
                     assert workers(actor)[0]["status"] == "running"
                     stopped(actor, timer, caller)
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
-                    assert len(events(actor)) == 10
+                    actual = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
+                    assert events(actor) == actual.events
+                    report["primary_native_canonical_events"] = len(actual.events)
                     report.update(
                         watcher_and_timer_completed=True,
                         workers_stopped=True,

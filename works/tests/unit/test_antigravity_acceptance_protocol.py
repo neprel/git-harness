@@ -107,3 +107,13 @@ def test_diagnostic_wrapper_preserves_exec_stdin_output_and_exit(tmp_path, statu
     assert len(list((tmp_path / "evidence").glob("managed-*.started"))) == 1
     (record,) = (tmp_path / "evidence").glob("managed-*.json")
     assert json.loads(record.read_text()) == {"exit": status}
+
+
+def test_previous_idle_or_stop_cannot_finish_a_later_worker_turn():
+    from tests.native.antigravity.oracle import fresh_completed_idle
+
+    previous = [{"observer_callback": [1796119121.02, 250]}]
+    assert not fresh_completed_idle(previous, [1796119122.98, 273], 1)
+    timer = [*previous, {"observer_callback": [1796119132.56, 339]}]
+    assert not fresh_completed_idle(timer, [1796119122.98, 273], 1)
+    assert fresh_completed_idle(timer, [1796119134.0, 361], 1)

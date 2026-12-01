@@ -98,3 +98,13 @@ def seed_step(view, frame, text, state):
         assert view.renderer.capture() == frame
         assert os.write(view.master, b"\r") == 1
         state["submitted"] = True
+
+
+def fresh_completed_idle(stops, callback, since):
+    """Require this phase's Stop and a later actual idle-status publication."""
+    if len(stops) <= since or not isinstance(callback, list):
+        return False
+    stamps = [row.get("observer_callback") for row in stops]
+    return all(isinstance(stamp, list) for stamp in stamps) and tuple(callback) > max(
+        map(tuple, stamps)
+    )

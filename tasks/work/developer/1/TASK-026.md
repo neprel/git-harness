@@ -12,6 +12,19 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT unwrapped nested auto-checkpoint PASS; worker oracle corrected — developer/1
+
+[Qualified failure](../../../../probes/TASK-026/current-suite-worker-oracle-failure.md): Native72/5Main,
+wrapperOFF/nested Core4->6 automatically BEFOREmanualsync+disabledPASS. Actualwatch/
+timer JSON/context/replies/liveworkers/exactstop; wholeFAIL at inventedcanonical10
+(actualNative/Core7 sampled) with staleidle273 vsnewStop339/finalWORKING341.
+No producthistory defect/finalcount claim. EOF/regularreceiver UNREACHED;444800audit/
+exportremove0/3896absence32.597752s. Correctprivateoracle only: newperphaseStop+
+lateractualidle callback, canonical==actualNative readback, noguessed2events/model.
+Productd82/c9da unchanged.16fixturePASS; R9Native0/source review before samefinitecase.
+Full3162portable89.81%/29distributionPASS. Priorfailures preserved, whole026/caps open.
+
+
 ## CURRENT proven readiness mismatch; minimal deferred idle fix prepared — developer/1
 
 [Fix](../../../../probes/TASK-026/checkpoint-readiness-fix.md): decisive managedStop history_disabled then
