@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT Native summary once observed; whole-part private equality corrected — developer/1
+
+[FAIL/fix](../../../probes/TASK-026/compaction-message-wrapper-failure-results.md):56e2/c253 receiver/API0,
+SUMMARY1/newuser originalUnicode-newline1/oldraw0; privatewholepart==SECOND refused,
+laterchecksnotexecuted.16raw248439auditPASS/exportremove0/absence10.48s preserved.
+PinnedNativeformatterwrapping proved; exactoriginalonce+role/order/readback/prefix
+remain required;12privatecontrolsPASS5.30s. Product08ab/wheel90836 unchanged.
+Fresh8d3634e1/581inputs158LinuxNative0+entry/checkerPASS/removed;
+meaningfulcorrectedcase next9b39973a;
+no completednewturn/finalprefix/full026/caps claim yet.
+
 ## CURRENT actual Native compacted model prefix; private oracle corrected — developer/1
 
 [FAIL/source/fix](../../../probes/TASK-026/compaction-context-failure-results.md):2aa/8aa receiver/API0;3request

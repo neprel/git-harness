@@ -1,0 +1,16 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "file_offset": "0x6975168",
+  "bytes": 180,
+  "sha256": "f839921b008237a0213665429d85f305e1039c2f804fed6c65e4fa29cfcfca86",
+  "public_format": "The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as important information to pay attention to.\n\n<SYSTEM_MESSAGE>\n%s\n</SYSTEM_MESSAGE>",
+  "caller": "DefaultSerializer.systemMessageToMessage",
+  "literal_load_pcs": [
+    "0x8d75648",
+    "0x8d7564c",
+    "0x8d75650"
+  ],
+  "format_call_pc": "0x8d75660",
+  "qualification": "source formatter may wrap incoming content; actual complete wrapped text was not exported"
+}

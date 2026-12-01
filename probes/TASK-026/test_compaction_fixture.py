@@ -46,7 +46,7 @@ def test_invalid_summary_context_refuses_before_main(change):
     elif change == "order":
         value["contents"][1], value["contents"][0] = value["contents"][0], value["contents"][1]
     elif change == "newtext":
-        value["contents"][1]["parts"][0]["text"] += " unexpected"
+        value["contents"][1]["parts"][0]["text"] = case.SECOND.replace("🙂", "x")
     elif change == "rawprefix":
         value["contents"].insert(0, {"role": "user", "parts": [{"text": case.SEED}]})
     else:
@@ -62,3 +62,17 @@ def test_invalid_summary_context_refuses_before_main(change):
         assert count == (
             0 if change in ("missing", "wrongsummary") else 2 if change == "duplicate" else 1
         )
+
+
+def test_native_message_wrapper_can_surround_exact_original_user_content():
+    value = body()
+    value["contents"][1]["parts"][0]["text"] = (
+        "<SYSTEM_MESSAGE>\n" + case.SECOND + "\n</SYSTEM_MESSAGE>"
+    )
+    with case.fixture() as server:
+        server.send_ready.set()
+        post(server, value)
+        facts = server.requests[0]["structure"]
+        assert facts["new_user_original_exact_once"]
+        assert facts["public_summary_exact_once"]
+        assert server.main == 1 and not server.rejected

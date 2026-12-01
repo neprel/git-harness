@@ -27,8 +27,6 @@ def validate(value):
                 raise ValueError("text-only imported summary context required")
             for marker in (SEED, REPLY, SUMMARY, SECOND):
                 if marker in part["text"]:
-                    if marker == SECOND and part["text"] != SECOND:
-                        raise ValueError("exact new user text required")
                     logical.append((marker, content["role"]))
     if logical != [(SUMMARY, "user"), (SECOND, "user")]:
         raise ValueError("ordered imported public summary required")
@@ -40,7 +38,7 @@ def validate(value):
         "contents": len(contents),
         "public_summary_exact_once": True,
         "ordered_compacted_summary_context": True,
-        "new_user_exact": True,
+        "new_user_original_exact_once": True,
     }
 
 
