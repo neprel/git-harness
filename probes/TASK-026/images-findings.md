@@ -32,3 +32,28 @@ package QA and original independent source review next. Current Native images
 not verified: no runtime/public capability/full026 claim. An actual receiving
 image-context/newturn oracle remains necessary. Tool/publicsavedorigin previous
 acceptances remain scoped to their immutable old source/evidence.
+
+
+## Independent source component acceptance — reviewer/1, 2026-12-01
+
+6a458221 source component accepted narrowly. Exact isolated snapshot/all357
+tracked works bytes independently equal committed revision.112 focused image/
+tool/history/writer checks PASS1.13s; Ruff+format269PASS; full3098portable/
+12Native deselected/89.88%99.01s PASS. Pinned image descriptor proof and no-image
+compatibility JSON independently reproduced exactly against pinned ELF data/
+acceptedf94 source. ReviewerNative0; no product/owner/peer changes.
+
+Reviewed modern+legacy MIME/byte/order handling, image-only message preservation,
+linked generic/MCP result images, shared planner-image/tool completeprefix hold,
+base64 normalization+explicit loss, malformed/duplicate/oneof refusal, URI5 as
+independent metadata with omission count, no reference fetching, source immutability
+and existing Core import/readback/reuse. Writer uses common validated portable
+image MIME/base64 and existing native rows/publisher. Cursorv5 rejects prior image-
+omitting projections without migration; existing IDs/provenance/pair safety stay.
+
+[Independent record](review-images-source.json),
+[full output](review-images-source-full-macos.log). Source acceptance is not
+actual Native image-context/newturn acceptance. CorrectedMac/Linux/package QA,
+Native image continuation and compatiblecompaction remain separately pending;
+no broad lossless/media/capability/fullTASK026 claim. Prior immutable tool/public
+savedorigin acceptance and failed rawcases retain their original scope.

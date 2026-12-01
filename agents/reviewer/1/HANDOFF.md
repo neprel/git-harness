@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestimages6a458221 sourcecomponent accepted:images-findings.md+review-images-
+source.json/full-macos.log.112focused1.13s/Ruffformat269/3098isolatedfull89.88%
+99.01s/all357works exactbytes. Pinimagecodecdescriptor+no-imagecompatJSONexact
+reproduced data-only. InlineMIMEbytes/order/legacy/imageonly/linkedtool/pairprefix/
+v5oldreject/referenceomissions/Coreimport-reuse checked. MacLinuxpackageQA+
+actualNativeimagecontext/newturn/compact/full026 pending. Native0review/no edits.
+
 Latestpublicsavedorigina1160784 narrowaccepted:public-saved-results.md+
 review-public-saved.json.8raw563inputs311305audit/absence13.160755s/whole0. Public
 CLI76Native80 thenCLI204Native208/newbirth sameSID/originalHOME+nestedcwd/current

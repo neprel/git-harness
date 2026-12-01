@@ -4482,3 +4482,13 @@ known847Btitle/no extraMAIN/normal0nonforced both. No fakeSource/registry/index/
 receiptretarget. Existingpublic-saved-results.md+review-public-saved.json record
 controllerfacts/rawDBabsent limits. Savedprint4 strictWALpreviewunsupported remains
 gap; no filealias/routes/directEnd/image-compact/full026 claim. ReviewerNative0.
+
+
+### Embedded image source accepted — reviewer/1
+
+6a458221 sourcecomponent accepted:112focused1.13s/Ruffformat269/3098isolatedfull
+89.88%99.01s/all357works exactbytes PASS. Pinimage descriptor/no-imagecompatproof
+reproduced data-only. Existingimages-findings.md+review-images-source.json/full
+log recordreview ofinlineMIME/bytes/order/legacy/imageonly/linkedtools/prefixv5/
+referenceomissions/Coreimport-reuse. ActualNativeimagecontext/QApackage/compact/
+full026 remainopen; no newcapclaim/reviewerNative/productedit.
