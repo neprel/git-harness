@@ -103,6 +103,20 @@ def neutral(events):
     return [(event.role, event.content.text) for event in events]
 
 
+def mcp_region(frame):
+    """Bounded public consent menu only; no surrounding Native transcript."""
+    rows = frame.splitlines()
+    for index, row in enumerate(rows):
+        if "New MCP server found in this project: git-harness" in row:
+            region = []
+            for line in rows[index : index + 16]:
+                region.append(line[:120].replace("local-dummy", "[dummy]"))
+                if "Enter to confirm" in line and "Esc to cancel" in line:
+                    return region
+            return region
+    return []
+
+
 def claude_consent(frame, actions, cwd):
     """The accepted pinned consent choices; unknown screens receive no key."""
     compact = "".join(frame.split())
@@ -220,6 +234,8 @@ class Cycle:
                 if label in "".join(frame.split())
             ],
         }
+        if getattr(self, "startup_observation", False) and "mcp-select" in actions:
+            return frame
         choice = None
         if name == "claude":
             choice = claude_consent(frame, actions, self.cwd)
@@ -246,6 +262,10 @@ class Cycle:
         if choice:
             label, data = choice
             assert self.view.renderer.capture() == frame, "consent frame changed"
+            if label == "mcp-select" and getattr(self, "startup_observation", False):
+                self.report["mcp_before"] = mcp_region(frame)
+                seen["mcp_written"] = time.monotonic()
+                self.report["mcp_output_before"] = len(self.view.output)
             self.view.write(data)
             actions.append(label)
             return ""
@@ -432,6 +452,52 @@ class Cycle:
             )
             assert result.returncode == 0
 
+    def observe_claude_startup(self):
+        self.startup_observation = True
+        self.report["scope"] = "one Claude startup menu observation; zero Main; no cycle"
+        seed_source(self.target, self.env)
+        assert not self.server.requests
+        actions, seen = [], {}
+        self.report["startup_actions"] = actions
+        self.view = View(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "git_harness",
+                "run",
+                "--target",
+                str(self.cwd),
+                "--harness",
+                "claude",
+            ],
+            self.env,
+            self.cwd,
+        )
+        until = min(self.deadline, time.monotonic() + 55)
+        frame = self.wait(
+            "claude",
+            actions,
+            seen,
+            lambda frame: (
+                frame
+                if (
+                    "mcp-select" in actions
+                    and frame
+                    and mcp_region(frame)
+                    and time.monotonic() - seen["mcp_written"] >= 0.5
+                )
+                else None
+            ),
+            until,
+        )
+        self.report["mcp_after"] = mcp_region(frame)
+        self.report["mcp_output_after"] = len(self.view.output)
+        assert not self.server.requests and not any(self.server.state.main)
+        assert not any(self.server.state.aux) and self.server.discoveries == 0
+        self.report["result"] = "observed"
+
     def run(self):
         first_sid = seed_source(self.target, self.env)
         assert not self.server.requests, "source fixture setup made a model request"
@@ -543,14 +609,20 @@ def main():
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
     )
     assert "site-packages" in Path(git_harness.__file__).parts
-    root, out, manifest_path = map(Path, sys.argv[1:])
+    assert len(sys.argv) in {4, 5}
+    observe_startup = len(sys.argv) == 5
+    assert not observe_startup or sys.argv[4] == "--observe-claude-startup"
+    root, out, manifest_path = map(Path, sys.argv[1:4])
     out.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(manifest_path.read_text())
     case = None
     with provider() as server:
         try:
             case = Cycle(root, out, manifest, server)
-            case.run()
+            if observe_startup:
+                case.observe_claude_startup()
+            else:
+                case.run()
         except Exception as error:
             if case is None:
                 raise

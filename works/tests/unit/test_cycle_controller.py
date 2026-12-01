@@ -359,3 +359,47 @@ def test_failed_frame_facts_do_not_export_terminal_contents(tmp_path):
     assert case.frame("claude", [], {}) == secret
     assert secret not in json.dumps(case.report)
     assert case.report["last_frame"]["known_labels"] == []
+
+
+def test_startup_observation_retains_only_bounded_public_menu_region():
+    from tests.native.cycle_controller import mcp_region
+
+    private = "FORBIDDEN_PRIVATE_TRANSCRIPT"
+    public = [
+        "  New MCP server found in this project: git-harness",
+        "",
+        "  ❯ Use this MCP server",
+        "    Use this and all future MCP servers in this project",
+        "    Continue without using this MCP server",
+        "",
+        "  Enter to confirm · Esc to cancel",
+    ]
+    assert mcp_region(private + "\n" + "\n".join(public) + "\n" + private) == public
+    assert mcp_region("\n".join(public).replace("git-harness", "unknown-server")) == []
+    assert mcp_region("\n".join(public[:-1])) == public[:-2]
+    assert len(mcp_region("\n".join(public[:-1] + ["public menu row"] * 30))) == 16
+
+
+def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_path, monkeypatch):
+    from tests.native import cycle_controller as controller
+
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.target = tmp_path, {}, object()
+    case.report, case.server = {}, SimpleNamespace(requests=[])
+    monkeypatch.setattr(controller, "seed_source", lambda *args: None)
+    observed = []
+
+    class BeforeNative(Exception):
+        pass
+
+    def launch(argv, environment, cwd):
+        observed.append(argv)
+        raise BeforeNative
+
+    monkeypatch.setattr(controller, "View", launch)
+    with pytest.raises(BeforeNative):
+        case.observe_claude_startup()
+    assert len(observed) == 1
+    assert observed[0][-2:] == ["--harness", "claude"]
+    assert case.report["startup_actions"] == []
+    assert "zero Main; no cycle" in case.report["scope"]

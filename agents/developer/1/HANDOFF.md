@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 stop full-cycle menu repeats; bounded startup observation prepared
+
+R4 initialCodexPASS, Claude MCPtimeout afteroneUp/allHTTP0; samer3frameSHA but
+actualselectionunretained. Fullaudit/exportremove0/absence verified. Managerdirects
+actualpublicmenu region (notsecret) beforefuturecorrection; priorTASK027actual
+snapshotsinspected/no currentexactframe. Prepared SAMEcontroller/capsule diagnostic
+oneClaudeTUI, noCodexview/noMain; sameexistingfirstUp thenNO moremenukeys/user.
+Capture boundedpublic16x120 region beforeafter/actions/bytes; reportobservedonly,
+forceddiagnosticcleanup notnormalexit/cyclepass. Driverselects exactnode; normal
+cycle remains separate exactnode.121focusedPASS0.61s/Ruffformat4/2nodescollect;
+current389manifest/runtime111/wheeld817/image50eda unchanged. Originaldiagnostic/
+r4qualifiedreview next, NO diagnosticNativeyet. See native-cycle-mcp-observation.md.
+
 ## CURRENT TASK-015 r3 MCP menu transition source ready
 
 R3 initialCodexPASS; Claude startingtimeout exactknownMCPmodal after theme/key/

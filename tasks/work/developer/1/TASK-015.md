@@ -357,3 +357,14 @@ initialCodex2/prefix-noop/normal0-ownergone retained. Claude knownMCPstarting/
 no confirmation/HTTP0/forcedcleanup; actualselectedoption and causeunproved.
 389exactdbbaaf78/111runtimewheelimagebudgetsunchanged. Samefinitecorrectedcase
 ready coordinated underexistingchecks; no completedClaude/cycle/full015/Native0.
+
+### r4 preserved; narrow public menu observation prepared — developer/1
+
+Same MCP timeout after one Up/HTTP0; identical r3/r4 lastframe hash, no selected
+label proof. Initial Codex source PASS; forcedcleanup/full audit/exportremove0/
+actualabsence retained. Manager stops full-cycle menu repeats and directs actual
+bounded public menu observation. Existing prior native menu snapshots inspected;
+current exact frame is absent. [Minimal zero-Main one-Claude diagnostic](../../../../probes/TASK-015/native-cycle-mcp-observation.md) reuses current controller/capsule/image, skips Codex TUI, sends only existing first menu Up then observes before/after public region/actions. No guessed new consent/product change/support claim.
+121focusedPASS0.61s/Ruffformat4/2native nodes collect. Exact frozen inputs in
+package; runtime111/wheel/image unchanged. Original source/result review next;
+no diagnostic Native executed, whole015 remains open.

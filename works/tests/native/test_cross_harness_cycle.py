@@ -28,7 +28,7 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_path):
+def exercise(request, tmp_path, *, observe_startup=False):
     assert (
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
     ), "private Linux ARM Docker required before any native lookup"
@@ -69,7 +69,9 @@ def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_pa
     out = tmp_path / "cycle-evidence"
     out.mkdir()
     report = {
-        "scope": "one five-switch Core cycle",
+        "scope": "Claude startup observation only"
+        if observe_startup
+        else "one five-switch Core cycle",
         "current_runtime": before,
         "isolation": isolation,
         "versions": VERSIONS,
@@ -95,6 +97,7 @@ def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_pa
                     str(root),
                     str(evidence),
                     str(manifest_path),
+                    *(["--observe-claude-startup"] if observe_startup else []),
                 ],
                 environment={
                     "HOME": directory,
@@ -109,15 +112,22 @@ def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_pa
             report["controller_exit"] = result.returncode
             assert result.returncode == 0
             state = json.loads((evidence / "controller.json").read_text())
-            assert state["result"] == "passed" and len(state["phases"]) == 6
-            assert state["main"] == [0, 1, 1, 1, 1, 1]
-            assert all(
-                row["foreground_exit"] == 0 and row["known_original_owner_gone"]
-                for row in state["phases"]
-            )
-            assert [row["canonical_events"] for row in state["phases"]] == [2, 4, 6, 8, 10, 12]
-            assert not state["provider_rejections"] and not state.get("forced_cleanup")
-            report["result"] = "passed"
+            if observe_startup:
+                assert state["result"] == "observed" and not state["phases"]
+                assert state["main"] == state["aux"] == [0] * 6
+                assert state["model_discovery"] == 0 and not state["provider_rejections"]
+                assert state["mcp_before"] and state["mcp_after"]
+                report["result"] = "observed"
+            else:
+                assert state["result"] == "passed" and len(state["phases"]) == 6
+                assert state["main"] == [0, 1, 1, 1, 1, 1]
+                assert all(
+                    row["foreground_exit"] == 0 and row["known_original_owner_gone"]
+                    for row in state["phases"]
+                )
+                assert [row["canonical_events"] for row in state["phases"]] == [2, 4, 6, 8, 10, 12]
+                assert not state["provider_rejections"] and not state.get("forced_cleanup")
+                report["result"] = "passed"
         finally:
             if evidence.exists():
                 shutil.copytree(evidence, out / "observations")
@@ -127,3 +137,11 @@ def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_pa
             )
             (out / "report.json").write_text(json.dumps(report, indent=2))
         assert report["runtime_unchanged"]
+
+
+def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_path):
+    exercise(request, tmp_path)
+
+
+def test_claude_startup_menu_observation(request, tmp_path):
+    exercise(request, tmp_path, observe_startup=True)
