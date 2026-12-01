@@ -39,3 +39,30 @@ corruption refuses, a surroundingNativeformat preserves originalonce and passes.
 Fresh8d3634e15f949239ad0f2eebfab4d1a64b6c716234726d9b1da86ac4654c8e96/581inputs
 passes158LinuxNative0/actualentry/frozenloader/sharedinstalledchecker, Native absent/containerremoved/absenceverified; ready for separate compaction-wrapper-native-result; no
 completedturn/finalprefix from the previous failedcase is claimed.
+
+
+## Independent summary-presence/private-wrapper qualification — reviewer/1
+
+1850574d16raw files match committed bytes/SHA values; all580 sourceinputs match
+56e2ce21. Full248439B audit/completion and actualcontainerabsence independently
+PASS10.480377s. Diagnostics explicitly show exactknownSUMMARY1 and complete
+Unicode/multilineSECOND1, prioruser/assistant0. This narrowly establishes presence
+of original summary/newuser text in this request. First wholepart equality
+condition failed before finalrole/order/count checks, so those unexecuted checks
+remain unproved. AcceptedMAIN0/forcedreceiving/wholeFAIL and oldfailures unchanged;
+no completedreply/newturn/suffix/finalprefix acceptance.
+
+Pinnedpublic180B formatter literal/hash independently verified directly in the
+SHA-pinned ELF; bounded disassembly confirms literaladdress/length/load/callPCs.
+This supports possibility of Native formatting, not recovery of the actualfull
+requestpart or universal serializerpath proof. No Native execution.
+
+Privateoracle correction accepted: exactcommittedfixture/tests independently
+12PASS5.29s, wrapped-originalpositive and originalUnicodecharacter corruption
+negative included. Removing ONLY wholepart equality leaves exactsummaryonce,
+completeoriginalSECONDonce, roles/order/types/no premature reply/oldprefix checks,
+explicitSUMMARYdiagnostics and originalactualreadback/canonical-nativeprefix/
+newturn/noop assertions. It does not authorize adapterinserted context/rolebridge/
+productfieldchange/weakening of originalmessage bytes. Fresh meaningful evidence
+remains executor work under existingauthorization; no newownerapproval/gate/replay
+requested. [Independent record](review-compaction-user-wrapper-failure.json).

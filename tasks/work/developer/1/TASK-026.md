@@ -4731,3 +4731,14 @@ supports134a8ae2.11privateHTTP-Core-controllerPASS4.80s/correctedexactsummaryonc
 newuser/order/types+negativecontrols/SUMMARYdiagnostic accepted. Existingreport+
 review-compaction-context-failure.json. WholeFAILs preserved/productunchanged/
 actualcontext-newturnpending/no newgate/reviewerNative0.
+
+
+### Actual summary presence/private user-wrapper correction qualified — reviewer/1
+
+1850574d16raw580inputs248439audit/actualabsence10.480377s verified. SUMMARY1+
+completeUnicode-newlineSECOND1 observed; wholepart assertionfirstfailed before
+finalorderchecks=>no orderedcompletedcontext/newturn/suffix claim.12privateHTTP-
+Core-controllerPASS5.29s/exactsource/wrapperpositive+Unicodecorruptionnegative;
+originalonce/role/order/summary/prefix/readback/noop requirements preserved.
+Pinned180Bliteral/hash+loadPCs checked data-only. Existingreport+reviewJSON,
+wholeFAILs unchanged/product08ab unchanged/correctedactualpending/Native0review.

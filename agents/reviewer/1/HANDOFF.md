@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestsummarypresence1850574d qualified:16raw580inputs248439audit/absence
+10.480377s; compaction-message-wrapper-failure-results.md+review-user-wrapperJSON.
+SUMMARY1/completeUnicode-newlineSECOND1 observed, wholepart equalityfirstfailed
+beforefinalorderchecks=>no orderedcompletedturn/suffix.12privateHTTP-Core-control
+PASS5.29s/exactbytes/wrapperpositive+Unicodecorruptionnegative. Pinnedpublic180B
+Nativewrapperliteral/hash/loadPCs verifieddata-only. Product08ab unchanged,
+oldFAILs retained/correctedactualpending/no newgate/replay/Native0review.
+
 Latestsummarycontext56e2ce21 qualified:16raw577inputs251301audit/absence10.269181s.
 compaction-context-failure-results.md+reviewJSON. APIadmitted3contents/priorraw0/
 newuser1 butSUMMARYnotcounted=>no actualsummaryclaim.3prefixproofoutputsexact+
