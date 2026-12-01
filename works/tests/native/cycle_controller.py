@@ -191,7 +191,12 @@ class Cycle:
             value = predicate(frame)
             if value:
                 return value
-            assert self.view.status is None, "Core/native exited before required evidence"
+            if self.view.status is not None:
+                self.report["premature_foreground_exit"] = self.view.status
+                self.report["premature_output_sha256"] = hashlib.sha256(
+                    self.view.output
+                ).hexdigest()
+                raise AssertionError("Core/native exited before required evidence")
         raise TimeoutError("finite cycle observation expired")
 
     def current(self, name):
@@ -297,7 +302,7 @@ class Cycle:
                     "git_harness",
                     "run",
                     "--target",
-                    str(self.target.path),
+                    str(self.cwd),
                     "--harness",
                     name,
                 ],
@@ -335,14 +340,14 @@ class Cycle:
                 lambda frame, native=native, phase=phase: self.completed(native, phase),
                 until,
             )
-            self.cli("sync", "--target", str(self.target.path), "--json")
+            self.cli("sync", "--target", str(self.cwd), "--json")
             after = self.store.snapshot()
             assert after.events[: len(before.events)] == before.events
             assert neutral(after.events) == pairs(phase) and len(
                 {v.event_id for v in after.events}
             ) == len(after.events)
             index = self.store.index_path.read_bytes()
-            self.cli("sync", "--target", str(self.target.path), "--json")
+            self.cli("sync", "--target", str(self.cwd), "--json")
             assert self.store.index_path.read_bytes() == index
             # Export only verified controlled neutral content, never profiles,
             # credentials, raw provider bodies, Native logs or private argv.

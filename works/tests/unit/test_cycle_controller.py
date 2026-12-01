@@ -86,3 +86,45 @@ def test_consumed_but_still_visible_modal_cannot_be_treated_as_editor(tmp_path):
     )
     assert case.frame("claude", ["trust"], {}) == ""
     assert not written
+
+
+def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
+    tmp_path, monkeypatch
+):
+    from git_harness.defaults import Environment
+    from git_harness.history import EventKind, MessageContent, Role
+    from git_harness.session import Target, resolve_target
+    from tests.native import cycle_controller as controller
+
+    cwd = tmp_path.resolve() / "work/agents/developer/1"
+    cwd.mkdir(parents=True)
+    (cwd / ".sessions").mkdir()
+    case = object.__new__(Cycle)
+    case.cwd, case.env = cwd, {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
+    case.target = Target(cwd / ".sessions/cycle.json", cwd)
+    events = tuple(
+        SimpleNamespace(kind=EventKind.MESSAGE, role=Role(role), content=MessageContent(text))
+        for role, text in controller.pairs(0)
+    )
+    case.store = SimpleNamespace(snapshot=lambda: SimpleNamespace(events=events))
+    case.report, case.deadline = {"phases": []}, float("inf")
+    case.server = SimpleNamespace(requests=[])
+    monkeypatch.setattr(controller, "seed_source", lambda *args: "fixture")
+    observed = []
+
+    class BeforeNative(Exception):
+        pass
+
+    def launch(argv, environment, launch_directory):
+        observed.append((argv, environment, launch_directory))
+        raise BeforeNative
+
+    monkeypatch.setattr(controller, "View", launch)
+    with pytest.raises(BeforeNative):
+        case.run()
+    argv, environment, actual_cwd = observed[0]
+    option = argv[argv.index("--target") + 1]
+    env = Environment.from_environ(environment)
+    assert actual_cwd == cwd
+    assert resolve_target(option, cwd, env, create=True) == case.target
+    assert resolve_target(str(case.target.path), cwd, env, create=True).launch_directory != cwd

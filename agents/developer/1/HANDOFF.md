@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 first actual before-registration failure; corrected target source
+
+Firstnativecycle-result failed initialCodexstarting, Main/AUX/GET0/no completedviews.
+All389/installed111 prechecks passed; export0/remove0/absence5.161s/runtimeunchanged.
+Offline proved fixture FILE--target gives.sessions launchcwd, unlike configurednestedcwd.
+Changed3 public run/sync args to directorycwd; owningAPIregistrationfile unchanged.
+42controlsPASS/Ruff; foregroundstatus/outputSHA added, no rawNative/privateexport.
+See native-cycle-first-startup.md/currentmanifest for exactnewfreeze. Original
+review then correctedsamefinitecase, no unchangedretry/productchange/newimage.
+
 ## CURRENT TASK-015 nested cycle final source binding; Native0
 
 Prepared immutable Linux ARM image50eda45c/build-r2 success, all5clients installed

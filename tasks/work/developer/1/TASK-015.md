@@ -34,7 +34,10 @@ Manager-approved same-cycle nested launch and current source overlay are ready;
 See preflight prepared-image section and build-r2 records. Changed-source original
 review precedes execution; no extra views or reprovisioning.
 [Accepted per-adapter Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md) records exact scope and retained limits.
-No Native/model execution under015. Whole-task acceptance remains OPEN.
+First actual cycle FAILS before initial registration/Main: all model/discovery
+counts0, no completed views. Export/remove0/actualabsence verified, runtime
+unchanged. [Qualified finding and concrete target correction](../../../../probes/TASK-015/native-cycle-first-startup.md): explicit FILE target changed public launchcwd to .sessions; directory target preserves actual configured nestedcwd.42controlsPASS; no product change/unchanged retry. Original correction review pending.
+Whole-task acceptance remains OPEN.
 
 ## Objective
 
