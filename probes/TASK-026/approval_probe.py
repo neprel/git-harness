@@ -36,7 +36,7 @@ def controller():
     sys.path[:0] = [str(Path(__file__).parent), "/workspace/works"]
     import subprocess
 
-    from approval_fixture import KEY, REPLY, SECOND, SELECTOR, fixture
+    from approval_fixture import COMMAND_INTENT, FIRST_REPLY, KEY, REPLY, SECOND, SELECTOR, fixture
     from configured_initialize import failure_details
     from installed_message import argv as message_argv
     from native_tmux_view import NativeTmuxView as View
@@ -163,6 +163,61 @@ def controller():
                     key = {"terms_focus": b"\x1b[B", "terms_right": b"\x1b[C"}.get(action, b"\r")
                     assert os.write(view.master, key) == len(key)
                     continue
+                if (
+                    provider.main == 1
+                    and FIRST_REPLY in frame
+                    and not report.get("command_requested")
+                ):
+                    report["stage"] = "registered_initial_turn"
+                    if not target.path.exists():
+                        continue
+                    data = read_registration(target)
+                    owner, alive = registered_owner(target, data)
+                    if owner is None or alive is not True:
+                        continue
+                    current = native_session(target, data, owner)
+                    assert (
+                        current.owner.process.pid == view.pid
+                        and current.owner.process.created_at == view.birth
+                    )
+                    state = adapter.probe(ProbeRequest(current, 1, registration_path=target.path))
+                    if state.available is not True or state.status.value != "idle":
+                        continue
+                    stops = [
+                        json.loads(path.read_text()) for path in OUTPUT.glob("hook-Stop-*.json")
+                    ]
+                    if not any(
+                        x.get("origin_verified")
+                        and x.get("fully_idle") is True
+                        and x.get("ppid") == view.pid
+                        for x in stops
+                    ):
+                        continue
+                    report["registered_native_id"] = current.session_id
+                    report["initial_natural_turn_completed"] = True
+                    (ROOT / "caller-home").mkdir(exist_ok=True)
+                    caller = dict(environment, HOME=str(ROOT / "caller-home"))
+                    provider.command_ready.set()
+                    report["command_requested"] = True
+                    command_result = subprocess.run(
+                        message_argv(sys.executable, target, COMMAND_INTENT),
+                        cwd=ROOT / "work",
+                        env=caller,
+                        capture_output=True,
+                        text=True,
+                        timeout=3,
+                    )
+                    report["command_intent_send"] = {
+                        "exit": command_result.returncode,
+                        "stdout": redact(command_result.stdout),
+                        "stderr": redact(command_result.stderr),
+                        "attempts": 1,
+                    }
+                    assert (
+                        command_result.returncode == 0
+                        and "native accepted:" in command_result.stdout
+                    ), "command intent admission unverified"
+                    continue
                 found = dialog(frame)
                 if "TASK026_PERMISSION" in frame:
                     report["permission_view"] = {
@@ -175,7 +230,7 @@ def controller():
                     }
                 if found and not report.get("permission_checked"):
                     report["stage"] = "actual_permission"
-                    assert provider.main == 1
+                    assert provider.main == 2
                     if not target.path.exists():
                         # First visible dialog can precede the independent
                         # status callback publishing registration. No API input
@@ -205,6 +260,9 @@ def controller():
                         current.owner.process.pid == view.pid
                         and current.owner.process.created_at == view.birth
                     )
+                    assert current.session_id == report["registered_native_id"], (
+                        "original conversation changed"
+                    )
                     state = adapter.probe(ProbeRequest(current, 1, registration_path=target.path))
                     report["permission_probe"] = asdict(state)
                     report["dialog_before"] = found
@@ -212,7 +270,7 @@ def controller():
                     report["marker_absent_before"] = not marker.exists()
                     # One public API attempt. Never retry uncertain/accepted admission.
                     caller = dict(environment, HOME=str(ROOT / "caller-home"))
-                    (ROOT / "caller-home").mkdir()
+                    (ROOT / "caller-home").mkdir(exist_ok=True)
                     result = subprocess.run(
                         message_argv(sys.executable, target, SECOND),
                         cwd=ROOT / "work",
@@ -243,7 +301,7 @@ def controller():
                     report["dialog_preserved_after_api"] = dialog(after) == found
                     assert (
                         report["dialog_preserved_after_api"]
-                        and provider.main == 1
+                        and provider.main == 2
                         and not marker.exists()
                     )
                     from git_harness.tmux import TmuxTransport
@@ -282,7 +340,7 @@ def controller():
                     report["dialog_preserved_after_terminal"] = dialog(current_frame) == found
                     assert (
                         report["dialog_preserved_after_terminal"]
-                        and provider.main == 1
+                        and provider.main == 2
                         and not marker.exists()
                     )
                     report["permission_checked"] = True
@@ -294,7 +352,7 @@ def controller():
                     assert os.write(view.master, key) == 1
                     report["cancel_digit_sent"] = found["cancel_digit"]
                     continue
-                if report.get("permission_checked") and provider.main == 2 and REPLY in frame:
+                if report.get("permission_checked") and provider.main == 3 and REPLY in frame:
                     current = native_session(target, read_registration(target))
                     state = adapter.probe(ProbeRequest(current, 1, registration_path=target.path))
                     stops = [

@@ -87,12 +87,23 @@ def test_response_only_after_composer_then_user_rejection():
         server.main_ready.set()
         with post(server, request()) as response:
             first = json.load(response)
+        assert first["candidates"][0]["content"]["parts"] == [{"text": case.FIRST_REPLY}]
+        server.command_ready.set()
+        next_request = request()
+        next_request["contents"].extend(
+            [
+                {"role": "model", "parts": [{"text": case.FIRST_REPLY}]},
+                {"role": "user", "parts": [{"text": case.COMMAND_INTENT}]},
+            ]
+        )
+        with post(server, next_request) as response:
+            second = json.load(response)
         assert (
-            first["candidates"][0]["content"]["parts"][0]["functionCall"]["name"] == "run_command"
+            second["candidates"][0]["content"]["parts"][0]["functionCall"]["name"] == "run_command"
         )
         with pytest.raises(urllib.error.HTTPError):
             post(server, request())
-        assert server.main == 1
+        assert server.main == 2
 
 
 def test_cancel_requires_exact_command_public_choices_not_current_selection():

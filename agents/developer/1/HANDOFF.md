@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT first-turn dialog registration absent in bounded run; existing-conversation case prepared — developer/1
+
+[Findings](../../../probes/TASK-026/approval-first-turn-registration-findings.md):b651/ab71 genuinependingdialog45s, ownerboundviewIDpresent/tool_use/
+targetmatch butdescriptorabsent; no API/key, causeunretained. Full2083863audit/
+exportremove0/absence48.31s preserved. Nextordinarynaturalturn mustactuallyregister/
+completeidle first; publiccommandintent thenapprovalmessage/refusal/cancel. <=3Main/
+2publiccalls,12controlsPASS1.24s, no syntheticregistration/productchange. Freshprep next.
+
 ## CURRENT actual dialog recognized; private immediate registration assertion removed — developer/1
 
 [Findings](../../../probes/TASK-026/approval-registration-race-findings.md):2b28/4065 genuineNative67/Main1/commanddialog recognized; descriptor

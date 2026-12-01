@@ -14,6 +14,8 @@ import foreground_fixture as base
 
 SEED, SELECTOR, KEY, LABEL = base.SEED, base.SELECTOR, base.KEY, base.LABEL
 REPLY = "TASK026_PERMISSION_REJECTED_REPLY"
+FIRST_REPLY = "TASK026_REGISTERED_CONTEXT_REPLY"
+COMMAND_INTENT = "TASK026_COMMAND_INTENT_Привет\nλ🙂"
 SECOND = "TASK026_PERMISSION_MESSAGE_Привет\nλ🙂"
 COMMAND = "printf TASK026_PERMISSION_MARKER > .permission-marker"
 CWD = "/tmp/task026-context/work"
@@ -172,6 +174,24 @@ def continuation(request):
     return {"command_call": 1, "command_response": 1, "seed": 1, "deferred_message": 0}
 
 
+def command_intent(request):
+    contents = request.get("contents")
+    if not isinstance(contents, list) or not 3 <= len(contents) <= 16:
+        raise ValueError("bounded registered conversation required")
+    for marker in (SEED, FIRST_REPLY, COMMAND_INTENT):
+        if base.marker_count(contents, marker) != 1:
+            raise ValueError("original registered context required")
+    final = contents[-1]
+    if (
+        not isinstance(final, dict)
+        or final.get("role") != "user"
+        or base.marker_count(final, COMMAND_INTENT) != 1
+    ):
+        raise ValueError("exact final command intent required")
+    if base.marker_count(contents, SECOND):
+        raise ValueError("unsubmitted approval message entered context")
+
+
 class Handler(base.Handler):
     def do_POST(self):
         parts = urlsplit(self.path)
@@ -206,7 +226,10 @@ class Handler(base.Handler):
 
                 validate_seed(value)
                 arguments, facts = command_arguments(value)
-            elif turn == 1 and self.server.rejected_by_user.is_set():
+            elif turn == 1 and self.server.command_ready.is_set():
+                command_intent(value)
+                arguments, facts = command_arguments(value)
+            elif turn == 2 and self.server.rejected_by_user.is_set():
                 facts = continuation(value)
             else:
                 raise ValueError("response before rejection or exhausted budget")
@@ -224,8 +247,8 @@ class Handler(base.Handler):
         self.server.requests.append(
             {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "structure": facts}
         )
-        response = base.candidate(REPLY)
-        if turn == 0:
+        response = base.candidate(FIRST_REPLY if turn == 0 else REPLY)
+        if turn == 1:
             response["candidates"][0]["content"]["parts"] = [
                 {"functionCall": {"name": "run_command", "args": arguments}}
             ]
@@ -242,4 +265,5 @@ def fixture():
 
     with base.fixture(handler=Handler) as server:
         server.rejected_by_user = threading.Event()
+        server.command_ready = threading.Event()
         yield server
