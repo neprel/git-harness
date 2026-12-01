@@ -141,6 +141,7 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
             + [
                 "pytest",
                 "../probes/TASK-026/test_tools_fixture.py",
+                "../probes/TASK-026/test_tools_exit.py",
                 "../probes/TASK-026/test_tools_candidate.py",
                 "../probes/TASK-026/test_foreground_view.py",
                 "../probes/TASK-026/test_worker_exit_observation.py",
@@ -181,7 +182,7 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "tools-ready-native-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (probe / "tools-exit-native-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)

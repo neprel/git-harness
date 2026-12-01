@@ -12,8 +12,6 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
-import psutil
-
 sys.path[:0] = [str(Path(__file__).parent), "/workspace/works"]
 import semantic_probe as semantic  # noqa: E402
 from configured_initialize import failure_details  # noqa: E402
@@ -67,6 +65,8 @@ def pump(view, phase, deadline, provider, callback):
     try:
         while time.monotonic() < deadline and view.status is None:
             view.pump()
+            if view.status is not None:
+                break
             if provider.refused.is_set():
                 raise RuntimeError("strict tool provider refused request")
             for query, reply in replies.items():
@@ -75,13 +75,19 @@ def pump(view, phase, deadline, provider, callback):
                     answered.add(query)
                     phase["protocol_replies"].append(query.hex())
             frame = view.screen()
+            if view.status is not None:
+                break
             if not frame:
                 continue
             latest = frame
             signature = hashlib.sha256(frame.encode()).hexdigest()
             if signature not in {x["sha256"] for x in phase["frames"]} and len(phase["frames"]) < 8:
                 phase["frames"].append({"sha256": signature, "lines": diagnostic(frame)})
-            assert psutil.Process(view.pid).create_time() == view.birth
+            alive = process_alive(ProcessIdentity(view.pid, view.birth))
+            if alive is not True:
+                if exiting and alive is False:
+                    continue  # Public helper may still be finishing its original child.
+                raise RuntimeError("original Native process changed before normal EOF")
             if TERMS_HEADER in frame:
                 phase["terms_controls"] = controls(frame)
                 phase["terms_style"] = public_style(view.renderer, frame)
