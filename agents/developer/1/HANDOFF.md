@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT direct Native exit / observer transaction race FAIL — developer/1
+
+ONEa28e7aae/a4b1c0d6/sameae39af68+4e3 Nativeactualexit0/nonforced/Main2/currentAPI/
+read4/prefix2, canonical2+2onehourrunningworkers beforeexit. Privatewait snapshots
+BEFORE workerPIDexit => historytransactionneedsrecovery; whole1/no final4/worker
+exitproof.9raw194968audit/removeabsence12.044966s preserved. Correct onlyobserver
+PID+recordbarrier beforecanonicalread; no catch/recovery/productchange. Freshcase
+under9b39973a afterNative0prep; no originalreplay/deliveryretry/full026 claim.
+
 ## CURRENT worker-exit QA and Native0 case ready — developer/1
 
 ae39af68:3047Mac89.80%/3047Linux89.95%,98focused/Ruff267/exact109packagefiles/

@@ -1,0 +1,19 @@
+{
+  "event": "Stop",
+  "pid": 173,
+  "ppid": 73,
+  "at_ns": 1796085604541664410,
+  "native_env_present": {
+    "ANTIGRAVITY_LS_ADDRESS": false,
+    "ANTIGRAVITY_CSRF_TOKEN": true,
+    "ANTIGRAVITY_CONVERSATION_ID": true,
+    "ANTIGRAVITY_SOURCE_METADATA": false,
+    "ANTIGRAVITY_AGENTAPI_EXE": false,
+    "ANTIGRAVITY_SERVER_CSRF_TOKEN": false
+  },
+  "origin_verified": true,
+  "conversation_id": "0f3b68fd-775d-4483-a625-a5edf3195e5b",
+  "fully_idle": true,
+  "continuation_active": false,
+  "execution_num": 0
+}
