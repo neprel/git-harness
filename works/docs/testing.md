@@ -405,6 +405,8 @@ All native execution, including client versions, stays inside Docker. Networknon
 loopback DNS, private canonical Claude hosts, audited descendants, no mounts,
 finite CPU/memory/PID limits, inner exit checking and export/removal/absence checks
 apply. Only content-free summary JSON is uploaded; private Native state and raw
-transcripts stay in disposable containers. CI and build-only Release execute these
-gates; release artifacts depend on them. These are source selections, not an
+transcripts stay in disposable containers. CI owns Native execution on PRs; Release
+PR runs portable build/install checks and skips its duplicate Native gate and
+release-artifact build. Manual build-only and tag Release execute all gates and
+produce exact tested artifacts; manual runs never publish. These are source selections, not an
 assertion that the current hosted jobs have passed.

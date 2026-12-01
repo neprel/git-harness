@@ -426,3 +426,12 @@ confinement/audit/cleanup retained; release artifacts require actual native gate
 CI and Release each invoke same finite gate. No source blocker; no Native/model
 execution/newimagebuild/push/publication/account action. Actual native/hosted
 portable residuals and whole018 acceptance OPEN; prior failures preserved.
+
+### Manager-selected single PR Native gate — developer/1
+
+[Finite event correction](../../../../probes/TASK-018/native-hosted/event-selection.md):
+CI owns PR11nodes/6containers/onecycle; Release PR skips duplicateNative and
+releaseartifactbuild, portablebuild/install retained. Manual/tagRelease retain
+allgates/exactartifactbuild; manualneverpublishes. Original17dee/d189two-caller
+verdict preserved; narrow source/event/actionlint check pending before push.
+Native/model0; unchangeddata/pins/budgets/cleanup controls reused.

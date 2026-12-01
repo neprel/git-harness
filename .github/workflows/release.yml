@@ -66,7 +66,8 @@
       ]
     },
     "native-acceptance": {
-      "uses": "./.github/workflows/_native-acceptance.yml"
+      "uses": "./.github/workflows/_native-acceptance.yml",
+      "if": "github.event_name != 'pull_request'"
     },
     "build": {
       "needs": [
@@ -107,7 +108,8 @@
             "retention-days": 14
           }
         }
-      ]
+      ],
+      "if": "github.event_name != 'pull_request'"
     },
     "publish": {
       "if": "github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.ref != 'refs/tags/v1.0.0'",

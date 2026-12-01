@@ -345,6 +345,11 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     }
     assert "workflow_dispatch" in release["on"]
     assert "native-acceptance" in release["jobs"]["build"]["needs"]
+    # CI owns PR Native execution. Manual/tag Release still executes the gate
+    # and produces its exact artifacts; PR keeps portable build/install checks.
+    assert release["jobs"]["native-acceptance"]["if"] == "github.event_name != 'pull_request'"
+    assert release["jobs"]["build"]["if"] == "github.event_name != 'pull_request'"
+    assert "if" not in workflows["ci"]["jobs"]["native-acceptance"]
 
 
 def test_native_foundation_never_executes_clients_outside_offline_docker():
