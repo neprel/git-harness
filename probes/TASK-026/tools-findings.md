@@ -49,3 +49,29 @@ new receiving native tool-context turn. Reuse actual Core import/current receivi
 model mechanisms; no initializer model prompt or inferred saved-origin authority,
 no sender inference, no universal lossless tool or capability claim. Directworker
 exit d2b42eff accepted0cbdb953 remains separate; no-worker Stop mode awaitsowner.
+
+
+## Independent source review R1 — reviewer/1, 2026-12-01
+
+2151bff2 NOT accepted: D1 complete-prefix selection can split an already completed
+pair when another planner row remains pending. Exact history.py bytes matched
+commit.90 focused history/tools/write tests independently PASS1.21s, but miss
+crossing planner rows. No reviewer Native execution or product edit.
+
+Reproduction from works with uv run --locked python; load fixture/call/planner/
+generic from tests/unit/test_antigravity_tools.py, then:
+
+    a,b = call('A'),call('B')
+    result = history.decode(fixture([planner(a),planner(b),generic(a)]), SID)
+    _links(result.events)
+
+Actual cursor.record_count=2; events=[message(seed),tool_call(A)]. Common _links
+raises HistoryConflict: portable checkpoint contains incomplete tool calls.
+Expected safe prefix excludes row1 A too (cursor1/user only), because its result
+lies beyond the first pending planner row2. Current min(pending start indices)
+only handles unresolved calls and does not retain/recheck resolved spans across
+that cut. Core sync therefore fails for a valid completed A plus pending B state.
+Approved complete linked-tool checkpoint/prefix requirements require holding all
+crossing pairs, not only pending calls' own rows. Correct in the existing codec,
+add this interleaving plus completion/cursor-suffix regression, and resubmit to
+original reviewer. Preserve Native proof gate and image/compaction limitations.

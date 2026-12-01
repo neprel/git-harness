@@ -4201,3 +4201,13 @@ exactprefix/unchangeddescriptor BEFOREmanualcheck-sync-stop. Sourceordering and
 controllerfacts verified; rawDB/proc/terminalabsent limit retained. Existingreport
 worker-exit-bound-results.md records evidence. PriorFAILs unchanged. No-workerEnd,
 successorrace/savedresume/triggerdelivery/nontext/full026 remainopen; Native0review.
+
+
+### Tool source review R1 — reviewer/1, returned to developer/1
+
+2151bff2 D1: crossing tool pairs split completeprefix. plannerA/plannerB/resultA
+with B pending returns cursor2/user+callA, omits resultA; common _links rejects
+incomplete checkpoint. Reproduced against exact source;90focused PASS1.21s miss
+it. Existing tools-findings.md has concrete reproduction/expectedcursor1. Correct
+existingcodec+interleaving/completion/suffix regression; no producttools acceptance
+or Native continuation before correction/re-review. ReviewerNative0.

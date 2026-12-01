@@ -5,6 +5,12 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest tools2151bff2 R1 RETURNED D1: crossing plannerA/plannerB/resultA whileB
+pending yields cursor2/user+callA withoutresult, common_links refuses incomplete.
+Exactsource checked/90focusedPASS1.21s. tools-findings.md+TASK026 reproduction;
+expectprefixcursor1 until wholecrossingpair completes. Developercorrection then
+originalreview; no Native/toolsource acceptance/full026. ReviewerNative0.
+
 Latest actualdirectworkerexit d2b42eff accepted narrow:worker-exit-bound-results.md.
 9raw/533inputs/4c8e2337/full194429audit/absence13.582793s verified. DirectNative74/
 birth1796086078.68/nohelper exit0/nonforced/Main2/title1; canonical2+timer183/watch187
