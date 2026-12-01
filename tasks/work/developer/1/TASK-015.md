@@ -31,8 +31,9 @@ Manager authorizes targeted prior10/oneMain observation, no five-switch replay.
 First targeted observation identifies known wrapped title refused by single-input
 fixture guard; close still unverified/forced. Fixture now selects exact final user
 with unchanged identity/schema/oneaux/Main guards.68focusedPASS; current391 frozen;
-unchanged wheelcebabde4. Original correction source assessment precedes one targeted
-close verification. Full portable3285PASS/89.85%. Whole015 and TASK-018 hosted/release remain OPEN.
+unchanged wheelcebabde4. Original correction source accepted b64ca6fc; one corrected targeted close now
+verifies checkpoint12/oneMain/oneknownTitle/normal0/original owner gone, no rejection
+or forced cleanup,185929audit/10.374161s/exportremove0/absence. Evidence review pending. Full portable3285PASS/89.85%. Whole015 and TASK-018 hosted/release remain OPEN.
 
 ## Objective
 

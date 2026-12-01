@@ -204,3 +204,20 @@ close ready for coordination with same before-Native current-source/installed
 parity, isolation/audit/cleanup and finite quotas. No full-cycle replay/new pair/
 gate or actual corrected close/TASK-015/hosted/release acceptance. Prior failed
 cases, r8 accepted five-switch history limits and all qualifications preserved.
+
+## Corrected targeted final close (actual)
+
+[Driver](native-codex-close-verified/driver.json), controller and audit report
+under task015-evidence. ONE same-mode finalCodex/prior10 fixture received exact11
+controlled context, completed one Main, owning readback/checkpoint12, accepted one
+verified known title and exited normally. close_inputs records typed/echo/Enter,
+normal_close=true and original Native owner gone=true. No forced cleanup or
+provider rejection, no prior Native phase calls, no discovery. Observation label
+remains scoped; this is targeted final close proof alongside r8, not a rerun or
+whole-cycle relabelling. No claim that r8's unretained rejected DTO is decoded.
+
+Executed391manifest742394298045017ccf1802afc9ce199944e318c6856a62882f1cd73bd8e98667,
+unchanged111runtime/wheelceba/image50eda. Main=[0,0,0,0,0,1], aux=[0,0,0,0,0,1].
+Audit185929bytes/runtimeunchanged;10.374161s, pytest/export/remove0, actual absence.
+Corrected fixture changes no product guard/protocol/authority or request ceiling.
+Original independent evidence assessment and whole TASK-015 review follow.
