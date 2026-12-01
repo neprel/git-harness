@@ -42,3 +42,40 @@ applyCompactionInfo and compatible summary continuation is accepted4bf552f5; act
 automatic-compaction identity was not triggered/observed. Do not invent a manual
 command, override variable, threshold or provider protocol. Record limitation
 separately; manager notified, current suite/docs/capability work continues.
+
+
+## Independent corrected source/preflight acceptance — reviewer/1
+
+Reviewed originalb92cca98 and corrected9e7da749/f4ac81a2. All358 final frozen
+inputs are committed and match f4ac81a2; exact manifestf5361e9b verifies. This
+closes a3c31931's eight-cache reproducibility finding. Original56d/25e/cache-bearing
+preparations remain historical. Fixture prefix now uses actual prior.events
+readback, matching HistoryHarness provenance normalization. Minimal Pi package
+count109->111 matches current source; no Pi native/runtime behavior change.
+
+Independent isolated protocol13checks pass0.59s; data-only pinned provision passes
+with no client execution. The changed Pi current-runtime hash/count check passes
+5.69s. Final affected Ruff checks pass/10files formatted. All111 product sources
+match exact wheel641b958f and sdist4707c136; product src remains byteexact150f9c8b.
+Final Native0preparation-r3 records13pass0.55s/currentinstalled111/CONFIGURE-only/
+imports; original three raw preparation files match f4ac81a2. Actual preparation
+container absent;2.260003s. Earlier preparation was also verified, not discarded.
+
+Controller source uses installed product and actual ordinary separate Native
+processes; two sequential launches/six fixed replies bounded by45s controller,
+60s audited runner/85s outer. Existing isolation and display-only renderer reused.
+Observer ONLY records callbacks; no checkpoint/sync invocation. Primary nested
+canonical growth4->6 must precede explicit later sync with no workers; regular
+receiving prefix3->5 must precede public repeated-sync/no-op. Generated managed
+hook remains intact. Disabled-history observation, real busy/idle native sends,
+actual watcher/timer JSON/context, worker preservation/stop and normal EOF are
+assertions to be verified by execution, not source-proved passes. Native import
+uses test portable source plus REAL current Antigravity writer/common Core;
+no historical product/probe/pass-fixture imports or fake Native adapter.
+
+No remaining source/preflight blocker found in this finite scope. Actual managed
+hook discovery/durability/disabled/no-op evidence remains pending; full portable
+rerun after the recorded3151pass/1Pi-count failure remains pending. No capability,
+wholeTASK026/automatic-compaction/route/hosted acceptance follows. This creates no
+new execution gate or replay requirement. [Independent evidence](review-reusable-suite-source.json).
+Reviewer Native executions0; no product/owner/peer edits.
