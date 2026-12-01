@@ -31,3 +31,32 @@ optional verified endpoint discovery. Existing shared transport matrix is reused
 not repeated or expanded. Actual new positive fallback plus draft/popup changed-
 boundary proof, installed package checks and original review remain pending.
 Other model/theme/size variants are not introduced as task blockers.
+
+
+## Independent owning-boundary source acceptance — reviewer/1, 2026-12-01
+
+521f213a source component accepted narrowly. Exactisolatedsnapshot/all365tracked
+works bytes matchcommittedsource; owning255checks independentlyPASS2.99s and
+Ruff/format26 PASS. Allfour Nativepane goldenfiles byte-exact equal accepted
+6597 sourcecaptures. Sourcechanged ONLY owningNativeadapter/runtime/terminal;
+sharedtmux/delivery/activation/history/pins/deps/caps unchanged. No commonmatrix
+replay/newframework/optionalvariant blockers, per owner-directed7198 scope.
+
+Reviewed Nativeparent environment/shareddiscover_current/foregroundverified pane
+propagation (not callerpane or fabricatedCoreendpoint), bounded optional discovery,
+existingNativecontext checks, repeated plain/styledpane/cursor/geometry/original
+pane validation, strictfinalinputrectangle/style/footer/literalexpectedreadback,
+unknownlayout/character/wrapping refusal. Adapter rechecksNative aftercapture;
+identityuncertainty staysunknown and changedactivity withdraws terminalauthority.
+Knownpermissionfooter not accepted merelybecause Nativebackend saysidle. Probe
+performs readonlysharedpaneoperations only; allinput/paste/separateEnter and
+postpasteuncertainty/no retry remain in acceptedsharedtransport. Retained old
+modal refusal is prerequisiteevidence, not blanket proof of this NEW attestor.
+
+[Independent record](review-fallback-implementation.json). Concrete remaining
+changedboundary: installedactualCore pane binding +positivepaste/separateverified
+Enter and actualdraft/popup refusal through NEW owningreadiness. These are the
+alreadyapproved narrowintegration checks, not addedcriteria. Unknowntheme/model/
+size/wrap variants remain scoped/documented, not taskblockers. No positiveactual
+fallback/fullTASK026/capability claim yet; no additionalNative/replay requestedby
+reviewer. Product edits bydeveloper only; reviewerNative0/owner-peerfiles untouched.
