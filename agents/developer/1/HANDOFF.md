@@ -1,20 +1,19 @@
 # developer/1 handoff
 
-## CURRENT TASK-015 local criteria verified; final map/docs source review next
+## CURRENT TASK-015 whole submitted; original reviewer/1, TASK-018 next boundary
 
-Approved composed local Native proof independently accepted85542303: r8 allfive
-switch context/newturn/suffix/canonical12/prefix/noop plus corrected targetfinal
-Codex normal0/original owner gone/no rejection-forced. r8FAIL/unknownDTO preserved;
-no fullreplay/20Nativepairclaim. Maps now globally name20synthetic cohort+onecycle;
-perclient runner CASES unchanged, CLIENTS5, emptyAgycases honest. Sharedcycle not
-multipliedperclient. ReporterFAIL4 preserves Claudequeue/nested+Agy mappings;
-actualr8Claude nestedreceiving/registration andacceptedChannelsDEFERRED evidence
-remainvalid, missinglabels aren'tmissingbehavior. Compare exactrequirement/proof/
-map/hostedgaps in acceptance-map.md. Hostedallfivejob/provision remains018.
-Full3291PASS100.65s89.85%/17Nativeexcluded/Ruffformat299;111runtimewheelceba unchanged.
-Finalsource/manifest/package/docs/logs review then whole015submission to original
-reviewer, no newNative. Productallcurrent/finite containersgone/rootLICENSEpreserved.
-No newagents/threads. Prior history follows.
+TASK-015 atomically moved to tasks/review/reviewer/1 after final map/source
+acceptance b7ae7f56. Whole review pending; no selfapproval. All localcriteria
+verified/trace acceptance-map.md, current finalwheelceba/sdist0d4ac/391fa54;
+3291PASS89.85/Ruffformat299/29cleandist/111exactruntime. Acceptedallfive r8
+context/newturn/suffix/prefix/noop +targetCodexnormalclose; originalr8FAIL kept.
+No current Nativecontainer/newNative/fullreplay needed. LICENSE preserved.
+Owner release decision via manager: FIRST PyPI publication MANUALBYOWNER;
+then projectTrustedPublishing, subsequent owner tags automatic after successful
+checks/build, no extra perrelease manualapproval inferred. At018 boundary read
+updated011R9/PUBLISHING/tasks and align docs/workflow; no actual tag/publication/
+account action authorized now. OrdinaryCI/manualbuildonly must not publish.
+TASK-018 remains assignedOPEN; accepted behavior vs map/hostedgaps distinguished.
 
 ## CURRENT TASK-015 first close diagnostic finds wrapped-title fixture mismatch
 

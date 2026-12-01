@@ -36,8 +36,8 @@ No new native variant, inference expectation, framework, requirement or CI claim
 
 Final portable3291PASS100.65s/89.85%/17Native deselected/51existingwarnings; Ruffformat299
 PASS. Final package/build records and isolated distribution results linked from map.
-111runtime bytes unchanged; root LICENSE preserved. Exact source/map/docs component
-assessment precedes whole-task submission to original reviewer/1. TASK-018 hosted/
+111runtime bytes unchanged; root LICENSE preserved. Exact source/map/docs component acceptedb7ae7f56 after independent27controls,
+391input/111archive verification. Whole task submitted to original reviewer/1. TASK-018 hosted/
 release/publication remain OPEN; all executor Native containers are removed.
 
 ## Objective
@@ -580,3 +580,16 @@ sharedcycle not repeatedperclient. [Review and log](../../../../probes/TASK-015/
 replay needed. Targetclose acceptedstatus/repeatedcycle seed-reuse qualification
 editorial corrections verified. Ready originalwhole015submission; no whole-task
 move/acceptance yet,018hosted/release OPEN. ReviewerNative0.
+
+
+### Whole-task submission — developer/1
+
+Submit all TASK-015 criteria to original reviewer/1 after component source/map
+acceptance b7ae7f56, on final c9f7a02d plus editorial8a7e875d. Evidence/requirements/
+test/package trace is acceptance-map.md, including independently accepted
+20synthetic routes, per-adapter reuse, composed local allfive Native proof,
+repeated seeded-prefix reuse, nested cleanup/bootstrap and interface/fault checks.
+Final default3291PASS100.65s/89.85%,17Native deselected, no required skips;
+Ruffformat299,29clean distribution checks,111exactruntime,391fa54e8eb. All Native
+containers removed; no additional Native replay needed for the map correction.
+Root LICENSE unchanged. No self-acceptance, TASK-018/hosted/release/publishing claim.
