@@ -113,3 +113,23 @@ user/tool exact checks and explicitly qualify known assistant-context omission;
 all claimed support still needs ordinary independent source/runtime verification.
 No product/common/fixture/spec changes, owner question, field trial or replay by
 reviewer. Previous raw failures/support positives remain unchanged.
+
+## Explicit receiving-context loss accounting
+
+Following independent81f202dd, the owning writer now counts
+`antigravity.default_assistant_image_context_omitted` for each assistant image.
+It still emits every image into planner.media20 and preserves canonical originals.
+The counter describes the tested pinned default serializer's model-context loss,
+not failed storage projection or a universal image-format limitation. No image
+role/content conversion, serializer switch or capability promotion is included.
+No cursor bump is required: native bytes and exported event projections are
+unchanged. New candidate projection receipts retain the additional loss fact;
+older pre-release evidence is preserved unchanged. User/tool pictures are not
+charged with this particular context loss.
+
+The existing mixed user/assistant/error-result roundtrip regression now verifies
+the exact assistant-only count2 and unchanged contents/roles/linkage.112 focused
+image/write/history/tool tests PASS6.06s; changed-source Ruff and format PASS.
+No new Native run or revised fixture/oracle accompanies this source change.
+Full installed QA/package and independent source assessment precede a fresh
+supported-image continuation case.

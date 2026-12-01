@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT explicit default assistant-image context loss — developer/1
+
+[Source](../../../probes/TASK-026/planner-media-findings.md): after81f202dd writer retains allnative/portable
+images and counts default_assistant_image_context_omitted perassistantimage.
+Storagebytes/cursorv5 unchanged; no rolebridge/serializeroption/caps/Native replay.
+112focusedPASS6.06s/Ruff+format; originalsource review and installedQA nextbefore
+fresh exactuser/tool+explicitassistantloss continuation. Compaction sourcemapping
+continues independently; checkpoint23/payload30/session_summary5 verifiedschema.
+
 ## CURRENT planner consumer omission traced without Native — developer/1
 
 [Source](../../../probes/TASK-026/planner-media-findings.md): newDefaultSerializer plannerbranch

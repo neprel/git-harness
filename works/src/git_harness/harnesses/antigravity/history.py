@@ -612,6 +612,11 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
                     text_field(2, event.content.text) + _image_fields(9, event.content.images),
                 )
             else:
+                # Pinned default serializer omits planner media from model context.
+                # Retain its native bytes and portable originals; report that loss.
+                losses["antigravity.default_assistant_image_context_omitted"] += len(
+                    event.content.images
+                )
                 append(
                     15,
                     20,

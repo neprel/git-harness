@@ -46,3 +46,11 @@ writers. The private writer/Core integration has independently verified recorded
 recovery, same-candidate reuse and receiving prior context/new-turn completion.
 These narrow checks do not establish complete adapter or cross-route acceptance. No lossless tool/image/compaction or complete
 adapter claim follows from text codec tests.
+
+The pinned default serializer omits assistant images from model context. The
+history writer retains their original portable data and native inline bytes,
+and reports `antigravity.default_assistant_image_context_omitted` per image.
+Storage readback does not prove model visibility. In the isolated receiving
+case, user and linked tool-result PNGs reached the model with exact MIME and
+bytes; the assistant PNG did not. This limitation concerns that verified default
+mode; it does not establish that every native format or serializer omits them.

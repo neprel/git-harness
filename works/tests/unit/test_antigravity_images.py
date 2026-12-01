@@ -124,7 +124,9 @@ def test_writer_roundtrip_preserves_message_and_error_result_images_without_muta
     )
     raw, losses = history.serialize_candidate(source, SID, TRAJECTORY, Path("/generated"), TIME)
     read = history.decode(raw, SID)
-    assert not losses
+    assert {v.reason: v.count for v in losses} == {
+        "antigravity.default_assistant_image_context_omitted": 2
+    }
     assert [e.content for e in read.events] == [e.content for e in source]
     assert read.events[2].content.call_id == read.events[3].content.call_id == "A"
     assert source[0].content.images is pictures and source[-1].content.is_error
