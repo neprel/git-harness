@@ -56,7 +56,10 @@ from git_harness.session import (  # noqa: E402
 
 
 def projection(events):
-    return [{key: event[key] for key in ("kind", "role", "content")} for event in events]
+    return [
+        {"kind": event["kind"], "role": event.get("role"), "content": event["content"]}
+        for event in events
+    ]
 
 
 def pump(view, phase, deadline, provider, callback, *, submission=None):

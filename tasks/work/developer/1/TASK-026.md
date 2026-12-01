@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT private summary comparison optional-role correction — developer/1
+
+[FAIL/fix](../../../../probes/TASK-026/compaction-projection-failure-results.md):b068/e69 normalinit/Core3import
+recover/reuse/loss1; privateevent['role']KeyError stoppedBEFOREreceiver/API/Main.
+14raw156665fullauditPASS/exportremove0/absence7.09s preserved. Private.get('role')
+keepskind/contentmandatory; actualevent_record/controller regression+HTTP/Core9PASS
+8.35s. Product08ab/wheel90836aa6/strictoracle unchanged; fresh8aa33371/577inputs
+155LinuxNative0+actualentry/checkerPASS/removed; correctedcase next9b39973a.
+No Nativecontext/full026/capsclaim.
+
 ## CURRENT summary source accepted/fullQA; finite Native ready — developer/1
 
 [QA](../../../../probes/TASK-026/compaction-qa-results.md):08ab accepted6a8ab6ac;3110Mac89.90%/3110Linux90.06%/

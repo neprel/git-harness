@@ -115,3 +115,27 @@ def test_exact_core_import_recovery_reuse_and_suffix_helper(tmp_path, monkeypatc
 
     with pytest.raises(GitHarnessError, match="saved harness is unsupported"):
         guard(target, None, HARNESSES, 2, store=HistoryStore(target))
+
+
+def test_actual_controller_projection_handles_omitted_compaction_role():
+    import compaction_probe
+
+    from git_harness.history import event_record
+
+    provenance = Provenance("fixture", "source", 2)
+    original = event_record(
+        PortableEvent(
+            canonical_event_id(provenance),
+            provenance,
+            EventKind.COMPACTION,
+            CompactionContent(SUMMARY),
+        )
+    )
+    assert "role" not in original
+    assert compaction_probe.projection([original]) == [
+        {"kind": "compaction", "role": None, "content": {"summary": SUMMARY}}
+    ]
+    import pytest
+
+    with pytest.raises(KeyError):
+        compaction_probe.projection([{"kind": "compaction"}])
