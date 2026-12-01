@@ -785,3 +785,19 @@ Claude exactmanagedMCPconsent needs verifiedTHISserver transitions underold15s
 butSQLite7/lastUSER/no marker. Accepted026 triggerrecipe usesrenderedreply+fresh
 Stop; managercontractcomparison before changing018prestopreadbackgate. No retry/
 newguardrelaxation/push/hostedPASS. Ninepositives preserved.
+
+
+### Independent actualtwo and trigger-contract comparison — reviewer/1
+
+Qualified2FAIL/0PASS/error-skip exact07a/2containers verified safe/privateexports/
+rm0/absenceTRUE plus independentemptyimageinventory/private0700-0600/hash bounds.
+[Assessment/comparison](../../../../probes/TASK-018/hosted-2e/remaining-two-source.md).
+CurrentprivateClaude exactmanagedMCPconsent/Continuewithout selected verified;
+managerauthorizes freshrowcheckedTHIS-only transitions, no reviewerinput. Agyfour
+responsewrites/watchwritten +actualUIWATCH_REPLY1 vsNative7/no marker retained.
+Approved003/004/012+accepted026 triggeroracle require actualrenderedreply/current
+owner-idle/freshverifiedfullyIdleStop/exactworkerstop, not immediateSQLite while
+workeractive. Managerconfirmed only extra pre-stop gate may beremoved via reviewed
+source, preserving lateractualNative/Corehistory/prefix-suffix/loss/duplicates.
+No callback/runtimefix/replywaiver/durabilitypromise/codechange or newPASS here.
+Ninepositives/failures preserved; reviewerNative/model/push/publish/account0.

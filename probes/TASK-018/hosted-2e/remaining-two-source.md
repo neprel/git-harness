@@ -95,3 +95,51 @@ execution; retained private generated UI is for review before any new startup
 action, not public evidence or input authorization. All nine positives, prior
 failures and strict guards remain. Actual results/final hosted gates/whole018
 remain open; reviewer push/publication/account0, owner/peer files preserved.
+
+## Independent actualaeb/07a evidence and trigger contract comparison — reviewer/1
+
+Qualified actual evidence: twoFAIL/zeroPASS/errors/skips, ordinaryClaude and Agy,
+two private07a containers. Exact selection/image/per-client/aggregate/parsed driver
+log/exits agree; both safe/private exports/removals0 and recorded absence true.
+Independent inventory finds no remaining exact07a container. Duplicate facts are
+identical pytest aliases. Existing private directory0700/files0600/<=8KiB sizes
+and hashes independently verified ([review record](review-two-actual.json)).
+No raw screen copied into repository or public artifact; reviewer Native/model0.
+
+Current retained controlled Claude screen independently identifies generated
+project MCP server git-harness consent, with three known choices and Continue
+without selected. This explains the retained current controlled startup boundary,
+not a composer-layout defect. Manager's exact-dialog/managed-server/fresh-selected-
+row THIS-only transition authorization is recorded; future source must verify
+state before each existing key and Enter only on THIS. No blanket consent,
+unknown-server/all-future approval or input action was performed by reviewer.
+
+Agy provider4 completed response writes/zero write errors/watch-turn-written true
+is distinct from client consumption. Private current Native screen contains the
+fixed WATCH_REPLY once, not present in the watcher notification payload. Native
+SQLite/portable read remain7steps/events/lastUSER/no fixed watcher marker. Thus
+rendered controlled output and immediate stored history differ at this failure;
+no decoder/callback/persistence cause or completed trigger phase is inferred.
+Fresh completed Stop gate was not reached and is not waived by UI evidence.
+
+Contract comparison, confirmed by manager clarification:
+FEATURE-003 delivery/FEATURE-004 triggers and FEATURE-012 R3 do not require
+immediate SQLite persistence while watcher remains active. Accepted TASK-026
+trigger_probe.py178..252 uses exact rendered reply, current verified owner/SID,
+current native idle and fresh origin-verified fully_idle/noncontinuation Stop,
+then exact worker stop before timer. Its independently accepted TASK-026 record
+preserves actual counts1->2->3/workerUUID-PIDbirth stop/normalNative exit.
+Current018 Actor.replied instead requires read_history before stopping that worker.
+That eager pre-stop persistence condition is an extra private test gate, not an
+approved trigger-delivery requirement. Remove only that gate for the relevant
+trigger phases through exact source review; do not call this a callback/runtime
+fix, general reply waiver or new durability promise.
+
+Preserve current owner/admission/real event/worker/idle/fresh Stop safeguards and
+later actual Native/Core history verification at an appropriate completed/persisted
+boundary (normal EOF if needed), including required source-prefix/suffix/loss/
+duplicate checks. Never infer DB content from UI, fabricate/backfill a response
+or silently discard a suffix. All currentFAIL/7step/UI/write facts remain intact.
+No gate/code or requirement edited by reviewer; no future source/result accepted
+by this comparison. Nine positives/globalcycle preserved; final hosted/manual-
+build gates/whole018 remain open. Owner AGENTS/LICENSE and peer evidence unchanged.

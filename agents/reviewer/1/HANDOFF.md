@@ -5,6 +5,21 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actualaeb/07atwo:2FAIL/0PASS/error-skip/2containers exact
+selection/perclientaggregate/driver/exits/exportprivate-safe/rm0/absenceTRUE+
+independentexactimageinventoryempty. Private0700/0600/sizehash verified; no rawrepo.
+Claude currentcontrolledMCPgit-harness consent Continuewithout selected; manager
+exactfreshrowTHIS-only transitionauthorized, no reviewerinput. Agyresponsewrites4/
+errors0/watchwritten +UIWATCH_REPLY1 vsNative7lastUSER/no marker retained.
+CONTRACTcomparison confirmedmanager: eagerprestopSQLite NOT003/004/012trigger
+requirement; accepted026 uses exactrenderedreply+currentownerSID/idle+freshverified
+fullyIdleStop thenexactworkerstop. RemoveONLYextratriggergate throughsource review,
+keep lateractualNative/Corehistory/prefix-suffix/loss/duplicatechecks atpersisted
+completedboundary/normalEOFifneeded; no UI=>DB inference orsuffixdiscard.
+Existingremaining-two-source/task/hashreviewJSONrecord. No code/gateedit/newPASS/
+runtimefix/durabilitypromise;9positives/globalcycle preserved/whole018OPEN.
+ReviewerNative/model/push/publish/account0; --only ownedpaths.
+
 CURRENT TASK018 remainingtwoaeb4efc5 qualifiedSOURCE+IMAGEpreflightPASS.
 102controls3.44s/Ruffformat299/actionlintPASS. ProviderknownMainafterbodywrite/
 OSError scalars only, notconsumptionproof; originalpayload/quotas/guards intact.
