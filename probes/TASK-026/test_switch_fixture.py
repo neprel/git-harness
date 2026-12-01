@@ -96,3 +96,18 @@ def test_resume_literal_write_and_no_retry(monkeypatch):
     finally:
         os.close(reader)
         os.close(writer)
+
+
+def test_actual_callback_quantization_cannot_be_used_as_strict_enter_order():
+    import json
+    from pathlib import Path
+
+    value = json.loads((Path(__file__).parent / "switch-native-result/terms.json").read_text())
+    prior = value["identity"]["clear"]["view"]
+    after = value["latest_command_views"]["resume"]
+    enter = value["commands"]["resume"]["enter_started_at"]
+    assert 0 < enter - after["callback"][0] < 0.01
+    assert tuple(after["callback"]) > tuple(prior["callback"])
+    assert after["native_id"] == value["original_session_id"]
+    assert after["generation"] not in {prior["generation"], value["original_view"]["generation"]}
+    assert all(after[k] == prior[k] for k in ("process", "home", "cwd", "target"))

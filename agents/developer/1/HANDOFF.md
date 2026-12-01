@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT corrected ordinal switch observer ready — developer/1
+
+[Readiness](../../../probes/TASK-026/switch-ordinal-native-preparation.md): LinuxCLOCK_TICKS100/psutil7.2.2 verifies10msbirthresolution.
+PrivatepostEnterread/newercallback+exactresultSID/newgen/restoredUI replacesinvalid
+floatingbirthorder; productguardsunchanged.645-input589a64ad/4Linuxcontrols+loader/
+installed110/configureonly/Native0/removed/Ruffpass. Onecorrectedmeaningfulswitchcase
+nextpermanager; faileda949 preserved/no unchangedreplay/directEndwaiver.
+
 ## CURRENT same-process switch observation retained; private time-order gate failed — developer/1
 
 [Failure](../../../probes/TASK-026/switch-time-order-failure.md):c546/658f actualNative73 /resume exactoriginalUUID restoresoriginal

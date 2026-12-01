@@ -349,8 +349,6 @@ def controller():
                             if phase == "clear"
                             else report["identity"]["clear"]["view"]
                         )
-                        if observed["callback"][0] < command_state["enter_started_at"]:
-                            continue
                         if tuple(observed["callback"]) <= tuple(prior["callback"]):
                             continue
                         if phase == "clear" and (REPLY in frame or fixture_seed() in frame):
@@ -378,7 +376,13 @@ def controller():
                             if changed
                             else "same_identity"
                         )
-                        report.setdefault("fresh_post_enter_callback", {})[phase] = True
+                        report.setdefault("post_enter_fresh_view", {})[phase] = {
+                            "observed_after_command_return": True,
+                            "callback_newer_than_prior": tuple(observed["callback"])
+                            > tuple(prior["callback"]),
+                            "callback_birth_after_enter_wall": observed["callback"][0]
+                            >= command_state["enter_started_at"],
+                        }
                         state = adapter.probe(
                             ProbeRequest(current, 1, registration_path=target.path)
                         )
@@ -532,7 +536,10 @@ def controller():
 def completed_lifecycle(report):
     return (
         set(report.get("identity", {})) == {"clear", "resume"}
-        and report.get("fresh_post_enter_callback", {}).get("resume") is True
+        and report.get("post_enter_fresh_view", {})
+        .get("resume", {})
+        .get("observed_after_command_return")
+        is True
         and report["identity"]["resume"].get("old_descriptor_unchanged") is True
         and report.get("provider", {}).get("main") == 1
         and not report.get("provider", {}).get("rejected")

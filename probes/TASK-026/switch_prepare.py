@@ -159,7 +159,9 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
                 "v=runpy.run_path('/workspace/probes/TASK-026/switch_probe.py',"
                 "run_name='task026_native0_actual_entrypoint');"
                 "v['frozen_manifest'](pathlib.Path('/workspace'));"
-                "print('actual isolated capsule entrypoint+loader PASS/native0')",
+                "print('actual isolated capsule entrypoint+loader PASS/native0');"
+                "import os,psutil;print({'clock_ticks':os.sysconf('SC_CLK_TCK'),"
+                "'psutil_version':psutil.__version__})",
             ]
         )
         from installed_tools_product import CODE
@@ -178,7 +180,9 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "switch-native-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (probe / "switch-ordinal-native-preparation.json").write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)
