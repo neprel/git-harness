@@ -847,3 +847,19 @@ verifiedstate machine sharedonboard/startupwait_empty, state retained across
 handoff. Two actualmethod Python-only late/midsequence regressions,88controls
 PASS2.65s/Ruff. No newkeys/permissions/budgets; Agy reviewedsource unchanged.
 Rejected82ce/77ba retained, Native0; originalD1closure/newimagealignment pending.
+
+
+### Consent D1 closed / final late-consent preflight PASS — reviewer/1
+
+Qualified1843bd3e SOURCE/IMAGE PREFLIGHT PASS, D1CLOSED/original82cefailure kept.
+Sharedstate helper handlesonboard+startupwait beforependingbranch, initializedonce
+perlaunch/preservedhandoff; exactTHISonly/freshtransitions/noresend/refusals intact.
+[Closure/provenance](../../../../probes/TASK-018/hosted-2e/consent-trigger-source.md).
+Independent88controls2.98s include2actualhandoff regressions/29checkpointcases;
+reviewerlatchedlateframecontrol exactly1Up/noresend/noEnter thenexpectedtimeout.
+Ruffformat299/actionlintPASS. Exact1cdimage391works/111runtime/wheel237d/fivepins/
+Node/addon/f49ARMbase independentlyofflinePythonverified/inventoryrestored.
+Agyqualified82ce trigger/finalpersistedexact10history unchanged; no runtime/checkpoint
+edit. D1driver/privatecopy reuseacceptedcontrols. No blocker exact2nodes2containers
+360/90 excludes9positives/globalcycle; managercoordinates/no automaticretry.
+ReviewerNative/model/push/publish/account0; actualfinalresults/whole018OPEN.

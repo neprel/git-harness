@@ -143,3 +143,51 @@ absencecheck, Native0. consent-trigger-late image/provenance/build/collection
 retainresult;2collectonly/innerprogramcompile/ownabsenceverified, Ruffformat299.
 Old77ba rejectedalignment retained. OriginalD1closure/refreshedimage assessment
 pending; no Native/push/newresult yet.
+
+## Independent D1 closure/final late-consent preflight — reviewer/1
+
+Qualified exact `1843bd3e6b89a0ea9e8a38fd97942b146712de92` SOURCE/IMAGE PREFLIGHT
+PASS. D1 CLOSED; original82ce rejection and image qualification remain historical.
+No Native/input or product-code change was performed by reviewer.
+
+Shared advance_managed_mcp is now called from both onboard and startupwait_empty
+before startup_pending can bypass the known dialog. State is initialized once
+per launch and preserved across handoff. Exact single managed header/options/
+selection are checked each call; Continue->Future->THIS transitions stay strict,
+unchanged selected row sends nothing, Enter only on verifiedTHIS. Unknown server/
+option/selection/skipped/initialfuture refusals remain. Existing15s/actualempty/
+owner guards stay unchanged; nonstartup waiting does not approve MCP dialogs.
+
+Independent88controls PASS2.98s including actualmethod latefullsequence and
+midsequence handoff/repeated-frame regressions, existing refusal cases and29
+product checkpoint regressions ([log](review-late-controls.log)). Reviewer D1
+sequence with permanently unchanged Continue frame now reaches helper: exactly
+oneUp, no resend/Enter, expected safe timeout when UI never transitions
+([result](review-late-unchanged.log), [reproducer](review_late_unchanged.py)).
+Together these verify reachability and state retention rather than bypassing the
+actual-empty probe. Ruff check/format299 and pinnedactionlint1.7.12 PASS
+([log](review-late-actionlint.log)). No new full-suite claim for test-only delta.
+
+Agy source remains exactly qualified82ce: trigger exact stable rendered reply/
+verified phase-new original Stop/current owner-SID-generation/probeidle, no eager
+prestop SQLite or independent-test-observer chronology. Product runtime/checkpoint
+newer-publication guards unchanged. Exactworker stop then normalNativeEOF and
+actualNative/Core manualsync/prefix6/exact10uniqueIDs/fulltyped alternating suffix/
+exactnotifications+replies stay mandatory. All missing/duplicate/loss refusals
+remain. No durability guarantee, fake suffix or callback fix.
+
+Exact rebuilt image
+`sha256:1cd4c89b4c62811225663ef4a6775fdfa3a6e8b5451a161c197fd1e73cbbf449`
+independently inspected offlinePython-only: all391tracked works files match1843,
+111installed runtime/source bytes, exactwheel237d fullSHA, allfivepins/locks orAgy
+pin/Node22.19/Piaddon and ARM64/f49base RootFS prefix match
+([provenance](review-late-image.json), [reproducer](review_late_image.py)).
+Control container removed/original inventory restored. Localuv0.9 diagnostic
+qualification/CI0.13 remains explicit; no image build/tag/client/model by reviewer.
+
+Driver private-retention/extraction logic unchanged from00d3; only names/private
+prefix differ, so reuse two actual Python-only extraction/permissions controls.
+D1 cleanup AST equals accepted7405 except output filenames. Exact2nodes/
+2containers360/90 excludesall9positives/globalcycle, no automaticretry. No source/
+image blocker for that finite selection; manager coordinates execution. Actual
+newresults/finalhosted/manualbuildonly/whole018 remain open. Ownerfiles preserved.
