@@ -5830,3 +5830,16 @@ independent portable/distribution checks proceeding in isolated works. Reuse
 accepted Native evidence; no Native/model replay or new execution gate. Explicit
 unobserved auto-compaction identity is assessed as a scope/traceability question,
 not relabeled actual compaction; no guessed trigger/model threshold proposed.
+
+### Compaction traceability scope — manager/1, 2026-12-01
+
+FEATURE-012 R1 groups rewind/compaction without requiring an induced automatic
+native compaction event or a new trigger/threshold. Actual selected rewind is
+qualified dd347d11; compatible native summary continuation under R4 is accepted
+4bf552f5. Automatic native compaction's identity effect remains unverified and
+must be documented as such, never inferred from summary continuation. No new
+blocking automatic-trigger scenario or infrastructure is required. Existing
+unknown/refusal, source/owner and exact-prefix rules remain mandatory; no stable
+identity/adoption or native automatic-event claim follows. Reviewer checks those
+rules and accurate scope in whole-task review and reports concrete conflicts;
+this is a scope interpretation, not manager acceptance of the task.
