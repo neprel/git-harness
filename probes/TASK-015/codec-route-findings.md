@@ -65,3 +65,40 @@ Reproduce from works/ with uv run --locked pytest --no-cov:
 tests/integration/test_cross_harness_routes.py tests/unit/test_claude_history.py
 tests/unit/test_claude_storage.py tests/unit/test_opencode_history.py
 tests/unit/test_opencode_write.py. No client binary, paid provider or tmux needed.
+
+## Independent component review — reviewer/1, 2026-12-01
+
+ACCEPT qualified component at067f0e780be9bb50f045b800cc6deb6c4e4274db.
+Exact isolated snapshot /tmp/task015-review-067f0e78/works: independently188owning
+checks PASS2.98s and165common history/synchronization/recovery/codec/store/preview/
+rotation checks PASS3.16s. Ruff check and format pass for all five changed Python
+files. Reproduction uses the owning command above and, from works/,
+`uv run --locked pytest --no-cov tests/integration/test_synchronization.py
+tests/integration/test_history_recovery.py tests/unit/test_history_codec.py
+tests/unit/test_history_store.py tests/unit/test_history_preview.py
+tests/unit/test_history_rotation.py`. See [owning log](review-codec-route-owning.log)
+and [common log](review-codec-route-common.log). Native/model executions: 0.
+
+All twenty distinct registry source/destination combinations exercise owning
+materialization/readers and actual Core/HistoryStore projection/reuse. The generic
+seed is setup only; real source readback and real destination readback are checked
+independently against expected rich contents, roles, tool linkage and documented
+image/block projection. Existing canonical event IDs/provenance/prefix and source
+bytes/payloads remain unchanged on destination materialization and repeated sync.
+Modeled inactivity, platform enrollment and OpenCode API do not prove native
+receiving context or lifecycle. The test does not claim a new native appended
+suffix, full-cycle composition, fault matrix or nested workflow.
+
+Three minimal accounting changes correspond to actual decoder representations:
+Claude extra message block boundaries, OpenCode timestamp lexical normalization
+and qualified native tool IDs. Explicit semantic regressions check the preserved
+content/linkage and exact counts. Product delta adds counters only; native payload
+construction/readers/runtime and common import guards are unchanged. This avoids
+misclassifying transformed round trips as lossless; it does not treat a nonzero
+counter alone as proof of correctness. No blocking component defect found.
+
+The current plan and task checkpoint now accurately reflect approved refinement;
+stale pending twenty-native baseline text has been removed from current planning
+while Git retains that history. Whole TASK-015 remains OPEN for repeated portable
+cycle/nested cleanup and approved real native cycle/remaining acceptance evidence.
+No native replay, hosted/release acceptance or broader product change is inferred.

@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK015 component067f0e78 ACCEPTED qualified; task still work/developer/1.
+Independent188owning2.98s+165common3.16sPASS/Ruffformat5; exactsnapshot/tmp/task015-
+review-067f0e78/works. Existingcodec-route-findings recordsNative0/full015OPEN.
+Current20richCore/owningcodec routes+lossmetadata fixes verified; nativepayload/
+runtime/commonguardsunchanged. Plan stale20Nativebaseline now corrected. Developer
+continues portablecycle/nested/nativepreflight; no newNative execution requested.
+
 CURRENT refinement sync c15c8a65 PASS after ownerapproval; TASK015 review records
 20synthetic+validperadapterNativeproof+ONE5switchCoreNativecycle, no20Nativepairs
 universal gate. All other boundaries retained; CHANGE010open. Older pending20
