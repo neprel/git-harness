@@ -1,0 +1,32 @@
+{
+  "runtime_sha256": "6363fd9e198b74e491e5a32a7537025740e940b0121bc1ff22abefef162d4de2",
+  "results": [
+    {
+      "python_exit": 0,
+      "reports_regular_file": false,
+      "workflow_exit": 0,
+      "report_exported": true,
+      "container_inventory_unchanged": true,
+      "native_invocations": 0
+    },
+    {
+      "python_exit": 7,
+      "reports_regular_file": false,
+      "workflow_exit": 1,
+      "report_exported": true,
+      "container_inventory_unchanged": true,
+      "native_invocations": 0
+    },
+    {
+      "python_exit": 0,
+      "reports_regular_file": true,
+      "workflow_exit": 1,
+      "report_exported": false,
+      "container_inventory_unchanged": true,
+      "native_invocations": 0
+    }
+  ],
+  "actual_uv_version": "uv 0.13.0 (4ecd0eff2 2026-10-09 aarch64-apple-darwin)",
+  "uv_guard_accepts_actual_build_metadata": true,
+  "wrong_version_controls_refused": true
+}

@@ -123,3 +123,43 @@ current0.13.0 --version output: its first two tokens must be exactly uv/0.13.0.
 The original exact-whole-line test would reject that valid pinned tool. Existing
 setup-uv checksum/version pin remains the authority; no version/pin change or
 Native execution. Python stdlib parsing adds no dependency.
+
+## D1 independently closed; source preflight accepted — reviewer/1
+
+CLOSED atbd2b99f70c7102bac9005dbde30a01f58e8bc169. Qualified Docker-foundation
+SOURCE component ACCEPTED. Independent27controlsPASS0.14s/Ruffformat1; checksum-
+pinned actionlint1.7.12 validates all root workflows exit0/no diagnostics in exact
+snapshot /tmp/task018-review-docker-bd2b99f7/works. Same commands as earlier
+review; [corrected controls](review-controls-corrected.log),
+[actionlint output](review-actionlint-corrected.log).
+
+The only runtime-shell fix records mkdir failure into harness_result, then still
+attempts export, forced removal and absence check. Independently exercised actual
+report paths in fresh host cwd, using the exact corrected runtime shell with fixed
+Python-only executable/image/command substitutions (plus a unique reviewer-owned
+container name). No mkdir or report-path substitution masks the faulty boundary.
+Results: child0 =>workflow0/report exported; child7 =>workflow1/report exported;
+actual reports regular file +child0 =>workflow1/no report. Every case restores
+exact before/after container inventory; no unrelated container is changed.
+[Independent actual controls](review-python-controls-corrected.json).
+Original reproduced retained-container finding and raw facts remain unmodified.
+
+Preparation uv guard now checks exact first tokens uv/0.13.0, retaining the
+existing setup-uv version/checksum pin. Independently verified actual tool output
+contains build metadata (uv0.13.0,4ecd0eff2,2026-10-09); corrected guard accepts it
+while different version/name/prerelease controls refuse. No dependency/version
+relaxation or Native execution. Prior whole-line equality would reject that valid
+output, so this is a concrete preparation correction.
+
+Previously reviewed data-only Docker preparation/current-wheel install, immutable
+base/pins, offline network-none/no-mount runtime, explicit uv entrypoint, inner
+exit/report failure handling and inside deny/syscall-audit controls remain. No
+blocking source finding remains. Ready for coordinated ordinary branch/PR CI
+and build-only execution under existing authorization; no additional owner gate
+or separate Native replay required by this source verdict.
+
+This is not proof that the new image builds, native versions execute or hosted
+gates pass. Foundation remains version/integrity/confinement only; five-client
+acceptance mapping/provisioning/shared-cycle/hosted release work remains OPEN.
+Reviewer Native clients0/model0/hosted0/push0/tag0/publish0/account actions0.
+No product source edit by reviewer; root AGENTS/LICENSE/peer changes preserved.

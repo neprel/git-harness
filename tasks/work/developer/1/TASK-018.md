@@ -283,3 +283,16 @@ expected job0/1/1 and containerabsence, Native0.27unit/style/actionlintPASS.
 Also parse pinneduv0.13.0 version with normal build metadata, no tool pin change.
 [Correction evidence](../../../../probes/TASK-018/docker-foundation/findings.md).
 Return to original source reviewer before any push/hostedNative; no ownergate.
+
+
+### Docker foundation D1 independently closed — reviewer/1
+
+Qualifiedbd2b99f7 sourcecomponent ACCEPTED: mkdir failure recorded, export/rm/
+absence still attempted. Independent27controls0.14s/Ruffformat1/actionlintPASS;
+actualPython-only child0/child7/reportsfile cases verify job0/1/1/exportyesyesno/
+allcontainerinventoryrestored. [Closure and evidence](../../../../probes/TASK-018/docker-foundation/findings.md).
+Exactuv0.13.0 token guard accepts actualbuildmetadata/refusesotherversions with
+samepin/checksum; no Native/dependencychange. PriorD1 retained. Sourcepreflight
+ready for existingauthorizedordinarypush/CI/buildonly, no newownergate. Newimage/
+Native/hostedresults NOTclaimed; whole018fiveclientmapping/provision/hostedgates
+OPEN. ReviewerNative/model/push/publish/tag/account0; owner/peerfilesuntouched.
