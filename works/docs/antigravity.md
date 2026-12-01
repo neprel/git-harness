@@ -26,6 +26,10 @@ for delivery, never saved in a descriptor or credential store. Optional exact-ID
 launch uses the native `--conversation ID` form. A fresh launch starts the ordinary
 TUI without a fabricated ID or prompt. Native exposes an empty conversation ID
 until the first natural user turn; registration waits for that actual ID.
+The first completed turn can precede its original registration receipt. That
+unpaired Stop cannot authorize a checkpoint. Its context can remain only in
+Native history until explicit `sync` or a later paired completed turn, including
+when the TUI exits normally first. Registration alone does not backfill it.
 
 The TUI also runs with only the server token, but the native sender then has no
 client credential and returns definite non-delivery. An owning tmux pane can be
@@ -47,8 +51,10 @@ resume restores the single captured workspace/HOME instead of a later caller's
 profile. Existing workers check their original process binding; explicit sync/stop
 and stop --gc remain available. For direct manual `agy` without running watcher/timer workers, the managed
 fully-idle Stop command attempts a checkpoint only when history is already enabled.
-It uses the original captured owner/source and does not stop live workers. Every verified completed Stop hands its original receipt to the next fresh idle
-status callback for the guarded checkpoint. There is
+It uses the original captured owner/source and does not stop live workers. A
+verified paired completed Stop hands its receipt to a newer idle status callback
+for the guarded checkpoint. Publication, original ownership, history and worker
+checks can refuse the attempt; completed-turn durability is best effort. There is
 no separate guaranteed exit-time checkpoint; an incomplete turn on abrupt closure
 may be absent from portable history. This owner-approved integration is undergoing
 independent verification. Existing owned-run and worker exit finalizers remain.
