@@ -322,7 +322,7 @@ def controller():
                         assert len(report["canonical_baseline"]) == 2
                         phase = "rewind"
                     if phase == "rewind":
-                        from rewind_oracle import command_step, menu
+                        from rewind_oracle import command_step, menu, row_styles, selection_changed
 
                         cursor = read_cursor(view.renderer, report)
                         if view.renderer.capture() != frame:
@@ -364,6 +364,18 @@ def controller():
                                 continue
                             report["actual_rewind_menu"] = visible
                             assert token not in frame and KEY not in frame
+                            styled = row_styles(view, frame, visible)
+                            if styled is None:
+                                continue
+                            if not report.get("rewind_up_sent"):
+                                report["rewind_styles_before_up"] = styled
+                                report["rewind_up_sent"] = True
+                                assert os.write(view.master, b"\x1b[A") == 3
+                                continue
+                            if not selection_changed(report["rewind_styles_before_up"], styled):
+                                continue
+                            report["rewind_selected_prompt_verified"] = True
+                            report["rewind_styles_after_up"] = styled
                             report["rewind_menu_frame_sha256"] = hashlib.sha256(
                                 frame.encode()
                             ).hexdigest()
@@ -553,6 +565,7 @@ def controller():
 def completed_lifecycle(report):
     return (
         report.get("rewind_observed") is True
+        and report.get("rewind_selected_prompt_verified") is True
         and report.get("provider", {}).get("main") == 1
         and not report.get("provider", {}).get("rejected")
         and report.get("lifecycle", {}).get("direct_native_exit_zero") is True

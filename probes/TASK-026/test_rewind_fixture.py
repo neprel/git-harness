@@ -64,13 +64,14 @@ def test_single_private_rewind_prompt_and_visible_hint():
     from rewind_oracle import menu
 
     text = (
-        "Rewind Conversation (chat only)\n> TASK026_NATIVE_CONTEXT_SEED\nenter Select · esc Cancel"
+        "Rewind Conversation (chat only)\n> TASK026_NATIVE_CONTEXT_SEED\n"
+        "(current)\n↑/↓ Navigate · enter Select · esc Cancel"
     )
     assert menu(text, "TASK026_NATIVE_CONTEXT_SEED")
     assert menu(text.replace("enter Select", "unknown"), "TASK026_NATIVE_CONTEXT_SEED") is None
     assert (
         menu(
-            text.replace("enter Select", "TASK026_NATIVE_CONTEXT_SEED\nenter Select"),
+            text.replace("↑/↓ Navigate", "TASK026_NATIVE_CONTEXT_SEED\n↑/↓ Navigate"),
             "TASK026_NATIVE_CONTEXT_SEED",
         )
         is None
@@ -81,3 +82,19 @@ def test_single_private_rewind_prompt_and_visible_hint():
     )
     assert scoped and scoped["controlled_prompt_rows"] == [3]
     assert menu(text + "\nRequesting permission", "TASK026_NATIVE_CONTEXT_SEED") is None
+
+
+def test_actual_selection_requires_both_prompt_and_current_style_change():
+    from rewind_oracle import selection_changed
+
+    before = {
+        "prompt": "plain prompt",
+        "current": "highlight current",
+        "prompt_row": 17,
+        "current_row": 20,
+    }
+    after = {**before, "prompt": "highlight prompt", "current": "plain current"}
+    assert selection_changed(before, after)
+    assert not selection_changed(before, before)
+    assert not selection_changed(before, {**before, "prompt": "highlight prompt"})
+    assert not selection_changed(before, {**after, "prompt_row": 18})

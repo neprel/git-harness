@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual selected-prompt rewind ready — developer/1
+
+[Readiness](../../../../probes/TASK-026/rewind-selected-native-preparation.md):659-input7478a1e4/4Linuxcontrols+publicconfig/loader/installed110/
+configureonly/Native0/removed/Ruffpass. Pinneddefaultlast(current) ->visibleoneUp ->
+freshactualprompt+currentrowstylechange readback ->oneEnter; nowselectionrequired.
+PriorCURRENTclosefbf2 andmenuFAILd72 preserved/no whole-rewindclaim/productchanges.
+Oneactualrequiredoutcome nextpermanager; no extraUIvariants/acceptedIDrepeat/Endwaiver.
+
 ## CURRENT rewind menu current-state close qualified; actual rewind still unproved — developer/1
 
 [Findings](../../../../probes/TASK-026/rewind-current-selection-findings.md):4202/8c51 whole0/directNativeEOF0/nonforced, but privateEnter used

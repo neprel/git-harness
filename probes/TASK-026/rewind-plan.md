@@ -40,3 +40,13 @@ row indices. Do not require old reply text to disappear: record actual visibilit
 alongside resulting normal composer/probe/check/ID/sync facts. No product input or
 ownership guard changes. One meaningful corrected case covers unobserved action
 and normal EOF; fresh rewind-scoped-native-result, no unchanged replay.
+
+Actual selected-prompt correction afterb0be2cef: scoped-case0 only closed default
+(current), not rewind. Pinned populate selects last item, static idx-1/current;
+Enter sentinel returns same message as Escape. Exact source population/Update/
+View/closures are included. Actual unique menu controlled prompt precedes current;
+visible Up/Down hint authorizes ONE Up from current. Require both prompt/current
+rows' actual rendered styles to change under same menu before ONE Enter. Record
+before/after public row styles and row indices; no arbitrary default selection,
+blind Enter, extra variants or product guard change. Completed-case predicate now
+requires selected-prompt readback. Fresh rewind-selected-native-result only.

@@ -89,7 +89,12 @@ def menu(frame, seed):
         return None
     if re.search(r"Requesting permission|Do you want to proceed|Yes, run command", frame, re.I):
         return None
+    currents = [headers[0] + 1 + i for i, row in enumerate(body) if "(current)" in row]
+    prompts = [headers[0] + 1 + i for i, row in enumerate(body) if seed in row]
+    if len(currents) != 1 or prompts[0] >= currents[0] or "↑/↓ Navigate" not in rows[hints[0]]:
+        return None
     return {
+        "current_row": currents[0],
         "header": rows[headers[0]].strip(),
         "hint": rows[hints[0]].strip(),
         "header_row": headers[0],
@@ -97,3 +102,32 @@ def menu(frame, seed):
         "controlled_prompt": seed,
         "controlled_prompt_rows": [headers[0] + 1 + i for i, row in enumerate(body) if seed in row],
     }
+
+
+def row_styles(view, frame, visible):
+    plain = frame.splitlines()
+    styled = view.renderer.tmux("capture-pane", "-p", "-e", "-t", "render").splitlines()
+    result = {}
+    for key, index in (
+        ("prompt", visible["controlled_prompt_rows"][0]),
+        ("current", visible["current_row"]),
+    ):
+        if (
+            index >= len(styled)
+            or re.sub(r"\x1b\[[0-9;]*m", "", styled[index]).rstrip() != plain[index].rstrip()
+        ):
+            return None
+        result[key] = styled[index]
+        result[key + "_row"] = index
+    if view.renderer.capture() != frame:
+        return None
+    return result
+
+
+def selection_changed(before, after):
+    return (
+        before is not None
+        and after is not None
+        and all(before[key + "_row"] == after[key + "_row"] for key in ("prompt", "current"))
+        and all(before[key] != after[key] for key in ("prompt", "current"))
+    )

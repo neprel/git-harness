@@ -38,7 +38,7 @@ native = Path("/tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity")
 assert hashlib.sha256(native.read_bytes()).hexdigest() == manifest["native_sha256"]
 wheel = Path("/tmp/task026-fallback-dist/git_harness-1.0.0-py3-none-any.whl")
 assert hashlib.sha256(wheel.read_bytes()).hexdigest() == manifest["product_wheel"]
-output = probe / "rewind-scoped-native-result"
+output = probe / "rewind-selected-native-result"
 assert not output.exists()
 output.mkdir(mode=0o700)
 report = {
