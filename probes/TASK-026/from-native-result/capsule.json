@@ -1,0 +1,11 @@
+{
+  "acceptance": false,
+  "exit": 0,
+  "kind": "actual_native_public_from_composition",
+  "controller_exit": 0,
+  "controller_stderr": [],
+  "trace_bytes": 216290,
+  "trace_complete": true,
+  "audit_status": "passed",
+  "from_composition_verified": true
+}

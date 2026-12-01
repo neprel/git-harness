@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual public --from Native composition complete — developer/1
+
+[Result](../../../../probes/TASK-026/from-native-results.md):70bd/5073 Native69/SID1b5b94ea installed--from . fromotherHOME accepted0;
+actual3.1 Main2 exacttwofieldJSON/absolutefrom/originalUnicode+newline once, original
+context/sameSID preserved, fixedreply/freshfullyidleStop/currentidle. DirectNative
+normalEOF0/nonforced;9raw/full216290audit/exportremove0/absence8.524919s. Original
+reviewnext; selfsenderactualregistration only, no distinctsender/route/full026 claim.
+Product08ab/wheel90836 unchanged. Continuepositivefallback NoClient-token source/proof.
+
 ## CURRENT public --from composition prepared; accepted approval modal-safety preserved — developer/1
 
 [Preparation](../../../../probes/TASK-026/from-preparation.md): real ordinary-terminal Native/actualregistration, installed
