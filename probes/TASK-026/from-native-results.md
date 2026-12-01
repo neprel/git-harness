@@ -37,3 +37,28 @@ Original reviewer assessment pending; no full TASK-026 or distinct-sender/
 cross-harness route/authentication claim. TASK-015 keeps those ordered routes.
 Approval modal-safety f133f349 remains independently accepted with prior forced
 case qualifications; no duplicate approval run was used for this --from case.
+
+
+## Independent installed --from component acceptance — reviewer/1, 2026-12-01
+
+e5ad10ed acceptednarrowly. All9raw files matchcommittedbytes/SHA values; all602
+inputs match70bde7e2 and frozenmanifest equals committed5073d1ec exactly. Full
+216290B audit/completion/actualcontainerabsence PASS8.524919s; controller/capsule0,
+staticacceptancefalse preserved.9privatecontrols independentlyPASS1.24s against
+exactsource fixture/tests. No new product test replay needed for unchanged08ab.
+
+Realregistered Native69/originalSID/currentowner/idleStop before once-only public
+message --from . fromdifferentHOME. Exactsource-defined two-keyJSON/absolutefrom/
+parsedoriginalUnicode+newline message observedONCE asfinalUSER inMain2 with prior
+seed/replycontext; receiving sameSID completesfixedreply. A distinctnew callback
+raises verifiedStopcount aboveinitial with sameNative69/SID/fullyidle/noncontinuation;
+currentprobeidle sourceassertions checked. Neither rawStopcounter increment nor
+independentrawDBdecode is claimed. DirectactualNativeEOF0/nonforced verified,
+not attachedclient status. No retry/senderinference/model-call substitute.
+
+Sender is the actualrecipient registration, so this verifies envelopecomposition/
+relative-source resolution and delivery in thisself-sender case. No distinctagent
+replyroute/authentication/TASK015 crossharness/fullTASK026/capability claim. Native
+state/rawmodelbody not independently exported; source-bound oracle and bounded
+request/turn/Stop observations carry that statedlimit. Product/pins/caps unchanged;
+reviewerNative0/product-owner-peer files untouched. [Independent record](review-from-native.json).

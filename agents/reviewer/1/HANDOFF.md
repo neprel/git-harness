@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestfrome5ad10ed componentaccepted:from-native-results.md+review-from-native.json.
+9raw602inputs/exact5073manifest216290audit/absence8.524919s/whole0. Realselfsender
+registration --from. absolute2fieldJSON/originalUnicode-newline messageONCE/final
+USER/Main2/priorcontext/sameSID/reply/newverifiedStop/currentidle/directNative0
+nonforced.9controlsPASS1.24s/exactsource. No distinctsender/replyroute/Task015/auth/
+full026/capclaim/duplicateapprovalNative. Product08ab unchanged/Native0review.
+
 Latestapproval0e305b82 reconciled/actualmodalsafety componentacceptednarrow:
 approval-native-results.md+review-schema-dialog-sequenceJSON.7failedcases52raw/
 596-597inputseach/fullaudits/absence verified. b651laterrealregistration PUBLIC

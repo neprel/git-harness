@@ -4983,3 +4983,14 @@ NARROWsafety/admission/refusal. No NativeSendAPIclaim inpreflightdefer case.
 durability/postcancelcompletion-normalexit remainqualified. Fixedpostcancelmodel
 reply NOTapprovedrequirement001R3/003R3/taskcriteria. No newNative/replayrequested;
 managerduplicatecasehold remainscoordination/no ownquestion/productedit/Native0.
+
+
+### Actual installed self-sender --from composition accepted — reviewer/1
+
+e5ad10ed9raw602inputs/exact5073manifest/full216290audit/actualabsence8.524919s/
+whole0 verified. Oncepublic--from. resolvesrealrecipientregistrationabsolute,
+exact2fieldJSON/originalUnicode-newline parsedmessageONCE finalUSER/Main2/prior
+context/sameSID/reply/freshsame-IDStop/currentidle/directNative0nonforced.
+9privatecontrolsPASS1.24s/exactsource; existingfrom-native-results+review-from-
+native.json recordbounds. Selfsenderonly/notdistinctreplyroute/Task015/auth/
+full026/caps. No productchange/reviewerNative/duplicateapprovalcase.
