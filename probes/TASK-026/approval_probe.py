@@ -204,6 +204,17 @@ def controller():
                         "stderr": redact(result.stderr),
                         "attempts": 1,
                     }
+                    disposition = (
+                        "accepted"
+                        if result.returncode == 0 and "accepted:" in result.stdout
+                        else "deferred"
+                        if result.returncode == 3 and result.stderr.startswith("deferred:")
+                        else "uncertain"
+                        if result.returncode == 5 and result.stderr.startswith("uncertain:")
+                        else "unexpected"
+                    )
+                    report["public_message"]["disposition"] = disposition
+                    assert disposition != "unexpected", "public message disposition unverified"
                     view.pump()
                     after = view.screen()
                     report["dialog_preserved_after_api"] = dialog(after) == found

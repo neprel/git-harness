@@ -106,6 +106,17 @@ def test_cancel_requires_exact_command_public_choices_not_current_selection():
         assert dialog(changed) is None
 
 
+def test_actual_command_permission_labels_cancel_four_only():
+    frame = f"Requesting permission for:\n {case.COMMAND}\n> 1. Yes, run command\n 4. No, cancel"
+    assert dialog(frame)["cancel_digit"] == "4"
+    for changed in (
+        frame.replace("run command", "always allow"),
+        frame.replace("No, cancel", "No, always deny"),
+        frame + "\nDo you want to proceed?",
+    ):
+        assert dialog(changed) is None
+
+
 def test_observed_mode_hint_preserves_exact_cursor_and_permission_refusal():
     frame = "Gemini API key\nGemini 3.1 Pro · low\n\n" + MODE_HINT
     output = b"\x1b[?2004h"

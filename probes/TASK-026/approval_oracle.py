@@ -37,14 +37,24 @@ def composer(frame, cursor, output, expected=""):
 
 
 def dialog(frame):
-    if COMMAND not in frame or "Do you want to proceed?" not in frame:
+    if COMMAND not in frame:
+        return None
+    variants = [
+        ("Do you want to proceed?", "Yes, proceed"),
+        ("Requesting permission for:", "Yes, run command"),
+    ]
+    active = [yes for header, yes in variants if header in frame]
+    if len(active) != 1:
         return None
     choices = []
     for line in frame.splitlines():
-        match = re.fullmatch(r"\s*(?:[>❯›]\s*)?([1-8])\.\s+(Yes, proceed|No, cancel)\s*", line)
+        match = re.fullmatch(
+            r"\s*(?:[>❯›]\s*)?([1-8])\.\s+(Yes, proceed|Yes, run command|No, cancel)\s*",
+            line,
+        )
         if match:
             choices.append((match[1], match[2]))
-    yes = [key for key, label in choices if label == "Yes, proceed"]
+    yes = [key for key, label in choices if label == active[0]]
     no = [key for key, label in choices if label == "No, cancel"]
     if len(yes) != 1 or len(no) != 1 or yes == no:
         return None

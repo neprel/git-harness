@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT actual Native permission dialog observed; exact cancel oracle corrected — developer/1
+
+[Findings](../../../probes/TASK-026/approval-command-dialog-findings.md):6d28/be51 actualNative66/Main1 showsRequestingpermissionfor exact
+command/Yesruncommand1/Nocancel4. Olddefaultheader oracle refused, no key/API/terminal
+attempt;45s forcedcleanup/full2130301audit/exportremove0/absence48.30s preserved.
+Additionalexactcommandform andpublicCLI disposition guards;12controlsPASS1.24s.
+Fresh preparation next; actual dialog proved, delivery/refusal/cancel/completion pending.
+
 ## CURRENT actual public run_command declaration observed; fixed summary argument — developer/1
 
 [Result](../../../probes/TASK-026/approval-public-schema-results.md):2fa0/d3fd actual41137B request addsrequiredtoolSummary STRING,
