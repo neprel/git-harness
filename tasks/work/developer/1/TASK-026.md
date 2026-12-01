@@ -4054,3 +4054,11 @@ and actualdirectexit proofs required. Worker-backed path can satisfy genuineexit
 outcome withproof; zero-workerStop checkpoint stillnot actualexitobserver/extra
 attempt. No broadworkflow reduction yet/no waiver/productchange/newprocess/test/
 artifact/Native; managercoordinates residualmode interpretation/no routinegate.
+
+Worker-exit refinement after reviewer analysis: reuse only guarded original
+sync plus each worker's normal own finally/lease/record closure. Do not call
+foreground.finalize or stop_workers from a worker; all original workers detect
+death on their existing bounded wakeups. This avoids self/sibling stop cycles.
+Immutable startup capture, expected-owner/source, positive-death-only and
+changed/unknown refusal remain. Coordinate exact sync/cleanup order in source
+review; no new public method/process is needed.
