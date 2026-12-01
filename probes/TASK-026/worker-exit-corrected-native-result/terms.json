@@ -1,0 +1,35 @@
+{
+  "stage": "spawn",
+  "acceptance": false,
+  "normal_server_token_configured": true,
+  "client_token_same_source": true,
+  "actions": [],
+  "frames": [],
+  "terminal_protocol_replies": [],
+  "public_config": {
+    "exit": 0,
+    "home_byteexact": true,
+    "local_path": "/tmp/task026-context/work/.agents/git-harness-antigravity-settings.json",
+    "private_capability_override": false
+  },
+  "error_type": "AssertionError",
+  "error_reason": "",
+  "error_locations": [
+    {
+      "file": "worker_exit_probe.py",
+      "function": "controller",
+      "line": 218
+    }
+  ],
+  "last_frame": [],
+  "forced": true,
+  "exit": -9,
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [],
+    "fixed_auxiliary": []
+  },
+  "verified_ids": []
+}

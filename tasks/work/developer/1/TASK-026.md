@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT private direct-child exec binding race FAIL — developer/1
+
+ONEfe950271/9e9ebb27 spawn immediateexe/cwd assert beforeverifiedexec barrier;
+no owner/TUI/actions/Main/API/workers. Execitselfunverified/notNative0claim; child
+forcedkill/whole1.6raw8612audit/removeabsence3.229993s preserved. Add bounded
+samePIDbirth actualexec/cwd wait+real delayedexec tests, Native0prep/freshsourcecase
+under9b39973a. Productae39af68/4e3 unchanged; oldtransactionFAIL unchanged.
+
 ## CURRENT corrected direct-worker observer ready — developer/1
 
 Productae39af68/4e3 accepted25bffba0; no productchange. Privatebarrier waits BOTH
