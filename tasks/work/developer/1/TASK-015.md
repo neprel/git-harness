@@ -476,3 +476,17 @@ Ruffformat298/29distribution/111exact new wheel and sdist PASS. Native counterca
 without observer registered/idle with zero requests; its fixture/source difference
 and old r6 branch uncertainty remain explicit. Current390/package frozen; original
 source/package review next before SAME finite cycle, no further Native yet.
+
+
+### Independent OpenCode predecessor dispatch component acceptance — reviewer/1
+
+Qualifiedf8cb39f1 productcomponent ACCEPTED:3oldrun red regressions independently
+reproduced;196owning/Corehandoff-activation checksPASS5.92s/Ruffformat2/29clean
+installed-distributionPASS. [Review and logs](../../../../probes/TASK-015/opencode-registry-handoff.md).
+FullHARNESSEScopy+ownpipeoverride preserves unknown/busy/descriptor/enrollment/
+common guards and capturedcleanup; no globalmutation.390exactfc650d88/111exact
+wheel990bb61a-sdistb8238f43 verified. Uninstrumented7raw/full341292audit/9.52178s/
+service0/exportremove0/actualabsence/current-idleHTTP0 boundedproof verified;
+fixture2vsClaude4/actualr6cause unresolved. SAMEfinitecorrectedcycle readycoordinated
+withcurrentwheeloverlay+390/111checks BEFORENative; no extra diagnostic/newgate/
+full015acceptance. ReviewerNative0/ownerproductLICENSEuntouched.
