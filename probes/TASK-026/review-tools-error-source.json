@@ -1,0 +1,37 @@
+{
+  "source": "1d200523914a4f1aa7a9136ccfdf1c0bbe9c988f",
+  "native_executions": 0,
+  "pin_error_descriptor_proof_exact": true,
+  "failed_case": {
+    "source": "3d74575cd0d4d91ec90b00e6efaec0e7422668d7",
+    "inputs": 559,
+    "raw_hashes": {
+      "candidate.jsonl": "f7a717215b18d3c1ae25e0eb65810e5e4c06705ce98a422d0c741cb5160fc777",
+      "hook-Stop-234.json": "b29c4e4b7e6008bff38559fc1e6c8add799fd7082d52bab2769ee8939b227e84",
+      "core-import-receipt.json": "ab043563fa7ca6b573c52500b7acb60c16682b50ed6b974e0f91466d7337dc50",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-jetbox_summaries_proto.pb": "5be714e174305c4f470c676ab301f98580a143cc90a4e4f757dbc9189da63d81",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "core-pending-result.json": "14e404cb67b40e7fe5555d505fe6613786b951ca08c63d651364d0b1ba55fb9b",
+      "hook-SessionStart-231.json": "12dbe6760dbc96021669e8f8ca8aabd1abaae6d008606da28245005f7265afec",
+      "candidate.db": "6c60d6e2e4a7f2337527025bbf646c95ce84fba3f15ceaca3f0d97eec25e958a",
+      "candidate-conversation_summaries.db": "a36fb095ffffe0c913406de3408fa315398b210b8f2acd073b87cb7e89bdc7e3",
+      "capsule.json": "d7aeef7017b3ea2b1928756fed5008c6b91307f51d478a0f153123ec03c10b09",
+      "terms.json": "de527e79ed111c17d5255ebde86a1cc47db62212534c885a971fd8e8f626a326",
+      "driver.json": "7cb9f22a847204836ad78bab118d5bc13a8129f1f3aa2e1459b1fba17f0d86dd",
+      "network.trace": "9c7c87f928c876aa6a5fea6260cf3d155fdf911f4f5f82e052864d4e71e4828b",
+      "core-import-index.json": "78b8d2ff166d4a476d03f4fca6542385763906230869267b5f0cd57cf2c2307e",
+      "core-import.json": "26e700effb6645f2d70466a58c89bba12e4a851ea6ab428111d927f40d888a98"
+    },
+    "trace_bytes": 272952,
+    "elapsed_seconds": 10.69751,
+    "container_absent": true,
+    "result_marker_count": 0,
+    "validation_condition": "exact imported tool result required"
+  },
+  "focused_passed": 93,
+  "focused_seconds": 6.12,
+  "non_error_candidate_identical_to_7d85": true,
+  "source_component_accepted": true,
+  "corrected_native_continuation_accepted": false
+}

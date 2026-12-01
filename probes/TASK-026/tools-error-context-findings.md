@@ -27,3 +27,30 @@ error text, column/envelope consistency and absence on non-error rows. FullQA,
 build/package and original independent source review precede a corrected Native
 case. No actual tool-context acceptance, images/compatiblecompaction/full026 or
 no-workerEnd claim. Root ownerAGENTS/LICENSE untouched.
+
+
+## Independent failed-case qualification and source acceptance — reviewer/1
+
+1d200523 accepted as the narrow writer source correction. Exact committed writer/
+test bytes verified;93 focused history/tools/writer tests PASS6.12s. Independently
+reproduced pinned error descriptor proof exactly, data only. Step.error31 and
+SQLite error_details both carry user1/model9 text only for is_error results;
+generic text/status7/explicit linkage remain. One success linked candidate's
+entire bytes/losses independently equal accepted7d85 output. Existing reader/
+prefixv4/common behavior unchanged. Full corrected QA/package/runtime proof next.
+
+Original diagnostic case independently qualified: all16raw bytes match commit,
+all559 inputs match3d74575c, full272952B network audit/completion PASS, actual
+container absent10.697510s. Retained diagnostics explicitly report ordered
+call name/Unicode args exact, response name exact/error dictionary, TOOL_OUTPUT
+count0 and exact imported tool result required. Thus the original Native
+request lacked the synthetic portable result marker and strict oracle correctly
+refused it. This is concrete output loss, unlike prior unknown-condition run.
+No raw response value is available, so no guessed replacement error text is
+asserted. Initial profile normal0/Core4import/recovery/reuse/receivingadmission
+remain narrow facts; MAIN0response/forcedreceiver/wholeFAIL is unchanged.
+
+[Independent verification](review-tools-error-source.json). ReviewerNative0;
+source component acceptance does not assert corrected Native request behavior,
+error reader generalization, tools/images/compaction completeness, savedresume,
+broader capability or fullTASK026. Owner/product/peer files not edited.

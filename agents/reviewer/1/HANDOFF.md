@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latesterrorwriter1d200523 sourceaccepted:tools-error-context-findings.md+
+review-tools-error-source.json.93focused6.12s/exactsource/pinerrorproof reproduced/
+nonerrorcandidate identical7d85. Erroronly Step31+column user1/model9 text; prior
+16raw559inputs272952audit/absence10.69751s provesorderedexactcallargs butresult
+marker0/oraclecorrectrefusal. OriginalFAILpreserved. CorrectedfullQA/package/
+actualNative pending; no errorreader/cursor/common scope/full026. Native0review.
+
 Latest toolQA298b280c accepted7d85only:504inputs/22f5manifest/exact109package/
 c1d902wheel21f9953sdist/MacLinux3079/29dist/QAabsence verified. 3d74575c retains
 fourfailed cases qualified in existingreports+review-tools-qa-cases.json:3/6/6/16raw,
