@@ -1,0 +1,43 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "descriptors": [
+    {
+      "name": "Step",
+      "offset": "0x6c6cdd1",
+      "bytes": 11640,
+      "sha256": "7b5326c625ea2d46db7f9506bbbdc8208d050fa0a7a36a46e5c5bafb98876886",
+      "fields": [
+        {
+          "name": "error",
+          "number": 31,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexErrorDetails"
+        }
+      ]
+    },
+    {
+      "name": "CortexErrorDetails",
+      "offset": "0x71059bd",
+      "bytes": 603,
+      "sha256": "c7fc5e4ed3cb01dc9598bfbf9097e40cc3ce01b18e811fc79903e2985b19e49d",
+      "fields": [
+        {
+          "name": "user_error_message",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "model_error_message",
+          "number": 9,
+          "type": 9
+        },
+        {
+          "name": "short_error",
+          "number": 2,
+          "type": 9
+        }
+      ]
+    }
+  ]
+}

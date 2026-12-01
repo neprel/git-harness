@@ -586,8 +586,12 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
                 status=7 if result.is_error else 3,
                 call=call_bytes(call),
                 # Supply Native's separate error channel as well as the generic result.
-                # Current descriptor: user_error_message1/model_error_message9.
-                error=(text_field(1, result.text) + text_field(9, result.text))
+                # Pinned defaultStatusOutputString reads short_error2 for status7.
+                error=(
+                    text_field(1, result.text)
+                    + text_field(2, result.text)
+                    + text_field(9, result.text)
+                )
                 if result.is_error
                 else None,
             )

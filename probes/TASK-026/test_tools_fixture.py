@@ -30,7 +30,7 @@ def body():
                     {
                         "functionResponse": {
                             "name": case.TOOL_NAME,
-                            "response": {"error": case.TOOL_OUTPUT},
+                            "response": {"error": case.ERROR_PREFIX + case.TOOL_OUTPUT},
                         }
                     }
                 ],

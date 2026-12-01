@@ -14,6 +14,7 @@ CALL_ID = "task026-import-call"
 TOOL_NAME = "echo_marker"
 TOOL_INPUT = "TASK026_TOOL_INPUT_λ世界"
 TOOL_OUTPUT = "TASK026_TOOL_RESULT"
+ERROR_PREFIX = "Encountered error in step execution: "
 
 
 def validate(value):
@@ -59,8 +60,8 @@ def validate(value):
                     or not isinstance(result.get("response"), dict)
                 ):
                     raise ValueError("imported tool response required")
-                if base.marker_count(result["response"], TOOL_OUTPUT) != 1:
-                    raise ValueError("exact imported tool result required")
+                if result["response"] != {"error": ERROR_PREFIX + TOOL_OUTPUT}:
+                    raise ValueError("exact imported tool error result required")
                 logical.append(("result", TOOL_NAME))
     expected = [
         ("text", SEED),
@@ -146,6 +147,13 @@ def diagnostic(value):
                 response = tool.get("response")
                 info["response_type"] = type(response).__name__
                 info["response_marker_counts"] = counts(response)
+                error = response.get("error") if isinstance(response, dict) else None
+                info["error_type"] = type(error).__name__
+                if isinstance(error, str):
+                    info["error_bytes"] = len(error.encode())
+                    info["error_sha256"] = hashlib.sha256(error.encode()).hexdigest()
+                    if error in (ERROR_PREFIX, ERROR_PREFIX + TOOL_OUTPUT):
+                        info["safe_synthetic_error_value"] = error
                 info["response_known_keys"] = [
                     k
                     for k in ("output", "result", "error", "text", "content")

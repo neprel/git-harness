@@ -189,6 +189,8 @@ def test_writer_native_result_replay_link_and_error_status_preserve_complete_por
     assert wire.one(wire.fields(row[2]), 140, 2)
     error = wire.one(wire.fields(row[2]), 31, 2)
     assert wire.one(wire.fields(error), 1, 2) == b"failed"
+    # Actual pinned ERROR consumer selects ShortError, not Generic.result or fields1/9.
+    assert wire.one(wire.fields(error), 2, 2) == b"failed"
     assert wire.one(wire.fields(error), 9, 2) == b"failed"
     with closing(sqlite3.connect(":memory:")) as db:
         db.deserialize(raw)

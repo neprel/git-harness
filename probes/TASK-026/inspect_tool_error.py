@@ -10,11 +10,11 @@ from inspect_incoming_schema import PIN, descriptors
 from git_harness.harnesses.antigravity.wire import fields, one
 
 
-def inspect(path):
+def inspect(path, *, error_numbers=(1, 9)):
     raw = path.read_bytes()
     assert hashlib.sha256(raw).hexdigest() == PIN
     result = []
-    for name, numbers in (("Step", {31}), ("CortexErrorDetails", {1, 9})):
+    for name, numbers in (("Step", {31}), ("CortexErrorDetails", set(error_numbers))):
         matches = list(descriptors(raw, name))
         if name == "Step":
             matches = [m for m in matches if b"CortexStepGeneric" in m[1]]

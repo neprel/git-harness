@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT actual status7 consumer requires short_error2; source correction — developer/1
+
+[Source](../../../probes/TASK-026/tools-short-error-findings.md): pinnedGenericToOutputString first
+returns defaultStatusOutputString; status7 reads Step.error thenoffset0x40,
+exactGetShortError/descriptor2. Actualprefix+Geminikey verified data-only;
+1/9notused onthispath. Addoriginaltextto2 only;93focusedPASS. Oracle now exact
+knownerrorprefix+originaltext (stricter), safe knownscalar diagnostic/9HTTPPASS.
+FullQA/build/originalsource review next BEFOREfreshNative; no runtimeclaim.
+
 ## CURRENT field1/9 error correction still fails actual context — developer/1
 
 [FAIL](../../../probes/TASK-026/tools-error-channel-failure-results.md):495821/9d1 actualCore4/import/reuse/
