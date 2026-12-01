@@ -174,6 +174,106 @@ def test_ordinary_known_consent_requires_actual_empty_probe_without_footer(ready
     assert probes == [True]
 
 
+def test_managed_mcp_consent_checks_each_transition_and_never_resends(monkeypatch):
+    import time
+    from types import SimpleNamespace
+
+    from tests.native.claude import controller as ordinary
+
+    options = [
+        "Use this MCP server",
+        "Use this and all future MCP servers in this project",
+        "Continue without using this MCP server",
+    ]
+
+    def dialog(selected, server="git-harness"):
+        return "\n".join(
+            [
+                "New MCP server found in this project: " + server,
+                *[("❯ " if i == selected else "") + option for i, option in enumerate(options)],
+            ]
+        )
+
+    monkeypatch.setattr(
+        ordinary, "time", SimpleNamespace(monotonic=time.monotonic, sleep=lambda _: None)
+    )
+    rows = iter(
+        [
+            "Accessing workspace: /generated Yes, I trust this folder",
+            *[dialog(i) for i in (2, 2, 1, 1, 0, 0)],
+            "? for shortcuts",
+        ]
+    )
+    actions = []
+    case = SimpleNamespace(
+        deadline=time.monotonic() + 1,
+        launch_started=time.monotonic(),
+        target=SimpleNamespace(launch_directory=Path("/generated")),
+        state={},
+        screen=lambda: {"text": next(rows), "fields": ["1", "0"]},
+        keys=lambda *a: actions.append(a),
+        wait_empty=lambda **_: "verified empty",
+    )
+    assert ordinary.Scenario.onboard(case) == "verified empty"
+    assert actions == [
+        ("confirm-generated-workspace-trust", "Enter"),
+        ("select-this-managed-mcp-server", "Up"),
+        ("select-this-managed-mcp-server", "Up"),
+        ("confirm-this-managed-mcp-server", "Enter"),
+    ]
+    with pytest.raises(RuntimeError, match="server"):
+        ordinary.managed_mcp_selection(dialog(0, "unrelated"))
+    with pytest.raises(RuntimeError, match="selection"):
+        ordinary.managed_mcp_selection(dialog(0).replace("❯ ", ""))
+    with pytest.raises(RuntimeError, match="options"):
+        ordinary.managed_mcp_selection(dialog(0).replace(options[1], "unknown option"))
+
+
+@pytest.mark.parametrize("bad", ["initial_future", "skipped_future", "unknown_server"])
+def test_managed_mcp_consent_never_confirms_an_unverified_transition(monkeypatch, bad):
+    import time
+    from types import SimpleNamespace
+
+    from tests.native.claude import controller as ordinary
+
+    def dialog(selected, server="git-harness"):
+        options = [
+            "Use this MCP server",
+            "Use this and all future MCP servers in this project",
+            "Continue without using this MCP server",
+        ]
+        return "\n".join(
+            [
+                "New MCP server found in this project: " + server,
+                *[("❯ " if i == selected else "") + value for i, value in enumerate(options)],
+            ]
+        )
+
+    rows = iter(
+        [dialog(1)]
+        if bad == "initial_future"
+        else [dialog(2), dialog(0)]
+        if bad == "skipped_future"
+        else [dialog(2, "unknown")]
+    )
+    actions = []
+    monkeypatch.setattr(
+        ordinary, "time", SimpleNamespace(monotonic=time.monotonic, sleep=lambda _: None)
+    )
+    case = SimpleNamespace(
+        deadline=time.monotonic() + 1,
+        launch_started=time.monotonic(),
+        target=SimpleNamespace(launch_directory=Path("/generated")),
+        state={},
+        screen=lambda: {"text": next(rows), "fields": ["1", "0"]},
+        keys=lambda *a: actions.append(a),
+    )
+    with pytest.raises(RuntimeError):
+        ordinary.Scenario.onboard(case)
+    assert all(action[-1] != "Enter" for action in actions)
+    assert len(actions) == (1 if bad == "skipped_future" else 0)
+
+
 def test_pi_fixture_retries_only_a_positively_changed_descriptor(tmp_path):
     import ast
     from types import SimpleNamespace

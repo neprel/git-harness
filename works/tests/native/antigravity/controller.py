@@ -47,11 +47,13 @@ from tests.native.antigravity import protocol as wire  # noqa: E402
 from tests.native.antigravity.hook import read_facts  # noqa: E402
 from tests.native.antigravity.oracle import (  # noqa: E402
     consent,
-    fresh_completed_idle,
+    fresh_completed_stop,
     input_equals,
+    rendered_trigger_reply,
     reply_evidence,
     seed_step,
     stored_step_facts,
+    verify_trigger_history,
 )
 from tests.native.claude.channel_controller import View  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
@@ -168,6 +170,7 @@ class Actor:
                 self.watch_facts.update(watch_history_conflict=True, watch_reply_read_success=False)
             return False  # Finite wait; never a synthetic reply or message retry.
         assert result.session.session_id == self.sid
+        self.last_read_events = result.events
         source = reply_evidence(marker, result.events)
         if marker == wire.WATCH_REPLY:
             self.watch_facts.update(
@@ -186,6 +189,12 @@ class Actor:
             self.reply_sources[marker] = source
         return source is not None
 
+    def trigger_replied(self, marker, frame):
+        if not rendered_trigger_reply(marker, frame) or self.view.renderer.capture() != frame:
+            return False
+        self.reply_sources[marker] = "native_rendered_reply"
+        return True
+
     def paired(self, session):
         view = runtime._json(Path(runtime.context(session)["view"]))
         receipt = view.get("checkpoint")
@@ -203,19 +212,17 @@ class Actor:
                 completion_stop_count=None,
                 completion_stop_floor=since,
                 completion_fresh_stop=None,
-                completion_idle_after_stop=False,
+                completion_trigger_ready=False,
             )
             return False  # Preserve the original no-Stop-read short circuit.
         stops = self.stops()
-        callback = view.get("callback")
-        fresh = fresh_completed_idle(stops, callback, since)
+        fresh = fresh_completed_stop(stops, since)
         self.watch_facts.update(
             watch_stop_count=len(stops),
             watch_stop_floor=since,
             completion_fresh_stop=len(stops) > since,
             completion_idle_view=view.get("state") == "idle",
-            completion_callback_is_list=isinstance(callback, list),
-            completion_idle_after_stop=fresh,
+            completion_trigger_ready=fresh,
         )
         return view.get("state") == "idle" and fresh
 
@@ -555,6 +562,8 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         actor = None
                         break
                     report["stage"] = "watcher"
+                    actor.pretrigger_events = actor.last_read_events
+                    assert len(actor.pretrigger_events) == 6
                     provider.allowed = 3
                     call(
                         cwd,
@@ -589,7 +598,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 if timer is None:
                     if (
                         provider.main != 4
-                        or not actor.replied(wire.WATCH_REPLY, session)
+                        or not actor.trigger_replied(wire.WATCH_REPLY, frame)
                         or not actor.completed_idle(session, watch_stop_floor)
                     ):
                         continue
@@ -620,7 +629,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     continue
                 if (
                     provider.main == 5
-                    and actor.replied(wire.TIMER_REPLY, session)
+                    and actor.trigger_replied(wire.TIMER_REPLY, frame)
                     and actor.completed_idle(session, timer_stop_floor)
                 ):
                     assert workers(actor)[0]["status"] == "running"
@@ -628,17 +637,28 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     if delivery_only:
                         assert not store_for(actor).index_path.exists()
                         report["history_disabled_until_final_sync"] = True
+                    report["stage"] = "primary-exit"
+                    actor.close_normally(deadline)
+                    if delivery_only:
+                        assert not store_for(actor).index_path.exists()
+                    report["stage"] = "final-sync"
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
                     actual = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
+                    assert actual.session.session_id == actor.sid
+                    verify_trigger_history(
+                        actor.pretrigger_events,
+                        actual.events,
+                        [provider.requests[i]["facts"]["notification"] for i in (3, 4)],
+                        [wire.WATCH_REPLY, wire.TIMER_REPLY],
+                    )
                     assert events(actor) == actual.events
                     report["primary_native_canonical_events"] = len(actual.events)
+                    report["final_history_after_normal_exit"] = True
                     report.update(
                         watcher_and_timer_completed=True,
                         workers_stopped=True,
                         primary_sid=session.session_id,
                     )
-                    report["stage"] = "primary-exit"
-                    actor.close_normally(deadline)
                     report["primary_reply_sources"] = actor.reply_sources
                     report["primary_native_exit"] = 0
                     actor = None

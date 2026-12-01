@@ -814,3 +814,13 @@ origin/currentgeneration/probe guards. Productcheckpoint newerpendingStop/public
 and originalreceipt safeguards unchanged. No actualfailurecause/newPASS inferred;
 final persistedhistory assertions remain. Source/image preflight pending final
 revision; reviewerNative/input/runtimeedit0, ninepositives preserved.
+
+### Exact MCP consent and approved trigger boundary correction source
+
+[Source](../../../../probes/TASK-018/hosted-2e/consent-trigger-source.md). Manager/
+originalreviewer authorize verifiedTHIS-only MCPconsent andaccepted026 rendered
+reply+freshoriginalStop/currentidle triggeroracle, removingonly extraSQLite/
+testobserverchronology predicates. Productcheckpoint guards unchanged. Final
+postnormalexit native/Corehistory verifiesprefix6/exact10uniqueevents/full
+notifications+replies.86controlsPASS2.60s/Ruff; originalsource/imagepreflight
+before2nodes360/90/exclude9positives/no retry. No Native/newresult yet.

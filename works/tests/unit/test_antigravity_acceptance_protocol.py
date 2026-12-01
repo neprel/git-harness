@@ -168,14 +168,64 @@ def test_diagnostic_wrapper_preserves_exec_stdin_output_and_exit(tmp_path, statu
     assert json.loads(record.read_text()) == {"exit": status}
 
 
-def test_previous_idle_or_stop_cannot_finish_a_later_worker_turn():
-    from tests.native.antigravity.oracle import fresh_completed_idle
+def test_previous_stop_cannot_finish_a_later_worker_turn():
+    from tests.native.antigravity.oracle import fresh_completed_stop
 
     previous = [{"observer_callback": [1796119121.02, 250]}]
-    assert not fresh_completed_idle(previous, [1796119122.98, 273], 1)
+    assert not fresh_completed_stop(previous, 1)
     timer = [*previous, {"observer_callback": [1796119132.56, 339]}]
-    assert not fresh_completed_idle(timer, [1796119122.98, 273], 1)
-    assert fresh_completed_idle(timer, [1796119134.0, 361], 1)
+    assert fresh_completed_stop(timer, 1)
+    assert not fresh_completed_stop(timer, 2)
+
+
+def test_trigger_completion_retains_current_idle_and_original_stop_identity(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+
+    evidence = tmp_path / "evidence"
+    evidence.mkdir()
+    valid = dict(
+        origin_verified=True,
+        ppid=77,
+        conversation_id="original",
+        fully_idle=True,
+        continuation_active=False,
+    )
+    rows = [
+        valid,
+        *[
+            {**valid, **change}
+            for change in (
+                {"origin_verified": False},
+                {"ppid": 88},
+                {"conversation_id": "other"},
+                {"fully_idle": False},
+                {"continuation_active": True},
+            )
+        ],
+    ]
+    for i, row in enumerate(rows):
+        (evidence / f"hook-Stop-{i}.json").write_text(json.dumps(row))
+    actor = controller.Actor.__new__(controller.Actor)
+    actor.root, actor.sid, actor.view, actor.watch_facts = (
+        tmp_path,
+        "original",
+        SimpleNamespace(pid=77),
+        {},
+    )
+    assert actor.stops() == [valid]
+    monkeypatch.setattr(controller.runtime, "context", lambda _: {"view": str(tmp_path / "view")})
+    monkeypatch.setattr(controller.runtime, "_json", lambda _: {"state": "idle"})
+    assert not actor.completed_idle(object(), 1)
+    assert actor.completed_idle(object(), 0)
+    monkeypatch.setattr(controller.runtime, "_json", lambda _: {"state": "busy"})
+
+    def forbidden():
+        raise AssertionError("nonidle must not read Stops")
+
+    actor.stops = forbidden
+    assert not actor.completed_idle(object(), 0)
 
 
 @pytest.mark.parametrize("role,expected", [("assistant", "native_history"), ("user", None)])
@@ -191,6 +241,62 @@ def test_reply_evidence_requires_exact_assistant_native_text(role, expected):
     assert reply_evidence(p.SEND_REPLY, [event]) == expected
     if expected:
         assert reply_evidence(p.SEND_REPLY, [event, event]) is None
+
+
+def test_rendered_trigger_reply_requires_the_known_exact_line_once():
+    from tests.native.antigravity.oracle import rendered_trigger_reply
+
+    assert rendered_trigger_reply(p.WATCH_REPLY, "  " + p.WATCH_REPLY + "\n>")
+    for frame in (
+        "> " + p.WATCH_REPLY,
+        p.WATCH_REPLY + " extra",
+        p.WATCH_REPLY + "\n" + p.WATCH_REPLY,
+    ):
+        assert not rendered_trigger_reply(p.WATCH_REPLY, frame)
+    assert not rendered_trigger_reply("unknown", "unknown")
+
+
+@pytest.mark.parametrize(
+    "bad", [None, "prefix", "missing", "duplicate", "role", "notification", "reply"]
+)
+def test_final_trigger_history_cannot_omit_or_replace_the_persisted_suffix(bad):
+    from types import SimpleNamespace
+
+    from git_harness.history import EventKind, MessageContent, Role
+    from tests.native.antigravity.oracle import verify_trigger_history
+
+    notifications = [WATCH, TIMER]
+
+    def event(i, role, text):
+        return SimpleNamespace(
+            event_id=str(i), kind=EventKind.MESSAGE, role=Role(role), content=MessageContent(text)
+        )
+
+    prefix = [event(i, "user" if i % 2 == 0 else "assistant", "prefix" + str(i)) for i in range(6)]
+    events = [
+        *prefix,
+        event(6, "user", json.dumps(WATCH)),
+        event(7, "assistant", p.WATCH_REPLY),
+        event(8, "user", json.dumps(TIMER)),
+        event(9, "assistant", p.TIMER_REPLY),
+    ]
+    if bad == "prefix":
+        events[0] = event(0, "user", "replaced")
+    elif bad == "missing":
+        events.pop()
+    elif bad == "duplicate":
+        events[-1].event_id = "7"
+    elif bad == "role":
+        events[-1].role = Role.USER
+    elif bad == "notification":
+        events[6].content = MessageContent(json.dumps(TIMER))
+    elif bad == "reply":
+        events[-1].content = MessageContent("wrong")
+    if bad:
+        with pytest.raises(AssertionError):
+            verify_trigger_history(prefix, events, notifications, [p.WATCH_REPLY, p.TIMER_REPLY])
+    else:
+        verify_trigger_history(prefix, events, notifications, [p.WATCH_REPLY, p.TIMER_REPLY])
 
 
 def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):

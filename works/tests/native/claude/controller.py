@@ -46,6 +46,27 @@ UNSENT = "TASK012_UNSENT"
 FIXED = "TASK012_FIXED_REPLY"
 
 
+def managed_mcp_selection(text):
+    """Recognize only the observed generated-project managed-server consent."""
+    lines = [line.strip() for line in text.splitlines()]
+    options = (
+        "Use this MCP server",
+        "Use this and all future MCP servers in this project",
+        "Continue without using this MCP server",
+    )
+    if [line for line in lines if line.startswith("New MCP server found in this project:")] != [
+        "New MCP server found in this project: git-harness"
+    ]:
+        raise RuntimeError("unexpected MCP consent server")
+    rows = [line.removeprefix("❯ ") for line in lines]
+    if any(rows.count(option) != 1 for option in options):
+        raise RuntimeError("unexpected MCP consent options")
+    selected = [i for i, option in enumerate(options) if "❯ " + option in lines]
+    if len(selected) != 1:
+        raise RuntimeError("unverified MCP consent selection")
+    return selected[0]
+
+
 def composer_facts(row):
     """Only geometry and literal structural predicates, never screen text."""
     from git_harness.harnesses.claude.composer import _FOOTERS
@@ -452,6 +473,7 @@ class Scenario:
 
     def onboard(self):
         done = set()
+        mcp_previous, mcp_expected = None, 2
         end = min(self.deadline, self.launch_started + 15)
         while time.monotonic() < end:
             row = self.screen()
@@ -490,6 +512,20 @@ class Scenario:
                     time.sleep(0.35)
                 self.keys("confirm-generated-workspace-trust", "Enter")
                 done.add("trust")
+            elif "NewMCPserverfoundinthisproject:" in compact:
+                selected = managed_mcp_selection(row["text"])
+                if selected != mcp_previous:
+                    if selected != mcp_expected:
+                        raise RuntimeError("MCP selection differs from observed transition")
+                    if selected == 0:
+                        self.keys("confirm-this-managed-mcp-server", "Enter")
+                        done.add("mcp")
+                        mcp_expected = None
+                    else:
+                        self.keys("select-this-managed-mcp-server", "Up")
+                        mcp_expected = selected - 1
+                    mcp_previous = selected
+                # An unchanged frame waits for actual transition; never resend.
             elif "?forshortcuts" in compact or "trust" in done:
                 # After normal generated-workspace consent, readiness is the
                 # existing exact-owner/actual-empty-input probe, not footer text.

@@ -100,14 +100,9 @@ def seed_step(view, frame, text, state):
         state["submitted"] = True
 
 
-def fresh_completed_idle(stops, callback, since):
-    """Require this phase's Stop and a later actual idle-status publication."""
-    if len(stops) <= since or not isinstance(callback, list):
-        return False
-    stamps = [row.get("observer_callback") for row in stops]
-    return all(isinstance(stamp, list) for stamp in stamps) and tuple(callback) > max(
-        map(tuple, stamps)
-    )
+def fresh_completed_stop(stops, since):
+    """Require a new owner/SID/fully-idle Stop from the caller's verified list."""
+    return len(stops) > since
 
 
 def reply_evidence(marker, events):
@@ -121,6 +116,34 @@ def reply_evidence(marker, events):
         and isinstance(event.content, MessageContent)
     )
     return "native_history" if count == 1 else None
+
+
+def rendered_trigger_reply(marker, frame):
+    """Exact controlled assistant line, never a user notification substring."""
+    from .protocol import TIMER_REPLY, WATCH_REPLY
+
+    return (
+        marker in (WATCH_REPLY, TIMER_REPLY)
+        and sum(line.strip() == marker for line in frame.splitlines()) == 1
+    )
+
+
+def verify_trigger_history(prefix, events, notifications, replies):
+    """Require the complete persisted suffix after normal exit, without gaps."""
+    import json
+
+    from git_harness.history import EventKind, MessageContent, Role
+
+    assert len(prefix) == 6 and tuple(events[:6]) == tuple(prefix)
+    assert len(events) == 10 and len({event.event_id for event in events}) == 10
+    suffix = events[6:]
+    assert all(
+        event.kind == EventKind.MESSAGE and isinstance(event.content, MessageContent)
+        for event in suffix
+    )
+    assert [event.role for event in suffix] == [Role.USER, Role.ASSISTANT] * 2
+    assert [json.loads(suffix[i].content.text) for i in (0, 2)] == list(notifications)
+    assert [suffix[i].content.text for i in (1, 3)] == list(replies)
 
 
 def stored_step_facts(path, marker):
