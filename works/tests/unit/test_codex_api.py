@@ -48,7 +48,13 @@ def incoming(connection):
 def frame(value, opcode=1, final=True):
     data = value if isinstance(value, bytes) else json.dumps(value).encode()
     length = len(data)
-    header = bytes([length]) if length < 126 else b"\x7e" + struct.pack(">H", length)
+    header = (
+        bytes([length])
+        if length < 126
+        else b"\x7e" + struct.pack(">H", length)
+        if length < 65536
+        else b"\x7f" + struct.pack(">Q", length)
+    )
     return bytes([opcode | (128 if final else 0)]) + header + data
 
 
@@ -108,14 +114,23 @@ def server(workspace, monkeypatch):
                         ).decode()
                         if mode == "bad_handshake":
                             accept = "wrong"
-                        connection.sendall(
-                            (
-                                "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n"
-                                "Connection: keep-alive,Upgrade\r\nSec-WebSocket-Accept: "
-                                + accept
-                                + "\r\n\r\n"
-                            ).encode()
-                        )
+                        handshake = (
+                            "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n"
+                            "Connection: keep-alive,Upgrade\r\nSec-WebSocket-Accept: "
+                            + accept
+                            + "\r\n\r\n"
+                        ).encode()
+                        if mode == "handshake_status":
+                            handshake = handshake.replace(b"101", b"200", 1)
+                        elif mode == "handshake_duplicate":
+                            handshake = handshake.replace(
+                                b"\r\n\r\n", b"\r\nUpgrade: websocket\r\n\r\n"
+                            )
+                        elif mode == "handshake_oversized":
+                            handshake = b"HTTP/1.1 101 " + b"x" * 16384 + b"\r\n\r\n"
+                        elif mode == "handshake_nonascii":
+                            handshake = b"\xff" + handshake[1:]
+                        connection.sendall(handshake)
                         while True:
                             opcode, data = incoming(connection)
                             if opcode == 10:
@@ -135,6 +150,10 @@ def server(workspace, monkeypatch):
                                 }
                                 if mode == "wrong_home":
                                     result["codexHome"] = "/tmp/unrequested"
+                                elif mode == "missing_home":
+                                    result.pop("codexHome")
+                                elif mode == "missing_agent":
+                                    result.pop("userAgent")
                             elif method == "config/read":
                                 result = overrides.get(
                                     "configuration", {"config": {"model_provider": "configured"}}
@@ -146,6 +165,10 @@ def server(workspace, monkeypatch):
                                     "data": [] if mode in {"unloaded", "incomplete"} else [SID],
                                     "nextCursor": "next" if mode == "incomplete" else None,
                                 }
+                                if mode == "invalid_loaded_rows":
+                                    result["data"] = [False]
+                                elif mode == "invalid_loaded_cursor":
+                                    result["nextCursor"] = ""
                             elif method == "thread/queue/add":
                                 params = request["params"]
                                 assert set(params) == {"threadId", "input", "clientUserMessageId"}
@@ -188,6 +211,21 @@ def server(workspace, monkeypatch):
                             if mode == "timeout":
                                 time.sleep(0.2)
                                 continue
+                            frames = {
+                                "reserved_frame": b"\xc1\x00",
+                                "continuation_first": b"\x80\x00",
+                                "fragmented_control": frame(b"ping", 9, final=False),
+                                "oversized_control": frame(b"x" * 126, 9),
+                                "close_frame": frame(b"", 8),
+                                "array_response": frame(b"[]"),
+                                "frame_flood": frame(b"", 10) * 256,
+                                "notice_flood": frame({"method": "fixture/notice"}) * 256,
+                            }
+                            if mode in frames:
+                                connection.sendall(frames[mode])
+                                continue
+                            if mode == "pong":
+                                connection.sendall(frame(b"", 10))
                             if mode == "fragmented":
                                 raw = json.dumps(response).encode()
                                 connection.sendall(frame({"method": "fixture/notice"}))
@@ -517,3 +555,76 @@ def test_native_effective_provider_refuses_unverified_shape(server, workspace, c
         with client(path, backend, workspace) as connection, pytest.raises(api.APIError):
             connection.configured_provider(workspace.work)
         assert not any(row["method"].startswith("thread/") for row in state.calls)
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "handshake_status",
+        "handshake_duplicate",
+        "handshake_oversized",
+        "handshake_nonascii",
+        "missing_home",
+        "missing_agent",
+        "reserved_frame",
+        "continuation_first",
+        "fragmented_control",
+        "oversized_control",
+        "close_frame",
+        "array_response",
+        "frame_flood",
+        "notice_flood",
+        "invalid_loaded_rows",
+        "invalid_loaded_cursor",
+    ],
+)
+def test_invalid_or_unbounded_rpc_stream_closes_without_admission(server, workspace, mode):
+    with server(mode) as (path, backend, state):
+        with pytest.raises(api.APIError), client(path, backend, workspace) as native:
+            native.thread(SID, workspace.work)
+        assert not any(call["method"] == "thread/queue/add" for call in state.calls)
+    assert state.closed
+
+
+def test_native_pong_is_ignored_without_starting_or_mutating_a_thread(server, workspace):
+    with server("pong") as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            assert native.thread(SID, workspace.work).session_id == SID
+        assert {call["method"] for call in state.calls} == {
+            "initialize",
+            "initialized",
+            "thread/read",
+            "thread/loaded/list",
+        }
+
+
+def test_large_unicode_message_preserves_exact_queue_echo_over_extended_frames(server, workspace):
+    message = "Привет λ🙂\n" * 8000
+    with server() as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            receipt = native.queue(SID, workspace.work, message, "large-controlled-input")
+        admitted = [call for call in state.calls if call["method"] == "thread/queue/add"]
+        assert len(admitted) == 1
+        assert admitted[0]["params"]["input"][0]["text"] == message
+        assert receipt.client_message_id == "large-controlled-input"
+
+
+def test_expired_shared_budget_prevents_another_metadata_request(server, workspace, monkeypatch):
+    with server() as (path, backend, state), client(path, backend, workspace) as native:
+        monkeypatch.setattr(api.time, "monotonic", lambda: native.deadline + 1)
+        with pytest.raises(api.APIError, match="time budget"):
+            native.thread(SID, workspace.work)
+    assert [call["method"] for call in state.calls] == ["initialize", "initialized"]
+
+
+@pytest.mark.parametrize("relative", ["socket", "home"])
+def test_relative_rpc_origins_refuse_before_opening_a_socket(workspace, monkeypatch, relative):
+    process = psutil.Process()
+    backend = ProcessIdentity(process.pid, process.create_time())
+    path = Path("relative.sock") if relative == "socket" else workspace.work / "rpc.sock"
+    home = (
+        Path("relative-home") if relative == "home" else Path(workspace.environment["CODEX_HOME"])
+    )
+    monkeypatch.setattr(api.socket, "socket", lambda *a: pytest.fail("relative origin connected"))
+    with pytest.raises(api.APIError, match="identity is unsupported"):
+        api.Client(path, backend, home, 1)

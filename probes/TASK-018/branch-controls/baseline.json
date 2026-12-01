@@ -1,0 +1,7 @@
+{
+  "covered_branches": 4490,
+  "num_branches": 5348,
+  "branch_percent": 83.95661929693344,
+  "combined_percent": 89.85223703856254,
+  "measurement": "local full-suite database before new tests; product runtime unchanged since TASK-015; triage baseline, not a new full-run claim"
+}

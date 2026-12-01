@@ -281,3 +281,36 @@ def test_mixed_message_block_transformation_reports_exact_extra_events(tmp_path,
     assert {loss.reason: loss.count for loss in materialized.losses} == {
         "claude.split_message_blocks": len(expected) - 1
     }
+
+
+@pytest.mark.parametrize("environment", [{"CLAUDE_CONFIG_DIR": None}, {"HOME": None}])
+def test_invalid_home_selection_does_not_fall_back_to_callers_profile(tmp_path, environment):
+    source = replace(request(tmp_path), environment=environment)
+    with pytest.raises(HistoryConflict, match="home"):
+        storage.materialize(source)
+    assert not (tmp_path / "native-home").exists()
+
+
+@pytest.mark.parametrize("record", ["nonnumeric", "oversized", "nonobject", "unrelated"])
+def test_published_session_inventory_is_bounded_and_preserves_other_sessions(tmp_path, record):
+    source = request(tmp_path)
+    home = storage.native_home(source.environment)
+    registry = home / "sessions"
+    registry.mkdir(parents=True)
+    path = registry / ("unknown.json" if record == "nonnumeric" else "42.json")
+    minimal = json.dumps({"sessionId": SID}).encode()
+    raw = {
+        "nonnumeric": b"{}",
+        "oversized": minimal + b" " * (65537 - len(minimal)),
+        "nonobject": b"[]",
+        "unrelated": json.dumps({"sessionId": SID}).encode(),
+    }[record]
+    path.write_bytes(raw)
+    if record == "unrelated":
+        result = storage.materialize(source)
+        assert result.verified and result.session.session_id != SID
+    else:
+        with pytest.raises(HistoryConflict, match="published session"):
+            storage.materialize(source)
+        assert not list(home.rglob("*.jsonl"))
+    assert path.read_bytes() == raw

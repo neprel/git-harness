@@ -15,8 +15,10 @@ from git_harness.harnesses.base import (
     Capabilities,
     Capability,
     ConfigureRequest,
+    DiscoverRequest,
     Harness,
     LaunchRequest,
+    ProbeRequest,
     ReadHistoryRequest,
     SendRequest,
     Unsupported,
@@ -31,6 +33,7 @@ from git_harness.history import (
     canonical_event_id,
 )
 from git_harness.invocation import installed_invocation
+from git_harness.processes import ProcessIdentity
 
 SID = "11111111-1111-4111-8111-111111111111"
 OTHER = "22222222-2222-4222-8222-222222222222"
@@ -540,3 +543,277 @@ def test_verified_interfaces_are_advertised_only_on_the_pinned_native_platform()
             "ANTIGRAVITY_LS_ADDRESS",
         ),
     )
+
+
+@pytest.mark.parametrize(
+    "method", ["discover", "probe", "send", "launch", "read_history", "write_history", "configure"]
+)
+def test_unsupported_platform_never_reaches_a_native_operation(monkeypatch, method):
+    monkeypatch.setattr(native, "SUPPORTED", False)
+    monkeypatch.setattr(native, "invoke", lambda *a, **k: pytest.fail("native execution"))
+    assert isinstance(getattr(Adapter(), method)(None), Unsupported)
+
+
+@pytest.mark.parametrize("selection", ["current", "other_workspace", "other_id", "wrong_version"])
+def test_callback_discovery_must_match_the_requested_workspace_and_identity(source, selection):
+    request = DiscoverRequest(source.work, {}, session_id=SID, hook_payload=source.payload)
+    if selection == "other_workspace":
+        request = replace(request, launch_directory=source.home)
+    elif selection == "other_id":
+        request = replace(request, session_id=OTHER)
+    elif selection == "wrong_version":
+        request = replace(request, hook_payload={**source.payload, "version": "unverified"})
+    result = Adapter().discover(request)
+    if selection == "current":
+        assert result.session.launch_directory == source.work and result.session.session_id == SID
+    else:
+        assert isinstance(result, Unsupported)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "no_owner",
+        "unpaired",
+        "oversized",
+        "nonobject",
+        "old_schema",
+        "different_id",
+        "relative_home",
+        "relative_target",
+        "relative_view",
+        "other_view",
+        "missing_process",
+        "invalid_process",
+        "invalid_generation",
+        "other_history",
+        "other_profile",
+        "new_birth",
+    ],
+)
+def test_probe_refuses_incoherent_saved_origin_without_native_input(source, monkeypatch, change):
+    session = runtime.observe(source.payload).session
+    origin = runtime.context(session)
+    value = json.loads(session.owner.runtime_id.removeprefix("antigravity-owned-v1:"))
+    candidate = session
+    if change == "no_owner":
+        candidate = replace(session, owner=None)
+    elif change in {"unpaired", "oversized", "nonobject"}:
+        encoded = {
+            "unpaired": "unpaired",
+            "oversized": "antigravity-owned-v1:" + " " * 65537,
+            "nonobject": "antigravity-owned-v1:[]",
+        }[change]
+        candidate = replace(session, owner=replace(session.owner, runtime_id=encoded))
+    elif change == "other_history":
+        candidate = replace(session, history_path=source.home / "different.db")
+    elif change == "other_profile":
+        history_context = json.loads(session.history_context)
+        history_context["home"] = str(source.work)
+        candidate = replace(session, history_context=json.dumps(history_context))
+    elif change == "new_birth":
+        candidate = replace(
+            session,
+            owner=replace(
+                session.owner,
+                process=ProcessIdentity(
+                    session.owner.process.pid, session.owner.process.created_at + 1
+                ),
+            ),
+        )
+    else:
+        if change == "old_schema":
+            value["version"] = 0
+        elif change == "different_id":
+            value["native_id"] = OTHER
+        elif change.startswith("relative_"):
+            value[change.removeprefix("relative_")] = "relative/path"
+        elif change == "other_view":
+            value["view"] = str(source.work / "other-view.json")
+        elif change == "missing_process":
+            value["process"] = {}
+        elif change == "invalid_process":
+            value["process"]["pid"] = True
+        else:
+            value["generation"] = None
+        candidate = replace(
+            session,
+            owner=replace(session.owner, runtime_id="antigravity-owned-v1:" + json.dumps(value)),
+        )
+    before = Path(origin["view"]).read_bytes()
+    monkeypatch.setattr(
+        native, "invoke", lambda *a, **k: pytest.fail("native input from invalid origin")
+    )
+    result = Adapter().probe(ProbeRequest(candidate, 1))
+    assert result.available is None and result.status == Activity.UNKNOWN
+    assert not result.safe_queue and not result.safe_terminal
+    assert Path(origin["view"]).read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    "bad_view",
+    [
+        pytest.param("[]", id="nonobject"),
+        pytest.param("{", id="truncated"),
+        pytest.param("x" * (runtime.LIMIT + 1), id="oversized"),
+    ],
+)
+def test_unreadable_status_metadata_stays_unknown_and_is_not_repaired(source, bad_view):
+    session = runtime.observe(source.payload).session
+    path = Path(runtime.context(session)["view"])
+    path.write_text(bad_view)
+    result = Adapter().probe(ProbeRequest(session, 1))
+    assert result.available is None and result.status == Activity.UNKNOWN
+    assert path.read_text() == bad_view
+
+
+def test_changed_expected_owner_refuses_before_observation_or_send(source, monkeypatch):
+    from git_harness.delivery import DeliveryStatus
+
+    session = runtime.observe(source.payload).session
+    monkeypatch.setattr(runtime, "current", lambda *a: pytest.fail("changed owner observed"))
+    result = Adapter().send(
+        SendRequest(
+            session, "controlled text", 1, replace(session.owner, runtime_id="different runtime")
+        )
+    )
+    assert result.status == DeliveryStatus.UNAVAILABLE
+
+
+def test_terminal_preview_cannot_publish_stale_idle_after_native_activity_changes(
+    source, monkeypatch
+):
+    from git_harness.harnesses.antigravity import terminal
+    from git_harness.harnesses.base import ProbeResult
+
+    session = runtime.observe(source.payload).session
+    session = replace(session, endpoints={"tmux_pane_id": "%controlled"})
+    states = iter(
+        [ProbeResult(True, Activity.IDLE, "before"), ProbeResult(True, Activity.BUSY, "after")]
+    )
+    monkeypatch.setattr(runtime, "current", lambda *a: next(states))
+    monkeypatch.setattr(terminal, "safe_input", lambda *a: True)
+    result = Adapter().probe(ProbeRequest(session, 1))
+    assert result.available is True and result.status == Activity.BUSY and not result.safe_terminal
+
+
+@pytest.mark.parametrize(
+    "change", ["unknown_uid", "other_uid", "relative_home", "other_home", "ended", "denied"]
+)
+def test_profile_inactivity_distinguishes_other_writers_from_unknown_ones(
+    source, monkeypatch, change
+):
+    from git_harness.session import Target
+
+    target = Target(source.work / ".sessions/chosen.json", source.work)
+    info = {
+        "exe": str(source.executable),
+        "name": "agy",
+        "uids": SimpleNamespace(real=os.geteuid()),
+    }
+    environment = {"HOME": str(source.home)}
+
+    def environ():
+        if change == "ended":
+            raise native.psutil.NoSuchProcess(12345)
+        if change == "denied":
+            raise native.psutil.AccessDenied(12345)
+        return environment
+
+    if change == "unknown_uid":
+        info["uids"] = None
+    elif change == "other_uid":
+        info["uids"] = SimpleNamespace(real=os.geteuid() + 1)
+    elif change == "relative_home":
+        environment["HOME"] = "relative"
+    elif change == "other_home":
+        environment["HOME"] = str(source.work)
+    monkeypatch.setattr(
+        runtime.psutil,
+        "process_iter",
+        lambda *a: iter([SimpleNamespace(info=info, environ=environ)]),
+    )
+    if change in {"unknown_uid", "relative_home", "denied"}:
+        with pytest.raises(HistoryConflict):
+            runtime.require_inactive_profile(target, source.home, executable=source.executable)
+    else:
+        runtime.require_inactive_profile(target, source.home, executable=source.executable)
+
+
+@pytest.mark.parametrize(
+    "parent_state", ["intermediary", "missing", "too_deep", "foreign_uid", "relative_home"]
+)
+def test_native_callback_ancestry_requires_a_pinned_same_user_captured_origin(
+    source, monkeypatch, parent_state
+):
+    helper = source.work / "helper"
+    helper.write_text("data-only helper identity")
+    if parent_state in {"intermediary", "missing", "too_deep"}:
+        chain = source.parent if parent_state != "missing" else None
+        for _ in range(8 if parent_state == "too_deep" else 1):
+            chain = SimpleNamespace(exe=lambda: str(helper), parent=lambda parent=chain: parent)
+        monkeypatch.setattr(runtime, "_process", lambda *a: chain)
+    elif parent_state == "foreign_uid":
+        source.parent.uids = lambda: SimpleNamespace(real=os.geteuid() + 1)
+    else:
+        source.parent.environ = lambda: {"HOME": "relative"}
+    if parent_state == "intermediary":
+        process, cwd, home, environment = runtime.native_parent()
+        assert process is source.parent and cwd == source.work and home == source.home
+    else:
+        with pytest.raises(HistoryConflict):
+            runtime.native_parent()
+
+
+@pytest.mark.parametrize("selected", ["canonical", "relative", "noncanonical"])
+def test_callback_uses_only_the_explicit_canonical_core_file(source, selected):
+    environment = source.parent.environ()
+    expected = source.work / "assigned.json"
+    environment[runtime.REGISTRATION] = {
+        "canonical": str(expected),
+        "relative": "assigned.json",
+        "noncanonical": str(source.work / "unused/../assigned.json"),
+    }[selected]
+    source.parent.environ = lambda: environment
+    result = Adapter().discover(DiscoverRequest(source.work, {}, hook_payload=source.payload))
+    if selected == "canonical":
+        assert runtime.context(result.session)["target"] == str(expected)
+    else:
+        assert isinstance(result, Unsupported)
+    assert not (source.work / ".sessions").exists()
+
+
+def test_inconsistent_callback_id_aliases_cannot_create_a_current_registration(source):
+    payload = {**source.payload, "session_id": OTHER}
+    result = Adapter().discover(DiscoverRequest(source.work, {}, hook_payload=payload))
+    assert isinstance(result, Unsupported) and not (source.work / ".sessions").exists()
+
+
+def test_withdrawn_current_id_is_not_discovered_as_another_session(source):
+    original = runtime.observe(source.payload).session
+    source.callback[0] += 1
+    payload = {**source.payload, "conversation_id": "", "session_id": ""}
+    result = Adapter().discover(DiscoverRequest(source.work, {}, hook_payload=payload))
+    assert isinstance(result, Unsupported)
+    assert Adapter().probe(ProbeRequest(original, 1)).status == Activity.UNKNOWN
+
+
+def test_probe_cannot_borrow_a_current_owner_for_another_selected_core_file(source, monkeypatch):
+    session = runtime.observe(source.payload).session
+    monkeypatch.setattr(
+        runtime, "current", lambda *a: pytest.fail("foreign selected target observed")
+    )
+    result = Adapter().probe(ProbeRequest(session, 1, registration_path=source.work / "other.json"))
+    assert result.status == Activity.UNKNOWN and result.available is None
+
+
+@pytest.mark.parametrize("after_separator", [False, True])
+def test_settings_like_prompt_text_is_not_a_native_configuration_override(source, after_separator):
+    session = runtime.observe(source.payload).session
+    source.parent.cmdline = lambda: [
+        str(source.executable),
+        *(["--"] if after_separator else []),
+        "--settings=",
+    ]
+    state = Adapter().probe(ProbeRequest(session, 1))
+    assert state.status == (Activity.IDLE if after_separator else Activity.UNKNOWN)

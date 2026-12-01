@@ -487,3 +487,15 @@ def test_core_imports_linked_error_tool_projection_and_reuses_without_duplicate_
     assert reused.target_session_id == result.target_session_id and reused.direction == "reuse"
     assert store.index_path.read_bytes() == index
     assert sorted((profile / "conversations").glob("*.db")) == files
+
+
+def test_imported_destination_probe_refuses_another_selected_core_target(destination, monkeypatch):
+    request, profile, client = destination
+    written = Adapter().write_history(request)
+    monkeypatch.setattr(
+        runtime, "require_inactive_profile", lambda *a, **k: pytest.fail("foreign target scanned")
+    )
+    state = Adapter().probe(
+        ProbeRequest(written.session, 1, registration_path=request.launch_directory / "other.json")
+    )
+    assert state.available is None and state.status.value == "unknown"

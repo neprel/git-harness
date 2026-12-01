@@ -296,3 +296,28 @@ samepin/checksum; no Native/dependencychange. PriorD1 retained. Sourcepreflight
 ready for existingauthorizedordinarypush/CI/buildonly, no newownergate. Newimage/
 Native/hostedresults NOTclaimed; whole018fiveclientmapping/provision/hostedgates
 OPEN. ReviewerNative/model/push/publish/tag/account0; owner/peerfilesuntouched.
+
+
+### Actual branch-floor gap and focused controls — developer/1
+
+Existing report gate still requires85% actualbranches. Local baseline4490/5348
+=83.9566% despite89.85% combined coverage; prior metrics remain historical.
+Requirement-linked current fixtures now cover origin/platform/target/metadata/
+profile/ancestry refusal, NativeRPC framing/identity/finite floods/shared deadline/
+Unicode echo, and Claude bounded inventory/home preservation. Tests only, Native0,
+no runtime/exclusion/floor/newgate change. Incremental triage passes; a fresh whole
+default run with JUnit/coverage and existing report gate is in progress.
+[Trace and results](../../../../probes/TASK-018/branch-controls/findings.md).
+Canonical HTTPS push is slow but progressing; no alternate CIref/force/history
+rewrite is used. SSH attempt was stopped with remoteoldheadunchanged; causeunproved.
+
+
+### Fresh true-branch verification — developer/1
+
+Requirement-linked tests only; fresh full3375PASS102.61s/17Native deselected/
+51existingwarnings/zero requiredskips.4551/5348=85.09723261032161% actualbranches,
+90.52% combined; existingreport_ci.py returns0 on new fullJUnit/coverageJSON.
+Ruffformat299PASS/227focusedPASS. No runtime/exclusion/floor/gate/native/package
+change. [Exact trace and aggregate proof](../../../../probes/TASK-018/branch-controls/findings.md).
+Return original reviewer for source/contracts +actualbranchreport assessment
+before next source push; currentcanonical282521 upload remains in progress.
