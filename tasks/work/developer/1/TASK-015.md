@@ -455,3 +455,16 @@ newturn/route proof. [Qualified evidence and minimal countercase](../../../../pr
 Recorder installation is now optional/defaultoff in the same diagnostic; no new
 flag/node or product change.124focusedPASS0.68s/Ruffformat2; current390/111wheel/
 image bindings frozen. Original result/countercase review next, no further Native.
+
+
+### Independent OpenCode observation/countercase review — reviewer/1
+
+2c757f07 qualifiedSOURCEPASS124controls1.26s/Ruffformat2. Existing observer
+optional/defaultoff/presencefact, sameOC-onlyseed/current/zeroHTTP/cleanup path;
+no newflag/node/mode. [Review and log](../../../../probes/TASK-015/native-cycle-opencode-countercase.md).
+Sevenraw/full358146audit/9.699727s/service0/exportremove0/actualabsence verified;
+instrumentedroot/publicidle/HTTP0 boundedobservation accepted. Fixture2 vs actual
+Claude4 AND observerdifference remain/no causeclosure/newturn-routeclaim. Pinned
+primary getters independentlychecked; timingnoninterference unproved.390exact
+7b6397/runtime111wheelimagebudgetsunchanged. ONEuninstrumentedcountercase ready
+coordinated/existingchecks; no fullcycleretry/whole015acceptance/reviewerNative0.
