@@ -903,3 +903,19 @@ finish so failurefinally observes/closesonce; realFD regression. AddJUnit
 source-only fallback when capsulefactsabsent, privacycontrol.119controlsPASS/
 Ruff299; no Native/runtimecause/newpassclaimed. Originalsource/imagepreflight
 before2nodes360/90, excludes9positives/globalcycle/no retry.
+
+
+### D2 closed / key-cleanup source-image preflight PASS — reviewer/1
+
+Qualifiedda94a1e2 SOURCE/IMAGE PREFLIGHT PASS, D2CLOSED/originalfailures preserved.
+[Closure/provenance](../../../../probes/TASK-018/hosted-2e/key-cleanup-source.md).
+119independentcontrols3.84s/29checkpoint/Ruffformat299/actionlint/2collectonlyPASS.
+RealFD+independentactualPythonRenderer/exactclose-reportAST preserveoriginalpostexit
+error/cursor and closeonce. All3successcallers deferobserverclose untilchecksfinish;
+NativeEOF/history10/prefix/suffix assertions unchanged. LiteralCSIUp reusesaccepted
+same-client recipe/state guards, not oldNativecauseclaim. Emptycapsulefacts-only
+JUnitbasename/line/class fallback privacy/caps retainfailure. Exact3feaimage391works/
+111runtime/wheel237d/fivepins/Node/addon/f49ARMbase verifiedofflinePython-only.
+D1driver/privatecopy otherwiseunchanged. No blocker exact2nodes2containers360/90
+excluding9positives/globalcycle; managercoordinates/no retry. ReviewerNative/model/
+push/publish/account0; actualfinalresults/whole018OPEN, ownerfiles preserved.

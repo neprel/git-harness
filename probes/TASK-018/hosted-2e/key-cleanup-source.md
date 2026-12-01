@@ -52,3 +52,58 @@ Piaddon/ARM. Retainedreview_fixture_image.py adaptedrevision/image/output/own
 absencecheck, Native0. key-cleanup-image/provenance/build/collection retainresult;
 2collectonly/innerprogramcompile/ownabsenceverified, Ruffformat299. Localuv0.9
 qualified, CI0.13unchanged. Originalsource/imageD2closure pendingbeforeNative.
+
+## Independent D2 closure and key/cleanup preflight — reviewer/1
+
+Qualified exact `da94a1e289cc4ee556e41522374fbfc07f10afb4` SOURCE/IMAGE PREFLIGHT
+PASS. D2 CLOSED for the demonstrated post-normal-exit validation failure path;
+original D2 reproduction/actual failures remain retained. Nine positives excluded.
+
+Claude keeps the same approved Up action and exact managed consent state machine,
+now literalCSI per accepted same-client Channels recipe. Actual independent prior
+Python PTY packet control established semantic tmuxUp/applicationcursor SS3 differs
+from rawCSI; this correction does not claim the old Native mode/key rejection
+cause. Exact header/options/freshContinue->Future->THIS, oneUp per transition,
+no resend/unknown refusal/Enter onlyTHIS and late/midsequence state/deadline/
+actualempty checks remain; controls assert exact literal packet action.
+
+Agy close_normally still requires actual NativeEOF0/requested+confirmed exit, but
+leaves observer/master resources open until all postexit checks finish. All three
+success callers close View immediately before actor retirement; a history failure
+retains resources for original failure-finally cursor/facts/one close. RealFD
+regression verifies induced original error retention/one close. Independent actual
+Python-only Renderer + exact Actor.close_normally/report.actor AST now preserves
+the original postexit error and succeeds at cursor observation before explicit
+single resource close ([result](review-key-postclose.json),
+[reproducer](review_key_postclose.py)). Original masked Native failure cause is
+still unknown; this is observer cleanup, not runtime/history repair. Final actual
+Native/Core10events/prefix/suffix/normalexit/worker guards unchanged.
+
+Driver calls JUnit source fallback only for failed pytest with no capsule-facts
+files. Existing capped16MiBXML ->max11cases/last4basename-line/errorclass entries/
+2KiB; no exception messages, full paths, UI buffers, provider bodies or profiles.
+Privacy control excludes injected private body/path prefix. Fallback cannot turn
+failure into pass; safe-report serialization precedes existing private-only UI
+retention. D1 failure-finally AST equals accepted7405 except filenames, no new
+cleanup mechanism; accepted private-copy permissions/size controls remain applicable.
+
+Independent exact snapshot `/tmp/task018-review-key-da94a1e2/works`:
+119controls PASS3.84s including29product checkpoint regressions
+([log](review-key-controls.log)), Ruff check/format299 and pinnedactionlint1.7.12
+PASS ([log](review-key-actionlint.log)); exacttwo Native selectors collect only
+([collection](review-key-collect.log)). No full-suite claim for this test-only delta;
+product111/currentwheel237d/checkpoint runtime bytes remain unchanged.
+
+Exact image `sha256:3feae9c507d640710a2f70e1ba246a50049e3cebfc69bde2387677a2a69acb33`
+independently inspected offlinePython-only:391tracked works files matchda94,
+111installed runtime/source bytes, wheel237d fullSHA/fivepins/locks or Agy pin/
+Node22.19/Piaddon/ARM64/f49base layerprefix match ([provenance](review-key-image.json),
+[reproducer](review_key_image.py)). Localuv0.9 qualification/CI0.13 distinct;
+control containers/private renderers removed and inventory restored. No new image
+build/tag or Native/model by reviewer.
+
+No source/image blocker for exact two unresolved nodes/two privatecontainers360/90,
+allnine positives/globalcycle excluded. Manager coordinates finite execution;
+no retry, actualnewresult or finalhosted/whole018 acceptance. Preserve all original
+failures, D1/D2 history and owner AGENTS/LICENSE/peer files. Reviewer push/tag/
+publication/account0. No new product requirement/dependency/permission scope.
