@@ -31,6 +31,8 @@ def read_facts(native, cwd):
         "status_state": view.get("state"),
         "status_callback": view.get("callback"),
         "checkpoint_captured": isinstance(captured, dict),
+        "pending_stop_present": isinstance(view.get("pending_stop"), dict),
+        "pending_stop_callback": view.get("pending_stop", {}).get("callback"),
         "checkpoint_owner_matches_core": isinstance(captured, dict)
         and captured.get("owner", {}).get("agent_id") == core.get("agent_id"),
         "checkpoint_full_owner_matches_core": isinstance(captured, dict)

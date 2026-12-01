@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT uniform Stop->fresh idle handoff implemented, actual proof pending — developer/1
+
+[Fix](../../../../probes/TASK-026/checkpoint-uniform-handoff.md): latestunwrapped3Main Native6/lateridle201/
+Core4 FAIL, but Native-onlyassistantreplyverificationPASS. Specifichandlerbranch/
+Nativeinternalcause unretained; priornestedpositive kept. Conditionalqueue removed:
+every VERIFIEDpairedStop records existing-view marker; ONLY newer SAMEgen/current
+availableIDL publication rechecksoriginal guards+commonsync. No StopCorewrite or
+racingactivitydependency/lostpublication/newprocess/polling/proxy;1s budgets unchanged.29checkpoint/
+303owningPASS (owning log) inclidle/unknown/racingprobe/staleguards/realSQLite. Fresh111wheel
+and originalsource review next, no extracontrols-only container. Whole026/caps open.
+
+
 ## CURRENT private predicate member collision corrected before Native — developer/1
 
 Original reviewec5f returned634: self.replied terminalset shadowed replymethod.

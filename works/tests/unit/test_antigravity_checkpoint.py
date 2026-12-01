@@ -98,7 +98,8 @@ def test_native_parent_environment_and_original_owner_source_are_used(paired, mo
     calls = []
     monkeypatch.setattr(checkpoint, "synchronize", lambda *args: calls.append(args))
     monkeypatch.setenv("HOME", str(source.work / "unrelated-caller"))
-    checkpoint.on_stop(payload, 1)
+    assert checkpoint.on_stop(payload, 1) is None
+    checkpoint.after_status(publish(source), 1)
     _, registry, environment, request = calls[0]
     assert registry["antigravity"].name == "antigravity"
     assert environment["HOME"] == str(source.home)
@@ -164,11 +165,13 @@ def test_real_sqlite_checkpoint_preserves_prefix_and_duplicate_is_noop(paired):
     path.parent.mkdir(parents=True)
     path.write_bytes(raw)
     store.enable()
-    first = checkpoint.on_stop(payload, 1)
+    assert checkpoint.on_stop(payload, 1) is None
+    first = checkpoint.after_status(publish(source), 1)
     assert first.added_count == 2
     before = store.snapshot()
     index = store.index_path.read_bytes()
-    second = checkpoint.on_stop(payload, 1)
+    assert checkpoint.on_stop(payload, 1) is None
+    second = checkpoint.after_status(publish(source), 1)
     assert second.added_count == 0
     assert store.snapshot().events == before.events and store.index_path.read_bytes() == index
     assert saved.owner.agent_id
@@ -236,8 +239,9 @@ def test_replaced_core_owner_cannot_receive_old_captured_checkpoint(paired):
     value = sessions.read_registration(target)
     value["agent_id"] = "another-owner"
     sessions.atomic_json(target.path, value)
+    assert checkpoint.on_stop(payload, 1) is None
     with pytest.raises(HistoryConflict):
-        checkpoint.on_stop(payload, 1)
+        checkpoint.after_status(publish(source), 1)
     assert store.index_path.read_bytes() == before
 
 
@@ -354,4 +358,46 @@ def test_pending_stop_can_checkpoint_later_completed_same_session_prefix(paired)
     native_turns(source, 4)
     result = checkpoint.after_status(publish(source), 1)
     assert result.added_count == 4 and len(store.snapshot().events) == 4
+    assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())
+
+
+@pytest.mark.parametrize("state", ["idle", "unknown-native-activity"])
+def test_every_completed_stop_waits_for_newer_verified_idle_publication(paired, monkeypatch, state):
+    source, _, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    publish(source, state)
+    before = store.index_path.read_bytes()
+    assert checkpoint.on_stop(payload, 1) is None
+    marker = json.loads(Path(runtime.context(saved)["view"]).read_text())["pending_stop"]
+    assert marker["payload"]["fullyIdle"] is True
+    assert store.index_path.read_bytes() == before
+    assert checkpoint.after_status(saved, 1) is None  # Cached idle is not newer.
+    result = checkpoint.after_status(publish(source), 1)
+    assert result.added_count == 2
+    assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())
+
+
+def test_recording_paired_stop_does_not_depend_on_racing_activity_probe(paired, monkeypatch):
+    source, _, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    original = runtime.current
+    monkeypatch.setattr(runtime, "current", lambda *a: pytest.fail("activity raced before receipt"))
+    assert checkpoint.on_stop(payload, 1) is None
+    assert "pending_stop" in json.loads(Path(runtime.context(saved)["view"]).read_text())
+    monkeypatch.setattr(runtime, "current", original)
+    result = checkpoint.after_status(publish(source), 1)
+    assert result.added_count == 2
+
+
+def test_fresh_idle_published_before_stop_marker_is_not_lost(paired):
+    source, _, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    stop_birth = source.callback[0]
+    publish(source)  # The newer Native idle publication wins the file-lock race.
+    source.callback[0] = stop_birth  # The actual older Stop callback resumes.
+    result = checkpoint.on_stop(payload, 1)
+    assert result.added_count == 2 and len(store.snapshot().events) == 2
     assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())

@@ -47,9 +47,8 @@ resume restores the single captured workspace/HOME instead of a later caller's
 profile. Existing workers check their original process binding; explicit sync/stop
 and stop --gc remain available. For direct manual `agy` without running watcher/timer workers, the managed
 fully-idle Stop command attempts a checkpoint only when history is already enabled.
-It uses the original captured owner/source and does not stop live workers. If the
-current status is still busy at Stop, the next fresh idle status callback retries
-the same original completed-turn receipt. There is
+It uses the original captured owner/source and does not stop live workers. Every verified completed Stop hands its original receipt to the next fresh idle
+status callback for the guarded checkpoint. There is
 no separate guaranteed exit-time checkpoint; an incomplete turn on abrupt closure
 may be absent from portable history. This owner-approved integration is undergoing
 independent verification. Existing owned-run and worker exit finalizers remain.

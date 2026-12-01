@@ -158,7 +158,7 @@ def on_stop(payload, timeout, *, expected_pending=None):
         view.get("pending_stop") != expected_pending
         or expected_pending["generation"] != context["generation"]
         or expected_pending["payload"] != payload
-        or tuple(expected_pending["callback"]) >= (callback.create_time(), callback.pid)
+        or tuple(expected_pending["callback"]) >= tuple(view["callback"])
     ):
         raise HistoryConflict("Antigravity pending Stop receipt changed or is not newer")
     if original.process != identity or Path(context["home"]) != home:
@@ -177,25 +177,29 @@ def on_stop(payload, timeout, *, expected_pending=None):
     store = HistoryStore(target, Environment.from_environ(environment))
     if not store.index_path.exists() and not store.journal.exists():
         return _skip("history_disabled")
-    state = runtime.current(session, budget.remaining())
-    if state.available is not True:
-        return _skip("current_not_idle")
-    if state.status is not Activity.IDLE:
-        if expected_pending is None:
-            _pending(
-                session,
-                budget,
-                {
-                    "generation": context["generation"],
-                    "callback": [callback.create_time(), callback.pid],
-                    "payload": {
-                        "conversationId": payload["conversationId"],
-                        "workspacePaths": [str(cwd)],
-                        "fullyIdle": True,
-                        "continuationActive": False,
-                    },
+    if expected_pending is None:
+        # The actual Native Stop and original view above pair this receipt.
+        # Do not make recording depend on a racing activity observation. Only
+        # the newer available/idle Native status callback may synchronize.
+        _pending(
+            session,
+            budget,
+            {
+                "generation": context["generation"],
+                "callback": [callback.create_time(), callback.pid],
+                "payload": {
+                    "conversationId": payload["conversationId"],
+                    "workspacePaths": [str(cwd)],
+                    "fullyIdle": True,
+                    "continuationActive": False,
                 },
-            )
+            },
+        )
+        # A later idle callback may have published just before this marker.
+        # Consume that verified publication now, or leave it for the callback.
+        return after_status(session, budget.remaining())
+    state = runtime.current(session, budget.remaining())
+    if state.available is not True or state.status is not Activity.IDLE:
         return _skip("current_not_idle")
     from .. import HARNESSES
 
@@ -211,7 +215,5 @@ def on_stop(payload, timeout, *, expected_pending=None):
             require_owner=True,
         ),
     )
-    pending = expected_pending or view.get("pending_stop")
-    if pending is not None and tuple(pending["callback"]) < (callback.create_time(), callback.pid):
-        _pending(session, budget, None, expected=pending)
+    _pending(session, budget, None, expected=expected_pending)
     return result

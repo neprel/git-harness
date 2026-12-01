@@ -1,0 +1,103 @@
+{
+  "native_limit": 2,
+  "fixed_main_limit": 6,
+  "diagnostic_managed_wrapper": false,
+  "stage": "nested-checkpoint",
+  "busy_from_admitted_once": true,
+  "disabled_history_not_created": true,
+  "result": "failed",
+  "error_type": "AssertionError",
+  "error_line": 556,
+  "managed_results": [],
+  "managed_error_counts": {
+    "status_unverified": 0,
+    "checkpoint_unverified": 0
+  },
+  "final_read_facts": {
+    "status_state": "idle",
+    "status_callback": [
+      1796121165.88,
+      201
+    ],
+    "checkpoint_captured": true,
+    "checkpoint_owner_matches_core": true,
+    "checkpoint_full_owner_matches_core": true,
+    "core_owner_alive": true,
+    "checkpoint_native_id_matches": true,
+    "captured_callback": [
+      1796121157.36,
+      126
+    ],
+    "observer_callback": [
+      1796121154.73,
+      57
+    ],
+    "owned_run_environment": false,
+    "selected_target_matches_fixture": true,
+    "worker_statuses": [],
+    "history_enabled": true,
+    "native_read_type": "ReadHistoryResult",
+    "persisted_native_event_count": 6,
+    "persisted_native_record_count": 6,
+    "view_unchanged_during_read": true
+  },
+  "actor": {
+    "reply_sources": {
+      "TASK026_NATIVE_SEND_REPLY": "native_history",
+      "TASK026_CURRENT_IDLE_REPLY": "native_history"
+    },
+    "sid": "bd6e2147-fbf3-4dc6-b94c-039fe40b493f",
+    "pid": 72,
+    "birth": 1796121155.73,
+    "consent_actions": [
+      "theme",
+      "terms_focus",
+      "terms_right",
+      "terms",
+      "trust"
+    ],
+    "submission": {
+      "pasted": true,
+      "submitted": true
+    },
+    "cursor": [
+      2,
+      24
+    ],
+    "stop_count": 2,
+    "canonical_event_count": 4
+  },
+  "forced": true,
+  "provider": {
+    "main": 3,
+    "aux": 1,
+    "requests": [
+      {
+        "bytes": 42188,
+        "sha256": "99ccd5b9136554c539a29be37ff6949476aba9d076ea2321d6d85eef62bfc458",
+        "facts": {
+          "turn": 0,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 42617,
+        "sha256": "539a3b96446790931115562f495872325b51621ad277df86d654cb77f57fe3e9",
+        "facts": {
+          "turn": 1,
+          "original_user_occurrences": 1,
+          "sender_envelope_once": true
+        }
+      },
+      {
+        "bytes": 42914,
+        "sha256": "d69373b2fcba0d14879a24f5ea9b16749176ee438b9b71c310e31d8fb13ae058",
+        "facts": {
+          "turn": 2,
+          "original_user_occurrences": 1
+        }
+      }
+    ],
+    "rejected": []
+  }
+}
