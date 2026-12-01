@@ -871,3 +871,11 @@ Ruff299/actionlint/exact391works111runtimepins +latchedlateframe noresend
 control. Existingauthorized corrected2nodes2containers360/90 starts once,
 excludes9positives/globalcycle/no retry. No newowner gate, product/budgetchange
 or push; actualresults/export/privatecopy/rm/absence recorded before nextwork.
+
+### Actual corrected2node/1cd4 result — developer/1
+
+0PASS/2FAIL/0error-skip; bothsafe/privateexports/rm0/absenceTRUE,driver1.
+[Findings](../../../../probes/TASK-018/hosted-2e/findings.md). ClaudeMCPselection
+stillContinue/controller544; Agyall5fixedreplies+exitdisplay butfailurefacts
+empty, no finalhistoryPASSclaimed. Inspect semanticUp vsacceptedCSIrecipe and
+postnormalclose cleanupmasking before any newNative. Ninepositives preserved.

@@ -191,3 +191,21 @@ andnewverifiedfullyidleStop, not immediateSQLiteavailabilitywhileworkeractive.
 Current018 addedhistoryreadback beforeworkerstop. Ask manager to compare this
 gate with approvedtriggerrequirements; preserve laterhistoryverification and
 freshStop/readback protections pending decision. No budgetincrease/retry/codecfix.
+
+## Actual correctedconsent/trigger1843/image1cd4 pass:2FAIL
+
+One authorized2nodes2containers:0PASS/2FAIL/0error-skip; bothsafe/privateexports/
+rm0/actualabsenceTRUE, driver1. All9positives excluded/no retry.
+Claude ordinaryonboard/controller544 timeout; privateactualMCP selectedContinue
+remains. No EnteronunverifiedTHIS. Currentsemantic tmuxUp didnotproduce observed
+selection transition; no provenNativekey/dropcause. Inspect exactpacket vs
+acceptedChannels rawCSIUp recipe before newinput.
+Agy failurefacts EMPTY despite capturedexistinglastscreen: bothactualwatch/timer
+fixedreplies rendered, Nativeexit/resume display visible; neither controllerexit0
+nor final10history proof retained, so no passclaimed. Sourcepotentialmask after
+newclose-before-sync: Actor.close_normally closesrenderer/master; failurefinally
+then unconditionally renderer.cursor()/view.close again if a postexit checkfails.
+This can prevent controller.json/failurefacts export and hide original failure.
+Correct observation cleanup and safe bounded pytest-source fallback before
+furtherNative; no inference of finalhistory/runtime failurecause yet.
+Safeconsent-trigger-lateJSON/results/driverlog/hashes preservealloutcomes.
