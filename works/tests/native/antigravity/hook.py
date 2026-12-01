@@ -53,9 +53,10 @@ def read_facts(native, cwd):
         "history_enabled": HistoryStore(target).index_path.exists(),
     }
     try:
-        result = HARNESSES["antigravity"].read_history(
-            ReadHistoryRequest(native_session(target, core), 1)
-        )
+        session = native_session(target, core)
+        context = runtime.context(session)
+        record["view_generation_matches_core"] = view["generation"] == context["generation"]
+        result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
         record["native_read_type"] = type(result).__name__
         if hasattr(result, "events"):
             record["persisted_native_event_count"] = len(result.events)
