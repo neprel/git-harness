@@ -122,3 +122,16 @@ No source/image blocker for the exact finite5node/4container selection; manager
 coordinates execution. Preserve all previous positives, failures and observation
 limits. Actual remaining results/final hosted gates/wholeTASK018 remain open.
 No push/publication/account/owner AGENTS-LICENSE edits or new requirements.
+
+Actual offline imagef49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+built from exacte7; installed111bytes/wheel237d unchanged, all78Native/support/
+script files match current source. Five exactnodes collectonly; innerprogram
+compiles. Independent7a0b7df5 source/imagepreflightPASS and manager finiteexecution
+authorization received. No Native during preparation.
+
+Additional Python-only exactremaining-driver ASTcleanup controls allfour cases
+PASS and ownedabsence verified. First attempt's finalwholeinventory assertion
+interleaved with simultaneousdata-only provenance commands; own4removals had
+passed, identity of inventorydifference was not retained. Initialfailure log
+preserved. Serial repeat records before4/after4/restoredtrue, no othercontainer
+changes, Native0. Runtime/driver/selection source unchanged by this control.

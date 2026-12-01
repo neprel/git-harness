@@ -583,3 +583,11 @@ D1cleanupAST unchangedexceptfilenames/reusePythoncontrols. Exactf49bimage391work
 Finite5failednodes4containers120/360/180/90 excludesall6priorpositives/globalcycle.
 No source/image blocker; managercoordinatesexecution, no blanketretry. Actual
 remaining/finalhosted/whole018OPEN. ReviewerNative/model/push/publish/account0.
+
+### Five-node source/image accepted; finite diagnostic execution — developer/1
+
+Original7a0b7df5 qualifiesef7d/f49b exactsource/imagePASS. Manager explicitly
+authorizes5stillfailednodes4privatecontainers120/360/180/90, excludesall6positives/
+OC/globalcycle. Data111runtime/78testsource exact;5collectonly/Native0. ExtraPython
+cleanupcontrolserial4PASS/ownabsence/inventory4->4, priorinterferencefailurekept.
+One finitepass starts next; no retry/newkeys/model/budget/runtimefix/hostedPASS.

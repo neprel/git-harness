@@ -1,3 +1,25 @@
+# CURRENT TASK-018 five-node/4-container diagnostic authorized, starting next
+
+Sourceef7d329b independently7a0b7df5 source+imagePASS; managerexplicit5failednodes4
+privatecontainers onf49bafc... verified111runtime/wheel237d/allfivepins/78sourcefiles.
+Bounds120/360/180/90 unchanged; excludeall6positive/OC/globalcycle; no retry.
+Localuv0.9diagnosticqualified, notCI0.13/hostedclosure. DatarefreshofflineNative0,
+5collectonly. ExtraPythoncleanup4PASSserial/ownabsence/inventory4->4; initial
+wholeinventoryinterferencefailure preserved. Code/driver notchangedbycontrol.
+
+ActualOpenSSLlookupfix temporarilyOSPATHonlycertgen/restoresparent; oldFAIL/new
+RSAcertPASS Native0. Other4sourceobservations only:CodexCoreexit/warnings/proof/
+viewworkerrelation pluspostFAILdeathwaitwithinold12s (originalsnapshotstillFAIL);
+Claudevisibleflags; Pireusedoutput-onlyRendereronFAIL/noNativeinput; Agywatcher
+logsend/batch/errorcounts/MainAux/lastNativephase. No key/assert/quota/deadlinefix.
+171controls/full3390PASS101.07/85.097truebranch/report0;214reviewcontrolsPASS.
+
+Prior targeted7 actual2OCPASS/5FAIL all5exports/rm0/absenceverified preserved02f42a5c/
+44dcab18. Initialactualhosted2e4PASS7FAIL/globalcyclePASS notrerunfordiagnosis.
+HostMacmissinggatesexplicitcapacitycancelled; finalgenuinehosted/manualbuild-only
+stillrequired;018OPEN/016waits/015done. No newagents/threads/tags/publish/accounts.
+PreserveownerAGENTS/LICENSE+peerfiles; eachcommit--onlyexactownedpaths.
+
 # CURRENT TASK-018 one targeted7 diagnostic complete:2PASS5FAIL
 
 Original7afa489c closedD1/source/image preflight; manager explicitlyauthorized7
