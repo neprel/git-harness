@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest5357ba82 manager scope APPLIED: finalchangedcheckpoint proof ONLYregular+
+nested no-worker automaticappendBEFOREmanualsync/disabled/repeat-noop/normalEOF.
+NO sixMain/watcher-timer-from-busy replay prerequisite; acceptedunaffectedcomponent
+source/evidence+allfailures/nestedpositives retained. STOP expandingunchangedtrigger
+diagnostics. Reuseexistinghelpers/no newframework-artifacts-variants/managergate.
+Currentruntime reusabletests+whole026review stillrequired; changedproofpending.
+
 Latestc04054fd uniformhandoffSOURCEaccepted: checkpoint-uniform-handoff+reviewJSON.
 Prior10raw/35896eb/full693781audit/absence48.968131s/Native-onlyreplies/Main3/Native6/
 lateridle201/Core4; handlerbranchUNPROVEN/forcednoEOFreceiver. New3585bcc/wheel52af-
