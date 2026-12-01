@@ -647,3 +647,16 @@ Restore original nonidle early return before Stop read; no guard/workload/deadli
 change. Focused42PASS2.34s/Ruffformat pass. [Source note](../../../../probes/TASK-018/hosted-2e/fixture-corrections-source.md).
 Refresh exact offline image and request original narrow alignment review before
 Native; prior1eb/b50 source assessment retained, all6positives excluded.
+
+
+### Final fixture source/image alignment PASS — reviewer/1
+
+Qualifiedac3d7782 finalSOURCE/IMAGE PREFLIGHT PASS resolves c6e80362 pendingAgy
+alignment.54controls8.51s/Ruffformat1/directnonidle-noStopread+idle-freshpredicate
+PASS. [Final assessment/provenance](../../../../probes/TASK-018/hosted-2e/fixture-corrections-source.md).
+Exact9d84image391ac3works/111runtime/wheel237d/fivepins/Node/addon/f49ARMbase
+verifiedofflinePython-only/inventoryrestored. Priorb50controls/actionlint reusable,
+no newfull3401claim. Same5unresolvednodes4containers120/360/180/90 excludes6positive
+nodes/globalcycle; no othercontroller/cleanup/budgetdelta. No source/imageblocker;
+managercoordinatesfiniteexecution. Actualnewresults/finalhosted/whole018OPEN.
+ReviewerNative/model/push/publish/account0; owner/peerchanges preserved.

@@ -148,3 +148,38 @@ Node22.19.0/Piaddon and ARM64 verified. Native invocations0; retainedlocaluv0.9.
 is diagnostic-only, CI remains0.13.0. See fixture-corrections-image.json,
 fixture-corrections-provenance.json and fixture-corrections-build.log.
 Original source alignment review pending before exact5node execution.
+
+## Independent final short-circuit/image alignment — reviewer/1
+
+Qualified exact `ac3d778236bb0d6462db94a215268c1d7169d5c3` final SOURCE/IMAGE
+PREFLIGHT PASS. Previous c6e80362 pending alignment is now resolved; earlier
+b50/1eb source evidence stays historical. No requirement or Native result changed.
+
+The nine-line Agy delta restores original non-idle early return before reading
+Stop metadata, emitting only bounded false/None/floor observation values. Idle
+path still evaluates exact completed-Stop/callback/floor predicate and requires
+idle view. Independent direct control proves busy/unknown/absent state do not
+call stops; idle calls the same freshness predicate exactly once
+([result](review-final-shortcircuit.json)).54 focused protocol/isolation controls
+PASS8.51s ([log](review-final-align-controls.log)), changed controller Ruff/format
+PASS. Previous independent148 source controls and actionlint remain applicable;
+workflow, selector, cleanup and all other controller source are unchanged.
+Prior full3401 remains executor/b50-source qualified, not a new ac3 full-run claim.
+
+Exact rebuilt image
+`sha256:9d84ad8f30a1412363ff5f2cea4788f6d2dab3e7399b6f429bb11d86dc2b5701`
+independently inspected offlinePython-only: all391 tracked works files matchac3,
+111installed runtime files match source, exact wheel237d full SHA, allfive pinned
+versions/executable hashes/locks or Agy pin, Node22.19/Piaddon and ARM64/f49base
+RootFS prefix match. [Provenance](review-final-align-image.json),
+[reproducer](review_final_align_image.py). Control container removed and original
+inventory restored. No Native/client/model execution or new image build/tag by
+reviewer. Existing localuv0.9 qualification/CI0.13 distinction remains intact.
+
+No remaining source/image alignment blocker for the exact five unresolved nodes
+in four fresh privatecontainers,120/360/180/90 driver bounds, unchanged provider/
+model/history/ownership/audit/cleanup constraints. All six prior positives and
+global cycle remain excluded; D1 corrected cleanup unchanged. Manager coordinates
+finite execution; no automatic retry, actual new-result or whole018/hosted pass.
+Owner AGENTS/LICENSE and peer evidence preserved; reviewerNative/model/push/
+publication/account0. Original failures remain available without relabeling.
