@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT rewind menu current-state close qualified; actual rewind still unproved — developer/1
+
+[Findings](../../../../probes/TASK-026/rewind-current-selection-findings.md):4202/8c51 whole0/directNativeEOF0/nonforced, but privateEnter used
+DEFAULT (current), no selectedprompt proof. Pinnedpopulate chooseslast/currentidx-1;
+Enterreturns sameclosemessage asEscape. ActualsameID/gen/probeidle/check0/sync0/
+unchangedcoherenthistory onlyproveCURRENTclose, notrewind.8raw/full236517audit/
+exportremove0/absence10.134032s. Correctonlyactualpromptselection/Up+freshstylingreadback;
+no productguardchanges/whole-rewindclaim. Priorfailedmenu casepreserved.
+
 ## CURRENT corrected menu-scoped rewind ready — developer/1
 
 [Readiness](../../../../probes/TASK-026/rewind-scoped-native-preparation.md):656-input8c5110b5/3Linuxcontrols+publicconfig/loader/installed110/

@@ -83,5 +83,38 @@ func main() {
 			panic("literal missing")
 		}
 	}
-	json.NewEncoder(os.Stdout).Encode(map[string]any{"native_executions": 0, "kind": "pinned_rewind_ui_source", "functions": found, "literals": literals})
+
+	readSpan := func(address, size uint64) []byte {
+		for _, section := range f.Sections {
+			if address >= section.Addr && address+size <= section.Addr+section.Size {
+				raw, err := section.Data()
+				if err != nil {
+					panic(err)
+				}
+				return append([]byte(nil), raw[address-section.Addr:address-section.Addr+size]...)
+			}
+		}
+		panic("span missing")
+	}
+	item := readSpan(0xb5d91c0, 80)
+	for i := 0; i+24 <= len(relocation); i += 24 {
+		dest := binary.LittleEndian.Uint64(relocation[i:])
+		kind := binary.LittleEndian.Uint64(relocation[i+8:]) & 0xffffffff
+		if dest >= 0xb5d91c0 && dest+8 <= 0xb5d9210 && kind == 1027 {
+			binary.LittleEndian.PutUint64(item[dest-0xb5d91c0:], binary.LittleEndian.Uint64(relocation[i+16:]))
+		}
+	}
+	words := []string{}
+	for i := 0; i < 80; i += 8 {
+		words = append(words, fmt.Sprintf("0x%x", binary.LittleEndian.Uint64(item[i:])))
+	}
+	texts := []map[string]any{}
+	for i := 0; i+16 <= 80; i += 8 {
+		address := binary.LittleEndian.Uint64(item[i:])
+		size := binary.LittleEndian.Uint64(item[i+8:])
+		if address >= 0x6600000 && address < 0x7500000 && size > 0 && size <= 128 {
+			texts = append(texts, map[string]any{"word_offset": i, "address": fmt.Sprintf("0x%x", address), "bytes": size, "value": string(readSpan(address, size))})
+		}
+	}
+	json.NewEncoder(os.Stdout).Encode(map[string]any{"native_executions": 0, "kind": "pinned_rewind_ui_source", "functions": found, "literals": literals, "initial_last_item_words": words, "initial_last_item_texts": texts})
 }
