@@ -31,3 +31,35 @@ record-only callback never repairs history. This is a diagnostic composition,
 not final proof of the unwrapped generated command; final acceptance must remove
 the wrapper and prove automatic append before explicit sync. Product unchanged.
 The same finite2TUI/6Main ceiling applies, no extra model replies/UI variants.
+
+## Independent failure qualification and diagnostic source assessment — reviewer/1
+
+All10original raw files matchcd878dac, all358 original inputs/exacte053manifest
+matchd1593b53. Installed111 source hashes match150f9c8b/current wheel; audit reports
+unchanged product. Full725789-byte trace independently passes network audit,
+finite controller1/pytest failure/forcedcleanup preserved. Actual container
+absence/exportremove0 verify;48.632532s. Main3/aux1/no rejections, busy-from and
+disabled history observations, final idle reply visible, two verified fullyIdle/
+noncontinuation sameSID/nativePID72 Stops and final canonical4 verify. Source waits
+for6 before workers; no watcher/timer/receiver/normalEOF was reached. Cause is
+NOT established: managed invocation/return and callback-time receipt/state were
+not retained. No timing/timeout/missing-hook conclusion or guard relaxation.
+
+Diagnosticcd878dac source component is accepted for this finite investigation,
+not final suite acceptance. All358 corrected inputs/exact6863747e manifest verify;
+R6committed raw/preparationNative0/installpin+111/imports/15controls and actual
+container absence verify;4.206183s. Independent isolated15controls pass1.21s,
+including actual /bin/sh forwarding/exit0+7; Ruff passes/7files formatted. Record-only
+hook reads existing metadata and invokes no checkpoint/sync/repair. Its
+checkpoint_owner_matches_core field compares agent_id ONLY, not full runtime
+owner/source proof. Wrapper invokes the exact generated command and preserves
+stdin/outputbytes/exitstatus; added shell ancestry and delayed output forwarding
+change process composition/timing. Treat any wrapped result as diagnostic only.
+Start/exit markers can distinguish invocation/completion; generic error counts
+cannot establish a specific product exception. Product source/wheel unchanged.
+
+Original failed case remains intact. Final automatic durability still requires
+unwrapped generated hook evidence before explicit sync, with existing disabled/
+worker/source guards preserved. No unchanged reviewer replay, Native execution,
+wholeTASK026/capability claim or new execution gate.
+[Independent evidence](review-current-checkpoint-failure.json).

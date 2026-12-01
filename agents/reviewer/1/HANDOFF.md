@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestcd878dac actualcheckpointfailurequalified+diagnosticsourceaccepted:
+current-suite-checkpoint-failure+reviewJSON. Original10raw/358e053/full725789audit/
+absence48.632532s/Main3/title1/from-disabled/idleReply/2fullyIdleStops/final4not6/
+forced/no workersreceiverEOF; causeUNPROVEN. New358/6863/R6Native0/prepabsence
+4.206183s/independent15PASS1.21s/Ruffformat7. Exactcommandwrapperbytes-exitpreserved
+BUTancestry/outputtimingchanged=>diagnosticONLY. Callbackreadonly/no syncrepair/
+agentlabelmatchONLY. Product150funchanged; finalUNWRAPPEDautomaticproofpending/
+no full026-cap-guardrelaxation/Native0review/originalfailurepreserved.
+
 Latestbootstrapd1593b53 acceptedONLYdriver correction: current-suite-bootstrap-
 failure+reviewJSON/all358/exacte053/worksbyteexactf4. FirstchmodEPERM beforeprovision/
 pytest=>Native0/missingexport1/absence1.921010s preserved. Root0-mode0700 single
