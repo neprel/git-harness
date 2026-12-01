@@ -1,0 +1,337 @@
+[
+  {
+    "client": "codex",
+    "selected_nodes": [
+      "tests/native/test_codex.py::test_owned_core_composition"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:e7a8b1f7a4738f2647b74045f5a427a5241bdef25276378f7143ac85d3dcd4cb",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "codex",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_codex.py::test_owned_core_composition"
+      ],
+      "failure_facts": [
+        {
+          "case": "codex",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 660,
+              "function": "<module>"
+            },
+            {
+              "file": "controller.py",
+              "line": 398,
+              "function": "finish"
+            }
+          ],
+          "stage": null,
+          "error_line": null,
+          "controller_exit": null,
+          "audited_exit": null,
+          "closing_worker": {
+            "pid": 315,
+            "alive": true,
+            "birth_matches": true,
+            "status": "running"
+          }
+        },
+        {
+          "case": "codex",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 660,
+              "function": "<module>"
+            },
+            {
+              "file": "controller.py",
+              "line": 398,
+              "function": "finish"
+            }
+          ],
+          "stage": null,
+          "error_line": null,
+          "controller_exit": null,
+          "audited_exit": null,
+          "closing_worker": {
+            "pid": 315,
+            "alive": true,
+            "birth_matches": true,
+            "status": "running"
+          }
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  },
+  {
+    "client": "claude",
+    "selected_nodes": [
+      "tests/native/test_claude.py::test_owned_core_ordinary",
+      "tests/native/test_claude.py::test_channels_existing_tui"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:e7a8b1f7a4738f2647b74045f5a427a5241bdef25276378f7143ac85d3dcd4cb",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "claude",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_claude.py::test_owned_core_ordinary",
+        "tests/native/test_claude.py::test_channels_existing_tui"
+      ],
+      "failure_facts": [
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "frames": [],
+          "stage": null,
+          "error_line": 443,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "controller.py",
+          "closing_worker": {}
+        },
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "frames": [],
+          "stage": null,
+          "error_line": 443,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "controller.py",
+          "closing_worker": {}
+        },
+        {
+          "case": "claude-channels",
+          "error_type": "RuntimeError",
+          "frames": [],
+          "stage": null,
+          "error_line": 23,
+          "controller_exit": null,
+          "audited_exit": null,
+          "error_file": "channel_tls.py",
+          "closing_worker": {}
+        },
+        {
+          "case": "claude-channels",
+          "error_type": "RuntimeError",
+          "frames": [],
+          "stage": null,
+          "error_line": 23,
+          "controller_exit": null,
+          "audited_exit": null,
+          "error_file": "channel_tls.py",
+          "closing_worker": {}
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  },
+  {
+    "client": "opencode",
+    "selected_nodes": [
+      "tests/native/test_opencode.py::test_root_family",
+      "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 0,
+    "inner_exit": 0,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:e7a8b1f7a4738f2647b74045f5a427a5241bdef25276378f7143ac85d3dcd4cb",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "opencode",
+      "exit": 0,
+      "selected_nodes": [
+        "tests/native/test_opencode.py::test_root_family",
+        "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets"
+      ],
+      "failure_facts": []
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": false
+  },
+  {
+    "client": "pi",
+    "selected_nodes": [
+      "tests/native/test_pi.py::test_owned_core_composition"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:e7a8b1f7a4738f2647b74045f5a427a5241bdef25276378f7143ac85d3dcd4cb",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "pi",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_pi.py::test_owned_core_composition"
+      ],
+      "failure_facts": [
+        {
+          "case": "pi",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 342,
+              "function": "<module>"
+            },
+            {
+              "file": "controller.py",
+              "line": 207,
+              "function": "quit"
+            },
+            {
+              "file": "controller.py",
+              "line": 189,
+              "function": "command"
+            },
+            {
+              "file": "controller.py",
+              "line": 182,
+              "function": "wait"
+            }
+          ],
+          "stage": null,
+          "error_line": 214,
+          "controller_exit": null,
+          "audited_exit": null,
+          "error_file": "capsule.py",
+          "closing_worker": {}
+        },
+        {
+          "case": "pi",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 342,
+              "function": "<module>"
+            },
+            {
+              "file": "controller.py",
+              "line": 207,
+              "function": "quit"
+            },
+            {
+              "file": "controller.py",
+              "line": 189,
+              "function": "command"
+            },
+            {
+              "file": "controller.py",
+              "line": 182,
+              "function": "wait"
+            }
+          ],
+          "stage": null,
+          "error_line": 214,
+          "controller_exit": null,
+          "audited_exit": null,
+          "error_file": "capsule.py",
+          "closing_worker": {}
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  },
+  {
+    "client": "antigravity",
+    "selected_nodes": [
+      "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:e7a8b1f7a4738f2647b74045f5a427a5241bdef25276378f7143ac85d3dcd4cb",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "antigravity",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+      ],
+      "failure_facts": [
+        {
+          "case": "antigravity-delivery",
+          "error_type": "AssertionError",
+          "frames": [],
+          "stage": "watcher",
+          "error_line": 609,
+          "controller_exit": 1,
+          "audited_exit": null,
+          "error_file": "controller.py",
+          "closing_worker": {}
+        },
+        {
+          "case": "antigravity-delivery",
+          "error_type": "AssertionError",
+          "frames": [],
+          "stage": "watcher",
+          "error_line": 609,
+          "controller_exit": 1,
+          "audited_exit": null,
+          "error_file": "controller.py",
+          "closing_worker": {}
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  }
+]

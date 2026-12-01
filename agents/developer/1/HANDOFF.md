@@ -1,3 +1,29 @@
+# CURRENT TASK-018 one targeted7 diagnostic complete:2PASS5FAIL
+
+Original7afa489c closedD1/source/image preflight; manager explicitlyauthorized7
+failednodes5privateLinuxDocker containers on exacte7, no4positives/globalcycle.
+Completedonepass: OCfamily+casesPASS, Codex/Claudeordinary/Channels/Pi/Agy5MainFAIL,
+0skip. All5innerexit/export0/removal0/actualabsenceverified, driver1, noretry.
+SafeJSON/results/driverlog in probes/TASK-018/hosted-2e; Nativeconsole notexported.
+
+Observedboundaries only: Codex resumed.finish660->398 timerPID315/samebirth/alive/
+running afterCore0+Nativegone. ClaudeordinaryonboardingTimeout443. ChannelsTLS23
+OpenSSLlookupmissing: parentisolatedPATHprivatebin whileexisting/usr/bin/openssl
+verifiedinimage. Pi /quit echo182 beforeEnter afterreload. Agywatcher609overall
+budgetboundary. No guessedothercause/timeoutfix. Exactrecordedfindings/taskupdated;
+manager/revieweractualevidenceassessmentnotified. Minimal existingOpenSSLfixture
+selection correction next, originalsourceassessmentbeforefurtherNative.
+
+Dataimagee7 source78Native/support/scriptfiles exact,111runtime/wheel237d/fivepins
+verified. Sourceprovenance/7nodecollectonly supplements Native0. Localuv0.9scope
+qualified, notCI0.13/hostedclosure. Pytestcurrentsymlinks duplicate identicalfacts;
+counts7notinflated. Passing initial4/globalcycle preserved. Finalgenuinehostedgates
+remainrequired; source2eCI5portablePASS+onecapacitycancelled, Release4PASS+2capacity
+cancelled/explicitGitHubMACARMcapacityannotations. Whole018OPEN,016waits,015done.
+
+No newagents/threads/tags/publish/accountchange. Everycommit--onlyownedpaths,
+preserveownerAGENTS/LICENSE andpeerfiles. No Nativeauto-retry.
+
 # CURRENT TASK-018 diagnostic D1 corrected; original re-preflight next
 
 Reviewer1be6516e returned56264166 for probe reportparse bypassing rm. Nestedfinally

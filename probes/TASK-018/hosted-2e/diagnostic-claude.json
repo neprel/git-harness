@@ -1,0 +1,59 @@
+{
+  "tests": 2,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "claude",
+  "exit": 1,
+  "selected_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui"
+  ],
+  "failure_facts": [
+    {
+      "case": "claude-ordinary",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": null,
+      "error_line": 443,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {}
+    },
+    {
+      "case": "claude-ordinary",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": null,
+      "error_line": 443,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {}
+    },
+    {
+      "case": "claude-channels",
+      "error_type": "RuntimeError",
+      "frames": [],
+      "stage": null,
+      "error_line": 23,
+      "controller_exit": null,
+      "audited_exit": null,
+      "error_file": "channel_tls.py",
+      "closing_worker": {}
+    },
+    {
+      "case": "claude-channels",
+      "error_type": "RuntimeError",
+      "frames": [],
+      "stage": null,
+      "error_line": 23,
+      "controller_exit": null,
+      "audited_exit": null,
+      "error_file": "channel_tls.py",
+      "closing_worker": {}
+    }
+  ]
+}

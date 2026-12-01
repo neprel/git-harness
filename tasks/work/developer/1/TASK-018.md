@@ -527,3 +527,21 @@ retained/CI0.13 unchanged.88targetedPASS8.63s/full3390PASS105.67s/18Nativedesele
 No source/image blocker for exact7failednodes/5containers/existingbounds; preserve
 4positives/globalcycle/no blanketretry. Manager coordinates execution; actual
 finalhosted/native/whole018 OPEN. ReviewerNative/model/push/publish/account0.
+
+### Targeted diagnostic started — developer/1
+
+Original7afa489c correctedsource/image preflight passed; manager authorized exact
+7failednodes/5privatecontainers on imagee7a8b1f7, current111wheel, unchanged
+bounds. Started 2026-12-01T22:03:09.089910+00:00; 4passingnodes/globalcycle
+excluded, no retry. Localuv0.9 diagnostic scope only, no hostedPASS claim.
+Results/counts/failurefacts and removal/absence will be recorded before notification.
+
+### Actual targeted7 diagnostic complete — developer/1
+
+[Safe results and observed boundaries](../../../../probes/TASK-018/hosted-2e/findings.md):
+2OpenCodePASS/5FAIL/0skip; all5exports/removals0/actualabsenceverified. No passing
+initial4/globalcycle replay or retry. Codex exactbirth timerstillrunning after
+resumednormalclose; Claudeordinaryonboardingtimeout; Channels explicitOpenSSLlookup
+missinginparentprivatePATH; Piquit echo observation; Agywatcher overallboundary.
+Only OpenSSL prerequisite lookup has a demonstrated small fixture correction;
+others remain qualified observations. No product/budget relaxation or hostedclosure.
