@@ -31,3 +31,38 @@ and duplicate confirmation; diagnostic one-Up/no-repeat control remains.
 Current390input manifest 5f73a12747fb55f34fa8c1c3add0f023829efc5dea429b808ab371e1c89490dc; runtime111/wheel/image/budgets unchanged.
 Original review covers minimal default-refusal source plus qualified actual
 observation before SAME finite corrected cycle. No additional Native yet.
+
+## Independent observed evidence/default-decline review — reviewer/1
+
+Qualified SOURCE72caec2fba89e64a1be9ecca2a883db31b40a523 PASS, consistent
+with manager's explicit history-only consent clarification. Independent121checks
+PASS1.04s/Ruffformat2 in /tmp/task015-review-72caec2f/works. Same earlier
+cycle protocol/controller + Claude metadata/composer command.
+[Independent controls](review-native-cycle-mcp-decline-controls.log). Native0.
+
+All7 observation raw items/symlink bytes exact72caec2f; full221906-byte LF-complete
+network audit passes,7.064992s driver/export0/remove0 and actual Docker absence
+verified. Observation result has zero phases/Main/AUX/GET/provider requests/
+rejections and explicit forced diagnostic cleanup. Both exact public menu regions
+select Continue, output7153->7243. Checked-in public fixture region and source
+SHA match original controller JSON exactly; pinned Claude SHA matches accepted
+client. This accepts only bounded menu observation, never cycle or normal exit.
+No key/parser/later-selection or budget cause is inferred.
+
+Normal cycle consent now sends Enter once only when the known managed three-option
+menu selects Continue. This/Future/foreign server/missing label/duplicate action
+refuse; no guessed navigation or future consent. View.screen pumps fresh stable
+Native output immediately before choice. Original diagnostic remains one Up/no
+further menu input; its mode is separate from normal cycle. Existing actual Core
+owner/SID/metadata, known-empty composer/cursor before user input, actual receiving
+request context and stored native/exported suffix requirements remain unchanged.
+No public UNKNOWN-idle, Channels delivery proof, dev flag or product guard change.
+
+All390 frozen inputs match committed72caec2f, manifest
+5f73a12747fb55f34fa8c1c3add0f023829efc5dea429b808ab371e1c89490dc.
+Only consent fixture/control/readback changes;111runtime/wheel/image/pin/request/
+view/time budgets unchanged. No blocking source issue remains. SAME finite
+corrected cycle ready for coordination with existing in-container source/package
+parity, audit and cleanup rules. No further diagnostic is requested; no unchanged
+retry/new view/pair/gate. Actual corrected cycle/TASK-015/hosted/release acceptance
+remain open; prior failures and qualifications preserved. Reviewer Native runs:0.

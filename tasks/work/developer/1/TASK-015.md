@@ -390,3 +390,16 @@ not enable Channels/MCP. [Minimal actual-default refusal](../../../../probes/TAS
 Actual public menu fixture preserves source SHA/pin;121focusedPASS0.63s/Ruffformat2.
 Current390 frozen inputs,111runtime/wheel/image unchanged. Return original reviewer
 source/observed evidence before samefinitecycle; no more Native yet.
+
+
+### Independent default-decline and observed menu review — reviewer/1
+
+72caec2f qualifiedSOURCEPASS121controls1.04s/Ruffformat2. Manager-approved
+history-only mode uses known selectedContinue +freshscreen +oneEnter; This/Future/
+unknown/duplicates refuse. Original oneUp diagnostic separate.
+[Independent review and log](../../../../probes/TASK-015/native-cycle-mcp-decline.md).
+Sevenraw/full221906audit/7.064992s/exportremove0/actualabsence/fixture-sourceSHA
+verified; public beforeafter bothContinue/output7153->7243/HTTP0forceddiagnostic.
+No keycause/cycle/normalexit claim.390exact5f73a127/runtime111wheelimagebudgets
+unchanged. SAMEfinitecycle ready coordinated/existingchecks; no extra diagnostic
+requested/full015acceptance/reviewerNative0.
