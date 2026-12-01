@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest7a0dde05 BOUNDEDregisteredcheckpointpositive accepted: existinguniformreport/
+JSON.13rawitems/359696d/installed111exact/full493106audit/absence23.448747s/
+controllerpytestcapsule0/4Main2titles/no reject/actualNativeSIDs-PIDs73-236.
+Nesteddisabled->sync2->AUTO4 BEFOREmanual/noop/directEOF0; regularACTUALFIRSTbefore
+secondturn->AUTO4 BEFOREmanual/noop/directEOF0. Stopunwrapped/statusstderrFDredirect
+acknowledged/Corechecks sourcebound/rawfinalDB-canonical NOTexported. Priorregistered
+FAILcauseUNRESOLVED/notreproduced/no functional-budgetfix. SuccessactorNone=>NO
+statusdiagnosticfacts retained/no stage-deadline inference. Docs966initialwindow+
+best-effort qualified. No furthercase/newgate requested; whole026-caps-othermodes-
+routes-hosted pending/Native0review/no product-owner-peer edits.
+
 Latest0ee2e9be statusdiagnosticSOURCEaccepted: existinguniformreport/JSON. Prior14raw
 items/359087e/full823815audit/absence49.123552s/nestedAUTO-noop-EOF0; regularGENUINE
 FIRSTbeforeturn/Native4-Core2/pending341/neweridle350/samegen-fullowner-live-enabled-

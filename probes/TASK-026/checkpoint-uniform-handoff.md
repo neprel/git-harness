@@ -348,3 +348,36 @@ from source checks. Same minimal2TUI4Main changed-boundary case remains pending,
 no worker/import/busy replay, new setup loop or execution gate. Reviewer Native0/
 no product-owner-peer edits; failures retained in existing
 [review record](review-uniform-checkpoint-handoff.json).
+
+## Independent bounded registered checkpoint acceptance — reviewer/1
+
+7a0dde05 positive13raw items (including current symlink) match their commit;
+all359source inputs/exact696ddaca match0ee2e9be. Installed111 source hashes match
+that revision before/after. Full493106-byte audit independently passes; controller/
+pytest/capsule0, exportremove0 and actualcontainerabsence23.448747s verify.
+Four fixedMain/two known titles/no rejections, two distinct Native SIDs/PIDs73/236,
+actual origin-verified fullyIdle Stops and Native-history exact assistant replies
+are retained. Native processes use ordinary terminals; display renderer is separate.
+
+Accepted BOUNDED changed-boundary positive: nested disabled->explicitsync2->AUTO4
+BEFOREmanualsync/repeatindexbyte-noop/directNativeEOF0; regular actualFIRST fullowner
+receipt BEFORE secondnaturalturn->AUTO4 BEFOREmanualsync/repeatnoop/directNativeEOF0.
+Source-bound observations/assertions establish the history checks; raw final DB/
+canonical files are not exported. No diagnostic Stop wrapper/observer sync or
+fabricated registration. StatusstderrFD remains redirected; acknowledge that fixture
+routing. Staticdriver acceptanceFalse remains unchanged, not confused with actual
+controller/pytestpassed or this separate verdict.
+
+Prior registeredNative4/Core2/pending341/neweridle350 failure and all earlier cases
+remain intact; this success did NOT reproduce or causally resolve that failure.
+No functional/budget change occurred. actorNone after successful cleanup bypassed
+failure-only diagnostic export: no success status stage/site/deadline facts were
+retained. Do not infer absence of such events. No unconditional durability claim
+or requirement for another case follows from this bounded review. Initial-window
+ruling9b9 remains separate. Docs96634991 correctly disclose no registration-alone
+backfill/Native-only context until manualsync/laterpairedturn/possiblecleanexit,
+and qualified best-effort refusal instead of a guaranteed completed-turn save.
+
+WholeTASK026/capabilities/other modes/routes/hosted claims remain pending. Reviewer
+Native executions0; no new case/gate, product/owner/peer edits. Existing
+[review record](review-uniform-checkpoint-handoff.json) contains exact verification.

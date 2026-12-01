@@ -211,5 +211,43 @@
     "ruff_format_files": 27,
     "no_sync_control_guard_budget_change": true,
     "budget_flag_not_cause_proof": true
+  },
+  "registered_checkpoint_bounded_positive": {
+    "evidence_commit": "7a0dde0556af0755dcad2fe840071177bb6a00b0",
+    "source": "0ee2e9be5051f90e3c0337b37cf7b197cc12857b",
+    "frozen_inputs": 359,
+    "manifest_sha256": "696ddaca540be535758fc0bef14dbc1e04348e0315131fe5d13c5e1251614244",
+    "raw_hashes": {
+      "test_existing_tui_core_and_comcurrent": "5a201a94dec26907a377c881aae4446a6302993fcd5d4e68bb8b060df3b51d39",
+      "pytest.stdout": "f1b9a714987bd2d7d39c991f770c2c951d65dafcf7e49fd270c0145dc47c3012",
+      "driver.json": "e365f70aada868eff08be8b3c37bd316323c4ee87b04952a334d9a3350d4bae8",
+      "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "075be0b49033abd5f0d7878d685c90a641a2008d5dceb6f047eba5e1d85e6852",
+      "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "afe3e38eee1cee63fa48e3ce47e246eb509fc33566f466b0d2fcd25199f1259c",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-271.json": "c74ca5842674be1376cc4b2bf9a98ed0b036b1e0d120aabb0c34b9e53e9f352e",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-122.json": "fa41544a73f5f6676470693d6552c0c05500c49f2e12e3f362ce33d3154e22f4",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "740141614e87b8b41ad56e5cc8d1b6cb80a152022b8dfc5fcad7ccc427ff7432",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-287.json": "00ae6182133f232dee08f6b21f4e8482f0610133f7d3a876193f5544a8b9dfdc",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-139.json": "2f8ed4eada8dbd0f814113a5d8b4309ece6e5a30fb53a66dc375e15776c67c64",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-349.json": "0169aa0adcce1f0dec1bc2f2e0d896ab3a6dcaff008f86f214e55b2173757b69",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-187.json": "cb26c4a63d57cd50279e1fcb0bc58a0327961fe6c81b08955b384429c5e3840b"
+    },
+    "elapsed_seconds": 23.448747,
+    "container_absent": true,
+    "trace_bytes": 493106,
+    "installed_source_files": 111,
+    "registered_nested_regular_autoappend_before_manual_accepted": true,
+    "disabled_and_repeat_noop_accepted": true,
+    "both_direct_native_normal_eof_accepted": true,
+    "original_stop_unwrapped_status_stderr_redirected": true,
+    "success_pipeline_diagnostics_not_retained": true,
+    "prior_registered_failure_cause_closed": false,
+    "initial_registration_window_separate_allowed_limitation": true,
+    "reviewer_native_executions": 0,
+    "full_task_accepted": false,
+    "full_network_audit_passed": true,
+    "bounded_positive_component_accepted": true,
+    "docs_96634991_initial_window_and_best_effort_qualified": true,
+    "no_further_native_case_requested": true
   }
 }
