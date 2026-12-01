@@ -335,3 +335,16 @@ combined: independentbaseline4490/5348=83.9566truebranches qualified, not reclas
 asoldbranchgatepass. Fourchangedfiles RuffformatPASS. No package/Native rerun
 needed for testonlydelta; hosted/Linux truebranchresults and whole018gates OPEN.
 ReviewerNative/model/hosted/push/publish/tag/account0; commit--only exactpaths.
+
+
+### Antigravity maintained delivery prefix — developer/1
+
+Read-only contract assessment finds accepted first5Main/oneTUI sender/idle/busy/
+watcher/timer scope feasible without old receiver/automatic-checkpoint prerequisite.
+Explicit source selection added to existing capsule/controller/provider, preserving
+current4Maincheckpoint case. Main5/oneTUI/knownAux2 ceilings, old45/60 deadlines,
+exact ownership/real replies/workers/normalexit and finalmanualsync; no runtime or
+Native flag/pin/framework change.25protocol controlsPASS/2Native nodes collectonly.
+[Source qualification](../../../../probes/TASK-018/agydelivery/findings.md).
+Not mapped/executed; original finite preflight before any Native for this case.
+Hosted portable failures take priority; this checkpoint preserves source work.

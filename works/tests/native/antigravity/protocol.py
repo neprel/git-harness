@@ -225,6 +225,8 @@ class Handler(BaseHTTPRequestHandler):
             ):
                 with self.server.budget:
                     turn = self.server.main
+                    if turn >= self.server.main_limit:
+                        raise ValueError
                     validator = validate_checkpoint if self.server.checkpoint_only else validate
                     facts = validator(
                         json.loads(raw), turn, self.server.sender, self.server.timer_started
@@ -255,10 +257,12 @@ class Handler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def fixture(sender, *, checkpoint_only=False):
+def fixture(sender, *, checkpoint_only=False, delivery_only=False):
+    assert not (checkpoint_only and delivery_only)
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     server.daemon_threads = True
     server.checkpoint_only = checkpoint_only
+    server.main_limit = 4 if checkpoint_only else 5 if delivery_only else 6
     server.budget = threading.Lock()
     server.sender, server.main, server.discovery, server.aux = sender, 0, 0, 0
     server.allowed, server.timer_started = 0, float("inf")

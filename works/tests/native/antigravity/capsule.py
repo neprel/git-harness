@@ -27,13 +27,16 @@ def current_runtime():
     }
 
 
-def exercise(request, out, *, checkpoint_only=False):
+def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
+    assert not (checkpoint_only and delivery_only)
     assert sys.platform == "linux" and platform.machine() == "aarch64"
     assert Path("/.dockerenv").is_file(), "private Docker is required before client lookup"
     out.mkdir()
     support = Path(__file__).resolve().parent
     report = {
-        "scope": "current runtime; two sequential ordinary TUIs/"
+        "scope": "current runtime; one ordinary TUI/five fixed Main/delivery and triggers"
+        if delivery_only
+        else "current runtime; two sequential ordinary TUIs/"
         + ("four fixed Main/no workers" if checkpoint_only else "six fixed Main"),
         "current_runtime": current_runtime(),
     }
@@ -61,6 +64,7 @@ def exercise(request, out, *, checkpoint_only=False):
                 str(root),
                 str(binary),
                 *(["--checkpoint-only"] if checkpoint_only else []),
+                *(["--delivery-only"] if delivery_only else []),
             ],
             environment={"HOME": temporary, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin"},
             cwd=Path(temporary),

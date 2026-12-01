@@ -2,6 +2,7 @@
 
 import copy
 import json
+import urllib.error
 import urllib.request
 
 import pytest
@@ -15,6 +16,34 @@ WATCH = {
     "message": p.WATCH,
 }
 TIMER = {"event": "timer.tick", "timestamp": "2026-12-01T00:00:00Z", "message": p.TIMER}
+
+
+def test_delivery_prefix_allows_exact_five_turns_and_refuses_a_receiver_turn():
+    # HTTP only: the counters/context are fixture evidence, never Native proof.
+    with p.fixture(SENDER, delivery_only=True) as server:
+        server.release_first.set()
+        server.timer_started = 0
+        for turn in range(5):
+            server.allowed = turn
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
+                data=json.dumps(body(turn)).encode(),
+                headers={"x-goog-api-key": p.KEY},
+            )
+            with urllib.request.urlopen(request, timeout=2) as response:
+                assert response.status == 200
+        assert server.main == server.main_limit == 5 and len(server.requests) == 5
+        server.allowed = 5
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
+            data=json.dumps(body(5)).encode(),
+            headers={"x-goog-api-key": p.KEY},
+        )
+        with pytest.raises(urllib.error.HTTPError) as refusal:
+            urllib.request.urlopen(request, timeout=2)
+        assert refusal.value.code == 400 and server.main == 5
+        refusal.value.close()
+        assert server.refused.is_set() and len(server.requests) == 5
 
 
 def body(turn):

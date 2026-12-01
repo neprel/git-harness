@@ -347,7 +347,8 @@ def install_history(root, cwd, environment):
     return result.target_session_id, tuple(prefix)
 
 
-def main(root, binary, *, checkpoint_only=False):
+def main(root, binary, *, checkpoint_only=False, delivery_only=False):
+    assert not (checkpoint_only and delivery_only)
     resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024**2,) * 2)
     assert not root.exists()
     root.mkdir(mode=0o700)
@@ -400,15 +401,19 @@ def main(root, binary, *, checkpoint_only=False):
     )
     report, actor = (
         {
-            "native_limit": 2,
-            "fixed_main_limit": 4 if checkpoint_only else 6,
+            "native_limit": 1 if delivery_only else 2,
+            "fixed_main_limit": 4 if checkpoint_only else 5 if delivery_only else 6,
+            "fixed_aux_limit": 2,
             "checkpoint_only": checkpoint_only,
+            "delivery_only": delivery_only,
             "diagnostic_managed_wrapper": DIAGNOSTIC_MANAGED_WRAPPER,
         },
         None,
     )
     deadline = time.monotonic() + 45
-    with wire.fixture(str(target.path), checkpoint_only=checkpoint_only) as provider:
+    with wire.fixture(
+        str(target.path), checkpoint_only=checkpoint_only, delivery_only=delivery_only
+    ) as provider:
         environment["GOOGLE_GEMINI_BASE_URL"] = f"http://127.0.0.1:{provider.server_port}"
         caller = {**environment, "HOME": str(root / "caller")}
         try:
@@ -472,8 +477,9 @@ def main(root, binary, *, checkpoint_only=False):
                         continue
                     assert not store_for(actor).index_path.exists()
                     report["disabled_history_not_created"] = True
-                    call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
-                    assert len(events(actor)) == (2 if checkpoint_only else 4)
+                    if not delivery_only:
+                        call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                        assert len(events(actor)) == (2 if checkpoint_only else 4)
                     if checkpoint_only:
                         provider.allowed = 1
                         actor.submission = {}
@@ -494,10 +500,14 @@ def main(root, binary, *, checkpoint_only=False):
                     if (
                         provider.main != (2 if checkpoint_only else 3)
                         or not actor.replied(wire.IDLE_REPLY, session)
-                        or len(events(actor)) != (4 if checkpoint_only else 6)
+                        or not delivery_only
+                        and len(events(actor)) != (4 if checkpoint_only else 6)
                     ):
                         continue
-                    report["nested_automatic_checkpoint_before_explicit_sync"] = True
+                    if delivery_only:
+                        assert not store_for(actor).index_path.exists()
+                    else:
+                        report["nested_automatic_checkpoint_before_explicit_sync"] = True
                     if checkpoint_only:
                         before = store_for(actor).index_path.read_bytes()
                         call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
@@ -578,6 +588,9 @@ def main(root, binary, *, checkpoint_only=False):
                 ):
                     assert workers(actor)[0]["status"] == "running"
                     stopped(actor, timer, caller)
+                    if delivery_only:
+                        assert not store_for(actor).index_path.exists()
+                        report["history_disabled_until_final_sync"] = True
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
                     actual = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
                     assert events(actor) == actual.events
@@ -595,86 +608,90 @@ def main(root, binary, *, checkpoint_only=False):
                     break
             assert actor is None and report.get("primary_native_exit") == 0
             call(cwd, caller, ["stop", "--gc", "--target", str(target.path), "--timeout", "3s"])
-            report["stage"] = "prepare-receiver"
-            receive = root / "work/receiver"
-            receive.mkdir()
-            configure(root, receive, environment)
-            if checkpoint_only:
-                sid, prefix = None, ()
-            else:
-                sid, prefix = install_history(root, receive, environment)
-                assert sid != report["primary_sid"]
-            provider.allowed = 2 if checkpoint_only else 5
-            actor = Actor(root, binary, environment, receive, sid)
-            report["stage"] = "receiving-checkpoint"
-            regular_enabled = False
-            while time.monotonic() < deadline:
-                frame = actor.frame()
-                assert not provider.refused.is_set()
-                if not frame and not actor.submission.get("submitted"):
-                    continue
-                if checkpoint_only and not actor.submission.get("submitted"):
-                    seed_step(
-                        actor.view,
-                        frame,
-                        wire.IDLE if regular_enabled else wire.SEED,
-                        actor.submission,
-                    )
-                    continue
-                session, state = actor.current()
-                if state is None or state.available is not True:
-                    continue
+            if not delivery_only:
+                report["stage"] = "prepare-receiver"
+                receive = root / "work/receiver"
+                receive.mkdir()
+                configure(root, receive, environment)
                 if checkpoint_only:
-                    assert session.session_id != report["primary_sid"]
-                    if not regular_enabled:
-                        if (
-                            provider.main != 3
-                            or not actor.replied(wire.REPLY, session)
-                            or not actor.stops()
-                            or not actor.paired(session)
-                        ):
+                    sid, prefix = None, ()
+                else:
+                    sid, prefix = install_history(root, receive, environment)
+                    assert sid != report["primary_sid"]
+                provider.allowed = 2 if checkpoint_only else 5
+                actor = Actor(root, binary, environment, receive, sid)
+                report["stage"] = "receiving-checkpoint"
+                regular_enabled = False
+                while time.monotonic() < deadline:
+                    frame = actor.frame()
+                    assert not provider.refused.is_set()
+                    if not frame and not actor.submission.get("submitted"):
+                        continue
+                    if checkpoint_only and not actor.submission.get("submitted"):
+                        seed_step(
+                            actor.view,
+                            frame,
+                            wire.IDLE if regular_enabled else wire.SEED,
+                            actor.submission,
+                        )
+                        continue
+                    session, state = actor.current()
+                    if state is None or state.available is not True:
+                        continue
+                    if checkpoint_only:
+                        assert session.session_id != report["primary_sid"]
+                        if not regular_enabled:
+                            if (
+                                provider.main != 3
+                                or not actor.replied(wire.REPLY, session)
+                                or not actor.stops()
+                                or not actor.paired(session)
+                            ):
+                                continue
+                            assert not store_for(actor).index_path.exists()
+                            call(
+                                receive,
+                                caller,
+                                ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
+                            )
+                            assert len(events(actor)) == 2
+                            report["regular_original_owner_before_checkpoint_turn"] = True
+                            provider.allowed = 3
+                            actor.submission = {}
+                            regular_enabled = True
                             continue
-                        assert not store_for(actor).index_path.exists()
+                    if not actor.submission.get("submitted"):
+                        seed_step(actor.view, frame, wire.RECEIVE, actor.submission)
+                        continue
+                    if (
+                        provider.main == (4 if checkpoint_only else 6)
+                        and actor.replied(
+                            wire.IDLE_REPLY if checkpoint_only else wire.RECEIVE_REPLY, session
+                        )
+                        and actor.stops()
+                        and state.status.value == "idle"
+                        and len(events(actor)) == (4 if checkpoint_only else 5)
+                    ):
+                        assert events(actor)[: len(prefix)] == prefix
+                        report["regular_automatic_checkpoint_before_explicit_sync"] = True
+                        before = store_for(actor).index_path.read_bytes()
                         call(
                             receive,
                             caller,
                             ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
                         )
-                        assert len(events(actor)) == 2
-                        report["regular_original_owner_before_checkpoint_turn"] = True
-                        provider.allowed = 3
-                        actor.submission = {}
-                        regular_enabled = True
-                        continue
-                if not actor.submission.get("submitted"):
-                    seed_step(actor.view, frame, wire.RECEIVE, actor.submission)
-                    continue
-                if (
-                    provider.main == (4 if checkpoint_only else 6)
-                    and actor.replied(
-                        wire.IDLE_REPLY if checkpoint_only else wire.RECEIVE_REPLY, session
-                    )
-                    and actor.stops()
-                    and state.status.value == "idle"
-                    and len(events(actor)) == (4 if checkpoint_only else 5)
-                ):
-                    assert events(actor)[: len(prefix)] == prefix
-                    report["regular_automatic_checkpoint_before_explicit_sync"] = True
-                    before = store_for(actor).index_path.read_bytes()
-                    call(
-                        receive,
-                        caller,
-                        ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
-                    )
-                    assert store_for(actor).index_path.read_bytes() == before
-                    report["public_sync_repeat_noop"] = True
-                    actor.close_normally(deadline)
-                    report["receiving_reply_sources"] = actor.reply_sources
-                    report["receiving_native_exit"] = 0
-                    actor = None
-                    break
-            assert actor is None and report.get("receiving_native_exit") == 0
-            assert provider.main == (4 if checkpoint_only else 6) and not provider.rejected
+                        assert store_for(actor).index_path.read_bytes() == before
+                        report["public_sync_repeat_noop"] = True
+                        actor.close_normally(deadline)
+                        report["receiving_reply_sources"] = actor.reply_sources
+                        report["receiving_native_exit"] = 0
+                        actor = None
+                        break
+                assert actor is None and report.get("receiving_native_exit") == 0
+            assert (
+                provider.main == (4 if checkpoint_only else 5 if delivery_only else 6)
+                and not provider.rejected
+            )
             report.update(result="passed", stage="complete")
         except Exception as error:
             report.update(
@@ -778,5 +795,6 @@ if __name__ == "__main__":
             Path(sys.argv[1]),
             Path(sys.argv[2]).resolve(),
             checkpoint_only="--checkpoint-only" in sys.argv[3:],
+            delivery_only="--delivery-only" in sys.argv[3:],
         )
     )
