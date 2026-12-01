@@ -12,7 +12,8 @@ def test_existing_tui_core_and_completed_turns(request, tmp_path):
     assert result["result"] == "passed"
     state = result["controller"]
     assert state["diagnostic_managed_wrapper"] is False
-    assert state["provider"]["main"] == 3 and not state["provider"]["rejected"]
+    assert state["provider"]["main"] == 4 and not state["provider"]["rejected"]
+    assert state["regular_original_owner_before_checkpoint_turn"]
     assert state["checkpoint_only"] and state["nested_public_sync_repeat_noop"]
     assert state["nested_automatic_checkpoint_before_explicit_sync"]
     assert state["regular_automatic_checkpoint_before_explicit_sync"]

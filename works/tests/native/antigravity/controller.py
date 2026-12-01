@@ -10,6 +10,7 @@ import sys
 import time
 import traceback
 from contextlib import suppress
+from dataclasses import asdict
 from pathlib import Path
 
 import psutil
@@ -167,6 +168,15 @@ class Actor:
         if source:
             self.reply_sources[marker] = source
         return source is not None
+
+    def paired(self, session):
+        view = runtime._json(Path(runtime.context(session)["view"]))
+        receipt = view.get("checkpoint")
+        return (
+            isinstance(receipt, dict)
+            and receipt.get("owner") == asdict(session.owner)
+            and receipt.get("session_id") == self.sid
+        )
 
     def completed_idle(self, session, since):
         view = runtime._json(Path(runtime.context(session)["view"]))
@@ -385,7 +395,7 @@ def main(root, binary, *, checkpoint_only=False):
     report, actor = (
         {
             "native_limit": 2,
-            "fixed_main_limit": 3 if checkpoint_only else 6,
+            "fixed_main_limit": 4 if checkpoint_only else 6,
             "checkpoint_only": checkpoint_only,
             "diagnostic_managed_wrapper": DIAGNOSTIC_MANAGED_WRAPPER,
         },
@@ -451,6 +461,8 @@ def main(root, binary, *, checkpoint_only=False):
                     if provider.main != (1 if checkpoint_only else 2) or not actor.replied(
                         wire.REPLY if checkpoint_only else wire.SEND_REPLY, session
                     ):
+                        continue
+                    if not actor.paired(session):
                         continue
                     assert not store_for(actor).index_path.exists()
                     report["disabled_history_not_created"] = True
@@ -582,8 +594,6 @@ def main(root, binary, *, checkpoint_only=False):
             receive.mkdir()
             configure(root, receive, environment)
             if checkpoint_only:
-                regular_target = Target(receive / ".sessions/chosen.json", receive)
-                HistoryStore(regular_target, Environment.from_environ(environment)).enable()
                 sid, prefix = None, ()
             else:
                 sid, prefix = install_history(root, receive, environment)
@@ -591,30 +601,56 @@ def main(root, binary, *, checkpoint_only=False):
             provider.allowed = 2 if checkpoint_only else 5
             actor = Actor(root, binary, environment, receive, sid)
             report["stage"] = "receiving-checkpoint"
+            regular_enabled = False
             while time.monotonic() < deadline:
                 frame = actor.frame()
                 assert not provider.refused.is_set()
                 if not frame and not actor.submission.get("submitted"):
                     continue
                 if checkpoint_only and not actor.submission.get("submitted"):
-                    seed_step(actor.view, frame, wire.SEED, actor.submission)
+                    seed_step(
+                        actor.view,
+                        frame,
+                        wire.IDLE if regular_enabled else wire.SEED,
+                        actor.submission,
+                    )
                     continue
                 session, state = actor.current()
                 if state is None or state.available is not True:
                     continue
                 if checkpoint_only:
                     assert session.session_id != report["primary_sid"]
+                    if not regular_enabled:
+                        if (
+                            provider.main != 3
+                            or not actor.replied(wire.REPLY, session)
+                            or not actor.stops()
+                            or not actor.paired(session)
+                        ):
+                            continue
+                        assert not store_for(actor).index_path.exists()
+                        call(
+                            receive,
+                            caller,
+                            ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
+                        )
+                        assert len(events(actor)) == 2
+                        report["regular_original_owner_before_checkpoint_turn"] = True
+                        provider.allowed = 3
+                        actor.submission = {}
+                        regular_enabled = True
+                        continue
                 if not actor.submission.get("submitted"):
                     seed_step(actor.view, frame, wire.RECEIVE, actor.submission)
                     continue
                 if (
-                    provider.main == (3 if checkpoint_only else 6)
+                    provider.main == (4 if checkpoint_only else 6)
                     and actor.replied(
                         wire.REPLY if checkpoint_only else wire.RECEIVE_REPLY, session
                     )
                     and actor.stops()
                     and state.status.value == "idle"
-                    and len(events(actor)) == (2 if checkpoint_only else 5)
+                    and len(events(actor)) == (4 if checkpoint_only else 5)
                 ):
                     assert events(actor)[: len(prefix)] == prefix
                     report["regular_automatic_checkpoint_before_explicit_sync"] = True
@@ -632,7 +668,7 @@ def main(root, binary, *, checkpoint_only=False):
                     actor = None
                     break
             assert actor is None and report.get("receiving_native_exit") == 0
-            assert provider.main == (3 if checkpoint_only else 6) and not provider.rejected
+            assert provider.main == (4 if checkpoint_only else 6) and not provider.rejected
             report.update(result="passed", stage="complete")
         except Exception as error:
             report.update(

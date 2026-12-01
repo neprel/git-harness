@@ -1,0 +1,1 @@
+{"event": "Stop", "pid": 294, "ppid": 243, "origin_verified": true, "conversation_id": "e6ac2c14-ee34-4921-bb93-6e0b7b8ca6ba", "fully_idle": true, "continuation_active": false, "status_observation_error": "FileNotFoundError"}

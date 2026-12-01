@@ -175,3 +175,32 @@ Actual corrected regular proof remains pending; no fullTASK026/capability/route/
 hosted acceptance or reviewer Native execution. Original failed record and all
 nested positives preserved; no product/owner/peer edits. Existing
 [review record](review-uniform-checkpoint-handoff.json) contains verification.
+
+
+Fresh regular first-turn case confirms nested automatic/noop/EOF0 again, then
+regular Native2/Core0 fails. Actual first Stop294 has no observation file, while
+FIRST registered/captured callback330 is later. Thus the fixture had not established
+the immutable original receipt BEFORE its requested automatic checkpoint. Do not
+weaken unpaired-event guards or adopt a future owner. Raw
+current-suite-checkpoint-fresh-regular-result preserves wholeFAIL/forcedregular,
+1cde0635 absence49.147766s and full audit; no exact handler exception is inferred.
+Final minimal existing-session prerequisite is now symmetric: BOTH fresh ordinary
+TUIs have a first NATURAL user turn to establish an ACTUAL matching FIRST receipt;
+publicsync enables/checkpoints2, then NEXTnaturalturn requiresAUTO2->4 beforemanual
+sync/noop/normalEOF. Two directories/fourfixedMain/no workers/import/from/busy.
+A read-only exact original-receipt check precedes the checkpoint turn. No artificial
+product discovery prompt, fake SID or future-owner adoption is introduced.24controls
+pass; unchanged52af111/limits/helpers, source review then meaningful minimal case.
+
+
+Initial-turn window remains a CONCRETE limitation, not a waived requirement:
+fresh Native exposes an ID only after natural input, and the observed completed
+Stop can precede its original registration receipt. Current code does NOT backfill
+that first completed turn merely when genuine registration appears; Native2/Core0
+remains until explicit sync or another paired completed turn. Product manufactures
+no discovery inference and never adopts a current owner for an unpaired old Stop.
+The fixture's first natural turn establishes the existing-session prerequisite;
+it is NOT proof of inference-free SID discovery or initial-turn automatic capture.
+FEATURE012 R1/R2 and approved completed-turn persistence must assess that window
+separately in final docs/review. No new baseline auto-sync or Stop-discovery path,
+guard weakening or additional process is introduced by this execution correction.

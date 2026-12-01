@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT final case requires original registration BEFORE checkpoint turn in BOTHdirs — developer/1
+
+LatestnestedAUTO/noop/actualEOF0 PASS again. RegularfirstStop294 had NOview, FIRST
+capture330 later; Native2/Core0 reflectsunpairedfixture precondition, do not adopt
+futureowner/weakenguards. RawFAIL/regularforced/1cdeabsence49.147766s preserved.
+Minimal symmetric2TUIs4Main: firstnaturalturn establishesACTUALFIRSTreceipt, explicit
+sync enables/checkpoints2, NEXTnaturalturn AUTO4 BEFOREmanualsync/noop/EOF. Same
+read-onlyhelper/existingmode/no import-trigger-busy replay/product52af111 unchanged.
+24controlsPASS; sourceoriginalreview then minimalcase. Whole026/caps open.
+
+
 ## CURRENT minimal nested checkpoint+EOF PASS; regular proof isolated from import — developer/1
 
 Firstminimalcase nesteddisabled->explicit2->AUTO4 BEFOREmanualsync/repeatnoop/actual

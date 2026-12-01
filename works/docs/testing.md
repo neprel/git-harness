@@ -302,15 +302,15 @@ npm or execute a host client. The existing four-client npm provisioner and
 
 Run only in a private provisioned Linux ARM64 Docker environment with network
 `none`, fresh state, loopback fixed responses and the existing syscall audit.
-The finite composition uses two sequential ordinary-terminal TUIs, three fixed Main
+The finite composition uses two sequential ordinary-terminal TUIs, four fixed Main
 responses and at most two exact title requests. A tmux cat pane renders output;
 the Native processes run separately without TMUX environment or pane authority.
 Normal Native PID/birth/executable/cwd, configured target and captured HOME are
 verified independently of later public callers.
 
 The final changed-boundary scenario covers disabled-history preservation, nested
-automatic completed-turn checkpoint before manual sync, then a fresh regular launch with real empty enabled history, first-turn automatic
-checkpoint and repeated no-op. Accepted import/summary and sender/trigger behavior
+automatic completed-turn checkpoint before manual sync, then the same existing-session prerequisite and automatic checkpoint in a fresh
+regular launch, repeated no-op and normal exits. Accepted import/summary and sender/trigger behavior
 remain separate unchanged components.
 Reply evidence comes from coherent same-session Native assistant history. UI
 predicates apply only to consent, literal seed input and normal quit confirmation.

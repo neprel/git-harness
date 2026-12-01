@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT final case requires original registration BEFORE checkpoint turn in BOTHdirs — developer/1
+
+LatestnestedAUTO/noop/actualEOF0 PASS again. RegularfirstStop294 had NOview, FIRST
+capture330 later; Native2/Core0 reflectsunpairedfixture precondition, do not adopt
+futureowner/weakenguards. RawFAIL/regularforced/1cdeabsence49.147766s preserved.
+Minimal symmetric2TUIs4Main: firstnaturalturn establishesACTUALFIRSTreceipt, explicit
+sync enables/checkpoints2, NEXTnaturalturn AUTO4 BEFOREmanualsync/noop/EOF. Same
+read-onlyhelper/existingmode/no import-trigger-busy replay/product52af111 unchanged.
+24controlsPASS; sourceoriginalreview then minimalcase. Whole026/caps open.
+
+
 ## CURRENT minimal nested checkpoint+EOF PASS; regular proof isolated from import — developer/1
 
 Firstminimalcase nesteddisabled->explicit2->AUTO4 BEFOREmanualsync/repeatnoop/actual
@@ -5684,3 +5695,16 @@ SID ->AUTO0->2 BEFOREmanualsync/noop/EOF required. No fabricatedregistration/imp
 productenabling/worker-import-from-busy replay/newartifact-framework-gate. Existing
 uniformhandoff+reviewJSON recordSOURCEacceptance; correctedregularactualproofpending/
 no full026cap/reviewerNative/product-owner-peer edits.
+
+
+Reviewer startup-window scope assessment (manager clarification): registered-session
+later-turn proof does not close initial completed-turn durability. Currentc040
+source skips an unpaired Stop before recording pending; capture saves FIRST receipt
+and after_status only consumes existing pending, so genuine later registration
+ALONE has no catch-up path for an already skipped Stop. This is a conditional
+source fact, not proof of which branch the reported Core0/Native2 case took;
+exact raw qualification follows committed submission. Preserve/report that window
+against FEATURE012R2/FEATURE006R3 and state whether first context is later saved or
+remains a concrete gap. A fixture seed is not inference-free startup evidence;
+no product discovery prompt/fabricated owner/guard weakening. Continue only the
+minimal genuinely registered-session proof; no broad investigation or new gate.

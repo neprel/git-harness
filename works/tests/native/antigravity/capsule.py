@@ -34,7 +34,7 @@ def exercise(request, out, *, checkpoint_only=False):
     support = Path(__file__).resolve().parent
     report = {
         "scope": "current runtime; two sequential ordinary TUIs/"
-        + ("three fixed Main/no workers" if checkpoint_only else "six fixed Main"),
+        + ("four fixed Main/no workers" if checkpoint_only else "six fixed Main"),
         "current_runtime": current_runtime(),
     }
     manifest = request.config.getoption("--native-manifest")

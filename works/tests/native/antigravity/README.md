@@ -1,7 +1,7 @@
 # Pinned Antigravity acceptance
 
 This opt-in test uses the **current installed wheel**, two sequential ordinary
-Antigravity CLI 1.5.20 TUIs, three fixed local model replies and at most two exact
+Antigravity CLI 1.5.20 TUIs, four fixed local model replies and at most two exact
 known title requests. It refuses a different platform, artifact or request.
 It requires private Linux ARM64 Docker with network `none`, loopback enabled,
 `strace`, `tmux` as a display-only renderer and the existing test dependencies.
@@ -40,8 +40,9 @@ quit confirmation; post-submit progress does not require full-frame reply text.
 The default final checkpoint case skips the already accepted sender/busy/watcher/
 timer phases. A nested natural seed turn proves disabled history; explicit sync
 enables it, then a second natural user turn must checkpoint automatically before
-manual sync. A fresh regular launch with a real empty enabled HistoryStore proves first-turn
-automatic append, repeat no-op and both actual normal Native exits. Compatible
+manual sync. Each fresh launch first establishes its actual original registration with a natural
+turn. Public sync enables/checkpoints that history before the next natural turn
+must append automatically, repeat no-op and exit normally. Compatible
 import/summary context belongs to the separate accepted history component. Prior full-component source and
 qualified evidence remain separate; this minimal case does not reopen those gaps.
 
