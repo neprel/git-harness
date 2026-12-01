@@ -21,7 +21,23 @@ def main():
     parser.add_argument("--delay", type=float, default=0)
     parser.add_argument("--ignore-term", action="store_true")
     parser.add_argument("--fail-init", action="store_true")
+    parser.add_argument("--wait-bootstrap-removal", action="store_true")
     args = parser.parse_args()
+    if args.wait_bootstrap_removal:
+        from git_harness import session
+
+        original_replace = session.os.replace
+
+        def replace(source, destination):
+            original_replace(source, destination)
+            if Path(destination) == args.worker_bootstrap:
+                deadline = time.monotonic() + 3
+                while args.worker_bootstrap.parent.exists():
+                    if time.monotonic() >= deadline:
+                        raise RuntimeError("parent did not consume ready publication")
+                    time.sleep(0.001)
+
+        session.os.replace = replace
     if args.ignore_term:
         signal.signal(signal.SIGTERM, lambda *args: None)
     target = Target(args.target, Path.cwd())

@@ -500,10 +500,21 @@ def atomic_json(path: Path, data: dict) -> None:
             stream.write(_bytes(data))
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(name, path)
-        from .history import _fsync_directory
-
-        _fsync_directory(path.parent)
+        # A bootstrap consumer can remove its temporary directory as soon as
+        # replace exposes ready. Retain the directory FD before publication so
+        # that durability does not depend on reopening the consumed path.
+        directory = (
+            None
+            if os.name == "nt"
+            else os.open(path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+        )
+        try:
+            os.replace(name, path)
+            if directory is not None:
+                os.fsync(directory)
+        finally:
+            if directory is not None:
+                os.close(directory)
     finally:
         Path(name).unlink(missing_ok=True)
 

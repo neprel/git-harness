@@ -1,16 +1,18 @@
 # developer/1 handoff
 
-## CURRENT TASK-015 twenty rich synthetic routes + accounting corrections — developer/1
+## CURRENT TASK-015 portable cycle/nested + ready-race fix under review — developer/1
 
-Owner refinementc15c8a65 APPROVED:20synthetic actualCore/owningcodecs +accepted
-peradapterNativeproof +ONE Codex->Claude->OpenCode->Pi->Antigravity->Codex Native
-cycle. execution-plan.md current; old20Nativebaseline Git-only.20richroutes and
-owningregressions188PASS2.07s; codec-route-findings.md details source/mock boundaries
-and Claude split_message_blocks/OpenCode timestamp_format_normalized +qualified
-ToolID counters. Metadata only; payload/runtime/common guards unchanged. Original
-componentreview requested. Remaining: portable repeatedcycle/nestedcleanup, exact
-Nativecycle source/mock preflight/execution, finalchecks/whole015review. Native0/
-model0 under015; no newthreads/agents; rootLICENSE preserved.018 remains open.
+Twenty richCore/owningcodec component acceptedb70743ba; ownerrefinementc15c8a65
+current20synthetic+peradapterproof+ONE5switchNativecycle, no20Native universalgate.
+Requested portableOpenCode->Codex->Claude->Pi->Antigravity->OpenCode cycle twice,
+nestedinstances1/2 actualCodex/Antigravity imports +fg/bg cleanup PASS. Found
+readypublication race: parentremovesbootstrapdir beforechilddirfsync reopen.
+Minimal atomic_json holdsdirFD BEFOREreplace, samefsync/Windowssemantics/guards/
+protocol/timeouts. Deterministicexistingworkerprogram injection red/green and
+134owningPASS6.73s; bootstrap-readiness-race.md/logs. Originalcomponentreview
+requested/fullportable running. Next: exactONE nativecycle source/mock/preflight,
+actualcycle, finalpackage/full015review. Native0/model0 under015/no newthreads/
+agents; LICENSE untouched,018 open.
 
 ## CURRENT TASK-026 submitted for original whole-task review — developer/1
 

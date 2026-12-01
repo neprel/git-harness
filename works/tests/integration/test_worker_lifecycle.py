@@ -149,6 +149,24 @@ def test_delayed_expected_owner_refuses_new_runtime(target, processes):
     assert (target.path.parent / "watchers" / f"{report['id']}.pid").exists()
 
 
+def test_background_ready_survives_parent_removing_consumed_bootstrap(target):
+    log = target.path.parent / "background-ready.log"
+    report = start_background(
+        spec(target), arguments(target, "--wait-bootstrap-removal"), 3, log_file=log
+    )
+    try:
+        deadline = time.monotonic() + 3
+        while not log.read_text().strip() and time.monotonic() < deadline:
+            time.sleep(0.005)
+        # The child prints only AFTER its ready publication has fully returned.
+        assert log.read_text().lstrip().startswith("{"), log.read_text()
+        observed = json.loads(log.read_text())
+        assert observed["id"] == report["id"] and observed["pid"] == report["record"]["pid"]
+        assert read_workers(target, "watchers")[0]["status"] == "running"
+    finally:
+        stop_workers(target, 3)
+
+
 def test_background_readiness_and_failure_are_bounded(target):
     request = spec(target)
     report = start_background(request, arguments(target), 3)

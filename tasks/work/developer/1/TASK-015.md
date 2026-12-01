@@ -14,19 +14,18 @@ depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-0
 
 ## Current implementation checkpoint — developer/1
 
-TASK-026 acceptedb358a54b; dependencies satisfied. Owner-approved refinement
-c15c8a65 requires20synthetic actual-Core/owning-codec routes + reuse of valid
-per-adapter Native proofs + ONE Core Native cycle Codex->Claude->OpenCode->Pi->
-Antigravity->Codex. [Current plan](../../../../probes/TASK-015/execution-plan.md).
-The previous pending20Nativebaseline is historical (Git e0a8add4), not current.
-Twenty real-Core/owning-codec rich synthetic routes now pass;188affected checks
-PASS2.07s. [Component findings](../../../../probes/TASK-015/codec-route-findings.md)
-record minimal Claude block-split and OpenCode timestamp/native-tool-ID explicit
-transformation counters with independent semantics regressions; common guards
-and native payload/runtime unchanged. No Native/model execution. Repeated cycle,
-nested cleanup and Native cycle remain open; original component review requested. Existing tmux issue fixed
-50e25534 under018. Exact Native source/mock preflight precedes launches; no new
-scope approval or twenty-Native universal gate is introduced.
+Approved refinementc15c8a65:20synthetic actualCore/codecs +reuse accepted adapter
+Native proofs +ONE Native cycle Codex->Claude->OpenCode->Pi->Antigravity->Codex.
+[Plan](../../../../probes/TASK-015/execution-plan.md) is current; old20Native
+baseline Git-only. Twenty rich routes/accounting fixes acceptedb70743ba (188owning
++165independent common checks). Portable requested cycle twice and nested two-
+instance foreground/background cleanup now pass. That composition exposed a
+confirmed ready/bootstrap-directory race; minimal directory-FD retention fixes
+it without protocol/ownership/durability/timeouts changes. Deterministic red/green
+and134owningPASS6.73s in [findings](../../../../probes/TASK-015/bootstrap-readiness-race.md).
+Full portable run in progress. Original concurrency/cycle component review
+requested; exact finite Native source/mock preflight and cycle still pending.
+No Native/model execution under015. Whole-task acceptance remains OPEN.
 
 ## Objective
 
