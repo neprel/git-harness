@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT reusable current-runtime suite prepared — developer/1
+
+[Plan](../../../../probes/TASK-026/reusable-suite-plan.md): current installed wheel641b958f exact111sources;
+366-input manifest56d075c8, private Linux Native0 preparation passes13fixture tests
+and actual capsule/controller imports/installed-byte CONFIGURE-only verification.
+Container1a3edbde removed/absence verified. Current suite uses2sequential ordinary
+TUIs/6fixedMain, real generated managed Stop persistence (observer only records),
+regular+nested enabled/disabled/no-op and preserved liveworker tests. No current
+suite Native execution yet; source checkpoint150f acceptedc173, whole026 open.
+
+
 ## CURRENT owner-approved no-worker completed-turn checkpoint source implemented — developer/1
 
 [Implementation](../../../../probes/TASK-026/turn-checkpoint-implementation.md): approval70be/d8e2; FIRSTownregisteredowner/source retainedinexisting

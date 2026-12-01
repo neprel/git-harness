@@ -1,0 +1,571 @@
+"""Two actual ordinary TUIs; current package, fixed local provider and Core only."""
+
+import json
+import os
+import resource
+import secrets
+import shlex
+import subprocess
+import sys
+import time
+import traceback
+from contextlib import suppress
+from pathlib import Path
+
+import psutil
+
+# Test helpers only. Product imports resolve from the installed distribution.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from git_harness.defaults import Environment  # noqa: E402
+from git_harness.harnesses import HARNESSES  # noqa: E402
+from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest  # noqa: E402
+from git_harness.history import (  # noqa: E402
+    CompactionContent,
+    EventKind,
+    HistoryConflict,
+    HistoryStore,
+    MessageContent,
+    PortableEvent,
+    Provenance,
+    Role,
+    SourceIdentity,
+    SyncRequest,
+    canonical_event_id,
+    synchronize,
+)
+from git_harness.processes import read_workers  # noqa: E402
+from git_harness.session import (  # noqa: E402
+    NativeSession,
+    Target,
+    native_session,
+    read_registration,
+    registered_owner,
+)
+from tests.native.antigravity import protocol as wire  # noqa: E402
+from tests.native.antigravity.oracle import consent, input_equals, seed_step  # noqa: E402
+from tests.native.claude.channel_controller import View  # noqa: E402
+from tests.support.history_harness import HistoryHarness  # noqa: E402
+
+
+class Actor:
+    def __init__(self, root, binary, environment, cwd, sid=None):
+        self.root, self.cwd, self.environment = root, cwd, environment
+        self.target = Target(cwd / ".sessions/chosen.json", cwd)
+        self.actions, self.submission, self.replied = [], {}, set()
+        self.exit_requested = self.exit_confirmed = False
+        self.view = View(
+            [
+                str(binary),
+                "--model",
+                wire.SELECTOR,
+                "--settings",
+                str(cwd / ".agents/git-harness-antigravity-settings.json"),
+                *(["--conversation", sid] if sid else []),
+            ],
+            environment,
+            cwd,
+        )
+        until = time.monotonic() + 1
+        while time.monotonic() < until:
+            process = psutil.Process(self.view.pid)
+            if (
+                process.create_time() == self.view.birth
+                and Path(process.exe()).resolve() == binary
+                and process.cwd() == str(cwd)
+            ):
+                break
+            self.view.pump()
+        else:
+            raise AssertionError("actual Native executable/cwd not bound")
+        (root / "owner.json").write_text(
+            json.dumps(
+                {
+                    "pid": self.view.pid,
+                    "birth": self.view.birth,
+                    "cwd": str(cwd),
+                    "executable": str(binary),
+                    "sha256": json.loads(Path(__file__).with_name("pin.json").read_text())[
+                        "sha256"
+                    ],
+                }
+            )
+        )
+        self.sid = sid
+
+    def frame(self):
+        self.view.pump()
+        for query, reply in (
+            (b"\x1b[?2026$p", b"\x1b[?2026;0$y"),
+            (b"\x1b[?2027$p", b"\x1b[?2027;0$y"),
+            (b"\x1b[?u", b"\x1b[?0u"),
+        ):
+            if query in self.view.output and query not in self.replied:
+                assert os.write(self.view.master, reply) == len(reply)
+                self.replied.add(query)
+        frame = self.view.screen()
+        if frame:
+            self.last_frame = frame
+        if not frame or self.view.status is not None:
+            return ""
+        assert psutil.Process(self.view.pid).create_time() == self.view.birth
+        action = consent(frame, self.actions, self.cwd)
+        if action:
+            label, data = action
+            assert self.view.renderer.capture() == frame
+            assert os.write(self.view.master, data) == len(data)
+            self.actions.append(label)
+            return ""
+        return frame
+
+    def current(self):
+        if not self.target.path.exists():
+            return None, None
+        data = read_registration(self.target)
+        owner, alive = registered_owner(self.target, data)
+        assert alive is True and owner is not None
+        assert (owner.process.pid, owner.process.created_at) == (self.view.pid, self.view.birth)
+        session = native_session(self.target, data, owner)
+        if self.sid:
+            assert session.session_id == self.sid
+        else:
+            self.sid = session.session_id
+        return session, HARNESSES["antigravity"].probe(
+            ProbeRequest(session, 1, registration_path=self.target.path)
+        )
+
+    def stops(self):
+        return [
+            value
+            for file in (self.root / "evidence").glob("hook-Stop-*.json")
+            if (value := json.loads(file.read_text())).get("origin_verified") is True
+            and value.get("ppid") == self.view.pid
+            and value.get("conversation_id") == self.sid
+            and value.get("fully_idle") is True
+            and value.get("continuation_active") is False
+        ]
+
+    def close_normally(self, deadline):
+        while time.monotonic() < deadline and self.view.status is None:
+            frame = self.frame()
+            if not frame:
+                continue
+            if self.exit_requested and "press ctrl+d again to exit" in frame:
+                if not self.exit_confirmed:
+                    self.exit_confirmed = True
+                    assert os.write(self.view.master, b"\x04") == 1
+            elif not self.exit_requested and input_equals(self.view, frame, ""):
+                self.exit_requested = True
+                assert os.write(self.view.master, b"\x04") == 1
+        assert self.view.status == 0 and self.exit_requested and self.exit_confirmed
+        assert self.view.close() is False
+
+
+def call(cwd, environment, arguments):
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-m", "git_harness", *arguments],
+        cwd=cwd,
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert result.returncode == 0, "public command failed: " + arguments[0]
+    return result
+
+
+def configure(root, cwd, environment):
+    original = Path(environment["HOME"]) / ".gemini/antigravity-cli/settings.json"
+    before = original.read_bytes()
+    call(cwd, environment, ["config", "--harness", "antigravity", "--config-dir", str(cwd)])
+    assert original.read_bytes() == before
+    hooks = cwd / ".agents/hooks.json"
+    value = json.loads(hooks.read_text())
+    assert len(value["git-harness"]["Stop"]) == 1
+    value["current-native-test"] = {
+        event: [
+            {
+                "type": "command",
+                "timeout": 3,
+                "command": "exec "
+                + shlex.join(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        str(Path(__file__).with_name("hook.py")),
+                        str(root),
+                        event,
+                    ]
+                ),
+            }
+        ]
+        for event in ("SessionStart", "Stop")
+    }
+    hooks.write_text(json.dumps(value))
+
+
+def store_for(actor):
+    return HistoryStore(actor.target, Environment.from_environ(actor.environment))
+
+
+def events(actor):
+    store = store_for(actor)
+    try:
+        value = store.snapshot()
+    except HistoryConflict:
+        # Concurrent publication is retried only inside the finite controller.
+        return ()
+    return value.events if value else ()
+
+
+def workers(actor):
+    return [
+        {"kind": kind, **row}
+        for kind in ("watchers", "timers")
+        for row in read_workers(actor.target, kind)
+    ]
+
+
+def stopped(actor, row, caller):
+    call(
+        actor.cwd,
+        caller,
+        [
+            "stop",
+            "--target",
+            str(actor.target.path),
+            "--" + row["kind"][:-1],
+            row["id"],
+            "--timeout",
+            "3s",
+        ],
+    )
+    assert not workers(actor)
+    try:
+        process = psutil.Process(row["pid"])
+        assert (
+            process.create_time() != row["created_at"] or process.status() == psutil.STATUS_ZOMBIE
+        )
+    except psutil.NoSuchProcess:
+        pass
+
+
+def install_history(root, cwd, environment):
+    target = Target(cwd / ".sessions/chosen.json", cwd)
+    source = HistoryHarness("fixture", root / "portable-source")
+    content = [
+        (Role.USER, EventKind.MESSAGE, MessageContent(wire.SEED)),
+        (Role.ASSISTANT, EventKind.MESSAGE, MessageContent(wire.REPLY)),
+        (None, EventKind.COMPACTION, CompactionContent(wire.SUMMARY)),
+    ]
+    prefix = []
+    for index, (role, kind, body) in enumerate(content):
+        provenance = Provenance("fixture", "controlled-source", index)
+        prefix.append(PortableEvent(canonical_event_id(provenance), provenance, kind, body, role))
+    source.create("controlled-source", tuple(prefix))
+    prior = source.read_history(
+        ReadHistoryRequest(NativeSession("fixture", "controlled-source", cwd), 2)
+    )
+    store = HistoryStore(target, Environment.from_environ(environment))
+    with store.writer(create=True, timeout=3) as writer:
+        writer.checkpoint(
+            SourceIdentity("fixture", "controlled-source"),
+            prior.events,
+            prior.cursor,
+            initialize_source=True,
+        )
+    registry = {"fixture": source, "antigravity": HARNESSES["antigravity"]}
+    result = synchronize(store, registry, environment, SyncRequest(5, harness="antigravity"))
+    before = store.index_path.read_bytes()
+    reused = synchronize(store, registry, environment, SyncRequest(5, harness="antigravity"))
+    assert reused.target_session_id == result.target_session_id and reused.direction == "reuse"
+    assert store.index_path.read_bytes() == before and store.snapshot().events == tuple(prefix)
+    return result.target_session_id, tuple(prefix)
+
+
+def main(root, binary):
+    resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024**2,) * 2)
+    assert not root.exists()
+    root.mkdir(mode=0o700)
+    for folder in (
+        "home",
+        "work",
+        "cache",
+        "config",
+        "data",
+        "state",
+        "runtime",
+        "temp",
+        "bin",
+        "evidence",
+        "caller",
+    ):
+        (root / folder).mkdir(mode=0o700)
+    (root / "bin/agy").symlink_to(binary)
+    environment = {
+        "HOME": str(root / "home"),
+        "PATH": f"{root / 'bin'}:{Path(sys.executable).parent}:/usr/bin:/bin",
+        "TMPDIR": str(root / "temp"),
+        "TERM": "xterm-256color",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "AGY_CLI_DISABLE_AUTO_UPDATE": "true",
+        "GEMINI_API_KEY": wire.KEY,
+        "GIT_HARNESS_DIR": ".sessions",
+        "GIT_HARNESS_FILE": "chosen.json",
+    }
+    token = secrets.token_urlsafe(32)
+    environment.update(ANTIGRAVITY_SERVER_CSRF_TOKEN=token, ANTIGRAVITY_CSRF_TOKEN=token)
+    assert not any(key in environment for key in ("TMUX", "TMUX_PANE"))
+    cwd = root / "work/agents/developer/1"
+    cwd.mkdir(parents=True)
+    target = Target(cwd / ".sessions/chosen.json", cwd)
+    native = root / "home/.gemini/antigravity-cli/settings.json"
+    native.parent.mkdir(parents=True)
+    native.write_text(
+        json.dumps(
+            {
+                "modelProvider": "gemini",
+                "statusLine": {
+                    "type": "command",
+                    "command": "printf GH_NATIVE_USER_STATUS",
+                    "stack_with_default": True,
+                },
+            }
+        )
+    )
+    report, actor = {"native_limit": 2, "fixed_main_limit": 6}, None
+    deadline = time.monotonic() + 45
+    with wire.fixture(str(target.path)) as provider:
+        environment["GOOGLE_GEMINI_BASE_URL"] = f"http://127.0.0.1:{provider.server_port}"
+        caller = {**environment, "HOME": str(root / "caller")}
+        try:
+            report["stage"] = "configure-primary"
+            configure(root, cwd, environment)
+            assert "Git Harness" in call(cwd, caller, ["prime"]).stdout
+            actor = Actor(root, binary, environment, cwd)
+            report["stage"] = "seed-primary"
+            sent = enabled = False
+            watch = timer = None
+            while time.monotonic() < deadline:
+                frame = actor.frame()
+                assert not provider.refused.is_set()
+                if not frame:
+                    continue
+                if not actor.submission.get("submitted"):
+                    seed_step(actor.view, frame, wire.SEED, actor.submission)
+                    continue
+                session, state = actor.current()
+                if state is None:
+                    continue
+                if not sent:
+                    if not (
+                        provider.first_blocked.is_set()
+                        and state.available is True
+                        and state.status.value == "busy"
+                        and state.safe_queue
+                    ):
+                        continue
+                    report["stage"] = "busy-from"
+                    provider.allowed = 1
+                    response = call(
+                        cwd,
+                        caller,
+                        [
+                            "message",
+                            wire.SEND,
+                            "--from",
+                            ".",
+                            "--target",
+                            str(target.path),
+                            "--timeout",
+                            "2s",
+                        ],
+                    )
+                    assert "native accepted:" in response.stdout
+                    report["busy_from_admitted_once"] = sent = True
+                    provider.release_first.set()
+                    continue
+                if state.available is not True or state.status.value != "idle" or not actor.stops():
+                    continue
+                if not enabled:
+                    if provider.main != 2 or wire.SEND_REPLY not in frame:
+                        continue
+                    assert not store_for(actor).index_path.exists()
+                    report["disabled_history_not_created"] = True
+                    call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                    assert len(events(actor)) == 4
+                    provider.allowed = 2
+                    response = call(
+                        cwd,
+                        caller,
+                        ["message", wire.IDLE, "--target", str(target.path), "--timeout", "2s"],
+                    )
+                    assert "native accepted:" in response.stdout
+                    enabled = True
+                    report["stage"] = "nested-checkpoint"
+                    continue
+                if watch is None:
+                    if (
+                        provider.main != 3
+                        or wire.IDLE_REPLY not in frame
+                        or len(events(actor)) != 6
+                    ):
+                        continue
+                    report["nested_automatic_checkpoint_before_explicit_sync"] = True
+                    report["stage"] = "watcher"
+                    provider.allowed = 3
+                    call(
+                        cwd,
+                        caller,
+                        [
+                            "watcher",
+                            "--message",
+                            wire.WATCH,
+                            "--path",
+                            "*.watched",
+                            "--events",
+                            "created",
+                            "--debounce",
+                            "200ms",
+                            "--max-wait",
+                            "1s",
+                            "--background",
+                            "--target",
+                            str(target.path),
+                            "--timeout",
+                            "3s",
+                        ],
+                    )
+                    rows = workers(actor)
+                    assert len(rows) == 1 and rows[0]["status"] == "running"
+                    watch = rows[0]
+                    (cwd / "trigger.watched").write_text("controlled event\n")
+                    continue
+                if timer is None:
+                    if provider.main != 4 or wire.WATCH_REPLY not in frame:
+                        continue
+                    assert workers(actor)[0]["status"] == "running"
+                    stopped(actor, watch, caller)
+                    report["stage"] = "timer"
+                    provider.allowed, provider.timer_started = 4, time.time()
+                    call(
+                        cwd,
+                        caller,
+                        [
+                            "timer",
+                            "--message",
+                            wire.TIMER,
+                            "--every",
+                            "8s",
+                            "--background",
+                            "--target",
+                            str(target.path),
+                            "--timeout",
+                            "3s",
+                        ],
+                    )
+                    rows = workers(actor)
+                    assert len(rows) == 1 and rows[0]["status"] == "running"
+                    timer = rows[0]
+                    continue
+                if provider.main == 5 and wire.TIMER_REPLY in frame:
+                    assert workers(actor)[0]["status"] == "running"
+                    stopped(actor, timer, caller)
+                    call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                    assert len(events(actor)) == 10
+                    report.update(
+                        watcher_and_timer_completed=True,
+                        workers_stopped=True,
+                        primary_sid=session.session_id,
+                    )
+                    report["stage"] = "primary-exit"
+                    actor.close_normally(deadline)
+                    report["primary_native_exit"] = 0
+                    actor = None
+                    break
+            assert actor is None and report.get("primary_native_exit") == 0
+            call(cwd, caller, ["stop", "--gc", "--target", str(target.path), "--timeout", "3s"])
+            report["stage"] = "prepare-receiver"
+            receive = root / "work/receiver"
+            receive.mkdir()
+            configure(root, receive, environment)
+            sid, prefix = install_history(root, receive, environment)
+            assert sid != report["primary_sid"]
+            provider.allowed = 5
+            actor = Actor(root, binary, environment, receive, sid)
+            report["stage"] = "receiving-checkpoint"
+            while time.monotonic() < deadline:
+                frame = actor.frame()
+                assert not provider.refused.is_set()
+                if not frame:
+                    continue
+                session, state = actor.current()
+                if state is None or state.available is not True:
+                    continue
+                if not actor.submission.get("submitted"):
+                    seed_step(actor.view, frame, wire.RECEIVE, actor.submission)
+                    continue
+                if (
+                    provider.main == 6
+                    and wire.RECEIVE_REPLY in frame
+                    and actor.stops()
+                    and state.status.value == "idle"
+                    and len(events(actor)) == 5
+                ):
+                    assert events(actor)[:3] == prefix
+                    report["regular_automatic_checkpoint_before_explicit_sync"] = True
+                    before = store_for(actor).index_path.read_bytes()
+                    call(
+                        receive,
+                        caller,
+                        ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
+                    )
+                    assert store_for(actor).index_path.read_bytes() == before
+                    report["public_sync_repeat_noop"] = True
+                    actor.close_normally(deadline)
+                    report["receiving_native_exit"] = 0
+                    actor = None
+                    break
+            assert actor is None and report.get("receiving_native_exit") == 0
+            assert provider.main == 6 and not provider.rejected
+            report.update(result="passed", stage="complete")
+        except Exception as error:
+            report.update(
+                result="failed",
+                error_type=type(error).__name__,
+                error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
+            )
+        finally:
+            provider.release_first.set()
+            if actor is not None:
+                (root / "evidence/last-screen.txt").write_text(getattr(actor, "last_frame", ""))
+                report["actor"] = {
+                    "sid": actor.sid,
+                    "pid": actor.view.pid,
+                    "birth": actor.view.birth,
+                    "consent_actions": actor.actions,
+                    "submission": actor.submission,
+                    "cursor": actor.view.renderer.cursor(),
+                    "stop_count": len(actor.stops()),
+                    "canonical_event_count": len(events(actor)),
+                }
+                with suppress(Exception):
+                    call(
+                        actor.cwd,
+                        caller,
+                        ["stop", "--target", str(actor.target.path), "--timeout", "3s"],
+                    )
+                report["forced"] = actor.view.close()
+            report["provider"] = {
+                "main": provider.main,
+                "aux": provider.aux,
+                "requests": provider.requests,
+                "rejected": provider.rejected,
+            }
+    (root / "evidence/controller.json").write_text(json.dumps(report, indent=2))
+    return 0 if report["result"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(Path(sys.argv[1]), Path(sys.argv[2]).resolve()))
