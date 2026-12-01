@@ -1,0 +1,1 @@
+{"callers":[{"end":"0x8d84430","entry":"0x8d83e00","file":"third_party/oneharness/internal/core/integration/serializer.go","line":73,"name":"google3/third_party/oneharness/internal/core/integration/integration.CreateSerializer","pc":"0x8d8434c"}],"native_executions":0,"target":"0x8d70f20"}

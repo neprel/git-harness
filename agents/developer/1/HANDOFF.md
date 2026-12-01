@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT planner consumer omission traced without Native — developer/1
+
+[Source](../../../probes/TASK-026/planner-media-findings.md): newDefaultSerializer plannerbranch
+returns directly; plannerResponseToMessage copies text/tools/thinking but omits
+media20/0x130 to message0xa8. Oldconverter andGeminiassistant codec DOhandlemedia;
+staticagentexecutor->CreateSerializer->NewDefaultSerializer reachable, no captured
+runtimestack/universalformatclaim.11functionhashes/calls+boundeddisassembly/data-only
+repro saved. Product/oracleunchanged/Native0; originalreview requirementassessment
+next. Actualuser+error-tool positive/assistantabsent counterexample preserved.
+
 ## CURRENT image runtime omission: assistant absent, user/error-tool exact — developer/1
 
 [FAIL](../../../probes/TASK-026/images-context-failure-results.md):ab483/e467 currentNative/APIaccepted0,
