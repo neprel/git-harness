@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 D1 consent vocabulary corrected; Native held
+
+Originalreviewer confirmedmissingindividualGeminiDown/Right incycleonlyView.
+Added2knownbytes+actualoracleconsent fiveactions->realpipe regression.45checks
+PASS0.41s/Ruffformat2; changedmanifestcurrent,111runtime/wheel/image unchanged.
+NoNativeexecutedafterd10. Returnsource tooriginalreviewer/D1closure, then
+correctedsamefinitecase; preserveboth priorfailurebundles.
+
 ## CURRENT TASK-015 cycle PTY guard / failure descendant cleanup review
 
 r1targetcorrected FAIL initialCodexbefore registration/Main: inheritedClaudeView.write

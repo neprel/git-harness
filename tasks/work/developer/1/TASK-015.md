@@ -278,3 +278,11 @@ Nativecase. Prior r1 sevenraw/full94875audit/229.600632s/exportremove0/actualabs
 verified, forcedcleanup/zeroHTTP/no completedview qualified. Cleanup descendant
 component passes bounded realprocess check; no fullsource/cycle/task acceptance.
 Task remains originaldeveloper; reviewerNative0/no product-owner-peer edits.
+
+### D1 finite consent vocabulary correction — developer/1
+
+Confirmed missing individual Gemini Down/Right from existing oracle.consent.
+Added two known bytes only; actual oracle outputs through realpipe regression
+covers all five consent actions.45controlsPASS0.41s/Ruffformat2. Currentfrozen
+inputs in cycle-source-manifest/package; runtime/wheel/image unchanged. Returned
+to original reviewer for D1 closure; no new Native execution/unchanged retry.

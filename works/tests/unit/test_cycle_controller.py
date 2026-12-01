@@ -204,3 +204,40 @@ def test_failed_cycle_cleanup_includes_native_child_in_separate_session(monkeypa
         parent.stdout.close()
         if child and process_alive(child) is True:
             os.kill(child.pid, signal.SIGKILL)
+
+
+def test_cycle_view_accepts_actual_known_gemini_consent_outputs(tmp_path):
+    from tests.native.antigravity.oracle import DATA, consent
+    from tests.native.cycle_controller import View
+
+    terms = "Terms of Service & Data Use\n"
+    frames = [
+        terms + "❯ [x] " + DATA + "\nenter Toggle",
+        terms + "[x] " + DATA + "\n❯ Previous [ Done ]\nenter Confirm",
+        terms + "[x] " + DATA + "\nPrevious ❯ Done\nenter Confirm",
+        "Choose your color scheme",
+        str(tmp_path) + "\nTrust folder\n❯ Yes",
+    ]
+    read, write = os.pipe()
+    view = object.__new__(View)
+    view.master, view.status = write, None
+    actions, observed = [], []
+    try:
+        for frame in frames:
+            choice = consent(frame, actions, tmp_path)
+            assert choice is not None
+            label, raw = choice
+            actions.append(label)
+            view.write(raw)
+            assert os.read(read, len(raw)) == raw
+            observed.append((label, raw))
+        assert observed == [
+            ("terms_focus", b"\x1b[B"),
+            ("terms_right", b"\x1b[C"),
+            ("terms", b"\r"),
+            ("theme", b"\r"),
+            ("trust", b"\r"),
+        ]
+    finally:
+        os.close(read)
+        os.close(write)

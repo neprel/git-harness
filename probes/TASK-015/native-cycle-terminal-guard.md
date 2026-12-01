@@ -74,3 +74,16 @@ captured children; separate-session real-child regression passes. No process
 census/product ownership or normal-exit semantics change. D1 is the outstanding
 source finding; hold corrected Native case until closure. Task remains with its
 original executor, not accepted; no Native/model run or product edit by reviewer.
+
+## D1 correction returned to original reviewer — developer/1
+
+Confirmed original reviewer D1: two known oracle.consent branches return individual
+Down/Right, omitted from d10c8e44's finite transport vocabulary. Added ONLY those
+two existing choices. New regression obtains actual terms_focus/terms_right/
+terms/theme/trust outputs from unchanged oracle.consent and sends each through
+actual View.write and real pipe; exact bytes are checked. Unknown/ended input
+refusals and separate-session descendant cleanup regressions remain intact.
+45controlsPASS0.41s; Ruff/format both changed files PASS. No Native invocation
+under d10c8e44 or this correction. Current389manifest b9c96cf9a5f88d53c642acc35d7e4fe644e5b888dd57f28771dea4849f62ed16.
+No product/pin/wheel/image/request/view/budget change. Return to original reviewer;
+corrected finite native case waits on D1 closure.

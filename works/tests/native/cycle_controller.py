@@ -51,6 +51,8 @@ class View(ClaudeView):
             b"\x1b[A",
             b"\x1b[A\x1b[A",
             b"\x1b[B\x1b[B",
+            b"\x1b[B",
+            b"\x1b[C",
             b"\x04",
             b"/quit",
             b"/exit",
