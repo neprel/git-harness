@@ -1,0 +1,117 @@
+{
+  "conclusion": "failure",
+  "headSha": "2e42441dc407525f6f84bc52b15c8b2dbe95d4e9",
+  "jobs": [
+    {
+      "databaseId": 143004757462,
+      "name": "identity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004757850,
+      "name": "portable / ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758032,
+      "name": "portable / ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758045,
+      "name": "native-foundation / Native foundation claude",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758105,
+      "name": "portable / workflow-lint",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758264,
+      "name": "native-foundation / Native foundation pi",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758295,
+      "name": "native-foundation / Native foundation opencode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758302,
+      "name": "native-foundation / Native foundation codex",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758338,
+      "name": "portable / ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758364,
+      "name": "portable / macos-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "databaseId": 143004758505,
+      "name": "portable / macos-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004758635,
+      "name": "portable / macos-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "databaseId": 143004760631,
+      "name": "native-acceptance",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "databaseId": 143015205353,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "databaseId": 143015206322,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "status": "completed"
+}

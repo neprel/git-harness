@@ -106,3 +106,34 @@ independently reproduces old EOF and corrected PASS ([result](review-atomic-rout
 no Node/Native/model execution. Full suite not repeated by reviewer before this
 blocking driver finding; targeted controls do not cover D1. No source/product/
 owner/peer edits, push/tag/publication/account action. WholeTASK018 remains open.
+
+## D1 correction and concrete preparation result
+
+Original reviewer1be6516e reproduced malformedreport parsing bypassing container
+removal in the diagnostic probe56264166; own Python-only retainedcontainer was
+removed by reviewer, original inventory restored. No Native execution occurred.
+Corrected export parsing/writing is inside try/except with unconditional nested
+finally removal and absence inspection, explicit failedstatus and independentcase
+continuation. Driver exit is nonzero for any failed Native/driver/export/cleanup
+record; no partial required-gate PASS claim. Actual Python-only exactASTfinally
+controls: malformed JSON, missingreport, unwritableexport, validreport all remove
+containers/verifyabsence and preserve failure0/1 status correctly; inventory restored.
+First correctedcontrol found DockerCLI lowercase `no such object` vs old uppercase
+check; comparison now uses lowercase, both logs retained. Four controls Native0.
+
+Data image first failed only because /opt/task018 parent was absent, after111
+byteparity succeeded; retained diagnostic-build-initial.log. Recipe now creates
+that new private parent explicitly. Actual data image e7a8b1f7a4738f2647b74045f5a427a5
+241bdef25276378f7143ac85d3dcd4cb built with all unchanged pins; no Native executed.
+Full image/base/wheel237d/111parity/tool qualification in diagnostic-image.json.
+
+Final portable source3390PASS101.42s/18Native deselected/0skip/51oldwarnings,
+85.09723261032161truebranch/report0 (portable-source.json/full log), Ruffformat299
+PASS. Product111runtimefiles and wheel remain unchanged. Native/diagnostic actual
+execution remains gated on original corrected D1 source preflight.
+
+Hosted2e workflows completedFAIL. CI Linux3all/mac3.11+3.12portablePASS; Mac3.13
+cancelled with explicit hostedrunner acquisition/capacity annotation. Release
+Linux3all/mac3.11PASS; Mac3.12/3.13cancelled with same recorded capacity notices.
+No inferredPASS, billingcause or runtimebudgetfix. ci-status/release-status retain
+exact public annotation text. Genuine final hosted gates remain required.

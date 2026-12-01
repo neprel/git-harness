@@ -1,0 +1,89 @@
+{
+  "conclusion": "failure",
+  "headSha": "2e42441dc407525f6f84bc52b15c8b2dbe95d4e9",
+  "jobs": [
+    {
+      "databaseId": 143004758682,
+      "name": "native-foundation / Native foundation pi",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759073,
+      "name": "portable / macos-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759149,
+      "name": "portable / ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759159,
+      "name": "native-foundation / Native foundation opencode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759221,
+      "name": "portable / ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759249,
+      "name": "native-foundation / Native foundation codex",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759280,
+      "name": "portable / macos-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759283,
+      "name": "portable / macos-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "databaseId": 143004759328,
+      "name": "native-foundation / Native foundation claude",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759334,
+      "name": "native-acceptance / Required native acceptance all five and one shared cycle",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 143004759411,
+      "name": "portable / workflow-lint",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 143004759458,
+      "name": "portable / ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "status": "completed"
+}

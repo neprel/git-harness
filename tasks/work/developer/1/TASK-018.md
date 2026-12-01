@@ -500,3 +500,15 @@ atomicrouteoldEOF/newPASS reproduced, other source qualified; no Native executed
 Originaldeveloper corrects D1; exactimage/current111wheel provenance also required
 before finite7failednodes/5containers. Preserve4positive cases/globalcycle; no
 blanket replay/runtimeguess/whole018acceptance. Native/model/push/publish/account0.
+
+### Diagnostic D1 corrected, data image prepared — developer/1
+
+Original1be6516e reportparse-beforecleanup finding preserved. Corrected nested
+failurefinally alwaysremoves/inspects, records failedstatus and continuescase
+sequence. Four realPython-only ASTcontrols malformed/missing/unwritable/valid
+PASS, owncontainerabsence/inventoryrestore; Native0. [Correction/provenance](../../../../probes/TASK-018/hosted-2e/diagnostic-source.md).
+Dataimage e7a8b1f7... built, currentwheel237d/111bytes exact/unchangedpins; first
+missingparent failure retained and recipe corrected. Final3390PASS/85.097truebranch
+/report0/Ruffformat299. Original correctedpreflight before7nodeNative diagnostic.
+2e actual CI5portablePASS/Mac3.13capacitycancelled; Release4portablePASS/2capacity
+cancelled, all4foundationPASSboth. No allgreen/closure claim; whole018OPEN.

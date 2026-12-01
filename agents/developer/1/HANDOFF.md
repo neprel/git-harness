@@ -1,3 +1,26 @@
+# CURRENT TASK-018 diagnostic D1 corrected; original re-preflight next
+
+Reviewer1be6516e returned56264166 for probe reportparse bypassing rm. Nestedfinally
+corrected; four actualPython-only ASTcontrols PASS, allcontainerabsence/inventory
+restored, malformed/missing/unwritable cases fail; Native0. Dataprep first missing
+/opt/task018parent corrected, priorlogpreserved. Imagee7a8b1f7... nowbuilt with
+currentwheel237d/111exactsourcebytes/allunchangedpins; retainedbase456/uv0.9.30
+qualifiedlocalonly, CI0.13 unchanged. Full3390PASS101.42s/85.097truebranch/report0,
+Ruffformat299. No Native execution after initialhosted2e; no push/retry.
+
+Exact7failednodes/5privatecontainers only, excludepassingglobalcycle/OCsend+cold/
+Agycheckpoint. Original corrected D1 sourceverdict +knownimage beforeexecution.
+probes/TASK-018/hosted-2e/diagnostic-source.md/findings/failed-nodes.json anddriver.
+Native4PASS7FAIL/0skip actual2e preserved. Source boundedphase/type/file/line/PID
+facts only, no raw body/profile/terminal export. OCfixtureatomicroute oldEOF/newPASS;
+othercausesremainunknown, no runtime/budget/guardchange.
+
+Hosted2e CIcompletedFAIL: Linux3all/Mac3.11+3.12PASS, Mac3.13capacitycancelled;
+ReleasecompletedFAIL:Linux3all/Mac3.11PASS, remaining2Maccapacitycancelled. Exact
+GitHubannotations retained; notbilling/performancecause, no allgreenclaim.
+Finalgenuinehostedgates/manualbuild-only stillrequired;018OPEN/016waits/015done.
+PreserveownerAGENTS/LICENSE+peerfiles; everycommit--onlyexactownedpaths.
+
 # CURRENT TASK-018 actual first Native gate FAIL; targeted7-node source preflight
 
 Canonical2e42441d pushed after original9ace residual acceptance2e42441d.

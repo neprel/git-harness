@@ -54,20 +54,40 @@ for client, nodes in selected.items():
         record['driver_error_type'] = type(error).__name__
     finally:
         if container:
-            with tempfile.TemporaryDirectory(prefix='task018-safe-report-') as temporary:
-                target=Path(temporary)/'report.json'
-                exported=subprocess.run(['docker','cp',container+':/tmp/failed-diagnostic.json',
-                                         str(target)],capture_output=True)
-                record['report_export_exit']=exported.returncode
-                if exported.returncode==0:
-                    report=json.loads(target.read_text())
-                    record['report']=report
-                    (probe/('diagnostic-'+client+'.json')).write_text(json.dumps(report,indent=2)+'\n')
-            subprocess.run(['docker','rm','--force',container],check=True,capture_output=True)
-            absent=subprocess.run(['docker','inspect',container],capture_output=True,text=True)
-            record['container_absence_verified']=absent.returncode==1 and 'No such object' in absent.stderr
-            assert record['container_absence_verified']
+            try:
+                with tempfile.TemporaryDirectory(prefix='task018-safe-report-') as temporary:
+                    target=Path(temporary)/'report.json'
+                    exported=subprocess.run(['docker','cp',container+':/tmp/failed-diagnostic.json',
+                                             str(target)],capture_output=True)
+                    record['report_export_exit']=exported.returncode
+                    if exported.returncode==0:
+                        report=json.loads(target.read_text())
+                        record['report']=report
+                        (probe/('diagnostic-'+client+'.json')).write_text(json.dumps(report,indent=2)+'\n')
+            except Exception as error:
+                record['report_export_error_type']=type(error).__name__
+            finally:
+                try:
+                    removed=subprocess.run(['docker','rm','--force',container],capture_output=True)
+                    record['container_remove_exit']=removed.returncode
+                except Exception as error:
+                    record['container_remove_error_type']=type(error).__name__
+                finally:
+                    try:
+                        absent=subprocess.run(['docker','inspect',container],capture_output=True,text=True)
+                        record['container_absence_verified']=(
+                            absent.returncode==1 and 'no such object' in absent.stderr.lower())
+                    except Exception as error:
+                        record['container_absence_verified']=False
+                        record['container_inspection_error_type']=type(error).__name__
+        record['diagnostic_failed']=(
+            'driver_error_type' in record or 'report_export_error_type' in record
+            or record.get('report_export_exit')!=0 or record.get('inner_exit')!=0
+            or record.get('container_remove_exit')!=0
+            or not record.get('container_absence_verified',False))
         results.append(record)
         (probe/'diagnostic-results.json').write_text(json.dumps(results,indent=2)+'\n')
 # Raw console is never exported; only bounded safe JSON belongs in the probe record.
 print(json.dumps(results,indent=2))
+
+raise SystemExit(int(any(row["diagnostic_failed"] for row in results)))
