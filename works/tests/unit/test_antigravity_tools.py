@@ -187,6 +187,15 @@ def test_writer_native_result_replay_link_and_error_status_preserve_complete_por
     linked = wire.one(wire.fields(row[1]), 4, 2)
     assert wire.one(wire.fields(linked), 1, 2) == b"A"
     assert wire.one(wire.fields(row[2]), 140, 2)
+    error = wire.one(wire.fields(row[2]), 31, 2)
+    assert wire.one(wire.fields(error), 1, 2) == b"failed"
+    assert wire.one(wire.fields(error), 9, 2) == b"failed"
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.deserialize(raw)
+        assert db.execute("SELECT error_details FROM steps WHERE idx=2").fetchone() == (error,)
+        assert db.execute(
+            "SELECT count(*) FROM steps WHERE error_details IS NOT NULL"
+        ).fetchone() == (1,)
 
 
 @pytest.mark.parametrize("variant", ["pending", "orphan", "duplicate"])

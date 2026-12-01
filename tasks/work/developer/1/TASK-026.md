@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual tool error text missing; minimal writer correction — developer/1
+
+[Finding](../../../../probes/TASK-026/tools-error-context-findings.md):3d745/7d109 request has exactlinked
+callname/Unicodeargs, but functionResponse.error lacksTOOL_OUTPUT.16raw272952audit
+PASS/removeabsence10.70s/whole1/Main0response. Writer status7/generictext had no
+error_details/Step.error31. Currentpin descriptor fields1user/9model verified;
+fillmatchingcolumn/envelope onlyforerroredToolResult.93focusedPASS; source review/
+fullQA/build next BEFOREcorrectedNative. No oracleweakening/tool/full026 claim.
+
+
 ## CURRENT actual Core tool import/API accepted; provider context oracle refused — developer/1
 
 [Result](../../../../probes/TASK-026/tools-context-refusal-results.md):304b/04b zero-modelinitnormal0,

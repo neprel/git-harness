@@ -483,7 +483,7 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
         raise HistoryConflict("Antigravity candidate timestamp or workspace is invalid") from error
     rows, losses, pending, seen, native_ids = [], Counter(), {}, set(), set()
 
-    def append(step_type, payload_field, message, *, status=3, call=None):
+    def append(step_type, payload_field, message, *, status=3, call=None, error=None):
         if len(rows) == MAX_STEPS:
             raise HistoryConflict("Antigravity candidate has too many steps")
         index = len(rows)
@@ -499,7 +499,9 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
             + bytes_field(5, metadata)
             + bytes_field(payload_field, message)
         )
-        rows.append((index, step_type, status, 0, metadata, None, None, None, None, envelope, 0))
+        if error is not None:
+            envelope += bytes_field(31, error)
+        rows.append((index, step_type, status, 0, metadata, error, None, None, None, envelope, 0))
 
     def call_bytes(call):
         return (
@@ -583,6 +585,11 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
                 args + bytes_field(2, text_field(1, result.text)),
                 status=7 if result.is_error else 3,
                 call=call_bytes(call),
+                # Supply Native's separate error channel as well as the generic result.
+                # Current descriptor: user_error_message1/model_error_message9.
+                error=(text_field(1, result.text) + text_field(9, result.text))
+                if result.is_error
+                else None,
             )
             losses["antigravity.omitted_images"] += len(result.images)
             if event.role is None:
