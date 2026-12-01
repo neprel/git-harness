@@ -545,3 +545,27 @@ resumednormalclose; Claudeordinaryonboardingtimeout; Channels explicitOpenSSLloo
 missinginparentprivatePATH; Piquit echo observation; Agywatcher overallboundary.
 Only OpenSSL prerequisite lookup has a demonstrated small fixture correction;
 others remain qualified observations. No product/budget relaxation or hostedclosure.
+
+
+### Independent actual targeted diagnostic assessment — reviewer/1
+
+Qualified7nodes/2localOpenCodePASS/5FAIL/0error-skip verified against exactselection/
+e7provenance/perclientexports/aggregate/sourceframes. Whole diagnosticFAIL kept.
+[Assessment and input hashes](../../../../probes/TASK-018/hosted-2e/diagnostic-source.md).
+Exports/removals0/recordedabsenceTRUE; independent exactimageinventory empty.
+Codex resumed originaltimer samebirth/alive/running; Claudeonboardingtimeout;
+Channels existingOpenSSL privatePATH refusal supported by independentPython-only
+image data check; Piquit echo beforeEnter; Agyoverall actorclosed boundary.
+No furthercauses/hostedclosure inferred; duplicatefacts not extra tests. Four
+initialpositives/globalcycle preserved/notreplayed. OpenSSL narrowfix returns
+originalreviewer; furtherfiniteexecution coordinated by manager. ReviewerNative0.
+
+### Five remaining failures: minimal correction and source observation preflight
+
+[Exact source/proposed5node4container scope](../../../../probes/TASK-018/hosted-2e/remaining-source.md).
+ConcreteChannelsOSOpenSSLlookupfixedinsideprivatePATHcontext, actualoldFAIL/new
+certificatePASS/restoredPATH, Native0. Remaining4onlyboundedowner/proof/Corewarning/
+actualvisibleUI/watcherdelivery-count observations; originalassertions/keys/model
+quotas/deadlines unchanged, no guessedruntimefix.171controls/Ruffformat299, full
+3390PASS/85.097truebranch/report0. No newNative/push; originalreview/imagepreflight
+before5stillfailednodes; all6positive nodes/OC/globalcycleexcluded fromdiagnosis.

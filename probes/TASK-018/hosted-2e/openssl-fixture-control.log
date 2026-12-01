@@ -1,0 +1,12 @@
+[
+  {
+    "source": "old",
+    "result": "expected missing tool",
+    "native_invocations": 0
+  },
+  {
+    "source": "corrected",
+    "result": "certificates generated, private PATH restored",
+    "native_invocations": 0
+  }
+]

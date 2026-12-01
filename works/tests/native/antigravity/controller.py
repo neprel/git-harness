@@ -536,6 +536,8 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                             "200ms",
                             "--max-wait",
                             "1s",
+                            "--log-file",
+                            str(root / "watcher.log"),
                             "--background",
                             "--target",
                             str(target.path),
@@ -702,6 +704,46 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             )
         finally:
             provider.release_first.set()
+            if actor is not None and not checkpoint_only:
+                observed = {
+                    "provider_main": provider.main,
+                    "provider_aux": provider.aux,
+                    "watcher_started": watch is not None,
+                    "timer_started": timer is not None,
+                    "deadline_exhausted": time.monotonic() >= deadline,
+                    "native_exited": actor.view.status is not None,
+                }
+                last_probe = locals().get("state")
+                available = getattr(last_probe, "available", None)
+                phase = getattr(getattr(last_probe, "status", None), "value", None)
+                observed.update(
+                    native_available=available is True,
+                    native_unknown=available is None,
+                    native_idle=phase == "idle",
+                    native_busy=phase == "busy",
+                )
+                with suppress(Exception):
+                    rows = workers(actor)
+                    observed["worker_records"] = len(rows)
+                    observed["worker_running"] = sum(row["status"] == "running" for row in rows)
+                log = root / "watcher.log"
+                if log.is_file() and log.stat().st_size <= 65536:
+                    lines = log.read_text(errors="replace").splitlines()
+                    for status in (
+                        "accepted",
+                        "deferred",
+                        "uncertain",
+                        "unavailable",
+                        "unsupported",
+                    ):
+                        observed["watcher_send_" + status] = sum(
+                            line.startswith("send: " + status + " via ") for line in lines
+                        )
+                    observed["watcher_batches"] = sum(line.startswith("batch: ") for line in lines)
+                    observed["watcher_errors"] = sum(
+                        line.startswith("git-harness:") for line in lines
+                    )
+                report["failure_observation"] = observed
             if actor is not None:
                 (root / "evidence/last-screen.txt").write_text(getattr(actor, "last_frame", ""))
                 native_logs = Path(environment["HOME"]) / ".gemini/antigravity-cli/log"

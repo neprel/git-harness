@@ -413,6 +413,18 @@ class Scenario:
         while time.monotonic() < end:
             row = self.screen()
             compact = "".join(row["text"].split())
+            self.state["failure_observation"] = {
+                "theme_visible": "Choosethetextstyle" in compact,
+                "key_confirmation_visible": "DoyouwanttousethisAPIkey?" in compact,
+                "security_visible": "Securitynotes:" in compact,
+                "trust_visible": "Accessingworkspace:" in compact,
+                "shortcuts_visible": "?forshortcuts" in compact,
+                "theme_action_sent": "theme" in done,
+                "key_action_sent": "key" in done,
+                "trust_action_sent": "trust" in done,
+                "pane_dead": row["fields"][1] == "1",
+                "visible_characters": len(row["text"]),
+            }
             if "Choosethetextstyle" in compact and "theme" not in done:
                 self.keys("normal-theme", "Enter")
                 done.add("theme")

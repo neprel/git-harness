@@ -23,6 +23,7 @@ def test_failure_export_keeps_only_source_locations_and_scalar_process_facts(tmp
             "provider_body": secret,
             "controller": {
                 "error": f"AssertionError({secret})",
+                "failure_observation": {"worker_started": True, "private": secret},
                 "traceback": (
                     f'File "/private/{secret}/controller.py", line 386, in finish\n{secret}'
                 ),
@@ -40,6 +41,7 @@ def test_failure_export_keeps_only_source_locations_and_scalar_process_facts(tmp
     encoded = (output.parent / "native-failure.json").read_text()
     assert len(encoded.encode()) <= 2048 and secret not in encoded
     assert json.loads(encoded) == facts
+    assert facts["observation"] == {"worker_started": True}
     assert facts["frames"] == [{"file": "controller.py", "line": 386, "function": "finish"}]
     assert facts["closing_worker"] == {
         "pid": 71,

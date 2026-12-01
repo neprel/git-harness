@@ -86,9 +86,13 @@ def exercise(request, monkeypatch, output, root):
         channel_fixture.scope(root)
         tls = root / "tls"
         tls.mkdir(mode=0o700)
-        ca, cert, key = certificates(
-            tls, hostnames=(channel_fixture.HOST, channel_fixture.AUTH_HOST)
-        )
+        # The portable parent fixture deliberately exposes only its private bin.
+        # This private Linux capsule uses the already installed OS test tool.
+        with monkeypatch.context() as tools:
+            tools.setenv("PATH", "/usr/bin:/bin")
+            ca, cert, key = certificates(
+                tls, hostnames=(channel_fixture.HOST, channel_fixture.AUTH_HOST)
+            )
         environment = workspace.environment
         environment.update(
             PATH=str(Path(sys.executable).parent) + ":/usr/local/bin:/usr/bin:/bin",

@@ -58,6 +58,16 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
     }
     if worker.get("status") in {"running", "sleeping", "zombie", "dead", "stopped"}:
         facts["closing_worker"]["status"] = worker["status"]
+    observation = state.get("failure_observation", {})
+    facts["observation"] = {
+        key: value
+        for key, value in observation.items()
+        if re.fullmatch(r"[a-z_]{1,48}", key) and (isinstance(value, (int, bool)) or value is None)
+    }
+    provider = state.get("provider", {})
+    for key in ("main", "aux"):
+        if isinstance(provider.get(key), int):
+            facts["observation"]["provider_" + key + "_after_cleanup"] = provider[key]
     encoded = json.dumps(facts, separators=(",", ":"))
     assert len(encoded.encode()) <= 2048
     (output.parent / "native-failure.json").write_text(encoded + "\n")

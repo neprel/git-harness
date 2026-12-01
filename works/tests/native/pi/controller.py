@@ -199,6 +199,34 @@ class View:
             )
         except Exception:
             self.record["input_uncertain"] = True
+            # Reuse the existing output-only renderer only on this failure;
+            # Native remains in its own PTY and receives no additional input.
+            sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+            from tests.native.claude.channel_controller import Renderer
+
+            renderer = None
+            try:
+                renderer = Renderer(env)
+                renderer.feed(bytes(self.output))
+                previous_frame = renderer.capture()
+                visible = renderer.capture()
+                x, y = renderer.cursor()
+                report["failure_observation"] = {
+                    "frame_stable": visible == previous_frame,
+                    "quit_visible": "/quit" in visible,
+                    "reload_visible": "/reload" in visible,
+                    "trust_visible": "Trust project folder?" in visible,
+                    "reload_notice_visible": "Reloading" in visible,
+                    "cursor_column": x,
+                    "cursor_row": y,
+                    "visible_characters": len(visible),
+                }
+            except Exception:
+                report["failure_observation"] = {"renderer_failed": True}
+            finally:
+                if renderer is not None:
+                    with suppress(Exception):
+                        renderer.close()
             raise
         os.write(self.master, b"\r")
         report["actions"].append({"native-command": text, "view": self.name})

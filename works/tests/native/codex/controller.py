@@ -23,6 +23,7 @@ import psutil
 import git_harness
 from git_harness.activation import Budget
 from git_harness.delivery import DeliveryStatus
+from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import (
     Activity,
@@ -395,6 +396,45 @@ class View:
             except psutil.Error:
                 pass
             report["closing_worker"] = worker
+            from git_harness.processes import _load, _proof_path
+
+            observed = {
+                "core_exit": self.state["exit"],
+                "helper_pid": self.proof["child"]["pid"],
+                "native_owner_pid": self.owner.process.pid,
+                "worker_label_matches_view": self.state["timer"]["agent_id"] == self.owner.agent_id,
+                "owner_stop_warning": b"Codex original-owner worker stop failed" in self.transcript,
+                "final_sync_warning": b"Codex final history sync failed" in self.transcript,
+                "shutdown_uncertain_warning": b"Codex shutdown is uncertain" in self.transcript,
+            }
+            rows = read_workers(self.target, "timers")
+            selected = [row for row in rows if row.get("id") == self.state["timer"]["id"]]
+            observed["worker_record_present"] = bool(selected)
+            observed["worker_record_running"] = any(
+                row.get("status") == "running" for row in selected
+            )
+            try:
+                proof = _load(_proof_path(self.target, self.state["timer"]["id"]))
+                observed.update(
+                    worker_proof_present=True,
+                    worker_proof_closed=proof.get("state") == "closed",
+                    worker_proof_running=proof.get("state") == "running",
+                    worker_owner_matches_view=proof.get("owner") == asdict(self.owner),
+                )
+            except (OSError, GitHarnessError):
+                observed["worker_proof_present"] = False
+            # Observe only after the original failed snapshot, within the same
+            # close deadline. The original assertion below still fails.
+            started = time.monotonic()
+            try:
+                process = psutil.Process(self.timer.pid)
+                if process.create_time() == self.timer.created_at:
+                    process.wait(timeout=max(0, limit - time.monotonic()))
+            except psutil.Error:
+                pass
+            observed["worker_ended_within_close_budget"] = process_alive(self.timer) is False
+            observed["post_failure_wait_milliseconds"] = int((time.monotonic() - started) * 1000)
+            report["failure_observation"] = observed
         assert timer_alive is False
         assert not Path(self.native.endpoints["socket"]).is_symlink()
         assert not self.endpoint.physical.exists()
