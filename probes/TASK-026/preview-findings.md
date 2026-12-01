@@ -84,3 +84,23 @@ unimplementedcapability; literaluncertainty status/message can be aligned throug
 minimaladapter handling if required, without parser. No productionalgorithm/
 Native/QA/package/cap promotion acceptance here. Detailedruling is in existing
 remaining-acceptance.md; Native0/no product-peer-owner edits byreviewer.
+
+## Scope ruling and production withdrawal
+
+Manager55ab promotionhold and reviewer d03ee2e7 establish FEATURE005R5 explicitly
+allows uncertainty when cold reading would require nativechanges; successfulcold
+WALpreview is not a mandatory acceptance criterion. FEATURE001 print does not
+write/launch has no approved ephemeralDISKcopy exception. PriorUnsupported4 is
+truthful and safe for the unimplementedcapability. CustomWALparser is an optional
+enhancement, not demonstratedtechnicalnecessity for this task. No ownerquestion
+or new approvalprocess is needed merely to retain the conformingrefusal.
+
+The executor therefore reversed ONLY the five owned production/test changes from
+dd81106b, preserving thatcommit, originalprobes and exact
+preview-optional-product.patch. Verified current allworks byte-equivalent to
+accepted08abfee7 via gitdiff; owner/peer changes untouched. No Native/fullQA/new
+package/capability promotion of the parser occurred. This report's earlier test/
+algorithm details describe the retainedhistorical investigation, not current
+production or algorithmacceptance. Any future optionalenhancement is separate
+from finishing mandatoryTASK026. Continue independent approval/identity/trigger/
+fallback/reusableacceptance work.

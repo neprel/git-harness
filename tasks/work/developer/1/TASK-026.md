@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT optional WAL production work withdrawn; approved baseline restored — developer/1
+
+[Scope](../../../../probes/TASK-026/preview-findings.md):55ab/d03ee2e7 confirms existingUnsupported4 conforms;
+successfulcoldWALpreview/parser is optional, notmandatory. ReversedONLYfiveowned
+dd811production/testchanges; commit/probe/exactpatch preserved. Allworks exact08ab
+acceptedbaseline; no Native/newpkg/caps promotion, no owner/peer files touched.
+Continue independentapproval/fallback/identity/triggers/reusablesuite; imageand
+compatible-summary components remainaccepted, directEndownerdecision held.
+
 ## CURRENT strict WAL preview source implemented, original review next — developer/1
 
 [Source](../../../../probes/TASK-026/preview-findings.md): privatein-memory committedWALoverlay +boundedstable

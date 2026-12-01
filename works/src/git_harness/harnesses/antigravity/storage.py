@@ -9,8 +9,8 @@ from pathlib import Path
 
 from ...activation import Budget
 from ...history import HistoryConflict
-from ..base import MissingHistory, ReadHistoryResult
-from . import preview, read_context, runtime
+from ..base import Capability, MissingHistory, ReadHistoryResult, Unsupported
+from . import read_context, runtime
 from .history import MAX_DATABASE, decode
 
 
@@ -20,6 +20,10 @@ def read(request):
         runtime.context(request.session)
     imported = read_context.origin(request.session)
     origin = {"home": str(read_context.home(request.session))}
+    if request.dry_run:
+        return Unsupported(
+            Capability.READ_HISTORY, "Antigravity strict WAL preview is not verified"
+        )
     budget = Budget(request.timeout)
     path = (
         Path(origin["home"])
@@ -45,27 +49,22 @@ def read(request):
         info = os.fstat(fd)
         if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_DATABASE:
             raise HistoryConflict("Antigravity history file is invalid")
-        if request.dry_run:
-            raw = preview.read(path, budget)
-        else:
-            with (
-                closing(
-                    sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.1)
-                ) as source,
-                closing(sqlite3.connect(":memory:")) as backup,
-            ):
-                source.execute("PRAGMA trusted_schema=OFF")
-                source.execute("PRAGMA query_only=ON")
-                source.set_progress_handler(lambda: budget.remaining() <= 0, 1000)
-                page_size = source.execute("PRAGMA page_size").fetchone()[0]
+        with (
+            closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.1)) as source,
+            closing(sqlite3.connect(":memory:")) as backup,
+        ):
+            source.execute("PRAGMA trusted_schema=OFF")
+            source.execute("PRAGMA query_only=ON")
+            source.set_progress_handler(lambda: budget.remaining() <= 0, 1000)
+            page_size = source.execute("PRAGMA page_size").fetchone()[0]
 
-                def progress(status, remaining, total):
-                    budget.remaining()
-                    if total * page_size > MAX_DATABASE:
-                        raise HistoryConflict("Antigravity history backup exceeds limit")
+            def progress(status, remaining, total):
+                budget.remaining()
+                if total * page_size > MAX_DATABASE:
+                    raise HistoryConflict("Antigravity history backup exceeds limit")
 
-                source.backup(backup, pages=32, progress=progress, sleep=0.01)
-                raw = backup.serialize()
+            source.backup(backup, pages=32, progress=progress, sleep=0.01)
+            raw = backup.serialize()
         after = path.stat()
         if (after.st_dev, after.st_ino) != (info.st_dev, info.st_ino):
             raise HistoryConflict("Antigravity history file was replaced")
