@@ -135,3 +135,44 @@ interleaved with simultaneousdata-only provenance commands; own4removals had
 passed, identity of inventorydifference was not retained. Initialfailure log
 preserved. Serial repeat records before4/after4/restoredtrue, no othercontainer
 changes, Native0. Runtime/driver/selection source unchanged by this control.
+
+## Independent actual f49 remaining evidence assessment — reviewer/1
+
+Qualified actual evidence: five selected tests/fiveFAIL/zeroPASS/errors/skips in
+four private f49 containers. Exact selection, image, per-client exports, aggregate
+and parsed driver log agree; all start/inner/pytest exits1, exports/removals0 and
+recorded absence true. Independent inventory finds no remaining exact f49-image
+container. Duplicate facts are identical symlink aliases, not extra testcases.
+Input hashes and counts: [review record](review-remaining-actual.json).
+All six prior positives/global cycle remain outside selection; no reviewer replay.
+
+Source locations checked against reviewed ef7 source:
+- Codex758->438 is imported.finish, distinct from earlier resumed/first closes.
+  Original same-birth worker alive sample remains FAIL. Core0, no captured stop/
+  final-sync/uncertain warning, record/proof absent and exact worker ended54ms
+  later within existing close limit are bounded positive observations. They do
+  not retroactively pass this snapshot or establish Core stop-return internals.
+  Any proposed bounded observation change still requires source review.
+- Claude ordinary455 retains onboarding timeout after theme/key/trust actions;
+  known prompt/footer flags false, pane alive and494characters do not establish
+  arbitrary UI state or actual empty composer. No new key/bypass/budget warranted.
+- Channels controller_exit0 followed by channel_trace43 StopIteration is the
+  trace matcher looking for parent wait4 of exact hook PID with zero status.
+  This moves beyond prior OpenSSL lookup failure but is not full lifecycle-order
+  acceptance. Split-syscall matching remains a hypothesis until concrete trace
+  form/meaningful Python control verifies it; retain PID/status/order assertions.
+- Pi primary frames364->294->288->session197 show post-reload native_session
+  refusing registration change during coherent context read. Output-only renderer
+  facts occur during failure cleanup and do not make quit the primary failure.
+  Original mixed-descriptor refusal remains required; no broad retry authorized.
+- Agy watcher611: Main4/Aux1 unchanged after cleanup, one batch/one accepted send,
+  no counted defer/uncertain/unavailable/unsupported/errors, one running worker,
+  Native available/idle/alive, timer not started and overall deadline exhausted.
+  Source gate still needs both exact WATCH_REPLY readback and fresh completed
+  Stop/idle; these facts do not distinguish which predicate remains unmet.
+
+Actual diagnostic remains FAIL. Preserve strict lifecycle/owner/history/readback
+requirements, all original observations and previous positives. No runtime cause,
+hosted closure, budget increase or future source correction accepted by this
+assessment. Reviewer Native/model/push/publication/account0. Task review appended
+alongside peer evidence without staging that dirty peer task/evidence.

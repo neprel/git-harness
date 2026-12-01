@@ -1,0 +1,18 @@
+{
+  "tests": 5,
+  "passed": 0,
+  "failures": 5,
+  "errors": 0,
+  "skipped": 0,
+  "containers": 4,
+  "no_remaining_exact_image_containers": true,
+  "native_replays_by_reviewer": 0,
+  "sha256": {
+    "remaining-diagnostic-results.json": "9b45c21dec5fe48ca5459db11be83080ef3e67acc7ee8dd0bb4228e0c8b3b8f8",
+    "remaining-diagnostic-driver.log": "9b45c21dec5fe48ca5459db11be83080ef3e67acc7ee8dd0bb4228e0c8b3b8f8",
+    "remaining-diagnostic-codex.json": "341458c5afd11905707764685f4c0b164401510f2c0dad8cd2dccfda2fcba12e",
+    "remaining-diagnostic-claude.json": "4bfdbd38b8eee890e4749d1ca63d7d5334db0a0aebee3cd16b8c9753029794d4",
+    "remaining-diagnostic-pi.json": "47408573ec940b4c0f65d4a31ebc4ec7325b800b4958dcc50ecad044ce257398",
+    "remaining-diagnostic-antigravity.json": "0083a4d29117e93237fcb63c0d284255d700657c6c7247a02509a41f62d998f1"
+  }
+}
