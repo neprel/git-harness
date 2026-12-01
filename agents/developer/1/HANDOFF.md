@@ -1,3 +1,18 @@
+# CURRENT TASK-018 final fixture source/image ready; original alignment pending
+
+Source ac3d7782 restores original nonidle no-Stop-read short circuit after b50
+fixture corrections. Original b50 preflight c6e80362; final alignment requested.
+Offline source-only image9d84ad8f30a1412363ff5f2cea4788f6d2dab3e7399b6f429bb11d86dc2b5701
+verified391works/111runtime/wheel237d/fivepins/Node/Piaddon/ARM, Native0; localuv0.9
+qualified diagnostic only. Focused42PASS; exact5collectonly/innerprogramcompile.
+Previousfull3401/85.097 predates observer alignment; original failures preserved.
+Next finite run_fixture_corrections.py selects5unresolvednodes4privatecontainers
+120/360/180/90 excludingall6positive/globalcycle, no retry. Need original narrow
+source/imagePASS and native manager coordination before Native; no push yet.
+Finalactualhostedgates/manualbuildonly stillrequired,018OPEN/016waits. Preserve
+ownerAGENTS/LICENSE+peerfiles, commit--onlyexactownedpaths. No newagents/threads/
+tags/publish/accounts. Current native thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
+
 # CURRENT TASK-018 f49 remaining5 diagnostic done:5FAIL, no retry
 
 One authorized5nodes4privatecontainers on7a0b source/imagef49 completed0PASS5FAIL,
