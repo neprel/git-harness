@@ -18,7 +18,9 @@ wrapper/additional process or generated Stop change. Exports bounded known JSON
 facts plus existing fixed skip/added counters; raw stderr stays private.84owning
 integration/checkpoint/protocol checks pass1.83s incl stage failures, expired Budget,
 no private exception text and exact delegation. Wheel/sdist exact111 verified in
-status-diagnostic-package.json. Original source review precedes same minimal4Main
+status-diagnostic-package.json. Full portable3179PASS97.71s/89.83% coverage,13native
+deselected/51existing warnings (status-diagnostic-portable.log). Original source
+review precedes same minimal4Main
 regular+nested case; no unchanged triggers/import/busy replay or extra setup loop.
 No cause/budget increase/product fix, wholeTASK026 or capability acceptance claimed.
 
