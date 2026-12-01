@@ -321,3 +321,17 @@ Ruffformat299PASS/227focusedPASS. No runtime/exclusion/floor/gate/native/package
 change. [Exact trace and aggregate proof](../../../../probes/TASK-018/branch-controls/findings.md).
 Return original reviewer for source/contracts +actualbranchreport assessment
 before next source push; currentcanonical282521 upload remains in progress.
+
+
+### Independent meaningful branch-controls component accepted — reviewer/1
+
+Qualifiedb6195de1 ACCEPTED: independent3375PASS104.94s/17Nativedeselected/0skip;
+truebranches4551/5348=85.09723261032161%, unchangedreport_ci exit0. Combined90.52
+isdistinct; denominator5348/excluded47/config/floor/runtimeunchanged.
+[Contract review and reports](../../../../probes/TASK-018/branch-controls/findings.md).
+Publicorigin/refusal/noinput/actualUDSboundedRPC/Unicodeecho/nativepreservation
+controls meaningful, no newNative/auth/feature requirement. Prior01589.85 was
+combined: independentbaseline4490/5348=83.9566truebranches qualified, not reclassified
+asoldbranchgatepass. Fourchangedfiles RuffformatPASS. No package/Native rerun
+needed for testonlydelta; hosted/Linux truebranchresults and whole018gates OPEN.
+ReviewerNative/model/hosted/push/publish/tag/account0; commit--only exactpaths.

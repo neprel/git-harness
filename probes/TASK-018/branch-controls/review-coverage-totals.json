@@ -1,0 +1,36 @@
+{
+  "source": "b6195de1bf73f061c1eba0ddcf6df7e15232785b",
+  "runtime_unchanged": true,
+  "threshold_unchanged": 85,
+  "baseline": {
+    "covered_branches": 4490,
+    "num_branches": 5348,
+    "true_branch_percent": 83.95661929693344,
+    "combined_percent": 89.85223703856254,
+    "excluded_lines": 47
+  },
+  "current": {
+    "covered_lines": 13030,
+    "num_statements": 14075,
+    "percent_covered": 90.51639808474489,
+    "percent_covered_display": "91",
+    "missing_lines": 1045,
+    "excluded_lines": 47,
+    "percent_statements_covered": 92.57548845470693,
+    "percent_statements_covered_display": "93",
+    "num_branches": 5348,
+    "num_partial_branches": 721,
+    "covered_branches": 4551,
+    "missing_branches": 797,
+    "percent_branches_covered": 85.09723261032161,
+    "percent_branches_covered_display": "85",
+    "true_branch_percent": 85.09723261032161
+  },
+  "per_file_branch_totals_match": true,
+  "report_gate_exit": 0,
+  "tests": 3375,
+  "seconds": 104.94,
+  "native_deselected": 17,
+  "warnings": 51,
+  "reviewer_native_executions": 0
+}

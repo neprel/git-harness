@@ -61,3 +61,52 @@ Reproduce from works with the exact command above, then existing
 --coverage /tmp/task018-branch-full.json --output /tmp/task018-branch-report.json`.
 Report gate exits nonzero if true branch coverage is below85. Independent original
 review must verify actual branch report, not pytest's combined percentage alone.
+
+## Independent contract/true-branch review — reviewer/1
+
+ACCEPT qualified test componentb6195de1bf73f061c1eba0ddcf6df7e15232785b.
+Independent exact snapshot /tmp/task018-review-branches-b6195de1/works:
+3375PASS104.94s/17Native deliberately deselected/51existingwarnings, JUnit0fail/
+0error/0skip. Four changed files Ruff/formatPASS. Reproduction: from works/,
+`uv run --locked pytest --junitxml=/tmp/task018-review-branch-full.xml
+--cov-report=json:/tmp/task018-review-branch-full.json`, then unchanged
+`uv run --locked python scripts/report_ci.py --junit /tmp/task018-review-branch-full.xml
+--coverage /tmp/task018-review-branch-full.json --output /tmp/task018-review-branch-report.json`.
+[Independent full log](review-portable.log), [report](review-report.json),
+[aggregate totals/baseline](review-coverage-totals.json).
+
+Independently summed every covered/total branch and excluded line from per-file
+summaries and matched totals. Actual4551/5348=85.09723261032161% branches; unchanged
+report gate returns0. Combined90.51639808474489% is a different metric. Branch
+denominator5348 and excluded lines47 unchanged; no coverage append/source/config/
+threshold/report/workflow delta. Fresh run resets coverage and includes all product
+modules; not an incremental coverage merge. No arbitrary floor/exclusion waiver.
+
+Baseline independently reread from exact accepted TASK-015 snapshot's full-suite
+coverage database:4490/5348=83.95661929693344% true branches, combined89.85223703856254%.
+Earlier 89.85% review summaries are combined coverage only and must not be cited
+as a passing true-branch CI gate. This closes the existing TASK-018 branch-floor
+gap; it does not retroactively turn the earlier metric into true branch coverage
+or change prior local integration proof/acceptance history. Manager notified.
+
+Source tests are linked to existing contracts: public Agy operations refuse
+unsupported platform/incoherent source without input or status repair; exact
+callback target/ancestry/current owner and preview activity changes retain refusal;
+ownerless import cannot borrow another selected target. Modeled process facts
+remain explicitly synthetic, no actual Native enrollment claim.
+
+Real private UDS exercises malformed/bounded handshakes/frames/notifications,
+metadata identity and client closure; legal pong stays read-only, expired shared
+budget stops subsequent requests and large Unicode uses extended frames with one
+matching queue echo. Read-only malformed-stream cases alone do not prove all queue
+uncertainty paths; existing queue controls remain. Claude actual temporary native
+codec/registry operations refuse invalid HOME/invalid bounded inventory and preserve
+unrelated session bytes while creating only a new candidate. No new authentication
+architecture, feature or Native behavior requirement is introduced.
+
+No blocking component finding. Runtime/dependencies/coverage configuration unchanged,
+so no package rebuild or Native replay is required solely for this test-only delta.
+Local macOS true-branch pass is not hosted/Linux coverage proof; current canonical
+CI, all-five provisioning/mappings/shared native job and release gates remain
+TASK-018 work. Reviewer Native/model/hosted/push/tag/publish/account actions0;
+owner AGENTS/LICENSE and peer source preserved.
