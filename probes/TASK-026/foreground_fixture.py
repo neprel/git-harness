@@ -244,8 +244,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def fixture():
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+def fixture(handler=Handler):
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     server.main, server.discovery, server.requests, server.rejected = 0, 0, [], []
     server.auxiliary, server.fixed_auxiliary = 0, []
     server.first_main_blocked = threading.Event()

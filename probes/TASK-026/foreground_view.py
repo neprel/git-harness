@@ -7,7 +7,7 @@ import psutil
 
 
 class ForegroundView:
-    def __init__(self, argv, environment, cwd, client):
+    def __init__(self, argv, environment, cwd, client, *, native_cwd=None):
         from tests.native.claude.channel_controller import View
 
         self.client = View(argv, environment, cwd)
@@ -26,7 +26,7 @@ class ForegroundView:
                 if candidates:
                     native = candidates[0]
                     self.pid, self.birth = native.pid, native.create_time()
-                    assert native.cwd() == str(cwd)
+                    assert native.cwd() == str(native_cwd if native_cwd is not None else cwd)
                     assert self.pid != self.client.pid
                     self.facts = {
                         "native_pid": self.pid,

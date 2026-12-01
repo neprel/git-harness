@@ -31,3 +31,28 @@ def test_public_cli_pid_is_not_mistaken_for_native_child(tmp_path):
             raise AssertionError("owned child output did not reach public terminal")
     finally:
         assert view.close()
+
+
+def test_saved_native_origin_differs_from_public_caller_cwd(tmp_path):
+    python = str(Path(sys.executable).resolve())
+    caller, origin = tmp_path / "caller", tmp_path / "origin"
+    caller.mkdir()
+    origin.mkdir()
+    code = (
+        "import subprocess,sys;"
+        "p=subprocess.Popen([sys.executable,'-u','-c',"
+        "\"import time;print('TASK026_RESTORED_ORIGIN',flush=True);time.sleep(30)\"],"
+        "cwd=sys.argv[1]);p.wait()"
+    )
+    view = ForegroundView(
+        [python, "-u", "-c", code, str(origin)],
+        {"HOME": str(tmp_path), "PATH": "/usr/bin:/bin", "TERM": "xterm-256color"},
+        caller,
+        python,
+        native_cwd=origin,
+    )
+    try:
+        assert view.facts["native_cwd"] == str(origin)
+        assert view.facts["native_pid"] != view.facts["public_cli_pid"]
+    finally:
+        assert view.close()
