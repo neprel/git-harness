@@ -72,7 +72,7 @@ def current_runtime():
         for p in sorted(package.parent.rglob("*"))
         if p.suffix in {".py", ".ts"}
     }
-    assert len(files) == 109
+    assert len(files) == 111
     return {"package": str(package), "files": files}
 
 

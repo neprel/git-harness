@@ -2,6 +2,11 @@
 
 ## CURRENT reusable current-runtime suite prepared — developer/1
 
+Original reviewa3c31931 found8ignored pytest-cache manifest inputs; excluded.
+All358remaining inputs reconstruct from Git. Fullportable3151pass/1fail89.85%
+identified stale Pi suite109-file assertion; updated to current111 only,34focused
+Pi controls pass. Previous preflight and fullportable failure preserved.
+
 Pre-Native fixture correction: canonical receiving prefix now binds actual
 HistoryHarness readback (its created records replace fixture provenance/IDs).
 New366-input25e978b7/Linux Native0 preparation-r1 passes13/installed111/imports;
