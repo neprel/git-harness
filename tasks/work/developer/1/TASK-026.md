@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT public watcher/timer actual-trigger preparation — developer/1
+
+[Readiness](../../../../probes/TASK-026/trigger-native-preparation.md): fresh625-inputeb370386, nine narrow controls passMac/Linux,
+actualisolatedloader/installed110/configureonly/native0/removed. OneexistingNative
+actualcreated-watcher thenintervaltimer notifications/Unicode/context/sameSID/
+completedreplies/newStops/exactpublicworkerstop/directNativeexit prepared. No common
+worker/transport edits ormatrix replay; acceptedproduct521f/wheel3f8d unchanged.
+Routine9b39973a executionnext; no actualtriggerclaim/directEnddecisionwaiver.
+
 ## CURRENT actual installed positive fallback and draft/modal refusal — developer/1
 
 [Result](../../../../probes/TASK-026/fallback-native-results.md):3ea1/0ba5 actualNative66/SID774a1f0f callbackCoretmuxbinding;
