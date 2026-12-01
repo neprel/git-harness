@@ -12,10 +12,14 @@ sender/route). Optional cold-WAL parser was withdrawn1027a83b and independently
 verifiededaddf6d; successful cold preview is NOT mandatory. All works remain
 accepted08abfee7 baseline before current fallback implementation.
 
-Minimal owning fallback source521f213a is independently accepteda59f1016;
-shared transport/discovery stays unchanged. Remaining fallback proof is narrowly
-installed CLI positive paste + separate Enter and new attestor draft/modal
-refusal. Do not repeat common transport matrix or add optional blockers. Actual server-only
+Minimal owning fallback source521f213a is independently accepteda59f1016.
+Actual positive installed CLI fallback/draft-modal proofd8203629 is independently
+accepted95e8c958; shared transport unchanged. Qualified single-line captured
+Native UI proof, not all optional UI variants; no common matrix replay needed.
+Actual watcher/timer trigger560af08f succeeded in same ordinary Native session,
+including exact notifications/fresh Stops/exact worker stops/normal Native0;
+original reviewer assessing evidence. Developer continues remaining identity
+behavior; no new trigger/transport framework or optional acceptance blockers. Actual server-only
 case observes functional UI/registration with no client token, definite native
 no-send/no RPC and verified shared foreground-pane discovery. Idle status alone
 cannot attest terminal safety: actual draft and approval modal may also report
