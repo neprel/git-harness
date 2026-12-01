@@ -74,3 +74,31 @@ covers summaries together with linked errored tools and both with/without images
 source review and full installed QA/build precede any fresh actualNative summary
 context/newturn/prefix case; no implementation or runtime support claim from an
 old-upstream omission or descriptor alone.
+
+
+## Independent compatible-summary source acceptance — reviewer/1, 2026-12-01
+
+08abfee7 source component accepted narrowly. Exact isolatedsnapshot/all358tracked
+works bytes independently match committedsource.124focusedPASS1.12s/Ruffformat270
+PASS/full3110portable12Native deselected89.90%107.02s PASS. Pinned compaction
+schema and consumer JSON proofs independently reproduce EXACTLY as data only.
+Independently disassembled NextCheckpointIndex: reverse scan type23/status3,
+no completedcheckpoint returns0; selected lastordinal+1 convention confirmed.
+
+Reviewed completed publicsummary5 mapping, ordered provenance/emptytext handling,
+unknown/private field omission counters, missing/failed summary omission, malformed
+singular/wire/UTF8 refusal, stable append/rewind/prefixv6 rejection, pendingtool
+completepair closure, nativewriter localordinal/boundary+role normalization and
+original row preservation. No guessed includedindices/privatecontext/rawprefix
+replacement, source model state or added bootstrap userturn. Existing Core import/
+recovery/readback/reuse checks include summary with linkederrors/images, maintaining
+canonical bytes and explicitlosses. Owningcodec/commoninterfaces remain scoped.
+
+[Independent record](review-compaction-source.json),
+[full log](review-compaction-source-full-macos.log). Actual receiving Native
+summary selection/context/newturn/prefix/compatibility remains UNVERIFIED. Static
+consumer support and localroundtrip do not prove resolvePrefix chooses this new
+candidate's summary or that normalization preserves receiving behavior. FullQA/
+installedpackage and finite actualNative proof remain separately reviewable;
+no compaction runtime/fullTASK026/capability/route acceptance. ReviewerNative0/
+product-owner-peer files untouched; all earlier qualifications/failures preserved.
