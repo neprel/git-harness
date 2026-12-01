@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT direct Native worker final checkpoint observed — developer/1
+
+[Result](../../../../probes/TASK-026/worker-exit-bound-results.md): ONE40224920/4c8e2337 sameae39af68+4e3 exit0/nonforced.
+DirectNative/no foregroundhelper/normalexit; canonical2+Native4+2runningonehour
+workers beforeexit => bothoriginalPIDbirthended/records0/automaticcanonical4+
+exactprefix/descriptorunchanged BEFOREmanualsyncstop. Lateroffline/noop/gc0.
+9raw194429audit/export0/removeabsence13.582793s; controllerfacts/rawDBabsent
+qualified. Originalactualreview next; no-workerEnd/resume/successor/nontext/full026
+open. Priorbd1+7edd FAILs retained; tools adaptation next.
+
 ## CURRENT positive directexec barrier case ready — developer/1
 
 4c8e2337/533inputs/sameae39af68+4e3. Private<=3s samePIDbirth actualexe/cwdwait

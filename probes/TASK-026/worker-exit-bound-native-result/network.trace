@@ -1,0 +1,1017 @@
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=62, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+61    connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+61    connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+64    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+66    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=67, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+64    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=66, si_uid=0, si_status=0, si_utime=20 /* 0.20 s */, si_stime=1 /* 0.01 s */} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=0, si_utime=20 /* 0.20 s */, si_stime=1 /* 0.01 s */} ---
+68    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+68    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+68    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = -1 ENOENT (No such file or directory)
+68    connect(6, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = -1 ENOENT (No such file or directory)
+68    sendmsg(6, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[5]}], msg_controllen=24, msg_flags=0}, 0) = 149
+68    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=69, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+68    sendmsg(6, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+68    sendmsg(6, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+68    sendmsg(6, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=108}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 108
+72    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+72    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+72    connect(3, {sa_family=AF_UNIX, sun_path="/dev/log"}, 110) = -1 ENOENT (No such file or directory)
+70    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=72, si_uid=0, si_status=1, si_utime=0, si_stime=0} ---
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 20
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=68, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+73    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+73    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+73    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+73    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+73    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+73    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+73    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=61}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 61
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+73    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 51
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=73, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+80    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+80    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+80    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+80    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+80    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+80    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+80    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=60}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 108
+80    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=80, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    connect(8, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+74    connect(8, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+81    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+74    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+74    connect(12, {sa_family=AF_INET6, sin6_port=htons(53), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "::1", &sin6_addr), sin6_scope_id=0}, 28) = 0
+74    connect(14, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+74    connect(14, {sa_family=AF_INET6, sin6_port=htons(53), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "::1", &sin6_addr), sin6_scope_id=0}, 28) = 0
+82    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110 <unfinished ...>
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+82    <... connect resumed>)            = -1 ENOENT (No such file or directory)
+82    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+82    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+82    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+82    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+82    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+82    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=60}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 108
+82    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=82, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+77    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+83    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+83    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+83    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+83    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+83    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+83    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+83    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=60}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 108
+77    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+83    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+83    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=83, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+84    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+84    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+84    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=86, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    --- SIGPIPE {si_signo=SIGPIPE, si_code=SI_USER, si_pid=74, si_uid=0} ---
+87    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+87    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+87    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+87    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+87    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+87    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+87    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=60}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 108
+87    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+87    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=87, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+89    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+89    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+89    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+89    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+89    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+89    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+89    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=60}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 108
+89    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+89    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=89, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+78    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+90    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+90    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+78    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+90    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+90    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+90    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+90    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+90    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=60}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0 <unfinished ...>
+91    connect(35, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+70    <... sendmsg resumed>)            = 108
+91    <... connect resumed>)            = 0
+91    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+90    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+90    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=90, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+91    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+91    connect(35, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+91    connect(35, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+92    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+92    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+91    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+91    connect(35, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+92    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+92    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+92    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+92    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+92    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=2822}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 2870
+92    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=92, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+93    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+93    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+93    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+93    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+93    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+93    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+93    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=2822}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 2870
+93    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+93    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=93, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+94    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+94    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+94    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+94    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+94    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+94    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+94    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1143}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1191
+94    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+94    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=94, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+95    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+95    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+88    +++ killed by SIGKILL +++
+74    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=88, si_uid=0, si_status=SIGKILL, si_utime=12 /* 0.12 s */, si_stime=3 /* 0.03 s */} ---
+95    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+95    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+95    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+95    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+95    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1143}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1191
+95    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+95    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=95, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+97    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+97    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+97    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+97    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+97    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+97    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+97    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=61}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 61
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=79}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 127
+97    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+97    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=97, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+98    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+98    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+98    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+98    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+98    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+98    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+98    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1143}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1191
+98    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+98    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=98, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+99    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+99    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+84    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+99    connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+99    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+99    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+99    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+99    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1144}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1192
+99    sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=99, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+100   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+100   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+100   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+100   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+100   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+100   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+100   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1144}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1192
+100   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+100   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=100, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+101   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+101   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+101   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+101   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+101   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+101   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+101   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=61}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 61
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=79}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 127
+101   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+101   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=101, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+102   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+102   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+102   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+102   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+102   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+102   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+102   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1144}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1192
+102   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=102, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+103   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+103   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+103   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+103   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+103   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+103   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+103   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1143}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1191
+103   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+103   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=103, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+104   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+104   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+104   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+104   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+104   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+104   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+104   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1143}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1191
+104   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=104, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+105   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+105   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+105   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+105   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+105   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+105   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+105   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=61}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 61
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=78}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 126
+105   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+105   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=105, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+106   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+106   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+106   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+106   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+106   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+106   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+106   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1143}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1191
+106   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+106   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=106, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+96    +++ killed by SIGKILL +++
+91    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=96, si_uid=0, si_status=SIGKILL, si_utime=15 /* 0.15 s */, si_stime=2 /* 0.02 s */} ---
+108   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+108   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+108   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+108   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+108   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+108   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+108   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=432}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 480
+108   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+108   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=108, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+109   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+109   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+109   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+109   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+109   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+109   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+109   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=432}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 480
+109   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+109   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=109, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+107   +++ killed by SIGKILL +++
+91    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=107, si_uid=0, si_status=SIGKILL, si_utime=3 /* 0.03 s */, si_stime=1 /* 0.01 s */} ---
+111   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+111   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+111   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+111   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+111   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+111   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+111   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1139}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1187
+111   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+111   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=111, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+112   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+112   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+112   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+112   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+112   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+112   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+112   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1139}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1187
+112   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=112, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+113   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+113   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+113   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+113   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+113   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+113   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+113   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+113   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 44
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=113, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+114   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+114   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+114   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+114   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+114   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+114   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+114   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1139}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1187
+114   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=114, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+115   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+115   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+115   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+115   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+115   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+115   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+115   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1167}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1215
+115   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+115   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=115, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+116   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+116   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+116   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+116   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+116   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+116   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+116   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1167}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1215
+116   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+116   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=116, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+117   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+117   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+117   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+117   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+117   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+117   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+117   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+117   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 44
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=117, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+118   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+118   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+118   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+118   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+118   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+118   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+118   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1167}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1215
+118   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=118, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+81    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+81    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+110   +++ killed by SIGKILL +++
+78    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=110, si_uid=0, si_status=SIGKILL, si_utime=11 /* 0.11 s */, si_stime=2 /* 0.02 s */} ---
+120   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+120   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+120   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+120   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+120   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+120   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+120   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1138}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1186
+120   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+120   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=120, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+78    connect(37, {sa_family=AF_INET, sin_port=htons(43811), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+121   sendto(6, ""..., 166, 0, NULL, 0) = 166
+121   sendto(6, ""..., 318, 0, NULL, 0) = 318
+78    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+122   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+122   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+122   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+122   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+122   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+122   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+122   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1366}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1414
+122   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=122, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+125   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+125   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+125   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+125   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+125   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+125   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+125   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1366}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1414
+125   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+125   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=125, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+126   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+126   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+126   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+126   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+126   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+126   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+126   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1366}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1414
+126   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=126, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+127   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+127   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+127   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+127   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+127   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+127   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+127   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1366}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1414
+127   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+127   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=127, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+128   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+128   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+128   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+128   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+128   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+128   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+128   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1366}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1414
+128   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+128   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=128, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+119   +++ killed by SIGKILL +++
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=119, si_uid=0, si_status=SIGKILL, si_utime=12 /* 0.12 s */, si_stime=3 /* 0.03 s */} ---
+81    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+130   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+130   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+130   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+130   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+130   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+130   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+130   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1366}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1414
+130   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=130, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+131   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+131   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+131   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+131   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+131   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+131   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+131   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1366}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1414
+131   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+131   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=131, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=123, si_uid=0, si_status=0, si_utime=19 /* 0.19 s */, si_stime=9 /* 0.09 s */} ---
+124   connect(34, {sa_family=AF_INET, sin_port=htons(43811), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+132   sendto(6, ""..., 166, 0, NULL, 0) = 166
+132   sendto(6, ""..., 320, 0, NULL, 0) = 320
+134   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+134   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+134   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+134   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+134   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+134   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+134   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1366}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1414
+134   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+134   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=134, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+135   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+135   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+135   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+135   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+135   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+135   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+135   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1396}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1444
+135   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+135   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=135, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+136   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+136   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+136   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+136   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+136   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+136   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+136   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1396}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1444
+136   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+136   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=136, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+129   +++ killed by SIGKILL +++
+74    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=129, si_uid=0, si_status=SIGKILL, si_utime=11 /* 0.11 s */, si_stime=3 /* 0.03 s */} ---
+138   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+138   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+138   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+138   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+138   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+138   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+138   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1396}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1444
+138   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+138   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=138, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+139   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+139   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+139   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+139   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+139   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+139   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+139   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1396}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1444
+139   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=139, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+78    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=133, si_uid=0, si_status=0, si_utime=18 /* 0.18 s */, si_stime=6 /* 0.06 s */} ---
+140   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+140   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+140   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+140   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+140   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+140   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+140   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1396}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1444
+140   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=140, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+141   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+141   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+141   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+141   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+141   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+141   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+141   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+141   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+141   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=141, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+142   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+142   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+142   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+142   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+142   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+142   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+142   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+142   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+142   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+78    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=142, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+143   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+143   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+143   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+143   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+143   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+143   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+143   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+143   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=25}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 45
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=143, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+144   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+144   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+144   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+144   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+144   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+144   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+144   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+144   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+144   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=144, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+137   +++ killed by SIGKILL +++
+74    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=137, si_uid=0, si_status=SIGKILL, si_utime=12 /* 0.12 s */, si_stime=3 /* 0.03 s */} ---
+146   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+146   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+146   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+146   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+146   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+146   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+146   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+146   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+146   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=146, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+147   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+147   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+147   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+147   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+147   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+147   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+147   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+147   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+147   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=147, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+148   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+148   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+148   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+148   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+148   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+148   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+148   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+148   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=25}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 45
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=148, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+149   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+149   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+149   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+149   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+149   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+149   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+149   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+149   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+149   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=149, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+150   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+150   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+150   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+150   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+150   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+150   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+150   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+150   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+150   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=150, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+151   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+151   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+151   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+151   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+151   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+151   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+151   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+151   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=151, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+152   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+152   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+152   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+152   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+152   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+152   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+152   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+152   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=25}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 45
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=152, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+153   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+153   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+153   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+153   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+153   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+153   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+153   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+153   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+153   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=153, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+145   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=155, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+154   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+154   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+154   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+154   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+154   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+154   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+154   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+154   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+154   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=154, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+156   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+156   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+156   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+156   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+156   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+156   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+156   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+156   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=156, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+157   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+157   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+157   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+157   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+157   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+157   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+157   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+157   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=25}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 45
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=157, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+158   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+158   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+158   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+158   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+158   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+158   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+158   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+158   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+158   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=158, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+159   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+159   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+159   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+159   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+159   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+159   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+159   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+159   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=159, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+160   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+160   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+160   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+160   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+160   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+160   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+160   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+160   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=160, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+161   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+161   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+161   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+161   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+161   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+161   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+161   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+161   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=25}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 45
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=161, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+162   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+162   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+162   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+162   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+162   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+162   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+162   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1378}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1426
+162   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=162, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+75    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=145, si_uid=0, si_status=0, si_utime=34 /* 0.34 s */, si_stime=5 /* 0.05 s */} ---
+163   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+163   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+163   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+163   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+163   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+163   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+163   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1397}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1445
+163   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+163   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=163, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+164   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+164   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+164   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+164   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+164   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+164   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+164   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1397}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1445
+164   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=164, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+165   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=166, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=165, si_uid=0, si_status=0, si_utime=21 /* 0.21 s */, si_stime=4 /* 0.04 s */} ---
+167   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=168, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+167   connect(4, {sa_family=AF_INET, sin_port=htons(44601), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+167   sendto(4, ""..., 333, 0, NULL, 0) = 333
+167   connect(4, {sa_family=AF_INET, sin_port=htons(44601), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+167   sendto(4, ""..., 332, 0, NULL, 0) = 332
+167   sendto(4, ""..., 107, 0, NULL, 0) = 107
+124   connect(34, {sa_family=AF_INET, sin_port=htons(43811), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+172   sendto(7, ""..., 166, 0, NULL, 0) = 166
+172   sendto(7, ""..., 317, 0, NULL, 0) = 317
+124   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+84    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+78    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+171   +++ killed by SIGKILL +++
+84    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=171, si_uid=0, si_status=SIGKILL, si_utime=8 /* 0.08 s */, si_stime=2 /* 0.02 s */} ---
+124   connect(34, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+78    connect(36, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+124   <... connect resumed>)            = 0
+78    <... connect resumed>)            = 0
+124   connect(34, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+78    connect(36, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16 <unfinished ...>
+124   <... connect resumed>)            = 0
+78    <... connect resumed>)            = 0
+75    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=173, si_uid=0, si_status=0, si_utime=16 /* 0.16 s */, si_stime=6 /* 0.06 s */} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=167, si_uid=0, si_status=0, si_utime=95 /* 0.95 s */, si_stime=21 /* 0.21 s */} ---
+175   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+175   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+175   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+175   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+175   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+175   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+175   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+175   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=25}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 45
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=175, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+176   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+176   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+176   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+176   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+176   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+176   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+176   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1397}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1445
+176   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=176, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+177   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+177   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+177   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+177   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+177   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+177   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+177   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1644}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1692
+177   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+177   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=177, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+174   +++ killed by SIGKILL +++
+124   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=174, si_uid=0, si_status=SIGKILL, si_utime=11 /* 0.11 s */, si_stime=2 /* 0.02 s */} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+178   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+178   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+178   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+178   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+178   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+178   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+178   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1644}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1692
+178   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=178, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+180   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=181, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+179   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=182, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+183   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=184, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+74    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=179, si_uid=0, si_status=0, si_utime=35 /* 0.35 s */, si_stime=7 /* 0.07 s */} ---
+74    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=180, si_uid=0, si_status=0, si_utime=26 /* 0.26 s */, si_stime=3 /* 0.03 s */} ---
+185   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=186, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+187   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=188, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=185, si_uid=0, si_status=0, si_utime=22 /* 0.22 s */, si_stime=4 /* 0.04 s */} ---
+193   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+193   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+193   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+193   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+193   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+193   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+193   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+193   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=25}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 45
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=193, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+194   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+194   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+194   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+194   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+194   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+194   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+194   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1644}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1692
+194   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+194   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=194, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+195   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+195   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+195   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+195   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+195   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+195   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+195   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1644}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1692
+195   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+195   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=195, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+196   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+196   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+196   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+196   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+196   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+196   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+196   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1644}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1692
+196   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=196, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+197   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+197   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+197   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+197   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+197   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+197   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+197   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=73}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 73
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 28
+197   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=25}, {iov_base=""..., iov_len=20}], msg_iovlen=2, msg_controllen=0, msg_flags=0}, 0) = 45
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=197, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+198   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+198   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+198   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+198   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+198   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+198   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+198   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1644}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1692
+198   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=198, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+91    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=74, si_uid=0} ---
+199   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+199   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+199   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+199   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+199   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+199   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+199   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1714}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1762
+199   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+199   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=199, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+74    connect(9, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+84    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+74    connect(9, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+84    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+84    connect(9, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+124   connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+84    connect(9, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+124   connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=74, si_uid=0, si_status=0, si_utime=28 /* 0.28 s */, si_stime=14 /* 0.14 s */} ---
+200   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+200   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+200   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+200   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+200   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+200   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+200   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=46}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 46
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=28}, {iov_base=""..., iov_len=1803}, {iov_base=""..., iov_len=20}], msg_iovlen=3, msg_controllen=0, msg_flags=0}, 0) = 1851
+200   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=24}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 24
+200   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[], msg_iovlen=0, msg_controllen=0, msg_flags=0}, 0) = 0
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=200, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+202   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=203, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=202, si_uid=0, si_status=3, si_utime=23 /* 0.23 s */, si_stime=4 /* 0.04 s */} ---
+204   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=205, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=204, si_uid=0, si_status=0, si_utime=23 /* 0.23 s */, si_stime=5 /* 0.05 s */} ---
+206   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=207, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+63    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=206, si_uid=0, si_status=0, si_utime=21 /* 0.21 s */, si_stime=2 /* 0.02 s */} ---
+208   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+208   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+208   connect(5, {sa_family=AF_UNIX, sun_path="/tmp/task027-render-8xplfni2/sock"}, 110) = 0
+208   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=24}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=17}, {iov_base=""..., iov_len=21}, {iov_base=""..., iov_len=16}], msg_iovlen=7, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[6]}], msg_controllen=24, msg_flags=0}, 0) = 149
+208   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=16}], msg_iovlen=1, msg_control=[{cmsg_len=20, cmsg_level=SOL_SOCKET, cmsg_type=SCM_RIGHTS, cmsg_data=[7]}], msg_controllen=24, msg_flags=0}, 0) = 16
+208   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}, {iov_base=""..., iov_len=47}, {iov_base=""..., iov_len=75}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=36}, {iov_base=""..., iov_len=29}, {iov_base=""..., iov_len=31}, {iov_base=""..., iov_len=49}, {iov_base=""..., iov_len=51}, {iov_base=""..., iov_len=42}, {iov_base=""..., iov_len=45}, {iov_base=""..., iov_len=90}, {iov_base=""..., iov_len=83}, {iov_base=""..., iov_len=62}, {iov_base=""..., iov_len=16}], msg_iovlen=15, msg_controllen=0, msg_flags=0}, 0) = 725
+208   sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=32}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 32
+70    --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=70, si_uid=0} ---
+70    sendmsg(7, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base=""..., iov_len=20}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 20
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=208, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+70    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=71, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+209   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+209   connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+209   connect(3, {sa_family=AF_UNIX, sun_path="/dev/log"}, 110) = -1 ENOENT (No such file or directory)
+70    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=209, si_uid=0, si_status=1, si_utime=0, si_stime=0} ---

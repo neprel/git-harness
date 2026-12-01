@@ -1,0 +1,1917 @@
+{
+  "stage": "stable_capture",
+  "acceptance": false,
+  "normal_server_token_configured": true,
+  "client_token_same_source": true,
+  "actions": [
+    "theme",
+    "terms_focus",
+    "terms_right",
+    "terms",
+    "trust",
+    "paste",
+    "submit"
+  ],
+  "frames": [
+    {
+      "sha256": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+      "lines": []
+    },
+    {
+      "sha256": "e0d7e5e4eaa0b5d4f6d4677291621254fef44b5f5be9375776d72b8151e9b1db",
+      "lines": [
+        "Choose your color scheme:        \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "    colorblind-friendly light    \u2502   3     import \"fmt\"                                        \u2502",
+        "    colorblind-friendly dark     \u2502   5  +  func greet(name string) {                           \u2502",
+        "                                 \u2502   \u2717 error: compilation failed                               \u2502",
+        "                                 \u2502   \u00b7 dim: press Enter to continue                            \u2502",
+        "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+        "                                                                                                    Gemini 3.1 Pro \u00b7 low"
+      ]
+    },
+    {
+      "sha256": "23b5e722472923ecc3d51122e5d3ab5b394acf49c1bed664416290d267c3b006",
+      "lines": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": true,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "unknown",
+            "sha256": "395e05bef15a651e177bd44cf4a0a902fac93b162e56ba99dbd27fdd99185267",
+            "length": 26,
+            "focused": false
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Toggle"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Toggle"
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "c3cf308ba529f95df43d0910131bd663a2af597829f4a1d4ae8f8a9aa63fee5e",
+      "lines": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": false,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "individual_button",
+            "sha256": "a865cec7770da515d71afe583cefcefcc748741e505c66a4151ab93d7206aa0f",
+            "length": 26,
+            "focused": true,
+            "label": "Previous",
+            "marker_before": "Previous",
+            "marker_column": 2,
+            "column": 5,
+            "other_label": "Done",
+            "selection_evidence": "individual_marker",
+            "public_control_text": "  >  Previous       [Done]"
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Confirm"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "e041f0d126df89dfe64f5c87c43a24af1544faaa8b1a3b74fbcac1f11365c035",
+      "lines": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": false,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "individual_button",
+            "sha256": "aa236c62431584a1d80b593e16aade2c8f325771f64ccc94d41d9c739061e599",
+            "length": 25,
+            "focused": true,
+            "label": "Done",
+            "marker_before": "Done",
+            "marker_column": 18,
+            "column": 21,
+            "other_label": "Previous",
+            "selection_evidence": "individual_marker",
+            "public_control_text": "    [Previous]    >  Done"
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Confirm"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "94586f93173d540b085ca6d02d6656b6595e1a03bc8b2304f66b7bd4988e1834",
+      "lines": [
+        "/tmp/task026-context/work/agents/developer/1",
+        "Do you trust the contents of this project?",
+        "Antigravity CLI requires permission to read, edit, and execute files here.",
+        "> Yes, I trust this folder",
+        "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+        "                                                                                                    Gemini 3.1 Pro \u00b7 low"
+      ]
+    },
+    {
+      "sha256": "ea977dfa57104de2b32dd3e99db9c3b78f519972f530bce6bb9adf6c06d2d9ba",
+      "lines": [
+        "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+        "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+        "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+        "? for shortcuts                                                                                     Gemini 3.1 Pro \u00b7 low"
+      ]
+    },
+    {
+      "sha256": "546c426370e127f705243552451140853be082d8852d9f846a83e477df1fbe11",
+      "lines": [
+        "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+        "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+        "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+        "> [opaque]",
+        "                                                                       G                            Gemini 3.1 Pro \u00b7 low"
+      ]
+    }
+  ],
+  "terminal_protocol_replies": [
+    "1b5b3f323032362470",
+    "1b5b3f323032372470",
+    "1b5b3f75"
+  ],
+  "public_config": {
+    "exit": 0,
+    "home_byteexact": true,
+    "local_path": "/tmp/task026-context/work/.agents/git-harness-antigravity-settings.json",
+    "private_capability_override": false
+  },
+  "direct_native": {
+    "native_pid": 74,
+    "native_birth": 1796086078.68,
+    "native_cwd": "/tmp/task026-context/work/agents/developer/1",
+    "native_executable_verified": true,
+    "owning_foreground_helper": false
+  },
+  "owner": {
+    "pid": 74,
+    "birth": 1796086078.68,
+    "launch_directory": "/tmp/task026-context/work/agents/developer/1"
+  },
+  "lifecycle": {
+    "baseline_sync_exit": 0,
+    "workers_before_exit": [
+      {
+        "kind": "timers",
+        "id": "2a194827cdde4c45acb1cdc830a39f89",
+        "pid": 183,
+        "created_at": 1796086084.53,
+        "agent_id": "astute-armadillo-fgp9",
+        "status": "running"
+      },
+      {
+        "kind": "watchers",
+        "id": "a1f009d6955248a1ae3cf05c69aad990",
+        "pid": 187,
+        "created_at": 1796086085.57,
+        "agent_id": "astute-armadillo-fgp9",
+        "status": "running"
+      }
+    ],
+    "canonical_unsynced_before_exit": [
+      {
+        "content": {
+          "images": [],
+          "text": "TASK026_NATIVE_CONTEXT_SEED"
+        },
+        "event_id": "evt-fa1b50146119fe699e66f4d9e43918b70f4d193de8c3d0d15aa219311d286b62",
+        "kind": "message",
+        "provenance": {
+          "harness": "antigravity",
+          "record_index": 0,
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:0"
+        },
+        "role": "user",
+        "version": 1
+      },
+      {
+        "content": {
+          "images": [],
+          "text": "TASK026_NATIVE_CONTEXT_REPLY"
+        },
+        "event_id": "evt-d1834e394ce49f81009c1d1865213e6f29565a1d3d9a5ddb943719c79952487d",
+        "kind": "message",
+        "provenance": {
+          "harness": "antigravity",
+          "record_index": 1,
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:1"
+        },
+        "role": "assistant",
+        "version": 1
+      }
+    ],
+    "exit_eof": true,
+    "exit_confirm": true,
+    "worker_exit_wait_bound_seconds": 5,
+    "canonical_after_automatic_exit": [
+      {
+        "content": {
+          "images": [],
+          "text": "TASK026_NATIVE_CONTEXT_SEED"
+        },
+        "event_id": "evt-fa1b50146119fe699e66f4d9e43918b70f4d193de8c3d0d15aa219311d286b62",
+        "kind": "message",
+        "provenance": {
+          "harness": "antigravity",
+          "record_index": 0,
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:0"
+        },
+        "role": "user",
+        "version": 1
+      },
+      {
+        "content": {
+          "images": [],
+          "text": "TASK026_NATIVE_CONTEXT_REPLY"
+        },
+        "event_id": "evt-d1834e394ce49f81009c1d1865213e6f29565a1d3d9a5ddb943719c79952487d",
+        "kind": "message",
+        "provenance": {
+          "harness": "antigravity",
+          "record_index": 1,
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:1"
+        },
+        "role": "assistant",
+        "version": 1
+      },
+      {
+        "content": {
+          "images": [],
+          "text": "TASK026_BUSY_SEND_\u041f\u0440\u0438\u0432\u0435\u0442\n\u03bb\ud83d\ude42"
+        },
+        "event_id": "evt-3d160a1ecef26fa339b7ed2a0b6d9a79e9d6f5862a96fcbf022ac96ffcd81768",
+        "kind": "message",
+        "provenance": {
+          "harness": "antigravity",
+          "record_index": 2,
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:2"
+        },
+        "role": "user",
+        "version": 1
+      },
+      {
+        "content": {
+          "images": [],
+          "text": "TASK026_NATIVE_SEND_REPLY"
+        },
+        "event_id": "evt-025ed7e0dc2b6a25e503714f341e352a6fb3e42337a193cc4089adc09e4ce03a",
+        "kind": "message",
+        "provenance": {
+          "harness": "antigravity",
+          "record_index": 3,
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:3"
+        },
+        "role": "assistant",
+        "version": 1
+      }
+    ],
+    "workers_after_exit": [],
+    "original_worker_pids_ended": true,
+    "native_original_process_ended": true,
+    "public_check_after_exit": {
+      "exit": 3,
+      "available": false,
+      "status": "offline"
+    },
+    "repeat_sync_noop": true,
+    "public_gc_after_exit": 0,
+    "automatic_finalization_verified": true
+  },
+  "submission": {
+    "observations": [
+      {
+        "frame_sha256": "ea977dfa57104de2b32dd3e99db9c3b78f519972f530bce6bb9adf6c06d2d9ba",
+        "cursor": [
+          2,
+          8
+        ],
+        "at_ns": 1796086079992224414,
+        "readback": false
+      },
+      {
+        "frame_sha256": "546c426370e127f705243552451140853be082d8852d9f846a83e477df1fbe11",
+        "cursor": [
+          0,
+          8
+        ],
+        "at_ns": 1796086080146015064,
+        "readback": true
+      }
+    ],
+    "pasted": true,
+    "strict_readback_oracle": false,
+    "submission_scope": "controlled_first_use_experiment",
+    "submitted": true
+  },
+  "saw_user_status": true,
+  "saw_api_user": false,
+  "saw_api_reply": true,
+  "consent_observations": [
+    {
+      "action": "theme",
+      "frame_sha256": "e0d7e5e4eaa0b5d4f6d4677291621254fef44b5f5be9375776d72b8151e9b1db",
+      "at_ns": 1796086079278139821,
+      "terms": null
+    },
+    {
+      "action": "terms_focus",
+      "frame_sha256": "23b5e722472923ecc3d51122e5d3ab5b394acf49c1bed664416290d267c3b006",
+      "at_ns": 1796086079431274283,
+      "terms": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": true,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "unknown",
+            "sha256": "395e05bef15a651e177bd44cf4a0a902fac93b162e56ba99dbd27fdd99185267",
+            "length": 26,
+            "focused": false
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Toggle"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Toggle"
+          }
+        ]
+      }
+    },
+    {
+      "action": "terms_right",
+      "frame_sha256": "c3cf308ba529f95df43d0910131bd663a2af597829f4a1d4ae8f8a9aa63fee5e",
+      "at_ns": 1796086079584503023,
+      "terms": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": false,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "individual_button",
+            "sha256": "a865cec7770da515d71afe583cefcefcc748741e505c66a4151ab93d7206aa0f",
+            "length": 26,
+            "focused": true,
+            "label": "Previous",
+            "marker_before": "Previous",
+            "marker_column": 2,
+            "column": 5,
+            "other_label": "Done",
+            "selection_evidence": "individual_marker",
+            "public_control_text": "  >  Previous       [Done]"
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Confirm"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+          }
+        ]
+      }
+    },
+    {
+      "action": "terms",
+      "frame_sha256": "e041f0d126df89dfe64f5c87c43a24af1544faaa8b1a3b74fbcac1f11365c035",
+      "at_ns": 1796086079729705877,
+      "terms": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": false,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "individual_button",
+            "sha256": "aa236c62431584a1d80b593e16aade2c8f325771f64ccc94d41d9c739061e599",
+            "length": 25,
+            "focused": true,
+            "label": "Done",
+            "marker_before": "Done",
+            "marker_column": 18,
+            "column": 21,
+            "other_label": "Previous",
+            "selection_evidence": "individual_marker",
+            "public_control_text": "    [Previous]    >  Done"
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Confirm"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+          }
+        ]
+      }
+    },
+    {
+      "action": "trust",
+      "frame_sha256": "94586f93173d540b085ca6d02d6656b6595e1a03bc8b2304f66b7bd4988e1834",
+      "at_ns": 1796086079851355326,
+      "terms": null
+    }
+  ],
+  "public_styles": [
+    {
+      "frame_sha256": "23b5e722472923ecc3d51122e5d3ab5b394acf49c1bed664416290d267c3b006",
+      "style": {
+        "available": true,
+        "row": 25,
+        "public_text": "    [Previous]      [Done]",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "sgr": []
+          },
+          {
+            "start": 4,
+            "end": 14,
+            "sgr": [
+              34
+            ]
+          },
+          {
+            "start": 14,
+            "end": 20,
+            "sgr": [
+              49
+            ]
+          },
+          {
+            "start": 20,
+            "end": 26,
+            "sgr": [
+              32
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame_sha256": "c3cf308ba529f95df43d0910131bd663a2af597829f4a1d4ae8f8a9aa63fee5e",
+      "style": {
+        "available": true,
+        "row": 25,
+        "public_text": "  >  Previous       [Done]",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "sgr": []
+          },
+          {
+            "start": 4,
+            "end": 14,
+            "sgr": [
+              34
+            ]
+          },
+          {
+            "start": 14,
+            "end": 20,
+            "sgr": [
+              49
+            ]
+          },
+          {
+            "start": 20,
+            "end": 26,
+            "sgr": [
+              32
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame_sha256": "e041f0d126df89dfe64f5c87c43a24af1544faaa8b1a3b74fbcac1f11365c035",
+      "style": {
+        "available": true,
+        "row": 25,
+        "public_text": "    [Previous]    >  Done",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "sgr": []
+          },
+          {
+            "start": 4,
+            "end": 14,
+            "sgr": [
+              34
+            ]
+          },
+          {
+            "start": 14,
+            "end": 20,
+            "sgr": [
+              49
+            ]
+          },
+          {
+            "start": 20,
+            "end": 25,
+            "sgr": [
+              32
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cursor_diagnostic": {
+    "x": 2,
+    "y": 19,
+    "within_fixed_geometry": true
+  },
+  "last_cursor": [
+    2,
+    13
+  ],
+  "cursor_row": {
+    "sha256": "62b67e1f685b7fef51102005dddd27774be3fee38c42965c53aab035d0b6b221",
+    "length": 1,
+    "leading": ">"
+  },
+  "bracketed_paste_active": true,
+  "history_before_send": {
+    "snapshot_sha256": "38d00d2e449e2c72a885c317f2fa6ce3274d4c458e895d5203e673b6c97ae56d",
+    "source_file_sha256": "2515ba4d379b162bcac87865c8ca91241b2238980aea3c49f24c49d341aea307",
+    "tables": {
+      "trajectory_meta": {
+        "columns": [
+          [
+            0,
+            "trajectory_id",
+            "TEXT",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "cascade_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "trajectory_type",
+            "INTEGER",
+            0,
+            null,
+            0
+          ],
+          [
+            3,
+            "source",
+            "INTEGER",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "steps": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "step_type",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            2,
+            "status",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            3,
+            "has_subtrajectory",
+            "numeric",
+            1,
+            "false",
+            0
+          ],
+          [
+            4,
+            "metadata",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            5,
+            "error_details",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            6,
+            "permissions",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            7,
+            "task_details",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            8,
+            "render_info",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            9,
+            "step_payload",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            10,
+            "step_format",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "count": 2
+      },
+      "gen_metadata": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "size",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "executor_metadata": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "parent_references": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      },
+      "trajectory_metadata_blob": {
+        "columns": [
+          [
+            0,
+            "id",
+            "TEXT",
+            0,
+            "\"main\"",
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "battle_mode_infos": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      }
+    },
+    "steps": [
+      {
+        "idx": 0,
+        "step_type": 14,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 187,
+            "sha256": "e73d81fd2bce1e54d9cc619862d373eea9916adc36df26056dc53f71f49a2f1d"
+          },
+          "step_payload": {
+            "bytes": 1769,
+            "sha256": "f016ab43f236d55fe04ad18ae0bd7d9d61a8c4a7a1243fc9a9eed1f5dbc346f6"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 14
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 187,
+            "sha256": "e73d81fd2bce1e54d9cc619862d373eea9916adc36df26056dc53f71f49a2f1d"
+          },
+          {
+            "number": 19,
+            "wire": 2,
+            "bytes": 1571,
+            "sha256": "d6d3023eb683d484bc6abcdd8b3d3c57b75d3679096a8f24290b760698d301da"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "user",
+            "text": "TASK026_NATIVE_CONTEXT_SEED"
+          }
+        ]
+      },
+      {
+        "idx": 1,
+        "step_type": 15,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 368,
+            "sha256": "4f8c2766908f6d4038d2f31d57c5ab84e6e0f2099543ebdf5aa1492405f02f09"
+          },
+          "step_payload": {
+            "bytes": 464,
+            "sha256": "1ffab364bf0fd3eeff80f877b7b9389b20776f762bdfab10c65003ff1676cae5"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 15
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 368,
+            "sha256": "4f8c2766908f6d4038d2f31d57c5ab84e6e0f2099543ebdf5aa1492405f02f09"
+          },
+          {
+            "number": 20,
+            "wire": 2,
+            "bytes": 86,
+            "sha256": "3953520f72ab7e4d3369e5e8071e43aa0867a10b080a4fb7d7a952ff62d2e2a9"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "assistant",
+            "text": "TASK026_NATIVE_CONTEXT_REPLY"
+          }
+        ]
+      }
+    ],
+    "native_rows": [
+      {
+        "idx": 0,
+        "step_type": 14,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 187,
+          "sha256": "e73d81fd2bce1e54d9cc619862d373eea9916adc36df26056dc53f71f49a2f1d"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 1769,
+          "sha256": "f016ab43f236d55fe04ad18ae0bd7d9d61a8c4a7a1243fc9a9eed1f5dbc346f6"
+        },
+        "step_format": 0
+      },
+      {
+        "idx": 1,
+        "step_type": 15,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 368,
+          "sha256": "4f8c2766908f6d4038d2f31d57c5ab84e6e0f2099543ebdf5aa1492405f02f09"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 464,
+          "sha256": "1ffab364bf0fd3eeff80f877b7b9389b20776f762bdfab10c65003ff1676cae5"
+        },
+        "step_format": 0
+      }
+    ],
+    "sqlite_header_versions": [
+      2,
+      2
+    ],
+    "codec": {
+      "events": [
+        {
+          "role": "user",
+          "text": "TASK026_NATIVE_CONTEXT_SEED"
+        },
+        {
+          "role": "assistant",
+          "text": "TASK026_NATIVE_CONTEXT_REPLY"
+        }
+      ],
+      "event_provenance": [
+        {
+          "harness": "antigravity",
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "record_index": 0,
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:0",
+          "block_index": null,
+          "event_id": "evt-fa1b50146119fe699e66f4d9e43918b70f4d193de8c3d0d15aa219311d286b62"
+        },
+        {
+          "harness": "antigravity",
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "record_index": 1,
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:1",
+          "block_index": null,
+          "event_id": "evt-d1834e394ce49f81009c1d1865213e6f29565a1d3d9a5ddb943719c79952487d"
+        }
+      ],
+      "record_count": 2,
+      "cursor": {
+        "harness": "antigravity",
+        "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+        "format_version": "antigravity-1.5.20-sqlite-step-prefix-v3",
+        "record_count": 2,
+        "prefix_sha256": "6339ba007532b2d021a70fd50b094c13fd1df223574872198947e1868e96cbe3",
+        "byte_offset": null,
+        "last_record_id": null,
+        "branch_head": null
+      },
+      "provided_prefix_verified": false,
+      "backup_sha256": "38d00d2e449e2c72a885c317f2fa6ce3274d4c458e895d5203e673b6c97ae56d",
+      "losses": [
+        {
+          "reason": "antigravity.omitted_auxiliary_records",
+          "count": 3
+        },
+        {
+          "reason": "antigravity.omitted_message_fields",
+          "count": 7
+        },
+        {
+          "reason": "antigravity.omitted_native_metadata",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "first_turn_complete_before_send": true,
+  "native_send": {
+    "attempted": true,
+    "native_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+    "result": {
+      "status": "accepted",
+      "exit": 0,
+      "stdout": "/tmp/task026-context/work/agents/developer/1/.sessions/chosen.json: native accepted: Antigravity current-model native request confirmed admission\n",
+      "stderr": "",
+      "installed_common_message": true,
+      "different_caller_home": true
+    }
+  },
+  "current_core_idle": true,
+  "canonical_baseline": [
+    {
+      "content": {
+        "images": [],
+        "text": "TASK026_NATIVE_CONTEXT_SEED"
+      },
+      "event_id": "evt-fa1b50146119fe699e66f4d9e43918b70f4d193de8c3d0d15aa219311d286b62",
+      "kind": "message",
+      "provenance": {
+        "harness": "antigravity",
+        "record_index": 0,
+        "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+        "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:0"
+      },
+      "role": "user",
+      "version": 1
+    },
+    {
+      "content": {
+        "images": [],
+        "text": "TASK026_NATIVE_CONTEXT_REPLY"
+      },
+      "event_id": "evt-d1834e394ce49f81009c1d1865213e6f29565a1d3d9a5ddb943719c79952487d",
+      "kind": "message",
+      "provenance": {
+        "harness": "antigravity",
+        "record_index": 1,
+        "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+        "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:1"
+      },
+      "role": "assistant",
+      "version": 1
+    }
+  ],
+  "completed_send_turn": true,
+  "completed_prefix_rows": 2,
+  "native_prefix_same": true,
+  "descriptor_before_exit": {
+    "agent_id": "astute-armadillo-fgp9",
+    "antigravity": {
+      "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df"
+    },
+    "harness": "antigravity"
+  },
+  "last_frame": [
+    "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+    "> [opaque]",
+    "  [opaque]",
+    "> TASK026_BUSY_SEND_\u041f\u0440\u0438\u0432\u0435\u0442",
+    "  [opaque]",
+    "press ctrl+d again to exit                                                                          Gemini 3.1 Pro \u00b7 low",
+    "TASK026_USER_STATUS"
+  ],
+  "exit_before_fixture_cleanup": 0,
+  "forced": false,
+  "exit": 0,
+  "provider": {
+    "discovery": 0,
+    "main": 2,
+    "requests": [
+      {
+        "path": "/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent?alt=sse",
+        "bytes": 42020,
+        "sha256": "e65359351c24f90c1b863bb6bc1b06a553ecee7b03460b7c03d9d262d14535a8",
+        "structure": {
+          "top_keys": [
+            "contents",
+            "generationConfig",
+            "systemInstruction",
+            "tools"
+          ],
+          "other_top_keys": 0,
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": true,
+                  "fields": 1
+                }
+              ],
+              "controlled_markers": {
+                "seed": 1,
+                "reply": 0,
+                "second": 0,
+                "second_reply": 0
+              }
+            }
+          ],
+          "has_seed": true,
+          "has_reply": false,
+          "unsubmitted_draft_occurrences": 0
+        },
+        "received_at_ns": 1796086080590197008
+      },
+      {
+        "path": "/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent?alt=sse",
+        "bytes": 42333,
+        "sha256": "7f1c4c6b67b738a30ebfe43c25b3f8c1e3091dfdbfbfaa81f2d14f73c1016e41",
+        "structure": {
+          "top_keys": [
+            "contents",
+            "generationConfig",
+            "systemInstruction",
+            "tools"
+          ],
+          "other_top_keys": 0,
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": true,
+                  "fields": 1
+                }
+              ],
+              "controlled_markers": {
+                "seed": 1,
+                "reply": 0,
+                "second": 0,
+                "second_reply": 0
+              }
+            },
+            {
+              "role": "model",
+              "parts": [
+                {
+                  "text": true,
+                  "fields": 1
+                }
+              ],
+              "controlled_markers": {
+                "seed": 0,
+                "reply": 1,
+                "second": 0,
+                "second_reply": 0
+              }
+            },
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": true,
+                  "fields": 1
+                }
+              ],
+              "controlled_markers": {
+                "seed": 0,
+                "reply": 0,
+                "second": 1,
+                "second_reply": 0
+              }
+            }
+          ],
+          "has_seed": true,
+          "has_reply": true,
+          "unsubmitted_draft_occurrences": 0
+        },
+        "received_at_ns": 1796086083671422846
+      }
+    ],
+    "rejected": [],
+    "fixed_auxiliary": [
+      {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent",
+        "bytes": 847,
+        "sha256": "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417",
+        "status": 200,
+        "purpose": "conversation_title_generation",
+        "received_at_ns": 1796086080208277288
+      }
+    ]
+  },
+  "log_diagnostics": [
+    "I1201 00:47:59.193805     271 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.1 Pro (Low)\"",
+    "W1201 00:47:59.194250     277 cache.go:201] Failed to refresh cache in background: admin controls not applicable",
+    "W1201 00:47:59.203356     309 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1201 00:47:59.203437     309 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1201 00:47:59.204530     279 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.1 Pro (Low)\"",
+    "W1201 00:47:59.223232     341 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1201 00:47:59.223349     341 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1201 00:47:59.239757     333 manager.go:1712] Slash commands unchanged, skipping update",
+    "I1201 00:47:59.864195     437 hooks_manager.go:54] loaded 1 named hooks from 1 hooks.json file(s)",
+    "I1201 00:47:59.874079     442 manager.go:1712] Slash commands unchanged, skipping update",
+    "I1201 00:48:00.183176     559 server.go:2384] Backend project ID updated dynamically to: default-cli-project",
+    "I1201 00:48:00.184647     559 server.go:1287] Starting conversation update stream for [opaque]",
+    "I1201 00:48:00.195111     559 latency_breakdown.go:168] [opaque] latency breakdown: map[[opaque]:0 blocking:false cascade_id:[opaque] cascade_send_latency_ms:9 [opaque]:0 [opaque]:0 media_count:0 [opaque]:0 message_origin:[opaque] [opaque]:0 save_media_lat",
+    "I1201 00:48:00.196063     615 manager.go:1712] Slash commands unchanged, skipping update",
+    "I1201 00:48:03.630182    1087 latency_breakdown.go:168] [opaque] latency breakdown: map[[opaque]:0 blocking:false cascade_id:[opaque] cascade_send_latency_ms:0 [opaque]:0 [opaque]:0 media_count:0 [opaque]:0 message_origin:[opaque] [opaque]:0 save_media_lat",
+    "E1201 00:48:06.625089    1456 server.go:5015] Failed to shutdown telemetry client: Post \"https://play.googleapis.com/log\": dial tcp: lookup play.googleapis.com on 127.0.0.1:53: read udp 127.0.0.1:32884->127.0.0.1:53: read: connection refused"
+  ],
+  "verified_ids": [
+    "001fa6ac-62d9-44e4-8ea9-bac87568f0df"
+  ],
+  "history": {
+    "snapshot_sha256": "c4ca96e9e201737d2a36d484e3baf68d3972690000e2e62aa3e303856be2969f",
+    "source_file_sha256": "d03581a54bd41b72ef241f0683b61d6121c3038cd4333f633c999224cecc51d4",
+    "tables": {
+      "trajectory_meta": {
+        "columns": [
+          [
+            0,
+            "trajectory_id",
+            "TEXT",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "cascade_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "trajectory_type",
+            "INTEGER",
+            0,
+            null,
+            0
+          ],
+          [
+            3,
+            "source",
+            "INTEGER",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "steps": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "step_type",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            2,
+            "status",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            3,
+            "has_subtrajectory",
+            "numeric",
+            1,
+            "false",
+            0
+          ],
+          [
+            4,
+            "metadata",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            5,
+            "error_details",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            6,
+            "permissions",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            7,
+            "task_details",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            8,
+            "render_info",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            9,
+            "step_payload",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            10,
+            "step_format",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "count": 4
+      },
+      "gen_metadata": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "size",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "count": 2
+      },
+      "executor_metadata": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 2
+      },
+      "parent_references": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      },
+      "trajectory_metadata_blob": {
+        "columns": [
+          [
+            0,
+            "id",
+            "TEXT",
+            0,
+            "\"main\"",
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "battle_mode_infos": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      }
+    },
+    "steps": [
+      {
+        "idx": 0,
+        "step_type": 14,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 187,
+            "sha256": "e73d81fd2bce1e54d9cc619862d373eea9916adc36df26056dc53f71f49a2f1d"
+          },
+          "step_payload": {
+            "bytes": 1769,
+            "sha256": "f016ab43f236d55fe04ad18ae0bd7d9d61a8c4a7a1243fc9a9eed1f5dbc346f6"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 14
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 187,
+            "sha256": "e73d81fd2bce1e54d9cc619862d373eea9916adc36df26056dc53f71f49a2f1d"
+          },
+          {
+            "number": 19,
+            "wire": 2,
+            "bytes": 1571,
+            "sha256": "d6d3023eb683d484bc6abcdd8b3d3c57b75d3679096a8f24290b760698d301da"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "user",
+            "text": "TASK026_NATIVE_CONTEXT_SEED"
+          }
+        ]
+      },
+      {
+        "idx": 1,
+        "step_type": 15,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 368,
+            "sha256": "4f8c2766908f6d4038d2f31d57c5ab84e6e0f2099543ebdf5aa1492405f02f09"
+          },
+          "step_payload": {
+            "bytes": 464,
+            "sha256": "1ffab364bf0fd3eeff80f877b7b9389b20776f762bdfab10c65003ff1676cae5"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 15
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 368,
+            "sha256": "4f8c2766908f6d4038d2f31d57c5ab84e6e0f2099543ebdf5aa1492405f02f09"
+          },
+          {
+            "number": 20,
+            "wire": 2,
+            "bytes": 86,
+            "sha256": "3953520f72ab7e4d3369e5e8071e43aa0867a10b080a4fb7d7a952ff62d2e2a9"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "assistant",
+            "text": "TASK026_NATIVE_CONTEXT_REPLY"
+          }
+        ]
+      },
+      {
+        "idx": 2,
+        "step_type": 14,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 193,
+            "sha256": "6010bf0e0fed40380d818eaf643363d62b185778988c581d2e68805e8fa47cd3"
+          },
+          "step_payload": {
+            "bytes": 1818,
+            "sha256": "89ca01dbbea5fb925b2b3b9d249a6287370b539f58ee7a4af866619e1c8045fd"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 14
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 193,
+            "sha256": "6010bf0e0fed40380d818eaf643363d62b185778988c581d2e68805e8fa47cd3"
+          },
+          {
+            "number": 19,
+            "wire": 2,
+            "bytes": 1614,
+            "sha256": "0723b9b3656a1a654614e9b4917fc56809675f2b49ff84761ccb6eadbfdcdc3d"
+          }
+        ],
+        "synthetic": []
+      },
+      {
+        "idx": 3,
+        "step_type": 15,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 370,
+            "sha256": "a5bb3384aadb0b72608c28cb6a81e669c922785f6e0797f10f3da8b78880e90f"
+          },
+          "step_payload": {
+            "bytes": 460,
+            "sha256": "f814c9ceed4fb047b31775ac7a895c4de133fb5878cfb630392155c328a30bed"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 15
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 370,
+            "sha256": "a5bb3384aadb0b72608c28cb6a81e669c922785f6e0797f10f3da8b78880e90f"
+          },
+          {
+            "number": 20,
+            "wire": 2,
+            "bytes": 80,
+            "sha256": "eb88f0f62c390a3dadf849fa86d79eb14012d9db563e69f5d564415b32ca9b83"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "assistant",
+            "text": "TASK026_NATIVE_SEND_REPLY"
+          }
+        ]
+      }
+    ],
+    "native_rows": [
+      {
+        "idx": 0,
+        "step_type": 14,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 187,
+          "sha256": "e73d81fd2bce1e54d9cc619862d373eea9916adc36df26056dc53f71f49a2f1d"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 1769,
+          "sha256": "f016ab43f236d55fe04ad18ae0bd7d9d61a8c4a7a1243fc9a9eed1f5dbc346f6"
+        },
+        "step_format": 0
+      },
+      {
+        "idx": 1,
+        "step_type": 15,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 368,
+          "sha256": "4f8c2766908f6d4038d2f31d57c5ab84e6e0f2099543ebdf5aa1492405f02f09"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 464,
+          "sha256": "1ffab364bf0fd3eeff80f877b7b9389b20776f762bdfab10c65003ff1676cae5"
+        },
+        "step_format": 0
+      },
+      {
+        "idx": 2,
+        "step_type": 14,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 193,
+          "sha256": "6010bf0e0fed40380d818eaf643363d62b185778988c581d2e68805e8fa47cd3"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 1818,
+          "sha256": "89ca01dbbea5fb925b2b3b9d249a6287370b539f58ee7a4af866619e1c8045fd"
+        },
+        "step_format": 0
+      },
+      {
+        "idx": 3,
+        "step_type": 15,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 370,
+          "sha256": "a5bb3384aadb0b72608c28cb6a81e669c922785f6e0797f10f3da8b78880e90f"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 460,
+          "sha256": "f814c9ceed4fb047b31775ac7a895c4de133fb5878cfb630392155c328a30bed"
+        },
+        "step_format": 0
+      }
+    ],
+    "sqlite_header_versions": [
+      2,
+      2
+    ],
+    "codec": {
+      "events": [
+        {
+          "role": "user",
+          "text": "TASK026_NATIVE_CONTEXT_SEED"
+        },
+        {
+          "role": "assistant",
+          "text": "TASK026_NATIVE_CONTEXT_REPLY"
+        },
+        {
+          "role": "user",
+          "text": "TASK026_BUSY_SEND_\u041f\u0440\u0438\u0432\u0435\u0442\n\u03bb\ud83d\ude42"
+        },
+        {
+          "role": "assistant",
+          "text": "TASK026_NATIVE_SEND_REPLY"
+        }
+      ],
+      "event_provenance": [
+        {
+          "harness": "antigravity",
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "record_index": 0,
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:0",
+          "block_index": null,
+          "event_id": "evt-fa1b50146119fe699e66f4d9e43918b70f4d193de8c3d0d15aa219311d286b62"
+        },
+        {
+          "harness": "antigravity",
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "record_index": 1,
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:1",
+          "block_index": null,
+          "event_id": "evt-d1834e394ce49f81009c1d1865213e6f29565a1d3d9a5ddb943719c79952487d"
+        },
+        {
+          "harness": "antigravity",
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "record_index": 2,
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:2",
+          "block_index": null,
+          "event_id": "evt-3d160a1ecef26fa339b7ed2a0b6d9a79e9d6f5862a96fcbf022ac96ffcd81768"
+        },
+        {
+          "harness": "antigravity",
+          "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+          "record_index": 3,
+          "source_id": "54f418bf-426b-47e5-ab9a-c0f8902378d1:3",
+          "block_index": null,
+          "event_id": "evt-025ed7e0dc2b6a25e503714f341e352a6fb3e42337a193cc4089adc09e4ce03a"
+        }
+      ],
+      "record_count": 4,
+      "cursor": {
+        "harness": "antigravity",
+        "session_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df",
+        "format_version": "antigravity-1.5.20-sqlite-step-prefix-v3",
+        "record_count": 4,
+        "prefix_sha256": "2c2039b3ec3411f8c4d43e3c9c36f778842cde965f090dc5a790699618baecba",
+        "byte_offset": null,
+        "last_record_id": null,
+        "branch_head": null
+      },
+      "provided_prefix_verified": false,
+      "backup_sha256": "c4ca96e9e201737d2a36d484e3baf68d3972690000e2e62aa3e303856be2969f",
+      "losses": [
+        {
+          "reason": "antigravity.omitted_auxiliary_records",
+          "count": 5
+        },
+        {
+          "reason": "antigravity.omitted_message_fields",
+          "count": 14
+        },
+        {
+          "reason": "antigravity.omitted_native_metadata",
+          "count": 4
+        }
+      ]
+    }
+  }
+}
