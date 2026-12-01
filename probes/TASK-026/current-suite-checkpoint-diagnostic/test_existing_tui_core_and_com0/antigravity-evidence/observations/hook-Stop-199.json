@@ -1,0 +1,1 @@
+{"event": "Stop", "pid": 199, "ppid": 72, "origin_verified": true, "conversation_id": "41f9184b-dcb0-4abc-a070-b16b17a17317", "fully_idle": true, "continuation_active": false, "status_state": "idle", "status_callback": [1796117247.43, 185], "checkpoint_captured": true, "checkpoint_owner_matches_core": true, "checkpoint_native_id_matches": true}

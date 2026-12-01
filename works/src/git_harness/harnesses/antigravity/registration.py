@@ -74,9 +74,19 @@ def completed_turn():
         raw = sys.stdin.buffer.read(runtime.LIMIT + 1)
         if len(raw) > runtime.LIMIT:
             raise ValueError
-        on_stop(json.loads(raw), min(duration(DEFAULTS.timeout), 1.0))
-    except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
-        print("git-harness: Antigravity completed-turn checkpoint is unverified", file=sys.stderr)
+        result = on_stop(json.loads(raw), min(duration(DEFAULTS.timeout), 1.0))
+        if result is not None:
+            print(
+                "git-harness: Antigravity checkpoint synchronized: added="
+                + str(result.added_count),
+                file=sys.stderr,
+            )
+    except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError) as error:
+        print(
+            "git-harness: Antigravity completed-turn checkpoint is unverified: "
+            + type(error).__name__,
+            file=sys.stderr,
+        )
     print("{}")
     return 0
 

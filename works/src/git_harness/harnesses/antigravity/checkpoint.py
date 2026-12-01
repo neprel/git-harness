@@ -1,6 +1,7 @@
 """Best-effort no-worker turn checkpoints; captured authority, never Stop-as-End."""
 
 import os
+import sys
 from dataclasses import asdict
 from pathlib import Path
 
@@ -56,18 +57,24 @@ def capture(observed, data, timeout):
             atomic_json(Path(origin["view"]), view)
 
 
+def _skip(reason):
+    # Native hook stderr is diagnostic only; never echo callback/session content.
+    print("git-harness: Antigravity checkpoint skipped: " + reason, file=sys.stderr)
+    return None
+
+
 def on_stop(payload, timeout):
     if (
         not isinstance(payload, dict)
         or payload.get("fullyIdle") is not True
         or payload.get("continuationActive") is not False
     ):
-        return None
+        return _skip("turn_not_complete")
     budget = Budget(timeout)
     process, cwd, home, environment = runtime.native_parent()
     # Owned run retains its separate verified actual-child-exit finalizer.
     if runtime.REGISTRATION in environment:
-        return None
+        return _skip("owned_run")
     if (
         not isinstance(payload.get("workspacePaths"), list)
         or str(cwd) not in payload["workspacePaths"]
@@ -78,7 +85,7 @@ def on_stop(payload, timeout):
     view = runtime._json(runtime._view_path(target, identity))
     captured = view.get("checkpoint")
     if captured is None:
-        return None  # Unpaired event cannot adopt today's registration.
+        return _skip("unpaired_event")  # Never adopt today's registration.
     if (
         captured["version"] != 1
         or captured["target"] != str(target.path)
@@ -88,7 +95,7 @@ def on_stop(payload, timeout):
         raise HistoryConflict("Antigravity completed-turn original source differs")
     callback = runtime._process(os.getpid())
     if tuple(captured["callback"]) >= (callback.create_time(), callback.pid):
-        return None
+        return _skip("older_callback")
     owner = captured["owner"]
     original = RuntimeOwner(
         owner["agent_id"], ProcessIdentity(**owner["process"]), owner["runtime_id"]
@@ -113,13 +120,13 @@ def on_stop(payload, timeout):
         for kind in ("watchers", "timers")
         for row in read_workers(target, kind)
     ):
-        return None
+        return _skip("worker_mode")
     store = HistoryStore(target, Environment.from_environ(environment))
     if not store.index_path.exists() and not store.journal.exists():
-        return None
+        return _skip("history_disabled")
     state = runtime.current(session, budget.remaining())
     if state.available is not True or state.status is not Activity.IDLE:
-        return None
+        return _skip("current_not_idle")
     from .. import HARNESSES
 
     return synchronize(

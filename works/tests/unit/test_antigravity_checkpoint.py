@@ -237,3 +237,19 @@ def test_replaced_core_owner_cannot_receive_old_captured_checkpoint(paired):
     with pytest.raises(HistoryConflict):
         checkpoint.on_stop(payload, 1)
     assert store.index_path.read_bytes() == before
+
+
+@pytest.mark.parametrize("added", [0, 2])
+def test_stop_entry_reports_content_free_real_sync_result(monkeypatch, capsys, added):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(
+        registration.sys,
+        "stdin",
+        type("Input", (), {"buffer": io.BytesIO(b'{"private":"not-output"}')})(),
+    )
+    monkeypatch.setattr(checkpoint, "on_stop", lambda *a: SimpleNamespace(added_count=added))
+    assert registration.main(["--completed-turn"]) == 0
+    output = capsys.readouterr()
+    assert output.out == "{}\n"
+    assert output.err == f"git-harness: Antigravity checkpoint synchronized: added={added}\n"

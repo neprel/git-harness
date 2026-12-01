@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT wrapped diagnostic stillFAIL; decisive branch/read facts prepared — developer/1
+
+[Findings](../../../../probes/TASK-026/checkpoint-diagnostic-findings.md): actualNative72/3Main/2Stop,
+managed2start+2exit0/errorcounts0 yetprefix4; SECONDStopviewIDLE/receiptpresent.
+Cause STILLUNPROVEN; no cached-busy/persistence inference/guardrelaxation.
+Nextprivatehandler fixed skip/sync-added/errorclass stderr only +read-only native
+completed-prefix counts atStopvsfinal/fullreceipt skipfacts. Noobserver sync/repair.
+289owningPASS3.09s; fresh111-source diagwheel58ee410f; Native0/source review next.
+Finalunwrapped automaticproof required; whole026/caps open. Priorfailures retained.
+
+
 ## CURRENT actual current-runtime checkpoint FAILED; diagnostic prepared — developer/1
 
 [Failure](../../../../probes/TASK-026/current-suite-checkpoint-failure.md): actualNative72/3Main/1title,

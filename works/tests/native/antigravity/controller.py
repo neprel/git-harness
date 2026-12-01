@@ -42,6 +42,7 @@ from git_harness.session import (  # noqa: E402
     registered_owner,
 )
 from tests.native.antigravity import protocol as wire  # noqa: E402
+from tests.native.antigravity.hook import read_facts  # noqa: E402
 from tests.native.antigravity.oracle import consent, input_equals, seed_step  # noqa: E402
 from tests.native.claude.channel_controller import View  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
@@ -581,7 +582,32 @@ def main(root, binary):
                         managed_errors["checkpoint_unverified"] += text.count(
                             "git-harness: Antigravity completed-turn checkpoint is unverified"
                         )
+                managed_results = []
+                for path in sorted(root.glob("managed-*.stderr")):
+                    facts = []
+                    for line in path.read_text(errors="replace").splitlines():
+                        prefix = "git-harness: Antigravity checkpoint skipped: "
+                        skipped = line.removeprefix(prefix)
+                        if line.startswith(prefix) and skipped in {
+                            "turn_not_complete",
+                            "owned_run",
+                            "unpaired_event",
+                            "older_callback",
+                            "worker_mode",
+                            "history_disabled",
+                            "current_not_idle",
+                        }:
+                            facts.append({"skipped": skipped})
+                        prefix = "git-harness: Antigravity checkpoint synchronized: added="
+                        if line.startswith(prefix) and line.removeprefix(prefix).isdigit():
+                            facts.append({"appended": int(line.removeprefix(prefix))})
+                    managed_results.append({"wrapper": path.stem, "facts": facts})
+                report["managed_results"] = managed_results
                 report["managed_error_counts"] = managed_errors
+                with suppress(Exception):
+                    report["final_read_facts"] = read_facts(
+                        psutil.Process(actor.view.pid), actor.cwd
+                    )
                 report["actor"] = {
                     "sid": actor.sid,
                     "pid": actor.view.pid,
