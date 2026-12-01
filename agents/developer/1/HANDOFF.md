@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT bounded actual rewind identity case ready — developer/1
+
+[Readiness](../../../probes/TASK-026/rewind-native-preparation.md):656-input3c165aa3/3Linuxcontrols+actualpublicconfig/loader/installed110/
+configureonly/Native0/removed/Ruffpass. Pinned /rewind/sourceheader/menu/store verified;
+onecontrolledprivateprompt/visibleEnterhint only. RecordactualID/gen/probe/check/sync,
+prefix+descriptor/directNativeEOF; no guessedidentitychange/rowcount orrepeatedotherIDs.
+Routine9b executionnext/product521f unchanged/no-workerEndheldseparate.
+
 ## CURRENT actual same-process original-ID resume preserves stale-generation refusal — developer/1
 
 [Result](../../../probes/TASK-026/switch-native-results.md):b349/589a Native73 sameorigin; /resume ORIGINAL_UUID afternecessaryclear
