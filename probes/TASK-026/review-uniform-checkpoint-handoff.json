@@ -104,5 +104,15 @@
     "independent_portable_seconds": 1.73,
     "ruff_checks_passed": true,
     "ruff_format_files": 9
+  },
+  "initial_registration_scope_assessment": {
+    "source": "c04054fdba4c3ba0706960de67e86081c1b796c7",
+    "manager_reported_core0_native2_window": "await exact committed raw qualification",
+    "unpaired_stop_is_skipped_before_pending_record": true,
+    "first_capture_without_pending_does_not_checkpoint": true,
+    "later_genuine_registration_alone_has_no_unpaired_stop_catchup_path": true,
+    "registered_session_later_turn_proof_does_not_close_startup_window": true,
+    "fixture_seed_not_evidence_of_inference_free_registration": true,
+    "reviewer_native_executions": 0
   }
 }

@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestmanager INITIALWINDOWscope: registeredlaterturn proof NOTstartupcoverage.
+ReportedCore0/Native2 firstStop-before-reg awaitscommittedrawqualification. Static
+c040: unpairedStop skipsBEFOREpending; FIRSTcapture+after_status cannotcatchupwhen
+pendingNone. So registrationALONE no catchup ofSKIPPEDStop; do NOTclaimactualbranch
+withoutdata. FEATURE012R2/006R3 assessinitialcompletedcontext preservation/gap;
+fixtureseedNOTinferencefree-startup proof. No discoveryprompt/fabricatedowner/
+guardweakening/broadinvestigation/newgate; continuegenuineRegisteredminimalproof.
+Tasknote appendedUNSTAGEDwithpeerWIP toavoidstagingpeerchanges; preserveoncommit.
+
 Latest5080de39 acceptsNESTED changedproof +freshregularSOURCE: existinguniformhandoff/
 reviewJSON. Prior12raw/359d6fc/full357621audit/absence19.343219s/nesteddisabled/
 explicit2/AUTO4 BEFOREmanualsync/repeatnoop/directNativeEOF0. WholeFAIL regularimport
