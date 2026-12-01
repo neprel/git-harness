@@ -286,3 +286,14 @@ Added two known bytes only; actual oracle outputs through realpipe regression
 covers all five consent actions.45controlsPASS0.41s/Ruffformat2. Currentfrozen
 inputs in cycle-source-manifest/package; runtime/wheel/image unchanged. Returned
 to original reviewer for D1 closure; no new Native execution/unchanged retry.
+
+
+### Native-cycle terminal D1 correction closed — reviewer/1
+
+64c4f9a2 closes D1: actual unchanged oracle outputs now pass through finite
+View guard/realpipe. Independent45controls1.55s/Ruffformat2PASS; all389frozen
+b9c96cf9 inputs exact. [Closure and log](../../../../probes/TASK-015/native-cycle-terminal-guard.md).
+Knownbytes/unknownendedrefusal/realdescendantcleanup remain verified. Product/
+pin/wheel/image/budgets unchanged; prior failure findings retained. Samefinite
+correctedcase ready for coordination with existing source/package/cleanup checks.
+No actualcycle/whole015acceptance; reviewerNative0.

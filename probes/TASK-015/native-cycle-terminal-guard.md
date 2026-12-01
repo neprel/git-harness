@@ -87,3 +87,21 @@ refusals and separate-session descendant cleanup regressions remain intact.
 under d10c8e44 or this correction. Current389manifest b9c96cf9a5f88d53c642acc35d7e4fe644e5b888dd57f28771dea4849f62ed16.
 No product/pin/wheel/image/request/view/budget change. Return to original reviewer;
 corrected finite native case waits on D1 closure.
+
+## D1 independently closed — reviewer/1
+
+CLOSED at64c4f9a27e877d529444543b7cdc7d526ec599bb. Only the two already-known
+Down/Right outputs are added; unchanged actual consent oracle drives five known
+steps through View.write and a real pipe. Independent45controlsPASS1.55s and
+Ruff/format2PASS in exact isolated /tmp/task015-review-64c4f9a2/works.
+[Closure log](review-native-cycle-consent-closure.log). Known-input, unknown/ended
+refusal and real separate-session-child cleanup regressions remain green.
+
+All389 frozen inputs independently match committed64c4f9a2 and current bytes,
+manifestb9c96cf9a5f88d53c642acc35d7e4fe644e5b888dd57f28771dea4849f62ed16.
+No runtime/pin/wheel/image/requests/views/budget change. Original D1 and r1 failure
+qualifications remain preserved. Corrected test-only transport and bounded failure
+cleanup source are accepted within their stated scope. The same finite corrected
+cycle is ready for coordination with unchanged before-Native source/package
+checks and isolation/export/cleanup limits; no unchanged retry/new gate. This is
+not a Native result or TASK-015 acceptance. Reviewer Native executions:0.

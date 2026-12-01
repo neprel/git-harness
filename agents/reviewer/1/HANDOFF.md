@@ -5,6 +5,12 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK01564c4f9a2 D1CLOSED: onlyDown/Right added/unchangedactualoracle5steps
+realpipe regression;45independentPASS1.55s/Ruffformat2.389exactb9c96/productwheel
+imagepinbudgetunchanged. Existingterminal-guard/task/closurelog preserveoriginal
+finding+r1qualifiedfailure. Correctedfinitecase ready coordinated withsamebefore
+Nativeparity/isolationcleanup checks; NOactualresult/full015acceptance/Native0.
+
 CURRENT TASK015d10c8e44 REQUIRES D1correction: cycleView allowlist lacksDown/Right
 returned byactualGemini terms_focus/terms_right. Bothrealconsent+pipe repro fail
 although44controlsPASS/Ruffformat2. DeveloperholdNative notified; existingterminal-
