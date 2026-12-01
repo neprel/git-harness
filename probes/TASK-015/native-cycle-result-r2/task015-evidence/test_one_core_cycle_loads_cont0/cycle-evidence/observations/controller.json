@@ -1,0 +1,65 @@
+{
+  "scope": "one five-switch Core cycle; no native pair matrix",
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "sid": "dd82f430-e7cd-4526-a7c9-0862ef7b3fcb",
+      "native_pid": 102,
+      "native_birth": 1796137366.04,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "consent_actions": [],
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "starting",
+      "before_events": 2
+    }
+  ],
+  "last_current_error": "GitHarnessError",
+  "last_probe": {
+    "harness": "codex",
+    "available": true,
+    "activity": "idle"
+  },
+  "last_cli": {
+    "command": "sync",
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": "failed",
+  "error_type": "TimeoutError",
+  "error_site": [
+    "wait",
+    252
+  ],
+  "forced_cleanup": true,
+  "main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [],
+  "provider_rejections": [],
+  "model_discovery": 0,
+  "provider_json_facts": []
+}

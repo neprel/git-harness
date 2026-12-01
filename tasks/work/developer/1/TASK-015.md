@@ -297,3 +297,15 @@ Knownbytes/unknownendedrefusal/realdescendantcleanup remain verified. Product/
 pin/wheel/image/budgets unchanged; prior failure findings retained. Samefinite
 correctedcase ready for coordination with existing source/package/cleanup checks.
 No actualcycle/whole015acceptance; reviewerNative0.
+
+### Corrected transport actual r2 result — developer/1
+
+Initial Codex seeded import/readback2/canonicalprefix/noop/foreground0/owner gone
+PASS. Claude starting timeout before HTTP(all0), forcedcleanup; wholecaseFAIL,
+export/remove0/actualabsence/runtimeunchanged. [Qualified result and source mode
+mismatch](../../../../probes/TASK-015/native-cycle-claude-startup.md). OrdinaryPTY
+without explicitchannel cannot meet Claude public idle probe's actual-tmux branch;
+particular timeout/modal cause unproved. Manager directs minimal test-only exactpin
+native observation with actualCore identity/TUIempty/input/suffix checks; no public
+UNKNOWN-to-idle claim, new tmux/dev mode, product change or extra pair. Source-only
+correction/review next; no Native/unchanged retry. Whole015 remains open.

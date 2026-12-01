@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 r2 initialCodexPASS / Claude beforeHTTP timeout
+
+Frozenb9c96/d817/image50eda all389+111PASS; initialCodexsamecandidate2/readback/
+canonicalprefix/noop/foreground0/originalownergone PASS. Claude starting timeout
+beforeallHTTP; wholeFAIL/forcedcleanup/exportremove0/absence/runtimeunchanged.
+See native-cycle-claude-startup.md/rawr2. Sourceoracle mismatch: withoutnative
+explicitdevflag Claude publicidle requiresrealNativetmux; currentordinaryPTY
+cannotprovide it. Exactmodal/owner timeoutcause unretained/unproved. Managerdirects
+minimaltest-onlymetadata.observe actualsameowner/SID/cwd receivingstate plus real
+TUIempty/consent+storedreplysuffix; no product/publicUNKNOWN-idle/safe-terminal
+claim/guardweakening/devflag/newtmux. Sourcecorrection/originalreview next;
+no unchangedretry. Retaincontentfreefailedphaseframe/actions/registration facts.
+
 ## CURRENT TASK-015 D1 consent vocabulary corrected; Native held
 
 Originalreviewer confirmedmissingindividualGeminiDown/Right incycleonlyView.
