@@ -62,3 +62,44 @@ versus draft/wrongcursor and private-terminal-text exclusion.
 Current389manifest 942e211692dbd74d071a566dc215f4b40e9efd07883a1937fb861e53badfd064; unchanged111runtime/wheeld817/image50eda.
 Original review covers minimal oracle/qualification only before samefinitecase.
 No further Native invocation or blanket retry.
+
+## Independent qualification and minimal-oracle review — reviewer/1
+
+Qualified SOURCE0b91c9e9d3e62c9270f6f3c0c6309ab5b99623d2 PASS. Isolated
+/tmp/task015-review-0b91c9e9/works:135checksPASS1.19s/Ruffformat2PASS. From works/,
+`uv run --locked pytest --no-cov tests/unit/test_cycle_protocol.py
+tests/unit/test_cycle_controller.py tests/unit/test_claude_metadata.py
+tests/unit/test_claude_composer.py tests/unit/test_claude_managed.py`.
+[Independent controls](review-native-cycle-claude-controls.log). Native runs:0.
+
+Before metadata observation, exact selected descriptor/SID, same captured owner
+and live process are required; existing owned scope/_owned verifies Native-child/
+helper/PID-birth/profile/target/cwd association. Existing metadata.observe verifies
+the native-published PID/session/version/cwd/state and stable process/record.
+Descriptor and current owner are rechecked after observation. Busy/unknown/wrong
+SID/owner/dead/replacement refuse; no public Claude probe is converted to idle.
+Report names the distinct private native receiving-state oracle. Other harness
+probes, actual owning history and exact turn/suffix checks stay unchanged.
+
+Operator Claude input waits for stable real captured120x40 empty NBSP composer,
+exact separator geometry and actual cursor, after handled consent modals clear.
+Retained empty/draft/wrongcursor and no-private-text diagnostics tests pass. This
+is scoped cycle operator input, not new public safe-terminal/channel authority.
+No new public/runtime mode, development flag, service or product guard change.
+
+Prior r2 independently qualified:9rawitems/symlink bytes exact9666177a; complete
+LF-terminated2598281-byte network audit passes;65.311725s driver/export0/remove0
+and actual Docker absence verified. Native0/canonical0 exports independently
+contain exact two controlled source messages and unique IDs. Initial Codex row
+records prefix/no-op/foreground0/original-owner-gone. Only initial SOURCE setup
+is accepted, not a receiving switch. Claude starting timeout/forcedcleanup, zero
+Main/AUX/GET/provider requests, stale lastprobeCodex and absent failed-view facts
+remain. Specific Claude timeout cause is not established by the source oracle gap.
+
+All389 frozen inputs match committed0b91c9e9, manifest
+942e211692dbd74d071a566dc215f4b40e9efd07883a1937fb861e53badfd064.
+Only test oracle/controls/diagnostic facts change; unchanged111runtime/wheel/image
+and request/view/time budgets. No blocking changed-source issue found. Same
+finite corrected case is ready for coordination with existing in-container input/
+installed parity, isolation, audit and cleanup requirements. No unchanged retry,
+additional view/pair/gate or actual-cycle/TASK-015/hosted/release acceptance.

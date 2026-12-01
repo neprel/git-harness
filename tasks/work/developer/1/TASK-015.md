@@ -320,3 +320,17 @@ Content-free failedframe/actions/current-error facts retained.119controls+owning
 metadata/composerPASS0.54s/Ruffformat2. Current389manifest in package;111runtime/
 wheel/image unchanged. Return original reviewer minimal source/r2qualifications;
 no further Native/unchanged retry or whole-task acceptance.
+
+
+### Independent Claude receiving-oracle source review — reviewer/1
+
+Qualified0b91c9e9 PASS:135independentcontrols1.19s/Ruffformat2; exact current
+Core-ownedClaudeSID/live/helper association +existing pinned native metadata,
+before/after binding; no publicUNKNOWN-idle claim. Stable knownemptycomposer/
+cursor/consent and actual readback/suffix requirements retained.
+[Independent qualification and log](../../../../probes/TASK-015/native-cycle-claude-startup.md).
+Prior r2 nine rawitems/full2598281audit/65.311725s/exportremove0/actualabsence
+verified: initialCodex2/context-prefix-noop/foreground0-ownergone accepted bounded;
+Claude startingtimeout/forcedcleanup/HTTP0 and causeunproved preserved.389inputs
+942e2116 exact,111runtimewheelimage/budgetsunchanged. Samefinitecorrectedcase ready
+coordination underexistingchecks; no actualswitch/cycle/full015acceptance/Native0.
