@@ -668,3 +668,12 @@ controls and exact391works/111runtime/pins verified; no source/image blocker.
 Existing manager-authorized finite diagnostic now starts once:5unresolvednodes
 in4private offline containers120/360/180/90. All6priorpositives/globalcycle
 excluded, no retry/newNativeworkload/push; original failure records preserved.
+
+### Actual final fixture5 diagnostic complete — developer/1
+
+1PASS(Codex)/4FAIL/0error-skip; all4export/rm0/actualabsenceTRUE,driver1.
+[Boundedfacts](../../../../probes/TASK-018/hosted-2e/findings.md). Claudeactualempty
+probe408 timeout; Channelscontroller0 then signal_workertrace71; Piprimaryquit
+echofailure/kittyqueryseen; Agyhistoryreadsuccess7events/watchreply0 blocksbefore
+Stopgate. No retry or prior6positive/globalcycle replay. Seven distinct positive
+nodes now preserved; originalassessment before any further Native correction.

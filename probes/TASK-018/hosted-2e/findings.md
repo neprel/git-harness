@@ -97,3 +97,30 @@ replay. Safe remaining-* reports/driverlog preserve full scalar observations.
 
 No productruntimechange or budgetincrease. Manager/originalreviewer assessment
 before furtherfinite correction; finalgenuinehostedgates/whole018 remainOPEN.
+
+## Actual final fixture5/ac3d7782/image9d84 diagnostic
+
+One authorized pass:1PASS(Codex)/4FAIL/0errors/0skips; driverexit1. All4
+exports/removals0, actualabsenceTRUE; no drivererror. No automaticretry or six
+priorpositive/globalcycle replay. Codex is now seventh distinct positive node.
+
+- Claudeordinary now reaches actual publicemptyprobe but Timeout/controller408;
+  theme/key/trustsent, panealive494chars. This corrects literalfooter gate without
+  proving actualempty readiness. Capture existing publicprobe refusal facts;
+  no new keys/consent bypass/budget assumptions.
+- Channelscontroller0; splitwait matcher passed to subsequent signal_worker
+  StopIteration/channel_trace71. Need content-free exact hook/worker signal syscall
+  form before changing oracle; no inference that lifecycle fully passed.
+- Pi primary quit command echo now fails at383→241→190→183 (not coherent-read
+  error): output-only frame stable909chars/cursor0,26; kittyqueryseenTRUE,
+  quit/reload/trust noticesFALSE; cleanupFALSE. No enhanced-keyboard negotiation
+  cause proven; inspect exact pinned source/terminal handshake first.
+- Agy decisively held watchreply readback:1accepted/0errors/Main4Aux1/nativeidle,
+  historyreadsuccessTRUE/no conflict/7events/watchreplyoccurrences0. Stop/idle
+  completion was NOT reached because short-circuited readbackFALSE. No evidence
+  of freshStop failure; do not relax readback, invent admission/checkinterval fix
+  or increase45s. Need link Native persisted response/source projection behavior.
+
+Allsafe fixture-corrected-*.json/fixture-corrections-results.json and driverlog
+preserved; pytestcurrent duplicates identicalfacts, countremains5. Final genuine
+hosted gates/manualbuildonly/whole018 stillopen. Productruntime unchanged.
