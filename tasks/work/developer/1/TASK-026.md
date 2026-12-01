@@ -4005,3 +4005,15 @@ verifiedNative exitcallback candidate may reuse originalfinalizer, no daemon.
 If no seam, material workflow/requirement decision goes manager->owner, no waiver.
 No product/newartifact/process/test/Nativeexecution; existingfile only/read-only
 assessment. Developeridentity/publicresume continues; no added9b39973a gate.
+
+
+### Direct-mode Stop checkpoint alternative source assessment — reviewer/1
+
+[Existing remaining record](../../../../probes/TASK-026/remaining-acceptance.md):
+verifiedfullyIdleStop could checkpoint enabledhistory only/no End-or-workerstop;
+existing worker ownerchecks selfexit at configured next_check, not immediatelease
+revocation/no finalsync. Thus plausible no-newprocess context+cleanup outcome,
+not exactFEATURE006R3/005R5 shutdownsync-stop/hookbudget. Proposedmode-specific
+clarification +necessaryactualStop/persistence/directexit-latency/successorproof
+recorded as unapproved; manager->owner interpretation ifcountedasfullacceptance.
+No productchange/newartifact/process/test/Native or extra9b39973a gate.

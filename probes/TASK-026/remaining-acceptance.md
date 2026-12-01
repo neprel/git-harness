@@ -84,3 +84,54 @@ or authorize a different integration. Reviewer does not waive the clause or ask
 for a new routine-verification approval. Tools remain authorized implementation;
 image/compaction compatibility and direct-End feasibility remain concrete gaps,
 while developer continues independent identity/public-resume work under9b39973a.
+
+
+### Direct-mode completed-turn checkpoint alternative — reviewer/1
+
+Manager requested read-only assessment, not product implementation. The proposed
+alternative is feasible as **completed-turn durability plus eventual worker
+self-cleanup**, without a new background process: a verified same-owner fullyIdle
+Stop could call existing synchronize(enable=False) for enabled history only; it
+must not call foreground.finalize/stop_workers or declare End. Original PID/birth,
+SID/current generation/target context and delayed-event refusal still apply.
+Existing local hook merge/discovery in regular/nested launch directories needs
+verification; prior common-root status settings do not prove hook inheritance.
+
+It is not yet the exact specified shutdown behavior. WorkerSession._current /
+worker_is_current(processes.py:152..189) rejects a dead original owner, and the
+worker context closes its lease/removes its own record. Native exit does not
+itself release a live worker's lease: timer.tick and watcher.tick call check at
+their configured next_check, or before sends. Their short sleep loop is not an
+ownership check every iteration. A configured1h interval can therefore delay
+detection; the owned-run1h inert-worker result proves explicit helper cleanup,
+not direct self-cleanup. These worker paths do not perform a final history sync.
+
+FEATURE-006 R3 says shutdown calls sync then stop even if sync fails;
+FEATURE-005 R5 says shutdown sync is best effort and stop is attempted within
+the hook budget. A turn checkpoint before a later process exit, plus polling
+self-exit, is a different event/timing contract. A last Stop can be absent on
+crash or precede final persistence; existing run/init recovery and preserved
+Native files are still necessary. FullyIdle is not permission to treat Stop as
+process End, nor to terminate still-live session workers.
+
+Minimal proposed mode-specific clarification, if owner accepts this outcome:
+“Direct configured agy uses verified fullyIdle Stop only for best-effort enabled-
+history completed-turn checkpoints. It has no paired actual-exit checkpoint/
+stop callback. Existing workers terminate on failed original-owner checks within
+the configured check interval and release their own resources; retained uncertain
+records use existing manual stop/--gc. Owned run retains actual-child-exit final
+sync and stop-finally attempts. Direct-mode uncheckpointed suffix is recovered
+from preserved Native history by existing explicit sync/run/init rules.”
+This wording is proposed, not approved or substituted into current requirements.
+
+Before claiming even that outcome, actual proof must establish Stop-to-persisted-
+suffix timing/opt-in/no-op behavior and delayed/successor refusal, then direct
+Native exit with worker PID/birth/record cleanup observed without owned supervisor
+or manual repair and with its check-interval latency stated. No extra lifecycle
+process is needed for that test/implementation candidate. If a stricter prompt
+cleanup bound is required, assess cheap original-owner checking in the existing
+worker loops rather than inventing a guardian; do not silently change interval
+semantics. Manager coordinates the remaining requirement/workflow interpretation
+with owner before counting this as full direct shutdown acceptance. No product,
+new artifact/process, test or Native run by this assessment; independent task work
+continues under9b39973a.
