@@ -68,3 +68,57 @@ files offline (--networknone), asserts current111installed runtimebytes, preserv
 all existing verifiedfivepins/Node/addon. Localuv0.9 remains qualified, notCI0.13/
 hostedclosure. No Native before original exact source/image preflight; image/78file
 provenance follows preparation. No tag/publish/account/ownerLICENSE change.
+
+## Independent remaining source/image preflight — reviewer/1
+
+Qualified exact `ef7d329bb0d43aff72c140f04e1ea7f906fbd697` SOURCE/PREFLIGHT PASS.
+Concrete certificate PATH scope independently reproduces old missing-tool failure
+and corrected actual ephemeral certificate generation with original private PATH
+restored ([result](review-remaining-openssl.log)). No key contents retained, Native0.
+The temporary PATH applies only to existing OS certificate setup after existing
+LinuxARM/privateDocker guards; client environment and TLS verification stay intact.
+
+Codex retains the original timer-alive sample and always asserts it false even
+if post-failure observation sees death. Wait is capped by the existing close limit
+and overall remaining allowance; no new keys/95-103-120 budgets changed. Metadata
+relations/warning booleans remain observations, not Core heap introspection.
+Claude only adds known-control/action/dead/character-count flags. Pi's failure-only
+existing Renderer receives output bytes, creates cat-only separate pane, sends no
+Native input, closes in finally and rethrows the original failure. Existing bounded
+Renderer methods and outer audit limit remain. Agy watcher uses its existing
+nonverbose own log outside watched glob; only counts/scalars are exported, and
+actual stage/idle/busy/provider/close assertions and deadlines remain strict.
+No product runtime, pin, request quota, provider model or acceptance-map delta.
+
+Exact selected5 nodes/4containers: Codex1/Claude2/Pi1/Agy delivery1, bounds
+120/360/180/90s. All four OpenCode nodes, checkpoint node and passing shared cycle
+are excluded (six previous positives total). Diagnostic selection cannot substitute
+for a complete required gate. Independent AST comparison proves corrected D1
+cleanup block is unchanged except report filenames; reuse accepted four real
+Python-only failure-cleanup controls, no unnecessary new run. Failure/aggregate
+exit/absence checks remain. No retry or replay authorization is added.
+
+Independent isolated snapshot `/tmp/task018-review-remaining-ef7d329b/works`:
+88controls PASS3.19s ([controls](review-remaining-controls.log)) plus126 relevant
+Claude/Pi/Codex native-support controls PASS9.60s ([extra](review-remaining-extra.log)),
+214 total. Ruff check/format299 and pinned actionlint1.7.12 PASS
+([log](review-remaining-actionlint.log));18 Native nodes collect only.
+Existing full3390 executor result remains qualified as executor evidence; this
+review uses targeted meaningful controls for test-only diagnostic delta. Previous
+independent full3390 result105.67s remains historical, not relabeled this source.
+
+Prepared exact image
+`sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e`
+independently inspected offline with Python only: all391 tracked works files match
+ef7d329b; all111 installed runtime bytes match source; wheel237d full SHA,
+five exact pins/executable and lock or Agy pin hashes, Node22.19.0 and Pi addon
+hash match. ARM64 and e7base RootFS layer prefix independently verified.
+[Provenance](review-remaining-image.json), [reproducer](review_remaining_image.py).
+Tool remains retained uv0.9.30 explicitly local diagnostic only/CI0.13.0 unchanged.
+Image-control container removed; original inventory restored. No image build/tag
+or Native/client/model execution by reviewer.
+
+No source/image blocker for the exact finite5node/4container selection; manager
+coordinates execution. Preserve all previous positives, failures and observation
+limits. Actual remaining results/final hosted gates/wholeTASK018 remain open.
+No push/publication/account/owner AGENTS-LICENSE edits or new requirements.
