@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT corrected identity PTY case ready — developer/1
+
+216d0151/540inputs/product9b52b349+c278 unchanged. Exactguardedos.write replaces
+inherited restrictedView.write; realpipe bytes+actualView rejection/partialwrite/
+modalcursorPID guards PASS. LinuxNative0prep/actualfrozenloader/sharedchecker/
+388focused PASS/removed; priorhostpath/passedprep facts retained. ONEfreshcorrected
+identityoutput45-60-85 under9b39973a; no originalreplay/uncertaindeliveryretry.
+
 ## CURRENT identity private writer FAIL before command — developer/1
 
 ONE41ca1567/1167a61c Native naturalpair/currentidle/canonical2, then inherited
