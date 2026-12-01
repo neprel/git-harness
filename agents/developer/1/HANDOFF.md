@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT tool case private entrypoint failed before Native; corrected — developer/1
+
+[Failure](../../../probes/TASK-026/tools-entry-failure-results.md):0caeddea/150f
+isolated import lacked tests path beforecapsule; Native0/noaudit/export1/remove0/
+absence verified. Private earlypath corrected;16LinuxNative0tests+actual isolated
+entrypoint/frozenloader/sharedchecker PASS/removed. b32f6157/558inputs freshoutput
+same3TUI/Main1/45-60-85 nextunder9b39973a. Product7d85 unchanged/accepted15becbc6;
+originalFAIL retained, no actualtool/images/compact/full026 claim.
+
 ## CURRENT corrected linked-tool source accepted; QA complete — developer/1
 
 [QA](../../../probes/TASK-026/tools-fixed-qa-results.md):7d85f49f accepted15becbc6/D1closed;

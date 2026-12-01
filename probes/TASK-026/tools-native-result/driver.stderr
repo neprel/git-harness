@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/probes/TASK-026/tools_probe.py", line 36, in <module>
+    from tools_core_candidate import checkpoint, install  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/probes/TASK-026/tools_core_candidate.py", line 33, in <module>
+    from tests.support.history_harness import HistoryHarness
+ModuleNotFoundError: No module named 'tests'

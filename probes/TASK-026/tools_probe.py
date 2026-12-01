@@ -14,7 +14,7 @@ from pathlib import Path
 
 import psutil
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path[:0] = [str(Path(__file__).parent), "/workspace/works"]
 import semantic_probe as semantic  # noqa: E402
 from configured_initialize import failure_details  # noqa: E402
 from foreground_oracle import composer_candidate, inspect_composer  # noqa: E402
