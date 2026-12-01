@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+LatestexactIDswitchdfa22794 sourceb349 componentaccepted: switch-native-results.md+
+review-switch-native.json.8raw645inputs/exact589a/full335233audit/absence13.152537s.
+3checksPASS0.05s+1Linuxskip/recordedLinux4Native0/prepabsence. SameNative73origin,
+exactresumeUUID+readback/separateEnter ->originalSID+restoredseedreplyUI/newgen;
+oldprobeunknown/check5/message5refused BOTHphases/Main1. DirectNativeEOF0/nonforced;
+descriptor+canonical2 parsedsemantics ONLY. Faileda949 independentlyqualified8raw/
+644inputs/full2493430audit/absence49.447533s/forced-9/no laterassertionsTHERE.
+Privatecallbackfreshness correction ONLY/product521 unchanged/Native0review.
+No newCoreadoption/general switchdelivery/End/rewind-autocompact/full026claim.
+
 Latestclear1c3822c7 freshidentitycomponentaccepted:clear-native-results.md+
 review-clear-native.json.8raw633inputs/exactcb33manifest263818audit/absence10.315169s.
 14controlsPASS0.16s+1Linuxskip/recordedLinux15Native0+prepabsence. Strict/clear

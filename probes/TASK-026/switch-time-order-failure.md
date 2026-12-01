@@ -38,3 +38,16 @@ post-Enter observation and exact resulting private ID/generation/restored UI can
 verify this boundary without a guessed sub-tick process-birth ordering. Preserve
 all product/native generation guards. No unchanged replay, no new common matrix
 or optional variant, fullTASK026/directEnd/caps remain open.
+
+## Independent assessment — reviewer/1
+
+Original failed a949854c is qualified, not accepted as a complete switch. All eight
+raw files match that commit; all644 frozen inputs match c5462389 and the exact
+658f0287 manifest. Full2493430-byte audit/completion and actual container absence
+verified;49.447533s. The original SID/newgeneration/same-origin metadata and
+6.3555ms birth-versus-Enter difference reproduce from the records. Later UI,
+post-resume refusal and normal EOF remain unproved in THIS case. The subsequent
+Linux100ticks/s observation supports correcting the private timestamp assumption;
+it does not retroactively prove this failed case's unobserved assertions.
+[Independent evidence](review-switch-time-order-failure.json). No product change,
+reviewer Native execution or unchanged replay.

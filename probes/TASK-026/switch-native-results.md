@@ -54,3 +54,30 @@ common matrix replay or optional alias/model/layout variants. Root LICENSE intac
 Original reviewer component assessment requested, no unchanged replay. FullTASK026,
 rewind/actual-compaction identity, final reusable suite/docs/caps and no-worker
 End owner decision remain separate; no automatic End/route/hosted claim.
+
+## Independent component acceptance — reviewer/1
+
+Accepted the narrow same-process exact-ID restoration/newgeneration/old-target
+refusal component at dfa22794, source b34917f6. All eight raw files match the
+committed evidence; all645 frozen inputs and exact589a64ad manifest verify. Full
+335233-byte network audit/completion, export/remove0 and actual container absence
+verify;13.152537s. Preparation Native0/container absence and installed110 checker
+records checked. Independent private checks:3passed/1Linux-only skip in0.05s;
+retained actual Linux preparation records4passed in0.76s. All works remain
+byte-for-byte product521f213a; correction only changes private observation.
+
+Exact slash text/readback/separate Enter and actual post-return view are source
+bound. Original SID returns with a generation distinct from both earlier views;
+Native PID/birth/HOME/cwd/target remain identical. Restored seed/reply UI is a
+controller observation; raw terminal/DB not exported. Both phases independently
+record oldprobe unknown/no safequeue-terminal, check5/unknown, message5/refused;
+Main1/no rejection/no second turn. Descriptor/canonical2 preservation is parsed
+semantic comparison, not raw-byte/index proof. Direct child EOF0/nonforced/process
+absence is verified by source-bound controller facts. First seed strictFalse is
+fixture-only and capsule completed_send_turn is the legacy lifecycle alias.
+
+The earlier forced failure remains intact and qualified separately. No new Core
+adoption, general switch-following delivery, automatic End, route, rewind,
+automatic compaction, fullTASK026 or capability promotion is accepted here.
+[Independent evidence](review-switch-native.json). Reviewer Native executions0;
+no product, owner AGENTS/LICENSE or peer changes.

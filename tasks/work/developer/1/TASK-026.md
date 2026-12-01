@@ -5181,3 +5181,18 @@ terminal/Main1; originaldescriptor+canonical2 parsedsemantics preserved. Existin
 clear-native-results+review-clear-native.json recordlimits (no rawbyte/indexclaim,
 firstseedstrictFalse fixtureonly/capsaliasnotsecondturn). DirectNative0nonforced;
 no newSIDadoption/End/switch-rewind/full026claim/reviewerNative/productedit.
+
+
+### Same-process exact-ID resume/refusal component accepted — reviewer/1
+
+Reviewed dfa22794/sourceb349:8raw645inputs/exact589a manifest/full335233audit/
+actualabsence13.152537s/whole0 verified.3privatechecksPASS0.05s+1Linuxskip;
+recordedLinux4/Native0/prepabsence checked. Exact /resume UUID/readback/separate
+Enter restoresoriginalSID+seed/replyUI/newgeneration/sameorigin. Oldprobeunknown/
+check5/message5refused BOTHphases/Main1; descriptor+canonical2 parsedsemantics
+preserved. DirectNativeEOF0/nonforced. Existing switch-native-results.md and
+review-switch-native.json record limits/no newCoreadoption/secondturn/End/full026.
+Original a9498failed8raw644inputs/full2493430audit/absence49.447533s independently
+qualified in switch-time-order-failure.md/reviewJSON; postresumeassertions unproved
+THERE, forced-9 preserved. Privateclockobserverfix only/product521 unchanged;
+reviewerNative0/no replay/product-owneredits. TASK026 remains with developer/1.

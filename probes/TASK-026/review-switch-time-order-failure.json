@@ -1,0 +1,23 @@
+{
+  "source": "c5462389f27143b53737d797854e0e29633f531b",
+  "inputs": 644,
+  "manifest": "658f028767cb7881468a335d40e604d7b3298a8d9f5807bcba8115f5cc0b748c",
+  "raw_hashes": {
+    "hook-SessionStart-124.json": "7ef5bce41abd68c0a0f2701562a6a84b2f6c51d213157239a524e4bbd4e5e863",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capsule.json": "98758d660a02035ccb1b0053bb75aa30aebda0a3ee06e2bf16f71228539a7b64",
+    "terms.json": "7796dddf05453a3a9b415af27e3b74b31df5713595eb308a8c31dd6cf3ed56ea",
+    "hook-Stop-134.json": "8ab8d5fa796d439ed00dd201e67ba9cca5fad5328039085b94207365433ece18",
+    "driver.json": "6ea205f6b9d28aff02b1218c9fb215d91189360b8da6e0c200ac35fdd5bd1136",
+    "network.trace": "e0c9aec68142b2f0564abb3a207d39641d4999597196d630d7be65304d33fd0a"
+  },
+  "trace_bytes": 2493430,
+  "elapsed_seconds": 49.447533,
+  "container_absent": true,
+  "reviewer_native_executions": 0,
+  "full_task_accepted": false,
+  "metadata_restoration_verified": true,
+  "callback_birth_before_enter_ms": 6.355524063110352,
+  "complete_switch_accepted": false
+}
