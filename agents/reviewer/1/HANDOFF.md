@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestactualsummary30ead112 componentaccepted:compaction-native-results.md+
+review-compaction-actual.json.19raw581inputs/exact8d363manifest293762audit/absence
+11.075258s/whole0. MAIN1 exactsummaryonce beforeoriginalUnicode-newlineuseronce,
+completedreply/currentStop/Native5-prefixcontrollerfacts; retainedcanonical3->5/
+original3LFbytesexact/summarynewuserreply/commonlinks, durableprojectionloss1both/
+repeatnoop/indexexact; normalboth0nonforced. RawfinalDBabsentqualified. No Native
+automaticcompact/rewind/full026/route/capclaim; old3FAILs unchanged. Native0review.
+
 Latestsummarypresence1850574d qualified:16raw580inputs248439audit/absence
 10.480377s; compaction-message-wrapper-failure-results.md+review-user-wrapperJSON.
 SUMMARY1/completeUnicode-newlineSECOND1 observed, wholepart equalityfirstfailed

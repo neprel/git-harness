@@ -4752,3 +4752,15 @@ Core-controllerPASS5.29s/exactsource/wrapperpositive+Unicodecorruptionnegative;
 originalonce/role/order/summary/prefix/readback/noop requirements preserved.
 Pinned180Bliteral/hash+loadPCs checked data-only. Existingreport+reviewJSON,
 wholeFAILs unchanged/product08ab unchanged/correctedactualpending/Native0review.
+
+
+### Actual compatible-summary continuation accepted — reviewer/1
+
+30ead11219raw581inputs/exact8d363manifest293762audit/actualabsence11.075258s/
+whole0 verified. Exactsummaryonce beforecompleteUnicode-newlineuseronce/MAIN1/
+completedreply/currentStop/Native5-prefixcontrollerfacts. Retainedcanonical3->5/
+original3LFbytes/commonlinks/summarytext/newuserreply exact; durableprojection
+boundaryloss1beforeafter/repeatnoop/indexexact; bothNative normal0nonforced.
+Existingcompaction-native-results.md+review-compaction-actual.json recordsproof
+and finalrawDBabsent limit. No automaticcompact/rewind/full026/cap/routeclaim;
+oldFAILs unchanged/reviewerNative0/product-ownereditsnone.

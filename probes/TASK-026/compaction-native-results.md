@@ -46,3 +46,34 @@ No assistantimage/fullhistorylossless/automaticcompact/rewind/directEnd/filealia
 route/fullTASK026/capability claim. SourceQA6a8ab6ac and installedQA76d9a00e remain
 qualified at their originalcommits. Return this component to originalreviewer and
 continue remainingapproved acceptance work.
+
+
+## Independent compatible-summary continuation acceptance — reviewer/1
+
+30ead112 component accepted narrowly. All19raw files equal committedbytes/SHA
+values; all581 sourceinputs match1850574d; frozen manifest equals committed
+8d3634e1 exactly. Full293762B network audit/completion and actualcontainerabsence
+PASS11.075258s; capsule/controllerexit0/staticacceptancefalse retained. Product
+08abfee7/package90836 unchanged, reviewerNative0/no product-owner-peer edits.
+
+Actualcurrent171/SID/installedAPIadmission fromdifferentcaller then MAIN1/no
+rejects/discovery/auxiliary. Source-bound strictprovider facts verify exactpublic
+summaryONCE/userrole before completeoriginalUnicode-newlineuserONCE, oldrawmodel
+prefix absent, knownNativewrapper permitted. Fixedreply/actualoriginPID-SID Stop
+fullyidle/noncontinuation and receivingnormal0/nonforced establish addedturn;
+initializationnormal0/nonforced too. Native5/readback original3 rawrow facts and
+source v6 prefix assertions verified from retained report. Final rawNativeDB was
+not exported; these are controller-observed rowfacts, not independent finalDBdecode.
+
+Independently parsed retained canonical3->5, original3LFlines BYTEexact, public
+CompactionContent.summary unchanged, newuser/reply text exact, commonlinkvalid.
+Retained import/final session projectionlosses both exactlyboundary_normalized1;
+no source-data loss or countduplication. Checkpoint add2/repeatadded0/indexexact
+and native before/after rowfactprefix checked. Native summary substitution in
+modelcontext coexists with full native/canonicalhistory retention, as approved
+compatiblecompaction semantics, not adapter pruning/invented usercontent.
+
+[Independent record](review-compaction-actual.json). Accepts this importedsummary
+continuation only; no Nativeautomaticcompaction, rewind/identity/rewrittenprefix
+repair, crossharness route, fullTASK026/capability claim. Allthree prior failed
+rawcases and privateoracle qualifications remainunchanged.
