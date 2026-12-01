@@ -11,8 +11,9 @@ MODE_HINT = "> Accept-edits mode: file edits auto-approved (shift+tab to cycle)"
 
 def input_frame(frame):
     # Exact public line observed in42fec/d927, not a general approval filter.
-    # Preserve row indices for the independently read physical cursor.
-    return "\n".join("" if line == MODE_HINT else line for line in frame.splitlines())
+    # This is the untouched EMPTY input placeholder, not a separate prompt.
+    # Preserve the prompt and physical row indices for the cursor/readback checks.
+    return "\n".join("> " if line == MODE_HINT else line for line in frame.splitlines())
 
 
 def composer_candidate(frame):

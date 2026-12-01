@@ -107,7 +107,7 @@ def test_cancel_requires_exact_command_public_choices_not_current_selection():
 
 
 def test_observed_mode_hint_preserves_exact_cursor_and_permission_refusal():
-    frame = "Gemini API key\nGemini 3.1 Pro · low\n" + MODE_HINT + "\n> "
+    frame = "Gemini API key\nGemini 3.1 Pro · low\n\n" + MODE_HINT
     output = b"\x1b[?2004h"
     assert composer(frame, (2, 3), output)
     for changed in (

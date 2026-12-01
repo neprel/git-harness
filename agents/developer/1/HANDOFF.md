@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT actual empty-input placeholder refusal preserved; exact private correction — developer/1
+
+[Failure/correction](../../../probes/TASK-026/approval-placeholder-failure.md):f809/e52f actualNative67/currentcursor2,8, but private
+normalization removed the empty-input prompt itself. Discovery/Main/API0;45s
+forcedcleanup, full3142331-byte audit/exportremove0/absence47.94s. Restore only
+exact observedplaceholder to empty `> ` with physicalrows/exactreadback preserved;
+10controlsPASS1.25s, addedpredicatefacts. Fresh preparation next; no approval claim.
+
 ## CURRENT actual tmux composer refusal preserved; private oracle corrected — developer/1
 
 [Failure/correction](../../../probes/TASK-026/approval-composer-failure.md):42fec/d927 reached real Native67 normal3.1 screen,

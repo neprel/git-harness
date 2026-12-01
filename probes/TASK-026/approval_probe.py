@@ -15,7 +15,7 @@ import psutil
 
 sys.path[:0] = [str(Path(__file__).parent), "/workspace/works"]
 import semantic_probe as semantic  # noqa: E402
-from approval_oracle import composer, composer_candidate, dialog  # noqa: E402
+from approval_oracle import composer, composer_candidate, dialog, input_frame  # noqa: E402
 from right_probe import (  # noqa: E402
     CLIENT,
     OUTPUT,
@@ -132,6 +132,7 @@ def controller():
             marker = ROOT / "work/.permission-marker"
             report["submission"] = submission
             while time.monotonic() < until and view.status is None:
+                report["stage"] = "terminal_pump"
                 view.pump()
                 if provider.refused.is_set():
                     raise RuntimeError("strict permission provider refused request")
@@ -277,8 +278,22 @@ def controller():
                         exiting = True
                     continue
                 if not submission.get("submitted") and composer_candidate(frame):
+                    report["stage"] = "composer_readback"
                     cursor = read_cursor(view.renderer, report)
                     if view.renderer.capture() == frame:
+                        expected = ""
+                        if submission.get("pasted"):
+                            from approval_fixture import SEED
+
+                            expected = SEED
+                        rows = input_frame(frame).splitlines()
+                        row = rows[cursor[1]] if cursor[1] < len(rows) else ""
+                        report["composer_predicates"] = {
+                            "candidate": True,
+                            "cursor_row_exact": row.rstrip() == ("> " + expected).rstrip(),
+                            "cursor_row_sha256": hashlib.sha256(row.encode()).hexdigest(),
+                            "verified": composer(frame, cursor, view.output, expected),
+                        }
                         action = submit_step(view, frame, cursor, provider, submission, os.write)
                         if action:
                             report["actions"].append(action)
