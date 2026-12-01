@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT fresh adopted clear observation ready — developer/1
+
+[Readiness](../../../../probes/TASK-026/clear-native-preparation.md):633-inputcb33ded3/15LinuxNative0 controls+actualpublicconfig/
+loader/installed110/configureonly/removed. FreshcurrentlyadoptednestedNative /clear
+retainsactualpostEntercallback/UI/ID (empty/changed/same), oldcheck/probe/refusal,
+prefix+descriptor andnormaldirectEOF. No guessedempty/new-ID predicate; priorfork
+reused. Twoarchive-control Native0collectionfailures preserved; no Nativeexecuted.
+Routine9b executionnext/product521f unchanged/no Enddecisionwaiver.
+
 ## CURRENT actual watcher and timer deliveries completed — developer/1
 
 [Result](../../../../probes/TASK-026/trigger-native-results.md):465f/eb37 actualordinaryNative69/SIDd5a05b7e; installedpublic
