@@ -309,3 +309,14 @@ particular timeout/modal cause unproved. Manager directs minimal test-only exact
 native observation with actualCore identity/TUIempty/input/suffix checks; no public
 UNKNOWN-to-idle claim, new tmux/dev mode, product change or extra pair. Source-only
 correction/review next; no Native/unchanged retry. Whole015 remains open.
+
+### Minimal Claude receiving-state oracle correction — developer/1
+
+Manager-directed test-only source complete: current exactCore/native owner binding
+plus existing owned scope/helper and exactpin metadata before/after identity check.
+Claude publicprobe UNKNOWN is not relabeled; actual TUIempty/consent and actual
+storedreply/suffix remain required. Other probes/public product guards unchanged.
+Content-free failedframe/actions/current-error facts retained.119controls+owning
+metadata/composerPASS0.54s/Ruffformat2. Current389manifest in package;111runtime/
+wheel/image unchanged. Return original reviewer minimal source/r2qualifications;
+no further Native/unchanged retry or whole-task acceptance.

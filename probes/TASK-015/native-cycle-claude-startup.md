@@ -9,7 +9,7 @@ are retained. This proves initial source setup only, not a completed switch.
 Next Claude reached starting stage, timed out before verified current idle and
 before user submission. Every Main/AUX/GET counter remains zero; provider request
 and rejection lists empty. Controller TimeoutError wait252, forced_cleanup true,
-whole pytest FAIL64.11s/driver65.311725s. Runtime unchanged/audit98624bytes.
+whole pytest FAIL64.11s/driver65.311725s. Runtime unchanged/audit2598281bytes.
 Original r2 full result/audit retained; export0/remove0/actualabsence true.
 No completed Claude view/context/suffix/cycle. Failed-view consent actions/frame
 labels and actual native registration state were not retained. Exact point of
@@ -36,3 +36,29 @@ mode or add tmux infrastructure for this private predicate. No owner scope chang
 extra pair or new gate. Original review covers only this minimal oracle correction.
 Retain content-free failed phase actions/frame/registration facts; never export
 raw profiles, Native logs or provider bodies. No further Native launch yet.
+
+## Minimal receiving oracle correction — developer/1
+
+Cycle-only receiving_idle now uses current registered exact Native owner/SID/live
+binding, existing Claude owned scope/_owned parent/helper checks and exact-pin
+metadata.observe(home, PID, SID, cwd,3). Re-read registration/current owner after
+observation; busy, unknown, wrong SID/owner, dead owner or replacement refuses.
+No Claude public probe is converted to idle; the report labels native metadata
+as a separate receiving-state oracle. Other harnesses retain their public probes.
+Actual owning read_history and exact controlled pair/suffix checks remain unchanged.
+
+Before operator-driven Claude new-user or quit input, require a stable real
+120x40 frame with cursor2 on exact empty NBSP composer row and120-column rules
+immediately above/below, after all recognized consent modals disappear. This
+uses the same retained native composer geometry as existing tests; it is not a
+public safe-terminal attestation. No postreply full-frame completion gate added.
+
+Failure facts retain fixed known frame labels, hash, consent action names from
+starting stage, public exception code only, and actual native metadata state.
+No raw terminal/profile/provider body export.119focused controls/owning metadata/
+composer checks PASS0.54s; Ruffformat2 PASS. Include modeled current-binding
+replacement/busy refusals, no publicprobe call, actual retained empty composer
+versus draft/wrongcursor and private-terminal-text exclusion.
+Current389manifest 942e211692dbd74d071a566dc215f4b40e9efd07883a1937fb861e53badfd064; unchanged111runtime/wheeld817/image50eda.
+Original review covers minimal oracle/qualification only before samefinitecase.
+No further Native invocation or blanket retry.

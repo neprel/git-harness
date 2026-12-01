@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 minimal Claude native receiving oracle ready for original review
+
+ManagerdirectedplainPTY exactpinmetadata state (notpublicUNKNOWN-idle) implemented
+with samecurrentCore/nativeownerSIDlive+existingownedhelperchecks/beforeafterbinding.
+Actualknown120x40 emptyNBSPcomposer/cursor2/rules gate operatornewuser/quit;
+actualNativehistoryreply/suffix preserved, no fullframereplygate. Otherprobes/
+productguards/runtime111/wheeld817/image50eda unchanged. Failedactions/frameknown
+labels+SHA/currentexceptioncode retained,no rawterminal/profile/body.119controls/
+owningmetadata/composerPASS0.54s/Ruffformat2; current389manifest exactpackage.
+Originalminimal source/r2qualifiedresult review then samefinitecorrectedcase.
+Initialr2CodexPASS preserved; Claude exacttimeoutcause stillunproved; allHTTP0.
+
 ## CURRENT TASK-015 r2 initialCodexPASS / Claude beforeHTTP timeout
 
 Frozenb9c96/d817/image50eda all389+111PASS; initialCodexsamecandidate2/readback/

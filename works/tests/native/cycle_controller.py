@@ -18,6 +18,9 @@ from git_harness.defaults import Environment
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import Activity, ProbeRequest, ProbeResult, ReadHistoryRequest
+from git_harness.harnesses.claude import managed as claude_managed
+from git_harness.harnesses.claude import metadata as claude_metadata
+from git_harness.harnesses.claude.supervisor import OwnedUnknown
 from git_harness.history import (
     EventKind,
     HistoryStore,
@@ -177,6 +180,28 @@ class Cycle:
                 self.view.write(response)
                 self.responses.add(query)
         frame = self.view.screen()
+        self.report["last_frame"] = {
+            "harness": name,
+            "sha256": hashlib.sha256(frame.encode()).hexdigest(),
+            "consent_actions": list(actions),
+            "known_labels": [
+                label
+                for label in (
+                    "Choosethetextstyle",
+                    "DoyouwanttousethisAPIkey?",
+                    "Securitynotes:",
+                    "Accessingworkspace:",
+                    "NewMCPserverfoundinthisproject:",
+                    "WARNING:Loadingdevelopmentchannels",
+                    "?forshortcuts",
+                    "Trustallandcontinue",
+                    "Trustprojectfolder?",
+                    "TermsofService&DataUse",
+                    "Chooseyourcolorscheme",
+                )
+                if label in "".join(frame.split())
+            ],
+        }
         choice = None
         if name == "claude":
             choice = claude_consent(frame, actions, self.cwd)
@@ -260,26 +285,81 @@ class Cycle:
             if owner is None or live is not True:
                 return None
             native = native_session(self.target, data, owner)
-            state = HARNESSES[name].probe(
-                ProbeRequest(native, 3, registration_path=self.target.path)
-            )
-            if isinstance(state, ProbeResult):
-                self.report["last_probe"] = {
-                    "harness": name,
-                    "available": state.available,
-                    "activity": state.status.value,
-                }
-            if (
-                isinstance(state, ProbeResult)
-                and state.available is True
-                and state.status == Activity.IDLE
-            ):
+            if self.receiving_idle(native):
                 return native
-        except (OSError, ValueError, KeyError, GitHarnessError) as error:
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            GitHarnessError,
+            OwnedUnknown,
+            claude_metadata.MetadataUnknown,
+            psutil.Error,
+        ) as error:
             self.report["last_current_error"] = type(error).__name__
+            if isinstance(error, GitHarnessError):
+                self.report["last_current_code"] = error.code
         return None
 
+    def receiving_idle(self, native):
+        if native.harness == "claude":
+            data = read_registration(self.target)
+            owner, live = registered_owner(self.target, data)
+            if (
+                data["harness"] != "claude"
+                or data["claude"]["session_id"] != native.session_id
+                or owner != native.owner
+                or live is not True
+            ):
+                return False
+            scope = claude_managed.scope(native)
+            claude_managed._owned(native, scope)
+            observed = claude_metadata.observe(
+                scope["home"], owner.process.pid, native.session_id, native.launch_directory, 3
+            )
+            if read_registration(self.target) != data or registered_owner(self.target, data) != (
+                owner,
+                True,
+            ):
+                return False
+            self.report["claude_receiving_state"] = {
+                "oracle": "exact-pin native metadata; no public probe/safe-terminal claim",
+                "status": observed.status,
+            }
+            return observed.status == "idle"
+        state = HARNESSES[native.harness].probe(
+            ProbeRequest(native, 3, registration_path=self.target.path)
+        )
+        if isinstance(state, ProbeResult):
+            self.report["last_probe"] = {
+                "harness": native.harness,
+                "available": state.available,
+                "activity": state.status.value,
+            }
+        return (
+            isinstance(state, ProbeResult)
+            and state.available is True
+            and state.status == Activity.IDLE
+        )
+
+    def claude_empty_input(self, frame):
+        if not frame:
+            return False
+        rows = frame.splitlines()
+        x, y = self.view.renderer.cursor()
+        return (
+            len(rows) == 40
+            and 0 < y < 39
+            and x == 2
+            and rows[y].rstrip() == "❯"
+            and rows[y].startswith("❯\u00a0")
+            and rows[y - 1] == "─" * 120
+            and rows[y + 1] == "─" * 120
+        )
+
     def enter(self, name, actions, seen, value, until, *, paste=True):
+        if name == "claude":
+            self.wait(name, actions, seen, self.claude_empty_input, until)
         if name == "antigravity":
             self.wait(name, actions, seen, lambda frame: input_equals(self.view, frame, ""), until)
         raw = b"\x1b[200~" + value.encode() + b"\x1b[201~" if paste else value.encode()
@@ -291,14 +371,18 @@ class Cycle:
 
     def completed(self, native, phase):
         try:
-            state = HARNESSES[native.harness].probe(
-                ProbeRequest(native, 3, registration_path=self.target.path)
-            )
-            if state.available is not True or state.status != Activity.IDLE:
+            if not self.receiving_idle(native):
                 return None
             value = HARNESSES[native.harness].read_history(ReadHistoryRequest(native, 3))
             return value if neutral(value.events) == pairs(phase) else None
-        except (OSError, ValueError, GitHarnessError) as error:
+        except (
+            OSError,
+            ValueError,
+            GitHarnessError,
+            OwnedUnknown,
+            claude_metadata.MetadataUnknown,
+            psutil.Error,
+        ) as error:
             self.report["last_read_error"] = type(error).__name__
             return None
 
@@ -345,6 +429,7 @@ class Cycle:
             self.report["phases"].append(row)
             until = min(self.deadline, time.monotonic() + 55)
             actions, seen, self.responses = [], {}, set()
+            row["consent_actions"] = actions
             self.view = View(
                 [
                     sys.executable,

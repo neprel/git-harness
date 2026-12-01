@@ -77,6 +77,7 @@ def test_consumed_but_still_visible_modal_cannot_be_treated_as_editor(tmp_path):
     written = []
     case = object.__new__(Cycle)
     case.cwd, case.responses = tmp_path, set()
+    case.report = {}
     case.view = SimpleNamespace(
         pump=lambda: None,
         output=b"",
@@ -241,3 +242,107 @@ def test_cycle_view_accepts_actual_known_gemini_consent_outputs(tmp_path):
     finally:
         os.close(read)
         os.close(write)
+
+
+@pytest.mark.parametrize("status", ["idle", "busy"])
+def test_claude_receiving_oracle_uses_native_metadata_without_public_idle_claim(
+    tmp_path, monkeypatch, status
+):
+    from tests.native import cycle_controller as controller
+
+    owner = SimpleNamespace(process=SimpleNamespace(pid=123))
+    native = SimpleNamespace(
+        harness="claude", session_id="selected", owner=owner, launch_directory=tmp_path
+    )
+    data = {"harness": "claude", "claude": {"session_id": "selected"}}
+    case = object.__new__(Cycle)
+    case.target, case.report = object(), {}
+    monkeypatch.setattr(controller, "read_registration", lambda target: data)
+    monkeypatch.setattr(controller, "registered_owner", lambda target, value: (owner, True))
+    monkeypatch.setattr(controller.claude_managed, "scope", lambda value: {"home": tmp_path})
+    monkeypatch.setattr(controller.claude_managed, "_owned", lambda *args: None)
+    monkeypatch.setattr(
+        HARNESSES["claude"], "probe", lambda *args: pytest.fail("public idle claim")
+    )
+    observed = []
+
+    def metadata(*args):
+        observed.append(args)
+        return SimpleNamespace(status=status)
+
+    monkeypatch.setattr(controller.claude_metadata, "observe", metadata)
+    assert case.receiving_idle(native) is (status == "idle")
+    assert observed == [(tmp_path, 123, "selected", tmp_path, 3)]
+    assert "last_probe" not in case.report
+    assert case.report["claude_receiving_state"]["status"] == status
+
+
+@pytest.mark.parametrize("change", ["sid", "owner", "live", "replacement"])
+def test_claude_native_observation_does_not_override_current_owner_binding(
+    tmp_path, monkeypatch, change
+):
+    from tests.native import cycle_controller as controller
+
+    owner = SimpleNamespace(process=SimpleNamespace(pid=123))
+    native = SimpleNamespace(
+        harness="claude", session_id="selected", owner=owner, launch_directory=tmp_path
+    )
+    data = {
+        "harness": "claude",
+        "claude": {"session_id": "wrong" if change == "sid" else "selected"},
+    }
+    case = object.__new__(Cycle)
+    case.target, case.report = object(), {}
+    monkeypatch.setattr(controller, "read_registration", lambda target: data)
+    bindings = iter([(owner, True), (None, False)])
+    monkeypatch.setattr(
+        controller,
+        "registered_owner",
+        lambda *args: (
+            next(bindings)
+            if change == "replacement"
+            else (None if change == "owner" else owner, change != "live")
+        ),
+    )
+    monkeypatch.setattr(controller.claude_managed, "scope", lambda value: {"home": tmp_path})
+    monkeypatch.setattr(controller.claude_managed, "_owned", lambda *args: None)
+    monkeypatch.setattr(
+        controller.claude_metadata, "observe", lambda *args: SimpleNamespace(status="idle")
+    )
+    assert case.receiving_idle(native) is False
+    assert "claude_receiving_state" not in case.report
+
+
+def test_claude_operator_empty_input_uses_retained_native_composer_and_actual_cursor():
+    import json
+    from pathlib import Path
+
+    records = json.loads(
+        (Path(__file__).parents[1] / "fixtures/claude/composer/observations.json").read_text()
+    )["records"]
+    record = next(row for row in records if row["visible"] and not row["expected"])
+    case = object.__new__(Cycle)
+    case.view = SimpleNamespace(
+        renderer=SimpleNamespace(cursor=lambda: (record["cursor_x"], record["cursor_y"]))
+    )
+    assert case.claude_empty_input(record["text"])
+    assert not case.claude_empty_input(record["text"].replace("❯\u00a0", "❯\u00a0draft"))
+    case.view.renderer.cursor = lambda: (3, record["cursor_y"])
+    assert not case.claude_empty_input(record["text"])
+
+
+def test_failed_frame_facts_do_not_export_terminal_contents(tmp_path):
+    import json
+
+    secret = "FORBIDDEN_PRIVATE_TERMINAL_TEXT"
+    case = object.__new__(Cycle)
+    case.cwd, case.responses, case.report = tmp_path, set(), {}
+    case.view = SimpleNamespace(
+        pump=lambda: None,
+        output=b"",
+        screen=lambda: secret,
+        renderer=SimpleNamespace(capture=lambda: secret),
+    )
+    assert case.frame("claude", [], {}) == secret
+    assert secret not in json.dumps(case.report)
+    assert case.report["last_frame"]["known_labels"] == []
