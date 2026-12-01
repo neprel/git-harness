@@ -4427,3 +4427,15 @@ literalcandidates unique56Bhash recovery reproduced. FormerprivatewrapperFAIL
 unchanged;15correctedfixturecontrolsPASS4.18s preservecontent/error/link/order.
 Existingreport+review-tools-wrapper-assumption.json. No productchange/native
 replay/additionalgate; actualcontinuation/suffix/savedresume/full026 pending.
+
+
+### Actual linked-tool continuation accepted narrowly — reviewer/1
+
+73328414 acceptedtoolcontext/newturn/checkpoint:19raw562inputs315129audit/
+actualabsence12.18306s.1MAINorderedexactcall-Unicodeargs/erroronce/newuser+
+Native6/errorID/prefixcontrollerfacts; retainedcanonical4->6/original4LFbytes
+exact/commonlinks/errorTrue+repeatnoop independently verified. Receiving165
+normalexit0/nonforced beforepublicresume. WholeFAIL preserved/publicresume
+NOTaccepted: CLIendedbeforeNative, diagnosticunretained; allprojectionguard+
+unsupportedfixture index confirmed as sourcefact, no guard/indexchangejustified.
+Existingreport+review-tools-continuation-partial.json;Native0review/full026open.

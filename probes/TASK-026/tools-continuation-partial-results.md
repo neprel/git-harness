@@ -33,3 +33,32 @@ only canonical test target, retaining original import target untouched; public
 --print must verify saved origin and record CLI errors before actual launch.
 This isolates public Native resume from the unsupported fake-source artifact;
 it must not claim public support for fixture or all cross-harness routes.
+
+
+## Independent partial acceptance — reviewer/1, 2026-12-01
+
+73328414 actual tool-context/new-turn checkpoint accepted narrowly. All19raw
+files independently equal committed bytes/SHA values; all562 sourceinputs match
+b5e8351e. Full315129B network audit/completion and actualcontainerabsence PASS
+12.18306s. Wholefailed/capsulefalse preserved; no reviewer Native execution.
+
+Retained provider facts verify one actual3.1 MAIN response with exact ordered
+prior text/toolcall name+Unicode arguments/error response originaltextonce/newuser,
+no rejected requests/auxiliary/discovery. Source-bound receiving165/currentSID
+APIadmission then completion/readback assertions include tool IDs/is_errorTrue,
+Native rawprefix4 unchanged, verified originalPID/SID Stop fullyidle/no continuation.
+Nativeprefix validation is controller evidence, not independently decoded final
+rawDB (not retained). Independently parsed retained canonical4->6, all original
+four LF-terminated lines byte-exact, linkage accepted by common _links/errorTrue.
+Core final report and source ordering verify added2/repeatadded0/index unchanged.
+Receiving actualEOF+confirmation exit0/nonforced precedes publicresume attempt.
+
+Public saved-origin resume is NOT accepted. No third Native binding recorded;
+public CLI output missing leaves precise runtime diagnostic unknown. Existing
+common launch source independently confirms all retained canonical projections
+are checked for inactivity, and retained index contains unsupported fixture/source.
+This is a concrete fixture incompatibility, not proof of the missing CLI message;
+no common guard/index deletion justified. Existing original import target stays
+unchanged; a distinct Native-only public test target may isolate resume evidence.
+No TASK015/cross-harness route/tools-images-compaction/fullTASK026 claim.
+[Independent record](review-tools-continuation-partial.json).
