@@ -5129,3 +5129,15 @@ exactPIDbirthprocessgone before nextphase/finalstopempty. DirectNative0nonforced
 Existingtrigger-native-results+review-trigger-native.json recordbounds; no direct
 message substitute/commonmatrix/cron-DST/allvariant/route/hosted/full026/capclaim;
 reviewerNative0/no product-owneredits/replay.
+
+
+### Actual fresh adopted clear identity/refusal accepted — reviewer/1
+
+1c3822c78raw633inputs/exactcb33manifest263818audit/actualabsence10.315169s/whole0
+verified.14controlsPASS0.16s+1Linuxskip; recordedLinux15Native0/setup/prepabsence
+checked. Strict/clear Tab/readback/Enter ->callbackbirthAFTEREnter/newnonemptySID+
+generation/SAMEPID-HOME-cwd-target; oldunknownprobe/check5/message5/no safequeue-
+terminal/Main1; originaldescriptor+canonical2 parsedsemantics preserved. Existing
+clear-native-results+review-clear-native.json recordlimits (no rawbyte/indexclaim,
+firstseedstrictFalse fixtureonly/capsaliasnotsecondturn). DirectNative0nonforced;
+no newSIDadoption/End/switch-rewind/full026claim/reviewerNative/productedit.

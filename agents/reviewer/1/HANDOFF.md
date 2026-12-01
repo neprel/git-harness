@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestclear1c3822c7 freshidentitycomponentaccepted:clear-native-results.md+
+review-clear-native.json.8raw633inputs/exactcb33manifest263818audit/absence10.315169s.
+14controlsPASS0.16s+1Linuxskip/recordedLinux15Native0+prepabsence. Strict/clear
+Tab-readback-Enter/freshcallbackAFTEREnter ->newnonemptySID+generation SAMEPID-home-
+cwd-target; oldunknown/check5/message5/safequeue-termFalse/Main1. Descriptor+
+canonical2 parsedsemantics preserved(NOTrawbyte/indexproof). FirstseedstrictFalse
+fixtureonly/capscompleted_send aliasNOTsecondturn. DirectNative0nonforced/no newID
+adoption/automaticEnd/switch-rewind/full026claim. Product521 unchanged/Native0review.
+
 Latestactualtriggers560af08f componentaccepted:trigger-native-results.md+
 review-trigger-native.json.10raw625inputs/exacteb370manifest552679audit/absence
 22.712510s/whole0/9controlsPASS1.22s. Actualpubliccreatedwatcher then8stimer delivers

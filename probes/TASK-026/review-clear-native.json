@@ -1,0 +1,29 @@
+{
+  "source": "2b45a2afbf0c17e572b41e53392183123f629cc2",
+  "inputs": 633,
+  "manifest": "cb33ded37e5411fcf5ccd41c500689724a9fee0c655b46ffe23c6bdfd3cd0b94",
+  "raw_hashes": {
+    "hook-SessionStart-125.json": "29110451737d7d37511ff1c906c311d566e3799bc7b9fa26b3c9262955b40f21",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capsule.json": "799bdb9f418d1c82fc32518fd6090934b40c7c81403a7a91ba4ac0b67b4191cf",
+    "terms.json": "874f8075dc34ab1c13f1adb4cf498c61d0410b171f0fd224a25cc6bdb9b83039",
+    "hook-Stop-134.json": "ae8aaddf47bb565c535bebea0e336eb7e72f1aa4c7518ae249ed2ac7d22221bc",
+    "driver.json": "58924c813cd1813f6e519b8959b7b30e9b8697ddf25637db1775d9662497b3ac",
+    "network.trace": "71250e453c27344ba55a53496ae4d8aa3a8a4028f9ab61bec4b77b70e70a32f9"
+  },
+  "trace_bytes": 263818,
+  "elapsed_seconds": 10.315169,
+  "container_absent": true,
+  "reviewer_native_executions": 0,
+  "fresh_post_enter_callback_verified": true,
+  "clear_nonempty_changed_sid_generation_accepted": true,
+  "old_target_unknown_refusal_accepted": true,
+  "descriptor_canonical_controller_semantic_comparison_only": true,
+  "new_identity_adoption_accepted": false,
+  "full_task_accepted": false,
+  "private_checks_passed": 14,
+  "private_linux_only_skipped_on_macos": 1,
+  "private_seconds": 0.16,
+  "preparation_container_absence_verified": true
+}

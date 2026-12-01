@@ -49,3 +49,36 @@ prior archive-only Native0 collection failures are preserved; no failed Native
 case or unchanged replay. Source-only capability/pin/dependency/common/runtime
 code unchanged; root LICENSE preserved. Original component review requested.
 No wholeTASK026/directEnd/switch/rewind/automaticcompaction/route/hosted claim.
+
+
+## Independent fresh-clear identity/refusal acceptance — reviewer/1
+
+1c3822c7 component acceptednarrowly. All8raw files matchcommittedbytes/SHA values;
+all633 inputs match2b45a2af and frozenmanifest equals committedcb33ded3 exactly.
+Full263818B audit/completion/actualcontainerabsence PASS10.315169s; controller/
+capsule0/staticacceptancefalse preserved.14privatecontrols PASS0.16s, one Linux-
+onlyconfig/setup test skipped onMac; retainedLinux15Native0PASS/actualentry/
+installed110/preparationabsence checked. No model/platform/Nativeexec byreviewer.
+
+Source-bound freshoriginaladoptedSID/idleowner/publicsync canonical2 precede own
+literal/clear/onepublicTab-completion/exactreadback/separateEnter. Callbackbirth
+1796109449.36 > Enterstart1796109449.1958768 and later than originalcallback tuple.
+Both actualnonemptySID and generation change; SAMEPID73/birth/cwd/HOME/target,
+freshnormalemptyUI with originaltext gone verified from controllerobservations.
+No prechosen emptyID/differentprocess assumption; prior fork-invalidatedtarget
+clear gap is not reused as proof.
+
+OldprobeUNKNOWN/availableNone/safequeueFalse/safetermFalse, installedcheck5/unknown
+and onceoldtargetmessage5/refused/Main1 verified. Descriptor and canonical2 are
+compared as PARSED data/event records by source, not independentlyexported final
+rawfile bytes/index; no stronger bytelevelproof is inferred. Original data/source
+prefix preserved semantically, no newSIDadoption/replacementhistory/delivery to new
+conversation. No rawNativeDB or fullterminal transcript independently decoded.
+Initialseed strictreadbackFalse is disclosedcontrolledfixture setup, not product
+terminal authority; exactknownseed reached actualMain. CLEAR command hadstrict
+freshreadback. Legacycapsule completed_send_turn is lifecyclealias, not second
+modelturn (MAIN1/native_send_attemptedFalse).
+
+DirectNativeEOF0/nonforced/positiveoriginalprocessend accepted, without automatic
+finalization/no-workerEnd claim. No switch/rewind/automaticcompact/route/hosted/
+fullTASK026/cappromotion; earlierraw failures unchanged. [Independent record](review-clear-native.json).
