@@ -743,3 +743,13 @@ layoutcause. AgyNative7steps/3completedplanners/lastUSER14status3/fixedwatchmark
 plusportable7events/0marker do not prove codec loss or content equality; Main4
 precedesresponsewrite, notdeliveryproof. Readbackguard/failures staystrict.
 No source/budgetfix preapproved. ReviewerNative/model/push/publish/account0.
+
+### Remaining2 minimal actual-state observation source — developer/1
+
+[Scope](../../../../probes/TASK-018/hosted-2e/remaining-two-source.md): priorcurrent
+screens were containerlocal/deleted, no retainedrawsource to inspect. Preserve
+existingfinalcontrolledClaude/Agy screen privately/tmp max8KiB each before
+cleanup; no rawpublicartifact/profile/providerbody/newinput. Agy knownturn
+writecompletion/failure scalarfacts distinguishMainvalidation fromanswerwrite.
+106controlsPASS/Ruff; source/imagepreflight before2nodes2containers360/90,
+all9positivesexcluded/no retry. Initialbadpytestfilename0tests retained.

@@ -206,6 +206,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authority():
             return self.reject("unknown authority")
+        main_turn = None
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= 1024**2:
@@ -235,6 +236,7 @@ class Handler(BaseHTTPRequestHandler):
                         raise ValueError
                     self.server.main += 1
                     self.server.requests.append({"bytes": length, "sha256": sha, "facts": facts})
+                    main_turn = turn
                 if turn == 0 and not self.server.checkpoint_only:
                     self.server.first_blocked.set()
                     if not self.server.release_first.wait(5):
@@ -250,10 +252,22 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
         except (ValueError, TypeError, KeyError, UnicodeError, RecursionError):
             return self.reject("route, context or response budget refused")
-        if urlsplit(self.path).query == "alt=sse":
-            self.answer(200, ("data: " + json.dumps(reply) + "\n\n").encode(), "text/event-stream")
+        try:
+            if urlsplit(self.path).query == "alt=sse":
+                self.answer(
+                    200, ("data: " + json.dumps(reply) + "\n\n").encode(), "text/event-stream"
+                )
+            else:
+                self.answer(200, reply)
+        except OSError:
+            if main_turn is not None:
+                with self.server.budget:
+                    self.server.failed_writes.add(main_turn)
+            raise
         else:
-            self.answer(200, reply)
+            if main_turn is not None:
+                with self.server.budget:
+                    self.server.written_turns.add(main_turn)
 
 
 @contextmanager
@@ -264,6 +278,7 @@ def fixture(sender, *, checkpoint_only=False, delivery_only=False):
     server.checkpoint_only = checkpoint_only
     server.main_limit = 4 if checkpoint_only else 5 if delivery_only else 6
     server.budget = threading.Lock()
+    server.written_turns, server.failed_writes = set(), set()
     server.sender, server.main, server.discovery, server.aux = sender, 0, 0, 0
     server.allowed, server.timer_started = 0, float("inf")
     server.requests, server.rejected = [], []

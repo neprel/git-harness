@@ -743,6 +743,9 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 observed = {
                     "provider_main": provider.main,
                     "provider_aux": provider.aux,
+                    "provider_responses_written": len(provider.written_turns),
+                    "provider_response_write_errors": len(provider.failed_writes),
+                    "provider_watch_response_written": 3 in provider.written_turns,
                     "watcher_started": watch is not None,
                     "timer_started": timer is not None,
                     "deadline_exhausted": time.monotonic() >= deadline,
