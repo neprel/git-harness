@@ -37,6 +37,8 @@ def delegate(command, raw):
 
 def main(arguments=None):
     arguments = sys.argv[1:] if arguments is None else arguments
+    if arguments == ["--completed-turn"]:
+        return completed_turn()
     if len(arguments) != 2 or arguments[0] != "--delegate":
         return 4
     raw = sys.stdin.buffer.read(runtime.LIMIT + 1)
@@ -53,13 +55,30 @@ def main(arguments=None):
             target = Target(Path(origin["target"]), result.session.launch_directory)
             # Legacy Core refuses a replacement while its prior process is live.
             # No current descriptor/owner is adopted by a delayed callback.
-            register(target, result.session, Adapter(), budget.remaining())
+            data = register(target, result.session, Adapter(), budget.remaining())
+            from .checkpoint import capture
+
+            capture(result.session, data, budget.remaining())
     except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
         print(
             "git-harness: Antigravity native observation/registration is unverified",
             file=sys.stderr,
         )
     return delegate(arguments[1], raw)
+
+
+def completed_turn():
+    from .checkpoint import on_stop
+
+    try:
+        raw = sys.stdin.buffer.read(runtime.LIMIT + 1)
+        if len(raw) > runtime.LIMIT:
+            raise ValueError
+        on_stop(json.loads(raw), min(duration(DEFAULTS.timeout), 1.0))
+    except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
+        print("git-harness: Antigravity completed-turn checkpoint is unverified", file=sys.stderr)
+    print("{}")
+    return 0
 
 
 if __name__ == "__main__":

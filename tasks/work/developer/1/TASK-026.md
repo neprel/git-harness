@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT owner-approved no-worker completed-turn checkpoint source implemented — developer/1
+
+[Implementation](../../../../probes/TASK-026/turn-checkpoint-implementation.md): approval70be/d8e2; FIRSTownregisteredowner/source retainedinexisting
+Nativeview, verifiedfullyIdleStop ->existingguarded opt-in sync only/no liveworkers/
+no ownrunfinalizerchange/newobserver/deps. LocalStopnamespace merge preservesuserhooks/
+status/HOME; explicitperlaunchhookconfiguration.272owningtestsPASS2.62s incl17new/
+realSQLite duplicateNoOp/stale-owner-generation/disabled/worker guards; Ruffformatpass.
+Originalsource review/installedactualNative durability+regularnesteddiscovery next;
+capsCONFIGUREonly/whole026open. Reusablesuite WIP sourceonly separate/unsubmitted.
+
 ## CURRENT actual selected-prompt rewind effects and sampled status retained — developer/1
 
 [Result](../../../../probes/TASK-026/rewind-native-results.md):49d8/7478 Native74 exact /rewind/oneUp; prompt17 blue>/CURRENT20plain

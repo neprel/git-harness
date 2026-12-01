@@ -9,6 +9,7 @@ from ..base import ConfigurationChange, ConfigureResult
 from .runtime import MARKER, _json
 
 LOCAL_SETTINGS = Path(".agents/git-harness-antigravity-settings.json")
+LOCAL_HOOKS = Path(".agents/hooks.json")
 
 DISPATCH = "from git_harness.cli import main\nraise SystemExit(main(sys.argv[4:]))"
 
@@ -38,6 +39,43 @@ def original_command(command):
         return args[9]
     except (ValueError, IndexError):
         raise invalid("Antigravity managed status command is malformed") from None
+
+
+def checkpoint_hook(command):
+    if not isinstance(command, str) or MARKER not in command:
+        return False
+    try:
+        args = shlex.split(command)
+        if args and args[0] == "exec":
+            args.pop(0)
+        return (
+            len(args) == 9
+            and args[1:4] == ["-I", "-B", "-c"]
+            and args[4].startswith(MARKER)
+            and args[8] == "--completed-turn"
+        )
+    except ValueError:
+        return False
+
+
+def merge_hooks(value, executable):
+    result = dict(value)
+    namespace = result.get("git-harness", {})
+    if not isinstance(namespace, dict):
+        raise invalid("Antigravity git-harness hooks must be an object")
+    stop = namespace.get("Stop", [])
+    if not isinstance(stop, list) or not all(isinstance(item, dict) for item in stop):
+        raise invalid("Antigravity Stop hooks must be a list of objects")
+    retained = [item for item in stop if not checkpoint_hook(item.get("command"))]
+    retained.append(
+        {
+            "type": "command",
+            "command": "exec " + shlex.join((*invocation(executable), "--completed-turn")),
+            "timeout": 3,
+        }
+    )
+    result["git-harness"] = {**namespace, "Stop": retained}
+    return result
 
 
 def configure(request):
@@ -72,10 +110,17 @@ def configure(request):
     path = request.config_directory / LOCAL_SETTINGS
     edit = json_edit(path, merge)
     edit.validate()
+    hooks = json_edit(
+        request.config_directory / LOCAL_HOOKS, lambda value: merge_hooks(value, request.executable)
+    )
+    hooks.validate()
     result = ConfigureResult(
         (
             ConfigurationChange(
                 edit.path, edit.action, "Antigravity local session-only current-ID settings"
+            ),
+            ConfigurationChange(
+                hooks.path, hooks.action, "Antigravity completed-turn enabled-history checkpoint"
             ),
         ),
         (
@@ -90,12 +135,16 @@ def configure(request):
             "no discovery prompt is manufactured.",
             "Native HOME settings are not modified. Existing status output/settings are preserved; "
             "a disabled native status command must be enabled in the CLI.",
-            "Native Stop is not process exit; "
-            "use explicit sync/stop or owned run and existing stop --gc cleanup.",
+            "Configure each Native launch directory to install its local completed-turn hook. "
+            "Fully-idle Stop checkpoints enabled history when no workers run; "
+            "it never stops live workers or enables history. No separate manual-exit "
+            "checkpoint is guaranteed; an incomplete abruptly closed turn may be absent. "
+            "Owned run and existing stop --gc cleanup remain available.",
         ),
     )
     if not request.dry_run:
         edit.apply()
+        hooks.apply()
     return result
 
 

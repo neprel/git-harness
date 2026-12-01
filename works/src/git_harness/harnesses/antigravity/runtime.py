@@ -72,7 +72,7 @@ def selected(cwd, environment):
     return resolve_target(DEFAULTS.target, cwd, Environment.from_environ(environment), create=True)
 
 
-def parent(payload):
+def native_parent():
     """Actual native ancestry/environment, never a later caller's HOME/cwd."""
     if not native.SUPPORTED:
         raise HistoryConflict("Antigravity native platform is unverified")
@@ -90,13 +90,20 @@ def parent(payload):
     else:
         raise HistoryConflict("Antigravity native callback parent is unverified")
     cwd = Path(process.cwd()).resolve(strict=True)
-    if process.uids().real != os.geteuid() or payload.get("cwd") != str(cwd):
+    if process.uids().real != os.geteuid():
         raise HistoryConflict("Antigravity callback workspace differs from native origin")
     environment = process.environ()
     home = Path(environment["HOME"])
     if not home.is_absolute():
         raise HistoryConflict("Antigravity native HOME is invalid")
     return process, cwd, home.resolve(strict=True), environment
+
+
+def parent(payload):
+    process, cwd, home, environment = native_parent()
+    if payload.get("cwd") != str(cwd):
+        raise HistoryConflict("Antigravity callback workspace differs from native origin")
+    return process, cwd, home, environment
 
 
 def observe(payload, timeout=1.0):
@@ -139,6 +146,9 @@ def observe(payload, timeout=1.0):
             "state": payload.get("agent_state"),
             "model_id": model_id if isinstance(model_id, str) else None,
         }
+        if previous and "checkpoint" in previous:
+            # First original Core authority stays immutable across same-process switches.
+            value["checkpoint"] = previous["checkpoint"]
         atomic_json(path, value)
     if not sid:
         return None

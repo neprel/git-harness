@@ -1,19 +1,20 @@
 # Remaining approved TASK-026 acceptance — developer/1
 
-Current remaining work is limited to actual rewind/compaction
-identity outcomes, reusable current-runtime native acceptance, accurate docs and
-capability staging, and independent whole-task submission. Source checkpoint
+Current remaining work is the owner-approved completed-turn checkpoint
+implementation review/actual Native proof, bounded compaction identity findings,
+reusable current-runtime acceptance, accurate docs/capability staging and
+independent whole-task submission. Source checkpoint
 [resume/rewind](identity-transition-source.md) records exact current pinned names;
 no speculative implementation or optional variants are required.
 
 Actual selected-prompt rewind now has source/visible selection and real UI effects;
 initial idle then later public UNKNOWN is retained without claiming a final stable
-ID. [Original qualified review pending](rewind-native-results.md). No stored cut
+ID. [Qualified component accepteddd347d11](rewind-native-results.md). No stored cut
 or new model context is inferred. Bounded actual-compaction identity findings
 remain separate from accepted compatible-summary continuation.
 
 Same-process exact-ID switch is now observed with restored context/new generation,
-old-target refusal and normal EOF; [original review pending](switch-native-results.md).
+old-target refusal and normal EOF; [component accepteda24c5bf9](switch-native-results.md).
 
 Completed components include linked tools/images/compatible summaries, native
 primary admission/wake/busy/draft/approval handling, public --from8c687a58,
@@ -25,7 +26,7 @@ These are bounded components, not full TASK-026/capability or route acceptance.
 
 Owner decision resolved (2026-12-01): direct ordinary agy without workers uses
 best-effort enabled-history checkpoints after verified completed fully-idle turns
-(FEATURE-006 R3 / CHANGE-010 FEATURE-012 R2). Implementation and independent proof
+(FEATURE-006 R3 / CHANGE-010 FEATURE-012 R2). [Minimal owning source is implemented](turn-checkpoint-implementation.md); original source review and actual Native proof
 remain; no separate exit-time attempt is required for this mode. Stop is not End
 and must not stop live workers; incomplete abruptly closed turns may be absent.
 Earlier held proposals below are historical.
