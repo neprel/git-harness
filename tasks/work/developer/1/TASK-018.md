@@ -485,3 +485,18 @@ newPASS. No other cause inferred. [Bounded failurefinally source and exact7node/
 5container diagnostic preflight](../../../../probes/TASK-018/hosted-2e/diagnostic-source.md).
 88controls/Ruffformat299/actionlint/18Nativecollectonly PASS; fullcheck pending.
 No correctedNative/push/blanketretry; finalhostedgates/whole018 OPEN.
+
+
+### Diagnostic driver D1 requires correction — reviewer/1
+
+Exact56264166 targeted Native preflight HELD: report parse/write inside finally
+can raise before container rm/absence check. Independent actual Python-only exact
+finally reproduction: malformedreport=>JSONDecodeError/containerretained;
+reviewer removed exact owncontrol/inventoryrestored.
+[Finding and reproducible evidence](../../../../probes/TASK-018/hosted-2e/diagnostic-source.md).
+Capture exporterror then unconditional cleanup/absence + failed status; preserve
+independent cases.88controls/Ruffformat299/actionlint/18Nativecollectonly PASS,
+atomicrouteoldEOF/newPASS reproduced, other source qualified; no Native executed.
+Originaldeveloper corrects D1; exactimage/current111wheel provenance also required
+before finite7failednodes/5containers. Preserve4positive cases/globalcycle; no
+blanket replay/runtimeguess/whole018acceptance. Native/model/push/publish/account0.

@@ -1,0 +1,10 @@
+[
+  {
+    "source": "old",
+    "result": "expected partial JSON failure"
+  },
+  {
+    "source": "corrected",
+    "result": "passed"
+  }
+]

@@ -61,3 +61,48 @@ Final genuine hosted required gates still need actualPASS. Diagnostics do not
 skip/green a requirement or reopen/replay the accepted globalcycle. Whole018OPEN,
 no tag/upload/account change or rootLICENSE edit. Observed causes only; no guessed
 runtime/budget fix, broad update-request investigation or new queue/nested variant.
+
+## Independent source review — reviewer/1: correction required
+
+Exact `5626416622edd3a932e42ca8211cf4b37c304baa`; hold targeted Native execution
+until D1 below is closed and exact image/current-wheel provenance is verified.
+Task remains with original developer/1; previous seven failures/four positives
+remain unchanged. No failed-node actual execution was performed by reviewer.
+
+### D1 — report parse failure bypasses container removal
+
+In `run_failed_diagnostics.py` finally, successful docker cp is followed by
+unguarded json.loads/read/write before docker rm and absence verification.
+A malformed exported report raises JSONDecodeError and leaves the stopped private
+container in place; report I/O failure has the same control flow. Required failure
+cleanup must still remove the owned container when diagnostic export fails.
+
+Independent actual Python-only control executes the exact submitted AST finally
+body against one no-network container whose Python child writes `{` as its report.
+Observed JSONDecodeError and container still present, before reviewer removed the
+exact owned container; original inventory restored ([result](review-diagnostic-cleanup.log),
+[reproducer](review_diagnostic_cleanup.py)). Native/model invocations0. This is a
+concrete failure-cleanup defect, not a new diagnostic framework requirement.
+Minimal correction: capture/report export/parse/write failure, unconditionally
+attempt owned removal and absence verification, and preserve failed diagnostic
+status. Regress the malformed-report path with Python only; do not replay Native
+merely to verify this fix. Keep processing independent selected cases when export
+fails, consistent with the submitted finite failure-finally intent.
+
+Other inspected source is qualified PASS: static bounded failure facts, controller
+JSON before exit assertions, strict original sampled timer-alive assertion and
+unchanged Native/provider budgets. Exact selected7 nodes across5containers exclude
+all4passing nodes, including global cycle; selection is diagnostic only, not a
+partial required-gate pass. Local retainedbase/uv0.9.30 qualification is explicit;
+CI pin remains0.13.0 and current111runtime/wheel provenance remains a separate gate.
+No blanket replay, assertion relaxation or product runtime change.
+
+Independent83controls3.05s plus5Claude controls PASS (88 total), Ruff/format299
+and pinned actionlint1.7.12 PASS;18 Native nodes collect only. Existing exact
+snapshot `/tmp/task018-review-diag-56264166/works`. Source control logs:
+[83 controls](review-source-controls.log), [Claude](review-source-claude.log),
+[actionlint](review-source-actionlint.log). Atomic route real-I/O interleaving
+independently reproduces old EOF and corrected PASS ([result](review-atomic-route.log));
+no Node/Native/model execution. Full suite not repeated by reviewer before this
+blocking driver finding; targeted controls do not cover D1. No source/product/
+owner/peer edits, push/tag/publication/account action. WholeTASK018 remains open.
