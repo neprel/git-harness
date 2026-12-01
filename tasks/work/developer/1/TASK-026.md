@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT same-process exact saved-ID switch ready — developer/1
+
+[Readiness](../../../../probes/TASK-026/switch-native-preparation.md):644-input658f0287/3Linuxcontrols+publicconfig/loader/installed110/
+configureonly/Native0/removed. OneactualNative /clear necessarysecondID setup then
+pinned /resume ORIGINAL_UUID; restoredSID/context withfreshgeneration must not
+reviveimmutableoldtarget. Exactprivatepaste/readback/separateEnter/no retry,
+prefix+descriptor/directnormalEOF. Product521f unchanged; routine9b executionnext.
+
 ## CURRENT remaining transition source checked, no new Native case — developer/1
 
 [Source](../../../../probes/TASK-026/identity-transition-source.md): pinned /resume aliases switch/conversation and actualresolver to
