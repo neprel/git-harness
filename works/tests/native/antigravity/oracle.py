@@ -108,3 +108,16 @@ def fresh_completed_idle(stops, callback, since):
     return all(isinstance(stamp, list) for stamp in stamps) and tuple(callback) > max(
         map(tuple, stamps)
     )
+
+
+def reply_evidence(marker, events):
+    from git_harness.history import EventKind, MessageContent, Role
+
+    count = sum(
+        event.content.text.count(marker)
+        for event in events
+        if event.kind == EventKind.MESSAGE
+        and event.role == Role.ASSISTANT
+        and isinstance(event.content, MessageContent)
+    )
+    return "native_history" if count == 1 else None

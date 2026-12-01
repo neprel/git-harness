@@ -1,0 +1,90 @@
+{
+  "native_limit": 2,
+  "fixed_main_limit": 6,
+  "diagnostic_managed_wrapper": false,
+  "stage": "busy-from",
+  "busy_from_admitted_once": true,
+  "result": "failed",
+  "error_type": "AssertionError",
+  "error_line": 538,
+  "managed_results": [],
+  "managed_error_counts": {
+    "status_unverified": 0,
+    "checkpoint_unverified": 0
+  },
+  "final_read_facts": {
+    "status_state": "idle",
+    "status_callback": [
+      1796120083.99,
+      184
+    ],
+    "checkpoint_captured": true,
+    "checkpoint_owner_matches_core": true,
+    "checkpoint_full_owner_matches_core": true,
+    "core_owner_alive": true,
+    "checkpoint_native_id_matches": true,
+    "captured_callback": [
+      1796120079.84,
+      127
+    ],
+    "observer_callback": [
+      1796120077.26,
+      57
+    ],
+    "owned_run_environment": false,
+    "selected_target_matches_fixture": true,
+    "worker_statuses": [],
+    "history_enabled": false,
+    "native_read_type": "ReadHistoryResult",
+    "persisted_native_event_count": 4,
+    "persisted_native_record_count": 4,
+    "view_unchanged_during_read": true
+  },
+  "actor": {
+    "sid": "38587b41-a1de-4f58-b020-469cbf898f9b",
+    "pid": 72,
+    "birth": 1796120078.21,
+    "consent_actions": [
+      "theme",
+      "terms_focus",
+      "terms_right",
+      "terms",
+      "trust"
+    ],
+    "submission": {
+      "pasted": true,
+      "submitted": true
+    },
+    "cursor": [
+      2,
+      19
+    ],
+    "stop_count": 1,
+    "canonical_event_count": 0
+  },
+  "forced": true,
+  "provider": {
+    "main": 2,
+    "aux": 1,
+    "requests": [
+      {
+        "bytes": 42188,
+        "sha256": "e0d23ec624d9217c56bd2bb8fe627d773ed20dcc1c96dbac44e3836ccf94c1c7",
+        "facts": {
+          "turn": 0,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 42617,
+        "sha256": "42ea691229b68bb75829fb1099b0c8c8340004a1c4d7be5f62d2d77b259a553f",
+        "facts": {
+          "turn": 1,
+          "original_user_occurrences": 1,
+          "sender_envelope_once": true
+        }
+      }
+    ],
+    "rejected": []
+  }
+}

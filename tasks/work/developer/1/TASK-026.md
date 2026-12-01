@@ -12,6 +12,18 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT private screen-reply gate FAIL; actual Native-history evidence added — developer/1
+
+[Failure](../../../../probes/TASK-026/current-suite-renderer-gate-failure.md): Native72/2Main/1verifiedStop,
+Native4/currentidle/historydisabled; capturedreplyrow VE_SEND_REPLYI lacks exactfull
+marker, controllerbusy-from waits45s/forced. No clippingcause/fullpersistedtextclaim;
+newgates/nested/worker/receiver/EOF UNREACHED thiscase; priornestedPASS preserved.
+766833audit/exportremove0/d0ababsence48.781797s. Privatefix exactreply ONLY real coherentNative ASSISTANT text SAMEcapturedSID;
+post-submitbackendprogress hasno stablewholeframegate; user/duplicate
+rejected. Observer never sync/repair. Productd82/c9 unchanged;18controlsPASS; prior
+R10Native0 setup/pin reused, finalpredicate source reviewnext. No extra controls-only loop. Same2TUI/6Main/no newlayout-modelquota; whole026/caps open.
+
+
 ## CURRENT unwrapped nested auto-checkpoint PASS; worker oracle corrected — developer/1
 
 [Qualified failure](../../../../probes/TASK-026/current-suite-worker-oracle-failure.md): Native72/5Main,

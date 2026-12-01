@@ -44,7 +44,13 @@ from git_harness.session import (  # noqa: E402
 )
 from tests.native.antigravity import protocol as wire  # noqa: E402
 from tests.native.antigravity.hook import read_facts  # noqa: E402
-from tests.native.antigravity.oracle import consent, fresh_completed_idle, input_equals, seed_step  # noqa: E402
+from tests.native.antigravity.oracle import (  # noqa: E402
+    consent,
+    fresh_completed_idle,
+    input_equals,
+    reply_evidence,
+    seed_step,
+)
 from tests.native.claude.channel_controller import View  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
 
@@ -59,6 +65,7 @@ class Actor:
         self.target = Target(cwd / ".sessions/chosen.json", cwd)
         self.actions, self.submission, self.replied = [], {}, set()
         self.exit_requested = self.exit_confirmed = False
+        self.reply_sources = {}
         self.view = View(
             [
                 str(binary),
@@ -149,6 +156,17 @@ class Actor:
             and value.get("fully_idle") is True
             and value.get("continuation_active") is False
         ]
+
+    def replied(self, marker, session):
+        try:
+            result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
+        except HistoryConflict:
+            return False  # Finite wait; never a synthetic reply or message retry.
+        assert result.session.session_id == self.sid
+        source = reply_evidence(marker, result.events)
+        if source:
+            self.reply_sources[marker] = source
+        return source is not None
 
     def completed_idle(self, session, since):
         view = runtime._json(Path(runtime.context(session)["view"]))
@@ -296,15 +314,14 @@ def install_history(root, cwd, environment):
     prior = source.read_history(
         ReadHistoryRequest(NativeSession("fixture", "controlled-source", cwd), 2)
     )
-    prefix = prior.events
     store = HistoryStore(target, Environment.from_environ(environment))
     with store.writer(create=True, timeout=3) as writer:
-        writer.checkpoint(
+        prefix = writer.checkpoint(
             SourceIdentity("fixture", "controlled-source"),
             prior.events,
             prior.cursor,
             initialize_source=True,
-        )
+        ).events
     registry = {"fixture": source, "antigravity": HARNESSES["antigravity"]}
     result = synchronize(store, registry, environment, SyncRequest(5, harness="antigravity"))
     before = store.index_path.read_bytes()
@@ -389,9 +406,9 @@ def main(root, binary):
             while time.monotonic() < deadline:
                 frame = actor.frame()
                 assert not provider.refused.is_set()
-                if not frame:
-                    continue
                 if not actor.submission.get("submitted"):
+                    if not frame:
+                        continue
                     seed_step(actor.view, frame, wire.SEED, actor.submission)
                     continue
                 session, state = actor.current()
@@ -428,7 +445,7 @@ def main(root, binary):
                 if state.available is not True or state.status.value != "idle" or not actor.stops():
                     continue
                 if not enabled:
-                    if provider.main != 2 or wire.SEND_REPLY not in frame:
+                    if provider.main != 2 or not actor.replied(wire.SEND_REPLY, session):
                         continue
                     assert not store_for(actor).index_path.exists()
                     report["disabled_history_not_created"] = True
@@ -447,7 +464,7 @@ def main(root, binary):
                 if watch is None:
                     if (
                         provider.main != 3
-                        or wire.IDLE_REPLY not in frame
+                        or not actor.replied(wire.IDLE_REPLY, session)
                         or len(events(actor)) != 6
                     ):
                         continue
@@ -485,7 +502,7 @@ def main(root, binary):
                 if timer is None:
                     if (
                         provider.main != 4
-                        or wire.WATCH_REPLY not in frame
+                        or not actor.replied(wire.WATCH_REPLY, session)
                         or not actor.completed_idle(session, watch_stop_floor)
                     ):
                         continue
@@ -516,7 +533,7 @@ def main(root, binary):
                     continue
                 if (
                     provider.main == 5
-                    and wire.TIMER_REPLY in frame
+                    and actor.replied(wire.TIMER_REPLY, session)
                     and actor.completed_idle(session, timer_stop_floor)
                 ):
                     assert workers(actor)[0]["status"] == "running"
@@ -532,6 +549,7 @@ def main(root, binary):
                     )
                     report["stage"] = "primary-exit"
                     actor.close_normally(deadline)
+                    report["primary_reply_sources"] = actor.reply_sources
                     report["primary_native_exit"] = 0
                     actor = None
                     break
@@ -549,7 +567,7 @@ def main(root, binary):
             while time.monotonic() < deadline:
                 frame = actor.frame()
                 assert not provider.refused.is_set()
-                if not frame:
+                if not frame and not actor.submission.get("submitted"):
                     continue
                 session, state = actor.current()
                 if state is None or state.available is not True:
@@ -559,7 +577,7 @@ def main(root, binary):
                     continue
                 if (
                     provider.main == 6
-                    and wire.RECEIVE_REPLY in frame
+                    and actor.replied(wire.RECEIVE_REPLY, session)
                     and actor.stops()
                     and state.status.value == "idle"
                     and len(events(actor)) == 5
@@ -575,6 +593,7 @@ def main(root, binary):
                     assert store_for(actor).index_path.read_bytes() == before
                     report["public_sync_repeat_noop"] = True
                     actor.close_normally(deadline)
+                    report["receiving_reply_sources"] = actor.reply_sources
                     report["receiving_native_exit"] = 0
                     actor = None
                     break
@@ -629,6 +648,7 @@ def main(root, binary):
                         psutil.Process(actor.view.pid), actor.cwd
                     )
                 report["actor"] = {
+                    "reply_sources": actor.reply_sources,
                     "sid": actor.sid,
                     "pid": actor.view.pid,
                     "birth": actor.view.birth,

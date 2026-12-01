@@ -117,3 +117,18 @@ def test_previous_idle_or_stop_cannot_finish_a_later_worker_turn():
     timer = [*previous, {"observer_callback": [1796119132.56, 339]}]
     assert not fresh_completed_idle(timer, [1796119122.98, 273], 1)
     assert fresh_completed_idle(timer, [1796119134.0, 361], 1)
+
+
+@pytest.mark.parametrize("role,expected", [("assistant", "native_history"), ("user", None)])
+def test_reply_evidence_requires_exact_assistant_native_text(role, expected):
+    from types import SimpleNamespace
+
+    from git_harness.history import EventKind, MessageContent, Role
+    from tests.native.antigravity.oracle import reply_evidence
+
+    event = SimpleNamespace(
+        kind=EventKind.MESSAGE, role=Role(role), content=MessageContent(p.SEND_REPLY)
+    )
+    assert reply_evidence(p.SEND_REPLY, [event]) == expected
+    if expected:
+        assert reply_evidence(p.SEND_REPLY, [event, event]) is None

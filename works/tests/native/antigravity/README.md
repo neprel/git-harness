@@ -33,6 +33,10 @@ before explicit sync and proves repeated sync is a no-op. Both actual Native
 children must exit normally with code zero. The test observer records callbacks
 only; it cannot invoke or replace the generated managed checkpoint command.
 
+Reply content is checked in coherent read-only Native assistant history for the
+captured session. UI predicates are used for consent, literal seed input and normal
+quit confirmation; post-submit progress does not require full-frame reply text.
+
 The portable input adapter and synthetic source are test fixtures. All Antigravity
 storage, writer, registration, probes, public commands and checkpoint behavior use
 the current product. This does not claim cross-harness routes, automatic Native

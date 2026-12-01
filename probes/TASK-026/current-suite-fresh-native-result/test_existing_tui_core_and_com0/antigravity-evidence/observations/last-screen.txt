@@ -1,0 +1,40 @@
+
+      ▄▀▀▄        Antigravity CLI 1.5.20
+▀▀▀▀▀▀       Gemini API key
+▀▀▀▀▀▀▀▀      Gemini 3.1 Pro (Low)
+   ▄▀▀    ▀▀▄     /tmp/gh-agy-native-lxlnnvav/native/work/agents/developer/1
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────
+> TASK026_NATIVE_CONTEXT_SEED
+
+  TASK026_NATIVE_CONTEXT_REPLY
+
+────────────────────────────────────────────────────────────
+> {"from": "/tmp/gh-agy-native-lxlnnvav/native/work/agents/developer/1/.sessions/chosen.json", "message":
+  "TASK026_BUSY_SEND_Привет\nλ🙂"}
+
+VE_SEND_REPLYI
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                                     Gemini 3.1 Pro · low
+GH_NATIVE_USER_STATUS
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
