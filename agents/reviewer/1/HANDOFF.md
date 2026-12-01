@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK015 nativeSOURCE475868b7 qualifiedPASS;41independentcontrols0.66s/
+Ruffformat7; existingnative-cycle-preflight/task/logrecord. ActualCore5switch/
+5Main+4knownaux+1modelGET/zeroMaininitialCodexfixture, exactneutralreadback+
+2->12canonicalprefix/noop/normalexit+ownergone. Markersroleorder permitknownnative
+wrappers, notwholeproviderbyteequality. DataonlyAgyprofilequalified. Native0;
+finalfrozenwheel/source/imagepreflight PENDING; full015/native/hostedreleaseOPEN.
+
 CURRENT TASK015 component7b444130 ACCEPTED qualified;134PASS6.81s/Ruffformat4.
 Independent oldatomic_json consume-parent=>FNF/new=>success; retained directoryFD
 fix preserves durablefile/replace/dirfsync+closure/Windowsomission/protocol.

@@ -87,3 +87,45 @@ Ruff/format pass; import-only controller starts no Native process. Source review
 and exact frozen image/wheel preparation precede the single actual invocation.
 No new owner scope approval, universal native pair gate, hosted claim or release
 publication is introduced. Native execution has NOT occurred under TASK015.
+
+## Independent source/mock review — reviewer/1, 2026-12-01
+
+Qualified SOURCE PASS exact475868b741e80842f9d7bd86695b28d0841476bf.
+Independent isolated snapshot /tmp/task015-review-475868b7/works:41control checks
+PASS0.66s; Ruff/format pass all seven changed source/test Python files in works.
+Reproduce from works/: `uv run --locked pytest --no-cov
+tests/unit/test_cycle_protocol.py tests/unit/test_cycle_controller.py`.
+[Independent control log](review-native-cycle-controls.log). No Native/model run.
+
+Source implements the approved one-cycle shape: fixture-only initial Codex with
+zero Main, then five distinct actual Core run/sync switches and five receiving
+Main turns; no manual destination replacement. Each receiving request must contain
+the controlled prior user/assistant markers once in role/order and current user;
+known native wrappers are permitted, so this is not byte-exact whole-provider-body
+equality. Optional titles remain separate from Main. Native readback requires
+exact neutral controlled events; canonical prefix and event-ID uniqueness, exact
+2->4->6->8->10->12 append counts and repeated index-byte no-op are checked. Final
+Codex must use a different candidate from the initial one. Normal foreground
+status0 plus original Native owner gone are required. OpenCode selected private
+service is stopped explicitly; forced close cannot be called success.
+
+Context missing/duplicate/order/role/text, root/phase/ceiling, known-title,
+Gemini auxiliary/discovery, generated-profile isolation and consent/modal controls
+pass. Exact OpenCode title system text independently matches retained TASK-013
+raw provider DTO and SHA d2f45520a3d99f523c139cde9409420ed6662514b506ca4aba76df659bfe5997.
+Data-only Agy profile remains a declared precondition and its unrelated marker
+is refused in receiving context; no fresh-profile registration claim follows.
+All earlier first-registration, checkpoint and serializer limits remain intact.
+
+Driver/provision source reuses pinned package installation with ignore-scripts,
+known binary data inspection and installed-source verification; build does not
+launch native clients. Execute path uses private mount-free/network-none Docker,
+existing descendant network audit/deny controls, bounded requests/timeouts/file
+size and export/remove/actual-absence checks. Evidence export excludes raw profiles,
+credential environments and provider bodies. No runtime product edit/framework.
+
+No blocking source issue found. Exact frozen wheel/source/image parity and build
+result are not established by this source verdict; their final preflight remains
+pending. This is not authorization inferred for an unchanged retry, proof of
+native compatibility, TASK-015 acceptance or hosted/release completion. Reviewer
+Native executions:0. Reuse valid accepted component evidence within its limits.

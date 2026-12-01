@@ -206,3 +206,14 @@ record scope: two portable Core/codec cycles preserve prefix/reuse; separate
 nested histories and actual fg/bg workers stay independent. Modeled owner
 receipts are not Native enrollment/new-turn proof. Reviewer Native0. FullTASK015/
 actualNativecycle/hosted/release remain OPEN; no extra replay required for fix.
+
+
+### Independent native-cycle source/mock review — reviewer/1
+
+Qualified SOURCE475868b7 PASS. Independent41controlsPASS0.66s/Ruffformat7 in
+exact isolated works snapshot. [Source review and log](../../../../probes/TASK-015/native-cycle-preflight.md)
+verify actual Core five-switch composition, zero-Main initial Codex fixture,
+five receiving context/new-turn/native-readback/suffix checks, canonical prefix/
+no-op/normal-exit+original-owner-gone and existing bounded isolation/cleanup.
+No blocking source issue. Exact frozen source/wheel/image final preflight remains
+pending; Native0, no actual-cycle/full-task/hosted/release acceptance.
