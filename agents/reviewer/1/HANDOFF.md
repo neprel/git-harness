@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest successful optionalpublicforeground5672bcda/sourcece57d9a4 accepted narrow:
+foreground-native-default-results.md/review-foreground-native-default.json.
+527inputs/9rawledgerd74c3d58/full208898audit/all0/nonforced/absence15.040279s.
+Native77 distinctCLI73/currentCore/API/Main2; preexitcanonical2+originaltimer/watcher
+then actualexit automaticcanonical4/exact2recordprefix/workerrecords0/originalPIDs
+ended/descriptorunchanged BEFOREmanualcheck-sync-GC. Lateroffline3/noop/gc0.
+RawDB-terminal-proc snapshots absent/controllerfacts qualified. Pininspector+9private
+testsPASS/Native0. No directEnd/activeworkerdelivery/resume/switch/fallback/broadcaps/
+full026/TASK018/route acceptance. No extraNative run/replay/new9b39973a gate.
+
 Latest actualpublicforeground711ed9aa/source594594ee qualified preconditionFAIL:
 foreground-native-precondition-results.md.521inputs/6rawledger9f9ca0ee/full1490008
 audit/absencePASS50.655213s/all1. Native77 distinctCLI73/nested/config0/HOMEexact/

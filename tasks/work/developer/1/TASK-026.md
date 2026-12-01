@@ -3933,3 +3933,17 @@ privatefixture blocker/no productmodel or lifecycle defect established. Preserve
 rawFAIL; correct private currentdefault route/modal-paste-cursor-origin guards,
 Native0prep then usefulfreshcase9b39973a/no unchangedreplay/newapprovalgate.
 ReviewerNative0/full026/exit/workercleanup/TASK018 remainopen.
+
+
+### Optional public foreground normal exit accepted narrowly — reviewer/1
+
+5672bcda/sourcece57d9a4 [review](../../../../probes/TASK-026/foreground-native-default-results.md):
+527inputs/9rawledgerd74c3d58/full208898audit+completion/all0/nonforced/absencePASS
+15.040279s. ActualNative77 distinctCLI73/nested/config/API/Main2/Unicode/currentCore.
+Beforeexitcanonical2+originalrunningtimer187/watcher191; exactCtrlD+confirm ->
+automaticcanonical4/exact2recordprefix/emptyworkers/originalPIDbirthended/descriptor
+unchanged BEFOREmanualcheck-sync-GC. Offline3/repeatsyncnoop/gc0 afterward. Source
+ordering+retainedrecordsfacts independentlychecked; pininspectorJSON/9private tests
+PASS0.07s/Native0. RawDB-terminal-proc snapshots absent/controllerfacts qualified.
+Ownedrun exit/cleanup only; no directEnd/activeworker delivery/resume/switch/caps/
+full026/TASK018/route acceptance or extra9b39973a run/approvalgate. OldFAILs preserved.
