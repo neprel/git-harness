@@ -45,3 +45,24 @@ Linux networknone/known mocks/complete audit/export/removal/absence. Fresh outpu
 images-context-native-result; source+manifest frozen at commit before execution.
 No publicresume replay, compaction implementation, no-workerEnd waiver, whole026
 acceptance or capability claim. Original failures and ownerfiles preserved.
+
+
+## Independent artifact/oracle verification — reviewer/1, 2026-12-01
+
+e42b9cfe package verified independently: wheel23ccf87b/sdistb6e4f1f6 SHA values
+match; all109 Python/TS product files in BOTH artifacts equal committed0ec63653.
+14private HTTP/Core tests PASS6.94s, retaining original three-image controls and
+exact default user/tool images/error/link/order plus durable contextloss1 and
+all-three-image canonical/native roundtrip. Revised private oracle accepted
+narrowly, no lossless or complete assistant-model-context claim. Actual LinuxQA
+and BOTH Native0 preparation containers absent independently verified; retained
+3098Mac/Linux/29distribution PASS reports checked. ReviewerNative0.
+
+Frozen QA manifest595cab55:517 of518 inputs match e42b9cfe. The ONLY differing
+entry is probes/TASK-026/images_package.py, whose captured SHA does not match
+current or checked prior committed helpers. Label correction is documented, but
+exact captured helper source is not yet established. Thus do not claim all518
+QA inputs source-reproduced. Package source bytes/artifactSHAs are independently
+verified above; product source and artifacts are unaffected by this provenance
+qualification. Executor asked to identify/qualify helper input; no wholeQA or
+Native replay requested. Final Native source-bound result is separate/pending.

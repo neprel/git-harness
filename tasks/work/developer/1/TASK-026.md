@@ -4593,3 +4593,13 @@ ExistingWriteHistoryResult/commonCLI omissionpath confirmed. Docstesteddefault
 scope/no universalunsupported/rolebridge/serializerchange. Existingplanner-media-
 findings.md recordsreview. New package/meaningfulactualimagecontinuation pending;
 no full026claim/reviewerNative/productedit/newownerdecision.
+
+
+### Explicit-loss image package/oracle verified with manifest qualification — reviewer/1
+
+e42b9cfe109exactwheel+sdist/SHAs/QA+bothprepcontainerabsence verified;14private
+HTTP-CorePASS6.94s/defaultoracle exactuser-tool+contextloss/all3stored accepted.
+QAmanifest517/518 matche42; images_package.py capturedSHA sourceunestablished
+(postlabelcorrection). Existingimages-context-qa-results.md recordslimitation;
+executoraskedidentify/qualify, no QA/Native replay required. Productartifactsource
+independentlyverified/no Native0review/productedit/full026claim. Actualpending.
