@@ -9,6 +9,10 @@ from uuid import UUID
 
 import psutil
 
+from git_harness.harnesses.antigravity import runtime
+from git_harness.processes import ProcessIdentity
+from git_harness.session import Target, read_registration
+
 
 def main():
     root, event = Path(sys.argv[1]), sys.argv[2]
@@ -41,6 +45,28 @@ def main():
                 fully_idle=value.get("fullyIdle"),
                 continuation_active=value.get("continuationActive"),
             )
+            try:
+                cwd = Path(owner["cwd"])
+                target = Target(cwd / ".sessions/chosen.json", cwd)
+                view = runtime._json(
+                    runtime._view_path(target, ProcessIdentity(native.pid, native.create_time()))
+                )
+                captured = view.get("checkpoint")
+                core = read_registration(target)
+                record.update(
+                    status_state=view.get("state"),
+                    status_callback=view.get("callback"),
+                    checkpoint_captured=isinstance(captured, dict),
+                    checkpoint_owner_matches_core=(
+                        isinstance(captured, dict)
+                        and captured.get("owner", {}).get("agent_id") == core.get("agent_id")
+                    ),
+                    checkpoint_native_id_matches=(
+                        isinstance(captured, dict) and captured.get("session_id") == sid
+                    ),
+                )
+            except Exception as error:
+                record["status_observation_error"] = type(error).__name__
     except Exception as error:
         record["error_type"] = type(error).__name__
     assert len(list(out.glob("hook-*.json"))) < 16

@@ -84,3 +84,26 @@ def test_finite_actual_http_recipe_and_imported_summary():
         assert server.main == 6 and not server.rejected
         assert server.requests[-1]["facts"]["imported_summary_once"] is True
         assert server.requests[-1]["facts"]["original_model_text_omitted"] is True
+
+
+@pytest.mark.parametrize("status", [0, 7])
+def test_diagnostic_wrapper_preserves_exec_stdin_output_and_exit(tmp_path, status):
+    import subprocess
+
+    from tests.native.antigravity.controller import diagnostic_command
+
+    (tmp_path / "evidence").mkdir()
+    original = "exec /bin/sh -c 'cat; printf controlled-error >&2; exit " + str(status) + "'"
+    result = subprocess.run(
+        ["/bin/sh", "-c", diagnostic_command(original, tmp_path)],
+        input=b"exact controlled callback input",
+        env={"PATH": "/usr/bin:/bin"},
+        capture_output=True,
+        timeout=2,
+    )
+    assert result.returncode == status
+    assert result.stdout == b"exact controlled callback input"
+    assert result.stderr == b"controlled-error"
+    assert len(list((tmp_path / "evidence").glob("managed-*.started"))) == 1
+    (record,) = (tmp_path / "evidence").glob("managed-*.json")
+    assert json.loads(record.read_text()) == {"exit": status}

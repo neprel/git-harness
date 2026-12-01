@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual current-runtime checkpoint FAILED; diagnostic prepared — developer/1
+
+[Failure](../../../../probes/TASK-026/current-suite-checkpoint-failure.md): actualNative72/3Main/1title,
+busyfrom/context+disabledhistory verified, explicitprefix4 then idlecompletedreply/
+2verifiedfullyIdleStops but canonical stays4(expected6). WholeFAIL1/forcedcleanup;
+watch/timer/regularreceiver/normalEOF UNREACHED. Full725789audit/exportremove0/
+917c59b9 absence verified. Cause UNPROVEN; no productguardrelaxation. Read-only
+Stopview/receipt facts and temporary exact-command shell start/return wrapper
+prepared;15fixture controlsPASS. Diagnostic only; final unwrapped proof required.
+
+
 ## CURRENT reusable suite source accepted; pre-Native install corrected — developer/1
 
 [Failure](../../../../probes/TASK-026/current-suite-bootstrap-failure.md): sourcef4ac accepted7cd0;

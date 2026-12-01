@@ -46,6 +46,10 @@ from tests.native.antigravity.oracle import consent, input_equals, seed_step  # 
 from tests.native.claude.channel_controller import View  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
 
+# Temporary diagnostic composition; final acceptance must use the generated
+# command without this shell wrapper. It forwards exact stdin/command/output.
+DIAGNOSTIC_MANAGED_WRAPPER = True
+
 
 class Actor:
     def __init__(self, root, binary, environment, cwd, sid=None):
@@ -173,6 +177,21 @@ def call(cwd, environment, arguments):
     return result
 
 
+def diagnostic_command(original, root):
+    """Observe exact generated command; no product function/repair call."""
+    evidence = shlex.quote(str(root / "evidence"))
+    private = shlex.quote(str(root))
+    return (
+        f"printf 1 > {evidence}/managed-$$.started\n"
+        f"( {original}\n) > {private}/managed-$$.stdout 2> {private}/managed-$$.stderr\n"
+        "result=$?\n"
+        f'printf \'{{"exit":%s}}\\n\' "$result" > {evidence}/managed-$$.json\n'
+        f"cat {private}/managed-$$.stdout\n"
+        f"cat {private}/managed-$$.stderr >&2\n"
+        'exit "$result"'
+    )
+
+
 def configure(root, cwd, environment):
     original = Path(environment["HOME"]) / ".gemini/antigravity-cli/settings.json"
     before = original.read_bytes()
@@ -181,6 +200,9 @@ def configure(root, cwd, environment):
     hooks = cwd / ".agents/hooks.json"
     value = json.loads(hooks.read_text())
     assert len(value["git-harness"]["Stop"]) == 1
+    if DIAGNOSTIC_MANAGED_WRAPPER:
+        original = value["git-harness"]["Stop"][0]["command"]
+        value["git-harness"]["Stop"][0]["command"] = diagnostic_command(original, root)
     value["current-native-test"] = {
         event: [
             {
@@ -335,7 +357,14 @@ def main(root, binary):
             }
         )
     )
-    report, actor = {"native_limit": 2, "fixed_main_limit": 6}, None
+    report, actor = (
+        {
+            "native_limit": 2,
+            "fixed_main_limit": 6,
+            "diagnostic_managed_wrapper": DIAGNOSTIC_MANAGED_WRAPPER,
+        },
+        None,
+    )
     deadline = time.monotonic() + 45
     with wire.fixture(str(target.path)) as provider:
         environment["GOOGLE_GEMINI_BASE_URL"] = f"http://127.0.0.1:{provider.server_port}"
@@ -541,6 +570,18 @@ def main(root, binary):
             provider.release_first.set()
             if actor is not None:
                 (root / "evidence/last-screen.txt").write_text(getattr(actor, "last_frame", ""))
+                native_logs = Path(environment["HOME"]) / ".gemini/antigravity-cli/log"
+                managed_errors = {"status_unverified": 0, "checkpoint_unverified": 0}
+                for log in [*native_logs.glob("*.log"), *root.glob("managed-*.stderr")]:
+                    if log.stat().st_size <= 2 * 1024**2:
+                        text = log.read_text(errors="replace")
+                        managed_errors["status_unverified"] += text.count(
+                            "git-harness: Antigravity native observation/registration is unverified"
+                        )
+                        managed_errors["checkpoint_unverified"] += text.count(
+                            "git-harness: Antigravity completed-turn checkpoint is unverified"
+                        )
+                report["managed_error_counts"] = managed_errors
                 report["actor"] = {
                     "sid": actor.sid,
                     "pid": actor.view.pid,
