@@ -183,3 +183,47 @@ global cycle remain excluded; D1 corrected cleanup unchanged. Manager coordinate
 finite execution; no automatic retry, actual new-result or whole018/hosted pass.
 Owner AGENTS/LICENSE and peer evidence preserved; reviewerNative/model/push/
 publication/account0. Original failures remain available without relabeling.
+
+## Independent actual ac3/9d84 diagnostic assessment — reviewer/1
+
+Qualified actual evidence: Codex selected composition PASS, four other selected
+tests FAIL, zero errors/skips, five tests/four private containers. Whole diagnostic
+remains FAIL, not required-gate/hosted/wholeTASK018 acceptance. Exact9d84 image/
+selection, per-client exports, aggregate and parsed driver log agree. Start/inner/
+pytest exits0 for Codex and1 for other client groups, exports/removals0/recorded
+absence true. Independent inventory finds no remaining exact9d84 container.
+Identical duplicate facts are pytest symlink aliases, not extra tests.
+[Counts and retained input hashes](review-fixture-actual.json). Reviewer Native0.
+
+Codex is accepted as a bounded local positive for current installed237d runtime/
+reviewed ac3 fixture and its strict selected composition assertions. It becomes
+the seventh distinct positive node; preserve it and all six earlier positives/
+global cycle outside further diagnostic selection. This does not retroactively
+relabel any earlier failed snapshot or prove the final hosted required gate.
+
+Other exact-source observations:
+- Claude ordinary408 is actual public exact-empty-input readiness timeout, after
+  normal theme/key/trust actions. Old footer-only prerequisite is gone, but pane
+  alive/494characters/known-control flags do not prove empty composer. Cause stays
+  unproved; actual public probe refusal facts are the next relevant evidence.
+- Channels controller_exit0 then trace71 StopIteration reaches signal_worker
+  matching after successful exact-child wait. Controller success and wait proof
+  are distinct from full lifecycle-order acceptance. Determine actual exact hook/
+  worker signal form before changing the oracle; no successful kill or ordering
+  is inferred from missing retained raw trace.
+- Pi383->241->190->183 is primary /quit echo wait failure; cleanup flagfalse,
+  kitty query seen, stable909character output-only frame and no quit marker.
+  This is distinct from prior coherent-read/cleanup failures. Terminal query
+  occurrence alone proves no keyboard negotiation cause or safe new input.
+- Agy645/stagewatcher: successful/no-conflict Native history read with7events and
+  zero WATCH_REPLY occurrences, Main4/Aux1/one accepted watcher batch/one running
+  worker/current Native available-idle-alive/deadline exhausted. Source readback
+  remains false before the short-circuited fresh-Stop/idle gate; no fresh-Stop
+  failure is proved. Do not replace readback or infer persistence/projection/
+  admission/checkinterval cause without source-linked evidence.
+
+No source/runtime/budget correction preapproved by this result assessment. Keep
+all seven positives, four failures, strict owner/history/readback/lifecycle guards
+and original failure records. New source/necessary finite execution return through
+existing original review/manager coordination. Reviewer model/Native/push/tag/
+publication/account0; owner AGENTS/LICENSE and peer changes preserved.

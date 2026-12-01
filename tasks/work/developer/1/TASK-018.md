@@ -677,3 +677,16 @@ probe408 timeout; Channelscontroller0 then signal_workertrace71; Piprimaryquit
 echofailure/kittyqueryseen; Agyhistoryreadsuccess7events/watchreply0 blocksbefore
 Stopgate. No retry or prior6positive/globalcycle replay. Seven distinct positive
 nodes now preserved; originalassessment before any further Native correction.
+
+
+### Independent actual final-fixture5 evidence assessment — reviewer/1
+
+Qualified5tests/1localCodexPASS/4FAIL/0error-skip in4exact9d84containers verified.
+[Assessment and input hashes](../../../../probes/TASK-018/hosted-2e/fixture-corrections-source.md).
+Perclient/aggregate/driver/selection/exits coherent; export/rm0/recordedabsenceTRUE,
+independent exactimageinventoryempty. Codex is seventh distinctpositive, preserve
+with sixearlier/globalcycle outside furtherdiagnostics. Claudeactualemptytimeout;
+Channelswaitpassed then signalworkertrace71; Piprimaryquit echo/kittyqueryseen
+notcause; Agyreadsuccess7events/WATCH_REPLY0 beforeStopgate. No deepercauses/
+sourcefix/guardrelaxation/hostedclosure inferred. Whole diagnosticFAIL and018OPEN.
+ReviewerNative/model/push/publish/account0; originalfindings/ownerfiles preserved.
