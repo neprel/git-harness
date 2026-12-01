@@ -4180,3 +4180,14 @@ adding no observer process. No-worker Stop checkpoint implementation/spec
 clarification must wait for the answer; Stop must never stop live workers or
 mean End. This does not block tools/images/compaction, public resume, identity,
 approval/fallback or other approved work. No additional change artifact.
+
+
+### Direct Native original-worker exit accepted — reviewer/1
+
+d2b42eff independently accepted narrowly:9raw/533committedinputs/4c8e2337 exact,
+194429B fullaudit/completion/absence13.582793s. ActualdirectNative74 exits0/
+nonforced; originaltimer183/watcher187 ended+records0, automaticcanonical2->4/
+exactprefix/unchangeddescriptor BEFOREmanualcheck-sync-stop. Sourceordering and
+controllerfacts verified; rawDB/proc/terminalabsent limit retained. Existingreport
+worker-exit-bound-results.md records evidence. PriorFAILs unchanged. No-workerEnd,
+successorrace/savedresume/triggerdelivery/nontext/full026 remainopen; Native0review.

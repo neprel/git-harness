@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest actualdirectworkerexit d2b42eff accepted narrow:worker-exit-bound-results.md.
+9raw/533inputs/4c8e2337/full194429audit/absence13.582793s verified. DirectNative74/
+birth1796086078.68/nohelper exit0/nonforced/Main2/title1; canonical2+timer183/watch187
+beforeexit then BOTHoriginalPIDbirthended/records0/canonical4/exactprefix/descriptor
+unchanged BEFOREmanualcheckoffline3/repeatsyncnoop/GC0. Controllerfacts/rawDB-proc-
+terminalabsent qualification retained. PriorFAILs preserved. Full026/no-workerEnd/
+successor/resume/triggerdelivery/nontext notaccepted. Native0review/productunchanged.
+
 Latest privateworker observation: fe950271 BOTHoriginalPIDbirthended+records0
 barrier beforecanonicalread independently accepted/2testsPASS0.16s. bd1ff01d
 9raw532inputs194968audit/absence12.044966s qualified: actualNativeexit0/nonforced,
