@@ -5508,3 +5508,18 @@ compareclear preservesnewmarker/switchdropspending. No exactturnSHA-proxy/pollin
 newprocess/commonchange; 7734scopehonored. Existing checkpoint-readiness-fix.md+
 reviewJSON recordSOURCEacceptance. WrapperOFFasserted; actualUNWRAPPEDproofpending/
 no correctedNative-full026-capclaim/reviewerNative/product-owner-peer edits.
+
+
+### Unwrapped nested checkpoint accepted; private worker oracle corrected — reviewer/1
+
+e7f8cabb partial12raw/35831ad/full444800audit/actualabsence32.597752s verified.
+WrapperOFF/nestedAUTO4->6 BEFORElaterexplicitSync/disabled acceptedcomponents;
+Main5/title1/actualwatch-timerJSONcontextreplies/liveworkerStop250-339/exactstop.
+WholeFAIL507 count10invented; finalNative-Core7sample/currentWORKING341/olderidle273/
+Stop339 notcompletedtimeridle proof. No productevent-loss/finalcount/causeclaim;
+forced/no EOFregularreceiver. Privatefix perphasefreshStop+neweractualidle tuple/
+canonical==actualNative readback acceptedSOURCE. Corrected358bae/R9Native0/raw11/
+pin111/absence4.081994s; independent16PASS6.57s/Ruffformat8. Productd82/c9unchanged;
+retainedexecutor3162portable/29dist logs checked, no independentfullreruns. Existing
+current-suite-worker-oracle-failure.md+reviewJSON recordlimits; correctedactualproof
+pending/no full026-cap-newgate/reviewerNative/product-owner-peer edits.

@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Lateste7f8cabb unwrappednestedAUTO acceptedcomponent +privateworkeroracleSOURCE:
+current-suite-worker-oracle-failure+reviewJSON.12raw/35831ad/full444800audit/absence
+32.597752s/wrapperOFF/nested4->6 BEFOREexplicitlaterSync/disabled/Main5/title1/
+watchtimeractualJSON-context-replies/liveworkers+exactstop. WholeFAIL507 guessed10;
+NativeCore7SAMPLE/working341/olderidle273/Stop339=>no completedtimeridle/finalcount/
+eventloss-causeclaim/forced/no EOFregularreceiver. Corrected358bae/R9Native0/raw11/
+pin111/absence4.081994s/independent16PASS6.57s/Ruffformat8. PerphasefreshStop/newer
+idlecallback+canonical==actualNative; productd82-c9unchanged. Executor3162/29dist
+logsreviewed NOTindependentfullreruns. Correctedactualproofpending/no full026cap/
+newgate/Native0review.
+
 Latestd82b17af pendingidleSOURCEaccepted: checkpoint-readiness-fix+reviewJSON.
 Decisive14raw/358a8b6/full741096audit/absence48.912304s: actualcurrent_not_idle=>
 NOsync; separateNative6/finalneweridle227/Core4/nonatomicsamples/internalcause

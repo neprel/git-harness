@@ -1,0 +1,60 @@
+{
+  "source": "e7f8cabb4f24afbf45fc9d7a9995cbe2616e900d",
+  "raw": {
+    "current-suite-pending-native-result": {
+      "raw_hashes": {
+        "pytest.stdout": "9e6476a27c9e73eb5b362a5229307a74536492bff98f4cc9355dc108d49a603e",
+        "driver.json": "5bac401c52a056ae6a4788af67ca2cdb5c3a5cce9017d4fcae38f8d3fe65be55",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "c38b29a3202aa4bc7b949df877234a635ba10aadc40b06e9e1834a74f2a28a77",
+        "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "467ab9f1aa7a8b2bc7d8d455aaaf6986d4d1539c5db606a465444dceb656d7e5",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/last-screen.txt": "80ce868c13b2e9adc05780230ae0a81a1759ec4e598bae71dc6a6e826ae6106b",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "e7221cf761c52f6b247bb1efe14edd152c1175030a3a548e6001568d99c99a62",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-194.json": "4a33081b2b5f09f380e9240ac829444d8cf4c97c2f74dedb0b0df2d7a0122867",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-120.json": "f9bb6aa55669c41cfdc5e8306522ff9061e60699d1cc014f2647b1dbbfea4f77",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-250.json": "e8d690f387ef6bae244c206bc57a775e56de85b6c315c37c4db4f4f69ae0f6b6",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-339.json": "f4152671b5311451a9384a65ed73b562b5f8c1f9dbd9415491b53d72e050aaa4",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-152.json": "95bb6e0964d5a6cc632b8dd843c19b3b84e863b77ecb2126fee6e5721aef8149"
+      },
+      "seconds": 32.597752,
+      "container_absent": true,
+      "native_attempts": 1
+    },
+    "current-suite-preparation-r9": {
+      "raw_hashes": {
+        "pytest.stdout": "124ace0cc80de7bf2a75679398dae335384fcfec43b17f4745c2a5874c6d0841",
+        "driver.json": "00219855f38fc38ce21129bac7042b1bacdcd1903ddd527a6ec52e8a8eef78cf",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_diagnostic_wrapper_preser0/managed-63.stderr": "d28236f00b5d169e8bc673a31ce388b162466e91ea86c163601e4360075d0d7c",
+        "test_diagnostic_wrapper_preser0/managed-63.stdout": "84dd9867d17e41e65749034c72c24900be88c7a54f88902c4b487c5c5d60eaf1",
+        "test_diagnostic_wrapper_preser0/evidence/managed-63.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "test_diagnostic_wrapper_preser0/evidence/managed-63.json": "8105264899a6cef65d89313cb15b88d73fd58d892a3de899d3767c0698a98cf7",
+        "test_diagnostic_wrapper_preser1/managed-68.stdout": "84dd9867d17e41e65749034c72c24900be88c7a54f88902c4b487c5c5d60eaf1",
+        "test_diagnostic_wrapper_preser1/managed-68.stderr": "d28236f00b5d169e8bc673a31ce388b162466e91ea86c163601e4360075d0d7c",
+        "test_diagnostic_wrapper_preser1/evidence/managed-68.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "test_diagnostic_wrapper_preser1/evidence/managed-68.json": "6c248c9c493b76829eebd1d7b857b84a7734cbfb8b5aa1dbc1d4e3d7ed579a8b"
+      },
+      "seconds": 4.081994,
+      "container_absent": true,
+      "native_attempts": 0
+    }
+  },
+  "trace_bytes": 444800,
+  "unwrapped_nested_automatic_checkpoint_accepted": true,
+  "disabled_history_observation_accepted": true,
+  "actual_worker_deliveries_observed": true,
+  "whole_case_failed": true,
+  "normal_exits_unreached": true,
+  "regular_receiver_unreached": true,
+  "final_native_event_count_not_established": true,
+  "product_sources_unchanged_d82b17af": true,
+  "retained_executor_portable_passed": 3162,
+  "reviewer_native_executions": 0,
+  "full_task_accepted": false,
+  "full_network_audit_passed": true,
+  "independent_portable_protocol_checks_passed": 16,
+  "independent_portable_protocol_seconds": 6.57,
+  "ruff_checks_passed": true,
+  "ruff_format_files": 8,
+  "private_oracle_source_component_accepted": true
+}
