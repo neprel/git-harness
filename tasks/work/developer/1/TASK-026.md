@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT SERVER-only Native NoSend and actual owned pane surfaces observed — developer/1
+
+[Result](../../../../probes/TASK-026/fallback-source-native-results.md):5024/7d10 Native66/SID1218a7ff SERVERpresent/CLIENTabsent functional/
+registered, installedpublic nativeUNAVAILABLE3 beforeRPC, Main1 unchanged. Shared
+readonlyforegrounddiscovery matchesactualpane; Coretmuxabsent. Exactidle/draft/
+clearedplain+styled40x120/cursor2to24to2 captured; draftalsoNativeidle.14raw/full271639
+audit/exportremove0/absence8.640184s/nonforced/originalNativegone; NativeexitCODEunobserved.
+Originalreviewnext; positivefallback/safeTerminal authority notclaimed; product08ab unchanged.
+
 ## CURRENT positive fallback source candidate prepared, no terminal authority added — developer/1
 
 [Preparation](../../../../probes/TASK-026/fallback-source-preparation.md): SERVERonly/CLIENTabsent orderedNoSendbeforeRPC sourceverified;

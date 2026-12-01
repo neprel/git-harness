@@ -1,0 +1,11 @@
+{
+  "acceptance": false,
+  "exit": 0,
+  "kind": "server_only_native_nosend_and_owned_pane_surfaces",
+  "controller_exit": 0,
+  "controller_stderr": [],
+  "trace_bytes": 271639,
+  "trace_complete": true,
+  "audit_status": "passed",
+  "source_candidate_verified": true
+}
