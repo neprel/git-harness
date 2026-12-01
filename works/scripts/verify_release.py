@@ -20,6 +20,8 @@ def release_identity(event: str, ref: str, sha: str, version: str) -> bool:
         return False
     if event != "push" or ref != f"refs/tags/v{version}":
         raise ValueError("release tag must exactly match the package version")
+    if version == "1.0.0":
+        raise ValueError("the owner publishes initial 1.0.0 manually from build-only artifacts")
     return True
 
 
@@ -38,14 +40,14 @@ def read_json(url: str):
 def verify_owner_guards(branch: dict, environment: dict, policies: dict) -> None:
     if not branch.get("protected"):
         raise ValueError("owner must protect the default branch before publication")
-    reviewers = [
-        reviewer.get("reviewer", {}).get("login")
-        for rule in environment.get("protection_rules", [])
-        if rule.get("type") == "required_reviewers"
-        for reviewer in rule.get("reviewers", [])
-    ]
-    if "neprel" not in reviewers or environment.get("can_admins_bypass") is not False:
-        raise ValueError("pypi environment must require owner approval without admin bypass")
+    if any(
+        rule.get("type") == "required_reviewers" for rule in environment.get("protection_rules", [])
+    ):
+        raise ValueError("automatic pypi publication must not require environment review")
+    if environment.get("can_admins_bypass") is not False:
+        raise ValueError(
+            "pypi environment must retain deployment restrictions without admin bypass"
+        )
     restriction = environment.get("deployment_branch_policy") or {}
     entries = policies.get("branch_policies", [])
     if (

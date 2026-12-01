@@ -1,96 +1,100 @@
 # Owner publishing guide
 
-The owner approved the Git Harness name: PyPI distribution and executable
-`git-harness`, Python package `git_harness`, repository `neprel/git-harness`.
-The manager verified the repository rename preserves its identity and history.
-The PyPI project endpoint returned HTTP 404 on 2026-11-27; this does not reserve
-the name. Publication remains blocked by incomplete native acceptance and owner
-release settings. No package, tag, release, merge or account-setting change is
-authorized by these instructions alone.
+The owner approved PyPI distribution/executable `git-harness`, Python package
+`git_harness` and repository `neprel/git-harness`. The owner manually publishes
+first version1.0.0 from the exact tested workflow artifacts, then configures
+Trusted Publishing for subsequent automatic version-tag releases. This chosen
+sequence is the owner's release plan, not a PyPI prerequisite. Agents must not
+publish, create tags or change account settings without explicit authorization.
 
-## Workflow behavior
+## First release: owner manual publication
 
-Root `.github/workflows/ci.yml` runs the Linux/macOS Python 3.11/3.12/3.13
-portable matrix, workflow lint, builds/clean installs, pinned Linux native
-provisioning/version checks and separate required native acceptance gates.
-Native acceptance currently fails explicitly: adapter lifecycle/delivery/resume
-and all 12 cross-harness tests are not implemented. A version-only pass never
-satisfies that gate. Keep TASK-018 open until the real native matrix passes.
+Complete TASK-018 and TASK-016 checks before publication. Verify the intended
+public repository, release commit, approved support claims, package name and
+`works/pyproject.toml` version1.0.0. The recorded PyPI404 from2026-11-27 did not
+reserve the name; the owner must verify name availability/ownership at upload.
+Do not rename the distribution automatically if the name is unavailable.
 
-`release.yml` builds and verifies distributions on a manual `workflow_dispatch`.
-For infrastructure review, relevant pull requests exercise the same build-only
-path. These events cannot enter the publish job, even with a tag-like ref.
-New workflow files may require default-branch registration before GitHub accepts
-a manual dispatch; a PR build does not prove manual-dispatch registration.
+Run CI and the manual build-only `release.yml` workflow. Manual dispatch and
+relevant infrastructure PRs cannot publish, even with tag-like refs, and do not
+require a PyPI publisher or `pypi` environment setup. First-release automatic
+publication via `v1.0.0` is refused by the identity check and excluded from the
+publish job. Download the exact tested wheel and sdist from artifact
+`distributions-COMMIT`. The owner uploads those files with their local PyPI
+account; do not rebuild them for upload or store upload credentials in repository,
+workflow artifacts or task records. Verify the resulting project/version and a
+clean installation. A pending Trusted Publisher is not part of this sequence.
 
-Only a pushed stable `vX.Y.Z` tag can request publication. Tag identity must
-match `works/pyproject.toml`, checkout must match the event SHA, and the commit
-must belong to the protected default branch. The tag path also verifies the
-existing `pypi` environment requires owner review, forbids admin bypass and
-restricts deployments to version tags. Missing owner settings fail the gate;
-the workflow does not create them. Existing PyPI versions cannot be replaced.
-Prerelease publication is not configured.
+New workflows may require default-branch registration before GitHub accepts a
+manual dispatch. An infrastructure PR build does not establish that registration.
+No tag, release, merge, upload or account change is authorized by this guide alone.
 
-Both paths rerun the portable and pinned-native foundation jobs for the exact
-commit, build wheel/sdist and verify clean installs, licenses, resources and
-development-code exclusions. Tag publication additionally requires completed
-native acceptance for every client/route. The build uploads exactly its tested
-wheel and sdist as `distributions-COMMIT`; no rebuild occurs in the publish job.
+## Configure subsequent automatic publication
 
-The publish job alone requests `id-token: write`, uses environment `pypi`,
-downloads that artifact from the same run and calls the official PyPA publishing
-action with attestations enabled and `skip-existing: false`. It does not check
-out or execute project source. No long-lived PyPI token is used. Release
-concurrency prevents concurrent publication for the same tag. No GitHub Release
-is created automatically.
+After the first owner upload, protect the default branch, require complete CI,
+and restrict workflow/tag changes to maintainers. Keep workflow permissions
+read-only except the publishing job's OIDC permission. Create GitHub environment
+`pypi` with custom deployment policy restricted to version tags (`v*`), keeping
+admin bypass disabled for those restrictions. Configure no required environment
+reviewers: subsequent releases must proceed automatically after checks/build,
+without another manual deployment approval. The verifier checks these existing
+settings; it does not create or modify them. Do not store a PyPI API token.
 
-Workflows use JSON-compatible YAML so policy tests need no additional parser
-dependency. All external actions are pinned to reviewed complete commit SHAs;
-uv is fixed at 0.13.0 with checksum enforcement. actionlint 1.7.12 is downloaded
-with a fixed archive checksum. Native versions/locks remain repository-only.
+On the existing PyPI project's Manage > Publishing page, the owner configures:
 
-## Owner setup after release-candidate acceptance
+| Field | Value |
+| --- | --- |
+| Project | `git-harness` |
+| GitHub owner | `neprel` |
+| Repository | `git-harness` |
+| Workflow filename | `release.yml` |
+| Environment | `pypi` |
 
-Confirm `neprel/git-harness` is still the intended public repository and that
-the approved distribution name, import name and executable match the approved
-specification. Protect `main`, require the complete CI gates, restrict workflow/tag
-changes and keep default workflow permissions read-only.
+Verify actual repository/workflow values before setup. Do not push an automatic
+publication tag until setup and release gates are complete. Account/environment
+setup remains an owner action. Never republish the first manual version by tag.
 
-Create the GitHub environment `pypi` with required reviewer `neprel`, admin bypass
-disabled, and custom deployment policy permitting only version tags (`v*`). If
-the owner is the sole reviewer, self-review must remain possible. Do not add a
-PyPI API token. These settings are owner actions; no workflow configures them.
+## Subsequent release behavior
 
-On PyPI, create the Trusted Publisher for the approved name `git-harness` with
-GitHub owner `neprel`, repository `git-harness`, workflow filename `release.yml`
-and environment `pypi`. A pending publisher does not reserve a name. Resolve any
-collision before publication; never silently rename or use another account's
-project. Account setup and publication require separate explicit owner approval.
+An owner-controlled stable `vX.Y.Z` tag after1.0.0 triggers automatic publication
+only after successful checks and build. Prerelease publication is not configured.
+Tag/package version must match; checkout must match the event SHA and belong to
+the protected default branch. Existing PyPI versions are refused, never replaced
+or silently skipped. Inspect partial-upload failures before choosing a new version;
+do not automatically overwrite/delete distributions or enable skip-existing.
 
-Run CI and the manual build-only workflow, inspect exact commit/run reports and
-distributions, and complete the native adapter/all-route acceptance. Only after
-TASK-016 acceptance and owner approval may an authorized operator create/push the
-matching release tag. Approve the `pypi` deployment only for the reviewed tested
-artifact. Inspect partial-upload failures; do not enable blanket skip-existing
-or overwrite/delete releases automatically.
+The portable Linux/macOS Python3.11/3.12/3.13 jobs, pinned native foundation,
+actual adapter acceptance and shared integration gates remain required for the
+advertised support. The local TASK-015 strategy is twenty synthetic actual-Core/
+owning-codec directions, accepted per-adapter native proofs and one all-five
+Core native cycle. One cycle is not twenty native pair passes. Current acceptance
+map/hosted provisioning gaps keep TASK-018 open; see [test guide](docs/testing.md).
+Passing version-only checks or executable-reference metadata is not acceptance.
 
-## Local review
+The build verifies wheel/sdist metadata, clean installs, licenses, resources and
+development-code exclusions. It uploads exactly the tested distributions. The
+separate publish job waits for release gates, alone requests `id-token: write`,
+uses environment `pypi`, downloads only this run's artifact and calls the pinned
+PyPA action with attestations and `skip-existing: false`. It does not check out,
+rebuild or execute project source. Release concurrency prevents simultaneous
+publication of the same tag. Ordinary CI/manual build-only never publish.
+Create a GitHub Release only if requested by the owner.
 
-From `works/`:
+## Local review and pending owner actions
 
-```sh
-uv sync --locked --dev
-uv run --locked pytest
-uv run --locked python scripts/lint_workflows.py
-uv build
-uv run --locked python scripts/verify_distribution.py
-```
+From `works/`, use locked uv tests, lint/workflow validation, build and clean
+artifact checks. Keep only the intended wheel/sdist pair in the verifier's input
+directory; do not delete historical evidence to resolve an ambiguous dist folder.
+CI reports aggregate counts/coverage and sanitized diagnostics, never native homes,
+auth stores, raw transcripts or request bodies. Native verification uses private
+profiles and audited non-loopback denial. macOS native support is not advertised.
 
-CI uploads aggregate counts/branch coverage only, not native homes, request
-bodies, transcripts, auth stores or raw process traces. Linux native execution
-uses fresh homes and isolated network/PID namespaces with syscall auditing.
-macOS native execution remains unavailable; its portable suite is independent.
+Pending owner actions are separate from implementation completion: accept release
+checks, perform the first manual upload, verify installation, then configure
+project Trusted Publishing/environment/tag restrictions. No account settings,
+publication or tag have been changed by this implementation.
 
-References: [uv GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/),
-[PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/),
-[GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
+References: [PyPI existing project publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/),
+[PyPI OIDC publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/),
+[GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments),
+[uv GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/).

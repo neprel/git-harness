@@ -18,8 +18,82 @@ SHA = "a" * 40
 
 def test_manual_and_pr_builds_cannot_be_publications_even_for_tag_like_refs():
     for event in ("workflow_dispatch", "pull_request"):
-        assert release_identity(event, "refs/tags/v0.1.0", SHA, "0.1.0") is False
-    assert release_identity("push", "refs/tags/v0.1.0", SHA, "0.1.0") is True
+        assert release_identity(event, "refs/tags/v1.0.0", SHA, "1.0.0") is False
+    assert release_identity("push", "refs/tags/v1.0.1", SHA, "1.0.1") is True
+
+
+def test_initial_version_cannot_enter_automatic_tag_publication():
+    with pytest.raises(ValueError, match="initial 1.0.0 manually"):
+        release_identity("push", "refs/tags/v1.0.0", SHA, "1.0.0")
+
+
+def test_first_manual_build_never_reads_publishing_accounts(tmp_path, monkeypatch, capsys):
+    from scripts import verify_release
+
+    (tmp_path / "pyproject.toml").write_text('[project]\nname="git-harness"\nversion="1.0.0"\n')
+    monkeypatch.chdir(tmp_path)
+    for key, value in {
+        "GITHUB_SHA": SHA,
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF": "refs/heads/main",
+        "GITHUB_REPOSITORY": "neprel/git-harness",
+        "DEFAULT_BRANCH": "main",
+    }.items():
+        monkeypatch.setenv(key, value)
+    calls = []
+    monkeypatch.setattr(verify_release, "verify_repository", lambda *a, **k: calls.append(k))
+    monkeypatch.setattr(
+        verify_release, "read_json", lambda *a: pytest.fail("publishing setup read")
+    )
+    assert verify_release.main() == 0
+    assert calls == [{"tagged": False}]
+    assert json.loads(capsys.readouterr().out)["mode"] == "build-only"
+
+
+@pytest.mark.parametrize("already_published", [False, True])
+def test_subsequent_release_preserves_identity_settings_and_existing_version_refusal(
+    tmp_path, monkeypatch, capsys, already_published
+):
+    from urllib.error import HTTPError
+
+    from scripts import verify_release
+
+    (tmp_path / "pyproject.toml").write_text('[project]\nname="git-harness"\nversion="1.0.1"\n')
+    monkeypatch.chdir(tmp_path)
+    for key, value in {
+        "GITHUB_SHA": SHA,
+        "GITHUB_EVENT_NAME": "push",
+        "GITHUB_REF": "refs/tags/v1.0.1",
+        "GITHUB_REPOSITORY": "neprel/git-harness",
+        "DEFAULT_BRANCH": "main",
+    }.items():
+        monkeypatch.setenv(key, value)
+    calls, reads = [], []
+    monkeypatch.setattr(verify_release, "verify_repository", lambda *a, **k: calls.append((a, k)))
+    branch, environment, policies = guards()
+
+    def read(url):
+        reads.append(url)
+        if url.endswith("/branches/main"):
+            return branch
+        if url.endswith("/environments/pypi"):
+            return environment
+        if url.endswith("/deployment-branch-policies"):
+            return policies
+        assert url == "https://pypi.org/pypi/git-harness/1.0.1/json"
+        if already_published:
+            return {"info": {"version": "1.0.1"}}
+        raise HTTPError(url, 404, "fixture missing version", {}, None)
+
+    monkeypatch.setattr(verify_release, "read_json", read)
+    if already_published:
+        with pytest.raises(ValueError, match="already exists"):
+            verify_release.main()
+    else:
+        assert verify_release.main() == 0
+        assert json.loads(capsys.readouterr().out)["mode"] == "tag-release"
+    assert calls == [((SHA, "main"), {"tagged": True})]
+    assert len(reads) == 4
 
 
 @pytest.mark.parametrize(
@@ -42,22 +116,30 @@ def guards():
         {"protected": True},
         {
             "can_admins_bypass": False,
-            "protection_rules": [
-                {"type": "required_reviewers", "reviewers": [{"reviewer": {"login": "neprel"}}]}
-            ],
+            "protection_rules": [],
             "deployment_branch_policy": {"custom_branch_policies": True},
         },
         {"branch_policies": [{"type": "tag", "name": "v*"}]},
     )
 
 
-def test_owner_approval_and_tag_restriction_are_required_not_created_implicitly():
+def test_automatic_release_keeps_tag_restrictions_without_manual_review():
     branch, environment, policies = guards()
     verify_owner_guards(branch, environment, policies)
     for b, e, p in [
         ({}, environment, policies),
         (branch, {}, policies),
         (branch, {**environment, "can_admins_bypass": True}, policies),
+        (
+            branch,
+            {
+                **environment,
+                "protection_rules": [
+                    {"type": "required_reviewers", "reviewers": [{"reviewer": {"login": "neprel"}}]}
+                ],
+            },
+            policies,
+        ),
         (branch, environment, {"branch_policies": [{"type": "branch", "name": "*"}]}),
         (branch, environment, {"branch_policies": []}),
     ]:
@@ -243,6 +325,7 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert publish["permissions"] == {"id-token": "write"}
     assert publish["environment"]["name"] == "pypi"
     assert "github.event_name == 'push'" in publish["if"]
+    assert "github.ref != 'refs/tags/v1.0.0'" in publish["if"]
     assert {"build", "native-acceptance", "portable", "native-foundation", "identity"} == set(
         publish["needs"]
     )

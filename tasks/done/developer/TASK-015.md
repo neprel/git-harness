@@ -12,6 +12,22 @@ depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-0
 
 # Integrate lifecycle and cross-harness history
 
+## CURRENT accepted — reviewer/1, 2026-12-01
+
+Independent whole review ACCEPTS exact submission28d16dd2, final source/docs/maps
+c9f7a02d+8a7e875d and runtimea957200c. All approved local criteria satisfied; no
+blocking product finding. Full independent3291PASS103.86s/89.85%,29distribution,
+Ruffformat299 and byte-identical fresh build pass. One initial existingfakeTmux
+1s timeout passed isolated recheck and unchanged sequential full run; cause not
+assumed, original logs retained. [Final verdict/evidence](../../../probes/TASK-015/acceptance-map.md).
+
+Accepted native composition is qualifiedr8five-switch history + separately accepted
+finalCodexnormalclose, under explicit manager ruling. R8wholeFAIL/unknownDTO and all
+prior failure/adapter limitations preserved; no20nativepairs/hosted/busyadmission
+claim. ReviewerNative0. Task moves done/developer;018mapping-hosted-release and016
+ownerfirstmanual/TP work remain independentOPEN. Peer018 edits/ownerLICENSE/AGENTS
+untouched; historical pending/submission entries below retained.
+
 ## Current implementation checkpoint — developer/1
 
 All local TASK-015 criteria are verified; whole-task review is pending. Approved
@@ -25,9 +41,9 @@ Targeted corrected finalCodex close accepted85542303: oneMain/oneknownTitle/norm
 original owner gone/no rejection or forced cleanup. Manager explicitly allows this
 composition; no full replay or twenty-native-pair claim.
 
-[Acceptance trace and independent TASK-018 gaps](../../../../probes/TASK-015/acceptance-map.md),
-[Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md),
-[r8/targeted close evidence](../../../../probes/TASK-015/codex-close-diagnostic.md).
+[Acceptance trace and independent TASK-018 gaps](../../../probes/TASK-015/acceptance-map.md),
+[Native proof reuse](../../../probes/TASK-015/native-proof-reuse.md),
+[r8/targeted close evidence](../../../probes/TASK-015/codex-close-diagnostic.md).
 Final map/docs/test alignment removes obsolete pairwise-native maps, declares five
 clients, separates one shared cycle/twenty synthetic cohort from unchanged CASES.
 Missing Claude busy_queue/nested_layout and Agy map entries remain explicit018 gaps;
@@ -105,7 +121,7 @@ plan after026 acceptance using current adapters and isolated fixed mocks.
 
 ### Safe owner-priority checkpoint — developer/1
 
-[Read-only coverage inventory and concrete verification gap](../../../../probes/TASK-015/inventory-checkpoint.md).
+[Read-only coverage inventory and concrete verification gap](../../../probes/TASK-015/inventory-checkpoint.md).
 Requirements/source read only; productchanges0/routecases0/tests0/Native-model0.
 Existingmaps routesempty; genericalpha-beta/own-codec tests aren'tallroutes.
 Ownerprioritizes026; task waitsnewdependency026/20routes, assignment/history kept.
@@ -197,7 +213,7 @@ preserved as the correct pre-approval state.
 
 Qualified component067f0e78 ACCEPTED; no blocking finding. Independent188owning
 PASS2.98s +165common history/recovery PASS3.16s; Ruff/format5PASS, Native0.
-[Independent assessment and logs](../../../../probes/TASK-015/codec-route-findings.md)
+[Independent assessment and logs](../../../probes/TASK-015/codec-route-findings.md)
 verify twenty real-Core/owning-codec rich routes, source preservation, canonical
 prefix/provenance and reuse/no-op. Minimal Claude/OpenCode loss counters match
 actual semantic transformations; native payload/runtime and common guards unchanged.
@@ -211,7 +227,7 @@ Task remains with original developer for already-authorized remaining work.
 Qualified7b444130 ACCEPTED after independent134PASS6.81s/Ruffformat4 and direct
 previous-vs-submitted consumed-directory reproduction. The retained directory FD
 fixes the demonstrated publication/reopen race while preserving fsync, original
-authority, cleanup and protocol. [Review and log](../../../../probes/TASK-015/bootstrap-readiness-race.md)
+authority, cleanup and protocol. [Review and log](../../../probes/TASK-015/bootstrap-readiness-race.md)
 record scope: two portable Core/codec cycles preserve prefix/reuse; separate
 nested histories and actual fg/bg workers stay independent. Modeled owner
 receipts are not Native enrollment/new-turn proof. Reviewer Native0. FullTASK015/
@@ -221,7 +237,7 @@ actualNativecycle/hosted/release remain OPEN; no extra replay required for fix.
 ### Independent native-cycle source/mock review — reviewer/1
 
 Qualified SOURCE475868b7 PASS. Independent41controlsPASS0.66s/Ruffformat7 in
-exact isolated works snapshot. [Source review and log](../../../../probes/TASK-015/native-cycle-preflight.md)
+exact isolated works snapshot. [Source review and log](../../../probes/TASK-015/native-cycle-preflight.md)
 verify actual Core five-switch composition, zero-Main initial Codex fixture,
 five receiving context/new-turn/native-readback/suffix checks, canonical prefix/
 no-op/normal-exit+original-owner-gone and existing bounded isolation/cleanup.
@@ -257,7 +273,7 @@ Real resolve_target regression proves directory target keeps exact nestedcwd+
 descriptor; previous explicit-file launchcwd mismatch reproduced. Original
 exit cause/code remains unproved, not relabeled as established. Sevenraw/full
 36078audit/5.161327s/export-remove0/actualabsence verified; Main-AUX-GET0, no
-completed view/switch. [Qualified review and log](../../../../probes/TASK-015/native-cycle-first-startup.md)
+completed view/switch. [Qualified review and log](../../../probes/TASK-015/native-cycle-first-startup.md)
 record all389exact6c1ed inputs and unchanged product/wheel/image/budgets. Same
 finite corrected case ready for coordination with existing in-container parity
 checks; no unchanged retry/new gate. ReviewerNative0/full015 remains OPEN.
@@ -268,7 +284,7 @@ checks; no unchanged retry/new gate. ReviewerNative0/full015 remains OPEN.
 Exactd10c8e44 requires correction D1: new View.write omits actual reused
 Gemini terms_focus Down and terms_right Right outputs, so both deterministic
 consent paths still raise. Independent real-consent/realpipe reproduction in
-[review findings](../../../../probes/TASK-015/native-cycle-terminal-guard.md);
+[review findings](../../../probes/TASK-015/native-cycle-terminal-guard.md);
 44existingcontrols/Ruffformat2 pass but miss this defect. Minimal knownbytes+
 actualconsent-output regression requested; developer notified to hold corrected
 Nativecase. Prior r1 sevenraw/full94875audit/229.600632s/exportremove0/actualabsence
@@ -289,7 +305,7 @@ to original reviewer for D1 closure; no new Native execution/unchanged retry.
 
 64c4f9a2 closes D1: actual unchanged oracle outputs now pass through finite
 View guard/realpipe. Independent45controls1.55s/Ruffformat2PASS; all389frozen
-b9c96cf9 inputs exact. [Closure and log](../../../../probes/TASK-015/native-cycle-terminal-guard.md).
+b9c96cf9 inputs exact. [Closure and log](../../../probes/TASK-015/native-cycle-terminal-guard.md).
 Knownbytes/unknownendedrefusal/realdescendantcleanup remain verified. Product/
 pin/wheel/image/budgets unchanged; prior failure findings retained. Samefinite
 correctedcase ready for coordination with existing source/package/cleanup checks.
@@ -300,7 +316,7 @@ No actualcycle/whole015acceptance; reviewerNative0.
 Initial Codex seeded import/readback2/canonicalprefix/noop/foreground0/owner gone
 PASS. Claude starting timeout before HTTP(all0), forcedcleanup; wholecaseFAIL,
 export/remove0/actualabsence/runtimeunchanged. [Qualified result and source mode
-mismatch](../../../../probes/TASK-015/native-cycle-claude-startup.md). OrdinaryPTY
+mismatch](../../../probes/TASK-015/native-cycle-claude-startup.md). OrdinaryPTY
 without explicitchannel cannot meet Claude public idle probe's actual-tmux branch;
 particular timeout/modal cause unproved. Manager directs minimal test-only exactpin
 native observation with actualCore identity/TUIempty/input/suffix checks; no public
@@ -325,7 +341,7 @@ Qualified0b91c9e9 PASS:135independentcontrols1.19s/Ruffformat2; exact current
 Core-ownedClaudeSID/live/helper association +existing pinned native metadata,
 before/after binding; no publicUNKNOWN-idle claim. Stable knownemptycomposer/
 cursor/consent and actual readback/suffix requirements retained.
-[Independent qualification and log](../../../../probes/TASK-015/native-cycle-claude-startup.md).
+[Independent qualification and log](../../../probes/TASK-015/native-cycle-claude-startup.md).
 Prior r2 nine rawitems/full2598281audit/65.311725s/exportremove0/actualabsence
 verified: initialCodex2/context-prefix-noop/foreground0-ownergone accepted bounded;
 Claude startingtimeout/forcedcleanup/HTTP0 and causeunproved preserved.389inputs
@@ -337,7 +353,7 @@ coordination underexistingchecks; no actualswitch/cycle/full015acceptance/Native
 Initial Codex PASS again; Claude startup reached exactknown MCP modal after theme/
 key/security/generated-trust actions, then timed out after mcp-select before
 confirmation/user/HTTP. AllHTTP0; forcedcleanup/exportremove0/absence verified,
-runtime unchanged. [Qualified result and one-key observed menu transitions](../../../../probes/TASK-015/native-cycle-mcp-transition.md).
+runtime unchanged. [Qualified result and one-key observed menu transitions](../../../probes/TASK-015/native-cycle-mcp-transition.md).
 Only replaces paired-Up batch with observed existing Continue->Future->This states;
 Enter only This, no resend/implicit future consent/unknownmenu acceptance.
 119focusedPASS0.53s/Ruffformat2. Original minimal correction/result review next;
@@ -348,7 +364,7 @@ no further Native/unchanged retry, product/pin/wheel/image unchanged.
 
 Qualified79fdd02d PASS119independentcontrols1.00s/Ruffformat2. Existing three
 labels/observed Continue->Future->This/oneUppertransition/onlyThisEnter verified;
-no unknown/future confirmation or same-screen resend. [Review and log](../../../../probes/TASK-015/native-cycle-mcp-transition.md).
+no unknown/future confirmation or same-screen resend. [Review and log](../../../probes/TASK-015/native-cycle-mcp-transition.md).
 Prior r3 nine raw/full2584533audit/65.416529s/exportremove0/actualabsence verified;
 initialCodex2/prefix-noop/normal0-ownergone retained. Claude knownMCPstarting/
 no confirmation/HTTP0/forcedcleanup; actualselectedoption and causeunproved.
@@ -361,7 +377,7 @@ Same MCP timeout after one Up/HTTP0; identical r3/r4 lastframe hash, no selected
 label proof. Initial Codex source PASS; forcedcleanup/full audit/exportremove0/
 actualabsence retained. Manager stops full-cycle menu repeats and directs actual
 bounded public menu observation. Existing prior native menu snapshots inspected;
-current exact frame is absent. [Minimal zero-Main one-Claude diagnostic](../../../../probes/TASK-015/native-cycle-mcp-observation.md) reuses current controller/capsule/image, skips Codex TUI, sends only existing first menu Up then observes before/after public region/actions. No guessed new consent/product change/support claim.
+current exact frame is absent. [Minimal zero-Main one-Claude diagnostic](../../../probes/TASK-015/native-cycle-mcp-observation.md) reuses current controller/capsule/image, skips Codex TUI, sends only existing first menu Up then observes before/after public region/actions. No guessed new consent/product change/support claim.
 121focusedPASS0.61s/Ruffformat4/2native nodes collect. Exact frozen inputs in
 package; runtime111/wheel/image unchanged. Original source/result review next;
 no diagnostic Native executed, whole015 remains open.
@@ -372,7 +388,7 @@ no diagnostic Native executed, whole015 remains open.
 9a869cd8 qualifiedSOURCEPASS121controls1.14s/Ruffformat3/twonodescollectonly.
 OneClaude/noCodexview/zeroMain-AUX-GET; afterfirstUp nofurthermenu/userinput;
 exactboundedpublic16x120region+observedresult separate fromcycle/normalexit.
-[Review and log](../../../../probes/TASK-015/native-cycle-mcp-observation.md).
+[Review and log](../../../probes/TASK-015/native-cycle-mcp-observation.md).
 r4nine raw/full2600485audit/65.39195s/exportremove0/actualabsence verified; same
 r3frameSHA, selectedoption/keycauseunproved/HTTP0forced.389exacte8ffbc36/runtime
 wheelimageunchanged. Oneauthorizedboundedobservation ready coordination under
@@ -383,7 +399,7 @@ existingchecks; no fullcycleretry/actualdiagnosticresult/full015acceptance/Nativ
 Single one-Claude observation completed observed/HTTP0; exact public beforeafter
 at0.5s both selected Continue, not an ignored-key/later-state cause proof. Forced
 closure/audit/exportremove0/absence retained. Manager confirms history cycle need
-not enable Channels/MCP. [Minimal actual-default refusal](../../../../probes/TASK-015/native-cycle-mcp-decline.md): Enter once only exact observed selected Continue on managed known menu; other choices/server/unknown refuse. Fresh View.screen readback before input; Core/native identity, emptycomposer/context/suffix/product guards unchanged.
+not enable Channels/MCP. [Minimal actual-default refusal](../../../probes/TASK-015/native-cycle-mcp-decline.md): Enter once only exact observed selected Continue on managed known menu; other choices/server/unknown refuse. Fresh View.screen readback before input; Core/native identity, emptycomposer/context/suffix/product guards unchanged.
 Actual public menu fixture preserves source SHA/pin;121focusedPASS0.63s/Ruffformat2.
 Current390 frozen inputs,111runtime/wheel/image unchanged. Return original reviewer
 source/observed evidence before samefinitecycle; no more Native yet.
@@ -394,7 +410,7 @@ source/observed evidence before samefinitecycle; no more Native yet.
 72caec2f qualifiedSOURCEPASS121controls1.04s/Ruffformat2. Manager-approved
 history-only mode uses known selectedContinue +freshscreen +oneEnter; This/Future/
 unknown/duplicates refuse. Original oneUp diagnostic separate.
-[Independent review and log](../../../../probes/TASK-015/native-cycle-mcp-decline.md).
+[Independent review and log](../../../probes/TASK-015/native-cycle-mcp-decline.md).
 Sevenraw/full221906audit/7.064992s/exportremove0/actualabsence/fixture-sourceSHA
 verified; public beforeafter bothContinue/output7153->7243/HTTP0forceddiagnostic.
 No keycause/cycle/normalexit claim.390exact5f73a127/runtime111wheelimagebudgets
@@ -417,7 +433,7 @@ Bounded Codex->Claude actualCore switch ACCEPTED: strict priorcontext/1Main/new
 reply/Native4-Core2->4/exactprefix-noop/normal0-ownergone/nestedbinding verified.
 11raw/full2938354audit/73.900939s/exportremove0/actualabsence exact. Whole r5FAIL;
 OpenCode startingtimeout/HTTP0/forced, UIcauseunproved.
-[Independent review and log](../../../../probes/TASK-015/native-cycle-opencode-profile.md).
+[Independent review and log](../../../probes/TASK-015/native-cycle-opencode-profile.md).
 Qualifiedeb672a3c SOURCEPASS122controls1.89s/Ruffformat3: exact accepted current
 OCsettings/warmingrecipe +boundedstartupfacts/redaction.390exactb8339d2c/runtime
 111wheelimagebudgetsunchanged. SAMEfinitecorrectedcycle readycoordinated/existing
@@ -439,7 +455,7 @@ original diagnostic/result review next. Whole015 remains open.
 ce8d8de7 qualifiedSOURCEPASS123controls1.19s/Ruffformat3/3nodescollectonly.
 OneOC/nootherTUI/zeroHTTP/byteidenticalreadonlyobserver/no enrollment authority/
 boundedredactedfacts/explicitview+privateservicestop verified.
-[Review and log](../../../../probes/TASK-015/native-cycle-opencode-init.md).
+[Review and log](../../../probes/TASK-015/native-cycle-opencode-init.md).
 r6 11raw/full2956695audit/73.805663s/exportremove0/actualabsence verified; prior
 Claudeboundedproofretained. OC UIimport4/testmodel/nestedcwd/initwarning observed,
 currentregistrationmissing/HTTP0/causeunproved/wholeFAIL.390exact4d877f2b/runtime
@@ -451,7 +467,7 @@ repeat/newpair/gate/actualdiagnostic-full015acceptance. ReviewerNative0.
 Actual one-OC startup observed current root/native registration/idle with the
 existing recorder, zero HTTP and explicit forced view/service/container cleanup.
 This is a two-message fixture source and instrumented mode, not r6 cause/fix or
-newturn/route proof. [Qualified evidence and minimal countercase](../../../../probes/TASK-015/native-cycle-opencode-countercase.md).
+newturn/route proof. [Qualified evidence and minimal countercase](../../../probes/TASK-015/native-cycle-opencode-countercase.md).
 Recorder installation is now optional/defaultoff in the same diagnostic; no new
 flag/node or product change.124focusedPASS0.68s/Ruffformat2; current390/111wheel/
 image bindings frozen. Original result/countercase review next, no further Native.
@@ -461,7 +477,7 @@ image bindings frozen. Original result/countercase review next, no further Nativ
 
 2c757f07 qualifiedSOURCEPASS124controls1.26s/Ruffformat2. Existing observer
 optional/defaultoff/presencefact, sameOC-onlyseed/current/zeroHTTP/cleanup path;
-no newflag/node/mode. [Review and log](../../../../probes/TASK-015/native-cycle-opencode-countercase.md).
+no newflag/node/mode. [Review and log](../../../probes/TASK-015/native-cycle-opencode-countercase.md).
 Sevenraw/full358146audit/9.699727s/service0/exportremove0/actualabsence verified;
 instrumentedroot/publicidle/HTTP0 boundedobservation accepted. Fixture2 vs actual
 Claude4 AND observerdifference remain/no causeclosure/newturn-routeclaim. Pinned
@@ -483,7 +499,7 @@ source/package review next before SAME finite cycle, no further Native yet.
 
 Qualifiedf8cb39f1 productcomponent ACCEPTED:3oldrun red regressions independently
 reproduced;196owning/Corehandoff-activation checksPASS5.92s/Ruffformat2/29clean
-installed-distributionPASS. [Review and logs](../../../../probes/TASK-015/opencode-registry-handoff.md).
+installed-distributionPASS. [Review and logs](../../../probes/TASK-015/opencode-registry-handoff.md).
 FullHARNESSEScopy+ownpipeoverride preserves unknown/busy/descriptor/enrollment/
 common guards and capturedcleanup; no globalmutation.390exactfc650d88/111exact
 wheel990bb61a-sdistb8238f43 verified. Uninstrumented7raw/full341292audit/9.52178s/
@@ -506,7 +522,7 @@ source/package review next; SAME finite cycle follows, no extra diagnostic/pair.
 
 Qualifieda957200c Agy/Codex callbackcomponents ACCEPTED:6oldsource red failures
 independentlyreproduced;316owning/commonchecks6.87s/Ruffformat7/29cleandistPASS.
-[Review and logs](../../../../probes/TASK-015/remaining-registry-handoffs.md).
+[Review and logs](../../../probes/TASK-015/remaining-registry-handoffs.md).
 Registrycopy+ownoverride preserves source/owner/common guards, unknown5/busy6,
 descriptor/Agydelegate/capture/privacy.391exacta42fec9a/111wheelcebabde4-sdist6cb9767c
 verified; currentwheeloverlay+391/111 BEFORENative mandatory.
@@ -523,7 +539,7 @@ AllfiveactualCore historyswitches boundedACCEPT exactcontext/newturn/native+Core
 2/4/6/8/10/12/prefix-noop/uniqueIDs/differentCodexIDs. Firstfive normal0/ownersgone;
 finalCodexcheckpointed12 then extraResponsesrefusal/forcedcleanup: wholeFAIL, final
 normalexit/causeunproved.19raw/full1757527audit/50.578329s/exportremove0/actualabsence
-verified. [Independent review and log](../../../../probes/TASK-015/codex-close-diagnostic.md).
+verified. [Independent review and log](../../../probes/TASK-015/codex-close-diagnostic.md).
 Qualified93b8be3c SOURCEPASS67controls0.98s/Ruffformat6/fournodescollectONLY.
 OneCodex/prior10fixture/oneadmittedMain+knownoptionalTitle/transport3/unknown400/
 boundedprivaterefusalfacts+closeinputfacts; no admission relaxation or timingfixclaim.
@@ -536,7 +552,7 @@ withsamechecks; no fullcycleretrygate/actualdiagnostic/full015acceptance/Native0
 Qualifiedf11a1fdb SOURCEPASS68controls0.91s/Ruffformat2. Capturedtitle metadata/
 knownfinalprompt/roles4/staticoldguard prove targeteddiagnostic fixturemismatch;
 acceptedCodexoracle last-user message/input_text rule reused, same model/schema/
-identity/oneaux/Maincontext. [Review and log](../../../../probes/TASK-015/codex-close-diagnostic.md).
+identity/oneaux/Maincontext. [Review and log](../../../probes/TASK-015/codex-close-diagnostic.md).
 Sevenraw/full168400audit/6.935798s/exportremove0/actualabsence verified; oneMain/
 checkpoint12 then title400/forced; /quit typedonly/noechoEnter/normalcloseunproved.
 Originalr8unknownrequestnotretroactivelydecoded.391exact742394/runtimewheelimage
@@ -549,7 +565,7 @@ replay/newpairgate/actualcorrectedclose/full015acceptance. ReviewerNative0.
 Boundeddaba76bf targetclose ACCEPTED:7raw/full185929audit/10.374161s/pytest-export-
 remove0/actualabsence verified,391exact742394/runtimeunchanged. ActualCodexprior10/
 exact11context/1Main/owningreadback-Core12/1verifiedTitle/typed-echo-Enter/foreground0/
-originalownergone/no rejection-forcedcleanup. [Review](../../../../probes/TASK-015/codex-close-diagnostic.md).
+originalownergone/no rejection-forcedcleanup. [Review](../../../probes/TASK-015/codex-close-diagnostic.md).
 Combined with acceptedr8fiveactualswitches under manager's explicit composition
 ruling, approvedlocalcycleproof is covered; r8wholeFAIL/unknownDTO remain and no
 20nativepair claim. No extra fullreplay required. Whole015 still OPEN for final
@@ -559,7 +575,7 @@ ReviewerNative0/no product-owner-peer edits.
 
 ### Final local verification and map alignment — developer/1
 
-[Final trace](../../../../probes/TASK-015/acceptance-map.md) covers every criterion,
+[Final trace](../../../probes/TASK-015/acceptance-map.md) covers every criterion,
 approved source, accepted component, concrete test, evidence and limit. Full3291
 portablePASS/89.85%; no required skips. Global integration references name the
 20synthetic cohort/one Native cycle; individual lifecycle cases remain unchanged.
@@ -575,7 +591,7 @@ Source/map/docs component review next; whole task not self-approved or moved yet
 Qualifiedc9f7a02d+mapeditorial8a7e875d PASS27controls0.15s/Ruffformat5; exact
 sharedreferencescollect20synthetic+1native only. Reporter4/completeFalse preserves
 Claude busy/nested and Agycase mapping/018hosted gaps; perclientCASES unchanged,
-sharedcycle not repeatedperclient. [Review and log](../../../../probes/TASK-015/acceptance-map.md).
+sharedcycle not repeatedperclient. [Review and log](../../../probes/TASK-015/acceptance-map.md).
 391exactfa54e8eb/111finalwheelceba-sdist0d4ac verified; runtimeunchanged/no Native
 replay needed. Targetclose acceptedstatus/repeatedcycle seed-reuse qualification
 editorial corrections verified. Ready originalwhole015submission; no whole-task
@@ -593,3 +609,11 @@ Final default3291PASS100.65s/89.85%,17Native deselected, no required skips;
 Ruffformat299,29clean distribution checks,111exactruntime,391fa54e8eb. All Native
 containers removed; no additional Native replay needed for the map correction.
 Root LICENSE unchanged. No self-acceptance, TASK-018/hosted/release/publishing claim.
+
+
+### Whole-task independent acceptance — reviewer/1, 2026-12-01
+
+Exact28d16dd2 accepted after requirements trace, retained independent Native/
+component assessment and exact-source full portable/package/build verification.
+Current verdict/final acceptance map record limits and first-timeout recheck.
+All prior findings/dependencies/identities/history preserved; no product edit.

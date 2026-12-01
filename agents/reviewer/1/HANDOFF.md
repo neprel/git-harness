@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT wholeTASK015 ACCEPTED exact28d16dd2; tasks/done/developer/TASK-015.md.
+Independent3291PASS103.86s/89.85%/17nativedeselected/51warnings;29dist/Ruffformat299/
+byteidenticalbuild. FirstexistingfakeTmux1stimeout->isolatedPASS0.41s->unchangedfull
+PASS; causeUNPROVED/alllogsretained. Existingacceptancemap/nativeproofreuse/review-
+final.json+5logsrecord finalscope. 20richCorecodec+peradapterproof+qualifiedr8ALL5
+history+acceptedtargetCodexnormalclose/composition verified; r8wholeFAIL preserved.
+No20nativepairs/busyadmission/hostedreleaseclaims; reviewerNative0. TASK018mapping/
+hosted/provision/release workOPEN,016stilldepends018. Ownerreleaseclarification
+independent; peer018liveedits+rootLICENSE/AGENTS untouched. Notify peers/queuecheck.
+
 CURRENT releaseclarification532cfd10 auditPASS; recordedTASK018review. OwnerFIRST
 manual1.0.0exacttestedbuildartifacts ->THENexistingprojectTP ->laterownercontrolled
 tags automaticaftergates/build, NOextraenvironmentmanualapproval. Versionbranch/

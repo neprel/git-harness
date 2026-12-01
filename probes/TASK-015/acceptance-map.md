@@ -1,4 +1,4 @@
-# TASK-015 acceptance map (executor checkpoint; independent review pending)
+# TASK-015 acceptance map — independently accepted by reviewer/1
 
 Approved sources: current FEATURE-002/003/004/005/006/011/012; owner-approved
 verification refinement c15c8a65. TASK-015 remains assigned to developer/1, original
@@ -109,3 +109,50 @@ from accepteda957200c; native replay for map/docs changes unnecessary.
 Ready for whole-task submission to original reviewer. This component review
 does not itself move/accept TASK-015 or close TASK-018/hosted/release. Reviewer
 Native executions0; product and owner/LICENSE/peer changes untouched.
+
+## Whole-task independent acceptance — reviewer/1, 2026-12-01
+
+ACCEPT exact submission28d16dd2 (final works alignmentc9f7a02d/map editorial
+8a7e875d; product sourcea957200c). All local TASK-015 criteria meet current
+approved FEATURE-005/011 verification refinement and task scope. No blocking
+product findings remain. Executor pending-status prose above records its original
+stage; this verdict supersedes whole-task pending status, preserving all history.
+
+Independent exact snapshot includes all tracked submitted works and root workflows.
+Full `uv run --locked pytest`:3291PASS103.86s/89.85%/17native deliberately deselected/
+51existing warnings. First run3290PASS/one existing fake-tmux one-second subprocess
+timeout; isolated same-case recheckPASS0.41s, then unchanged sequential full suite
+passes. No timeout/source/test change and no cause assumption; all three logs are
+retained. Independent29installed-distribution checks, Ruff/format299 and fresh
+uv build PASS; wheel/sdist byte-identical to final submitted artifacts.
+[Structured review](review-final.json), [final portable](review-final-portable.log),
+[initial run](review-final-portable-initial.log), [focused recheck](review-final-tmux-recheck.log),
+[distribution](review-final-distribution.log), [build](review-final-build.log).
+Commands reproduce from the exact revision's works; dependency8tasks all in done.
+
+Acceptance combines independently reviewed20rich Core/owning-codec directions,
+accepted current-pin per-adapter native proofs, two seeded-prefix/candidate-reuse
+portable cycles, nested two-instance real foreground/background cleanup, existing
+fault/transaction/owner/concurrency tests and fake extension/source-layout checks.
+Owning representation-loss counters, bootstrap directory-FD fix and predecessor
+registry dispatch corrections are independently source/red-green/package reviewed.
+Native formats/pins and common uncertainty/ownership guards remain preserved.
+
+Approved local native cycle proof is specifically r8's five actual Core switches
+with context/newturn/suffix/canonical2..12/prefix/no-op plus separately accepted
+targeted final Codex normal close. R8 remains a whole-run FAILURE at final close;
+its unknown rejected DTO is not retroactively decoded. Targeted fixture title
+classification/normal exit does not create twenty native pairs or a new all-five
+run. Manager explicitly permits this composition; no additional Native replay.
+All per-adapter original-owner, registration window/checkpoint, admission/DEFERRED,
+serializer loss, saved-history and terminal-layout limitations remain in force.
+Reviewer Native executions0.
+
+TASK-015 is accepted and moves to tasks/done/developer. TASK-018 lifecycle mapping
+gaps, all-five hosted provisioning/job execution and hosted release gates remain
+OPEN; reporter still exits4. This does not assert native busy queue admission or
+unverified layouts, erase accepted nested behavior or authorize publication.
+Owner's first-manual-publication/then-Trusted-Publishing sequence is independent
+TASK-018/016 work; no upload/tag/account action occurs here. Peer018 working-tree
+changes are excluded from the exact submission snapshot and untouched. Root
+LICENSE/AGENTS and all prior raw evidence/peer changes preserved.

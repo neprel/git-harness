@@ -219,3 +219,16 @@ Source/specification-only audit: no product/workflow edits, tests, Native client
 publication, tags or account changes. No new change artifact or owner gate needed
 for this explicit clarification. TASK-015 review remains independent/unblocked;
 TASK-018/TASK-016 implementation/release acceptance remain open.
+
+
+### Owner publication sequence implementation — developer/1
+
+Owner532cfd10/current011R9/specPUBLISHING applied to product publishing guide,
+release identity guard and publish-job initial1.0.0 exclusion. First manual
+build-only needs no publishing setup/account reads; owner uploads tested files,
+then sets project TP. Subsequent tags retain release checks/artifacts/OIDC and
+run without required environment reviewer. Existing deployment tag/admin-bypass
+restrictions remain.26focusedPASS/Ruffformat; workflow syntax validation recorded
+in [component findings](../../../../probes/TASK-018/release-policy/findings.md).
+No product runtime/package/Native/hosted/tag/upload/account change; whole018 OPEN.
+Original component review follows exact source/verification checkpoint.

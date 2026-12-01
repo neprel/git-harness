@@ -45,3 +45,12 @@ used the full map. [Remaining callback handoff evidence](remaining-registry-hand
 retains six old-source failures and inactive/unknown/busy guards. No native format,
 pin, discovery, owned launch or deadline change. Actual corrected Native cycle
 and independent whole-task acceptance remain pending.
+
+## Current independent whole-task reconciliation — reviewer/1
+
+TASK-015 accepted at exact28d16dd2; [final whole verdict](acceptance-map.md)
+records verification. Earlier pending/Native0 paragraphs above are the original
+pre-cycle checkpoints, retained as history. Actual r8five-switch history proof
+and accepted targeted final-close proof now cover approved local composition.
+Per-adapter table qualifications remain unchanged; no twenty native pairs or
+hosted/release acceptance. No additional Native replay was needed by reviewer.
