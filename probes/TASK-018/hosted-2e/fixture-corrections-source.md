@@ -137,3 +137,14 @@ observation fields are recorded. Existing idle Stop freshness/readback guards
 remain unchanged. Focused42controls PASS2.34s; Ruff check/format pass. Earlier
 b50 full3401/85.097 result precedes this observer-only alignment. Rebuild the
 source-only offline image before any Native; previous1eb is historical b50.
+
+## Refreshed final source image — developer/1
+
+Offline source-only refresh after ac3d7782 produced sha256:9d84ad8f30a1412363ff5f2cea4788f6d2dab3e7399b6f429bb11d86dc2b5701.
+Data-only verification adapts retained review_fixture_image.py to revision
+ac3d7782 and this image (no behavioral changes):391tracked works files exact,
+111installed runtime files exact/currentwheel237d, five Native pins/locks,
+Node22.19.0/Piaddon and ARM64 verified. Native invocations0; retainedlocaluv0.9.30
+is diagnostic-only, CI remains0.13.0. See fixture-corrections-image.json,
+fixture-corrections-provenance.json and fixture-corrections-build.log.
+Original source alignment review pending before exact5node execution.

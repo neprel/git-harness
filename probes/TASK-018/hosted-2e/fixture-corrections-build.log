@@ -1,0 +1,43 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-remaining-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#5 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.60MB 0.0s done
+#4 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.073 111 current installed runtime files exact
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:6b936a812e076c083ba2ae25a3081c246ceb3056cccc26867cfc69ac8d7d199d done
+#9 exporting config sha256:49f4401f16a71835a335e57695fd933716be9e0412fefc2b135174b6f11da14c done
+#9 exporting attestation manifest sha256:fabffb33434c1090025dfb3d59b43c00b6e0c92122a910ee93bedd321e05d8bd done
+#9 exporting manifest list sha256:9d84ad8f30a1412363ff5f2cea4788f6d2dab3e7399b6f429bb11d86dc2b5701 done
+#9 naming to docker.io/library/git-harness-task018-fixture-corrections:current done
+#9 unpacking to docker.io/library/git-harness-task018-fixture-corrections:current 0.0s done
+#9 DONE 0.1s
