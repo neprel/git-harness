@@ -568,3 +568,15 @@ retains missing map labels; exact requirement/proof/map/hosted gaps are separate
 No invented queue admission or missing-nested blanket claim. All Native evidence
 and earlier failures retained, no newNative after accepted targetedclose.
 Source/map/docs component review next; whole task not self-approved or moved yet.
+
+
+### Independent final source/map alignment accepted — reviewer/1
+
+Qualifiedc9f7a02d+mapeditorial8a7e875d PASS27controls0.15s/Ruffformat5; exact
+sharedreferencescollect20synthetic+1native only. Reporter4/completeFalse preserves
+Claude busy/nested and Agycase mapping/018hosted gaps; perclientCASES unchanged,
+sharedcycle not repeatedperclient. [Review and log](../../../../probes/TASK-015/acceptance-map.md).
+391exactfa54e8eb/111finalwheelceba-sdist0d4ac verified; runtimeunchanged/no Native
+replay needed. Targetclose acceptedstatus/repeatedcycle seed-reuse qualification
+editorial corrections verified. Ready originalwhole015submission; no whole-task
+move/acceptance yet,018hosted/release OPEN. ReviewerNative0.

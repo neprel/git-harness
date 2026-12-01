@@ -69,3 +69,43 @@ Current111runtime files match both archives exactly. Final metadata is in
 This is the executor's whole-task submission map. Components and targeted local
 cycle proof are independently accepted; whole TASK-015 review remains required.
 TASK-018, queue capability boundaries and hosted publication remain independent.
+
+## Independent final source/map alignment review — reviewer/1
+
+Qualified alignment PASS code/docsc9f7a02d708733a7fa16fec4cb1f57366a7b2861
+plus map-only editorial8a7e875dde5ac5682238c9e14b3346e3c5a67fec.
+Independent27map/native-gate checksPASS0.15s/Ruffformat5 in exact isolated
+/tmp/task015-review-c9f7a02d/works. From works/: `uv run --locked pytest --no-cov
+tests/unit/test_ci_release.py tests/unit/test_claude_native_gate.py`;
+[independent log](review-final-map-controls.log). Shared referenced nodes independently
+collect20actual-Core/codec route cases plus1native cycle, without Native execution.
+
+Global integration nodes express the approved twenty synthetic + one shared
+Native cycle; unchanged per-client CASES remain independent. Per-client runner
+selects only lifecycle cases and does not repeat the shared cycle. Actual current
+references collect; reference validation is not execution evidence. Reporter
+independently returns4/completeFalse with Claude busy_queue/nested_layout and all
+Antigravity case labels missing, matching the retained TASK-018 mapping/provision/
+hosted gaps. No queued-inference requirement is added, DEFERRED is not admission,
+accepted nested behavior is not erased by a missing current map. No CI/framework/
+public runtime/product changes. Missing hosted all-five provisioning/cycle job
+and publication remain explicit independent work.
+
+Final docs accurately name r8 history proof plus separately accepted targeted
+close and preserve r8wholeFAIL/unknownDTO. Editorial current-map stale targeted
+review status is closed; repeated synthetic cycle now says seeded-prefix/candidate
+reuse without a new suffix each lap. Earlier reviews/failures remain in history.
+No blocking source/map inconsistency remains.
+
+All391frozen inputs match committedc9f7a02d, fa54e8eb0fa98bba446461f25c1f4177a089f9e17817ecc2d78cccfb76a67d70.
+Both final works/dist archives match final-package.json and111runtime sources:
+wheelcebabde49d0261e1bca53212814bf4a94149690362c6a822c6926bea0e947500,
+sdist0d4ac0d493a749d40517e2dc306d24537ab7ffda75a5b3484ea705ca34da09bc.
+Initial reviewer artifact lookup incorrectly selected the old sdist beside the
+unchanged frozen wheel; corrected to exact final-build output works/dist. Historical
+sibling sdist is retained and not a product/package defect. Runtime unchanged
+from accepteda957200c; native replay for map/docs changes unnecessary.
+
+Ready for whole-task submission to original reviewer. This component review
+does not itself move/accept TASK-015 or close TASK-018/hosted/release. Reviewer
+Native executions0; product and owner/LICENSE/peer changes untouched.
