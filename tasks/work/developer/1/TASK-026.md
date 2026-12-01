@@ -5453,3 +5453,16 @@ Observerread-onlyexistingNativeprefix/fullCoreowner facts/no syncrepair; samples
 notatomicwithhandler. WrapperdiagnosticONLY/finalUNWRAPPEDproofpending. Existing
 checkpoint-diagnostic-findings.md+reviewJSON recordlimits/sourcecomponentaccepted,
 no full026-cap-causeclaim/guardrelaxation/Native0review/product-owner-peer edits.
+
+
+### Checkpoint review scope clarification — reviewer/1
+
+Manager clarifies the earlier not-another-turn phrase: approved checkpoint scope
+requires original runtime/SID/generation, current completed-idle state, enabled
+history/no live workers and existing common owner/prefix guards. It does NOT
+require an exact-turn SHA/cursor snapshot or forbid a later valid completed prefix
+in that same current session merely because its pending marker is older. Review
+concrete demonstrated gaps only; extra snapshot/proxy machinery needs demonstrated
+necessity. This records interpretation of existing70be/d8e owner scope, not a new
+requirement or approval gate. Pending implementation WIP is not accepted by this
+scope record; prior findings and guards remain.

@@ -5,6 +5,12 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestmanager checkpointscopeclarification recordedtask: originalruntime/SID/gen+
+currentcompletedidle/enabledhistory/no liveworkers+existingcommonowner-prefixguards.
+NO exact-turnSHA/cursor requirement; later validcompletedprefix samecurrentsession
+allowed despiteolderpendingmarker. KISS/concretegaponly/no newgate. PendingWIP
+notreviewaccepted; priorfindings retained.
+
 Latest0a0b9b39 branchdiagnosticsource accepted: checkpoint-diagnostic-findings+
 reviewJSON. Prior14raw/3586863/full754387audit/absence48.931859s/2managedexit0+
 errors0/Main3/final4/secondobserverIDLE=>causeUNPROVEN/forcednoEOF. New358a8b6/
