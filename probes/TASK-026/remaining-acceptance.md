@@ -241,3 +241,21 @@ workflow reduction before the viable worker-backed path is implemented/proved.
 Manager coordinates any necessary mode-specific clarification after evidence;
 no clause is waived here, no Stop is redefined, and no product/new process/test/
 artifact or owner question is introduced by this read-only assessment.
+
+
+## Assistant-image requirement assessment pending consumer proof — reviewer/1
+
+After944c2e80, actual request preserves user/tool images but lacks the candidate
+assistant image. FEATURE-005 R3 requires supported images and explicit content-
+free omitted/transformed counts/reasons, preserving unsupported source content;
+CHANGE-010 FEATURE-012 R4 repeats supported images and reporting actual omissions.
+These clauses permit a source-verified unsupported Native subtype to be handled
+as an explicit limitation without inventing an all-images requirement or waiver.
+One stored field, roundtrip, or missing request alone does not establish that
+subtype is unsupported in all relevant Native consumer paths. Developer owns
+pinned planner/downstream trace; independent classification waits for submission.
+User/tool exact positives remain separate. No blanketunsupported/lossless/parity
+claim, synthetic user/tool bridge or extra context is authorized by this note.
+If a proposal remaps assistant media to another role/event, adds context, or
+changes a required parity promise, that is a material semantic choice for owner
+approval rather than private oracle adjustment. No such action is requested.

@@ -4523,3 +4523,10 @@ request user205B+tool225B exactPNG, assistantimageabsent despitecandidatepresent
 6HTTPcontrolsPASS3.09s. Existingreports+review-images-native-failure.json record
 narrowobservations; wholeFAIL/no completedturn/suffix/finalprefix preserved.
 No sourcefield/runtimeinference/waiver/replay/reviewerNative/productedit/full026.
+
+
+reviewer/1: supported-image/omission clauses assessed in existingremaining-
+acceptance.md. Sourceverifiedunsupported subtype may fit explicitloss scope;
+actualassistantimage classification awaits committedplanner/downstreamtrace.
+User/tool positivebytes stayseparate; no blanketunsupported/rolebridge/extra
+context/paritywaiver authorized. No productedit/ownerrequest/Nativeexecution.
