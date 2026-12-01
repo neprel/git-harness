@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 label = sys.argv[1] if len(sys.argv) > 1 else "images"
-assert label in ("images", "images-context")
+assert label in ("images", "images-context", "compaction")
 
 product = Path.cwd()
 probe = product.parent / "probes/TASK-026"

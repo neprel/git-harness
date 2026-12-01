@@ -11,7 +11,7 @@ manifest_path = probe / "tools-native-manifest.json"
 manifest = json.loads(manifest_path.read_text())
 assert (
     hashlib.sha256(
-        Path("/tmp/task026-images-context-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
+        Path("/tmp/task026-compaction-dist/git_harness-1.0.0-py3-none-any.whl").read_bytes()
     ).hexdigest()
     == manifest["product_wheel"]
 )
@@ -97,7 +97,7 @@ try:
             [
                 "docker",
                 "cp",
-                "/tmp/task026-images-context-dist/git_harness-1.0.0-py3-none-any.whl",
+                "/tmp/task026-compaction-dist/git_harness-1.0.0-py3-none-any.whl",
                 container + ":/tmp/git_harness-1.0.0-py3-none-any.whl",
             ]
         )
@@ -141,11 +141,12 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
             + [
                 "pytest",
                 "tests/unit/test_antigravity_images.py",
+                "tests/unit/test_antigravity_compaction.py",
                 "tests/unit/test_antigravity_history.py",
                 "tests/unit/test_antigravity_tools.py",
                 "tests/unit/test_antigravity_write.py",
-                "../probes/TASK-026/test_images_fixture.py",
-                "../probes/TASK-026/test_images_candidate.py",
+                "../probes/TASK-026/test_compaction_fixture.py",
+                "../probes/TASK-026/test_compaction_candidate.py",
                 "../probes/TASK-026/test_tools_fixture.py",
                 "../probes/TASK-026/test_tools_exit.py",
                 "../probes/TASK-026/test_worker_exit_observation.py",
@@ -164,7 +165,7 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
                 "-B",
                 "-c",
                 "import runpy,pathlib;"
-                "v=runpy.run_path('/workspace/probes/TASK-026/images_probe.py',"
+                "v=runpy.run_path('/workspace/probes/TASK-026/compaction_probe.py',"
                 "run_name='task026_native0_actual_entrypoint');"
                 "v['frozen_manifest'](pathlib.Path('/workspace'));"
                 "print('actual isolated capsule entrypoint+loader PASS/native0')",
@@ -186,9 +187,7 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "images-context-native-preparation.json").write_text(
-        json.dumps(report, indent=2) + "\n"
-    )
+    (probe / "compaction-native-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)

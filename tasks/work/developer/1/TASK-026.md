@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT summary source accepted/fullQA; finite Native ready — developer/1
+
+[QA](../../../../probes/TASK-026/compaction-qa-results.md):08ab accepted6a8ab6ac;3110Mac89.90%/3110Linux90.06%/
+109exactpackage/29dist/Native0removed. Wheel90836aa6/cursorv6,519QAinputs exact.
+Fresh e69f21eb/577inputs154LinuxNative0+actualentry/checkerPASS/removed. ONECore3
+user/assistant/summary+normalinit/API/Main1/exactsummary/newturn5/prefix/noop/normalEOF
+next9b39973a. No actualsummarycontext/automaticcompact/rewind/full026/capsclaim yet.
+Priorimagecomponent833fe1f2 acceptedwith explicitassistantcontextlimitation.
+
 ## CURRENT compatible checkpoint summary codec implemented — developer/1
 
 [Source](../../../../probes/TASK-026/compaction-findings.md): completedcheckpoint23/payload30/summary5 projects
