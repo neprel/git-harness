@@ -1,0 +1,225 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "compaction_runtime_verified": false,
+  "descriptors": [
+    {
+      "name": "Step",
+      "offset": "0x6c6cdd1",
+      "bytes": 11640,
+      "sha256": "7b5326c625ea2d46db7f9506bbbdc8208d050fa0a7a36a46e5c5bafb98876886",
+      "fields": [
+        {
+          "name": "conversation_history",
+          "number": 111,
+          "type": 11,
+          "label": 1,
+          "type_name": ".exa.cortex_pb.CortexStepConversationHistory",
+          "oneof_index": 0
+        },
+        {
+          "name": "checkpoint",
+          "number": 30,
+          "type": 11,
+          "label": 1,
+          "type_name": ".exa.cortex_pb.CortexStepCheckpoint",
+          "oneof_index": 0
+        }
+      ]
+    },
+    {
+      "name": "CortexStepCheckpoint",
+      "offset": "0x711a09b",
+      "bytes": 2046,
+      "sha256": "52e344edb15a2af85de47b123d20cfb0fb40e578b7ecd6d31ec17d5b25a1dc57",
+      "fields": [
+        {
+          "name": "checkpoint_index",
+          "number": 1,
+          "type": 13,
+          "label": 1
+        },
+        {
+          "name": "intent_only",
+          "number": 9,
+          "type": 8,
+          "label": 1
+        },
+        {
+          "name": "included_step_index_start",
+          "number": 11,
+          "type": 13,
+          "label": 1
+        },
+        {
+          "name": "included_step_index_end",
+          "number": 12,
+          "type": 13,
+          "label": 1
+        },
+        {
+          "name": "user_intent",
+          "number": 4,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "session_summary",
+          "number": 5,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "code_change_summary",
+          "number": 6,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "model_summarization_failed",
+          "number": 16,
+          "type": 8,
+          "label": 1
+        },
+        {
+          "name": "used_fallback_summary",
+          "number": 17,
+          "type": 8,
+          "label": 1
+        },
+        {
+          "name": "artifact_snapshots",
+          "number": 14,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.cortex_pb.ArtifactSnapshot"
+        },
+        {
+          "name": "trajectory_file_diffs",
+          "number": 18,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.cortex_pb.TrajectoryFileDiff"
+        },
+        {
+          "name": "user_requests",
+          "number": 19,
+          "type": 9,
+          "label": 3
+        },
+        {
+          "name": "captured_user_requests",
+          "number": 30,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.cortex_pb.CapturedUserRequest"
+        },
+        {
+          "name": "captured_parent_messages",
+          "number": 31,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.cortex_pb.CapturedUserRequest"
+        },
+        {
+          "name": "subagent_snapshots",
+          "number": 20,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.cortex_pb.SubagentSnapshot"
+        },
+        {
+          "name": "total_subagent_count",
+          "number": 27,
+          "type": 13,
+          "label": 1,
+          "oneof_index": 0
+        },
+        {
+          "name": "running_task_snapshots",
+          "number": 21,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.cortex_pb.TaskSnapshot"
+        },
+        {
+          "name": "render_latest_checkpoint",
+          "number": 24,
+          "type": 8,
+          "label": 1
+        },
+        {
+          "name": "accumulated_sections",
+          "number": 26,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.cortex_pb.AccumulatedSection"
+        },
+        {
+          "name": "summary_prompt_content_id",
+          "number": 28,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "summary_content_id",
+          "number": 29,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "conversation_title",
+          "number": 10,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "edited_file_map",
+          "number": 7,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.cortex_pb.CortexStepCheckpoint.EditedFileMapEntry"
+        },
+        {
+          "name": "included_step_indices",
+          "number": 3,
+          "type": 13,
+          "label": 3
+        },
+        {
+          "name": "memory_summary",
+          "number": 8,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "conversation_log_uris",
+          "number": 15,
+          "type": 9,
+          "label": 3
+        },
+        {
+          "name": "render_user_message_step_index",
+          "number": 25,
+          "type": 3,
+          "label": 1,
+          "oneof_index": 1
+        }
+      ]
+    },
+    {
+      "name": "CortexStepConversationHistory",
+      "offset": "0x711c953",
+      "bytes": 66,
+      "sha256": "e8bf9fc777bbec1bd2519086d218197ec544da9735e920a29a5b083a454f7fbb",
+      "fields": [
+        {
+          "name": "content",
+          "number": 1,
+          "type": 9,
+          "label": 1
+        }
+      ]
+    }
+  ]
+}

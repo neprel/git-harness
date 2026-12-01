@@ -1,0 +1,44 @@
+
+/tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000772c7d0 <crosscall2>:
+ 7caa840: b4000060     	cbz	x0, 0x7caa84c <crosscall2+0x57e07c>
+ 7caa844: b9400800     	ldr	w0, [x0, #0x8]
+ 7caa848: d65f03c0     	ret
+ 7caa84c: aa1f03e0     	mov	x0, xzr
+ 7caa850: d65f03c0     	ret
+		...
+ 7caa860: b4000060     	cbz	x0, 0x7caa86c <crosscall2+0x57e09c>
+ 7caa864: 39403000     	ldrb	w0, [x0, #0xc]
+ 7caa868: d65f03c0     	ret
+ 7caa86c: aa1f03e0     	mov	x0, xzr
+ 7caa870: d65f03c0     	ret
+		...
+ 7caa880: b4000060     	cbz	x0, 0x7caa88c <crosscall2+0x57e0bc>
+ 7caa884: b9401000     	ldr	w0, [x0, #0x10]
+ 7caa888: d65f03c0     	ret
+ 7caa88c: aa1f03e0     	mov	x0, xzr
+ 7caa890: d65f03c0     	ret
+		...
+ 7caa8a0: b4000060     	cbz	x0, 0x7caa8ac <crosscall2+0x57e0dc>
+ 7caa8a4: b9401400     	ldr	w0, [x0, #0x14]
+ 7caa8a8: d65f03c0     	ret
+ 7caa8ac: aa1f03e0     	mov	x0, xzr
+ 7caa8b0: d65f03c0     	ret
+		...
+ 7caa8c0: b4000060     	cbz	x0, 0x7caa8cc <crosscall2+0x57e0fc>
+ 7caa8c4: a9418400     	ldp	x0, x1, [x0, #0x18]
+ 7caa8c8: d65f03c0     	ret
+ 7caa8cc: aa1f03e0     	mov	x0, xzr
+ 7caa8d0: aa1f03e1     	mov	x1, xzr
+ 7caa8d4: d65f03c0     	ret
+		...
+ 7caa8e0: b4000060     	cbz	x0, 0x7caa8ec <crosscall2+0x57e11c>
+ 7caa8e4: a9428400     	ldp	x0, x1, [x0, #0x28]
+ 7caa8e8: d65f03c0     	ret
+ 7caa8ec: aa1f03e0     	mov	x0, xzr
+ 7caa8f0: aa1f03e1     	mov	x1, xzr
+ 7caa8f4: d65f03c0     	ret
+		...
