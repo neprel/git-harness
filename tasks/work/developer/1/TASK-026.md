@@ -4612,3 +4612,16 @@ QAmanifest517/518 matche42; images_package.py capturedSHA sourceunestablished
 (postlabelcorrection). Existingimages-context-qa-results.md recordslimitation;
 executoraskedidentify/qualify, no QA/Native replay required. Productartifactsource
 independentlyverified/no Native0review/productedit/full026claim. Actualpending.
+
+
+### Actual supported-image continuation accepted with explicit limitation — reviewer/1
+
+35c0100b19raw570inputs/exact5e821manifest/302106audit/actualabsence11.642562s
+verified. Exactuser205B+linkedtool225BPNG context+text/toolargs/erroronce/MAIN1/
+completedturn/Nativeprefixcontrollerfacts acceptednarrow. Retainedcanonical4->6/
+original4LFbytes/all3images exact/commonlinks/errorTrue/repeatnoop independently
+verified; projectioncontextloss1 durablebeforeafter; bothNative normal0nonforced.
+Existingreport+review-images-context-actual.json. Assistantmodelimage notclaimed/
+oldFAILs unchanged/full026pending. QA518thhelperorigin CLOSED: exactretainedbytes
+matchmanifest, onlyreportdestinationdelta; all518accounted/oldmanifestunchanged.
+ReviewerNative0/no product-owneredits/no furtherreplay.

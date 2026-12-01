@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestimagesactual35c0100b componentacceptedWITHassistantcontextlimitation:
+images-context-native-results.md+review-images-context-actual.json.19raw570inputs/
+exact5e821manifest302106audit/absence11.642562s. MAIN1/exactuser-toolPNGs/error+
+args/context, Nativeprefixcontrollerproof/currentStop, retainedcanonical4->6/
+original4LFbytes/all3imagesexact/commonlinks/errorTrue/repeatnoop, durableprojection
+loss1beforeafter, normalboth0nonforced. No assistantmodelimage/full026claim.
+QA518helperqualification CLOSED:517current+exactretainedintermediatehash/reconstruct
+onlyreportdestinationdelta. Source0ec accepted9e3 remains. Native0review/noedits.
+
 Latestcontextloss0ec63653 sourceaccepted:planner-media-findings.md.112focused
 PASS0.83s; assistantonlycontextcounter2 withallnative/portableimages retained.
 Independentold6a/new0ec NativeDB/events/cursor/readlosses identical. Existing

@@ -80,3 +80,14 @@ images-context-package.json independently; old report restored exactly. Do not
 claim every QA manifest input is byte-identical to final source. Reconstruct the
 original QA snapshot by placing retained helper bytes at that one manifest path.
 No test/Native replay is required to recover this source attribution.
+
+
+518th-input qualification CLOSED at35c0100b: retained
+images-context-qa-package-helper.py bytes independently hash EXACTLY to original
+manifest images_package.py entry. Reconstructing it from finalhelper changes
+ONLY report destination from label-derived path to original images-package.json;
+all109 validation/import conditions unchanged. Thus517 currentcommitted inputs+
+1 retained exact intermediate helper now account for all518 frozenQA inputs.
+Originalmanifest and priorreports unchanged, no replay required. Independent
+artifact109/hash/QAabsence verification4fecaeeb remains; Nativeactual acceptance
+is separately scoped in images-context-native-results.md.
