@@ -7,7 +7,7 @@ from pathlib import Path
 
 root = Path.cwd().parent
 probe = root / "probes/TASK-026"
-manifest_path = probe / "foreground-native-corrected-manifest.json"
+manifest_path = probe / "foreground-native-default-manifest.json"
 manifest = json.loads(manifest_path.read_text())
 assert (
     hashlib.sha256(
@@ -42,7 +42,7 @@ try:
                 assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
                 output.add(root / name, arcname=name, recursive=False)
             output.add(
-                manifest_path, arcname="probes/TASK-026/foreground-native-corrected-manifest.json"
+                manifest_path, arcname="probes/TASK-026/foreground-native-default-manifest.json"
             )
         container = run(
             [
@@ -132,7 +132,7 @@ try:
             "--no-sync",
         ]
         check = """import pathlib,json,hashlib
-p=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/foreground-native-corrected-manifest.json').read_text())
+p=pathlib.Path('/workspace');m=json.loads((p/'probes/TASK-026/foreground-native-default-manifest.json').read_text())
 for n,h in m['inputs'].items(): assert hashlib.sha256((p/n).read_bytes()).hexdigest()==h,n
 assert not pathlib.Path('/opt/task026/agy').exists()
 print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
@@ -153,6 +153,7 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
                 "../probes/TASK-026/test_configured_draft_preparation.py",
                 "../probes/TASK-026/test_local_settings_home.py",
                 "../probes/TASK-026/test_foreground_preparation.py",
+                "../probes/TASK-026/test_foreground_default.py",
                 "../probes/TASK-026/test_foreground_view.py",
                 "tests/unit/test_antigravity_foreground.py",
                 "tests/unit/test_antigravity_history.py",
@@ -199,7 +200,7 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "foreground-native-corrected-preparation.json").write_text(
+    (probe / "foreground-native-default-preparation.json").write_text(
         json.dumps(report, indent=2) + "\n"
     )
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))

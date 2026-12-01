@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT default-model foreground case ready — developer/1
+
+Private observed3.1ProLow oracle/mockroute sourceverified; product9b52b349/c278
+unchanged/no modeloverride. c54e64e9/527inputs Native0 Linuxprep/frozenloader/shared
+installedcheck/tests PASS/removed. Missingmanifest prepFAIL preserved; old711ed9aa
+NativeFAIL untouched. ONEfreshdefaultoutput45-60-85 under9b39973a next, normalexit/
+originalworker finalization required. Full026/directEnd/018 stillopen.
+
 ## CURRENT public foreground private model gate FAIL — developer/1
 
 [Result](../../../../probes/TASK-026/foreground-native-precondition-results.md): ONE594594ee/28d9bbdb actualpublicrun starts Native/default3.1ProLow;

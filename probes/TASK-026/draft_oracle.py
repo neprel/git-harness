@@ -3,12 +3,12 @@
 from right_probe import composer_candidate, paste_active
 
 
-def inspect_composer(frame, cursor, output, expected):
+def inspect_composer(frame, cursor, output, expected, *, candidate=None):
     rows = frame.splitlines()
     x, y = cursor
     literal = ("> " + expected).rstrip()
     facts = {
-        "candidate": composer_candidate(frame),
+        "candidate": (candidate or composer_candidate)(frame),
         "paste_mode": paste_active(output),
         "cursor_x": x,
         "cursor_y": y,

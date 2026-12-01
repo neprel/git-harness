@@ -15,12 +15,12 @@ import psutil
 
 sys.path.insert(0, str(Path(__file__).parent))
 import semantic_probe as semantic  # noqa: E402
+from foreground_oracle import composer_candidate, inspect_composer  # noqa: E402
 from right_probe import (  # noqa: E402
     CLIENT,
     OUTPUT,
     ROOT,
     TERMS_HEADER,
-    composer_candidate,
     consent,
     controls,
     diagnostic,
@@ -77,13 +77,13 @@ def same_process(pid, birth):
 
 
 def fixture_seed():
-    from configured_draft_fixture import SEED
+    from foreground_fixture import SEED
 
     return SEED
 
 
 def expected_turns():
-    from configured_draft_fixture import REPLY, SECOND, SECOND_REPLY, SEED
+    from foreground_fixture import REPLY, SECOND, SECOND_REPLY, SEED
 
     return [
         {"role": "user", "text": SEED},
@@ -99,8 +99,8 @@ def controller():
     import subprocess
 
     from busy_only_history import snapshot
-    from configured_draft_fixture import REPLY, SECOND, SECOND_REPLY
     from configured_initialize import failure_details
+    from foreground_fixture import REPLY, SECOND, SECOND_REPLY
     from foreground_view import ForegroundView
     from installed_message import argv as message_argv
     from ready_fixture import KEY, fixture
@@ -458,8 +458,6 @@ def controller():
                                 cursor = read_cursor(view.renderer, report)
                                 if view.renderer.capture() != frame:
                                     continue
-                                from draft_oracle import inspect_composer
-
                                 empty = inspect_composer(frame, cursor, view.output, "")
                                 if empty["verified"] and not lifecycle.get("exit_eof"):
                                     lifecycle["exit_eof"] = True
@@ -614,7 +612,7 @@ def completed_lifecycle(report):
 
 def frozen_manifest(workspace):
     manifest = json.loads(
-        Path(__file__).with_name("foreground-native-corrected-manifest.json").read_text()
+        Path(__file__).with_name("foreground-native-default-manifest.json").read_text()
     )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((workspace / name).read_bytes()).hexdigest() == digest, name
@@ -674,8 +672,9 @@ if __name__ == "__main__":
         raise SystemExit(capsule())
     if sys.argv[1:] == ["--controller"]:
         semantic.install()
-        import configured_draft_fixture
+        semantic.prior.case.composer_candidate = composer_candidate
+        import foreground_fixture
 
-        sys.modules["ready_fixture"] = configured_draft_fixture
+        sys.modules["ready_fixture"] = foreground_fixture
         raise SystemExit(controller())
     raise SystemExit("explicit private capsule mode required")

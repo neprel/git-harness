@@ -161,9 +161,9 @@ def paste_active(output):
     return output.rfind(b"\x1b[?2004h") > output.rfind(b"\x1b[?2004l")
 
 
-def composer_candidate(frame):
+def composer_candidate(frame, expected_header="Gemini 3.8 Flash · low"):
     return (
-        "Gemini 3.8 Flash · low" in frame
+        expected_header in frame
         and "Gemini API key" in frame
         and not re.search(
             r"choose your|terms of service|trust (?:this|the)|welcome to antigravity|"
