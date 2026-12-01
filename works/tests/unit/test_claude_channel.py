@@ -421,7 +421,14 @@ def registered(workspace, monkeypatch):
     server = channel_server.Ingress(protocol)
     server.path = f"/claude-channel/v1/{child.pid}/{child.created_at.hex()}/" + "1" * 32
     server.url = f"http://127.0.0.1:{server.server_port}{server.path}"
-    native = binding.publish(captured, server.url, adapter, {"claude": adapter}, 2)
+    # This fixture publishes real files; it does not test a two-second IO limit.
+    # Use the existing public operation budget, retaining dedicated timeout cases.
+    from git_harness.defaults import DEFAULTS
+    from git_harness.validation import duration
+
+    native = binding.publish(
+        captured, server.url, adapter, {"claude": adapter}, duration(DEFAULTS.timeout)
+    )
     server.binding, server.native = captured, native
     state = metadata.Observation(
         parent.pid, "123", "linux::fake", "fake-pin", workspace.work, SID, "idle"

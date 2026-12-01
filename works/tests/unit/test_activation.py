@@ -1095,7 +1095,11 @@ def test_manual_stop_verified_worker_survives_unknown_native_endpoint(
     current = native()
     data = register(target, adapter, current)
     enrollment = service.binding(target, data)
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;print('ready',flush=True);time.sleep(60)"]
+    )
+    # Capture the actual worker after any framework launcher exec has finished.
+    assert child.stdout.readline().strip() == b"ready"
     live = psutil.Process(child.pid)
     record = workers.WorkerRecord(
         uuid.uuid4().hex,
@@ -1888,7 +1892,10 @@ def test_callback_rechecks_worker_after_native_verification_wait(
     current = native()
     data = register(target, adapter, current)
     enrolled = service.binding(target, data)
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;print('ready',flush=True);time.sleep(60)"]
+    )
+    assert child.stdout.readline().strip() == b"ready"
     live = psutil.Process(child.pid)
     record = workers.WorkerRecord(
         uuid.uuid4().hex,

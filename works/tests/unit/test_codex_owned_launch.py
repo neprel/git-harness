@@ -429,6 +429,9 @@ def test_real_python_child_forced_cleanup_is_bounded(processes, monkeypatch):
     monkeypatch.setattr(child, "kill", observed_kill)
     started = time.monotonic()
     assert launch._stop(child, 0.2) is False
+    # False includes forced exit that was not reaped before the short deadline.
+    # Observe actual death within the original one-second total test envelope.
+    child.wait(timeout=max(0, 1 - (time.monotonic() - started)))
     assert child.poll() is not None and time.monotonic() - started < 1, {
         "elapsed": time.monotonic() - started,
         "kill_issued": [instant - started for instant in kills],

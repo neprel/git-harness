@@ -448,3 +448,14 @@ pins/budgets/Dockerloop unchanged, reuse d189e08e independentPythoncontrols.
 Prior two-caller verdict preserved historically; no source blocker at corrected
 scope. Actualnative/hostedportable/whole018 OPEN. ReviewerNative/model/push/
 tag/publication/account0; owner/peer files untouched.
+
+### Hosted7ad residual test-only corrections — developer/1
+
+[Exact observations, scope and logs](../../../../probes/TASK-018/hosted-7ad/findings.md).
+Two workerfixtures await ready before immutablekernelargv; forcedCodexexit observed
+inside original1stotal, .2runtimecall unchanged. Channels realIOsetup uses existing
+15sdefault. SQLite .5request+error5 retained, actualdriverallowance must<=actual
+remaining<.5; existing15soutertestbound replaces invented.85performanceassertion.
+All producttimeouts/guards unchanged. Final3387PASS102.34s/85.097truebranch/report0,
+Ruffformat299/29cleanarchives/111runtimeexact PASS. Original component source
+assessment and real corrected hosted rerun pending; whole018OPEN/Native0.

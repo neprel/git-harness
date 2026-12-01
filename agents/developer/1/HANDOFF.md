@@ -1,3 +1,24 @@
+# CURRENT TASK-018 residual portable corrections await original source assessment
+
+Native source17dee8d6 preflight d189e08e, eventdelta0455af6b independently270c7996:
+CI PR11nodes6containersonecycle; ReleasePR skips duplicateNative/artifactbuild,
+manual/tagRelease allgates/exactartifacts; manualneverpublish. No correctedNative
+execution yet. Loop/pins/models/budgets/normalexit unchanged; original18Python-only
+controls accepted. Allfive combined data manifest uses exactexistingpins.
+
+Current residual4testfiles only: actualready/kernelargv, CodexFalse forcedreap
+insideoriginal1s (.2runtimecall), realChannelsetupdefault15s, lockedSQLitedriver
+remainingbudget<=actualremaining<.5 pluserror5/default15souterwall. No productedit.
+Findings probes/TASK-018/hosted-7ad: final3387PASS102.34s/85.097truebranch/report0,
+Ruffformat299/29cleanarchives/111runtimeexact. Wheel237d698b/sdist3bf34ad7 fullhash
+package.json. Source review before correctedpush; then actualhosted finitegate.
+Canonical7ad runs CI46744110206 queuedlastMac313, Release46744110241FAIL;
+Linux3.11/3.12PASSboth and CI3.13PASS, residualfailures honestlogs notwaived.
+OriginalNativeMap4beforeunsafehostNative remains until correctedpush.
+Manager/reviewerverifiednative; no newagents/threads/tags/publish/account actions.
+LICENSE preserved. Everycommit--only exactownedfiles. TASK015done;018soleactive;
+016waits018. EarlierHANDOFF/historypreserved below.
+
 # CURRENT TASK-018 hosted portable corrections awaiting source review
 
 TASK-015 independently accepted/done28d16dd2; do not reopen. TASK-018 sole active,
