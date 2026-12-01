@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestselectederrorfieldf94b809f sourceaccepted:tools-short-error-findings.md+
+review-tools-short-source.json.102focusedcodecHTTPPASS4.93s/exactsourcefixture/
+Go metadata+instructionproof and shorterror2descriptor independentlyreproduced
+againstpin/data-only. Erroronlyshort2 addition retains1/9/generic/status; stricter
+oracle requiresknownNativeprefix+exactoriginaltext. FullQA/package/actualNative
+request/context/suffix/resume pending; no runtime/full026claim. Native0review.
+
 Latest runtimecounterexamplef50c08ad independentlyqualified:16raw560inputs/
 321941audit/absence11.21105s; retainedcandidate Step31+error_details user1/model9
 all exactTASK026_TOOL_RESULT yet actualrequest marker0/error dict. 1d200 source

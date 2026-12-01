@@ -4354,3 +4354,13 @@ yet actualrequestmarker0=>1d200 insufficient runtimepreservation. Existingreport
 review-tools-error-channel-failure.json record proof. WholeFAIL unchanged/no
 suffix/resume/Nativeacceptance. Executorinspectsformatter source-only; no further
 fieldnameguess/replay/reviewerNative/productedit.
+
+
+### Selected native error field source accepted — reviewer/1
+
+f94b809f acceptedsourcecomponent;102focusedcodec+HTTPPASS4.93s/exactbytes/
+pinnedGo metadata-instructionproof+shorterror2descriptor independentlyreproduced.
+Erroronlyshort2text addition/strictknownprefix+exactoriginalerrororacle checked;
+no missingtext/is_error downgrade. Existingreport+review-tools-short-source.json.
+FullQA/package/actualNative request+continuation pending, oldFAILs preserved.
+No source-field runtimeinference/full026claim;Native0review/productuntouched.

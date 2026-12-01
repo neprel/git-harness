@@ -33,3 +33,26 @@ error_numbers=(1,2,9)); default output remains original1/9 proof-compatible.
 FullQA/build/original source review precede one fresh corrected Native case.
 Current source inference is established by consumer instructions; actual corrected
 continuation/suffix/saved-origin resume remain unverified. All prior FAILs stay.
+
+
+## Independent source acceptance — reviewer/1, 2026-12-01
+
+f94b809f source component accepted narrowly. Exact writer/test/fixture bytes
+match commit.102 focused codec/history/writer+HTTP tests PASS4.93s. Reproduced
+Go metadata/instruction proof JSON and short_error2 descriptor JSON exactly
+against SHA-pinned ELF as data; no Native execution. Reviewed loader words,
+GetShortError matching offset, Generic converter call/early return, status7
+consumer and known formatting literal. This supports source correction, not an
+actual model-facing request claim. Ordinary go objdump cannot read the stripped
+symbol section; the checked proof uses retained Go runtime metadata instead.
+
+Error-only addition places original text in short_error2 with existing1/9,
+generictext/status7/linkage unchanged. Oracle change requires EXACT error-key
+value with known formatter prefix plus original portable text; it does not
+accept missing text, downgrade error status or relax ordering/name/arguments.
+HTTP negative controls still refuse wrong/missing/duplicate/reordered context
+before MAIN budget. Content-free diagnostic changes inspected. Prior field1/9
+counterexamples remain unchanged. Corrected fullQA/package and actualNative
+request/context/suffix/savedresume remain pending. No image/compaction/general
+error-reader/common/cursor/capability/fullTASK026 acceptance.
+[Independent record](review-tools-short-source.json).
