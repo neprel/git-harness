@@ -38,3 +38,40 @@ uniform existing callback handoff. Fresh exact111-source wheel/source-only revie
 precedes a single meaningful unwrapped current finite suite; setup/pin/loader are
 unchanged and no extra controls-only container loop is needed. No corrected actual
 outcome, fullTASK026, capability, route or hosted claim yet.
+
+## Independent prior-case qualification and uniform source acceptance — reviewer/1
+
+Prior10raw files matchc04054fd; all358inputs/exact96ebmanifest match79d37c19.
+Full693781-byte audit independently passes/exportremove0/actualabsence48.968131s.
+Main3/title1/no rejection, actual same-SID Native ASSISTANT reply sources for
+SEND/IDLE, disabled preservation and explicitCore4 verify. Stop184 observer reads
+Native6; finalneweridle201/native6/Core4 remain. Unwrapped handler branch/outcome
+is absent, so no specific cached-idle/unknown/race or internalNative cause is
+established. WholeFAIL/forced/no workerreceiverEOF; prior positive nested proof
+remains a separate accepted component, not a guarantee contradicted away.
+
+Correctedc04054fd SOURCEcomponent accepted. All358inputs/exact5bcc4890 manifest
+verify; wheel52afbcfb/sdist8b45004b SHA and111source bytes match. Independent isolated
+303owning checks pass4.07s/Ruffformat25, including29checkpoint controls/real Core
+append-prefix/no-op/owner-worker-disabled-generation refusals and BOTH publication-
+marker orderings. Only owningcheckpoint.py changes product src againstd82; managed
+status entry and common services/finalizers remain. No new setup/container loop
+is required for unchanged loader/pin; corrected runtime effect remains unproved.
+
+Every valid paired completed Stop records its receipt only after original parent/
+PIN/workspace/SID/process/HOME/generation/callback and enabled/no-worker guards.
+This local marker is not Core write authority. Recording does not depend on an
+activity probe. One after_status inspection handles an already-newer idle view;
+otherwise existing later status callback consumes it. Expectedpending now compares
+against actual newer view callback, permitting that publication to win the lock
+before marker creation. Consumption rechecks the same original source/generation/
+expected marker and current availableIDLE plus unchanged common expected-owner/
+source guards. CAS-clear preserves newer pending markers; generation changes drop
+old pending. No polling/new process/file/proxy/dependency/budget enlargement or
+exact-turn SHA requirement. Later valid same-session complete prefix remains allowed.
+
+Observer's added pending bool/stamp is read-only. Wrapper remains OFF; final regular/
+nested automatic persistence/repeat/disabled/normalEOF evidence is still pending.
+No corrected Native outcome, fullTASK026/capability/route/hosted acceptance or new
+execution gate. Reviewer Native0/no product/owner/peer edits; all failure history
+preserved. [Independent evidence](review-uniform-checkpoint-handoff.json).

@@ -1,0 +1,37 @@
+{
+  "source": "c04054fdba4c3ba0706960de67e86081c1b796c7",
+  "prior_raw_hashes": {
+    "pytest.stdout": "31d39d7b39a40e188ab626518fdf5841f29346ec4bb0b880fc65b4a13aeb6201",
+    "driver.json": "6fb000cecd26e34ef9b5a31e036e4e14af0e97bda857caf34b26a444153640c4",
+    "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "6cd11b9e712d60f5ee37cb2fb322890d16d5a1fc6d9edb23b628312394ffd89d",
+    "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "2049c91da92aba814afaafe35f53891f3ac8db5c738fd40c80c588aeb0bb90ea",
+    "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-151.json": "64d3196bbe243175b27885ccf5775e8dc7aed1d7e0463ee649456d03b6fc1d5b",
+    "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-184.json": "07a5471975377d3f4b81c1a8541d5ddedc2a894accc653764ab092432391e7a1",
+    "test_existing_tui_core_and_com0/antigravity-evidence/observations/last-screen.txt": "f2bdde33acf2cdb550a5da635b7c17a16f188c47ef631c27d04f8165ae85a642",
+    "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "de6ed58f77252246ebcb04e58099fad7d4feb1fa0f256e37c66a052488ab4838",
+    "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-121.json": "6ada52075370e2c14f8c4884a525d92e2ebd8c8befa2f49310532c58ac8ebf3c"
+  },
+  "prior_elapsed_seconds": 48.968131,
+  "prior_container_absent": true,
+  "prior_trace_bytes": 693781,
+  "native_only_reply_oracle_verified": true,
+  "prior_handler_branch_unproved": true,
+  "exact_new_package_sources": 111,
+  "new_artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": "52afbcfb4861e5ed336ef7d72f0a1fc2970eb4c25f7ba25704b581b9991afaa3",
+    "git_harness-1.0.0.tar.gz": "8b45004b36eafc6c17363fca27718c527db7d6952d9daf2056686d1bfe07d0b2"
+  },
+  "reviewer_native_executions": 0,
+  "corrected_native_outcome_accepted": false,
+  "full_task_accepted": false,
+  "full_prior_network_audit_passed": true,
+  "independent_owning_checks_passed": 303,
+  "independent_owning_checks_seconds": 4.07,
+  "ruff_checks_passed": true,
+  "ruff_format_files": 25,
+  "source_component_accepted": true,
+  "recording_is_not_sync_authority": true,
+  "both_marker_publication_orders_tested": true,
+  "unwrapped_corrected_native_proof_pending": true
+}

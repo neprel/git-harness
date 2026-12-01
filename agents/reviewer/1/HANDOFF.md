@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestc04054fd uniformhandoffSOURCEaccepted: checkpoint-uniform-handoff+reviewJSON.
+Prior10raw/35896eb/full693781audit/absence48.968131s/Native-onlyreplies/Main3/Native6/
+lateridle201/Core4; handlerbranchUNPROVEN/forcednoEOFreceiver. New3585bcc/wheel52af-
+sdist8b45exact111/independent303PASS4.07s/Ruffformat25. EverypairedStop afteroriginal
+binding/history/workerguards recordsEXISTINGviewmarker/noactivityprobe/noCoreauthority.
+Oneinspection neweridlehandlespublication-beforemarker; otherwise laterSAMEgenidle
+callback rechecksoriginal/currentIDLE/commonowner-prefix+CASclear. Bothorders/realCore
+append-noop/guards tested/no polling-file-process-proxy-budgetchange/exactturnSHA.
+WrapperOFF/observerreadonly/actualunwrappedregular-normalEOFproofpending/no full026
+cap-newgate/reviewerNative/product-owner-peer edits.
+
 Latest79d37c19 closesec5predicatecollision/SOURCEaccepted: terminal_replies+actual
 Actorconstructor filesexactindependent19PASS0.70s/Ruff8. All358/exact96ebmanifest
 verify/productd82-c9unchanged. Remainingpredicateaudit Nativeassistant sameSID/no
