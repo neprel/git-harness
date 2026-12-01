@@ -123,5 +123,48 @@
       "works/src/git_harness/harnesses/antigravity/checkpoint.py:95-101,131-134",
       "works/src/git_harness/harnesses/antigravity/registration.py:66-70"
     ]
+  },
+  "registered_session_source_followup": {
+    "source": "c014e018fb9e8b87249a72aaaa0499113c8fef91",
+    "prior_raw_hashes": {
+      "pytest.stdout": "51f64994b2c11cd0d47a616cdb98ad39ecbb85910ce5b9e533e217b1520760b5",
+      "driver.json": "184a2753e497ca7b57ab13a50179996e2d3b3fe566bb9c155ddc59daddda2876",
+      "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "73fd892e40d4c7fa396b1531d37c85fa101ef772e7213a2a24e01cdef565cf6b",
+      "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "7879b7ccf3d72b2cdceb081a3c071c7fe57ff20d5b58b0360f58c7db2abed574",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-277.json": "fbae0ea8b696d2a33284963fa4998ab62a335a5799ab9cf462b9f6902a71ce25",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-192.json": "dc2f72bc120a8ce69758cb7608d72674760dd2b2f2c2cded867f564c52205f4c",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-124.json": "d28b3926ffac2c577e3d9cafe7caf479ff0036bcab9754005b4463e03c52a748",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/last-screen.txt": "16fbf8ff33617bf1d05e59e8edde8e84871111963858c134fbfbd941c0c25b76",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "8dee8c7dc6c9bdab32e4e726214152a84aedab00f6370f267dfe9edb46512f1a",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-143.json": "5321a049928c21118ba71080be755f1b5b370c285063ecbf25f9ef30c6816aca",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-294.json": "4e512ecbc597372b9c5d638bedc0040f7fd817468fc2342d423c760996ba7ef5"
+    },
+    "prior_seconds": 49.147766,
+    "prior_container_absent": true,
+    "prior_trace_bytes": 886986,
+    "prior_nested_autoappend_noop_eof_accepted": true,
+    "first_turn_native2_core0_verified": true,
+    "genuine_receipt_captured_later_final330": true,
+    "stop_observer_binding_read_filenotfound": true,
+    "missing_path_not_isolated": true,
+    "exact_managed_handler_branch_unproved": true,
+    "native_sid_present_in_stop_payload": true,
+    "source_registered_existing_session_precondition_readonly": true,
+    "regular_final_reply_predicate_returned_2557d320": true,
+    "reviewer_native_executions": 0,
+    "full_task_accepted": false,
+    "corrected_source": "7730a015614de3abb9e49fb031004f246c8c4b46",
+    "corrected_committed_inputs": 359,
+    "corrected_manifest_sha256": "087ea9ecab28f3b2b7a8c8b17b1c37c72614622425e06f630a47be48724f20da",
+    "regular_final_reply_predicate_closed": true,
+    "independent_portable_checks_passed": 24,
+    "independent_portable_seconds": 2.61,
+    "ruff_checks_passed": true,
+    "ruff_format_files": 9,
+    "source_component_accepted": true,
+    "initial_registration_window_ruling": "allowed documented best-effort limitation; not covered by registered-session later-turn proof",
+    "actual_registered_regular_proof_pending": true,
+    "portable_check_revision": "c014e018fb9e8b87249a72aaaa0499113c8fef91; 7730a015 is one reviewed predicate-line correction"
   }
 }

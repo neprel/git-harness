@@ -233,3 +233,34 @@ first seed REPLY after the second natural IDLE turn. Correct ONLY that literal t
 IDLE_REPLY before any Native execution; current canonical4 alone is not a substitute
 for the new controlled assistant reply. No product/helper/resource/layout changes,
 extra container controls, actor or new gate. Original returned source stays in Git.
+
+## Independent initial-window qualification and registered-case source closure
+
+Prior12raw files matchc014e018;359inputs/exact0f6e9407 match5080. Full886986-byte
+audit independently passes/exportremove0/actualabsence49.147766s. Nested automatic
+append/no-op/directEOF0 stays accepted. Regular Native3rdMain succeeds with2events
+while enabledCore0 remains; finalFIRSTcapture330/currentidle/no pending/fullCoreowner
+match are retained, generic checkpoint-unverified count1. Stop294 observer has
+verified NativeSID/fullyIdle and FileNotFoundError reading binding facts. That
+class does NOT isolate a missing view versus descriptor/other path; actual Native
+SID is present in its payload. No exact managed handler branch is established.
+Observed no-backfill window and conditional source path support the allowed,
+explicitly documented limitation ruling above; do not upgrade this to startup
+inference-free coverage or unconditional completed-context durability.
+
+Registered-casec014 source supplies an actual read-only FIRSTreceipt/full-owner+SID
+match before publicsync2 and the NEXT natural turn in EACH directory. It fabricates
+no owner/receipt and tests no baseline catch-up. Two ordinary processes/fourfixedMain
+are within5357 changed-boundary scope; worker/from/import/busy replays remain absent.
+A single private finding2557d320 returned its final regular gate for checking the
+old seed REPLY. Corrected7730a015 now requires NEW IDLE_REPLY from Native history;
+all359committed inputs/exact087ea9ec verify, productc040/52af111 unchanged. Independent
+isolated24portable controls pass2.61s/Ruffformat9 on c014; reviewed773 correction
+changes only that one predicate line, with same tests/helpers. This closes2557 and
+accepts corrected registered-session SOURCEcomponent. No extra Native0container
+loop/testprocess/investigation gate needed. Actual registered regular/nested
+append-before-manual/no-op/normalEOF result still pending; no wholeTASK026/caps.
+Final docs must state first-context may remainNative-only until explicitsync/later
+pairedturn, including cleanexit before portablecheckpoint; existingruling9b9 applies.
+Reviewer Native0/no product/owner/peer edits; evidence retained in existing
+[review record](review-uniform-checkpoint-handoff.json).

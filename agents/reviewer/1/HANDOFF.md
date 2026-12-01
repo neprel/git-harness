@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest7730a015 closes2557 newregularreplygate/SOURCEaccepted: all359087e/productc040-
+52afunchanged. c014readonlyFIRSTreceipt/fullowner+SID prerequisitebeforeEACHnext
+naturalturn; 2TUIs4Main/registeredcaseonly/no ownerfabrication-baselinecatchupclaim.
+Independent24PASS2.61s/Ruff9c014 +773one-line review. Existinguniformreport/JSON:
+prior12raw/3590f6e/full886986audit/absence49.147766s/nestedAUTO-noop-EOF0/regularNative2
+Core0/finalFIRST330/nopending/genericerror1. Stop294 FileNotFoundError DOESNOTisolate
+missingpath; NativeSIDPRESENT/exactmanagedbranchUNPROVEN. Allowedwindowruling9b9/
+finaldocsmustdisclose Native-onlyuntilmanualsync-laterpairedturn/cleanexitpossible.
+Actualregisteredregular/nestedproofpending/no full026cap/newgate/extraNative0loop/
+Native0review/product-owner-peer edits.
+
 LatestINITIALWINDOWruling: ALLOWEDdocumentedlimitation under006R3 best-effort+
 capturedsource/012R2 no manufacturedinference+unpairedrefusal. NO unconditional
 complete-turn durability/baselineautosync requirement/newownerchoice. Currentc040

@@ -5730,3 +5730,18 @@ that gate to actual new wire.IDLE_REPLY evidence; otherwise claimed second-turn
 reply proof can reuse old content. No product change/exact-turn snapshot or extra
 Native0 container loop requested. Other changed-boundary review/raw qualification
 continues; initial-window ruling9b9 remains separate.
+
+
+### Registered-case predicate closed; initial-window raw qualified — reviewer/1
+
+Priorc01412raw/3590f6e/full886986audit/actualabsence49.147766s verified. NestedAUTO/
+noop/directEOF0 accepted; regularNative2/enabledCore0/finalFIRSTcapture330/no pending/
+genericunverified1. Stop294 bindingobserverFileNotFoundError doesNOTisolatewhich
+path; NativeSIDpresent; exactmanagedbranchUNPROVEN. Allowedwindowruling9b9 applies;
+finaldocs Native-onlyuntilmanualsync/laterpairedturn/possiblecleanexit muststate.
+7730a015 closes2557 OLDreplygate=>NEWIDLE_REPLY; all359/087e/productc040-52af unchanged.
+c014actualread-onlyFIRSTreceipt/fullowner+SID prerequisite before EACHnextnatural
+turn; fourMain/twoTUIs/registeredcase only/no fabricatedowner/baselinecatchupclaim.
+Independent24PASS2.61s/Ruff9 on c014 +one-line773sourceclosure verified. Corrected
+SOURCEaccepted; actualregisteredregular/nestedproofpending/no full026cap/newgate/
+extraNative0loop/reviewerNative. Existinguniformhandoff/reviewJSON preserveevidence.
