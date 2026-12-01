@@ -46,3 +46,43 @@ publication; that sequence is the explicit project owner decision.
 Current hosted/all-five provisioning/cycle composition and exact evidence-to-case
 mapping remain open. No metadata pass is substituted for execution, no Native
 replay is performed to make labels green, root LICENSE remains untouched.
+
+## Independent component review — reviewer/1, 2026-12-01
+
+ACCEPT qualified release-policy component8cafa8d7b0a0f7a927226caa0449d000e69b6a44,
+ONLY .github/workflows/release.yml, works/PUBLISHING.md, works/scripts/verify_release.py,
+works/tests/unit/test_ci_release.py and related TASK-018 evidence/record. The same
+commit's TASK-015 acceptance records remain a separate durable verdict.
+
+Independent exact snapshot /tmp/task018-review-release-8cafa8d7/works:
+26release-policy checksPASS4.91s/Ruffformat2; checksum-pinned actionlint1.7.12
+validates all root workflows with exit0/no diagnostics. From works/:
+`uv run --locked pytest --no-cov tests/unit/test_ci_release.py`,
+`uv run --locked python scripts/lint_workflows.py`.
+[Independent controls](review-controls.log), [raw actionlint output](review-actionlint.log).
+No package/runtime change justified a rebuild or broad portable/native replay.
+
+Matches explicit owner532cfd10/current011R9: initial1.0.0 is owner manual upload
+of exact tested build-only artifacts, then existing-project Trusted Publishing;
+subsequent owner-controlled tags publish automatically after required gates/build.
+Manual/PR build-only returns before account/environment reads. Initial1.0.0 tag
+fails identity and is independently excluded from publish job. Later exact tag/
+version/SHA/repository/protected-branch checks stay; existing version refuses.
+Required-reviewer rules now refuse as inconsistent with automatic publication,
+while tag-only deployment/admin-bypass restrictions remain. No extra owner
+per-release environment approval is introduced.
+
+All publish job needs/artifact selection, job-only OIDC, pinned PyPA action, no
+source checkout/project execution/rebuild, attestations, no skip-existing and
+concurrency rules remain unchanged. Product guide aligns first manual bootstrap,
+no CI secret/pending publisher requirement, then existing project setup and later
+automation; actual repository/name/settings checks remain pending owner actions.
+Official primary PyPI/GitHub references above independently inspected: job-level
+OIDC and optional reviewers are supported; owner-first manual upload is project
+policy, not a claimed platform prerequisite.
+
+No blocking component finding. This verifies local source/controls/syntax only,
+not actual hosted CI, owner settings, upload/tag/account changes or full TASK-018/
+TASK-016 acceptance. All five-client/native-case/hosted composition gaps remain
+independent. Reviewer Native executions0, publication/tag/account actions0; root
+AGENTS/LICENSE and peer source untouched. Future commits use --only exact paths.

@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 releasepolicy018paths8cafa8d7 qualifiedACCEPTED independently.
+26controls4.91s/Ruffformat2/checksumpinnedactionlint1.7.12PASS exactsnapshot/tmp/
+task018-review-release-8cafa8d7/works. Ownerfirstmanual1.0.0/buildonlynoaccountreads/
+initialtagrefusal->TPsetup->latertagsautomatic/norequiredreviewer, alloldartifact/
+versionbranch/OIDC/otherguards retained. No hosted/publication/tag/account/Native
+actions. Existingreleasepolicyfindings/task/2reviewlogs record; full018case/provision
+hostedgatesOPEN. Samecommit015verdictindependent; commit--only exactownedpaths.
+
 CURRENT wholeTASK015 ACCEPTED exact28d16dd2; tasks/done/developer/TASK-015.md.
 Independent3291PASS103.86s/89.85%/17nativedeselected/51warnings;29dist/Ruffformat299/
 byteidenticalbuild. FirstexistingfakeTmux1stimeout->isolatedPASS0.41s->unchangedfull

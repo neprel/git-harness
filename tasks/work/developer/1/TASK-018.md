@@ -232,3 +232,15 @@ restrictions remain.26focusedPASS/Ruffformat; workflow syntax validation recorde
 in [component findings](../../../../probes/TASK-018/release-policy/findings.md).
 No product runtime/package/Native/hosted/tag/upload/account change; whole018 OPEN.
 Original component review follows exact source/verification checkpoint.
+
+
+### Independent owner release-policy component accepted — reviewer/1
+
+Qualified018paths of8cafa8d7 ACCEPTED:26independentcontrols4.91s/Ruffformat2/
+checksum-pinnedactionlint1.7.12PASS. [Review and logs](../../../../probes/TASK-018/release-policy/findings.md).
+First1.0.0manualowner/buildonlynoaccountreads/initialtagrefusal, laterautomatic
+ownercontrolledtags/no requiredreviewer/existingversionrefusal verified. Existing
+versionbranch-SHA/exactartifact/OIDC/pinnedaction/attestation/concurrency and
+nonpublishingordinaryCI/buildonly rules preserved. No productruntime/Native/
+hosted/tag/upload/account action or whole018acceptance. Remainingfive-client
+case/provision/hostedrelease gates OPEN;015acceptedrecordsinsamecommit separate.
