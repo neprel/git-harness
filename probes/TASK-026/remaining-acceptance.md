@@ -1,38 +1,30 @@
 # Remaining approved TASK-026 acceptance — developer/1
 
-Fresh adopted clear now actually changes SID/generation in the same process;
-old probe/check unknown and old message refused, prefix/descriptor preserved.
-[Evidence](clear-native-results.md), original review pending. This supersedes
-historical clear-unretained wording. Fork withdrawal already accepted6617dc25;
-switch/rewind/actual compaction identity and final reusable acceptance remain.
+Current remaining work is limited to actual same-process switch/rewind/compaction
+identity outcomes, reusable current-runtime native acceptance, accurate docs and
+capability staging, and independent whole-task submission. Source checkpoint
+[resume/rewind](identity-transition-source.md) records exact current pinned names;
+no speculative implementation or optional variants are required.
 
+Completed components include linked tools/images/compatible summaries, native
+primary admission/wake/busy/draft/approval handling, public --from8c687a58,
+[shared fallback95e8c958](fallback-native-results.md),
+[actual watcher/timer29127931](trigger-native-results.md),
+[fresh clear01666442](clear-native-results.md), fork withdrawal6617dc25,
+saved-origin exact-ID resume and owned-run/original-worker exit cleanup.
+These are bounded components, not full TASK-026/capability or route acceptance.
 
-Actual public watcher/timer triggers are now observed: real file-created event and
-8s scheduled tick into same ordinary-terminal Native, exact JSON/Unicode/context,
-completed replies/fresh verified Stops, public exact worker stop/no residue/direct
-Native exit0. [Evidence](trigger-native-results.md), original review pending.
-Historical trigger-unverified rows below are superseded by this bounded result.
+Separate unresolved owner clause: automatic final checkpoint/stop for ordinary
+DIRECT launch without any workers has no verified Native End seam. Owner decision
+remains held; do not implement Stop-as-End or block independent completion on it.
+Strict saved-history WAL preview remains conservatively Unsupported4, permitted
+by FEATURE-005 R5; optional parser was withdrawn1027a83b/acceptededaddf6d. Do not
+reintroduce successful cold preview or temporary disk copies as requirements.
 
+TASK-015 twenty routes and TASK-018 hosted gates remain outside this task.
+CONFIGURE-only advertised capabilities stay until final independent staging.
 
-Current fallback status: product521f213a source accepted a59f1016; actual installed
-positive fallback now observed with exact same-SID completed reply/fresh idle Stop,
-new-attestor draft/popup refusal and normal nonforced fixture quit. See
-[fallback result](fallback-native-results.md); original component review pending.
-The historical table's always-false/no-attestation gap is superseded. Public --from
-is accepted8c687a58; linked tools/images/compatible summaries are accepted components.
-Actual watcher/timer triggers, remaining identity transitions and final reusable
-acceptance/docs/caps remain. No-worker direct End owner decision is still held.
-
-
-Current preview limitation: saved-history `run --print` conservatively returns
-Unsupported4. Successful cold WAL preview is NOT a mandatory fix under
-FEATURE-005 R5; uncertainty is permitted when safe cold reading is unavailable.
-Print/strict dry-run must not write or launch; no temporary-disk-copy exception.
-Optional parser production changes were withdrawn in1027a83b and independently
-verified inedaddf6d. Keep truthful limitation/status wording without reintroducing
-a successful-preview requirement. Current component acceptances are recorded in
-TASK-026; historical source-gap tables below retain their original checkpoints
-and are not the current must-fix list. No-workerEnd ownerdecision remains held.
+## Historical checkpoints and reconciliations (superseded statuses retained)
 
 Checkpoint5672bcda after the successful optional-run exit observation. This is a
 finite list of unmet approved clauses, not new scope or a whole-task acceptance.
