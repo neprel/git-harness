@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest genericworker sourceae39af68/QAa28e7aae accepted component:
+worker-exit-findings.md/review-worker-exit-source.json.122focused/Ruff/format267/
+3047independentfull89.80%97.23s/all355works exactbytes.497QA+532prep hashes/109exact
+packagefiles/artifactSHAs/QAabsence verified. FirstdistFAIL causeunknown preserved;
+message-onlydiagnostic sameconditions29PASS. Positiveoriginaldeath/firstreceipt-env/
+exactguards/postOWNleaseclose SYNC-only/no siblingstop/schedules unchanged checked.
+ONEdirectNativecasea4b1c0d6 active/pendingactualreview; no concurrentNative run,
+no-workerStopcheckpoint/successorNativerace/triggerdelivery/full026 unaccepted.
+ReviewerNative0/ownerAGENTS-LICENSE/peerWIP preserved;9b39973a/no addedgate.
+
 Latest identitysequence387e6714/520ed110/2ba1bef9 qualified together in reportfiles:
 each540inputs/8raw/full172316/2610843/2493562audit/absence. Firstbeforewritefailure,
 secondcompletion-noEnter, thirdactualfork newSID+gen same73/birth with oldtarget

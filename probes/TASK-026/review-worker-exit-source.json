@@ -1,0 +1,20 @@
+{
+  "source": "ae39af68edaa99041faa16bc13342330d77306cc",
+  "qa_submission": "a28e7aaec1f2d5c7f06ed69e66bac6929c0334a4",
+  "exact_works_files": 355,
+  "focused_tests": 122,
+  "focused_seconds": 3.84,
+  "full_tests": 3047,
+  "full_seconds": 97.23,
+  "coverage_percent": 89.8,
+  "native_deselected": 12,
+  "ruff": "passed",
+  "format_files": 267,
+  "qa_inputs_verified": 497,
+  "native_preparation_inputs_verified": 532,
+  "exact_package_product_files": 109,
+  "qa_container_absent": true,
+  "reviewer_native_executions": 0,
+  "actual_direct_worker_exit_accepted": false,
+  "whole_task_accepted": false
+}

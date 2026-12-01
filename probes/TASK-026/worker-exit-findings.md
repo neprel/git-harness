@@ -27,3 +27,44 @@ one-hour schedules still perform owner checks at existing wakes without early
 native probes or sends. Remaining full portable/Linux/package and independent
 source review before actual direct Native long-interval worker/end test. No
 actual Native acceptance, no direct no-worker End or Stop checkpoint claim yet.
+
+
+## Independent generic worker source review — reviewer/1
+
+Exactae39af68 accepted as source component; no further source defect found.
+Inspected check_owner/_current/check/finish and timer/watcher command finally
+ordering. Cheap ownership checks run at existing wakes without rescheduling due
+notifications or Native availability probes. Only positive original PID/birth
+death arms eligibility; missing/successor/unknown/manual cases cannot authorize
+checkpointing a new runtime. First available exact descriptor/NativeSession and
+fixed startup environment are retained. After own worker context/proof/lease/
+record close (watch observer also closes), finish consumes once, rechecks death,
+exact original descriptor/native context, and uses common expected owner/source/
+enrollment with enable=False. No stop_workers/global/sibling kill/self-wait path.
+Common synchronization guards and locks protect late replacement and duplicate
+checkpoint attempts. No new process, module, daemon or public Harness method.
+
+[Independent record](review-worker-exit-source.json),
+[full raw output](review-worker-exit-full-macos.log):122 worker/shutdown/lifecycle/
+timer/watcher checks PASS3.84s; Ruff/format267files PASS. Exact isolated source
+passes3047full tests/12native deselected/89.80%97.23s. All355tracked works/ files
+in tested snapshot independently equal committedae39af68 bytes. Real OS owner/
+lease and canonical tests verify own-close ordering, enabled/disabled history,
+original suffix/no-op, environment mutation, removed/successor/unknown/manual
+refusal and failed-sync cleanup; interval regressions keep1h schedules/probes.
+
+Final QA a28e7aae:497 QA +532 Native-prep input hashes independently match
+committed inputs, efc2151a800845e523065b76aceea99136d5d287160e205eb453b2452d135b7f /
+a4b1c0d6208c0cb6daa965ee807ed6383cb332f480e37c31f489c91be6a5980d.
+Both artifact SHAs verify; all109 wheel/sdist product files equal committedsource.
+3047Mac/Linux reports and Linux QA absence independently checked. First29-check
+distribution invocation failed with empty retained stderr; exact cause remains
+unknown. Inspected diagnostic script: changes only temporary assertion message
+stdout+stderr, no test/product condition; same artifacts/tests then pass29.
+Original FAIL retained, no cause or relaxed-condition assertion inferred.
+
+Source/package checkpoint accepted narrowly. One authorized actual direct Native
+long-interval two-worker case proceeds separately; no actual death/checkpoint/
+sibling cleanup acceptance from simulations alone. No worker-trigger delivery,
+no-worker Stop checkpoint, successor Native race or wholeTASK026/capability claim.
+ReviewerNative0/no product or owner-file edits/no additional9b39973a approval gate.

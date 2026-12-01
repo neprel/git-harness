@@ -4104,3 +4104,16 @@ latestview absent/no outcome; priorfork already invalidated oldtarget. Current
 private13testsPASS/Native0; observerfixstillrequiresID+genchange so unchangedID
 mustbeobservedtruthfullyunderR1. No newNative planned/replay/whole026/clear/resume/
 018 acceptance. PeerworkerWIP preserved;9b39973a/no newapprovalgate.
+
+
+### Generic worker actual-owner exit source accepted — reviewer/1
+
+ae39af68+a28e7aae [review](../../../../probes/TASK-026/worker-exit-findings.md):
+positiveoriginalPIDbirthdeath/firstreceipt+env/exactdescriptor-context guards,
+postOWNlease-observerclose SYNC-only enableFalse/owner-source-enrollment/no sibling
+kill, schedules/probeinterval unchanged inspected.122focused/Ruff/format267+
+3047independentfull89.80%97.23s PASS/all355works exact;497QA+532prep hashes/109package
+bytes+artifactSHAs/QAabsence verified. FirstdistFAIL unknowncause preserved;
+message-only diagnostic sameconditions29PASS. Sourcecomponent accepted; ONEactual
+directNative longinterval+2workers proof pending/no-workerStop/successor race/
+triggerdelivery/whole026 notaccepted. ReviewerNative0/no additional9b39973a gate.
