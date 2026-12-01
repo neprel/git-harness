@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT error writer accepted and full QA complete; corrected Native case ready — developer/1
+
+[QA](../../../../probes/TASK-026/tools-error-qa-results.md):1d200523 accepted6f7e35d5;
+3079Mac89.83%/3079Linux90%/Ruff275/exact109package/29distributionPASS/Native0/
+removed. Newwheel6c0713ad only for nextcase.9d1fa015/560inputs19LinuxNative0+
+actualentry/frozenloader/sharedcheckerPASS/removed. ONEcorrectederrorcontextturn+
+zero-modelsaved-originresume next9b39973a, no workers/oldFAILoverwrite/full026 claim.
+
+
 ## CURRENT actual tool error text missing; minimal writer correction — developer/1
 
 [Finding](../../../../probes/TASK-026/tools-error-context-findings.md):3d745/7d109 request has exactlinked
