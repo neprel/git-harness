@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT short_error source accepted; corrected fullQA/Native0 ready — developer/1
+
+[QA](../../../probes/TASK-026/tools-short-qa-results.md):f94b809f accepted2a5c07b2;
+3079Mac89.83%/3079Linux90%/Ruff275/exact109package/29distPASS/Native0/removed.
+Newwheel8622bbe2;1fd63eb3/561inputs19LinuxNative0+actualentry/frozenloader/shared
+checkerPASS/removed. ONEfresh strict errorcontext+savedoriginresume next9b39973a.
+ImageembeddedMIME/bytes currentpin data-only proof saved/no imageproduct change.
+OldFAILs/caps/full026/no-workerEnd qualifications unchanged.
+
 ## CURRENT actual status7 consumer requires short_error2; source correction — developer/1
 
 [Source](../../../probes/TASK-026/tools-short-error-findings.md): pinnedGenericToOutputString first

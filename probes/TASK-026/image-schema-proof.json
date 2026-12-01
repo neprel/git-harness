@@ -1,0 +1,126 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "image_runtime_verified": false,
+  "descriptors": [
+    {
+      "name": "CortexStepUserInput",
+      "offset": "0x711f7a8",
+      "bytes": 1190,
+      "sha256": "21adca25bd3d952c4a0458cd69c19b5a985937f804874887244a02dcf5f7eeec",
+      "fields": [
+        {
+          "name": "media",
+          "number": 9,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.codeium_common_pb.Media"
+        },
+        {
+          "name": "images",
+          "number": 5,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.codeium_common_pb.ImageData"
+        }
+      ]
+    },
+    {
+      "name": "CortexStepPlannerResponse",
+      "offset": "0x711fd40",
+      "bytes": 1251,
+      "sha256": "3bcf0cee8218ffd5a5433d47b7907b6d9a6aac7d6072f51a1ec55faae65dcb6e",
+      "fields": [
+        {
+          "name": "media",
+          "number": 20,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.codeium_common_pb.Media"
+        }
+      ]
+    },
+    {
+      "name": "GenericStepResult",
+      "offset": "0x712c602",
+      "bytes": 876,
+      "sha256": "f05c13dc0ef70da5c9c4c5b7f3bd681c442a26d329b359f8b60419fcb26eee39",
+      "fields": [
+        {
+          "name": "media",
+          "number": 4,
+          "type": 11,
+          "label": 3,
+          "type_name": ".exa.codeium_common_pb.Media"
+        }
+      ]
+    },
+    {
+      "name": "ImageData",
+      "offset": "0x70aee8e",
+      "bytes": 157,
+      "sha256": "2545a30fc8a966edfdece42885d77bc68eda1138b1d806952bf48cc087901b67",
+      "fields": [
+        {
+          "name": "base64_data",
+          "number": 1,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "mime_type",
+          "number": 2,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "caption",
+          "number": 3,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "uri",
+          "number": 4,
+          "type": 9,
+          "label": 1
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "offset": "0x70aef5b",
+      "bytes": 1297,
+      "sha256": "d386c76386a3e8733dd3c4f86ea0192e459847c4a4a0d45ad5f4ff11706ba1ff",
+      "fields": [
+        {
+          "name": "mime_type",
+          "number": 1,
+          "type": 9,
+          "label": 1
+        },
+        {
+          "name": "inline_data",
+          "number": 2,
+          "type": 12,
+          "label": 1,
+          "oneof_index": 0
+        },
+        {
+          "name": "blobref",
+          "number": 3,
+          "type": 11,
+          "label": 1,
+          "type_name": ".exa.codeium_common_pb.Blobref",
+          "oneof_index": 0
+        },
+        {
+          "name": "uri",
+          "number": 5,
+          "type": 9,
+          "label": 1
+        }
+      ]
+    }
+  ]
+}
