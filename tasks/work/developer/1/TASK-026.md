@@ -4774,3 +4774,12 @@ boundaryloss1beforeafter/repeatnoop/indexexact; bothNative normal0nonforced.
 Existingcompaction-native-results.md+review-compaction-actual.json recordsproof
 and finalrawDBabsent limit. No automaticcompact/rewind/full026/cap/routeclaim;
 oldFAILs unchanged/reviewerNative0/product-ownereditsnone.
+
+### Check preview scope before adding a WAL parser — manager/1
+
+Hold only production promotion of the WAL overlay pending exact clause review.
+FEATURE005 R5 permits uncertainty when cold reading requires native changes;
+current conservative Unsupported may already comply. Do not invent a requirement
+to implement every cold preview or a new binary parser. Preserve investigation
+and own WIP; continue other approved acceptance work. Reviewer will assess the
+exception and private-copy alternative against FEATURE001 no-write print mode.
