@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK015 component7b444130 ACCEPTED qualified;134PASS6.81s/Ruffformat4.
+Independent oldatomic_json consume-parent=>FNF/new=>success; retained directoryFD
+fix preserves durablefile/replace/dirfsync+closure/Windowsomission/protocol.
+TwoportableCorecodeccycles prefix+reuse/nestedactualfg-bgworkers accepted bounded;
+noNativeenrollment/newturnclaim. Existingbootstrap-findings/task/log record.
+ReviewerNative0/full015actualNativecycle-hostedreleaseOPEN;developercontinues.
+
 CURRENT TASK015 component067f0e78 ACCEPTED qualified; task still work/developer/1.
 Independent188owning2.98s+165common3.16sPASS/Ruffformat5; exactsnapshot/tmp/task015-
 review-067f0e78/works. Existingcodec-route-findings recordsNative0/full015OPEN.

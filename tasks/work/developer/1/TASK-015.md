@@ -191,3 +191,15 @@ actual semantic transformations; native payload/runtime and common guards unchan
 Current plan/checkpoint correctly use approved five-switch scope. This is not
 whole-task acceptance, real Native receiving/suffix proof or cycle/nested closure.
 Task remains with original developer for already-authorized remaining work.
+
+
+### Independent portable cycle/nested/readiness component acceptance — reviewer/1
+
+Qualified7b444130 ACCEPTED after independent134PASS6.81s/Ruffformat4 and direct
+previous-vs-submitted consumed-directory reproduction. The retained directory FD
+fixes the demonstrated publication/reopen race while preserving fsync, original
+authority, cleanup and protocol. [Review and log](../../../../probes/TASK-015/bootstrap-readiness-race.md)
+record scope: two portable Core/codec cycles preserve prefix/reuse; separate
+nested histories and actual fg/bg workers stay independent. Modeled owner
+receipts are not Native enrollment/new-turn proof. Reviewer Native0. FullTASK015/
+actualNativecycle/hosted/release remain OPEN; no extra replay required for fix.

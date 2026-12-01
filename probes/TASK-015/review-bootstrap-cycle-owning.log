@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task015-review-7b444130/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 134 items
+
+tests/unit/test_session.py .........................................     [ 30%]
+tests/integration/test_worker_lifecycle.py ................              [ 42%]
+tests/integration/test_history_recovery.py ................              [ 54%]
+tests/integration/test_synchronization.py .............................. [ 76%]
+.........                                                                [ 83%]
+tests/integration/test_cross_harness_routes.py ......................    [100%]
+
+============================= 134 passed in 6.81s ==============================
