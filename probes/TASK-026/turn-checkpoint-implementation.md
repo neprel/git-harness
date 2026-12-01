@@ -42,3 +42,33 @@ proof next. Source-only reusable suite WIP is separate/unsubmitted and will prov
 real regular/nested hook/disabled/enabled/repeat behavior without a new inference
 or common matrix. Current capabilities remain CONFIGURE-only; root LICENSE intact.
 No fullTASK026, actual-auto-compaction identity or route/hosted acceptance claim.
+
+## Independent source component acceptance — reviewer/1
+
+Accepted source component150f9c8b against owner decision70beae4b/spec reviewd8e2a591.
+Isolated snapshot /tmp/git-harness-review-checkpoint-150f9c8b/works matches all367
+tracked product files byte-for-byte.272 owning checks pass3.65s; Ruff passes and
+17files are formatted. Tests include actual common sync with generated SQLite:
+first append2, repeated append0/indexbytes unchanged, replaced Core owner refuses
+without mutation. Disabled/ineligible/unpaired/source-generation/current-busy/
+worker/owned-run cases and selective hook configuration pass.
+
+Source trace confirms capture consumes only its own successful register result,
+verifies native process/runtime/source and saves FIRST binding in the existing
+view. Subsequent views carry it unchanged; Stop does not adopt latest descriptor.
+Verified actual parent HOME/cwd, fullyIdle/noncontinuation, callback ordering,
+originalgeneration/currentidle and no live/unknown worker precede the guarded
+common synchronize(enable=False,require_owner=True,expected_owner/source) call.
+Common expected-owner/source guards remain authoritative during publication.
+No new registry/process/dependency or common lifecycle/storage/delivery change;
+existing owned-run/worker exit finalizers and CONFIGURE-only staging unchanged.
+Local hook merge preserves other namespaces/events/usercommands, dry-run and
+idempotence; native HOME and delegated status remain preserved. Documentation
+marks this lifecycle integration as undergoing independent verification.
+
+This is source/Core-test acceptance only. Installed hook dispatch/discovery in
+regular/nested actual Native launches, completed-turn durability and repeat/
+disabled behavior still require current-runtime evidence. Reusable native-suite
+WIP is separate and unreviewed; no fullTASK026/platform/capability promotion.
+[Independent evidence](review-turn-checkpoint-implementation.json). Reviewer
+Native executions0; no product/owner AGENTS/LICENSE or peer edits.

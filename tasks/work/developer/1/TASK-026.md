@@ -5323,3 +5323,16 @@ be absent. Opt-in/originalowner-source/Stop!=End/no liveworkerstop and existing
 run-worker finalizers preserved. No conflict/new owner gate; remaining-acceptance.md
 records coherence. Implementation/durability/repeat-noop/disabled-stale proof still
 pending; no code/cap/full026 acceptance/reviewerNative/spec-owner-product edits.
+
+
+### Completed-turn checkpoint source component accepted — reviewer/1
+
+150f9c8b exactisolated367works/272owningchecksPASS3.65s/Ruffformat17. FIRSTown
+register owner/source storedexistingview/sticky; actualNativeparent/fullIdle/
+noncontinuation/originalgeneration+callback/currentidle/no live-unknownworkers ->
+common sync(enableFalse,requireOwnerTrue,expectedOwner/source). Common guards/
+opt-in/run-workerfinalizers untouched. RealSQLiteCore2append/repeat0indexsame/
+staleCoreownerrefusal verified plus selective-idempotentlocalhook merge. Existing
+turn-checkpoint-implementation.md+reviewJSON recordsourceONLYacceptance. Actual
+installedregular/nestedNativehook durability/repeat/disabled stillpending;
+reusablesuiteWIP unreviewed/no full026-cappromotion/reviewerNative/product-owneredits.

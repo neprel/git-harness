@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestcheckpointsource150f9c8b componentaccepted: turn-checkpoint-implementation+
+reviewJSON. Exactisolated367works/272owningPASS3.65s/Ruffformat17. FIRSTownregister
+bindingexistingview/sticky/nativeparent/fullIdle/noncontinuation/originalgen+
+callback/currentidle/no liveunknownworker ->existingguardedcommonsync enableFalse/
+requireOwnerTrue/expectedOwner-source. ActualSQLiteCore2append/repeat0indexsame/
+staleownerrefusal+localhookmerge preserve-user/idempotent. No commondependency/
+run-workerfinalizer/capchange. Installedactualregular-nestedhookdurability/repeat/
+disabled proofpending; reusablesuiteWIPunreviewed/no full026/Native0review.
+
 Latestownerdecision70beae4b coherent: FEATURE006R3/CHANGE010012R2/taskapproval agree.
 Directno-worker enabled-history fullyIdle completedturn best-effort checkpoint;
 no separateexitattempt/incompleteabruptturnmayabsent. Stop!=End/no liveworkerstop/
