@@ -195,7 +195,7 @@
     "works/tests/native/acceptance.json": "cf36ac8dc9778eda617f0a9597bc37bfef93b33e55c342f582826974d9029014",
     "works/tests/native/antigravity/README.md": "55a597e24ad4e8362ca3fff0ceae666150e2567a5446db12da20da8bbff2553d",
     "works/tests/native/antigravity/capsule.py": "50e27f89fae18475dc203484c67281544b69d32b324f0de25ec4780cdffa5053",
-    "works/tests/native/antigravity/controller.py": "eefdee6849bd8943429c5c620aaa5c39c9f49aaebbb1782e7b640125bc0f7ff8",
+    "works/tests/native/antigravity/controller.py": "e35939e2f3c00de887791e7e47dfb73a081b2568ac2803ba5f4e2dd73e8f7275",
     "works/tests/native/antigravity/full_case.py": "dae42f3722693484701c78e1e5ba16541b0e190f09d4de034dd1e302f9810791",
     "works/tests/native/antigravity/hook.py": "5c8d33b727167c0417a4fb555e100463d444ce3e6019facf509e1c51780ac8ff",
     "works/tests/native/antigravity/oracle.py": "7f208b6db2d32f845f6b702d3cfa1b23135c3bf8a95d44010f8d399e3c62c144",

@@ -646,7 +646,7 @@ def main(root, binary, *, checkpoint_only=False):
                 if (
                     provider.main == (4 if checkpoint_only else 6)
                     and actor.replied(
-                        wire.REPLY if checkpoint_only else wire.RECEIVE_REPLY, session
+                        wire.IDLE_REPLY if checkpoint_only else wire.RECEIVE_REPLY, session
                     )
                     and actor.stops()
                     and state.status.value == "idle"

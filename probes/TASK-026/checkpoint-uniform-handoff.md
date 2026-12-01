@@ -226,3 +226,10 @@ fresh startup or claim this later-turn proof covers initial registration. Refusa
 preserves owner guards; no fabricated owner or product discovery prompt is allowed.
 Continue minimal genuinely registered-session proof independently. This is a scope
 ruling, not a new runtime result or broader native investigation.
+
+
+Original source review caught the regular final reply predicate still naming the
+first seed REPLY after the second natural IDLE turn. Correct ONLY that literal to
+IDLE_REPLY before any Native execution; current canonical4 alone is not a substitute
+for the new controlled assistant reply. No product/helper/resource/layout changes,
+extra container controls, actor or new gate. Original returned source stays in Git.
