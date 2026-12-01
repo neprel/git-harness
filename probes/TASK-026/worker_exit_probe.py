@@ -76,6 +76,17 @@ def same_process(pid, birth):
         return False
 
 
+def wait_workers_ended(target, records, timeout):
+    """Worker finish sync runs before process exit; do not snapshot its live journal."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        ended = all(not same_process(x["pid"], x["created_at"]) for x in records)
+        if ended and not worker_facts(target):
+            return True
+        time.sleep(0.02)
+    return False
+
+
 def fixture_seed():
     from foreground_fixture import SEED
 
@@ -495,17 +506,8 @@ def controller():
             report["exit_before_fixture_cleanup"] = view.status
             if view.status == 0:
                 # Native has ended; allow the existing <=1s owner wakes and own final sync.
-                deadline = time.monotonic() + 5
                 lifecycle["worker_exit_wait_bound_seconds"] = 5
-                while time.monotonic() < deadline:
-                    checkpoint = canonical_events(target, environment)
-                    ended = all(
-                        not same_process(x["pid"], x["created_at"])
-                        for x in lifecycle["workers_before_exit"]
-                    )
-                    if ended and not worker_facts(target) and len(checkpoint) == 4:
-                        break
-                    time.sleep(0.02)
+                assert wait_workers_ended(target, lifecycle["workers_before_exit"], 5)
                 lifecycle["canonical_after_automatic_exit"] = canonical_events(target, environment)
                 assert [
                     {"role": e["role"], "text": e["content"]["text"]}
@@ -613,7 +615,9 @@ def completed_lifecycle(report):
 
 
 def frozen_manifest(workspace):
-    manifest = json.loads(Path(__file__).with_name("worker-exit-native-manifest.json").read_text())
+    manifest = json.loads(
+        Path(__file__).with_name("worker-exit-corrected-native-manifest.json").read_text()
+    )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((workspace / name).read_bytes()).hexdigest() == digest, name
     return manifest

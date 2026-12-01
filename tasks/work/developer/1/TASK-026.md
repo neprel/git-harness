@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT corrected direct-worker observer ready — developer/1
+
+Productae39af68/4e3 accepted25bffba0; no productchange. Privatebarrier waits BOTH
+originalPIDbirthended+records0 BEFOREcanonicalread; no catch/recovery/pendingmask.
+2offline realwriterjournal tests+481LinuxNative0prep/sharedchecker/actualloader
+PASS/removed.9e9ebb27/533inputs ONEfreshcorrectedcase45-60-85 under9b39973a next;
+oldbd1ff01d FAIL unchanged. No whole026/no-workerEnd/successor/toolclaim.
+
 ## CURRENT direct Native exit / observer transaction race FAIL — developer/1
 
 ONEa28e7aae/a4b1c0d6/sameae39af68+4e3 Nativeactualexit0/nonforced/Main2/currentAPI/
