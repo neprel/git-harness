@@ -4374,3 +4374,14 @@ Erroronlyshort2text addition/strictknownprefix+exactoriginalerrororacle checked;
 no missingtext/is_error downgrade. Existingreport+review-tools-short-source.json.
 FullQA/package/actualNative request+continuation pending, oldFAILs preserved.
 No source-field runtimeinference/full026claim;Native0review/productuntouched.
+
+### Preserve tool error content without inventing wrapper requirements — manager/1
+
+Latest short-error request has the original TOOL_OUTPUT marker once in linked
+functionResponse.error; unnamed marker vector was initially misread by manager.
+Do not change native writer fields again solely for a guessed wrapper prefix.
+The oracle must preserve exact original error text, linkage/is_error/order and
+uniqueness, while allowing actual Native wrapper variation. Exact wrapper text
+is not a portable-history requirement. Preserve the original strict-case failure
+and qualify restored output separately; meaningful receiving/resume verification
+continues under9b39973a. New diagnostics should name marker counters.
