@@ -368,3 +368,15 @@ current exact frame is absent. [Minimal zero-Main one-Claude diagnostic](../../.
 121focusedPASS0.61s/Ruffformat4/2native nodes collect. Exact frozen inputs in
 package; runtime111/wheel/image unchanged. Original source/result review next;
 no diagnostic Native executed, whole015 remains open.
+
+
+### Independent bounded MCP diagnostic source review — reviewer/1
+
+9a869cd8 qualifiedSOURCEPASS121controls1.14s/Ruffformat3/twonodescollectonly.
+OneClaude/noCodexview/zeroMain-AUX-GET; afterfirstUp nofurthermenu/userinput;
+exactboundedpublic16x120region+observedresult separate fromcycle/normalexit.
+[Review and log](../../../../probes/TASK-015/native-cycle-mcp-observation.md).
+r4nine raw/full2600485audit/65.39195s/exportremove0/actualabsence verified; same
+r3frameSHA, selectedoption/keycauseunproved/HTTP0forced.389exacte8ffbc36/runtime
+wheelimageunchanged. Oneauthorizedboundedobservation ready coordination under
+existingchecks; no fullcycleretry/actualdiagnosticresult/full015acceptance/Native0.

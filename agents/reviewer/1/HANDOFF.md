@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK0159a869cd8 boundedMCPdiagnostic SOURCEPASS121controls1.14s/Ruffformat3/
+2nodescollectONLY. OneClaude/noCodexview/zeroMainAUXGET/afterfirstUp nomoremenuuser
+keys/public16x120region/observednotcycle. Prior r4nine raw/full2600485audit/65.39195s
+exportremove0/actualabsence verified; sameframeSHA r3/selectioncauseUNPROVED.
+389exacte8ffbc36/runtimewheelimageunchanged. ExistingMCPobservation/task/logrecord;
+oneauthorizedboundedobservationreadycoordinated, noactualresult/full015/Native0.
+
 CURRENT TASK01579fdd02d MCPtransition sourcePASS119controls1.00s/Ruffformat2.
 Known3labels/oneUpthenobserveFuture/oneUpthenThis-onlyEnter/no resendconfirmed.
 r3nine raw/full2584533audit/65.416529s/exportremove0/actualabsence verified; initial
