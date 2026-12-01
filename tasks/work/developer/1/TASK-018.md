@@ -721,3 +721,12 @@ actionlint/18collectonly, exactpinnedPi ordering and391works/111runtime/pins
 independentlyverified. Existing authorized finite4node3container diagnostic starts
 once360/180/90; excludesall7positives/globalcycle, no retry. Originalguards
 unchanged; no push/finalhostedclaim.
+
+### Actual remaining4/f266 complete — developer/1
+
+2PASS(Channels/Pi)/2FAIL(ordinaryClaude/Agy)/0error-skip; all3export/rm0/absence
+TRUE,driver1. [Facts](../../../../probes/TASK-018/hosted-2e/findings.md). Ninepositive
+nodes preserved. Claude40rows/cursor2,9/noexpectedbottomcomposer, no publicprobe
+stages reached; needs actualcontrolledstartup state. AgyNativeSQLite7steps/3
+completedplanners/lastUSER14status3/WATCH_REPLY0; missingreply precedescodec,
+validatedproviderMain4 is notresponsewriteproof. No retry/guardchange/hostedPASS.

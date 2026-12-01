@@ -1,0 +1,81 @@
+{
+  "tests": 2,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "claude",
+  "exit": 1,
+  "selected_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui"
+  ],
+  "failure_facts": [
+    {
+      "case": "claude-ordinary",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": null,
+      "error_line": 451,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "theme_visible": false,
+        "key_confirmation_visible": false,
+        "security_visible": false,
+        "trust_visible": false,
+        "shortcuts_visible": false,
+        "theme_action_sent": true,
+        "key_action_sent": true,
+        "trust_action_sent": true,
+        "pane_dead": false,
+        "visible_characters": 494,
+        "screen_rows": 40,
+        "screen_width": 120,
+        "screen_height": 40,
+        "screen_cursor_x": 2,
+        "screen_cursor_y": 9,
+        "composer_upper_border": false,
+        "composer_empty_prompt": false,
+        "composer_lower_border": false,
+        "composer_known_footer": false,
+        "composer_footer_characters": 0
+      }
+    },
+    {
+      "case": "claude-ordinary",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": null,
+      "error_line": 451,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "theme_visible": false,
+        "key_confirmation_visible": false,
+        "security_visible": false,
+        "trust_visible": false,
+        "shortcuts_visible": false,
+        "theme_action_sent": true,
+        "key_action_sent": true,
+        "trust_action_sent": true,
+        "pane_dead": false,
+        "visible_characters": 494,
+        "screen_rows": 40,
+        "screen_width": 120,
+        "screen_height": 40,
+        "screen_cursor_x": 2,
+        "screen_cursor_y": 9,
+        "composer_upper_border": false,
+        "composer_empty_prompt": false,
+        "composer_lower_border": false,
+        "composer_known_footer": false,
+        "composer_footer_characters": 0
+      }
+    }
+  ]
+}

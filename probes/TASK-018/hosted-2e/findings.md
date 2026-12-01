@@ -133,3 +133,35 @@ controls with existing selector and explicit addedkill each observe1killSIGTERM/
 corrected comparison recorded signal-trace-control.json/reproducer. No product
 or selector change follows this result. Allcontrolcontainers removed/absence
 verified, Native0. It does not prove the unexported Native syscall form.
+
+## Actual remaining4/source134/imagef266 diagnostic
+
+One authorized4node/3privatecontainerpass:2PASS(Channels/Pi)/2FAIL(ordinaryClaude/
+Agy)/0error-skip; driver1. All3export/rm0/actualabsenceTRUE, no drivererror.
+All7priorpositives/globalcycleexcluded; nine distinctpositive nodes now preserved.
+No automaticretry.
+
+Pi completes actual composition/reload/normalquit with source-linked native
+reload-completion wait. Channels actualcurrentcase passes alltrace/cleanup/history
+oracles without acceptancepredicate or selectorchange. Prior9d signaltraceFAIL
+remains; its unexported shape is not now inferred, nor does this positive prove
+all possible splitkill forms recognized.
+
+Claudeordinary: startup actualemptyprobe/controller451timeout,40rows/120x40,
+cursor2,9, expectedbottomcomposer borders/prompt/footer allFALSE/footer0chars.
+No exported publicprobe-stage facts were reached. This shows a startup stage
+before verifiedbottomcomposer; not a currentcomposer-layout defect or proof of
+which controlled dialog is visible. Existingtheme/key/trustflags remain from
+onboard; cannot treat them as freshwait_empty screen classifications.
+
+Agy: native read-onlySQLite succeeds and matches7portableevents exactly:7stored
+steps/3plannerrows/0incompleteplanners/finalstep USER14status3/WATCH_REPLY marker0.
+So missingwatchreply is already absentfromNative storage, not demonstrated codec
+loss. Watcher1accepted/noerrors/Main4Aux1/Nativeidle unchanged; no Stopgate
+reached. ProviderMain counts validated requests before responsewrite, so it does
+not yet prove fourthresponse delivered/consumed. Need fixedprovider response
+completion plus bounded Nativeerror/phase facts before any runtime change.
+
+Safe remaining-four-{claude,pi,antigravity}.json/results/driverlog preserve facts;
+Pytestcurrent duplicates identicalfacts, countremains4. No newrootLICENSE/product
+change/hostedclosure; originalassessment and demonstratedsource before nextNative.
