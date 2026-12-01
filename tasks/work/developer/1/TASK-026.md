@@ -12,6 +12,8 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+Remaining approved acceptance: [finite gap list](../../../../probes/TASK-026/remaining-acceptance.md), checkpoint5672bcda.
+
 ## CURRENT public foreground normal exit observed — developer/1
 
 [Result](../../../../probes/TASK-026/foreground-native-default-results.md): ONEce57d9a4/c54e64e9 unchanged9b52b349+c278 exit0/nonforced.
