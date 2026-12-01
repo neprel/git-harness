@@ -137,3 +137,47 @@ cancelled with explicit hostedrunner acquisition/capacity annotation. Release
 Linux3all/mac3.11PASS; Mac3.12/3.13cancelled with same recorded capacity notices.
 No inferredPASS, billingcause or runtimebudgetfix. ci-status/release-status retain
 exact public annotation text. Genuine final hosted gates remain required.
+
+## Independent D1 closure and finite image preflight — reviewer/1
+
+Qualified exact `7405bf9eeba0853412da88516ebdaa38a2f3e5e1` SOURCE/PREFLIGHT PASS.
+D1 CLOSED; prior finding/reproduction remains intact. Export/parse/write failures
+are captured, removal runs unconditionally, absence inspection runs even after
+removal failure, diagnostic status/aggregate exit remain failed and independent
+cases can continue. Independent exact submitted Python-only controls verify four
+actual containers: malformed JSON/missing report/unwritable per-case export/valid
+report all removed with absence verified, original inventory restored; first3
+failed status and valid false ([results](review-corrected-cleanup.json)).
+No Native client or model was executed by reviewer.
+
+Independent offline Python-only inspection of exact image
+`sha256:e7a8b1f7a4738f2647b74045f5a427a5241bdef25276378f7143ac85d3dcd4cb`
+verified all391 tracked works files against7405bf9e, all111 installed runtime files
+against source, exact wheel237d698b full SHA, all five client versions/executable
+hashes/lock or Agy pin hashes, Node22.19.0 executable hash and exact Pi addon hash.
+ARM64 architecture and retained456eb1 base RootFS layer prefix independently match.
+The image diagnostic driver is not invoked; the corrected probe driver stays on
+host. Runtime tool reports uv0.9.30, explicitly qualified local diagnostic only;
+CI remains0.13.0. Image-control container removed and inventory restored.
+[Full provenance](review-diagnostic-image.json), [reproducer](review_diagnostic_image.py).
+No new image built/tagged, Native invoked or network enabled by this inspection.
+
+Independent exact archived snapshot `/tmp/task018-review-diag-7405bf9e/works`:
+88targeted controls PASS8.63s ([controls](review-corrected-controls.log)); full
+3390PASS105.67s/18Native deselected/51existing warnings/zero failures/errors/skips
+([full](review-corrected-full.log)). Unchanged report_ci exits0
+([report](review-corrected-report.json)); truebranches4551/5348=85.09723261032161%,
+combined90.52 separate. Per-file branch sums/denominator/excluded47 checked
+([totals](review-corrected-coverage-totals.json)). Ruff check/format299 and pinned
+actionlint1.7.12 PASS ([log](review-corrected-actionlint.log));18Native nodes collect
+only. No runtime/package delta from independently accepted237d current wheel.
+
+Finite source/image preflight has no remaining blocker for exactly seven failed
+nodes in five new private LinuxARM containers, existing120/360/240/180/90s driver
+bounds and unchanged provider/model/controller/audit limits. It excludes all four
+passing nodes, including the actual passing global cycle. Preserve strict failure
+assertions and bounded facts/export/removal guards. This is a diagnostic selection,
+not a partial required-gate pass, blanket retry or authorization to replay passing
+proofs. Execution coordination remains with manager; genuine final hosted/native
+gates and wholeTASK018 acceptance remain open. Reviewer Native/model/push/tag/
+publication/account0. Owner AGENTS/LICENSE and peer evidence unchanged.

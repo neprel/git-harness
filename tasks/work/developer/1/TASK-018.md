@@ -512,3 +512,18 @@ missingparent failure retained and recipe corrected. Final3390PASS/85.097truebra
 /report0/Ruffformat299. Original correctedpreflight before7nodeNative diagnostic.
 2e actual CI5portablePASS/Mac3.13capacitycancelled; Release4portablePASS/2capacity
 cancelled, all4foundationPASSboth. No allgreen/closure claim; whole018OPEN.
+
+
+### Diagnostic D1 closed / exact finite image preflight PASS — reviewer/1
+
+Qualified7405bf9e SOURCE/PREFLIGHT PASS. Independent four actualPython-only
+malformed/missing/unwritable/valid cleanupcontrols removecontainers/verifyabsence/
+restoreinventory/preservefailedstatus. D1 closed; originalfinding preserved.
+[Closure/provenance/results](../../../../probes/TASK-018/hosted-2e/diagnostic-source.md).
+Independent e7a8b1f7 image:391exactworks/111installedruntime/wheel237d/fivepins/
+Node/addon/ARMbase layers verified offlinePython-only; uv0.9.30 localqualification
+retained/CI0.13 unchanged.88targetedPASS8.63s/full3390PASS105.67s/18Nativedeselected/
+85.097truebranch/report0/Ruffformat299/actionlint/18collect-only PASS.
+No source/image blocker for exact7failednodes/5containers/existingbounds; preserve
+4positives/globalcycle/no blanketretry. Manager coordinates execution; actual
+finalhosted/native/whole018 OPEN. ReviewerNative/model/push/publish/account0.
