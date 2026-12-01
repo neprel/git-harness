@@ -135,6 +135,26 @@ def validate(body, turn, sender, timer_started):
     return result
 
 
+def validate_checkpoint(body, turn, sender, timer_started):
+    if turn in (0, 2):
+        facts = validate(body, 0 if turn == 0 else 5, sender, timer_started)
+        return {**facts, "turn": turn}
+    if turn != 1 or not isinstance(body, dict):
+        raise ValueError("finite completed-turn context required")
+    contents = body.get("contents")
+    if not isinstance(contents, list) or not 3 <= len(contents) <= 16:
+        raise ValueError("prior Native context required")
+    positions = []
+    for role, marker in (("user", SEED), ("model", REPLY), ("user", IDLE)):
+        matches = [(i, item) for i, item in enumerate(contents) if count(item, marker)]
+        if count(contents, marker) != 1 or len(matches) != 1 or matches[0][1].get("role") != role:
+            raise ValueError("exact original context and new user turn required")
+        positions.append(matches[0][0])
+    if positions != sorted(set(positions)) or positions[-1] != len(contents) - 1:
+        raise ValueError("completed-turn context order changed")
+    return {"turn": turn, "original_user_occurrences": 1}
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
@@ -205,21 +225,25 @@ class Handler(BaseHTTPRequestHandler):
             ):
                 with self.server.budget:
                     turn = self.server.main
-                    facts = validate(
+                    validator = validate_checkpoint if self.server.checkpoint_only else validate
+                    facts = validator(
                         json.loads(raw), turn, self.server.sender, self.server.timer_started
                     )
                     if self.server.allowed != turn:
                         raise ValueError
                     self.server.main += 1
                     self.server.requests.append({"bytes": length, "sha256": sha, "facts": facts})
-                if turn == 0:
+                if turn == 0 and not self.server.checkpoint_only:
                     self.server.first_blocked.set()
                     if not self.server.release_first.wait(5):
                         raise ValueError
                     self.server.first_blocked.clear()
-                reply = candidate(
-                    (REPLY, SEND_REPLY, IDLE_REPLY, WATCH_REPLY, TIMER_REPLY, RECEIVE_REPLY)[turn]
+                replies = (
+                    (REPLY, IDLE_REPLY, RECEIVE_REPLY)
+                    if self.server.checkpoint_only
+                    else (REPLY, SEND_REPLY, IDLE_REPLY, WATCH_REPLY, TIMER_REPLY, RECEIVE_REPLY)
                 )
+                reply = candidate(replies[turn])
             else:
                 raise ValueError
         except (ValueError, TypeError, KeyError, UnicodeError, RecursionError):
@@ -231,9 +255,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def fixture(sender):
+def fixture(sender, *, checkpoint_only=False):
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     server.daemon_threads = True
+    server.checkpoint_only = checkpoint_only
     server.budget = threading.Lock()
     server.sender, server.main, server.discovery, server.aux = sender, 0, 0, 0
     server.allowed, server.timer_started = 0, float("inf")

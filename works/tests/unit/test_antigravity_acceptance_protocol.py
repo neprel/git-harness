@@ -150,3 +150,37 @@ def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):
     actor = controller.Actor(tmp_path, Path(sys.executable).resolve(), {}, Path.cwd())
     assert callable(actor.replied)
     assert isinstance(actor.terminal_replies, set)
+
+
+def checkpoint_body(turn):
+    if turn != 1:
+        return body(0 if turn == 0 else 5)
+    return {
+        "contents": [
+            {"role": role, "parts": [{"text": text}]}
+            for role, text in (("user", p.SEED), ("model", p.REPLY), ("user", p.IDLE))
+        ]
+    }
+
+
+@pytest.mark.parametrize("turn", range(3))
+def test_minimal_checkpoint_context_keeps_prior_turn_and_receiving_summary(turn):
+    assert p.validate_checkpoint(checkpoint_body(turn), turn, SENDER, 0)["turn"] == turn
+
+
+def test_minimal_checkpoint_http_has_three_fixed_replies_and_no_busy_hold():
+    with p.fixture(SENDER, checkpoint_only=True) as server:
+        for turn in range(3):
+            server.allowed = turn
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
+                data=json.dumps(checkpoint_body(turn)).encode(),
+                headers={"x-goog-api-key": p.KEY},
+            )
+            with urllib.request.urlopen(request, timeout=2) as response:
+                assert response.status == 200
+        assert server.main == 3 and not server.rejected and not server.first_blocked.is_set()
+    with pytest.raises(ValueError):
+        p.validate_checkpoint(
+            body(1), 1, SENDER, 0
+        )  # Busy/from belongs to the separate full suite.

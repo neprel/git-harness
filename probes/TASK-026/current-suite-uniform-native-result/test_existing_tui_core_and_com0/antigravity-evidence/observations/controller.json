@@ -1,0 +1,127 @@
+{
+  "native_limit": 2,
+  "fixed_main_limit": 6,
+  "diagnostic_managed_wrapper": false,
+  "stage": "watcher",
+  "busy_from_admitted_once": true,
+  "disabled_history_not_created": true,
+  "nested_automatic_checkpoint_before_explicit_sync": true,
+  "result": "failed",
+  "error_type": "AssertionError",
+  "error_line": 556,
+  "managed_results": [],
+  "managed_error_counts": {
+    "status_unverified": 0,
+    "checkpoint_unverified": 0
+  },
+  "final_read_facts": {
+    "status_state": "idle",
+    "status_callback": [
+      1796122361.79,
+      248
+    ],
+    "checkpoint_captured": true,
+    "pending_stop_present": false,
+    "pending_stop_callback": null,
+    "checkpoint_owner_matches_core": true,
+    "checkpoint_full_owner_matches_core": true,
+    "core_owner_alive": true,
+    "checkpoint_native_id_matches": true,
+    "captured_callback": [
+      1796122347.13,
+      127
+    ],
+    "observer_callback": [
+      1796122344.49,
+      57
+    ],
+    "owned_run_environment": false,
+    "selected_target_matches_fixture": true,
+    "worker_statuses": [
+      "running"
+    ],
+    "history_enabled": true,
+    "view_generation_matches_core": true,
+    "native_read_type": "ReadHistoryResult",
+    "persisted_native_event_count": 7,
+    "persisted_native_record_count": 7,
+    "view_unchanged_during_read": true
+  },
+  "actor": {
+    "reply_sources": {
+      "TASK026_NATIVE_SEND_REPLY": "native_history",
+      "TASK026_CURRENT_IDLE_REPLY": "native_history"
+    },
+    "sid": "1e6bf130-ad11-4919-8b5a-a3e7a866215f",
+    "pid": 72,
+    "birth": 1796122345.49,
+    "consent_actions": [
+      "theme",
+      "terms_focus",
+      "terms_right",
+      "terms",
+      "trust"
+    ],
+    "submission": {
+      "pasted": true,
+      "submitted": true
+    },
+    "cursor": [
+      2,
+      29
+    ],
+    "stop_count": 3,
+    "canonical_event_count": 6
+  },
+  "forced": true,
+  "provider": {
+    "main": 4,
+    "aux": 1,
+    "requests": [
+      {
+        "bytes": 42188,
+        "sha256": "6ccc35b650420b51f4c9bd73ec5bcea820c2f57ce1b3f9ff5d520f97fde39447",
+        "facts": {
+          "turn": 0,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 42617,
+        "sha256": "1a0bae3d9f651bec607ef40d33d73e81596463a5d6c944151c0c15c3ef4910a3",
+        "facts": {
+          "turn": 1,
+          "original_user_occurrences": 1,
+          "sender_envelope_once": true
+        }
+      },
+      {
+        "bytes": 42914,
+        "sha256": "7ff52b6e369457efc0db11c380dcd5ac4360ff7f504679d290e461ec36e18c97",
+        "facts": {
+          "turn": 2,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 43329,
+        "sha256": "3d0fc0817ce75ecfc1ec8f1ef7189c4f7dc53b99105b799443238abf60bd6f7f",
+        "facts": {
+          "turn": 3,
+          "original_user_occurrences": 1,
+          "notification": {
+            "event": "fs.changed",
+            "changes": [
+              {
+                "type": "created",
+                "path": "trigger.watched"
+              }
+            ],
+            "message": "TASK026_WATCH_\u041f\u0440\u0438\u0432\u0435\u0442 \u03bb\ud83d\ude42"
+          }
+        }
+      }
+    ],
+    "rejected": []
+  }
+}

@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT final native execution narrowed to changed checkpoint only — developer/1
+
+[Scope](../../../probes/TASK-026/checkpoint-uniform-handoff.md): permanager5357 stopunchangedwatcher/
+timer/from/busy expansion. Latestuniform nestedAUTO4->6/disabledPASS; Main4watcher
+replypredicate stopsfullcase, no productstoragecause inferred.73afrawFAIL preserved.
+Discarded ONLYownuncommittedstorage diagnostics/unexecuted. Reuse SAMEhelpers in
+checkpoint_only mode2TUIs/3fixedMain: nestednaturalturn disabled->enable2->second
+naturalturnAUTO4 beforemanualsync/repeatnoop/EOF; regularCoreprefix3+newturnAUTO5/
+repeatnoop/EOF. Retainfull_case.py/source+acceptedcomponents separately; no6Maingate.
+23controlsPASS/no extracontrols-onlycontainer; originalsource review then meaningful
+minimalcase. Product52af/111unchanged; whole026/caps open, LICENSE unchanged.
+
+
 ## CURRENT uniform Stop->fresh idle handoff implemented, actual proof pending — developer/1
 
 [Fix](../../../probes/TASK-026/checkpoint-uniform-handoff.md): latestunwrapped3Main Native6/lateridle201/

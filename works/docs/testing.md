@@ -302,21 +302,22 @@ npm or execute a host client. The existing four-client npm provisioner and
 
 Run only in a private provisioned Linux ARM64 Docker environment with network
 `none`, fresh state, loopback fixed responses and the existing syscall audit.
-The finite composition uses two sequential ordinary-terminal TUIs, six fixed Main
+The finite composition uses two sequential ordinary-terminal TUIs, three fixed Main
 responses and at most two exact title requests. A tmux cat pane renders output;
 the Native processes run separately without TMUX environment or pane authority.
 Normal Native PID/birth/executable/cwd, configured target and captured HOME are
 verified independently of later public callers.
 
-The scenario covers real busy `--from`, actual idle wake, disabled-history
-preservation, nested automatic completed-turn checkpoint before manual sync,
-watcher/timer context and worker preservation/cleanup, then real Core import/reuse
+The final changed-boundary scenario covers disabled-history preservation, nested
+automatic completed-turn checkpoint before manual sync, then real Core import/reuse
 and regular-launch summary context/new turn/automatic checkpoint/repeated no-op.
 Reply evidence comes from coherent same-session Native assistant history. UI
 predicates apply only to consent, literal seed input and normal quit confirmation.
 Fresh phase completion uses actual Stop and a newer verified idle publication;
 model request counts do not imply a fixed number of stored Native events.
 The test observer reads facts only and cannot invoke checkpoint or repair history.
+Accepted sender/busy/watcher/timer components and retained full composition source
+remain separate; their six-Main replay is not a prerequisite of this checkpoint proof.
 
 Current source and the unwrapped nested automatic checkpoint are independently
 verified; final whole-suite regular/normal-exit proof remains under verification.

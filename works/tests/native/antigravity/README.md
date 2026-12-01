@@ -1,7 +1,7 @@
 # Pinned Antigravity acceptance
 
 This opt-in test uses the **current installed wheel**, two sequential ordinary
-Antigravity CLI 1.5.20 TUIs, six fixed local model replies and at most two exact
+Antigravity CLI 1.5.20 TUIs, three fixed local model replies and at most two exact
 known title requests. It refuses a different platform, artifact or request.
 It requires private Linux ARM64 Docker with network `none`, loopback enabled,
 `strace`, `tmux` as a display-only renderer and the existing test dependencies.
@@ -23,7 +23,7 @@ that product imports resolve from site-packages. The repository's `src` director
 must not replace the installed product. Default portable collection excludes this
 test. The client pin is a direct artifact, separate from the npm client provisioner.
 
-The primary nested launch tests actual busy native `message --from .` admission,
+The retained full composition (`full_case.py`, six fixed Main) tests actual busy native `message --from .` admission,
 queued context, disabled-history preservation, explicit history enable, an idle
 message with automatic completed-turn checkpoint, created-file watcher and timer
 notifications, Unicode context and replies, worker preservation and exact worker
@@ -36,6 +36,13 @@ only; it cannot invoke or replace the generated managed checkpoint command.
 Reply content is checked in coherent read-only Native assistant history for the
 captured session. UI predicates are used for consent, literal seed input and normal
 quit confirmation; post-submit progress does not require full-frame reply text.
+
+The default final checkpoint case skips the already accepted sender/busy/watcher/
+timer phases. A nested natural seed turn proves disabled history; explicit sync
+enables it, then a second natural user turn must checkpoint automatically before
+manual sync. A regular receiving launch proves summary/new-turn automatic append,
+repeat no-op and both actual normal Native exits. Prior full-component source and
+qualified evidence remain separate; this minimal case does not reopen those gaps.
 
 The portable input adapter and synthetic source are test fixtures. All Antigravity
 storage, writer, registration, probes, public commands and checkpoint behavior use

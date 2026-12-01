@@ -27,13 +27,14 @@ def current_runtime():
     }
 
 
-def exercise(request, out):
+def exercise(request, out, *, checkpoint_only=False):
     assert sys.platform == "linux" and platform.machine() == "aarch64"
     assert Path("/.dockerenv").is_file(), "private Docker is required before client lookup"
     out.mkdir()
     support = Path(__file__).resolve().parent
     report = {
-        "scope": "current runtime; two sequential ordinary TUIs/six fixed Main",
+        "scope": "current runtime; two sequential ordinary TUIs/"
+        + ("three fixed Main/no workers" if checkpoint_only else "six fixed Main"),
         "current_runtime": current_runtime(),
     }
     manifest = request.config.getoption("--native-manifest")
@@ -52,7 +53,15 @@ def exercise(request, out):
         root = Path(temporary) / "native"
         trace = out / "network.trace"
         result = run_audited_client(
-            [sys.executable, "-I", "-B", str(support / "controller.py"), str(root), str(binary)],
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                str(support / "controller.py"),
+                str(root),
+                str(binary),
+                *(["--checkpoint-only"] if checkpoint_only else []),
+            ],
             environment={"HOME": temporary, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin"},
             cwd=Path(temporary),
             trace=trace,

@@ -8,11 +8,12 @@ pytestmark = pytest.mark.native
 
 
 def test_existing_tui_core_and_completed_turns(request, tmp_path):
-    result = exercise(request, tmp_path / "antigravity-evidence")
+    result = exercise(request, tmp_path / "antigravity-evidence", checkpoint_only=True)
     assert result["result"] == "passed"
     state = result["controller"]
     assert state["diagnostic_managed_wrapper"] is False
-    assert state["provider"]["main"] == 6 and not state["provider"]["rejected"]
+    assert state["provider"]["main"] == 3 and not state["provider"]["rejected"]
+    assert state["checkpoint_only"] and state["nested_public_sync_repeat_noop"]
     assert state["nested_automatic_checkpoint_before_explicit_sync"]
     assert state["regular_automatic_checkpoint_before_explicit_sync"]
     assert state["disabled_history_not_created"] and state["public_sync_repeat_noop"]

@@ -75,3 +75,29 @@ nested automatic persistence/repeat/disabled/normalEOF evidence is still pending
 No corrected Native outcome, fullTASK026/capability/route/hosted acceptance or new
 execution gate. Reviewer Native0/no product/owner/peer edits; all failure history
 preserved. [Independent evidence](review-uniform-checkpoint-handoff.json).
+
+
+## Final execution scope corrected by manager (5357)
+
+Uniform unwrapped case reaches4Main and nested auto4->6/disabled PASS, then stops
+at an unchanged watcher reply predicate (Native7/currentfreshidle/liveworker). No
+storage/codec/resource defect is established; earlier watcher/timer/from/busy
+components remain accepted and separate. Raw current-suite-uniform-native-result
+retains this overallFAIL/forced/no regular/EOF, full audit/export/remove/73afabsence.
+Own uncommitted storage/size diagnostic experiment was DISCARDED before any execution
+or commit, as manager directed. No unchanged-trigger investigation continues.
+
+Final changed-boundary execution reuses the SAME controller/capsule/protocol helpers
+in checkpoint_only mode:2sequential actual ordinary TUIs/3fixedMain/no workers or
+from/busy/trigger replay. Nested first NATURALseed turn proves historydisabled;
+publicsync enables2, a second NATURALuser turn must autoappend2->4 BEFOREmanualsync,
+repeatnoop and normalEOF0. Real Core canonical3prefix/summary candidate then loads
+in REGULAR Native, completesnewturn, autoappends3->5 BEFOREmanualsync, repeatnoop/
+normalEOF0. All firstowner/source/gen/idle/prefix guards and actual evidence remain.
+Retained full_case.py/six-Main mode preserve reusable unchanged component source;
+no six-Main replay is required for this correction. Original full failures and
+nested positives stay qualified. Same existing private setup/pin/current52af111
+runtime; no new framework, resource ceiling, layout or manager execution gate.
+23portablecontrols verify finite minimalHTTP/context/summary in addition to prior
+source controls. No extra Native0 container iteration. Original source review then
+one meaningful minimal case. WholeTASK026/capability/route/hosted acceptance pending.

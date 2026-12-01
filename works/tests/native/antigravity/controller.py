@@ -331,7 +331,7 @@ def install_history(root, cwd, environment):
     return result.target_session_id, tuple(prefix)
 
 
-def main(root, binary):
+def main(root, binary, *, checkpoint_only=False):
     resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024**2,) * 2)
     assert not root.exists()
     root.mkdir(mode=0o700)
@@ -385,13 +385,14 @@ def main(root, binary):
     report, actor = (
         {
             "native_limit": 2,
-            "fixed_main_limit": 6,
+            "fixed_main_limit": 3 if checkpoint_only else 6,
+            "checkpoint_only": checkpoint_only,
             "diagnostic_managed_wrapper": DIAGNOSTIC_MANAGED_WRAPPER,
         },
         None,
     )
     deadline = time.monotonic() + 45
-    with wire.fixture(str(target.path)) as provider:
+    with wire.fixture(str(target.path), checkpoint_only=checkpoint_only) as provider:
         environment["GOOGLE_GEMINI_BASE_URL"] = f"http://127.0.0.1:{provider.server_port}"
         caller = {**environment, "HOME": str(root / "caller")}
         try:
@@ -400,7 +401,7 @@ def main(root, binary):
             assert "Git Harness" in call(cwd, caller, ["prime"]).stdout
             actor = Actor(root, binary, environment, cwd)
             report["stage"] = "seed-primary"
-            sent = enabled = False
+            sent, enabled = checkpoint_only, False
             watch = timer = None
             watch_stop_floor = timer_stop_floor = None
             while time.monotonic() < deadline:
@@ -409,7 +410,9 @@ def main(root, binary):
                 if not actor.submission.get("submitted"):
                     if not frame:
                         continue
-                    seed_step(actor.view, frame, wire.SEED, actor.submission)
+                    seed_step(
+                        actor.view, frame, wire.IDLE if enabled else wire.SEED, actor.submission
+                    )
                     continue
                 session, state = actor.current()
                 if state is None:
@@ -445,12 +448,20 @@ def main(root, binary):
                 if state.available is not True or state.status.value != "idle" or not actor.stops():
                     continue
                 if not enabled:
-                    if provider.main != 2 or not actor.replied(wire.SEND_REPLY, session):
+                    if provider.main != (1 if checkpoint_only else 2) or not actor.replied(
+                        wire.REPLY if checkpoint_only else wire.SEND_REPLY, session
+                    ):
                         continue
                     assert not store_for(actor).index_path.exists()
                     report["disabled_history_not_created"] = True
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
-                    assert len(events(actor)) == 4
+                    assert len(events(actor)) == (2 if checkpoint_only else 4)
+                    if checkpoint_only:
+                        provider.allowed = 1
+                        actor.submission = {}
+                        enabled = True
+                        report["stage"] = "nested-checkpoint"
+                        continue
                     provider.allowed = 2
                     response = call(
                         cwd,
@@ -463,12 +474,23 @@ def main(root, binary):
                     continue
                 if watch is None:
                     if (
-                        provider.main != 3
+                        provider.main != (2 if checkpoint_only else 3)
                         or not actor.replied(wire.IDLE_REPLY, session)
-                        or len(events(actor)) != 6
+                        or len(events(actor)) != (4 if checkpoint_only else 6)
                     ):
                         continue
                     report["nested_automatic_checkpoint_before_explicit_sync"] = True
+                    if checkpoint_only:
+                        before = store_for(actor).index_path.read_bytes()
+                        call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                        assert store_for(actor).index_path.read_bytes() == before
+                        report["nested_public_sync_repeat_noop"] = True
+                        report["primary_sid"] = session.session_id
+                        actor.close_normally(deadline)
+                        report["primary_reply_sources"] = actor.reply_sources
+                        report["primary_native_exit"] = 0
+                        actor = None
+                        break
                     report["stage"] = "watcher"
                     provider.allowed = 3
                     call(
@@ -561,7 +583,7 @@ def main(root, binary):
             configure(root, receive, environment)
             sid, prefix = install_history(root, receive, environment)
             assert sid != report["primary_sid"]
-            provider.allowed = 5
+            provider.allowed = 2 if checkpoint_only else 5
             actor = Actor(root, binary, environment, receive, sid)
             report["stage"] = "receiving-checkpoint"
             while time.monotonic() < deadline:
@@ -576,7 +598,7 @@ def main(root, binary):
                     seed_step(actor.view, frame, wire.RECEIVE, actor.submission)
                     continue
                 if (
-                    provider.main == 6
+                    provider.main == (3 if checkpoint_only else 6)
                     and actor.replied(wire.RECEIVE_REPLY, session)
                     and actor.stops()
                     and state.status.value == "idle"
@@ -598,7 +620,7 @@ def main(root, binary):
                     actor = None
                     break
             assert actor is None and report.get("receiving_native_exit") == 0
-            assert provider.main == 6 and not provider.rejected
+            assert provider.main == (3 if checkpoint_only else 6) and not provider.rejected
             report.update(result="passed", stage="complete")
         except Exception as error:
             report.update(
@@ -676,4 +698,10 @@ def main(root, binary):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(Path(sys.argv[1]), Path(sys.argv[2]).resolve()))
+    raise SystemExit(
+        main(
+            Path(sys.argv[1]),
+            Path(sys.argv[2]).resolve(),
+            checkpoint_only="--checkpoint-only" in sys.argv[3:],
+        )
+    )
