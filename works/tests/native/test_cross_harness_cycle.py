@@ -1,0 +1,129 @@
+"""Opt-in one-cycle acceptance against five pinned clients and the installed wheel."""
+
+import hashlib
+import json
+import platform
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+import pytest
+
+from tests.native.antigravity.capsule import current_runtime
+from tests.support.native_isolation import enable_loopback, run_audited_client, verify_isolation
+
+pytestmark = pytest.mark.native
+VERSIONS = {
+    "codex": "0.165.0",
+    "claude": "2.1.295",
+    "opencode": "2.0.23",
+    "pi": "0.80.6",
+    "antigravity": "1.5.20",
+}
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_path):
+    assert (
+        sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
+    ), "private Linux ARM Docker required before any native lookup"
+    manifest_path = request.config.getoption("--native-manifest")
+    assert manifest_path, "explicit combined five-client manifest required"
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["schema_version"] == 1 and set(manifest["clients"]) == set(VERSIONS)
+    source = Path(__file__).resolve().parents[2]
+    for name, version in VERSIONS.items():
+        record = manifest["clients"][name]
+        assert (
+            record["version"] == version and digest(Path(record["executable"])) == record["sha256"]
+        )
+        if name != "antigravity":
+            assert digest(source / f"tests/native/locks/{name}.json") == record["lock_sha256"]
+        else:
+            pin = json.loads((source / "tests/native/antigravity/pin.json").read_text())
+            assert all(record[key] == value for key, value in pin.items())
+            assert digest(source / "tests/native/antigravity/pin.json") == record["pin_sha256"]
+    assert (
+        manifest["clients"]["codex"]["sha256"]
+        == "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+    )
+    assert (
+        manifest["clients"]["claude"]["sha256"]
+        == "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+    )
+    node = Path(manifest["node"]["directory"]) / "bin/node"
+    assert manifest["node"]["version"] == "22.19.0"
+    assert (
+        digest(node)
+        == manifest["node"]["sha256"]
+        == "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+    )
+    before = current_runtime()
+    enable_loopback()
+    isolation = verify_isolation()
+    out = tmp_path / "cycle-evidence"
+    out.mkdir()
+    report = {
+        "scope": "one five-switch Core cycle",
+        "current_runtime": before,
+        "isolation": isolation,
+        "versions": VERSIONS,
+        "result": "incomplete",
+    }
+    with tempfile.TemporaryDirectory(prefix="gh-cycle-", dir="/tmp") as directory:
+        root = Path(directory) / "native"
+        evidence = Path(directory) / "controlled"
+        bootstrap = (
+            "import runpy,sys;sys.path.insert(0,sys.argv[1]);"
+            "sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')"
+        )
+        try:
+            result = run_audited_client(
+                [
+                    sys.executable,
+                    "-I",
+                    "-B",
+                    "-c",
+                    bootstrap,
+                    str(source),
+                    str(source / "tests/native/cycle_controller.py"),
+                    str(root),
+                    str(evidence),
+                    str(manifest_path),
+                ],
+                environment={
+                    "HOME": directory,
+                    "TMPDIR": directory,
+                    "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
+                },
+                cwd=Path(directory),
+                trace=out / "network.trace",
+                strace="/usr/bin/strace",
+                timeout=420,
+            )
+            report["controller_exit"] = result.returncode
+            assert result.returncode == 0
+            state = json.loads((evidence / "controller.json").read_text())
+            assert state["result"] == "passed" and len(state["phases"]) == 6
+            assert state["main"] == [0, 1, 1, 1, 1, 1]
+            assert all(
+                row["foreground_exit"] == 0 and row["known_original_owner_gone"]
+                for row in state["phases"]
+            )
+            assert [row["canonical_events"] for row in state["phases"]] == [2, 4, 6, 8, 10, 12]
+            assert not state["provider_rejections"] and not state.get("forced_cleanup")
+            report["result"] = "passed"
+        finally:
+            if evidence.exists():
+                shutil.copytree(evidence, out / "observations")
+            report["runtime_unchanged"] = current_runtime() == before
+            report["audit_bytes"] = (
+                (out / "network.trace").stat().st_size if (out / "network.trace").exists() else 0
+            )
+            (out / "report.json").write_text(json.dumps(report, indent=2))
+        assert report["runtime_unchanged"]

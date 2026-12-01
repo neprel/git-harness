@@ -23,8 +23,11 @@ instance foreground/background cleanup now pass. That composition exposed a
 confirmed ready/bootstrap-directory race; minimal directory-FD retention fixes
 it without protocol/ownership/durability/timeouts changes. Deterministic red/green
 and134owningPASS6.73s in [findings](../../../../probes/TASK-015/bootstrap-readiness-race.md).
-Full portable run in progress. Original concurrency/cycle component review
-requested; exact finite Native source/mock preflight and cycle still pending.
+Concurrency/cycle component accepted37569391; full3209portablePASS103.14s/89.85%.
+[Native cycle source/mock proposal](../../../../probes/TASK-015/native-cycle-preflight.md)
+and current-runtime entry/controller/provider are prepared;41mock/control checks
+pass, no Native execution. Exact frozen image/wheel/source preparation and original
+Native-source review precede the single actual cycle.
 No Native/model execution under015. Whole-task acceptance remains OPEN.
 
 ## Objective

@@ -1,18 +1,18 @@
 # developer/1 handoff
 
-## CURRENT TASK-015 portable cycle/nested + ready-race fix under review — developer/1
+## CURRENT TASK-015 Native cycle source/mock prep; Native0 — developer/1
 
-Twenty richCore/owningcodec component acceptedb70743ba; ownerrefinementc15c8a65
-current20synthetic+peradapterproof+ONE5switchNativecycle, no20Native universalgate.
-Requested portableOpenCode->Codex->Claude->Pi->Antigravity->OpenCode cycle twice,
-nestedinstances1/2 actualCodex/Antigravity imports +fg/bg cleanup PASS. Found
-readypublication race: parentremovesbootstrapdir beforechilddirfsync reopen.
-Minimal atomic_json holdsdirFD BEFOREreplace, samefsync/Windowssemantics/guards/
-protocol/timeouts. Deterministicexistingworkerprogram injection red/green and
-134owningPASS6.73s; bootstrap-readiness-race.md/logs. Originalcomponentreview
-requested/fullportable running. Next: exactONE nativecycle source/mock/preflight,
-actualcycle, finalpackage/full015review. Native0/model0 under015/no newthreads/
-agents; LICENSE untouched,018 open.
+20richroutes acceptedb70743ba; portable2cycles/nestedfg-bg andatomicdirFD racefix
+accepted37569391. Full3209PASS103.14s/89.85%/455da7b4. Ownerrefinementc15 current:
+20synthetic+acceptedadapterNativeproof+ONE5switchCoreNativecycle. Newcurrenttest
+cycle source/profiles/provider/strictoracle prepared;41controlsPASS/Native0.
+native-cycle-preflight.md describes6TUIviews(initialCodexfixture-loaded0Main+
+5receivers),5fixedMain/4knownaux/1GeminiGET; canonical2->12; no newowner/discovery
+prompt/source-modelcopy. ReuseprivateLinuxARM456base/installedwheel/Node22.19/
+existingprovisioner (npmignore-scripts), audit/isolation/PTY. cycle_driver build
+isdata-only; NO execute untilexactfrozenoriginal source/mock review. Nextfreeze
+inputs/buildcurrentwheel+image, originalreview, oneactualcase; no20Nativepairgate/
+newframework, product/hooktimeouts unchanged. LICENSE untouched/018 remainsopen.
 
 ## CURRENT TASK-026 submitted for original whole-task review — developer/1
 

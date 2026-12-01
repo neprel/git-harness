@@ -1,0 +1,430 @@
+"""One installed-Core native cycle; launched only inside the audited container."""
+
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import git_harness
+from git_harness.defaults import Environment
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import Activity, ProbeRequest, ProbeResult, ReadHistoryRequest
+from git_harness.history import (
+    EventKind,
+    HistoryStore,
+    SourceIdentity,
+    event_record,
+)
+from git_harness.session import (
+    Target,
+    native_session,
+    process_alive,
+    read_registration,
+    registered_owner,
+)
+from tests.native.antigravity.oracle import consent as gemini_consent
+from tests.native.antigravity.oracle import input_equals
+from tests.native.claude.channel_controller import View
+from tests.native.cycle_profiles import prepare, seed_source
+from tests.native.cycle_protocol import ORDER, REPLIES, USERS
+from tests.native.cycle_provider import provider
+
+
+def pairs(phase):
+    return [
+        (role, body)
+        for index in range(phase + 1)
+        for role, body in (("user", USERS[index]), ("assistant", REPLIES[index]))
+    ]
+
+
+def neutral(events):
+    assert all(event.kind == EventKind.MESSAGE for event in events), "unexpected cycle event kind"
+    return [(event.role, event.content.text) for event in events]
+
+
+def claude_consent(frame, actions, cwd):
+    """The accepted pinned consent choices; unknown screens receive no key."""
+    compact = "".join(frame.split())
+    if "Choosethetextstyle" in compact and "theme" not in actions:
+        return "theme", b"\r"
+    if "DoyouwanttousethisAPIkey?" in compact and "key" not in actions:
+        if "key-select" not in actions and any(v in compact for v in ("❯No", "❯2.No")):
+            return "key-select", b"\x1b[A"
+        if "key-select" in actions and any(v in compact for v in ("❯Yes", "❯1.Yes")):
+            return "key", b"\r"
+    if "Securitynotes:" in compact and "security" not in actions:
+        return "security", b"\r"
+    if "Accessingworkspace:" in compact and "Yes,Itrustthisfolder" in compact:
+        assert str(cwd) in frame
+        if "trust-select" not in actions and any(v in compact for v in ("❯No", "❯2.No")):
+            return "trust-select", b"\x1b[A"
+        if "trust" not in actions and any(
+            v in compact for v in ("❯Yes,Itrustthisfolder", "❯1.Yes,Itrustthisfolder")
+        ):
+            return "trust", b"\r"
+    if "NewMCPserverfoundinthisproject:" in compact and "git-harness" in compact:
+        if "mcp-select" not in actions and "❯ContinuewithoutusingthisMCPserver" in compact:
+            return "mcp-select", b"\x1b[A\x1b[A"
+        if "mcp-select" in actions and "mcp" not in actions and "❯UsethisMCPserver" in compact:
+            return "mcp", b"\r"
+    if (
+        "WARNING:Loadingdevelopmentchannels" in compact
+        and "dev" not in actions
+        and "1.Iamusingthisforlocaldevelopment" in compact
+        and "2.Exit" in compact
+    ):
+        return "dev", b"1"
+    return None
+
+
+class Cycle:
+    def __init__(self, root, out, manifest, server):
+        self.out, self.server = out, server
+        self.workspace = prepare(root, manifest, server.url)
+        self.env, self.cwd = self.workspace.environment, self.workspace.work
+        os.environ.clear()
+        os.environ.update(self.env)
+        os.chdir(self.cwd)
+        self.target = Target(self.cwd / ".sessions/cycle.json", self.cwd)
+        self.store = HistoryStore(self.target, Environment.from_environ(self.env))
+        self.view = None
+        self.deadline = time.monotonic() + 390
+        self.report = {"scope": "one five-switch Core cycle; no native pair matrix", "phases": []}
+        self.responses = set()
+
+    def cli(self, *args, timeout=15):
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-m", "git_harness", *args],
+            cwd=self.cwd,
+            env=self.env,
+            capture_output=True,
+            timeout=timeout,
+        )
+        self.report["last_cli"] = {
+            "command": args[0],
+            "exit": result.returncode,
+            "stderr_sha256": hashlib.sha256(result.stderr).hexdigest(),
+        }
+        assert result.returncode == 0, "public CLI failed: " + args[0]
+        return result
+
+    def frame(self, name, actions, seen):
+        self.view.pump()
+        for query, response in (
+            (b"\x1b[?2026$p", b"\x1b[?2026;0$y"),
+            (b"\x1b[?2027$p", b"\x1b[?2027;0$y"),
+            (b"\x1b[?u", b"\x1b[?0u"),
+        ):
+            if query in self.view.output and query not in self.responses:
+                self.view.write(response)
+                self.responses.add(query)
+        frame = self.view.screen()
+        choice = None
+        if name == "claude":
+            choice = claude_consent(frame, actions, self.cwd)
+        elif name == "antigravity":
+            choice = gemini_consent(frame, actions, self.cwd)
+        elif name == "pi" and "Trust project folder?" in frame:
+            assert str(self.cwd) in frame
+            if "trust-select" not in actions:
+                choice = "trust-select", b"\x1b[B\x1b[B"
+            elif "trust" not in actions and "→ Trust (this session only)" in frame:
+                choice = "trust", b"\r"
+        elif name == "codex" and "Trust all and continue" in frame:
+            now = time.monotonic()
+            seen.setdefault("trust", now)
+            if "trust-select" not in actions and now - seen["trust"] > 0.2:
+                choice = "trust-select", b"2"
+                seen["selection"] = now
+            elif (
+                "trust-select" in actions
+                and "trust" not in actions
+                and now - seen["selection"] > 0.2
+            ):
+                choice = "trust", b"\r"
+        if choice:
+            label, data = choice
+            assert self.view.renderer.capture() == frame, "consent frame changed"
+            self.view.write(data)
+            actions.append(label)
+            return ""
+        blocked = (
+            (name == "codex" and "Trust all and continue" in frame)
+            or (name == "pi" and "Trust project folder?" in frame)
+            or (
+                name == "claude"
+                and any(
+                    label in "".join(frame.split())
+                    for label in (
+                        "Choosethetextstyle",
+                        "DoyouwanttousethisAPIkey?",
+                        "Securitynotes:",
+                        "Accessingworkspace:",
+                        "NewMCPserverfoundinthisproject:",
+                        "WARNING:Loadingdevelopmentchannels",
+                    )
+                )
+            )
+            or (
+                name == "antigravity"
+                and any(
+                    label in frame
+                    for label in (
+                        "Terms of Service & Data Use",
+                        "Choose your color scheme",
+                    )
+                )
+            )
+        )
+        return "" if blocked else frame
+
+    def wait(self, name, actions, seen, predicate, until):
+        while time.monotonic() < min(until, self.deadline):
+            assert not self.server.rejections, "fixed provider refused a request"
+            frame = self.frame(name, actions, seen)
+            value = predicate(frame)
+            if value:
+                return value
+            assert self.view.status is None, "Core/native exited before required evidence"
+        raise TimeoutError("finite cycle observation expired")
+
+    def current(self, name):
+        try:
+            data = read_registration(self.target)
+            if data["harness"] != name:
+                return None
+            owner, live = registered_owner(self.target, data)
+            if owner is None or live is not True:
+                return None
+            native = native_session(self.target, data, owner)
+            state = HARNESSES[name].probe(
+                ProbeRequest(native, 3, registration_path=self.target.path)
+            )
+            if isinstance(state, ProbeResult):
+                self.report["last_probe"] = {
+                    "harness": name,
+                    "available": state.available,
+                    "activity": state.status.value,
+                }
+            if (
+                isinstance(state, ProbeResult)
+                and state.available is True
+                and state.status == Activity.IDLE
+            ):
+                return native
+        except (OSError, ValueError, KeyError, GitHarnessError) as error:
+            self.report["last_current_error"] = type(error).__name__
+        return None
+
+    def enter(self, name, actions, seen, value, until, *, paste=True):
+        if name == "antigravity":
+            self.wait(name, actions, seen, lambda frame: input_equals(self.view, frame, ""), until)
+        raw = b"\x1b[200~" + value.encode() + b"\x1b[201~" if paste else value.encode()
+        self.view.write(raw)
+        self.wait(
+            name, actions, seen, lambda frame: value in frame, min(until, time.monotonic() + 5)
+        )
+        self.view.write(b"\r")
+
+    def completed(self, native, phase):
+        try:
+            state = HARNESSES[native.harness].probe(
+                ProbeRequest(native, 3, registration_path=self.target.path)
+            )
+            if state.available is not True or state.status != Activity.IDLE:
+                return None
+            value = HARNESSES[native.harness].read_history(ReadHistoryRequest(native, 3))
+            return value if neutral(value.events) == pairs(phase) else None
+        except (OSError, ValueError, GitHarnessError) as error:
+            self.report["last_read_error"] = type(error).__name__
+            return None
+
+    def close_normally(self, name, actions, seen, until):
+        if name == "antigravity":
+            self.wait(name, actions, seen, lambda frame: input_equals(self.view, frame, ""), until)
+            self.view.write(b"\x04")
+            self.wait(
+                name, actions, seen, lambda frame: "press ctrl+d again to exit" in frame, until
+            )
+            self.view.write(b"\x04")
+        else:
+            command = "/quit" if name in {"codex", "pi"} else "/exit"
+            self.enter(name, actions, seen, command, until, paste=False)
+        while self.view.status is None and time.monotonic() < min(until, self.deadline):
+            self.view.pump()
+        assert self.view.status == 0, "normal foreground/native exit missing"
+        assert not self.view.close(), "normal close required forced cleanup"
+        self.view = None
+        if name == "opencode":
+            # The accepted managed service can outlive its TUI. Stop only this
+            # private selected service, then use verified cold history next.
+            result = subprocess.run(
+                [str(self.workspace.bin / "opencode"), "service", "stop"],
+                cwd=self.cwd,
+                env=self.env,
+                capture_output=True,
+                timeout=15,
+            )
+            assert result.returncode == 0
+
+    def run(self):
+        first_sid = seed_source(self.target, self.env)
+        assert not self.server.requests, "source fixture setup made a model request"
+        for phase, name in enumerate(ORDER):
+            before = self.store.snapshot()
+            assert neutral(before.events) == pairs(max(0, phase - 1))
+            row = {
+                "phase": phase,
+                "harness": name,
+                "stage": "starting",
+                "before_events": len(before.events),
+            }
+            self.report["phases"].append(row)
+            until = min(self.deadline, time.monotonic() + 55)
+            actions, seen, self.responses = [], {}, set()
+            self.view = View(
+                [
+                    sys.executable,
+                    "-I",
+                    "-B",
+                    "-m",
+                    "git_harness",
+                    "run",
+                    "--target",
+                    str(self.target.path),
+                    "--harness",
+                    name,
+                ],
+                self.env,
+                self.cwd,
+            )
+            native = self.wait(
+                name,
+                actions,
+                seen,
+                lambda frame, name=name: self.current(name) if frame else None,
+                until,
+            )
+            row.update(
+                sid=native.session_id,
+                native_pid=native.owner.process.pid,
+                native_birth=native.owner.process.created_at,
+                stage="registered",
+            )
+            if phase == 0:
+                assert native.session_id == first_sid
+            mapping = self.store.snapshot().sessions[SourceIdentity(name, native.session_id).key]
+            assert mapping.boundary == self.store.snapshot().boundary, (
+                "Core candidate is not current"
+            )
+            assert mapping.boundary.event_count == len(before.events)
+            assert mapping.boundary.last_event_id == before.events[-1].event_id
+            self.server.state.begin(phase, native.session_id)
+            if phase:
+                self.enter(name, actions, seen, USERS[phase], until)
+            readback = self.wait(
+                name,
+                actions,
+                seen,
+                lambda frame, native=native, phase=phase: self.completed(native, phase),
+                until,
+            )
+            self.cli("sync", "--target", str(self.target.path), "--json")
+            after = self.store.snapshot()
+            assert after.events[: len(before.events)] == before.events
+            assert neutral(after.events) == pairs(phase) and len(
+                {v.event_id for v in after.events}
+            ) == len(after.events)
+            index = self.store.index_path.read_bytes()
+            self.cli("sync", "--target", str(self.target.path), "--json")
+            assert self.store.index_path.read_bytes() == index
+            # Export only verified controlled neutral content, never profiles,
+            # credentials, raw provider bodies, Native logs or private argv.
+            (self.out / f"canonical-{phase}.json").write_text(
+                json.dumps([event_record(v) for v in after.events], ensure_ascii=False)
+            )
+            (self.out / f"native-{phase}.json").write_text(
+                json.dumps([event_record(v) for v in readback.events], ensure_ascii=False)
+            )
+            row.update(
+                canonical_events=len(after.events),
+                native_events=len(readback.events),
+                prefix_preserved=True,
+                repeat_noop=True,
+                consent_actions=actions,
+                stage="checkpointed",
+            )
+            self.close_normally(name, actions, seen, until)
+            row["foreground_exit"] = 0
+            row["known_original_owner_gone"] = process_alive(native.owner.process) is False
+            assert row["known_original_owner_gone"], "original Native owner did not end"
+            row["stage"] = "closed"
+        assert self.server.state.main == [0, 1, 1, 1, 1, 1]
+        assert len(self.store.snapshot().events) == 12
+        assert self.report["phases"][-1]["sid"] != first_sid
+        self.server.assert_clean()
+        self.report.update(
+            result="passed",
+            main=self.server.state.main,
+            aux=self.server.state.aux,
+            provider_facts=self.server.state.facts,
+            model_discovery=self.server.discoveries,
+        )
+
+
+def main():
+    assert (
+        sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
+    )
+    assert "site-packages" in Path(git_harness.__file__).parts
+    root, out, manifest_path = map(Path, sys.argv[1:])
+    out.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(manifest_path.read_text())
+    case = None
+    with provider() as server:
+        try:
+            case = Cycle(root, out, manifest, server)
+            case.run()
+        except Exception as error:
+            if case is None:
+                raise
+            site = error.__traceback__
+            while site.tb_next is not None:
+                site = site.tb_next
+            case.report.update(
+                result="failed",
+                error_type=type(error).__name__,
+                error_site=[site.tb_frame.f_code.co_name, site.tb_lineno],
+            )
+            raise
+        finally:
+            if case is not None:
+                if case.view is not None:
+                    case.report["forced_cleanup"] = case.view.close()
+                case.report.update(
+                    main=server.state.main,
+                    aux=server.state.aux,
+                    provider_facts=server.state.facts,
+                    provider_rejections=server.rejections,
+                    model_discovery=server.discoveries,
+                )
+                case.report["provider_json_facts"] = [
+                    {
+                        "endpoint": path,
+                        "normalized_body_sha256": hashlib.sha256(
+                            json.dumps(body, sort_keys=True, ensure_ascii=False).encode()
+                        ).hexdigest(),
+                    }
+                    for path, body in server.requests
+                ]
+                (out / "controller.json").write_text(json.dumps(case.report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
