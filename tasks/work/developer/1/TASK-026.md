@@ -12,6 +12,14 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual dialog recognized; private immediate registration assertion removed — developer/1
+
+[Findings](../../../../probes/TASK-026/approval-registration-race-findings.md):2b28/4065 genuineNative67/Main1/commanddialog recognized; descriptor
+notyetpresent atfirstobservation causedprivateassertion beforeAPI/key. Full154121
+audit/exportremove0/absence4.91s/forcedcleanup preserved. Waitunderexisting45s for
+actualdescriptor/currentowner only, addexpectedview facts; no manufacturedregistration.
+12controlsPASS1.20s; fresh preparation next, product unchanged/approval disposition pending.
+
 ## CURRENT actual Native permission dialog observed; exact cancel oracle corrected — developer/1
 
 [Findings](../../../../probes/TASK-026/approval-command-dialog-findings.md):6d28/be51 actualNative66/Main1 showsRequestingpermissionfor exact

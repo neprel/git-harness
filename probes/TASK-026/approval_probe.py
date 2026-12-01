@@ -44,7 +44,7 @@ def controller():
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.base import ConfigureRequest, ProbeRequest
     from git_harness.invocation import installed_invocation
-    from git_harness.session import Target, native_session, read_registration
+    from git_harness.session import Target, native_session, read_registration, registered_owner
 
     resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024 * 1024, 2 * 1024 * 1024))
     assert not ROOT.exists()
@@ -175,9 +175,32 @@ def controller():
                     }
                 if found and not report.get("permission_checked"):
                     report["stage"] = "actual_permission"
-                    assert provider.main == 1 and target.path.exists()
+                    assert provider.main == 1
+                    if not target.path.exists():
+                        # First visible dialog can precede the independent
+                        # status callback publishing registration. No API input
+                        # until the actual current descriptor/owner is available.
+                        report["stage"] = "permission_waiting_registration"
+                        report["registration_pending"] = True
+                        from git_harness.harnesses.antigravity import runtime
+                        from git_harness.processes import ProcessIdentity
+
+                        path = runtime._view_path(target, ProcessIdentity(view.pid, view.birth))
+                        if path.is_file():
+                            observed = json.loads(path.read_text())
+                            report["pending_view"] = {
+                                "native_id_present": bool(observed.get("native_id")),
+                                "state": observed.get("state")
+                                if observed.get("state")
+                                in {"idle", "working", "tool_use", "reviewing"}
+                                else "other",
+                                "target_matches": observed.get("target") == str(target.path),
+                            }
+                        continue
                     data = read_registration(target)
-                    current = native_session(target, data)
+                    owner, alive = registered_owner(target, data)
+                    assert alive is True and owner is not None, "current owner unverified"
+                    current = native_session(target, data, owner)
                     assert (
                         current.owner.process.pid == view.pid
                         and current.owner.process.created_at == view.birth
