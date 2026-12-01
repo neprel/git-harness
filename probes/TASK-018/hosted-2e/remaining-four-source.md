@@ -40,3 +40,15 @@ test-onlydelta; no currentfullsuite claim/rebuild. Product111/wheel237d unchange
 Prepare source-onlyoffline image from verifiedf49; Native0 provenance/preflight
 before execution. D1driver unchanged except selectors/count/client/outputnames.
 Finalgenuinehosted/defaultMac/manualbuildonly/whole018 stillOPEN.
+
+## Exact offline image verification — developer/1
+
+Source134afb2f matches391tracked worksfiles in image
+sha256:f2667421cacb4eddb3115bcda3b7253be7edb9931d20e688540735e0364eaafd.
+111installedruntime/currentwheel237d/fivepins/Node/Piaddon/ARM verified with
+retained review_fixture_image.py adapted onlyrevision/image/output/exactowned
+absencecheck (globalsharedinventory is not an owned-resource assertion).
+remaining-four-provenance.json/image.json/build.log retain result. Exact4nodes
+collectonly0.06s; exactdriverinnerprogram compiles, owncontainers removed and
+absenceverified, Native0. Ruffformat299PASS. Current image retainslocaluv0.9
+diagnostic qualification, notCI0.13 or finalhostedpass.

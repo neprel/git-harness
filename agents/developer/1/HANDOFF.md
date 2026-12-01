@@ -1,3 +1,21 @@
+# CURRENT TASK018 remaining4 source134afb2f/imagef266 preflight pending
+
+Actualpriorac3/9d845nodepass:CodexPASS, other4FAIL,0skip/all4export-rm0/absenceTRUE.
+Seven distinctpositive nodes/globalcycle preserved/excluded. Evidence89f82f60,
+review6a1f55b9. Nextsource134afb2f Pi waits actualnative reloadcompletion after
+currentoffset beforequit, same125s; other3 observationsonly Claudecomposer/probe
+stages, Channelsexacthook/workersignalshape, AgynativeSQLite type/status/fixed
+WATCH_REPLY marker vsprojection7.80controlsPASS3.75s/Ruff299. Selectorhypothesis
+refutedPython-only; processalreadyrecords kill,no selectorchange.
+
+Offline source-only imagef2667421cacb4eddb3115bcda3b7253be7edb9931d20e688540735e0364eaafd
+verified391works/111runtime/wheel237d/fivepins/Node/Piaddon/ARM,4collectonly/inner
+programcompile/Native0. Originalsource/imageassessmentrequested; no newNative
+yet. run_remaining_four.py fixed4nodes3containers360/180/90, no retry or7positive
+replay; finalgenuinehosted/manualbuildonly stillrequired,018OPEN/016waits.
+PreserveownerAGENTS/LICENSE/peerfiles, commit--onlyexactownedpaths. No agents/
+threads/tags/publish/accounts/pushuntiloriginalassessment/finitecoordination.
+
 # CURRENT TASK-018 final fixture source/image ready; original alignment pending
 
 Source ac3d7782 restores original nonidle no-Stop-read short circuit after b50
