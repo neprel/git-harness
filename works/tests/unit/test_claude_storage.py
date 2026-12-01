@@ -259,3 +259,25 @@ def test_invalid_sidecar_directory_is_refused_before_native_publication(tmp_path
     with pytest.raises(HistoryConflict):
         storage.materialize(source)
     assert not (home / "projects").exists()
+
+
+@pytest.mark.parametrize("text,image_count", [("text 世界", 1), ("", 2), ("text 世界", 2)])
+def test_mixed_message_block_transformation_reports_exact_extra_events(tmp_path, text, image_count):
+    from git_harness.history import Image
+
+    source = request(tmp_path)
+    images = tuple(Image("image/png", "aW1hZ2UgYnl0ZXM=") for _ in range(image_count))
+    event = replace(source.events[0], content=MessageContent(text, images))
+    source = replace(source, events=(event,), projection=ProjectionBoundary(1, 1, event.event_id))
+    materialized = storage.materialize(source)
+    result = storage.read(ReadHistoryRequest(materialized.session, 10), source.environment)
+    expected = ([MessageContent(text)] if text else []) + [
+        MessageContent("", (image,)) for image in images
+    ]
+    assert [event.content for event in result.events] == expected
+    assert all(event.role == Role.USER for event in result.events)
+    assert len({event.event_id for event in result.events}) == len(expected)
+    assert result.projection == source.projection
+    assert {loss.reason: loss.count for loss in materialized.losses} == {
+        "claude.split_message_blocks": len(expected) - 1
+    }

@@ -518,6 +518,8 @@ def serialize(
     for event in events:
         counts["opencode.added_timestamp"] += event.timestamp is None
         stamps.append(stamp(event.timestamp) if event.timestamp is not None else fallback_ms)
+        if event.timestamp is not None and _clock(stamps[-1]) != event.timestamp:
+            counts["opencode.timestamp_format_normalized"] += 1
     calls, results = {}, {}
 
     def scope(event):
@@ -592,6 +594,9 @@ def serialize(
             counts["opencode.normalized_tool_role"] += result_event.role != Role.TOOL
             output = result_event.content
             counts["opencode.renamed_tool_identity"] += 2 * (names[key] != content.call_id)
+            # Export qualifies native tool IDs by the new session/message/block.
+            # This also transforms IDs when the physical tool ID was preserved.
+            counts["opencode.qualified_tool_identity"] += 2
             counts["opencode.inline_tool_result_reordered"] += results[key] != index + 1
             blocks = [{"type": "text", "text": output.text}] + [
                 {

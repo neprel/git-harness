@@ -638,6 +638,9 @@ def serialize(events, native_id: str, cwd: Path, *, timestamp=None, model="unkno
                 blocks.append({"type": "text", "text": content.text})
             if role == Role.USER:
                 blocks.extend(image(value) for value in content.images)
+                # Native text/image blocks decode as separate portable events.
+                # Account for the boundary change even when every byte survives.
+                losses["claude.split_message_blocks"] += max(0, len(blocks) - 1)
             else:
                 losses["claude.assistant_images"] += len(content.images)
         elif event.kind == EventKind.TOOL_CALL:

@@ -1,10 +1,14 @@
 # TASK-015 finite integration plan
 
-Status: planning only. TASK-026 acceptedb358a54b; all eight task dependencies
-are in done/. Owner/manager native-route scope decision is pending. This document
-does not authorize route execution, new Native processes or model requests.
-Current approved TASK-015 and FEATURE-005 R6 / FEATURE-011 R1,R7 require twenty
-ordered routes. Retain that baseline until the owner explicitly changes it.
+Status: current owner-approved refinementc15c8a65. TASK-026 acceptedb358a54b.
+Required: twenty synthetic actual-Core/owning-codec routes, reuse of valid accepted
+per-adapter Native import/export/context-new-turn evidence, and ONE actual-Core
+five-switch Native cycle. A targeted Native pair is added only for a concrete
+unresolved issue. No twenty-native-pair universal gate. All other history, fault,
+nested, queue, cleanup, mock isolation and hosted requirements remain.
+Manager authorizes synthetic implementation now; Native execution awaits its
+concrete finite source/mock preflight, not another owner scope approval. The old
+twenty-Native baseline proposal is preserved in Git ate0a8add4, not current scope.
 
 ## Inventory and reuse
 
@@ -67,28 +71,31 @@ instance targets with distinct target files and histories; verify switching or
 stopping one cannot mutate the other's registration, prefix or workers. Preserve
 existing fake-harness extension/source-layout checks in test_interfaces.py.
 
-## Native baseline proposal (pending owner/manager scope and exact preflight)
+## Approved Native cycle (concrete executable preflight still pending)
 
-If the current twenty-route requirement remains, use five receiving groups of
-four source fixtures: twenty ordered cases, one real receiving completed turn
-per case, using the current installed package and accepted pin/mode. Provision
-only the owning receiver for each case; source native-format fixtures and actual
-source-reader exports avoid manufacturing twenty extra source discovery turns.
-Each native case must use an actual Core-created import/candidate and exact-ID
-resume, prove the receiver's real fixed-provider request contains the expected
-ordered imported context, complete one controlled reply, re-read real destination
-history, checkpoint through Core, compare exact suffix/provenance/losses and
-repeat sync with no candidate rewrite. A transcript existing or imported bytes
-alone is not native loading. Reuse verified per-adapter projection/serializer
-loss rules, especially omitted Antigravity assistant image context.
+Use Codex->Claude->OpenCode->Pi->Antigravity->Codex: five actual Core switches.
+Each destination receives the preceding current source through public sync/run
+and actual native read/write, loads the expected accumulated portable context in
+its real fixed-provider request, completes one controlled new turn, checkpoints
+its actual native suffix, and exits normally before the next switch. The last
+Codex must contain the initial prefix plus all intervening completed turns with
+no duplicate canonical events. Model request admission alone is not completion.
 
-Reuse exact accepted request allowlists and necessary auxiliary/title exchanges;
-freeze their numeric request ceilings, artifact hashes, source hashes, wheel
-bytes, timeouts and cleanup ceilings in the concrete source preflight before any
-launch. Do not guess native timing/protocol or create an open-ended runner.
-Native repeated-cycle scope, if any beyond these twenty receiver turns, is part
-of the pending owner decision; do not add paid calls or an extra native cycle by
-inference. Portable repeated-cycle verification above remains planned.
+Reuse accepted per-adapter Native import/export/new-turn evidence with its exact
+platform/mode/loss qualifications. Additional direct Native pairs are justified
+only by an observed unresolved route issue; do not replay twenty pairs or add a
+second Native cycle. The separate portable repeated cycle still checks repeated
+Core/codec composition. Synthetic fakes are not relabeled Native evidence.
+
+Use current installed package, existing five controllers/mock provider recipes,
+locks and audited private Docker foundation. Prepare exact cycle source,
+artifact/image/wheel/source hashes, fixed request allowlists and numeric quotas
+(including necessary known auxiliary/title exchanges), runtime/cleanup ceilings
+and original-reviewer source/mock preflight before any launch. Do not guess native
+protocol or timing, use stale product snapshots, create an open-ended runner or
+add a framework. Failures preserve partial histories and do not trigger an
+unchanged automatic retry. Reuse existing per-adapter explicit losses, especially
+Antigravity assistant-image model-context omission; no lossless-migration claim.
 
 Pins: Linux ARM64 Codex0.165.0, Claude2.1.295, OpenCode2.0.23, Pi0.80.6 and
 Antigravity1.5.20; use checked-in locks/pin and accepted recipes, not host lookups.
@@ -100,11 +107,11 @@ export/remove/absence evidence; an unexplained failure is not an automatic retry
 
 ## Review and completion
 
-1. Original reviewer/manager assess this plan and reconcile pending owner scope.
+1. Original reviewer/manager assess this concrete plan against approved refinement.
 2. Within the authorized scope, implement only missing portable composition and
    current-runtime route registration/helpers; test fakes/source before Native.
 3. Present concrete receiver request/source/package/preflight evidence before
-   asking for the already-required exact Native execution authorization. This
+   the already-required exact Native execution scope review. This
    plan is not that executable preflight and adds no extra approval requirement.
 4. Record each actual route truthfully in the existing acceptance manifest and
    reusable opt-in entry points. Keep source/fake, Native and hosted results

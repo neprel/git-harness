@@ -397,3 +397,57 @@ def test_nested_invalid_tags_raise_history_conflict(data, field, value):
         data["messages"][1]["content"][0]["type"] = value
     with pytest.raises(HistoryConflict):
         read(data)
+
+
+@pytest.mark.parametrize(
+    "stamp", ["2026-12-01T00:00:00Z", "2026-12-01T00:00:00+00:00", "2026-12-01T00:00:00.000Z"]
+)
+def test_timestamp_representation_change_is_reported_even_without_precision_loss(stamp):
+    from datetime import datetime
+
+    event = PortableEvent(
+        "one",
+        Provenance("fixture", "source", 0),
+        EventKind.MESSAGE,
+        MessageContent("same 世界"),
+        Role.USER,
+        stamp,
+    )
+    body, losses = serialize((event,), TARGET, CWD)
+    after = decode(body, TARGET, CWD, native_version=VERSION).events
+    assert len(after) == 1 and after[0].content == event.content and after[0].role == event.role
+    assert datetime.fromisoformat(after[0].timestamp) == datetime.fromisoformat(stamp)
+    assert {loss.reason: loss.count for loss in losses} == (
+        {"opencode.timestamp_format_normalized": 1} if stamp != after[0].timestamp else {}
+    )
+
+
+def test_preserved_physical_tool_id_still_reports_native_qualification():
+    from git_harness.history import ToolCallContent, ToolResultContent
+
+    events = (
+        PortableEvent(
+            "call",
+            Provenance("fixture", "source", 0),
+            EventKind.TOOL_CALL,
+            ToolCallContent("physical-id", "inspect", {"path": "世界"}),
+            Role.ASSISTANT,
+            "2026-12-01T00:00:00.000Z",
+        ),
+        PortableEvent(
+            "result",
+            Provenance("fixture", "source", 1),
+            EventKind.TOOL_RESULT,
+            ToolResultContent("physical-id", "result 世界"),
+            Role.TOOL,
+            "2026-12-01T00:00:00.000Z",
+        ),
+    )
+    body, losses = serialize(events, TARGET, CWD)
+    after = decode(body, TARGET, CWD, native_version=VERSION).events
+    assert len(after) == 2 and [event.kind for event in after] == [event.kind for event in events]
+    assert after[0].content.arguments == events[0].content.arguments
+    assert after[0].content.name == events[0].content.name
+    assert after[1].content.text == events[1].content.text
+    assert after[0].content.call_id == after[1].content.call_id != "physical-id"
+    assert {loss.reason: loss.count for loss in losses} == {"opencode.qualified_tool_identity": 2}

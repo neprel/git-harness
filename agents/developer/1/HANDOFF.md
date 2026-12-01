@@ -1,15 +1,16 @@
 # developer/1 handoff
 
-## CURRENT TASK-015 finite plan only; TASK-026 accepted — developer/1
+## CURRENT TASK-015 twenty rich synthetic routes + accounting corrections — developer/1
 
-Whole026 acceptedb358a54b/tasks/done/developer/TASK-026.md; no remaining correction.
-015 dependencies satisfied; current assignment authorizes planning after026 but
-NO route/native execution. probes/TASK-015/execution-plan.md records current20
-route baseline, real-codec portable stage/repeatedcycle/nested cleanup, proposed
-20Native receivers pending owner scope/exact original preflight. No015 product/
-route/test/native/model execution. Pending owner native-reduction question is
-manager-owned; no inferred scope change/newgates. Portabletmux priorfinding fixed
-50e25534 under018. Await manager/reviewer plan direction;018 remains open.
+Owner refinementc15c8a65 APPROVED:20synthetic actualCore/owningcodecs +accepted
+peradapterNativeproof +ONE Codex->Claude->OpenCode->Pi->Antigravity->Codex Native
+cycle. execution-plan.md current; old20Nativebaseline Git-only.20richroutes and
+owningregressions188PASS2.07s; codec-route-findings.md details source/mock boundaries
+and Claude split_message_blocks/OpenCode timestamp_format_normalized +qualified
+ToolID counters. Metadata only; payload/runtime/common guards unchanged. Original
+componentreview requested. Remaining: portable repeatedcycle/nestedcleanup, exact
+Nativecycle source/mock preflight/execution, finalchecks/whole015review. Native0/
+model0 under015; no newthreads/agents; rootLICENSE preserved.018 remains open.
 
 ## CURRENT TASK-026 submitted for original whole-task review — developer/1
 

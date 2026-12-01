@@ -12,16 +12,21 @@ depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-0
 
 # Integrate lifecycle and cross-harness history
 
-## Current planning checkpoint — developer/1
+## Current implementation checkpoint — developer/1
 
-TASK-026 acceptedb358a54b; dependencies satisfied. Read-only five-adapter coverage
-inventory refreshed. [Finite execution plan](../../../../probes/TASK-015/execution-plan.md)
-proposes twenty real-codec portable routes/repeated cycle/nested cleanup and the
-current twenty Native receiving-route baseline, subject to pending owner scope
-and original source/mock preflight. No route cases, test cohort, product changes
-or Native/model execution started. Prior portable tmux finding corrected50e25534
-under TASK-018; preserve its historical evidence. Native scope is not inferred
-from026 acceptance. Manager/original reviewer notified for plan assessment.
+TASK-026 acceptedb358a54b; dependencies satisfied. Owner-approved refinement
+c15c8a65 requires20synthetic actual-Core/owning-codec routes + reuse of valid
+per-adapter Native proofs + ONE Core Native cycle Codex->Claude->OpenCode->Pi->
+Antigravity->Codex. [Current plan](../../../../probes/TASK-015/execution-plan.md).
+The previous pending20Nativebaseline is historical (Git e0a8add4), not current.
+Twenty real-Core/owning-codec rich synthetic routes now pass;188affected checks
+PASS2.07s. [Component findings](../../../../probes/TASK-015/codec-route-findings.md)
+record minimal Claude block-split and OpenCode timestamp/native-tool-ID explicit
+transformation counters with independent semantics regressions; common guards
+and native payload/runtime unchanged. No Native/model execution. Repeated cycle,
+nested cleanup and Native cycle remain open; original component review requested. Existing tmux issue fixed
+50e25534 under018. Exact Native source/mock preflight precedes launches; no new
+scope approval or twenty-Native universal gate is introduced.
 
 ## Objective
 

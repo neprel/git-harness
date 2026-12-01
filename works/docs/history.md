@@ -10,6 +10,11 @@ OpenCode imports prefer an already-running verified managed service in the
 requested profile. They create a fresh session through its official API, verify
 the actual native prefix and retain a noncredential origin/prefix/projection
 receipt. Timestamp additions and other transformations are reported as losses.
+OpenCode also reports timestamp format normalization and native qualification of
+tool IDs, including when the physical tool ID is preserved. Claude reports extra
+portable event boundaries when a mixed text/image message becomes separate
+native content blocks. These transformations can preserve content bytes while
+changing portable representation; they are not lossless event round trips.
 A known returned candidate can recover without another write; an unknown import
 outcome stays pending and is not retried. When the known persistent backend and
 its named replacement have positively ended or are absent, actual history commands
