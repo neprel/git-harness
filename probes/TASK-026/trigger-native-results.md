@@ -46,3 +46,35 @@ preserved for independent reviewer. No fullTASK026/capability/hosted/route claim
 shared worker/transport/history/pins/dependencies unchanged, rootLICENSE preserved.
 No-worker directEnd owner decision stays held. Original component review next,
 no unchanged replay requested.
+
+
+## Independent actual trigger composition acceptance — reviewer/1
+
+560af08f acceptednarrowly. All10raw files matchcommittedbytes/SHA values; all625
+inputs match465fedf3 and frozenmanifest equals committedeb370386. Full552679B
+audit/completion/actualcontainerabsence PASS22.712510s, controller/capsule0/static
+acceptancefalse retained. Nineprivatecontrols independentlyPASS1.22s againstexact
+fixture/tests; unchanged521f product/package3f8d reuse previous source/110package
+verification. No sharedworker/transport matrix replay or newproduct tests needed.
+
+ActualdirectNative69/originalPIDbirth/SID/realconfiguredregistration/currentowner
+and initialidleStop precede publicbackgroundwatcher start fromothercallerHOME.
+Real runningrecord/exactPIDbirth/originalagent verified; no startupnotification.
+Only subsequent privatefile creation triggers exactcreatedrelativepath JSON+
+originalUnicode messageONCE inMain2/priorcontext/sameSID/fixedreply/freshidleStop.
+Then exactwatcherUUID publicstop0/stopped1, record+exactprocessgone beforetimer.
+Real8s timer start likewise sends no startupmessage; Main3 exacttimerJSON/UTC/
+originalUnicode ONCE/priorcontext/sameSID/fixedreply/thirdfreshidleStop verified.
+Independent UTCinstant falls afteractualtimerbirth and beforefinalStop; server's
+source-bound lifetime check also applies. No received-request timestamp was
+exported, and none is invented. ExacttimerUUIDstop0/stopped1 and finalpublicstop0
+leave no workerrecords/processes. Source checks stopprocessbirth identity, not
+PIDexistence alone. No directpublicmessage substitutes eitheractualtrigger.
+
+NormalEOF+displayedconfirmation directNativechild0/nonforced verified (not tmux
+clientstatus). ActualproviderMAIN3/reject0/known847Btitle only; no paidinference.
+Source-bound worker/process/currentprobe/readback facts are retainedcontroller
+observations, not independentlyexported fullNativeDB/proc files. No cron/DST/
+secondinterval/alltrigger variants/route/hosted/fullTASK026/capability claim.
+[Independent record](review-trigger-native.json). ReviewerNative0/product-owner-
+peer editsnone; no replay requested.

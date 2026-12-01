@@ -5099,3 +5099,15 @@ no marker. No4 actuallyremovesdialog; postcancelBUSY, attachedclient0nonforced/
 Nativegone NOTNativeexitCODE. Existingreport+review-fallback-native.json record
 scope. No commonmatrix/framework/optionalvariantblockers/replay/allmode/full026/
 cappromotion claim;reviewerNative0/product-ownereditsnone.
+
+
+### Actual watcher/timer Native composition accepted — reviewer/1
+
+560af08f10raw625inputs/exacteb370manifest552679audit/actualabsence22.712510s/
+whole0 verified.9privatecontrolsPASS1.22s/product521 unchanged/package3f8d reused.
+Realpublicbackgroundcreatedwatcher then8stimer/exactJSON-UnicodeONCE/priorcontext/
+sameSID/replies/freshidleStopcounts1->2->3. ExactUUIDstop0/stopped1each/records+
+exactPIDbirthprocessgone before nextphase/finalstopempty. DirectNative0nonforced.
+Existingtrigger-native-results+review-trigger-native.json recordbounds; no direct
+message substitute/commonmatrix/cron-DST/allvariant/route/hosted/full026/capclaim;
+reviewerNative0/no product-owneredits/replay.
