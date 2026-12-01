@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT compatible summary Native continuation complete — developer/1
+
+[Result](../../../../probes/TASK-026/compaction-native-results.md):1850/8d3634e1 currentNative/API0/Main1,
+exactsummary1 before originalUnicode-newlineuser1, Nativecompactedoldmodelprefix.
+Completedturn5/alloriginal3storedNative+canonicalprefixexact/Core3to5/repeatnoop/
+durableboundarynormalization1; normalboth0/nonforced.19raw293762fullauditPASS/
+exportremove0/absence11.08s. Originalreviewnext; all3FAILs preserved. No automatic
+Nativecompaction/rewind/full026/capsclaim. Nextremainingidentity/approval/fallback/
+preview/publiccomposition work; no-workerEndownerdecision held.
+
 ## CURRENT Native summary once observed; whole-part private equality corrected — developer/1
 
 [FAIL/fix](../../../../probes/TASK-026/compaction-message-wrapper-failure-results.md):56e2/c253 receiver/API0,
