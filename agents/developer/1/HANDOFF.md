@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT direct Native fork/clear case prepared — developer/1
+
+Pinned Name/Execute/literals verify /fork=>ForkConversation, /clear=>NewConversation;
+actualIDoutcomes remaincaseobjective. identity-preflight.md/1167a61c/540inputs,
+unchanged9b52b349+c278; LinuxNative0prep/actualfrozenloader/sharedchecker/guards
+PASS/removed. ONEdirectTUI naturalpair MAIN<=1+known847Btitle, exactcommandpaste+
+separateEnter; changedthenemptyview must oldCoreunknown/sendrefusal/descriptor
+unchanged. No workers/End/fallbackclaim.45-60-85 under9b39973a, execute next.
+
 ## CURRENT public foreground normal exit observed — developer/1
 
 [Result](../../../probes/TASK-026/foreground-native-default-results.md): ONEce57d9a4/c54e64e9 unchanged9b52b349+c278 exit0/nonforced.

@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT direct Native fork/clear case prepared — developer/1
+
+Pinned Name/Execute/literals verify /fork=>ForkConversation, /clear=>NewConversation;
+actualIDoutcomes remaincaseobjective. identity-preflight.md/1167a61c/540inputs,
+unchanged9b52b349+c278; LinuxNative0prep/actualfrozenloader/sharedchecker/guards
+PASS/removed. ONEdirectTUI naturalpair MAIN<=1+known847Btitle, exactcommandpaste+
+separateEnter; changedthenemptyview must oldCoreunknown/sendrefusal/descriptor
+unchanged. No workers/End/fallbackclaim.45-60-85 under9b39973a, execute next.
+
 Remaining approved acceptance: [finite gap list](../../../../probes/TASK-026/remaining-acceptance.md), checkpoint5672bcda.
 
 ## CURRENT public foreground normal exit observed — developer/1
