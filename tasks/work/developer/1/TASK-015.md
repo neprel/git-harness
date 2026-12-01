@@ -537,3 +537,16 @@ checkpoint12 then title400/forced; /quit typedonly/noechoEnter/normalcloseunprov
 Originalr8unknownrequestnotretroactivelydecoded.391exact742394/runtimewheelimage
 unchanged. ONEcorrectedtargetedclose readycoordinated/samechecks; no fullcycle
 replay/newpairgate/actualcorrectedclose/full015acceptance. ReviewerNative0.
+
+
+### Independent targeted normal-close proof accepted — reviewer/1
+
+Boundeddaba76bf targetclose ACCEPTED:7raw/full185929audit/10.374161s/pytest-export-
+remove0/actualabsence verified,391exact742394/runtimeunchanged. ActualCodexprior10/
+exact11context/1Main/owningreadback-Core12/1verifiedTitle/typed-echo-Enter/foreground0/
+originalownergone/no rejection-forcedcleanup. [Review](../../../../probes/TASK-015/codex-close-diagnostic.md).
+Combined with acceptedr8fiveactualswitches under manager's explicit composition
+ruling, approvedlocalcycleproof is covered; r8wholeFAIL/unknownDTO remain and no
+20nativepair claim. No extra fullreplay required. Whole015 still OPEN for final
+acceptance-map/docs/tests alignment and submission/review;018hosted/release separate.
+ReviewerNative0/no product-owner-peer edits.

@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK015daba76bf targetednormalclose ACCEPTED:7raw/full185929audit/
+10.374161s/pytestexportremove0/actualabsence,391exact742394/runtimeunchanged.
+ActualCodexprior10/exact11context/1Main/readbackcheckpoint12/1Title/typed-echo-
+Enter/normal0-ownergone/no rejection-forced. Combinedacceptedr8ALL5historyswitch
+proof+targetclose coversapprovedLOCALcycle underexplicitmanagercompositionrule.
+r8wholeFAIL/unknownDTO preserved/no20nativepair/fullreplaygate. Whole015OPEN
+finalacceptancemap-doc-testsalignment+submissionreview;018hostedrelease separate.
+Existingclose-diagnostic/task record; reviewerNative0.
+
 CURRENT TASK015f11a1fdb wrappedtitlefixture SOURCEPASS68controls0.91s/Ruffformat2.
 Targetdiagnostic7raw/full168400audit/6.935798s/exportremove0/actualabsence verified;
 Main1/checkpoint12thenoldadmit144titleguard rejectsroles4/knownprompt5/coherent

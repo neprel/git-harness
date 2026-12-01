@@ -221,3 +221,33 @@ unchanged111runtime/wheelceba/image50eda. Main=[0,0,0,0,0,1], aux=[0,0,0,0,0,1].
 Audit185929bytes/runtimeunchanged;10.374161s, pytest/export/remove0, actual absence.
 Corrected fixture changes no product guard/protocol/authority or request ceiling.
 Original independent evidence assessment and whole TASK-015 review follow.
+
+## Independent targeted normal-close evidence acceptance — reviewer/1
+
+ACCEPT bounded targeted evidence atdaba76bf. All7rawitems/symlink bytes match
+commit; full LF-complete185929-byte network audit passes;10.374161s driver/pytest0/
+export0/remove0 and actual Docker absence verified. Executed391manifest74239429
+exact to committed source; runtime unchanged111/wheelceba/image50eda retained.
+No new reviewer Native/model execution or unchanged-source test replay.
+
+Actual single Codex fixture prior10 reaches exact eleven-message admitted Main,
+completed fixed reply, owning Native readback and Core checkpoint12. One verified
+known title is admitted separately; Main[0,0,0,0,0,1], aux[0,0,0,0,0,1], GET0.
+No provider rejection/refusal or forced cleanup. Close facts record typed/echo/
+Enter, normal_closeTrue/closed normally, original Native owner gone. Source-bound
+normal-close code asserts foreground status0. Capsule controller0/runtime unchanged.
+This is genuine targeted normal-close proof, with fixture-context ancestry only;
+no preceding Native turns or separate all-five run is claimed.
+
+Under the manager's explicit approved evidence-composition ruling, this targeted
+close accompanies r8's independently accepted five actual Core history switches,
+all contexts/new turns/native+canonical suffixes/prefix/no-op and first five
+normal exits. The local all-five cycle verification boundary is therefore covered
+by these named qualified records; do not relabel r8 wholeFAIL as a passed full
+run, claim r8's unknown request decoded or claim twenty native pairs. No additional
+Native full-cycle replay is required solely for this fixture correction.
+
+Whole TASK-015 remains OPEN pending final current acceptance-map/docs/test
+alignment and original whole-task submission/review. TASK-018 hosted gates and
+release remain separate. Earlier failures, narrow mode/source/serializer limits,
+owner guards and all review history preserved. Reviewer Native executions:0.
