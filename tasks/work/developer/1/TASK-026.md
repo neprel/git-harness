@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT minimal owning Antigravity fallback patch implemented — developer/1
+
+[Patch](../../../../probes/TASK-026/fallback-implementation.md): Nativecallback usesacceptedshared foregroundpane discovery; owning
+finalcomposer/styles/cursor/normalfooter compare+freshNative recheck gates safeTerminal.
+Commontransport/delivery/history/pins/deps/caps unchanged. Actualidle/draft goldens
+reused;255AntigravitychecksPASS2.32s/Ruffformat. Originalsource review/installedpackage/
+narrowactualpositivepaste+separateEnter anddraft-popuprefusal next; no commonmatrix
+repeat or optionalvariant blocker. No-workerEnddecision staysheld.
+
 ## CURRENT SERVER-only Native NoSend and actual owned pane surfaces observed — developer/1
 
 [Result](../../../../probes/TASK-026/fallback-source-native-results.md):5024/7d10 Native66/SID1218a7ff SERVERpresent/CLIENTabsent functional/

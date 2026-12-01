@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 label = sys.argv[1] if len(sys.argv) > 1 else "images"
-assert label in ("images", "images-context", "compaction")
+assert label in ("images", "images-context", "compaction", "fallback")
 
 root = Path.cwd()
 artifacts = Path(f"/tmp/task026-{label}-dist")

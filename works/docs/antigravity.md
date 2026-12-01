@@ -17,7 +17,7 @@ The local session-settings path is verified from regular and nested Native launc
 directories; whole adapter lifecycle acceptance remains pending. Disabled status-line
 configuration stays disabled and cannot attest an active conversation.
 
-Direct native launch requires the normal native variables
+Primary native API delivery requires the normal native variables
 `ANTIGRAVITY_SERVER_CSRF_TOKEN` and `ANTIGRAVITY_CSRF_TOKEN` to contain the same
 nonempty local value before `agy` starts. Values are read from the target process
 for delivery, never saved in a descriptor or credential store. Optional exact-ID
@@ -25,9 +25,19 @@ launch uses the native `--conversation ID` form. A fresh launch starts the ordin
 TUI without a fabricated ID or prompt. Native exposes an empty conversation ID
 until the first natural user turn; registration waits for that actual ID.
 
+The TUI also runs with only the server token, but the native sender then has no
+client credential and returns definite non-delivery. An owning tmux pane can be
+bound through the existing shared discovery checks. Terminal fallback is under
+verification: it requires the exact current composer, end cursor, normal footer
+and stable original Native identity, not only an idle backend report. The current
+matcher recognizes the captured120x40 blue-prompt Gemini3.1 Pro (Low) layout
+(default/accept-edits); unknown themes, wrapping or layouts remain unverified.
+An existing draft or permission popup must not receive terminal input. Native
+admission uncertainty never permits fallback or an automatic retry.
+
 Legacy registration remains conservative on same-process clear/fork/switch:
 changed/empty identity withdraws the old view; an unpaired callback cannot adopt
-a newer Core owner. No terminal safety is attested. Unconfirmed admission remains
+a newer Core owner. Unconfirmed admission remains
 uncertain with no resend. Native Stop means an execution loop stopped, not process
 exit. Optional run now uses one foreground child and an in-memory original receipt;
 after actual child exit it attempts final sync, then original-owner stop even when

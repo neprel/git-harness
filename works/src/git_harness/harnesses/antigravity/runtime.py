@@ -11,7 +11,7 @@ import math
 import os
 import stat
 import uuid
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import psutil
@@ -101,6 +101,7 @@ def parent(payload):
 
 def observe(payload, timeout=1.0):
     """Called by native statusLine only. Publish no identity for an unstarted UI."""
+    budget = Budget(timeout)
     if not isinstance(payload, dict) or payload.get("version") != VERSION:
         raise HistoryConflict("Antigravity status payload version is unverified")
     process, cwd, home, environment = parent(payload)
@@ -116,7 +117,7 @@ def observe(payload, timeout=1.0):
     target.path.parent.mkdir(parents=True, exist_ok=True)
     private_runtime(target)
     path = _view_path(target, identity)
-    with mutation_lock(target, timeout):
+    with mutation_lock(target, budget.remaining()):
         previous = _json(path) if path.exists() else None
         if previous and tuple(previous["callback"]) >= stamp:
             return None  # Delayed/duplicate observation cannot revive an older view.
@@ -161,6 +162,14 @@ def observe(payload, timeout=1.0):
         owner=RuntimeOwner("", identity, owner_context),
         history_context=read_context.encode(NativeSession("antigravity", sid, cwd), home),
     )
+    if environment.get("TMUX_PANE"):
+        from ...tmux import TmuxTransport
+
+        # Optional pane discovery must leave time for ordinary registration.
+        endpoints = TmuxTransport().discover_current(
+            session, environment, min(0.1, budget.remaining() / 4)
+        )
+        session = replace(session, endpoints=endpoints)
     return DiscoverResult(
         session, ("native statusLine ID", "pinned original parent", "captured profile")
     )
