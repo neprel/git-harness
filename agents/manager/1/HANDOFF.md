@@ -1,5 +1,37 @@
 # Git Harness manager handoff
 
+## Current coordination checkpoint — 2026-12-01
+
+Owner says continue. TASK-026 remains developer/1 work; whole adapter NOT
+accepted. Original reviewer independently accepted server-only no-send/pane
+prerequisites30a08a58 at6597f658, NOT positive fallback or terminal safety.
+Accepted since earlier checkpoint: compatible imported compaction4bf552f5,
+qualified approval-dialog safetyf133f349 (not canceled-turn inference/normal
+exit), and real public self-sender --from composition8c687a58 (not distinct
+sender/route). Optional cold-WAL parser was withdrawn1027a83b and independently
+verifiededaddf6d; successful cold preview is NOT mandatory. All works remain
+accepted08abfee7 baseline before current fallback implementation.
+
+Minimal owning fallback source521f213a is independently accepteda59f1016;
+shared transport/discovery stays unchanged. Remaining fallback proof is narrowly
+installed CLI positive paste + separate Enter and new attestor draft/modal
+refusal. Do not repeat common transport matrix or add optional blockers. Actual server-only
+case observes functional UI/registration with no client token, definite native
+no-send/no RPC and verified shared foreground-pane discovery. Idle status alone
+cannot attest terminal safety: actual draft and approval modal may also report
+idle. Paste requires separate verified Enter. No speculative Native retry,
+common harness branches or new input framework. Routine private Linux/mock
+checks remain authorized9b39973a, no per-case manager gate. Continue actual
+trigger delivery, remaining identity behavior, reusable current-runtime tests/
+docs/capability staging and final independent task review.
+
+No-worker direct-exit completed-turn checkpoint proposal remains awaiting owner
+answer; do not treat general continue as approval of that behavior. Worker-backed
+direct exit and owned-run exit already accepted. TASK-015 waits026; route-policy
+proposal still awaits owner decision; TASK-018/release open. No paid inference,
+publication, new agents or host Codex/Claude. Owner AGENTS/LICENSE dirty untouched.
+Latest task/component review records prevail over historical sections below.
+
 ## Latest TASK-026 acceptance checkpoint — 2026-12-01
 
 TASK026 remains developer/1 work; reviewer/1 independently accepted narrow
