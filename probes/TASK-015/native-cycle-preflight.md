@@ -129,3 +129,17 @@ result are not established by this source verdict; their final preflight remains
 pending. This is not authorization inferred for an unchanged retry, proof of
 native compatibility, TASK-015 acceptance or hosted/release completion. Reviewer
 Native executions:0. Reuse valid accepted component evidence within its limits.
+
+
+## Frozen preparation and initial data-only build failure
+
+Current source41controls/source475868b7 accepted40a17481. Wheel d817a140/
+sdist377492ec contain111 exact runtime sources.389 frozen inputs initially4b40612a
+are preserved in cycle-source-manifest-before-local-tag.json. First data-only
+native-cycle-image-build failed BEFORE install/provision/Native: Dockerfile FROM
+sha256:imageID was parsed as a registry name. Rawbuild/driver failure is retained;
+no client, model or container execution occurred. Reversible local tag is now
+verified against exact original456eb1 imageID/arm64 before FROM; no registry login
+or different base image. Only driver binding changes; current389manifest a297377c,
+wheel/runtime/controller unchanged. Corrected data-only build-r1 follows this
+specific demonstrated infrastructure correction, not an unchanged Native retry.

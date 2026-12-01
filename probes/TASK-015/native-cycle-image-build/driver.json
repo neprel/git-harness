@@ -1,0 +1,24 @@
+{
+  "mode": "build",
+  "started_at_ns": 1796134434103739000,
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "build",
+        "--platform",
+        "linux/arm64",
+        "--iidfile",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-015/native-cycle-image-build/image.id",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task015-cycle-build-s_06__61"
+      ],
+      "exit": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1158
+    }
+  ],
+  "manifest_sha256": "4b40612a95971c7ecbdbf66c528729781272e88248386123d046fc3910fe5ebf",
+  "native_attempts": 0,
+  "result": "incomplete",
+  "finished_at_ns": 1796134437119743000
+}

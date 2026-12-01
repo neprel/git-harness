@@ -58,6 +58,10 @@ def run(argv, *, timeout=60, ok=True, log=None):
 
 try:
     if args.mode == "build":
+        base_tag = "task015-native-base:" + manifest["base_image"].removeprefix("sha256:")[:16]
+        run(["docker", "tag", manifest["base_image"], base_tag])
+        base = json.loads(run(["docker", "image", "inspect", base_tag]).stdout)[0]
+        assert base["Id"] == manifest["base_image"] and base["Architecture"] == "arm64"
         with tempfile.TemporaryDirectory(prefix="task015-cycle-build-") as temporary:
             context = Path(temporary)
             for name in manifest["inputs"]:
@@ -68,7 +72,7 @@ try:
             shutil.copyfile(wheel, context / wheel.name)
             shutil.copyfile(binary, context / "antigravity")
             (context / "Dockerfile").write_text(
-                f"FROM {manifest['base_image']}\nWORKDIR /workspace/works\n"
+                f"FROM {base_tag}\nWORKDIR /workspace/works\n"
                 "COPY works /workspace/works\nCOPY probes/TASK-015 /workspace/probes/TASK-015\n"
                 f"COPY {wheel.name} /tmp/{wheel.name}\n"
                 "COPY --chown=0:0 antigravity /opt/task015/antigravity\n"
