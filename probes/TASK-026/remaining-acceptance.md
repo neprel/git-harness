@@ -180,3 +180,57 @@ literal FEATURE-006 R3 shutdown sync/stop timing, including any writes after the
 last completed Stop. Thus bounded worker own-exit cleanup plus turn durability
 is a concrete no-new-process option for manager/spec reconciliation, not a waiver
 or a replacement direct-End proof. No implementation authority is inferred here.
+
+
+### Refined existing-worker WAIT finalization candidate — reviewer/1
+
+This is a further source-only candidate, not existing behavior or implementation
+authority. With at least one existing worker, a bounded positive observation that
+its ORIGINAL Native PID/birth ended is genuine process-exit evidence. That can
+support the required best-effort final checkpoint and own-resource cleanup without
+a Native SessionEnd hook, new session process, daemon or changed trigger schedule.
+It therefore merits proof before reducing the overall direct-launch workflow.
+
+Smallest reuse path: capture NativeSession/SourceIdentity/read context and fixed
+Environment once during verified worker initialization, matching WorkerSpec.owner
+and target. WorkerSpec currently stores owner but no source-SID snapshot; do not
+reconstruct the cleanup source from the descriptor at death or parse harness-
+specific runtime IDs in common code. The existing worker wait loops already wake
+at <=1s(timer) / <=0.2s(watcher) when otherwise idle. A cheap independent original-
+owner health check there need not trigger Native availability queries, notifications
+or reschedule --every/cron/debounce/--check-interval. Its bound includes any already
+bounded in-flight operation; a short sleep alone is not that check today.
+
+Only confirmed original process death plus unchanged captured owner/source proof
+permits common synchronize(expected_owner/source, enable=False) with existing
+history locks/budget. Unknown inspection, removed proof or successor registration
+must not become positive End or adopt a new owner. On replacement, refuse final
+sync into the successor; close only this old worker's resources. Capture optional
+enrollment too where applicable and preserve current common verification rules.
+After attempted sync, always leave the worker loop/context in finally so its own
+lease/record cleanup runs. Do NOT call foreground.finalize/stop_workers from
+inside the worker: that finalizer targets workers globally and can include the
+caller itself. Reuse its guarded sync semantics, then the existing own-context
+cleanup. Multiple original workers may attempt the same checkpoint; common
+serialization/prefix/no-op rules must prevent duplicate events.
+
+Needed portable proof is small and existing-boundary focused: an hour-away
+trigger still notices original death through the new health check; trigger timing
+and pending-message policy unchanged; missing/uncertain proof and successor never
+receive final sync; sync failure still closes own lease; multiple workers and an
+existing foreground finalizer do not duplicate history or self-wait. Actual
+ordinary direct Native exit must then show unsynced completed suffix checkpointed
+and original worker identities/resources ended before manual repair. None of that
+is established merely by the current owned-run result.
+
+Combine with genuine fullyIdle Stop as completed-turn enabled-history checkpoint
+ONLY, never worker End, for sessions without workers. This can cover observed
+completed context without adding a process, but a zero-worker mode still has no
+actual-exit observer/extra exit-time sync attempt. Verify Stop/persistence timing
+and missing/delayed event recovery, and describe that limit truthfully. This is
+the remaining literal scope distinction if FEATURE-006 R3 is read to require an
+additional exit-time attempt even with no workers; it need not force a broad
+workflow reduction before the viable worker-backed path is implemented/proved.
+Manager coordinates any necessary mode-specific clarification after evidence;
+no clause is waived here, no Stop is redefined, and no product/new process/test/
+artifact or owner question is introduced by this read-only assessment.

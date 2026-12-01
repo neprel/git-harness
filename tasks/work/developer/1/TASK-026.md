@@ -4040,3 +4040,17 @@ method or harness-specific common branch. Original source review plus actual
 direct-Native long-interval worker exit/sync and successor protection evidence
 remain required under routine authorization. No-worker Stop-checkpoint change
 is still pending exact shutdown-clause assessment; never treat Stop as End.
+
+
+### Existing-worker bounded WAIT finalization candidate assessed — reviewer/1
+
+[Remaining record](../../../../probes/TASK-026/remaining-acceptance.md) refines
+source-only alternative: positiveoriginalPID/birth death +startupcaptured Native
+source/context/env could authorize existingcommon finalsync then OWNworkercontext
+cleanup, no SessionEnd/helperdaemon/trigger-schedule change. SnapshotSID notyetin
+WorkerSpec; no death-time descriptor adoption/unknown->End, no globalstop_workers
+frominsidecaller. Cheaphealth in existingwaits/multipleworker noop/failure-successor
+and actualdirectexit proofs required. Worker-backed path can satisfy genuineexit
+outcome withproof; zero-workerStop checkpoint stillnot actualexitobserver/extra
+attempt. No broadworkflow reduction yet/no waiver/productchange/newprocess/test/
+artifact/Native; managercoordinates residualmode interpretation/no routinegate.
