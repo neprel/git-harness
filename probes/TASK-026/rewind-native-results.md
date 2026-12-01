@@ -60,3 +60,32 @@ accepted identity repeats requested. No fullTASK026/actual-auto-compaction/nativ
 End/capability/route/hosted claim; rootLICENSE intact. Next consolidate bounded
 remaining pin findings and current-runtime reusable acceptance/docs/caps; held
 no-worker End owner decision remains separate.
+
+## Independent selected-action component acceptance — reviewer/1
+
+Accepted ONLY actual prompt selection/rewind UI effects and the qualified sampled
+observations at d6cbc6a7/source49d8e18d. All eight raw files match that commit;
+all659 frozen inputs/exact7478a1e4 manifest verify. Complete253685-byte network
+audit/completion, controller/capsule/driver0, export/remove0 and actual container
+absence verify;10.033031s. PreparationNative0/actualabsence checked. Independent
+private checks3passed/1Linux-only skip in0.06s; retained Linux records4passed.
+Product remains byte-for-byte521f213a; no product observer/guard correction.
+
+Actual captured row styles independently verify before Enter: seed17 changes
+normal39m/no marker to blue94m/>; current20 changes blue94m/> to normal39m/no
+marker. Exact source orders one Up, fresh actual selection readback, then separate
+Enter. Menu disappearance/exact seed prefill/reply gone establish selected-action
+UI effects, unlike prior current close. No second Main or public message; own
+prefill erased only to quit. Direct Native74 EOF0/nonforced/process gone follows.
+
+Retained early view equals original SID/generation/callback; initial probe idle
+is sampled before subsequent public check5/unknown and sync0. Final post-check
+view is absent: neither stable identity nor a particular final change/cause is
+accepted. Original/final structured history snapshots match except source-file
+SHA; no persisted cut or future model context is established. Descriptor and
+canonical2 preservation is parsed semantic comparison only. StrictFalse first
+seed/capsule completed_send_turn alias remain disclosed private fixture limits.
+Prior failure/current-close evidence remains unchanged. No fullTASK026, final
+identity resolution, automatic compaction, End, route or capability claim.
+[Independent evidence](review-rewind-native.json). Reviewer Native executions0;
+no replay/product/owner/peer edits.

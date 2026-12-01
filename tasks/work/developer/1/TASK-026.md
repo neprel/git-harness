@@ -5271,3 +5271,17 @@ are postCLOSEonly; raw rewind_observed labels notactualrewindacceptance. Existin
 rewind-current-selection-findings.md+reviewJSON recordlimits/canonicaldescriptor
 parsedonly. Actualpromptselection+rewind remains; originalfailure preserved/
 product521 unchanged/reviewerNative0/no product-owner-peer edits/replay.
+
+
+### Selected rewind action/UI component accepted; final identity qualified — reviewer/1
+
+d6cbc6a7/source49d8:8raw659inputs/exact7478/full253685audit/actualabsence10.033031s/
+whole0 verified.3checksPASS0.06s+1Linuxskip/recordedLinux4/prepNative0+absence.
+Actualblue> selection movescurrent20->seed17 BEFOREEnter; menu gone/exactseed
+prefill/replygone; directNative74EOF0nonforced/Main1/no publicmessage. Earlyview
+originalSID/gen/callback+probeidle precedes publiccheck5unknown/sync0; finalview
+AFTERcheckabsent, no stable/finalID/causeclaim. Historysnapshotsemanticsunchanged/
+no persistedcut/newmodelcontext; canonical2+descriptor parsedsemantics ONLY.
+Existing rewind-native-results.md+reviewJSON recordnarrowacceptance/priorfailures
+preserved/product521 unchanged/reviewerNative0/no replay/product-owner-peer edits.
+FullTASK026/remainingpinfindings/reusablesuite/docs/caps/Enddecision remainseparate.

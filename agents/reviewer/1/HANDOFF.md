@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestselectedrewindd6cbc6a7/source49d8 UIcomponentaccepted: rewind-native-results+
+reviewJSON.8raw659/exact7478/full253685audit/absence10.033031s/whole0.3checksPASS
+0.06s+1Linuxskip/recordedLinux4/prepNative0+absence. Actualstylesblue>current20->
+seed17 beforeEnter, menugone/exactseedprefill/replygone/directNative74EOF0nonforced/
+Main1/no message. Earlyvieworiginaltuple+probeidle THENpubliccheck5unknown/sync0;
+NO finalviewaftercheck=>no stable/finalID/causeclaim. Historysemanticsunchanged/no
+persistedcut/newcontext; canonicaldescriptorparsedONLY. Priorfailurespreserved/
+product521 unchanged/Native0review/no full026-compaction-End-capclaim.
+
 Latestrewindb0be2cef/42020 CURRENTclosequalified: rewind-current-selection-findings+
 reviewJSON.8raw656/exact8c51/full236517audit/absence10.134032s/whole0/directNative0
 nonforced/prepNative0+absence. DATAonlyGoJSONexact+292populate/349Update/10closure
