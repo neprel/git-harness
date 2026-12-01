@@ -1,5 +1,16 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 cycle PTY guard / failure descendant cleanup review
+
+r1targetcorrected FAIL initialCodexbefore registration/Main: inheritedClaudeView.write
+rejectsdefinedcycleinputs; actualValueError line195. Coregroupforceclose leftNative
+ownsession; exactprivatepinnedPID106birth1796136732.48 SIGTERM once, thenfullaudit
+returnedfail/export0/remove0/absence229.600632s. No unchangedretry/contextpass.
+Cycle-onlyView subclass finiteknownbytes+capturedexactdescendantfailurecleanup;
+44controlsPASS0.37s/Ruff, realpipe andseparatesessionchild regressions.
+See native-cycle-terminal-guard.md/currentmanifest; runtime111/wheeld817/image50eda
+unchanged. Originalchangedsource/result review then samefinitecorrectedcase.
+
 ## CURRENT TASK-015 first actual before-registration failure; corrected target source
 
 Firstnativecycle-result failed initialCodexstarting, Main/AUX/GET0/no completedviews.

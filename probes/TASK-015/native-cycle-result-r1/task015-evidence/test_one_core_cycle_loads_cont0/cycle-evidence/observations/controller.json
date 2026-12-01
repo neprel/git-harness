@@ -1,0 +1,39 @@
+{
+  "scope": "one five-switch Core cycle; no native pair matrix",
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "starting",
+      "before_events": 2
+    }
+  ],
+  "last_current_error": "GitHarnessError",
+  "result": "failed",
+  "error_type": "ValueError",
+  "error_site": [
+    "write",
+    195
+  ],
+  "forced_cleanup": true,
+  "main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [],
+  "provider_rejections": [],
+  "model_discovery": 0,
+  "provider_json_facts": []
+}

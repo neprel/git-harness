@@ -4,10 +4,14 @@ import hashlib
 import json
 import os
 import platform
+import signal
 import subprocess
 import sys
 import time
+from contextlib import suppress
 from pathlib import Path
+
+import psutil
 
 import git_harness
 from git_harness.defaults import Environment
@@ -20,6 +24,7 @@ from git_harness.history import (
     SourceIdentity,
     event_record,
 )
+from git_harness.processes import ProcessIdentity
 from git_harness.session import (
     Target,
     native_session,
@@ -29,10 +34,55 @@ from git_harness.session import (
 )
 from tests.native.antigravity.oracle import consent as gemini_consent
 from tests.native.antigravity.oracle import input_equals
-from tests.native.claude.channel_controller import View
+from tests.native.claude.channel_controller import View as ClaudeView
 from tests.native.cycle_profiles import prepare, seed_source
 from tests.native.cycle_protocol import ORDER, REPLIES, USERS
 from tests.native.cycle_provider import provider
+
+
+class View(ClaudeView):
+    """Use the existing PTY/renderer with this cycle's finite input vocabulary."""
+
+    def write(self, raw):
+        allowed = {
+            b"\r",
+            b"1",
+            b"2",
+            b"\x1b[A",
+            b"\x1b[A\x1b[A",
+            b"\x1b[B\x1b[B",
+            b"\x04",
+            b"/quit",
+            b"/exit",
+            b"\x1b[?2026;0$y",
+            b"\x1b[?2027;0$y",
+            b"\x1b[?0u",
+        }
+        allowed.update(b"\x1b[200~" + text.encode() + b"\x1b[201~" for text in USERS[1:])
+        if raw not in allowed or self.status is not None:
+            raise ValueError("unexpected or ended cycle terminal input")
+        os.write(self.master, raw)
+
+    def close(self):
+        descendants = []
+        if self.status is None:
+            try:
+                parent = psutil.Process(self.pid)
+                if parent.create_time() == self.birth:
+                    descendants = [
+                        ProcessIdentity(child.pid, child.create_time())
+                        for child in parent.children(recursive=True)
+                    ]
+            except psutil.NoSuchProcess:
+                pass
+        forced = super().close()
+        # A Native child may create its own session and survive the Core group.
+        # Only descendants captured while the exact unreaped Core was alive qualify.
+        for child in reversed(descendants):
+            if process_alive(child) is True:
+                with suppress(ProcessLookupError):
+                    os.kill(child.pid, signal.SIGKILL)
+        return forced
 
 
 def pairs(phase):

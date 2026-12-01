@@ -37,6 +37,10 @@ review precedes execution; no extra views or reprovisioning.
 First actual cycle FAILS before initial registration/Main: all model/discovery
 counts0, no completed views. Export/remove0/actualabsence verified, runtime
 unchanged. [Qualified finding and concrete target correction](../../../../probes/TASK-015/native-cycle-first-startup.md): explicit FILE target changed public launchcwd to .sessions; directory target preserves actual configured nestedcwd.42controlsPASS; no product change/unchanged retry. Original correction review pending.
+Corrected target run-r1 also FAILS before initial registration, Main/AUX/GET0:
+reused Claude-only PTY write guard rejects cycle inputs. Native child survived
+Core-group cleanup; exact private pinned PID/birth terminated once, then
+export/remove0/absence verified. [Qualified transport correction](../../../../probes/TASK-015/native-cycle-terminal-guard.md) adds finite cycle-only write vocabulary and captured-descendant failure cleanup;44controlsPASS incl real separate-session child. No product change; original review pending.
 Whole-task acceptance remains OPEN.
 
 ## Objective

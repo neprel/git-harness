@@ -128,3 +128,79 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     assert actual_cwd == cwd
     assert resolve_target(option, cwd, env, create=True) == case.target
     assert resolve_target(str(case.target.path), cwd, env, create=True).launch_directory != cwd
+
+
+def test_cycle_view_writes_only_fixed_inputs_to_the_real_pipe():
+    from tests.native.cycle_controller import View
+    from tests.native.cycle_protocol import USERS
+
+    read, write = os.pipe()
+    view = object.__new__(View)
+    view.master, view.status = write, None
+    try:
+        for value in (
+            b"\x1b[?2026;0$y",
+            b"2",
+            b"/quit",
+            b"\x04",
+            b"\x1b[200~" + USERS[1].encode() + b"\x1b[201~",
+        ):
+            view.write(value)
+            assert os.read(read, len(value)) == value
+        with pytest.raises(ValueError):
+            view.write(b"UNAPPROVED_INPUT")
+        view.status = 0
+        with pytest.raises(ValueError):
+            view.write(b"\r")
+    finally:
+        os.close(read)
+        os.close(write)
+
+
+def test_failed_cycle_cleanup_includes_native_child_in_separate_session(monkeypatch):
+    import signal
+    import sys
+    import time
+
+    import psutil
+
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import process_alive
+    from tests.native.cycle_controller import ClaudeView, View
+
+    program = (
+        "import subprocess,sys,time;"
+        "p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(30)'],"
+        "start_new_session=True);"
+        "print(p.pid,flush=True);time.sleep(30)"
+    )
+    parent = subprocess.Popen([sys.executable, "-c", program], stdout=subprocess.PIPE, text=True)
+    child = None
+    try:
+        child_pid = int(parent.stdout.readline())
+        child = ProcessIdentity(child_pid, psutil.Process(child_pid).create_time())
+        view = object.__new__(View)
+        view.pid, view.birth, view.status = (
+            parent.pid,
+            psutil.Process(parent.pid).create_time(),
+            None,
+        )
+
+        def close_core(self):
+            parent.kill()
+            parent.wait(timeout=3)
+            return True
+
+        monkeypatch.setattr(ClaudeView, "close", close_core)
+        assert view.close() is True
+        until = time.monotonic() + 3
+        while process_alive(child) is True and time.monotonic() < until:
+            time.sleep(0.01)
+        assert process_alive(child) is False
+    finally:
+        if parent.poll() is None:
+            parent.kill()
+            parent.wait(timeout=3)
+        parent.stdout.close()
+        if child and process_alive(child) is True:
+            os.kill(child.pid, signal.SIGKILL)
