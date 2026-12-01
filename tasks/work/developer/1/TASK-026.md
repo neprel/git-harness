@@ -4951,3 +4951,17 @@ dialogpreserved andcancel4 sent afterearlierregistration_pending. Narrative
 (publicpreflightdefer); completionstillunproved/Main1/forcedFAIL. Existingfirst-
 turn-registration reportappend preservesfacts/executoraskedreconcile; fullaudit
 reviewinprogress/productunchanged/reviewerNative0.
+
+
+### Approval rawtimeline reconciled; modal safety component accepted — reviewer/1
+
+0e305b82 corrects916d5024 reportfinding.7failedcases/52raw/all596-597inputs/
+fullaudits+actualabsence independentlyverified; review-approval-schema-dialog-
+sequence.json and approval-native-results.md recordexactmetrics. b651laterpublic
+CLIdefers3/actualdialogintact/sharedTmuxdeferops0/cancel4; e099realregisteredSID
+Nativeadmission0/dialogintact/markerchecks/sharedTmuxdeferops0/cancel4 accepted
+NARROWsafety/admission/refusal. No NativeSendAPIclaim inpreflightdefer case.
+12privatecontrolsPASS1.23s/allworks==08ab. WholeFAIL/forcedcleanup/no queueinference-
+durability/postcancelcompletion-normalexit remainqualified. Fixedpostcancelmodel
+reply NOTapprovedrequirement001R3/003R3/taskcriteria. No newNative/replayrequested;
+managerduplicatecasehold remainscoordination/no ownquestion/productedit/Native0.

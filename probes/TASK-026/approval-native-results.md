@@ -39,3 +39,48 @@ R3 admission/unsafe-terminal observations and the unnecessary private post-cance
 reply requirement are submitted for manager/original reviewer scope assessment.
 No guard/oracle change or fresh replay pending that assessment; product remains
 exact08abfee7/wheel90836/CONFIGURE only. Root LICENSE and owner work preserved.
+
+
+## Independent approval-state component acceptance — reviewer/1, 2026-12-01
+
+0e305b82 report correction verified against immutable e099 rawtimeline: earlier
+registration_pending is not finalabsence. This resolves reviewer916d5024 reporting
+finding; no rawbytes/history changed. Independently qualified seven failedcases
+in review-approval-schema-dialog-sequence.json: all52raw filebytes/SHA values and
+each596/597-source-input manifest match originalcommits, complete traces audited,
+allactualcontainers absent. Traces179601/147108/141491/2130301/154121/2083863/
+1965734B, durations5.994156/4.872047/4.992871/48.298493/4.906679/48.307514/
+48.153333s respectively. AllwholeFAIL/forced-9 remainunchanged.
+
+Firstthree cases refuse actualschema beforeMAINreply; reflectedstruct didnot
+prove finalNative declaration. Actualfivefield declaration/toolSummary correction
+and genuine commanddialog observed thereafter are qualified, not approvalbypass
+or automaticexecution proof from rendered Ran text. Marker checks remain source-
+bound observations.12currentprivate controls PASS1.23s; exactcommand/header/
+uniqueobservedNo4 and mixed/ambiguouschoice refusal reviewed. No production
+safe_terminal attestation or positive terminalfallback claim.
+
+R3 actualmodal safety accepted NARROWLY: b651 case later obtains exactoriginal
+registeredowner, busy/safequeueFalse/safetermFalse; one PUBLICCLI message defers3
+via none (not NativeSendAPIadmission), dialog intact. RealTmuxTransport defers,
+ZEROoperations/dialogintact. e099 case first registers realordinarySID, command-
+intentadmission MAIN2 reachesdialog; probeidle/safequeueTrue/safetermFalse, one
+message gets source-defined Nativeadmission0 whiledialog+markerchecks remainintact;
+sharedTmux again defers/zerooperations/dialogintact. ObservedNoCancel4 sent inboth.
+No retry/fallback afterack. Nativeidleprobe whilemodal is an observedfact, not a
+claim everyapproval state is idle or safequeue inference/durability is verified.
+
+FEATURE001R3 explicitly separates admission from inference; FEATURE003R3 requires
+no permissionbypass and safequeuing/terminalguard behavior, TASK026 acceptance
+requires unsafeapproval terminalrefusal without blanketnativequeue rejection.
+These observations satisfy those scoped safety/admission/refusal facts. Neither
+contract requires a fixed second/thirdMODELreply after cancel. Do not introduce
+that privatefixture expectation as a product acceptancecondition. Actualpostcancel
+idle/dialoggone/originalSID/normalEOF are NOT established here; source/actualstate
+would be needed before any such claim. No newNative replay requested or authorized
+by thisreview. Bothwholecases remainfailed at the privatecompletiondeadline.
+
+No eventualqueuedinference/persistence, cancellationcompletion/normalexit/full
+TASK026/capability/route acceptance. Managerhold onduplicateapprovalcase remains
+for coordination; no ownerquestion/newgate. Product ALLworks EXACT08abfee7,
+reviewerNative0/product-owner-peer editsnone. [Independent evidence](review-approval-schema-dialog-sequence.json).

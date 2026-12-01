@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestapproval0e305b82 reconciled/actualmodalsafety componentacceptednarrow:
+approval-native-results.md+review-schema-dialog-sequenceJSON.7failedcases52raw/
+596-597inputseach/fullaudits/absence verified. b651laterrealregistration PUBLIC
+CLIdefer3 (noNativeSendAPI), e099realregisteredSID Nativeadmission0; bothdialog+
+markerchecksintact/sharedTmuxdeferops0/cancel4.12privatecontrolsPASS1.23s.
+916dreportcontradictionresolved/allraw+history preserved. WholeforcedFAIL/no eventual
+queue/postcancelcompletion-normalexit claim. Fixedreplyaftercancel NOTrequired
+001R3/003R3/taskcriteria. Managerduplicateapprovalhold/sourcepostcancelstate before
+normalclaim; no newNative/replay/ownerquestion. Allworks==08ab/Native0review.
+
 Latestapprovalcomposer5d3fa0f0 correctionaccepted/2failuresqualified:
 approval-composer-failure.md+approval-placeholder-failure.md+reviewJSON. First
 f8096raw596inputs2120051audit/absence raw48.276438s(reported48.274436kept);

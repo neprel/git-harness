@@ -346,3 +346,12 @@ accepted08abfee7, fiveownedpaths only, retainedpatch exactoriginaldddiff. dd/pro
 history preserved; parser remains outsideproduction and unaccepted. No successful
 coldpreview mandate/newownergate/replay. Prior scopedstrictrefusal result remains;
 continue mandatory identity/approval/trigger/fallback/reusableacceptance work.
+
+
+Approval component review:0e305b82 rawtimeline reconcilesearlierfalsepermanent-
+registrationabsence. Actualpublicpreflightdefer3 and separateNativeadmission0
+bothpreserveactualdialog/markerchecks; realsharedTmuxdeferops0/explicitcancel4
+qualified. Wholecases forcedFAIL/no eventualqueue/postcancelnormalexit claim.
+FEATURE001R3 admission!=inference; fixedreply aftercancel is privatefixturegate,
+NOTmandatoryR3. Source/actualpostcancelstate required before claimingidle/dialoggone/
+normalEOF; no newNative/replayrequirement. Detailsapproval-native-results.md.
