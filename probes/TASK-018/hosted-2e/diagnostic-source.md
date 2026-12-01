@@ -181,3 +181,43 @@ not a partial required-gate pass, blanket retry or authorization to replay passi
 proofs. Execution coordination remains with manager; genuine final hosted/native
 gates and wholeTASK018 acceptance remain open. Reviewer Native/model/push/tag/
 publication/account0. Owner AGENTS/LICENSE and peer evidence unchanged.
+
+## Independent actual diagnostic evidence assessment — reviewer/1
+
+Qualified evidence assessment: seven selected nodes/two local OpenCode PASS/five
+FAIL/zero errors or skips, across five private containers. Whole diagnostic FAIL
+is preserved; no requirement/task or full hosted closure. Reviewed exact selected
+nodes, prepared e7 image provenance, per-client JSON, aggregate and driver log.
+All per-client exports match aggregate, inner/start/pytest exits agree, report
+exports/removals0 and recorded absence true. Independent Docker inventory finds
+no remaining container from exact e7 image. Source/records show initial four
+passing nodes/global cycle excluded, no automatic retry. Duplicate identical
+facts match pytest current-directory symlinks; unique fact counts agree with
+failed testcase counts. Counts and input hashes bound in
+[review record](review-diagnostic-actual.json). No native replay by reviewer.
+
+Failure locations verified against the exact7405/e7 source:
+- Codex660->398 is resumed.finish; sampled original timer aliveTrue/birthTrue/
+  running after required Coreexit and Native/TUI gone checks. Earlier hosted
+  first-close result stays distinct. This is actual incomplete worker cleanup,
+  not demonstrated zombie/death-delay closure; cause remains unknown.
+- Claude ordinary443 is the bounded ordinary onboarding TimeoutError, without
+  retained UI evidence to establish a more specific cause.
+- Channels channel_tls23 is existing OpenSSL lookup refusal. Source confirms
+  parent portable workspace PATH is private-bin only. Independent offline
+  Python-only data check confirms /usr/bin/openssl exists/is executable in e7
+  and private-only PATH cannot resolve it. This supports the narrow fixture
+  prerequisite correction, not a new dependency or protocol/runtime fix.
+- Pi342->207->189->182 fails required /quit echo observation before sending Enter;
+  no terminal/model cause or successful quit inferred.
+- Agy609/stagewatcher fails actor-closed/primary-exit after its bounded overall
+  loop. No narrower watcher/callback/provider cause or completed exit inferred.
+
+OpenCode family/cases local passes are accepted as bounded positive evidence;
+original hosted custom-target unknown cause/closure is unproved. Prior hosted
+four positives, strict assertions, failed outcomes and capacity cancellations
+remain qualified. New source or further finite Native execution requires existing
+original source assessment/manager coordination, not blanket replay. No product
+or budget change/reviewer Native/model/push/publication/account action. Existing
+OpenSSL data-control container removed and original inventory restored. No raw
+console/profile/provider body inspected or retained in this review.
