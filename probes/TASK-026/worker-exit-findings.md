@@ -82,3 +82,12 @@ has three pending exec-binding cases; these separately pass in current5-test
 run2.71s but source binding awaits developer commit. No product change/Native
 execution/new framework or approval gate. Failed original and spawn cases are
 qualified in their existing reports; fullTASK026 remains with developer/1.
+
+
+40224920 exact private helper and five tested cases now match committed bytes.
+All533 manifest inputs independently match committed source; manifest SHA256
+4c8e2337b178e9eb8bd17a094d6324e1b2624b5e433633c89306dce0e03e775b.
+Positive <=3s original PID/birth/exe/cwd barrier precedes owner publication/input;
+fresh psutil observations avoid cached exe across exec. Child exit/changedbirth/
+wrongorigin/timeout refuse. Real delayed-exec/cwd/birth controls included in5PASS
+2.71s. Private correction accepted; no product/native outcome inferred.

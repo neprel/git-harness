@@ -4152,3 +4152,9 @@ FAIL remain qualified in existing reports. fe950271 completion barrier accepted
 narrowly;2real-I/O/finite tests PASS0.16s, no snapshot/recovery before BOTHoriginal
 PIDbirth ended+records0. Corrected actual success pending; whole026 not accepted.
 ReviewerNative0/product and ownerfiles unchanged.
+
+
+reviewer/1:40224920 privateexec barrier independently source-qualified; exact
+testedhelper+5cases/533committedinputs/4c8e2337manifest verified.5PASS2.71s,
+originalPIDbirth+positiveexe/cwd beforeowner/input. Actualboundcase pending;
+no Nativeexecution/productedit/full026 acceptance by reviewer.
