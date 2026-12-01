@@ -1,0 +1,10 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_one_core_cycle_loads_context_and_appends_at_each_switch _________
+/workspace/works/tests/native/test_cross_harness_cycle.py:110: in test_one_core_cycle_loads_context_and_appends_at_each_switch
+    assert result.returncode == 0
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/workspace/works/.venv/bin/python', '-I', '-B', '-c', "import runpy,sys;sys.path.insert(0,sys....in wait\n    raise TimeoutError("finite cycle observation expired")\nTimeoutError: finite cycle observation expired\n').returncode
+=========================== short test summary info ============================
+FAILED tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch
+1 failed in 64.17s (0:01:04)

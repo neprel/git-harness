@@ -1,5 +1,17 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 r3 MCP menu transition source ready
+
+R3 initialCodexPASS; Claude startingtimeout exactknownMCPmodal after theme/key/
+security/trust/mcp-select, beforeconfirmation/user/allHTTP0. Metadataoracle not
+reached; exactselectedoption/twoUpbatch internalcause unretained. Rawr3 retained,
+fullaudit/exportremove0/actualabsence/runtimeunchanged/forcedcleanup.
+MinimalonlyMCPcontrol: existing3exactlabels, oneUp fromContinue, nextUp ONLY after
+observedFuture, Enter ONLY observedThis; no unchangedscreenresend/futureconfirm.
+Fixedselectedlabels retainedcontentfree.119focusedPASS0.53s/Ruffformat2,
+current389manifest/package,111runtime/wheeld817/image50eda unchanged.
+Originalminimalmenu/resultreview then samefinitecorrectedcase; no unchangedretry.
+
 ## CURRENT TASK-015 minimal Claude native receiving oracle ready for original review
 
 ManagerdirectedplainPTY exactpinmetadata state (notpublicUNKNOWN-idle) implemented

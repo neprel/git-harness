@@ -334,3 +334,14 @@ verified: initialCodex2/context-prefix-noop/foreground0-ownergone accepted bound
 Claude startingtimeout/forcedcleanup/HTTP0 and causeunproved preserved.389inputs
 942e2116 exact,111runtimewheelimage/budgetsunchanged. Samefinitecorrectedcase ready
 coordination underexistingchecks; no actualswitch/cycle/full015acceptance/Native0.
+
+### Actual r3 MCP transition and bounded control correction — developer/1
+
+Initial Codex PASS again; Claude startup reached exactknown MCP modal after theme/
+key/security/generated-trust actions, then timed out after mcp-select before
+confirmation/user/HTTP. AllHTTP0; forcedcleanup/exportremove0/absence verified,
+runtime unchanged. [Qualified result and one-key observed menu transitions](../../../../probes/TASK-015/native-cycle-mcp-transition.md).
+Only replaces paired-Up batch with observed existing Continue->Future->This states;
+Enter only This, no resend/implicit future consent/unknownmenu acceptance.
+119focusedPASS0.53s/Ruffformat2. Original minimal correction/result review next;
+no further Native/unchanged retry, product/pin/wheel/image unchanged.

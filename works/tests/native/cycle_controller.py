@@ -124,8 +124,23 @@ def claude_consent(frame, actions, cwd):
         ):
             return "trust", b"\r"
     if "NewMCPserverfoundinthisproject:" in compact and "git-harness" in compact:
+        if not all(
+            label in compact
+            for label in (
+                "UsethisMCPserver",
+                "UsethisandallfutureMCPserversinthisproject",
+                "ContinuewithoutusingthisMCPserver",
+            )
+        ):
+            return None
         if "mcp-select" not in actions and "❯ContinuewithoutusingthisMCPserver" in compact:
-            return "mcp-select", b"\x1b[A\x1b[A"
+            return "mcp-select", b"\x1b[A"
+        if (
+            "mcp-select" in actions
+            and "mcp-select-first" not in actions
+            and "❯UsethisandallfutureMCPserversinthisproject" in compact
+        ):
+            return "mcp-select-first", b"\x1b[A"
         if "mcp-select" in actions and "mcp" not in actions and "❯UsethisMCPserver" in compact:
             return "mcp", b"\r"
     if (
@@ -193,6 +208,9 @@ class Cycle:
                     "Accessingworkspace:",
                     "NewMCPserverfoundinthisproject:",
                     "WARNING:Loadingdevelopmentchannels",
+                    "❯UsethisMCPserver",
+                    "❯UsethisandallfutureMCPserversinthisproject",
+                    "❯ContinuewithoutusingthisMCPserver",
                     "?forshortcuts",
                     "Trustallandcontinue",
                     "Trustprojectfolder?",

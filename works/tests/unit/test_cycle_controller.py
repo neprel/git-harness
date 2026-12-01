@@ -59,17 +59,30 @@ def test_claude_consent_requires_the_generated_workspace(tmp_path):
     assert claude_consent(frame, [], tmp_path) == ("trust-select", b"\x1b[A")
 
 
-def test_mcp_consent_does_not_select_all_future_servers(tmp_path):
-    frame = (
-        "New MCP server found in this project: git-harness\n"
-        "❯ Use this and all future MCP servers in this project"
+def test_mcp_consent_observes_each_existing_selection_and_never_confirms_future(tmp_path):
+    heading = "New MCP server found in this project: git-harness\n"
+    options = [
+        "Use this MCP server",
+        "Use this and all future MCP servers in this project",
+        "Continue without using this MCP server",
+    ]
+
+    def frame(selected):
+        return heading + "\n".join(
+            ("❯ " if index == selected else "  ") + label for index, label in enumerate(options)
+        )
+
+    assert claude_consent(frame(1), [], tmp_path) is None
+    assert claude_consent(frame(2), [], tmp_path) == ("mcp-select", b"\x1b[A")
+    assert claude_consent(frame(2), ["mcp-select"], tmp_path) is None
+    assert claude_consent(frame(1), ["mcp-select"], tmp_path) == ("mcp-select-first", b"\x1b[A")
+    assert claude_consent(frame(1), ["mcp-select", "mcp-select-first"], tmp_path) is None
+    assert claude_consent(frame(0), ["mcp-select", "mcp-select-first"], tmp_path) == ("mcp", b"\r")
+    assert claude_consent(frame(0), ["mcp-select", "mcp-select-first", "mcp"], tmp_path) is None
+    assert (
+        claude_consent(frame(0).replace(options[2], "unknown option"), ["mcp-select"], tmp_path)
+        is None
     )
-    assert claude_consent(frame, [], tmp_path) is None
-    frame = (
-        "New MCP server found in this project: git-harness\n"
-        "❯ Continue without using this MCP server"
-    )
-    assert claude_consent(frame, [], tmp_path) == ("mcp-select", b"\x1b[A\x1b[A")
 
 
 def test_consumed_but_still_visible_modal_cannot_be_treated_as_editor(tmp_path):
