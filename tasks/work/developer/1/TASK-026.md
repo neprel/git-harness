@@ -3965,3 +3965,18 @@ ordering+retainedrecordsfacts independentlychecked; pininspectorJSON/9private te
 PASS0.07s/Native0. RawDB-terminal-proc snapshots absent/controllerfacts qualified.
 Ownedrun exit/cleanup only; no directEnd/activeworker delivery/resume/switch/caps/
 full026/TASK018/route acceptance or extra9b39973a run/approvalgate. OldFAILs preserved.
+
+
+### Read-only remaining preservation/direct-End reconciliation — reviewer/1
+
+[Existing acceptance record](../../../../probes/TASK-026/remaining-acceptance.md)
+now traces FEATURE005R3/R4+CHANGE010R2/R4/R5 to concrete gaps. Tools: current
+text-onlycodec omits calls/results; applicable pinnedMIT linked-generic implementation
+exists for olderNativeversions, requires1.5.20 shape/status corroboration/adaptation,
+completepairs/provenance/cursor protection. Images/compatiblecompaction conditional
+support requires currentformat evidence; older omissions do notprove unavailable.
+Directstatus/workerchecks/manualstop/ownedrun are not directEnd checkpoint proof;
+verifiedNative exitcallback candidate may reuse originalfinalizer, no daemon.
+If no seam, material workflow/requirement decision goes manager->owner, no waiver.
+No product/newartifact/process/test/Nativeexecution; existingfile only/read-only
+assessment. Developeridentity/publicresume continues; no added9b39973a gate.

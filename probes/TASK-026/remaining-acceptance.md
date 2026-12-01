@@ -20,3 +20,67 @@ existing original-origin/foreground code, not a new interface. Direct exit seam
 and nontext preservation are concrete remaining limitations to manager, not an
 assumption that optional run or losses waive them. TASK-015 routes and TASK-018
 hosted gates stay outside this task and open; no route/hosted evidence inferred.
+
+
+## Independent R3/R4 and direct-End reconciliation — reviewer/1
+
+Read-only reconciliation against FEATURE-005 R3/R4, approved CHANGE-010
+FEATURE-012 R2/R4/R5, current9b52b349 and retained MIT source. No product edits,
+new process/test/native execution or new evidence artifact. Optional owned-run
+exit is now accepted narrowly4e344b77; the earlier table's pending-review wording
+is historical. That does not establish direct user-launch End.
+
+**Portable preservation is unfinished.** FEATURE-005 R3 requires linked completed
+tools, supported images and compatible compaction summaries, not just ordered
+text plus omission counters. CHANGE-010 R4 retains that requirement. Loss
+accounting/source preservation is required for genuinely unsupported content;
+it does not itself establish that supported content is unavailable.
+
+| Item | Concrete source gap and smallest applicable next work |
+| --- | --- |
+| Linked completed tools | Current antigravity/history.py:227 handles only14/15/101; planner fields other than text are omitted at240, and writer296 skips all TOOL_CALL/TOOL_RESULT. Current completion scan200 accepts onlystatus3. Applicable MIT upstream fefb719088dc0157b16f071065daa30434a0b980 already has builder tool branches282..378, reader _project_events1087..1243, _project_observed_tool1246 and _decode_tool_call1300. Its old-version mapping uses planner repeated7 calls(ID1/name2/JSONargs3), generic132/payload140, and result-side Step.metadata4 linkage; it supports completed errorstatus7. Verify these exact shapes/statuses on1.5.20 before adapting, then retain canonical IDs/arguments/result/error/order. A missing current-pin proof is not proof tools are unavailable. |
+| Images | Current writer300 counts and discards every message image; reader has no image decoding and counts unknown message fields. Upstream's UserInput context3/9 becomes opaque and its writer omits images. Those are old1.1.16/1.4.12 policies, not a1.5.20 impossibility result. Identify current embedded bytes/MIME or verified native asset representation and preserve supported common Image data; do not guess a file reference is image content or fetch arbitrary URLs. If no supported representation is found, document the exact current-pin limitation and counted omissions; do not declare parity from the old omission policy. |
+| Compatible compaction | Current writer296 drops COMPACTION and reader has no summary projection; auxiliary rows are only counted. Upstream385 expressly omits compaction because its old stored schema had no proven equivalent. Saved current CLI help lists conversations compact, but that proves the operation, not a portable summary field. Reconcile current persisted public summary/metadata and replay behavior first; map compatible CompactionContent when supported. Keep exact-prefix conflict on rewind/replacement rather than inventing continuity. Older absence of a proven mapping does not demonstrate1.5.20 has none. |
+
+Minimum tool adaptation belongs in the existing owning codec/writer/wire paths,
+with current publisher/Core transactions reused, no new converter/registry or
+runtime dependency. Common history._links requires complete, unambiguous call/
+result pairs: do not checkpoint a call before its result or blindly copy upstream
+FIFO/orphan/duplicate-ID repair into stricter canonical identities. Use stable
+record/block provenance for multiple events in one native row. Projection changes
+must reject/version old cursors and protect raw prefixes; do not silently skip
+newly supported content behind an old text-only cursor. Preserve MIT notices,
+revision/modification provenance and byte-for-byte upstream evidence. Existing
+THIRD_PARTY_NOTICES/header attribution is the applicable licensing pattern.
+
+Required verification is at the changed codec/native boundary: completed linked
+call/result (including validated error form), ordering/identity/loss counters,
+interrupted/pending pair, supported image/summary mapping, and actual receiving
+context/suffix where native format semantics matter. Reuse unchanged admission/
+publication/transaction evidence. No routes, paid inference, blanket replay or
+new acceptance framework is authorized by this reconciliation.
+
+**Direct user-launch End remains a material limitation.** FEATURE-006 R3 says
+shutdown calls sync if enabled, then stop even if sync fails. FEATURE-012 R2
+requires immutable original authority and best-effort checkpoint/stop on an
+authorized shutdown; R5 says explicit limitations do not substitute for requested
+parity. Current configuration installs a status callback, not a verified End
+hook; registration.main observes/registers/delegates and does not wait for Native
+exit. Documented SessionStart/Stop plus turn-completion tests do not authorize
+process-exit cleanup. Workers' existing owner checks can refuse/exit on ended
+owners at their checks; they are not a final history checkpoint. Manual sync/
+stop/--gc are explicit user actions. Verified optional run's parent-owned child
+receipt is a separate mode, not proof of the ordinary user-launched case.
+
+Smallest within-contract candidate is a source-verified current Native shutdown
+callback, if present, carrying the original runtime/source into existing guarded
+sync(enable=False) and stop-finally semantics. No such direct exit seam is yet
+demonstrated; documentation omission alone does not prove none exists. Do not
+use Stop, a callback shell's own EXIT trap or today's descriptor as substitute,
+or add a daemon/polling guardian/new lifecycle service. If bounded pin checking
+establishes no usable Native End seam, manager must take the material workflow/
+requirement choice to the owner: accept an explicit direct-mode manual limitation
+or authorize a different integration. Reviewer does not waive the clause or ask
+for a new routine-verification approval. Tools remain authorized implementation;
+image/compaction compatibility and direct-End feasibility remain concrete gaps,
+while developer continues independent identity/public-resume work under9b39973a.
