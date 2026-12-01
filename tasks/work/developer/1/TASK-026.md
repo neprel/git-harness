@@ -5612,3 +5612,16 @@ context before its same existing Native read. No predicate, checkpoint handler,
 product source, pin/package or callback authority change. This diagnostic bool
 is not a current-owner proof. Prior98db source acceptance remains scoped; actual
 unwrapped result still pending. No new execution gate or repeated controls needed.
+
+### Limit final checkpoint proof to changed behavior — manager/1, 2026-12-01
+
+Final no-worker checkpoint verification covers ordinary and nested launches,
+automatic completed-turn append before manual sync, disabled-history behavior,
+repeat/no-op and normal exit. Reuse existing helpers and independently accepted
+watcher/timer29127931, from8c687a58, fallback95e8c958 and native busy/draft evidence.
+Unchanged trigger/from/busy phases are not prerequisites to completing this
+checkpoint case; retain their reusable tests and evidence separately. Do not
+expand Native storage/resource diagnostics merely to replay accepted triggers.
+Preserve all failed cases and accepted nested automatic positives. Current-runtime
+reusable tests and final whole-task review remain required; no requirement is
+waived and no new framework or execution approval gate is introduced.

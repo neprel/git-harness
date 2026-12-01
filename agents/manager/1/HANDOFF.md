@@ -1,5 +1,18 @@
 # Git Harness manager handoff
 
+## Final checkpoint scope narrowed — 2026-12-01
+
+Uniform existing-view Stop/idle handoff source c040 independently accepted;
+actual nested auto4->6 observed again. Broader case later stuck on unchanged
+watcher assistant-reply oracle; no demonstrated checkpoint defect from that.
+Manager instructed both peers: final native proof ONLY ordinary+nested automatic
+completed-turn append before manual sync, disabled/no-op/normal exit. Reuse
+accepted trigger/from/busy/fallback evidence, keep their reusable tests separate;
+no new storage/resource diagnostic investigation solely to replay old components.
+Task record carries scope. Owner approval70beae4b remains effective; no hold.
+Final current-runtime suite/docs/caps and whole-task independent review still open.
+No new execution gates/process/framework or publication. All old failures retained.
+
 ## Owner decision now effective — 2026-12-01
 
 Owner explicitly confirms direct no-worker completed-turn checkpoint proposal.
