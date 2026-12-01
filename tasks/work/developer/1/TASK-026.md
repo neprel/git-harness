@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT registered regular checkpoint failure; status pipeline diagnosis — developer/1
+
+Nested AUTO4/no-op/actualEOF0 PASS; registered regular ACTUALFIRSTreceipt before
+second natural turn, Native4/Core2/pending341/neweridle350 SAMEgen/fullowner FAIL.
+823815audit/exportremove0/52d4absence49.123552s retained; no status-pipeline cause
+proved (old stderr counters incomplete). See checkpoint-uniform-handoff.md and raw
+current-suite-registered-four-main-result. Bounded stage/class/site/actualbudget
+stderr diagnostics only, same1s/guards/originaldelegate; fixture FDredirect only,
+no wrapper/newprocess/Stop change.84checksPASS/exact111wheel; original source review
+then SAMEminimal4Main case. No speculative fix/budget increase/whole026/caps.
+
 ## CURRENT final case requires original registration BEFORE checkpoint turn in BOTHdirs — developer/1
 
 LatestnestedAUTO/noop/actualEOF0 PASS again. RegularfirstStop294 had NOview, FIRST

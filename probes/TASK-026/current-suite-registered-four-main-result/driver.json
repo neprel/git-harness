@@ -1,0 +1,238 @@
+{
+  "mode": "execute",
+  "native_attempts": 1,
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--dns",
+        "127.0.0.1",
+        "--init",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "256",
+        "--cap-drop",
+        "ALL",
+        "--cap-add",
+        "SYS_PTRACE",
+        "--security-opt",
+        "no-new-privileges",
+        "--workdir",
+        "/workspace/works",
+        "--entrypoint",
+        "/bin/sleep",
+        "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+        "infinity"
+      ],
+      "exit": 0,
+      "stdout": "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e"
+      ],
+      "exit": 0,
+      "stdout": "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e"
+      ],
+      "exit": 0,
+      "stdout": "[\n    {\n        \"Id\": \"52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e\",\n        \"Created\": \"2026-12-01T11:34:49.379677762Z\",\n        \"Path\": \"/bin/sleep\",\n        \"Args\": [\n            \"infinity\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 2543280,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-12-01T11:34:49.489857244Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e/52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e-json.log\",\n        \"Name\": \"/xenodochial_ishizaka\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {\n                    \"max-file\": \"5\",\n                    \"max-size\": \"20m\"\n                }\n            },\n            \"NetworkMode\": \"none\",\n            \"PortBindings\": {},\n            \"RestartPolicy\": {\n                \"Name\": \"no\",\n                \"MaximumRetryCount\": 0\n            },\n            \"AutoRemove\": false,\n            \"VolumeD",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task026-current-suite-6l_2x9jg/source.tar",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e:/tmp/source.tar"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e",
+        "tar",
+        "--no-same-owner",
+        "-xf",
+        "/tmp/source.tar",
+        "-C",
+        "/workspace"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/tmp/task026-checkpoint-handoff-dist/git_harness-1.0.0-py3-none-any.whl",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e:/tmp/git_harness-1.0.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e",
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/workspace/works/.venv/bin/python",
+        "--no-deps",
+        "--offline",
+        "/tmp/git_harness-1.0.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Resolved 1 package in 1ms\nPrepared 1 package in 5ms\nUninstalled 1 package in 0.59ms\nInstalled 1 package in 2ms\n - git-harness==0.1.0 (from file:///workspace/works)\n + git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e",
+        "/workspace/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "\nimport hashlib,json,pathlib,git_harness\nfrom git_harness.harnesses import HARNESSES\nfrom git_harness.harnesses.base import Capability\np=pathlib.Path(git_harness.__file__).parent\nassert 'site-packages' in p.parts\nm=json.loads(pathlib.Path('/workspace/probes/TASK-026/current-suite-manifest.json').read_text())\nfiles={n:h for n,h in m['inputs'].items() if n.startswith('works/src/git_harness/')}\nfor n,h in files.items():\n assert hashlib.sha256((p/pathlib.Path(n).relative_to('works/src/git_harness')).read_bytes()).hexdigest()==h,n\nassert HARNESSES['antigravity'].capabilities.supported=={Capability.CONFIGURE}\nprint(json.dumps({'installed_exact_sources':len(files),'configure_only':True,'native_invocations':0}))\n"
+      ],
+      "exit": 0,
+      "stdout": "{\"installed_exact_sources\": 111, \"configure_only\": true, \"native_invocations\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task026-current-suite-6l_2x9jg/native.tar",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e:/tmp/native.tar"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e",
+        "tar",
+        "--no-same-owner",
+        "-xf",
+        "/tmp/native.tar",
+        "-C",
+        "/"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e",
+        "/workspace/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "tests/native/antigravity/provision.py",
+        "--binary",
+        "/opt/task026/agy",
+        "--output",
+        "/tmp/antigravity-manifest.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e",
+        "/workspace/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import resource,runpy,sys;resource.setrlimit(resource.RLIMIT_FSIZE,(16*1024**2,)*2);sys.argv=['pytest','-o','addopts=','-q','-m','native','tests/native/test_antigravity.py','--native-manifest=/tmp/antigravity-manifest.json','--basetemp=/task026-suite-evidence'];runpy.run_module('pytest',run_name='__main__')"
+      ],
+      "exit": 1,
+      "stdout_bytes": 971,
+      "stderr_bytes": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e:/task026-suite-evidence/.",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-026/current-suite-registered-four-main-result"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e"
+      ],
+      "exit": 0,
+      "stdout": "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e"
+      ],
+      "exit": 1,
+      "stdout": "[]\n",
+      "stderr": "error: no such object: 52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e\n"
+    }
+  ],
+  "manifest_sha256": "087ea9ecab28f3b2b7a8c8b17b1c37c72614622425e06f630a47be48724f20da",
+  "started_at_ns": 1796124889217685000,
+  "acceptance": false,
+  "container": {
+    "id": "52d4e889fd42832e876cc9d2bbd977a6807fb5665633fa5b612f74ebcccf2c1e",
+    "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+    "network": "none",
+    "mounts": [],
+    "ports": null
+  },
+  "exit": 1,
+  "export_exit": 0,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "finished_at_ns": 1796124938341237000
+}

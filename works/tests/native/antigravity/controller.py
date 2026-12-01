@@ -233,6 +233,12 @@ def configure(root, cwd, environment):
     before = original.read_bytes()
     call(cwd, environment, ["config", "--harness", "antigravity", "--config-dir", str(cwd)])
     assert original.read_bytes() == before
+    settings = cwd / ".agents/git-harness-antigravity-settings.json"
+    configured = json.loads(settings.read_text())
+    # Redirect only the original command's stderr. Exec/PID/ancestry/stdin/stdout
+    # and the generated Stop hook remain unchanged; raw stderr stays private.
+    configured["statusLine"]["command"] += " 2>> " + shlex.quote(str(root / "status.stderr"))
+    settings.write_text(json.dumps(configured))
     hooks = cwd / ".agents/hooks.json"
     value = json.loads(hooks.read_text())
     assert len(value["git-harness"]["Stop"]) == 1
@@ -682,7 +688,11 @@ def main(root, binary, *, checkpoint_only=False):
                 (root / "evidence/last-screen.txt").write_text(getattr(actor, "last_frame", ""))
                 native_logs = Path(environment["HOME"]) / ".gemini/antigravity-cli/log"
                 managed_errors = {"status_unverified": 0, "checkpoint_unverified": 0}
-                for log in [*native_logs.glob("*.log"), *root.glob("managed-*.stderr")]:
+                for log in [
+                    *native_logs.glob("*.log"),
+                    *root.glob("managed-*.stderr"),
+                    *root.glob("status.stderr"),
+                ]:
                     if log.stat().st_size <= 2 * 1024**2:
                         text = log.read_text(errors="replace")
                         managed_errors["status_unverified"] += text.count(
@@ -692,7 +702,7 @@ def main(root, binary, *, checkpoint_only=False):
                             "git-harness: Antigravity completed-turn checkpoint is unverified"
                         )
                 managed_results = []
-                for path in sorted(root.glob("managed-*.stderr")):
+                for path in sorted([*root.glob("managed-*.stderr"), *root.glob("status.stderr")]):
                     facts = []
                     for line in path.read_text(errors="replace").splitlines():
                         prefix = "git-harness: Antigravity checkpoint skipped: "
@@ -713,6 +723,23 @@ def main(root, binary, *, checkpoint_only=False):
                     managed_results.append({"wrapper": path.stem, "facts": facts})
                 report["managed_results"] = managed_results
                 report["managed_error_counts"] = managed_errors
+                status_facts = []
+                status_log = root / "status.stderr"
+                if status_log.exists() and status_log.stat().st_size <= 2 * 1024**2:
+                    for line in status_log.read_text(errors="replace").splitlines():
+                        for prefix in (
+                            "git-harness: Antigravity status callback: ",
+                            "git-harness: Antigravity native observation/registration "
+                            "is unverified: ",
+                        ):
+                            if line.startswith(prefix):
+                                fact = json.loads(line.removeprefix(prefix))
+                                assert set(fact) in (
+                                    {"pid", "stage", "result"},
+                                    {"pid", "stage", "error", "site", "budget_expired"},
+                                )
+                                status_facts.append(fact)
+                report["status_callback_facts"] = status_facts
                 with suppress(Exception):
                     report["final_read_facts"] = read_facts(
                         psutil.Process(actor.view.pid), actor.cwd

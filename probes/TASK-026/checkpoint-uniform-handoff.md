@@ -1,3 +1,27 @@
+## CURRENT registered regular checkpoint failure; bounded status diagnostics — developer/1
+
+Latest [registered case](current-suite-registered-four-main-result/driver.json)
+uses7730/exact087ea9ec/productc040/52af111. Nested disabled->sync2->AUTO4 BEFORE
+manualsync/no-op/actualEOF0 passes. Regular ACTUAL FIRST full original-owner receipt
+verified BEFORE second natural turn; all4fixedMain/Nativeassistant replies verified.
+Regular Native4/Core2/pendingStop341 remains despite newer same-generation idle350,
+original-owner match/live/no workers/enabled. WholeFAIL/controller670/forced regular;
+823815-byte audit/exportremove0/52d4absence49.123552s preserved. Generic zero error
+counts did NOT capture status stderr and do not prove callback pipeline success.
+
+Manager requests decisive stage/class/budget evidence before any speculative fix.
+registration.main now emits content-free stage/exception class/source function+line/
+actual deadline-expired flag and successful pipeline completion/PID to stderr only;
+no exception message/session/auth data. Same1s budget/guards/delegate/stdin/stdout.
+Private fixture appends ONLY stderr FD redirection to ORIGINAL status command; no
+wrapper/additional process or generated Stop change. Exports bounded known JSON
+facts plus existing fixed skip/added counters; raw stderr stays private.84owning
+integration/checkpoint/protocol checks pass1.83s incl stage failures, expired Budget,
+no private exception text and exact delegation. Wheel/sdist exact111 verified in
+status-diagnostic-package.json. Original source review precedes same minimal4Main
+regular+nested case; no unchanged triggers/import/busy replay or extra setup loop.
+No cause/budget increase/product fix, wholeTASK026 or capability acceptance claimed.
+
 # Uniform completed-Stop handoff
 
 Current readback case source79d37c19/96eb0f9e, installedc9da5479/111exact,

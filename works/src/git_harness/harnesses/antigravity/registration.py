@@ -3,6 +3,7 @@
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import psutil
@@ -50,27 +51,52 @@ def main(arguments=None):
     if len(arguments) != 2 or arguments[0] != "--delegate":
         return 4
     raw = sys.stdin.buffer.read(runtime.LIMIT + 1)
+    stage = "payload"
+    budget = None
     try:
         if len(raw) > runtime.LIMIT:
             raise ValueError
         payload = json.loads(raw)
         budget = Budget(min(duration(DEFAULTS.timeout), 1.0))
+        stage = "observe"
         result = runtime.observe(payload, budget.remaining())
         if result is not None:
             from .adapter import Adapter
 
+            stage = "context"
             origin = runtime.context(result.session)
             target = Target(Path(origin["target"]), result.session.launch_directory)
             # Legacy Core refuses a replacement while its prior process is live.
             # No current descriptor/owner is adopted by a delayed callback.
+            stage = "register"
             data = register(target, result.session, Adapter(), budget.remaining())
             from .checkpoint import after_status, capture
 
+            stage = "capture"
             capture(result.session, data, budget.remaining())
+            stage = "after_status"
             report_checkpoint(after_status(result.session, budget.remaining()))
-    except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError):
         print(
-            "git-harness: Antigravity native observation/registration is unverified",
+            "git-harness: Antigravity status callback: "
+            + json.dumps({"pid": os.getpid(), "stage": stage, "result": "complete"}),
+            file=sys.stderr,
+        )
+    except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError) as error:
+        # Fixed source locations/classes only: exception text can contain private data.
+        site = error.__traceback__
+        while site.tb_next is not None:
+            site = site.tb_next
+        print(
+            "git-harness: Antigravity native observation/registration is unverified: "
+            + json.dumps(
+                {
+                    "pid": os.getpid(),
+                    "stage": stage,
+                    "error": type(error).__name__,
+                    "site": [site.tb_frame.f_code.co_name, site.tb_lineno],
+                    "budget_expired": budget is not None and time.monotonic() >= budget.deadline,
+                }
+            ),
             file=sys.stderr,
         )
     return delegate(arguments[1], raw)

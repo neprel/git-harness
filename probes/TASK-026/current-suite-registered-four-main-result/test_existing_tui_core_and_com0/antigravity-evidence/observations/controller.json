@@ -1,0 +1,121 @@
+{
+  "native_limit": 2,
+  "fixed_main_limit": 4,
+  "checkpoint_only": true,
+  "diagnostic_managed_wrapper": false,
+  "stage": "receiving-checkpoint",
+  "disabled_history_not_created": true,
+  "nested_automatic_checkpoint_before_explicit_sync": true,
+  "nested_public_sync_repeat_noop": true,
+  "primary_sid": "a579c60e-35af-4fa3-9eb6-f2beb55fee85",
+  "primary_reply_sources": {
+    "TASK026_NATIVE_CONTEXT_REPLY": "native_history",
+    "TASK026_CURRENT_IDLE_REPLY": "native_history"
+  },
+  "primary_native_exit": 0,
+  "regular_original_owner_before_checkpoint_turn": true,
+  "result": "failed",
+  "error_type": "AssertionError",
+  "error_line": 670,
+  "managed_results": [],
+  "managed_error_counts": {
+    "status_unverified": 0,
+    "checkpoint_unverified": 0
+  },
+  "final_read_facts": {
+    "status_state": "idle",
+    "status_callback": [
+      1796124909.51,
+      350
+    ],
+    "checkpoint_captured": true,
+    "pending_stop_present": true,
+    "pending_stop_callback": [
+      1796124908.5,
+      341
+    ],
+    "checkpoint_owner_matches_core": true,
+    "checkpoint_full_owner_matches_core": true,
+    "core_owner_alive": true,
+    "checkpoint_native_id_matches": true,
+    "captured_callback": [
+      1796124905.88,
+      297
+    ],
+    "observer_callback": [
+      1796124891.76,
+      57
+    ],
+    "owned_run_environment": false,
+    "selected_target_matches_fixture": true,
+    "worker_statuses": [],
+    "history_enabled": true,
+    "view_generation_matches_core": true,
+    "native_read_type": "ReadHistoryResult",
+    "persisted_native_event_count": 4,
+    "persisted_native_record_count": 4,
+    "view_unchanged_during_read": true
+  },
+  "actor": {
+    "reply_sources": {
+      "TASK026_NATIVE_CONTEXT_REPLY": "native_history",
+      "TASK026_CURRENT_IDLE_REPLY": "native_history"
+    },
+    "sid": "47f777e0-9377-44c7-a6c5-841340adc3b2",
+    "pid": 238,
+    "birth": 1796124904.06,
+    "consent_actions": [
+      "trust"
+    ],
+    "submission": {
+      "pasted": true,
+      "submitted": true
+    },
+    "cursor": [
+      2,
+      19
+    ],
+    "stop_count": 2,
+    "canonical_event_count": 2
+  },
+  "forced": true,
+  "provider": {
+    "main": 4,
+    "aux": 2,
+    "requests": [
+      {
+        "bytes": 42188,
+        "sha256": "f8f4650b24948316a211048ed01f22f606d6d398044a4046c62fa4607981a860",
+        "facts": {
+          "turn": 0,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 42488,
+        "sha256": "e8b3aa10cade17fee26752ed93dca4a281801bedf217f293998b7600033a3bc5",
+        "facts": {
+          "turn": 1,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 42148,
+        "sha256": "f0e26731091f21da259d7e2d53dce97c1880fb0fabd1be4b160d0ece04a8646e",
+        "facts": {
+          "turn": 2,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 42448,
+        "sha256": "4e27cc182809683d820ba2e54d0500b8c2ae6a9a8c979374a69294a0d5df7282",
+        "facts": {
+          "turn": 3,
+          "original_user_occurrences": 1
+        }
+      }
+    ],
+    "rejected": []
+  }
+}

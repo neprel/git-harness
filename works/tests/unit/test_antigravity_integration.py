@@ -223,7 +223,7 @@ def test_launch_refuses_missing_pin_or_mismatched_normal_native_configuration(so
     assert plan.environment[runtime.REGISTRATION] == str(request.registration_path)
 
 
-def test_native_parent_loss_still_delegates_original_status_command(source, monkeypatch):
+def test_native_parent_loss_still_delegates_original_status_command(source, monkeypatch, capsys):
     import io
 
     import psutil
@@ -242,6 +242,66 @@ def test_native_parent_loss_still_delegates_original_status_command(source, monk
     )
     registration.main(["--delegate", "user command"])
     assert seen == [("user command", raw)]
+    diagnostic = capsys.readouterr().err
+    assert '"stage": "observe"' in diagnostic
+    assert '"error": "NoSuchProcess"' in diagnostic
+    assert '"budget_expired": false' in diagnostic
+
+
+@pytest.mark.parametrize("stage", ["register", "capture", "after_status"])
+def test_status_pipeline_failure_identifies_stage_without_exception_text(
+    source, monkeypatch, capsys, stage
+):
+    import io
+
+    import git_harness.session as sessions
+    from git_harness.harnesses.antigravity import checkpoint, registration
+
+    monkeypatch.setattr(sessions, "process_alive", lambda identity: True)
+    raw = json.dumps(source.payload).encode()
+    monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
+    seen = []
+    monkeypatch.setattr(
+        registration, "delegate", lambda command, data: seen.append((command, data))
+    )
+
+    def failed(*args):
+        raise ValueError("PRIVATE transcript/auth/path must not appear")
+
+    monkeypatch.setattr(registration if stage == "register" else checkpoint, stage, failed)
+    registration.main(["--delegate", "original"])
+    assert seen == [("original", raw)]
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    fact = json.loads(captured.err.split("is unverified: ", 1)[1])
+    assert fact["stage"] == stage
+    assert fact["error"] == "ValueError"
+    assert fact["site"][0] == "failed"
+    assert fact["budget_expired"] is False
+    assert "PRIVATE" not in captured.err
+
+
+def test_status_reports_actual_expired_budget_and_preserves_delegate(source, monkeypatch, capsys):
+    import io
+
+    from git_harness.activation import Budget
+    from git_harness.harnesses.antigravity import registration
+
+    raw = json.dumps(source.payload).encode()
+    monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
+    monkeypatch.setattr(registration, "Budget", lambda timeout: Budget(0))
+    monkeypatch.setattr(runtime, "observe", lambda *a: pytest.fail("expired callback"))
+    seen = []
+    monkeypatch.setattr(
+        registration, "delegate", lambda command, data: seen.append((command, data))
+    )
+    registration.main(["--delegate", "original"])
+    assert seen == [("original", raw)]
+    fact = json.loads(capsys.readouterr().err.split("is unverified: ", 1)[1])
+    assert fact["stage"] == "observe"
+    assert fact["error"] == "GitHarnessError"
+    assert fact["site"][0] == "remaining"
+    assert fact["budget_expired"] is True
 
 
 def test_selective_status_configuration_preserves_user_fields_command_and_noop(tmp_path):
