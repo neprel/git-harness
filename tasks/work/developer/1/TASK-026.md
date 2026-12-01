@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT identity private writer FAIL before command — developer/1
+
+ONE41ca1567/1167a61c Native naturalpair/currentidle/canonical2, then inherited
+ClaudeView.write rejects bracketed /fork beforeos.write. No command/identity/
+Endproof; controller1/forcedcleanup/Main1/API0/workers0. RawFAIL/networkaudit/
+removal preserved in identity-input-failure-results.md. Correct only privatePTY
+write and test realI/O/baseView rejection before freshsourcebound correctedcase.
+Product9b52b349/c278 unchanged;9b39973a/no unchangedreplay.
+
 ## CURRENT direct Native fork/clear case prepared — developer/1
 
 Pinned Name/Execute/literals verify /fork=>ForkConversation, /clear=>NewConversation;
