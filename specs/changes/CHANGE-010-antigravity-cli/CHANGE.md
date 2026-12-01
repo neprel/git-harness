@@ -1,6 +1,6 @@
 # CHANGE-010: Add Antigravity CLI interactive-session support
 
-Status: adapter TASK-026 independently accepted and synchronized; verification refinement owner-approved 2026-12-01 and synchronized. Related integration remains open.
+Status: adapter TASK-026 independently accepted and synchronized; verification refinement owner-approved 2026-12-01 and synchronized. Local integration TASK-015 independently accepted; related hosted/release work remains open.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-026.
 Date: 2026-11-29.
 
@@ -326,3 +326,15 @@ specifications/task acceptance use the reviewed twenty synthetic + native
 per-adapter + one five-switch cycle plan. Developer/reviewer notified. This is
 requirement approval, not acceptance of unexecuted integration/hosted/release
 work; archive only after the related work is independently accepted.
+
+
+## Local integration independently accepted — manager/1, 2026-12-01
+
+TASK-015 is in done/developer, reviewed exact28d16dd2 with independent3291portable,
+29distribution and byte-identical build checks. Approved20synthetic combinations,
+per-adapter proof reuse, qualified all-five native history cycle plus targeted
+final-close proof, portable repeated cycles and nested/worker isolation are accepted.
+Preserve all failed cases and qualifications; this is not20nativepair or hosted
+acceptance. Acceptance record/move are durably committed in8cafa8d7 alongside
+concurrent developer018changes; those018changes are not accepted by015verdict.
+No history rewrite. Keep this change open for its remaining related018/016 work.

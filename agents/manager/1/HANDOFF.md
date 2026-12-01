@@ -1,5 +1,19 @@
 # Git Harness manager handoff
 
+## Local integration accepted; CI/release active — 2026-12-01
+
+TASK015 independently accepted exact28d16dd2; filedone/developer.3291independent
+portable89.85/29distribution/identicalbuild.20synthetic+nativeadapterreuse+
+qualified5switchhistory+targetfinalclose, portablecycles/nestedworkers accepted;
+priorFAILs/limitations preserved. Reviewer015stagedrecords were included with
+concurrentdeveloper018commit8cafa8d7; reviewer confirmsdurableacceptance, NOT018
+codeacceptance. No historyrewrite. Bothpeers reminded commit--only exactownedpaths
+(not plaincommit/sharedindexwindowprocess). OwnerAGENTS/LICENSE untouched.
+Developer now018; releaseplanfirstmanualthenautomaticTP alignedcomponentunder
+review. Missingmaps/hostedjobs remain, no newqueue/nested variants.016waits018.
+CHANGE010 remainsopen untilrelatedhosted/releasework accepted. No publication/tag/
+account action/paidinference/hostNative/newagents. Currentlocalintegrationclosed.
+
 ## Owner release publication sequence — 2026-12-01
 
 Owner manually uploads first1.0.0 tested artifacts; THEN sets project Trusted

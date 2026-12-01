@@ -1,9 +1,10 @@
 # Implementation graph
 
 TASK-026 is independently accepted; current FEATURE-012 defines Antigravity.
-TASK-015 is eligible: owner-approved verification uses twenty synthetic Core/
-codec combinations, accepted per-adapter native proofs and one all-five native
-cycle. TASK-018 and release gates remain open.
+TASK-015 is independently accepted at reviewed28d16dd2: twenty synthetic Core/
+codec combinations, valid per-adapter native proofs and the qualified all-five
+native cycle. TASK-018 remains active; TASK-016 waits for accepted TASK-018.
+Hosted/release acceptance is separate from the completed local integration.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -123,7 +124,7 @@ for pinned Linux ARM Claude2.1.295. TASK-014 is independently accepted434aad5 fo
 TASK-027 is independently accepted75fd6ad for the explicitly enabled ordinary
 Claude Channels TUI on Linux ARM2.1.295. Accepted TASK-012 covers the owned tmux
 fallback. TASK-026 is independently accepted b358a54b for pinned Linux ARM64
-Antigravity 1.5.20. TASK-015 retains its assignment and all dependencies are done;
+Antigravity 1.5.20. TASK-015 is accepted in done/developer;
 TASK-027 is accepted.
 The owner excludes migration of internal development checkpointv2 tov3 for first
 release; native cross-harness history transfer remains TASK-015 scope. Native capability claims
@@ -131,7 +132,7 @@ remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
 is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative. Accepted Antigravity requirements are in
-current FEATURE-012; CHANGE-010 remains open for related integration. Its reviewed
+current FEATURE-012; related local TASK-015 integration is accepted. CHANGE-010
+remains open until its related hosted/release work is accepted. Its reviewed
 verification refinement is owner-approved: twenty synthetic combinations plus
-native per-adapter/all-five-cycle proofs, not twenty native pair runs. No pending
-route verification is claimed complete.
+native per-adapter/all-five-cycle proofs, not twenty native pair runs. Local integration evidence does not establish hosted native or release support.
