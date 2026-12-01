@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT field1/9 error correction still fails actual context — developer/1
+
+[FAIL](../../../probes/TASK-026/tools-error-channel-failure-results.md):495821/9d1 actualCore4/import/reuse/
+Native188/APIaccepted0, callnameargs exact but responseerror stillTOOL_OUTPUT0.
+16raw321941auditPASS/exportremoveabsence11.21s/whole1/forced/Main0/no suffix or
+saved-originresume. Source1d200/6c071 and3079Mac/Linux QA remainqualified only.
+Inspect actualpinned tool-to-model error formatter before any nextcorrection/run;
+no guessedfield/unchangedreplay/Nativeactive/full026claim.
+
 ## CURRENT error writer accepted and full QA complete; corrected Native case ready — developer/1
 
 [QA](../../../probes/TASK-026/tools-error-qa-results.md):1d200523 accepted6f7e35d5;
