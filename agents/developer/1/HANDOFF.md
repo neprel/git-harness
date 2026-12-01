@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT public foreground normal exit observed — developer/1
+
+[Result](../../../probes/TASK-026/foreground-native-default-results.md): ONEce57d9a4/c54e64e9 unchanged9b52b349+c278 exit0/nonforced.
+Actualpublicrun/nested/default3.1/currentAPI/Main2/read4/nativeprefix2 PASS;
+beforeexitcanonical2+2originalrunningworkers, normalCtrlD=>automaticcanonical4/
+exactprefix/emptyrecords/originalPIDsended/offline/repeatnoop/gc0.9raw/208898trace
+audit/export0/remove0/absence15.040279s. Controllerfacts/no rawDBdecode qualified;
+originalreview next. PriorFAIL preserved/full026/directEnd/resume/switch/018 open.
+
 ## CURRENT default-model foreground case ready — developer/1
 
 Private observed3.1ProLow oracle/mockroute sourceverified; product9b52b349/c278
