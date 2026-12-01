@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestfallbacksource30a08a58 prerequisiteaccepted: fallback-source-native-results.md+
+review-fallback-source.json.14raw607inputs/exact7d108manifest271639audit/absence
+8.640184s/3controlsPASS0.90s. SERVERonly NoCLIENT =>publicunavailable3 before
+address/catalog/SEND; actualregisteredSID/Main1. CoreNOtmux, sharedreadonlyactual
+pane discovery/sixcaptures exactSHA/idle==clearedbytesstyles/draftcursor24vs2.
+DraftALSOidle =>no terminalauthorityfromidle. No productattestation/positive
+fallback/NativeexitCODE claim; attachedclient0+originalNativegone only. Product08ab
+unchanged/Native0review/noedits. Positivefallback+draft/popuprefusal stillpending.
+
 Latestfrome5ad10ed componentaccepted:from-native-results.md+review-from-native.json.
 9raw602inputs/exact5073manifest216290audit/absence8.524919s/whole0. Realselfsender
 registration --from. absolute2fieldJSON/originalUnicode-newline messageONCE/final

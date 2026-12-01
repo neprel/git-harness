@@ -57,3 +57,35 @@ Do not derive safe_terminal from idle; actual prior approval also reported idle.
 Positive fallback must separately verify actual empty input success, partial-draft
 and real popup refusal, preserving the original native/shared ownership guards.
 No new generic input framework/common harness branch or implicit permission bypass.
+
+
+## Independent source/prerequisite evidence acceptance — reviewer/1
+
+30a08a58 accepted ONLY as NoSend source scenario and read-only pane observations.
+All14raw files matchcommittedbytes/SHA values; all607 sourceinputs match502457b3,
+frozenmanifest equals committed7d108d78. Full271639B audit/completion and actual
+containerabsence PASS8.640184s. Three private controls independentlyPASS0.90s.
+Current ALLworks remains exact08abfee7; no product/capability changes or reviewer
+Native execution.
+
+ActualNativeSERVERpresent/CLIENTabsent booleans, functionalregisteredSID/idleStop/
+Main1, installedpublicunavailable3 once/descriptorunchanged verified. Source
+send_configured missingownedCLIENT returns ConfiguredSend(False) BEFORE _address/
+catalog/_SEND; unitforbids endpoint/RPC and confirms no call. This is definite
+non-delivery under currentimplementation, not a fakeadapter/payedcall/error repair.
+No claim alternateSERVER transport is impossible or currentproductfallback works.
+
+CorehasNOtmux; readonly shared discovery matchesactualownedpane/socket. Ephemeral
+capturecandidate is observation only, never Corepublication/inputauthority. Six
+plain/styled capture SHAs independentlymatchreportedmetadata. Idle/cleared exact
+bytes+styles identical; visiblecursor/mainbuffer120x40/x2,y13 vs draftx24,y13.
+Draftprobe ALSO idle/safe_queueTrue/safetermFalse. Thus idle metadata is insufficient
+for safe_terminal; no productionattestation follows from these captures/private
+draft editing. Further adapter-owned actualsurface refusal and existing shared
+transport ownership/postpaste checks remain necessary for any positivefallback.
+No new genericframework/commonharness branch is justified by thisreview.
+
+Attachedclient0/nonforced and originalPID/birth observedgone verified; Nativeexit
+CODE explicitly unobserved and NOTaccepted. No positivefallback/nativeSendafter
+fallback/approvalbypass/draftsubmission/fullTASK026/route/capability claim.
+[Independent record](review-fallback-source.json). Priorfailed evidence unchanged.
