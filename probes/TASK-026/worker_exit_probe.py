@@ -76,6 +76,29 @@ def same_process(pid, birth):
         return False
 
 
+def bind_direct_native(view, client, cwd, timeout):
+    """A forked PID exists before exec; require its actual pinned path/cwd positively."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        # psutil caches exe() per Process object; use a fresh observation each time.
+        process = psutil.Process(view.pid)
+        if process.create_time() != view.birth:
+            raise ValueError("original Native child changed during exec wait")
+        if Path(process.exe()).resolve() == Path(client).resolve() and process.cwd() == str(cwd):
+            return {
+                "native_pid": view.pid,
+                "native_birth": view.birth,
+                "native_cwd": process.cwd(),
+                "native_executable_verified": True,
+                "owning_foreground_helper": False,
+            }
+        view.pump()
+        if view.status is not None:
+            raise RuntimeError("direct Native child ended before verified exec")
+        time.sleep(0.005)
+    raise TimeoutError("direct Native executable/workspace not verified")
+
+
 def wait_workers_ended(target, records, timeout):
     """Worker finish sync runs before process exit; do not snapshot its live journal."""
     deadline = time.monotonic() + timeout
@@ -214,15 +237,7 @@ def controller():
         try:
             report["stage"] = "spawn"
             view = View([str(CLIENT), "--settings", str(local)], environment, work)
-            process = psutil.Process(view.pid)
-            assert Path(process.exe()).resolve() == CLIENT.resolve() and process.cwd() == str(work)
-            report["direct_native"] = {
-                "native_pid": view.pid,
-                "native_birth": view.birth,
-                "native_cwd": process.cwd(),
-                "native_executable_verified": True,
-                "owning_foreground_helper": False,
-            }
+            report["direct_native"] = bind_direct_native(view, CLIENT, work, 3)
             report["owner"] = {"pid": view.pid, "birth": view.birth, "launch_directory": str(work)}
             (ROOT / "owner.json").write_text(json.dumps(report["owner"]))
             until = time.monotonic() + 45
@@ -616,7 +631,7 @@ def completed_lifecycle(report):
 
 def frozen_manifest(workspace):
     manifest = json.loads(
-        Path(__file__).with_name("worker-exit-corrected-native-manifest.json").read_text()
+        Path(__file__).with_name("worker-exit-bound-native-manifest.json").read_text()
     )
     for name, digest in manifest["inputs"].items():
         assert hashlib.sha256((workspace / name).read_bytes()).hexdigest() == digest, name

@@ -20,7 +20,7 @@ def verify():
     assert "site-packages" in package.parts
     workspace = Path("/workspace")
     manifest = json.loads(
-        (workspace / "probes/TASK-026/worker-exit-corrected-native-manifest.json").read_text()
+        (workspace / "probes/TASK-026/worker-exit-bound-native-manifest.json").read_text()
     )
     checked = 0
     for name, digest in manifest["inputs"].items():

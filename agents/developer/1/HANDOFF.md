@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT positive directexec barrier case ready — developer/1
+
+4c8e2337/533inputs/sameae39af68+4e3. Private<=3s samePIDbirth actualexe/cwdwait
+usesfreshpsutilProcess (exe cache); childexit/wrongorigin refuse beforeinput.
+5realprocess/journaltests+484LinuxNative0prep/actualsharedchecker-loader PASS/
+removed. Prior7edd+bd1 FAILs unchanged. ONEfreshboundcase45-60-85 under9b39973a next;
+workerPIDbarrier remainsbeforecanonicalread. Product/whole026 claims unchanged.
+
 ## CURRENT private direct-child exec binding race FAIL — developer/1
 
 ONEfe950271/9e9ebb27 spawn immediateexe/cwd assert beforeverifiedexec barrier;

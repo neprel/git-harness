@@ -4,6 +4,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import psutil
 import pytest
@@ -76,3 +77,32 @@ def test_live_original_pid_never_becomes_success_from_empty_records(monkeypatch)
     monkeypatch.setattr(probe, "worker_facts", lambda _: [])
     assert not probe.wait_workers_ended(None, [{"pid": 1, "created_at": 1}], 0.1)
     assert elapsed[0] >= 0.1
+
+
+@pytest.mark.parametrize("mode", ["delayed", "wrong_cwd", "changed_birth"])
+def test_positive_direct_exec_binding_waits_same_process_and_refuses_wrong_origin(tmp_path, mode):
+    executable = Path("/bin/sleep")
+    if mode == "delayed":
+        code = "import os,time;time.sleep(.1);os.execv('/bin/sleep',['sleep','5'])"
+    else:
+        code = "import time;time.sleep(5)"
+    process = subprocess.Popen([sys.executable, "-c", code], cwd=tmp_path)
+    try:
+        view = SimpleNamespace(
+            pid=process.pid, birth=psutil.Process(process.pid).create_time(), status=None
+        )
+        view.pump = lambda: setattr(view, "status", process.poll())
+        if mode == "delayed":
+            facts = probe.bind_direct_native(view, executable, tmp_path, 2)
+            assert facts["native_executable_verified"] and facts["native_pid"] == process.pid
+            assert not facts["owning_foreground_helper"]
+        elif mode == "wrong_cwd":
+            with pytest.raises(TimeoutError, match="not verified"):
+                probe.bind_direct_native(view, sys.executable, tmp_path / "wrong", 0.05)
+        else:
+            view.birth -= 1
+            with pytest.raises(ValueError, match="original Native child changed"):
+                probe.bind_direct_native(view, executable, tmp_path, 0.05)
+    finally:
+        process.terminate()
+        process.wait(timeout=1)
