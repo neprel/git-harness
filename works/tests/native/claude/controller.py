@@ -46,6 +46,26 @@ UNSENT = "TASK012_UNSENT"
 FIXED = "TASK012_FIXED_REPLY"
 
 
+def composer_facts(row):
+    """Only geometry and literal structural predicates, never screen text."""
+    from git_harness.harnesses.claude.composer import _FOOTERS
+
+    lines = row["text"].splitlines()
+    fields = row["fields"]
+    return {
+        "screen_rows": len(lines),
+        "screen_width": int(fields[5]),
+        "screen_height": int(fields[6]),
+        "screen_cursor_x": int(fields[3]),
+        "screen_cursor_y": int(fields[4]),
+        "composer_upper_border": len(lines) == 40 and lines[36] == "─" * 120,
+        "composer_empty_prompt": len(lines) == 40 and lines[37] == "❯\u00a0",
+        "composer_lower_border": len(lines) == 40 and lines[38] == "─" * 120,
+        "composer_known_footer": bool(lines) and lines[-1] in _FOOTERS,
+        "composer_footer_characters": len(lines[-1]) if lines else 0,
+    }
+
+
 def resumed_content_visible(text):
     lines = text.splitlines()
     parts = PAYLOAD.split("\n")
@@ -314,6 +334,28 @@ class Scenario:
                 "session_id": native.session_id,
             }
         )
+        observed = self.state.setdefault("failure_observation", {})
+        observed.update(
+            probe_available=state.available is True,
+            probe_unknown=state.available is None,
+            probe_safe_terminal=state.safe_terminal,
+        )
+        for event in diagnostic.get("events", []):
+            if event["stage"] == "foreground":
+                observed["probe_foreground"] = event.get("returned")
+            elif event["stage"] == "geometry":
+                observed["probe_geometry_valid"] = event.get("returned") is not None
+            elif event["stage"] == "capture":
+                for key in (
+                    "before_present",
+                    "endpoint_present",
+                    "geometry_present",
+                    "visible_present",
+                    "frames_equal",
+                    "geometry_equal",
+                    "native_observations_equal",
+                ):
+                    observed["probe_" + key] = event.get(key)
         if diagnostic.get("errors") or self.state.get("observer_export_error"):
             raise RuntimeError("test-only probe observer failed; original result retained")
         self.track(owner.process.pid, owner.process.created_at)
@@ -396,6 +438,7 @@ class Scenario:
         while time.monotonic() < end:
             self.remaining(1)
             row = self.screen()
+            self.state.setdefault("failure_observation", {}).update(composer_facts(row))
             if row["fields"][1] == "1":
                 raise RuntimeError("actual Core/helper exited before verified input")
             if startup and self.startup_pending():

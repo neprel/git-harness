@@ -91,6 +91,38 @@ def test_owned_python_pty_failed_case_is_reaped_and_marked_failed(view_class):
         os.waitpid(view.pid, os.WNOHANG)
 
 
+def test_reload_endpoint_does_not_imply_restored_native_editor(view_class):
+    marker = "Reloaded keybindings, extensions, skills, prompts, themes, and context files"
+    fixture = (
+        "import select,sys,time;print('NEW_ENDPOINT',flush=True);"
+        "assert not select.select([sys.stdin],[],[],0.2)[0];"
+        f"print({marker!r},flush=True);assert input() == '/quit'"
+    )
+    view = view_class["View"]("reload", [sys.executable, "-I", "-c", fixture])
+    try:
+        view.wait(lambda: b"NEW_ENDPOINT" in view.output, seconds=3)
+        view.wait_reload_complete(0)
+        view.quit()
+    finally:
+        view.close()
+    assert view.record["normal_exit"]
+    assert not view_class["report"]["forced_kill"]
+
+
+def test_reload_completion_must_follow_the_current_command(view_class):
+    calls = []
+    marker = b"Reloaded keybindings, extensions, skills, prompts, themes, and context files"
+
+    def wait(predicate):
+        calls.append(predicate())
+        raise TimeoutError("no current native reload completion")
+
+    view = SimpleNamespace(output=marker + b"NEW_ENDPOINT", wait=wait)
+    with pytest.raises(TimeoutError, match="no current"):
+        view_class["View"].wait_reload_complete(view, len(marker))
+    assert calls == [False]
+
+
 @pytest.mark.parametrize(
     "arguments",
     [

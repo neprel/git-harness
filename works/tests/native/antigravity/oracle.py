@@ -121,3 +121,32 @@ def reply_evidence(marker, events):
         and isinstance(event.content, MessageContent)
     )
     return "native_history" if count == 1 else None
+
+
+def stored_step_facts(path, marker):
+    """Bounded read-only step/status and fixed-marker facts; no payload export."""
+    import sqlite3
+    import time
+    from contextlib import closing
+
+    end = time.monotonic() + 0.5
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.05)) as db:
+        db.execute("PRAGMA query_only=ON")
+        db.set_progress_handler(lambda: time.monotonic() >= end, 100)
+        rows = db.execute(
+            "SELECT step_type,status,coalesce(length(step_payload),0),"
+            "instr(substr(step_payload,1,1048576),?) FROM steps ORDER BY idx LIMIT 129",
+            (marker.encode(),),
+        ).fetchall()
+    assert len(rows) <= 128 and all(row[2] <= 1048576 for row in rows)
+    marked = [row for row in rows if row[3]]
+    return {
+        "native_stored_steps": len(rows),
+        "native_planner_steps": sum(row[0] == 15 for row in rows),
+        "native_incomplete_planners": sum(row[0] == 15 and row[1] != 3 for row in rows),
+        "native_watch_marker_steps": len(marked),
+        "native_watch_marker_last_type": marked[-1][0] if marked else None,
+        "native_watch_marker_last_status": marked[-1][1] if marked else None,
+        "native_last_step_type": rows[-1][0] if rows else None,
+        "native_last_step_status": rows[-1][1] if rows else None,
+    }

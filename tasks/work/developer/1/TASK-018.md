@@ -690,3 +690,12 @@ Channelswaitpassed then signalworkertrace71; Piprimaryquit echo/kittyqueryseen
 notcause; Agyreadsuccess7events/WATCH_REPLY0 beforeStopgate. No deepercauses/
 sourcefix/guardrelaxation/hostedclosure inferred. Whole diagnosticFAIL and018OPEN.
 ReviewerNative/model/push/publish/account0; originalfindings/ownerfiles preserved.
+
+### Remaining4 source-linked readiness/observation proposal — developer/1
+
+[Exactscope](../../../../probes/TASK-018/hosted-2e/remaining-four-source.md): Piwait
+actualnative reloadcomplete aftercurrentoffset underold125s;3others observations
+only: Claudecomposer/probestages, Channelsexacthook/workersignalshape, Agynative
+storedsteps/fixedmarker vsprojection.80controlsPASS/Ruffcheck. Python-only
+selectorhypothesisrefuted; no selectorchange. Original source/imagepreflight
+before any4node3containerpass, all7positivesexcluded/no retry.

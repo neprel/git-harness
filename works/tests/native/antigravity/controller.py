@@ -51,6 +51,7 @@ from tests.native.antigravity.oracle import (  # noqa: E402
     input_equals,
     reply_evidence,
     seed_step,
+    stored_step_facts,
 )
 from tests.native.claude.channel_controller import View  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
@@ -778,6 +779,15 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         line.startswith("git-harness:") for line in lines
                     )
                 observed.update(actor.watch_facts)
+                observed["native_step_read_failed"] = True
+                with suppress(Exception):
+                    database = (
+                        Path(environment["HOME"])
+                        / ".gemini/antigravity-cli/conversations"
+                        / (actor.sid + ".db")
+                    )
+                    observed.update(stored_step_facts(database, wire.WATCH_REPLY))
+                    observed["native_step_read_failed"] = False
                 report["failure_observation"] = observed
             if actor is not None:
                 (root / "evidence/last-screen.txt").write_text(getattr(actor, "last_frame", ""))

@@ -18,6 +18,36 @@ WATCH = {
 TIMER = {"event": "timer.tick", "timestamp": "2026-12-01T00:00:00Z", "message": p.TIMER}
 
 
+def test_stored_step_observation_distinguishes_native_marker_from_projection(tmp_path):
+    import sqlite3
+    from contextlib import closing
+
+    from tests.native.antigravity.oracle import stored_step_facts
+
+    path = tmp_path / "native.db"
+    with closing(sqlite3.connect(path)) as db:
+        db.execute("CREATE TABLE steps(idx,step_type,status,step_payload)")
+        db.executemany(
+            "INSERT INTO steps VALUES(?,?,?,?)",
+            [
+                (0, 14, 3, b"private user data"),
+                (1, 15, 1, b"prefix\x00" + p.WATCH_REPLY.encode()),
+                (2, 777, 3, None),
+            ],
+        )
+        db.commit()
+    before = path.read_bytes(), path.stat().st_mtime_ns
+    facts = stored_step_facts(path, p.WATCH_REPLY)
+    assert facts["native_stored_steps"] == 3
+    assert facts["native_watch_marker_steps"] == 1
+    assert facts["native_watch_marker_last_type"] == 15
+    assert facts["native_watch_marker_last_status"] == 1
+    assert facts["native_incomplete_planners"] == 1
+    assert stored_step_facts(path, "ABSENT")["native_watch_marker_steps"] == 0
+    assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+    assert all(type(value) is int or value is None for value in facts.values())
+
+
 def test_delivery_prefix_allows_exact_five_turns_and_refuses_a_receiver_turn():
     # HTTP only: the counters/context are fixture evidence, never Native proof.
     with p.fixture(SENDER, delivery_only=True) as server:

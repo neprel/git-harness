@@ -124,3 +124,12 @@ priorpositive/globalcycle replay. Codex is now seventh distinct positive node.
 Allsafe fixture-corrected-*.json/fixture-corrections-results.json and driverlog
 preserved; pytestcurrent duplicates identicalfacts, countremains5. Final genuine
 hosted gates/manualbuildonly/whole018 stillopen. Productruntime unchanged.
+
+### Python-only selector hypothesis refuted
+
+Initial proposed 'process excludes kill' hypothesis was false: two Python-only
+controls with existing selector and explicit addedkill each observe1killSIGTERM/
+1deliveredSIGTERM/2zeroexits. Initial expectedabsence assertion failed twice;
+corrected comparison recorded signal-trace-control.json/reproducer. No product
+or selector change follows this result. Allcontrolcontainers removed/absence
+verified, Native0. It does not prove the unexported Native syscall form.

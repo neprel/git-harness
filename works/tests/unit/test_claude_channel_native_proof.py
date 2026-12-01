@@ -12,6 +12,21 @@ pytestmark = pytest.mark.unit
 FIXTURES = Path(__file__).parents[1] / "fixtures/claude"
 
 
+def test_controlled_composer_observation_exports_structure_without_text():
+    from tests.native.claude.controller import composer_facts
+
+    lines = [""] * 40
+    lines[36:40] = ["─" * 120, "❯\u00a0", "─" * 120, "private unrelated footer"]
+    facts = composer_facts(
+        {"text": "\n".join(lines), "fields": ["1", "0", "", "2", "37", "120", "40"]}
+    )
+    assert facts["composer_upper_border"] and facts["composer_empty_prompt"]
+    assert facts["composer_lower_border"] and not facts["composer_known_footer"]
+    assert facts["screen_cursor_x"] == 2 and facts["screen_cursor_y"] == 37
+    assert facts["composer_footer_characters"] == len(lines[-1])
+    assert all(type(value) in (int, bool) for value in facts.values())
+
+
 def test_actual_full_channel_graph_preserves_attachments_and_canonical_user():
     graph = json.loads((FIXTURES / "channel-2.1.295-graph.json").read_text())
     extra = {

@@ -245,6 +245,12 @@ class View:
         assert self.status is not None and os.waitstatus_to_exitcode(self.status) == 0
         self.record["normal_exit"] = True
 
+    def wait_reload_complete(self, offset):
+        # The extension publishes its new endpoint during session.reload(),
+        # before the native editor regains focus. Wait for native completion.
+        marker = b"Reloaded keybindings, extensions, skills, prompts, themes, and context files"
+        self.wait(lambda: marker in self.output[offset:])
+
     def close(self):
         try:
             if (
@@ -372,6 +378,7 @@ try:
     assert len(workers) == 1 and workers[0]["status"] == "running"
     report["timer_before_reload"] = workers
     timer_identity = ProcessIdentity(workers[0]["pid"], workers[0]["created_at"])
+    reload_offset = len(a.output)
     a.command("/reload")
     reloaded, _ = a.wait(
         lambda: value if (value := idle()) and value[0].endpoints != initial.endpoints else None
@@ -380,6 +387,7 @@ try:
     report["reloaded"] = asdict(reloaded)
     assert not original_endpoint.exists()
     assert read_workers(target, "timers") == workers
+    a.wait_reload_complete(reload_offset)
     a.quit()
     assert not Path(reloaded.endpoints["socket"]).exists()
     assert not any(worker["status"] == "running" for worker in read_workers(target, "timers"))

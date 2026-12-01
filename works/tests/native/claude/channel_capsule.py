@@ -230,7 +230,30 @@ def exercise(request, monkeypatch, output, root):
                     parent = state["original_owner"]["process"]["pid"]
                     hook = next(iter(state["managed_hook_processes"].values()))["pid"]
                     calls = [call for pid, _, call in rows if pid == parent]
+                    worker = state["timer"]["pid"]
+                    hook_calls = [call for pid, _, call in rows if pid == hook]
                     state["failure_observation"] = {
+                        "hook_exact_worker_kill": sum(
+                            call.startswith(f"kill({worker}, SIGTERM") for call in hook_calls
+                        ),
+                        "hook_exact_worker_kill_complete": sum(
+                            call == f"kill({worker}, SIGTERM) = 0" for call in hook_calls
+                        ),
+                        "hook_exact_worker_kill_unfinished": sum(
+                            call.startswith(f"kill({worker}, SIGTERM") and "<unfinished" in call
+                            for call in hook_calls
+                        ),
+                        "hook_kill_resumed_zero": sum(
+                            call.startswith("<... kill resumed>") and call.endswith("= 0")
+                            for call in hook_calls
+                        ),
+                        "worker_sigterm_from_hook": sum(
+                            pid == worker and "--- SIGTERM" in call and f"si_pid={hook}" in call
+                            for pid, _, call in rows
+                        ),
+                        "worker_zero_exit": sum(
+                            pid == worker and "exit_group(0)" in call for pid, _, call in rows
+                        ),
                         "parent_wait_explicit_hook": sum(
                             call.startswith(f"wait4({hook},") for call in calls
                         ),

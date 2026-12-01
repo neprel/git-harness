@@ -1,0 +1,19 @@
+{
+  "native_invocations": 0,
+  "controls": [
+    {
+      "selection": "old",
+      "python_exit": 0,
+      "kill_sigterm_syscalls": 1,
+      "delivered_sigterm": 1,
+      "zero_exits": 2
+    },
+    {
+      "selection": "with_kill",
+      "python_exit": 0,
+      "kill_sigterm_syscalls": 1,
+      "delivered_sigterm": 1,
+      "zero_exits": 2
+    }
+  ]
+}
