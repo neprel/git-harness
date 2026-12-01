@@ -165,3 +165,29 @@ completion plus bounded Nativeerror/phase facts before any runtime change.
 Safe remaining-four-{claude,pi,antigravity}.json/results/driverlog preserve facts;
 Pytestcurrent duplicates identicalfacts, countremains4. No newrootLICENSE/product
 change/hostedclosure; originalassessment and demonstratedsource before nextNative.
+
+## Actual two-node observation/aeb4/image07a complete
+
+0PASS/2FAIL/0error-skip; bothsafeexports/privatecopy/removals0/actualabsenceTRUE,
+driver1. Ninepriorpositives excluded. Existingcontrolledscreens inspected only
+fromprivate/tmp; hashes/sizes only in remaining-two-private-screen-hashes.json.
+
+Claude actual fixedstartup dialog: new MCPserver git-harness in generatedproject,
+threeoptions THISserver / allfuture / Continuewithout; Continuewithout selected.
+Originalfixture failed to handlethis normal configured-server consent. Manager
+explicitlyauthorizes exactdialog/managedservername and freshselectedrow checked
+Continue→Future→THIS transitions, Enter onlyTHIS, neverblindbatched/resend/
+unknownserver/allfuture. Old15s/actualempty/input guards retained.
+
+Agy provider4responsewrites/0writeerrors/watchresponsewrittenTRUE; no consumption
+proof fromwritealone. ExistingprivateNative screen actually renders controlled
+WATCH_REPLY once, following exactwatchnotification andprior3turns. NativeSQLite
+still7steps/lastUSER14status3,3completedplanners/no marker. Therefore rendered
+Native reply vs persistedhistory differ atfailure. This is notproven decoderloss
+or Stop/admissioncause; no spontaneous fixture/runtimecorrection.
+
+Accepted TASK026 trigger_probe.py185..260 gateswatch/timer onactualrenderedreply
+andnewverifiedfullyidleStop, not immediateSQLiteavailabilitywhileworkeractive.
+Current018 addedhistoryreadback beforeworkerstop. Ask manager to compare this
+gate with approvedtriggerrequirements; preserve laterhistoryverification and
+freshStop/readback protections pending decision. No budgetincrease/retry/codecfix.

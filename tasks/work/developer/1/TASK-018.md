@@ -775,3 +775,13 @@ actionlint/391works111runtimepins +actualPythonprivatecopycontrols verified.
 Existingauthorized2nodes2containers360/90 starts once, excludesall9positives/
 globalcycle/no retry. Inspect retainedcontrolledprivateUI before action; preserve
 providerwrite-vs-consumption qualification and D1export/rm/absence.
+
+### Actual two-node private observation complete — developer/1
+
+0PASS/2FAIL/0error-skip; bothsafe/privateexports/rm0/absenceTRUE,driver1.
+[Findings](../../../../probes/TASK-018/hosted-2e/findings.md), privateUIhashes only.
+Claude exactmanagedMCPconsent needs verifiedTHISserver transitions underold15s
+(managerauthorized). Agy4responsewrites/0errors, actualNativeUIWATCH_REPLY once
+butSQLite7/lastUSER/no marker. Accepted026 triggerrecipe usesrenderedreply+fresh
+Stop; managercontractcomparison before changing018prestopreadbackgate. No retry/
+newguardrelaxation/push/hostedPASS. Ninepositives preserved.
