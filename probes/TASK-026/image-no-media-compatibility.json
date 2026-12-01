@@ -1,0 +1,20 @@
+{
+  "native_executions": 0,
+  "baseline": "f94b809f",
+  "baseline_source_sha256": "419b593549786d31e3b880d7669292ca6b1fa93ca17272faa153c9a8cf10d637",
+  "current_source_sha256": "68ddedafd8493f2b97e79532989925bd40e8d8e0a97e9499d5a8409cf10fd594",
+  "old_format": "antigravity-1.5.20-sqlite-step-prefix-v4",
+  "new_format": "antigravity-1.5.20-sqlite-step-prefix-v5",
+  "cases": [
+    {
+      "portable_events": 2,
+      "native_sha256": "f18bb7886aff4c0c4af5b1842f68883f7cb5fad40f544972214ac9dc4a05ffed",
+      "bytes_events_losses_exact": true
+    },
+    {
+      "portable_events": 4,
+      "native_sha256": "e045f5459b2987d89a0be5ff228e4be4265c135569273fd7cc68591ba6a6e6a5",
+      "bytes_events_losses_exact": true
+    }
+  ]
+}

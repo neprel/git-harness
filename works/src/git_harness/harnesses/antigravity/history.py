@@ -8,6 +8,8 @@ candidate construction. Installation, native selection and writer authority are
 deliberately outside this codec and remain unverified/unsupported.
 """
 
+import base64
+import binascii
 import hashlib
 import json
 import sqlite3
@@ -22,6 +24,7 @@ from ...errors import GitHarnessError
 from ...history import (
     EventKind,
     HistoryConflict,
+    Image,
     LossCounter,
     MessageContent,
     NativeCursor,
@@ -36,9 +39,9 @@ from ...history import (
 from .wire import bytes_field, fields, integer_field, one, text_field
 
 VERSION = "1.5.20"
-# v1/v2 had external/system text defects; v3 omitted tool pairs. A new complete-
-# pair projection must reject those cursors rather than silently skip their tools.
-FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v4"
+# v1/v2 had external/system text defects; v3 omitted tools and v4 omitted images.
+# Reject older projections rather than silently skip newly supported content.
+FORMAT = "antigravity-1.5.20-sqlite-step-prefix-v5"
 MAX_DATABASE = 256 * 1024 * 1024
 MAX_STEPS = 100_000
 
@@ -205,14 +208,73 @@ def _event(trajectory, native_id, index, kind, content, role, block=None):
     return event
 
 
+def _media_images(payload, formats, losses):
+    """Read pinned Media inline bytes or legacy ImageData; never resolve references."""
+    images = []
+    for number, kind, raw in payload:
+        if number not in formats:
+            continue
+        if kind != 2:
+            raise HistoryConflict("Antigravity image field encoding is invalid")
+        media = fields(raw)
+        legacy = formats[number]
+        try:
+            mime = _text(media, 2 if legacy else 1, required=False)
+            data = _text(media, 1, required=False) if legacy else one(media, 2, 2, required=False)
+        except HistoryConflict as error:
+            raise HistoryConflict("Antigravity image metadata is invalid") from error
+        if not legacy:
+            # URI5 is independent metadata; only inline2/blobref3 share data oneof0.
+            blobref = one(media, 3, 2, required=False)
+            if data is not None and blobref is not None:
+                raise HistoryConflict("Antigravity media data oneof is ambiguous")
+        losses["antigravity.omitted_image_fields"] += sum(
+            n not in ((1, 2) if legacy else (1, 2, 3)) for n, _, _ in media
+        )
+        if mime not in {"image/gif", "image/jpeg", "image/png", "image/webp"}:
+            losses["antigravity.unsupported_image_mime"] += 1
+            continue
+        if data is None:
+            losses["antigravity.image_without_inline_data"] += 1
+            continue
+        try:
+            if legacy:
+                decoded = base64.b64decode(data.replace("\r", "").replace("\n", ""), validate=True)
+                encoded = base64.b64encode(decoded).decode("ascii")
+                if encoded != data:
+                    losses["antigravity.normalized_image_base64"] += 1
+            else:
+                decoded = data
+                encoded = base64.b64encode(data).decode("ascii")
+            if not decoded:
+                raise ValueError
+        except (ValueError, UnicodeError, binascii.Error) as error:
+            raise HistoryConflict("Antigravity inline image data is invalid") from error
+        images.append(Image(mime, encoded))
+    return tuple(images)
+
+
+def _image_fields(number, images):
+    return b"".join(
+        bytes_field(
+            number,
+            text_field(1, image.mime_type)
+            + bytes_field(2, base64.b64decode(image.data_base64, validate=True)),
+        )
+        for image in images
+    )
+
+
 def _tool_output(step_type, payload, losses):
     if step_type == 132:
         result = fields(one(payload, 2, 2))
-        losses["antigravity.omitted_tool_fields"] += sum(n != 1 for n, _, _ in result)
+        losses["antigravity.omitted_tool_fields"] += sum(n not in (1, 4) for n, _, _ in result)
         losses["antigravity.omitted_tool_fields"] += sum(n not in (1, 2) for n, _, _ in payload)
         return _text(result, 1, required=False) or ""
     if step_type == 38:
-        losses["antigravity.omitted_tool_fields"] += sum(n not in (2, 3) for n, _, _ in payload)
+        losses["antigravity.omitted_tool_fields"] += sum(
+            n not in (2, 3, 5, 6) for n, _, _ in payload
+        )
         return _text(payload, 3, required=False) or ""
     if step_type == 8:
         content = _text(payload, 4, required=False)
@@ -275,17 +337,21 @@ def _project_rows(rows, native_id, trajectory):
             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
         payload = fields(one(outer, payload_fields[row[1]], 2))
         if row[1] in (14, 15, 101):
+            image_formats = (
+                {5: True, 9: False} if row[1] == 14 else {20: False} if row[1] == 15 else {}
+            )
+            images = _media_images(payload, image_formats, losses)
             if row[1] == 101:
                 raw_text = _external_text(payload, losses)
             else:
                 allowed = 2 if row[1] == 14 else 1
                 raw_text = one(payload, allowed, 2, required=False)
                 losses["antigravity.omitted_message_fields"] += sum(
-                    n not in ((1, 7) if row[1] == 15 else (2,)) for n, _, _ in payload
+                    n not in ((1, 7, 20) if row[1] == 15 else (2, 5, 9)) for n, _, _ in payload
                 )
-            if raw_text is not None:
+            if raw_text is not None or images:
                 try:
-                    text = raw_text.decode("utf-8")
+                    text = raw_text.decode("utf-8") if raw_text is not None else ""
                 except UnicodeError as error:
                     raise HistoryConflict("Antigravity message text is invalid") from error
                 events.append(
@@ -294,12 +360,14 @@ def _project_rows(rows, native_id, trajectory):
                         native_id,
                         index,
                         EventKind.MESSAGE,
-                        MessageContent(text),
+                        MessageContent(text, images),
                         Role.ASSISTANT if row[1] == 15 else Role.USER,
                     )
                 )
-            elif not losses["antigravity.omitted_runtime_system_message"] and not (
-                row[1] == 15 and any(n == 7 for n, _, _ in payload)
+            elif (
+                not losses["antigravity.omitted_runtime_system_message"]
+                and not (row[1] == 15 and any(n == 7 for n, _, _ in payload))
+                and not any(n in image_formats for n, _, _ in payload)
             ):
                 losses["antigravity.missing_message_text"] += 1
             if row[1] == 15:
@@ -362,8 +430,13 @@ def _project_rows(rows, native_id, trajectory):
             )
             block = 1
         losses["antigravity.omitted_tool_fields"] += omitted
+        images = ()
+        if row[1] == 132:
+            images = _media_images(fields(one(payload, 2, 2)), {4: False}, losses)
+        elif row[1] == 38:
+            images = _media_images(payload, {5: True, 6: False}, losses)
         content = ToolResultContent(
-            call.call_id, _tool_output(row[1], payload, losses), is_error=row[2] == 7
+            call.call_id, _tool_output(row[1], payload, losses), images, is_error=row[2] == 7
         )
         events.append(
             _event(trajectory, native_id, index, EventKind.TOOL_RESULT, content, Role.TOOL, block)
@@ -532,11 +605,20 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
         if event.timestamp is not None:
             losses["antigravity.omitted_timestamp"] += 1
         if event.kind == EventKind.MESSAGE:
-            losses["antigravity.omitted_images"] += len(event.content.images)
             if event.role == Role.USER:
-                append(14, 19, text_field(2, event.content.text))
+                append(
+                    14,
+                    19,
+                    text_field(2, event.content.text) + _image_fields(9, event.content.images),
+                )
             else:
-                append(15, 20, text_field(1, event.content.text) + text_field(6, message_id()))
+                append(
+                    15,
+                    20,
+                    text_field(1, event.content.text)
+                    + text_field(6, message_id())
+                    + _image_fields(20, event.content.images),
+                )
         elif event.kind == EventKind.TOOL_CALL:
             call = event.content
             key = (event.provenance.harness, event.provenance.session_id, call.call_id)
@@ -582,7 +664,7 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
             append(
                 132,
                 140,
-                args + bytes_field(2, text_field(1, result.text)),
+                args + bytes_field(2, text_field(1, result.text) + _image_fields(4, result.images)),
                 status=7 if result.is_error else 3,
                 call=call_bytes(call),
                 # Supply Native's separate error channel as well as the generic result.
@@ -595,7 +677,6 @@ def serialize_candidate(events, native_id: str, trajectory_id: str, cwd: Path, t
                 if result.is_error
                 else None,
             )
-            losses["antigravity.omitted_images"] += len(result.images)
             if event.role is None:
                 losses["antigravity.tool_role_normalized"] += 1
     if pending:

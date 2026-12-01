@@ -44,7 +44,7 @@ def fixture(rows):
     with closing(sqlite3.connect(":memory:")) as db:
         db.deserialize(raw)
         for index, (step_type, status, payload, linked) in enumerate(rows, 1):
-            payload_number = {15: 20, 132: 140, 8: 14, 21: 28, 38: 47, 112: 127}[step_type]
+            payload_number = {14: 19, 15: 20, 132: 140, 8: 14, 21: 28, 38: 47, 112: 127}[step_type]
             metadata = wire.bytes_field(4, linked) if linked is not None else b""
             envelope = (
                 wire.integer_field(1, step_type)

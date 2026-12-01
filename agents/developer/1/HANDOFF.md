@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT embedded-image codec source implemented — developer/1
+
+[Findings](../../../probes/TASK-026/images-findings.md): owninghistory.py modernMedia MIME1/bytes2,
+legacyImageData, user/assistant/genericerror/MCP imageprojection; URI5 independent
+metadata (notdataoneof2/3), no URI/blob fetch/privateflatten. Cursorv5 rejectsold
+imageomittingv4; completepair prefix/provenance preserved.112focusedinclrealCore
+imageimport/readback/reuse+Ruff276PASS, no-imageNativebytes/events/losses equalf94.
+FullQA/package/originalsource review next BEFOREactualNativeimagecontext test.
+No Nativeimage/compatiblecompact/preview/full026claim; ownerEndheld unchanged.
+
 ## CURRENT public directory-target saved-origin resume observed — developer/1
 
 [Result](../../../probes/TASK-026/public-saved-results.md):3d14/82c actualpublic firstNative80 andresumed208

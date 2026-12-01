@@ -267,7 +267,7 @@ def test_external_input_ambiguous_wrong_wire_or_invalid_utf8_is_conflict(system)
         history.decode(external_input(system), SID)
 
 
-@pytest.mark.parametrize("old_version", [1, 2, 3])
+@pytest.mark.parametrize("old_version", [1, 2, 3, 4])
 def test_external_input_append_cursor_and_old_omission_cursor_refusal(old_version):
     from dataclasses import replace
 
@@ -304,7 +304,7 @@ def test_invalid_database_is_conflict_not_absent_history():
         history.decode(b"not-a-database", SID)
 
 
-def test_writer_preserves_tools_and_reports_image_timestamp_losses_without_source_mutation():
+def test_writer_preserves_tools_images_and_reports_timestamp_loss_without_source_mutation():
     from dataclasses import replace
 
     from git_harness.history import Image, ToolCallContent, ToolResultContent
@@ -333,7 +333,7 @@ def test_writer_preserves_tools_and_reports_image_timestamp_losses_without_sourc
     source = (user, call, result)
     data, losses = history.serialize_candidate(source, SID, TRAJECTORY, CWD, TIME)
     counts = {x.reason: x.count for x in losses}
-    assert counts["antigravity.omitted_images"] == 1
+    assert "antigravity.omitted_images" not in counts
     assert counts["antigravity.omitted_timestamp"] == 1
     assert "antigravity.unsupported_event" not in counts
     assert [value.kind for value in history.decode(data, SID).events] == [
@@ -341,7 +341,7 @@ def test_writer_preserves_tools_and_reports_image_timestamp_losses_without_sourc
         EventKind.TOOL_CALL,
         EventKind.TOOL_RESULT,
     ]
-    assert history.decode(data, SID).events[0].content == MessageContent("user")
+    assert history.decode(data, SID).events[0].content == user.content
     assert user.content.images and user.timestamp == TIME
 
 

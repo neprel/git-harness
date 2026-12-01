@@ -399,20 +399,24 @@ def test_owner_bearing_read_requires_original_runtime_proof_before_receipt(desti
         storage.read(ReadHistoryRequest(replace(session, owner=owner), 2))
 
 
+@pytest.mark.parametrize("with_images", [False, True])
 def test_core_imports_linked_error_tool_projection_and_reuses_without_duplicate_native_history(
     destination,
+    with_images,
 ):
-    from git_harness.history import SourceIdentity, ToolCallContent, ToolResultContent
+    from git_harness.history import Image, SourceIdentity, ToolCallContent, ToolResultContent
 
     request, profile, _ = destination
     source = HistoryHarness("source", profile.parent / "portable-source")
     values = list(events())
+    pictures = (Image("image/png", "eA=="),) if with_images else ()
+    values[0] = replace(values[0], content=MessageContent(values[0].content.text, pictures))
     for index, kind, content in [
         (2, EventKind.TOOL_CALL, ToolCallContent("call-A", "read", {"path": "λ/世界"})),
         (
             3,
             EventKind.TOOL_RESULT,
-            ToolResultContent("call-A", "controlled failure", is_error=True),
+            ToolResultContent("call-A", "controlled failure", pictures, is_error=True),
         ),
     ]:
         provenance = Provenance("source", "original", index)

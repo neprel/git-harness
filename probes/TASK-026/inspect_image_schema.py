@@ -18,6 +18,7 @@ def inspect(path):
         ("CortexStepUserInput", {5, 9}),
         ("CortexStepPlannerResponse", {20}),
         ("GenericStepResult", {4}),
+        ("CortexStepMcpTool", {5, 6}),
         ("ImageData", {1, 2, 3, 4}),
         ("Media", {1, 2, 3, 5}),
     ):
