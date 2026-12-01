@@ -176,6 +176,9 @@ class Session:
         self.sent = []
         self.result = DeliveryResult(DeliveryStatus.ACCEPTED, "synthetic", "fake")
 
+    def check_owner(self):
+        pass
+
     def check(self):
         self.checks += 1
 
@@ -361,3 +364,28 @@ def test_submicrosecond_intervals_coalesce_unique_utc_instants_without_phase_dri
     assert represented == sorted(represented) and represented[0] > anchor
     assert represented[-1] <= anchor + timedelta(seconds=100 * seconds)
     assert schedule.index >= 100
+
+
+def test_original_owner_health_is_checked_during_one_hour_idle_wait_without_early_probe(fake_clock):
+    session = Session()
+    settings = TimerSettings(None, 3600, None, None, 3600, 600, 15, None)
+    calls = []
+
+    def health():
+        calls.append(fake_clock.monotonic())
+        if fake_clock.monotonic() >= 2:
+            raise RuntimeError("original owner ended")
+
+    session.check_owner = health
+    timer = TimerRuntime(
+        settings,
+        session,
+        clock=fake_clock.monotonic,
+        wall=fake_clock.now,
+        sleep=fake_clock.sleep,
+    )
+    timer.initialize()
+    with pytest.raises(RuntimeError, match="original owner ended"):
+        timer.run()
+    assert calls == [0, 1, 2]
+    assert session.checks == 1 and session.sent == [] and timer.next_check == 3600

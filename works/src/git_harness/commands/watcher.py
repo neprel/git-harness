@@ -452,6 +452,7 @@ class WatchRuntime:
     def tick(self) -> None:
         if self.stopped:
             return
+        self.session.check_owner()
         now = self.clock()
         if now >= self.next_check or self.rebind.is_set():
             self.reconcile()
@@ -595,7 +596,10 @@ class WatcherCommand:
                 log_file=log_file if args.worker_bootstrap is None else None,
             )
         finally:
-            runtime.stop()
+            try:
+                runtime.stop()
+            finally:
+                session.finish()
         return ExitCode.SUCCESS
 
 

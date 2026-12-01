@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT existing-worker owner-exit source implemented — developer/1
+
+Managerauthorized common cheaphealth each existingwake; immutablefirstsession/
+source/env, positiveoriginalPIDdeath only => ownlease/contextclose then guarded
+SYNC(enableFalse), no stop_workers/self-sibling recursion/newprocess/nativebranch.
+98focused realowner/lease/canonical+optin/negativeguards/1hloopchecks PASS.
+Fullportable/Linux/package/sourceindependentreview next beforeactualdirectNative
+longinterval workerfinalsync. No no-workerEnd/Stopcheckpoint/caps/full026 claim.
+
 ## CURRENT actual fork withdrawal / clear outcome unretained — developer/1
 
 [Result](../../../probes/TASK-026/identity-fork-partial-results.md): ONEe8acaa38/3c90053e wholeFAIL1/forced.

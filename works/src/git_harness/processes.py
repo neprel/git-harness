@@ -180,9 +180,19 @@ class WorkerSession:
         self.timeout, self.unavailable_timeout = timeout, unavailable_timeout
         self.clock = clock
         self.offline_since = None
+        self._environment = dict(os.environ)
+        self._receipt = None
+        self._owner_ended = False
+
+    def check_owner(self) -> None:
+        """Cheap ownership only; do not advance availability or trigger schedules."""
+        self._current()
 
     def _current(self) -> None:
         if not worker_is_current(self.spec):
+            from .session import process_alive
+
+            self._owner_ended = process_alive(self.spec.owner.process) is False
             raise GitHarnessError(
                 "owner_changed",
                 "trigger registration was removed or its owner changed",
@@ -231,9 +241,10 @@ class WorkerSession:
             from .activation import require_current
 
             require_current(self.spec.target, data, adapter, self.timeout)
+            original = native_session(self.spec.target, data, owner)
             state = adapter.probe(
                 ProbeRequest(
-                    native_session(self.spec.target, data, owner),
+                    original,
                     self.timeout,
                     registration_path=self.spec.target.path,
                 )
@@ -245,8 +256,48 @@ class WorkerSession:
             raise GitHarnessError(
                 "unsupported", "trigger availability probe is unsupported", ExitCode.UNSUPPORTED
             )
+        # Keep the first verified source and environment; never adopt a successor.
+        if (
+            self._receipt is None
+            and state.available is True
+            and read_registration(self.spec.target) == data
+        ):
+            self._receipt = (original, data)
         self.observe(state.available)
         return state
+
+    def finish(self) -> None:
+        """After own lease closes, checkpoint only a positively ended original owner."""
+        from .defaults import Environment
+        from .history import HistoryStore, SourceIdentity, SyncRequest, synchronize
+        from .session import native_session, process_alive, read_registration
+
+        if not self._owner_ended or self._receipt is None:
+            return
+        original, data = self._receipt
+        self._receipt = None
+        try:
+            if (
+                process_alive(self.spec.owner.process) is not False
+                or not self.spec.target.path.exists()
+                or read_registration(self.spec.target) != data
+                or native_session(self.spec.target, data, self.spec.owner) != original
+            ):
+                return
+            synchronize(
+                HistoryStore(self.spec.target, Environment.from_environ(self._environment)),
+                self.adapters,
+                self._environment,
+                SyncRequest(
+                    self.timeout,
+                    enable=False,
+                    expected_owner=self.spec.owner,
+                    expected_source=SourceIdentity(original.harness, original.session_id),
+                    expected_enrollment=self.spec.enrollment,
+                ),
+            )
+        except (OSError, GitHarnessError):
+            print("git-harness: original worker history checkpoint failed", file=sys.stderr)
 
     def send(self, message: str):
         from .delivery import DeliveryResult, DeliveryStatus, deliver

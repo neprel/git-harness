@@ -216,6 +216,7 @@ class TimerRuntime:
             print("warning: verbose timer output includes message payloads", file=sys.stderr)
 
     def tick(self) -> None:
+        self.session.check_owner()
         elapsed, wall = self.clock(), self.wall()
         due = self.schedule.due(elapsed, wall)
         if due is not None:

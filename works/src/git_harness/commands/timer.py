@@ -82,14 +82,17 @@ class TimerCommand:
             return ExitCode.SUCCESS
         session = WorkerSession(spec, HARNESSES, args.timeout, args.unavailable_timeout)
         runtime = TimerRuntime(settings, session, verbose=args.verbose, quiet=args.quiet)
-        run_foreground(
-            spec,
-            runtime.initialize,
-            runtime.run,
-            timeout=args.timeout,
-            bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
-            quiet=args.quiet,
-            adapters=HARNESSES,
-            log_file=log_file if args.worker_bootstrap is None else None,
-        )
+        try:
+            run_foreground(
+                spec,
+                runtime.initialize,
+                runtime.run,
+                timeout=args.timeout,
+                bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
+                quiet=args.quiet,
+                adapters=HARNESSES,
+                log_file=log_file if args.worker_bootstrap is None else None,
+            )
+        finally:
+            session.finish()
         return ExitCode.SUCCESS

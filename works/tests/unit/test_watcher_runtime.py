@@ -50,6 +50,9 @@ class Session:
         self.sent = []
         self.status = DeliveryStatus.ACCEPTED
 
+    def check_owner(self):
+        pass
+
     def check(self):
         self.checks += 1
 
@@ -390,3 +393,24 @@ def test_open_log_move_is_filtered_but_other_log_changes_are_delivered(
         assert "excluding own log:" not in capsys.readouterr().err
     finally:
         runtime.stop()
+
+
+def test_original_owner_health_runs_between_long_probe_intervals(runtime, fake_clock):
+    runtime.next_check = 3600
+    calls = []
+
+    def health():
+        calls.append(fake_clock.monotonic())
+        if fake_clock.monotonic() >= 1:
+            raise RuntimeError("original owner ended")
+
+    runtime.session.check_owner = health
+    for _ in range(4):
+        fake_clock.advance(0.2)
+        runtime.tick()
+    fake_clock.advance(0.2)
+    with pytest.raises(RuntimeError, match="original owner ended"):
+        runtime.tick()
+    assert len(calls) == 5
+    assert runtime.session.checks == 1 and runtime.session.sent == []
+    assert runtime.next_check == 3600
