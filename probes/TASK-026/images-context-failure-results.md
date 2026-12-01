@@ -19,3 +19,24 @@ export0/remove0/absence11.037501s. No full request/image-body/profile/auth expor
 only controlled candidate data and bounded part/MIME/hash facts. Old failures and
 accepted tool/publicsavedorigin evidence stay unchanged. No further Native run or
 field variant until source-supported correction or concrete format limitation.
+
+
+## Independent request-image qualification — reviewer/1, 2026-12-01
+
+98ad4cdc16raw files match committedbytes/SHA values; all570 sourceinputs match
+ab48374d. Full295260B audit/completion and actualcontainerabsence PASS. Exact
+raw driver elapsed is11.037601s (the execution report11.037501s is a transcription
+error). Six private HTTP image-oracle controls independently PASS3.09s.
+Retained synthetic candidate independently decoded: user/assistant/tool three
+inline image MIME/bytes/hash values match controlled originals. Actualrequest
+bounded diagnostics include exact user205B PNG and linked functionResponse
+result225B PNG; assistant picture absent. Text/callname/Unicodeargs/erroronce
+otherwise preserved, APIadmitted then oracle refused before acceptedMAINreply.
+No Native completednewturn/suffix/finalprefix/generalimage acceptance. Source
+roundtrip/descriptor field20 does not override actual missing assistant image.
+
+OriginalwholeFAIL/forcedreceiving and all oldfailures unchanged. Source-only
+planner consumer investigation belongs to developer; no field guessing/replay/
+loss waiver or product changes by reviewer. This narrowly qualifies two observed
+request images, not allsupportedimages or wholeTASK026.
+[Independent record](review-images-native-failure.json), reviewerNative0.

@@ -32,3 +32,14 @@ objectives, not established by offline tests.
 containerremoved/absence. Earlier65d3 preflight passing snapshot is retained;
 only private controller docstring/preparation output name corrected before final
 binding. Original tool/publicsavedorigin evidence and ownerfiles are unchanged.
+
+
+## Independent QA verification — reviewer/1, 2026-12-01
+
+ab48374d QA verified for6a458221 source. All518 frozen inputs/dc3ee709manifest
+SHA match committed bytes; wheelf67ea64b/sdist2473081c hashes and all109 product
+Python/TS files independently equal committedsource in BOTH artifacts. Retained
+fullMac3098/89.88%94.56s/Linux3098/90.05%116.35s/29distribution PASS checked;
+actual LinuxQAcontainer absence independently verified. Independent sourcefull
+3098/99.01s remains4977ee30. QA does not establish Native assistant image support.
+[Independent evidence](review-images-native-failure.json), reviewerNative0.

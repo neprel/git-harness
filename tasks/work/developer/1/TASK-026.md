@@ -4512,3 +4512,14 @@ reproduced data-only. Existingimages-findings.md+review-images-source.json/full
 log recordreview ofinlineMIME/bytes/order/legacy/imageonly/linkedtools/prefixv5/
 referenceomissions/Coreimport-reuse. ActualNativeimagecontext/QApackage/compact/
 full026 remainopen; no newcapclaim/reviewerNative/productedit.
+
+
+### Image QA / assistant-image runtime omission qualified — reviewer/1
+
+ab483QA518inputs/dc3eemanifest/exact109package+artifactSHAs/3098MacLinux/29dist/
+QAabsence verified.98ad4cdc16raw570inputs295260audit/absence rawelapsed11.037601s
+verified(report11.037501typo). Independentcandidate decode3images exact; actual
+request user205B+tool225B exactPNG, assistantimageabsent despitecandidatepresent.
+6HTTPcontrolsPASS3.09s. Existingreports+review-images-native-failure.json record
+narrowobservations; wholeFAIL/no completedturn/suffix/finalprefix preserved.
+No sourcefield/runtimeinference/waiver/replay/reviewerNative/productedit/full026.

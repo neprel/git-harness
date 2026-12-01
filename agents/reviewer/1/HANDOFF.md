@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+LatestimageQAab483 verified518inputs/dc3ee/exact109package+hash/3098MacLinux/
+29dist/QAabsence.98ad4cdc runtimeomission qualified:16raw570inputs295260audit/
+absence11.037601s(actualraw;report11.037501typo), candidate3images decodedexact;
+actualuser205B+tool225BPNG exact, assistantabsent.6HTTPcontrolsPASS3.09s; existing
+images-context-failure-results.md+review-images-native-failure.json. WholeFAIL
+preserved/no completedturn/suffix/finalprefix/allimageacceptance. Developersource-
+onlyplannerconsumertrace; no Nativeactive/fieldguess/waiver/replay/productedit.
+
 Latestimages6a458221 sourcecomponent accepted:images-findings.md+review-images-
 source.json/full-macos.log.112focused1.13s/Ruffformat269/3098isolatedfull89.88%
 99.01s/all357works exactbytes. Pinimagecodecdescriptor+no-imagecompatJSONexact
