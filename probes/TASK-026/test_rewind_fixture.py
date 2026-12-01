@@ -68,5 +68,16 @@ def test_single_private_rewind_prompt_and_visible_hint():
     )
     assert menu(text, "TASK026_NATIVE_CONTEXT_SEED")
     assert menu(text.replace("enter Select", "unknown"), "TASK026_NATIVE_CONTEXT_SEED") is None
-    assert menu(text + "\nTASK026_NATIVE_CONTEXT_SEED", "TASK026_NATIVE_CONTEXT_SEED") is None
+    assert (
+        menu(
+            text.replace("enter Select", "TASK026_NATIVE_CONTEXT_SEED\nenter Select"),
+            "TASK026_NATIVE_CONTEXT_SEED",
+        )
+        is None
+    )
+    scoped = menu(
+        "> TASK026_NATIVE_CONTEXT_SEED\nold reply\n" + text,
+        "TASK026_NATIVE_CONTEXT_SEED",
+    )
+    assert scoped and scoped["controlled_prompt_rows"] == [3]
     assert menu(text + "\nRequesting permission", "TASK026_NATIVE_CONTEXT_SEED") is None

@@ -73,15 +73,27 @@ def menu(frame, seed):
     """Select only the single controlled prompt under the actual native header/hint."""
     rows = frame.splitlines()
     headers = [
-        r.strip()
-        for r in rows
-        if r.strip() in {"Rewind Conversation", "Rewind Conversation (chat only)"}
+        i
+        for i, row in enumerate(rows)
+        if row.strip() in {"Rewind Conversation", "Rewind Conversation (chat only)"}
     ]
     hints = [
-        r.strip() for r in rows if re.search(r"\benter\b.*\b(?:rewind|select|confirm)\b", r, re.I)
+        i
+        for i, row in enumerate(rows)
+        if re.search(r"\benter\b.*\b(?:rewind|select|confirm)\b", row, re.I)
     ]
-    if len(headers) != 1 or len(hints) != 1 or frame.count(seed) != 1:
+    if len(headers) != 1 or len(hints) != 1 or hints[0] <= headers[0]:
+        return None
+    body = rows[headers[0] + 1 : hints[0]]
+    if sum(row.count(seed) for row in body) != 1:
         return None
     if re.search(r"Requesting permission|Do you want to proceed|Yes, run command", frame, re.I):
         return None
-    return {"header": headers[0], "hint": hints[0], "controlled_prompt": seed}
+    return {
+        "header": rows[headers[0]].strip(),
+        "hint": rows[hints[0]].strip(),
+        "header_row": headers[0],
+        "hint_row": hints[0],
+        "controlled_prompt": seed,
+        "controlled_prompt_rows": [headers[0] + 1 + i for i, row in enumerate(body) if seed in row],
+    }

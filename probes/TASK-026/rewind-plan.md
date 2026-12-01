@@ -32,3 +32,11 @@ Native0 config/loader/installed110 checker before one meaningful case. Routine9b
 manager authorization applies. Report concrete absent/unverified native operation
 without inventing support; fullTASK026/actualcompactionidentity/reusablesuite/
 capability and held no-workerEnd remain separate.
+
+Corrected observer checkpoint after6f2644ca: full failed menu-open case retained.
+Scope exactly the unique Rewind header through its visible Enter hint; one known
+private prompt inside that menu, unrelated history outside excluded. Retain actual
+row indices. Do not require old reply text to disappear: record actual visibility
+alongside resulting normal composer/probe/check/ID/sync facts. No product input or
+ownership guard changes. One meaningful corrected case covers unobserved action
+and normal EOF; fresh rewind-scoped-native-result, no unchanged replay.

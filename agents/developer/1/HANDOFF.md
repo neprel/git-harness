@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT corrected menu-scoped rewind ready — developer/1
+
+[Readiness](../../../probes/TASK-026/rewind-scoped-native-preparation.md):656-input8c5110b5/3Linuxcontrols+publicconfig/loader/installed110/
+configureonly/Native0/removed/Ruffpass. PrivateactualHeader-through-hint selector
+excludesunderlyinghistory/retainsrowindices; recordactualresultvisibility/ID/gen/
+probe/check/sync, no guessedoutcome/productguardrelaxation. Failedd72/6f26 preserved;
+onecorrectedmeaningfulcase nextpermanager, directno-workerEndstillheld.
+
 ## CURRENT actual rewind menu observed; private whole-screen duplicate gate refused — developer/1
 
 [Failure](../../../probes/TASK-026/rewind-menu-scope-failure.md):4064/3c16 Native73 /rewind exactreadback/Enter opensactualRewindConversation/

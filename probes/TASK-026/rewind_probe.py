@@ -349,6 +349,13 @@ def controller():
                                     r.strip() for r in frame.splitlines() if fixture_seed() in r
                                 ],
                                 "controlled_prompt_occurrences": frame.count(fixture_seed()),
+                                "indexed_public_rows": [
+                                    [i, r.strip()]
+                                    for i, r in enumerate(frame.splitlines())
+                                    if "Rewind Conversation" in r
+                                    or fixture_seed() in r
+                                    or re.search(r"\b(?:enter|esc)\b", r, re.I)
+                                ],
                                 "sha256": hashlib.sha256(frame.encode()).hexdigest(),
                             }
                         if not report.get("rewind_menu_enter"):
@@ -374,7 +381,7 @@ def controller():
                             ),
                             None,
                         )
-                        if expected is None or REPLY in frame:
+                        if expected is None:
                             continue
                         assert all(
                             observed[key] == report["original_view"][key]
@@ -395,7 +402,7 @@ def controller():
                             "callback_newer_than_before": tuple(observed["callback"])
                             > tuple(report["original_view"]["callback"]),
                             "prefilled_controlled_seed": expected == fixture_seed(),
-                            "previous_reply_not_visible": True,
+                            "previous_reply_visible": REPLY in frame,
                             "probe_available": state.available,
                             "probe_status": state.status.value,
                             "safe_queue": state.safe_queue,
