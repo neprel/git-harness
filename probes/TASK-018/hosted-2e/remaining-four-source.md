@@ -103,3 +103,47 @@ Agy90, all seven positives/globalcycle excluded. No source/image blocker for tha
 finite selection; manager coordinates execution. No automaticretry, result/hosted/
 wholeTASK018 acceptance or new runtime requirement. ReviewerNative/model/push/
 publication/account0; owner AGENTS/LICENSE and peer evidence preserved.
+
+## Independent actual134/f266 remaining-four assessment — reviewer/1
+
+Qualified actual evidence: two local selected positives (Claude Channels/Pi), two
+failures (ordinary Claude/Agy), four tests/three private containers, zero errors/
+skips. Whole diagnostic remains FAIL; final required hosted gate/whole018 open.
+Exactf266 image/selection, per-client summaries, aggregate and parsed driver log
+agree. Start/inner/pytest exits agree (Pi0,Claude/Agy1), exports/removals0 and
+recorded absence true. Independent Docker inventory finds no remaining exactf266
+container. Identical facts are pytest symlink aliases, not extra testcases.
+[Counts and input hashes](review-four-actual.json). No Native replay by reviewer.
+
+Channels is accepted as bounded local positive for the current strict managed
+history/hook/signal/wait/order/cleanup case, with original selector and lifecycle
+assertions intact. Prior signal-matcher failure/unexported trace shape remain
+unproved; this does not establish every split-signal form. Pi is accepted as a
+bounded current composition/reload/quit/worker-cleanup positive with native
+completion wait; it does not retroactively prove earlier quit failure cause.
+Preserve these two with seven prior positives/globalcycle: nine distinct positive
+nodes remain outside further diagnostics, not one complete final hosted pass.
+
+Ordinary Claude facts show40rows/120x40/cursor2,9/no required bottom borders/
+empty prompt/footer, pane alive and494visible characters, actual startup timeout.
+No exported public-probe stage facts are present. Source wait_empty can continue
+through startup_pending before self.view, so absent stage flags must not be
+represented as a public-probe result or layout defect. Earlier onboarding-action
+flags are not fresh classifications of this later frame. Exact visible startup
+stage/cause remains unproved; no bypass or new layout accepted.
+
+Agy Native read-only observation succeeds: seven stored steps, three planners,
+zero incomplete planners, last USER14/status3, zero fixed WATCH_REPLY marker rows.
+Portable read succeeded with seven events/zero watcher markers. Equal counts are
+not a proof of full content equality; absence in the bounded Native marker query
+means codec loss is not demonstrated. Existing accepted watcher batch/Main4/Aux1/
+Native idle/worker running do not establish the fourth response was written or
+consumed: provider code increments validated Main before response write. Reply
+readback still fails before fresh-Stop/idle gate; no fresh-Stop failure or native
+projection/persistence/runtime cause is proved. Preserve the exact readback guard.
+
+No source/runtime/budget change is preapproved by this assessment. Further
+meaningful observations/corrections return through original source/image review
+and manager finite execution coordination. All nine positives, original failures,
+capacity qualifications and no-retry constraint preserved. ReviewerNative/model/
+push/publication/account0; owner AGENTS/LICENSE and peer files untouched.
