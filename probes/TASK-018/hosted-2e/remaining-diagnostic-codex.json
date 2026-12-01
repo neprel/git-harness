@@ -1,0 +1,92 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "codex",
+  "exit": 1,
+  "selected_nodes": [
+    "tests/native/test_codex.py::test_owned_core_composition"
+  ],
+  "failure_facts": [
+    {
+      "case": "codex",
+      "error_type": "AssertionError",
+      "frames": [
+        {
+          "file": "controller.py",
+          "line": 758,
+          "function": "<module>"
+        },
+        {
+          "file": "controller.py",
+          "line": 438,
+          "function": "finish"
+        }
+      ],
+      "stage": null,
+      "error_line": null,
+      "controller_exit": null,
+      "audited_exit": null,
+      "closing_worker": {
+        "pid": 432,
+        "alive": true,
+        "birth_matches": true
+      },
+      "observation": {
+        "core_exit": 0,
+        "helper_pid": 352,
+        "native_owner_pid": 354,
+        "worker_label_matches_view": true,
+        "owner_stop_warning": false,
+        "final_sync_warning": false,
+        "shutdown_uncertain_warning": false,
+        "worker_record_present": false,
+        "worker_record_running": false,
+        "worker_proof_present": false,
+        "worker_ended_within_close_budget": true,
+        "post_failure_wait_milliseconds": 54
+      }
+    },
+    {
+      "case": "codex",
+      "error_type": "AssertionError",
+      "frames": [
+        {
+          "file": "controller.py",
+          "line": 758,
+          "function": "<module>"
+        },
+        {
+          "file": "controller.py",
+          "line": 438,
+          "function": "finish"
+        }
+      ],
+      "stage": null,
+      "error_line": null,
+      "controller_exit": null,
+      "audited_exit": null,
+      "closing_worker": {
+        "pid": 432,
+        "alive": true,
+        "birth_matches": true
+      },
+      "observation": {
+        "core_exit": 0,
+        "helper_pid": 352,
+        "native_owner_pid": 354,
+        "worker_label_matches_view": true,
+        "owner_stop_warning": false,
+        "final_sync_warning": false,
+        "shutdown_uncertain_warning": false,
+        "worker_record_present": false,
+        "worker_record_running": false,
+        "worker_proof_present": false,
+        "worker_ended_within_close_budget": true,
+        "post_failure_wait_milliseconds": 54
+      }
+    }
+  ]
+}

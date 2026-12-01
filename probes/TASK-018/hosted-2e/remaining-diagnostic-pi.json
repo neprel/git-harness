@@ -1,0 +1,98 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "pi",
+  "exit": 1,
+  "selected_nodes": [
+    "tests/native/test_pi.py::test_owned_core_composition"
+  ],
+  "failure_facts": [
+    {
+      "case": "pi",
+      "error_type": "GitHarnessError",
+      "frames": [
+        {
+          "file": "controller.py",
+          "line": 364,
+          "function": "<lambda>"
+        },
+        {
+          "file": "controller.py",
+          "line": 294,
+          "function": "idle"
+        },
+        {
+          "file": "controller.py",
+          "line": 288,
+          "function": "state"
+        },
+        {
+          "file": "session.py",
+          "line": 197,
+          "function": "native_session"
+        }
+      ],
+      "stage": null,
+      "error_line": 214,
+      "controller_exit": null,
+      "audited_exit": null,
+      "error_file": "capsule.py",
+      "closing_worker": {},
+      "observation": {
+        "frame_stable": true,
+        "quit_visible": false,
+        "reload_visible": false,
+        "trust_visible": false,
+        "reload_notice_visible": false,
+        "cursor_column": 0,
+        "cursor_row": 26,
+        "visible_characters": 909
+      }
+    },
+    {
+      "case": "pi",
+      "error_type": "GitHarnessError",
+      "frames": [
+        {
+          "file": "controller.py",
+          "line": 364,
+          "function": "<lambda>"
+        },
+        {
+          "file": "controller.py",
+          "line": 294,
+          "function": "idle"
+        },
+        {
+          "file": "controller.py",
+          "line": 288,
+          "function": "state"
+        },
+        {
+          "file": "session.py",
+          "line": 197,
+          "function": "native_session"
+        }
+      ],
+      "stage": null,
+      "error_line": 214,
+      "controller_exit": null,
+      "audited_exit": null,
+      "error_file": "capsule.py",
+      "closing_worker": {},
+      "observation": {
+        "frame_stable": true,
+        "quit_visible": false,
+        "reload_visible": false,
+        "trust_visible": false,
+        "reload_notice_visible": false,
+        "cursor_column": 0,
+        "cursor_row": 26,
+        "visible_characters": 909
+      }
+    }
+  ]
+}

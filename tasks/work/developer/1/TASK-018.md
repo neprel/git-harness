@@ -591,3 +591,13 @@ authorizes5stillfailednodes4privatecontainers120/360/180/90, excludesall6positiv
 OC/globalcycle. Data111runtime/78testsource exact;5collectonly/Native0. ExtraPython
 cleanupcontrolserial4PASS/ownabsence/inventory4->4, priorinterferencefailurekept.
 One finitepass starts next; no retry/newkeys/model/budget/runtimefix/hostedPASS.
+
+### Actual remaining5/f49 diagnostic complete — developer/1
+
+0PASS/5FAIL/0skip; all4export/rm0/actualabsenceverified, driver1. [Exactfacts](../../../../probes/TASK-018/hosted-2e/findings.md).
+Codexsameworker positivelyends within oldclosebudget after54ms postFAILwait,
+Core0/no warnings/recordproofabsent. Channelscontroller0 thenwait4traceoracle
+StopIteration. Claudeordinary normalactions sent/footerabsent. Piprimarypostreload
+coherentsnapshot refusal, quitfactsfromcleanup. Agymain4/aux1/watcher1accepted0
+deferred/errors/Nativeidle/runningworker; heldreadback-or-freshStop predicate, not
+admissionfailure. No runtime/budgetchange/retry orpositiveOC/globalcycle replay.

@@ -63,3 +63,37 @@ collection; deduplicate only for human assessment, testcase counts remain7. This
 does not add executions or turn diagnostic counts into required-gate acceptance.
 No further Native execution/push, overall018 OPEN; original review/manager
 coordination before another finite correction/diagnostic scope.
+
+## Actual remaining5 after7a0b7df5/f49source
+
+One authorized5-node/4privatecontainer pass completed:0PASS/5FAIL/0skip; all4
+exports/removals0/actualabsenceverified, driver1. No6positive/OC/globalcycle
+replay. Safe remaining-* reports/driverlog preserve full scalar observations.
+
+- Codex now fails at imported.finish758->438: Core0, capturedworkerlabel matches
+  view, no stop/finalsync/uncertain warnings, matchingrecord/proof absent. The
+  originalalive snapshot stillFAIL; exactworker positivelyends within original
+  closebudget after54ms additionalwait (not a newdeadline or automaticPASS).
+  This supports a bounded-fixture observation correction rather than inventing
+  an instantaneous OS-exit guarantee. Actual private Coreheap stopreturn was not
+  instrumented; no worker skipreason is asserted beyond these observed facts.
+- Claudeordinary: theme/key/trust actions sent, allknownprompt/footer flags false,
+  panealive/494visiblechars, timeout455. Footer literal remains a fixture gate;
+  investigate the existing strict actual-empty-input probe after normal trust,
+  not new keys, pretrustedsettings or largerbudget. No UItextbody exported.
+- Channels actualcontrollerexit0 afterOpenSSLfix, then StopIteration/channel_trace43
+  locating recognized parentwait4zero. Actual managedNative behavior is distinct
+  from this trace-oracle failure. Inspect supported split syscall matching with
+  Python-only controls first; no guessedwait/status/ordering relaxation.
+- Pi primary failure is GitHarnessError/native_session197 duringpostreload idle
+  polling (descriptor changed during coherent snapshot). Existing product guard
+  correctly refuses mixeddata. Captured quit UI facts arose duringfailurecleanup,
+  not evidence that quit caused this primaryfailure. Oldearlierquitfailure kept.
+- Agywatcher:1batch,1accepted,0deferred/uncertain/unavailable/unsupported/errors,
+  Main4/Aux1 atfailure andaftercleanup,1runningworker, Nativeavailable/idle/alive,
+  overalldeadline exhausted, timer notstarted. Not a watcher-admission/defer/
+  defaultcheckinterval problem. Remaining held predicate is watchreply readback
+  or freshStop/lateridle guard; preserve both pending decisive predicate facts.
+
+No productruntimechange or budgetincrease. Manager/originalreviewer assessment
+before furtherfinite correction; finalgenuinehostedgates/whole018 remainOPEN.

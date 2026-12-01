@@ -1,0 +1,85 @@
+{
+  "tests": 2,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "claude",
+  "exit": 1,
+  "selected_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui"
+  ],
+  "failure_facts": [
+    {
+      "case": "claude-ordinary",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": null,
+      "error_line": 455,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "theme_visible": false,
+        "key_confirmation_visible": false,
+        "security_visible": false,
+        "trust_visible": false,
+        "shortcuts_visible": false,
+        "theme_action_sent": true,
+        "key_action_sent": true,
+        "trust_action_sent": true,
+        "pane_dead": false,
+        "visible_characters": 494
+      }
+    },
+    {
+      "case": "claude-ordinary",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": null,
+      "error_line": 455,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "theme_visible": false,
+        "key_confirmation_visible": false,
+        "security_visible": false,
+        "trust_visible": false,
+        "shortcuts_visible": false,
+        "theme_action_sent": true,
+        "key_action_sent": true,
+        "trust_action_sent": true,
+        "pane_dead": false,
+        "visible_characters": 494
+      }
+    },
+    {
+      "case": "claude-channels",
+      "error_type": "StopIteration",
+      "frames": [],
+      "stage": null,
+      "error_line": 43,
+      "controller_exit": 0,
+      "audited_exit": null,
+      "error_file": "channel_trace.py",
+      "closing_worker": {},
+      "observation": {}
+    },
+    {
+      "case": "claude-channels",
+      "error_type": "StopIteration",
+      "frames": [],
+      "stage": null,
+      "error_line": 43,
+      "controller_exit": 0,
+      "audited_exit": null,
+      "error_file": "channel_trace.py",
+      "closing_worker": {},
+      "observation": {}
+    }
+  ]
+}
