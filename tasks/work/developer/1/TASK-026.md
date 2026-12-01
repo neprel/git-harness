@@ -5670,3 +5670,17 @@ Priorfull11raw/3586d62/full625630audit/absence raw48.919702s; nested4->6positive
 preserved/wholeFAILwatcherMain4/forcednoEOFreceiver/causeUNPROVEN/no investigation.
 Existing checkpoint-uniform-handoff.md/reviewJSON recordSOURCEacceptance; actual
 minimalproofpending/no full026cap/newgate/reviewerNative/product-owner-peer edits.
+
+
+### Nested checkpoint/normal EOF accepted; fresh regular source accepted — reviewer/1
+
+5080de39 prior12raw/359d6fc/full357621audit/actualabsence19.343219s verified.
+NESTED unwrappeddisabled/explicit2/AUTO4 BEFOREmanualsync/repeatnoop/directNativeEOF0
+accepted. WholeFAIL regularproviderPOST rejectedbeforethirdMain/receiverforced/
+Core3prefixretained; exactbodyunexported/no checkpoint-codec-causeclaim/importreplay.
+Corrected359/0f6e/productc040-52af unchanged/independent23PASS1.73s/Ruff9. Regular
+REALemptyHistoryStore.enable fixture/FRESHordinaryNative/actualnaturallydiscovered
+SID ->AUTO0->2 BEFOREmanualsync/noop/EOF required. No fabricatedregistration/implicit
+productenabling/worker-import-from-busy replay/newartifact-framework-gate. Existing
+uniformhandoff+reviewJSON recordSOURCEacceptance; correctedregularactualproofpending/
+no full026cap/reviewerNative/product-owner-peer edits.

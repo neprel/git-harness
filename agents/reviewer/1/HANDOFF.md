@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest5080de39 acceptsNESTED changedproof +freshregularSOURCE: existinguniformhandoff/
+reviewJSON. Prior12raw/359d6fc/full357621audit/absence19.343219s/nesteddisabled/
+explicit2/AUTO4 BEFOREmanualsync/repeatnoop/directNativeEOF0. WholeFAIL regularimport
+POSTrejectedbeforethirdMain/forcedreceiver/Core3prefixretained/exactbodyunexported/
+no checkpoint-codec-causeclaim/importreplay. Corrected3590f6e/productc040-52afunchanged/
+independent23PASS1.73s/Ruff9. RegularREALemptyenablefixture/FRESHordinaryNative/
+actualnaturalSID->AUTO0->2 BEFOREmanualsync/noop/EOF. No fabricatedregistration/
+implicitproductenabling/newframework-artifact-gate. Actualregularproofpending/
+no full026cap/Native0review/product-owner-peer edits.
+
 Latest5ed87b0f minimalcheckpointSOURCEaccepted: existinguniformhandoff+reviewJSON.
 All359/d6fc/productc040-52afunchanged/independent23PASS6.77s/Ruffformat9. SAMEhelpers
 2TUIs3Main/nestednatural disabled->explicit2->AUTO4 BEFOREmanualsync/noop/EOF;

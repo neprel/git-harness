@@ -146,3 +146,32 @@ precede manualsync/repeatno-op/normalEOF. The already accepted import/summary so
 stays in retained full mode; no unchanged import investigation or replay is needed.
 Same2TUIs/3fixedMain, product52af/111/helper infrastructure/limits unchanged.
 23controls pass; source-only original assessment before one minimal case.
+
+## Independent nested completion and fresh regular source acceptance — reviewer/1
+
+Prior12raw files match5080de39;359originalinputs/exactd6fcmanifest match5ed.
+Full357621-byte audit independently passes/exportremove0/actualabsence19.343219s.
+Unwrapped nested disabled/explicit2/AUTO4 BEFOREmanualsync/repeatindex-noop/direct
+NativeEOF0 are accepted changed-boundary components. Source-bound actual Native
+assistant readback proves the two replies. Wholecase remainsFAIL: regular imported
+branch's POST is rejected by finite provider before thirdMain admission, receiver
+forced, canonical3prefix retained. Exact rejected context/body is not exported;
+no checkpoint/codec/import/root-cause conclusion follows. Earlier accepted import
+components remain separate; no unchanged import investigation/replay required.
+
+Corrected5080de39 SOURCEcomponent accepted within5357 scope. All359committedinputs/
+exact0f6e9407 verify; productc040/52af111 remains unchanged. Independent isolated23
+portable checks pass1.73s/Ruffformat9. Regular branch now uses REAL empty
+HistoryStore.enable opt-in fixture before a FRESH ordinary Native launch. It creates
+no descriptor, SID or Native receipt: actual first natural seed/status registration
+must supply the real distinct SID. Same unwrapped managed hook must append0->2
+BEFOREmanualsync, then repeatindex-noop and directnormalEOF. Nested2->4 case and
+existing binding/oracle helpers remain; two actual ordinary processes/3fixedMain,
+no workers/from/busy/import replay. Full/import source remains separate. Explicit
+test-fixture opt-in is not implicit product enabling. No new framework/artifact/
+resource/authority/budget/dependency, setup-loop or manager execution gate.
+
+Actual corrected regular proof remains pending; no fullTASK026/capability/route/
+hosted acceptance or reviewer Native execution. Original failed record and all
+nested positives preserved; no product/owner/peer edits. Existing
+[review record](review-uniform-checkpoint-handoff.json) contains verification.

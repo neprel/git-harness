@@ -67,5 +67,42 @@
     "independent_portable_seconds": 6.77,
     "ruff_checks_passed": true,
     "ruff_format_files": 9
+  },
+  "fresh_regular_source_followup": {
+    "source": "5080de39e81214d93f4c0af5eefeb7349b1a484b",
+    "prior_raw_hashes": {
+      "pytest.stdout": "252e35d3cb0f1d3574f566bc7eafc25c38483316005acac230e4f83eafe792a6",
+      "driver.json": "225ee98a902a478978bc3c5e335ce09042c57c3ada8c287392d65f7bacf62827",
+      "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "a00cbfc5726a8ed7d238c0e9cfa5ada53ac185556300ab8d9f911c950ed18262",
+      "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "72d8bf4f7ea140b566ad00d9f3918d06ae71112568cc76428fae7f9b62703cb4",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/last-screen.txt": "818b5382d9c0482d59d11f922f17fe0875714125488c149d694834132068cb23",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-289.json": "6c5e9ad019cd3ee3a6ae281cc5e97a3a0c11471f76bd8af5b8471eaaeaf384fd",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "8c8ff6c809ff542c2286dfdc246c7cc03aedb3bde0dca6e9976a20c08dc0b37a",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-120.json": "bd788ed186b29f9788cb95851c9057aae53ae1e3b93fb32444f4eeb4a519da50",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-138.json": "433f4079a36b251066deefb30b2c3fc7a45ea43126f4e7d39b883916630e86a2",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-187.json": "01d3ea7a61eeff5b992554528f5d85f65b06c31a6093e3c0605a55a3983c1231",
+      "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-299.json": "811d91ccf8bbcf519a52596b7481ebf3bf33b57e978767972df4486785b757b3"
+    },
+    "prior_seconds": 19.343219,
+    "prior_container_absent": true,
+    "prior_trace_bytes": 357621,
+    "nested_auto_2_to_4_before_manual_noop_normal_eof_accepted": true,
+    "prior_regular_import_rejected_before_third_main": true,
+    "import_rejection_cause_unproved": true,
+    "current_committed_inputs": 359,
+    "current_manifest_sha256": "0f6e94070c276df952ef8417e01c8cc364fc1dc739e40c0c00efdf219b76c724",
+    "product_sources_unchanged_c04054fd": true,
+    "regular_fresh_real_empty_opt_in_fixture": true,
+    "reviewer_native_executions": 0,
+    "import_replay_required": false,
+    "corrected_regular_native_proof_pending": true,
+    "full_task_accepted": false,
+    "source_component_accepted": true,
+    "full_prior_network_audit_passed": true,
+    "independent_portable_checks_passed": 23,
+    "independent_portable_seconds": 1.73,
+    "ruff_checks_passed": true,
+    "ruff_format_files": 9
   }
 }
