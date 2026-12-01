@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestownerdecision70beae4b coherent: FEATURE006R3/CHANGE010012R2/taskapproval agree.
+Directno-worker enabled-history fullyIdle completedturn best-effort checkpoint;
+no separateexitattempt/incompleteabruptturnmayabsent. Stop!=End/no liveworkerstop/
+originalowner-source/opt-in/existingrun-workerfinalizers retained. remaining-
+acceptance.md+task record specONLYreview; implementation+durability/repeat-noop/
+disabled-stale proofpending. No newgate/productacceptance/Native0review.
+
 Latestselectedrewindd6cbc6a7/source49d8 UIcomponentaccepted: rewind-native-results+
 reviewJSON.8raw659/exact7478/full253685audit/absence10.033031s/whole0.3checksPASS
 0.06s+1Linuxskip/recordedLinux4/prepNative0+absence. Actualstylesblue>current20->

@@ -383,3 +383,24 @@ qualified. Wholecases forcedFAIL/no eventualqueue/postcancelnormalexit claim.
 FEATURE001R3 admission!=inference; fixedreply aftercancel is privatefixturegate,
 NOTmandatoryR3. Source/actualpostcancelstate required before claimingidle/dialoggone/
 normalEOF; no newNative/replayrequirement. Detailsapproval-native-results.md.
+
+
+## Independent owner-decision coherence review — reviewer/1
+
+Reviewed70beae4b against FEATURE-006 R3, approved CHANGE-010 FEATURE-012 R2,
+FEATURE-005 R1 and existing lifecycle guards. The task records explicit owner
+approval. The two specifications agree: ordinary direct agy without workers
+uses best-effort enabled-history checkpoints on verified completed fully-idle
+turns, with no separate exit-time checkpoint requirement for this mode. Incomplete
+abruptly closed turns may be absent. This is the explicit scoped exception to
+generic shutdown-sync wording; it does not turn Stop into End.
+
+The decision preserves history opt-in, immutable original runtime/source,
+conservative unknown/stale handling, existing owned-run and worker-exit finalizers,
+and the prohibition on stopping live workers at turn end. It authorizes no new
+observer process, implicit sync enablement or product-wide lifecycle relaxation.
+No specification conflict or further owner decision is required for this stated
+scope. Implementation, completed-turn durability/repeat-no-op and disabled/stale
+refusal verification remain pending. This assessment accepts specification
+coherence only, not product code/capability or TASK-026 completion. Reviewer Native
+executions0; no product/specification/owner-file changes.

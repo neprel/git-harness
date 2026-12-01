@@ -5302,3 +5302,14 @@ independent review are still required. Verify completed context durability and
 repeat/no-op plus disabled-history/stale-owner refusal at the changed boundary,
 reusing existing unchanged lifecycle evidence. Preserve all earlier proposals and
 review records as history; no new change document or workflow is introduced.
+
+
+### Owner-approved turn-checkpoint contract coherent — reviewer/1
+
+Reviewed70beae4b: FEATURE006R3/CHANGE010FEATURE012R2 and recorded owner approval
+agree on direct no-worker fully-idle completed-turn best-effort checkpoints ONLY
+when history enabled; separate exitattempt not required/incompleteabruptturn may
+be absent. Opt-in/originalowner-source/Stop!=End/no liveworkerstop and existing
+run-worker finalizers preserved. No conflict/new owner gate; remaining-acceptance.md
+records coherence. Implementation/durability/repeat-noop/disabled-stale proof still
+pending; no code/cap/full026 acceptance/reviewerNative/spec-owner-product edits.
