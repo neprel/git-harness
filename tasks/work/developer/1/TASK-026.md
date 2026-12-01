@@ -4026,3 +4026,17 @@ not exactFEATURE006R3/005R5 shutdownsync-stop/hookbudget. Proposedmode-specific
 clarification +necessaryactualStop/persistence/directexit-latency/successorproof
 recorded as unapproved; manager->owner interpretation ifcountedasfullacceptance.
 No productchange/newartifact/process/test/Native or extra9b39973a gate.
+
+### Implement bounded original-owner exit handling in existing workers — manager/1
+
+Source shows existing timer/watch wakeups already<=1s/0.2s. Add a cheap
+original Native owner healthcheck at those wakeups without changing trigger
+schedules or probe/check intervals. Capture existing session/source/environment
+once; only positively detected original process death may invoke the existing
+expected-owner finalizer after own lease/context closure. Manual stop, successor,
+removed registration or unknown identity must not adopt or finalize another
+session. Reuse generic existing finalizer/locks, no new process/service/public
+method or harness-specific common branch. Original source review plus actual
+direct-Native long-interval worker exit/sync and successor protection evidence
+remain required under routine authorization. No-worker Stop-checkpoint change
+is still pending exact shutdown-clause assessment; never treat Stop as End.
