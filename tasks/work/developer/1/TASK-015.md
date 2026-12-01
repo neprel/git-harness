@@ -107,3 +107,26 @@ about the reviewed refinement (CHANGE-010), but has not yet approved it. Do not
 apply reduced native criteria implicitly. Preserve earlier priority/wait records
 as history. Use current five-adapter interfaces/common history with mock data;
 no new conversion framework, dependency, paid inference or publication.
+
+
+### Independent specification-sync audit — reviewer/1, 2026-12-01
+
+PASS sync827edf6c against approved CHANGE-010 and accepted026/b358a54b.
+Current FEATURE-012 R1-R5 match the approved supplement verbatim apart from
+the introductory lifecycle status; R6 accurately records accepted CLI1.5.20/
+Linux ARM64 boundaries. It retains the unpaired first-Stop/no-backfill window,
+unexplained registered checkpoint miss, best-effort recovery, original owner,
+qualified fallback/modal/history/image/cold-WAL limits and unknown automatic
+compaction identity. It does not expand runtime or identity-adoption claims.
+
+Common selectors/schema/layout and five-harness/twenty-route counts match
+the approved delta. FEATURE-005 R6, FEATURE-011 R1/R6/R7 and this task still
+require twenty synthetic and twenty native routes; the proposed five-adapter
+proofs plus one native cycle remain unapproved. No implicit relaxation or
+route/hosted/release acceptance found. All eight metadata dependencies are in
+done/developer. Current eligibility is consistent with the task graph.
+
+CHANGE-010 remains open for related integration and the pending owner decision;
+no premature archive. No material inconsistency found. This source/document
+audit runs no product tests or Native/model executions and changes no product
+code, requirements, acceptance criteria or owner files.

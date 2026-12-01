@@ -5,6 +5,12 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT specs sync827edf6c independently PASS; record in TASK015 review history.
+FEATURE012 R1-R5 unchanged from approved supplement; R6 truthful accepted limits.
+Current20synthetic+20native gates remain; refinement awaits owner, CHANGE010open.
+All8TASK015depsdone; developer executing eligible synthetic scope. No product/native
+checks or material inconsistencies; review queue empty pending015submission.
+
 CURRENT whole TASK-026 ACCEPTED, exact87bcaeb4; task at tasks/done/developer/TASK-026.md.
 Final acceptance map + review-uniform-checkpoint-handoff.json whole_task_final_review
 retain exact artifact hashes, independent3179PASS/89.83%/100.33s/29distribution,
