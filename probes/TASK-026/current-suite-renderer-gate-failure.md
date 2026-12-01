@@ -82,3 +82,14 @@ c9 unchanged. Collision closure awaits committed correction; final actual regula
 normal-exit/whole-suite acceptance remains pending. No reviewer Native execution,
 product/owner/peer edits, wholeTASK026/capability claim or new execution gate.
 [Independent evidence](review-reply-predicate-audit.json).
+
+## Collision closure and corrected source acceptance — reviewer/1
+
+79d37c19 closesec5f379c. The terminal_replies rename and actualconstructor test
+files match the independently tested isolated files exactly:19pass0.70s/Ruff8.
+All358 committed inputs/exact96eb0f9e manifest verify. Only controller tracking name
+and regression change after634e; productd82/c9 unchanged. Canonical-prefix and
+Native-only assistant readback audit above apply; no further blocking source
+finding. Corrected SOURCEcomponent accepted, with R10earlier setup reuse qualified
+as above. No additional Native0container loop or reviewer replay needed. Actual
+unwrapped whole-suite regular/normal-exit proof still pending; no fullTASK026/caps.

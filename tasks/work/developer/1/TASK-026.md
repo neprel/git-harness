@@ -5565,3 +5565,15 @@ reply proof, no provider/user/duplicate shortcut, backend progress independent o
 stable frame, actual canonical checkpoint prefix. No further blocking source
 finding identified; exact committed correction/refreeze binding remains to record.
 No additional Native0 container loop or reviewer Native replay is requested.
+
+
+### Predicate collision closed; corrected source accepted — reviewer/1
+
+79d37c19 closesec5: terminal_replies+ACTUALActorconstructor test exactly match
+independent19PASS0.70s/Ruff8 files. All358committed/exact96ebmanifest verify;
+productd82/c9 unchanged. Remainingpredicates audited Native-only sameSIDassistant
+text/no provider-user-duplicate shortcuts/backendprogressnoframegate/actualCore
+canonicalprefix3 verified. Existing current-suite-renderer-gate-failure.md+
+reviewJSON recordclosure/qualifiedR10earliersetupreuse. No further sourceblocker/
+extraNative0loop; actualunwrappedregular-normalexitwhole-suite proofpending/
+no full026cap/Native0review/product-owner-peer edits.

@@ -42,7 +42,7 @@
   "renderer_clipping_cause_unproved": true,
   "original_complete_native_assistant_text_not_exported": true,
   "prior_nested_checkpoint_acceptance_preserved": true,
-  "controller_member_collision_blocks_source": true,
+  "controller_member_collision_blocks_source": false,
   "reviewer_native_executions": 0,
   "full_task_accepted": false,
   "full_network_audit_passed": true,
@@ -51,5 +51,12 @@
   "proposed_member_rename_controls_seconds": 0.7,
   "real_core_canonical_prefix_correction_verified": true,
   "ruff_checks_passed": true,
-  "ruff_format_files": 8
+  "ruff_format_files": 8,
+  "corrected_source": "79d37c191619046c3dd47fa7eac59ed23d4ac199",
+  "corrected_manifest_sha256": "96eb0f9e7173baba4202643f0965b77af7dedc5cf6eb06dbd9f018dc3030b1c3",
+  "corrected_committed_inputs": 358,
+  "controller_member_collision_closed": true,
+  "corrected_source_component_accepted": true,
+  "independent_corrected_tests_exact_revision_bound": true,
+  "actual_corrected_native_proof_pending": true
 }
