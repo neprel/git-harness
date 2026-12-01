@@ -217,3 +217,12 @@ five receiving context/new-turn/native-readback/suffix checks, canonical prefix/
 no-op/normal-exit+original-owner-gone and existing bounded isolation/cleanup.
 No blocking source issue. Exact frozen source/wheel/image final preflight remains
 pending; Native0, no actual-cycle/full-task/hosted/release acceptance.
+
+
+### Independent frozen package/build-source check — reviewer/1
+
+183c6e05 data-only driver corrections verified; prior two build failures retain
+zero Native attempts. All389inputs/111wheel-sdist sources exact; manifest22604333,
+wheeld817a140/sdist377492ec/pinnedAgy match. Existingnative-cycle-preflight.md
+records full hashes. Final prepared image/installed parity still pending; no
+Native invocation, runtime acceptance or whole-task completion from this check.

@@ -151,3 +151,20 @@ hatchling in offline mode. Rawlogs and exacta297manifest are retained separately
 Use locked dev dependencies with --no-install-project, then reinstall the already
 built verified wheel offline. This removes the unnecessary editable build; no
 dependency/default/runtime change or Native retry. Corrected build-r2 follows.
+
+### Independent data-only build correction check — reviewer/1
+
+Source183c6e05 correction PASS: the local base tag is inspected against its exact
+image ID/arm64 before use, and uv sync skips only editable project installation;
+the verified frozen wheel is still explicitly installed. This resolves preparation
+errors without changing native controller/protocol/request/cleanup scope. Prior
+base-reference and missing offline hatchling-cache build failures remain retained;
+both driver records show zero Native attempts.
+
+Independently verified all389 frozen inputs against committed183c6e05 and current
+bytes, wheel d817a140a013fcd0ac111ee7108e95473d650d7de9d68114bb1ca6361723d005,
+sdist377492ec3f41959986991ea3676df506b24958eb194c50857a644ee5104c5b6e
+and all111 runtime sources in both archives, plus exact pinned Agy ELF hash.
+Manifest226043336de94b2a3b7d49090d6e067e5c24a0e552193482bd693083d6a1e416.
+No Native execution. Completed prepared image/result/installed-image parity still
+pending; this check does not accept a final runtime or authorize an invocation.
