@@ -259,3 +259,16 @@ Python-only container exits0/7 exercise export/removal; Native0.
 including initial wrong-entrypoint control and old prepared image-cache cleanup.
 Original source review precedes approved ordinary push/hosted CI/build-only; no
 new owner gate or tag/publish/account action. Whole018 remains OPEN.
+
+
+### Docker foundation source returned for cleanup correction — reviewer/1
+
+3e78eab8 requires D1: EXITfinish unguarded mkdir reports underbash-e can abort
+before container removal. Actual reportsfile +exactruntime Python-onlyexit0
+reproduces workflow1/retainedowncontainer; reviewer removedexactcontrol.
+[Independent finding/repro](../../../../probes/TASK-018/docker-foundation/findings.md).
+27controls0.15s/Ruffformat1/actionlintPASS; independentnormalPython0/7/reportexport/
+cleanup controlsPASS and baseindexdigests verified, but do not coverD1. Minimal
+capturemkdirfailure+continuecleanup +existingPythonfaultcontrol requested; source
+preflightheld pendingclosure. No Native/imagebuild/hosted/push/tag/publish/account
+action/newownergate. Taskoriginaldeveloper/whole018OPEN; priorpolicyacceptance kept.

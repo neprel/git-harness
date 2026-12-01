@@ -60,3 +60,43 @@ controls use the named base directly and never add/remove image tags.
 After original source preflight: ordinary approved branch push triggers existing
 public PR CI and infrastructure build-only. Record exact hosted outcomes/failures,
 not source readiness as hosted proof. No new owner gate. Full TASK-018 stays open.
+
+## Independent source preflight — reviewer/1: correction required
+
+Reviewed exact3e78eab81fde007ffa8b7d8aae2fb6cd95cf8484. Independent27controls
+PASS0.15s/Ruffformat1; checksum-pinned actionlint exit0/no diagnostics. Exact
+isolated source: /tmp/task018-review-docker-3e78eab8/works, commands
+`uv run --locked pytest --no-cov tests/unit/test_ci_release.py` and
+`uv run --locked python scripts/lint_workflows.py`.
+[Controls](review-controls.log), [actionlint raw output](review-actionlint.log).
+Pinned public registry index independently confirms documented Linux amd64/arm64
+manifest digests. Data-only preparation/current-wheel install and offline entrypoint
+source are otherwise consistent; no Native/image-build/hosted result is claimed.
+
+Independently ran the exact runtime shell with only executable/image/report-path
+substitution to fixed Python -I-S exit0 and exit7. Both exported reports and
+returned workflow0/1 respectively, with unchanged before/after container inventory
+and no unrelated resource changes. [Python controls](review-python-controls.json).
+Reviewer Native client/model invocations0. Original executor logs untouched.
+
+D1: finish() disables its EXIT trap, then runs unguarded `mkdir -p reports` under
+GitHub's bash -e. If report directory setup fails, the handler exits immediately
+BEFORE docker cp/rm/absence verification. Thus error status is nonzero but the
+container is retained without any cleanup attempt, contradicting required cleanup
+on failure. Existing Python controls replace mkdir with ':' and miss this path.
+
+Independent concrete reproduction uses same runtime shell and fixed Python exit0,
+with the host working directory's reports path a regular file. mkdir fails;
+workflow exits1 and the exact newly named control container remains inspectable.
+[Failure facts](review-report-directory-failure.json). Reviewer then removed only
+that exact owned Python control container; no Native or unrelated container used.
+No package/client source changes are needed to reproduce this orchestration defect.
+
+Minimal correction: capture mkdir failure into harness_result and continue through
+report-copy attempt, forced removal and absence check. Extend existing bounded
+Python-only failure control for actual non-directory report path; no new framework,
+Native gate or owner approval. Return corrected source to original reviewer.
+Hold this source preflight until D1 closes; this is not rejection of the accepted
+release-policy component or a new hosted/release requirement. WholeTASK-018 stays
+with original executor/open. No push/hosted/model/upload/tag/account action by
+reviewer; root AGENTS/LICENSE and peer source remain untouched.
