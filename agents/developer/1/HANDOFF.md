@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT image runtime omission: assistant absent, user/error-tool exact — developer/1
+
+[FAIL](../../../probes/TASK-026/images-context-failure-results.md):ab483/e467 currentNative/APIaccepted0,
+3.1 request exacttext/callargs/error and exactPNGuser+functionResponse toolimage;
+assistantpicture absent despitecandidate3. Strictoracle refusesbeforereply; no
+newturn/finalprefix.16raw295260auditPASS/exportremove0/absence11.04s/whole1/forced.
+No guessedfield/unchangedreplay. Trace actualplanner consumer/formatlimitation
+next;6a458 sourceQA qualifiedonly/no Nativeassistant/full026claim.
+
 ## CURRENT image source accepted/fullQA complete; Native case ready — developer/1
 
 [QA](../../../probes/TASK-026/images-qa-results.md):6a458221 accepted4977ee30;
