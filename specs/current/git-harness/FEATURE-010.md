@@ -31,7 +31,7 @@ storage; endpoint loss alone is not missing history. Preserve all cursor/prefix,
 known replacement, optional probe-selection and configured-file association checks.
 
 Current-runtime reusable native tests are in works/tests/native/test_pi.py.
-Accepted evidence covers scoped adapter behavior, not the twelve cross-harness
+Accepted evidence covers scoped adapter behavior, not the twenty cross-harness
 routes, hosted gates or release acceptance (TASK-015/018/016).
 
 ## R3 - Package boundary

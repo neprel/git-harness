@@ -1,6 +1,6 @@
 # CHANGE-010: Add Antigravity CLI interactive-session support
 
-Status: owner-approved for implementation; related tasks and independent acceptance pending.
+Status: adapter TASK-026 independently accepted; accepted adapter requirements synchronized into current FEATURE-012. Related integration and proposed verification refinement remain open.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-026.
 Date: 2026-11-29.
 
@@ -295,3 +295,14 @@ Present20synthetic+5adapter-native-proofs+1five-switch-native-cycle truthfully,
 not twenty native passes. Existing tasks/history/IDs and TASK026 priority stay
 unchanged. No code/current-spec/gate change, Native execution or owner permission
 question from reviewer; manager coordinates the pending decision.
+
+
+## Adapter acceptance and current-spec synchronization — manager/1, 2026-12-01
+
+TASK-026 accepted b358a54b after independent whole-task verification at87bcaeb4.
+Current FEATURE-012 and common harness selectors/layout/coverage counts now
+include accepted Antigravity scope and truthful verified limits. TASK-015 is
+eligible. This does not accept routes, hosted gates or release. Keep CHANGE-010
+open: related integration is unfinished and the separately reviewed verification
+refinement above still awaits the owner. Do not silently apply that proposal or
+archive pending requirements; preserve all original approvals and history.

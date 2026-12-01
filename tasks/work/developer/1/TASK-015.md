@@ -82,3 +82,17 @@ Existingmaps routesempty; genericalpha-beta/own-codec tests aren'tallroutes.
 Ownerprioritizes026; task waitsnewdependency026/20routes, assignment/history kept.
 No taskmove/concurrentroute implementation or implicitNative scope. Portabletmux
 requirement conflict recorded forcoordination, no correctivechange started.
+
+
+### Dependency satisfied; resume integration — manager/1, 2026-12-01
+
+TASK-026 is independently accepted b358a54b in done/developer. All metadata
+dependencies are satisfied; developer/1 and original reviewer/1 remain assigned.
+Start the twenty synthetic actual-Core/owning-codec combinations, which are
+required by both current acceptance and the pending refinement. Reuse accepted
+adapter-native evidence without replaying unchanged components. Prepare remaining
+native composition plan against current requirements; the owner has been asked
+about the reviewed refinement (CHANGE-010), but has not yet approved it. Do not
+apply reduced native criteria implicitly. Preserve earlier priority/wait records
+as history. Use current five-adapter interfaces/common history with mock data;
+no new conversion framework, dependency, paid inference or publication.

@@ -1,5 +1,25 @@
 # Git Harness manager handoff
 
+## TASK-026 accepted; TASK-015 eligible — 2026-12-01
+
+Independent whole-task acceptance b358a54b at87bcaeb4;026 is done/developer.
+Seven existing capabilities only pinned LinuxARM64 agy1.5.20,3179 independent
+portable/89.83%,29distribution/freshbyteidenticalbuild. Native actual components
+qualified; checkpoint best effort preserves initial registration window and
+unexplained registered miss plus accepted regular/nested automatic positive.
+No native replay for metadata-only promotion. Current specs synchronized for
+accepted adapter: FEATURE012/common selectors/schema/layout/coveragefive+20.
+CHANGE010 stays OPEN for related integration and separately pending verification
+refinement; no premature archive or application of unapproved route reduction.
+
+TASK015 all deps done, developer1/originalreviewer retained. Manager authorizes
+20 synthetic actual-Core/owning-codec combinations (required under both plans),
+reuse accepted native evidence, prepare native composition plan. Owner async
+question now pending: replace20nativepairs with20synthetic+per-adapternative+
+one5switch cycle. No answer yet; current20native requirement remains.018/release
+open; no tag/publication/host clients/paid inference/new agents. Preserve owner
+AGENTS/LICENSE. Original reviewer to audit spec sync; no self-acceptance.
+
 ## Final checkpoint scope narrowed — 2026-12-01
 
 Uniform existing-view Stop/idle handoff source c040 independently accepted;

@@ -64,7 +64,7 @@ use fresh native activity checks. No arbitrary client census is required.
 
 ## R6 - Verification
 
-Test all 12 ordered cross-harness routes with native fixtures, repeated switches, identical messages, large records, rotation, compaction and interrupted publication. Compare portable content, linked tool IDs and loss counters. A native resume oracle must prove the receiving client loads imported context and adds a turn. Use isolated mock model endpoint where possible. Do not promise full context restoration or unchanged token costs.
+Test all 20 ordered cross-harness routes with native fixtures, repeated switches, identical messages, large records, rotation, compaction and interrupted publication. Compare portable content, linked tool IDs and loss counters. A native resume oracle must prove the receiving client loads imported context and adds a turn. Use isolated mock model endpoint where possible. Do not promise full context restoration or unchanged token costs.
 ## R7 - Source ownership
 
 The shared history.py owns the portable event model, JSONL storage, rotation, index, synchronization direction, transaction recovery and conflict detection. The sync command calls these common operations. The run command uses the same operations before launch. The shared module MUST NOT parse or generate native harness formats. Each Harness implementation provides read_history and write_history. Put all adapted session-migrate native readers and writers inside the corresponding harness package. Put only harness-neutral model and validation code in the common module. Preserve applicable upstream copyright and license notices. Both native and common components exchange typed portable records and cursor results. Do not create a second native adapter registry.

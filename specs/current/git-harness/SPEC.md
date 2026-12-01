@@ -6,7 +6,7 @@ Use one local CLI to register, start, resume, contact and monitor coding-agent s
 
 ## Scope
 
-Support Codex, Claude Code, OpenCode and Pi interactive local sessions. Prefer native message delivery. Use tmux only when delivery is safe. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory.
+Support Codex, Claude Code, OpenCode, Pi and Antigravity CLI interactive local sessions. Prefer native message delivery. Use tmux only when delivery is safe. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory.
 
 ## Interactive workflow
 
@@ -64,6 +64,9 @@ works/src/git_harness/
             __init__.py
             adapter.py
             extension.ts
+        antigravity/
+            __init__.py
+            adapter.py
     session.py
     history.py
     delivery.py
@@ -90,6 +93,7 @@ Use explicit command and harness registries. Keep cli.py limited to parser setup
 | FEATURE-009.md | OpenCode |
 | FEATURE-010.md | Pi |
 | FEATURE-011.md | Verification and release |
+| FEATURE-012.md | Antigravity CLI |
 
 ## Common rules
 

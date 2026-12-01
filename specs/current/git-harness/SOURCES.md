@@ -33,3 +33,15 @@ MIT permits use and modification subject to retaining copyright and license noti
 - https://docs.pypi.org/trusted-publishers/using-a-publisher/ — OIDC publish workflow.
 - https://docs.pypi.org/trusted-publishers/security-model/ — least privilege.
 - https://docs.pypi.org/attestations/producing-attestations/ — release attestations.
+
+
+## Antigravity CLI
+
+- Official CLI reference: https://antigravity.google/docs/cli/reference/
+- Native hooks: https://antigravity.google/docs/hooks
+- Exact-ID resume: https://antigravity.google/docs/cli/commands/resume
+- Verified pin: Antigravity CLI 1.5.20, Linux ARM64. Native artifact SHA256
+  `30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64`.
+- Current implementation/evidence: `works/docs/antigravity.md` and
+  `probes/TASK-026/final-acceptance-map.md`; native schema/profile/control findings
+  remain under `probes/TASK-026/`. Documentation leads alone are not native proof.

@@ -1,8 +1,9 @@
 # Implementation graph
 
-Approved CHANGE-010 adds Antigravity before route execution: TASK-026 is active,
-TASK-015 waits for it and covers twenty ordered routes after acceptance. Current
-feature documents plus approved CHANGE-010/FEATURE-012 define that scope.
+TASK-026 is independently accepted; current FEATURE-012 defines Antigravity.
+TASK-015 is eligible and covers twenty ordered routes. A separately reviewed
+verification-refinement proposal remains pending owner approval; current route
+requirements apply until that decision. TASK-018 and release gates remain open.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -121,12 +122,15 @@ CHANGE-008 is synchronized and archived. TASK-012 is independently accepted
 for pinned Linux ARM Claude2.1.295. TASK-014 is independently accepted434aad5 for Linux ARM Pi0.80.6.
 TASK-027 is independently accepted75fd6ad for the explicitly enabled ordinary
 Claude Channels TUI on Linux ARM2.1.295. Accepted TASK-012 covers the owned tmux
-fallback. TASK-015 retains its assignment but waits on TASK-026 under the owner
-priority; TASK-027 is accepted.
+fallback. TASK-026 is independently accepted b358a54b for pinned Linux ARM64
+Antigravity 1.5.20. TASK-015 retains its assignment and all dependencies are done;
+TASK-027 is accepted.
 The owner excludes migration of internal development checkpointv2 tov3 for first
 release; native cross-harness history transfer remains TASK-015 scope. Native capability claims
 remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
-is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative; Antigravity TASK-026 implements owner-approved CHANGE-010; future route
-acceptance covers twenty directions without claiming current verified support.
+is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative. Accepted Antigravity requirements are in
+current FEATURE-012; CHANGE-010 remains open for related integration and the
+pending verification decision. Future route acceptance covers twenty directions
+under current requirements without claiming current verified route support.

@@ -34,7 +34,7 @@ All target commands accept `--target PATH` (default `.`, except system-wide `sto
 | watcher | --path GLOB (repeatable, required), --ignore GLOB (repeatable), --events TYPES (all), --debounce 10s, --max-wait 60s, --message TEXT | Monitor and send filesystem batches |
 | timer | exactly one of --cron EXPR or --every DURATION, --timezone ZONE (local), --message TEXT | Send scheduled ticks |
 
-Watcher and timer also accept `--name NAME` (optional), `--background/-b` (off), `--log-file PATH` (none), `--check-interval 30s`, `--unavailable-timeout 10m` (0 or never also valid). Config and prime do not accept target options. Config uses current directory for AGENTS.md. H is codex, claude, opencode or pi. Do not expose a generic transport override. See respective features for semantics.
+Watcher and timer also accept `--name NAME` (optional), `--background/-b` (off), `--log-file PATH` (none), `--check-interval 30s`, `--unavailable-timeout 10m` (0 or never also valid). Config and prime do not accept target options. Config uses current directory for AGENTS.md. H is codex, claude, opencode, pi or antigravity. Do not expose a generic transport override. See respective features for semantics.
 
 ## R3 - Results
 
