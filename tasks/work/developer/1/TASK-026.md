@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT corrected linked-tool source accepted; QA complete — developer/1
+
+[QA](../../../../probes/TASK-026/tools-fixed-qa-results.md):7d85f49f accepted15becbc6/D1closed;
+3079Mac89.83%/3079Linux90.00%/exact109wheel-sdist/29distribution PASS, Native0,
+containerremoved. Correctedwheelc1d902c0 only for next toolcase; old2151 preserved.
+Preparing one importedtool-context Native turn and saved-origin resume, no model
+prerequisite/artificialturn. Images/compact/full026 open; no-workerStopheldowner.
+
+
 ## CURRENT linked-tool D1 crossing-prefix corrected — developer/1
 
 Reviewer69201477: old2151 minpendingcut can strand resolvedcallA acrosspendingB.
