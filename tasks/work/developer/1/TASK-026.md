@@ -3909,3 +3909,16 @@ correctedsmoke publicCONFIG9/prime3/3layouts no capoptin, HOME-hooks/instruction
 ignore/idempotence/dryrun checks PASS. Independentlifecyclegate +MacPATH-adapted
 Python-only descendant/readback/cleanup check PASS/Native0. Oneactualforeground
 Nativecase separatelypending/no replay/exit-full026-caps acceptance/no addedgate.
+
+
+### Public foreground model precondition FAIL qualified — reviewer/1
+
+711ed9aa/source594594ee [review](../../../../probes/TASK-026/foreground-native-precondition-results.md):
+521immutableinputs/6rawledger9f9ca0ee/full1490008audit+completion/all1/export0/rm0/
+absencePASS50.655213s. Native77 distinctCLI73/nestedcwd/exe/config0/HOMEexact/
+userstatus startupfacts; no submission/Main0/API0/IDs0/lifecycle0/forcedcleanup.
+Immutablepredicate independently rejects observed3.1Profooter/requires3.8Flash;
+privatefixture blocker/no productmodel or lifecycle defect established. Preserve
+rawFAIL; correct private currentdefault route/modal-paste-cursor-origin guards,
+Native0prep then usefulfreshcase9b39973a/no unchangedreplay/newapprovalgate.
+ReviewerNative0/full026/exit/workercleanup/TASK018 remainopen.

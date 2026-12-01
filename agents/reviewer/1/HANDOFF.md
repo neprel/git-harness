@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest actualpublicforeground711ed9aa/source594594ee qualified preconditionFAIL:
+foreground-native-precondition-results.md.521inputs/6rawledger9f9ca0ee/full1490008
+audit/absencePASS50.655213s/all1. Native77 distinctCLI73/nested/config0/HOMEexact/
+userstatus startupfacts; Main0/submission0/API0/IDs0/lifecycle0, forcedcleanup.
+Oldimmutablepredicate rejects actual3.1Profooter/requires3.8Flash (offline repro).
+No productmodelchange/normalexit-worker proof. Developer corrects private default
+fixture/oracles (peerWIP preserved), Native0prep/usefulfreshsource case under9b39973a;
+no unchangedreplay/newgate/Native0. Full026/exit/workers/TASK018 remainopen.
+
 Latest finalforeground QA/publiccommands84e0829f+4f789275 accepted narrowly:
 foreground-command-results.md.493QA/496command/520Nativeprep hashes/109packageexact/
 3038Mac+Linux/29distribution/bothQAabsence verified. InitialwrapperFAIL+inerttmux
