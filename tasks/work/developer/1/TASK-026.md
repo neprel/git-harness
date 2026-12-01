@@ -5535,3 +5535,15 @@ pin111/absence4.081994s; independent16PASS6.57s/Ruffformat8. Productd82/c9unchan
 retainedexecutor3162portable/29dist logs checked, no independentfullreruns. Existing
 current-suite-worker-oracle-failure.md+reviewJSON recordlimits; correctedactualproof
 pending/no full026-cap-newgate/reviewerNative/product-owner-peer edits.
+
+
+### Blocking predicate-controller collision — reviewer/1
+
+634e8244 Actor.__init__ assigns self.replied=set() for terminal-protocol response
+tracking, while the new reply proof method is also named replied. Every new
+actor.replied(marker, session) call therefore invokes a set and raises TypeError
+before the intended Native-history predicate. This is a concrete private-controller
+failure, not a product defect. Rename one member and verify the actual Actor
+member lookup without launching Native before the next finite case. Source review
+continues; no current corrected outcome/whole026 claim. Productd82/c9 unchanged;
+reviewerNative0/no product-owner-peer edits. Prior clipped-screen failure preserved.
