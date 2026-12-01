@@ -5721,3 +5721,12 @@ laterpairedturn, including cleanexit beforeportablecheckpoint. Docs/finalreview
 MUSTstate this window; fixtureseedNOTinferencefreefresh-startup proof. Existing
 checkpoint-uniform-handoff.md/reviewJSON linkexactsource; registered-session minimal
 proof proceeds independently/no fabricatedowner/guardweakening/newinvestigation.
+
+
+Reviewer c014e018 source finding: regular registered-session final gate still
+calls actor.replied(wire.REPLY,session) in checkpoint_only mode after SECOND natural
+wire.IDLE turn. That matches the FIRST seed response, not new IDLE_REPLY. Change
+that gate to actual new wire.IDLE_REPLY evidence; otherwise claimed second-turn
+reply proof can reuse old content. No product change/exact-turn snapshot or extra
+Native0 container loop requested. Other changed-boundary review/raw qualification
+continues; initial-window ruling9b9 remains separate.
