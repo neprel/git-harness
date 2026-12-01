@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT same-process switch observation retained; private time-order gate failed — developer/1
+
+[Failure](../../../probes/TASK-026/switch-time-order-failure.md):c546/658f actualNative73 /resume exactoriginalUUID restoresoriginal
+SID/newgeneration/sameorigin inlatestview; callbackbirth is6.36msbeforefloatingEnter,
+privatebirth>=wallgate waits45s thenforced-9/wholeFAIL1. PostresumeUI/context/oldtarget
+assertions/normalEOF NOTreached; no whole-switchclaim.8raw/full2493430audit/exportremove0/
+absence49.447533s preserved. Correctobserveronly; no product/generationguard relaxation.
+
 ## CURRENT same-process exact saved-ID switch ready — developer/1
 
 [Readiness](../../../probes/TASK-026/switch-native-preparation.md):644-input658f0287/3Linuxcontrols+publicconfig/loader/installed110/
