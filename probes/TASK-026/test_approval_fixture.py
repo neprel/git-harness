@@ -54,6 +54,16 @@ def test_actual_declaration_bounds_and_false_bypass():
     assert facts["sandbox_bypass_requested"] is False
 
 
+def test_declaration_diagnostic_contains_only_known_shapes():
+    value = request()
+    schema = value["tools"][0]["functionDeclarations"][0]["parameters"]
+    schema["properties"]["PRIVATE_UNKNOWN"] = {"type": "private", "description": "PRIVATE_BODY"}
+    facts = case.declaration_facts(value)
+    assert facts["schema"][0]["unknown_fields"] == 1
+    assert facts["schema"][0]["fields"]["WaitMsBeforeAsync"] == "INTEGER"
+    assert "PRIVATE" not in json.dumps(facts)
+
+
 @pytest.mark.parametrize("mutation", ["unknown", "missing", "duplicate", "type", "ambiguous"])
 def test_changed_native_schema_refused(mutation):
     value = request()

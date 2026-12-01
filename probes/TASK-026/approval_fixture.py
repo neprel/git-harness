@@ -18,6 +18,57 @@ COMMAND = "printf TASK026_PERMISSION_MARKER > .permission-marker"
 CWD = "/tmp/task026-context/work"
 
 
+def declaration_facts(request):
+    """Bounded known-field shapes only; never retain request text/descriptions."""
+    known = {
+        "Cwd",
+        "WaitMsBeforeAsync",
+        "CommandLine",
+        "EnvironmentID",
+        "NotificationTimeoutSeconds",
+        "IsDaemon",
+        "RunPersistent",
+        "RequestedTerminalID",
+        "BypassSandbox",
+    }
+    facts = {"run_command_declarations": 0, "schema": []}
+    if not isinstance(request, dict) or not isinstance(request.get("tools"), list):
+        return facts
+    for tool in request["tools"][:64]:
+        if not isinstance(tool, dict) or not isinstance(tool.get("functionDeclarations"), list):
+            continue
+        for declaration in tool["functionDeclarations"][:256]:
+            if not isinstance(declaration, dict) or declaration.get("name") != "run_command":
+                continue
+            facts["run_command_declarations"] += 1
+            for key in ("parameters", "parametersJsonSchema"):
+                schema = declaration.get(key)
+                if not isinstance(schema, dict):
+                    continue
+                properties, required = schema.get("properties"), schema.get("required")
+                row = {"schema_key": key}
+                if isinstance(properties, dict):
+                    row["fields"] = {}
+                    for name in sorted(known & properties.keys()):
+                        prop = properties[name]
+                        kind = str(prop.get("type", "")).upper() if isinstance(prop, dict) else ""
+                        row["fields"][name] = (
+                            kind
+                            if kind in {"STRING", "INTEGER", "NUMBER", "BOOLEAN", "OBJECT", "ARRAY"}
+                            else "other"
+                        )
+                    row["unknown_fields"] = len(properties.keys() - known)
+                if isinstance(required, list):
+                    row["required"] = sorted(
+                        x for x in required if isinstance(x, str) and x in known
+                    )
+                    row["unknown_required"] = sum(
+                        not isinstance(x, str) or x not in known for x in required
+                    )
+                facts["schema"].append(row)
+    return facts
+
+
 def command_arguments(request):
     """Use only actually declared fields from the source-verified native tool."""
     tools = request.get("tools")
@@ -124,6 +175,11 @@ class Handler(base.Handler):
             if len(raw) != length:
                 raise ValueError("short request")
             value = json.loads(raw)
+            self.request_diagnostic = {
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "declarations": declaration_facts(value),
+            }
             turn = self.server.main
             if turn == 0:
                 from semantic_fixture import validate_seed
@@ -134,7 +190,12 @@ class Handler(base.Handler):
                 facts = continuation(value)
             else:
                 raise ValueError("response before rejection or exhausted budget")
-        except (ValueError, UnicodeError, RecursionError):
+        except (ValueError, UnicodeError, RecursionError) as error:
+            if hasattr(self, "request_diagnostic"):
+                # Only locally authored validation conditions; no parsed body data.
+                self.request_diagnostic["condition"] = (
+                    str(error) if type(error) is ValueError and len(str(error)) < 100 else "parse"
+                )
             return self.reject("permission request refused")
         with self.server.budget:
             if not self.server.main_ready.is_set() or self.server.main != turn:

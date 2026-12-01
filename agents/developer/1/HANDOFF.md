@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT first seed exact readback submitted; strict declaration refusal — developer/1
+
+[Failure](../../../probes/TASK-026/approval-declaration-failure.md):5d3f/505f actual Native67 exactfreshpaste/readback2,8to29,8/separate
+Enter; first3.1 Main refusedbefore reply, exacttitle1; no command/dialog/API claim.
+Full179601-byte audit/exportremove0/absence5.99s/forcedcleanup preserved. Addonly
+boundedknown-field diagnostic/localcondition, keepstrictschema/response gates.
+Fresh Native0 preparation/source commit precede meaningful diagnostic; product08ab unchanged.
+
 ## CURRENT actual empty-input placeholder refusal preserved; exact private correction — developer/1
 
 [Failure/correction](../../../probes/TASK-026/approval-placeholder-failure.md):f809/e52f actualNative67/currentcursor2,8, but private
