@@ -2,6 +2,11 @@
 
 ## CURRENT reusable current-runtime suite prepared — developer/1
 
+Pre-Native fixture correction: canonical receiving prefix now binds actual
+HistoryHarness readback (its created records replace fixture provenance/IDs).
+New366-input25e978b7/Linux Native0 preparation-r1 passes13/installed111/imports;
+cef012b0 removed/absence verified. Earlier b92/56d prep retained; no Native yet.
+
 [Plan](../../../probes/TASK-026/reusable-suite-plan.md): current installed wheel641b958f exact111sources;
 366-input manifest56d075c8, private Linux Native0 preparation passes13fixture tests
 and actual capsule/controller imports/installed-byte CONFIGURE-only verification.

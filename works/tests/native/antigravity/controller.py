@@ -266,6 +266,7 @@ def install_history(root, cwd, environment):
     prior = source.read_history(
         ReadHistoryRequest(NativeSession("fixture", "controlled-source", cwd), 2)
     )
+    prefix = prior.events
     store = HistoryStore(target, Environment.from_environ(environment))
     with store.writer(create=True, timeout=3) as writer:
         writer.checkpoint(
