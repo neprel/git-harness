@@ -437,8 +437,9 @@ def test_controlled_opencode_startup_view_is_bounded_and_redacts_fixture_credent
     assert "opencode_startup_view" not in case.report
 
 
+@pytest.mark.parametrize("with_observer", [False, True])
 def test_opencode_startup_observation_reuses_readonly_fixture_without_other_tui(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, with_observer
 ):
     from pathlib import Path
 
@@ -461,11 +462,15 @@ def test_opencode_startup_observation_reuses_readonly_fixture_without_other_tui(
 
     monkeypatch.setattr(controller, "View", launch)
     with pytest.raises(BeforeNative):
-        case.observe_opencode_startup()
+        case.observe_opencode_startup(with_observer=with_observer)
     assert len(observed) == 1 and observed[0][-2:] == ["--harness", "opencode"]
     assert "zero Main; no cycle" in case.report["scope"]
     source = Path(controller.__file__).with_name("opencode") / "cases_fixture.ts"
-    assert (
-        case.cwd / ".opencode/plugins/aaa-launch-cases/tui.ts"
-    ).read_bytes() == source.read_bytes()
-    assert case.env["TASK013_EVIDENCE"] == str(tmp_path / "opencode-observation")
+    observer = case.cwd / ".opencode/plugins/aaa-launch-cases/tui.ts"
+    assert case.report["opencode_observer_installed"] is with_observer
+    if with_observer:
+        assert observer.read_bytes() == source.read_bytes()
+        assert case.env["TASK013_EVIDENCE"] == str(tmp_path / "opencode-observation")
+    else:
+        assert not observer.exists()
+        assert "TASK013_EVIDENCE" not in case.env

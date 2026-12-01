@@ -461,17 +461,19 @@ class Cycle:
             )
             assert result.returncode == 0
 
-    def observe_opencode_startup(self):
+    def observe_opencode_startup(self, *, with_observer=False):
         self.opencode_observation = True
         self.report["scope"] = "one OpenCode startup observation; zero Main; no cycle"
         evidence = self.workspace.root / "opencode-observation"
         evidence.mkdir()
-        self.env.update(TASK013_LAUNCH_CASE="TASK015-startup", TASK013_EVIDENCE=str(evidence))
-        observer = self.cwd / ".opencode/plugins/aaa-launch-cases/tui.ts"
-        observer.parent.mkdir(parents=True)
-        observer.write_bytes(
-            (Path(__file__).with_name("opencode") / "cases_fixture.ts").read_bytes()
-        )
+        self.report["opencode_observer_installed"] = with_observer
+        if with_observer:
+            self.env.update(TASK013_LAUNCH_CASE="TASK015-startup", TASK013_EVIDENCE=str(evidence))
+            observer = self.cwd / ".opencode/plugins/aaa-launch-cases/tui.ts"
+            observer.parent.mkdir(parents=True)
+            observer.write_bytes(
+                (Path(__file__).with_name("opencode") / "cases_fixture.ts").read_bytes()
+            )
         seed_source(self.target, self.env)
         assert not self.server.requests
 

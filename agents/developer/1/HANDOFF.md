@@ -1,5 +1,18 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 instrumented OC startup observed; unwrapped countercase ready
+
+One zero-Main OC fixture startup with existing read-only recorder registered/idle;
+SDK root info no parentID, no console errors. HTTP0/forced diagnostic view cleanup/
+service0/full audit/exportremove0/absence9.699727s retained. It changes source from
+actual Claude4 to fixture2 AND adds recorder: no cause/fix/uninstrumented/turn claim.
+Pinned primary SDK get is store lookup; no cache-warming side effect inferred.
+Minimal same diagnostic now optional/defaultoff recorder, explicit reportpresence,
+no new flags/nodes/framework/product changes.124focusedPASS0.68s/Ruffformat2;
+current390manifest/runtime111/wheeld817/image50eda. Original countercase/result
+review then ONE uninstrumented zero-Main startup; no accepted TUI/fullcycle replay.
+See native-cycle-opencode-countercase.md. No additional Native yet.
+
 ## CURRENT TASK-015 OpenCode init diagnostic ready; no further full-cycle repeat
 
 R6 Codex source and Codex->Claude switch pass again. Actual OpenCode UI loads four

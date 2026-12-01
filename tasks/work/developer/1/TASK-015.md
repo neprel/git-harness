@@ -33,7 +33,8 @@ Minimal fixture correction reuses current OpenCode settings/warming contract;
 bounded controlled startup facts replace hash-only diagnosis. Actual r6 displays
 imported context and a Core no-init warning; cause remains unproved. A single
 zero-Main OpenCode startup observation with the existing read-only fixture is
-prepared; see [init findings](../../../../probes/TASK-015/native-cycle-opencode-init.md).123 focused/owning
+instrumented observation succeeded within its bounds; next countercase removes
+only its recorder; see [init findings](../../../../probes/TASK-015/native-cycle-opencode-init.md).123 focused/owning
 checks pass. Current390-input manifest and111-file wheel are frozen; same prepared
 Linux ARM image reused. Original review of changed profile/result precedes the
 same finite cycle. No product guard/capability change, new pair or blanket retry.
@@ -444,3 +445,13 @@ Claudeboundedproofretained. OC UIimport4/testmodel/nestedcwd/initwarning observe
 currentregistrationmissing/HTTP0/causeunproved/wholeFAIL.390exact4d877f2b/runtime
 111wheelimagebudgetsunchanged. ONEboundeddiagnostic readycoordinated; nofullcycle
 repeat/newpair/gate/actualdiagnostic-full015acceptance. ReviewerNative0.
+
+### Instrumented OC observation; uninstrumented countercase prepared — developer/1
+
+Actual one-OC startup observed current root/native registration/idle with the
+existing recorder, zero HTTP and explicit forced view/service/container cleanup.
+This is a two-message fixture source and instrumented mode, not r6 cause/fix or
+newturn/route proof. [Qualified evidence and minimal countercase](../../../../probes/TASK-015/native-cycle-opencode-countercase.md).
+Recorder installation is now optional/defaultoff in the same diagnostic; no new
+flag/node or product change.124focusedPASS0.68s/Ruffformat2; current390/111wheel/
+image bindings frozen. Original result/countercase review next, no further Native.
