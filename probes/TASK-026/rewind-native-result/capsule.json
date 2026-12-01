@@ -1,0 +1,13 @@
+{
+  "acceptance": false,
+  "observation": "one_actual_native_rewind_identity_observation",
+  "audit_status": "passed",
+  "exit": 1,
+  "controller_exit": 1,
+  "trace_bytes": 2547262,
+  "trace_complete": true,
+  "native_send_attempted": false,
+  "completed_send_turn": false,
+  "direct_native_identity_case_completed": false,
+  "rewind_observation_verified": false
+}

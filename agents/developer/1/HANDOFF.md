@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT actual rewind menu observed; private whole-screen duplicate gate refused — developer/1
+
+[Failure](../../../probes/TASK-026/rewind-menu-scope-failure.md):4064/3c16 Native73 /rewind exactreadback/Enter opensactualRewindConversation/
+KeyboardenterSelect menu; controlledseedoccurs2(history+menu), privateentireframecount1
+refuses. NOmenuEnter/action/postrewindchecks/normalEOF; wholeFAIL1/forced-9 preserved.
+8raw/full2547262audit/exportremove0/absence49.453859s. CorrectONLYmenuHeader-to-hint
+scope/oneprivatecandidate; recordactualoutcomes/productguardsunchanged.
+
 ## CURRENT bounded actual rewind identity case ready — developer/1
 
 [Readiness](../../../probes/TASK-026/rewind-native-preparation.md):656-input3c165aa3/3Linuxcontrols+actualpublicconfig/loader/installed110/
