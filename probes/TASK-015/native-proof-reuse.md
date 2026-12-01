@@ -31,3 +31,10 @@ receiver, preserved canonical prefix/provenance/losses/no duplicates and normal
 foreground exit/owner cleanup. Source/layout and immutable image bindings are in
 [native preflight](native-cycle-preflight.md); current result remains Native0.
 No hosted CI/release/TASK-018 completion follows from this reuse map.
+
+TASK-015 additionally corrects the owning OpenCode helper's dispatch map for actual
+cross-harness registration and captured cleanup. [Registry handoff findings](opencode-registry-handoff.md)
+verify real-Core inactive/unknown/busy predecessor guards and preserved pipe owner.
+Native payload/codec/protocol/pins remain unchanged; actual corrected cycle/package
+verification remains pending. Earlier bounded native proofs are not relabeled as
+new-version execution or cause closure.

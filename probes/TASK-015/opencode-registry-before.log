@@ -1,0 +1,34 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[False] _
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_opencode_registration.py:316: in test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter
+    service.run(channel)
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/opencode/registration.py:227: in run
+    receipt = register(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:752: in register
+    data, enrollment = register_locked(target, session, adapter, budget, adapters=adapters)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:872: in register_locked
+    data = _old_guard(target, session, adapter, adapters, budget, previous, entry)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/activation.py:728: in _old_guard
+    return _prepare_registration(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:868: in _prepare_registration
+    raise GitHarnessError(
+E   git_harness.errors.GitHarnessError: previous runtime is unverified
+_ test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[None] _
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_opencode_registration.py:327: in test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter
+    assert len(calls) >= 1
+E   assert 0 >= 1
+E    +  where 0 = len([])
+_ test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[True] _
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_opencode_registration.py:324: in test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter
+    assert error.value.exit_code == (5 if previous_available is None else 6)
+E   AssertionError: assert <ExitCode.UNCERTAIN: 5> == 6
+E    +  where <ExitCode.UNCERTAIN: 5> = GitHarnessError('previous runtime is unverified').exit_code
+E    +    where GitHarnessError('previous runtime is unverified') = <ExceptionInfo GitHarnessError('previous runtime is unverified') tblen=6>.value
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_registration.py::test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[False]
+FAILED tests/unit/test_opencode_registration.py::test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[None]
+FAILED tests/unit/test_opencode_registration.py::test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[True]
+3 failed, 7 deselected in 0.33s

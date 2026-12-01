@@ -214,7 +214,10 @@ def run(pipe):
     invocation = ActivationInvocation(
         key, ResponderIdentity(process, key.boot, key.namespace, identity), uuid.uuid4().hex
     )
+    from .. import HARNESSES
+
     adapter = RegistrationAdapter(pipe, invocation)
+    adapters = {**HARNESSES, adapter.name: adapter}
     if start["operation"] == "init":
         native = NativeSession(
             "opencode",
@@ -224,9 +227,7 @@ def run(pipe):
             owner=RuntimeOwner("", process, "native-pending"),
             invocation=invocation,
         )
-        receipt = register(
-            target, native, adapter, 5, adapters={adapter.name: adapter}, return_receipt=True
-        )
+        receipt = register(target, native, adapter, 5, adapters=adapters, return_receipt=True)
         pipe.write({"operation": "result", "receipt": asdict(receipt)})
     elif start["operation"] == "cleanup":
         enrolled = enrollment_from_record(start["enrollment"])
@@ -235,7 +236,7 @@ def run(pipe):
         try:
             synchronize(
                 HistoryStore(target),
-                {adapter.name: adapter},
+                adapters,
                 dict(os.environ),
                 SyncRequest(
                     2,
@@ -251,9 +252,7 @@ def run(pipe):
                 "git-harness: shutdown sync failed; trigger cleanup will still run", file=sys.stderr
             )
         finally:
-            removed = stop_workers(
-                target, 5, expected_enrollment=enrolled, adapters={adapter.name: adapter}
-            )
+            removed = stop_workers(target, 5, expected_enrollment=enrolled, adapters=adapters)
         pipe.write({"operation": "result", "removed": removed})
     else:
         raise uncertain("unsupported OpenCode bridge operation")

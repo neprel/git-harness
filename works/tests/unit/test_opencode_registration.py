@@ -160,6 +160,13 @@ def test_cleanup_attempts_disabled_by_default_sync_then_stops_even_on_failure(br
     observed = []
 
     def failed_sync(store, adapters, environment, request):
+        from git_harness.harnesses import HARNESSES
+
+        assert set(HARNESSES) <= set(adapters)
+        assert isinstance(adapters["opencode"], service.RegistrationAdapter)
+        assert all(
+            adapters[name] is value for name, value in HARNESSES.items() if name != "opencode"
+        )
         observed.append("sync")
         assert request.enable is False and request.require_owner
         assert asdict(request.expected_enrollment) == channel.captured
@@ -168,6 +175,10 @@ def test_cleanup_attempts_disabled_by_default_sync_then_stops_even_on_failure(br
         raise GitHarnessError("unsupported", "native history is unavailable")
 
     def stop(target, timeout, **options):
+        from git_harness.harnesses import HARNESSES
+
+        assert set(HARNESSES) <= set(options["adapters"])
+        assert isinstance(options["adapters"]["opencode"], service.RegistrationAdapter)
         observed.append("stop")
         assert asdict(options["expected_enrollment"]) == channel.captured
         return []
@@ -248,3 +259,80 @@ def test_owned_socketpair_uses_same_bounded_frames():
         assert pipe.read() == {"native": "request"}
         pipe.write({"core": "reply"})
         assert parent.recv(100) == b'{"core":"reply"}\n'
+
+
+@pytest.mark.parametrize("previous_available", [False, None, True])
+def test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter(
+    bridge, workspace, processes, monkeypatch, previous_available
+):
+    import git_harness.session as core
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.processes import ProcessIdentity
+    from tests.support.history_harness import HistoryHarness
+
+    channel, native_parent = bridge
+    target = core.Target(service.Path(channel.context["target"]), workspace.work)
+    previous_adapter = HistoryHarness("previous", workspace.root / "native")
+    monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
+    old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    identity = ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())
+    core.register(
+        target,
+        core.NativeSession(
+            "previous",
+            "previous-session",
+            workspace.work,
+            owner=core.RuntimeOwner("", identity, "previous-runtime"),
+        ),
+        previous_adapter,
+        1,
+    )
+    old.terminate()
+    old.wait(timeout=3)
+    previous = read_registration(target)
+    before = target.path.read_bytes()
+    parent = psutil.Process()
+    core.atomic_json(
+        target.runtime_directory / "launch.json",
+        {
+            "version": 1,
+            "boot": core.local_boot(),
+            "previous": core._digest(previous),
+            "harness": "opencode",
+            "session_id": channel.context["session_id"],
+            "child": asdict(ProcessIdentity(native_parent.pid, native_parent.create_time())),
+            "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
+        },
+    )
+    calls = []
+
+    def old_probe(request):
+        calls.append(request)
+        assert request.session.harness == "previous"
+        assert request.session.session_id == "previous-session"
+        assert request.registration_path == target.path
+        return ProbeResult(
+            previous_available,
+            Activity.OFFLINE
+            if previous_available is False
+            else Activity.UNKNOWN
+            if previous_available is None
+            else Activity.BUSY,
+            "synthetic previous backend",
+        )
+
+    monkeypatch.setattr(previous_adapter, "probe", old_probe)
+    if previous_available is False:
+        service.run(channel)
+        descriptor = channel.output[-1]["receipt"]["descriptor"]
+        assert descriptor["harness"] == "opencode"
+        assert descriptor["previous"]["session_id"] == "previous-session"
+        assert descriptor["opencode"]["session_id"] == channel.context["session_id"]
+    else:
+        with pytest.raises(GitHarnessError) as error:
+            service.run(channel)
+        assert error.value.exit_code == (5 if previous_available is None else 6)
+        assert target.path.read_bytes() == before
+        assert channel.enrolled == {}
+    assert len(calls) >= 1

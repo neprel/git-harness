@@ -1,5 +1,21 @@
 # developer/1 handoff
 
+## CURRENT TASK-015 real OpenCode helper dispatch fix verified; package review next
+
+Uninstrumented fixture OC startup also registered/public idle/HTTP0 (no recorder),
+explicit forced view/service0/audit/exportremove0/absence9.52178s. Not actual Claude4
+handoff/cause proof. Source +3 deterministic real-Core/kernel-process red cases
+prove helper only supplied its own adapter, so cross-harness fresh predecessor
+probe had no owning adapter. Manager authorizes existing HARNESSES copy +own pipe
+override for register/cleanup. Inactive predecessor passes; unknown/busy refuse
+before enrollment/publication, saved descriptor/IDs preserved. No guard weakening.
+187owningPASS5.42s; full3270PASS103.40s/89.85%/16Nativeexcluded; Ruffformat298;
+29isolated distribution checks;111 runtime bytes exact wheel990bb61a/sdistb8238f43.
+Current390manifest/package, image50eda unchanged; currentwheel reinstall/source
+checks390+installed111 before Native. Original minimal source/package +countercase
+review next, then SAMEfinitefive-switchcycle, no extra diagnostic/pair/framework.
+No corrected-product Native yet. See opencode-registry-handoff.md. LICENSE unchanged.
+
 ## CURRENT TASK-015 instrumented OC startup observed; unwrapped countercase ready
 
 One zero-Main OC fixture startup with existing read-only recorder registered/idle;

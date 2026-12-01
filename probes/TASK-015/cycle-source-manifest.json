@@ -109,7 +109,7 @@
     "works/src/git_harness/harnesses/opencode/profile.py": "79846b29eca5c4003c68293f84f96bdce95d21ad1c2853d139280a94f09698db",
     "works/src/git_harness/harnesses/opencode/read.py": "e460ccf3a067aa00fdc18495715cafbf27a99c9189fe4886ec76c9f541a2de89",
     "works/src/git_harness/harnesses/opencode/read_context.py": "0d8c7a19c9e4ebc6e4f5d7773f2400483751bd4f35a3e6d9d929775d05dccf30",
-    "works/src/git_harness/harnesses/opencode/registration.py": "8efce2d0b149e54f9a9aa22644cd4c572cb6e3bf8acb7ba4f4204d7ecbcd4df0",
+    "works/src/git_harness/harnesses/opencode/registration.py": "41a6ed8b7c4ae95d96f9d68ab759ab06ede976b104df2cca2441f67fe20476ef",
     "works/src/git_harness/harnesses/opencode/registration.ts": "52301890df77d249c63f98cde6e4b4a20f89c3e58855dd4fc6f8d8fd58bc71ad",
     "works/src/git_harness/harnesses/opencode/send.py": "8238602a0a07abb337c8ba68ef12a52aadd1a75f574379f21d90852234737fc4",
     "works/src/git_harness/harnesses/opencode/witness.py": "1ec94a11e481a3be78d096f3a1cd92397446b89bc8ed7056ad78eb6588ad2885",
@@ -361,7 +361,7 @@
     "works/tests/unit/test_opencode_launch.py": "f261b1e648fc1ae7b75665eb43623602a850f1290052b3b05a6675f6bc37aa3a",
     "works/tests/unit/test_opencode_missing.py": "2298583d4f94140775192f5aed4689dffad24cac80718e2d3bd3d80c2b8a6840",
     "works/tests/unit/test_opencode_origin.py": "4f959f45b35e9f497771a44a3ff8efad985f08f66705f331a7ff559b0e0f6c6c",
-    "works/tests/unit/test_opencode_registration.py": "c048093bad812490de122c9f631ca3d771ddc63f3445003b0582f7401c3c1f41",
+    "works/tests/unit/test_opencode_registration.py": "4b9d9085b583861167245d4d516c5aa8284b69931ef4ca0950ac243851c27cce",
     "works/tests/unit/test_opencode_witness.py": "86c1ee633e6cd3b4f5ecbaadeeff814dafb561628916d49b0b1f467dd108a0b9",
     "works/tests/unit/test_opencode_write.py": "f136b239a790ca2e38f9acba9d194a6aa0c6a80ea631a7731159044ac00c45b0",
     "works/tests/unit/test_pi_configuration.py": "be2fc6195ff8509362e199b03e812bc8e1b3484066167b3a4e0cd0083f136d04",
@@ -391,8 +391,8 @@
     "works/tests/unit/test_workers.py": "d409327da42ab038ad087e972da85ebc569fb7be022189e71e096cf60d85e59b",
     "works/uv.lock": "0f4865b5fa03d3572d2c634ea86fab1772b88c8659ea37a8925a991d418e4170"
   },
-  "wheel_path": "/tmp/task015-cycle-dist-nested/git_harness-1.0.0-py3-none-any.whl",
-  "wheel_sha256": "d817a140a013fcd0ac111ee7108e95473d650d7de9d68114bb1ca6361723d005",
+  "wheel_path": "/tmp/task015-cycle-dist-registry/git_harness-1.0.0-py3-none-any.whl",
+  "wheel_sha256": "990bb61a719fcc30a34c707480f505b13f9cf0d4fe4c5ce5faa494deec76958d",
   "base_image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
   "antigravity_path": "/tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity",
   "antigravity_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64"

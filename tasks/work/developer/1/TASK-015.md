@@ -14,30 +14,29 @@ depends_on: ["TASK-006", "TASK-007", "TASK-011", "TASK-012", "TASK-013", "TASK-0
 
 ## Current implementation checkpoint — developer/1
 
-Approved refinement: twenty synthetic actual-Core/owning-codec routes, reuse of
-accepted per-adapter Native proofs, and one five-switch Core Native cycle.
-Twenty rich routes accepted b70743ba; repeated portable cycles, nested two-instance
-foreground/background cleanup and the bootstrap directory-FD race fix accepted
-37569391. Full portable checkpoint:3250PASS/89.85%; Native remains opt-in.
-[Plan](../../../../probes/TASK-015/execution-plan.md) and
-[accepted adapter proof reuse](../../../../probes/TASK-015/native-proof-reuse.md).
+Approved scope: twenty synthetic Core/owning-codec routes, accepted per-adapter
+Native proof reuse and one five-switch Core Native cycle. Rich routes accepted
+b70743ba; repeated portable cycles, nested two-instance foreground/background
+cleanup and bootstrap directory-FD fix accepted37569391.
+[Plan](../../../../probes/TASK-015/execution-plan.md),
+[Native proof reuse](../../../../probes/TASK-015/native-proof-reuse.md).
 
-Actual corrected r5 verifies initial Codex and ONE Codex->Claude switch, including
-nested launch, receiving prior context/new fixed turn, exact exported suffix,
-canonical prefix/no-op, normal foreground0 and original owner gone. OpenCode then
-times out before its request; whole cycle remains FAILED/incomplete. All failures,
-audit/export/remove/actual-absence evidence and qualifications are retained.
-[Current result and exact accepted OpenCode profile correction](../../../../probes/TASK-015/native-cycle-opencode-profile.md).
+Actual r5/r6 prove initial Codex and ONE Codex->Claude switch, including nested
+launch, prior context/new fixed turn/exported suffix, prefix/no-op, normal exit0
+and owner gone (bounded acceptance9fd3baf3). Later OpenCode no-init remains an
+incomplete whole cycle. Both instrumented and uninstrumented zero-Main fixture
+OpenCode startups register; these do not prove the actual Claude-source route or
+particular r6 cause. All raw failures/audit/export/remove/absence stay retained.
 
-Minimal fixture correction reuses current OpenCode settings/warming contract;
-bounded controlled startup facts replace hash-only diagnosis. Actual r6 displays
-imported context and a Core no-init warning; cause remains unproved. A single
-zero-Main OpenCode startup observation with the existing read-only fixture is
-instrumented observation succeeded within its bounds; next countercase removes
-only its recorder; see [init findings](../../../../probes/TASK-015/native-cycle-opencode-init.md).123 focused/owning
-checks pass. Current390-input manifest and111-file wheel are frozen; same prepared
-Linux ARM image reused. Original review of changed profile/result precedes the
-same finite cycle. No product guard/capability change, new pair or blanket retry.
+A real-Core regression proves owning OpenCode helper supplied no previous-harness
+adapter during handoff. Minimal existing registry copy plus owning pipe override
+now routes the required fresh predecessor probe; inactive passes, unknown/busy
+retain refusal and unchanged descriptors. Cleanup uses the same verified map.
+[Findings/red-green/package](../../../../probes/TASK-015/opencode-registry-handoff.md).
+187owningPASS; full3270PASS/89.85%; Ruffformat298 and29clean distribution checks
+PASS. Wheel990bb61a/sdistb8238f43 contain111 exact runtime files;390 inputs frozen.
+Original changed-source/package review precedes SAME finite cycle with the current
+wheel over the same prepared Linux ARM image. No corrected-product Native yet.
 Whole-task acceptance and TASK-018 hosted/release gates remain OPEN.
 
 ## Objective
@@ -468,3 +467,12 @@ Claude4 AND observerdifference remain/no causeclosure/newturn-routeclaim. Pinned
 primary getters independentlychecked; timingnoninterference unproved.390exact
 7b6397/runtime111wheelimagebudgetsunchanged. ONEuninstrumentedcountercase ready
 coordinated/existingchecks; no fullcycleretry/whole015acceptance/reviewerNative0.
+
+### Owning OpenCode registry dispatch correction — developer/1
+
+Manager-authorized minimal product fix and real-Core/kernel-process red/green are
+recorded in current findings.187owningPASS5.42s; full3270PASS103.40s/89.85%,
+Ruffformat298/29distribution/111exact new wheel and sdist PASS. Native countercase
+without observer registered/idle with zero requests; its fixture/source difference
+and old r6 branch uncertainty remain explicit. Current390/package frozen; original
+source/package review next before SAME finite cycle, no further Native yet.
