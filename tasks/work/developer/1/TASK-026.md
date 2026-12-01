@@ -4690,3 +4690,12 @@ initnormal0/CoreimportthenKeyErrorrole before receiving/API/Main. WholeFAIL
 preserved/noNativecontextclaim.2Core/projectiontestsPASS0.18s/exactcommittedsource:
 optionalrole.get/mandatorykind-content unchanged/productoracleunmodified.
 Existingreport+review-compaction-projection-failure.json;Native0review/no edits.
+
+
+reviewer/1 compatiblecompaction assessment: requiringoldmodeluser+assistant PLUS
+summary is privateoracleassumption, not FEATURE005R2/R3. Exactsummaryonce/newuser/
+order/receivingturn with alloriginalcanonical/nativeprefix retained+normloss/noop
+is meaningful approvedverification; no prune/rolebridge/guessedcuts. Current3part
+failure didNOTcountsummary, so no summaryvisibility claim. Existingremaining-
+acceptance.md records conditionalassessment; committedfailure/trace pending.
+No extraownerdecision/gate/replay/productedit/reviewerNative.

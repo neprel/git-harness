@@ -269,3 +269,31 @@ not universalunsupported/allimageparity acceptance. Canonical/storedreadback and
 modelcontext must staydistinct. No newownerdecision merelyforactualomission
 reporting; rolebridge/extracontent/forcedserializer/paritywaiver remainsmaterial
 ownerchoice. Detailed independent assessment in planner-media-findings.md.
+
+
+## Compatible compaction versus duplicate model context — reviewer/1
+
+FEATURE-005R2 retains all portable records; R3 supports compatible compaction
+summaries and explicit transformations; R6 requires actual receiving context and
+an added turn. These do not require duplicating every original user/assistant
+text in the model request after Native has applied its own compaction summary.
+Preserve original canonical/native rows and validated prefix; verify the exact
+publicsummary once, subsequent user text once/in order, genuine receiving turn,
+explicit boundary normalization and stable final checkpoint/no-op. Do not prune
+canonical/source history or invent replacement user content/Native cut metadata.
+
+The2aa75691 actualcase was refused at the private >=4contents check. Provisional
+raw diagnostics show3contents, prioruser/assistant0 and newuser1, but do NOT
+count SUMMARY. Thus this is no proof of summary visibility or Native compaction
+correctness. Existing consumer evidence shows checkpointToMessage reads summary
+and resolvePrefix handles completed type23; it does not substitute for actual
+summary-count/context proof. Pending committed failure/selector evidence remains
+qualified; no inferred content hidden in uncounted first part.
+
+A source-supported private oracle may verify summary+newuser context without
+requiring the oldmodeltexts too, while keeping exactstored/canonicalprefix,
+role/order/count and newturn checks. This is compatible-summary verification
+within approved scope, not a requirement waiver or owner decision merely to
+remove an invented duplicated-context condition. Do not relax summary presence,
+content integrity or prefix preservation. No unchanged replay/productfield guess
+or reviewer Native execution is requested; executor coordinates fresh evidence.
