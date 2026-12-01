@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestpreviewscoperuling: manager55ab6920 HOLDSoptionaldd81106b WALparser
+productionreview/Native/fullQA/package/caps. remaining-acceptance.md+preview-
+findings.md rule successfulcoldpreview NOTrequired by005R5 (uncertaintyallowed);
+001R2 no-write hasNO ephemeralDISKcopyexception. PriorUnsupported4 conservative,
+literaluncertaintystatus/message alignment ifneeded isminimaladapterchoice, not
+parsernecessity. No parsertests/acceptance byreviewer; preservepeerwork/probes/
+ownerfiles/no unrelatedrevert/newownerquestion. Otherapprovedwork continues.
+
 Latestactualsummary30ead112 componentaccepted:compaction-native-results.md+
 review-compaction-actual.json.19raw581inputs/exact8d363manifest293762audit/absence
 11.075258s/whole0. MAIN1 exactsummaryonce beforeoriginalUnicode-newlineuseronce,

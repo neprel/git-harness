@@ -297,3 +297,42 @@ within approved scope, not a requirement waiver or owner decision merely to
 remove an invented duplicated-context condition. Do not relax summary presence,
 content integrity or prefix preservation. No unchanged replay/productfield guess
 or reviewer Native execution is requested; executor coordinates fresh evidence.
+
+
+## Strict-preview scope ruling BEFORE WAL implementation acceptance — reviewer/1
+
+FEATURE-001R2 says run print mode does not write or launch. FEATURE-005R5 says
+strict previews cannot run Native initialization creating directories/WAL state/
+migrations and explicitly permits reporting uncertainty when coldreading needs
+such changes. FEATURE-005R5 also says sync dry-run makes no changes. Therefore
+SUCCESSFUL COLD WAL PREVIEW IS NOT a mandatory acceptance condition. Earlier
+remaining-list descriptions of unsupported preview as a gap must not be read as
+requiring a custom binary WAL parser or allcoldpreview support. Preserve all
+normal-run/history/ownership checks; do not skip them just to print a plan.
+
+Pre-dd81106b adapter returned Unsupported for all strictreads; commonhistory
+maps it to unsupported4. This is conservative, no-write and truthful about an
+unimplemented capability (FEATURE-001R3), but is not positive proof of preview
+support. Distinguish that definite unsupported-mode result from the R5 directive
+to report UNCERTAINTY when the desired coldread itself cannot be validated without
+changes. If literal R5 status/message alignment needs correction, an adapter-local
+conservative uncertainty result suffices; no WAL parsing is needed to meet it.
+Do not silently equate unsupported4 with verified data/state or turn this nuance
+into a successful-preview requirement. Manager selects the minimal status handling.
+
+FEATURE-001's no-write wording has NO temporary-files exception. A private
+EPHEMERAL DISK COPY would still write/create files; it is not authorized for print/
+strictdryrun by the current text. In-memory bytes are distinct, but permission to
+avoid writes is not a requirement to implement a WAL parser. No source/native
+SQLite opening that changes SHM/init/migrations, no tempcopy assumption, no guard
+relaxation. Existing uncertainty refusal is sufficient behavior where safe cold
+reading is unavailable.
+
+Thus dd81106b custom preview.py is OPTIONAL ENHANCEMENT, not demonstrated technical
+necessity under approvedclauses. Its production/source acceptance and Native/QA/
+package/capability promotion are HELD under manager55ab6920. Reviewer has not run
+its tests or accepted its algorithm; preserve source/probe evidence and peerfiles.
+No unrelated revert/historyrewrite/newapproval process/owner question. Remaining
+approved identity/approval/fallback/trigger work continues independently. If a
+future requirement demands successfulcoldWAL preview, scope its necessity before
+accepting extra parser complexity. Product source changes belong to developer.

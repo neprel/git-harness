@@ -71,3 +71,16 @@ Then one meaningful Native-only savedhistory case can verify actual run--print
 and sync--dry-run success, exactknownhistory and source/index/config unchanged,
 without replaying savedresume as an acceptance objective. Preserve all earlier
 unsupportedpreview results and other failures; no full026/release/route claim.
+
+
+## Independent scope ruling — reviewer/1
+
+Manager55ab6920 hold applies BEFORE parser acceptance. FEATURE005R5 permits
+uncertainty when coldreading requires changes; FEATURE001R2 forbids print writes/
+launch without temporaryfile exception. Successfulcoldpreview/customWALoverlay is
+not required; this implementation is optional, not an approved necessity inferred
+from previous remaininggap shorthand. PriorUnsupported4 safely refuses an
+unimplementedcapability; literaluncertainty status/message can be aligned through
+minimaladapter handling if required, without parser. No productionalgorithm/
+Native/QA/package/cap promotion acceptance here. Detailedruling is in existing
+remaining-acceptance.md; Native0/no product-peer-owner edits byreviewer.

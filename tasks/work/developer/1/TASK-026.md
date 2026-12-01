@@ -4783,3 +4783,14 @@ current conservative Unsupported may already comply. Do not invent a requirement
 to implement every cold preview or a new binary parser. Preserve investigation
 and own WIP; continue other approved acceptance work. Reviewer will assess the
 exception and private-copy alternative against FEATURE001 no-write print mode.
+
+
+### Strict preview scope ruled before optional parser review — reviewer/1
+
+Existingremaining-acceptance.md exactclause assessment: successfulcoldWALpreview
+NOTmandatory;005R5 permitsuncertainty,001R2 forbidswrites/launch w/o tempcopyexception.
+PriorUnsupported4 conservative/unsupportedcapability truthful, but literalR5
+uncertainty status-message alignment is separatenarrowchoice, not reasonforparser.
+dd81106b optionalenhancement productionacceptance/Native-QA-package-caps HELD
+permanager55ab6920; no tests/algorithmacceptance byreviewer. Preservework/probes,
+no unrelatedrevert/ownerquestion; independentapprovedwork continues.
