@@ -195,3 +195,40 @@ Current389-input manifest ca782e4cf0066956d5b3597550c3719cd632f2de8f622d66dfc355
 Original reviewer checks changed layout/source bindings and completed image data;
 installed-source parity executes in the SAME forthcoming container before Native.
 No actual cycle result or whole-task acceptance is claimed.
+
+### Independent nested/prepared-image binding review — reviewer/1
+
+PASS exact60c5f40ff8365f770708e64562f8e2870dd5815b changed source/bindings.
+Manager-authorized same-cycle nested cwd uses work/agents/developer/1 throughout
+configuration, target, fixture and Native launch derivation. Only two layout
+lines plus one focused assertion change the works inputs; controller/protocol/
+request ceilings/number of views and five switches remain as reviewed475868b7.
+Independent41controlsPASS6.11s in /tmp/task015-review-60c5f40f/works, Ruff/format2
+pass. Same reproduction command as initial controls review.
+[Independent nested controls](review-native-cycle-nested-controls.log).
+
+All389 current manifest inputs independently match committed60c5f40f and current
+bytes. Compared with the preserved build22604333 manifest, exactly three inputs
+differ: cycle_driver.py, cycle_profiles.py, test_cycle_controller.py. Wheel
+d817a140/sdist377492ec and all111 runtime sources remain unchanged from verified
+fb52ca53. Provisioning/helper/locks/pin/base/ELF inputs are identical. Completed
+build-r2 record is prepared/exit0/Native0, preserves exact original manifest,
+and its image.id agrees with driver. Independent docker image inspect confirms
+sha256:50eda45ce4a212354a8dfe94296bfd99e5df26bf8e6d74742fa2dbf7eff2863d
+is the available Linux arm64 image. No container/client was started by reviewer.
+
+Current manifest ca782e4cf0066956d5b3597550c3719cd632f2de8f622d66dfc3553b6852062b
+is bound to that build via unchanged provision inputs. Execute uses exact immutable
+image ID, copies current frozen inputs/manifest into the same private container,
+reinstalls the frozen wheel offline and checks all389 input hashes plus111
+installed runtime hashes before the sole Native invocation. These source checks
+are mandatory within that invocation; they have not yet executed in-container.
+No rebuild, controls-only container, extra view/pair or new gate requested.
+
+No blocking changed-source/prepared-image issue remains. Existing one-cycle
+source scope is ready for coordinated execution with those pre-Native checks;
+this verdict is not an actual cycle result or TASK-015 acceptance. Earlier
+3250portable/89.85% log is executor evidence inspected, not a fresh reviewer full
+suite run; focused reviewer controls cover the changed layout. Existing request,
+isolation, failure preservation, cleanup and no unchanged-retry limits remain.
+Reviewer Native executions:0; owner/LICENSE/peer/product changes untouched.

@@ -232,3 +232,15 @@ zero Native attempts. All389inputs/111wheel-sdist sources exact; manifest2260433
 wheeld817a140/sdist377492ec/pinnedAgy match. Existingnative-cycle-preflight.md
 records full hashes. Final prepared image/installed parity still pending; no
 Native invocation, runtime acceptance or whole-task completion from this check.
+
+
+### Independent same-cycle nested/image preflight — reviewer/1
+
+60c5f40f changed-source/image bindings PASS. Independent41controls6.11s/
+Ruffformat2; all389inputs exact, only driver/profile/test differ from retained
+22604333 buildmanifest, unchanged111runtime/wheel. Actual image inspect confirms
+recorded50eda45c LinuxARM64/preparedbuildNative0. Existingpreflight/log records
+full bindings. Soleforthcoming invocation verifies overlaid389+installed111 in
+SAMEcontainer before Native; no extra gate/container/rebuild/view/pair requested.
+Ready for coordinated existing-scope cycle execution; no actual cycle/full015
+acceptance, reviewerNative0. Prior evidence and qualifications remain preserved.
