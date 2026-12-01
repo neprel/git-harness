@@ -1,0 +1,46 @@
+{
+  "mode": "build",
+  "started_at_ns": 1796134741166957000,
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "tag",
+        "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+        "task015-native-base:456eb1babf257722"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "task015-native-base:456eb1babf257722"
+      ],
+      "exit": 0,
+      "stdout": "[\n    {\n        \"Architecture\": \"arm64\",\n        \"Config\": {\n            \"Cmd\": [\n                \"-c\",\n                \"exec sleep infinity\"\n            ],\n            \"Entrypoint\": [\n                \"/bin/sh\"\n            ],\n            \"Env\": [\n                \"PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"LANG=C.UTF-8\",\n                \"GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305\",\n                \"PYTHON_VERSION=3.12.12\",\n                \"PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4\",\n                \"UV_TOOL_BIN_DIR=/usr/local/bin\"\n            ],\n            \"Labels\": {\n                \"org.opencontainers.image.created\": \"2026-02-04T21:30:09.000Z\",\n                \"org.opencontainers.image.description\": \"An extremely fast Python package and project manager, written in Rust.\",\n                \"org.opencontainers.image.licenses\": \"Apache-2.0\",\n                \"org.opencontainers.image.revision\": \"ea4560831e503c6ce34d18739476a71ac6e9a9de\",\n                \"org.opencontainers.image.source\": \"https://github.com/astral-sh/uv\",\n                \"org.opencontainers.image.title\": \"uv\",\n                \"org.opencontainers.image.url\": \"https://github.com/astral-sh/uv\",\n                \"org.opencontainers.image.version\": \"0.9.30-python3.12-bookworm-slim\"\n            },\n            \"WorkingDir\": \"/workspace/works\"\n        },\n        \"Created\": \"2026-11-29T14:53:20.241635558+03:00\",\n        \"Descriptor\": {\n            \"digest\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n            \"mediaType\": \"application/vnd.oci.image.manifest.v1+json\",\n            \"size\": 3144\n        },\n        \"Id\": \"sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a\",\n        \"Metadata\": {\n            \"LastTagTime\": \"2026-12-01T14:19:01.229845893Z\"\n        },\n        \"Os\": \"linux\",\n        \"Parent\": \"sha256:43fafc9df937529fceb4d491db95fa74fb5ac4b3b089407f0fd0d9cdd2f70e6c\",\n        \"RepoDigests\": [\n        ",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "build",
+        "--platform",
+        "linux/arm64",
+        "--iidfile",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-015/native-cycle-image-build-r1/image.id",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task015-cycle-build-s2xsrgar"
+      ],
+      "exit": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 4045
+    }
+  ],
+  "manifest_sha256": "a297377c442f10eba3d012779f60c0392e725a880c9561614f14f1312e8c91d4",
+  "native_attempts": 0,
+  "result": "incomplete",
+  "finished_at_ns": 1796134748712612000
+}

@@ -77,7 +77,7 @@ try:
                 f"COPY {wheel.name} /tmp/{wheel.name}\n"
                 "COPY --chown=0:0 antigravity /opt/task015/antigravity\n"
                 "RUN chmod 0700 /opt/task015/antigravity\n"
-                "RUN uv sync --locked --offline --dev\n"
+                "RUN uv sync --locked --offline --dev --no-install-project\n"
                 "RUN uv pip install --python .venv/bin/python --no-deps --offline --reinstall "
                 f"/tmp/{wheel.name}\n"
                 "RUN .venv/bin/python ../probes/TASK-015/provision_cycle.py\n"

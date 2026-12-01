@@ -143,3 +143,11 @@ verified against exact original456eb1 imageID/arm64 before FROM; no registry log
 or different base image. Only driver binding changes; current389manifest a297377c,
 wheel/runtime/controller unchanged. Corrected data-only build-r1 follows this
 specific demonstrated infrastructure correction, not an unchanged Native retry.
+
+
+Corrected local tag passed exactbaseID/arm64 verification. Data-only build-r1 then
+failed before provision/Native because editable uv sync requested uncached
+hatchling in offline mode. Rawlogs and exacta297manifest are retained separately.
+Use locked dev dependencies with --no-install-project, then reinstall the already
+built verified wheel offline. This removes the unnecessary editable build; no
+dependency/default/runtime change or Native retry. Corrected build-r2 follows.
