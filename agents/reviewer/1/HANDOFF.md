@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK015eb672a3c OCprofileSOURCEPASS122controls1.89s/Ruffformat3. Actual
+r5Codex->Claude ONECore switch boundedACCEPT: strictcontext1Main/newturn/native4/
+Core2->4/exactprefix-noop/normal0-ownergone/nestedbinding.11raw/full2938354audit/
+73.900939s/exportremove0/actualabsence verified. OpenCode startingHTTP0timeout/
+UIcauseUNPROVED/wholeFAIL. ReusecurrentacceptedOCsettings+warmingfalse, bounded
+startupUIredaction.390exactb8339/runtimewheelimagebudgetsunchanged. ExistingOC
+findings/task/log record; SAMEfinitecycle readycoordinated/no full015/Native0.
+
 CURRENT TASK01572caec2f history-onlyMCPdecline SOURCEPASS121controls1.04s/
 Ruffformat2. KnownmanagedselectedContinue/freshscreen/oneEnter; others refuse.
 Actualdiagnostic7raw/full221906audit/7.064992s/exportremove0/actualabsence+fixture

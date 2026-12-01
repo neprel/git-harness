@@ -405,3 +405,16 @@ accepted current native test settings/warming.122focusedPASS0.66s/Ruffformat3;
 bounded controlled OpenCode startup UI with fixture-secret redaction added.
 390input/111runtime/wheel/image bindings remain explicit. Original changed-source/
 result review next; no additional Native or whole-task acceptance.
+
+
+### Independent r5 receiving switch/profile review — reviewer/1
+
+Bounded Codex->Claude actualCore switch ACCEPTED: strict priorcontext/1Main/new
+reply/Native4-Core2->4/exactprefix-noop/normal0-ownergone/nestedbinding verified.
+11raw/full2938354audit/73.900939s/exportremove0/actualabsence exact. Whole r5FAIL;
+OpenCode startingtimeout/HTTP0/forced, UIcauseunproved.
+[Independent review and log](../../../../probes/TASK-015/native-cycle-opencode-profile.md).
+Qualifiedeb672a3c SOURCEPASS122controls1.89s/Ruffformat3: exact accepted current
+OCsettings/warmingrecipe +boundedstartupfacts/redaction.390exactb8339d2c/runtime
+111wheelimagebudgetsunchanged. SAMEfinitecorrectedcycle readycoordinated/existing
+checks; no completedOC/fullcycle/whole015acceptance. ReviewerNative0.
