@@ -767,3 +767,11 @@ controls verifypermission/size/safe-summary/inventory. Exact07aimage391works/
 No source/imageblocker exact2nodes2containers360/90 excludes9positives/globalcycle;
 managercoordinatesexecution/no automaticretry. ReviewerNative/model/push/publish/
 account0; actualnewresults/finalhosted/whole018OPEN, ownerfiles preserved.
+
+### Remaining2 exact source/image accepted; finite observation start
+
+Original00d3ede9 qualifiesaeb4efc5/image07a5358c PASS:102controls/Ruff299/
+actionlint/391works111runtimepins +actualPythonprivatecopycontrols verified.
+Existingauthorized2nodes2containers360/90 starts once, excludesall9positives/
+globalcycle/no retry. Inspect retainedcontrolledprivateUI before action; preserve
+providerwrite-vs-consumption qualification and D1export/rm/absence.
