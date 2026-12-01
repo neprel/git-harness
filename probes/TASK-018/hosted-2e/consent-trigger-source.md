@@ -114,3 +114,22 @@ pin/Node/Piaddon/ARMf49base layerprefix match ([provenance](review-consent-image
 Image-control removed/inventory restored, Native0; image must align with corrected
 source before execution. Existing two-node2container360/90 selection excludes
 all9positives/globalcycle, no retry/actualresult/hostedclosure. Ownerfiles preserved.
+
+## D1 corrected late-dialog handoff — developer/1
+
+Same advance_managed_mcp helper now runs from both onboard and startupwait_empty,
+sharing expected/previous selection in the private controllerstate. State resets
+once at eachonboard launch, never at readinesshandoff. Existingactualempty/Core
+dead/deadline checks remain. Knownmodal handledbefore pendingregistration poll;
+oneUp perverifiedtransition/EnteronlyTHIS/unchangedwaitnoresend unchanged.
+Unknownserver/options/initialfuture/skippedtransition stillrefuse. No extra
+keys/serverpermissions/budget or product change.
+
+Two new Python-only regressions execute actualonboard+actualwait_empty: trust→
+transientframe→lateMCP, and trust→firstMCPstep→transienthandoff→remainingMCP.
+Repeatedunchangedframes produce no resend; publicemptyprobe reached onlyafter
+verifiedTHIS confirmation.88controls PASS2.65s/Ruffcheck; Agy source remains
+exact82ce qualifiedreview and productcheckpoint/runtime unchanged. Rejected
+77ba/source82ce evidence retained, Native0. New consent-trigger-late filenames
+retain old source/image and forthcoming outcomes separately. Originalreview
+D1closure/refreshedimagealignment before2nodeexecution,9positivesexcluded.

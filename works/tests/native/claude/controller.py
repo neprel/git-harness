@@ -67,6 +67,22 @@ def managed_mcp_selection(text):
     return selected[0]
 
 
+def advance_managed_mcp(text, state, keys):
+    selected = managed_mcp_selection(text)
+    consent = state.setdefault("mcp_consent", {"previous": None, "expected": 2})
+    if selected == consent["previous"]:
+        return  # Wait for a fresh transition, never resend on an unchanged row.
+    if selected != consent["expected"]:
+        raise RuntimeError("MCP selection differs from observed transition")
+    if selected == 0:
+        keys("confirm-this-managed-mcp-server", "Enter")
+        consent["expected"] = None
+    else:
+        keys("select-this-managed-mcp-server", "Up")
+        consent["expected"] = selected - 1
+    consent["previous"] = selected
+
+
 def composer_facts(row):
     """Only geometry and literal structural predicates, never screen text."""
     from git_harness.harnesses.claude.composer import _FOOTERS
@@ -462,6 +478,10 @@ class Scenario:
             self.state.setdefault("failure_observation", {}).update(composer_facts(row))
             if row["fields"][1] == "1":
                 raise RuntimeError("actual Core/helper exited before verified input")
+            if startup and "NewMCPserverfoundinthisproject:" in "".join(row["text"].split()):
+                advance_managed_mcp(row["text"], self.state, self.keys)
+                time.sleep(min(0.15, max(0, end - time.monotonic())))
+                continue
             if startup and self.startup_pending():
                 time.sleep(min(0.15, max(0, end - time.monotonic())))
                 continue
@@ -473,7 +493,7 @@ class Scenario:
 
     def onboard(self):
         done = set()
-        mcp_previous, mcp_expected = None, 2
+        self.state["mcp_consent"] = {"previous": None, "expected": 2}
         end = min(self.deadline, self.launch_started + 15)
         while time.monotonic() < end:
             row = self.screen()
@@ -513,19 +533,7 @@ class Scenario:
                 self.keys("confirm-generated-workspace-trust", "Enter")
                 done.add("trust")
             elif "NewMCPserverfoundinthisproject:" in compact:
-                selected = managed_mcp_selection(row["text"])
-                if selected != mcp_previous:
-                    if selected != mcp_expected:
-                        raise RuntimeError("MCP selection differs from observed transition")
-                    if selected == 0:
-                        self.keys("confirm-this-managed-mcp-server", "Enter")
-                        done.add("mcp")
-                        mcp_expected = None
-                    else:
-                        self.keys("select-this-managed-mcp-server", "Up")
-                        mcp_expected = selected - 1
-                    mcp_previous = selected
-                # An unchanged frame waits for actual transition; never resend.
+                advance_managed_mcp(row["text"], self.state, self.keys)
             elif "?forshortcuts" in compact or "trust" in done:
                 # After normal generated-workspace consent, readiness is the
                 # existing exact-owner/actual-empty-input probe, not footer text.

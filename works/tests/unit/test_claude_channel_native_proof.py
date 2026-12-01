@@ -274,6 +274,82 @@ def test_managed_mcp_consent_never_confirms_an_unverified_transition(monkeypatch
     assert len(actions) == (1 if bad == "skipped_future" else 0)
 
 
+@pytest.mark.parametrize("started_before_handoff", [False, True])
+def test_late_managed_mcp_dialog_reuses_state_in_actual_startup_wait(
+    monkeypatch, started_before_handoff
+):
+    from types import MethodType, SimpleNamespace
+
+    from tests.native.claude import controller as ordinary
+
+    options = [
+        "Use this MCP server",
+        "Use this and all future MCP servers in this project",
+        "Continue without using this MCP server",
+    ]
+
+    def dialog(selected):
+        return "\n".join(
+            [
+                "New MCP server found in this project: git-harness",
+                *[("❯ " if i == selected else "") + value for i, value in enumerate(options)],
+            ]
+        )
+
+    sequence = ["Accessing workspace: /generated Yes, I trust this folder"]
+    if started_before_handoff:
+        sequence.append(dialog(2))
+    sequence += [
+        "controlled transient startup frame",
+        dialog(2),
+        dialog(2),
+        dialog(1),
+        dialog(1),
+        dialog(0),
+        dialog(0),
+        "ready",
+    ]
+    screens = iter(sequence)
+    current, clock, actions, probes = [None], [0.0], [], []
+
+    def screen():
+        current[0] = next(screens)
+        return {"text": current[0], "fields": ["1", "0", "", "2", "9", "120", "40"]}
+
+    def probe():
+        assert current[0] == "ready" and actions[-1] == ("confirm-this-managed-mcp-server", "Enter")
+        probes.append(True)
+        return "verified native", SimpleNamespace(available=True, safe_terminal=True)
+
+    monkeypatch.setattr(
+        ordinary,
+        "time",
+        SimpleNamespace(
+            monotonic=lambda: clock[0], sleep=lambda n: clock.__setitem__(0, clock[0] + n)
+        ),
+    )
+    case = SimpleNamespace(
+        deadline=60,
+        launch_started=0,
+        target=SimpleNamespace(launch_directory=Path("/generated")),
+        state={},
+        screen=screen,
+        keys=lambda *a: actions.append(a),
+        remaining=lambda _: None,
+        startup_pending=lambda: current[0] != "ready",
+        view=probe,
+    )
+    case.wait_empty = MethodType(ordinary.Scenario.wait_empty, case)
+    assert ordinary.Scenario.onboard(case) == "verified native"
+    assert actions == [
+        ("confirm-generated-workspace-trust", "Enter"),
+        ("select-this-managed-mcp-server", "Up"),
+        ("select-this-managed-mcp-server", "Up"),
+        ("confirm-this-managed-mcp-server", "Enter"),
+    ]
+    assert probes == [True] and clock[0] < 15
+
+
 def test_pi_fixture_retries_only_a_positively_changed_descriptor(tmp_path):
     import ast
     from types import SimpleNamespace

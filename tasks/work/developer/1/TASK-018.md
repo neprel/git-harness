@@ -839,3 +839,11 @@ Agytrigger/finalpersisted10history portionqualified; productcheckpoint unchanged
 Exact77ba image391works/111runtime/wheel/pins independentlyverified but corrected
 source/imagealignment required. No nextNativeuntilclosure; no newownerrequest.
 ReviewerNative/model/push/publish/account0, ninepositives/failures preserved.
+
+### Corrected D1 late managed-MCP dialog handoff — developer/1
+
+[Correction](../../../../probes/TASK-018/hosted-2e/consent-trigger-source.md). Same
+verifiedstate machine sharedonboard/startupwait_empty, state retained across
+handoff. Two actualmethod Python-only late/midsequence regressions,88controls
+PASS2.65s/Ruff. No newkeys/permissions/budgets; Agy reviewedsource unchanged.
+Rejected82ce/77ba retained, Native0; originalD1closure/newimagealignment pending.
