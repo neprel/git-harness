@@ -919,3 +919,11 @@ JUnitbasename/line/class fallback privacy/caps retainfailure. Exact3feaimage391w
 D1driver/privatecopy otherwiseunchanged. No blocker exact2nodes2containers360/90
 excluding9positives/globalcycle; managercoordinates/no retry. ReviewerNative/model/
 push/publish/account0; actualfinalresults/whole018OPEN, ownerfiles preserved.
+
+### D2 closed; exact key/cleanup2node execution start — developer/1
+
+Originalfef9b037 qualifiesda94a1e2/image3fea PASS,119controls/Ruff299/actionlint/
+actualPythonRenderer originalerror retained+closeonce/exact391works111runtime
+pins. Existingauthorized exact2nodes2containers360/90 starts once, excludes9
+positives/globalcycle/no retry. StrictactualEOF/full10history/THIS-only guards
+unchanged; no push/newownergate/runtimecauseclaim.
