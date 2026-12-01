@@ -214,9 +214,16 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
         "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
         "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
     ]
-    for client in ("claude", "antigravity"):
-        with pytest.raises(ValueError, match="incomplete"):
-            acceptance_nodes(client)
+    assert acceptance_nodes("claude") == [
+        "tests/native/test_claude.py::test_owned_core_ordinary",
+        "tests/native/test_claude.py::test_channels_existing_tui",
+    ]
+    assert acceptance_nodes("antigravity") == [
+        "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers",
+    ]
+    shared = integration_nodes()[1]
+    assert all(shared not in acceptance_nodes(client) for client in CLIENTS)
 
 
 @pytest.mark.parametrize("change", ["missing", "version", "wrong_group", "outside"])
@@ -243,7 +250,7 @@ def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(tmp_path, 
         integration_nodes(root=tmp_path)
 
 
-def test_native_release_report_preserves_unverified_fifth_client_and_queue_blockers():
+def test_native_release_report_checks_executable_map_without_claiming_execution():
     result = subprocess.run(
         [sys.executable, "scripts/check_native_acceptance.py"],
         cwd=PRODUCT,
@@ -251,17 +258,11 @@ def test_native_release_report_preserves_unverified_fifth_client_and_queue_block
         text=True,
         timeout=10,
     )
-    report = json.loads(result.stdout)
-    assert result.returncode == 4 and report["complete"] is False
-    assert any(
-        "claude" in item and "busy_queue" in item and "nested_layout" in item
-        for item in report["requirements"]
-    )
-    assert any("antigravity" in item and "startup" in item for item in report["requirements"])
-    assert not any("route:" in item for item in report["requirements"])
+    assert result.returncode == 0
+    assert json.loads(result.stdout) == {"complete": True, "requirements": []}
 
 
-@pytest.mark.parametrize("suite", ["adapter", "acceptance"])
+@pytest.mark.parametrize("suite", ["adapter", "acceptance", "cycle"])
 def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(monkeypatch, tmp_path, suite):
     from types import SimpleNamespace
 
@@ -282,6 +283,7 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(monkeypatch, tm
         return ["tests/native/test_opencode.py::test_root_family"]
 
     monkeypatch.setattr(acceptance, "acceptance_nodes", selected)
+    monkeypatch.setattr(acceptance, "integration_nodes", lambda: ["synthetic-node", "native-cycle"])
     assert (
         run_native.main(
             [
@@ -296,8 +298,12 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(monkeypatch, tm
         )
         == 0
     )
-    assert selections == [("opencode", {})]
-    assert calls[0][-1] == "tests/native/test_opencode.py::test_root_family"
+    if suite == "cycle":
+        assert not selections and calls[0][-1] == "native-cycle"
+        assert "synthetic-node" not in calls[0]
+    else:
+        assert selections == [("opencode", {})]
+        assert calls[0][-1] == "tests/native/test_opencode.py::test_root_family"
 
 
 def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
@@ -338,7 +344,7 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
         "skip-existing": False,
     }
     assert "workflow_dispatch" in release["on"]
-    assert "native-acceptance" not in release["jobs"]["build"]["needs"]
+    assert "native-acceptance" in release["jobs"]["build"]["needs"]
 
 
 def test_native_foundation_never_executes_clients_outside_offline_docker():

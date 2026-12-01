@@ -20,6 +20,59 @@ from tests.support.provisioning import (
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize("change", ["name", "link", "extra", "size", "binary"])
+def test_antigravity_archive_cannot_substitute_members_or_unverified_binary(
+    tmp_path, monkeypatch, change
+):
+    from tests.native.antigravity import provision
+    from tests.support import provisioning
+
+    def download_archive(url, path, digest):
+        assert url == provision.ARCHIVE_URL and digest == provision.ARCHIVE_SHA256
+        with tarfile.open(path, "w:gz") as archive:
+            member = tarfile.TarInfo("../escape" if change == "name" else "antigravity")
+            member.size = 3
+            if change == "link":
+                member.type = tarfile.SYMTYPE
+                member.linkname = "/unrelated"
+                member.size = 0
+            archive.addfile(member, io.BytesIO(b"bad") if member.isfile() else None)
+            if change == "extra":
+                archive.addfile(tarfile.TarInfo("unrelated"))
+
+    monkeypatch.setattr(provisioning, "download", download_archive)
+    monkeypatch.setattr(provision, "BINARY_SIZE", 4 if change == "size" else 3)
+    with pytest.raises(AssertionError if change == "binary" else ValueError):
+        provision.provision(tmp_path / "private")
+    assert not (tmp_path / "escape").exists()
+
+
+def test_antigravity_verified_member_is_data_only_and_destination_is_exclusive(
+    tmp_path, monkeypatch
+):
+    from tests.native.antigravity import provision
+    from tests.support import provisioning
+
+    def download_archive(url, path, digest):
+        with tarfile.open(path, "w:gz") as archive:
+            member = tarfile.TarInfo("antigravity")
+            member.size = 4
+            archive.addfile(member, io.BytesIO(b"data"))
+
+    def verified(binary):
+        assert binary.read_bytes() == b"data"
+        return {"clients": {"antigravity": {"synthetic_verified": True}}}
+
+    monkeypatch.setattr(provisioning, "download", download_archive)
+    monkeypatch.setattr(provision, "BINARY_SIZE", 4)
+    monkeypatch.setattr(provision, "manifest", verified)
+    target = tmp_path / "private"
+    assert provision.provision(target) == {"synthetic_verified": True}
+    assert (target / "antigravity").stat().st_mode & 0o777 == 0o700
+    with pytest.raises(FileExistsError):
+        provision.provision(target)
+
+
 def test_claude_uses_verified_linux_package_without_windows_postinstall_stub(tmp_path):
     assert client_executable(tmp_path, "claude", "linux") == (
         tmp_path / "node_modules/@anthropic-ai/claude-code-linux-x64/claude"

@@ -42,7 +42,12 @@ def acceptance_nodes(client: str, *, root: Path = ROOT) -> list[str]:
             or not path.is_file()
         ):
             raise ValueError("acceptance must identify an existing native test, not a version gate")
-    return list(dict.fromkeys(nodes))
+    # A shared cycle proves nested receiving/registration for Claude. Dispatch it
+    # only in the one global cycle job, never once again as a per-client case.
+    shared = value.get("integration", {}).get("native_cycle")
+    if shared in nodes:
+        integration_nodes(root=root)
+    return list(dict.fromkeys(node for node in nodes if node != shared))
 
 
 def integration_nodes(*, root: Path = ROOT) -> list[str]:

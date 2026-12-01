@@ -401,3 +401,14 @@ with diagnostics only. Original activation/timing causes and hosted closure
 unproved. No source blocker for ordinary corrected hosted push; no new Native
 replay requested. BaselineFAIL/cancelled/skipped records preserved; whole018OPEN.
 ReviewerNative/model/push/publish/tag/account0, owner/peerfiles untouched.
+
+### All-five hosted source and finite preflight — developer/1
+
+[Source selection, existing pins, exact scope and controls](../../../../probes/TASK-018/native-hosted/findings.md).
+11selected nodes/6private sequential containers, sharedcycleonce and excluded
+from clientdispatch; scopedClaudeDEFERRED/nestedreceiving, Agy4Maincheckpoint
+plus assessed5Maindelivery. Existing test prerequisites and combined data-only
+manifest promoted; currentwheel/offlineDocker/audit/cleanup retained. CI and
+build-only Release use same gate, artifacts now depend on it.78portablecontrols,
+18Nativecollectonly, actionlint and18actualPython-only containercontrols PASS.
+No correctedNative execution; original exact finite preflight pending. Whole018OPEN.

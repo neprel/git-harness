@@ -1,0 +1,12 @@
+mkdir: reports: File exists
+stat /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task018-python-docker-wosplpm9/reports/native-acceptance-codex.json: not a directory
+mkdir: reports: File exists
+stat /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task018-python-docker-wosplpm9/reports/native-acceptance-claude.json: not a directory
+mkdir: reports: File exists
+stat /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task018-python-docker-wosplpm9/reports/native-acceptance-opencode.json: not a directory
+mkdir: reports: File exists
+stat /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task018-python-docker-wosplpm9/reports/native-acceptance-pi.json: not a directory
+mkdir: reports: File exists
+stat /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task018-python-docker-wosplpm9/reports/native-acceptance-antigravity.json: not a directory
+mkdir: reports: File exists
+stat /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task018-python-docker-wosplpm9/reports/native-acceptance-cycle.json: not a directory

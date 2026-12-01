@@ -38,7 +38,7 @@ def test_channels_requires_private_canonical_hosts_before_native_lookup(monkeypa
     assert not (tmp_path / "native").exists()
 
 
-def test_channel_delivery_map_preserves_unverified_queue_and_nested_gates():
+def test_channel_map_scopes_busy_deferral_and_dispatches_nested_cycle_only_once():
     import json
     from pathlib import Path
 
@@ -49,6 +49,9 @@ def test_channel_delivery_map_preserves_unverified_queue_and_nested_gates():
         "cases"
     ]
     assert cases["native_delivery"] == "tests/native/test_claude.py::test_channels_existing_tui"
-    assert "busy_queue" not in cases and "nested_layout" not in cases
-    with pytest.raises(ValueError, match="busy_queue, nested_layout"):
-        acceptance_nodes("claude")
+    assert cases["busy_queue"] == cases["native_delivery"]
+    assert cases["nested_layout"] == (
+        "tests/native/test_cross_harness_cycle.py::"
+        "test_one_core_cycle_loads_context_and_appends_at_each_switch"
+    )
+    assert cases["nested_layout"] not in acceptance_nodes("claude")

@@ -30,7 +30,7 @@ from tests.support.provisioning import (  # noqa: E402
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--destination", type=Path, required=True)
-    parser.add_argument("--client", choices=tuple(CLIENTS))
+    parser.add_argument("--client", choices=(*CLIENTS, "all"))
     parser.add_argument("--node-only", action="store_true")
     args = parser.parse_args()
     if Path.cwd() != ROOT:
@@ -40,7 +40,9 @@ def main():
     native_platform = (sys.platform, platform.machine())
     if native_platform not in NODE_ARCHIVES or (not args.node_only and sys.platform != "linux"):
         parser.error("pinned clients require Linux x86_64 or Linux arm64")
-    if args.client:
+    if args.client == "all" and native_platform != ("linux", "aarch64"):
+        parser.error("combined acceptance requires Linux arm64")
+    if args.client and args.client != "all":
         try:
             client_executable(Path("."), args.client, sys.platform, architecture=platform.machine())
         except ValueError as error:
@@ -65,14 +67,48 @@ def main():
         },
         "clients": {},
     }
-    if args.client:
-        manifest["clients"][args.client] = install_client(
+    selected = tuple(CLIENTS) if args.client == "all" else ((args.client,) if args.client else ())
+    for client in selected:
+        record = install_client(
             node,
-            destination / args.client,
-            args.client,
+            destination / client,
+            client,
             ROOT / "tests/native/locks",
             architecture=platform.machine(),
         )
+        manifest["clients"][client] = record
+        if args.client == "all":
+            record["architecture"] = "aarch64"
+            if client == "claude":
+                with Path(record["executable"]).open("rb") as stream:
+                    header = stream.read(64)
+                assert header[:6] == b"\x7fELF\x02\x01"
+                assert int.from_bytes(header[18:20], "little") == 183
+                record["elf_machine"] = 183
+            elif client == "pi":
+                from git_harness.harnesses.pi.native import client_files
+
+                entry = Path(record["executable"])
+                client_files(node / "bin/node", entry)
+                addon = entry.parents[1] / (
+                    "node_modules/@mariozechner/clipboard-linux-arm64-gnu/"
+                    "clipboard.linux-arm64-gnu.node"
+                )
+                digest = sha256(addon)
+                assert digest == "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf"
+                with addon.open("rb") as stream:
+                    header = stream.read(64)
+                assert header[:6] == b"\x7fELF\x02\x01"
+                assert int.from_bytes(header[18:20], "little") == 183
+                record["optional_arm_addon"] = {
+                    "path": str(addon),
+                    "sha256": digest,
+                    "elf_machine": 183,
+                }
+    if args.client == "all":
+        from tests.native.antigravity.provision import provision
+
+        manifest["clients"]["antigravity"] = provision(destination / "antigravity")
     path = destination / "manifest.json"
     path.write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({"manifest": str(path), "clients": list(manifest["clients"])}))

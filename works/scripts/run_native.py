@@ -35,10 +35,10 @@ def main(argv=None):
         help="use privileged namespaces on clean hosted Linux runners",
     )
     parser.add_argument(
-        "--suite", choices=("foundation", "adapter", "acceptance"), default="foundation"
+        "--suite", choices=("foundation", "adapter", "acceptance", "cycle"), default="foundation"
     )
     parser.add_argument("--manifest", type=Path)
-    parser.add_argument("--client", choices=("codex", "claude", "opencode", "pi"))
+    parser.add_argument("--client", choices=("codex", "claude", "opencode", "pi", "antigravity"))
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--report", type=Path, help="write content-free native test counts")
     args = parser.parse_args(argv)
@@ -59,11 +59,13 @@ def main(argv=None):
                 )
             import pytest
 
-            from tests.support.acceptance import acceptance_nodes
+            from tests.support.acceptance import acceptance_nodes, integration_nodes
 
             nodes = (
                 acceptance_nodes(args.client)
                 if args.suite in {"adapter", "acceptance"}
+                else [integration_nodes()[1]]
+                if args.suite == "cycle"
                 else [str(ROOT / "tests/native/test_pinned_version.py")]
             )
 
@@ -92,7 +94,16 @@ def main(argv=None):
                 report.update(client=args.client, suite=args.suite, exit=int(result))
                 manifest = json.loads(args.manifest.read_text())
                 pin = manifest["clients"][args.client]
-                report["pin"] = {key: pin[key] for key in ("version", "sha256", "lock_sha256")}
+                report["pin"] = {
+                    key: pin[key]
+                    for key in ("version", "sha256", "lock_sha256", "pin_sha256")
+                    if key in pin
+                }
+                if args.suite == "cycle":
+                    report["clients"] = {
+                        name: {key: record[key] for key in ("version", "sha256")}
+                        for name, record in manifest["clients"].items()
+                    }
                 report["node"] = {
                     key: manifest["node"][key] for key in ("version", "sha256", "archive_sha256")
                 }

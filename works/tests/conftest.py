@@ -25,7 +25,9 @@ def pytest_collectreport(report):
 
 def pytest_addoption(parser):
     parser.addoption("--native-manifest", type=Path)
-    parser.addoption("--native-client", choices=("codex", "claude", "opencode", "pi"))
+    parser.addoption(
+        "--native-client", choices=("codex", "claude", "opencode", "pi", "antigravity")
+    )
 
 
 @pytest.hookimpl(hookwrapper=True)

@@ -246,11 +246,12 @@ argv/environment payloads and unrelated system/private text are not exported.
 Inside that confined provisioned environment, from works/, invoke the individual
 case through uv/pytest with `-o addopts= -m native --native-client claude
 --native-manifest /path/manifest.json tests/native/test_claude.py::test_channels_existing_tui`.
-The partial native manifest maps native delivery to this case but still refuses
-busy queue and nested launch layout. Shared history verification is separate. Busy deferral
-proves safe refusal, not queue admission; a nested selected auxiliary target is
-not nested native launch discovery. Whole adapter/acceptance gates remain
-incomplete. TASK-018/hosted release and the shared history composition remain separate.
+The native map uses this case for required busy handling: confirmed busy returns
+DEFERRED3 with no extra MAIN, per FEATURE-003 R2/FEATURE-008 R2. This proves safe
+refusal, not queue admission. Nested receiving and registration map to the single
+shared five-client cycle, dispatched only in the global run. This does not prove
+nested Channels delivery. Executable references and actual hosted results remain
+separate; TASK-018 hosted acceptance is open.
 
 Portable support tests cover strict HTTP/TLS request caps, normal consent,
 renderer boundaries with fakes, automatic suffix/prefix/source and worker refusal.
@@ -305,9 +306,11 @@ cross-harness routes or close TASK-018 release/hosted verification.
 
 `tests/native/test_antigravity.py` and `tests/native/antigravity/` use the current
 installed wheel and the pinned Linux ARM64 Antigravity CLI1.5.20 direct artifact.
-The data-only provisioner validates an already downloaded binary; it does not use
-npm or execute a host client. The existing four-client npm provisioner and
-`--native-client` choices do not select this artifact. See the
+The data-only provisioner validates the existing official archive and binary;
+it does not use npm or execute a host client. `provision_native.py --client all`
+combines the four existing npm locks and this artifact on Linux ARM64, including
+the existing Claude ELF and Pi addon integrity metadata. `--native-client antigravity`
+selects its two maintained cases. See the
 [test instructions](../tests/native/antigravity/README.md) for explicit invocation.
 
 Run only in a private provisioned Linux ARM64 Docker environment with network
@@ -384,3 +387,24 @@ full rerun. See [acceptance trace](../../probes/TASK-015/acceptance-map.md) and
 Queue admission, clean/nested native layouts, lifecycle, fault/event/loss coverage
 and hosted release requirements remain independent. Claude busy deferral is not
 queue admission. TASK-018 and publication remain open.
+
+### Hosted execution selection
+
+The reusable native acceptance workflow builds the current installed wheel and
+combined manifest on standard public ubuntu-24.04-arm. Six sequential private
+offline Docker containers run codex, claude, opencode, pi, antigravity and finally
+the one shared cycle. Each adapter node is deduplicated within its selection;
+the shared cycle is excluded from per-client dispatch. The synthetic20route
+cohort remains in portable pytest. Existing controller/model/budget/ownership/
+audit assertions remain unchanged. Claude busy coverage means DEFERRED refusal;
+shared nested coverage means receiving/registration, not nested Channels delivery.
+Antigravity delivery uses the independently assessed oneTUI/fiveMain/twoAux prefix;
+its separate fourMain checkpoint case remains required. No sixMain replay.
+
+All native execution, including client versions, stays inside Docker. Networknone,
+loopback DNS, private canonical Claude hosts, audited descendants, no mounts,
+finite CPU/memory/PID limits, inner exit checking and export/removal/absence checks
+apply. Only content-free summary JSON is uploaded; private Native state and raw
+transcripts stay in disposable containers. CI and build-only Release execute these
+gates; release artifacts depend on them. These are source selections, not an
+assertion that the current hosted jobs have passed.
