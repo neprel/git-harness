@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 managertrigger chronology ruling independentlyconfirmed.
+Accepted026/003/004/012 require actualreply/currentownerSID+idle/newverifiedfully
+Idle/noncontinuationStop phaseassociation, NOTstatuscallbacknewerthanTESTobserver
+PIDbirth. fresh_completed_idle uses hook.py observer_callback tuple extraPRIVATE
+triggerpredicate. Pendingnarrowtesthelperdelta mayremoveONLYthatordering; keep
+origin/currentgeneration/phase/newStop/probe/owner/readback-finalhistory. Product
+checkpoint.after_status newerpendingStoppublication+generation/SID/receipt guards
+unchanged. Existingremaining-two-source/taskcomparisonrecorded; exactfinalsource/
+image preflightpending, no currentfailurecause/newPASS claimed. Ninepositives/
+allfailures preserved; reviewerNative/input/runtimeedit0, --only ownedpaths.
+
 CURRENT TASK018 actualaeb/07atwo:2FAIL/0PASS/error-skip/2containers exact
 selection/perclientaggregate/driver/exits/exportprivate-safe/rm0/absenceTRUE+
 independentexactimageinventoryempty. Private0700/0600/sizehash verified; no rawrepo.

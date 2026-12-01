@@ -801,3 +801,16 @@ workeractive. Managerconfirmed only extra pre-stop gate may beremoved via review
 source, preserving lateractualNative/Corehistory/prefix-suffix/loss/duplicates.
 No callback/runtimefix/replywaiver/durabilitypromise/codechange or newPASS here.
 Ninepositives/failures preserved; reviewerNative/model/push/publish/account0.
+
+
+### Trigger chronology contract comparison — reviewer/1
+
+Manager ruling confirmed against003/004/012+accepted026 trigger recipe:
+newverifiedfullyIdle/noncontinuationStop/currentownerSID+idle+exactreply required;
+statuscallback newer than independentTESTobserver tuple is extra triggerpredicate.
+[Comparison](../../../../probes/TASK-018/hosted-2e/remaining-two-source.md).
+Remove only testtrigger observerordering via exactsource review; keep phase/newStop/
+origin/currentgeneration/probe guards. Productcheckpoint newerpendingStop/publication
+and originalreceipt safeguards unchanged. No actualfailurecause/newPASS inferred;
+final persistedhistory assertions remain. Source/image preflight pending final
+revision; reviewerNative/input/runtimeedit0, ninepositives preserved.

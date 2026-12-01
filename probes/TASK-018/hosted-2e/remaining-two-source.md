@@ -143,3 +143,33 @@ or silently discard a suffix. All currentFAIL/7step/UI/write facts remain intact
 No gate/code or requirement edited by reviewer; no future source/result accepted
 by this comparison. Nine positives/globalcycle preserved; final hosted/manual-
 build gates/whole018 remain open. Owner AGENTS/LICENSE and peer evidence unchanged.
+
+## Independent trigger chronology contract comparison — reviewer/1
+
+Manager's chronology ruling is consistent with approved003/004/012 and accepted
+TASK-026 trigger_probe178..252. Trigger delivery requires actual exact controlled
+reply, verified current owner/SID/current idle and a new origin-verified fullyIdle/
+noncontinuation Stop associated with the tested turn. Original accepted trigger
+recipe uses the phase Stop floor; it never compares current idle publication PID/
+birth ordering with the independent test observer process for every Stop.
+
+Current test oracle fresh_completed_idle additionally compares view callback tuple
+with maximum Stop observer_callback. hook.py defines observer_callback from that
+test process's own create_time/PID. That is an extra private trigger predicate,
+not the product checkpoint's managed pending-Stop chronology. Existing actual
+failures did not reach this predicate while eager reply readback was false; this
+comparison identifies scope, not a proven cause of those failures.
+
+Narrow trigger-only correction may remove that observer ordering while retaining
+phase-new Stop association, strict origin/native PID-birth/SID/fullyIdle/non-
+continuation filtering and current generation/owner/probe idle. Existing Actor
+completed_idle is called only at watcher/timer trigger transitions. Current test
+code is being prepared; exact final source/image review remains pending.
+
+Product checkpoint.after_status separately requires later current publication
+than pending managed Stop callback, matching generation/SID; on_stop/captured
+original receipt guards remain authoritative and unchanged. No product runtime
+or checkpoint chronology relaxation is authorized by this comparison. Future
+source must retain final persisted Native/Core prefix/suffix/loss/duplicate checks
+and all prior nine positives/failures. No code edited or Native/input executed
+by reviewer; manager coordinates future finite scope after exact preflight.
