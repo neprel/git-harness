@@ -67,3 +67,12 @@ def completion(frame, cursor, output, command):
         and sum(row.rstrip() == "> " + command for row in rows) == 1
         and x in {0, 2 + len(command)}
     )
+
+
+def changed_identity(before, after):
+    return (
+        all(after.get(k) == before.get(k) for k in ("process", "cwd", "home", "target"))
+        and after.get("generation") != before.get("generation")
+        and after.get("native_id") != before.get("native_id")
+        and isinstance(after.get("native_id"), str)
+    )

@@ -318,7 +318,7 @@ def controller():
                         assert len(report["canonical_baseline"]) == 2
                         phase = "fork"
                     if phase in {"fork", "clear"}:
-                        from identity_oracle import command_step
+                        from identity_oracle import changed_identity, command_step
 
                         cursor = read_cursor(view.renderer, report)
                         if view.renderer.capture() != frame:
@@ -328,14 +328,13 @@ def controller():
                         if not command_state.get("submitted"):
                             continue
                         observed = json.loads(Path(runtime.context(current)["view"]).read_text())
-                        wanted = (
-                            (
-                                bool(observed["native_id"])
-                                and observed["native_id"] != current.session_id
-                            )
+                        report.setdefault("latest_command_views", {})[phase] = observed
+                        prior = (
+                            report["original_view"]
                             if phase == "fork"
-                            else observed["native_id"] == ""
+                            else report["identity"]["fork"]["view"]
                         )
+                        wanted = changed_identity(prior, observed)
                         if (
                             not wanted
                             or observed["generation"] == report["original_view"]["generation"]

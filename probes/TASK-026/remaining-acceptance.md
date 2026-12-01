@@ -135,3 +135,48 @@ semantics. Manager coordinates the remaining requirement/workflow interpretation
 with owner before counting this as full direct shutdown acceptance. No product,
 new artifact/process, test or Native run by this assessment; independent task work
 continues under9b39973a.
+
+
+## Existing-worker bounded ownership feasibility — developer/1
+
+Source-only manager request; no product implementation or new Native test.
+TimerRuntime.run already wakes at most1s (timers.py248..255); WatchRuntime.run
+already wakes at most0.2s (watcher.py490..502). Their tick paths call the full
+session.check only at configured next_check. A cheap captured worker ownership
+check on each existing wake can therefore detect original owner process death/
+removed registration/successor independently of trigger/check_interval, without
+new process, service, thread, timer schedule or availability/model probe. Keep
+next_check, debounce, retry, cron/interval due and unavailable_timeout unchanged.
+worker_is_current already compares immutable spec.owner/process and enrollment;
+unknown ownership must never authorize history or signalling.
+
+A finalizer cannot safely be dropped inside WorkerSession._current: lease loss
+also includes removed/switched descriptors while Native may live, and the
+Antigravity foreground.finalize calls stop_workers, which can select/signal the
+calling worker itself (processes.py717..765). Existing worker context finally
+marks closed, releases its lease and removes its own record (603..629). Reuse that
+own cleanup first. Only after actual original-process death is positively known,
+a preserved startup NativeSession/source/Environment can authorize common
+synchronize(enable=False, expected_owner/source/enrollment), then original stop
+in finally; existing guards refuse any successor. Multiple old workers can use
+the existing target history/mutation locks; no new registry or leader is needed.
+The finalization path must run outside the worker's open lease/own published
+record, not while stop may signal/wait for itself.
+
+Current WorkerSpec stores target/owner/enrollment/configuration, not the full
+captured history session/environment. Small generic startup capture and outer
+worker-exit plumbing would be needed to reuse common sync/stop without importing
+Antigravity into common code or adding a public Harness method. This is feasible
+within existing worker/guard architecture, but is not already implemented or
+verified. Capture once while original registration/current owner is verified;
+never reconstruct a finalizer from today's descriptor after lease loss. Explicit
+manual stop, SIGTERM/normal loop error and changed-but-live native owner must not
+be mistaken for actual Native exit or trigger a cross-owner checkpoint.
+
+Remaining contract: no-worker direct launch has no worker to observe exit. A
+source-verified genuine fully-idle Stop can checkpoint completed turns only,
+without stopping workers or claiming process End. It cannot itself prove the
+literal FEATURE-006 R3 shutdown sync/stop timing, including any writes after the
+last completed Stop. Thus bounded worker own-exit cleanup plus turn durability
+is a concrete no-new-process option for manager/spec reconciliation, not a waiver
+or a replacement direct-End proof. No implementation authority is inferred here.

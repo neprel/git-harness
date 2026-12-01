@@ -121,3 +121,29 @@ def test_completion_hint_never_authorizes_another_modal(endpoint, changed):
     command_step(v, menu, (7, 1), "/fork", state)
     no_bytes(reader)
     assert not state.get("completion_requested") and not state.get("submitted")
+
+
+def test_identity_outcome_compares_immediate_prior_without_assuming_empty_clear():
+    from identity_oracle import changed_identity
+
+    prior = {
+        "process": {"pid": 10, "created_at": 1},
+        "cwd": "/work",
+        "home": "/home",
+        "target": "/work/session.json",
+        "generation": "one",
+        "native_id": "old",
+    }
+    for new_id in ["", "another"]:
+        assert changed_identity(prior, {**prior, "generation": "two", "native_id": new_id})
+    assert not changed_identity(prior, prior)
+    assert not changed_identity(prior, {**prior, "native_id": "another"})
+    assert not changed_identity(
+        prior,
+        {
+            **prior,
+            "generation": "two",
+            "native_id": "another",
+            "process": {"pid": 99, "created_at": 1},
+        },
+    )
