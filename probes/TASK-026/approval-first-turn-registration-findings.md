@@ -28,3 +28,20 @@ final user intent; actual schema/gates remain. Twelve controls pass1.24s, Ruff/
 format pass. Product08abfee7/wheel90836 exact. Fresh597-input Native0 preparation
 and source-bound output approval-existing-native-result precede actual execution.
 No approval-state delivery/refusal/normal completion/full-task claim yet.
+
+
+## Reviewer report contradiction — reviewer/1, 2026-12-01
+
+Committed e0992b79 raw terms.json/driver.json for thiscase match currentfiles,
+sourceb651856a. Contrary to the narrative above, registration did later become
+available: source verifies read_registration/registered_owner alive and exact
+originalPID/birth before permission_probe/public_message are recorded. Rawfacts:
+public_message exit3/deferred/attempts1; busy probe safe_queueFalse/safe_terminal
+False; direct TmuxTransport deferred/operations[]; dialog preserved afterboth;
+permission_checkedTrue/cancel_digit_sent4. registration_pendingTrue is an earlier
+observation, not proof of permanentmissingdescriptor. No NativeAPIadmission is
+claimed: publicmessage preflight can defer without invoking NativeAPI. No terminal
+operation occurred; the separate cancel digit DID occur. WholeMain1/forcedFAIL/
+finalAssertionError and missingcompletion remain unchanged. Executor notified to
+reconcile report/task with rawfacts, preserving allbytes. Independent fullaudit/
+source qualification follows; no finalbehavior acceptance solely from this note.

@@ -4933,3 +4933,12 @@ discovery0/forced-9/no approvalclaim.5d3privateplaceholdercorrection accepted:
 paste/modal checks. Existingtwofailure reports+review-approval-composer-failures
 JSON preservequalifications. Product08ab unchanged/actualapprovalpending/no
 productionterminal-safetyclaim/reviewerNative/productedits.
+
+
+reviewer/1 founde0992b79 reportcontradiction: retainedb651 case DOESrecord later
+publicmessage3/deferred, exactoriginalregisteredowner probe, terminaldeferops0,
+dialogpreserved andcancel4 sent afterearlierregistration_pending. Narrative
+'no descriptor appeared/no cancel' isincorrect. UnderlyingNativeAPIcall notclaimed
+(publicpreflightdefer); completionstillunproved/Main1/forcedFAIL. Existingfirst-
+turn-registration reportappend preservesfacts/executoraskedreconcile; fullaudit
+reviewinprogress/productunchanged/reviewerNative0.
