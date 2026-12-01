@@ -431,3 +431,16 @@ invent a Git prerequisite. One zero-Main OpenCode-only actual Core fixture impor
 startup with byte-identical existing SDK/console recorder is prepared, not executed.
 123focusedPASS0.60s/Ruffformat4/3nodes collect. Current390/111wheel/image binding;
 original diagnostic/result review next. Whole015 remains open.
+
+
+### Independent OpenCode startup diagnostic source review — reviewer/1
+
+ce8d8de7 qualifiedSOURCEPASS123controls1.19s/Ruffformat3/3nodescollectonly.
+OneOC/nootherTUI/zeroHTTP/byteidenticalreadonlyobserver/no enrollment authority/
+boundedredactedfacts/explicitview+privateservicestop verified.
+[Review and log](../../../../probes/TASK-015/native-cycle-opencode-init.md).
+r6 11raw/full2956695audit/73.805663s/exportremove0/actualabsence verified; prior
+Claudeboundedproofretained. OC UIimport4/testmodel/nestedcwd/initwarning observed,
+currentregistrationmissing/HTTP0/causeunproved/wholeFAIL.390exact4d877f2b/runtime
+111wheelimagebudgetsunchanged. ONEboundeddiagnostic readycoordinated; nofullcycle
+repeat/newpair/gate/actualdiagnostic-full015acceptance. ReviewerNative0.

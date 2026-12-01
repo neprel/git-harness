@@ -43,3 +43,44 @@ byte-identical existing observer. No new framework, settings, product capability
 or public runtime interface. Current390manifest 4d877f2be382d27632f136f2857e9b127d2d010ff56520d9a468574e80d02495.
 Original review covers only bounded diagnostic and qualified r6 before execution.
 No OpenCode diagnostic Native invocation yet.
+
+## Independent diagnostic source/r6 review — reviewer/1
+
+Qualified SOURCEce8d8de7092d99a8332dc0bd602e3e8290b3f587 PASS. Independent
+123controlsPASS1.19s/Ruffformat3; three opt-in nodes collect only in exact snapshot
+/tmp/task015-review-ce8d8de7/works. Earlier cycle protocol/controller + Claude
+metadata/composer command and native-node collect-only reproduce.
+[Independent controls](review-native-cycle-opencode-init-controls.log). Native0.
+
+One OpenCode Core launch is selected explicitly; native-format fixture seed starts
+no other source/Claude TUI. Byte-identical existing cases_fixture.ts records only
+SDK PID/cwd/route/session and git-harness console error, never supplies enrollment
+fields. Its existing timer/log wrapper can affect timing, so any instrumented
+registration would remain qualified and would not explain the uninstrumented
+missing init. The observer source is unchanged from accepted test machinery.
+
+No operator-user input is sent, provider stays initial zero-Main phase; result
+requires zero Main/AUX/GET/rejections. Diagnostic stops on concrete observer error/
+current state or records timeout within55s; it reports observed independently of
+registration success, not a completed receiving turn/cycle. Bounded64KiB observer
+rows and controlled startup view redact known fixture API/token values. Forced
+view cleanup and selected private OpenCode service stop are explicit. Existing
+source/installed parity, pin, audit, limits and container cleanup remain.
+No blocking diagnostic-source issue found; no product/config/Git-boundary guess.
+
+Prior r6 all11rawitems/symlink bytes exactce8d8de7; full LF-complete2956695-byte
+network audit passes;73.805663s driver/export0/remove0 and actual Docker absence
+verified. Initial Codex and bounded Claude receiving proof retain exact native/
+canonical controlled four events, source prefix/no-op and normal0/owners gone.
+OpenCode startup UI shows imported four messages/test model/nested cwd and init
+warning; OpenCode current registration and HTTP remain absent. WholeFAIL/timeout/
+forcedcleanup, exact missing-init cause unproved. No Git requirement, provider
+fix cause closure or completed OpenCode switch is inferred.
+
+All390 frozen inputs match committedce8d8de7, manifest
+4d877f2be382d27632f136f2857e9b127d2d010ff56520d9a468574e80d02495.
+Runtime111/wheel/image/request/view/time budgets unchanged. ONE bounded diagnostic
+ready for coordination under existing parity/isolation/audit/export/remove checks;
+no full-cycle repeat/extra Native pair/new gate from this verdict. Actual diagnostic
+result, full TASK-015 and hosted/release acceptance remain open. Prior failures
+and accepted component limits preserved; reviewer executed no Native clients.
