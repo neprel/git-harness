@@ -1,0 +1,21 @@
+{
+  "controls": [
+    {
+      "client": "claude",
+      "screen_bytes": 26,
+      "directory_mode": "0700",
+      "file_mode": "0600",
+      "safe_report_excludes_screen": true,
+      "native_invocations": 0
+    },
+    {
+      "client": "antigravity",
+      "screen_bytes": 26,
+      "directory_mode": "0700",
+      "file_mode": "0600",
+      "safe_report_excludes_screen": true,
+      "native_invocations": 0
+    }
+  ],
+  "original_inventory_restored": true
+}
