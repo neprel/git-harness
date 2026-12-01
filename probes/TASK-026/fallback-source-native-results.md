@@ -72,7 +72,7 @@ ActualNativeSERVERpresent/CLIENTabsent booleans, functionalregisteredSID/idleSto
 Main1, installedpublicunavailable3 once/descriptorunchanged verified. Source
 send_configured missingownedCLIENT returns ConfiguredSend(False) BEFORE _address/
 catalog/_SEND; unitforbids endpoint/RPC and confirms no call. This is definite
-non-delivery under currentimplementation, not a fakeadapter/payedcall/error repair.
+non-delivery under currentimplementation, not a fakeadapter/paid call/error repair.
 No claim alternateSERVER transport is impossible or currentproductfallback works.
 
 CorehasNOtmux; readonly shared discovery matchesactualownedpane/socket. Ephemeral
@@ -89,3 +89,19 @@ Attachedclient0/nonforced and originalPID/birth observedgone verified; Nativeexi
 CODE explicitly unobserved and NOTaccepted. No positivefallback/nativeSendafter
 fallback/approvalbypass/draftsubmission/fullTASK026/route/capability claim.
 [Independent record](review-fallback-source.json). Priorfailed evidence unchanged.
+
+
+## Remaining changed-boundary review scope — reviewer/1
+
+Manager's owner-directed scope applies: common TmuxTransport is already accepted
+and remains unchanged. Review only owning Antigravity's original Native-to-pane
+binding and fresh input readiness before/after paste, then the narrow integration
+proof (positive literal paste+separateEnter, draft/modal refusal). Reuse6597f658
+NoSend/read-onlypane facts and f133f349 modal-safety observations where relevant.
+No commontransport matrix replay, genericframework, optionalvariant blockers or
+new acceptancecriteria. Existingidle/draft metadata and oldalwaysFalse safeterm
+cannot by themselves prove a NEW positive attestor rejects those states; check
+that concrete changedboundary with focused evidence, not a duplicatefullsuite.
+ExactNative/PID/pane guards, native-uncertainty/no-fallback rule and sharedtransport
+submission semantics stay authoritative. No materialobstacle identified before
+minimalpatch submission; product08ab unchanged at this review point.
