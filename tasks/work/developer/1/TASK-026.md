@@ -4803,3 +4803,13 @@ uncertainty status-message alignment is separatenarrowchoice, not reasonforparse
 dd81106b optionalenhancement productionacceptance/Native-QA-package-caps HELD
 permanager55ab6920; no tests/algorithmacceptance byreviewer. Preservework/probes,
 no unrelatedrevert/ownerquestion; independentapprovedwork continues.
+
+
+### Optional preview production withdrawal verified — reviewer/1
+
+1027a83b acceptedwithdrawal: allworks byte-equivalent08abfee7; fivechangedpaths
+exactlydd811ownedfive; savedpreview-optional-product.patch byteexactoriginaldiff.
+No parserproductionacceptance/promotion; oldcommits/probes/ownerpeerfiles intact.
+Existingpreview-findings/remaining recordproof. Restoredacceptedsource prior3110
+independentfull applies/no redundanttests/reviewerNative/productedit. Continue
+mandatoryremainingwork; full026 incomplete.

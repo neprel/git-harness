@@ -104,3 +104,16 @@ algorithm details describe the retainedhistorical investigation, not current
 production or algorithmacceptance. Any future optionalenhancement is separate
 from finishing mandatoryTASK026. Continue independent approval/identity/trigger/
 fallback/reusableacceptance work.
+
+
+## Independent withdrawal verification — reviewer/1, 2026-12-01
+
+1027a83b verified: ALL works files exactly equal independently accepted08abfee7
+(gitdiff empty). The five production/test paths reversed exactly match the five
+owned dd81106b paths; retained preview-optional-product.patch equals original
+`git diff dd81106b^ dd81106b -- works/` BYTE-FOR-BYTE. Original optionalcommit/
+probe history preserved, no product/parser acceptance or promotion inferred.
+Prior independent3110full source verification6a8ab6ac applies to restoredbytes;
+no redundant fullsuite/parser test required. Strict Unsupported4/config-only caps
+restored, no Native/owner/peer/product edit byreviewer. Sourcewithdrawal accepted
+within manager55ab/reviewerd03 scope; other approvedTASK026 work remains open.

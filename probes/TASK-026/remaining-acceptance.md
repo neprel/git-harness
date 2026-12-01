@@ -336,3 +336,10 @@ No unrelated revert/historyrewrite/newapproval process/owner question. Remaining
 approved identity/approval/fallback/trigger work continues independently. If a
 future requirement demands successfulcoldWAL preview, scope its necessity before
 accepting extra parser complexity. Product source changes belong to developer.
+
+
+OptionalWALproduction withdrawal1027a83b independently verified: allworks EXACT
+accepted08abfee7, fiveownedpaths only, retainedpatch exactoriginaldddiff. dd/probe
+history preserved; parser remains outsideproduction and unaccepted. No successful
+coldpreview mandate/newownergate/replay. Prior scopedstrictrefusal result remains;
+continue mandatory identity/approval/trigger/fallback/reusableacceptance work.

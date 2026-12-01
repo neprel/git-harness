@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestpreviewwithdrawal1027a83b independentlyaccepted: ALLworks EXACT08abfee7,
+5reversedpaths onlysame5owneddd811paths, retainedoptionalpatch byteexactoriginal
+Gitdiff. ddcommit/probes preserved/parseroutsideproduction/unaccepted, strict
+Unsupported4/config-onlycaps restored. Prior3110independentfull applies/no new
+parsertests/Native/promotion/owner-peer changes. preview-findings/remaining/task
+recordproof; remainingmandatoryapproval-identity-trigger-fallback/suiteworkopen.
+
 Latestpreviewscoperuling: manager55ab6920 HOLDSoptionaldd81106b WALparser
 productionreview/Native/fullQA/package/caps. remaining-acceptance.md+preview-
 findings.md rule successfulcoldpreview NOTrequired by005R5 (uncertaintyallowed);
