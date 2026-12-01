@@ -5708,3 +5708,16 @@ against FEATURE012R2/FEATURE006R3 and state whether first context is later saved
 remains a concrete gap. A fixture seed is not inference-free startup evidence;
 no product discovery prompt/fabricated owner/guard weakening. Continue only the
 minimal genuinely registered-session proof; no broad investigation or new gate.
+
+
+### Initial-registration window ruling — reviewer/1
+
+Allowed documented native/registration limitation under FEATURE006R3 best-effort+
+capturedsource and approvedFEATURE012R2 no-manufactured-discovery/unpairedrefusal;
+no unconditional durability or first-registration baseline-autosync promise, no
+new owner choice/gate. c040 skipsunpaired beforepending; laterregistrationALONE
+no catchup. First completed context may remain Native-only until manualsync or
+laterpairedturn, including cleanexit beforeportablecheckpoint. Docs/finalreview
+MUSTstate this window; fixtureseedNOTinferencefreefresh-startup proof. Existing
+checkpoint-uniform-handoff.md/reviewJSON linkexactsource; registered-session minimal
+proof proceeds independently/no fabricatedowner/guardweakening/newinvestigation.

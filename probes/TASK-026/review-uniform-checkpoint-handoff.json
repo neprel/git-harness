@@ -113,6 +113,15 @@
     "later_genuine_registration_alone_has_no_unpaired_stop_catchup_path": true,
     "registered_session_later_turn_proof_does_not_close_startup_window": true,
     "fixture_seed_not_evidence_of_inference_free_registration": true,
-    "reviewer_native_executions": 0
+    "reviewer_native_executions": 0,
+    "ruling": "allowed documented initial-registration limitation under existing best-effort and original-binding contract; not an unconditional durability or baseline-autosync requirement",
+    "new_owner_choice_required": false,
+    "first_completed_context_may_wait_for_manual_sync_or_later_paired_turn": true,
+    "source_refs": [
+      "specs/current/git-harness/FEATURE-006.md:R3",
+      "specs/changes/CHANGE-010-antigravity-cli/FEATURE-012.md:R2",
+      "works/src/git_harness/harnesses/antigravity/checkpoint.py:95-101,131-134",
+      "works/src/git_harness/harnesses/antigravity/registration.py:66-70"
+    ]
   }
 }

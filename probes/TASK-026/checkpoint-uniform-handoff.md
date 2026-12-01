@@ -204,3 +204,25 @@ it is NOT proof of inference-free SID discovery or initial-turn automatic captur
 FEATURE012 R1/R2 and approved completed-turn persistence must assess that window
 separately in final docs/review. No new baseline auto-sync or Stop-discovery path,
 guard weakening or additional process is introduced by this execution correction.
+
+## Initial-registration window ruling — reviewer/1
+
+Allowed documented limitation under the current contract; no new owner choice or
+baseline autosync requirement follows. [FEATURE-006 R3](../../specs/current/git-harness/FEATURE-006.md)
+requires best-effort checkpoints with captured original runtime/source;
+[approved FEATURE-012 R2](../../specs/changes/CHANGE-010-antigravity-cli/FEATURE-012.md)
+forbids manufactured discovery inference and adopting today's descriptor for an
+unpaired event. An initial Stop without genuine binding cannot authorize mutation.
+These clauses do not promise unconditional completed-turn durability or catch-up
+on first registration. The incomplete-abrupt-turn caveat is not such a promise.
+
+Current [checkpoint source](../../works/src/git_harness/harnesses/antigravity/checkpoint.py)
+skips an unpaired Stop before pending recording; later capture/after_status does
+not backfill absent pending state. First completed context can remain only in
+Native history until explicit sync or a later paired completed turn exports it.
+Docs/final review must state this concrete window, including possible clean exit
+before portable checkpoint. Do not describe the fixture seed as inference-free
+fresh startup or claim this later-turn proof covers initial registration. Refusal
+preserves owner guards; no fabricated owner or product discovery prompt is allowed.
+Continue minimal genuinely registered-session proof independently. This is a scope
+ruling, not a new runtime result or broader native investigation.

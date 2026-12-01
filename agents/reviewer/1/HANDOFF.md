@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+LatestINITIALWINDOWruling: ALLOWEDdocumentedlimitation under006R3 best-effort+
+capturedsource/012R2 no manufacturedinference+unpairedrefusal. NO unconditional
+complete-turn durability/baselineautosync requirement/newownerchoice. Currentc040
+skipsunpaired BEFOREpending; registrationALONEno catchup; firstcontextNative-only
+untilmanualsync/laterpairedturn, maycleanexitbeforeportablecheckpoint. Docs/final
+reviewMUSTdisclose; fixtureseedNOTinferencefreefresh-startupproof. Existinguniform
+report/JSON/task linkexactsource; minimalregisteredproofindependent/no newgate-
+fabricatedowner-guardweakening-investigation.
+
 Latestmanager INITIALWINDOWscope: registeredlaterturn proof NOTstartupcoverage.
 ReportedCore0/Native2 firstStop-before-reg awaitscommittedrawqualification. Static
 c040: unpairedStop skipsBEFOREpending; FIRSTcapture+after_status cannotcatchupwhen
