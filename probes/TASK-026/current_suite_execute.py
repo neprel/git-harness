@@ -1,4 +1,4 @@
-"""Frozen source/current-wheel private Docker runner; prepare never copies Native."""
+"""Frozen source/current-wheel private Docker runner; prepare never executes Native."""
 
 import argparse
 import hashlib
@@ -153,6 +153,40 @@ assert HARNESSES['antigravity'].capabilities.supported=={Capability.CONFIGURE}
 print(json.dumps({'installed_exact_sources':len(files),'configure_only':True,'native_invocations':0}))
 """
         run([*python, "-c", verification])
+        native = Path(manifest["native_path"])
+        assert hashlib.sha256(native.read_bytes()).hexdigest() == manifest["native_sha256"]
+        client_tar = Path(temporary) / "native.tar"
+        with tarfile.open(client_tar, "w") as archive:
+            info = tarfile.TarInfo("opt/task026/agy")
+            info.size, info.mode = native.stat().st_size, 0o700
+            info.uid = info.gid = 0
+            info.uname = info.gname = ""
+            with native.open("rb") as stream:
+                archive.addfile(info, stream)
+        run(["docker", "cp", str(client_tar), container + ":/tmp/native.tar"])
+        run(
+            [
+                "docker",
+                "exec",
+                container,
+                "tar",
+                "--no-same-owner",
+                "-xf",
+                "/tmp/native.tar",
+                "-C",
+                "/",
+            ]
+        )
+        run(
+            [
+                *python,
+                "tests/native/antigravity/provision.py",
+                "--binary",
+                "/opt/task026/agy",
+                "--output",
+                "/tmp/antigravity-manifest.json",
+            ]
+        )
         if args.mode == "prepare":
             run(
                 [
@@ -175,21 +209,6 @@ print(json.dumps({'installed_exact_sources':len(files),'configure_only':True,'na
                 raw=True,
             )
         else:
-            native = Path(manifest["native_path"])
-            assert hashlib.sha256(native.read_bytes()).hexdigest() == manifest["native_sha256"]
-            run(["docker", "exec", container, "mkdir", "-p", "/opt/task026"])
-            run(["docker", "cp", str(native), container + ":/opt/task026/agy"])
-            run(["docker", "exec", container, "chmod", "0700", "/opt/task026/agy"])
-            run(
-                [
-                    *python,
-                    "tests/native/antigravity/provision.py",
-                    "--binary",
-                    "/opt/task026/agy",
-                    "--output",
-                    "/tmp/antigravity-manifest.json",
-                ]
-            )
             report["native_attempts"] = 1
             result = run(
                 [

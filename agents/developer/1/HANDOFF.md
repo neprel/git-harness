@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT reusable suite source accepted; pre-Native install corrected — developer/1
+
+[Failure](../../../probes/TASK-026/current-suite-bootstrap-failure.md): sourcef4ac accepted7cd0;
+execute driver EPERM chmod from host-owner docker-copy BEFORE Native/provision;
+native_attempts0/no model/no durability claim.1bfbb97f removed/absenceverified.
+Only root0/mode0700 tar artifact installation corrected; prepare now validates
+installed pin data-only, never executes Native. Current suite/product unchanged.
+Full portable3152PASS96.01s/89.85%, Ruffformat289pass; priorfailure preserved.
+
+
 ## CURRENT reusable current-runtime suite prepared — developer/1
 
 Original reviewa3c31931 found8ignored pytest-cache manifest inputs; excluded.
