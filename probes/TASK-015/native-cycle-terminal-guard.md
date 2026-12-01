@@ -36,3 +36,41 @@ failure cleanup. Tests never execute Native or access user settings. Original
 review of changed transport/cleanup and qualified actual failure precedes any
 corrected finite case. Same image/pins/wheel/request/view/time budgets and audit.
 Current389manifest 72783281b9bdd6c30c11d01ded3c09bb30e7062e2cd198f7a5813260ed8c4cac;111runtime unchanged.
+
+## Independent review — reviewer/1: correction required
+
+Reviewed exactd10c8e4467c91e2056e52c961ba4d415df1a482c. Independent44existing
+controls pass in isolated /tmp/task015-review-d10c8e44/works; Ruff/format2 pass.
+[Independent controls](review-native-cycle-terminal-controls.log). Real pipe and
+separate-session child regressions pass, but omit two actual consent outputs.
+
+D1: cycle View.write still rejects the single Down `b"\x1b[B"` and Right
+`b"\x1b[C"` returned by the reused Antigravity consent() for terms_focus and
+terms_right (oracle.py24,34). Cycle.frame sends these choices through View.write;
+its new finite vocabulary omits both. This preserves a deterministic version of
+the very fixture failure the correction addresses. Include those existing known
+outputs and verify real consent-derived outputs through the actual pipe guard;
+no new consent behavior, client mode or Native gate is required.
+
+Independent reproduction, no Native execution: construct frame1 as
+`"Terms of Service & Data Use\n> [x] " + DATA + "\nenter Toggle"`, actions[];
+frame2 as `"Terms of Service & Data Use\n[x] " + DATA +
+"\n> Previous [ Done ]\nenter Confirm"`, actions["terms_focus"]. Existing
+consent returns (terms_focus,Down) and (terms_right,Right), respectively. Pass
+each returned bytes value to a View allocated with real os.pipe master/statusNone:
+both raise ValueError("unexpected or ended cycle terminal input") in submitted
+source. Thus existing44green checks do not close this source defect.
+
+Prior r1 independently qualified: all7rawitems/symlink bytes exact to commit,
+full94875-byte LF-complete audit passes,229.600632s driver/export0/remove0 and
+actual container absence verified. Initial starting phase only, ValueError at
+inherited write195, Main/AUX/GET0/requests0 and forced_cleanupTrue. Exact first
+input and native provider/internal cause are not proved. Reported one-off external
+cleanup remains forced failure cleanup, never normal Native exit or cycle pass.
+
+Descendant correction is a bounded test-only cleanup improvement: capture under
+exact live Core PID/birth, retain existing close, signal only still-matching
+captured children; separate-session real-child regression passes. No process
+census/product ownership or normal-exit semantics change. D1 is the outstanding
+source finding; hold corrected Native case until closure. Task remains with its
+original executor, not accepted; no Native/model run or product edit by reviewer.

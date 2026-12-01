@@ -5,6 +5,13 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK015d10c8e44 REQUIRES D1correction: cycleView allowlist lacksDown/Right
+returned byactualGemini terms_focus/terms_right. Bothrealconsent+pipe repro fail
+although44controlsPASS/Ruffformat2. DeveloperholdNative notified; existingterminal-
+guard findings/task/log record. Prior7raw/full94875audit/229.600632s/exportremove0/
+actualabsence verified; forcedcleanup/HTTP0/no completedview. Boundeddescendant
+cleanup realprocess checkpasses. Taskwithoriginaldeveloper/full015OPEN/Native0.
+
 CURRENT TASK0154ced721d targetfixturecorrection PASS42controls1.03s/Ruffformat2.
 Directorypublictarget resolves exactnestedcwd+descriptor; filetargetwronglaunchcwd
 reproduced, but originalactualexitcause UNPROVED. Priorattempt7raw/full36078audit/

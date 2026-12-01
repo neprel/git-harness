@@ -264,3 +264,17 @@ completed view/switch. [Qualified review and log](../../../../probes/TASK-015/na
 record all389exact6c1ed inputs and unchanged product/wheel/image/budgets. Same
 finite corrected case ready for coordination with existing in-container parity
 checks; no unchanged retry/new gate. ReviewerNative0/full015 remains OPEN.
+
+
+### Native-cycle terminal correction returned — reviewer/1
+
+Exactd10c8e44 requires correction D1: new View.write omits actual reused
+Gemini terms_focus Down and terms_right Right outputs, so both deterministic
+consent paths still raise. Independent real-consent/realpipe reproduction in
+[review findings](../../../../probes/TASK-015/native-cycle-terminal-guard.md);
+44existingcontrols/Ruffformat2 pass but miss this defect. Minimal knownbytes+
+actualconsent-output regression requested; developer notified to hold corrected
+Nativecase. Prior r1 sevenraw/full94875audit/229.600632s/exportremove0/actualabsence
+verified, forcedcleanup/zeroHTTP/no completedview qualified. Cleanup descendant
+component passes bounded realprocess check; no fullsource/cycle/task acceptance.
+Task remains originaldeveloper; reviewerNative0/no product-owner-peer edits.
