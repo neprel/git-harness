@@ -1,0 +1,529 @@
+{
+  "stage": "completed",
+  "acceptance": false,
+  "native_only_fixture": true,
+  "first_plan": {
+    "exit": 0,
+    "stdout_sha256": "a3c39bff1d312bc020c174bc0715368d14a0effc07a63fc7e66814e31a7dd518",
+    "stdout_bytes": 1573,
+    "stderr": ""
+  },
+  "first_run": {
+    "owner": {
+      "native_pid": 80,
+      "native_birth": 1796093722.25,
+      "public_cli_pid": 76,
+      "native_descendant_executable_verified": true,
+      "native_cwd": "/tmp/task026-context/work/agents/developer/1"
+    },
+    "submission": {
+      "observations": [
+        {
+          "frame_sha256": "ea977dfa57104de2b32dd3e99db9c3b78f519972f530bce6bb9adf6c06d2d9ba",
+          "cursor": [
+            2,
+            8
+          ],
+          "at_ns": 1796093723719395525,
+          "readback": false
+        },
+        {
+          "frame_sha256": "546c426370e127f705243552451140853be082d8852d9f846a83e477df1fbe11",
+          "cursor": [
+            0,
+            8
+          ],
+          "at_ns": 1796093723884486329,
+          "readback": true
+        }
+      ],
+      "pasted": true,
+      "strict_readback_oracle": false,
+      "submission_scope": "controlled_first_use_experiment",
+      "submitted": true
+    },
+    "actions": [
+      "theme",
+      "terms_focus",
+      "terms_right",
+      "terms",
+      "trust",
+      "paste",
+      "submit"
+    ],
+    "frames": [
+      {
+        "sha256": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+        "lines": []
+      },
+      {
+        "sha256": "e0d7e5e4eaa0b5d4f6d4677291621254fef44b5f5be9375776d72b8151e9b1db",
+        "lines": [
+          "Choose your color scheme:        \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+          "    colorblind-friendly light    \u2502   3     import \"fmt\"                                        \u2502",
+          "    colorblind-friendly dark     \u2502   5  +  func greet(name string) {                           \u2502",
+          "                                 \u2502   \u2717 error: compilation failed                               \u2502",
+          "                                 \u2502   \u00b7 dim: press Enter to continue                            \u2502",
+          "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+          "                                                                                                    Gemini 3.1 Pro \u00b7 low"
+        ]
+      },
+      {
+        "sha256": "23b5e722472923ecc3d51122e5d3ab5b394acf49c1bed664416290d267c3b006",
+        "lines": {
+          "screen": "terms",
+          "controls": [
+            {
+              "row": 14,
+              "column": 4,
+              "kind": "checkbox",
+              "focused": true,
+              "checked": true,
+              "label": "data_use_optin",
+              "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+              "label_length": 56
+            },
+            {
+              "row": 25,
+              "kind": "unknown",
+              "sha256": "395e05bef15a651e177bd44cf4a0a902fac93b162e56ba99dbd27fdd99185267",
+              "length": 26,
+              "focused": false
+            }
+          ],
+          "key_hints": [
+            {
+              "row": 28,
+              "hint": "\u2191/\u2193 Navigate"
+            },
+            {
+              "row": 28,
+              "hint": "enter Toggle"
+            }
+          ],
+          "public_footer_rows": [
+            {
+              "row": 28,
+              "text": "  \u2191/\u2193 Navigate \u00b7 enter Toggle"
+            }
+          ]
+        }
+      },
+      {
+        "sha256": "c3cf308ba529f95df43d0910131bd663a2af597829f4a1d4ae8f8a9aa63fee5e",
+        "lines": {
+          "screen": "terms",
+          "controls": [
+            {
+              "row": 14,
+              "column": 4,
+              "kind": "checkbox",
+              "focused": false,
+              "checked": true,
+              "label": "data_use_optin",
+              "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+              "label_length": 56
+            },
+            {
+              "row": 25,
+              "kind": "individual_button",
+              "sha256": "a865cec7770da515d71afe583cefcefcc748741e505c66a4151ab93d7206aa0f",
+              "length": 26,
+              "focused": true,
+              "label": "Previous",
+              "marker_before": "Previous",
+              "marker_column": 2,
+              "column": 5,
+              "other_label": "Done",
+              "selection_evidence": "individual_marker",
+              "public_control_text": "  >  Previous       [Done]"
+            }
+          ],
+          "key_hints": [
+            {
+              "row": 28,
+              "hint": "\u2191/\u2193 Navigate"
+            },
+            {
+              "row": 28,
+              "hint": "enter Confirm"
+            }
+          ],
+          "public_footer_rows": [
+            {
+              "row": 28,
+              "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+            }
+          ]
+        }
+      },
+      {
+        "sha256": "e041f0d126df89dfe64f5c87c43a24af1544faaa8b1a3b74fbcac1f11365c035",
+        "lines": {
+          "screen": "terms",
+          "controls": [
+            {
+              "row": 14,
+              "column": 4,
+              "kind": "checkbox",
+              "focused": false,
+              "checked": true,
+              "label": "data_use_optin",
+              "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+              "label_length": 56
+            },
+            {
+              "row": 25,
+              "kind": "individual_button",
+              "sha256": "aa236c62431584a1d80b593e16aade2c8f325771f64ccc94d41d9c739061e599",
+              "length": 25,
+              "focused": true,
+              "label": "Done",
+              "marker_before": "Done",
+              "marker_column": 18,
+              "column": 21,
+              "other_label": "Previous",
+              "selection_evidence": "individual_marker",
+              "public_control_text": "    [Previous]    >  Done"
+            }
+          ],
+          "key_hints": [
+            {
+              "row": 28,
+              "hint": "\u2191/\u2193 Navigate"
+            },
+            {
+              "row": 28,
+              "hint": "enter Confirm"
+            }
+          ],
+          "public_footer_rows": [
+            {
+              "row": 28,
+              "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+            }
+          ]
+        }
+      },
+      {
+        "sha256": "94586f93173d540b085ca6d02d6656b6595e1a03bc8b2304f66b7bd4988e1834",
+        "lines": [
+          "/tmp/task026-context/work/agents/developer/1",
+          "Do you trust the contents of this project?",
+          "Antigravity CLI requires permission to read, edit, and execute files here.",
+          "> Yes, I trust this folder",
+          "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+          "                                                                                                    Gemini 3.1 Pro \u00b7 low"
+        ]
+      },
+      {
+        "sha256": "ea977dfa57104de2b32dd3e99db9c3b78f519972f530bce6bb9adf6c06d2d9ba",
+        "lines": [
+          "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+          "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+          "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+          "? for shortcuts                                                                                     Gemini 3.1 Pro \u00b7 low"
+        ]
+      },
+      {
+        "sha256": "546c426370e127f705243552451140853be082d8852d9f846a83e477df1fbe11",
+        "lines": [
+          "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+          "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+          "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+          "> [opaque]",
+          "                                                                       G                            Gemini 3.1 Pro \u00b7 low"
+        ]
+      }
+    ],
+    "protocol_replies": [
+      "1b5b3f323032362470",
+      "1b5b3f323032372470",
+      "1b5b3f75"
+    ],
+    "terms_controls": {
+      "screen": "terms",
+      "controls": [
+        {
+          "row": 14,
+          "column": 4,
+          "kind": "checkbox",
+          "focused": false,
+          "checked": true,
+          "label": "data_use_optin",
+          "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+          "label_length": 56
+        },
+        {
+          "row": 25,
+          "kind": "individual_button",
+          "sha256": "aa236c62431584a1d80b593e16aade2c8f325771f64ccc94d41d9c739061e599",
+          "length": 25,
+          "focused": true,
+          "label": "Done",
+          "marker_before": "Done",
+          "marker_column": 18,
+          "column": 21,
+          "other_label": "Previous",
+          "selection_evidence": "individual_marker",
+          "public_control_text": "    [Previous]    >  Done"
+        }
+      ],
+      "key_hints": [
+        {
+          "row": 28,
+          "hint": "\u2191/\u2193 Navigate"
+        },
+        {
+          "row": 28,
+          "hint": "enter Confirm"
+        }
+      ],
+      "public_footer_rows": [
+        {
+          "row": 28,
+          "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+        }
+      ]
+    },
+    "terms_style": {
+      "available": true,
+      "row": 25,
+      "public_text": "    [Previous]    >  Done",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4,
+          "sgr": []
+        },
+        {
+          "start": 4,
+          "end": 14,
+          "sgr": [
+            34
+          ]
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "sgr": [
+            49
+          ]
+        },
+        {
+          "start": 20,
+          "end": 25,
+          "sgr": [
+            32
+          ]
+        }
+      ]
+    },
+    "cursor_diagnostic": {
+      "x": 2,
+      "y": 13,
+      "within_fixed_geometry": true
+    },
+    "last_composer": {
+      "candidate": true,
+      "paste_mode": true,
+      "cursor_x": 2,
+      "cursor_y": 13,
+      "cursor_row_exact": true,
+      "cursor_position_exact": true,
+      "exact_composer_rows": 1,
+      "prefixed_rows": 2,
+      "verified": true
+    },
+    "explicit_sync": {
+      "exit": 0,
+      "stderr": ""
+    },
+    "native_id": "c3d7a363-fa14-4e90-ab30-f779f4647386",
+    "native_only_canonical": true,
+    "canonical": [
+      {
+        "content": {
+          "images": [],
+          "text": "TASK026_NATIVE_CONTEXT_SEED"
+        },
+        "event_id": "evt-96bc45b91a98ec1215c12e6e15743d725ca59c7d484abf734d53f14c5e53f956",
+        "kind": "message",
+        "provenance": {
+          "harness": "antigravity",
+          "record_index": 0,
+          "session_id": "c3d7a363-fa14-4e90-ab30-f779f4647386",
+          "source_id": "2f7b5531-4e88-4df2-bdbf-485bed7ce8f3:0"
+        },
+        "role": "user",
+        "version": 1
+      },
+      {
+        "content": {
+          "images": [],
+          "text": "TASK026_NATIVE_CONTEXT_REPLY"
+        },
+        "event_id": "evt-eb669bcaf2703e1fa3240d5d4fae1e345e8f53b166a154d870f30aa6d1e52974",
+        "kind": "message",
+        "provenance": {
+          "harness": "antigravity",
+          "record_index": 1,
+          "session_id": "c3d7a363-fa14-4e90-ab30-f779f4647386",
+          "source_id": "2f7b5531-4e88-4df2-bdbf-485bed7ce8f3:1"
+        },
+        "role": "assistant",
+        "version": 1
+      }
+    ],
+    "exit_eof": true,
+    "exit_confirm": true,
+    "exit_before_cleanup": 0,
+    "last_frame": [
+      "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+      "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+      "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+      "> [opaque]",
+      "  [opaque]",
+      "press ctrl+d again to exit                                                                          Gemini 3.1 Pro \u00b7 low",
+      "TASK026_USER_STATUS"
+    ],
+    "forced": false,
+    "exit": 0
+  },
+  "saved_plan": {
+    "exit": 4,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 0,
+    "stderr": "unsupported: native history reading is unsupported\n",
+    "known_strict_wal_preview_unsupported": true
+  },
+  "saved_run": {
+    "owner": {
+      "native_pid": 208,
+      "native_birth": 1796093728.42,
+      "public_cli_pid": 204,
+      "native_descendant_executable_verified": true,
+      "native_cwd": "/tmp/task026-context/work/agents/developer/1"
+    },
+    "actions": [],
+    "frames": [
+      {
+        "sha256": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+        "lines": []
+      },
+      {
+        "sha256": "4f856d10b6dbbd0ed384622ee1639296b946874de8c228f8c88283e833e76547",
+        "lines": [
+          "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+          "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+          "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+          "> [opaque]",
+          "  [opaque]",
+          "? for shortcuts                                                                                     Gemini 3.1 Pro \u00b7 low"
+        ]
+      },
+      {
+        "sha256": "0f9ae30c2c1330d94df98f080c7fe7944f4ab691f22710526e487079927b9eab",
+        "lines": [
+          "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+          "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+          "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+          "> [opaque]",
+          "  [opaque]",
+          "press ctrl+d again to exit                                                                          Gemini 3.1 Pro \u00b7 low",
+          "TASK026_USER_STATUS"
+        ]
+      }
+    ],
+    "protocol_replies": [
+      "1b5b3f323032362470",
+      "1b5b3f323032372470",
+      "1b5b3f75"
+    ],
+    "cursor_diagnostic": {
+      "x": 2,
+      "y": 13,
+      "within_fixed_geometry": true
+    },
+    "last_composer": {
+      "candidate": true,
+      "paste_mode": true,
+      "cursor_x": 2,
+      "cursor_y": 13,
+      "cursor_row_exact": true,
+      "cursor_position_exact": true,
+      "exact_composer_rows": 1,
+      "prefixed_rows": 2,
+      "verified": true
+    },
+    "native_id": "c3d7a363-fa14-4e90-ab30-f779f4647386",
+    "same_id_original_home_cwd_canonical": true,
+    "exit_eof": true,
+    "exit_confirm": true,
+    "exit_before_cleanup": 0,
+    "last_frame": [
+      "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+      "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+      "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work/agents/developer/1",
+      "> [opaque]",
+      "  [opaque]",
+      "press ctrl+d again to exit                                                                          Gemini 3.1 Pro \u00b7 low",
+      "TASK026_USER_STATUS"
+    ],
+    "forced": false,
+    "exit": 0
+  },
+  "provider": {
+    "discovery": 0,
+    "main": 1,
+    "requests": [
+      {
+        "path": "/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent?alt=sse",
+        "bytes": 42020,
+        "sha256": "ca04a4ebff759ff0107f7daf5691db1ecd780d8bc96c061467725a2527d3a4d9",
+        "structure": {
+          "top_keys": [
+            "contents",
+            "generationConfig",
+            "systemInstruction",
+            "tools"
+          ],
+          "other_top_keys": 0,
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": true,
+                  "fields": 1
+                }
+              ],
+              "controlled_markers": {
+                "seed": 1,
+                "reply": 0,
+                "second": 0,
+                "second_reply": 0
+              }
+            }
+          ],
+          "has_seed": true,
+          "has_reply": false,
+          "unsubmitted_draft_occurrences": 0
+        },
+        "received_at_ns": 1796093724362356249
+      }
+    ],
+    "rejected": [],
+    "fixed_auxiliary": [
+      {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent",
+        "bytes": 847,
+        "sha256": "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417",
+        "status": 200,
+        "purpose": "conversation_title_generation",
+        "received_at_ns": 1796093723958719737
+      }
+    ]
+  }
+}

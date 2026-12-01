@@ -1,5 +1,12 @@
 # Remaining approved TASK-026 acceptance — developer/1
 
+Current developer update: toolcontext/newturn/checkpoint acceptedf6087804;
+public directory-target saved-origin resume observed3d14/82c and awaiting review.
+Actual saved-history `run --print` exitsUnsupported4 because strictWALpreview
+is not implemented; do not infer preview acceptance from normal run. Images and
+compatiblecompaction remain approved work; no-workerEnd ownerdecision held.
+Historical reviewer source-gap tables below retain their original checkpoints.
+
 Checkpoint5672bcda after the successful optional-run exit observation. This is a
 finite list of unmet approved clauses, not new scope or a whole-task acceptance.
 

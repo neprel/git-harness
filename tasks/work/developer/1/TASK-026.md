@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT public directory-target saved-origin resume observed — developer/1
+
+[Result](../../../../probes/TASK-026/public-saved-results.md):3d14/82c actualpublic firstNative80 andresumed208
+normal0/nonforced; sameID/originalHOME/cwd/currentCore/unchangedcanonical2 from
+othercallerHOME/cwd; Main1only+known847Btitle/no newturn onresume.8raw311305audit
+PASS/exportremove0/absence13.16s/whole0. Directorytargetonly; run--print saved
+history retainsUnsupported4 strictWALpreview gap. Originalreviewnext; no caps/
+filealias/routes/directEnd/full026 claim. Images/compatiblecompact remain.
+
+
 ## CURRENT independent Native-only publicresume case prepared — developer/1
 
 [Plan](../../../../probes/TASK-026/public-saved-preflight.md): preserve733284 toolpositive/history;

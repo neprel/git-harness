@@ -1,0 +1,12 @@
+{
+  "acceptance": false,
+  "observation": "one_native_only_public_saved_origin_resume",
+  "audit_status": "passed",
+  "exit": 0,
+  "controller_exit": 0,
+  "trace_bytes": 311305,
+  "trace_complete": true,
+  "native_send_attempted": true,
+  "completed_send_turn": true,
+  "public_saved_origin_verified": true
+}
