@@ -507,3 +507,17 @@ actualCore switches Codex->Claude->OpenCode->Pi boundedACCEPT exactcontext/newtu
 2-4-6-8prefix-noop/normal0-ownersgone. Agy startingHTTP0/branchcauseUNPROVED, final
 Codexunattempted/wholeFAIL. SAMEfinitecorrectedcycle readycoordinated/existingchecks;
 no full015acceptance/extraNativepairgate/reviewerNative0.
+
+
+### Independent r8 five-switch proof/targeted-close source review — reviewer/1
+
+AllfiveactualCore historyswitches boundedACCEPT exactcontext/newturn/native+Core
+2/4/6/8/10/12/prefix-noop/uniqueIDs/differentCodexIDs. Firstfive normal0/ownersgone;
+finalCodexcheckpointed12 then extraResponsesrefusal/forcedcleanup: wholeFAIL, final
+normalexit/causeunproved.19raw/full1757527audit/50.578329s/exportremove0/actualabsence
+verified. [Independent review and log](../../../../probes/TASK-015/codex-close-diagnostic.md).
+Qualified93b8be3c SOURCEPASS67controls0.98s/Ruffformat6/fournodescollectONLY.
+OneCodex/prior10fixture/oneadmittedMain+knownoptionalTitle/transport3/unknown400/
+boundedprivaterefusalfacts+closeinputfacts; no admission relaxation or timingfixclaim.
+391exact82495/111runtimewheelunchanged. ONEauthorizedtargetedclose readycoordinated
+withsamechecks; no fullcycleretrygate/actualdiagnostic/full015acceptance/Native0.

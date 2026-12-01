@@ -76,3 +76,52 @@ uv run --locked python ../probes/TASK-015/cycle_driver.py --mode execute --obser
 Existing no-network container audit, exact frozen391/installed111 checks before
 Native, finite deadlines, export and removal checks remain required. No new
 image build, client pin, owner gate, dependency or framework. Root LICENSE intact.
+
+## Independent r8/targeted diagnostic review — reviewer/1
+
+All five actual receiving history switches ACCEPTED as bounded composition
+evidence; whole r8 remains FAILED because final normal close is unverified.
+All19rawitems/symlink bytes match commit93b8be3c. Full LF-complete1757527-byte
+audit passes;50.578329s driver/export0/remove0 and actual Docker absence verified.
+Six native/canonical exports independently contain exact2/4/6/8/10/12 controlled
+events, unique canonical IDs and every prior prefix unchanged. Strict receiving
+Main contexts3/5/7/9/11, one fixed new turn each, repeat index-byte no-op and
+different initial/final Codex IDs source-bound/retained facts verified. First
+five views normal0/original owners gone. Final phase checkpointed12; one extra
+Responses refusal/forcedcleanup, no final normal-exit proof. Main[0,1,1,1,1,1],
+AUX/GET0. DTO/refusal site/close-input state absent in old result: exact cause
+unproved, no title mismatch or draft/empty-composer inference.
+
+Qualified SOURCE93b8be3c2f1af57159822fab6ab653ca05add1b2 PASS. Independent
+67controlsPASS0.98s/Ruffformat6; four Native nodes collect only in exact snapshot
+/tmp/task015-review-93b8be3c/works. From works/: `uv run --locked pytest --no-cov
+tests/unit/test_cycle_protocol.py tests/unit/test_cycle_controller.py`;
+collect-only command unchanged. [Independent controls](review-codex-close-diagnostic-controls.log).
+Reviewer Native executions0.
+
+Only one Codex launches, ten-message prior fixture uses actual codec/Core seed,
+previous five Main/aux counters stay zero. Fixed new user must pass the unchanged
+phase5 eleven-message oracle for admitted Main and owning readback/checkpointed12.
+Three total transport requests bound the known Main/title and refused diagnostic
+observation; admission remains one Main/one exact known title, unknown requests
+still HTTP400. Rejection can produce observed diagnostic only, never positive
+close. Positive close requires checkpointed completion, normal foreground and
+actual owner gone without rejection. Ordinary full-cycle ceiling9 is unchanged.
+
+Content-free refusal facts retain static validator function/line, whitelisted
+roles/source and fixed-template flags, not body/error message/auth. New bounded
+close before/typed frames redact fixture credentials and retain typed/echo/Enter
+ordering. Source controls verify known/unknown/malformed/privacy and duplicate
+HTTP refusal. Added frame observation may perturb timing; a nonreproduction is
+not cause closure or a functional timing fix. Normal close operation unchanged.
+Manager permits targeted close evidence alongside r8; no full-cycle replay gate.
+
+All391 frozen inputs match committed93b8be3c, manifest
+82495ed942c8543ec190cd69a13e69f2a0e9bdcf20655dddeeadef67ff3693ec.
+Runtime source unchanged since accepteda957200c;111wheel sources still exact
+cebabde4, prior accepted sdist/package verification retained. SAME immutable image
+with current input overlay/installed111 checks before Native; no product change.
+ONE manager-authorized final-Codex diagnostic ready for coordination under
+existing isolation/audit/export/cleanup/finite limits. No new pair/broad replay/
+gate or actual diagnostic/full TASK-015/hosted/release acceptance. All earlier
+failures and original-owner/registration/serializer qualifications preserved.

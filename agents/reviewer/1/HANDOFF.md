@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK01593b8be3c r8ALL5historyswitches boundedACCEPT exactcontext/newturn/
+2-12NativeCore/prefix-noop/uniqueIDs/differentCodexIDs. First5normal0-ownergone;final
+Codexcheckpoint12thenextraResponsesrefusal/forced/wholeFAIL/causeUNPROVED.19raw/
+full1757527audit/50.578329s/exportremove0/actualabsenceverified. TargetedCodexclose
+SOURCEPASS67controls0.98s/Ruffformat6/4nodescollectonly; oneCodex/prior10fixture/
+transport3/unchangedMain-title-admission/unknown400/privatefacts, observernotfix.
+391exact82495/runtime111wheelunchanged. Existingclose-diagnostic/task/log record;
+ONEtargetedclose readycoordinated/samechecks/no fullcycleretrygate/full015/Native0.
+
 CURRENT TASK015a957200c remainingcallbackproductcomponents ACCEPTED.6oldred/
 316owning6.87s/Ruffformat7/29cleandistPASS; existingregistrycopy+ownoverride inAgy
 status/CodexSessionStart preservesguards/unknownbusy/descriptor/delegate/privacy.
