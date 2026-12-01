@@ -5480,3 +5480,18 @@ concrete demonstrated gaps only; extra snapshot/proxy machinery needs demonstrat
 necessity. This records interpretation of existing70be/d8e owner scope, not a new
 requirement or approval gate. Pending implementation WIP is not accepted by this
 scope record; prior findings and guards remain.
+
+
+### Pending-idle source fix accepted; decisive cause qualified — reviewer/1
+
+d82b17af decisive14raw/358a8b6/full741096audit/actualabsence48.912304s verified:
+actualcurrent_not_idle=>NOsync; separateNativeprefix6/finalneweridle227/Core4,
+nonatomicsamples/no internalNativecauseclaim/forced-noEOF. Corrected358/31ad/R8
+Native0/11rawexact/pin111/actualabsence3.978279s; wheelc9da-sdistd3eb exact111.
+Independent295owningPASS4.38s/Ruffformat25/realSQLitedeferred2->4/prefix-noop/
+replacement-disabled-worker-generation guards/latercompletedprefix allowed.
+ExistingviewpendingStop+newerSAMEgenidle re-entersoriginalguards/commonSync;
+compareclear preservesnewmarker/switchdropspending. No exactturnSHA-proxy/polling/
+newprocess/commonchange; 7734scopehonored. Existing checkpoint-readiness-fix.md+
+reviewJSON recordSOURCEacceptance. WrapperOFFasserted; actualUNWRAPPEDproofpending/
+no correctedNative-full026-capclaim/reviewerNative/product-owner-peer edits.

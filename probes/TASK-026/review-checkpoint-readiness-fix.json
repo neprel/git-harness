@@ -1,0 +1,65 @@
+{
+  "source": "d82b17afcb44d1a41e42145cb2071c512d4c7326",
+  "raw": {
+    "current-suite-checkpoint-decisive": {
+      "raw_hashes": {
+        "pytest.stdout": "0c4c482d873f1e4d86d17d7efa15d7fdcdd6f03f47a3928afcbe69b1320ac0c1",
+        "driver.json": "84c2597297e3da96dcf4ca00217b196ca54e2f1a50733822bd29234fff777a3b",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "50180a20d5e2429772de0c40980329341afeb5ac09230e71df694a97c6e18ca2",
+        "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "1bcd1953b0756a97a797f6210a55278b63e029bf4fa59e1dd90d2120f33d216a",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/managed-164.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/last-screen.txt": "551c7d1d0beb326e31f2cce59efb52d30491b1f30a27dbbdb64dbbc5bf7bdb1b",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-198.json": "e2bd886669cdde8ae62364f062e613aa11b426cb5cdefb396e6a153543e61a81",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "8317e39425b3d25896fdd969c11559f7bb8bb07d83169760b778507de898a109",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/managed-164.json": "8105264899a6cef65d89313cb15b88d73fd58d892a3de899d3767c0698a98cf7",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-121.json": "25d53f442bf32da8480468cd50a84b35b8abb9a2dcb3e2c55103a96c2423d94e",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/managed-204.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-153.json": "7c73389fb4470831ffe4d476f219f58a07fc08230f9a5baf217f5303af3b007b",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/managed-204.json": "8105264899a6cef65d89313cb15b88d73fd58d892a3de899d3767c0698a98cf7"
+      },
+      "seconds": 48.912304,
+      "container_absent": true,
+      "native_attempts": 1
+    },
+    "current-suite-preparation-r8": {
+      "raw_hashes": {
+        "pytest.stdout": "0338ec3d22296bb30b8cb47e156789df610ed72a1682dd5974827562acbf7cef",
+        "driver.json": "e39a6eb362597dbc0fed0e46e8bec32d12f43f69bb5e83a031521c4c837f2956",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_diagnostic_wrapper_preser0/managed-61.stderr": "d28236f00b5d169e8bc673a31ce388b162466e91ea86c163601e4360075d0d7c",
+        "test_diagnostic_wrapper_preser0/managed-61.stdout": "84dd9867d17e41e65749034c72c24900be88c7a54f88902c4b487c5c5d60eaf1",
+        "test_diagnostic_wrapper_preser0/evidence/managed-61.json": "8105264899a6cef65d89313cb15b88d73fd58d892a3de899d3767c0698a98cf7",
+        "test_diagnostic_wrapper_preser0/evidence/managed-61.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "test_diagnostic_wrapper_preser1/managed-66.stdout": "84dd9867d17e41e65749034c72c24900be88c7a54f88902c4b487c5c5d60eaf1",
+        "test_diagnostic_wrapper_preser1/managed-66.stderr": "d28236f00b5d169e8bc673a31ce388b162466e91ea86c163601e4360075d0d7c",
+        "test_diagnostic_wrapper_preser1/evidence/managed-66.json": "6c248c9c493b76829eebd1d7b857b84a7734cbfb8b5aa1dbc1d4e3d7ed579a8b",
+        "test_diagnostic_wrapper_preser1/evidence/managed-66.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "seconds": 3.978279,
+      "container_absent": true,
+      "native_attempts": 0
+    }
+  },
+  "decisive_trace_bytes": 741096,
+  "skip_current_not_idle_verified": true,
+  "native_complete_prefix_six_readable_verified": true,
+  "later_idle_publication_verified": true,
+  "reviewer_native_executions": 0,
+  "exact_turn_snapshot_required": false,
+  "exact_wheel_sdist_sources": 111,
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": "c9da54793ca1769a36ad7cdab7acd2de6080160fe0f42d591d2266f64790f1ff",
+    "git_harness-1.0.0.tar.gz": "d3ebaa7edf9c6b1d6d5d4b13142d5e4b9f05ae7c5e67f4071beed79756c09b50"
+  },
+  "corrected_native_outcome_accepted": false,
+  "full_task_accepted": false,
+  "full_decisive_network_audit_passed": true,
+  "independent_owning_checks_passed": 295,
+  "independent_owning_checks_seconds": 4.38,
+  "ruff_checks_passed": true,
+  "ruff_format_files": 25,
+  "source_component_accepted": true,
+  "diagnostic_wrapper_disabled_in_corrected_suite": true,
+  "unwrapped_corrected_native_proof_pending": true
+}

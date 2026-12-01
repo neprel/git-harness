@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestd82b17af pendingidleSOURCEaccepted: checkpoint-readiness-fix+reviewJSON.
+Decisive14raw/358a8b6/full741096audit/absence48.912304s: actualcurrent_not_idle=>
+NOsync; separateNative6/finalneweridle227/Core4/nonatomicsamples/internalcause
+unproved/forcednoEOF. Corrected358/31ad/R8Native0/11raw/pin111/absence3.978279s/
+wheelc9da-sdistd3ebexact111/independent295PASS4.38s/Ruffformat25. Existingview
+pendingStop/newerSAMEgenidle->sameoriginalguards/commonSync/compareclear-newmarker
+preserved/switchdropspending. No exactturnSHA-proxy/polling/newprocess/commonchange;
+7734scopehonored. WrapperOFFasserted; actualUNWRAPPEDproofpending/no full026-cap/
+correctedNativeclaim/Native0review.
+
 Latestmanager checkpointscopeclarification recordedtask: originalruntime/SID/gen+
 currentcompletedidle/enabledhistory/no liveworkers+existingcommonowner-prefixguards.
 NO exact-turnSHA/cursor requirement; later validcompletedprefix samecurrentsession

@@ -40,3 +40,40 @@ final native test asserts it is off. The record-only observer cannot sync or rep
 Original independent source review precedes one unwrapped regular+nested automatic
 checkpoint proof before any explicit final sync. No actual corrected outcome,
 capability promotion, fullTASK026, routes or hosted gates is claimed yet.
+
+## Independent decisive-evidence/source component acceptance — reviewer/1
+
+Decisive14raw files matchd82b17af; all358inputs/exacta8b6manifest match0a0b9b39.
+Complete741096-byte audit independently passes; controller/pytestFAIL/forced cleanup
+remain. Export/remove0/actualabsence verify;48.912304s. Actual managed firstskip
+history_disabled, secondskip current_not_idle identify NO sync on that second
+invocation. Separate Stop198 observer and final observer read6complete Native
+events; original full Core owner/alive, enabled/no workers/current source facts
+verify. Final neweridlecallback227 vsStopobserver184/canonical4 is retained.
+Observer is not atomic with handler: no claim that managed invocation saw that
+idle sample or a particular Native internal cause. No watcher/receiver/normalEOF.
+
+Correctedd82b17af SOURCEcomponent accepted. All358inputs/exact31ad9335 manifest,
+wheelc9da5479/sdistd3ebaa7e hashes and111source bytes verify. R8Native0/11raw exact/
+installedpin111/imports/15controls/exportremove0/actualabsence3.978279s checked.
+Independent isolated295owning checks pass4.38s; Ruff passes/25files formatted.
+Real common SQLite tests demonstrate deferred2then4 with preserved prefix/no-op,
+Core-owner/generation/disabled/worker guards and permitted later valid same-session
+completed prefix. No cursor/SHA proxy or exact-turn snapshot constraint remains.
+
+Source keeps pending Stop only in existing view after verified fullyIdle/original
+source/history/worker checks and verified available-but-not-idle status. Newer
+same-generation idle publication re-enters the same guarded on_stop path; expected
+pending/generation/callback/FIRSTowner-source/currentidle and common sync guards
+are rechecked. Successful sync clears only that exact marker under target lock;
+newer pending markers survive compare-clear, and generation changes drop pending.
+No latest-descriptor adoption, polling/process/dependency, implicit history enable,
+worker stop or shared common-service/finalizer change. Original callback budgets
+remain. This satisfies7734e3cc scope clarification; not an exact-turn requirement.
+
+Corrected suite disables the diagnostic wrapper and explicitly asserts OFF; observer
+remains read-only. Actual UNWRAPPED regular/nested durability, repeat/disabled and
+normal EOF proof is still pending. No corrected Native outcome, fullTASK026/caps,
+route/hosted acceptance or new execution gate. Prior failed evidence preserved;
+reviewer Native executions0/no product/owner/peer edits.
+[Independent evidence](review-checkpoint-readiness-fix.json).
