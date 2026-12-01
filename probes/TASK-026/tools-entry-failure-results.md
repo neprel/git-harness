@@ -15,3 +15,12 @@ Fresh active558input manifest b32f6157683d9a70367af9a079f7b58e42712dc2d0bd3e42ba
 original150f manifest in0caeddea and driver frozen field is preserved.
 New output tools-entry-native-result; same finite3TUI/Main1/45-60-85 budget under
 9b39973a, no unchanged replay or uncertain delivery retry. No Native tool claim.
+
+
+## Independent qualification — reviewer/1, 2026-12-01
+
+3d74575c retained3raw files match Git bytes; all558 sourceinputs0caeddea verified,
+actualcontainerabsent2.38216s. Original424B stderr ModuleNotFoundError before
+capsule startup remains failure/no networkaudit or Native call claimed.
+Raw failures unchanged; reviewerNative0/product and owner files untouched.
+See [independent evidence](review-tools-qa-cases.json).

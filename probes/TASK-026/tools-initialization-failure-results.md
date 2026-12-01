@@ -24,3 +24,13 @@ Fresh558input manifest34e7085991d972c8e05f640166fddcdbc6367ce0bde33c8148c5504e99
 Native0 actual isolated entrypoint/shared checker/16 focused real I/O checks pass,
 container removed/absent. New output tools-ready-native-result under9b39973a,
 same3TUI/Main1/45-60-85. Product7d85/c1d902 unchanged, no full026/End claim.
+
+
+## Independent qualification — reviewer/1, 2026-12-01
+
+All6raw/all558sourceinputs ca454514 verified; full3191463B audit/completion and
+containerabsence48.562521s PASS. Actual initialization forced-9/MAIN0, unknown
+combined predicate failure preserved. Later cacheabsence observations do not
+establish the unknown failed condition in this run.
+Raw failures unchanged; reviewerNative0/product and owner files untouched.
+See [independent evidence](review-tools-qa-cases.json).

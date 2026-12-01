@@ -30,3 +30,21 @@ Fresh559input manifest7d10915ab7e604408b995fdb37b8ff505ea85473a537fa17d5f3bd1c1d
 new output tools-context-native-result, one diagnostic case same finite3TUI/Main1/
 45-60-85 under9b39973a. Every run creates a fresh synthetic conversation; no
 uncertain delivery is retried, no unchanged replay or product inference test.
+
+
+## Independent qualification — reviewer/1, 2026-12-01
+
+All16raw/all559sourceinputs304bafcb verified against Git; full316155B audit/
+completion and actualcontainerabsence10.973847s PASS. Initial75 exits0/nonforced
+without model; Core4eventimport/recovery/sameSIDreuse verified from receipts and
+sourcebound controller. Retained synthetic candidate.db independently decoded:
+4content records equal candidate.jsonl, linked tool call/error result preserved.
+Receiving167/currentSID/APIaccepted0 then strictprovider rejects actual3.1request
+before any accepted MAINresponse. Raw recorded reason gives no validation
+condition/shape; absence or preservation of actual tool context is not inferred.
+No suffix/publicresume/turncompletion accepted. Forcedreceiving-9/wholeFAIL and
+reparented Stop observation are qualified, not End/completion evidence. Added
+bounded content-free diagnostics inspected;9HTTP/private fixture tests PASS4.09s
+including sentinel refusal. Product changes after7d85 are outside this review.
+Raw failures unchanged; reviewerNative0/product and owner files untouched.
+See [independent evidence](review-tools-qa-cases.json).

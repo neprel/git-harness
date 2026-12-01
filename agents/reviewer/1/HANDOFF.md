@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest toolQA298b280c accepted7d85only:504inputs/22f5manifest/exact109package/
+c1d902wheel21f9953sdist/MacLinux3079/29dist/QAabsence verified. 3d74575c retains
+fourfailed cases qualified in existingreports+review-tools-qa-cases.json:3/6/6/16raw,
+558/558/558/559inputs/full0/3191463/155504/316155audit(asapplicable)/absence.
+Furthestinitial75normal0/Core4importrecoveryreuse/receiving167currentAPIaccepted0;
+providerunknownconditionreject=>no toolcontext/suffix/resume. SyntheticDB4exact
+content/toolerror decodeverified.9fixturetestsPASS4.09s/Native0. Newdiagnosticoutput
+and productWIP beyond7d85 awaitsubmission; preserveFAILs/full026open.
+
 Latest tools7d85f49f R2sourcecomponent accepted:tools-findings.md +review-tools-
 fixed-source.json/full-macos.log. D1closed/93focused6.24s/Ruffformat268/3079isolated
 full89.83%98.02s/all356works exactbytes.540threecall interleavings greatestclosed

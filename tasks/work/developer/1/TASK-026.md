@@ -4272,3 +4272,16 @@ Pin descriptorproof reproduced data-only/Native0. tools-findings.md and
 review-tools-fixed-source.json/full-macos.log record evidence. Correctedpackage/
 LinuxQA/actualNativeimporttools pending; images/compact/full026 remainopen.
 Initial2151 failure preserved. Product/ownerfiles unchanged by reviewer.
+
+
+### Corrected tool QA and failed Native sequence qualified — reviewer/1
+
+298b280c QAaccepted7d85 only:504inputs/22f5manifest/exact109wheel+sdist/hashc1d902/
+21f9953/3079Mac-Linux/29dist/containerabsence verified. Four original rawfailed
+cases independentlyqualified:3/6/6/16raw;558/558/558/559sourceinputs; traces0/
+3191463/155504/316155 and absence2.38216/48.562521/6.032598/10.973847s. Existing
+reports+review-tools-qa-cases.json contain evidence. Furthest actual Core4import/
+recovery/reuse/currentAPIadmission accepted narrowly; retained syntheticDB decode
+matches4canonicalcontents/toolerror. Actualrequest strictoracle unknowncondition
+refused=>no toolcontext/suffix/resume acceptance.9fixturetestsPASS4.09s,Native0.
+OriginalFAILs unchanged/new diagnostic+productWIP notaccepted/full026 remainsopen.

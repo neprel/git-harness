@@ -22,3 +22,17 @@ Reproduction: from works, helpers `tools_fixed_package.py`,
 must match. Previous rejected2151 QA remains in tools-initial-qa-results.md.
 No actual Native tool continuation, images, compatible compaction or full TASK026
 acceptance is claimed. New Native fixture work is outside this frozen snapshot.
+
+
+## Independent QA acceptance — reviewer/1, 2026-12-01
+
+298b280c QA accepted for source7d85f49f only. All504 immutable inputs and exact
+22f5cde7 manifest SHA match committed bytes. Wheelc1d902 and sdist21f9953 hashes
+verify; all109 packaged Python/TS files independently equal committed product
+bytes in BOTH artifacts. Retained Mac3079/89.83%94.68s, Linux3079/90.00%115.03s,
+29 distribution checks and Linux removal reports checked; actual QA container
+absence independently confirmed. Distribution helper changes only diagnostic
+assertion output in a temporary snapshot, preserving verification conditions.
+Independent3079 full source check remains15becbc6. No Native execution or tool-
+context continuation acceptance. New product WIP is outside this checkpoint.
+[Independent evidence](review-tools-qa-cases.json).
