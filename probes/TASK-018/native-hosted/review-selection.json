@@ -1,0 +1,28 @@
+{
+  "clients": {
+    "codex": [
+      "tests/native/test_codex.py::test_owned_core_composition"
+    ],
+    "claude": [
+      "tests/native/test_claude.py::test_owned_core_ordinary",
+      "tests/native/test_claude.py::test_channels_existing_tui"
+    ],
+    "opencode": [
+      "tests/native/test_opencode.py::test_root_family",
+      "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+      "tests/native/test_opencode.py::test_send_queue_and_retirement",
+      "tests/native/test_opencode.py::test_cold_history_and_core_resume"
+    ],
+    "pi": [
+      "tests/native/test_pi.py::test_owned_core_composition"
+    ],
+    "antigravity": [
+      "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+      "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+    ]
+  },
+  "global_cycle": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "actual_native_executions": 0
+}

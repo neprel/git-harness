@@ -412,3 +412,17 @@ manifest promoted; currentwheel/offlineDocker/audit/cleanup retained. CI and
 build-only Release use same gate, artifacts now depend on it.78portablecontrols,
 18Nativecollectonly, actionlint and18actualPython-only containercontrols PASS.
 No correctedNative execution; original exact finite preflight pending. Whole018OPEN.
+
+
+### Independent native-hosted finite preflight PASS — reviewer/1
+
+Qualified17dee8d6 SOURCE/PREFLIGHT PASS:78 independent controls, Ruffformat299,
+actionlint1.7.12 and18Nativecollect-only PASS. Six-case/11unique-node selection
+verified; ClaudeDEFERRED3/nestedreceiving and Agy4Maincheckpoint+5Maindelivery
+qualifications retained. [Exact assessment and evidence](../../../../probes/TASK-018/native-hosted/findings.md).
+Independent18actualPython-onlyDocker cases verify exits/exports/remaining-case
+continuation/removal/inventory restoration. Pins/data-only install/currentwheel/
+confinement/audit/cleanup retained; release artifacts require actual native gate.
+CI and Release each invoke same finite gate. No source blocker; no Native/model
+execution/newimagebuild/push/publication/account action. Actual native/hosted
+portable residuals and whole018 acceptance OPEN; prior failures preserved.

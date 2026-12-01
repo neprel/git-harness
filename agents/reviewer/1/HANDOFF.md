@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 nativehosted17dee8d6 finiteSOURCE/PREFLIGHT PASS.
+78independentcontrols/Ruffformat299/actionlint1.7.12/18NativecollectonlyPASS.
+Exact6cases11uniqueNodes PERworkflow; CIandReleaseeachinvokesgate. ClaudeDEFERRED3/
+nestedreceivingglobalnotperclient; Agy4Maincheckpoint+5MaindeliveryknownAux2.
+Existingcontrollers/models/budgets/owner/history/readback/normalexit guards retained.
+DataonlycombinedARMpins/Piaddon/Agyarchive/currentinstalledwheel/isolation audited;
+no newimagebuildorNativeexecution. Independent18Python-onlyDockercontrols all0/
+Claude7/reportsfile job0/1/1 exports6/6/0 inventoriesrestored. Findings/task+6review
+filesrecord. No sourceblocker; actualNative/hostedportable residual/whole018OPEN.
+No automaticretry/replaygrant/push/publish/account/ownerfileedit; --only exactpaths.
+
 CURRENT TASK018 hostedportable6fbcc14f source/package componentACCEPTED.
 Independent3380PASS107.34s/18Nativedeselected/0skip/51warnings/Ruffformat299/
 29distribution/111exactruntime/rebuiltwheel237d698b-sdist0f8dfc57 match. Truebranches
