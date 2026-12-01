@@ -115,3 +115,14 @@ def test_exact_core_import_recovery_reuse_and_suffix_helper(tmp_path, monkeypatc
         "repeat_added_events": 0,
         "repeat_index_bytes_unchanged": True,
     }
+
+    # All retained writer references remain mandatory: private fixture is not public support.
+    import pytest
+
+    from git_harness.errors import GitHarnessError
+    from git_harness.harnesses import HARNESSES
+    from git_harness.history import HistoryStore
+    from git_harness.launch import guard
+
+    with pytest.raises(GitHarnessError, match="saved harness is unsupported"):
+        guard(target, None, HARNESSES, 2, store=HistoryStore(target))

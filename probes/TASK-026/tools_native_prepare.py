@@ -141,6 +141,8 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
             + [
                 "pytest",
                 "../probes/TASK-026/test_tools_fixture.py",
+                "tests/unit/test_antigravity_foreground.py",
+                "tests/unit/test_launch.py",
                 "../probes/TASK-026/test_tools_exit.py",
                 "../probes/TASK-026/test_tools_candidate.py",
                 "../probes/TASK-026/test_foreground_view.py",
@@ -160,7 +162,7 @@ print(json.dumps({'inputs_verified':len(m['inputs']),'native_absent':True}))
                 "-B",
                 "-c",
                 "import runpy,pathlib;"
-                "v=runpy.run_path('/workspace/probes/TASK-026/tools_probe.py',"
+                "v=runpy.run_path('/workspace/probes/TASK-026/public_saved_probe.py',"
                 "run_name='task026_native0_actual_entrypoint');"
                 "v['frozen_manifest'](pathlib.Path('/workspace'));"
                 "print('actual isolated capsule entrypoint+loader PASS/native0')",
@@ -182,7 +184,9 @@ finally:
         report["removal_verified"] = (
             absent.returncode != 0 and "no such object" in absent.stderr.lower()
         )
-    (probe / "tools-wrapper-native-preparation.json").write_text(json.dumps(report, indent=2) + "\n")
+    (probe / "public-saved-bound-native-preparation.json").write_text(
+        json.dumps(report, indent=2) + "\n"
+    )
 print(json.dumps({k: v for k, v in report.items() if k != "commands"}))
 if report.get("result") != "passed":
     raise SystemExit(1)

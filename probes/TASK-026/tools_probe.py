@@ -53,7 +53,7 @@ def projection(events):
     return [{key: event[key] for key in ("kind", "role", "content")} for event in events]
 
 
-def pump(view, phase, deadline, provider, callback):
+def pump(view, phase, deadline, provider, callback, *, submission=None):
     """Normal consent, stable own terminal observations, then bounded normal EOF."""
     replies = {
         b"\x1b[?2026$p": b"\x1b[?2026;0$y",
@@ -114,6 +114,11 @@ def pump(view, phase, deadline, provider, callback):
                 continue
             empty = inspect_composer(frame, cursor, view.output, "")
             phase["last_composer"] = empty
+            if submission is not None and not exiting and not submission.get("submitted"):
+                action = semantic.submit_step(view, frame, cursor, provider, submission, os.write)
+                if action:
+                    phase["actions"].append(action)
+                    continue
             if not exiting and empty["verified"] and callback(frame):
                 exiting = True
                 phase["exit_eof"] = True

@@ -56,3 +56,24 @@ def test_saved_native_origin_differs_from_public_caller_cwd(tmp_path):
         assert view.facts["native_pid"] != view.facts["public_cli_pid"]
     finally:
         assert view.close()
+
+
+def test_pre_native_public_cli_failure_retains_owned_diagnostic(tmp_path):
+    import pytest
+
+    python = str(Path(sys.executable).resolve())
+    with pytest.raises(RuntimeError, match="ended before Native") as caught:
+        ForegroundView(
+            [
+                python,
+                "-u",
+                "-c",
+                "import sys,time;print('TASK026_PRE_NATIVE_REASON',flush=True);"
+                "time.sleep(.05);sys.exit(4)",
+            ],
+            {"HOME": str(tmp_path), "PATH": "/usr/bin:/bin", "TERM": "xterm-256color"},
+            tmp_path,
+            tmp_path / "never-executed-native",
+        )
+    assert caught.value.public_cli_exit == 4
+    assert b"TASK026_PRE_NATIVE_REASON" in caught.value.public_cli_output

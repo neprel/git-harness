@@ -12,6 +12,17 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT independent Native-only publicresume case prepared — developer/1
+
+[Plan](../../../../probes/TASK-026/public-saved-preflight.md): preserve733284 toolpositive/history;
+offlineCoreguard reproducesfakeunsupportedprojection, receiptsnotretargeted.
+IndependentordinaryNative-onlyconversation->normalexit->publicsavedID fromother
+HOME/cwd/noadditionalMain,2TUIs/Main1/directorytarget/same45-60-85. Captureprint/
+CLIearlyerror; knownstrictWALpreviewunsupported separate/unexpectederrorstops.
+82c2716f/563inputs68LinuxNative0+actualentry/sharedcheckerPASS/removed. Productf94/
+8622unchanged. Actualsavedresume nextunder9b39973a, no whole026/filealiasclaim.
+
+
 ## CURRENT actual linked-tool Native continuation complete; savedresume test blocked — developer/1
 
 [Result](../../../../probes/TASK-026/tools-continuation-partial-results.md):b5/e37 actualinit+receiver normal0/

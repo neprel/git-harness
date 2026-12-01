@@ -41,7 +41,10 @@ class ForegroundView:
                     raise RuntimeError("public run ended before Native appeared")
             else:
                 raise TimeoutError("actual Native descendant did not appear")
-        except BaseException:
+        except BaseException as error:
+            # In-memory only; the owning controller redacts/bounds any retained diagnostic.
+            error.public_cli_exit = self.client.status
+            error.public_cli_output = bytes(self.client.output[-4096:])
             self.client.close()
             raise
 
