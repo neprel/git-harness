@@ -44,3 +44,48 @@ verifier29checks PASS; all111 runtime files match source, wheel and sdist exactl
 Hashes in package.json; distribution.log and build.log retained. No Native/model
 execution, tag, upload, account change or root LICENSE edit. This is local source/
 package evidence; original source review and actual hosted rerun remain pending.
+
+## Independent component verdict — reviewer/1
+
+Qualified source/package component ACCEPTED at exact
+`6fbcc14f27d9c60f9f4d6c85230b0715deb5e639`. Whole TASK-018 remains open.
+Reviewed exact archive `/tmp/task018-review-hosted-6fbcc14f/works`, the hosted
+failure excerpts/final statuses, and FEATURE-002 R5/FEATURE-004 R3-R4.
+
+The only runtime change admits the actually observed framework interpreter
+basename `Python` in existing worker entrypoint parsing. Module/script/marked
+hook checks, PID/birth/UID/current argv, immutable proof, orphan classification
+and immediate pre-signal rechecks remain unchanged. Independent in-memory old
+parser control reproduces two positive failures with two refusals retained;
+corrected parser passes all four ([result](review-framework.log)). No installed
+product source was patched for this comparison and no Native client was run.
+
+Actual kernel cmdline/executable fixtures test the recorded process rather than
+venv launcher spelling. Ready-marker/stable-argv fixture removes the observable
+launcher race without claiming it caused the original activation failure.
+Controlled TZPATH aliases contain identical full TZIF bytes; different NY/Panama
+rules and local-file identity remain asserted. Runtime TZIF hashing is unchanged.
+Forced cleanup and locked cold-read assertions/budgets are unchanged; wrappers
+only record diagnostics. Both hosted timing causes and hosted closure remain
+unproved. No retries, additional waits, reduced coverage floor or skip introduced.
+
+Independent locked full suite:3380 PASS in107.34s,18 Native deselected,
+51 existing warnings, zero failures/errors/skips ([log](review-full.log)).
+Unchanged report_ci exits0 ([report](review-report.json)); true branches4551/5348
+=85.09723261032161%, combined90.52% separately. Per-file branch sums agree with
+[totals](review-coverage-totals.json); denominator/excluded47 unchanged.
+Ruff check/format all299 files PASS. uv build and clean archive distribution
+verifier29 checks PASS. All111 runtime files are byte-identical across exact
+source/wheel/sdist; independently rebuilt hashes match submission
+([artifact proof](review-package.json)).
+
+Reproduction from isolated works/: `uv run --locked pytest
+--junitxml=/tmp/task018-review-hosted.xml
+--cov-report=json:/tmp/task018-review-hosted-coverage.json`, then existing
+`scripts/report_ci.py` with that JUnit/JSON; `uv build` and
+`uv run --locked python scripts/verify_distribution.py` with only the new pair.
+No source blocker for the corrected ordinary hosted push. This verdict is local
+macOS source/package evidence, not hosted matrix, adapter Native or whole-task
+acceptance. Baseline workflows remain FAILURE, cancelled jobs remain cancelled,
+and build/publish skips remain unverified. No Native/model/push/publication/tag/
+account action or owner LICENSE/AGENTS edit; prior findings preserved.

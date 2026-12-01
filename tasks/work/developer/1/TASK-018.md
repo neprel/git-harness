@@ -386,3 +386,18 @@ unexplained with diagnostic-only assertions. [Findings and evidence](../../../..
 Local3380PASS/85.0972truebranch/report0, Ruff/format299,29clean packagechecks and
 111exact runtimefiles PASS. Original source assessment/actual hosted rerun pending;
 whole018 OPEN, no Native/model/publication/tag/account action.
+
+
+### Independent hosted-portable correction component accepted — reviewer/1
+
+Qualified exact6fbcc14f source/package ACCEPTED: independent3380PASS107.34s,
+18Nativedeselected/0skip/51warnings; truebranches4551/5348=85.0972326%, report0.
+Ruffformat299/29distributionchecks/111exactruntime/rebuiltartifacthashes PASS.
+[Review, regression and independent reports](../../../../probes/TASK-018/hosted-portable-fixes/findings.md).
+Observed frameworkPython selection corrected without weakening ownership/proof;
+old positive cases fail/corrected pass, unrelated entrypoints refused. Kernel
+process fixtures/controlledTZIF meaningful; two timing budgets/assertions unchanged
+with diagnostics only. Original activation/timing causes and hosted closure
+unproved. No source blocker for ordinary corrected hosted push; no new Native
+replay requested. BaselineFAIL/cancelled/skipped records preserved; whole018OPEN.
+ReviewerNative/model/push/publish/tag/account0, owner/peerfiles untouched.
