@@ -1,0 +1,59 @@
+{
+  "source": "0a0b9b3954a8b7f61beac24ac46ede427870abfd",
+  "raw": {
+    "current-suite-checkpoint-diagnostic": {
+      "raw_hashes": {
+        "pytest.stdout": "0bbc23853e8664b99e58e7219b3cc8cadcb2bd871fa96f08ab0d39bb7086552e",
+        "driver.json": "082d7e1fb681a97d60e239d341595bef494c605b809fc36610322ed6df66102b",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "0d2c6228bf91b8e3898201c54c46a7d8bfe8a79fa0c27aefc23a7dd5a7b9baf9",
+        "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "ac92382854c53a5c489c2ed1c7d51fee3ad7d1a5dcea424fd015217f5bc9da65",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/managed-207.json": "8105264899a6cef65d89313cb15b88d73fd58d892a3de899d3767c0698a98cf7",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-124.json": "336e12b926d1a07d2ffcfbc9b88c8349df60613c9cd4ded7c1c30c13749d0651",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/managed-164.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-156.json": "b6306543f92c6a806cbbb8f3ee7bce25cae67d7a1509c005c5979f3db0e9ccff",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-199.json": "f0b7ef58e9731d15dd5d82d65df93d668f4b85daa3c0e9af86744588af277217",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/last-screen.txt": "02c270df3c8264fb1dc522a238fd5f3fd936876a621d30d677be06ca007387eb",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "5d35db441559f6886d23a97769259730b2d84ffd46a79609cfb783e45b96e6cb",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/managed-164.json": "8105264899a6cef65d89313cb15b88d73fd58d892a3de899d3767c0698a98cf7",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/managed-207.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "seconds": 48.931859,
+      "container_absent": true,
+      "native_attempts": 1
+    },
+    "current-suite-preparation-r7": {
+      "raw_hashes": {
+        "pytest.stdout": "0338ec3d22296bb30b8cb47e156789df610ed72a1682dd5974827562acbf7cef",
+        "driver.json": "1acde18f7d7807b164999cd8baa12e21323af2cac195317af84d6d7988dd7f8c",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_diagnostic_wrapper_preser0/managed-61.stderr": "d28236f00b5d169e8bc673a31ce388b162466e91ea86c163601e4360075d0d7c",
+        "test_diagnostic_wrapper_preser0/managed-61.stdout": "84dd9867d17e41e65749034c72c24900be88c7a54f88902c4b487c5c5d60eaf1",
+        "test_diagnostic_wrapper_preser0/evidence/managed-61.json": "8105264899a6cef65d89313cb15b88d73fd58d892a3de899d3767c0698a98cf7",
+        "test_diagnostic_wrapper_preser0/evidence/managed-61.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "test_diagnostic_wrapper_preser1/managed-66.stdout": "84dd9867d17e41e65749034c72c24900be88c7a54f88902c4b487c5c5d60eaf1",
+        "test_diagnostic_wrapper_preser1/managed-66.stderr": "d28236f00b5d169e8bc673a31ce388b162466e91ea86c163601e4360075d0d7c",
+        "test_diagnostic_wrapper_preser1/evidence/managed-66.json": "6c248c9c493b76829eebd1d7b857b84a7734cbfb8b5aa1dbc1d4e3d7ed579a8b",
+        "test_diagnostic_wrapper_preser1/evidence/managed-66.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "seconds": 4.029009,
+      "container_absent": true,
+      "native_attempts": 0
+    }
+  },
+  "wrapped_trace_bytes": 754387,
+  "reviewer_native_executions": 0,
+  "eligibility_guard_sync_ast_unchanged_except_fixed_skip_prints": true,
+  "prior_wrapped_failure_cause_proved": false,
+  "diagnostic_is_final_unwrapped_proof": false,
+  "full_task_accepted": false,
+  "full_trace_audit_passed": true,
+  "independent_owning_checks_passed": 289,
+  "independent_owning_checks_seconds": 3.81,
+  "ruff_checks_passed": true,
+  "ruff_format_files": 24,
+  "exact_wheel_sdist_source_files": 111,
+  "wheel_sha256": "58ee410fba0f01280dd8a00cade98cba0e63c7e264c7f0807b8e1b42e0f92a7b",
+  "sdist_sha256": "6e2696ee7a5848c2de00f99c171b6b34aec21de532a02f711c02e0548b2d1ba3",
+  "diagnostic_source_component_accepted": true
+}

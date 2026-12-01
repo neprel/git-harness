@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest0a0b9b39 branchdiagnosticsource accepted: checkpoint-diagnostic-findings+
+reviewJSON. Prior14raw/3586863/full754387audit/absence48.931859s/2managedexit0+
+errors0/Main3/final4/secondobserverIDLE=>causeUNPROVEN/forcednoEOF. New358a8b6/
+R7Native0/raw11/pin111/absence4.029009s/independent289PASS3.81s/Ruffformat24/
+wheel58ee-sdist6e26exact111. ONLYfixedskip-result-errorCLASS stderr; normalized
+on_stopASTexact150f/guardsbudgetsyncsame. ObserverreadonlyNativeprefix/fullowner/
+notatomicwithhandler. WrapperDIAGNOSTIConly/finalUNWRAPPEDproofpending/no full026/
+cause-cap-guardrelaxation/Native0review.
+
 Latestcd878dac actualcheckpointfailurequalified+diagnosticsourceaccepted:
 current-suite-checkpoint-failure+reviewJSON. Original10raw/358e053/full725789audit/
 absence48.632532s/Main3/title1/from-disabled/idleReply/2fullyIdleStops/final4not6/

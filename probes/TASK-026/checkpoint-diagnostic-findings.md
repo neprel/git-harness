@@ -34,3 +34,36 @@ Native0/source review required before one decisive follow-up; no guessed sleep,
 hook-before-persistence claim, automatic retry or product guard relaxation.
 After any demonstrated correction, final automatic persistence must use the
 unwrapped generated managed command before explicit sync. WholeTASK026 remains open.
+
+## Independent qualification and branch-diagnostic source acceptance — reviewer/1
+
+Prior wrapped case14raw files match0a0b9b39,358inputs/exact6863manifest matchcd878.
+Full754387-byte network audit independently passes; controller/pytestfailure and
+forcedcleanup remain. Export/remove0/actualabsence verify;48.931859s. Main3/title1/
+no rejections/finalcanonical4; managed2start+2exit0 and genericerrors0 verified.
+Stop156 observerworking/callback129, Stop199 observeridle/callback185; both original
+SID/presentreceipt/agentlabelmatch only. Neither observed state is the managed
+handler's exact branch proof. In particular second cached-busy cause is UNPROVEN.
+No workers/receiver/normalEOF; do not infer persistence-before-hook or timeout.
+
+New0a0b9b39 diagnosticsource component accepted for finite diagnosis. All358inputs/
+exacta8b68a4fmanifest verify; R7retained11files matchcommit, Native0/imports/pin+
+installed111/15controls/exportremove0/actualabsence4.029009s checked. Independent
+isolated289owning checks pass3.81s/Ruffformat24. Wheel58ee410f/sdist6e2696ee
+SHA and all111source bytes independently verify. Product diff is ONLY owning
+checkpoint/registration diagnostic output. AST comparison against150f confirms
+on_stop guard/control/sync AST exact after normalizing fixed _skip prints to the
+old returnNone; synchronization arguments, budget, owner/source and worker/
+history guards remain. Handler reports actual sync.added_count/errorCLASS only,
+stdout{}, return0 unchanged; no callback/session text in these diagnostics.
+
+Observer uses existing read-only Native history API for actual complete-prefix
+counts/cursor plus receipt/fullCoreowner/environment/worker facts, never sync,
+checkpoint or repair. Its samples are separate from managed handler timing; no
+claim that observer and handler saw an identical atomic instant. Wrapper still
+changes process/output timing and remains diagnostic-only. Branch logs/errorclass
+plus source/native-prefix facts may identify the next causal boundary; original
+failure cannot be retroactively explained by source alone. Final UNWRAPPED
+checkpoint durability before explicit sync remains required. No fullTASK026/caps,
+Native execution by reviewer, product/owner/peer edits or new execution gate.
+[Independent evidence](review-checkpoint-branch-diagnostics.json).
