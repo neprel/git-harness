@@ -156,7 +156,8 @@ def test_reader_uses_captured_history_not_later_home_and_returns_exact_events(so
     result = storage.read(ReadHistoryRequest(session, 1))
     assert [event.content.text for event in result.events] == ["known"]
     assert storage.read(ReadHistoryRequest(session, 1, result.cursor)).events == ()
-    assert isinstance(storage.read(ReadHistoryRequest(session, 1, dry_run=True)), Unsupported)
+    preview = storage.read(ReadHistoryRequest(session, 1, dry_run=True))
+    assert preview.events == result.events and preview.cursor == result.cursor
     with pytest.raises(HistoryConflict, match="path differs"):
         storage.read(ReadHistoryRequest(replace(session, history_path=Path("/unrelated")), 1))
 

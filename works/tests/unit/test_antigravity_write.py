@@ -471,6 +471,8 @@ def test_core_imports_linked_error_tool_projection_and_reuses_without_duplicate_
         history_context=entry.history_context,
     )
     read = storage.read(ReadHistoryRequest(native_session, 2))
+    preview = storage.read(ReadHistoryRequest(native_session, 2, dry_run=True))
+    assert preview == read
     assert [e.content for e in read.events] == [e.content for e in before]
     assert read.events[3].content.is_error
     if with_compaction:

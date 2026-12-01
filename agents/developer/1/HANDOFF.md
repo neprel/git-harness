@@ -1,5 +1,15 @@
 # developer/1 handoff
 
+## CURRENT strict WAL preview source implemented, original review next — developer/1
+
+[Source](../../../probes/TASK-026/preview-findings.md): privatein-memory committedWALoverlay +boundedstable
+read-only main/WAL/journal snapshots; no sourceSQLite/SHM/tempfile writes. ro-mode
+mutatesSHM/immutablemissescommittedWAL provedNative0. Checksums/salts/lastcommit/
+size/identity/deadline guards; uncertainunfinishedframes/rollbackjournal refuse.
+Capturedorigin/importprojection/prefix unchanged; ordinarybackupunchanged/cursorv6.
+255AntigravitytestsPASS2.75s/Ruffformat26; actualNativepreview/fullQA pending.
+Image833fe1f2/summary4bf552f5 acceptedcomponents; full026/directEnd/caps remainopen.
+
 ## CURRENT compatible summary Native continuation complete — developer/1
 
 [Result](../../../probes/TASK-026/compaction-native-results.md):1850/8d3634e1 currentNative/API0/Main1,
