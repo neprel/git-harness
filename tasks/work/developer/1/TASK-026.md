@@ -4709,3 +4709,14 @@ is meaningful approvedverification; no prune/rolebridge/guessedcuts. Current3par
 failure didNOTcountsummary, so no summaryvisibility claim. Existingremaining-
 acceptance.md records conditionalassessment; committedfailure/trace pending.
 No extraownerdecision/gate/replay/productedit/reviewerNative.
+
+
+### Compaction prefix failure/proof/private oracle qualified — reviewer/1
+
+56e2ce2116raw577inputs251301audit/actualabsence10.269181s verified. APIaccepted/
+3contents/priorrawtext0/newuser1, SUMMARYnotcounted => no actualsummaryvisibility.
+Pinned3prefixproofoutputsexact+independentRET checked; compatibleprefixreplacement
+supports134a8ae2.11privateHTTP-Core-controllerPASS4.80s/correctedexactsummaryonce+
+newuser/order/types+negativecontrols/SUMMARYdiagnostic accepted. Existingreport+
+review-compaction-context-failure.json. WholeFAILs preserved/productunchanged/
+actualcontext-newturnpending/no newgate/reviewerNative0.

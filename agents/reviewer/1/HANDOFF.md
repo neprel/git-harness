@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestsummarycontext56e2ce21 qualified:16raw577inputs251301audit/absence10.269181s.
+compaction-context-failure-results.md+reviewJSON. APIadmitted3contents/priorraw0/
+newuser1 butSUMMARYnotcounted=>no actualsummaryclaim.3prefixproofoutputsexact+
+independentfinalizeRET checked.11privateHTTP-Core-controllerPASS4.80s/corrected
+summaryonce+exactnewuser/order/types/negativecontrols/explicitSUMMARYcounts accepted.
+Product08ab unchanged; wholeFAILs retained/correctedactual pending/no newgate/
+ownerwaiver/replay/Native0review.134a8ae2 compatibleprefixassessment remains.
+
 Latestsummaryprivatefailure2aa75691 qualified:14raw577inputs156665audit/
 absence7.086780s; compaction-projection-failure-results.md+reviewJSON. Initnormal0/
 Core3publicsummaryimportdecodeexact thenKeyErroroptionalrole before receiving/

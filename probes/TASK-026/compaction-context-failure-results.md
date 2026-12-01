@@ -58,3 +58,29 @@ go run ../probes/TASK-026/inspect_planner_media.go /tmp/git-harness-task026-cli-
 /usr/bin/objdump --disassemble --start-address=0x8d715e4 --stop-address=0x8d71778 /tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity
 /usr/bin/objdump --disassemble --start-address=0x8d71cd4 --stop-address=0x8d71d7c /tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity
 ```
+
+
+## Independent failure/consumer/oracle assessment — reviewer/1, 2026-12-01
+
+56e2ce2116raw bytes/SHA values matchcommit; all577 sourceinputs match2aa75691.
+Full251301B audit/completion/actualcontainerabsence PASS10.269181s. Currentreceiver
+APIadmitted, actual3contents/prioruser0/assistant0/newuser1, acceptedMAIN0/forced/
+wholeFAIL preserved. SUMMARYcount absent in olddiagnostic: no summary visibility
+or completedturn inferred from uncounted textpart. EarlierroleFAIL unchanged.
+
+Pinned3prefixproof outputs independently reproduced EXACTLY (GoJSON and2bounded
+objdump ranges). Reviewed reversewalk/type23status3 selection, checkpoint message/
+finalize path; separately disassembled0x8d71d70..84 confirmsRET at0x8d71d7c. This
+supports Native prefixreplacement semantics without storedrow pruning, not a
+captured runtime stack/allconfigurations claim. Existing134a8ae2 requirement
+assessment applies: compatible summary need not duplicate oldmodeltexts.
+
+Correctedprivateoracle accepted narrowly;11HTTP/Core/controller checks PASS4.80s.
+Exactknownsummaryonce/userrole/before EXACTnewuser plus oldmodelmarkersabsent in
+this tested checkpointmode; texttypes/order/missing/duplicates/wrongsummary/image/
+modifiednewuser refuse. Diagnostics now explicitly countSUMMARY oneveryrefusal.
+Originalsource/canonical/nativeprefix and normalization/readback/newturn/noop
+assertions retained. No productfield/rolebridge/cuts/serializer/requirement change,
+no generic weakening/ownerwaiver/newgate/replay byreviewer. Actual summary
+consumption/newturn remains pending fresh sourcebound evidence.
+[Independent record](review-compaction-context-failure.json), reviewerNative0.

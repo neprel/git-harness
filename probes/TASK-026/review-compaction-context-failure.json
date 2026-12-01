@@ -1,0 +1,32 @@
+{
+  "source": "2aa756915cc09ebdce4741a2ad7344a60b074faa",
+  "inputs": 577,
+  "raw_hashes": {
+    "candidate.jsonl": "7c6c3411d8fa5d0ee337d08c44ebec975f998d9cf1c166d03b6faea147ef805c",
+    "core-import-receipt.json": "b4552bd65739dc380c1a4ccfc15c853b679e13ed6a63cc066b21965675659ce7",
+    "hook-Stop-222.json": "f136d23b53f15a4518dfc1af5af2fd35883ed90c3dd1ba2dd1b896529f44bd0b",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-jetbox_summaries_proto.pb": "55ca91bd278c749ae91818fc965a87c875accd7315ccf3ecdbf6ef21eea39d3a",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-pending-result.json": "3687da0aa0b8d7890e96bf2db28eeecbb0312988a6b75c657e54090015e24af5",
+    "candidate.db": "6f44d427c4633bfb44cb1538c97e8e494aa2934cab8143df881e8628e454a7c4",
+    "candidate-conversation_summaries.db": "73c2f438c103e950b31df32ff5dd42be6c4329db920f207f9d123c38342b7be1",
+    "capsule.json": "463ea5d3c8c5bc657a8369b95611a4c31fb3539c7d107db8e0674a957d4b8006",
+    "terms.json": "587d23603401197f580da0c4cf778b3117521def8d08794e8ea13173c69d1f88",
+    "driver.json": "a5e3dc4cb2cba930121e34d919f73329b0fa1c056ceef5a1aac15b4cc38d1c2c",
+    "network.trace": "d3331723f028124a988eb29b6944df8547851020549adee3b068f17cccafa6d6",
+    "core-import-index.json": "bf0cf59653426978b93752a3a5c79b34a10904177034f8263ac44427b94e8156",
+    "hook-SessionStart-219.json": "168eeecfb6e1bc62e2261b115400dc0177212b3454b9702098caa5ce04406dda",
+    "core-import.json": "36e86fd81b923c072b74653e2c86824e5c50698cbd32d6224b63d50b8c2d4b08"
+  },
+  "trace_bytes": 251301,
+  "elapsed_seconds": 10.269181,
+  "container_absent": true,
+  "native_executions": 0,
+  "prefix_consumer_proof_exact": true,
+  "actual_summary_visibility_accepted": false,
+  "private_oracle_accepted": true,
+  "private_checks_passed": 11,
+  "private_seconds": 4.8,
+  "checkpoint_finalize_ret_independently_checked": true
+}
