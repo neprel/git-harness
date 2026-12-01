@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK015f11a1fdb wrappedtitlefixture SOURCEPASS68controls0.91s/Ruffformat2.
+Targetdiagnostic7raw/full168400audit/6.935798s/exportremove0/actualabsence verified;
+Main1/checkpoint12thenoldadmit144titleguard rejectsroles4/knownprompt5/coherent
+metadata. CauseclassifiedTHISdiagnostic, notdecodedr8; quittypedonly/noechoEnter/
+normalcloseUNPROVED/forced. ReusesacceptedCodexlastuser/input_text classifier,
+sameidentity/schema/oneaux/Maincontext.391exact742394/runtime111wheelimageunchanged.
+ONEcorrectedtargetclose readycoordinated/samechecks/no fullcycleretrygate/full015/
+Native0. Existingclose-diagnostic/task/log preservequalifications.
+
 CURRENT TASK01593b8be3c r8ALL5historyswitches boundedACCEPT exactcontext/newturn/
 2-12NativeCore/prefix-noop/uniqueIDs/differentCodexIDs. First5normal0-ownergone;final
 Codexcheckpoint12thenextraResponsesrefusal/forced/wholeFAIL/causeUNPROVED.19raw/

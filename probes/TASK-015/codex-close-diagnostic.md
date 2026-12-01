@@ -164,3 +164,43 @@ rejects duplicate/payload+quit/wrong blocktype/schema/root/source/lateruser.
 [Controls](codex-title-wrapper-controls.log):68PASS/Ruffformat2.
 Frozen391manifest 742394298045017ccf1802afc9ce199944e318c6856a62882f1cd73bd8e98667, unchanged wheelcebabde4/image50eda.
 No corrected-title Native execution yet.
+
+## Independent title correction/actual diagnostic review — reviewer/1
+
+Qualified SOURCEf11a1fdb444fe557a33033145e1d441012c2b801 PASS. Independent
+68controlsPASS0.91s/Ruffformat2 in /tmp/task015-review-f11a1fdb/works; same cycle
+protocol/controller command. [Independent controls](review-codex-title-wrapper-controls.log).
+Reviewer Native0.
+
+All7 actual diagnostic rawitems/symlink bytes exactf11a1fdb, full LF-complete
+168400-byte audit passes,6.935798s driver/export0/remove0 and actual Docker absence
+verified. Single final fixture Codex admitted one Main with eleven controlled
+messages and checkpointed12, then title request was refused at old admit144.
+Facts verify exact model/title schema, thread_title/different root, final known
+title prompt5, roles developer/developer/user/user, quit/combined false. The old
+source guard is after coherent title metadata validation; length4 necessarily
+violates its len==1 condition. This establishes this diagnostic's fixture title
+mismatch. It does not retroactively decode r8's unretained request.
+
+Close action facts show only typed /quit, no echo/Enter before refusal; no operator
+sequencing cause follows. Explicit forced cleanup, aux0/rejection1/GET0 and observed
+result remain; final normal close still unverified. No raw body/wrapper/auth is
+exported; content-free source-bound facts suffice for this narrow classification.
+
+Changed title branch follows accepted tests/native/codex/protocol.py recognize:
+last user must be message with exact single input_text TITLE_PREFIX+current fixture
+user. Native wrappers do not need to be the sole input item. Existing exact model/
+stream/title schema, coherent turn identity, different root/thread_title and one
+aux ceiling remain. Main ordered context/one-Main and all transport ceilings are
+unchanged. Duplicate/payload+quit/wrong type/schema/root/source/later user refuse.
+No arbitrary prompt or unknown auxiliary is waived; no product/runtime change.
+No blocking changed-source issue found.
+
+All391 frozen inputs match committedf11a1fdb, manifest
+742394298045017ccf1802afc9ce199944e318c6856a62882f1cd73bd8e98667.
+Runtime/111wheelcebabde4/image unchanged from prior package review. Executor full
+3285/89.85% log inspected, not a new reviewer full run. ONE corrected targeted
+close ready for coordination with same before-Native current-source/installed
+parity, isolation/audit/cleanup and finite quotas. No full-cycle replay/new pair/
+gate or actual corrected close/TASK-015/hosted/release acceptance. Prior failed
+cases, r8 accepted five-switch history limits and all qualifications preserved.

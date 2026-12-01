@@ -523,3 +523,16 @@ OneCodex/prior10fixture/oneadmittedMain+knownoptionalTitle/transport3/unknown400
 boundedprivaterefusalfacts+closeinputfacts; no admission relaxation or timingfixclaim.
 391exact82495/111runtimewheelunchanged. ONEauthorizedtargetedclose readycoordinated
 withsamechecks; no fullcycleretrygate/actualdiagnostic/full015acceptance/Native0.
+
+
+### Independent Codex wrapped-title fixture correction review — reviewer/1
+
+Qualifiedf11a1fdb SOURCEPASS68controls0.91s/Ruffformat2. Capturedtitle metadata/
+knownfinalprompt/roles4/staticoldguard prove targeteddiagnostic fixturemismatch;
+acceptedCodexoracle last-user message/input_text rule reused, same model/schema/
+identity/oneaux/Maincontext. [Review and log](../../../../probes/TASK-015/codex-close-diagnostic.md).
+Sevenraw/full168400audit/6.935798s/exportremove0/actualabsence verified; oneMain/
+checkpoint12 then title400/forced; /quit typedonly/noechoEnter/normalcloseunproved.
+Originalr8unknownrequestnotretroactivelydecoded.391exact742394/runtimewheelimage
+unchanged. ONEcorrectedtargetedclose readycoordinated/samechecks; no fullcycle
+replay/newpairgate/actualcorrectedclose/full015acceptance. ReviewerNative0.
