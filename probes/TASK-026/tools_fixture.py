@@ -189,6 +189,9 @@ def diagnostic(value, environment=None):
 
 
 class Handler(base.Handler):
+    validator = staticmethod(validate)
+    diagnose = staticmethod(diagnostic)
+
     def do_POST(self):
         if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
             return self.reject("wrong host")
@@ -211,9 +214,9 @@ class Handler(base.Handler):
             if len(raw) != length:
                 raise ValueError
             value = json.loads(raw)
-            self.request_diagnostic = diagnostic(value, self.server.redaction_environment)
+            self.request_diagnostic = self.diagnose(value, self.server.redaction_environment)
             self.request_diagnostic.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
-            facts = validate(value)
+            facts = self.validator(value)
         except (ValueError, UnicodeError, RecursionError) as error:
             if hasattr(self, "request_diagnostic"):
                 # validate() raises fixed local conditions; parse errors are not exported.
@@ -244,7 +247,7 @@ class Handler(base.Handler):
 
 
 @contextmanager
-def fixture():
-    with base.fixture(handler=Handler) as server:
+def fixture(handler=Handler):
+    with base.fixture(handler=handler) as server:
         server.redaction_environment = {}
         yield server

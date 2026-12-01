@@ -12,6 +12,16 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT image source accepted/fullQA complete; Native case ready — developer/1
+
+[QA](../../../../probes/TASK-026/images-qa-results.md):6a458221 accepted4977ee30;
+3098Mac89.88%/3098Linux90.05%/Ruff276/exact109package/29distPASS/Native0/removed.
+Newf67ea64b wheel/cursorv5; no oldv4import replay. e4675fbf/570inputs141LinuxNative0+
+actualentry/sharedcheckerPASS/removed. ONEzero-modelinit/Coreimage4import/API/
+3PNGcontext/newturn6/prefix/checkpoint/normalexit2TUI/Main1 case next9b39973a.
+No currentNativeimage/preview/compact/directEnd/full026/caps claim yet.
+
+
 ## CURRENT embedded-image codec source implemented — developer/1
 
 [Findings](../../../../probes/TASK-026/images-findings.md): owninghistory.py modernMedia MIME1/bytes2,

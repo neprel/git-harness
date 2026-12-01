@@ -36,13 +36,13 @@ for name, digest in manifest["inputs"].items():
     assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
 native = Path("/tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity")
 assert hashlib.sha256(native.read_bytes()).hexdigest() == manifest["native_sha256"]
-wheel = Path("/tmp/task026-tools-short-dist/git_harness-1.0.0-py3-none-any.whl")
+wheel = Path("/tmp/task026-images-dist/git_harness-1.0.0-py3-none-any.whl")
 assert hashlib.sha256(wheel.read_bytes()).hexdigest() == manifest["product_wheel"]
-output = probe / "public-saved-native-result"
+output = probe / "images-native-result"
 assert not output.exists()
 output.mkdir(mode=0o700)
 report = {
-    "kind": "one-native-only-public-saved-origin-resume",
+    "kind": "one-imported-native-image-context-continuation",
     "acceptance": False,
     "reviewed_source": args.reviewed_source,
     "reviewed_manifest_sha256": expected,
@@ -206,7 +206,7 @@ try:
                 "python",
                 "-I",
                 "-B",
-                "/workspace/probes/TASK-026/public_saved_probe.py",
+                "/workspace/probes/TASK-026/images_probe.py",
                 "--capsule",
             ],
             ok=False,
