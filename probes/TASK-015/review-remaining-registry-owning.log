@@ -1,0 +1,27 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task015-review-a957200c/works
+      Built git-harness @ file:///private/tmp/task015-review-a957200c/works
+Installed 15 packages in 19ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task015-review-a957200c/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 316 items
+
+tests/unit/test_antigravity_registration.py ...                          [  0%]
+tests/unit/test_antigravity_integration.py ............................. [ 10%]
+..                                                                       [ 10%]
+tests/unit/test_codex_registration.py .................................. [ 21%]
+..............................                                           [ 31%]
+tests/unit/test_opencode_registration.py ..........                      [ 34%]
+tests/integration/test_launch_handoff.py ............................... [ 43%]
+...                                                                      [ 44%]
+tests/integration/test_registration.py ..............                    [ 49%]
+tests/unit/test_activation.py .......................................... [ 62%]
+........................................................................ [ 85%]
+........................                                                 [ 93%]
+tests/unit/test_cycle_controller.py ......................               [100%]
+
+============================= 316 passed in 6.87s ==============================

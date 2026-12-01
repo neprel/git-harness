@@ -497,3 +497,18 @@ full3277PASS104.37s/89.85%,Ruffformat299/29distribution/111exact new archives.
 Current391 manifest/package frozen. R7 three-switch bounded positive and later
 Agy startup failure stay qualified; no retroactive cause claim. Original minimal
 source/package review next; SAME finite cycle follows, no extra diagnostic/pair.
+
+
+### Independent remaining callback dispatch components accepted — reviewer/1
+
+Qualifieda957200c Agy/Codex callbackcomponents ACCEPTED:6oldsource red failures
+independentlyreproduced;316owning/commonchecks6.87s/Ruffformat7/29cleandistPASS.
+[Review and logs](../../../../probes/TASK-015/remaining-registry-handoffs.md).
+Registrycopy+ownoverride preserves source/owner/common guards, unknown5/busy6,
+descriptor/Agydelegate/capture/privacy.391exacta42fec9a/111wheelcebabde4-sdist6cb9767c
+verified; currentwheeloverlay+391/111 BEFORENative mandatory.
+r7 15raw/full3704624audit/91.126371s/exportremove0/actualabsence verified; THREE
+actualCore switches Codex->Claude->OpenCode->Pi boundedACCEPT exactcontext/newturn/
+2-4-6-8prefix-noop/normal0-ownersgone. Agy startingHTTP0/branchcauseUNPROVED, final
+Codexunattempted/wholeFAIL. SAMEfinitecorrectedcycle readycoordinated/existingchecks;
+no full015acceptance/extraNativepairgate/reviewerNative0.
