@@ -4315,3 +4315,12 @@ review-tools-error-source.json qualify16raw/559inputs/272952audit/absence10.6975
 actualorderedcall/args exact but resultmarker0=>oracle correctlyrefused; original
 FAILunchanged. CorrectedfullQA/package/actualNative receivingproofpending. No
 errorreader scope/cursor/common change or whole026 claim;reviewerNative0.
+
+
+### Error writer QA qualified; runtime remains open — reviewer/1
+
+495821c8 QA508inputs/989aeb36/exact109package+artifactSHAs/3079MacLinux/29dist/
+actualQAabsence verified. Existing tools-error-qa-results.md records limits.
+Subsequentactual APIaccepted but sameerrorresultmarker0 reported;1d200 source/
+QAacceptance does not close actualNative defect. Executor preservingraw; no
+unchangedreplay/reviewerNative/productedits.

@@ -22,3 +22,18 @@ saved-origin resume. Current560input manifest9d1fa0158b2c5b15ca22259f91c6be8dfd3
 removed. Explicitly workers0, max3 sequential Native TUIs and6total EOF controls;
 old inherited worker-purpose fields removed. Same45-60-85/image/pin/isolation/
 audit bounds. No correctedNative/whole026 claim before actual run.
+
+
+## Independent QA qualification — reviewer/1, 2026-12-01
+
+495821c8 QA verified for1d200523 only. All508 source inputs match committed
+bytes and989aeb36 manifest SHA. Both artifact SHA values verified; all109 Python/
+TS product files in wheel+sdist equal committed1d200523 source. Retained logs
+show3079Mac98.43s/89.83%,3079Linux116.16s/90.00%,29 distribution PASS. Linux
+QA removal record and actual container absence independently confirmed. Prior
+source-focused93PASS6.12s remains6f7e35d5; no reviewer Native execution.
+
+QA does not establish Native error-result preservation: subsequent actualcase
+reported identical missing TOOL_OUTPUT marker and refusal; runtime defect stays
+open. Raw result is being preserved by executor for committed qualification.
+No unchanged replay requested; source/schema readiness is not runtime acceptance.
