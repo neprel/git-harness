@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT actual fork withdrawal / clear outcome unretained — developer/1
+
+[Result](../../../probes/TASK-026/identity-fork-partial-results.md): ONEe8acaa38/3c90053e wholeFAIL1/forced.
+Fork exactcommandTab/readback/Enter => newID+generation/samePID; oldprobe/check
+unknown/publicmessage5refused/descriptorunchanged. Clearentered but assumedempty
+IDgate notsatisfied; latestview notretained/no clearoutcomeclaim.8raw2493562audit/
+completion/removeabsence48.903927s. Sourceobservationcorrection then tools priority;
+no immediateunchangedreplay/productchange/End/full026/caps acceptance.
+
 ## CURRENT own-command completion case ready — developer/1
 
 3c90053e/540inputs unchanged9b52b349+c278. Private exactknowncommand+NativeTab
