@@ -4551,3 +4551,16 @@ suffice for truthfultestedmode loss/warning/sourcepreservation; no fullimagepari
 acceptance/zero-loss claim. Rolebridge/extra content/forcedserializer/paritywaiver
 needsmaterialownerdecision, notauthorizedhere. Existingplanner-media-findings.md+
 remaining-acceptance.md record assessment. No product/spec/fixtureedits/Native0.
+
+### Scope tested-mode assistant image context limitation — manager/1
+
+Reviewer81f202dd confirms existing supported-content/omission clauses permit
+truthful tested-mode context-loss reporting. Preserve the assistant image in
+portable and native history; report the observed receiving-context limitation
+with existing warning/loss patterns, not a universal Native format claim.
+No synthetic user/tool bridge, role change or forced serializer mode. The next
+meaningful image case must preserve exact user/tool image bytes in the model
+request, all original image data on roundtrip, and explicit assistant-context
+limitation alongside a completed new turn/prefix. Keep the original failed
+three-image-context expectation as evidence. No common interface or extra owner
+waiver is authorized/needed merely to report this supported-content limitation.
