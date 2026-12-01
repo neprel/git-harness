@@ -64,3 +64,40 @@ No-worker End decision remains held; current capabilities remain CONFIGURE only.
 Root LICENSE unchanged. Reproduction uses the exact source/frozen preparation and
 fallback_execute.py command documented in fallback-native-preparation.md; do not
 replay this unchanged case merely to change static acceptance metadata.
+
+
+## Independent narrow fallback integration acceptance — reviewer/1
+
+d8203629 component accepted. All21raw files matchcommittedbytes/SHA values;
+all619 inputs match3ea16352 and frozenmanifest equals committed0ba5acfa exactly.
+Full586730B audit/completion/actualcontainerabsence PASS18.855671s; driver/
+capsule/controller0/staticacceptancefalse retained. Wheel3f8d6aad/sdist622e1a90
+SHAs and ALL110 product sources independently equal521f213a in BOTH artifacts.
+Native0preparation/installedchecks/actualcontainerabsence and29distPASS checked;
+three privatecontrols independentlyPASS1.25s. Sharedtransport unchanged; no
+commonmatrix replay/newframework/optionalvariant blockers. ReviewerNative0.
+
+Realcallback Corepane/socket equals realNativeforegroundbinding; originalPID66/
+birth/SID checked through phases, SERVERpresent/CLIENTabsent. Currentempty input
+newattestorTrue; privateexactdraft expectedreadbackTrue but emptyinputFalse.
+Publicdraftnegative3/deferred viaTmux and exactbefore/afterdraft bytes unchanged;
+Main1. Positivepublicmessage0/tmuxaccepted once uses unchangedliteralpaste/readback/
+separateEnter sourcepath; source's SINGLELINE payload prevents newline-alone from
+explaining submission. ActualMain2 exactinputonce/priorcontext/sameSID/fixedreply/
+newverifiedsame-IDidleStop andreadyTrue establish processing beyondstdoutreceipt.
+No Unicode/multiline/unknownUIvariant fallback guarantee is inferred from thiscase.
+
+Newattestor directly tested against actualpopup captures: purematcherFalse and
+adapterFalse evenwhileNativeidle/safequeueTrue. Publicmodalnegative3/deferred
+(preflight viaNONE) leavesdialog/Main3/marker unchanged; do not claim a terminal
+operation was attempted there. Existing sharedtransport behavior/evidence reused.
+FreshobservedNo4 causesdialoggone+emptycomposer, withactualpostcancel probeBUSY,
+not idle; no newmodelreply/Stop/inference invented. Source normalfixtureEOF/
+confirmation attachedclient0/nonforced/originalNativePIDgone, but actualNative
+EXITCODE remains unobserved and unaccepted. No markercreation/permissionbypass.
+
+Accepts only the approvedchangedboundary: owningCorebinding/positivefallback/
+draft-popup refusal in captured120x40 blue3.1Low mode. FullTASK026/capabilities/
+allplatform-layout-theme-model/route/Nativeexitcode/postcancelinference remain
+unclaimed. No unchangedNative replay or staticflag rewriting needed.
+[Independent record](review-fallback-native.json). Product-owner-peer editsnone.

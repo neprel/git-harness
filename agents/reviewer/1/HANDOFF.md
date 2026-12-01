@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latestactualfallbackd8203629 changedboundaryaccepted: fallback-native-results.md+
+review-fallback-native.json.21raw619inputs/exact0ba5manifest586730audit/absence
+18.855671s/whole0. Package110exact/SHAs29dist/prepabsence/3controlsPASS1.25s.
+RealCorepane/PID-SID; draftpublicdefer+samebytes; positivepublictmuxacceptedonce/
+sharedpaste-readback-separateEnter/Main2inputonce/sameSIDreply/newidleStop.
+NEWpure+adapter actualpopupfalse/publicmodalpreflightdefer/preserved/no marker;
+No4 dialoggone/postcancelBUSY. Attachedclient0nonforced/Nativegone NOTexitCODE.
+Known120x40blue3.1Low SINGLELINEpayload only/no optionalvariantblockers/commonmatrix/
+full026/capclaim/replay/Native0review. Source521/package3f8d currentacceptedcomponent.
+
 Latestfallbacksource521f213a implementationcomponent accepted: fallback-
 implementation.md+review-fallback-implementation.json.255isolatedowningchecksPASS
 2.99s/Ruffformat26/all365works exactbytes/fourgoldens byteexact6597. ONLYowning

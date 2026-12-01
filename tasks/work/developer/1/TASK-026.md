@@ -5078,3 +5078,16 @@ Existingfallback-implementation.md+reviewJSON recorddiscovery/freshpane+Native/
 literalempty-expectedreadback/modalfooter checks. RemainingONLYnarrowinstalled
 binding/positivepaste-separateEnter/draft-popup refusal NEWattestor. No commonmatrix/
 framework/optionalvariantblockers/newcriteria/actualfallbackcapclaim/Native0review.
+
+
+### Narrow installed shared-fallback integration accepted — reviewer/1
+
+d820362921raw619inputs/exact0ba5manifest586730audit/actualabsence18.855671s/whole0
+verified.110exactwheel+sdist/SHAs/29dist/prepabsence/3privatecontrolsPASS1.25s.
+RealCorepane/originalPID-SID/NoClient scenario; publicdraftdefer+unchangedbytes,
+positiveTmuxacceptedonce/literalsharedpaste-readback-separateEnter/Main2inputonce/
+sameSIDreply/freshidleStop; NEWpure+adapterpopupfalse/publicmodaldefer/preserved/
+no marker. No4 actuallyremovesdialog; postcancelBUSY, attachedclient0nonforced/
+Nativegone NOTNativeexitCODE. Existingreport+review-fallback-native.json record
+scope. No commonmatrix/framework/optionalvariantblockers/replay/allmode/full026/
+cappromotion claim;reviewerNative0/product-ownereditsnone.
