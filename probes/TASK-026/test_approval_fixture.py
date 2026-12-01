@@ -14,29 +14,16 @@ from approval_oracle import MODE_HINT, composer, dialog
 
 
 def request():
+    # Public schema actually observed from2fa0/d3fd; no generated field guesses.
+    declaration = json.loads(
+        Path(__file__).with_name("approval-advertised-run-command.json").read_text()
+    )
     return {
         "contents": [{"role": "user", "parts": [{"text": case.SEED}]}],
         "tools": [
             {
                 "functionDeclarations": [
-                    {
-                        "name": "run_command",
-                        "parameters": {
-                            "type": "OBJECT",
-                            "properties": {
-                                "Cwd": {"type": "STRING"},
-                                "CommandLine": {"type": "STRING"},
-                                "WaitMsBeforeAsync": {"type": "INTEGER"},
-                                "BypassSandbox": {"type": "BOOLEAN"},
-                            },
-                            "required": [
-                                "Cwd",
-                                "CommandLine",
-                                "WaitMsBeforeAsync",
-                                "BypassSandbox",
-                            ],
-                        },
-                    }
+                    {"name": declaration["name"], "parameters": declaration["parameters"]}
                 ]
             }
         ],
@@ -46,10 +33,9 @@ def request():
 def test_actual_declaration_bounds_and_false_bypass():
     args, facts = case.command_arguments(request())
     assert args == {
-        "Cwd": case.CWD,
+        "toolSummary": case.TOOL_SUMMARY,
         "CommandLine": case.COMMAND,
         "WaitMsBeforeAsync": 100,
-        "BypassSandbox": False,
     }
     assert facts["sandbox_bypass_requested"] is False
 
@@ -76,11 +62,11 @@ def test_changed_native_schema_refused(mutation):
     if mutation == "unknown":
         schema["properties"]["SafeToAutoRun"] = {"type": "BOOLEAN"}
     elif mutation == "missing":
-        del schema["properties"]["Cwd"]
+        del schema["properties"]["WaitMsBeforeAsync"]
     elif mutation == "duplicate":
         declarations.append(copy.deepcopy(declarations[0]))
     elif mutation == "type":
-        schema["properties"]["BypassSandbox"]["type"] = "STRING"
+        schema["properties"]["WaitMsBeforeAsync"]["type"] = "BOOLEAN"
     else:
         declarations[0]["parametersJsonSchema"] = schema
     with pytest.raises(ValueError):

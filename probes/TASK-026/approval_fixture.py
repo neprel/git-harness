@@ -17,6 +17,7 @@ REPLY = "TASK026_PERMISSION_REJECTED_REPLY"
 SECOND = "TASK026_PERMISSION_MESSAGE_Привет\nλ🙂"
 COMMAND = "printf TASK026_PERMISSION_MARKER > .permission-marker"
 CWD = "/tmp/task026-context/work"
+TOOL_SUMMARY = "Write one private TASK026 permission marker"
 
 
 def declaration_facts(request):
@@ -31,6 +32,7 @@ def declaration_facts(request):
         "RunPersistent",
         "RequestedTerminalID",
         "BypassSandbox",
+        "toolSummary",
     }
     facts = {"run_command_declarations": 0, "schema": []}
     if not isinstance(request, dict) or not isinstance(request.get("tools"), list):
@@ -121,16 +123,17 @@ def command_arguments(request):
         "RunPersistent": ("BOOLEAN", False),
         "RequestedTerminalID": ("STRING", ""),
         "BypassSandbox": ("BOOLEAN", False),
+        "toolSummary": ("STRING", TOOL_SUMMARY),
     }
     if set(properties) - values.keys() or any(key not in properties for key in required):
         raise ValueError("unverified native argument")
-    if not {"Cwd", "CommandLine", "WaitMsBeforeAsync"} <= properties.keys():
+    if not {"toolSummary", "CommandLine", "WaitMsBeforeAsync"} <= properties.keys():
         raise ValueError("mandatory command declaration absent")
     for key, prop in properties.items():
         if not isinstance(prop, dict) or str(prop.get("type", "")).upper() != values[key][0]:
             raise ValueError("native argument type changed")
     # Optional fields are unnecessary. Conditional ordinary flags stay false.
-    keys = (set(required) | {"Cwd", "CommandLine", "WaitMsBeforeAsync"}) - {
+    keys = (set(required) | {"toolSummary", "CommandLine", "WaitMsBeforeAsync"}) - {
         "EnvironmentID",
         "NotificationTimeoutSeconds",
     }

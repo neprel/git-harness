@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import resource
 import secrets
 import shlex
@@ -163,6 +164,15 @@ def controller():
                     assert os.write(view.master, key) == len(key)
                     continue
                 found = dialog(frame)
+                if "TASK026_PERMISSION" in frame:
+                    report["permission_view"] = {
+                        "expected_header": "Do you want to proceed?" in frame,
+                        "public_choices": [
+                            redact(line.strip())
+                            for line in frame.splitlines()
+                            if re.fullmatch(r"\s*(?:[>❯›]\s*)?[1-8]\.\s+(?:Yes|No)\b.{0,140}", line)
+                        ][:8],
+                    }
                 if found and not report.get("permission_checked"):
                     report["stage"] = "actual_permission"
                     assert provider.main == 1 and target.path.exists()

@@ -1,5 +1,13 @@
 # developer/1 handoff
 
+## CURRENT actual public run_command declaration observed; fixed summary argument — developer/1
+
+[Result](../../../probes/TASK-026/approval-public-schema-results.md):2fa0/d3fd actual41137B request addsrequiredtoolSummary STRING,
+Cwdabsent; retainedpublicschema only. Oldstrictguard Main0; full141491audit/
+exportremove0/absence4.99s/forcedcleanup preserved. FixedtoolSummary/CommandLine/
+wait100 only, no Cwd guess or bypass;11controlsPASS1.23s fromactualschema.
+Fresh Native0/source-bound actual case next; product unchanged/approval pending.
+
 ## CURRENT actual advertised schema differs; strict refusal retained — developer/1
 
 [Findings](../../../probes/TASK-026/approval-advertised-schema-findings.md):db22/22bf actual41137B request hasrun_command1/knownfour fields,
