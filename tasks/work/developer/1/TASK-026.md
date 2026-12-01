@@ -5547,3 +5547,12 @@ failure, not a product defect. Rename one member and verify the actual Actor
 member lookup without launching Native before the next finite case. Source review
 continues; no current corrected outcome/whole026 claim. Productd82/c9 unchanged;
 reviewerNative0/no product-owner-peer edits. Prior clipped-screen failure preserved.
+
+
+Reviewer follow-up: the proposed terminal_replies rename and actual Actor
+constructor regression pass independently (19portable checks0.70s) in an isolated
+snapshot. Remaining634e predicates reviewed: coherent captured-SID ASSISTANT-only
+reply proof, no provider/user/duplicate shortcut, backend progress independent of
+stable frame, actual canonical checkpoint prefix. No further blocking source
+finding identified; exact committed correction/refreeze binding remains to record.
+No additional Native0 container loop or reviewer Native replay is requested.
