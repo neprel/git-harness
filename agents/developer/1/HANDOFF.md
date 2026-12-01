@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT public foreground private model gate FAIL — developer/1
+
+[Result](../../../probes/TASK-026/foreground-native-precondition-results.md): ONE594594ee/28d9bbdb actualpublicrun starts Native/default3.1ProLow;
+privateoracle expected3.8Flash. Controller/wholeFAIL1/forcedcleanup; MAIN0/API0/
+submissionempty/worker0/no lifecycle proof. CONFIG0/HOMEexact/userstatus positive.
+6raw/1490008traceaudit/completion/export0/remove0/absencePASS50.655213s preserved.
+Correct only private default-model fixture/oracles, fresh sourcebound prep/case
+under9b39973a. Product9b52b349/c278 unchanged/full026+018 remainopen.
+
 ## CURRENT corrected foreground installed precheck ready — developer/1
 
 28d9bbdb/521inputs/same9b52b349+c278. One sharedinstalledchecker used bydriver
