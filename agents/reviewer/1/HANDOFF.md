@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+Latest634e predicate source RETURNED ec5f379c collision: Actor self.replied=set
+shadowsNEWmethod; actualclassTypeErrorNative0 reproduced. Proposedterminal_replies
+rename+actualconstructor regression19PASS0.70s/Ruffformat8; exactcommit/refreeze
+AWAITED (9cf2taskfollowup). Otherpredicates reviewed no furtherblocker; realCore
+canonical3prefix vsfixtureIDs proven. current-suite-renderer-gate-failure+reviewJSON
+qualifiesoriginal9raw/358bae/full766833audit/absence48.781797s/Main2/Native4/idle/
+historydisabled/clippedscreen/fullassistanttext+causeUNPROVED/forcednoEOFreceiver.
+634all358a7fverify; R10Native0raw11/absence4.423227s isEARLIER45d9variant notfinal
+controllerbinding/setupreuseonly/no extraNative0loop. Productd82-c9unchanged/
+priornestedacceptanceintact/no full026cap/Native0review.
+
 Lateste7f8cabb unwrappednestedAUTO acceptedcomponent +privateworkeroracleSOURCE:
 current-suite-worker-oracle-failure+reviewJSON.12raw/35831ad/full444800audit/absence
 32.597752s/wrapperOFF/nested4->6 BEFOREexplicitlaterSync/disabled/Main5/title1/

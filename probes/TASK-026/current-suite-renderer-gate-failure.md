@@ -49,3 +49,36 @@ terminal_replies; a Native0 test constructs the ACTUAL Actor with the test's alr
 running Python/display placeholder and checks real method lookup.19controls pass;
 no Native client or extra container/control iteration is invoked. Other genuine
 predicates and product remain unchanged. Prior returned source stays in Git.
+
+## Independent qualification and predicate review — reviewer/1
+
+Original9raw files match634e8244; all358inputs/exactbae38c1d match e7f8cabb.
+Full766833-byte trace independently passes network audit/exportremove0/actual
+containerabsence48.781797s. Main2/title1/no rejection, sameSID/fullCoreowner,
+Native4/currentidle/historydisabled/no workers and exact clipped screen facts
+verify. Full SEND_REPLY is absent from that screen; Native assistant text is not
+exported. Cause of clipping/full persisted reply therefore remain unproved.
+WholeFAIL/forced/no nested-workers-receiver-normalEOF in THIS case; previously
+accepted nested checkpoint/component proofs remain intact.
+
+634e source audit identified blocking Actor.replied member/method collision,
+recordedec5f379c and returned before Native. Actual Actor class lookup reproduces
+TypeError with its constructor's replied=set() assignment, Native0. Proposed
+terminal_replies rename and ACTUALActor constructor regression independently
+pass19portable controls0.70s/Ruffformat8; exact corrected commit/refreeze still
+pending this record. No other blocking predicate-source finding identified.
+Coherent same captured-SID assistant-only reply evidence rejects user echoes and
+duplicate occurrences; provider count/output is not Native proof. Backend progress
+no longer needs stable frame, while consent/literal input/quit retain UI checks.
+Independent real Core/HistoryHarness check confirms3-event canonical checkpoint
+snapshot differs from Native fixture IDs and equals stored canonical events;
+receiving expected prefix correctly uses writer.checkpoint(...).events.
+
+All358 current634e inputs/exacta7f5869b verify. R10Native0/11raw exact/actualabsence
+4.423227s and18controls retained, but its45d9manifest is an earlier predicate
+variant, NOT finala7f controller binding. Reused unchanged pin/package/setup is
+qualified accordingly; no further Native0container loop is requested. Productd82/
+c9 unchanged. Collision closure awaits committed correction; final actual regular/
+normal-exit/whole-suite acceptance remains pending. No reviewer Native execution,
+product/owner/peer edits, wholeTASK026/capability claim or new execution gate.
+[Independent evidence](review-reply-predicate-audit.json).

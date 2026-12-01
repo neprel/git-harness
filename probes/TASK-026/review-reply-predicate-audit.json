@@ -1,0 +1,55 @@
+{
+  "source": "634e8244151ea092d4b18ecbd49df1751bb88021",
+  "raw": {
+    "current-suite-fresh-native-result": {
+      "raw_hashes": {
+        "pytest.stdout": "a56a659b2050b4ece02c8491674a927ffc4ff0c5e80a5c4c5db6a9aefd56a5c2",
+        "driver.json": "85e7254ee3e28628aff07ac2d2a981370c2474d1a89e882f3e35cf2242efa183",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_existing_tui_core_and_com0/antigravity-evidence/report.json": "35c99f7b1d6613ac965b1324859d63f537f6858b48a045b4243825a20e656da7",
+        "test_existing_tui_core_and_com0/antigravity-evidence/network.trace": "89881f09179b13ca9f96e9b937496b39193834836d3174de434861e13cd5a195",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-SessionStart-122.json": "021d6a5b40f7717f9c1315842ff065dc628a9e0d91f76f58621299448f121006",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/last-screen.txt": "7532d2b349eb434ba20285337bc49138dd3752ea78dac37a54967b2aa1f8003a",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/controller.json": "782951cd8592508c921eb8fde974bfc86132e7d68fc2d9a1bc88a1d225de45e0",
+        "test_existing_tui_core_and_com0/antigravity-evidence/observations/hook-Stop-154.json": "b33fde1963d5df0df6c659c6c0416d309a08f85f920d67755cf3e1c15498d06c"
+      },
+      "seconds": 48.781797,
+      "container_absent": true,
+      "native_attempts": 1,
+      "manifest_sha256": "bae38c1d20571e28026bb58a8fc7808f871e0b74c56960877bc0aa313c5bf6fd"
+    },
+    "current-suite-preparation-r10": {
+      "raw_hashes": {
+        "pytest.stdout": "7b743624e4c4900b3218e1a8451cef2bd4c39ece619d9f07c3428cb33af311aa",
+        "driver.json": "6e3faa076a9778fab5d90304c948439f057ba9c978ac30eaca92c8eb53dfc7df",
+        "pytest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_diagnostic_wrapper_preser0/managed-61.stderr": "d28236f00b5d169e8bc673a31ce388b162466e91ea86c163601e4360075d0d7c",
+        "test_diagnostic_wrapper_preser0/managed-61.stdout": "84dd9867d17e41e65749034c72c24900be88c7a54f88902c4b487c5c5d60eaf1",
+        "test_diagnostic_wrapper_preser0/evidence/managed-61.json": "8105264899a6cef65d89313cb15b88d73fd58d892a3de899d3767c0698a98cf7",
+        "test_diagnostic_wrapper_preser0/evidence/managed-61.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+        "test_diagnostic_wrapper_preser1/managed-66.stdout": "84dd9867d17e41e65749034c72c24900be88c7a54f88902c4b487c5c5d60eaf1",
+        "test_diagnostic_wrapper_preser1/managed-66.stderr": "d28236f00b5d169e8bc673a31ce388b162466e91ea86c163601e4360075d0d7c",
+        "test_diagnostic_wrapper_preser1/evidence/managed-66.json": "6c248c9c493b76829eebd1d7b857b84a7734cbfb8b5aa1dbc1d4e3d7ed579a8b",
+        "test_diagnostic_wrapper_preser1/evidence/managed-66.started": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "seconds": 4.423227,
+      "container_absent": true,
+      "native_attempts": 0,
+      "manifest_sha256": "45d9f3b2c836ed0ffab31edfa7269c0e034ea20738c15fc61affb15812a938bf"
+    }
+  },
+  "trace_bytes": 766833,
+  "renderer_clipping_cause_unproved": true,
+  "original_complete_native_assistant_text_not_exported": true,
+  "prior_nested_checkpoint_acceptance_preserved": true,
+  "controller_member_collision_blocks_source": true,
+  "reviewer_native_executions": 0,
+  "full_task_accepted": false,
+  "full_network_audit_passed": true,
+  "member_collision_reproduced_on_actual_class_native0": true,
+  "proposed_member_rename_controls_passed": 19,
+  "proposed_member_rename_controls_seconds": 0.7,
+  "real_core_canonical_prefix_correction_verified": true,
+  "ruff_checks_passed": true,
+  "ruff_format_files": 8
+}
