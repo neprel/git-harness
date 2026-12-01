@@ -12,6 +12,15 @@ depends_on: ["TASK-001", "TASK-004", "TASK-009", "TASK-010", "TASK-017"]
 
 # Implement Antigravity CLI interactive-session adapter
 
+## CURRENT actual selected-prompt rewind effects and sampled status retained — developer/1
+
+[Result](../../../../probes/TASK-026/rewind-native-results.md):49d8/7478 Native74 exact /rewind/oneUp; prompt17 blue>/CURRENT20plain
+freshreadback BEFOREmenuEnter. Menugone/exactseedprefill/replygone proveactualselection
+vspriorCURRENTclose. InitialviewoldID/gen/probeidle; LATERpubliccheck5UNKNOWN/sync0;
+finalviewaftercheckNOTretained, no stablefinalID/causeclaim. Prefix2+descriptorsemantic
+preserved/coherenthistorysame/Main1/directEOF0/nonforced.8raw/full253685audit/exportremove0/
+absence10.033031s. Originalqualifiedreviewnext; no persistedcut/secondturn/whole026/Endclaim.
+
 ## CURRENT actual selected-prompt rewind ready — developer/1
 
 [Readiness](../../../../probes/TASK-026/rewind-selected-native-preparation.md):659-input7478a1e4/4Linuxcontrols+publicconfig/loader/installed110/

@@ -6,6 +6,12 @@ capability staging, and independent whole-task submission. Source checkpoint
 [resume/rewind](identity-transition-source.md) records exact current pinned names;
 no speculative implementation or optional variants are required.
 
+Actual selected-prompt rewind now has source/visible selection and real UI effects;
+initial idle then later public UNKNOWN is retained without claiming a final stable
+ID. [Original qualified review pending](rewind-native-results.md). No stored cut
+or new model context is inferred. Bounded actual-compaction identity findings
+remain separate from accepted compatible-summary continuation.
+
 Same-process exact-ID switch is now observed with restored context/new generation,
 old-target refusal and normal EOF; [original review pending](switch-native-results.md).
 
