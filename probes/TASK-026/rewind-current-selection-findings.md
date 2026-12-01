@@ -41,3 +41,30 @@ change under same visible menu) BEFORE one Enter. Preserve actual menu body and
 before/after public row styles. No blind default selection/product guard changes,
 extra UI variants, repeated accepted components or unchanged replay. Reach actual
 rewind outcome once, report real effects, then bounded compaction/final suite.
+
+## Independent qualification — reviewer/1
+
+All eight raw files matchb0be2cef; all656 frozen inputs match42020cd6 and exact
+8c5110b5 manifest. Complete236517-byte network audit, controller/capsule/driver0,
+export/remove0 and actual container absence verify;10.134032s. PreparationNative0
+and actual preparation-container absence checked. Direct Native EOF0/nonforced is
+supported by the exact controller and raw lifecycle facts. No extra model turn.
+Original/final structured history snapshots match except source-file SHA; check0
+idle/safequeueTrue/terminalFalse and sync0 support post-close observations only.
+Canonical2/descriptor preservation is parsed controller comparison, not raw bytes.
+
+Data-only Go inspector output exactly reproduces pinned rewind-ui-source.json;
+all292populate/349Update/10close-closure instruction rows independently reproduce
+from the SHA-verified ELF. Populate appends the index-1/current item and selects
+last; Enter's index-1 branch reaches a closure returning the same message as Escape.
+The source-bound default Enter plus unchanged outcome supports CURRENT menu close,
+not actual rewind. Exported row indices confirm scoped seed membership but carry
+no selected-row style proof. Original rewind_observed/verified capsule labels are
+insufficient acceptance assertions and remain unchanged as raw evidence.
+
+No actual rewind, history cut, post-rewind identity behavior or fullTASK026 is
+accepted. One private prompt-selection correction addresses this missed boundary;
+no product defect/guard relaxation or repeated accepted-ID proof follows. Prior
+failed case remains qualified separately. Product521f213a unchanged; reviewer
+Native executions0; no owner or peer edits.
+[Independent evidence](review-rewind-current-selection.json).

@@ -1,0 +1,29 @@
+{
+  "source": "42020cd6ed67d5a5fe5546066749bd6a0ac4f09f",
+  "inputs": 656,
+  "manifest": "8c5110b5d0d0197f0c85f73a8fe100f94ac441f5ce07b5b01310c52245e9397a",
+  "raw_hashes": {
+    "hook-SessionStart-125.json": "5e339de9a42e0cbf3678e989a4971e9483a6f719c6d978d19b4be200c8b9d73e",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "capsule.json": "076a77d177c487eb303036d22f5a94dab14f0bfc68c4c1e4352fddb5c32e4e0e",
+    "hook-Stop-135.json": "2c9c715e59871991f560ce352c2d92bc0c225c164a2b7c306444354524d1b940",
+    "terms.json": "9bdc68ef89dbde643918201ad737caed6c04a716da703fa5cc0cdefed59a5b7f",
+    "driver.json": "f7877c3270e1e871af8ca82c4553dc82f46a572169e372ba1505fcb27b0a24c7",
+    "network.trace": "d9663136bea63cc3ea487f3843d555e2446bd647b79cf683929b267ab4026e58"
+  },
+  "trace_bytes": 236517,
+  "elapsed_seconds": 10.134032,
+  "container_absent": true,
+  "reviewer_native_executions": 0,
+  "menu_default_current_close_only": true,
+  "post_close_native_check_idle_verified": true,
+  "original_final_history_snapshot_semantics_equal": true,
+  "normal_direct_native_exit_verified": true,
+  "pinned_source_json_reproduced": true,
+  "pinned_populate_update_closure_instructions_reproduced": true,
+  "actual_rewind_accepted": false,
+  "full_task_accepted": false,
+  "preparation_native_executions": 0,
+  "preparation_container_absence_verified": true
+}

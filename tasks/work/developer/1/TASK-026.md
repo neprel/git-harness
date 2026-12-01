@@ -5241,3 +5241,16 @@ postrewindidentity/check/sync/history/normalEOF unproved. Rawrowpositionsabsent.
 Existing rewind-menu-scope-failure.md+reviewJSON recordqualification; private
 correctionWIP notaccepted/no productdefect or completedrewindclaim. Product521
 unchanged/reviewerNative0/no product-owner-peer edits/unchangedreplay.
+
+
+### Default current menu close qualified; actual rewind unproved — reviewer/1
+
+b0be2cef/source42020:8raw656inputs/exact8c51/full236517audit/actualabsence10.134032s/
+controller0/directNativeEOF0nonforced/prepNative0+absence verified. PinnedGoJSONexact;
+292populate/349Update/10closure instructions reproduced DATAonly: last/current
+index-1 Enter closeslikeEscape. Actualscopedseed row17 alone NOTselectionproof;
+no nav/style-readback. SameID/gen/check0idle/sync0/historysnapshotsemanticunchanged
+are postCLOSEonly; raw rewind_observed labels notactualrewindacceptance. Existing
+rewind-current-selection-findings.md+reviewJSON recordlimits/canonicaldescriptor
+parsedonly. Actualpromptselection+rewind remains; originalfailure preserved/
+product521 unchanged/reviewerNative0/no product-owner-peer edits/replay.
