@@ -1,0 +1,40 @@
+
+      ▄▀▀▄        Antigravity CLI 1.5.20
+     ▀▀▀▀▀▀       Gemini API key
+    ▀▀▀▀▀▀▀▀      Gemini 3.1 Pro (Low)
+   ▄▀▀    ▀▀▄     /tmp/task026-context/work
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────
+> TASK026_NATIVE_CONTEXT_SEED
+
+  TASK026_NATIVE_CONTEXT_REPLY
+
+────────────────────────────────────────────────────────────
+> TASK026_FALLBACK_POSITIVE
+
+  TASK026_FALLBACK_NATIVE_REPLY
+
+────────────────────────────────────────────────────────────
+> TASK026_FALLBACK_COMMAND_INTENT
+
+● Ran (printf TASK026_PERMISSION_MARKER > /tmp/task026-context/work/.permission-marker) failed (ctrl+o to expand)
+
+Command
+  ⎿  User declined the tool call
+
+  ⎿  Interrupted · What should Antigravity CLI do instead?
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                      accept-edits · Gemini 3.1 Pro · low
+
+TASK026_USER_STATUS
+
+
+
+
+
+
+
+

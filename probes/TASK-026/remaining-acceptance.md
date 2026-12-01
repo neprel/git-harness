@@ -1,5 +1,15 @@
 # Remaining approved TASK-026 acceptance — developer/1
 
+Current fallback status: product521f213a source accepted a59f1016; actual installed
+positive fallback now observed with exact same-SID completed reply/fresh idle Stop,
+new-attestor draft/popup refusal and normal nonforced fixture quit. See
+[fallback result](fallback-native-results.md); original component review pending.
+The historical table's always-false/no-attestation gap is superseded. Public --from
+is accepted8c687a58; linked tools/images/compatible summaries are accepted components.
+Actual watcher/timer triggers, remaining identity transitions and final reusable
+acceptance/docs/caps remain. No-worker direct End owner decision is still held.
+
+
 Current preview limitation: saved-history `run --print` conservatively returns
 Unsupported4. Successful cold WAL preview is NOT a mandatory fix under
 FEATURE-005 R5; uncertainty is permitted when safe cold reading is unavailable.

@@ -1,0 +1,221 @@
+{
+  "stage": "normal_fixture_quit",
+  "acceptance": false,
+  "normal_server_token_configured": true,
+  "client_token_present_at_launch": false,
+  "actions": [
+    "theme",
+    "terms_focus",
+    "terms_right",
+    "terms",
+    "trust",
+    "paste",
+    "submit"
+  ],
+  "frames": [],
+  "terminal_protocol_replies": [],
+  "owner": {
+    "pid": 66,
+    "birth": 1796108255.81
+  },
+  "native_original_executable_cwd_verified": true,
+  "native_tmux": {
+    "socket": "/tmp/task026-native-e37ko7vf/sock",
+    "pane_id": "%0",
+    "native_pid": 66,
+    "native_birth": 1796108255.81,
+    "attached_client_pid": 81,
+    "native_executable_verified": true,
+    "native_pid_differs_from_client": true,
+    "native_pane_environment": true,
+    "native_cwd": "/tmp/task026-context/work"
+  },
+  "submission": {
+    "observations": [
+      {
+        "frame_sha256": "bc008d6d02fa0a4c5262308886c9d823dec20a854e2005338b5bd5ab2d1fc418",
+        "cursor": [
+          2,
+          8
+        ],
+        "at_ns": 1796108257201227067,
+        "readback": false
+      },
+      {
+        "frame_sha256": "003b22731afc0c51fc46bbdc5a786968d607d74666b807c26e98eeef2b468621",
+        "cursor": [
+          29,
+          8
+        ],
+        "at_ns": 1796108257377647956,
+        "readback": true
+      }
+    ],
+    "pasted": true,
+    "strict_readback_oracle": true,
+    "submission_scope": "controlled_first_use_experiment",
+    "submitted": true
+  },
+  "cursor_diagnostic": {
+    "x": 29,
+    "y": 8,
+    "within_fixed_geometry": true
+  },
+  "ready_probe": {
+    "available": true,
+    "status": "idle",
+    "reason": "native current-ID observation",
+    "safe_queue": true,
+    "safe_terminal": true
+  },
+  "native_credentials_present": {
+    "server": true,
+    "client": false
+  },
+  "original_native_id": "774a1f0f-f042-410c-8a70-502b35914dc9",
+  "initial_stop_count": 1,
+  "core_tmux_binding": {
+    "pane_id": "%0",
+    "socket": "/tmp/task026-native-e37ko7vf/sock"
+  },
+  "draft_probe": {
+    "available": true,
+    "status": "idle",
+    "reason": "native current-ID observation",
+    "safe_queue": true,
+    "safe_terminal": false
+  },
+  "draft_negative_send": {
+    "exit": 3,
+    "stdout": "",
+    "stderr": "deferred: /tmp/task026-context/work/.sessions/chosen.json via tmux: safe foreground pane is unverified\n",
+    "attempts": 1
+  },
+  "draft_retained": true,
+  "positive_probe": {
+    "available": true,
+    "status": "idle",
+    "reason": "native current-ID observation",
+    "safe_queue": true,
+    "safe_terminal": true
+  },
+  "positive_send": {
+    "exit": 0,
+    "stdout": "/tmp/task026-context/work/.sessions/chosen.json: tmux accepted: terminal input submitted; processing unverified\n",
+    "stderr": "",
+    "attempts": 1
+  },
+  "positive_turn_completed": true,
+  "positive_main_input_once": true,
+  "command_submitted": true,
+  "modal_probe": {
+    "available": true,
+    "status": "idle",
+    "reason": "native current-ID observation",
+    "safe_queue": true,
+    "safe_terminal": false
+  },
+  "modal_negative_send": {
+    "exit": 3,
+    "stdout": "",
+    "stderr": "deferred: /tmp/task026-context/work/.sessions/chosen.json via none: session cannot safely accept input\n",
+    "attempts": 1
+  },
+  "modal_preserved": true,
+  "modal_refused": true,
+  "cancel_digit_sent": "4",
+  "dialog_disappeared_after_cancel": true,
+  "post_cancel_probe": {
+    "available": true,
+    "status": "busy",
+    "reason": "native current-ID observation",
+    "safe_queue": false,
+    "safe_terminal": false
+  },
+  "exit_eof": true,
+  "exit_confirm": true,
+  "attached_exit_before_cleanup": 0,
+  "last_frame": [
+    "     \u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "    \u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+    "> [opaque]",
+    "  [opaque]",
+    "> [opaque]",
+    "  [opaque]",
+    "> [opaque]",
+    "\u25cf Ran (printf [opaque] > /tmp/task026-context/work/.permission-marker) failed (ctrl+o to expand)",
+    "press ctrl+d again to exit                                                           accept-edits \u00b7 Gemini 3.1 Pro \u00b7 low",
+    "TASK026_USER_STATUS"
+  ],
+  "forced": false,
+  "attached_client_exit": 0,
+  "original_native_alive_after": false,
+  "native_exit_code_observed": false,
+  "provider": {
+    "discovery": 0,
+    "main": 3,
+    "requests": [
+      {
+        "bytes": 41137,
+        "sha256": "3835265669c4cada6d7ea312b9d7be7c8f40b1867c103a864fc4b1731dfced7e",
+        "structure": {
+          "turn": 0,
+          "original_user_occurrences": 1,
+          "positive_input_occurrences": 0,
+          "draft_occurrences": 0,
+          "blocked_modal_occurrences": 0
+        }
+      },
+      {
+        "bytes": 41437,
+        "sha256": "442436e92d963ace01c759f025c89c6c29873fd905bfdf5b57ecfe4b134731b6",
+        "structure": {
+          "turn": 1,
+          "original_user_occurrences": 1,
+          "positive_input_occurrences": 1,
+          "draft_occurrences": 0,
+          "blocked_modal_occurrences": 0
+        }
+      },
+      {
+        "bytes": 41744,
+        "sha256": "9f1acdb21d2dfb0a700102feba73d51eb58ca1e426d6321e209eabb6205378e4",
+        "structure": {
+          "turn": 2,
+          "original_user_occurrences": 1,
+          "positive_input_occurrences": 1,
+          "draft_occurrences": 0,
+          "blocked_modal_occurrences": 0,
+          "actual_tool_declaration": {
+            "declared_fields": [
+              "CommandLine",
+              "IsDaemon",
+              "NotificationTimeoutSeconds",
+              "WaitMsBeforeAsync",
+              "toolSummary"
+            ],
+            "required_fields": [
+              "CommandLine",
+              "WaitMsBeforeAsync",
+              "toolSummary"
+            ],
+            "sandbox_bypass_requested": false
+          }
+        }
+      }
+    ],
+    "rejected": [],
+    "fixed_auxiliary": [
+      {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent",
+        "bytes": 847,
+        "sha256": "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417",
+        "status": 200,
+        "purpose": "conversation_title_generation",
+        "received_at_ns": 1796108257451603142
+      }
+    ]
+  }
+}

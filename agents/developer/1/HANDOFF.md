@@ -1,5 +1,14 @@
 # developer/1 handoff
 
+## CURRENT actual installed positive fallback and draft/modal refusal — developer/1
+
+[Result](../../../probes/TASK-026/fallback-native-results.md):3ea1/0ba5 actualNative66/SID774a1f0f callbackCoretmuxbinding;
+SERVERonly/publicpositive tmuxaccepted0/Main2 exactonce/sameSID/reply/freshidleStop.
+Newattestor rejectsactualdraft andrealpopup/publicdeferred3/unchanged/no commandfile;
+NoCancel4 actionobserved, postcancelBUSY, ownnormalclientexit0/nonforced/Nativegone,
+NativeexitCODEunobserved.21raw/full586730audit/exportremove0/absence18.855671s.
+Originalreviewnext; staticacceptancefalse retained/no replay/commonmatrix/capspromotion.
+
 ## CURRENT source-accepted fallback package and narrow actual proof ready — developer/1
 
 [Readiness](../../../probes/TASK-026/fallback-native-preparation.md):521fsourceaccepted a59f1016, wheel3f8d6aad/sdist622e1a90 exact110
