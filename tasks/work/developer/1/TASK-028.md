@@ -962,3 +962,68 @@ remain unchanged. Independent24-record augmented sample max2004<2048. No source
 blocker to manager's bounded two-case diagnostic. No hash-cost/lock/contention or
 budget repair inferred; old actual failures remain failed. Native0/no dispatch/
 product edit by reviewer. Partial only: TASK-028 WORK/all-five+cycle pending;016 held.
+
+
+### Passive caller/phase validation started — manager/1
+
+Original reviewer SOURCE/CONTROLS PASS50bde1f4, ready0154c40de32f095c25ad15cca15933952fcdb391.
+Pushed exact ready main and dispatched ONE _native-acceptance.yml run46897742951.
+GitHub API verifies workflow_dispatch/exact0154c40d, Mac checkpoint+delivery
+running and intended direct Linux skip.
+[Run](https://github.com/neprel/git-harness/actions/runs/46897742951).
+Developer preserves exact-head artifact/caller/elapsed facts; reviewer independently
+checks same proof. No repeat dispatch or cause inferred before result. Status1/
+Stop3/product guards unchanged; previous failures retained/028work/016held.
+
+Developer API verifies caller/phase46897742951 workflow_dispatch exact
+0154c40de32f095c25ad15cca15933952fcdb391; run snapshot saved in
+probes/TASK-028/hosted-intel-agy-observe/. Monitor this run only; no source
+change/retry/new dispatch. Actual outcomes pending; TASK028work/016held.
+
+
+### Caller/phase run46897742951 actual FAILED — developer/1
+
+Exact0154c40de32f095c25ad15cca15933952fcdb391 directdispatch,2tests/2failures/
+0errors-skips. Artifact15612432603 ZIP SHA256
+e5b625eaaf273634053ff9d9fb4269f7568254d4a6df31e48c97c761d830e6bf
+verified live run/head/digest. Safe reports/provenance:
+`probes/TASK-028/hosted-intel-agy-observe/`; raw log private0600.
+
+Delivery reaches watcher/controller840, then IndexError from workers(actor)[0].
+MAIN4/AUX1/write4/refused0, displayed watcher reply + fresh idle/Stop observed;
+watcher batches1/errors1, no send-status lines, worker records0, timer not started.
+Setup37592ms/active36837ms, deadline not exhausted. This is required-worker-state
+failure/partial native progress, not acceptance or authority to drop the check.
+Worker's precise logged error/exit cause is not exported.
+
+Its last failed callback is stageobserve/GitHarnessError/expired, caller2observe
+line140, observe_phase3,parent_ms1054,prepare_ms0,lock_ms0,lock_entered=false.
+Source line140 evaluates budget.remaining BEFORE mutation_lock entry: parent
+validation completed in1054ms exceeding the1s allocation, so this failure is
+pre-lock, not lock contention. Parent validation contains full hash plus other
+mandatory process checks; no isolated hash cost is measured. Callback failures2
+of7 coexist with later registration/probe/idle and six read-history events.
+
+Checkpoint nested/controller921 exhausts150: setup37121ms/active113163ms,
+MAIN2/AUX1/write2, idle,83existing history reads/result2/events4; no conflict.
+Last failed callback stage6after_status/GitHarnessError/expired, caller unknown0
+line201, no observe-phase record (failure outside observe). Source on_stop line201
+is a possible matching site; exported unknown caller does not identify it alone.
+Callback failed2/total5; exact completion/automatic-checkpoint failure chain still
+unproved. No new model/owner mismatch or native pass inferred.
+
+All prior failures retained. No guessed timeout/cache/worker-state repair, replay
+or new dispatch from these facts; TASK028work/all-five+cycle pending/016held.
+
+
+### Two concrete failed paths under investigation — manager/1
+
+Developer reports run46897742951 FAIL2/2, with partial delivery/history progress.
+Authorize existing-proof/source investigation of watcher840 empty worker records
+(batch error1) and nested checkpoint921 (83 reads/four events, after_status expiry
+caller line201). Identify exact public command/error and required missing
+checkpoint content before proposing a correction. Original reviewer checks the
+same artifact/source independently. No new run or guessed timeout/polling/hash
+cache/guard changes authorized by these observations. Parent1054ms establishes
+aggregate pre-lock work exceeded1s; it does not isolate hashing or contention.
+TASK028 WORK; TASK016 held; partial progress is not full native acceptance.

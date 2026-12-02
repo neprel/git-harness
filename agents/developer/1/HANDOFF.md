@@ -1,3 +1,18 @@
+# CURRENT TASK028 caller/phase46897742951 FAILED2/2; measuredparent+workerfailure
+
+Exact0154c40d verified/art15612432603 ZIPe5b625ea verified/safeevidence
+hosted-intel-agy-observe. Deliverywatcher840 IndexError workers(actor)[0]empty:
+Main4Aux1write4/freshwatchreply+StopIdletrue/batches1errors1/no workerrecords/timer.
+Setup37592active36837/notdeadline. Itsfailedcallbackstageobserve/callerobserve140
+phase3/parent1054ms/prep0/lock0/NOTentered =>1s expiredBEFORElock; parentblock
+measured notisolatedhash. failed2/7callbacks, reg/idle/read6events laterpresent.
+Checkpointnested921 exhausted150/setup37121active113163/Main2write2/83reads/4events;
+lastfailedafter_status/callerunknown0line201/expired (on_stop201candidateonly),
+noobservephasefields/fail2of5. Workerexacterror+checkpointcauseunproved.
+Notify manager/reviewer aftertaskupdated; no guard/budget/cache/workerrepairor
+rerun guessed. OldFAILs/028WORK/all5sharedpending/016HELD/LICENSEfac6.
+Raw/tmp/task028-intel-agy-observe-native.raw600.
+
 # CURRENT TASK028 observe caller/phase PASSIVE facts ready original review
 
 Latestactual468925FAIL2/2 stageobserve remaining120; WHYunmeasured. Sourceone
