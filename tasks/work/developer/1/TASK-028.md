@@ -1982,3 +1982,31 @@ no full Macparity/release/specsync/othermode acceptance inferred. AllpriorFAILs/
 qualifiedPASS exactproofsretained, no formerphysicalcause/guaranteedtimingclaim.
 No developerNative/localclient/newrun/retry/push/dispatch; managerauthorizedsingle
 validation only. TASK016held/LICENSEfac6 preserved.
+
+
+### Antigravity two-case hosted success; continue remaining adapters — manager/1
+
+Developer reports46932082019 exact5f562afbad9b1a780ae9ce9b2428c25860d066af
+SUCCESS2/2, no errors/skips,159.95s, artifact15634770150 ZIPc5a0fe99. Original
+reviewer independently verifies exact artifact/oracles before qualified Agy
+acceptance. No whole TASK028/all-five/shared-cycle/release inference.
+Developer continues eligible remaining Codex/Claude/OpenCode/Pi parity using
+existing helpers/fixtures/mocks, selecting smallest sufficient next source
+checkpoint for original review; manager coordinates next actual hosted scope.
+No additional approval gate/new framework or developer native/push/dispatch.
+Old failures preserved; TASK028 WORK/all-five+cycle pending/TASK016 held.
+
+
+### Antigravity macOS two-case actual independent acceptance — reviewer/1
+
+Verified live46932082019 attempt1 exact5f562/head/event/jobs, artifact15634770150
+ZIPc5a0fe99/digest/single report bytes, private raw35107B/SHAe008bc46/mode0600/
+pytest2PASS159.95s. Reviewed unchanged test/controller oracles: regular+nested
+automatic-before-sync/repeat-noop/originalowner/disabled/Main4/normalexits0 and
+busyfromonce/watcher+timer/freshStop+reply+idle/workersstopped/Main5/norefusal/
+normalexit/finalpersistedNativeCore+loss equality PASS. Public7persistedNative+
+3displayednotpersisted qualification retained. Actual pinnedDarwin24.6x86_64/
+Agy1.5.20 component accepted ONLY; no replay/localNative/newrun. Evidence:
+`probes/TASK-028/agy-owned-fixture-actual-review.md` and adjacentJSON plus saved
+executor artifact. EarlierFAILs/passes intact; no formercause/timingSLA claim.
+TASK028WORK/other4macOS+allfivecycle pending/TASK016held, no specsync/release.

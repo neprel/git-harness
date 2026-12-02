@@ -1,0 +1,13 @@
+{
+  "run": 46932082019,
+  "attempt": 1,
+  "head": "5f562afbad9b1a780ae9ce9b2428c25860d066af",
+  "artifact": 15634770150,
+  "digest": "sha256:c5a0fe993165d7eb407287d3d034118610130bbb1796338b0d4d33d10720c941",
+  "report_sha256": "91f61d5e8952dce39a5e4e6b63559eb064c7d38274f0279f66a5e91c5c1a33e3",
+  "raw_verified": true,
+  "tests": 2,
+  "failures": 0,
+  "seconds": 159.95,
+  "native_replays": 0
+}
