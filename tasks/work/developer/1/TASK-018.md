@@ -2148,3 +2148,16 @@ requested. No native/image/push/manual execution before reviewed scope choice.
 TASK-018 stays open; TASK-016 waits; root LICENSE and all old outcomes preserved.
 
 Current5a0fee0a full3458PASS/18Native deselected/52warnings/103.89s; truebranches4551/5348=85.097%. [Validation](../../../../probes/TASK-018/hosted-6ed4/reply-validation.json). Ruff299/map/workflowlint0; package inputs unchanged9f620/prior29distributionchecks apply. Exactsource review pending; no Native/image/push/manual.
+
+
+### Independent current rendered reply source/control review — reviewer/1
+
+Qualified5a0fee0a SOURCE/CONTROLS PASS: currentrendererONLY replacesrawhistory
+predicate at SAME25s;14othermethods/runrest/input-idle-owner-history-exit guards
+ASTunchanged. [Review/evidence](../../../../probes/TASK-018/hosted-6ed4/review-rendered-reply.md).
+152independenttests9.69s/Ruff299/map/workflowlint; realcat-onlyrenderer counterexample
+and cleanup/no codingclient; executor3458rawJUnit/85.097 recomputed. Any/raw flags
+are diagnosticONLY/2KiB bound. Manual6ed10/11FAIL retained/live15575181632+6portable
+ZIPdigests verified/rendered-stream-history-causeUNKNOWN/buildpublishSKIP.
+No sourceblocker managernextscope, no newlocalNative/image requirement/replay/
+push/dispatch/manualfromreview. Whole018+finalgatesOPEN/016waits/reviewerNative0.

@@ -1,0 +1,70 @@
+{
+  "head_sha": "6ed48401ec104630ad0cd21ab1a1675eebc9796d",
+  "manual_run": 46819046190,
+  "artifact_id": 15575181632,
+  "native_zip_sha256": "b5c3ed9ffb5bc273e6b9b01b7ade6bb2436dfa7eb327a5ebd811fae6060691b8",
+  "live_digest_head_run_verified": true,
+  "six_native_json_match_archive": true,
+  "native_totals": {
+    "tests": 11,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 10,
+  "only_failed_case": "Claude Channels exact raw reply predicate25s wait",
+  "wait_call_line": 777,
+  "provider_main": 1,
+  "provider_rejections": 0,
+  "rendered_reply_persistence_stream_and_cause_unknown": true,
+  "manual_portable_digests": [
+    {
+      "id": 15575601272,
+      "name": "portable-macos-latest-3.12-1",
+      "sha256": "6f0013b5fdd748a5235bdcd5f9044259a2d4cab9fd9ffdc558742e9fed2755bd",
+      "tests": 3454,
+      "branch_coverage": 85.09723261032161
+    },
+    {
+      "id": 15575375704,
+      "name": "portable-ubuntu-latest-3.11-1",
+      "sha256": "f80a6efe7dd0099db81f81073e30e5438b473e73ac7a2b61fd42844add8cb2ea",
+      "tests": 3454,
+      "branch_coverage": 85.22812266267763
+    },
+    {
+      "id": 15575240577,
+      "name": "portable-ubuntu-latest-3.13-1",
+      "sha256": "7e0b6410d66e4f2e7a3041f4bf40abe6d114554d7a2f89b3de7714d8e0efe64f",
+      "tests": 3454,
+      "branch_coverage": 85.22812266267763
+    },
+    {
+      "id": 15575096588,
+      "name": "portable-macos-latest-3.13-1",
+      "sha256": "5d631aac7a55e5cb5f71ec8abb49a60b3726062476c3cc7d14c2ef480fa7e8bd",
+      "tests": 3454,
+      "branch_coverage": 85.09723261032161
+    },
+    {
+      "id": 15574831251,
+      "name": "portable-macos-latest-3.11-1",
+      "sha256": "e63e92629f46d7b82d1519d867d62c5f3198a15621bbd490bd66addaf4888fea",
+      "tests": 3454,
+      "branch_coverage": 85.09723261032161
+    },
+    {
+      "id": 15573529863,
+      "name": "portable-ubuntu-latest-3.12-1",
+      "sha256": "5797f7ee39b3391469815a789d866b5b0e39109cf907acc4e07c8d6d7807d36c",
+      "tests": 3454,
+      "branch_coverage": 85.22812266267763
+    }
+  ],
+  "manual_portable_pass_jobs": 6,
+  "manual_foundation_pass_jobs": 4,
+  "build": "skipped",
+  "publish": "skipped",
+  "release_distribution_artifact_assessed": false,
+  "reviewer_native_executions": 0
+}

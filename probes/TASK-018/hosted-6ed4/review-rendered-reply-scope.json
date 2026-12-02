@@ -1,0 +1,18 @@
+{
+  "source_revision": "5a0fee0a",
+  "view_renderer_ast_unchanged": true,
+  "other_scenario_methods_ast_unchanged": 14,
+  "run_ast_only_25s_predicate_substitution": true,
+  "runtime_capsule_scripts_workflows_packagedinputs_unchanged": true,
+  "uses_current_frame_only": true,
+  "raw_and_any_flags_diagnostic_only": true,
+  "reviewer_native_executions": 0,
+  "representative_failure_with_new_flags_bytes": 457,
+  "existing_failure_limit_bytes": 2048,
+  "independent_python_controls": 152,
+  "independent_seconds": 9.69,
+  "verified_executor_portable_pass": 3458,
+  "covered_branches": 4551,
+  "num_branches": 5348,
+  "true_branch_percent": 85.09723261032161
+}

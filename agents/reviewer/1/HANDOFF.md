@@ -5,6 +5,19 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 5a0fee0a currentrenderer SOURCE/CONTROLSPASS. CurrentexactFIXED
+ONEexistingrenderercapture replacesrawhistory predicate SAME25s; raw/anyflags
+ONLYdiagnostic.14othermethods+runrest/ViewRenderer/inputguards/owner-idle-history-
+End-timer-exittrace ASTunchanged.152independentcontrols9.69s/Ruff299/map/workflow;
+realcat-onlyRenderer CRcursorcounterexample+stalerawnegative/cleanup Native0,
+NOTmanualcauseproof. Executor3458rawJUnit/4551-5348branches85.097recomputed;
+packageinputs9f620/prior29distapply. hosted-6ed4 review-rendered-reply/task+9evidence
+artifactsrecord. Manual6edFAIL10/11 live15575181632+6manualportableZIPdigests verified;
+all18portablepass/12foundationpass/buildpublishSKIP; rendered-stream-persistedcause
+UNKNOWN. Managernextfinite/hostedscope choice/no newlocalNative-image requirement/
+replay/push/dispatch/manualfromreview. Whole018+finalCI/testedmanualartifactOPEN/
+016waits/reviewerNative0/preserveoldresults+ownerpeerfiles.
+
 CURRENT TASK018 exact6ed CI46817825660+PR46817825671 qualifiedSUCCESS independently
 verified13downloadZIP/liveSHA/12portable3454allpass truebranches85.0785..85.2281/
 native11PASS6JSON/8foundationPASS. PRnative-build-publish correctlySKIP. PRcheckout
