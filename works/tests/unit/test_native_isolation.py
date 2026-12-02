@@ -498,15 +498,15 @@ def test_opencode_cold_observer_filters_foreign_uid_but_keeps_owned_errors(state
     assert inspected == [42]
 
 
-def test_opencode_launch_waits_for_native_directory_then_preserves_exact_parent_assertion():
+def _assert_opencode_directory_readiness(controller, function_name):
     import ast
     from pathlib import Path
 
-    source = Path(__file__).parents[1] / "native/opencode/cases_controller.py"
+    source = Path(__file__).parents[1] / "native/opencode" / controller
     function = next(
         node
         for node in ast.parse(source.read_text()).body
-        if isinstance(node, ast.FunctionDef) and node.name == "launch_case"
+        if isinstance(node, ast.FunctionDef) and node.name == function_name
     )
     assignment = next(
         node
@@ -530,12 +530,29 @@ def test_opencode_launch_waits_for_native_directory_then_preserves_exact_parent_
     namespace.update(
         native=rows[1],
         cwd=Path("/private/fixture"),
+        target=SimpleNamespace(launch_directory=Path("/private/fixture")),
         pid=41,
         psutil=SimpleNamespace(
             Process=lambda pid: (parents.append(pid), SimpleNamespace(ppid=lambda: 41))[1]
         ),
     )
     expression = compile(ast.Expression(check.test), str(source), "eval")
-    assert eval(expression, namespace) and parents == [42]
+    assert eval(expression, namespace)
+    if controller == "cold_controller.py":
+        parent_check = next(
+            node
+            for node in function.body
+            if isinstance(node, ast.Assert) and node.lineno > check.lineno
+        )
+        assert eval(compile(ast.Expression(parent_check.test), str(source), "eval"), namespace)
+    assert parents == [42]
     rows[1]["directory"] = "/private/wrong"
     assert not eval(expression, namespace) and parents == [42]
+
+
+def test_opencode_launch_waits_for_native_directory_then_preserves_exact_parent_assertion():
+    _assert_opencode_directory_readiness("cases_controller.py", "launch_case")
+
+
+def test_opencode_cold_view_waits_for_native_directory_then_preserves_exact_parent_assertion():
+    _assert_opencode_directory_readiness("cold_controller.py", "start_view")

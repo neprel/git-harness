@@ -1,3 +1,21 @@
+# CURRENT TASK028 ownedoptional-location+secondcoldconsumer readyoriginalreview
+
+Managerapprovedminimumplugin setup returnsownedcleanup toallowUImount; existing
+Solidreactivity starts originalprepare5s/exactregistration ONCE ACTUALctxlocation
+exists. No cwd/default/poll/query/dependency/budget/guardchange; canonicalactualdir/
+exactunchangedbridgecall+guard/frame/target same. Neverready nochild; stopobserver/
+killprepare/awaitpending+finally/disposedstale gate/oneclosingPromise/noretry. Native
+bridge/controller100/aggregate415/job20/quotas unchanged. Coldstart_view same15s
+BOTHkeysreadiness; BOTH actualconsumerregressions FAILold0bfPASScorrected. 569Python
+PASS20.08s/Ruff2+17actualplugin/realregistrationentryguard sourceunitcontrolsPASS
+withhost/Solid/Bunfakes (NOTNative). Privateuvbuild/wheel+sdist2resourcesmatch/shared
+oldarchivesuntouched; no29replay. FullsourcecontrolsPASS. probes/TASK028/opencode-
+location-and-cold-readiness.md+sourcefacts/repros/logs. Historicalcounterexample
+pinned9c8now;8upstreamblob/hashfactsverified/newsourcebytesoutsideGitonly.
+Scopedcommit+originalreviewer coherentbeforemanageractual; include7a81peerappend.
+Actual4694342missingregcauseUNKNOWN/old2PASS2FAIL/outer120unknown/Agy902retained/
+028WORK/all5cyclepending/016held/LICENSEfac6. NO Native/run/retry/push/dispatch.
+
 # CURRENT TASK028 OC46943460175 actual2PASS2FAIL nooutertimeout
 
 Exact9c8bd34a/art15639529347 ZIPb3860312 verified/4tests2PASS2FAIL0errskip103.07s.

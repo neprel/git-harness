@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "base": "9c8bd34a",
+  "prepare_block_exact_after_ownership_refs_removed": true,
+  "version_platform_guard_exact_except_deferred_actual_location": true,
+  "existing_registration_call_exact": true,
+  "actual_canonical_location_and_environment_capture_retained": true,
+  "only_product_delta_is_plugin_lifecycle": true,
+  "scripts_workflows_support_other_native_fixtures_unchanged": true,
+  "native_invocations": 0
+}

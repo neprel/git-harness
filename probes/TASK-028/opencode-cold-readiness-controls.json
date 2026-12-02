@@ -1,0 +1,12 @@
+{
+  "result": "passed",
+  "base": "9c8bd34a",
+  "cold_ast_restored_by_readiness_predicate_only": true,
+  "both_original_consumer_regressions": {
+    "launch_case": "FAIL original pid-only consumer; PASS corrected actual consumer",
+    "start_view": "FAIL original pid-only consumer; PASS corrected actual consumer"
+  },
+  "only_product_change_is_owned_location_lifecycle_plugin": true,
+  "scripts_workflows_support_other_fixture_unchanged": true,
+  "native_invocations": 0
+}

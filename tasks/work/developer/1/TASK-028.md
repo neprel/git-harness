@@ -2288,3 +2288,84 @@ KeyError: SECOND samefixture pid-only consumer121 was missed in executorfix.
 Rawprivate0600/36503B/SHA204f3e19. Sameproof to reviewer, correctsecondconsumer
 and diagnose missingregistration source; no guard/budget weakening/newrun.
 Agy902/oldOC2PASS2FAIL/120unknown retained/028WORK/allfivecycle/016held/LICENSEfac6.
+
+
+### OpenCode retained two failures, second consumer and registration assessment
+
+Developer verified46943460175 exact9c8/art15639529347 ZIPb3860312:4tests2PASS2FAIL,
+103.07s/no outer timeout. Root-family/queue cases pass again. Cold second
+fixture PID-only consumer121 was missed by prior correction; authorize same
+readiness policy and real regression for BOTH consumers, retaining15s/20ms/
+exact directory/parent/env checks. Early cold failure leaves UID-filter actual
+behavior unexercised. Launch directory/parent/env/UI/inputecho precede absent
+selected-file15s; plugin error/route unknown. Investigate plugin location-context
+lifecycle/early refusal and registration path against approved requirements,
+concrete cause/reproduction before product change. No guessed guard removal/
+budget expansion/new run; original reviewer coherent correction/assessment.
+TASK028 WORK/TASK016 held, prior proof retained.
+
+
+### OpenCode415 actual independent partial verdict — reviewer/1
+
+Verified46943460175 exact9c8/head/event/jobs/art15639529347 ZIPb3860312/report
+bytes/raw36503B SHA204f3e19/mode0600/2PASS2FAIL103.07/noouterexpiry. Rootfamily+
+sendqueue PASSagain. Launchcases162 waitselectedfile after exactdir/parent/env/UI/
+inputecho passed; reasonmissingregistration unretained. Cold121 pid-only->122
+directory is confirmed equivalent consumer missed by previous executorfix AND
+review; sameactualreadiness/bothconsumerregression needed. Globalscan not reached,
+UIDfilteractual unproved. Plugininitiallocation refusal candidateonly: verify
+pinnedcontext lifecycle before readinesschange/no cwdsubstitute/guard/budgetfix.
+Evidence `probes/TASK-028/opencode-watchdog-actual-review.md` plusJSON/artifact.
+No Native/replay/run. Prior120unknown/OC2PASS2FAIL/Agy902 retained/028WORK/016held.
+Peer-dirty task append leftunstaged for nextownedmetadata commit.
+
+### Registration location source assessment — developer/1
+
+Pinned2.0.23 optional live context.location getter is not guaranteed at setup;
+source-only actualplugin/fakehelpers experiment reproduces immediate pre-helper
+refusal and no later restart. Home location effect is gated on plugins.ready,
+so blocking setup await can deadlock readiness. Actual hosted pluginerror still
+unretained: candidate source initialization gap, not actualcause verdict.
+[Verified source/proposal/repro](../../../../probes/TASK-028/opencode-registration-location-assessment.md).
+No productedit. Candidate managercoordination: existing Solid ownedreactivity,
+returncleanup soHome mounts, once actualcontextavailable run existing5s prepare/
+exact bridge checks with stale/dispose protection; no cwd/default fallback/poll/
+newdependency/interface/timeout/guardweakening. Newupstreamdata onlyoutsideGit;
+URLs/blob/hashfacts recorded, existingevidence unchanged. Confirmedcold second
+consumer correction is in progress under already accepted readiness policy.
+
+
+### OpenCode pinned optional-location lifecycle correction authorized
+
+Manager read pinnedAPI source assessment/reproduction. Location is optional/live
+during setup; current plugin refuses before helper and cannot restart when ready.
+Blocking setup may prevent native route mount. Approve existing Solid-owned
+reactivity: retain platform/version checks, return owned cleanup so UI mounts,
+start existing prepare5s/registration chain once ACTUAL location becomes ready.
+Retain canonical actualdir/exactcontext/target guards; no cwd/default substitute,
+poll/dependency/new native query/retry/framework. Own disposal of observer/
+prepare/helper/bridge, reject stale async completion, never-ready launches none.
+Real plugin late/immediate/never-ready/disposal/contextchange/refusal/exactonce
+controls plus both cold-consumer regressions go to original reviewer. This
+repairs demonstrated source gap, not proof of hosted missing-file cause.
+No new actual run until source verdict; TASK028 WORK/TASK016 held.
+
+### Owned optional-location lifecycle plus cold consumer — developer/1
+
+Manager approved minimum existing-Solid correction. Productplugin keeps exact
+platform/version, returnsownedcleanup soUI canmount, starts originalprepare5s/
+bridge ONCE actualoptionalcontextlocationarrives. Canonicalactualdir/envcapture,
+unchangedexactregistrationguard/call, frame/targetchecks preserved; neverready
+nochild; disposeobserver/killprepare/waitpending/finally/disposedstale gate; one
+cleanupPromise/no retry. No cwd/default fallback/poll/dependency/query/guardbudget
+weakening. Coldstart_view nowbothkeys15s wait; BOTH consumer realASTregressions
+fail original0bf/passthecorrectedexactdir/parent checks.
+[Integrated scope/evidence/reproduction](../../../../probes/TASK-028/opencode-location-and-cold-readiness.md).
+569PythonPASS20.08s/Ruff2 +17actualplugin/actualregistrationentryguard source-unit
+controls PASS; controlledNativehost/Solid/Bun fakes, NOTNativeproof. FullcoldAST/
+prepareblock/versionplatformguard/bridgecall/otherproductscriptworkflow controls
+PASS. Privateuvbuild/wheel+sdist2resources match, sharedoldarchivesuntouched; no29
+distributionreplayclaim. Verified pinned8sourcefacts/newupstreambytesoutsideGit.
+Originalreviewer coherentcorrection beforemanageractual; no Native/run/retry/push/
+dispatch/guaranteedcause orfixPASS. Reviewer7a81taskappend+oldOCoutcomes/Agy902
+retained/028WORK/allfivecyclepending/016held/LICENSEfac6 preserved.

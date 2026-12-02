@@ -1,0 +1,12 @@
+{
+  "result": "reproduced",
+  "source_revision": "9c8bd34a",
+  "node_engine": "26.12.1",
+  "initial_optional_location_rejected_before_helper": true,
+  "later_actual_location_does_not_restart_failed_setup": true,
+  "fresh_ready_context_reaches_bridge": true,
+  "fake_prepare_calls": 1,
+  "fake_registrations": 1,
+  "native_invocations": 0,
+  "actual_hosted_cause": "not established by this source experiment"
+}

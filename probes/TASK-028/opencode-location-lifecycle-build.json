@@ -1,0 +1,15 @@
+{
+  "result": "passed",
+  "private_output_directory": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-oc-lifecycle-build-ntfo_vol",
+  "artifacts": [
+    "git_harness-1.0.0-py3-none-any.whl",
+    "git_harness-1.0.0.tar.gz"
+  ],
+  "source_resource_sha256": {
+    "git_harness/harnesses/opencode/plugin.ts": "6a63a6fe92dc871a16838dcc249de7be32da0b602acdd59f892e07ff01dc8d25",
+    "git_harness/harnesses/opencode/registration.ts": "52301890df77d249c63f98cde6e4b4a20f89c3e58855dd4fc6f8d8fd58bc71ad"
+  },
+  "wheel_sdist_bytes_match": true,
+  "existing_shared_dist_untouched": true,
+  "native_invocations": 0
+}

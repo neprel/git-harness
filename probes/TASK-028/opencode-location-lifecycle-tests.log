@@ -1,0 +1,27 @@
+(node:84308) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ ready immediate returns owned cleanup and attaches exactly once (16.06225ms)
+✔ initially missing becomes actual-ready after setup returns; exactly one prepare (1.590875ms)
+✔ never ready and disposed before readiness launches nothing (1.022167ms)
+✔ dispose before initial reactive effect launches nothing (1.3205ms)
+✔ dispose during prepare kills owned child and rejects stale successful completion (1.025375ms)
+✔ inflight actual context changed/disappeared is refused by unchanged registration guard: true (1.072333ms)
+✔ inflight actual context changed/disappeared is refused by unchanged registration guard: false (0.925416ms)
+✔ prepare refusal stays one attempt with unchanged frame/target guards: code (0.93425ms)
+✔ prepare refusal stays one attempt with unchanged frame/target guards: raw (0.895334ms)
+✔ prepare refusal stays one attempt with unchanged frame/target guards: value (0.90525ms)
+✔ prepare refusal stays one attempt with unchanged frame/target guards: raw (0.974083ms)
+✔ existing prepare5000 timer kills and refuses without retry (0.828833ms)
+✔ exact platform/version refusal before resources: {"platform":"win32"} (0.613167ms)
+✔ exact platform/version refusal before resources: {"arch":"arm64"} (0.425625ms)
+✔ exact platform/version refusal before resources: {"version":"2.0.24"} (0.341375ms)
+✔ existing Linux ARM branch uses same immediate-context lifecycle (1.0015ms)
+✔ captured cleanup refusal still disposes once and is not retried (0.877375ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.703042

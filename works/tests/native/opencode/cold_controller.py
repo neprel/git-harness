@@ -118,7 +118,9 @@ def start_view(label, target, resume=False):
             else []
         )
 
-    native = wait_for(lambda: next((row for row in rows() if "pid" in row), None))
+    native = wait_for(
+        lambda: next((row for row in rows() if "pid" in row and "directory" in row), None)
+    )
     assert native["directory"] == str(target.launch_directory)
     assert psutil.Process(native["pid"]).ppid() == pid
     if resume:

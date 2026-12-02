@@ -1,0 +1,73 @@
+{
+  "commit": "0fd7e2829449b052abf0078666669302923d77af",
+  "version": "2.0.23",
+  "scope": "pinned source lifecycle facts only; actual hosted failure cause not established",
+  "new_upstream_bytes_committed": false,
+  "native_invocations": 0,
+  "files": [
+    {
+      "path": "packages/tui/src/plugin/api.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/plugin/api.tsx",
+      "git_blob": "35a4eac6e563e94a307f45d0fb91599cf2f0b1aa",
+      "sha256": "8e836be5f9178a6759dd36d9c68475a02e844ea039e6d1595d73f622bd63dbe5",
+      "bytes": 15199,
+      "source_copy": "existing immutable TASK-013 evidence"
+    },
+    {
+      "path": "packages/plugin/src/tui/context.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/plugin/src/tui/context.ts",
+      "git_blob": "fe641b39d5e9977af82de7f9eca049d69e0070dd",
+      "sha256": "db984caa696e830185dfd99493e94acbda3aa4ced50b19c3aafdaeeb4db442fa",
+      "bytes": 19585,
+      "source_copy": "existing immutable TASK-013 evidence"
+    },
+    {
+      "path": "packages/tui/src/plugin/context.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/plugin/context.tsx",
+      "git_blob": "31c4f4cea0b0873c3f34bc86b3cd104c2c47682d",
+      "sha256": "ff9d0c67c2ac50770d921b2c04a1d68576c4698d462f66d59f5de977c4867d1c",
+      "bytes": 28954,
+      "source_copy": "existing immutable TASK-013 evidence"
+    },
+    {
+      "path": "packages/tui/src/app.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/app.tsx",
+      "git_blob": "44e49b1c19115a997ab30cec4e1f78c9b0ec0960",
+      "sha256": "ea5d84266f91da46fb9a6ae4cd1eaffd48966766f86865a0e3cbf7fa6c6b7b70",
+      "bytes": 50640,
+      "source_copy": "existing immutable TASK-013 evidence"
+    },
+    {
+      "path": "packages/tui/src/context/location.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/context/location.tsx",
+      "git_blob": "8c668757e75d05a95720e32c7744a131776ed10c",
+      "sha256": "7ac8912c248c56135ae2b27a7936a810748baa2d5372485774e6a4cd4a1e7e47",
+      "bytes": 2284,
+      "source_copy": "private outside Git;0700 directory/0600 file"
+    },
+    {
+      "path": "packages/tui/src/context/data.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/context/data.tsx",
+      "git_blob": "d773547c1404c694f66af4f57c9f7a9bf6f5f813",
+      "sha256": "e1722ee1982cbd85623756778a424ccd323852f29cc4667d63cf7aa00e47a6ad",
+      "bytes": 1903,
+      "source_copy": "private outside Git;0700 directory/0600 file"
+    },
+    {
+      "path": "packages/tui/src/routes/home.tsx",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/src/routes/home.tsx",
+      "git_blob": "71e7b64339c55b69a34421b7f49de07b1d9e68c8",
+      "sha256": "f1c6ae4c353549f5afe57b81ebe807562c5a3ba3539f568e4632b509c3da7ccb",
+      "bytes": 6143,
+      "source_copy": "private outside Git;0700 directory/0600 file"
+    },
+    {
+      "path": "packages/client/src/solid/data.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/client/src/solid/data.ts",
+      "git_blob": "4a1666f88b7b22a3e031edf2918c2a52651e6fee",
+      "sha256": "c3c40dee3c831c5a649686bc510de280b5e184e34851eabf925ebbcbd5379e75",
+      "bytes": 81338,
+      "source_copy": "private outside Git;0700 directory/0600 file"
+    }
+  ]
+}
