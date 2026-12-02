@@ -1,0 +1,17 @@
+{
+  "native_invocations": 0,
+  "full_portable_passed": 3436,
+  "native_deselected": 18,
+  "warnings": 52,
+  "seconds": 103.81,
+  "covered_branches": 4551,
+  "total_branches": 5348,
+  "branch_percent": 85.09723261032161,
+  "existing_report_ci_exit": 0,
+  "requirements_map_exit": 0,
+  "packaged_paths_identical_to_29_check_revision": "9f620f1f941ea8fc8f2f92a5c2a7401c99566d32",
+  "distribution_checks_reused": 29,
+  "wheel_sha256": "237d698b9620bb40e7c28e793aaaf4d4a2a8ac018336a8df1c20c514c60f6083",
+  "sdist_sha256": "e88fb32e475031c0769cbd56aaf0e2af548e0cea4fcf460634c9bfc9a09eb3a3",
+  "scope": "current local verification only; hosted Channels cause/gate not resolved"
+}

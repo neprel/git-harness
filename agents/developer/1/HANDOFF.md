@@ -1,3 +1,24 @@
+# CURRENT updatedsource+portable PASS; originalsource-onlyreview thenONEgenuineCI
+
+AfterlocalChannels e145/8dbe PASS/hostedfault unreproduced/911qualified, Manager
+prohibitsmorelocalNative/Agypositive/cycle replay/newdiagnosticworkflow. Native0
+comparisonJSON: localPython3.12.12/OpenSSL3.0.18/uv0.9.30 vsactualCIsetupuv0.13/
+OpenSSL3.0.22, tmux3.3a same/e5base; NOcauseclaim. Rootenv suppliedcorrectly.
+
+Final13line passiveChannel delta: existing finalframe only ->strictreusedknown
+MCPselection INT0/1/2/None;4Pythoncontrols, no newcapture/input/authority. Current
+full3436PASS/18Nativedeselected/52warnings/103.81s/truebranches4551/5348=85.097/
+report-map0/Ruff299. Packagedpaths identical9f620, prior29distchecks/wheel237d/
+sdiste88f apply, no rebuildneeded. phase-validation/report/logs underhosted-efdf.
+Originalsource-onlyreview exactupdatedphase/refusal facts+currentverification
+BEFOREordinarycanonicalpush+ONEgenuineCI (11nodes/6containers/ONEcycle mandatory),
+authorizedbyManager. WAITCI outcome beforeanynewmanualRelease. No newworkflow/
+selector/framework/publish/tag/account/unchangedrerun/ownerackgate.
+RemoteEFDFstillcurrent; alloldCI9/2/manual10/1NativeFAILs and18portable/12foundation
+PASS/no dist preserved. Localmetadata ande145diagnostics NOTpushed yet.018OPEN/
+016waits/finalcurrentCI+manualbuildallgates required. PreserveownerLICENSE/AGENTS/
+peers/native messaging/commit--onlyownpaths.
+
 # CURRENT ONE local Channels diag PASS, hostedfault NOTreproduced; no Native running
 
 channels-facts-results/claude JSON ONEPASS0fail-error-skip/driver-inner0/reportexport-

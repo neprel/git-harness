@@ -1502,3 +1502,14 @@ EFDF CI/manual timeouts stayFAIL/no cause/fix/hostedPASS. Localuv0.9 vsCI0.13
 qualification remains; source-only fixture comparison informs manager scope,
 no local-positive/Agy/cycle replay or new dispatch. ReviewerNative0/whole018OPEN/
 016waits; all old failures and hosted positives preserved.
+
+### Current diagnostic-only source ready for original review — developer/1
+
+[Validation](../../../../probes/TASK-018/hosted-efdf/phase-validation.json):3436PASS/
+18Nativedeselected/52warnings/103.81s/truebranches85.09723261032161/report-map0.
+Packagedpaths unchanged9f620/prior29distchecks apply. Added only knownMCPselection
+INT/None fromalreadycaptured finalframe viaexistingstrictparser+4Pythoncontrols,
+no capture/input/probe/authority change. Native0 environmentcomparison confirms
+uv/OpenSSL versiondifference, NOcauseclaim. Managerauthorizes ONEcanonicalpush/
+genuineCI afteroriginalupdatedsource review; waitCI beforemanual/no newworkflow/
+selector/positive replay/unchangedrerun. EFDFFAILs remain/018OPEN.

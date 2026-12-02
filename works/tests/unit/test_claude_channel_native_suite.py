@@ -43,6 +43,23 @@ def test_wait_failure_reports_predicate_call_site_without_native(tmp_path):
     )
 
 
+@pytest.mark.parametrize("selected", [0, 1, 2, None])
+def test_final_frame_selection_is_a_scalar_known_menu_observation(selected):
+    options = (
+        "Use this MCP server",
+        "Use this and all future MCP servers in this project",
+        "Continue without using this MCP server",
+    )
+    server = "git-harness" if selected is not None else "unknown-private-server"
+    frame = "\n".join(
+        [
+            "New MCP server found in this project: " + server,
+            *[("❯ " if index == selected else "") + text for index, text in enumerate(options)],
+        ]
+    )
+    assert controller.observed_mcp_selection(frame) == selected
+
+
 TOOL_PATHS = tuple(str(Path(tool).parent) for name in ("openssl",) if (tool := shutil.which(name)))
 
 

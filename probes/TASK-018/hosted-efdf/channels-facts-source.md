@@ -131,3 +131,27 @@ positive replay/Agy/cycle/full gate/push/dispatch/cancel follows from this verdi
 Whole018/final genuine CI/manual build-only remain open;016 waits. Reviewer
 Native/model/client/push/dispatch/publish/account actions:0. Preserve all old
 failures, hosted positives and owner/peer changes.
+
+## Current final source-only environment comparison / one genuine CI attempt
+
+Manager prohibits furtherlocalpositive/Agypassing replay/newdiagnosticworkflow.
+BoundedNative0 environment comparison: localPython3.12.12/OpenSSL3.0.18/uv0.9.30;
+actualhostedsetup uv0.13.0/OpenSSL3.0.22; tmux3.3a same/pinnedbasee5. Storedknown
+setup literals only, notrawNative/auth. These differences are NOT a cause claim.
+Shared root variable GIT_HARNESS_CHANNEL_CASE_ROOT is supplied to both fixture/
+child; no root mismatch established. No Native/ordinary replay to test guesses.
+
+A final scalar-only delta reuses existing strict managed-menu recognizer on the
+ALREADY captured final frame: mcp_selected_option=0/1/2 orNone. FourPythoncontrols
+cover known options/unknown server. No extra capture/input/authority/Native fact
+changes; this can make hosted waitsite information useful in one fullgate.
+Currentportable3436PASS/18Native deselected/52warnings/103.81s; realbranches4551/
+5348=85.09723261032161%, existingreport/map0/Ruff299. Packaged paths remain byte
+identical9f620f1f, so prior29distributionchecks/wheel237d/sdiste88f apply without
+unnecessary rebuild. phase-validation.json recordsqualification.
+
+Original source-onlyreview of exactupdateddiagnostics/currentverification before
+oneordinarycanonicalpush+genuineCI is authorized finalgate attempt (full11nodes/
+6containers/ONEcycle honestly). WaitforCI beforeanynewmanualRelease. No new
+workflow/framework/selector/publishing path, unchangedrerun/tag/account/ownergate.
+AllEFDFfailures preserved; localPASS isNOT a hosted fix.018 remainsOPEN.

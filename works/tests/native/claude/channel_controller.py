@@ -40,6 +40,16 @@ def plain(raw):
     return re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
 
 
+def observed_mcp_selection(frame):
+    """A diagnostic enum from the existing final frame, never input authority."""
+    from tests.native.claude.controller import managed_mcp_selection
+
+    try:
+        return managed_mcp_selection(frame)
+    except RuntimeError:
+        return None
+
+
 def channel_envelope():
     return (
         '<channel source="git-harness">\n'
@@ -791,6 +801,9 @@ class Scenario:
                     frame = self.view.screen()
                     self.output.joinpath("last-frame.txt").write_text(frame)
                     self.report["last_frame_stable"] = bool(frame)
+                    self.report.setdefault("failure_observation", {})["mcp_selected_option"] = (
+                        observed_mcp_selection(frame)
+                    )
                 except Exception as error:
                     self.report["last_frame_error"] = repr(error)
                 self.output.joinpath("terminal.bin").write_bytes(self.view.output)

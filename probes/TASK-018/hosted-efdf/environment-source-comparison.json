@@ -1,0 +1,41 @@
+{
+  "native_invocations": 0,
+  "local": {
+    "python": "3.12.12",
+    "python_ssl": "OpenSSL 3.0.18 30 Sep 2025",
+    "uv": "uv 0.9.30",
+    "tmux": "tmux 3.3a",
+    "openssl": "OpenSSL 3.0.18 30 Sep 2025 (Library: OpenSSL 3.0.18 30 Sep 2025)",
+    "os_release": {
+      "PRETTY_NAME": "\"Debian GNU/Linux 12 (bookworm)\"",
+      "NAME": "\"Debian GNU/Linux\"",
+      "VERSION_ID": "\"12\"",
+      "VERSION": "\"12 (bookworm)\"",
+      "VERSION_CODENAME": "bookworm",
+      "ID": "debian",
+      "HOME_URL": "\"https://www.debian.org/\"",
+      "SUPPORT_URL": "\"https://www.debian.org/support\"",
+      "BUG_REPORT_URL": "\"https://bugs.debian.org/\""
+    },
+    "native_invocations": 0
+  },
+  "hosted_setup_literals": {
+    "package_versions": [
+      "Get:13 http://deb.debian.org/debian-security bookworm-security/main arm64 libssl3 arm64 3.0.22-1~deb12u2 [1829 kB]",
+      "Get:22 http://deb.debian.org/debian-security bookworm-security/main arm64 openssl arm64 3.0.22-1~deb12u2 [1410 kB]",
+      "Get:23 http://deb.debian.org/debian bookworm/main arm64 strace arm64 6.1-0.1 [1193 kB]",
+      "Get:24 http://deb.debian.org/debian bookworm/main arm64 tmux arm64 3.3a-3 [419 kB]",
+      "Setting up openssl (3.0.22-1~deb12u2) ...",
+      "Setting up strace (6.1-0.1) ...",
+      "Setting up tmux (3.3a-3) ..."
+    ],
+    "uv_version": [
+      "uv 0.13.0 (aarch64-unknown-linux-gnu)"
+    ],
+    "base_reference": [
+      "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58"
+    ]
+  },
+  "local_container_absence_verified": true,
+  "hosted_version_absence_not_an_equivalence_claim": true
+}
