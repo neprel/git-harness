@@ -88,3 +88,43 @@ inside existing Actor.stops reads, without new reads or names/paths/PIDs. This
 would distinguish missing from rejected records but still cannot prove a Native
 invocation that dies before its first file. Do not add that export or another run
 without the concrete selected scope.
+
+## Authorized structural correction and executor checks
+
+Manager approved removing ONLY the optional read_facts enrichment/catch block
+from hook.main. Original reviewer independently found this the smallest justified
+fixture correction: supplementary fields never participate in acceptance. No
+actual timeout/NativeStop-absence cause or guaranteed future success is inferred.
+The implemented hook delta deletes exactly those4lines. All read_facts helper
+code and existing controller-final call, full SHA/original process/birth/cwd/
+ancestry/SID/flags, filecap16, sole write, protocol{}, fresh count/currentidle and
+Native3 envelope remain byte-unchanged. No product or new diagnostic change.
+
+580 focused PASS13.11s (agy-stop-observer-controls.log); Ruff/format2files PASS.
+Eleven private fake-process cases execute actual hook.main and Actor.stops with
+real temporary identity bytes/hash/JSON and forbid read_facts from being called.
+Valid Stop is accepted; valid SessionStart writes its single record without
+creating a Stop. Invalid UUID/birth/cwd/workspace/executable/SHA/ancestry records
+never become matching verified Stops. Busy/continuation retain exact payload
+flags but remain rejected by unchanged Actor.stops. Each case retains exactly one
+record and protocol{}; no extra metadata/history observation gates publication.
+Existing original Stop/fresh/currentidle guard tests also pass.
+
+Whole hook file exactly equals c2f30e8b after deleting only that4line block;
+product/controller/oracle/helper-call/configuration/hooks/bounds/runner/workflows
+unchanged (agy-stop-observer-source-controls.json). Initial Ruff grouping/line
+format findings were corrected before final checks. No Native executable calls.
+
+From works/:
+
+```
+uv run --locked pytest -o addopts= -q tests/unit/test_antigravity*.py tests/unit/test_native_isolation.py tests/unit/test_ci_release.py
+uv run --locked python ../probes/TASK-028/check_agy_stop_observer_controls.py
+uv run --locked ruff check tests/native/antigravity/hook.py tests/unit/test_antigravity_acceptance_protocol.py
+uv run --locked ruff format --check tests/native/antigravity/hook.py tests/unit/test_antigravity_acceptance_protocol.py
+```
+
+Coherent source returns to original reviewer before manager's next actual
+validation. Old completed-turn PASS and delivery FAIL proofs stay exact-source
+qualified; this source-only checkpoint does not establish Native delivery/timer
+completion. TASK028WORK/all-five+cycle pending/TASK016held/LICENSEfac6 preserved.

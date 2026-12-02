@@ -98,10 +98,6 @@ def main():
                 fully_idle=value.get("fullyIdle"),
                 continuation_active=value.get("continuationActive"),
             )
-            try:
-                record.update(read_facts(native, Path(owner["cwd"])))
-            except Exception as error:
-                record["status_observation_error"] = type(error).__name__
     except Exception as error:
         record["error_type"] = type(error).__name__
     assert len(list(out.glob("hook-*.json"))) < 16

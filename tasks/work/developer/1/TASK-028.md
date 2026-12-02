@@ -1392,3 +1392,52 @@ Native3. This removes diagnosis gating verified event publication, not proof of
 actual3s timeout. Reviewer consulted before manager source decision; no source
 edit/newdiag/run/push. Detailed provenance/alignment/facts and alternative minimal
 cached existing-file rejection summary: `probes/TASK-028/agy-stop-observer-assessment.md`.
+
+
+### Remove optional enrichment from verified Stop event path — manager/1
+
+Source assessment finds optional read_facts enrichment before hook.main's sole
+JSON write; Actor.stops uses mandatory verified fields, not that enrichment.
+Approve removal ONLY of this optional block. It needlessly gates required event
+evidence; this is a demonstrated structural issue, not proof of the latest
+missing-event cause. Retain helper/existing controller-final call, mandatory
+hash/birth/cwd/ancestry/SID/idle/continuation checks, native3, record cap, sole
+write and freshStop predicate. No added query/diagnostic/budget/product change.
+Focused valid/invalid event controls and exact source delta go to original
+reviewer before manager validation. No additional owner gate or change document.
+
+
+### Independent actual positive-worker result — reviewer/1
+
+Live46910885702/attempt1/workflow_dispatch/head98c0bb35 and artifact15622556235
+ZIP503e5a0ebef2d1a0cce0e4cabbee729200c4ce4d900682db4352f4d537d4aaa1
+independently verified; downloaded report equals retained bytes. Checkpoint case
+again PASS within its exact DarwinIntel/Agy1.5.20 scope (two selected nodes, one
+failure only delivery, zero errors/skips). [Retained proof](../../../../probes/TASK-028/hosted-intel-agy-worker-default/assessment.md).
+Delivery still FAIL: actual accepting watcher1/running1/batch1/accepted1/Main4
+with no retained CLI/Native error, but fresh matching Stop count2 equals floor2;
+timer never reached before case deadline. Previous liveness/uncertainty failure
+is absent in this run, not universally resolved. Missing observer receipt does
+not prove Native emitted no Stop or that observer timed out. Optional hook
+read_facts is unused by acceptance predicates; approved removal preserves all
+origin/hash/SID/flags/freshness/hook3 criteria and claims no actual cause. No
+product edit/native run by reviewer. TASK-028 WORK/all-five+cycle pending;016 held.
+
+### Authorized Stop observer structural correction — developer/1
+
+Manager approved removing ONLY optional read_facts enrichment/catch block from
+hook.main; reviewer independently supports necessity, without proving actual
+NativeStop/timeout cause. Implemented exact4line deletion. Helper/controller-final
+call/fullhash/birth/cwd/ancestry/UUID/SID/idle/continuation/freshcounts/currentidle/
+Native3/filecap16/solewrite/protocol remain unchanged; no product/budget/diagnostic
+addition. 580 focused PASS13.11s/Ruff+format2files PASS. Eleven private cases execute
+actual hook+Actor.stops: validStop/SessionStart, wrongUUID/birth/cwd/workspace/exe/
+SHA/ancestry and busy/continuation flags; optional reader forbidden. Whole hook
+byte comparison equals c2f30e8b minus only4line block; other product/controller/
+oracle/config/fixtures/bounds unchanged. Evidence/logs/commands:
+`probes/TASK-028/agy-stop-observer-assessment.md`.
+
+Return coherent source to original reviewer before manager validation. No actual
+newrun/Native/push/dispatch/retry, no observed-timeout-cause/fullsuccess claim.
+Prior exact checkpointPASS/acceptedwatcher/deliveryFAIL retained; TASK028WORK/
+all-five+cycle pending/TASK016held/LICENSEfac6 unchanged.

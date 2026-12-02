@@ -1,3 +1,17 @@
+# CURRENT TASK028 minimalStopobserver correction ready originalsource review
+
+Managerapproved removeONLY4line optionalread_facts blockfromhook.main. No measured
+actualStop/timeoutcause. Helper+existingcontrollerfinalcall retained/allfullhash/
+birth/cwd/ancestry/UUID/SID/idle/continuation/freshcounts/currentidle/Native3/
+filecap16/solewrite/protocol same. No product/budget/extra diagnostics/probe.
+580PASS13.11s/Ruff2/wholehookbyteexact4lineremoval+otherproductfixturesunchanged.
+11privateactualhook+Actor.stops controls validStop/SessionStart/invalidsource+flags;
+optionalreadforbidden =>diagnosiscannotgatepublishedproof. Note probes/TASK028/
+agy-stop-observer-assessment.md +sourcecontrols/log/repro. Scopedcommitthenoriginal
+reviewerpartialsourceconsultation beforemanagerONEactualvalidation. OldPASSFAIL
+exactproofretained/no successcauseclaim; 028WORK/all5+cyclepending/016HELD/LICENSEfac6.
+No developerNative/push/dispatch/retry/run.
+
 # CURRENT TASK02846910885702 checkpointPASS/deliveryFAIL missingfreshStop
 
 Exact98c0bb35/art15622556235 ZIP503e5a0e verified/hosted-intel-agy-worker-default.

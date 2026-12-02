@@ -1049,3 +1049,103 @@ def test_failure_summary_preserves_private_data_false_zero_and_old_scalar_record
     }
     assert report == original and summary["controller"]["other"] is None
     assert failure_summary(summary) == summary
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "valid",
+        "SessionStart",
+        "uuid",
+        "birth",
+        "cwd",
+        "workspace",
+        "executable",
+        "hash",
+        "ancestry",
+        "busy",
+        "continuation",
+    ],
+)
+def test_native_hook_publishes_only_mandatory_verified_event_without_enrichment(
+    tmp_path, monkeypatch, capsys, change
+):
+    import hashlib
+    import io
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller, hook
+
+    root = tmp_path / "case"
+    (root / "evidence").mkdir(parents=True)
+    cwd = root / "workspace"
+    cwd.mkdir()
+    executable = root / "unexecuted.data"
+    executable.write_bytes(b"private fake executable identity")
+    sid = "11111111-1111-4111-8111-111111111111"
+    owner = {
+        "pid": 77,
+        "birth": 5.0,
+        "cwd": str(cwd),
+        "executable": str(executable),
+        "sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
+    }
+    payload = {
+        "conversationId": sid,
+        "workspacePaths": [str(cwd)],
+        "fullyIdle": True,
+        "continuationActive": False,
+    }
+    if change == "uuid":
+        payload["conversationId"] = "invalid"
+    if change == "workspace":
+        payload["workspacePaths"] = []
+    if change == "hash":
+        owner["sha256"] = "0" * 64
+    if change == "busy":
+        payload["fullyIdle"] = False
+    if change == "continuation":
+        payload["continuationActive"] = True
+    (root / "owner.json").write_text(json.dumps(owner))
+    native = SimpleNamespace(
+        pid=77,
+        create_time=lambda: 6.0 if change == "birth" else 5.0,
+        cwd=lambda: "/different" if change == "cwd" else str(cwd),
+        exe=lambda: str(root / "different") if change == "executable" else str(executable),
+    )
+    unrelated = SimpleNamespace(pid=78, parent=lambda: None)
+    event = "SessionStart" if change == "SessionStart" else "Stop"
+    monkeypatch.setattr(
+        hook, "psutil", SimpleNamespace(Process=lambda pid: native if pid == 77 else unrelated)
+    )
+    monkeypatch.setattr(
+        hook,
+        "os",
+        SimpleNamespace(getpid=lambda: 88, getppid=lambda: 78 if change == "ancestry" else 77),
+    )
+    monkeypatch.setattr(
+        hook,
+        "sys",
+        SimpleNamespace(
+            argv=["hook", str(root), event],
+            stdin=SimpleNamespace(buffer=io.BytesIO(json.dumps(payload).encode())),
+        ),
+    )
+    monkeypatch.setattr(
+        hook,
+        "read_facts",
+        lambda *a: pytest.fail("supplemental diagnosis must not gate event publication"),
+    )
+    hook.main()
+    output = capsys.readouterr()
+    assert output.out == "{}\n" and output.err == ""
+    files = list((root / "evidence").glob("hook-*.json"))
+    assert len(files) == 1
+    record = json.loads(files[0].read_text())
+    verified = change in {"valid", "SessionStart", "busy", "continuation"}
+    assert record["origin_verified"] is verified
+    assert ("error_type" in record) is (not verified)
+    assert "status_observation_error" not in record and "persisted_native_event_count" not in record
+    actor = controller.Actor.__new__(controller.Actor)
+    actor.root, actor.sid, actor.view = root, sid, SimpleNamespace(pid=77)
+    assert len(actor.stops()) == int(change == "valid")
