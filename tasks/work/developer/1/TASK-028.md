@@ -1082,3 +1082,17 @@ Initial82 tests passed but mis-scoped default whole-project coverage gate failed
 final focused invocation uses existing -o addopts= convention. Original reviewer
 source consultation next; no full TASK028 review move or acceptance, no push/
 dispatch/retry. Prior actual FAILs retained; all-five+cycle pending/TASK016held.
+
+
+### Partial existing watcher/Core facts consultation — reviewer/1
+
+Qualified `e3af7f9b` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-watcher-review.md).
+Isolated563 PASS13.91s/Ruff+format3. Fixed watcher CLI versus diagnostic/Native-RPC
+parsing and on_stop caller7 retain unknown semantics. Exact IDLE/Core/pending/error
+scalars reuse existing computed data; no extra read/query/send/clock/budget change.
+Whole controller/capsule diagnostic reversals match; product/workflows/timing/
+hooks/common cap unchanged. Independent augmented retained records max2007<2048;
+public omission onlyNone, every measuredFalse/0 and private report preserved.
+No source blocker to manager's bounded two-case diagnostic; no worker/checkpoint
+repair or cause inferred. Native0/no dispatch/product edit by reviewer. All prior
+FAILs retained; partial only: TASK-028 WORK/all-five+cycle pending; TASK-016 held.

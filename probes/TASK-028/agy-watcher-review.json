@@ -1,0 +1,22 @@
+{
+  "source": "e3af7f9b25b72502789aba720f4185c1685a2e70",
+  "baseline": "c5f8ef37eb90b47f2853df2db0e4f88b51f30595",
+  "whole_controller_AST_matches_after_only_diagnostic_reversal": true,
+  "public_call_execution_exception_and_return_AST_unchanged_after_only_parsing_normalized": true,
+  "whole_capsule_AST_matches_after_only_public_null_copy_reversal": true,
+  "product_workflows_scripts_support_protocol_hook_and_timing_unchanged": true,
+  "native_invocations": 0,
+  "task_acceptance": false,
+  "tests_passed": 563,
+  "seconds": 13.91,
+  "ruff_format_files": 3,
+  "export_reproduction": {
+    "records_checked": 4,
+    "max_augmented_bytes": 2007,
+    "unchanged_limit": 2048,
+    "every_non_null_value_including_false_zero_preserved": true,
+    "private_report_unchanged": true,
+    "native_invocations": 0
+  },
+  "hosted_dispatches": 0
+}
