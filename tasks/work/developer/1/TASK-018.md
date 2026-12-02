@@ -2199,3 +2199,7 @@ review requested before the next execution scope. Actual ef08 exit form/cause
 remains unknown; CI failure and PR success are retained. TASK-018 stays open.
 
 Currente9 source full3468PASS/18deselected/52warnings/104.96s/4551of5348branches85.097. Worker terminalstatus/resume criterion remains under exactcontractreview; no executionreadiness claim. worker-validation.json preserves these results; no Native/image/push/manual.
+
+Worker criterion refinement b961611b: terminalzero positively establishes nonreturningexit, so literalresume is optional. ExactsamePIDpositivezeroentry afterhooksignal and strictlybeforeactualterminal0; terminalbeforehook/wait/parent retained.166controlsPASS17.51s incl no/foreignresume positives and10negativeforms; scalarfactsextension628B<2048. Parent/hookhelpers/history/input/runtimeguards unchanged. Updatedfull/exactreview pending; e9 full3468 remains qualifiedhistorical, no Native/image/push/manual.
+
+Currentb961 full3472PASS/18Native deselected/52warnings/119.86s/4551of5348branches85.097;166focused17.51s/Ruff299/mapworkflow0. worker-updated-validation.json records exactcurrent, prior29distchecksapply/packageunchanged9f620. Originalexactreviewpending/no Native/image/push/manual.

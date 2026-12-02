@@ -1,3 +1,17 @@
+# CURRENT b961611b corrected worker exit criterion; updated full/review running
+
+Worker newfallback exactPIDzeroarg unfinished entry AFTERhookSIGTERM and strictly
+BEFOREsamePIDterminal0; terminalbeforehook/wait/parent. NO mandatoryresumerow.
+No/foreignresume positives onlywithallrequiredworkerproof;10missing/foreign/
+nonzero/order negatives. Oldcompletepath/parent-hookhelpers/controller/runtime
+unchanged. Channelswrapper-q actualstatus/payload-destinationguards same.166focused
+PASS17.51s/Ruff299/maplint0; facts628B<2048. Fullupdatedsession85582 /tmp/task018-
+ef08-worker-final-portable.log/JUnit+coverage sameprefix; originalexactreview
+running. e9full3468PASS104.96s85.097 historical BEFOREcriterionfix. No Native/image/
+push/manual yet. Remoteef08 CIFAILonlyChannels trace76/controller0/native10-1/
+12portable3458PASS/PRSUCCESS/8foundation/no manual/artifact; exitformcauseUNKNOWN.
+018OPEN/016waits/LICfac6/ownerAGENTS/peerfiles/allolderqualifiedproofs preserved.
+
 # CURRENT e9a3ea9d worker split-exit proof; full suite/review pending
 
 Test-only Channels parser retains completeworker path; splitfallback exactPID
