@@ -72,8 +72,8 @@ def main(arguments=None):
             from .adapter import Adapter
 
             stage = "context"
-            origin = runtime.context(result.session)
-            target = Target(Path(origin["target"]), result.session.launch_directory)
+            context = runtime.context(result.session)
+            target = Target(Path(context["target"]), result.session.launch_directory)
             # Legacy Core refuses a replacement while its prior process is live.
             # No current descriptor/owner is adopted by a delayed callback.
             stage = "register"

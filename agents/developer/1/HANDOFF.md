@@ -1,3 +1,19 @@
+# CURRENT TASK028 shadow+timerackorder correction ready originalreview
+
+Fixconfirmedregistration localorigin overwrittencontext: ONLYmetadata name->context.
+Realregistration.main-through-Core unmockedchain appends2/clears pending/exactdelegate.
+ManagerapprovedONLYexistingguarded ackcleanup move beforeactor.current aftersubmitted
+check/deleteoldlatecall. Helperreceipt1/currentrow/publicStop/PIDbirth same; Native
+unknownstillcannotcomplete/MAIN5/exactreply/freshStop/currentidle/history/normalexit
+same. Producttimer/interval8/allbudgets/quotas/diagnosticlimits unchanged.
+618PASS11.90s/Ruff4/exactwholefile2varrename+controlflowmove/allotherproductfixtures
+unchangedPASS.12actualprimaryASTiterations ack/unack/missingunknownbusy/nodup.
+probes/TASK028/agy-origin-shadow-and-timer-order.md+sourcecontrols/log/repro.
+Scopedcommit thenoriginalreviewerpartialcorrection beforemanageractualvalidation.
+Old952/bd23source-ready missedshadowing acknowledged; currentNative4692342FAIL
+retained, no3sfit/timerPASS/precisesixthrequestclaim. No Native/run/retry/push/dispatch.
+028WORK/all5+cyclepending/016HELD/LICENSEfac6.
+
 # CURRENT TASK02846923437335FAIL2/2 confirmedoriginshadow+timerextraMAIN
 
 Exactbd23/art15630032141 ZIP3ed32812 verified/hosted-intel-agy-origin-report.

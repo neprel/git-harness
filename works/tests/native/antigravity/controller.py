@@ -764,6 +764,11 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         actor.view, frame, wire.IDLE if enabled else wire.SEED, actor.submission
                     )
                     continue
+                # Stop recurrence after the acknowledged first delivery, before
+                # waiting for its rendered reply and fresh completion checkpoint.
+                # The log schedules cleanup only; it cannot satisfy those checks.
+                if timer is not None and not timer_stopped:
+                    timer_stopped = stop_accepted_timer(actor, timer, caller, root / "timer.log")
                 session, state = actor.current()
                 if state is None:
                     continue
@@ -926,11 +931,6 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     assert len(rows) == 1 and rows[0]["status"] == "running"
                     timer = rows[0]
                     continue
-                # Stop recurrence after the acknowledged first delivery, before
-                # waiting for its rendered reply and fresh completion checkpoint.
-                # The log schedules cleanup only; it cannot satisfy those checks.
-                if not timer_stopped:
-                    timer_stopped = stop_accepted_timer(actor, timer, caller, root / "timer.log")
                 if (
                     provider.main == 5
                     and timer_stopped

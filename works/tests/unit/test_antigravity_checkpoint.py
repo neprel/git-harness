@@ -630,3 +630,29 @@ def test_same_invocation_context_preserves_original_pending_and_history_guards(
     else:
         assert store.index_path.read_bytes() == before
     assert "pending_stop" in json.loads(view_path.read_text())
+
+
+def test_real_status_entry_keeps_verified_origin_through_registration_and_checkpoint(
+    paired, monkeypatch, capsys
+):
+    source, _, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    publish(source, "working")
+    assert checkpoint.on_stop(payload, 1) is None
+    source.callback[0] += 1
+    raw = json.dumps(source.payload).encode()
+    delegated = []
+    monkeypatch.setattr(registration.sys, "stdin", type("Input", (), {"buffer": io.BytesIO(raw)})())
+    monkeypatch.setattr(
+        registration, "delegate", lambda command, data: delegated.append((command, data)) or 7
+    )
+    # Real observe/register/capture/after_status/on_stop/current/synchronize:
+    # no boundary mock can hide a context dictionary overwriting local origin.
+    assert registration.main(["--delegate", "original"]) == 7
+    assert delegated == [("original", raw)]
+    output = capsys.readouterr()
+    assert "is unverified" not in output.err
+    assert "checkpoint synchronized: added=2" in output.err
+    assert len(store.snapshot().events) == 2
+    assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())

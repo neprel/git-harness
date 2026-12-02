@@ -1166,3 +1166,81 @@ def test_private_observe_extraction_preserves_existing_diagnostic_source_codes()
     )
     assert facts["callback_site"] == 1 and facts["callback_caller"] == 2
     assert facts["callback_site_line"] == 125 and facts["caller_line"] == 130
+
+
+@pytest.mark.parametrize("probe", ["missing", "unknown", "busy"])
+@pytest.mark.parametrize("accepted", [False, True])
+@pytest.mark.parametrize("already_stopped", [False, True])
+def test_actual_primary_iteration_stops_acknowledged_timer_before_unavailable_probe(
+    tmp_path, monkeypatch, probe, accepted, already_stopped
+):
+    import ast
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+
+    tree = ast.parse(Path(controller.__file__).read_text())
+    main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main")
+    loops = [
+        n
+        for n in ast.walk(main)
+        if isinstance(n, ast.While)
+        and any(
+            isinstance(x, ast.Call)
+            and isinstance(x.func, ast.Name)
+            and x.func.id == "stop_accepted_timer"
+            for x in ast.walk(n)
+        )
+    ]
+    assert len(loops) == 1
+    calls = []
+    row = {"status": "running", "id": "original-timer"}
+    caller = {}
+    state = (
+        None
+        if probe == "missing"
+        else SimpleNamespace(
+            available=None if probe == "unknown" else True, status=SimpleNamespace(value=probe)
+        )
+    )
+
+    def current():
+        calls.append("probe")
+        return None, state
+
+    actor = SimpleNamespace(
+        frame=lambda: "frame",
+        submission={"submitted": True},
+        current=current,
+        stops=lambda: pytest.fail("unknown/busy probe cannot satisfy completion"),
+    )
+    monkeypatch.setattr(controller, "workers", lambda selected: [row])
+
+    def stopped(selected, timer, environment):
+        assert selected is actor and timer is row and environment is caller
+        calls.append("stop")
+
+    monkeypatch.setattr(controller, "stopped", stopped)
+    (tmp_path / "timer.log").write_text(
+        "send: accepted via native\n" if accepted else "send: unavailable via native\n"
+    )
+    ticks = iter([0.0, 1.0])
+    namespace = {
+        "time": SimpleNamespace(monotonic=lambda: next(ticks)),
+        "deadline": 0.5,
+        "actor": actor,
+        "provider": SimpleNamespace(refused=SimpleNamespace(is_set=lambda: False)),
+        "timer": row,
+        "timer_stopped": already_stopped,
+        "stop_accepted_timer": controller.stop_accepted_timer,
+        "root": tmp_path,
+        "caller": caller,
+        "sent": True,
+    }
+    exec(
+        compile(ast.Module(body=loops, type_ignores=[]), "<actual-primary-iteration>", "exec"),
+        namespace,
+    )
+    assert calls == (["stop", "probe"] if accepted and not already_stopped else ["probe"])
+    assert namespace["timer_stopped"] is (already_stopped or accepted)

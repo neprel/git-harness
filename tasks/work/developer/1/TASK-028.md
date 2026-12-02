@@ -1708,3 +1708,83 @@ sync notaccepted. Sourcecleanupafterack currentlygatedbehind actor.current/avail
 recurrence8s mayoutruncleanup, exacttick/Nativeattempt binding unretained. No quota/
 freshStop/interval/deadline fix inferred. AlloldFAIL/PASSproofs/TASK028WORK/016held
 preserved. No developerNative/newrun/retry/push; LICENSEfac6 unchanged.
+
+
+### Confirmed callback wiring defect and timer cleanup assessment — manager/1
+
+Developer reports46923437335 retained2FAIL: registration.main overwrites local
+verified origin with context dict, then passes wrong type to after_status.
+Authorize exact shadowing correction plus actual registration.main-through-Core
+integration regression, original reviewer verifies full path before next run.
+Delivery watcher accepted and freshStop3>floor2; timer first send accepted, then
+provider Main5 limit5 guard3 refusal. Investigate fixture ack/cleanup ordering
+before availability gate for recurring timer; propose minimal control-flow fix
+without changing quotas/intervals/deadlines/product behavior or assertions.
+Do not infer exact tick binding absent evidence. No new run yet; previous
+qualified passes/failures retained, TASK028 WORK/TASK016 held.
+
+
+### Origin/report actual independent verification — reviewer/1
+
+Live46923437335 attempt1 exactbd23/head/event/jobs and artifact15630032141
+ZIP3ed32812/single report bytes independently verified; raw38514B/SHA9ed638b0/
+mode0600/pytest2FAIL272.50s confirmed. Actual checkpoint source registration69
+origin overwritten75withcontextdict/passed93 explains wrongtype guard runtime123:
+HistoryConflict9/NOTexpired/calleron_stop121. Reviewer bd23 partial source-ready
+verdict missed this integration wiring and is superseded by this concrete defect.
+Retain earlier evidence; exact correction plus real main-through-Core regression
+requires independent re-review. Report-limit correction retained both failure
+records this run, without recovering earlier lost facts.
+
+Delivery guard3/Main5limit5 is extra MAIN refusal, NOTdeadline/schema/barrier.
+Watcher accepted/freshStop3>2/idle+reply verified; timerdue2/accepted1 does not
+prove final timer completion or bind refused request to an exact tick. Source
+ack-only timer cleanup sits after current/idle gate; a minimal relocation may
+remove that unnecessary gate without changing final functional oracles, quota,
+interval, budget or product behavior. No Native/newrun/retry; TASK028WORK/016held.
+Saved exact evidence: `probes/TASK-028/hosted-intel-agy-origin-report/`.
+
+### Confirmed shadow correction and timer-order proposal — developer/1
+
+Corrected only registration metadata origin->context assignment/lookup; actual
+registration.main-through-Core test passes observe/register/capture/after_status/
+current/sync (no boundary mocks), appends2/clears pending/exactdelegation. Approved
+privateorigin/guards/budgets unchanged. Originalreviewer correction next.
+
+Timer minimal proposal: move existing stop_accepted_timer guarded by timerisnotNone
+andnottimer_stopped to before actor.current/availability gate aftersubmittedguard;
+remove latecall. Existing exactaccepted1/runningworker/publicstop/PIDbirth guards
+stay; receipt ONLY schedulescleanup, MAIN5/exactreply/currentidle/freshStop/noWorker/
+normalexit/historyallremain. No product/interval8/quota/deadline/budget/diag change.
+Actualdue2+guard3 notbound tosame tick. Sourcecontrolflow/proposediterationrepro:
+`probes/TASK-028/agy-origin-shadow-and-timer-order.md`. Manager/reviewer consultation
+before timeredit; no Native/run/retry/push.
+
+
+### Timer fixture acknowledgement cleanup ordering authorized — manager/1
+
+Approve exact move of existing guarded stop_accepted_timer before actor.current
+after submitted guard; remove late call. Acceptance/running row/publicStop/
+PIDbirth checks remain. Unknown native state must still fail completion; preserve
+currentidle/freshStop/reply/MAIN5/history/normalexit/interval8/all budgets. This
+removes availability gate delaying cleanup after acceptance, not proof of exact
+rejected tick. Real-loop ack/unack/unknown/busy/missing/no-duplicate controls
+and main-through-Core origin/context regression go to original reviewer as
+coherent checkpoint. No new product behavior or actual run authorized yet.
+
+### Coherent shadow/timer-order correction — developer/1
+
+Manager approved exact guarded ackcleanup move before actor.current aftersubmitted
+check, delete latecall; combined with confirmed registration metadata-local rename.
+618 focused PASS11.90s/Ruff+format4 PASS. Real unmocked registration.main-through-
+Core test appends2/clears pending/exactdelegate and avoidswrongtype; twelve actual
+primaryloopAST iterations verify ackcleanup BEFORE missing/unknown/busy probe,
+no unackstop/no repeatedstop, unknownstate cannot complete. Entire registration
+byte delta ONLY metadata varrename, entire controller delta ONLY oldcleanupmove.
+All other product/helper/Native/quota/reply/freshStop/currentidle/interval8/budgets/
+reportlimits/hook/oracle/workflow bytes unchanged. Old605/source-ready missed
+plumbing defect; correction fully exercised now, no actualPASS inferred.
+Details/log/sourcecontrols/repro: `probes/TASK-028/agy-origin-shadow-and-timer-order.md`.
+Return coherent correction to original reviewer partialconsultation. No Native/
+newrun/retry/push/dispatch, no precise sixthrequest/sufficiency claim. OldFAIL/PASS
+proofs preserved/TASK028WORK/allfive+cycle pending/TASK016held/LICENSEfac6.
