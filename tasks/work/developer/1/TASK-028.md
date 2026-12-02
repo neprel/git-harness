@@ -1806,3 +1806,36 @@ Native sufficiency claim. Evidence/reproduction:
 is superseded for demonstrated shadow defect, now corrected locally; actual
 46923437335 remains2FAIL. No Native/run/retry. TASK028WORK/allfive+cycle pending/
 TASK016held.
+
+
+### Confirmed wiring and timer-order correction validation — manager/1
+
+Reviewer partial PASS06d1f729; ready11bb182e28d5835df8787cd6fcffdf2fe716448c
+pushed main. ONE _native-acceptance.yml workflow_dispatch46926750744, exact head
+API verified, Mac two-case job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/46926750744).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch or completion claim. Prior source readiness superseded
+for corrected shadow defect; actual previous failures/qualified passes retained.
+TASK028 WORK/all-five+cycle pending/TASK016 held; owner changes untouched.
+
+### Wiring/timer-order actual46926750744 FAILED2/2 — developer/1
+
+Exact reviewed11bb182e28d5835df8787cd6fcffdf2fe716448c/art15630834694
+ZIP496fe1e49ae3160df2632c747bbb3f5d538d96a0ad180ec4868e8606f7b0496a verified
+live head/run/digest.2FAIL0errors/skips/bothfailurefacts retained/no overflow.
+Safe `probes/TASK-028/hosted-intel-agy-shadow-timer/assessment.md`.
+
+Checkpoint seed-primary983/150s/setup39847active111296/Main1Aux1write1/refused0.
+Registration/probe/availableidle true/callbacks2failed0/errors0; historyreads0/
+Core0/pendingFalse. Loop/source inference points to matchingStop gate beforefirst
+historyread, but actualcount/observer rejection/error/NativeStop absence unproved.
+No pendingcompletion reached, so corrected origin completion notaccepted here.
+
+Delivery timer983/120s/setup37547active86722/Main4Aux1write4/refused0. Watcherbatch1
+accepted1+matchingStop3>2/renderedreply/idle; timerstarted/logseen/worker1running1,
+due0/send0/accepted0. No first timerturn/ackcleanup exercised. Initialization starts
+8s interval aftersessioncheck; lateinitialization couldoutlivecase deadline, but
+readytime/remainingwindow unretained. Callbacks7failed0/historyNative6/Core0disabled.
+No invented sixthrequest/retry/Stop/timer cause or budget/oraclefix/newdiag/run.
+All prior proofspreserved/TASK028WORK/allfive+cycle pending/TASK016held/LICENSEfac6.

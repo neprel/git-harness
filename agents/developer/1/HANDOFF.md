@@ -1,3 +1,18 @@
+# CURRENT TASK02846926750744FAIL2/2 seedmatchingStopgate/timer0due
+
+Exact11bb/art15630834694 ZIP496fe1e4 verified/hosted-intel-agy-shadow-timer.
+Checkpointseed983150s/Main1write1/refused0/availableidle/reg/probetrue/callback2fail0/
+read0/Core0/pendingfalse. Sourceinference matchingStopgatepreventsfirstread; actual
+Stopcount/errors/rejectionsnotexported/NativeStopabsenceNOTproved. Pendingcompletion
+notreached, no Nativeacceptanceofcorrectedoriginpath.
+Deliverytimer983120s/setup37547active86722/Main4write4/refused0; watchaccepted1+
+freshStop3>2/renderedreply/idle. Timerstarted/logseen/worker1running1/due0/send0/
+accepted0 =>no firsttick/ackcleanup exercised. Timerreadytime/untildeadlineunknown,
+lateinitpossiblebutunproved. callbacks7fail0/NativeRead6/Core0disabled. No newcause/
+interval/deadline/guardfix/diag/run inferred. Rawprivate38212B SHA7e2116b1.
+Commit exact evidence/task/HANDOFF thenmanager+originalreviewer. AlloldPASSFAIL/
+028WORK/all5+cyclepending/016HELD/LICENSEfac6. No developerNative/push/retry/dispatch.
+
 # CURRENT TASK028 shadow+timerackorder correction ready originalreview
 
 Fixconfirmedregistration localorigin overwrittencontext: ONLYmetadata name->context.
