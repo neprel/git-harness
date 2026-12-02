@@ -181,3 +181,17 @@ No production/native/script/workflow/dependency/version change or full-local/nat
 replay. Current857 unit failure and separate cycle failure remain failed, with
 underlying I/O/startup causes unknown. Exact source review, then ready SHA and
 all-commit freeze; manager owns push/merge/main/manual. No developer dispatch.
+
+
+### Independent Codex positive-budget source review — reviewer/1
+
+Qualified SOURCE/CONTROLSPASS exactfad6c283; ONLYpositivefixture write/read1s
+replaced by existingduration(DEFAULTS.timeout)=15s. [Review/evidence](../../../../probes/TASK-016/review-codex-positive-budget.md).
+WholemoduleAST reconstructsoriginal afteronly2args+3localsetup statements;8other
+functions/dedicatedshortdeadline tests unchanged. Popenfail/capturedHOME/wrongHOME/
+readback/guardedplan unchanged. Independent100affectedchecks1.87s+fileRuffPASS.
+Live857failedportableartifact/head/digest/savedreport and privatebudget-expiry
+message verified; underlyingIOcauseUNKNOWN/oldFAIL preserved. No runtime/package/
+workflow/doc changes or newNative/build/fullsuite gate. Restoreallfreezeafterthis
+reviewrecord; managercontrolsnextCI/merge/dispatch. Whole016OPEN; separately
+reported857nativecyclefailure unassessedbythisnarrowreview.

@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK016 exactfad6c283 CodexPOSITIVEBUDGETSOURCE/CONTROLSPASS: ONLYoneunit
+fixturewrite/read1s->existingpublicdurationDEFAULTS15. WholemoduleASTrestoredby
+2args+3localsetupstatements;8otherfunctions/shortdeadlines/Popenfail/capturedHOME/
+wrongHOME/readback/guardedplan unchanged. Independent100checks1.87s/fileRuffPASS;
+archive857+onehashoverlay provenexactfadproduct/workflowtree. Liveartifact15580471192
+ZIP33300531/head857/run46831347631+savedbytes/privateexpirymsg verified; IOcause
+UNKNOWN/oldCI1unitFAIL preserved. DeveloperreportsnativecycleFAIL separately, not
+assessedbynarrowscope. probes/TASK016/review-codex-positive-budget.md+facts/logs.
+ThispermittedreviewcommitFINALthenRESTOREALLcommit/push/branch/manualfreeze.
+Managerownsnextpush/CI/merge/switch/branchcleanup/mainCI->ONEmanualmainartifact;
+whole016OPEN. No reviewerruntime/READMEedit/Native/model/build/dispatch/tag/upload.
+
 CURRENT TASK016 exactf5411324 rootREADMEWORKFLOWSOURCEPASS: only10rootREADME
 lines/3relativelinks spec/tasks/probes resolved; approvedspec+roles+independentreview
 +tasklifecycle+substantialownerapproval+archive/evidence coherentwithprojectrules.
