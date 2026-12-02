@@ -1,3 +1,15 @@
+# CURRENT TASK028 passive diagnostic46874694907 FAILED2/2
+
+Exacte2f4bc71 verified, art15600087056 ZIP341280116bee verified; safeevidence
+hosted-intel-agy-passive. Deliverymessageexit3/unavailable/reason12currentmodel
+unverified/3845ms/subprocesstimeoutfalse, providerguard9firstwait5expiry PROVED.
+Cachedavailablebusytrue/Main1Aux1/written0/deadline/no workers. NotpreciseAPI
+branch/timingchain. Checkpointseed-primary775 registrationfalse/probefalse,
+Main1Aux1, separateunprovedcompletionchain/readerror0notproofreadoccurred.
+Notify manager/originalreviewer aftertaskupdated; no sourcefix/retry/newNative/
+dispatch yet. AlloldFAILs retained/taskWORK/016HELD/LICENSEfac6.
+Raw/tmp/task028-intel-agy-passive-native.raw private600.
+
 # CURRENT TASK028 passive source correction ready original reviewer
 
 Reviewerb9foundconfig/configure whitelist mismatch; fixedactualconfig. Also

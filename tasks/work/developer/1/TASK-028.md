@@ -518,3 +518,34 @@ head. Do not repeat or repair guessed causes before its actual facts. It is not
 a release or whole-task acceptance; TASK-028 stays in work, TASK-016 remains held.
 Prior runs remain failed. No owner-local native client, paid inference or new
 framework/acceptance gate.
+
+
+ONE passive diagnostic dispatch46874694907 accepted and API-pinned to
+workflow_dispatch/exacte2f4bc71c57762d85a53b260a7c056b5e5d987d3. Mac two-case
+job is in progress; direct Linux job skipped as intended. No result yet. Observe
+this run only; no repeated dispatch or inferred functional success.
+
+Developer API verifies diagnostic46874694907 workflow_dispatch exact
+e2f4bc71c57762d85a53b260a7c056b5e5d987d3; run snapshot saved in
+probes/TASK-028/hosted-intel-agy-passive/. Monitor this run only; no source
+change/retry/new dispatch. Actual outcomes pending; TASK028work/016held.
+
+
+### Passive diagnostic46874694907 actual FAILED — developer/1
+
+Exact e2f4bc71c57762d85a53b260a7c056b5e5d987d3, workflow_dispatch,2tests/2failures/
+0errors-skips. Artifact15600087056 ZIP SHA256
+341280116bee2994fccb537b275767649c7dfcc53ed36649608ec2a1584105d1
+verified live run/head/digest. Safe facts/provenance:
+`probes/TASK-028/hosted-intel-agy-passive/`. Raw job log private0600 only.
+
+Delivery busy-from fails public message: returncode3 (unavailable),3845ms,
+subprocess timeout=false, fixed reason12=current native model unverified.
+Provider guard9 positively identifies first-response wait(5) expiry, not schema
+or admission-step mismatch; Main1/Aux1/written0, no workers started. Cached
+probe was available/busy, not unknown; global deadline exhausted. No exact
+internal native.send_configured failure branch or timing chain is exported.
+Checkpoint is separate: seed-primary/controller775, registration_present=false,
+probe_observed=false; Main1/Aux1. history_read_error0 means no caught conflict,
+not proof a read occurred. Both cases failed; no acceptance/source repair/retry
+is inferred. Existing source/guards/bounds remain; TASK028work/016held.
