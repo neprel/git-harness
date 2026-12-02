@@ -1436,3 +1436,14 @@ jobs PASS in all3runs; PRReleaseSUCCESS; manualbuild/publishSKIP/no distribution
 Preserve manualAgypositive; no replay merely to prove it. Minimal Channels phase/
 passiveAgy rejection facts need exactpreflight/manager finite scope, no guessfix.
 ReviewerNative0/whole018OPEN/016waits/owner-peer-evidence preserved.
+
+### Final EFDF manual/matrix qualification — developer/1
+
+[Matrix](../../../../probes/TASK-018/hosted-efdf/final-matrix.json):ALL18portable/
+12foundationPASS,3428testseach/0failure-error-skip/truebranches85.0785..85.2281%,
+NOcapacitycancel. PRcheckoutmerge29cfa vsrunheadEFDF recordedtruthfully; manual
+directEFDF. ManualNative10PASS1FAIL(ONLYChannels358), AgybothPASS/7NativeCoreequal/
+3unpersisted explicit. CI9/2 remainsFAIL, no mergedall11PASS; manualbuild/publish
+SKIP/no distributions. Original98ab+5837 qualify. ManagernextONEChannels scalar
+waitsite/providerfacts diagnostic afterexactpreflight; passiveAgyrejection/due
+facts/Pythononly/NOAgyreplay. No furtherpush/dispatch/cancel/Native now/018OPEN.

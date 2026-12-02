@@ -1,0 +1,57 @@
+{
+  "head_sha": "efdf8f4a9e19eb52b96ecddd47e7c0bc2b9568db",
+  "run_id": 46791187865,
+  "artifact_id": 15562251485,
+  "artifact_name": "native-acceptance-all-1",
+  "artifact_zip_sha256": "7ef9b68e07db11d41677d7e00e49197c003e9e2403a807615f399abd35c8dc2d",
+  "digest_matches_github": true,
+  "tests": 11,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "file": "native-acceptance-antigravity.json",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-claude.json",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-cycle.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "release_distribution_artifact_created": false
+}

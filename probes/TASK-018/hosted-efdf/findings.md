@@ -97,3 +97,26 @@ Native work. No repeated full gate, runtime/input guess or new owner gate follow
 All old failures and earlier source-only diagnostic recommendations stay qualified.
 Whole018 remains open/016 waits. Reviewer Native/model/push/dispatch/cancel/
 publish/account actions:0; owner/peer files and uncommitted evidence preserved.
+
+## Final manual and portable outcomes
+
+Manual46791187865 Native:10PASS/1FAIL0error-skip/all11/ONEcyclePASS, ONLYChannels
+wait358. Agycheckpoint+deliveryPASS:7actualNative/Core events, exactloss equality,
+normalexit,3displayedunpersisted explicit. Artifact15562251485 zipdigestverified.
+CI9/2 remainsFAIL; do not combine them into all11PASS or reclassifyAgyCIrefusal.
+PRRelease46791119874 SUCCESS; native/build skips matchapprovedeventtopology.
+
+ALL18portablejobs(6perrun) and12foundationjobs(4perrun) PASS, NOcapacitycancels.
+Eachportable3428tests/0failure-error-skip; truebranches85.07853403141361%,
+85.09723261032161% or85.22812266267763% dependingOS/Python. RawportableJSON
+reports retained byrun/matrix. PRchecks reportactualmergecommit29cfa9b57818ce5050dc
+92fb0edfa0a57afedcca; manual reportsdirectEFDF. RunheadEFDF is distinct fromPR
+checkoutmergeSHA; do not rewrite reportedcommit. Fullmanualgates failatNative,
+build/publishSKIP andNOdistributions artifact. No tags/uploads/accounts changed.
+
+Original98ab5e43/58376641 qualify these outcomes. Manager authorizes focusONE
+Channels diagnostic only, after minimal source wait-callsite/providercounts +
+Pythoncontrols/exactoriginalsource-imagepreflight. AgyCIrefusal stays unresolved;
+addPASSIVE fixedrejection/duecounts only forfuturegates, NOAgyreplay now. Preserve
+10currentmanualpositives/cycle, alloldFAILs; no blanketretry/dispatch/push/cancel/
+new Native loop.018OPEN/016waits/finalgenuineCI+manualbuildallgates stillrequired.

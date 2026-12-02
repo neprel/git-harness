@@ -1,3 +1,36 @@
+# CURRENT EFDF allhostedfinished; ONLYONEChannels diagnostic next afterpreflight
+
+CI46791119323 FAILURE Native9PASS2FAIL(Channelsgenericwait358/Agyrefused472),
+ReleasePR46791119874 SUCCESS, ONEmanualRelease46791187865 FAILURE Native10PASS
+1FAIL ONLYChannels358. AgybothPASS/manualdeliveryNativeCore7/loss equal/3unpersisted
+explicit. All18portable3428PASS/0failure-error-skip/truebranches85.0785..85.2281%
+and12foundationPASS, NOcapacitycancels. PRreportcheckout29cfa9b57818ce5050dc92fb
+0edfa0a57afedcca vsmanualdirectEFDF/runheadEFDF. Manualbuild/publishSKIP/no
+distributionartifact. SafeJSON/artifactdigest/runjobs/matrix underhosted-efdf.
+Original98ab/5837 qualify; CI9/2 keptFAIL/no combined11PASS. RemoteEFDFunchanged,
+NO newpush/dispatch/cancel/rerun. Localmetadata commitsafterEFDF stayLOCAL.
+
+Manager: next minimal Channels waitcallsite/phase+existingMain/rejectcounts,
+Pythoncontrols/originalexactsource/imagepreflight, thenONEChannelsnode only.
+PASSIVEAgyfixedrejection route/guard/mainauxallowed+timerdue/sendcounts forfuture
+gates/Pythononly, NOAgyreplay now. No input/timing/quota/runtime/policy relaxation.
+No sourcechanges implementedyet. rawCIjoblogPRIVATE/tmp/task018-final-ci-native.raw
+(121963B)/no missingphase/rejectfacts; manualartifactpointer
+/tmp/task018-final-manual-native-location. ExistingChannelsfinally last-frame.txt
+mayprivateexport<=8KiB viaalreadyrevieweddriver; no publicRawNativebody/auth.
+
+Important record_failure acceptsONLYint/bool/None observations andstageletters
+underscores/spaces<=64; use fixedstagechannel_wait +integercallerline(sys._getframe
+1 alreadyimportsys), notdigitstage/stringmetadata/new reporterschema. Main/reject
+counters alreadyavailable inchannel_capsule server.counts/main andserver.rejections
+list. Agy protocol.py Handler.reject knownroutes and do_POST guardsite canemit
+fixedINTenums/counters/length/hashMATCHbool(no body/hashstrings); existingprovider
+budgets5Main/2Aux mustunchanged. Timer currently8s andnologicchange; addexisting
+--log-file(root/timer.log) outputonly tocounttick/send(nonverbose/no payload),
+WorkerSpecfingerprint excludeslog_file sourceprocesses94. No one-shot/--at exists!
+Keep2KiBfailurefactsbound/privacy. See sourcecurrentcontroller/wire importsprotocol
+(notwire.py); allNativeinputs/probes/history unchanged.018OPEN/016waits.
+
 # CURRENT EFDF hostedCI Native9PASS2FAIL; finalmanual stillrunning
 
 RemoteEFDF unchanged/NO newpush/dispatch/cancel/retry. CI46791119323 Nativejob
