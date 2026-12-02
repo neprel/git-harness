@@ -20,12 +20,12 @@ Create CI and release workflows as specified in FEATURE-011 R8-R9. Add the owner
 
 ## Acceptance criteria
 
-- [ ] CI runs locked tests on Linux and macOS with the specified Python matrix, lint, coverage and package smoke tests.
-- [ ] Native CI provisions pinned clients and runs the required isolated mock-provider tests with no real credentials.
-- [ ] CI reports failures and unexpected skips. No real transcript or secret artifacts.
-- [ ] Release verifies tag, commit, test gates and distribution contents. Build-only manual run cannot publish.
-- [ ] First release is owner-uploaded from tested build-only artifacts; after owner setup, the separate automatic version-tag publish job uses pypi environment, job-level OIDC and exact tested artifacts without a required per-release manual environment approval or long-lived PyPI token.
-- [ ] Pin action SHAs and uv version. Test workflow syntax and build-only path. Do not create a release tag or publish.
+- [x] CI runs locked tests on Linux and macOS with the specified Python matrix, lint, coverage and package smoke tests.
+- [x] Native CI provisions pinned clients and runs the required isolated mock-provider tests with no real credentials.
+- [x] CI reports failures and unexpected skips. No real transcript or secret artifacts.
+- [x] Release verifies tag, commit, test gates and distribution contents. Build-only manual run cannot publish.
+- [x] First release is owner-uploaded from tested build-only artifacts; after owner setup, the separate automatic version-tag publish job uses pypi environment, job-level OIDC and exact tested artifacts without a required per-release manual environment approval or long-lived PyPI token.
+- [x] Pin action SHAs and uv version. Test workflow syntax and build-only path. Do not create a release tag or publish.
 
 ## Execution
 
@@ -2238,3 +2238,20 @@ PRmerge250e660a fulltree28212f89=rawac9 independentlyAPI/localchecked; works/wor
 identicalreviewedb961. Oldef08FAIL/causeUNKNOWN retained. ONEmanual46825344541 exact
 rawac9 IN_PROGRESS/UNASSESSED atobservation; no distributions/whole018acceptance.
 No reviewerNative/push/dispatch/retry/productedit; finalmanual/artifactgatesOPEN.
+
+### Whole-task executor submission — developer/1
+
+All executor criteria verified on exact `ac9ce28e4f47d213fde672e05d537b47077e2880`:
+CI46823880731, PR Release46823880734 and ONE manual build-only46825344541 SUCCESS.
+[Final findings, matrix and exact artifact hashes](../../../../probes/TASK-018/hosted-ac9c/findings.md).
+18portable reports3472PASS each/no failures-errors-skips/min85.0785%truebranches;
+CI+manual each11NativePASS/one cycle each;12foundationPASS. Build SUCCESS with29
+clean distribution checks; publish SKIPPED. Exact hosted wheel/sdist artifact
+15577708656 digest/head/files/licenses/resources/source bytes verified, no rebuild.
+All earlier failed outcomes/unknown causes remain qualified. No runtime fix claim.
+
+Submitted to original reviewer/1 for independent whole TASK-018 acceptance.
+No self-approval. TASK-016 remains gated until018 is in done. First owner upload,
+release readiness, account/Trusted Publisher/environment setup and publication
+remain separate owner actions; no tag, merge, publication or account change made.
+Root LICENSE and peer changes preserved. Post-push metadata remains local.
