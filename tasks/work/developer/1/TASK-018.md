@@ -1237,3 +1237,13 @@ no public hooks-only option, native disabled-server schema or trust setting is
 needed. Independent configuration/native-map controls pass; no Native run or
 implementation acceptance. Exact source/image preflight and actual verification
 remain necessary; all TEN positives/old failures preserved. Reviewer Native0.
+
+### Source-only ordinary prerequisite mapping — developer/1
+
+Manager stopsEsc/opaqueinput/bytecode experiments. Concrete existing hook-only
+privatefixture mechanism found: SAME configuration.hook_edit(request).validate/
+apply; omit unused channel_edit, no guesseddisable schema/flags/trust/deletions.
+[Mapping](../../../../probes/TASK-018/hosted-2e/owned-hooks-plan.md) retains owned
+Core/trust/tmux/history/hooks proof; publicfullconfigure selective/user-preserve
+tests and actualChannels node remain. Originalmapping review BEFOREexactsource
+delta; no implementation/newNative yet/TENpositivesexcluded/018OPEN.
