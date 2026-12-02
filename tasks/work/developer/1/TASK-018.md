@@ -1326,3 +1326,17 @@ helper+repeat=>cleanPASS, forcedcase=>expectedFAIL; allresourcesgone/budget.
 124focusedPASS/Ruff299, noNative/probe/runtime/keys/bounds change. Actualprior
 Nativecause stillqualifiedsourceinference/be37409a. Originalexactsource/image
 preflight beforeONEcorrectedordinary360/TENpositivesexcluded/018OPEN.
+
+
+### Independent final-clear correction/source-image preflight — reviewer/1
+
+Source teardown defect be37409a CLOSED; qualified734ffcd0/imagec70facd1
+SOURCE/IMAGE PASS. [Assessment/controls/provenance](../../../../probes/TASK-018/hosted-2e/clear-close-source.md).
+Independent Python old manual path=>failed/forced versus shared helper+repeat=>
+passed/notforced; forced case staysfailed, all PID/FD/tempdir/budget checks pass.
+Both normal close paths audited; partial state refuses. Prior actual Nativecause
+remains unproved/no retroPASS.124 tests9.56s/Ruff299; exact391works111runtime/
+wheel237d/pins/Node/addon/ARM/f49prefix/ONEcollect/D1finallyAST verified. No key/
+probe/runtime/scope/budget change/no readerplugin. No blocker manager ONEordinary/
+container360 excludesTENpositives/Agy/cycle/noautomaticretry. ReviewerNative0;
+actual/whole018 remains open.

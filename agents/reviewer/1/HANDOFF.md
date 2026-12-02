@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 clearclose734ffcd0/imagec70facd1 SOURCEdefectCLOSED/qualified
+SOURCE/IMAGEPASS.124controls9.56s/Ruff299; actualPython oldmanual=>failed/forced
+vshelper+repeat=>passed/notforced, forcedcaseexpectedFAIL; PID/FD/tempdir/budget
+allpass. Bothnormalpaths shareclose/partialstate refuses/failurecleanupunchanged.
+Prioractualcauseunproved/oldFAILskept.391works111runtime/wheel237d/pins/Node/addon/
+ARM/f49prefix/ONEcollect/D1finallyAST verified/no readerplugin. clear-close-source/
+task+7reviewartifactsrecord. No blocker managerONEordinary/container360 excludes
+TENpositives/Agy/cycle/no automaticretry. Keys/probe/runtime/hooksmap/bounds same.
+ReviewerNative0/actualordinary/finalhosted/defaultMac/manualbuildonly/whole018OPEN/
+016waits/preserveownerpeerfiles.
+
 CURRENT TASK018 actualhooks86c/0f09 ONEFAIL0errors-skips verifiedreports/exits/
 export-private-rm0/absence+emptyinventory. Final166B SHA/0600 noMCP/deadpane0;
 capsule300/audited1 lacksprimarycontrollererror/cleanupflags/fullacceptance.

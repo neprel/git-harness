@@ -39,3 +39,43 @@ wheel237d/fivepins/Node/Piaddon/ARM/ONEordinarycollect. clear-close-provenance.j
 and check_clear_close_image.py reproduce. Innerprogramcompile/acceptedD1finally
 AST unchanged afterprefixnormalization. Originalcombinedsource/imagepreflight
 requested beforeONEcase; no newNative yet.
+
+
+## Independent correction and exact image preflight — reviewer/1
+
+Source teardown defect from be37409a CLOSED; qualified SOURCE/IMAGE PREFLIGHT
+PASS exact734ffcd0/imagec70facd163802f146a8a5bbb8e3350dc75dcbf74d9d76407db0ac5752278411f.
+Both fresh exit and final-clear run now call the same normal close helper;
+AST inspection finds no other direct normal tmux kill-server callsite outside
+that helper. Repeated close with both client/socket absent returns; client absent
+with socket present refuses. Failure cleanup's existing kill/reap/release path
+remains unchanged. Keys, probe, runtime, hooks-only scope, mapped configuration,
+Native/Core0/history/owner checks and existing bounds are unchanged.
+
+Independent actual Python lifecycle regression reproduced the old manual path's
+passed-to-failed overwrite with forced_cleanup=true. Corrected helper plus repeat
+keeps passed/forced=false; forced cleanup stays failed/forced=true. All cases
+verify PID absence, FD closure, renderer removal and no exhausted cleanup budget.
+[Control](review-clear-close-control.json), [log](review-clear-close-control.log),
+[reproducer](review-check_clear_close.py). These are Python-only fixture controls,
+not actual Native/Core exit0 or retrospective proof of the prior Native failure.
+Independent exact-helper controls also confirm the fully closed repeat and
+partial-state refusal described above. Prior actual flags remain unexported.
+
+Independent124 focused tests passed in9.56s; Ruff check/format299 passed.
+[Tests](review-clear-close-controls.log), [style](review-clear-close-style.log).
+Unchanged map/config/CI source retains prior116170fd verification; no repeated
+full suite/coverage/hosted claim. Exact offline image verifies391 works files,
+111 installed runtime files, wheel237d, five pins/locks, Node/Pi addon, ARM and
+f49 layer-prefix provenance. ONE ordinary node collects.
+[Provenance](review-clear-close-image.json), [inspector](review-check_clear_close_image.py).
+Inner driver compiles and accepted D1 finally AST remains unchanged after prefix
+normalization; no reader plugin. Existing safe export/private-copy/JUnit evidence
+remains applicable. All independent control containers were removed/absence checked.
+Local uv0.9.30 is diagnostic, not CI0.13.0 acceptance.
+
+No source/image blocker to manager-coordinated ONE ordinary node/ONE private
+container360, excluding all TEN positives/Antigravity/global cycle. No automatic
+unchanged retry or retroactive PASS. Actual ordinary/hosted/default-Mac/manual
+build-only and whole018 remain open;016 waits. Reviewer Native/model/client:0.
+Owner/peer changes and all original failures remain preserved.
