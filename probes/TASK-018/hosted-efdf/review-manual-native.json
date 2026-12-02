@@ -1,0 +1,43 @@
+{
+  "head_sha": "efdf8f4a9e19eb52b96ecddd47e7c0bc2b9568db",
+  "manual_run": 46791187865,
+  "artifact_id": 15562251485,
+  "artifact_zip_sha256": "7ef9b68e07db11d41677d7e00e49197c003e9e2403a807615f399abd35c8dc2d",
+  "digest_matches_live_github": true,
+  "six_json_match_archive": true,
+  "totals": {
+    "tests": 11,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 10,
+  "only_failed_case": "claude-channels genericwait358; phase unknown",
+  "antigravity_observation": {
+    "primary_native_canonical_events": 7,
+    "final_history_after_normal_exit": true,
+    "persisted_native_core_equal": true,
+    "persisted_native_loss_counts_equal": true,
+    "displayed_trigger_events_not_persisted": 3
+  },
+  "cycle_pass": true,
+  "portable_foundation_jobs": {
+    "CI": {
+      "portable_passed": 6,
+      "foundation_passed": 4
+    },
+    "manual": {
+      "portable_passed": 6,
+      "foundation_passed": 4
+    },
+    "PR-release": {
+      "portable_passed": 6,
+      "foundation_passed": 4
+    }
+  },
+  "manual_build": "skipped",
+  "manual_publish": "skipped",
+  "ci_nine_pass_two_fail_result_unchanged": true,
+  "no_retrospective_antigravity_ci_cause_inferred": true,
+  "reviewer_native_executions": 0
+}

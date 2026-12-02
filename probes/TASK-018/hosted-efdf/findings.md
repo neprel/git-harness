@@ -63,3 +63,37 @@ case artifacts were not assessed here; do not copy CI case conclusions to it.
 There is no successful manual artifact build claim or publication. No reviewer
 Native/model/client/push/dispatch/cancel/publish/account action. All old failures
 remain unchanged; owner/peer changes preserved.
+
+
+## Independent manual native artifact assessment — reviewer/1
+
+Qualified manual46791187865 exactEFDF result:10PASS/1FAIL/0 errors/skips across
+all11 nodes, including one cycle PASS. Live artifact15562251485 head/run/digest
+matches the local archive SHA; all six saved reports match its JSON members.
+[Verified facts](review-manual-native.json). The only failed case is Channels,
+still genericwait358 with no phase. CI46791119323 remains9PASS/2FAIL; do not merge
+runs into a fictitious11PASS gate or infer the CI Agy failure's cause.
+
+Manual Agy both nodes PASS. Delivery observation verifies seven actual Native
+canonical events after normal exit, full persisted Native/Core equality and
+source loss-count equality; three displayed trigger events absent from persisted
+Native are explicitly reported. Existing prefix/order/provenance/uniqueness and
+trigger/worker/normal-exit guards remain bound to exact maintained source. No
+UI-derived events or lossless displayed-history guarantee. This genuine hosted
+positive is preserved separately from the earlier failed CI case.
+
+Live job data verifies six portable and four foundation jobs PASS in each of CI,
+PR Release and manual Release. PR Release completed successfully under its
+approved native/build skip policy. Manual native failure keeps build/publish
+skipped; no tested release-distribution artifact or publication is claimed.
+
+Next missing fact remains the existing Channels wait-callsite phase. Passive
+bounded Agy rejection categories can be added to the same diagnostic source
+without changing validators/budgets/runtime, while preserving this manual Agy
+positive. No automatic replay of Agy/cycle or other positives is needed merely
+to establish their positive result; manager coordinates any specifically justified
+failed-case diagnostic scope. Exact source/control/image preflight precedes any
+Native work. No repeated full gate, runtime/input guess or new owner gate follows.
+All old failures and earlier source-only diagnostic recommendations stay qualified.
+Whole018 remains open/016 waits. Reviewer Native/model/push/dispatch/cancel/
+publish/account actions:0; owner/peer files and uncommitted evidence preserved.

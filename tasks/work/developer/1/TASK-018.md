@@ -1422,3 +1422,17 @@ before manager two-failed-node diagnostics; nine hosted positives/cycle preserve
 Manual46791187865 nowcompleted nativeFAIL/build+publishSKIP; individual manual
 native cases unassessed. Whole018OPEN/016waits, no currentall-green/manualbuild.
 Reviewer Native/dispatch/push/cancel/publish0; all old local/hosted failures kept.
+
+
+### Independent manual hosted native assessment — reviewer/1
+
+Qualified manual46791187865 exactEFDF10PASS1FAIL0errors-skips/11nodes/ONEcyclePASS.
+[Assessment/digest/result facts](../../../../probes/TASK-018/hosted-efdf/findings.md).
+Live15562251485 digest/head/run and six JSON archive members verified. Only
+Channels genericwait358 fails/phase absent. AgybothPASS; delivery actualNative7/
+Core/loss equality and3displayed-unpersisted explicitly qualified. CI9/2 remains
+unchanged/no combined11PASS/no priorfailurecauseclaim. Six portable/four foundation
+jobs PASS in all3runs; PRReleaseSUCCESS; manualbuild/publishSKIP/no distributions.
+Preserve manualAgypositive; no replay merely to prove it. Minimal Channels phase/
+passiveAgy rejection facts need exactpreflight/manager finite scope, no guessfix.
+ReviewerNative0/whole018OPEN/016waits/owner-peer-evidence preserved.

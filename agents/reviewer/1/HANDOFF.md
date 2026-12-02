@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 manual46791187865 exactEFDF10PASS1FAIL0errors-skips/all11/ONEcycle
+PASS independentlydigest/head/run+6JSONverified15562251485. ONLYChannels358waitphase
+missing. AgybothPASS: actualNative7/Core/source-loss equality/normalexit +3displayed
+unpersisted explicit. CI9/2FAILunchanged/no merged11PASS/no CIcause. All6portable/
+4foundationPASS each3runs/PRReleaseSUCCESS; manualbuildpublishSKIP/no distributions.
+hosted-efdf findings/task+review-manual-native.json saved. PreservehostedAgypositive/
+no replayjusttoproveit; nextChannelsphase/passiveAgyrejectiondiag sourceonly/
+exactpreflight/managerfinitescope. No newfullgate/inputruntimeguess/ownergate.
+Whole018OPEN/016waits/reviewerNative-dispatch-push-cancel-publish0/allFAILskept/
+preserveowner-peer-uncommittedevidence.
+
 CURRENT TASK018 EFDF hostedCI46791119323 exactefdf9PASS2FAIL0errors-skips/11nodes/
 ONEcyclePASS independentlyqualified liveartifact15561107870 digest/head/job+6JSON
 archive+privatehashverified. All6portable/4foundationPASS. Channels358 genericwait
