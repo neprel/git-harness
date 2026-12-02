@@ -234,3 +234,26 @@ contractcomparison needed: approvedtriggerproof vs addedexact10persistencetest;
 retain actualNative/Core equality, fullavailableprefix/uniqueIDs and explicit
 Native omissions, no silenttaildiscard/UI-derivedDB/syntheticrepair. No runtime
 fix/unconditionalNativepersistence guarantee proposed.
+
+## Actual input/history79061/imagec2c4: AgyPASS/ClaudeFAIL
+
+One authorized2node2containerpass:1PASS(Agy)/1FAIL(ordinaryClaude)/0error-skip;
+bothsafeexport/rm0/actualabsenceTRUE,driver1. Agyprivatecopy unnecessary/pass;
+Claudefailedscreenprivateexport0. All9priorpositives/globalcycleexcluded;10
+distinctpositive nodes nowpreserved, ONLYordinaryClaude unresolved.
+
+Agy actualpostnormalexit ALLNative/Coreevents equality and exactsourcecodec
+loss equality PASS:7canonicalNativeevents/prefix6 preserved/provenance/order/
+uniqueIDs checked;3controlleddisplayedtrigger events absentfromNative source
+explicitlyreported. NativeUIreply/freshverifiedStop/currentownerSIDidle/worker
+cleanup/normalEOF remainrequired. Safeobservation in input-history-antigravity
+JSON. Old10oracles remainhistoricalFAIL, not reclassified; no durabilityclaim.
+
+Claudeactualonboard588timeout/MCPContinue2->expectedFuture1,1arrowaction/0confirm.
+BoundNativePID52/8threads,fd0isattyTRUE/ICANONFALSE/ECHOFALSE. Exactboundthread
+fd0read-completions/bytes/3bytereads betweenarrow andfailure all0. This doesNOT
+prove noNativeinputconsumption: logicalTTY input mayuseotheraliases/threads/
+syscalls outside this observer's scope. No newkey/resend/permission/timingfix.
+Next inspectactualsameTTYfdaliases/reader ordering source-only and Native0
+duplicate-fd control before any further ordinary-onlycase; Agyandall10positives
+excluded fromdiagnostics. No Core/runtimecause or broadNativeabsenceclaim.

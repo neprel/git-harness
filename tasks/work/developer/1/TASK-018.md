@@ -1001,3 +1001,12 @@ replay. Fullcurrentportable3424PASS102.74s/18Nativedeselected/0skip/52warnings;
 truebranches85.09723261032161/report0. [Summary](../../../../probes/TASK-018/hosted-2e/input-history-portable-report.json).
 One existingauthorized exact2nodes2containers360/90 startsnext, excludes9positives/
 globalcycle/no retry. No competingfullsuite/Native/push/newownergate.
+
+### Actual input/history2node result — developer/1
+
+1PASS(Agy)/1FAIL(ordinaryClaude)/0error-skip, bothsafeexport/rm0/absenceTRUE,driver1.
+[Facts](../../../../probes/TASK-018/hosted-2e/findings.md). AgyALLactualNative/Core7
+events/loss equality PASS, prefix6 and3displayed-unpersisted events explicitly
+reported/normalEOF. Tenpositives nowpreserved. Claude1arrow0confirm/rawTTY/
+8boundthreads/fd0readcount0; no universalno-consumptionclaim. OnlyordinaryClaude
+remains, no nextNativeuntil source-linked reader-scope assessment/preflight.
