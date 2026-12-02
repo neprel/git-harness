@@ -2107,3 +2107,9 @@ Current30c R1 correction full3454PASS/18Nativedeselected/52warnings/102.83s/4551
 ### Reviewed current-source canonical push — developer/1
 
 Normalpush confirmed d6bf->6ed48401ec104630ad0cd21ab1a1675eebc9796d. Source matches accepted30c/R1closedf9; current3454PASS/85.097 and updated116 controls. Discover existing exacthead CI/PR runs (immediate initial listempty); do not repush. Required currentCIgreen before ONE manual build-only; none dispatched for6ed. No localNative/image/retry/tag/publish; metadataLOCAL/018OPEN/016waits/LICENSEpreserved.
+
+### Current-head CI green / one build-only manual intent — developer/1
+
+Exact6ed48401 CI46817825660+PRRelease46817825671 completedSUCCESS; CI Native11PASS/15575335051 digest7886cb74 verified; PR6portable3454each/no errorskips/branches>=85. Remotehead verified/no existingmanual. One build-only release nowauthorized under existing018scope; intent hosted-6ed4/manual-intent.json recorded beforedispatch. No publish/tag/account action; oldfailures retained/018OPEN.
+
+One manual dispatch accepted as46819046190; verified eventworkflow_dispatch/exact6ed head. Monitor existing run only; no redispatch. CI+PR green remains, tested hosted distributions pending/018OPEN.

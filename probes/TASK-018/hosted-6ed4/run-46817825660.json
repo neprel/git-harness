@@ -1,0 +1,1135 @@
+{
+  "conclusion": "success",
+  "databaseId": 46817825660,
+  "event": "pull_request",
+  "headSha": "6ed48401ec104630ad0cd21ab1a1675eebc9796d",
+  "jobs": [
+    {
+      "completedAt": "2026-12-02T05:38:06Z",
+      "conclusion": "success",
+      "databaseId": 143243785533,
+      "name": "native-acceptance / Required native acceptance all five and one shared cycle",
+      "startedAt": "2026-12-02T05:32:20Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:22Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:25Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:26Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:17Z",
+          "conclusion": "success",
+          "name": "Prepare pinned data-only Docker image",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:38:03Z",
+          "conclusion": "success",
+          "name": "Run each adapter once and the shared cycle once inside offline Docker",
+          "number": 5,
+          "startedAt": "2026-12-02T05:33:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:38:04Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "2026-12-02T05:38:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:38:04Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 11,
+          "startedAt": "2026-12-02T05:38:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:38:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-02T05:38:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:38:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-02T05:38:04Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243785533"
+    },
+    {
+      "completedAt": "2026-12-02T05:32:31Z",
+      "conclusion": "success",
+      "databaseId": 143243785925,
+      "name": "portable / workflow-lint",
+      "startedAt": "2026-12-02T05:32:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:19Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:26Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:28Z",
+          "conclusion": "success",
+          "name": "Run uv sync --locked --dev",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:28Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 7,
+          "startedAt": "2026-12-02T05:32:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:28Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 8,
+          "startedAt": "2026-12-02T05:32:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:28Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 9,
+          "startedAt": "2026-12-02T05:32:28Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243785925"
+    },
+    {
+      "completedAt": "2026-12-02T05:33:39Z",
+      "conclusion": "success",
+      "databaseId": 143243785953,
+      "name": "native-foundation / Native foundation claude",
+      "startedAt": "2026-12-02T05:32:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:20Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:24Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:26Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:30Z",
+          "conclusion": "success",
+          "name": "Prepare pinned data-only Docker image",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:34Z",
+          "conclusion": "success",
+          "name": "Verify pinned versions only inside audited offline Docker",
+          "number": 5,
+          "startedAt": "2026-12-02T05:33:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:36Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "2026-12-02T05:33:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:36Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 11,
+          "startedAt": "2026-12-02T05:33:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:36Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-02T05:33:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:36Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-02T05:33:36Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243785953"
+    },
+    {
+      "completedAt": "2026-12-02T05:36:43Z",
+      "conclusion": "success",
+      "databaseId": 143243785987,
+      "name": "portable / macos-latest Python 3.13",
+      "startedAt": "2026-12-02T05:32:31Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:34Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:43Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:47Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:49Z",
+          "conclusion": "success",
+          "name": "Run uv sync --locked --dev",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:49Z",
+          "conclusion": "success",
+          "name": "Lint and requirement map",
+          "number": 5,
+          "startedAt": "2026-12-02T05:32:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:54Z",
+          "conclusion": "success",
+          "name": "Portable tests and branch coverage",
+          "number": 6,
+          "startedAt": "2026-12-02T05:32:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:54Z",
+          "conclusion": "success",
+          "name": "Sanitized test report",
+          "number": 7,
+          "startedAt": "2026-12-02T05:35:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:36:36Z",
+          "conclusion": "success",
+          "name": "Build and clean-install both distributions",
+          "number": 8,
+          "startedAt": "2026-12-02T05:35:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:36:37Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 9,
+          "startedAt": "2026-12-02T05:36:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:36:37Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 17,
+          "startedAt": "2026-12-02T05:36:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:36:38Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-02T05:36:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:36:41Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-02T05:36:38Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243785987"
+    },
+    {
+      "completedAt": "2026-12-02T05:33:15Z",
+      "conclusion": "success",
+      "databaseId": 143243785988,
+      "name": "native-foundation / Native foundation pi",
+      "startedAt": "2026-12-02T05:32:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:19Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:22Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:24Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:04Z",
+          "conclusion": "success",
+          "name": "Prepare pinned data-only Docker image",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:11Z",
+          "conclusion": "success",
+          "name": "Verify pinned versions only inside audited offline Docker",
+          "number": 5,
+          "startedAt": "2026-12-02T05:33:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:12Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "2026-12-02T05:33:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:12Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 11,
+          "startedAt": "2026-12-02T05:33:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:13Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-02T05:33:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:13Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-02T05:33:13Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243785988"
+    },
+    {
+      "completedAt": "2026-12-02T05:39:16Z",
+      "conclusion": "success",
+      "databaseId": 143243786019,
+      "name": "portable / macos-latest Python 3.11",
+      "startedAt": "2026-12-02T05:32:32Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:36Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:47Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:53Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:55Z",
+          "conclusion": "success",
+          "name": "Run uv sync --locked --dev",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:55Z",
+          "conclusion": "success",
+          "name": "Lint and requirement map",
+          "number": 5,
+          "startedAt": "2026-12-02T05:32:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:37:33Z",
+          "conclusion": "success",
+          "name": "Portable tests and branch coverage",
+          "number": 6,
+          "startedAt": "2026-12-02T05:32:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:37:33Z",
+          "conclusion": "success",
+          "name": "Sanitized test report",
+          "number": 7,
+          "startedAt": "2026-12-02T05:37:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:39:01Z",
+          "conclusion": "success",
+          "name": "Build and clean-install both distributions",
+          "number": 8,
+          "startedAt": "2026-12-02T05:37:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:39:03Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 9,
+          "startedAt": "2026-12-02T05:39:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:39:03Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 17,
+          "startedAt": "2026-12-02T05:39:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:39:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-02T05:39:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:39:13Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-02T05:39:05Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243786019"
+    },
+    {
+      "completedAt": "2026-12-02T05:34:28Z",
+      "conclusion": "success",
+      "databaseId": 143243786050,
+      "name": "native-foundation / Native foundation opencode",
+      "startedAt": "2026-12-02T05:32:33Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:35Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:40Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:42Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:13Z",
+          "conclusion": "success",
+          "name": "Prepare pinned data-only Docker image",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:24Z",
+          "conclusion": "success",
+          "name": "Verify pinned versions only inside audited offline Docker",
+          "number": 5,
+          "startedAt": "2026-12-02T05:34:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:25Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "2026-12-02T05:34:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:25Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 11,
+          "startedAt": "2026-12-02T05:34:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:26Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-02T05:34:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:26Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-02T05:34:26Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243786050"
+    },
+    {
+      "completedAt": "2026-12-02T05:35:17Z",
+      "conclusion": "success",
+      "databaseId": 143243786054,
+      "name": "portable / ubuntu-latest Python 3.12",
+      "startedAt": "2026-12-02T05:32:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:19Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:24Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:26Z",
+          "conclusion": "success",
+          "name": "Run uv sync --locked --dev",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:26Z",
+          "conclusion": "success",
+          "name": "Lint and requirement map",
+          "number": 5,
+          "startedAt": "2026-12-02T05:32:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:50Z",
+          "conclusion": "success",
+          "name": "Portable tests and branch coverage",
+          "number": 6,
+          "startedAt": "2026-12-02T05:32:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:50Z",
+          "conclusion": "success",
+          "name": "Sanitized test report",
+          "number": 7,
+          "startedAt": "2026-12-02T05:34:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:14Z",
+          "conclusion": "success",
+          "name": "Build and clean-install both distributions",
+          "number": 8,
+          "startedAt": "2026-12-02T05:34:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:15Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 9,
+          "startedAt": "2026-12-02T05:35:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:16Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 17,
+          "startedAt": "2026-12-02T05:35:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-02T05:35:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:16Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-02T05:35:16Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243786054"
+    },
+    {
+      "completedAt": "2026-12-02T05:33:31Z",
+      "conclusion": "success",
+      "databaseId": 143243786074,
+      "name": "native-foundation / Native foundation codex",
+      "startedAt": "2026-12-02T05:32:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:19Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:25Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:24Z",
+          "conclusion": "success",
+          "name": "Prepare pinned data-only Docker image",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:29Z",
+          "conclusion": "success",
+          "name": "Verify pinned versions only inside audited offline Docker",
+          "number": 5,
+          "startedAt": "2026-12-02T05:33:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:29Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "2026-12-02T05:33:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:30Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 11,
+          "startedAt": "2026-12-02T05:33:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:30Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-02T05:33:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:33:30Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-02T05:33:30Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243786074"
+    },
+    {
+      "completedAt": "2026-12-02T05:34:54Z",
+      "conclusion": "success",
+      "databaseId": 143243786094,
+      "name": "portable / ubuntu-latest Python 3.11",
+      "startedAt": "2026-12-02T05:32:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:19Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:26Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:27Z",
+          "conclusion": "success",
+          "name": "Run uv sync --locked --dev",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:27Z",
+          "conclusion": "success",
+          "name": "Lint and requirement map",
+          "number": 5,
+          "startedAt": "2026-12-02T05:32:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:30Z",
+          "conclusion": "success",
+          "name": "Portable tests and branch coverage",
+          "number": 6,
+          "startedAt": "2026-12-02T05:32:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:30Z",
+          "conclusion": "success",
+          "name": "Sanitized test report",
+          "number": 7,
+          "startedAt": "2026-12-02T05:34:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:50Z",
+          "conclusion": "success",
+          "name": "Build and clean-install both distributions",
+          "number": 8,
+          "startedAt": "2026-12-02T05:34:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:51Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 9,
+          "startedAt": "2026-12-02T05:34:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:51Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 17,
+          "startedAt": "2026-12-02T05:34:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:51Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-02T05:34:51Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:51Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-02T05:34:51Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243786094"
+    },
+    {
+      "completedAt": "2026-12-02T05:35:09Z",
+      "conclusion": "success",
+      "databaseId": 143243786096,
+      "name": "portable / ubuntu-latest Python 3.13",
+      "startedAt": "2026-12-02T05:32:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:32:19Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:32:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:32:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:25Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:32:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:27Z",
+          "conclusion": "success",
+          "name": "Run uv sync --locked --dev",
+          "number": 4,
+          "startedAt": "2026-12-02T05:32:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:32:27Z",
+          "conclusion": "success",
+          "name": "Lint and requirement map",
+          "number": 5,
+          "startedAt": "2026-12-02T05:32:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:39Z",
+          "conclusion": "success",
+          "name": "Portable tests and branch coverage",
+          "number": 6,
+          "startedAt": "2026-12-02T05:32:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:34:40Z",
+          "conclusion": "success",
+          "name": "Sanitized test report",
+          "number": 7,
+          "startedAt": "2026-12-02T05:34:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:05Z",
+          "conclusion": "success",
+          "name": "Build and clean-install both distributions",
+          "number": 8,
+          "startedAt": "2026-12-02T05:34:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:06Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 9,
+          "startedAt": "2026-12-02T05:35:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:07Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 17,
+          "startedAt": "2026-12-02T05:35:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:07Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-02T05:35:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:35:07Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-02T05:35:07Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243786096"
+    },
+    {
+      "completedAt": "2026-12-02T05:41:31Z",
+      "conclusion": "success",
+      "databaseId": 143243786215,
+      "name": "portable / macos-latest Python 3.12",
+      "startedAt": "2026-12-02T05:36:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T05:36:50Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T05:36:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:36:56Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T05:36:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:37:00Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T05:36:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:37:01Z",
+          "conclusion": "success",
+          "name": "Run uv sync --locked --dev",
+          "number": 4,
+          "startedAt": "2026-12-02T05:37:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:37:02Z",
+          "conclusion": "success",
+          "name": "Lint and requirement map",
+          "number": 5,
+          "startedAt": "2026-12-02T05:37:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:40:27Z",
+          "conclusion": "success",
+          "name": "Portable tests and branch coverage",
+          "number": 6,
+          "startedAt": "2026-12-02T05:37:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:40:27Z",
+          "conclusion": "success",
+          "name": "Sanitized test report",
+          "number": 7,
+          "startedAt": "2026-12-02T05:40:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:41:23Z",
+          "conclusion": "success",
+          "name": "Build and clean-install both distributions",
+          "number": 8,
+          "startedAt": "2026-12-02T05:40:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:41:25Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 9,
+          "startedAt": "2026-12-02T05:41:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:41:25Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 17,
+          "startedAt": "2026-12-02T05:41:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:41:26Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-12-02T05:41:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T05:41:28Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-02T05:41:26Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46817825660/job/143243786215"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/neprel/git-harness/actions/runs/46817825660",
+  "workflowName": "CI"
+}
