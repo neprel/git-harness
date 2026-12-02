@@ -1,4 +1,4 @@
-"""One finite three-node remaining-failure diagnostic, not a required-gate pass or automatic retry."""
+"""One finite one-node remaining-failure diagnostic, not a required-gate pass or automatic retry."""
 import json
 import subprocess
 import tempfile

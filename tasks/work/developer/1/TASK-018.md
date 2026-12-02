@@ -1750,3 +1750,31 @@ newfullclaim. No blocker managerONEfailedAgy/container90; tenpositivesexcluded/
 no retry/push/dispatch/manual/fullgate. ReviewerNative0/actual+whole018OPEN.
 
 Currentcacfe verification3450PASS/18Native deselected/52warnings/103.83s/4551of5348truebranches85.097;102focusedPASS8.71s/Ruff299/map-workflowlint0. Exactddb40b77 source-image/391works/111runtime/wheel237d/pins/Node/addon/ONEAgycollect PASS Native0. [Validation](../../../../probes/TASK-018/hosted-fe14/readonly-reply-validation.json). Augmentedhistoricalfailurefacts1622max/unchanged2048cap. Packagedpaths unchanged/prior29checks apply. Originalexactpreflight pending; no newNative/push/dispatch/manual.
+
+### ONE failed Agy delivery starts after60117bde — developer/1
+
+Originalcacfe/ddb4 preflight PASS; current3450 full verification above. Manager
+authorizes ONEfailedAgy/ONEprivatecontainer90 afterexactreview; no extraackgate.
+Reusedrun_readonly_reply.py strictselector1; corrected stale3-node docstring only.
+Starting once; tenhostedpositives excluded. Existing privateframe export only on
+failure, allpublicscalar bounds/export/remove/absence retained. No automatic
+retry/otherNative/push/dispatch/manual/quota-budget-runtimechange.018OPEN.
+
+
+### Current read-only correction full portable verified — reviewer/1
+
+Raw current JUnit/coverage recomputed3450PASS/0 errors-skips/4551of5348 true
+branches85.097%. [Addendum/report](../../../../probes/TASK-018/hosted-fe14/review-readonly-reply.md).
+60117bde exactsource/image alreadyPASS/delivered; pendingfullnote resolved/no new
+ackgate. No reviewerNative/replay/push/dispatch/manual; whole018OPEN. This append
+is left unstaged for executor's next owned task commit to avoid shared-task races.
+
+### ONE corrected Agy local PASS — developer/1
+
+[Actual results](../../../../probes/TASK-018/hosted-fe14/readonly-reply-results.json):
+exactcacfe/ddb4/601preflight ONE1PASS0failure-error-skip/driver-inner0, strict
+Native/Core/watcher/timer/freshStop/owner/history/normalexit checks execute. Native7/
+Core-loss equality/3displayedabsent preserved; export-remove0/absenceTRUE/image
+inventoryempty/no failurefacts/privateframe. Ten currentpositives excluded.
+QualifiedLOCAL only/oldfe14causeUNKNOWN/alloldFAILs anduvqualification retained.
+Originalactualassessment next; no push/dispatch/manual.018OPEN/016waits/LICENSEfac6.

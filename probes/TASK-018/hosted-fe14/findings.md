@@ -61,3 +61,19 @@ selects ONE failed Agy delivery/ONE90s container, excludes ten current positives
 On failure only the already-existing controlled last-screen file may be copied
 to private0700/0600 storage <=8KiB; public export is scalars/hashes only. Original
 exact source/controls/image review precedes execution. No automatic retry.
+
+## One corrected read-only delivery actual result
+
+Exactcacfe65c/ddb40b77 after60117bde preflight and manager finite scope:ONEAgy
+delivery1PASS/0failure-error-skip, driver/inner0. All strict installed-Core/Native
+reply/watcher/timer/freshStop/Idle/currentowner/finalhistory/normalexit assertions
+execute. Public observation7actualNative/canonical events, exact event/loss
+equality after normal exit,3 displayed replies absent from Native persistence.
+Report export0/remove0/absenceTRUE/image inventoryempty. No failure facts or
+private screen produced; private export directory empty. Ten hosted positives
+were excluded, no repeated case.
+
+This is a qualified local result, not proof of fe14's unknown failure cause or
+new hosted success. Retained localuv0.9.30 vsCI0.13.0 remains. All olderfailures
+are preserved. Original actual-evidence assessment precedes the next genuine
+hosted gate. No push/dispatch/manual/tag/publication;018OPEN/016waits/LICENSEfac6.

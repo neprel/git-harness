@@ -1,0 +1,22 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "antigravity",
+  "exit": 0,
+  "selected_nodes": [
+    "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+  ],
+  "failure_facts": [],
+  "observations": [
+    {
+      "primary_native_canonical_events": 7,
+      "final_history_after_normal_exit": true,
+      "persisted_native_core_equal": true,
+      "persisted_native_loss_counts_equal": true,
+      "displayed_trigger_events_not_persisted": 3
+    }
+  ]
+}
