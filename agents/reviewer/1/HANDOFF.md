@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 EFDF hostedCI46791119323 exactefdf9PASS2FAIL0errors-skips/11nodes/
+ONEcyclePASS independentlyqualified liveartifact15561107870 digest/head/job+6JSON
+archive+privatehashverified. All6portable/4foundationPASS. Channels358 genericwait
+phaseabsent; Agy472providerrefused/timer/Main5Aux1/write5/idle-freshStop lacks
+rejectionroute/guard. No cause/budget/runtime/Nativehistory equalityclaim. Minimal
+allowlisted phase/rejectionroute-guard/counters source-only next; exactpreflight
+beforemanagerONLY2failednodes, ninehostedpositives/cycleexcluded/no newfullgate.
+hosted-efdf/findings/task+review-ci-native.jsonsaved. Manual46791187865 NOWcompleted
+nativeFAIL/buildpublishSKIP; individualmanualnativeunassessed/notcopyCIoutcomes.
+Whole018OPEN/016waits/reviewerNative-dispatch-push-cancel-publish0/allFAILskept/
+preserveownerpeerfiles.
+
 CURRENT TASK018 actual734ffcd0/c70facd1 qualifiedLOCALordinaryPASS1/0fail-error-
 skip; selection/reports/driver-inner0/export-rm0/absence+emptyimageinventory verified.
 Strictreviewedsourcepath requires owner/empty/tmux/unsent-busyrefusal/history/

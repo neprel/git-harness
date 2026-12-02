@@ -1408,3 +1408,17 @@ Channels genericwait358(no phaseexport) andAgytimer/providerrefused472(Main5/Aux
 5writes, rejectrouteunexported). Safeartifactdigestverified/rawlogPRIVATE. No
 cause/guessfix/newNative/retry/push/cancel; ONEmanualRelease stillrunning. Current
 6portableCI outcomes completing, finalmanual/artifact gatespending/018OPEN.
+
+
+### Independent exact EFDF hosted assessment — reviewer/1
+
+Qualified CI46791119323 exactefdf:9PASS/2FAIL0errors-skips/11nodes/ONEcyclePASS.
+[Assessment/digest verification/missing diagnostics](../../../../probes/TASK-018/hosted-efdf/findings.md).
+Live GitHub digest/head/job and six archived JSON verified; six portable/four
+foundation jobs PASS. Channels358 genericwait phase absent; Agy472 providerrefused
+at timer/Main5/Aux1/write5 lacks rejection route/guard. No cause/budget/runtime
+fix inferred. Minimal bounded phase/rejection enums+counters only, exactpreflight
+before manager two-failed-node diagnostics; nine hosted positives/cycle preserved.
+Manual46791187865 nowcompleted nativeFAIL/build+publishSKIP; individual manual
+native cases unassessed. Whole018OPEN/016waits, no currentall-green/manualbuild.
+Reviewer Native/dispatch/push/cancel/publish0; all old local/hosted failures kept.

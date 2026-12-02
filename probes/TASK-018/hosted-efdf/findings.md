@@ -16,3 +16,50 @@ missingproviderreject classification/Channelsphase; cannot recoverlostfacts.
 No Native replay/newdispatch/push/cancel. ONEmanualRelease46791187865 stillruns;
 PRRelease46791119874 portable/foundation onlyasapproved. Finalmatrix/manualNative/
 artifact outcomes pending.018OPEN/016waits, manualbuild blockedunlessallgatesPASS.
+
+
+## Independent exact hosted evidence assessment — reviewer/1
+
+Qualified CI result verified:9 PASS/2 FAIL/0 errors/skips across11 nodes,
+including one shared cycle PASS, exactefdf8f4a9e19eb52b96ecddd47e7c0bc2b9568db.
+Live GitHub artifact metadata binds15561107870 to CI46791119323 and the exact
+head SHA. Local archive SHA matches the live artifact digest; all six saved JSON
+reports match archive members. Private log size/hash match, without public log
+content export. [Verification facts](review-ci-native.json). CI native job
+143153527927 is failed; all six portable jobs and four foundation jobs succeeded.
+Nine passing hosted nodes remain positive; prior local passes do not convert this
+two-failure gate to PASS. Whole018 remains open and016 waits.
+
+Channels failure is TimeoutError at channel_controller.py:358, the generic wait
+expiry shared by eight callsites. Exported stage/observation are empty, so the
+specific onboarding/held-main/reply/idle/exit predicate is not established. Do not
+infer consent, input, provider, End, timing or platform cause from that line.
+
+Antigravity delivery failure is the provider.refused assertion at controller.py:
+472 during timer stage. Recorded Main5/Aux1, five completed writes/no write errors,
+accepted watcher, live idle Native, fresh Stop/current trigger-ready facts remain
+qualified. The existing protocol stores bounded rejected method/path/reason, but
+these are absent from sanitized failure output. Generic route/context/response
+budget refusal merges several guards; five writes alone do not identify a sixth
+request, a route mismatch or a required budget change. Full final Native/Core
+history equality is not proved for this failed hosted case. Do not reinterpret
+persisted7/marker0 as decoder loss or restore the old exact10 oracle.
+
+Minimal missing diagnostics, source-only: export an allowlisted phase label for
+each existing Channels wait (and retain only bounded state scalars needed for
+that phase); for Agy export bounded rejection count, known route category or
+unknown, existing guard category, and main/aux/allowed counters at rejection.
+Keep payloads, arbitrary paths/headers/exception strings, screens and raw logs
+private. Reuse existing failure-fact bounds and existing provider checks. Labels
+must describe observation only: no relaxed validator, extra turn/key, resend,
+new timeout, budget increase, guard change or runtime correction follows. Exact
+source/control/image preflight is required before manager-coordinated bounded
+work on only the two failed nodes. Do not replay nine positives/global cycle or
+start another full native gate to obtain these diagnostics.
+
+Current live status update: manual workflow_dispatch46791187865 has completed
+with failed native gate; build and publish were skipped. Its individual native
+case artifacts were not assessed here; do not copy CI case conclusions to it.
+There is no successful manual artifact build claim or publication. No reviewer
+Native/model/client/push/dispatch/cancel/publish/account action. All old failures
+remain unchanged; owner/peer changes preserved.
