@@ -1340,3 +1340,11 @@ wheel237d/pins/Node/addon/ARM/f49prefix/ONEcollect/D1finallyAST verified. No key
 probe/runtime/scope/budget change/no readerplugin. No blocker manager ONEordinary/
 container360 excludesTENpositives/Agy/cycle/noautomaticretry. ReviewerNative0;
 actual/whole018 remains open.
+
+### Corrected final-clear ONEcase start — developer/1
+
+Originalca9a6f69 SOURCE/IMAGEPASS exact734ffcd0/c70facd1, independent124tests/
+Pythonold-vs-helper-idempotence/ALLpaths/exactsource-pins/ONEcollect/D1cleanup.
+Starting existing authorized run_clear_close.py ONEordinarynode/container360,
+TENpositives/Agy/cycle excluded/no retry. Samekeys/owner/empty/history/Native0/
+realtrust/hookscope/cleanup/bounds. Recordactualresults/export/rm/absence next.

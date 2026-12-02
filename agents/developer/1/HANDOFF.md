@@ -1,3 +1,10 @@
+# CURRENT corrected clear-close ONEordinarycase starting afterca9a6f69
+
+734ffcd0/c70facd1 SOURCE/IMAGEPASS independent124/Pythonold-vs-helper repeat/
+ALLpaths/sourcepins/ONEcollect/D1cleanup. Starting run_clear_close.py ONE
+ordinary360/TENpositives-Agy-cycle excluded/no retry; no keys/probe/runtime/
+config/bounds changes. Recordactualresults/export/rm/absence next;018OPEN.
+
 # CURRENT clear-close source/image preflight pending, no Native running
 
 5line maintainedtestdelta: final/clear normalteardown uses SAMEclose_attached_client
