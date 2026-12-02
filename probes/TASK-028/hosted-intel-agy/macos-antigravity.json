@@ -1,0 +1,127 @@
+{
+  "tests": 2,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [
+    {
+      "case": "antigravity-checkpoint",
+      "error_type": "AssertionError",
+      "frames": [],
+      "stage": "seed-primary",
+      "error_line": 735,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "provider_main_after_cleanup": 1,
+        "provider_aux_after_cleanup": 1
+      }
+    },
+    {
+      "case": "antigravity-delivery",
+      "error_type": "AssertionError",
+      "frames": [],
+      "stage": "seed-primary",
+      "error_line": 735,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "provider_main": 1,
+        "provider_aux": 1,
+        "provider_responses_written": 0,
+        "provider_response_write_errors": 0,
+        "provider_watch_response_written": false,
+        "watcher_started": false,
+        "timer_started": false,
+        "deadline_exhausted": true,
+        "native_exited": false,
+        "provider_refused_count": 0,
+        "timer_log_seen": false,
+        "timer_due_count": null,
+        "timer_send_count": null,
+        "timer_accepted_count": null,
+        "native_available": false,
+        "native_unknown": true,
+        "native_idle": false,
+        "native_busy": false,
+        "worker_records": 0,
+        "worker_running": 0,
+        "native_step_read_failed": true,
+        "provider_main_after_cleanup": 1,
+        "provider_aux_after_cleanup": 1
+      }
+    },
+    {
+      "case": "antigravity-delivery",
+      "error_type": "AssertionError",
+      "frames": [],
+      "stage": "seed-primary",
+      "error_line": 735,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "provider_main": 1,
+        "provider_aux": 1,
+        "provider_responses_written": 0,
+        "provider_response_write_errors": 0,
+        "provider_watch_response_written": false,
+        "watcher_started": false,
+        "timer_started": false,
+        "deadline_exhausted": true,
+        "native_exited": false,
+        "provider_refused_count": 0,
+        "timer_log_seen": false,
+        "timer_due_count": null,
+        "timer_send_count": null,
+        "timer_accepted_count": null,
+        "native_available": false,
+        "native_unknown": true,
+        "native_idle": false,
+        "native_busy": false,
+        "worker_records": 0,
+        "worker_running": 0,
+        "native_step_read_failed": true,
+        "provider_main_after_cleanup": 1,
+        "provider_aux_after_cleanup": 1
+      }
+    },
+    {
+      "case": "antigravity-checkpoint",
+      "error_type": "AssertionError",
+      "frames": [],
+      "stage": "seed-primary",
+      "error_line": 735,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "provider_main_after_cleanup": 1,
+        "provider_aux_after_cleanup": 1
+      }
+    }
+  ],
+  "observations": [],
+  "client": "antigravity",
+  "suite": "acceptance",
+  "exit": 1,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "os_release": "24.6.0",
+  "pin": {
+    "version": "1.5.20",
+    "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d",
+    "pin_sha256": "15737a3a442b6aa3a39710bc2ab908ce5f705bffca13260e0c854e461e10620f"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}

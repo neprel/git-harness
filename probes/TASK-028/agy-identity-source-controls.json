@@ -1,0 +1,23 @@
+{
+  "failed_run": 46866555877,
+  "base_head": "d621db5d5734e5c473e49f214406f7581053f4d4",
+  "runtime_only_selected_exact_size_comparison": true,
+  "native_only_platform_selected_size_constants": true,
+  "controller_only_selected_owner_pin_and_two_passive_booleans": true,
+  "all_other_functional_guard_ast_unchanged": true,
+  "selected_linux_size": 263738080,
+  "selected_mac_size": 239817072,
+  "tests_passed": 494,
+  "seconds": 8.29,
+  "style_files_passed": 5,
+  "native_invocations": 0,
+  "hosted_dispatches": 0,
+  "full_prior_failure_chain_proven": false,
+  "source_hashes": {
+    "src/git_harness/harnesses/antigravity/native.py": "f1dd22236195e4ae50df74a0423e691804f5c1ff2a44dd11985e02bef917af10",
+    "src/git_harness/harnesses/antigravity/runtime.py": "ffc25a5c19e6ddfd9ccf86662c07641f4ebdbdd820ac01b807a108204853aad0",
+    "tests/native/antigravity/controller.py": "838ec67783971f744259202a4d7cf2905f5d3ae365df8cfd87af160e22bdee6e",
+    "tests/unit/test_antigravity_integration.py": "a239b6a975cb85b3265bcaee76dd1a1a51bdc7416658ee5c02de95d4aba0b872",
+    "tests/unit/test_antigravity_acceptance_protocol.py": "4d91d1521c8f1a38d69bc460977685ba2d6bdbac8afbcf1518af62842d2b3e95"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "run_id": 46866555877,
+  "head_sha": "d621db5d5734e5c473e49f214406f7581053f4d4",
+  "job_id": 143409378918,
+  "log_bytes": 37842,
+  "log_sha256": "4838858d34a184f68d55a37a0c627b5831bcdedfcf7da49345a85f42b4fc93ca",
+  "raw_log_public": false,
+  "pytest_summary": [
+    "2 failed in 95.41s"
+  ]
+}

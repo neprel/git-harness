@@ -79,7 +79,7 @@ def native_parent():
     process = _process(os.getppid())
     for _ in range(8):
         executable = Path(process.exe()).resolve(strict=True)
-        if executable.stat().st_size == 263738080:
+        if executable.stat().st_size == native.BINARY_SIZE:
             with executable.open("rb") as stream:
                 matches = hashlib.file_digest(stream, "sha256").hexdigest() == native.PIN
             if matches:

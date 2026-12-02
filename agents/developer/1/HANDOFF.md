@@ -1,3 +1,26 @@
+# CURRENT TASK028 twoOSidentity omissions corrected; partialsource review next
+
+ONEactualMacAgy46866555877 head d621db5d FAILED2/2seed-primary/controller735,
+Mac1.5.20pin3fb6 verified; art15596741922ZIPcb70210c verified. SparsefactsNative
+unknown/deadline/w0/Main1Aux1; fullcausechainUNPROVED. Rawjoblogprivate/tmp/
+task028-intel-agy-native.raw37842B/SHA4838858d; no callbackfacts inrawlog.
+Reviewerfound2definiteomissions: productnative_parent hardcodedLinuxbinarysize
+263738080 preventsMac239817072hashcall; Actorowner.json readsLinuxpin. Manager
+authorizedminimum2fixes+ONLY2passivebooleans registration_present/probe_observed.
+Correctedsize native.BINARY_SIZE OSselected; owner usespin_path(sys.platform,CPU).
+Allhash/ancestry/UID/cwd/home/busy/freshStop/history/45s/60s unchanged.494focused
+PASS8.29s/Ruff5; actualMacdata+modeledorigin succeeds/hashcall1, wrongsize/hash/
+UIDreject. ASTproofoldentiremodules afteronlydeclaredchanges.
+probes/TASK028/agy-identity-correction.md/source-controls/log/data-controls.
+Commitcoherentownedpaths INCLUDINGreviewerunstagedtask+hosted-agy-review records,
+thenoriginalreviewerpartialsourceconsultation; managernextONEboundedactualMac2
+cases onlyafterreview. No newNative/hosted/push/timeout/pinupgrade/fullsuite.
+Task028WORKnotwholeacceptance; Task016HELD/no release. Original073SOURCEPASS
+no-blocker conclusion supersededby2missedconstants; historical484passespreserved.
+Sourcepeer6d acceptedfc2; first31PythonIntelpreflight TCPonlyPASS, no redo.
+Piindependentstaticfacts2JSONuntracked (165JS digestmatch/clipboardMacx64SHA57a7)
+no Pi productedits; preserveforlaterport. No ownerhostclients. LICENSEfac6.
+
 # CURRENT TASK028 AgyMacsource ready originalreview; noactualMacclients yet
 
 Agy2existingcases checkpoint+delivery candidate: MacIntel1.5.20exactbinaryhash

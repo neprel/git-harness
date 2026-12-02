@@ -1,0 +1,11 @@
+{
+  "run_id": 46866555877,
+  "head_sha": "d621db5d5734e5c473e49f214406f7581053f4d4",
+  "artifact_id": 15596741922,
+  "zip_sha256": "cb70210cb461bab6bd85f792750f66ba9ed5c558dd93ff0c49d3fb7a7d993f72",
+  "digest_matches_github": true,
+  "tests": 2,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0
+}

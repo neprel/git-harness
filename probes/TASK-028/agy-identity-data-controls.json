@@ -1,0 +1,38 @@
+{
+  "native_invocations": 0,
+  "scope": "source/data model only; full prior hosted failure chain remains unproved",
+  "selected": {
+    "linux": {
+      "PIN": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+      "BINARY_SIZE": 263738080,
+      "SUPPORTED": true
+    },
+    "darwin": {
+      "PIN": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d",
+      "BINARY_SIZE": 239817072,
+      "SUPPORTED": true
+    }
+  },
+  "actual_mac_data_cases": [
+    {
+      "case": "valid",
+      "accepted": true,
+      "actual_file_hash_calls": 1
+    },
+    {
+      "case": "wrong_size",
+      "accepted": false,
+      "actual_file_hash_calls": 0
+    },
+    {
+      "case": "wrong_hash",
+      "accepted": false,
+      "actual_file_hash_calls": 1
+    },
+    {
+      "case": "foreign_uid",
+      "accepted": false,
+      "actual_file_hash_calls": 1
+    }
+  ]
+}

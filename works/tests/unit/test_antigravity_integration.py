@@ -46,7 +46,7 @@ def source(monkeypatch, tmp_path):
     home.mkdir(exist_ok=True)
     executable = tmp_path / "native"
     with executable.open("wb") as stream:
-        stream.truncate(263738080)
+        stream.truncate(native.BINARY_SIZE)
     callback_birth, alive = [10.0], [True]
     parent = SimpleNamespace(
         pid=os.getpid() + 100000,  # Keep the stand-in ancestor distinct from this test process.
@@ -741,11 +741,24 @@ def test_profile_inactivity_distinguishes_other_writers_from_unknown_ones(
 
 
 @pytest.mark.parametrize(
-    "parent_state", ["intermediary", "missing", "too_deep", "foreign_uid", "relative_home"]
+    "parent_state",
+    [
+        "intermediary",
+        "missing",
+        "too_deep",
+        "foreign_uid",
+        "relative_home",
+        "wrong_size",
+        "wrong_hash",
+    ],
 )
+@pytest.mark.parametrize("artifact_size", [263738080, 239817072])
 def test_native_callback_ancestry_requires_a_pinned_same_user_captured_origin(
-    source, monkeypatch, parent_state
+    source, monkeypatch, parent_state, artifact_size
 ):
+    monkeypatch.setattr(native, "BINARY_SIZE", artifact_size)
+    with source.executable.open("wb") as stream:
+        stream.truncate(artifact_size)
     helper = source.work / "helper"
     helper.write_text("data-only helper identity")
     if parent_state in {"intermediary", "missing", "too_deep"}:
@@ -755,6 +768,17 @@ def test_native_callback_ancestry_requires_a_pinned_same_user_captured_origin(
         monkeypatch.setattr(runtime, "_process", lambda *a: chain)
     elif parent_state == "foreign_uid":
         source.parent.uids = lambda: SimpleNamespace(real=os.geteuid() + 1)
+    elif parent_state in {"wrong_size", "wrong_hash"}:
+        source.parent.parent = lambda: None
+        if parent_state == "wrong_size":
+            with source.executable.open("wb") as stream:
+                stream.truncate(artifact_size - 1)
+        else:
+            monkeypatch.setattr(
+                runtime.hashlib,
+                "file_digest",
+                lambda *a: SimpleNamespace(hexdigest=lambda: "0" * 64),
+            )
     else:
         source.parent.environ = lambda: {"HOME": "relative"}
     if parent_state == "intermediary":

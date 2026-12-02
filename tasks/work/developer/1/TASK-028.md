@@ -278,3 +278,79 @@ or the other native clients. Existing automatic CI runs normally; this bounded
 macOS verification need not wait for release gates. Do not repeat an uncertain
 dispatch. Preserve all real results and report before any source correction or
 further hosted invocation. No owner-local clients, paid inference, tag/upload.
+
+ONE manager-dispatched actualMacAgy run46866555877 workflow_dispatch accepted
+exactd621db5d5734e5c473e49f214406f7581053f4d4. Selectedexisting2Agycases only;
+status/result pending. Evidence hosted-intel-agy. No developerdispatch/retry/
+sourcefix beforeactualresult. No fulltask/nativeparity/release claim.
+
+
+ONE manager direct dispatch accepted46866555877; API verifies workflow_dispatch
+and exactd621db5d5734e5c473e49f214406f7581053f4d4. Selected macOS Antigravity
+checkpoint/delivery job is in progress; direct Linux job is skipped as intended.
+Automatic CI46866515301 at the same head runs separately. No result/native parity
+claim yet; no repeated dispatch. Remote source is pinned; owner files preserved.
+
+ONE actualMacAgy46866555877 exactd621db5d FINALFAILURE:2tests/2failures/0error-skip.
+Artifact15596741922 ZIPcb70210cb461bab6bd85f792750f66ba9ed5c558dd93ff0c49d3fb7a7d993f72
+APIhead/run/digest +savedreport verified. Bothcases failcontroller.py735/seed-primary
+controller1. Deliverydeadlineexhausted/nativealive/nativeunknown/worker0; provider
+Main1/Aux1/responseswritten0/refusals0; no watcher/timer. MacOSDarwin24.6/x86_64/
+Agy1.5.20exactpin retained. This is NOTfunctionalpass; actualcallback/registration/
+state/budget causeUNVERIFIED. Source/roleevidence assessment requested; no retry/
+newdispatch/sourcefix beforemanagerboundedfollowup. Existing31Pythonpreflight
+PASS staysqualified, no fullparity/TASK016releaseclaim.
+
+
+### First hosted Antigravity result/source assessment — reviewer/1
+
+Actual run46866555877 at d621db5d independently verified FAILED: two failures,
+zero errors/skips. Artifact15596741922 ZIP digest and saved bytes match live API.
+[Bounded assessment and concrete corrections](../../../../probes/TASK-028/hosted-agy-review.md):
+(1) runtime.native_parent still requires Linux size263738080, rejecting the actual
+Mac239817072-byte executable before hash verification; reproduced with actual
+data and modeled parent, zero native launches. (2) controller owner.json still
+uses Linux pin.json, so hook executable-hash origin proof cannot pass on Mac.
+Use matching existing OS artifact size/pin; retain all hash/owner/cwd/fresh-Stop
+guards. Earlier source consultation missed these constants; its no-blocker
+conclusion is superseded, while historical484 passes remain. Actual exported
+scalars show seed-primary failure/unknown state and no watcher/timer, but do not
+prove the full runtime cause chain. No product edit, native run or repeat dispatch.
+This remains partial consultation, TASK-028 in work with developer/1; whole-task
+parity acceptance remains pending and TASK-016 held. Preserve all earlier evidence.
+
+
+### Concrete first Mac run omissions — manager/1
+
+Existing run46866555877/artifact15596741922 failed both cases at seed-primary;
+its result remains failed. Independent source assessment finds two definite
+omissions: runtime.native_parent admits only Linux263738080-byte executables,
+rejecting the verified239817072-byte Mac binary before hashing; the controller
+owner record still reads Linux pin.json, so its exact-origin hook cannot accept
+the actual Mac hash. The full hosted failure chain is not exported and is not
+claimed proved. Native_unknown may also mean state=None from absent registration.
+
+Authorize only OS-matching parent-size selection and existing pin_path selection
+for the observer owner record. Preserve exact size/hash/owner/busy/fresh-Stop and
+all functional/request/45s/60s guards. Add focused Native0 positive/negative
+identity controls, retaining Linux behavior. Existing failure observations may
+add registration-present and probe-observed booleans to distinguish missing
+registration from an actual UNKNOWN result; no extra probe call, logs/framework
+or acceptance criterion. Original reviewer checks exact source and controls
+before manager coordinates one further bounded two-case Mac invocation. No local
+harness, blind rerun, new pin, deadline increase or release action now.
+
+### Selected OS identity correction — developer/1
+
+[Correction](../../../../probes/TASK-028/agy-identity-correction.md): native_parent
+usesverifiedselectedexactsize (Linux263738080/Mac239817072), preservinghash/
+ancestry/UID/cwd/home guards. Observerowner.json usesexistingOSpin_path; exact
+hookhash/freshStop checks remain. Existingfailureobservation addsonly twoallowed
+booleans registration_present/probe_observed, no newprobe/request/log framework.
+494affectedPythonPASS8.29s/Ruff5/format. ActualstaticMacbytes+modeledparent pass
+withhashcall1; wrongsize/hash/UID reject. Existingancestrycontrols coverbothsizes/
+negativeidentity andActorownerpinbothOS. EntireoldASTrestored afteronlydeclared
+changes (agy-identity-source-controls.json). No localNative/fullsuite/hosted/push.
+Failed46866555877 remainsFAIL2/2/fullcausechainUNPROVED; originalreviewmetadata
+preserved. Partialsourceconsultation beforemanagerONEboundedMac2casecoord;
+TASK028 staysWORK/all5sharedcyclepending/TASK016HELD.

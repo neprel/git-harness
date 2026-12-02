@@ -474,7 +474,8 @@ def test_final_trigger_history_preserves_all_available_source_content(bad):
         )
 
 
-def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):
+@pytest.mark.parametrize("os_name, machine", [("linux", "aarch64"), ("darwin", "x86_64")])
+def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch, os_name, machine):
     import os
     from pathlib import Path
     from types import SimpleNamespace
@@ -483,12 +484,18 @@ def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):
 
     from tests.native.antigravity import controller
 
+    monkeypatch.setattr(controller.sys, "platform", os_name)
+    monkeypatch.setattr(controller.platform, "machine", lambda: machine)
     # Native0: only this test's existing Python process and a display placeholder.
     view = SimpleNamespace(pid=os.getpid(), birth=psutil.Process().create_time(), pump=lambda: None)
     monkeypatch.setattr(controller, "View", lambda *a: view)
     actor = controller.Actor(tmp_path, Path(psutil.Process().exe()).resolve(), {}, Path.cwd())
     assert callable(actor.replied)
     assert isinstance(actor.terminal_replies, set)
+    owner = json.loads((tmp_path / "owner.json").read_text())
+    assert (
+        owner["sha256"] == json.loads(controller.pin_path(os_name, machine).read_text())["sha256"]
+    )
 
 
 def checkpoint_body(turn):

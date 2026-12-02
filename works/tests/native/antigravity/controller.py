@@ -2,6 +2,7 @@
 
 import json
 import os
+import platform
 import resource
 import secrets
 import shlex
@@ -56,6 +57,7 @@ from tests.native.antigravity.oracle import (  # noqa: E402
     stored_step_facts,
     verify_trigger_history,
 )
+from tests.native.antigravity.provision import pin_path  # noqa: E402
 from tests.native.claude.channel_controller import View  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
 
@@ -126,7 +128,7 @@ class Actor:
                     "birth": self.view.birth,
                     "cwd": str(cwd),
                     "executable": str(binary),
-                    "sha256": json.loads(Path(__file__).with_name("pin.json").read_text())[
+                    "sha256": json.loads(pin_path(sys.platform, platform.machine()).read_text())[
                         "sha256"
                     ],
                 }
@@ -829,8 +831,14 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             )
         finally:
             provider.release_first.set()
+            if actor is not None:
+                report["failure_observation"] = {
+                    "registration_present": actor.target.path.exists(),
+                    "probe_observed": locals().get("state") is not None,
+                }
             if actor is not None and not checkpoint_only:
                 observed = {
+                    **report["failure_observation"],
                     "provider_main": provider.main,
                     "provider_aux": provider.aux,
                     "provider_responses_written": len(provider.written_turns),
