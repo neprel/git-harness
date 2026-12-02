@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK016 exact97ffdfa2 CYCLEPREREQSOURCE/CONTROLSPASS. NormalClaude same
+guardedconfigure_owned_hooks/freshMCPabsence; other4publicconfigureASTequivalent.
+ExistingClaudeMCPdiagnostic fullrealconfigure BEFOREFirstView; allmenu/selector/
+assertions preserved. WholecontrollerASTsameafter4diagprepstatements; allCore/
+context/history/owner/input/55-390/provider/cleanup/11nodes/Channels unchanged.
+Independent155checks1.74s/Ruff3; no newtestfunctions/flags/runtime111/packagechange/
+Native/model/client/image/fullsuite/build. probes/TASK016/review-cycle-prerequisite.md
++contract/scope/logs. Old857FAIL/causeUNKNOWN preserved. FinalreviewrecordTHENALL
+commit/push/branch/manualFREEZE; managerownsnextfinalheadpush/CI/merge--merge/switch/
+branchcleanup/mainCI->ONEmanualMAINartifact. Whole016OPEN/newtestedartifact+final
+ownerhandoffproofrequired. README d907/f541+unitfad sourcealreadyaccepted.
+
 CURRENT TASK016 exactfad6c283 CodexPOSITIVEBUDGETSOURCE/CONTROLSPASS: ONLYoneunit
 fixturewrite/read1s->existingpublicdurationDEFAULTS15. WholemoduleASTrestoredby
 2args+3localsetupstatements;8otherfunctions/shortdeadlines/Popenfail/capturedHOME/
