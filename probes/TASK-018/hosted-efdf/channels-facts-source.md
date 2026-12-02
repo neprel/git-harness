@@ -155,3 +155,49 @@ oneordinarycanonicalpush+genuineCI is authorized finalgate attempt (full11nodes/
 6containers/ONEcycle honestly). WaitforCI beforeanynewmanualRelease. No new
 workflow/framework/selector/publishing path, unchangedrerun/tag/account/ownergate.
 AllEFDFfailures preserved; localPASS isNOT a hosted fix.018 remainsOPEN.
+
+
+## Independent final source-only submission review — reviewer/1
+
+Qualified SOURCE-ONLY PASS exact8740357591e1f21aa374c4332b15c42fcb4fd751.
+The final13-line controller addition reads ONLY the existing finally-captured
+frame through the same strict known managed-server/options/selection parser.
+Export is0/1/2 orNone on unknown; no extra screen read, input, policy, authority,
+wait predicate, timeout, runtime, workflow or dependency change. Previouse145
+phase/refusal facts remain as reviewed1668177c; last-wait-line and post-controller
+counter limitations still apply. No new local image/Native execution is required
+or claimed by this explicitly source-only final submission.
+
+Independent exact-snapshot114 focused tests passed in9.42s; Ruff check/format299,
+requirement map and workflow lint pass. [Tests](review-final-phase-controls.log),
+[style](review-final-phase-style.log), [map](review-final-phase-map.log),
+[workflow](review-final-phase-actionlint.log). Four new selection cases cover the
+known options/unknown server, while existing strict-parser controls remain.
+The first reviewer map command named a nonexistent script; corrected to the
+existing report_ci.py --requirements, which passed. No submitted file changed.
+
+Executor full portable evidence was independently checked from raw JUnit and
+coverage JSON using the existing reporter:3436 tests/0 failures/errors/skips,
+4551/5348 true branches=85.09723261032161%; log retains18Native deselected,
+52warnings/103.81s. This is verified executor full-run evidence, not a second
+independent full-suite execution. [Recomputed report](review-final-phase-portable.json),
+[verification facts](review-final-phase-validation.json). All configured sdist
+inputs (src/docs/metadata/lock/README/license/notices) are byte-identical to
+9f620f1f. Actual wheel237d and sdiste88f hashes match the prior tested outputs;
+29 distribution checks remain applicable without rebuilding. No owner root
+AGENTS/LICENSE or peer changes are included.
+
+Source comparison confirms the same GIT_HARNESS_CHANNEL_CASE_ROOT is supplied
+to child/fixture. Localuv0.9/OpenSSL3.0.18 versus hosteduv0.13/OpenSSL3.0.22 are
+known differences, not an identified timeout cause or required change. Local
+Channels diagnostic PASS and EFDF hosted CI/manual failures remain unchanged.
+No functional fix, env equivalence or new hosted PASS is claimed.
+
+No source blocker to manager-authorized ONE canonical push followed by genuine
+normal CI at the reviewed source (full11 nodes/six containers/one cycle). This
+is the final required hosted gate attempt, not authorization for another local
+reproduction/selector workflow or further unchanged retries. Wait for green CI
+before a second manual Release. No reviewer push/dispatch/Native action; manager
+and developer coordinate execution. Whole018/final genuine CI/manual tested
+build-only remain open;016 waits. Preserve every prior failed run and qualified
+positive; no new owner approval gate.

@@ -1,0 +1,26 @@
+{
+  "source_revision": "8740357591e1f21aa374c4332b15c42fcb4fd751",
+  "review_scope": "source-only final diagnostic delta; no new local image/Native run",
+  "independent_focused_passed": 114,
+  "independent_seconds": 9.42,
+  "ruff_files": 299,
+  "requirements_map_exit": 0,
+  "workflow_lint_exit": 0,
+  "executor_full_junit_recomputed": {
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "covered_branches": 4551,
+  "total_branches": 5348,
+  "true_branch_percent": 85.09723261032161,
+  "packaged_paths_byte_identical_to": "9f620f1f941ea8fc8f2f92a5c2a7401c99566d32",
+  "wheel_sha256": "237d698b9620bb40e7c28e793aaaf4d4a2a8ac018336a8df1c20c514c60f6083",
+  "sdist_sha256": "e88fb32e475031c0769cbd56aaf0e2af548e0cea4fcf460634c9bfc9a09eb3a3",
+  "runtime_workflow_dependencies_unchanged_from_e145": true,
+  "extra_scalar_from_existing_frame_only": true,
+  "menu_scalar_not_input_authority": true,
+  "environment_difference_not_cause": true,
+  "reviewer_native_push_dispatch_actions": 0
+}
