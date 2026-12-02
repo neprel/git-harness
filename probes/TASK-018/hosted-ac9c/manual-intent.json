@@ -1,0 +1,11 @@
+{
+  "head_sha": "ac9ce28e4f47d213fde672e05d537b47077e2880",
+  "ci_run": 46823880731,
+  "ci_conclusion": "success",
+  "pr_release_run": 46823880734,
+  "pr_release_conclusion": "success",
+  "remote_head_matches": true,
+  "existing_manual_runs": 0,
+  "intent": "one build-only release; no publishing",
+  "recorded_at": "2026-12-02T06:31:42.546954+00:00"
+}

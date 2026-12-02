@@ -2222,3 +2222,7 @@ Reviewer no Native/push/dispatch/retry/productedit/approvalrequest.
 Original aee7 accepts exactb961/current3472/85.097. Next smallestrequired scope ordinarycanonicalpush/currentgenuineCI; no redundantlocalNative/image. RequiredupdatedCIgreen beforeONEnewheadmanualbuildonly; oldef08CItraceFAIL/causeunknown retained. Reviewer taskappend preserved/included.
 
 Normalpush ac9ce28e4f47d213fde672e05d537b47077e2880 completed0; CI46823880731+PRRelease46823880734 createdexacthead. Existingruns only/no repush; WAITCIgreen beforeONEmanualbuildonly, noneforac9yet. Sourceb961/aee7/current3472/85.097; metadataLOCAL/018OPEN/016waits/LICpreserved.
+
+Ac9 exacthead CI46823880731+PRRelease46823880734 SUCCESS/all12jobs each; Native11PASS/15577401384 digest219b643f verified. Remoteheadmatches/noexistingmanual; one build-only manual intent recordedbeforedispatch. No publish/tag/account action;018OPEN.
+
+One manualbuild-only dispatch accepted46825344541/eventworkflow_dispatch/exactac9head. Monitorthisrunonly/no redispatch. Requiredmanualgates/build/distributions stillpending/018OPEN.

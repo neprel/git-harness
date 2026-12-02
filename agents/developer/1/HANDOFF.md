@@ -1,3 +1,14 @@
+# CURRENT ac9 CI+PR SUCCESS; ONEmanual46825344541 accepted/exacthead
+
+DoNOTredispatch/push. Exactac9ce28e4f47d213fde672e05d537b47077e2880 CI46823880731
++PR46823880734 SUCCESS/all12jobs each. CI Native11PASS/artifact15577401384/SHA
+219b643f verified. ONEmanualbuildonly46825344541 accepted afterCIgreen/remotehead
+match/noexistingmanual; eventworkflow_dispatch/exacthead verified. MonitorTHISrun
+only. No localNative/image/selector/newmanual/tag/account/publish. hosted-ac9c
+intent/start/runJSON; metadataLOCAL. Sourceb961/aee7/current3472PASS85.097. Still
+needmanualnative/portable/build/exacthosteddistartifact +whole018review;016waits.
+Oldef08traceFAIL/6edmanualFAIL/allolderproofs preserved/causeUNKNOWN/LICfac6/peers.
+
 # CURRENT ac9ce28e push confirmed; CI46823880731/PR46823880734 created
 
 Exactremoteac9ce28e4f47d213fde672e05d537b47077e2880 normalpush0confirmed.
