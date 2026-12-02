@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 managerrequested ordinary prerequisite separation sourceassessment:
+no concrete008/011requiredresource conflict to privateONLYunusedmanagedMCPomission
+AFTERrealconfigure/outputverification, retainlifecyclehooks/owner/empty/tmux/
+history/exit/bounds. SeparateChannelsTHIS/startup/native/busy configcoverage stays;
+no newpublichooks-onlyoption/guesseddisableschema/trust setting/productchange.
+prerequisite-source-review.md/task+review-prerequisite-controls.log record. Exact
+implementation source/image/actualNative pending; no ordinaryPASS/TENpositive
+replays/newgate. ReviewerNative0/oldFAILskept/whole018OPEN/owner-peerpreserved.
+
 CURRENT TASK018 actualattached d6/1bb ONEFAIL0errors-skips independentlyqualified.
 Selection/reports/exits/private-reportexport-rm0/absence+emptyinventory verified.
 Onboard604 followsrequired ownattachedPIDcheck byexactsourcepath; actualclientPID

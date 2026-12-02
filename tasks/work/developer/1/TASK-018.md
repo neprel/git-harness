@@ -1224,3 +1224,16 @@ PID not exported in public failure facts. Private737B exact same Continue menu;
 Enter-attempt flag is not Native choice. Attachment insufficient/no cause/empty/
 Native-Core0 proof. Manager finite next scope, no automatic retry/workaround.
 TEN positives/Agy/cycle preserved. Reviewer Native0/whole018 remains open.
+
+
+### Ordinary prerequisite separation requirements assessment — reviewer/1
+
+No concrete008/011 required-resource conflict found for omitting ONLY the unused
+managed MCP entry in the private ordinary fixture after real configure/output
+verification, retaining lifecycle hooks and owner/empty/tmux/history/exit guards.
+[Assessment/coverage limits](../../../../probes/TASK-018/hosted-2e/prerequisite-source-review.md).
+Channels configuration/THIS/startup/native-delivery/busy stay separately tested;
+no public hooks-only option, native disabled-server schema or trust setting is
+needed. Independent configuration/native-map controls pass; no Native run or
+implementation acceptance. Exact source/image preflight and actual verification
+remain necessary; all TEN positives/old failures preserved. Reviewer Native0.

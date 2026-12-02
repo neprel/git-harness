@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 16 items
+
+tests/unit/test_claude_configuration.py ...........                      [ 68%]
+tests/unit/test_claude_native_gate.py .....                              [100%]
+
+============================== 16 passed in 0.68s ==============================
