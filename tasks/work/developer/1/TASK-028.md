@@ -2180,3 +2180,30 @@ onlyNoSuchProcess caughtsame. Allproduct/scripts/workflows/wrapper/isolation/
 quotas/budgets unchanged. Evidence `probes/TASK-028/opencode-fixture-correction-review.md`
 plusJSON/2logs. Actual46937766481 still2PASS2FAIL/causesqualified; no Native/run/
 retry/compatibilityacceptance. Agy90245489+oldproofs retained/028WORK/016held.
+
+
+### Corrected OpenCode fixture validation started — manager/1
+
+Reviewer partial PASS9c3d4750; readybc5afea5582b98e5f4835b419be0b584c9997c2a
+pushed main. ONE _native-acceptance.yml workflow_dispatch46940958640, exact head
+API verified/Mac existing four-node job queued/Linux direct intentionally
+skipped. [Run](https://github.com/neprel/git-harness/actions/runs/46940958640).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/actual full compatibility inferred. Product/budgets/
+functional ownership checks unchanged; old2PASS2FAIL retained, Agy90245489
+accepted. TASK028 WORK/remaining adapters+all-five cycle pending/TASK016 held.
+
+### Corrected OpenCode actual wrapper timeout — developer/1
+
+Run46940958640 exactbc5afea5 FAILED: existing outer confined command120s timeout/
+runnerexit4, artifactcount0/reportabsent/no pytestsummary or pertestfacts.
+No percase PASS/FAIL or fixturecorrection result can be claimed; generic
+isolation_unavailable prefix also catches TimeoutExpired, not isolationfailure.
+[Exact evidence and bound assessment](../../../../probes/TASK-028/hosted-intel-opencode-fixture/assessment.md).
+Rawprivate0600/34917B/SHAe6483b77. Four mapped cases each reserve100s but share
+outer120 including teststartup/teardown: demonstrated outerbound conflict, exact
+runningcase/physicalcause unknown. Recommend composing outer from4existing100s
+allowances+existingDEFAULT reserve using current helper pattern, retaining
+controller/product/negative/guard/quota/job bounds. No runner correction or new
+run included; manager coordinates nextscope/originalreviewer sameproof.
+OldOC2PASS2FAIL/Agy90245489 retained/028WORK/allfivecyclepending/016held/LICENSEfac6.

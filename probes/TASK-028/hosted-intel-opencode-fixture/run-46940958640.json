@@ -1,0 +1,88 @@
+{
+  "conclusion": "failure",
+  "databaseId": 46940958640,
+  "event": "workflow_dispatch",
+  "headSha": "bc5afea5582b98e5f4835b419be0b584c9997c2a",
+  "jobs": [
+    {
+      "completedAt": "2026-12-02T18:33:50Z",
+      "conclusion": "failure",
+      "databaseId": 143675058742,
+      "name": "macOS OpenCode existing acceptance cases",
+      "startedAt": "2026-12-02T18:30:29Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T18:30:33Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T18:30:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T18:30:33Z",
+          "status": "in_progress"
+        },
+        {
+          "completedAt": "2026-12-02T18:30:52Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T18:30:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "name": "Prepare existing renderer and pinned OpenCode",
+          "number": 4,
+          "startedAt": "2026-12-02T18:30:52Z",
+          "status": "pending"
+        },
+        {
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "name": "Run the four existing OpenCode cases under private macOS confinement",
+          "number": 5,
+          "startedAt": "0001-01-01T00:00:00Z",
+          "status": "pending"
+        },
+        {
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "0001-01-01T00:00:00Z",
+          "status": "pending"
+        },
+        {
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "0001-01-01T00:00:00Z",
+          "status": "pending"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46940958640/job/143675058742"
+    },
+    {
+      "completedAt": "2026-12-02T18:30:25Z",
+      "conclusion": "skipped",
+      "databaseId": 143675100148,
+      "name": "Required native acceptance all five and one shared cycle",
+      "startedAt": "2026-12-02T18:30:29Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46940958640/job/143675100148"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/neprel/git-harness/actions/runs/46940958640",
+  "workflowName": "Required native acceptance"
+}

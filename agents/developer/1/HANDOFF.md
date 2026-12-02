@@ -1,3 +1,18 @@
+# CURRENT TASK028 correctedOC46940958640 OUTER120timeout/artifact0
+
+Exactreviewedbc5afea5 failure: raw genericnative_isolation_unavailable COMMANDtimed
+out120/runnerexit4/reportabsent/uploadnofiles; NOTisolationdenial or4testverdict.
+No pytestsummary/percasefacts retained; capturedchildpartialbufferslostontimeout,
+whichcase/fixturecorrectionoutcomeunknown. APIjobstepconclusionsincomplete though
+runfinalfailure. Safehosted-intel-opencode-fixture/assessment/run/artifact0/provenance/
+summary. Rawprivate0600/34917B/SHAe6483b77. Fourmappedsequentialcases controller100
+EACH vsouter120 demonstratewatchdogconflict; recommend existinghelperpattern4*100+
+DEFAULT15 outeronly, sameoneinitialdeadline/controller100/product/negative/quotas/
+guards/job20. No runnercorrection/newrun/retryincluded. Committhenmanager+original
+reviewerSAMEartifactassessment; managercoordinatesnextsource scope beforeactual.
+OldOC2PASS2FAIL/Agy90245489 retained/028WORK/all5cyclepending/016held/LICENSEfac6.
+No localNative/client/push/dispatch.
+
 # CURRENT TASK028 OpenCode TESTfixture correction ready originalreview
 
 Casesexisting20ms observation value nowactualpid+optionalcontextdirectory; same15s

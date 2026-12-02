@@ -1,0 +1,12 @@
+{
+  "run": 46940958640,
+  "head": "bc5afea5582b98e5f4835b419be0b584c9997c2a",
+  "result": "outer_execution_timeout",
+  "outer_timeout_seconds": 120,
+  "runner_exit": 4,
+  "artifact_count": 0,
+  "per_test_result": "unknown; no retained pytest summary or test report",
+  "generic_isolation_error_prefix_is_not_proof_of_failed_confinement": true,
+  "native_fix_success": "unverified",
+  "native_local_invocations": 0
+}
