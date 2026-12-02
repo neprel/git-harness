@@ -1666,3 +1666,13 @@ no refusals/noforce; public summary notfullreport. Earlierlocal/hostedFAILs kept
 910fcyclecauseUNKNOWN. Three corrected nodes locallypositive acrossbecb/8003,
 notnewhostedgate. No localreplay/push/dispatch/manual fromverdict; managernextgate.
 ReviewerNative0/whole018+finalhosted/manualbuild OPEN/016waits.
+
+### Corrected local evidence accepted; next genuine CI — developer/1
+
+Originalb301b3d8 accepts qualified8003/de5b localcycle PASS after8c preflight.
+Current3444/85.097 independently verified7c; packagedpaths unchanged/prior29
+checks apply. Manager authorizes ONE ordinary canonical push/full genuine CI
+(11 nodes/six containers/one cycle), after actualassessment; no extraackgate.
+Proceed exact reviewed updated source. WAIT CI green before ONE manual build-only
+Release. No local replay/unchanged retry/new workflow/tag/upload/account change.
+Old hosted/local failures and local environment qualification preserved;018OPEN.

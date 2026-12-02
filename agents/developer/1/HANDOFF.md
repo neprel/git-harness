@@ -1,3 +1,14 @@
+# CURRENT local corrected cases ACCEPTED; ONE canonical push NEXT
+
+Originalb301b3d8 accepts qualified8003/de5b cyclePASS, earlierChannels/AgyPASS
+retained. Current3444/85.097 verified7c, all packagedpaths unchanged/prior29checks.
+Manager authorizes ONE normal canonicalpush/genuineCI all11/sixcontainers/one
+cycle at updatedreviewedsource. Remote still910f BEFOREthispush. Record exact
+pushedhead/runIDs next; doNOT repeat ifuncertain/restart—inspect remote+existingruns.
+WAITCIgreen beforeONEmanualRelease buildonly. No localpositive replay/tag/upload/
+account/newworkflow/unchangedretry. AlloldFAILs andlocaluvqualification remain.
+018OPEN/016waits/rootLICENSEfac6/ownerAGENTS/peerfiles preserved.
+
 # CURRENT cycle-only PASS; actual review then next genuineCI decision
 
 Exact8003/de5b/8cpreflight ONEcyclePASS0failure-error-skip/driver-inner0/export-
