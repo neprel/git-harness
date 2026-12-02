@@ -77,3 +77,33 @@ Manager's explicit exception permits committing ONLY this review file and TASK01
 no product, handoff, other files, push/branch/manual/tag/upload/account mutation.
 After this record restore full freeze; whole016 remains open for final main gates
 and new tested artifacts. Earlier failed runs and unknown causes stay preserved.
+
+## Feature examples, registration and Mermaid flow
+
+SOURCE PASS exactd17546fb324a1438bc539cf9bc1f3d8243cca7c7. RootREADME-only
+addition:8 feature command examples parse against the unchanged actual build_parser
+without executing commands; the JSON example passes actual validate_registration.
+DEFAULTS.session_dir/file are .harness/agent.json, and the documented environment
+variables select replacement names. Source resolve_target supports directory
+lookup and explicit JSON files; current/last harness and retained native IDs do
+not prove availability, correctly delegated to check. Adjacent enabled history,
+new-runtime labels and configured-session/source-exit preconditions match the
+registration/history contracts. The registration heading describes the default
+per-directory layout; explicit file selection remains documented.
+
+Mermaid is a conceptual interaction flow: directory registration selects an
+adapter, native delivery targets the existing conversation, tmux follows definite
+non-delivery plus verified safe input, and sync/run exchange portable history.
+It introduces no arbitrary-TUI support, alternate registry or model invocation.
+Existing model-choice/platform/history-loss/fallback qualifications are preserved.
+All13 relative link occurrences resolve. Actual product parsing/schema checks
+used the exact97ff snapshot runtime, byte-identical to current57/main and d175.
+No product command, Native/client/model, watcher/timer/background worker or build
+was executed. Only rootREADME differs from57 product/workflow source; no packaged
+README, runtime, tests, dependency, workflow or version change.
+
+Manager explicitly authorizes only this existing review file and TASK016 metadata
+commit. Existing manager/developer task updates are preserved in that commit as
+requested. Restore full freeze afterward; manager controls remote stable57,
+manual-run identity resolution, any later push and final artifact scope.
+WholeTASK016 remains open; no main/release pass is inferred from source review.

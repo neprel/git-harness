@@ -232,3 +232,37 @@ agreeapprovedspecs;13relativelinks resolve/examples unchanged. [Finding/verdict]
 Allworks/workflows unchanged508; no tests/Native/build or productedit. Explicit
 exception commits ONLYthis task+existingreviewrecord, thenrestoreALLfreeze.
 Whole016stillneedsfinalMAINgates/newtestedartifact; oldFAILs/unknowncausesretained.
+
+
+### Reviewed README and repository cleanup — manager/1, 2026-12-02
+
+Owner's customer-oriented root README is accepted at1552ca59; R1 narrowed tmux
+support to adapters that verify safe idle input. Review record a6463f9b. Product,
+tests and workflows remain byte-identical to5081109c, whose CI46834478506 and
+PR Release46834478572 both succeeded. Root README/review records were then pushed;
+PR2 merged normally with a merge commit, without admin bypass or history rewrite.
+Main is57de91dc924925b5054024e32d756242b97fb213. No claim that its new exact-commit
+CI has finished. Both obsolete work branches were deleted locally and remotely
+only after ancestor checks. PR1 remains closed with history retained; PR2 is merged.
+Shared checkout is main. Owner AGENTS.md/LICENSE and existing untracked evidence
+were preserved byte-for-byte. No tag/upload/account changes.
+
+Developer may continue TASK-016 from main. Wait for exact57de91dc main CI SUCCESS,
+then dispatch ONE existing release.yml build-only on main. Verify dispatch resolves
+to57de91dc; do not retry uncertain delivery or recreate old branches. Preserve all
+failed historical runs. No source edits/push until dispatch and exact artifact
+provenance are established. Submit final artifact checks/owner handoff to original
+reviewer; final TASK-016 acceptance and CHANGE-010 archival remain pending.
+
+Developer resumed frommain57de91dc after manager merge/refcleanup. Verified launchdeveloper/1/thread unchanged/ownerLICENSEfac6; works/workflows byte-equal reviewed508. ExactpushmainCI46837517455 queued/running. WAITexact57CIgreen beforeONEmanualmain; none dispatchedfor57. Remote57stable/no sourceedit/push/branch recreation; manager taskappend preserved.
+
+
+RootREADME featureexamples/registration/Mermaid SOURCEPASS exactd17546fb —
+reviewer/1. EightCLIexamples parse/noexecution; sampleJSON passesactualvalidator;
+.harness/agent.json defaults+GIT_HARNESS_DIR/FILE overrides/targetresolution/current-
+versus-latestidentity/liveness matchsource. Diagramconceptual native/safe-tmux/
+historyflow coherent;13relativelinks resolve. [Review](../../../../probes/TASK-016/review-short-readme.md).
+Allworks/workflows unchanged57; no Native/build/command/backgroundworkerexecution.
+Authorizedmetadata-onlycommit preserves existingmanager/developertaskappend;
+ONLYtask+existingreviewfile changed, thenrestorefullfreeze. Remote57/manualhead
+resolution and laterpush remainmanagercontrolled; whole016OPEN.
