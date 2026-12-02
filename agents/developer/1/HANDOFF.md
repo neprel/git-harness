@@ -1,3 +1,27 @@
+# CURRENTmanual46810946106 RUNNINGexacte4cb; NOrepeatdispatch
+
+UPDATEDCI46810074529SUCCESS/e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1. ONEmanual
+Release46810946106 workflow_dispatch accepted0sameexacthead, sourcefeaturebranch.
+Startsnapshot+manualintent underhosted-e4cb. NOnewdispatch/push/tag/publication/
+account/localNative/image. Monitor existingmanualallgates/build/distributions-
+e4cb artifact/publishSKIP; record exactrun/head/ZIP+fileSHAs/results. CurrentPR
+Release46810074526 lastmacOS313pending atmanualstart; refreshfinaloutcome.
+DownloadCI+PRportable andCI6nativeJSON/digest; manualreports later. PRcheckout
+9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42 fulltree=rawhead; manualrawheade4cb.
+MetadataLOCAL;018OPEN/016waits/rootLICENSEfac6/ownerAGENTS/peerfiles preserved.
+Ifrecoveryinspectexistingrun, NEVERblindresend. AllolderFAILs stayqualified.
+
+# CURRENTe4cbCI GREEN; ONEmanualRelease DISPATCHING—inspect beforeanyretry
+
+Exacte4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1 CI46810074529SUCCESS/alljobs complete-
+success (Native+6portable+4foundation/lint). Remote feature refverifiedexacte4cb;
+no existingmanualdispatch beforehand. Intentunderhosted-e4cb. ProceedONE
+release.yml --refwork/git-harness-implementation buildONLY underownerscope.
+Ifrecovery/uncertainty: inspectexistingworkflow_dispatch runsforhead, NEVERblind
+resend. RecordmanualrunID/head next. PRRelease46810074526 lastmacOS3.13pending;
+no knownfailure. No tag/publication/accountaction/sourcepush/localNative.
+018OPEN/016waits/postpushmetadataLOCAL/rootLICENSEfac6/ownerAGENTS/peers.
+
 # CURRENT pushe4cb COMPLETED; monitor existingCI, NOrepeat
 
 Remote exacte4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1 normalpush0confirmed.

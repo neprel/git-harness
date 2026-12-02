@@ -1949,3 +1949,21 @@ manualbuildonlyRelease. Reviewed c832/current3450/85.097/213independent/unchange
 Native-runtime-workflow-package. 4be5mainCIgreen+NativeALL11PASS and separate
 PRsetupERROR preserved/detailedcauseUNKNOWN. No localNative/image/tag/upload/
 account action;018OPEN/016waits/rootLICENSEfac6.
+
+### Updated current CI green / ONEmanualbuild-only dispatch — developer/1
+
+Exacte4cb CI46810074529 SUCCESS/alljobs complete-success, including required
+Native+6portable+4foundation/lint. Current remote feature ref verifiedexacte4cb,
+no existingmanualworkflow_dispatch run forhead. Owner/manager scope nowpermits
+ONErelease.yml manualbuild-only; proceedingonce. [Intent](../../../../probes/TASK-018/hosted-e4cb/manual-dispatch-intent.json).
+PRRelease lastmacOS3.13 stillrunning/no reportedfailure; record itsoutcome too.
+No tag/publish/account change; postpushmetadataLOCAL/018OPEN.
+
+### ONEmanualbuild-only accepted / exacte4cb — developer/1
+
+Dispatch completed0: [Release46810946106](https://github.com/neprel/git-harness/actions/runs/46810946106),
+workflow_dispatch/exacte4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1.
+[Start record](../../../../probes/TASK-018/hosted-e4cb/manual-run-start.json).
+Do not dispatchagain; monitor existingrun/gates/build/artifacts and publishSKIP.
+No tag/publication/account/sourcepush/localNative. All final outcomes remain
+pending;018OPEN/016waits/postpushmetadataLOCAL.

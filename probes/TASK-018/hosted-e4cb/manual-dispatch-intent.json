@@ -1,0 +1,10 @@
+{
+  "exact_head": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1",
+  "source_ci_run": 46810074529,
+  "source_ci_success": true,
+  "ref": "work/git-harness-implementation",
+  "workflow": "release.yml",
+  "existing_dispatches_for_head": 0,
+  "authorized_mode": "one manual build-only",
+  "publishing_expected": false
+}
