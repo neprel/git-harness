@@ -1,3 +1,10 @@
+# CURRENT final reader image e2d1fd05; no Native yet
+
+Probe role-label correction matches known GUARD -c hook import. COPY-only final
+e2d1fd05c7c88daccf7dc5676c37dea3b9f1067fc149f3e05106ebbffa77680e
+repassed PythonPTY/4probe/bootstrap/ONEcollect/finallyAST/391works111runtimepins.
+Original preflight pending.5356 never Native-run, all TEN positives excluded.
+
 # CURRENT TASK018 ordinary reader ordering SOURCE-ONLY preflight
 
 Actual minimaldefaultdecline6ea/image9a42 ONEFAILdf77/review45486b97, ONEEnter

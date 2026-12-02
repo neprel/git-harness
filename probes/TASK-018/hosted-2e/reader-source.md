@@ -57,3 +57,13 @@ check_reader_setup}.py. Native0 so far. Original independent source/image
 preflight precedes run_reader.py ONE ordinary node/ONE private container360.
 All TEN positives/Antigravity/global cycle are excluded. No full-suite repeat or
 new portable/hosted/whole-task PASS is claimed; TASK018 stays open and016 waits.
+
+## Final exact role predicate correction
+
+Managed hook argv contains the pinned GUARD -c import string rather than a
+standalone module argument. Match the exact known hooks import substring, as
+for the launch helper, so metadata is labeled hook rather than other-owned.
+No PID/FD bindings, counts or Native actions change. Final COPY-only image
+e2d1fd05c7c88daccf7dc5676c37dea3b9f1067fc149f3e05106ebbffa77680e
+repassed actual Python PTY, bootstrap/ONEcollection/finallyAST,391works/111runtime/
+pins verification. Prior5356 was never Native-executed. Native0/preflight pending.

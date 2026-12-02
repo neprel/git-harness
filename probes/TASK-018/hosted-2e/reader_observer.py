@@ -55,7 +55,7 @@ def snapshot(scenario):
                 role = "core"
             elif any("from git_harness.harnesses.claude.launch import main" in arg for arg in args):
                 role = "supervisor"
-            elif "git_harness.harnesses.claude.hooks" in args:
+            elif any("from git_harness.harnesses.claude.hooks import main" in arg for arg in args):
                 role = "hook"
             elif Path(process.exe()).name == "claude":
                 role = "native-executable"
