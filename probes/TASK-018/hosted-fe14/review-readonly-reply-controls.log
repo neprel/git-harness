@@ -1,0 +1,20 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-readonly-cacfe65c/works
+      Built git-harness @ file:///private/tmp/task018-review-readonly-cacfe65c/works
+Installed 15 packages in 32ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-readonly-cacfe65c/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 156 items
+
+tests/unit/test_antigravity_acceptance_protocol.py ..................... [ 13%]
+.........................                                                [ 29%]
+tests/unit/test_antigravity_native.py .................................. [ 51%]
+.................                                                        [ 62%]
+tests/unit/test_antigravity_checkpoint.py .............................  [ 80%]
+tests/unit/test_native_isolation.py ..............................       [100%]
+
+============================= 156 passed in 5.39s ==============================
