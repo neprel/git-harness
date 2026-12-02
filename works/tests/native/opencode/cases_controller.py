@@ -147,7 +147,9 @@ def launch_case(label, cwd, argument, selected, names):
             else []
         )
 
-    native = wait_for(lambda: next((row for row in rows() if "pid" in row), None))
+    native = wait_for(
+        lambda: next((row for row in rows() if "pid" in row and "directory" in row), None)
+    )
     record["native_pid"] = native["pid"]
     record["launcher_pid"] = pid
     assert native["directory"] == str(cwd) and psutil.Process(native["pid"]).ppid() == pid

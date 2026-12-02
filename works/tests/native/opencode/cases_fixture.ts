@@ -17,7 +17,7 @@ export default Plugin.define({
       const route = context.ui.router.current()
       const sid = route.type === "session" ? route.sessionID : undefined
       const info = sid ? context.data.session.get(sid) : undefined
-      const value = { route: { type: route.type, sessionID: sid }, info: info ? { id: info.id, parentID: info.parentID } : null }
+      const value = { pid: process.pid, directory: context.location?.directory, route: { type: route.type, sessionID: sid }, info: info ? { id: info.id, parentID: info.parentID } : null }
       const encoded = JSON.stringify(value)
       if (previous !== encoded) { previous = encoded; record(value) }
     }, 20)

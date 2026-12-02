@@ -442,3 +442,100 @@ def test_failure_report_file_limit_includes_newline_and_keeps_filters(tmp_path):
     with pytest.raises(AssertionError):
         native_isolation.record_failure(folder, near + "c", empty)
     assert path.stat().st_size == native_isolation.FAILURE_REPORT_LIMIT
+
+
+@pytest.mark.parametrize("state", ["owned", "vanished", "owned-denied"])
+def test_opencode_cold_observer_filters_foreign_uid_but_keeps_owned_errors(state):
+    import ast
+    from pathlib import Path
+
+    import psutil
+
+    source = Path(__file__).parents[1] / "native/opencode/cold_controller.py"
+    function = next(
+        node
+        for node in ast.walk(ast.parse(source.read_text()))
+        if isinstance(node, ast.FunctionDef) and node.name == "native_processes"
+    )
+    inspected = []
+
+    def foreign_exe():
+        pytest.fail("foreign UID process executable must not be inspected")
+
+    def owned_exe():
+        inspected.append(42)
+        if state == "owned-denied":
+            raise psutil.AccessDenied(42)
+        if state == "vanished":
+            raise psutil.NoSuchProcess(42)
+        return "/private/fixture/bin/opencode"
+
+    def process(pid, uid, exe):
+        return SimpleNamespace(
+            pid=pid,
+            uids=lambda: SimpleNamespace(real=uid),
+            is_running=lambda: True,
+            status=lambda: psutil.STATUS_RUNNING,
+            exe=exe,
+        )
+
+    candidates = [process(3, 0, foreign_exe), process(42, 1000, owned_exe)]
+    namespace = {
+        "os": SimpleNamespace(getpid=lambda: 1, getuid=lambda: 1000),
+        "psutil": SimpleNamespace(
+            process_iter=lambda: iter(candidates),
+            STATUS_ZOMBIE=psutil.STATUS_ZOMBIE,
+            NoSuchProcess=psutil.NoSuchProcess,
+        ),
+        "Path": Path,
+    }
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), namespace)
+    if state == "owned-denied":
+        with pytest.raises(psutil.AccessDenied):
+            namespace["native_processes"]()
+    else:
+        assert namespace["native_processes"]() == ([42] if state == "owned" else [])
+    assert inspected == [42]
+
+
+def test_opencode_launch_waits_for_native_directory_then_preserves_exact_parent_assertion():
+    import ast
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "native/opencode/cases_controller.py"
+    function = next(
+        node
+        for node in ast.parse(source.read_text()).body
+        if isinstance(node, ast.FunctionDef) and node.name == "launch_case"
+    )
+    assignment = next(
+        node
+        for node in function.body
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "native" for target in node.targets)
+    )
+    # Execute the actual readiness lambda, without launching the controller/client.
+    rows = [{"pid": 42}]
+    namespace = {"rows": lambda: rows}
+    ready = eval(compile(ast.Expression(assignment.value.args[0]), str(source), "eval"), namespace)
+    assert ready() is None
+    rows.append({"pid": 42, "directory": "/private/fixture"})
+    assert ready() is rows[1]
+    check = next(
+        node
+        for node in function.body
+        if isinstance(node, ast.Assert) and node.lineno > assignment.lineno
+    )
+    parents = []
+    namespace.update(
+        native=rows[1],
+        cwd=Path("/private/fixture"),
+        pid=41,
+        psutil=SimpleNamespace(
+            Process=lambda pid: (parents.append(pid), SimpleNamespace(ppid=lambda: 41))[1]
+        ),
+    )
+    expression = compile(ast.Expression(check.test), str(source), "eval")
+    assert eval(expression, namespace) and parents == [42]
+    rows[1]["directory"] = "/private/wrong"
+    assert not eval(expression, namespace) and parents == [42]

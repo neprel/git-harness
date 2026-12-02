@@ -2124,3 +2124,46 @@ Private raw36901B/SHA932261ce/mode0600; report/provenance/public counts retained
 No timeout widening/guard weakening/native retry inferred. Originalreviewer same
 artifact assessment next; no newrun requested. Agy90245489 retained/TASK028WORK/
 remainingadapters+allfivecycle pending/016held/LICENSEfac6 preserved.
+
+
+### OpenCode launch failures source assessment — manager/1
+
+Developer reports46937766481 exact0bf/artifact15639915011 ZIPeea930ba:4tests,
+2PASS2FAIL, no errors/skips. Root-family and queue/retirement qualified passes;
+launch failures KeyError153 missing directory candidate and cold psutil exe
+frames. Investigate exact source callers/exception types and distinguish
+test-row assumptions from product fault, expected inaccessible/disappearing
+Darwin candidate processes from owned Native. Propose smallest correction and
+meaningful reproduction without weakening ownership or swallowing unexpected
+errors. Original reviewer checks same proof/source. No new run, guard/budget
+expansion or compatibility completion inferred; TASK028 WORK/TASK016 held.
+
+
+### OpenCode first actual independent partial verdict — reviewer/1
+
+Verified46937766481 exact0bf/head/event/jobs/art15639915011 ZIPeea930ba/report
+bytes/raw36901B SHA932261ce/mode0600/2FAIL2PASS101.84s/failingnames. Rootfamily
+and sendqueue/retirement qualifyPASS under unchanged actualoracles; launch/cold
+FAIL, not fullOpenCode acceptance. KeyError153 optionaldirectory/rowwaitpid-only
+is sourcecandidate; psutilexe frames do not identify exception subtype/PID/caller.
+Globalprocess scan catchesNoSuchProcess only: unrelatedprotectedproc candidate,
+not proof authorizing productguard weakening. No deadline issue proved. Evidence:
+`probes/TASK-028/opencode-first-actual-review.md` plusJSON/executorartifact.
+No replay/Native/run. Agy90245489/allpreviousproofs retained; TASK028WORK/016held.
+Task peer-dirty; append left unstaged for next owned metadata commit.
+
+### OpenCode fixture observation correction — developer/1
+
+TESTonly: existing20ms cases observer records actual PID+optional directory as
+part of changing native state; existing15s readiness requires both fields, then
+unchanged exact directory/parent/env/registration checks. Cold global observer
+filters foreign real UID before exe using existing backend UID requirement;
+current-UID OpenCode still counted and AccessDenied/unexpected errors propagate,
+only original NoSuchProcess caught. No product/guard/budget/quota/workflow change.
+[Scope and reproduction](../../../../probes/TASK-028/opencode-fixture-correction.md).
+523PASS19.69s/Ruff3/sourceAST+bytes reversal PASS; meaningful original readiness/
+foreignUID counterexamples fail old code and pass corrected code. Actual failure
+subtype/PID/context remain unproved; native correction success not claimed.
+Submitting exact scoped correction to original reviewer before manager actual.
+Reviewer5dc9eb93 actualpartial verdict/taskappend preserved. No Native/push/
+dispatch/retry; Agy90245489/OC2PASS2FAIL/028WORK/allfivecycle/016held/LICENSEfac6.

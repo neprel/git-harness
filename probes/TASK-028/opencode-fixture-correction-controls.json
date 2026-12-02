@@ -1,0 +1,13 @@
+{
+  "result": "passed",
+  "base": "0bf87806",
+  "cases_controller_ast_restored": true,
+  "cold_controller_ast_restored": true,
+  "fixture_bytes_restored": true,
+  "all_product_scripts_workflows_unchanged": true,
+  "original_regressions": {
+    "initial_pid_without_directory": "fails_original_source_passes_corrected_source",
+    "foreign_uid_exe_access": "fails_original_source_passes_corrected_source"
+  },
+  "native_invocations": 0
+}

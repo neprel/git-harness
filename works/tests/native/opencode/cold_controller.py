@@ -253,6 +253,7 @@ try:
             try:
                 if (
                     process.pid != os.getpid()
+                    and process.uids().real == os.getuid()
                     and process.is_running()
                     and process.status() != psutil.STATUS_ZOMBIE
                     and Path(process.exe()).name == "opencode"

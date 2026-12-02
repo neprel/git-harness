@@ -1,3 +1,17 @@
+# CURRENT TASK028 OpenCode TESTfixture correction ready originalreview
+
+Casesexisting20ms observation value nowactualpid+optionalcontextdirectory; same15s
+waitrequiresbothkeys thenEXACTdirectory+parent/env/registration assertionsunchanged.
+No actualdirectoryneverarrives=>boundedfail/wrongdirectory=>sameassertfail/no cwd
+substitution. Coldscan ONLYforeignrealUIDfilterbeforeexe, existingbackendUIDfact;
+currentUIDNativecounted/AccessDeniedunexpectedpropagate/onlyNoSuchProcesscaughtsame.
+523PASS19.69s/Ruff3/sourcewholeAST+fixturebytesreversal/product+scripts+workflows
+UNCHANGED/original2counterexamplesFAILoldPASScorrected controlsPASS. Actual469377
+causesunproved/nextNativePASSnotclaimed/noNative/run/push/dispatch/retry. Note
+probes/TASK028/opencode-fixture-correction.md+controls/repro/logs. Scopedcommit+return
+originalreviewer beforemanageractual. Preserve5dc9eb93 actualpartialtaskappend in
+metadata. Agy90245489/OC2PASS2FAIL/028WORK/all5cyclepending/016held/LICENSEfac6.
+
 # CURRENT TASK028 OpenCode46937766481 actual2PASS2FAIL awaitingartifactreview
 
 Exactreviewed0bf87806/art15639915011 ZIPeea930ba verified/nativeDarwin24.6Intel/
