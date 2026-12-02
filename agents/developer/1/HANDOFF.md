@@ -1,3 +1,23 @@
+# CURRENT scalar diagnostic source/image preflight pending, Native0
+
+Minimal Channels fixedstagechannel_wait +integerwaitcallerline/existingMain-
+rejectcounts AFTERcontroller. No predicates/inputs/probes/budgets changed.
+PASSIVEAgy knownroute/guardINTenum/mainauxallowedlimit/bytes/auxMATCHbool in
+Handler.reject, allvalidators/responses5Main2Aux unchanged; existingtimer8s
+--log-file private/nonverbose, bounded64KiB complete tick/send counts only. No
+AgyNative now.238Pythoncontrols13.25/Ruff299PASS, observationbound1520<2048.
+Source doc channels-facts-source.md detailsenum/qualifications. Image8dbec28f7255
+47f9d1c42b44440a062e953a8d73a6f41eecd188be185a35f3ff source-onlyf49/111runtime/
+wheel237d/pins; exactsourceinspection next. Originalcombinedsource/image review
+before run_channels_facts.py ONEtest_channels_existing_tui/ONEcontainer360;
+TENmanualpositives/Agy/cycle excluded/no Native/retry/push/dispatch/cancel.
+ExistingprivateUIlast-frame.txt export<=8KiB/private0700dir0600file/no newcapture
+call, publichash/sizeonly. AllEFDFoutcomes/proof inhosted-efdf/final-matrix.json:
+CI9/2,manual10/1 ONLYChannels, PRReleaseSUCCESS,18portable+12foundationPASS/no
+capacitycancels, buildpublishSKIP/no dist. RemotefrozenEFDF; metadataLOCAL after
+push.018OPEN/016waits/finalgenuineCI/manualbuildallgates stillrequired. Preserve
+ownerLICENSE/AGENTS/peerfiles/native messaging/commit--onlyownpaths.
+
 # CURRENT EFDF allhostedfinished; ONLYONEChannels diagnostic next afterpreflight
 
 CI46791119323 FAILURE Native9PASS2FAIL(Channelsgenericwait358/Agyrefused472),

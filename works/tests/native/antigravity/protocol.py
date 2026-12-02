@@ -173,6 +173,26 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def reject(self, reason):
+        path = urlsplit(self.path).path
+        route = {
+            PREFIX + ":generateContent": 1,
+            PREFIX + ":streamGenerateContent": 1,
+            AUX: 2,
+            "/v1beta/models": 3,
+        }.get(path, 4)
+        self.server.last_refusal = {
+            "route": route,
+            "guard": getattr(self, "refusal_guard", 0),
+            "bytes": getattr(self, "request_bytes", None),
+            "main": self.server.main,
+            "aux": self.server.aux,
+            "allowed": self.server.allowed,
+            "limit": self.server.main_limit,
+            "aux_length_match": (
+                self.request_bytes == 847 if route == 2 and hasattr(self, "request_bytes") else None
+            ),
+            "aux_hash_match": getattr(self, "aux_hash_match", None) if route == 2 else None,
+        }
         if len(self.server.rejected) < 16:
             self.server.rejected.append(
                 {"method": self.command, "path": urlsplit(self.path).path, "reason": reason}
@@ -187,6 +207,7 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def do_GET(self):
+        self.refusal_guard = 8  # Existing discovery/authority check.
         if not self.authority() or self.path != "/v1beta/models" or self.server.discovery:
             return self.reject("unknown discovery")
         self.server.discovery += 1
@@ -204,18 +225,23 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def do_POST(self):
+        self.refusal_guard = 7  # Existing authority check.
         if not self.authority():
             return self.reject("unknown authority")
         main_turn = None
         try:
+            self.refusal_guard = 1  # Existing bounded complete-body checks.
             length = int(self.headers.get("Content-Length", "0"))
+            self.request_bytes = length if 0 <= length <= 1024**2 else None
             if not 0 < length <= 1024**2:
                 raise ValueError
             raw = self.rfile.read(length)
             if len(raw) != length:
                 raise ValueError
             sha = hashlib.sha256(raw).hexdigest()
+            self.aux_hash_match = sha == AUX_SHA
             if self.path == AUX + "?alt=sse":
+                self.refusal_guard = 2  # Existing auxiliary shape/hash/budget check.
                 if length != 847 or sha != AUX_SHA or self.server.aux >= 2:
                     raise ValueError
                 self.server.aux += 1
@@ -226,12 +252,15 @@ class Handler(BaseHTTPRequestHandler):
             ):
                 with self.server.budget:
                     turn = self.server.main
+                    self.refusal_guard = 3  # Existing main request limit.
                     if turn >= self.server.main_limit:
                         raise ValueError
                     validator = validate_checkpoint if self.server.checkpoint_only else validate
+                    self.refusal_guard = 4  # Existing context/schema validation.
                     facts = validator(
                         json.loads(raw), turn, self.server.sender, self.server.timer_started
                     )
+                    self.refusal_guard = 5  # Existing controller admission step.
                     if self.server.allowed != turn:
                         raise ValueError
                     self.server.main += 1
@@ -249,6 +278,7 @@ class Handler(BaseHTTPRequestHandler):
                 )
                 reply = candidate(replies[turn])
             else:
+                self.refusal_guard = 6  # Existing route refusal.
                 raise ValueError
         except (ValueError, TypeError, KeyError, UnicodeError, RecursionError):
             return self.reject("route, context or response budget refused")
@@ -282,6 +312,7 @@ def fixture(sender, *, checkpoint_only=False, delivery_only=False):
     server.sender, server.main, server.discovery, server.aux = sender, 0, 0, 0
     server.allowed, server.timer_started = 0, float("inf")
     server.requests, server.rejected = [], []
+    server.last_refusal = {}
     server.refused, server.first_blocked = threading.Event(), threading.Event()
     server.release_first = threading.Event()
     thread = threading.Thread(target=server.serve_forever, daemon=True)

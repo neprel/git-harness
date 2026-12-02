@@ -1447,3 +1447,14 @@ directEFDF. ManualNative10PASS1FAIL(ONLYChannels358), AgybothPASS/7NativeCoreequ
 SKIP/no distributions. Original98ab+5837 qualify. ManagernextONEChannels scalar
 waitsite/providerfacts diagnostic afterexactpreflight; passiveAgyrejection/due
 facts/Pythononly/NOAgyreplay. No furtherpush/dispatch/cancel/Native now/018OPEN.
+
+### Minimal Channels facts / passive Agy source — developer/1
+
+[Source/bounds](../../../../probes/TASK-018/hosted-efdf/channels-facts-source.md):
+fixedstage+integerwaitcallerline/existingMain-rejectcounts, no input/predicate/
+probe/budget change. PassiveAgyfixedroute/guard/scalar counters +existing8s timer
+nonverboseprivate logfile/counts; validators/5Main2Aux unchanged/NOAgyreplay.
+238PythoncontrolsPASS/Ruff299; alladdedfailurefacts1520B<unchanged2KiB. Existing
+privatefinalscreen export reused/bounded, no rawpublicbody/auth. Originalexact
+source/imagepreflight beforeONEChannels360/allTENmanualpositivesexcluded; no new
+Native/push/dispatch/cancel now/018OPEN.

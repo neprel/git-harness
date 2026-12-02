@@ -28,6 +28,21 @@ REGISTRY_QUERY = urlencode(
 )
 
 
+def test_wait_failure_reports_predicate_call_site_without_native(tmp_path):
+    case = controller.Scenario(tmp_path, "never-executed")
+    case.view = SimpleNamespace(pump=lambda: None, status=None)
+
+    def caller():
+        return case.wait(lambda: False, 0)
+
+    with pytest.raises(TimeoutError):
+        caller()
+    assert case.report["stage"] == "channel_wait"
+    assert (
+        case.report["failure_observation"]["wait_call_line"] == caller.__code__.co_firstlineno + 1
+    )
+
+
 TOOL_PATHS = tuple(str(Path(tool).parent) for name in ("openssl",) if (tool := shutil.which(name)))
 
 

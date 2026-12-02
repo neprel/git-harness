@@ -346,6 +346,10 @@ class Scenario:
         return value
 
     def wait(self, predicate, seconds):
+        self.report["stage"] = "channel_wait"
+        self.report.setdefault("failure_observation", {})["wait_call_line"] = sys._getframe(
+            1
+        ).f_lineno
         until = time.monotonic() + self.remaining(seconds)
         while time.monotonic() < until:
             self.remaining()

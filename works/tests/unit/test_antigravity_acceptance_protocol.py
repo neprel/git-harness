@@ -74,6 +74,51 @@ def test_delivery_prefix_allows_exact_five_turns_and_refuses_a_receiver_turn():
         assert refusal.value.code == 400 and server.main == 5
         refusal.value.close()
         assert server.refused.is_set() and len(server.requests) == 5
+        assert server.last_refusal["route"] == 1 and server.last_refusal["guard"] == 3
+        assert server.last_refusal["main"] == server.last_refusal["limit"] == 5
+
+
+@pytest.mark.parametrize("data", [b"{}", b"x" * 847])
+def test_refused_aux_reports_only_fixed_structural_facts(data):
+    with p.fixture(SENDER, delivery_only=True) as server:
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{server.server_port}" + p.AUX + "?alt=sse",
+            data=data,
+            headers={"x-goog-api-key": p.KEY},
+        )
+        with pytest.raises(urllib.error.HTTPError) as refusal:
+            urllib.request.urlopen(request, timeout=2)
+        assert refusal.value.code == 400
+        refusal.value.close()
+        facts = server.last_refusal
+        assert facts["route"] == facts["guard"] == 2
+        assert facts["bytes"] == len(data) and facts["aux_length_match"] == (len(data) == 847)
+        assert facts["aux_hash_match"] is False
+        assert facts["main"] == facts["aux"] == 0
+        assert all(type(value) in (int, bool) or value is None for value in facts.values())
+
+
+def test_timer_log_observation_is_bounded_and_ignores_payloads(tmp_path):
+    from tests.native.antigravity.controller import timer_log_facts
+
+    path = tmp_path / "timer.log"
+    assert timer_log_facts(path)["timer_due_count"] is None
+    path.write_text(
+        "private payload\ntick: 1 pending notification\nsend: accepted via native\n"
+        "send: deferred via native\nsend: accepted via"
+    )
+    facts = timer_log_facts(path)
+    assert facts == {
+        "timer_log_seen": True,
+        "timer_due_count": 1,
+        "timer_send_count": 2,
+        "timer_accepted_count": 1,
+    }
+    assert "private" not in json.dumps(facts)
+    path.write_text("x" * 65537)
+    assert timer_log_facts(path)["timer_due_count"] is None
+    path.write_text("界" * 30000)
+    assert timer_log_facts(path)["timer_due_count"] is None
 
 
 def body(turn):

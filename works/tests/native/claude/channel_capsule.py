@@ -212,6 +212,10 @@ def exercise(request, monkeypatch, output, root):
                 output.joinpath("controller.stderr").write_bytes(result.stderr)
                 report["controller_exit"] = result.returncode
                 state = json.loads(output.joinpath("controller.json").read_text())
+                state.setdefault("failure_observation", {}).update(
+                    channel_main_after_controller=server.counts["main"],
+                    channel_rejects_after_controller=len(server.rejections),
+                )
                 report["controller"] = state
                 assert result.returncode == 0, "current Channels controller failed"
                 assert state["result"] == "observation-complete" and state["native_exit"] == 0

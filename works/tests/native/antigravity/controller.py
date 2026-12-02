@@ -63,6 +63,29 @@ from tests.support.history_harness import HistoryHarness  # noqa: E402
 DIAGNOSTIC_MANAGED_WRAPPER = False
 
 
+def timer_log_facts(path):
+    facts = dict(
+        timer_log_seen=False, timer_due_count=None, timer_send_count=None, timer_accepted_count=None
+    )
+    if not path.is_file():
+        return facts
+    facts["timer_log_seen"] = True
+    with path.open("rb") as stream:
+        raw = stream.read(65537)
+    if len(raw) > 65536:
+        return facts
+    text = raw.decode("utf-8", errors="replace")
+    lines = [
+        line.removesuffix("\n") for line in text.splitlines(keepends=True) if line.endswith("\n")
+    ]
+    facts.update(
+        timer_due_count=sum(line == "tick: 1 pending notification" for line in lines),
+        timer_send_count=sum(line.startswith("send: ") for line in lines),
+        timer_accepted_count=sum(line.startswith("send: accepted via ") for line in lines),
+    )
+    return facts
+
+
 class Actor:
     def __init__(self, root, binary, environment, cwd, sid=None):
         self.root, self.cwd, self.environment = root, cwd, environment
@@ -617,6 +640,8 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                             wire.TIMER,
                             "--every",
                             "8s",
+                            "--log-file",
+                            str(root / "timer.log"),
                             "--background",
                             "--target",
                             str(target.path),
@@ -784,6 +809,11 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     "deadline_exhausted": time.monotonic() >= deadline,
                     "native_exited": actor.view.status is not None,
                 }
+                observed["provider_refused_count"] = len(provider.rejected)
+                observed.update(
+                    {"refusal_" + key: value for key, value in provider.last_refusal.items()}
+                )
+                observed.update(timer_log_facts(root / "timer.log"))
                 last_probe = locals().get("state")
                 available = getattr(last_probe, "available", None)
                 phase = getattr(getattr(last_probe, "status", None), "value", None)
