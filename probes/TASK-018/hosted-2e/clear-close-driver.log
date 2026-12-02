@@ -1,0 +1,32 @@
+[
+  {
+    "client": "claude",
+    "selected_nodes": [
+      "tests/native/test_claude.py::test_owned_core_ordinary"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 0,
+    "inner_exit": 0,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:c70facd163802f146a8a5bbb8e3350dc75dcbf74d9d76407db0ac5752278411f",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "claude",
+      "exit": 0,
+      "selected_nodes": [
+        "tests/native/test_claude.py::test_owned_core_ordinary"
+      ],
+      "failure_facts": [],
+      "observations": []
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": false
+  }
+]

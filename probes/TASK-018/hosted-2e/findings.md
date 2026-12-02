@@ -327,3 +327,22 @@ actualcleanupflags notexported, so cause remains source-backed inference until
 Python lifecycle regression/originalassessment. FixONLYthismissingcallsite, not
 Nativekeys/runtime/probe/requirements. ONEcorrectedcase onlyafter exactsource/
 imagepreflight; allTENpositives excluded/allpreviousFAILs preserved.
+
+## Actual clear-close734ffcd0/c70f ordinary PASS
+
+ONEPASS/0fail-error-skip; driver/inner0/reportexport0/rm0/actualabsenceTRUE.
+Current maintained ordinary assertions all execute: fresh owned Core/actualtrust/
+owner/empty/tmux delivery/unsent andbusy refusal/oneMain+oneTitle/history sync/
+normalfreshCore0/originaltimerstop/captured-home coldresume/context/prefix/clear
+SID refusal/normalresumedCore0/originalreceipt/history preservation/knownremaining[]
+andnoforcedcleanup. Sharednormalclient close runs bothfresh andfinalclear paths.
+No rawscreen copy needed onPASS. Publicfullconfiguration/Channels separateproof
+remains; privateordinary hooks-only scope explicit. AllTENotherpositives/Agy/
+globalcycle excluded, no retry. Priorhook/attached/reader/menuFAILs stayfailed;
+thisdoesnot establishcause ofoldMCPinput problem or reclassifyoldruns.
+
+ElevenDISTINCTrequirednodes nowhave qualified localpositive evidence across
+recordedcheckpoints, not onecurrenthostedrun/simultaneousmatrix/fullTASK018PASS.
+Originalactualassessment requested. Finalgenuinehosted/defaultMac/manualbuildonly
+required; managercoordinatescanonicalpush/finalgates. No push/tag/publish/account
+action or newNative loop. Currentportable source verification proceeds separately.

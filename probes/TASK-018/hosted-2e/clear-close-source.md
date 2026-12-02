@@ -79,3 +79,12 @@ container360, excluding all TEN positives/Antigravity/global cycle. No automatic
 unchanged retry or retroactive PASS. Actual ordinary/hosted/default-Mac/manual
 build-only and whole018 remain open;016 waits. Reviewer Native/model/client:0.
 Owner/peer changes and all original failures remain preserved.
+
+## Actual correctedONEcase — developer/1
+
+clear-close-results/claude.json:ONEPASS0fail-error-skip, driver-inner0/reportexport-
+rm0/absenceTRUE. Allmaintainedordinary sourceassertions execute including both
+normalCore0/receipt/timer/history/refusal/knownremaining[]/noforce andbothnormal
+clientteardowns. TENpositives excluded. No oldFAILreclassification/oldMCPcause
+claim;11distinctqualifiedlocalpositives acrosscheckpoints, notcurrenthostedgate.
+Originalactualassessment pending;018/finalhosted remainOPEN.

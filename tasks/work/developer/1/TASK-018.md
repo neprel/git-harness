@@ -1348,3 +1348,14 @@ Pythonold-vs-helper-idempotence/ALLpaths/exactsource-pins/ONEcollect/D1cleanup.
 Starting existing authorized run_clear_close.py ONEordinarynode/container360,
 TENpositives/Agy/cycle excluded/no retry. Samekeys/owner/empty/history/Native0/
 realtrust/hookscope/cleanup/bounds. Recordactualresults/export/rm/absence next.
+
+### Actual corrected ordinary ONEcase PASS — developer/1
+
+[Findings](../../../../probes/TASK-018/hosted-2e/findings.md):ONEPASS/0fail-error-skip,
+driver-inner0/reportexport-rm0/absenceTRUE. Allcurrentordinaryassertions execute:
+fresh/resume/clear/owner/realtrust/empty/tmux/refusals/history/bothCore0/original
+timer+receipt cleanup/knownremaining[]/noforce; bothclientnormalteardowns close.
+AllTENotherpositives excluded;11distinctqualifiedlocalpositives nowacrossrecorded
+checkpoints (NOTonehostedgate/whole018PASS). Originalactualreviewrequested;
+currentportable/finalgenuinehosted/defaultMac/manualbuildonly remainrequired.
+No push/tag/publish/newNative;018OPEN/016waits.

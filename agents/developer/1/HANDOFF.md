@@ -1,3 +1,16 @@
+# CURRENT actual clear-close734/c70 ONEordinaryPASS; no Native running
+
+clear-close-results/claude:1PASS0fail-error-skip/driver-inner0/reportexport-rm0/
+absenceTRUE. ALLmaintainedordinary sourceassertions execute: fresh/resume/clear,
+realtrust/owner/empty/tmux/unsent+busyrefusal/history,bothCore0/originaltimer+receipt
+cleanup/knownremaining[]/noforce; bothnormalclientteardowns. No privatecopyneeded.
+TENotherpositives/Agy/cycle excluded;11DISTINCTqualifiedlocalpositives across
+recordedcheckpoints, NOTcurrenthostedgate/whole018PASS. AlloldFAILs remain; no
+oldMCPinputcause claim. Originalactualassessment requested. Nextcurrentportable
+checks thenmanagercoordinatescanonicalpush/finalactualhosted/defaultMac/manual
+buildonly; no push/newNative untilcoordination.018OPEN/016waits. Preserveowner
+LICENSE/AGENTS/peers/native messaging/commit--onlyownpaths/no newagents/threads.
+
 # CURRENT corrected clear-close ONEordinarycase starting afterca9a6f69
 
 734ffcd0/c70facd1 SOURCE/IMAGEPASS independent124/Pythonold-vs-helper repeat/
