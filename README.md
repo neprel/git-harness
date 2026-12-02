@@ -35,8 +35,9 @@ Antigravity replies displayed but not saved by the native client.
 Portable CLI tests cover Linux/macOS with Python 3.11–3.13; native macOS and
 Windows support are not advertised.
 
-**Other harnesses** need an adapter. The shared tmux fallback currently works
-through the five supported adapters; arbitrary TUIs are not supported.
+**Tmux fallback** requires an adapter to verify safe, idle terminal input after
+definite native non-delivery. It does not add support for other harnesses;
+those need their own adapter.
 
 ## Working with agents
 
