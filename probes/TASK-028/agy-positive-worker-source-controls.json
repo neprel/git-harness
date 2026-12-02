@@ -1,0 +1,9 @@
+{
+  "exact_two_positive_argument_substitutions_only": true,
+  "watcher_actual_positive_arguments_use_public_default": true,
+  "watcher_explicit_short_timeout_still_preserved": true,
+  "timer_actual_positive_arguments_use_public_default": true,
+  "timer_explicit_short_timeout_still_preserved": true,
+  "product_config_hooks_defaults_negative_tests_workflows_and_other_fixtures_unchanged": true,
+  "native_invocations": 0
+}

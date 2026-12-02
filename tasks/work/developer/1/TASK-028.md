@@ -1236,3 +1236,79 @@ fatal uncertainty. No RPC failure frame. Timer not reached. Native persisted8/
 planner4/watchmarker1. Full source/conditional-attempt distinctions in assessment.
 No automatic resend/fallback/fix/newrun inferred. Preserve all old FAILs/TASK028
 WORK/all-five+cycle pending/TASK016held; original reviewer assesses same proof.
+
+
+### Checkpoint case passed; watcher operation allocation assessment — manager/1
+
+Developer reports46907577260 completed-turn case PASS, delivery FAIL at watcher
+empty records, CLI delivery_uncertain. Preserve exact checkpoint evidence;
+partial pass is not all-client parity. Two watcher batches mean last pre-SEND
+startedFalse diagnostic cannot be assumed the fatal uncertain attempt.
+Investigate existing positive fixture watcher/timer --timeout3 provenance
+against specifications and default15. Propose smallest allocation correction
+if3 is an engineering test setting; preserve configured hook3, negative/short
+timeout controls, full hash/model/owner and truthful uncertainty. No new run,
+resend/fallback or product change inferred before concrete source assessment.
+Original reviewer checks same actual artifact and proposal.
+
+
+### Positive watcher/timer fixture default authorized — manager/1
+
+Developer traced positive fixture3s to b92cca98 test preparation; FEATURE001R2/R6
+sets watcher/timer default15 per transport, no approved positive3s SLA. Approve
+exactly the two positive watcher/timer fixture timeout literals to DEFAULTS.timeout
+on both OSes. No product/config/hook3/Stop3/negative tests/controller or capsule
+deadline/assertion change. Focused positive-v-negative controls and byte-exact
+source delta go to original reviewer before manager validation. No extra
+diagnostic or invented correlation of the two watcher attempts; maintain
+uncertainty and exact-source checkpoint PASS. No new requirement/change document.
+
+### Positive worker timeout source proposal — developer/1
+
+Manager requested existing-proof/source trace after checkpoint PASS/delivery FAIL.
+FEATURE001R2/R6 explicitly gives watcher/timer15s per operation; no3s positive SLA
+in004/011/012/CHANGE011. Two fixture3s literals originate test-prep b92cca98, passed
+through CLI/WorkerSession/Adapter.send budget, distinct from generatedhooks3/private
+callbacks3/negative tests/stop arguments. Propose ONLY positive watcher+timer
+arguments ->DEFAULTS.timeout, bothOS; no product/config/outerbound/assertion change.
+Checkpoint-only branch exits before these lists; preserve exact passing proof.
+
+Existing2batches/unavailable1/terminaluncertain fits restore after definite
+non-delivery then fatal attempt; bounded report lacks per-attempt ordering, raw
+job has no watcher prefixes. Do not bind lastpreSENDstartedFalse to fatalbranch
+or claim resend after uncertainty. Rationale/provenance/remaining limits:
+`probes/TASK-028/agy-positive-worker-budget.md`. Manager/original reviewer informed;
+no fixture/product edit, diagnostic/newrun/push authorized by this analysis alone.
+
+### Authorized positive worker default correction — developer/1
+
+Manager approved exactly the two positive watcher/timer fixture arguments
+3s->DEFAULTS.timeout, bothOS; implemented only these two substitutions. Product,
+configuration/hooks3/internalcallbacks3/stop3/negative tests/outer watchdogs and
+all functional assertions unchanged. 569 focused PASS11.14s/Ruff+format controller
+PASS; byte-exact entire controller two-change comparison and real CLI parsing
+of actual argument lists confirm positive15 equals default, explicit1ms retained.
+Product/workflows/other fixtures/runner/negative controls unchanged. Evidence,
+source control, commands and provenance: `probes/TASK-028/agy-positive-worker-budget.md`.
+Return coherent source to original reviewer before manager validation. Previous
+actual checkpoint PASS retained; no source changes affecting that branch, no
+rerun/Native/push/dispatch/retry or claim delivery passes15. TASK028WORK/all-five+
+cycle pending/TASK016held/LICENSEfac6 preserved.
+
+
+### Independent scoped actual checkpoint verdict — reviewer/1
+
+Live run46907577260/attempt1/eventworkflow_dispatch/head3e054dfc and artifact
+15618433877 ZIP9553504511596862660036ef2f5d702ec50b8835aeb654bb2438078451cd9fbd
+independently verified; downloaded report equals retained bytes. Exact unchanged
+selection has two cases, one failure only delivery, zero errors/skips: existing
+checkpoint case PASS on DarwinIntel/Agy1.5.20 within its recorded scope. Required
+regular/nested automatic-before-sync/no-op/original-owner/disabled-history/Main4/
+normal-exit assertions remain unchanged; no unexported success timings invented.
+[Retained actual proof and qualified assessment](../../../../probes/TASK-028/hosted-intel-agy-callback-budget/assessment.md).
+Delivery still fails required worker liveness with recognized delivery_uncertain.
+The last unverified pre-SEND frame cannot be assigned to the fatal attempt from
+two-batch summary alone; no retry/fallback/guard weakening. Positive fixture
+worker3 is not a product SLA; approved two-argument DEFAULT15 correction is
+within FEATURE-001 scope. No source edits/native run by reviewer. TASK-028 remains
+WORK/all-five+shared-cycle pending; TASK-016 held; prior failures stay failed.

@@ -1,3 +1,15 @@
+# CURRENT TASK028 exacttwo positive workerargs3->DEFAULT15 ready originalreview
+
+Managerapproved EXACTwatcher/timerpositive --timeout3s->DEFAULTS.timeout bothOS.
+NormFEATURE00115; provenanceb92cca98testliteral, not3sSLA. Product/config/hooks3/
+status3/Stop3/negative/outerbounds/assertionsunchanged. 569PASS11.14s/Ruffcontroller/
+byteexactwholecontroller2changes/realCLIparsepositive15+explicit1ms PASS.
+probes/TASK028/agy-positive-worker-budget.md +sourcecontrols/log/repro.
+Coherent scopedcommit thenoriginalreviewerpartialsourceconsultation; managernext
+actualdeliveryvalidationonlyafterreview. Prior469075 checkpointPASS/wholeFAIL
+exact3e proof retained/no checkpointbranchchange. No inferredfullPASS/no newdiag/
+Native/push/dispatch/retry. TASK028WORK/all5+cyclepending/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 run46907577260 checkpointPASS/deliveryFAIL watcher uncertainty
 
 Exact3e054dfc/art15618433877 ZIP95535045 verified/hosted-intel-agy-callback-budget.

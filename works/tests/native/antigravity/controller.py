@@ -877,7 +877,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                             "--target",
                             str(target.path),
                             "--timeout",
-                            "3s",
+                            DEFAULTS.timeout,
                         ],
                     )
                     rows = workers(actor)
@@ -915,7 +915,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                             "--target",
                             str(target.path),
                             "--timeout",
-                            "3s",
+                            DEFAULTS.timeout,
                         ],
                     )
                     rows = workers(actor)
