@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 ttyaliasd1d80ccd qualifiedSOURCE+IMAGEpreflightPASS.
+143controls14.59s/Ruffformat299/actionlint/ONEcollectonlyPASS. KnownNativePIDbirth
+ownFDmetadata<=256/samedev-inode-rdev +samePIDthreadrefresh union<=256 readonly,
+no keys/resend/TTYpolicy/budgetchange. Defaultfd0compatible; actualPythonPTYdup
+fd0=0/aliases=1read3bytes/no buffers/absencePASS, NOTClaude semanticcause/allI/O
+absenceproof. Exacta11image391works/111runtime/wheel237d/fivepins/Node/addon/
+f49ARMbase Python-onlyverified/inventoryrestored. D1finally/privatecopy/JUnit/
+D2 behaviorunchanged/reusecontrols. Existingtty-alias-source/task+6reviewfiles
+record. No blocker ONEordinaryClaude/ONEprivatecontainer360 excludesallTEN
+positives/Agy/globalcycle; managerexecution/no retry/newPASS/finalhostedwhole
+acceptance. ReviewerNative/model/push/publish/account0; preserveowner-peerfiles.
+
 CURRENT TASK018 actual79061/c2c:1localAgyPASS/1ClaudeFAIL/0error-skip/2
 containers exactselection/reports/driver/exits/export-rm0/absenceTRUE+independent
 imageinventoryempty. AgyALLactualNative/Core7/source_losses equality/prefix6/

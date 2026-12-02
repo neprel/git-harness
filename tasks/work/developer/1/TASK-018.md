@@ -1034,3 +1034,17 @@ Native0. ObserveSAMEknownNativeTTYaliases and refreshsamePIDbirth threads before
 cleanup, no newkeys/resends/budgets/TTYmutation.168controlsPASS/Ruff299, initial
 stubfstatfailure retained. Originalsource/imagepreflight before ONEordinary
 node/ONEcontainer360; no Native/newPASS yet.
+
+
+### Independent ordinary-only TTY alias preflight PASS — reviewer/1
+
+Qualifiedd1d80ccd SOURCE/IMAGE PREFLIGHT PASS:143controls14.59s/Ruffformat299/
+actionlint/ONEcollectonlyPASS. [Assessment/provenance](../../../../probes/TASK-018/hosted-2e/tty-alias-source.md).
+KnownPIDbirth ownFDmetadata<=256/samedev-inode-rdev aliases +sameNative threadrefresh
+bounded, read-only/no newkeys/resends/TTYpolicy/budgets. Defaultfd0 compatibility
+retained. IndependentactualPythonPTYdup control fd0=0/aliases=1read3bytes/no buffers/
+absencePASS, notClaude cause/allinputabsence. Exacta11image391works/111runtime/
+wheel237d/fivepins/Node/addon/f49ARMbase independentlyofflineverified.
+D1/privatecopy/JUnit/D2unchanged. No blocker ONEordinarynode/ONEcontainer360 only,
+allTENpositives/Agy/globalcycleexcluded; managercoordinates/no automaticretry.
+ReviewerNative/model/push/publish/account0; actualresult/finalhosted/whole018OPEN.
