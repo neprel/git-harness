@@ -1,0 +1,38 @@
+{
+  "scope": "source-only observation boundary; not a hosted cause or fix",
+  "native_invocations": 0,
+  "terminal_inputs": 0,
+  "cases": [
+    {
+      "case": "stable_missing",
+      "first_exact_reply": false,
+      "second_exact_reply": false,
+      "captures_equal": true,
+      "actor_frame_nonempty": true,
+      "reply_accepted": false,
+      "any_marker_observed": false
+    },
+    {
+      "case": "stable_exact_reply",
+      "first_exact_reply": true,
+      "second_exact_reply": true,
+      "captures_equal": true,
+      "actor_frame_nonempty": true,
+      "reply_accepted": true,
+      "any_marker_observed": true
+    },
+    {
+      "case": "exact_reply_unrelated_redraw",
+      "first_exact_reply": true,
+      "second_exact_reply": true,
+      "captures_equal": false,
+      "actor_frame_nonempty": false,
+      "reply_accepted": false,
+      "any_marker_observed": false
+    }
+  ],
+  "independently_reproduced": true,
+  "case_subprocess_and_terminal_write_forbidden": true,
+  "verified_runtime_source": "bff379395c0457c193198fcd3466b2f0cbfa7d7a",
+  "actual_hosted_cause_proven": false
+}

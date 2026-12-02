@@ -1,0 +1,15 @@
+{
+  "source": "8a39d2106ef91b444937a95e507f63bfe2286452",
+  "baseline": "bff379395c0457c193198fcd3466b2f0cbfa7d7a",
+  "changed_product_paths": [
+    "works/tests/native/antigravity/controller.py",
+    "works/tests/unit/test_antigravity_acceptance_protocol.py"
+  ],
+  "entire_controller_ast_identical_after_only_two_trigger_argument_reversals": true,
+  "capture_after_existing_current_owner_sid_and_idle_check": true,
+  "exact_line_predicate_helper_Actor_frame_input_consent_stability_freshStop_provider_counts_45s_history_and_cleanup_unchanged": true,
+  "runtime_packaged_inputs_workflows_pins_and_native_nodes_unchanged": true,
+  "test_function_names_unchanged": true,
+  "independent_boundary_control_native_and_terminal_inputs": 0,
+  "hosted_cause_unproven": true
+}
