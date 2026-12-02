@@ -2167,3 +2167,16 @@ subtype/PID/context remain unproved; native correction success not claimed.
 Submitting exact scoped correction to original reviewer before manager actual.
 Reviewer5dc9eb93 actualpartial verdict/taskappend preserved. No Native/push/
 dispatch/retry; Agy90245489/OC2PASS2FAIL/028WORK/allfivecycle/016held/LICENSEfac6.
+
+
+### OpenCode fixture correction independent partial acceptance — reviewer/1
+
+Scoped9c3d4750 accepted SOURCE/CONTROLS. Independentfixedarchive523PASS22.20s/
+Ruff+format3;4newcontrols FAIL oldfixture0bf unchangedbytes/41deselected0.54s.
+Wholecases/coldAST+fixturebytes reversal proves ONLY pid+directory readiness/
+existing20msactualobserver fields/foreignrealUID-before-exe filter. Exactnative
+directory/parent/env/owner/backend oracles remain; ownUIDAccessDenied propagates,
+onlyNoSuchProcess caughtsame. Allproduct/scripts/workflows/wrapper/isolation/
+quotas/budgets unchanged. Evidence `probes/TASK-028/opencode-fixture-correction-review.md`
+plusJSON/2logs. Actual46937766481 still2PASS2FAIL/causesqualified; no Native/run/
+retry/compatibilityacceptance. Agy90245489+oldproofs retained/028WORK/016held.

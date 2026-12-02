@@ -1,0 +1,20 @@
+{
+  "whole_cases_ast_only_directory_readiness": true,
+  "whole_cold_ast_only_foreign_real_uid_filter": true,
+  "whole_fixture_bytes_only_current_pid_directory_observation": true,
+  "product_scripts_workflow_isolation_wrapper_defaults_unchanged": true,
+  "only_expected_four_works_files": true,
+  "source_revision": "9c3d4750",
+  "baseline": "0bf87806",
+  "native_invocations": 0,
+  "focused_tests": {
+    "passed": 523,
+    "seconds": 22.2
+  },
+  "old_fixture_new_controls": {
+    "failed": 4,
+    "deselected": 41,
+    "seconds": 0.54
+  },
+  "ruff_and_format_files": 3
+}
