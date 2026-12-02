@@ -35,7 +35,6 @@ terminal conversations. Use it from another terminal, a script or another agent.
 
   `git-harness stop --gc`
 
-
 Examples assume configured sessions; exit the source harness before switching.
 The CLI does not call a model to coordinate agents. Native delivery comes first;
 tmux fallback pastes the message and sends Enter separately. Possible delivery
@@ -43,13 +42,23 @@ without confirmation is reported as uncertain and is not retried automatically.
 
 ## Supported harnesses
 
-| Harness | Verified native version | Integration |
-|---|---|---|
-| Codex | 0.165.0 | Owned embedded TUI |
-| Claude Code | 2.1.295 glibc | Opt-in Channels; verified idle tmux fallback |
-| OpenCode | 2.0.23 | Configured native TUI/service |
-| Pi | 0.80.6 | Configured native extension |
-| Antigravity | 1.5.20 | Configured native TUI commands |
+The same Git Harness commands use each client's existing native mechanisms:
+
+| Harness (verified version) | `message`: deliver to the open conversation | `init` / `check`: identify and inspect it | `sync` / `run`: transfer context and resume |
+|---|---|---|---|
+| Codex 0.165.0 | Native queue RPC `thread/queue/add` over the owned `app-server` connection | Owned `app-server` + `--remote` TUI; native `thread/read` | Rollout JSONL; native `resume ID` in the remote TUI |
+| Claude Code 2.1.295 glibc | Experimental MCP Channels: `notifications/claude/channel`, with explicit opt-in | Native hooks and the managed MCP connection | Native session JSONL; `claude --resume ID` |
+| OpenCode 2.0.23 | Local HTTP `POST /api/session/ID/prompt` with `delivery: queue` | Native plugin plus session/activity API | Native session export/import; `opencode --session ID` |
+| Pi 0.80.6 | Native extension calls `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension session events and its local socket | Native session JSONL/branches; `pi --session FILE` |
+| Antigravity 1.5.20 | Local language-server API `SendUserCascadeMessage` | Native `statusLine` command and completed-turn `Stop` hook | Native SQLite history; `agy --conversation ID` |
+
+`watcher` and `timer` are local workers that use the same message delivery;
+they do not launch another agent. `config` installs the hooks/extensions above,
+`init` writes the session registration, and `prime` prints a usage guide.
+`sync` converts supported native history to/from the common format; `run` opens
+the native TUI. `stop` stops our workers and preserves the harness and history.
+Native queue admission is not proof that an agent has answered; Claude Channels
+and Pi can report uncertain delivery because they lack a correlated receipt.
 
 These integrations are verified on **Linux ARM64** in the listed modes.
 History transfer has [documented losses](works/docs/history.md), including some
