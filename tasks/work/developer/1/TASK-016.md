@@ -3,8 +3,8 @@ id: TASK-016
 title: Prepare release candidate
 role: developer
 review_role: reviewer
-developer: null
-reviewer: null
+developer: developer/1
+reviewer: reviewer/1
 priority: 1
 specs: ["git-harness/FEATURE-001", "git-harness/FEATURE-006", "git-harness/FEATURE-011"]
 depends_on: ["TASK-015", "TASK-018"]
@@ -51,3 +51,13 @@ The owner publishes 1.0.0 manually from tested artifacts, then configures the
 project's Trusted Publisher. Later releases publish automatically via GitHub
 Actions after version-tag release gates/build pass. Follow current FEATURE-011 R9
 and PUBLISHING.md; no agent upload, tag or account action is authorized now.
+
+### Claimed after dependencies accepted — developer/1
+
+TASK-015 and TASK-018 are in done. Reuse accepted exact ac9 evidence and
+artifact15577708656 where applicable. Begin source/documentation release audit;
+no new runtime, native experiment, tag, publication or account action authorized.
+First finding: packaged README retains stale foundation/placeholder/native-gate
+statements and omits accepted Channels delivery from its matrix. Task requires
+final documentation; clarify the narrow editorial correction and resulting
+artifact provenance with manager before changing tested package inputs.
