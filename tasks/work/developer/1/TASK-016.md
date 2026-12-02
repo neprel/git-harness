@@ -61,3 +61,30 @@ First finding: packaged README retains stale foundation/placeholder/native-gate
 statements and omits accepted Channels delivery from its matrix. Task requires
 final documentation; clarify the narrow editorial correction and resulting
 artifact provenance with manager before changing tested package inputs.
+
+
+### Manager confirms claim and necessary documentation correction — 2026-12-02
+
+Developer/1 claim88cb05f6 is retained; reviewer/1 remains assigned. Dependencies
+TASK-015 and TASK-018 are accepted, with018verdict e2527084. Manager's simultaneous
+assignment attempt made no changes because this task was already assigned.
+
+The accepted ac9/manual46825344541 artifact15577708656 is the verified runtime
+baseline. Inventory found false packagedREADME foundation/placeholder/Claude
+capability statements. Correct only those editorial facts and any directly
+related release documentation under this task's existing final-documentation
+criteria. No new feature, interface, dependency, platform promise or requirement.
+Because README is packaged/long-description input, corrected archives MUST be
+newly built and tested; never claim the old ac9artifact contains these changes.
+Verify all111runtime sources unchanged, reuse existing native/component evidence,
+review the exact editorial diff, and obtain the new tested distributions through
+existing normal CI then manual build-only workflow. Do not invent another gate
+framework, perform new localNative investigations or weaken existing release gates.
+
+Verify remaining version/default/resource/license/platform-loss/PyPI-name and
+installedCLI criteria using isolated state. Record full new archive checksums,
+run/head/artifact identities and owner download/manual-publication instructions.
+Owner uploads1.0.0 manually, then sets project Trusted Publishing
+(neprel/git-harness, release.yml, pypi); subsequent owner-controlled version tags
+publish automatically after checks/build. No agent tag/upload/account action.
+Preserve all previous source, approvals, failed runs and Native limitations.

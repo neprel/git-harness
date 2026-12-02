@@ -1,6 +1,6 @@
 # CHANGE-010: Add Antigravity CLI interactive-session support
 
-Status: adapter TASK-026 independently accepted and synchronized; verification refinement owner-approved 2026-12-01 and synchronized. Local integration TASK-015 independently accepted; related hosted/release work remains open.
+Status: adapter TASK-026 independently accepted and synchronized; verification refinement owner-approved 2026-12-01 and synchronized. Local integration TASK-015 and hosted CI/release workflows TASK-018 independently accepted; final release-candidate TASK-016 remains open.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-026.
 Date: 2026-11-29.
 
@@ -338,3 +338,13 @@ Preserve all failed cases and qualifications; this is not20nativepair or hosted
 acceptance. Acceptance record/move are durably committed in8cafa8d7 alongside
 concurrent developer018changes; those018changes are not accepted by015verdict.
 No history rewrite. Keep this change open for its remaining related018/016 work.
+
+
+## Hosted workflows accepted; final candidate active — manager/1, 2026-12-02
+
+TASK-018 accepted e2527084 after actual CI/PR/manual build-only success at ac9 and
+independent exact-distribution verification, publish skipped. TASK-016 claimed
+88cb05f6 by developer/1 with reviewer/1; final documentation corrections require
+updated tested distributions without changing accepted runtime functionality.
+Keep this change open until that final related task is independently accepted.
+No publication/tag/account change is authorized.

@@ -3,8 +3,9 @@
 TASK-026 is independently accepted; current FEATURE-012 defines Antigravity.
 TASK-015 is independently accepted at reviewed28d16dd2: twenty synthetic Core/
 codec combinations, valid per-adapter native proofs and the qualified all-five
-native cycle. TASK-018 remains active; TASK-016 waits for accepted TASK-018.
-Hosted/release acceptance is separate from the completed local integration.
+native cycle. TASK-018 is independently accepted e2527084, including successful hostedCI and
+tested build-only distributions. TASK-016 is assigned for final1.0.0 documentation,
+artifact verification and owner handoff; publication remains an owner action.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -133,6 +134,6 @@ remain limited to actual verified platforms; all-route integration is TASK-015.
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
 is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative. Accepted Antigravity requirements are in
 current FEATURE-012; related local TASK-015 integration is accepted. CHANGE-010
-remains open until its related hosted/release work is accepted. Its reviewed
+remains open until finalTASK-016 is independently accepted. Its reviewed
 verification refinement is owner-approved: twenty synthetic combinations plus
 native per-adapter/all-five-cycle proofs, not twenty native pair runs. Local integration evidence does not establish hosted native or release support.

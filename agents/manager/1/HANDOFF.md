@@ -1,5 +1,25 @@
 # Git Harness manager handoff
 
+## TASK018 ACCEPTED; TASK016 active/documentation artifact correction — 2026-12-02
+
+018accepted e2527084/done; actualac9CI/PR/ONEmanual46825344541 allSUCCESS,
+exactartifact15577708656 verified/publishSKIP. No more018Native/dispatch needed.
+016alreadyclaimedbydeveloper88cb05f6 beforemanagerattempt; fileassigneddeveloper1/
+reviewer1. Managerattemptno-op (assignment source absent), notanewassignmentcommit.
+Existingclaim preserved. CurrentTASKplan/change010/status nowupdated.
+
+Concrete016gap: PACKAGEDREADME stillfoundation/placeholder/staleClaude table.
+Managerauthorizesminimaleditorialfix underexisting016criteria; no newchange/
+owner gate/feature. Because README longdescription is packaged, NEWtestedarchive
+required (oldac9 not containingcorrections). Verify111runtimebyteequal/reuse all
+acceptedNativeproof, no newlocalNative/image/exploration/framework. Original
+exactdocdiff review, normalCI thenONEmanualbuildonly forcorrectedartifacts.
+Other016checks version/defaults/resources/licenses/platform-loss/PyPIname/
+installedCLI/ownerhandoff; keeprecordsconcise/links. OwnerfirstMANUAL1.0.0,
+thenTP neprel/git-harness/release.yml/pypi, laterowner-tagauto. No agenttag/upload/
+accountaction. CHANGE010 staysopenuntil016accepted, thenmanagerarchive/currentplan.
+OldALLfailures/unknowncauses/Agyhistorylimit/ownerAGENTS-LICENSE unchanged.
+
 ## ALL final hosted gates and tested distribution SUCCESS;018 whole review pending — 2026-12-02
 
 Exact tested product commit ac9ce28e4f47d213fde672e05d537b47077e2880.
