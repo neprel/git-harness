@@ -1,3 +1,15 @@
+# CURRENT hooks-only86c/0f09 ONEFAIL laterteardown; no Native running
+
+owned-hooks-results/claude:ONEFAIL0error-skip/audited1/capsule300/export-private-
+rm0/absenceTRUE. MCPgone/private166B finalPaneDead0. Latestviewempty/unknown is
+expected after/clear, notnewprobe defect. record_failure fallsbacktocapsule, no
+primarycontrollererror exported. Source final/clear branch stillkill-server/
+socketNone skipsnewclose_attached_client helper; cleanupmayforcefailed. Actual
+cleanupflags notexported, cause source-inference untilPythonregression/original
+assessment. NextONLYmissingnormalteardowncallsite fix+Pythoncontrol+exactsource/
+imagepreflight beforeONEcorrectedordinary360/TENpositivesexcluded. No keys/probe/
+runtime/requirement change. AlloldFAILs/018OPEN/016waits/finalhosted remain.
+
 # CURRENT hooks-only ordinary ONEcase starting after116170fd
 
 Exact86ccaadc/image0f09ff44 qualifiedcombinedSOURCE/DOC/MAP/IMAGEPASS188controls/

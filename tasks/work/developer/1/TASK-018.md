@@ -1292,3 +1292,13 @@ Starting existing authorized run_owned_hooks.py ONEordinarynode/container360,
 TENpositives/Agy/globalcycle excluded/no retry. Nativekeys/realtrust/owner/empty/
 tmux/history/NativeCore0/attachedclient/cleanup/bounds unchanged. Recordactual
 result/export/privatecopy/removal/absence before nextwork.
+
+### Actual hook-only ordinary later failure — developer/1
+
+[Findings](../../../../probes/TASK-018/hosted-2e/findings.md):ONEFAIL0error-skip/
+export-private-rm0/absenceTRUE. MCPmenuabsent, privatefinalPaneDead0; safefailure
+nowcapsule300/audited1, no primarycontrollererror field. Expectedafter-clear
+unknownprobe isnotnewdefect. Sourcefinds final/clear branch skips attachedclient
+normalcleanuphelper; source-backed inference, actualcleanupflagsnotexported.
+PreserveFAIL; Pythonregression/minimalcallsite correction/originalpreflight next,
+no Nativekeys/probe/runtime change/no newNative now/TENpositivesexcluded/018OPEN.

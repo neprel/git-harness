@@ -309,3 +309,21 @@ TENpositives/Agy/globalcycle excluded. No moreNative/keyresend/config/TTY/native
 flag or runtimefix. OptionalEnterhandler/cause remainsunproved. Nextstep needs
 manager finiteordinary-consent scope, not unchangedreplay or framework/bytecode
 archaeology. All previous qualifiedFAILs remain;018/finalhosted remainOPEN.
+
+## Actual hook-only86ccaadc/0f09: later ordinary teardown FAIL
+
+ONEFAIL0error-skip, driver-inner1/export-private-rm0/absenceTRUE. KnownMCPmenu
+notpresent; finalprivatecontrolledscreen166B contains native resume guidance and
+PaneDead status0. Safe report error nowcapsule.py300 audited_exit1; no primary
+controllererror field exported (record_failure fallback to capsule). Latestview
+observation has emptycomposer and expected probeunknown (source after/clear
+requiresunknown; do notmisreport this as a new safety-probe defect). FullNative/
+prefix/provider/normalfinalization acceptance notclaimed fromthese partialfacts.
+
+Sourcefound second normalteardown after/clear in Scenario.run stilldirectly
+killsserver andsetsocketNone, skipping newclose_attached_client helper. Existing
+cleanupthenincludesstillownedclient/renderer andcanforce resultfailed; precise
+actualcleanupflags notexported, so cause remains source-backed inference until
+Python lifecycle regression/originalassessment. FixONLYthismissingcallsite, not
+Nativekeys/runtime/probe/requirements. ONEcorrectedcase onlyafter exactsource/
+imagepreflight; allTENpositives excluded/allpreviousFAILs preserved.
