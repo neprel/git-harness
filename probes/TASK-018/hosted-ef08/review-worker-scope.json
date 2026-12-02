@@ -1,0 +1,21 @@
+{
+  "exact_source": "b961611bf37d405fa879fcfb1f8cdb1cf2da63c7",
+  "baseline": "ef081c50",
+  "unchanged_trace_helpers": [
+    "trace_rows",
+    "exit_zero",
+    "wait_child_zero"
+  ],
+  "capsule_ast_identical_after_removing_four_scalar_counters": true,
+  "changed_works_and_workflow_paths": [
+    "works/tests/native/claude/channel_capsule.py",
+    "works/tests/native/claude/channel_strace.py",
+    "works/tests/native/claude/channel_trace.py",
+    "works/tests/unit/test_claude_channel_native_proof.py"
+  ],
+  "production_workflows_and_historical_fixtures_unchanged": true,
+  "representative_failure_bytes": 629,
+  "failure_cap": 2048,
+  "pr_merge_full_tree_matches_raw_ef08": "4bb0cbf9881acdc823956b59d4ffb3247bc63453",
+  "native_invocations": 0
+}

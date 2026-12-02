@@ -1,0 +1,74 @@
+[
+  {
+    "artifact_id": 15576038084,
+    "name": "ci-portable-macos-latest-3.13-1",
+    "zip_sha256": "1ac77195be1e541ea1fc4619a2c1084b0c02431b1989e3e37d535e3da8b6ddbd",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575943376,
+    "name": "ci-portable-ubuntu-latest-3.11-1",
+    "zip_sha256": "fd13a65e215e1c1fd33b47626ed1e2042d7d51fb0c694f1b074b36aa46379d19",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575784514,
+    "name": "ci-portable-macos-latest-3.11-1",
+    "zip_sha256": "09093246704fe764bb33f53fabe7094de182f3430d8aeb8bb2e823d5cceabaf6",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575474458,
+    "name": "ci-portable-ubuntu-latest-3.13-1",
+    "zip_sha256": "097340b4111130deae5223576048a1b8855e65768a6f98477cfa64bc4826a4a5",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575173357,
+    "name": "ci-portable-ubuntu-latest-3.12-1",
+    "zip_sha256": "397b6c706e76698c4f4f3b522a8bd91d692b3fa24d107530151215aa8766b2fe",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15574824446,
+    "name": "ci-portable-macos-latest-3.12-1",
+    "zip_sha256": "7991ef7aba91ec6ffb4abad9a53b15b949118c3d44513116c8d891879cd540fe",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15576385059,
+    "name": "pr-portable-macos-latest-3.11-1",
+    "zip_sha256": "5913bc9360fdf7866723c14070c772f42f0033f120634ad286a7c110f0749095",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575944715,
+    "name": "pr-portable-macos-latest-3.12-1",
+    "zip_sha256": "9e347cc42d0d7584398d98ba030e3487c697c34ca7637ad21feed18e9b4813b8",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575718958,
+    "name": "pr-portable-ubuntu-latest-3.13-1",
+    "zip_sha256": "dc80f7f216b8f5e6d3b4eeeeb8a82727c6d19f14f6f0c6b1f2f2250274b77635",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575626921,
+    "name": "pr-portable-ubuntu-latest-3.11-1",
+    "zip_sha256": "8c45ad4e627cdaf861ddb35740c405f2dbb2a3da76108870b319d264fd64cf61",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575504840,
+    "name": "pr-portable-macos-latest-3.13-1",
+    "zip_sha256": "30220a56b76ede8834a80fe84fcc521e0ba809dded0d77a7d0f03b928c686530",
+    "live_digest_and_saved_bytes_match": true
+  },
+  {
+    "artifact_id": 15575378671,
+    "name": "pr-portable-ubuntu-latest-3.12-1",
+    "zip_sha256": "41937736fd1f7a95b037d3e0b80faa05ec847a5dc0b2c3fa3a69e226e21914c9",
+    "live_digest_and_saved_bytes_match": true
+  }
+]

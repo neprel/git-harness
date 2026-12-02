@@ -5,6 +5,19 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 b961611b workertrace SOURCE/CONTROLSPASS: positiveexactsamePID
+zeroentry<terminal0, optionalresume; strictsignal/worker/hook/wait/parent unchanged,
+parent/hook3helpers ASTsame. e9 resumerestriction returned+corrected. Channels-q
+observability proven offlinePython/client0;4scalars629B<2048/capsuleotherwiseASTsame.
+179independentchecks13.34s/Ruff299/map/workflowlint; executor3472PASS119.86s/18deselected
+52warnings/4551-5348truebranches85.097 recomputed. hosted-ef08/review-worker-exit.md
+and evidence; liveartifact15575592398 digest01f2464c+all6JSON and12portableZIPsverified.
+ef08CI46821072308FAIL10/11,PR46821072363SUCCESS/12portable3458PASS+8foundation.
+Workeractualexitform/status UNKNOWN; preservealloldFAILs. Manager nextscope/noextra
+localNative-image prerequisite/no reviewerpush-dispatch-retry-Native-productedit.
+Whole018hosted/manualtesteddistributionOPEN/016waits. Taskreviewappend intentionally
+UNSTAGED (peer task alreadydirty); developer must preserve/include nextowncommit.
+
 CURRENT TASK018 5a0fee0a currentrenderer SOURCE/CONTROLSPASS. CurrentexactFIXED
 ONEexistingrenderercapture replacesrawhistory predicate SAME25s; raw/anyflags
 ONLYdiagnostic.14othermethods+runrest/ViewRenderer/inputguards/owner-idle-history-

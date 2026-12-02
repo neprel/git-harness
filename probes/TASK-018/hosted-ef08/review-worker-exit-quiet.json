@@ -1,0 +1,16 @@
+{
+  "native_invocations": 0,
+  "exact_audit_option_control": {
+    "-qq": {
+      "complete_zero_argument": 1,
+      "terminal_zero_status": 0
+    },
+    "-q": {
+      "complete_zero_argument": 1,
+      "terminal_zero_status": 1
+    }
+  },
+  "raw_trace_exported": false,
+  "container_absence_verified": true,
+  "image": "sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0"
+}

@@ -1,0 +1,21 @@
+{
+  "artifact_id": 15575592398,
+  "head": "ef081c50a1e809008ca74c5df7beb723c9829e33",
+  "run": 46821072308,
+  "live_digest_matches": true,
+  "zip_sha256": "01f2464c63de708845deb0c41d88cd3430666a6758b464cd2b60ee3b06e4b138",
+  "six_native_json_byte_matches": [
+    "native-acceptance-antigravity.json",
+    "native-acceptance-claude.json",
+    "native-acceptance-codex.json",
+    "native-acceptance-cycle.json",
+    "native-acceptance-opencode.json",
+    "native-acceptance-pi.json"
+  ],
+  "tests": 11,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "native_invocations": 0,
+  "raw_trace_exported": false
+}
