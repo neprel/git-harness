@@ -1441,3 +1441,18 @@ Return coherent source to original reviewer before manager validation. No actual
 newrun/Native/push/dispatch/retry, no observed-timeout-cause/fullsuccess claim.
 Prior exact checkpointPASS/acceptedwatcher/deliveryFAIL retained; TASK028WORK/
 all-five+cycle pending/TASK016held/LICENSEfac6 unchanged.
+
+
+### Partial verified-event observer consultation — reviewer/1
+
+Qualified `185d6dcf` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-stop-observer-review.md).
+Whole hook bytes show only approved four-line optional enrichment deletion;
+product/controller/oracle/helper-finalcall/config/hooks3/bounds/guards unchanged.
+Exact isolated relevant205 PASS9.38s/Ruff+format2. Eleven actual hook.main plus
+Actor.stops controls preserve valid receipt, SessionStart exclusion and rejection
+of wrong UUID/birth/cwd/workspace/exe/SHA/ancestry/busy/continuation; optional
+reader forbidden. Sole write/cap16/protocol/fresh count/currentidle remain. No
+source blocker to manager's bounded next actual validation. No missing-Stop cause
+or delivery/timer success inferred; prior checkpoint PASS and failed artifacts
+retain exact qualifications. Native0/no dispatch/product edit by reviewer.
+Partial only: TASK-028 WORK/all-five+cycle pending; TASK-016 held.

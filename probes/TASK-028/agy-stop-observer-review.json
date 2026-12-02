@@ -1,0 +1,12 @@
+{
+  "source": "185d6dcfcd6653c783efe5d87a8b54276c87e0ad",
+  "baseline": "c2f30e8b7dbe0c1f78950efc99a74b32b3a4fe30",
+  "whole_hook_bytes_only_optional_four_line_block_removed": true,
+  "all_other_product_controller_oracle_guards_counts_helper_call_configuration_bounds_workflows_unchanged": true,
+  "native_invocations": 0,
+  "task_acceptance": false,
+  "relevant_tests_passed": 205,
+  "seconds": 9.38,
+  "ruff_format_files": 2,
+  "hosted_dispatches": 0
+}
