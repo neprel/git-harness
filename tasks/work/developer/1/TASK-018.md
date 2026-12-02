@@ -1845,3 +1845,15 @@ actualnegativepath.51focusedPASS8.58s/Ruff. Fullcurrent and originalsource revie
 next; Native/runtime/package unchanged/no localNative replay. OldcauseUNKNOWN.
 
 Currentd52 full3450PASS/18Nativedeselected/52warnings/104.97s/4551of5348truebranches85.097%;51focusedPASS8.58s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-7032/child-budget-validation.json). Packagedpaths unchanged9f620/prior29checks; runtime/Native fixtures/scripts/workflows byteidentical7032ALL11NativePASS. No localNative/image rebuild. Originalexactreview pending, thenmanagerONEgenuineCI authorization; no extraackgate/manual.
+
+
+### Independent portable child-budget correction / genuine native result — reviewer/1
+
+Qualifiedd52ee4a3 SOURCE/CONTROLS PASS; onlyunitfixture2s/retainedsleep5-output70000/
+onechild-reap, actual>LIMIT vs0 byte evidence. [Assessment](../../../../probes/TASK-018/hosted-7032/review-child-budget.md).
+51 independent tests3.15s/Ruff299/map/workflowlint; executor3450rawJUnit/true4551/
+5348 coverage85.097recomputed. Runtime/Native/workflows/packageinputs unchanged;
+no Native/image replay. Genuine7032ALL11NativePASS liveartifact15569571981 digest/
+head+6JSON verified; CIstillFAILonlyoldmacOS3.13/no retroPASS/causeclaim.
+No sourceblocker managerONEcanonicalpush/genuineCI; CIgreen beforeONEmanualbuild.
+ReviewerNative-push-dispatch0/whole018+finalCI/manualbuildOPEN/016waits.

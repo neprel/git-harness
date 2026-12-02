@@ -1,0 +1,29 @@
+{
+  "head_sha": "7032b7d23f62ada42ec18671d57a0e6068b4908f",
+  "run_id": 46806101388,
+  "artifact_id": 15569571981,
+  "zip_sha256": "6a01d4b6034e602cc2df2fabf605bfc5b4d10eea04bf70971ae3a081696a435a",
+  "live_digest_head_run_verified": true,
+  "six_saved_json_match_archive": true,
+  "native_totals": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "agy_observation": {
+    "primary_native_canonical_events": 7,
+    "final_history_after_normal_exit": true,
+    "persisted_native_core_equal": true,
+    "persisted_native_loss_counts_equal": true,
+    "displayed_trigger_events_not_persisted": 3
+  },
+  "ci": "failure only macOS3.13 portable",
+  "native_gate": "success",
+  "saved_twelve_portable_reports_consistent": true,
+  "old_portable_failure_cause_unknown": true,
+  "correction_source": "d52ee4a3",
+  "only_changed_product_tree_path": "tests/unit/test_antigravity_native.py",
+  "runtime_native_fixtures_workflows_packagedinputs_unchanged": true,
+  "reviewer_native_executions": 0
+}

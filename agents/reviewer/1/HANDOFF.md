@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 d52ee4a3 unit-onlybudget SOURCE/CONTROLSPASS.51independentrealPython
+controls3.15s/Ruff299/map/workflowlint;2sadjacentbudget/sleep5-output70000/onechild/
+reap assertions+actual>LIMITvs0 bytes retained. Runtime/Native/workflow/package
+inputs unchanged9f620/prior29distapply/no Native-image replay. Executor3450rawJUnit/
+4551of5348branches85.097recomputed/notindependentfullrepeat. Genuine7032Native
+ALL11PASS verifiedlive15569571981 digest/head+6JSON/AgyNative7-Coreloss equality/
+3displayedabsent. 7032CIstillFAILONLYoldmacOS3.13/no retroPASS/startcauseUNKNOWN.
+hosted-7032 review-child-budget/task+6artifactsrecord. No sourceblocker managerONE
+canonicalpush/genuineCI; WAITCIgreen beforeONEmanualbuildonly. No newselector/
+localNative/unchangedretry/tag/account; reviewerpush-dispatch-Native0/whole018+
+currentCI/testedmanualbuildOPEN/016waits/preserveoldresults+ownerpeerfiles.
+
 CURRENT TASK018 7032macOS3.13 CI46806101388/job143204390988 portable3449PASS1FAIL
 excessoutputnegativeI/O case test_antigravity_native185; livehead/run/failure+
 private102915B SHA8ecd verified. startedFALSE/incomplete/clientcouldnotstart;
