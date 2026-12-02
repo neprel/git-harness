@@ -98,6 +98,17 @@ def main(argv=None):
                     if len(paths) > 11 or any(path.stat().st_size > 2048 for path in paths):
                         raise ValueError("native failure summaries exceed the finite case bounds")
                     report["failure_facts"] = [json.loads(path.read_text()) for path in paths]
+                    observations = sorted(
+                        {
+                            path.resolve()
+                            for path in Path(directory).glob("*/native-observation.json")
+                        }
+                    )
+                    if len(observations) > 11 or any(
+                        path.stat().st_size > 2048 for path in observations
+                    ):
+                        raise ValueError("native observation summaries exceed finite case bounds")
+                    report["observations"] = [json.loads(path.read_text()) for path in observations]
                     report.update(client=args.client, suite=args.suite, exit=int(result))
                     manifest = json.loads(args.manifest.read_text())
                     pin = manifest["clients"][args.client]

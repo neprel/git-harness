@@ -294,9 +294,9 @@ def test_rendered_trigger_reply_requires_the_known_exact_line_once():
 
 
 @pytest.mark.parametrize(
-    "bad", [None, "prefix", "missing", "duplicate", "role", "notification", "reply"]
+    "bad", [None, "prefix", "duplicate", "role", "notification", "reply", "provenance"]
 )
-def test_final_trigger_history_cannot_omit_or_replace_the_persisted_suffix(bad):
+def test_final_trigger_history_preserves_all_available_source_content(bad):
     from types import SimpleNamespace
 
     from git_harness.history import EventKind, MessageContent, Role
@@ -306,7 +306,13 @@ def test_final_trigger_history_cannot_omit_or_replace_the_persisted_suffix(bad):
 
     def event(i, role, text):
         return SimpleNamespace(
-            event_id=str(i), kind=EventKind.MESSAGE, role=Role(role), content=MessageContent(text)
+            event_id=str(i),
+            kind=EventKind.MESSAGE,
+            role=Role(role),
+            content=MessageContent(text),
+            provenance=SimpleNamespace(
+                harness="antigravity", session_id="original", record_index=i
+            ),
         )
 
     prefix = [event(i, "user" if i % 2 == 0 else "assistant", "prefix" + str(i)) for i in range(6)]
@@ -319,8 +325,8 @@ def test_final_trigger_history_cannot_omit_or_replace_the_persisted_suffix(bad):
     ]
     if bad == "prefix":
         events[0] = event(0, "user", "replaced")
-    elif bad == "missing":
-        events.pop()
+    elif bad == "provenance":
+        events[-1].provenance.session_id = "other"
     elif bad == "duplicate":
         events[-1].event_id = "7"
     elif bad == "role":
@@ -333,7 +339,22 @@ def test_final_trigger_history_cannot_omit_or_replace_the_persisted_suffix(bad):
         with pytest.raises(AssertionError):
             verify_trigger_history(prefix, events, notifications, [p.WATCH_REPLY, p.TIMER_REPLY])
     else:
-        verify_trigger_history(prefix, events, notifications, [p.WATCH_REPLY, p.TIMER_REPLY])
+        assert (
+            verify_trigger_history(prefix, events, notifications, [p.WATCH_REPLY, p.TIMER_REPLY])
+            == 0
+        )
+        assert (
+            verify_trigger_history(
+                prefix, events[:7], notifications, [p.WATCH_REPLY, p.TIMER_REPLY]
+            )
+            == 3
+        )
+        assert (
+            verify_trigger_history(
+                prefix, events[:9], notifications, [p.WATCH_REPLY, p.TIMER_REPLY]
+            )
+            == 1
+        )
 
 
 def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):

@@ -1,0 +1,7 @@
+{
+  "native_invocations": 0,
+  "raw_read_buffers": false,
+  "mcp_stdin_reads_after_arrow": 1,
+  "mcp_stdin_bytes_after_arrow": 3,
+  "mcp_stdin_three_byte_reads": 1
+}

@@ -92,5 +92,19 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     report["failure_facts"] = record_failure(
         out, "antigravity-delivery" if delivery_only else "antigravity-checkpoint", report
     )
+    if delivery_only and report["result"] == "passed":
+        state = report["controller"]
+        observation = {
+            key: state[key]
+            for key in (
+                "primary_native_canonical_events",
+                "final_history_after_normal_exit",
+                "persisted_native_core_equal",
+                "persisted_native_loss_counts_equal",
+                "displayed_trigger_events_not_persisted",
+            )
+        }
+        assert all(type(value) in (int, bool) for value in observation.values())
+        (out.parent / "native-observation.json").write_text(json.dumps(observation) + "\n")
     (out / "report.json").write_text(json.dumps(report, indent=2))
     return report

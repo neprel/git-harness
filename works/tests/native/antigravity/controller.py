@@ -646,15 +646,25 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
                     actual = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
                     assert actual.session.session_id == actor.sid
-                    verify_trigger_history(
+                    absent = verify_trigger_history(
                         actor.pretrigger_events,
                         actual.events,
                         [provider.requests[i]["facts"]["notification"] for i in (3, 4)],
                         [wire.WATCH_REPLY, wire.TIMER_REPLY],
                     )
                     assert events(actor) == actual.events
+                    snapshot = store_for(actor).snapshot()
+                    assert (
+                        snapshot.sessions[
+                            SourceIdentity("antigravity", actor.sid).key
+                        ].source_losses
+                        == actual.losses
+                    )
                     report["primary_native_canonical_events"] = len(actual.events)
                     report["final_history_after_normal_exit"] = True
+                    report["persisted_native_core_equal"] = True
+                    report["persisted_native_loss_counts_equal"] = True
+                    report["displayed_trigger_events_not_persisted"] = absent
                     report.update(
                         watcher_and_timer_completed=True,
                         workers_stopped=True,

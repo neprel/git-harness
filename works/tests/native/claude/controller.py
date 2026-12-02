@@ -7,9 +7,11 @@ import json
 import math
 import os
 import shlex
+import shutil
 import stat
 import subprocess
 import sys
+import termios
 import time
 import traceback
 from pathlib import Path
@@ -290,8 +292,48 @@ class Scenario:
         return row
 
     def keys(self, label, *keys):
+        if label == "select-this-managed-mcp-server" and "mcp_terminal" not in self.state:
+            try:
+                client = Path(shutil.which("claude")).resolve(strict=True)
+                matches = [
+                    psutil.Process(pid)
+                    for pid, birth in self.known.items()
+                    if same_process(pid, birth) is True
+                    and Path(psutil.Process(pid).exe()).resolve() == client
+                ]
+                assert len(matches) == 1
+                native = matches[0]
+                threads = [thread.id for thread in native.threads()]
+                assert len(threads) <= 128
+                self.state["mcp_native_threads"] = threads
+                fd = os.open(f"/proc/{native.pid}/fd/0", os.O_RDONLY | os.O_NONBLOCK | os.O_NOCTTY)
+                try:
+                    facts = {
+                        "native_pid": native.pid,
+                        "bound_thread_count": len(threads),
+                        "stdin_is_tty": os.isatty(fd),
+                    }
+                    if facts["stdin_is_tty"]:
+                        mode = termios.tcgetattr(fd)[3]
+                        facts.update(
+                            canonical=bool(mode & termios.ICANON), echo=bool(mode & termios.ECHO)
+                        )
+                    self.state["mcp_terminal"] = facts
+                finally:
+                    os.close(fd)
+            except (OSError, ValueError, TypeError, AssertionError, psutil.Error, termios.error):
+                self.state["mcp_terminal"] = {"observation_failed": True}
+        started_ns = time.time_ns()
         self.tmux("send-keys", "-t", "%0", *keys)
-        self.state["actions"].append({"phase": self.phase, "label": label, "keys": keys})
+        self.state["actions"].append(
+            {
+                "phase": self.phase,
+                "label": label,
+                "keys": keys,
+                "started_ns": started_ns,
+                "completed_ns": time.time_ns(),
+            }
+        )
 
     def cli(self, *args, expected=0):
         result = subprocess.run(
@@ -853,6 +895,7 @@ def main():
             result="failed",
             error=repr(error),
             error_type=type(error).__name__,
+            failure_time_ns=time.time_ns(),
             error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
             error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
         )

@@ -33,5 +33,9 @@ def test_existing_tui_native_delivery_and_triggers(request, tmp_path):
     assert state["workers_stopped"] and state["history_disabled_until_final_sync"]
     assert state["primary_native_exit"] == 0 and "receiving_native_exit" not in state
     assert state["final_history_after_normal_exit"]
-    assert state["primary_native_canonical_events"] == 10
+    assert state["persisted_native_core_equal"] and state["persisted_native_loss_counts_equal"]
+    assert (
+        state["primary_native_canonical_events"] + state["displayed_trigger_events_not_persisted"]
+        == 10
+    )
     assert state["diagnostic_managed_wrapper"] is False

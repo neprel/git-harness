@@ -443,6 +443,12 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
                 "controller": {"error_type": "AssertionError", "error_line": 386},
             },
         )
+        (output.parent / "native-observation.json").write_text(
+            json.dumps(
+                {"primary_native_canonical_events": 7, "displayed_trigger_events_not_persisted": 3}
+            )
+        )
+        (root / "casecurrent").symlink_to(output.parent, target_is_directory=True)
         junit = Path(arguments[arguments.index("--junitxml") + 1])
         junit.write_text(
             '<testsuites><testsuite><testcase><failure message="PRIVATE" />'
@@ -480,5 +486,8 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
     report = json.loads(output.read_text())
     assert report["tests"] == report["failures"] == report["exit"] == 1
     assert report["failure_facts"][0]["error_line"] == 386
+    assert report["observations"] == [
+        {"primary_native_canonical_events": 7, "displayed_trigger_events_not_persisted": 3}
+    ]
     assert "PRIVATE" not in output.read_text()
     assert not roots[0].exists()

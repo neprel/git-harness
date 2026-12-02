@@ -13,6 +13,31 @@ def trace_rows(raw):
     return rows
 
 
+def stdin_read_counts(raw, threads, start_ns, end_ns):
+    """Count exact bound-thread fd0 reads; raw=read never exposes buffers."""
+    start, end = Decimal(start_ns) / 10**9, Decimal(end_ns) / 10**9
+    pending = {}
+    sizes = []
+    for pid, stamp, call in trace_rows(raw):
+        if pid not in threads:
+            continue
+        stdin = bool(re.match(r"read\((?:0|0x0),", call))
+        if call.startswith("read(") and "<unfinished" in call:
+            pending[pid] = stdin
+            continue
+        if call.startswith("<... read resumed>"):
+            stdin = pending.pop(pid, False)
+        if stdin and start <= stamp <= end:
+            match = re.search(r"= (0x[0-9a-f]+|[0-9]+)$", call)
+            if match:
+                sizes.append(int(match[1], 0))
+    return {
+        "mcp_stdin_reads_after_arrow": len(sizes),
+        "mcp_stdin_bytes_after_arrow": sum(sizes),
+        "mcp_stdin_three_byte_reads": sizes.count(3),
+    }
+
+
 def exit_zero(rows, pid, *, confirmed_status):
     """Accept split exit arguments only with a matching resume and independent status."""
     assert confirmed_status == 0

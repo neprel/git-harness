@@ -965,3 +965,14 @@ Managerdirected removeONLYinvented10, retainALLactualNative/Coreprefix-order-
 provenance-unique-loss checks, explicitrendered-vs-persistedlimit/no losslessUIcontext
 claim. Exactneworacle/docdelta pending; no automaticPASS/Native/runtimefix/relabel.
 Ninepositives/failures preserved, reviewerNative/model/push/publish/account0.
+
+### Actual persisted-source equality and bounded input observations proposal
+
+[Scope](../../../../probes/TASK-018/hosted-2e/input-history-source.md) and
+[completeness](../../../../probes/TASK-018/hosted-2e/native-source-completeness.md):
+manager/originalreview1aa9d606 removeONLYinvented10Nativepersistence gate, keep
+ALLNative=Core/prefix-order-provenance-unique/loss checks, explicitdisplayed
+events absentNative count/docs. Claude unchangedinput; exactknownNativeTTY
+read-onlymode +boundthreadfd0readcounts/actionstate, existingrawreadwrapper.
+233controlsPASS11.01s/Ruff299/actualPythonstdin1read3bytesNative0. No newNative
+yet; originalsource/doc/imagepreflight before2nodes360/90/exclude9positives.

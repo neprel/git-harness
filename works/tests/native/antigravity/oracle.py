@@ -129,21 +129,45 @@ def rendered_trigger_reply(marker, frame):
 
 
 def verify_trigger_history(prefix, events, notifications, replies):
-    """Require the complete persisted suffix after normal exit, without gaps."""
+    """Validate all persisted events; report displayed events absent from Native."""
     import json
 
     from git_harness.history import EventKind, MessageContent, Role
 
     assert len(prefix) == 6 and tuple(events[:6]) == tuple(prefix)
-    assert len(events) == 10 and len({event.event_id for event in events}) == 10
+    assert len({event.event_id for event in events}) == len(events)
+    assert all(
+        event.provenance.harness == "antigravity"
+        and event.provenance.session_id == prefix[0].provenance.session_id
+        for event in events
+    )
+    indices = [event.provenance.record_index for event in events]
+    assert indices == sorted(indices)
     suffix = events[6:]
     assert all(
         event.kind == EventKind.MESSAGE and isinstance(event.content, MessageContent)
         for event in suffix
     )
-    assert [event.role for event in suffix] == [Role.USER, Role.ASSISTANT] * 2
-    assert [json.loads(suffix[i].content.text) for i in (0, 2)] == list(notifications)
-    assert [suffix[i].content.text for i in (1, 3)] == list(replies)
+    expected = [
+        (Role.USER, notifications[0]),
+        (Role.ASSISTANT, replies[0]),
+        (Role.USER, notifications[1]),
+        (Role.ASSISTANT, replies[1]),
+    ]
+    positions = []
+    for event in suffix:
+        text = event.content.text
+        try:
+            content = json.loads(text) if event.role == Role.USER else text
+        except ValueError:
+            content = None
+        matches = [
+            i for i, (role, value) in enumerate(expected) if event.role == role and content == value
+        ]
+        assert len(matches) == 1
+        positions.append(matches[0])
+    assert positions == sorted(set(positions))
+    return 4 - len(positions)
 
 
 def stored_step_facts(path, marker):

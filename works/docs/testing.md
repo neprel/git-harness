@@ -325,9 +325,9 @@ The final changed-boundary scenario covers disabled-history preservation, nested
 automatic completed-turn checkpoint before manual sync, then the same existing-session prerequisite and automatic checkpoint in a fresh
 regular launch, repeated no-op and normal exits. Accepted import/summary and sender/trigger behavior
 remain separate unchanged components.
-Reply evidence comes from coherent same-session Native assistant history. UI
+Checkpoint reply evidence comes from coherent same-session Native assistant history. UI
 predicates apply only to consent, literal seed input and normal quit confirmation.
-Fresh phase completion uses actual Stop and a newer verified idle publication;
+Checkpoint phase completion uses actual Stop and a newer verified idle publication;
 model request counts do not imply a fixed number of stored Native events.
 The test observer reads facts only and cannot invoke checkpoint or repair history.
 Accepted sender/busy/watcher/timer components and retained full composition source
@@ -343,6 +343,17 @@ Earlier failed/partial records and qualifications remain in TASK-026. No hosted,
 other-platform, arbitrary-layout, automatic-compaction identity or cross-route
 claim follows. TASK-015 and TASK-018 remain separate gates.
 
+
+The pinned Antigravity delivery/trigger mode can display completed responses
+that do not appear in its persisted SQLite history, including after normal
+exit. The gate proves delivery with the exact displayed response, a new verified
+fully-idle Stop and current owner/SID, then checks worker cleanup and normal
+exit. Final export compares all readable persisted Native events with Core,
+including the original prefix, ordering, provenance, unique identities and
+reported Native codec losses. It records how many controlled displayed trigger
+events are absent from Native persistence in the content-free observation
+summary. Git Harness neither reconstructs those events from the screen nor
+claims lossless export of every displayed turn.
 
 ## Cross-harness integration
 

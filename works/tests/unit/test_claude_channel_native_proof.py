@@ -76,6 +76,75 @@ def test_actual_split_exit_and_original_worker_signal_survive_current_parser():
     assert proof["stdin_eof"] == "not inferred"
 
 
+def test_input_read_observer_binds_thread_fd_and_action_window():
+    raw = (
+        "10 0.5 read(0x0, 0xaaa, 0x100) <unfinished ...>\n"
+        "99 1.1 read(0x0, 0xbbb, 0x100) = 0x3\n"
+        "10 1.2 <... read resumed>) = 0x3\n"
+        "10 1.3 read(0x1, 0xaaa, 0x100) = 0x3\n"
+        "10 2.1 read(0x0, 0xaaa, 0x100) = 0x3\n"
+    )
+    assert channel_trace.stdin_read_counts(raw, [10], 10**9, 2 * 10**9) == {
+        "mcp_stdin_reads_after_arrow": 1,
+        "mcp_stdin_bytes_after_arrow": 3,
+        "mcp_stdin_three_byte_reads": 1,
+    }
+    assert (
+        channel_trace.stdin_read_counts(raw, [11], 10**9, 2 * 10**9)["mcp_stdin_reads_after_arrow"]
+        == 0
+    )
+
+
+def test_pending_mcp_terminal_observer_only_reads_private_tty_attributes(monkeypatch):
+    import os
+    import pty
+    import termios
+    from types import SimpleNamespace
+
+    import psutil
+
+    from tests.native.claude import controller as ordinary
+
+    master, slave = pty.openpty()
+    process = psutil.Process()
+    monkeypatch.setattr(ordinary.shutil, "which", lambda _: process.exe())
+
+    def open_tty(path, flags):
+        assert path == f"/proc/{process.pid}/fd/0"
+        return os.dup(slave)
+
+    monkeypatch.setattr(
+        ordinary,
+        "os",
+        SimpleNamespace(
+            open=open_tty,
+            close=os.close,
+            isatty=os.isatty,
+            O_RDONLY=os.O_RDONLY,
+            O_NONBLOCK=os.O_NONBLOCK,
+            O_NOCTTY=os.O_NOCTTY,
+        ),
+    )
+    calls = []
+    case = SimpleNamespace(
+        known={process.pid: process.create_time()},
+        state={"actions": []},
+        phase="fresh",
+        tmux=lambda *a: calls.append(a),
+    )
+    try:
+        before = termios.tcgetattr(slave)
+        ordinary.Scenario.keys(case, "select-this-managed-mcp-server", "-l", "\x1b[A")
+        facts = case.state["mcp_terminal"]
+        assert facts["native_pid"] == process.pid and facts["stdin_is_tty"]
+        assert facts["canonical"] == bool(before[3] & termios.ICANON)
+        assert termios.tcgetattr(slave) == before
+        assert calls == [("send-keys", "-t", "%0", "-l", "\x1b[A")]
+    finally:
+        os.close(master)
+        os.close(slave)
+
+
 @pytest.mark.parametrize("bad", ["no_resume", "foreign_resume", "nonzero", "wrong_worker"])
 def test_current_parser_rejects_missing_or_foreign_evidence(bad):
     state = json.loads((FIXTURES / "channel-2.1.295-shutdown.json").read_text())
