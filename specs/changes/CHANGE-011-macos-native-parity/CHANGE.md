@@ -1,6 +1,6 @@
 # CHANGE-011: Native Linux/macOS parity
 
-Status: owner-approved requirement; independent specification review pending.
+Status: owner-approved requirement; independent specification/task review PASS; implementation pending.
 Manager: manager/1. Reviewer: reviewer/1. Implementation: TASK-028.
 Date: 2026-12-02.
 
@@ -62,4 +62,45 @@ CHANGE-010 and all existing archives/review records are preserved.
 
 ## Review
 
-Pending reviewer/1.
+Specification/task REVIEW PASS — reviewer/1,2026-12-02. The delta traces to the
+owner's explicit same-functional Linux/macOS request. It preserves existing
+interfaces/delivery outcomes/context/loss/lifecycle/isolation and the same required
+scenarios, allows OS-appropriate positive observations, and keeps missing artifacts
+or interfaces explicit. No additional platform, architecture matrix, command,
+dependency or broader security framework is inferred. TASK-028 dependencies
+TASK-017/018 are accepted;28 task IDs are unique. TASK-016 correctly remains held.
+
+Independent primary-source check: the [GitHub standard runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+lists standard macOS Intel/ARM runners and free use for public repositories;
+repository API reports private=false/visibility=public. Choose a compatible FREE
+standard label after artifact inventory, not a paid/larger runner or a Linux
+container relabeled as macOS. No second owner confirmation is needed for the
+already approved hosted-macOS/mock scope.
+
+Minimum source inventory for the assigned implementation (not new requirements):
+
+| Area | Existing blocker / reusable behavior |
+|---|---|
+| Platform and exact client identity | Codex adapter/registration, Claude supervisor, Pi native and Agy native gate LinuxARM; OpenCode adapter/registration gates Linux. Runtime executable/Node fingerprints also bind Linux artifacts. Select and verify actual macOS artifacts for the existing pins before enabling capabilities; a platform-guard removal alone cannot pass. |
+| Provisioning | provision_native.py and client_executable/install_client reject non-Linux clients. Four npm locks already contain Darwin optional artifacts and a NodeDarwinARM archive is pinned, but selection/install logic still hardcodes Linux. Agy standalone provisioner is LinuxARM-only; obtain its actual official macOS artifact or record a blocker. Do not silently change versions. |
+| PID/peer/writer ownership | Codex api._peer, Pi protocol.peer_identity and OpenCode witness use Linux SO_PEERCRED. Codex runtime reads /proc/PID/fdinfo to bind a known writer lock. Claude metadata/import_activity bind /proc PID namespace/start/executable to native-published fields. Implement verified macOS equivalents of the SAME PID/UID/birth/SID/writer facts; inspect actual native Mac formats, do not guess or weaken guards. |
+| TTY and private paths | tmux has a Linux /proc foreground proof and a conservative non-Linux tcgetpgrp path; verify recipient foreground ownership on Mac. Private fixtures allocate under /tmp while Workspace preserves the supplied path and several ownership checks require canonical paths. Canonicalize fixture roots where needed; do not relax native path binding or add public layout constraints. |
+| Native test execution and isolation | Capsules/cycle assert LinuxARM+Docker; run_audited_client refuses anything except Linux strace. Existing Darwin sandbox-exec confinement is only a starting implementation, not full native audit acceptance. Port same functional cases to private hosted macOS processes with verified child non-loopback denial and cleanup. Claude Channels canonical-host/TLS/port setup and Linux syscall lifecycle traces need actual Mac setup/equivalent positive observations, not identical syscall spelling. |
+| Shared code to reuse | Common command/Harness interfaces, storage/history/projection/loss rules, atomic files, fcntl.flock locks, psutil PID/birth logic and Darwin sysctl boot UUID support already exist and portable CI exercises shared behavior. Reuse them; no new registry, broker, authentication layer or history model. |
+
+The existing required scenario selection and ONE shared cycle apply on both OSes;
+this does not request twenty native pair runs or blanket optional diagnostic
+replays. Keep native opt-in/consent, real configuration/resources, actual receiving
+context/new suffix, busy/uncertain semantics, owner/stale callback protections,
+bounds and normal worker/child cleanup. Pin/mode/OS support claims require actual
+new hosted proof. Existing Linux passes remain valid only in their recorded scope.
+
+This verdict unblocks assigned TASK-028 inventory/implementation under approved
+scope. It is NOT task completion or accepted macOS compatibility. No Native
+client/version/help, owner's host state, source implementation, tests, image,
+workflow dispatch, push, tag, publication or account action occurred in review.
+Concrete setup choices and evidence remain developer/manager work; material
+interface/dependency/scope changes follow existing coordination, without a new
+approval framework. After actual acceptance, sync current specs/archive the same
+CHANGE-011; leave CHANGE-010/history intact.
+
