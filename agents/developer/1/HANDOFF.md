@@ -1,3 +1,32 @@
+# CURRENTd52 portable-only correction/fullcurrentPASS; originalsource reviewpending
+
+D52ee4a3 ONLYunit test:realchild2s vs0.2; sleep5/output70000/onechild-reaping same;
+actualpipebytes>LIMIT (output) or0(timeout) verified.51focusedPASS8.58s/currentfull
+3450PASS104.97s/18deselected/52warnings/4551of5348truebranches85.097/Ruff299/
+map-workflowlint0. Runtime/Native fixtures/scripts/workflows IDENTICAL7032;
+packageinputs identical9f620/prior29checksapply. NOlocalNative/image rerun.
+Originalsource-controlsreview active; managerONEcanonicalpush/genuineCI after
+exactreview/full checks, noextraackgate. WAITCIgreen beforeONEmanualbuildonly.
+7032 genuineNativeALL11PASS/digest15569571981/6a01d4b6 kept; overall7032CI FAILED
+onlymacOS3.13unit (underlyingexceptionUNKNOWN), PRsuccess. Remote7032unchanged/
+metadataLOCAL. No push/dispatch/manual/newframework/tag/upload/account actions.
+018OPEN/016waits/rootLICENSEfac6/ownerAGENTS/peerfiles/alloldresults preserved.
+
+# CURRENT7032 NativeALL11PASS; d52portable-only testfix/fullcurrent/review next
+
+Bothrunscomplete:CI46806101388 FAILonlymacOS3.13unit; NativeALL11PASS0error-skip,
+PRRelease46806101360SUCCESS. Artifact15569571981 SHA6a01d4b6 digestverified/
+6JSON; AgyNative7/Core-loss equal/3displayedabsent. All12portable3450each,oneFAIL
+(CI3.13)/0error-skip/branches>=85;8foundationPASS. No manualRelease/distribution.
+Sourced52ee4a3 changesONLYtests/unit/test_antigravity_native.py: established2s
+realchildbudget (was0.2), sleep5/output70000/onechild-reaping unchanged; records
+onlystream bytecounts toprove>LIMIT foroutputcase and0fortimeoutcase.51focused
+PASS8.58s/Ruff. Fullcurrentrunning/tmp/task018-7032-child-budget-*; originalsource
+review requestednext. Production/Native fixtures/workflows/packagepaths unchanged;
+NOlocalNative/image replay. Hosted underlyingstart-exceptionUNKNOWN (notproven
+latencycause). Remote7032 unchanged,metadataLOCAL. No push/dispatch/manual/retry.
+Next fullcurrent/originalreview thenmanagerONEgenuineCI;018OPEN/016waits/LICfac6.
+
 # CURRENT7032 macOS3.13 portableFAIL; Native/otherjobs stillrunning
 
 CI46806101388 job143204390988 tests/unit/test_antigravity_native.py185 FAIL,

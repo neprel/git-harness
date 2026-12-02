@@ -1843,3 +1843,5 @@ manual/distributionartifact. Source-only TESTbudget2s retains sleep5/output70000
 allonechild-reaping assertions; outputbytes>LIMIT/timeout0 checks nowprove
 actualnegativepath.51focusedPASS8.58s/Ruff. Fullcurrent and originalsource review
 next; Native/runtime/package unchanged/no localNative replay. OldcauseUNKNOWN.
+
+Currentd52 full3450PASS/18Nativedeselected/52warnings/104.97s/4551of5348truebranches85.097%;51focusedPASS8.58s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-7032/child-budget-validation.json). Packagedpaths unchanged9f620/prior29checks; runtime/Native fixtures/scripts/workflows byteidentical7032ALL11NativePASS. No localNative/image rebuild. Originalexactreview pending, thenmanagerONEgenuineCI authorization; no extraackgate/manual.
