@@ -1,0 +1,43 @@
+{
+  "source": "073d4bc1ffb9e01fe138b765c35f013cb35ac6a4",
+  "reviewer": "reviewer/1",
+  "tests_passed": 484,
+  "seconds": 8.05,
+  "ruff_and_format_files_passed": 12,
+  "workflow_lint_exit": 0,
+  "native_map": {
+    "complete": true,
+    "requirements": []
+  },
+  "real_python_OS_control": {
+    "unix_socket_loopback": true,
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 1,
+      "ipv6": 1,
+      "dns": 1
+    },
+    "platform": "darwin",
+    "architecture": "arm64",
+    "os_release": "24.6.0",
+    "native_invocations": 0
+  },
+  "antigravity_artifact": {
+    "version": "1.5.20",
+    "name": "agy_cli_mac_x64.tar.gz",
+    "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.20/agy_cli_mac_x64.tar.gz",
+    "official_digest": "sha256:57f24d7068cf49f023759a3f930cd9aabc40e973b754d300d2a7191bbec1e13a",
+    "bytes": 91584652,
+    "archive_and_member_sha256_reverified": true,
+    "member_MachO_x86_64": true,
+    "native_invocations": 0
+  },
+  "all_artifacts": {
+    "six_cached_archives_and_members_independently_rehashed": true,
+    "four_npm_archive_integrities_match_committed_locks": true,
+    "native_invocations": 0
+  },
+  "native_client_invocations": 0,
+  "hosted_dispatches": 0,
+  "task_acceptance": false
+}

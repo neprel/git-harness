@@ -249,3 +249,18 @@ No full-local/Native/image/newhosted/push/tag/upload/account action. Original
 exactsource review beforemanagerONEactualMacAgyhostedcoord; no repeatpreflight
 or newframework/ownerbootstrapgate. All5/sharedcycle/nativeMacproof stillOPEN;
 TASK016HELD. Sourcepeer6d alreadyacceptedfc2; oldLinuxFAILs/unknowncauses preserved.
+
+
+### Partial Antigravity macOS source consultation — reviewer/1
+
+Qualified `073d4bc1` SOURCE/CONTROLS PASS. [Independent consultation](../../../../probes/TASK-028/macos-agy-review.md):
+484 tests passed in 8.05s; Ruff/format12, workflow lint and native map passed.
+Existing two-case assertions/provider/guards/bounds preserved; Linux audit AST
+and reusable job body preserved. Approved Intel portable label retains six cases.
+Six cached artifacts independently rehashed; official1.5.20 archive and Mac pin
+match. Real Python-only Unix/TCP control passes with child IPv4/IPv6/DNS EPERM.
+No concrete source blocker to manager's bounded hosted two-case invocation;
+zero native clients, dispatches or product edits by reviewer. This is a partial
+consultation: TASK-028 remains in work, actual hosted outcomes/all-five parity
+and shared cycle remain pending, and TASK-016 stays held. Whole-task submission
+must enter the review queue; prior evidence and findings remain unchanged.

@@ -1,0 +1,35 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-agy-mac-2hbdhaeh/works
+      Built git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-agy-mac-2hbdhaeh/works
+Installed 15 packages in 42ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-agy-mac-2hbdhaeh/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 484 items
+
+tests/unit/test_antigravity_acceptance_protocol.py ..................... [  4%]
+.........................                                                [  9%]
+tests/unit/test_antigravity_checkpoint.py .............................  [ 15%]
+tests/unit/test_antigravity_compaction.py .........                      [ 17%]
+tests/unit/test_antigravity_delivery.py ................                 [ 20%]
+tests/unit/test_antigravity_foreground.py ............                   [ 23%]
+tests/unit/test_antigravity_history.py ................................. [ 29%]
+............                                                             [ 32%]
+tests/unit/test_antigravity_images.py .................                  [ 35%]
+tests/unit/test_antigravity_integration.py ............................. [ 41%]
+.....................................................                    [ 52%]
+tests/unit/test_antigravity_native.py .................................. [ 59%]
+.................                                                        [ 63%]
+tests/unit/test_antigravity_registration.py ...                          [ 64%]
+tests/unit/test_antigravity_selection.py .............                   [ 66%]
+tests/unit/test_antigravity_terminal.py ............                     [ 69%]
+tests/unit/test_antigravity_tools.py ..............................      [ 75%]
+tests/unit/test_antigravity_write.py ........................            [ 80%]
+tests/unit/test_native_isolation.py ................................     [ 86%]
+tests/unit/test_provisioning.py ...............................          [ 93%]
+tests/unit/test_ci_release.py ................................           [100%]
+
+============================= 484 passed in 8.05s ==============================

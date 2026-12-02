@@ -1,0 +1,13 @@
+{
+  "source": "073d4bc1ffb9e01fe138b765c35f013cb35ac6a4",
+  "baseline": "ac1d14679a2370119e24178f61fa46c245087bee",
+  "native_case_AST_unchanged_except_docstring": true,
+  "controller_whole_AST_only_canonical_root_and_Mac_renderer": true,
+  "product_native_whole_AST_only_Mac_pin_and_selection": true,
+  "Linux_audit_and_denial_functions_AST_unchanged": true,
+  "original_native_workflow_deep_equal_after_only_direct_Mac_route_removed": true,
+  "portable_only_Mac_label_changed_same_six_cases": true,
+  "native_client_invocations": 0,
+  "provider_hook_oracle_bytes_unchanged": true,
+  "entire_Linux_audited_runner_AST_unchanged": true
+}
