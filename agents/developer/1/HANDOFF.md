@@ -1,3 +1,11 @@
+# CURRENT hooks-only ordinary ONEcase starting after116170fd
+
+Exact86ccaadc/image0f09ff44 qualifiedcombinedSOURCE/DOC/MAP/IMAGEPASS188controls/
+lint/exactsource-pins/ONEcollect/D1cleanup. Starting run_owned_hooks.py ONE
+ordinarynode/container360 only/allTENpositives/Agy/cycle excluded/no retry.
+SameNativekeys/realtrust/owner/empty/tmux/history/NativeCore0/cleanup/bounds.
+Recordactualexport/privatecopy/rm/absence next;018OPEN/016waits/finalhosted needed.
+
 # CURRENT owned-hooks source/image preflight pending, no Native running
 
 Manager latest +original66f9eb62 allow existing hook_edit.validate/apply directly

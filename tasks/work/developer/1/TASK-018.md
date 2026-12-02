@@ -1283,3 +1283,12 @@ Channels and docs match scope. Exact391works/111runtime/wheel237d/pins/Node/addo
 ARM/f49 parent/ONEcollect verified; D1finallyAST/innercompile/no reader plugin.
 No blocker manager ONE ordinary/container360, excludes TEN positives/Agy/cycle/
 no automatic retry. Reviewer Native0; actual/whole018/finalhosted remain open.
+
+### Reviewed hooks-only ordinary ONEcase start — developer/1
+
+Original116170fd combinedSOURCE/DOC/MAP/IMAGEPASS exact86ccaadc/0f09ff44,
+188independentcontrols/lint/exact391works111runtimepins/ONEcollect/D1cleanup.
+Starting existing authorized run_owned_hooks.py ONEordinarynode/container360,
+TENpositives/Agy/globalcycle excluded/no retry. Nativekeys/realtrust/owner/empty/
+tmux/history/NativeCore0/attachedclient/cleanup/bounds unchanged. Recordactual
+result/export/privatecopy/removal/absence before nextwork.
