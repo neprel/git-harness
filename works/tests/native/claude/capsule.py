@@ -321,6 +321,7 @@ def exercise(request, monkeypatch, output, root):
                         state["mcp_native_threads"],
                         arrows[0]["started_ns"],
                         state["failure_time_ns"],
+                        fds=state.get("mcp_tty_fds", [0]),
                     )
                 )
             assert result.returncode == 0

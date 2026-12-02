@@ -13,15 +13,16 @@ def trace_rows(raw):
     return rows
 
 
-def stdin_read_counts(raw, threads, start_ns, end_ns):
-    """Count exact bound-thread fd0 reads; raw=read never exposes buffers."""
+def stdin_read_counts(raw, threads, start_ns, end_ns, *, fds=(0,)):
+    """Count bound-thread logical-stdin aliases; raw=read never exposes buffers."""
     start, end = Decimal(start_ns) / 10**9, Decimal(end_ns) / 10**9
     pending = {}
     sizes = []
     for pid, stamp, call in trace_rows(raw):
         if pid not in threads:
             continue
-        stdin = bool(re.match(r"read\((?:0|0x0),", call))
+        descriptor = re.match(r"read\((0x[0-9a-f]+|[0-9]+),", call)
+        stdin = bool(descriptor and int(descriptor[1], 0) in fds)
         if call.startswith("read(") and "<unfinished" in call:
             pending[pid] = stdin
             continue

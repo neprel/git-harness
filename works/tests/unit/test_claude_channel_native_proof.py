@@ -93,6 +93,19 @@ def test_input_read_observer_binds_thread_fd_and_action_window():
         channel_trace.stdin_read_counts(raw, [11], 10**9, 2 * 10**9)["mcp_stdin_reads_after_arrow"]
         == 0
     )
+    duplicate = raw.replace("read(0x0,", "read(0x12,")
+    assert (
+        channel_trace.stdin_read_counts(duplicate, [10], 10**9, 2 * 10**9, fds=[0, 18])[
+            "mcp_stdin_bytes_after_arrow"
+        ]
+        == 3
+    )
+    assert (
+        channel_trace.stdin_read_counts(duplicate, [10], 10**9, 2 * 10**9)[
+            "mcp_stdin_bytes_after_arrow"
+        ]
+        == 0
+    )
 
 
 def test_pending_mcp_terminal_observer_only_reads_private_tty_attributes(monkeypatch):
@@ -108,6 +121,7 @@ def test_pending_mcp_terminal_observer_only_reads_private_tty_attributes(monkeyp
     master, slave = pty.openpty()
     process = psutil.Process()
     monkeypatch.setattr(ordinary.shutil, "which", lambda _: process.exe())
+    monkeypatch.setattr(ordinary, "tty_aliases", lambda pid, identity: [0])
 
     def open_tty(path, flags):
         assert path == f"/proc/{process.pid}/fd/0"
@@ -120,6 +134,7 @@ def test_pending_mcp_terminal_observer_only_reads_private_tty_attributes(monkeyp
             open=open_tty,
             close=os.close,
             isatty=os.isatty,
+            fstat=os.fstat,
             O_RDONLY=os.O_RDONLY,
             O_NONBLOCK=os.O_NONBLOCK,
             O_NOCTTY=os.O_NOCTTY,

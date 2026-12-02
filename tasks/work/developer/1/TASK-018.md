@@ -1024,3 +1024,13 @@ nineearlier/globalcycle outsidefurtherdiagnostics; ONLYordinaryClaude unresolved
 Claude1arrow0confirm/rawTTY/8knownthreads/fd0readwindow0 notallinputabsence/cause.
 No newkey/runtimefix/retry; sourcealias/Native0control/exactpreflight beforemore
 Native. ReviewerNative/model/push/publish/account0; finalhosted/whole018OPEN.
+
+### OnlyordinaryClaude bounded sameTTY reader observation source
+
+[Scope](../../../../probes/TASK-018/hosted-2e/tty-alias-source.md). AgyactualPASS
+independentlyd64cd0c6; all10positives/globalcycleexcluded. fd0-onlyzero doesnot
+prove noinput: realprivatePTY duplicatefd kernelcontrol old0/bound1read3bytes
+Native0. ObserveSAMEknownNativeTTYaliases and refreshsamePIDbirth threads before
+cleanup, no newkeys/resends/budgets/TTYmutation.168controlsPASS/Ruff299, initial
+stubfstatfailure retained. Originalsource/imagepreflight before ONEordinary
+node/ONEcontainer360; no Native/newPASS yet.

@@ -1,0 +1,87 @@
+..................................F..................................... [ 42%]
+........................................................................ [ 85%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_____ test_pending_mcp_terminal_observer_only_reads_private_tty_attributes _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103ea39a0>
+
+    def test_pending_mcp_terminal_observer_only_reads_private_tty_attributes(monkeypatch):
+        import os
+        import pty
+        import termios
+        from types import SimpleNamespace
+    
+        import psutil
+    
+        from tests.native.claude import controller as ordinary
+    
+        master, slave = pty.openpty()
+        process = psutil.Process()
+        monkeypatch.setattr(ordinary.shutil, "which", lambda _: process.exe())
+        monkeypatch.setattr(ordinary, "tty_aliases", lambda pid, identity: [0])
+    
+        def open_tty(path, flags):
+            assert path == f"/proc/{process.pid}/fd/0"
+            return os.dup(slave)
+    
+        monkeypatch.setattr(
+            ordinary,
+            "os",
+            SimpleNamespace(
+                open=open_tty,
+                close=os.close,
+                isatty=os.isatty,
+                O_RDONLY=os.O_RDONLY,
+                O_NONBLOCK=os.O_NONBLOCK,
+                O_NOCTTY=os.O_NOCTTY,
+            ),
+        )
+        calls = []
+        case = SimpleNamespace(
+            known={process.pid: process.create_time()},
+            state={"actions": []},
+            phase="fresh",
+            tmux=lambda *a: calls.append(a),
+        )
+        try:
+            before = termios.tcgetattr(slave)
+>           ordinary.Scenario.keys(case, "select-this-managed-mcp-server", "-l", "\x1b[A")
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_proof.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(known={56493: 1796171328.369086}, state={'actions': [], 'mcp_native_threads': [1]}, phase='fresh', tmux=<function test_pending_mcp_terminal_observer_only_reads_private_tty_attributes.<locals>.<lambda> at 0x105aeff60>)
+label = 'select-this-managed-mcp-server', keys = ('-l', '\x1b[A')
+
+    def keys(self, label, *keys):
+        if label == "select-this-managed-mcp-server" and "mcp_terminal" not in self.state:
+            try:
+                client = Path(shutil.which("claude")).resolve(strict=True)
+                matches = [
+                    psutil.Process(pid)
+                    for pid, birth in self.known.items()
+                    if same_process(pid, birth) is True
+                    and Path(psutil.Process(pid).exe()).resolve() == client
+                ]
+                assert len(matches) == 1
+                native = matches[0]
+                threads = [thread.id for thread in native.threads()]
+                assert len(threads) <= 128
+                self.state["mcp_native_threads"] = threads
+                fd = os.open(f"/proc/{native.pid}/fd/0", os.O_RDONLY | os.O_NONBLOCK | os.O_NOCTTY)
+                try:
+                    facts = {
+                        "native_pid": native.pid,
+                        "bound_thread_count": len(threads),
+                        "stdin_is_tty": os.isatty(fd),
+                    }
+                    if facts["stdin_is_tty"]:
+>                       self.state["mcp_tty_fds"] = tty_aliases(native.pid, os.fstat(fd))
+                                                                            ^^^^^^^^
+E                       AttributeError: 'types.SimpleNamespace' object has no attribute 'fstat'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/controller.py:336: AttributeError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_channel_native_proof.py::test_pending_mcp_terminal_observer_only_reads_private_tty_attributes
+1 failed, 167 passed in 10.21s

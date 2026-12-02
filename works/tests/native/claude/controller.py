@@ -87,6 +87,25 @@ def advance_managed_mcp(text, state, keys):
     consent["previous"] = selected
 
 
+def tty_aliases(pid, identity):
+    """Read only this known process's descriptors for the same terminal device."""
+    entries = list(Path(f"/proc/{pid}/fd").iterdir())
+    assert len(entries) <= 256
+    result = []
+    for entry in entries:
+        try:
+            info = entry.stat()
+        except FileNotFoundError:
+            continue
+        if entry.name.isdecimal() and (info.st_dev, info.st_ino, info.st_rdev) == (
+            identity.st_dev,
+            identity.st_ino,
+            identity.st_rdev,
+        ):
+            result.append(int(entry.name))
+    return sorted(result)
+
+
 def composer_facts(row):
     """Only geometry and literal structural predicates, never screen text."""
     from git_harness.harnesses.claude.composer import _FOOTERS
@@ -314,6 +333,8 @@ class Scenario:
                         "stdin_is_tty": os.isatty(fd),
                     }
                     if facts["stdin_is_tty"]:
+                        self.state["mcp_tty_fds"] = tty_aliases(native.pid, os.fstat(fd))
+                        facts["stdin_alias_count"] = len(self.state["mcp_tty_fds"])
                         mode = termios.tcgetattr(fd)[3]
                         facts.update(
                             canonical=bool(mode & termios.ICANON), echo=bool(mode & termios.ECHO)
@@ -899,6 +920,17 @@ def main():
             error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
             error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
         )
+        terminal = scenario.state.get("mcp_terminal", {})
+        pid = terminal.get("native_pid")
+        try:
+            if pid is not None and same_process(pid, scenario.known[pid]) is True:
+                threads = set(scenario.state["mcp_native_threads"])
+                threads.update(thread.id for thread in psutil.Process(pid).threads())
+                assert len(threads) <= 256
+                scenario.state["mcp_native_threads"] = sorted(threads)
+                terminal["bound_thread_count"] = len(threads)
+        except (KeyError, psutil.Error, AssertionError):
+            terminal["thread_refresh_failed"] = True
     finally:
         scenario.cleanup()
     print(json.dumps(scenario.state, indent=2))
