@@ -1,3 +1,13 @@
+# CURRENT ef081c50 push confirmed; CI46821072308 / PR46821072363 running
+
+Do not repeat push. Exact remoteef081c50a1e809008ca74c5df7beb723c9829e33
+normalpush0confirmed; CI46821072308 andPRRelease46821072363 createdsamehead.
+Monitor existingruns, WAITcurrentCIgreen beforeONEmanualbuildonly (noneforef08yet).
+Source5a0 accepted a560/manager scope/current3458PASS85.097. No localNative/image/
+unchangedretry/selector/tag/publish. MetadataLOCAL; old6edmanualFAIL10/11 and
+CI11PASS/18portable3454PASS/no distributions/causeUNKNOWN retained.018OPEN/
+016waits/rootLICENSEfac6/ownerAGENTS/peerfiles.
+
 # CURRENT 5a0 rendered source accepted a560; one canonical CI push next
 
 Manager authorizes one normal canonical push/genuine CI at reviewed5a0 source.
