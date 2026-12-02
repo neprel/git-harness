@@ -52,3 +52,28 @@ All works/workflow files are unchanged from the accepted d907README source.
 No tests, Native/client execution, new build or assets needed for this root-only
 editorial check. Final review-record commit precedes restored freeze; manager
 controls all push/merge/branch/manual actions. Whole TASK-016 remains open.
+
+## Customer-oriented root README and fallback scope correction
+
+R1 CLOSED; SOURCE PASS exact1552ca5927c9313edbf55481147a80598426f0b8. Prior
+feeddc23 claimed shared tmux fallback worked through all five adapters, which
+overstated current implementation: safe_terminal defaults false, and only Claude
+and Antigravity attest it. Corrected rootREADME requires adapter-verified safe
+idle terminal input after definite native non-delivery and says additional
+harnesses need adapters. It no longer promises all-five or generic-TUI fallback.
+Possible admission remains uncertain and never automatically retried.
+
+Capabilities-first common history/model choice, existing-session transport,
+watchers/logs, recurring interval/cron timers, status/run and orphan cleanup agree
+with FEATURE003/004/005 and current code. The initial working draft's one-shot
+timer phrase was removed by manager before the exact committed-source review.
+Current five pins/configured LinuxARM modes, macOS/Windows limitation, Antigravity
+displayed/persisted loss and approved spec/task/review workflow stay explicit.
+Model selection is independent of history per FEATURE005R3. The unchanged four
+product examples already parse; all13 relative link occurrences resolve.
+Only rootREADME changes from prior reviewed source; all works/workflow files
+remain byte-identical to5081109c. No new test/Native/build needed or run.
+Manager's explicit exception permits committing ONLY this review file and TASK016;
+no product, handoff, other files, push/branch/manual/tag/upload/account mutation.
+After this record restore full freeze; whole016 remains open for final main gates
+and new tested artifacts. Earlier failed runs and unknown causes stay preserved.

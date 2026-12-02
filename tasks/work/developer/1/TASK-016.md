@@ -222,3 +222,13 @@ Independent155controls1.74s/Ruff3PASS; no newtestfunctions/flags/Native/image/fu
 rerun/build/package/runtime change. 857causeUNKNOWN/failedrunretained. Sourceonly
 acceptance; whole016needsnewMAINCI/manualtestedartifact. RestoreALLfreezeafter
 thisrecord; managercontrolspush/merge/switch/branchcleanup/manual.
+
+
+Customer-oriented rootREADME R1CLOSED/SOURCEPASS exact1552ca59 — reviewer/1.
+Priorfeeddc23 all-five-tmux claim corrected to adapter-verified safeidle input
+afterdefinite native nondelivery; otherharnesses requireadapters. Capabilities,
+recurringtimer/modelchoice/GC/current5pins/platform/historyloss/workflow claims
+agreeapprovedspecs;13relativelinks resolve/examples unchanged. [Finding/verdict](../../../../probes/TASK-016/review-short-readme.md).
+Allworks/workflows unchanged508; no tests/Native/build or productedit. Explicit
+exception commits ONLYthis task+existingreviewrecord, thenrestoreALLfreeze.
+Whole016stillneedsfinalMAINgates/newtestedartifact; oldFAILs/unknowncausesretained.
