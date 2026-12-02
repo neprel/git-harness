@@ -50,3 +50,13 @@ included. No fullsuite claim;111runtime/currentwheel237d unchanged, docs change
 awaits eventualhosted build-only artifacts. Source-onlyoffline currentimage/
 2collectonly/innercompile/exactruntime-pins andoriginalsource/doc/image review
 beforeNative. Finalactualhosted/defaultMac/manualbuildonly/018 stillOPEN.
+
+## Exact offline source image — developer/1
+
+Imagec2c4fffce31df41f02c0dff4a0ae43d0c1b025266ca4bf406d1672b5189909b6 matches
+391trackedworks exact79061ee6/111installedruntime/currentwheel237d/fivepins/Node/
+Piaddon/ARM. Retainedreview_fixture_image.py adaptedrevision/image/output/own
+absencecheck, Native0. input-history image/provenance/build/collectionretain
+result;2collectonly/innerprogramcompile/ownabsenceverified. Localuv0.9qualified
+diagnostic only, notCI0.13/finalhosted. Originalsource/doc/image assessment
+pendingbeforeNative. No newactualresults/green or runtimefixclaim.

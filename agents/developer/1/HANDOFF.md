@@ -1,3 +1,31 @@
+# CURRENT TASK018 source79061ee6/imagec2c4 preflight pending,2remaining
+
+Actualda94/3fea2FAIL0skip,safe/privateexport-rm0/absenceTRUEfaf41e03/review8e290095.
+Agytrigger/freshStop/workersstop/EOF0/sync0/prefix6 passed butinvented10fails;
+NativeSQLite7lastUSER/noWATCH evenafterexit. BoundedcompletenessNative0 audit
+1aa9d606 confirmscapturedHOME/SID/freshWALbackup/defaultcursorNone/allrows/no
+verifiedskippedalternativeexport. Managerruling removeONLYinvented10, preserve
+ALLactualNative=Core/prefix/order/provenance/unique/loss andexplicitNative
+displayed-vs-persistedlimit, no UI→DB/syntheticrepair/newRPC/flush/durabilitypromise.
+
+Source79061ee6 implementsruling +docs/testing/README/safe5scalarNativeobservation
+collectedinto hostedreport beforepytestcleanup/dedupaliases. ClaudeNOinputchange:
+currentCSI/freshTHISonly/noresend/oldbounds retained; read-onlyknownpinnedPID/TID
+TTY ICANON/ECHO +reuseexistingchannel_strace rawreadcounts betweenfirstarrow and
+originalfailure, no payload/readbuffer export/newkeys. Native0actualPythonstdin
+1read3bytes andprivatePTYattributesunchanged.233controlsPASS11.01s/Ruff299.
+
+Source-onlyoffline imagec2c4fffce31df41f02c0dff4a0ae43d0c1b025266ca4bf406d1672b5189909b6
+verified391works/111runtime/wheel237d/fivepins/Node/Piaddon/ARM/2collectonly/inner
+programcompile Native0. Originalsource/doc/imagepreflightrequested; no newNative
+yet. Next run_input_history.py exact2nodes2containers360/90 excludes9positives/
+globalcycle/no retry. PrivateUI/tmp pointer /tmp/task018-input-history-private-location
+afterexecution. Sourcecompleteness artifactsnative-source-completeness.md/json.
+
+018OPEN/016waits/finalgenuinehosted/manualbuildonly required. Preserveowner
+AGENTS/LICENSE+peerfiles/commit--onlyownpaths/no newagents/threads/push/tag/publish/
+accounts. No newownergate; routinefiniteexecution onlyafteroriginalpreflight.
+
 # CURRENT TASK018 D2observation/CSIup sourceda94a1e2/image3fea preflight pending
 
 Prior1843/1cd42FAIL0skip,exports/private/rm0/absenceTRUE8e3885c7/review2da306db.
