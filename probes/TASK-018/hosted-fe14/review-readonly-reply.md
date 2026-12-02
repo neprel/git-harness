@@ -44,3 +44,17 @@ push/dispatch/manual/full gate follows. Actual corrected Native/hosted result is
 unproved; oldfe14 failure and all earlier results stay unchanged. Whole018/final
 CI/tested manual build-only remain open;016 waits. Reviewer Native/model/client/
 push/dispatch/publish actions:0. Preserve owner/peer changes.
+
+
+## Completed current portable evidence
+
+The pending executor full-run boundary above is resolved. Existing reporter
+independently recomputed raw current JUnit/coverage:3450PASS/0 failures-errors-
+skips;4551/5348 true branches=85.09723261032161%.
+[Recomputed report](review-readonly-reply-portable.json). Executor log retains18
+Native deselected/52warnings/103.83s; this is checked executor full evidence, not
+a second independent full run. Configured package inputs remain byte-identical
+9f620/prior29 clean distribution checks apply. Source/image preflight60117bde
+alreadyPASS and delivered; no further acknowledgement gate for manager's single
+Agy90s scope. No new local Native/retry/positive replay/push/dispatch/manual or
+prior-cause claim follows. Whole018 stays open.

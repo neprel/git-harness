@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 cacfe currentfull3450PASS/0errors-skips/4551of5348truebranches
+85.097rawJUnit-coverage recomputed/executor18Native-deselected52warnings103.83s
+qualified/notindependentfullrepeat; packagedpaths9f620/prior29distchecks apply.
+review-readonly-replyaddendum+recomputedportable saved/taskappendUNSTAGEDfor
+executor nextownedcommit. 60117bde SOURCE-imagePASS ALREADYdelivered/no newackgate
+for managerONEAgy90scope. No reviewerNative/replay/push/dispatch/manual or oldcause
+claim; whole018OPEN/preserveownerpeerfiles.
+
 CURRENT TASK018 readonlycacfe65c/imageddb40b77 qualifiedSOURCE/CONTROLS/IMAGEPASS.
 156controls5.39s/Ruff299/map/workflowlint; ONLYreadonlysecondframecaptureequality
 removed, exactoncecontrolledreplyoracle/otherActormethodsAST unchanged. ALLinput/
