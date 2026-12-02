@@ -192,3 +192,17 @@ CodexF_GETLK PID=-1 observation reportedmanager; no activity/owner guardrelaxed.
 StaticAgy1.5.20archive transfer hit120s/incomplete; NOTverified/NOTnativefailure,
 oldbytesretained. Updaternowadvertises1.5.22, explicitlyNOTadopted. Pinned1.5.20
 releasebytes verification continues separately withoutclientexecution.
+
+
+### Independent Darwin peer source checkpoint — reviewer/1
+
+Qualified `6d430c44` SOURCE/CONTROLS PASS. [Review and evidence](../../../../probes/TASK-028/peer-port-review.md).
+Exact isolated snapshot: 148 tests passed in 3.62s; Ruff passed for six files.
+All three real Python child peer-PID checks pass; wrong-PID/UID refusals remain.
+Apple API/types verified; original Linux module ASTs match after removing only
+Darwin branches/imports. No capability, pin, protocol, history, dependency or
+workflow change. Zero native clients or dispatches. Hosted31 Python preflight
+excludes6d and establishes no client parity. Codex writer-PID attribution and
+actual five-client/shared-cycle proof remain open. TASK-028 stays in work;
+TASK-016 remains held. No additional gate or blanket replay is imposed.
+Prior findings and evidence are preserved.

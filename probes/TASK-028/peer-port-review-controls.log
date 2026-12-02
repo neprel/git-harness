@@ -1,0 +1,19 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-darwin-peer-21tznxr_/works
+      Built git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-darwin-peer-21tznxr_/works
+Installed 15 packages in 18ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-darwin-peer-21tznxr_/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 148 items
+
+tests/unit/test_codex_api.py ........................................... [ 29%]
+............................................                             [ 58%]
+tests/unit/test_opencode_witness.py .................................... [ 83%]
+...                                                                      [ 85%]
+tests/unit/test_pi_protocol.py ......................                    [100%]
+
+============================= 148 passed in 3.62s ==============================

@@ -1,0 +1,18 @@
+{
+  "source": "6d430c4454d61d896fbda53bd683b338d03488a7",
+  "baseline": "31e86c8aec59613e350e7a2f98038a0dd1d831d8",
+  "product_changed_paths": [
+    "works/src/git_harness/harnesses/codex/api.py",
+    "works/src/git_harness/harnesses/opencode/witness.py",
+    "works/src/git_harness/harnesses/pi/protocol.py",
+    "works/tests/unit/test_codex_api.py",
+    "works/tests/unit/test_opencode_witness.py",
+    "works/tests/unit/test_pi_protocol.py"
+  ],
+  "three_whole_modules_ast_identical_after_only_Darwin_branches_and_stdlib_imports_removed": true,
+  "public_caps_platform_pins_protocol_history_dependencies_workflows_unchanged": true,
+  "Darwin_peer_pid_from_kernel_not_calling_process": true,
+  "uid_gid_returned_by_public_getpeereid_explicit_C_types": true,
+  "native_client_invocations": 0,
+  "qualification": "Peer primitive checkpoint only, not native adapter parity"
+}
