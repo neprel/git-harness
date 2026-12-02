@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task018-review-worker-5ru2b8o6/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 29 items
+
+tests/unit/test_ci_release.py .............................              [100%]
+
+============================== 29 passed in 0.39s ==============================
