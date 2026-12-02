@@ -1,0 +1,42 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-remaining-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/4] FROM docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#4 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.65MB 0.0s done
+#5 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.092 111 current installed runtime files exact
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:d343a049974859f17e9f6826a4745f64bbc3930eeea76b15ec79048664931ee5
+#9 exporting manifest sha256:d343a049974859f17e9f6826a4745f64bbc3930eeea76b15ec79048664931ee5 done
+#9 exporting config sha256:98461834ad8cd1586ece48afa1902302339d15706dac52c77f9f44fff66a0acb done
+#9 exporting attestation manifest sha256:6e1605ffabd89401e9b212cae8c4f89c5d277b822268198d6cf5c39bf5db9d39 0.0s done
+#9 exporting manifest list sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0 done
+#9 naming to docker.io/library/git-harness-task018-readonly-reply:current done
+#9 unpacking to docker.io/library/git-harness-task018-readonly-reply:current 0.0s done
+#9 DONE 0.2s

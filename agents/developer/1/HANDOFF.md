@@ -1,3 +1,19 @@
+# CURRENTcacfe read-only fixture correction/fullportable/image PASS; reviewpending
+
+Contractreview00d46 supports removeONLY read-onlyfullframeequality/secondcapture.
+Sourcecacfe65c keeps exactknownreplyonce/currentownerSID/freshStopIdle/finalNativeCore
+and ALLpreinputfreshness/45s/quotas/runtime. Three existingframe bools diagnostic.
+3450fullPASS103.83s/18deselected/52warnings/4551of5348branches85.097;102focused8.71s/
+Ruff299/map-workflowlint0. Exactddb40b77 image/391works111runtime/wheel237d/pins/
+Node/addon/ONEAgycollect PASS Native0. Packagedpaths unchanged/prior29checksapply.
+Originalreviewer active on exactsource/controls/image. Manager scope ONLYfailed
+AgyDelivery/run_readonly_reply.py/ONE90container AFTERPASS; noextraackgate.
+Ten currenthostedpositives excluded. Existing private last-screen<=8KiB onfailure
+only, publicscalars/hash. No newNativeyet/push/dispatch/manual. RemoteFe14same:
+CI10PASS1FAIL(watcher45s exactrender/fresh causeUNKNOWN),all12portable3450? NO:
+remoteFe14reports3444PASS; currentLOCAL3450. EightfoundationPASS/PRReleaseSUCCESS/
+NOmanual. SourcefixdoesNOTproveoldcause.018OPEN/016waits/rootLICENSEfac6/peerfiles.
+
 # CURRENT fe14 Native10/1 FAIL; NOmanual/retry/Native/push
 
 CI46803259724 nativejobFAIL:11tests10PASS1FAIL0error-skip. OnlyAgyDelivery fails

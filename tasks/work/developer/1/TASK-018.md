@@ -1748,3 +1748,5 @@ Exact391works111runtime/wheel237d/pins/Node/addon/ARM/f49prefix/ONEAgycollect/
 D1finallyAST/innercompile/private8KiBexport verified. Executorfullrun pending/no
 newfullclaim. No blocker managerONEfailedAgy/container90; tenpositivesexcluded/
 no retry/push/dispatch/manual/fullgate. ReviewerNative0/actual+whole018OPEN.
+
+Currentcacfe verification3450PASS/18Native deselected/52warnings/103.83s/4551of5348truebranches85.097;102focusedPASS8.71s/Ruff299/map-workflowlint0. Exactddb40b77 source-image/391works/111runtime/wheel237d/pins/Node/addon/ONEAgycollect PASS Native0. [Validation](../../../../probes/TASK-018/hosted-fe14/readonly-reply-validation.json). Augmentedhistoricalfailurefacts1622max/unchanged2048cap. Packagedpaths unchanged/prior29checks apply. Originalexactpreflight pending; no newNative/push/dispatch/manual.
