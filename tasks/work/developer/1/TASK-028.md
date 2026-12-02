@@ -368,3 +368,20 @@ cleanup/45s/60s guards remain. No source blocker to manager's bounded next hoste
 two-case invocation. Native0/no dispatch/product edit by reviewer. Old run remains
 FAILED2/2/full failure chain unproved. Partial consultation only: TASK-028 stays
 in work, actual hosted/all-five/shared-cycle acceptance pending; TASK-016 held.
+
+
+### Reviewed platform identity corrections: next bounded hosted run
+
+Original reviewer accepts e25a4e90 source/controls atfea5172c:494 independent
+Python checks and five-file lint/format pass. Exact OS parent size and observer
+pin now match the verified native artifact; two passive failure booleans distinguish
+absent registration. All functional/identity/busy/Stop/request/45s/60s checks and
+workflow selection remain. These are necessary source corrections; the complete
+old hosted failure chain remains unproved and46866555877 stays failed.
+
+Manager pushes reviewed corrections plus coordination metadata, then dispatches
+ONE new direct _native-acceptance.yml two-case macOS run on that exact main head.
+This is a new isolated fixture with corrected source, not an automatic delivery
+retry or release. Verify run/head/job selection, preserve actual result and wait
+for evidence before further source/hosted correction. TASK-028 remains in work;
+all-five/shared-cycle acceptance and TASK-016 release remain pending.
