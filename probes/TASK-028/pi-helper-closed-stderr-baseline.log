@@ -1,0 +1,62 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_optional_diagnostic_closed_stderr_keeps_original_refusal _________
+
+budget = <git_harness.activation.Budget object at 0x106fad550>, incoming = 0
+outgoing = 1
+
+    def read_pipe(budget, incoming=0, outgoing=1):
+        for fd in (incoming, outgoing):
+            node = os.fstat(fd)
+            if not (stat.S_ISFIFO(node.st_mode) or stat.S_ISSOCK(node.st_mode)):
+>               raise ValueError("Pi helper requires native-owned subprocess pipes")
+E               ValueError: Pi helper requires native-owned subprocess pipes
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/registration.py:231: ValueError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1070208a0>
+capsys = <_pytest.capture.CaptureFixture object at 0x106facd70>
+
+    def test_optional_diagnostic_closed_stderr_keeps_original_refusal(monkeypatch, capsys):
+        writes = []
+    
+        class ClosingStream(io.StringIO):
+            def write(self, value):
+                count = super().write(value)
+                writes.append(value)
+                if value == "\n":
+                    self.close()
+                return count
+    
+        def reject(*args):
+            raise ValueError("Pi native parent command differs")
+    
+        monkeypatch.setattr(registration, "read_pipe", lambda *args: {})
+        monkeypatch.setattr(registration, "handle", reject)
+        stream = ClosingStream()
+        with monkeypatch.context() as patch:
+            patch.setattr(registration.sys, "stderr", stream)
+>           result = registration.main(["prepare"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:439: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<submitted-main>:358: in main
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_pi_registration.test_optional_diagnostic_closed_stderr_keeps_original_refusal.<locals>.ClosingStream object at 0x106db1600>
+value = 'git-harness Pi helper diagnostic: 1,9,1,231,0,0'
+
+    def write(self, value):
+>       count = super().write(value)
+                ^^^^^^^^^^^^^^^^^^^^
+E       ValueError: I/O operation on closed file
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:425: ValueError
+=========================== short test summary info ============================
+FAILED tests/unit/test_pi_registration.py::test_optional_diagnostic_closed_stderr_keeps_original_refusal
+1 failed in 1.80s
+EXPECTED BASELINE FAILURE VERIFIED; no Native invocation

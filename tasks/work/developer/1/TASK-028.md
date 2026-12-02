@@ -2666,3 +2666,17 @@ privateuvbuild two resources PASS. No Native/run/push/dispatch or SDK/title/caus
 fixPASS claim. Preserve reviewer70bc6c21 sameproof failed verdict. Originalreviewer
 exactsource before manager nextactual; TASK028WORK/PiCodexClaude+cyclepending/
 TASK016held/Agy902/OC11878/oldproofs/LICENSEfac6 retained.
+
+
+### Pi classification partial source correction requested — reviewer/1
+
+Independent60f44d1d archive601PythonPASS9s/27JSsourcePASS/Ruff4, but optional
+secondmetadata print suppressesOSError only. Actualmain+stdlibStringIO closing
+after originalfirstline returns1 atbaselinef967 but raisesValueError at60f,
+instead of preserving original functionrefusal. Function-level gap, not actual
+Nativecause; unhandledprocessmaystill exit1. Minimal closedstream optional-write
+handling+regression required before source-ready verdict; no guard/budget/raw/
+query/framework change. Evidence/repro:
+`probes/TASK-028/pi-helper-classification-return.md` plusJSON/logs/script.
+No Native/run/retry/productedit by reviewer. Correctedsource to reviewer/1;
+TASK028 remainsdeveloperWORK/Agy902OC11878 retained/016held.

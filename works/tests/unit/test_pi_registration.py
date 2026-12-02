@@ -1,6 +1,7 @@
 """Synthetic native-owned Pi bridge; no Pi CLI, SDK or inference is executed."""
 
 import copy
+import io
 import json
 import os
 import socket
@@ -414,3 +415,29 @@ def test_optional_diagnostic_write_failure_keeps_original_refusal(monkeypatch):
         result = registration.main(["prepare"])
     assert result == 1
     assert "".join(writes) == "git-harness Pi helper unverified: native_command\n"
+
+
+def test_optional_diagnostic_closed_stderr_keeps_original_refusal(monkeypatch, capsys):
+    writes = []
+
+    class ClosingStream(io.StringIO):
+        def write(self, value):
+            count = super().write(value)
+            writes.append(value)
+            if value == "\n":
+                self.close()
+            return count
+
+    def reject(*args):
+        raise ValueError("Pi native parent command differs")
+
+    monkeypatch.setattr(registration, "read_pipe", lambda *args: {})
+    monkeypatch.setattr(registration, "handle", reject)
+    stream = ClosingStream()
+    with monkeypatch.context() as patch:
+        patch.setattr(registration.sys, "stderr", stream)
+        result = registration.main(["prepare"])
+    assert stream.closed
+    assert result == 1
+    assert "".join(writes) == "git-harness Pi helper unverified: native_command\n"
+    assert capsys.readouterr().out == ""

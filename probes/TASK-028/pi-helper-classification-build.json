@@ -4,7 +4,7 @@
   "resources": [
     {
       "path": "src/git_harness/harnesses/pi/registration.py",
-      "sha256": "3072ab6dbca493458e7dfb6bdc07b62d5778c7749a32f3618cf476e3490600df",
+      "sha256": "eca3507dda5d8dee43848af9cb6df6aff274071b9e31e310d0aca5a0b26be45d",
       "wheel_matches": true,
       "sdist_matches": true
     },

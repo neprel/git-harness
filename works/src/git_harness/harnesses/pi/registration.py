@@ -354,7 +354,7 @@ def main(arguments=None):
             diagnostic = _error_diagnostic(error, args)
         except Exception:
             diagnostic = (0, 0, 0, 0, 0, 0)
-        with suppress(OSError):
+        with suppress(OSError, ValueError):
             print(
                 "git-harness Pi helper diagnostic: " + ",".join(map(str, diagnostic)),
                 file=sys.stderr,
