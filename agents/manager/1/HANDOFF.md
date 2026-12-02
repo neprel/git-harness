@@ -1,5 +1,98 @@
 # Git Harness manager handoff
 
+## CURRENT: audit corrections accepted; combined reviewed-head hosted continuation
+
+SourceA1/A2 a06cf775 accepted2b08f182 (266 independentPython/Ruff4); priorreadonly
+replyobserver8a39 acceptedba1a; rootedc+audit accepted34a02112. No sourceblocker.
+OldASTs reconstruct afteronlyintended changes; runtime/package/workflows/pins/
+nodes/input/owner/context/history/provider/cleanup same. A3=45/60/hook3s same.
+Owner informed findings/corrections. Manager combinedpush once aftercoordrecord.
+Developer authorized EXACTnewmainCI SUCCESS -> ONEsamehead existingrelease.yml
+buildonly, pinrun provenancebeforeanyfurtherpush, finalartifact->originalreviewer.
+No newlocalNative/image/fullsuite/retry/tag/upload/accounts. OldFAILs stayFAIL/
+actualcausesUNPROVEN. RootREADME includesrequestedmechs/quickstart/JSON/flow/
+examples/footeredit; ownerAGENTS/LICENSE untouched. TASK016 finalartifactopen;
+archive010 onlyafterindependent016acceptance.
+
+## CURRENT: bounded CI audit A1/A2 minimal test corrections assigned
+
+Owner informed of findings/proposals. Task authorizes developer ONLYA1 remove
+readonlycycleregistration nonemptyframe gate (keep pump/consent/input/context);
+A2 exit_zero retainoldforms plus exactPIDzeroentry/laterterminalzero/independent
+status0 fallback withallwait/order/3s guards. ExistingfocusedPythonproof+affected
+controls -> originalreviewer beforehosted. A3 Agy45s/outer60 UNCHANGED; no arbitrary
+increase withoutphaseevidence. Reviewer recordsaudit+rootedcSOURCEPASS in existing
+task/review-short-readme only. NO Native/image/fullsuite/push/hosted/manual/retry,
+framework/product/workflow/node changes. OwnerAGENTS/LICENSE untouched; rootdocs
+pendingcombinedreviewedpush. TASK016 finalarchives stillpending/oldFAIL retained.
+
+## CURRENT: owner README editorial edits; CI audit preliminary findings
+
+Root currentedc242af: mechanisms table82b8, ownerremoved ARMscope sentenceabb709,
+Getstarted moved directlyafterfeatures0a518, footer upstreamnotice phrasedremoved
+edc242 (actualTHIRD_PARTY_NOTICES/LICENSE unchanged). Pending reviewer finalroot
+source verdict, no push undercurrentCIauditfreeze. Nativeacceptance workflow is
+ubuntu24.04-arm; foundation/portableLinux ubuntu-latest—doNOTclaimnativeAMDproof.
+8a39source acceptedba1a. Reviewer boundedCIaudit preliminary A1 cycle readonly
+registration needlesslygatednonemptywholeframe; A2 zeroexit requires literalresume
+althoughsamePIDterminalzero+independentwaitzero canprove nonreturningexit.
+Owner informed ofproposals beforechanges; detailedreport pending. NO A1/A2changes
+implemented/authorized yet. No newNative/fullsuite/push/manual/retry. Task016open,
+oldbffFAIL+causeUNPROVEN preserved; ownerAGENTS/LICENSE remain dirtyuntouched.
+
+## CURRENT: owner stable-functional CI audit; README native-mechanism table
+
+Owner questions unnecessary flaky CI constraints; reviewer assigned bounded
+source audit against approved requirements/necessity plus exact8a39d210 readonly
+reply-observer patch review. Report material corrections owner BEFORE substantial
+changes. Freeze pushes/hosted/manual; NO localNative/fullsuite/retry/framework.
+Task ownerclarification appended/current local; preserve peer updates.
+Manager root README82b8dce8 committed actualnative mechanisms perharness table;
+Codex thread/queue/add RPC (notCLIqueue subprocess), ClaudeChannels, OpenCodeHTTP,
+Pi followUp extension, AgyLS API; lifecycle/history/resume columns. Original
+reviewer asked sourceverdict alongside8a39/audit. No product changes; rootpending
+push until reviewedcombinedreadyhead. OwnerAGENTS/LICENSE dirty untouched.
+Older bff hostedFAIL preserved; source boundarydefect demonstrated butactualcause
+UNPROVEN. TASK016 finalarchives pending; no release/tag/upload/account action.
+
+## CURRENT: minimal read-only reply observer correction authorized
+
+Source-only View->Actor boundary proved false-negative on unrelated redraw,
+NOT actualhostedcause. Developer authorized TWO reply callsites use current
+renderer.capture afterexistingactor.current; exactline/owner/freshStop/history/
+counts/allbounds/input+consent+frame unchanged. ExistingfocusedPythonproof and
+controls -> originalreviewer beforehosted. OptionalNative diagnostic REVOKED as
+unneeded. No product/helperframework/localNative/image/fullsuite/dispatch now.
+Taskappend current; preserve bffFAIL/unknowncause and ownerAGENTS/LICENSE.
+
+## CURRENT: bounded source-only display-filter control first — 2026-12-02
+
+Developer taskappend authorizes first source-only Pythoncontrol View.screen ->
+Actor.frame -> trigger_replied. Reviewer found whole-frame redraw over30ms yields
+empty filteredframe evenif rawcaptures bothhave marker. Existinganymarkerfalse
+therefore NOT rawabsence proof; actualhostedcause stillUNPROVEN. Demonstrate
+stablemissing vs bothcapturemarker+unrelatedrowredraw, NO behaviorchange yet.
+Preserve all inputfreshness/owner/history/provider/45s guards. Report control
+before proposingminimum observercorrection. Prior boundedcontentfree phase/
+provider/Stop timing+ONEexistingAgy-delivery LinuxDocker/mock remains conditional
+only ifsource/savedfacts insufficient, unchangedpins/private/acceptedimage;
+no newimage/fullsuite/paid/otherclient/hosted/manual/retry. No deadlineincrease.
+CurrentbffCI Native10PASS/1AgyFAIL remainsFAIL; finalartifact/016open. Taskappend
+local, ownerAGENTS/LICENSE untouched; managerhandoff is own pendingmetadata.
+
+## CURRENT: bff CI Antigravity watcher reply gap, readonly review — 2026-12-02
+
+Exactbff CI46845579245 Native10PASS/1Agy-deliveryFAIL; Claude2/2+cyclePASS.
+Artifact15585634239 ZIP762e1fc76089cddd31d7e8db91838b63c4ae4c8229d48615ecd1fba2b2c786de
+verified/sixJSON in hosted-mainbff. controller727 watcher deadline; accepted1,
+providerwatchresponsewritten/error0/nativeidletrue, but renderedmarkersfalse and
+storedwatchmarkersteps0; timer notstarted. CauseUNKNOWN, no PASS inference from
+provider admission. Reviewer assigned bounded READONLY source/evidence assessment;
+no source/timeout/gate change or newNative/retry/manual authorized. Developer
+finishes existingCIstatus/provenance independently; mainmanual for bff NONE.
+Keep all historical failures/ownerfiles/README. TASK016 finalartifact/review open.
+Prior CI->manual authorization conditional green; current bff hasNOT met it.
+
 ## CURRENT: split-kill source accepted, new-head hosted gates authorized — 2026-12-02
 
 Original reviewer SOURCE/CONTROLSPASS a7865415 at81122cf4,214 independentPython

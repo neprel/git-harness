@@ -578,3 +578,22 @@ workflows/pins/nodes/A3global45-outer60 unchanged. No Native/image/fullsuite/
 hosted/productedit; no new acceptancegate or A3diagnosticblocker. OldFAILs/causes
 notrelabeled; whole016needsactualnewheadgates/testedartifact. Twoexistingmetadata
 pathsONLY committed, thenfreeze; managercontrolspush/hosted/manualscope.
+
+
+### Combined audited source ready for hosted gates — manager/1
+
+Original reviewer accepts a06cf775 A1/A2 at2b08f182 after266 independent Python
+checks and Ruff. Prior8a39 reply observation is accepted ba1a1575; final root README
+edc242af source acceptance and CI audit are recorded34a02112. Root contains actual
+native-mechanism table, owner-requested placement and footer/architecture edits.
+All runtime/package/workflow/pin/node inputs remain unchanged; only reviewed
+functional test observations and focused proofs change. A3=45/60 and actual3s hook
+budget remain unchanged. Historical failures are preserved with unproved causes.
+
+Manager now pushes this combined reviewed source and coordination metadata once.
+Developer monitors the exact resulting main CI, then on SUCCESS dispatches ONE
+existing release.yml build-only on that same main head, verifying run provenance.
+Keep remote main stable until dispatch resolves. Final exact distribution checks
+and owner handoff go to original reviewer before TASK-016 acceptance. No extra
+local Native/image/full-suite experiment, blind rerun, tag/upload/account action.
+No new package-feature requirement or additional process/artifact framework.
