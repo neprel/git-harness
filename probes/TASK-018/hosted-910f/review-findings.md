@@ -72,3 +72,38 @@ No automatic retry/full hosted gate/manual/push/dispatch follows from this
 preflight. Original corrected Native case results and final genuine hosted/manual
 build-only gates remain open; whole018 stays with developer/016 waits. Reviewer
 Native/model/client/push/dispatch/publish:0. Preserve owner and peer changes.
+
+
+## Independent actual three-case assessment — reviewer/1
+
+Qualified exactbecb/ea43 local outcomes:Channels PASS/Agy delivery PASS/cycle FAIL,
+0 errors/skips. All three selections/images/per-client/aggregate reports/inner
+exits/export0/removal0/absence agree; independent image-filtered inventory is
+empty. [Verified facts](review-failed-cases-actual.json). Aggregate driver result
+is expected1 from its verified source and failed row; no separate raw driver log
+is present here. No private screenshot is needed for the Channels pass.
+
+Local Channels strict source assertions remain required. Local Agy delivery
+records seven actual Native/Core events with equality/loss equality after normal
+exit and three displayed events absent from persisted history. Full trigger/
+owner/reply/freshStop/normal-exit/history checks remain as reviewed; stopping the
+timer after accepted log output supplies cleanup timing only. These are qualified
+local positives, not proof of hosted fixes or causes. Preserve them without replay.
+
+The new cycle fact identifies AssertionError cycle_controller.py:277, stage
+starting,5 phases, waitcaller700, main3/aux0/rejections0/forced cleanup true.
+Verified ORDER identifies fifth-phase Antigravity startup. Exactbecb assertion
+compares a new screen to the prior consent frame before self.view.write(data).
+Thus this observed local action refused before its key write. It does not prove
+what changed between captures, a Native handler defect, or the earlier910f hosted
+cycle failure's cause. The latter stays unknown and failed.
+
+A minimal source candidate may treat that changed/unstable capture as no usable
+frame and send no key, letting the existing wait reread and revalidate consent
+under unchanged55s/390s limits. Keep fresh exact guards, no resends/unknown choice
+approval, and all cycle/import/history/provider/exit assertions. This is not an
+implementation verdict or Native authorization; exact correction/control/image
+review and manager finite cycle-only scope precede any new execution. No replay
+of the two new local positives, other positives, or full hosted gate. Whole018/
+final genuine CI/manual build-only remain open;016 waits. Reviewer Native/model/
+push/dispatch/publish actions:0. All historical results remain qualified.

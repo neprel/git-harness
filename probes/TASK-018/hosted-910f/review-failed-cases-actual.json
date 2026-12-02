@@ -1,0 +1,25 @@
+{
+  "source_revision": "becb34ff",
+  "image": "sha256:ea43094284b734fee34672ca953652c7577c4c1a1f9d70107620865584aff796",
+  "tests": 3,
+  "passes": 2,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "channels": "qualified local PASS",
+  "antigravity": "qualified local PASS",
+  "antigravity_observation": {
+    "primary_native_canonical_events": 7,
+    "final_history_after_normal_exit": true,
+    "persisted_native_core_equal": true,
+    "persisted_native_loss_counts_equal": true,
+    "displayed_trigger_events_not_persisted": 3
+  },
+  "cycle": "FAIL; pre-key fresh consent-frame equality assertion",
+  "cycle_phase_from_verified_order": "fifth phase Antigravity startup",
+  "selection_reports_inner_exits_export_remove_absence_and_empty_inventory_verified": true,
+  "expected_aggregate_driver_exit": 1,
+  "individual_raw_driver_log_not_present": true,
+  "earlier_hosted_cycle_cause_still_unknown": true,
+  "reviewer_native_executions": 0
+}

@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actualbecb/ea43 localChannelsPASS/AgyDeliveryPASS/cycleFAIL0errors-
+skips verified3selection/reports/innerexits/export-rm0/absence+emptyinventory.
+AgyNative7/Core-loss equality/3displayedunpersisted explicit. Cycle277freshframe
+assertBEFOREchoicekey/fifthAgy startup/wait700/main3aux0/reject0/forcedcleanup.
+Earlier910fhostedcyclecauseUNKNOWN. No-keyunusableframe defer/reread/revalidate
+inside55/390 candidateONLY/exactsource-controls-image+managercycle-onlyscope
+beforeexecution; no staleapproval/resend/budget/runtimechange. Two newlocal
+positives preserved/noreplay. hosted-910f review-findings+review-failed-cases-
+actual.json recorded; taskappendleftUNSTAGEDwithpeerpendingupdate/notifydeveloper.
+ReviewerNative0/whole018+finalhosted/manualbuildOPEN/016waits/alloldresultskept.
+
 CURRENT TASK018 becb34ff/imageea430942 qualifiedSOURCE/CONTROLS/IMAGEPASS.
 910fCI46798808742 8PASS3FAIL liveartifact15565736594 digest/head+6JSONverified;
 12portable/8foundation acrossCI+PR PASS. Channels fresh2->1->0singleUp/readback/
