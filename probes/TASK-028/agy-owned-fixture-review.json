@@ -1,0 +1,42 @@
+{
+  "observer_whole_bytes_only_redundant_hash_removed": true,
+  "entire_acceptance_except_timing_helper_ast_unchanged": true,
+  "workflow_only_mac20_matching_linux20": true,
+  "all_product_bytes_unchanged": true,
+  "only_expected_six_test_docs_workflow_paths": true,
+  "source_revision": "759ac81b",
+  "baseline_revision": "11bb182e",
+  "native_invocations": 0,
+  "timing_values": {
+    "checkpoint": {
+      "default": 15.0,
+      "command": 20.0,
+      "controller": 340.0,
+      "capsule": 355.0
+    },
+    "delivery": {
+      "default": 15.0,
+      "command": 20.0,
+      "controller": 378.0,
+      "capsule": 393.0
+    },
+    "full": {
+      "default": 15.0,
+      "command": 20.0,
+      "controller": 536.0,
+      "capsule": 551.0
+    },
+    "two_case_runner": 763.0
+  },
+  "focused_tests": {
+    "passed": 650,
+    "seconds": 11.79
+  },
+  "ruff_and_format_files": 4,
+  "workflow_lint_exit": 0,
+  "workflow_lint_output_bytes": 0,
+  "native_map_source_only": {
+    "complete": true,
+    "requirements": []
+  }
+}

@@ -1932,3 +1932,18 @@ ledger calculator matchesall3helper modes. Existing40selector controls included.
 Logs/sourcechecks/commands linked from note. Return coherent source to original
 reviewer before manager validation; no Native/newrun/retry/push/dispatch oractual
 PASS/causeclaim. Allpriorproofs/TASK028WORK/allfive+cycle pending/016held/LICENSEfac6.
+
+
+### Owned observer/complete ledger partial source acceptance — reviewer/1
+
+Scoped759ac81b accepted SOURCE/CONTROLS only. Immutable archive650PASS11.79s/
+Ruff+format4/workflowlint0/source mapcomplete. Wholehook exact repeatTESThash
+removal only; capsule fullpin-beforelaunch/Actor+observer liveorigin/freshStop/
+currentidle remain, allproductbytes unchanged. Wrongmanifest/binary actualcapsule
+controls reject beforeconfinement/client. Purehelper path ledger independently
+traced/reproduced340/378/536 andcaps355/393/551/twoaliases763;40selectors retain
+other/isolation120. Oneinitialdeadline/bothOS/no newSLAs; onlyMacjob15->20 matching
+Linux20. Allquotas/interval8/productguards/functionaloracles preserved. Evidence:
+`probes/TASK-028/agy-owned-fixture-review.md` plusJSON/log. No actual missingStop/
+timerdue0 cause or Native success proved; priorproofs preserved. No Native/run/
+retry by reviewer. TASK028WORK/allfive+cycle pending/TASK016held.
