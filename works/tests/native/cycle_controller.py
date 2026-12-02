@@ -313,6 +313,7 @@ class Cycle:
         return "" if blocked else frame
 
     def wait(self, name, actions, seen, predicate, until):
+        self.report["wait_call_line"] = sys._getframe(1).f_lineno
         while time.monotonic() < min(until, self.deadline):
             assert not self.server.rejections, "fixed provider refused a request"
             frame = self.frame(name, actions, seen)
@@ -807,6 +808,8 @@ def main():
                 result="failed",
                 error_type=type(error).__name__,
                 error_site=[site.tb_frame.f_code.co_name, site.tb_lineno],
+                error_file=Path(site.tb_frame.f_code.co_filename).name,
+                error_line=site.tb_lineno,
             )
             raise
         finally:

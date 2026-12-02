@@ -379,6 +379,14 @@ def stopped(actor, row, caller):
         pass
 
 
+def stop_accepted_timer(actor, timer, caller, log):
+    if timer_log_facts(log)["timer_accepted_count"] != 1:
+        return False
+    assert workers(actor)[0]["status"] == "running"
+    stopped(actor, timer, caller)
+    return True
+
+
 def install_history(root, cwd, environment):
     target = Target(cwd / ".sessions/chosen.json", cwd)
     source = HistoryHarness("fixture", root / "portable-source")
@@ -489,6 +497,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             report["stage"] = "seed-primary"
             sent, enabled = checkpoint_only, False
             watch = timer = None
+            timer_stopped = False
             watch_stop_floor = timer_stop_floor = None
             while time.monotonic() < deadline:
                 frame = actor.frame()
@@ -653,13 +662,18 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     assert len(rows) == 1 and rows[0]["status"] == "running"
                     timer = rows[0]
                     continue
+                # Stop recurrence after the acknowledged first delivery, before
+                # waiting for its rendered reply and fresh completion checkpoint.
+                # The log schedules cleanup only; it cannot satisfy those checks.
+                if not timer_stopped:
+                    timer_stopped = stop_accepted_timer(actor, timer, caller, root / "timer.log")
                 if (
                     provider.main == 5
+                    and timer_stopped
                     and actor.trigger_replied(wire.TIMER_REPLY, frame)
                     and actor.completed_idle(session, timer_stop_floor)
                 ):
-                    assert workers(actor)[0]["status"] == "running"
-                    stopped(actor, timer, caller)
+                    assert not workers(actor)
                     if delivery_only:
                         assert not store_for(actor).index_path.exists()
                         report["history_disabled_until_final_sync"] = True

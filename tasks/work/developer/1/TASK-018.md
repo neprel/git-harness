@@ -1545,3 +1545,13 @@ and [ReleasePR46798808734](https://github.com/neprel/git-harness/actions/runs/46
 already running, samehead. No push/dispatch repeated. [Start snapshot](../../../../probes/TASK-018/hosted-910f/runs-start.json).
 WAITCIgreen beforemanualRelease, no localNative/replay/newworkflow. RootLICENSE
 SHA unchangedfac6. AllpreviousEFDFfailures preserved/018OPEN.
+
+### Hosted910f final failure evidence — developer/1
+
+[Findings and exact reports](../../../../probes/TASK-018/hosted-910f/findings.md):
+CI46798808742 FAIL, PRRelease46798808734 PASS with approved native/build skips.
+Both six-portable/four-foundation matrices PASS. Native8PASS/3FAIL/0error-skip:
+Channels MCP selection remains2 at wait508; Agy timer second due tick/main-limit5
+refusal; new globalcycle FAIL has no child failure facts. Causes/limits and
+source-linked fixture candidates recorded; no fix/acceptance claim. No manual
+Release or retry/newNative launched;018OPEN/016waits/prior outcomes preserved.

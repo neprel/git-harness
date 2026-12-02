@@ -441,6 +441,30 @@ class Scenario:
         )
         self.save()
 
+    def select_this_mcp(self):
+        from tests.native.claude.controller import managed_mcp_selection
+
+        def selected(frame, option):
+            try:
+                return managed_mcp_selection(frame) == option
+            except RuntimeError:
+                return False
+
+        # The two selections share the original three-second budget. Each key
+        # follows a fresh readback; never submit the future-server selection.
+        until = time.monotonic() + self.remaining(3)
+        for before, after in ((2, 1), (1, 0)):
+            self.remaining(until - time.monotonic())
+            self.action(
+                "select-this-mcp-step-" + str(after),
+                b"\x1b[A",
+                expected=lambda frame, before=before: selected(frame, before),
+            )
+            self.wait(
+                lambda after=after: selected(self.view.screen(), after),
+                until - time.monotonic(),
+            )
+
     def onboard(self):
         done = set()
         until = time.monotonic() + self.remaining(45)
@@ -504,8 +528,7 @@ class Scenario:
                     or "❯ContinuewithoutusingthisMCPserver" not in compact
                 ):
                     continue
-                self.action("select-this-mcp-only-not-future-servers", b"\x1b[A\x1b[A")
-                self.wait(lambda: "❯UsethisMCPserver" in "".join(self.view.screen().split()), 3)
+                self.select_this_mcp()
                 choice = ("mcp", b"\r")
             elif "WARNING:Loadingdevelopmentchannels" in compact and "dev" not in done:
                 # Exact pinned ordinary indexed renderer; alternate layouts

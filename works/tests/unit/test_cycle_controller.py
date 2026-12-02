@@ -14,6 +14,45 @@ from tests.native.cycle_profiles import prepare
 from tests.native.cycle_protocol import UNRELATED
 
 
+def test_failed_cycle_exports_primary_site_without_private_child_data(tmp_path):
+    import json
+
+    from tests.native.test_cross_harness_cycle import record_cycle_failure
+
+    out = tmp_path / "case"
+    out.mkdir()
+    private = "PRIVATE_CYCLE_BODY_TOKEN"
+    report = {"result": "incomplete", "controller_exit": 1}
+    record_cycle_failure(
+        out,
+        report,
+        {
+            "error_type": "TimeoutError",
+            "error_file": "cycle_controller.py",
+            "error_line": 330,
+            "phases": [{"stage": "closed"}, {"stage": "starting", "harness": "claude"}],
+            "main": [0, 0, 0, 0, 0, 0],
+            "aux": [0, 1, 0, 0, 0, 0],
+            "provider_rejections": [private],
+            "forced_cleanup": True,
+            "private_frame": private,
+        },
+    )
+    encoded = (tmp_path / "native-failure.json").read_text()
+    assert private not in encoded and len(encoded.encode()) < 2048
+    facts = json.loads(encoded)
+    assert facts["error_line"] == 330 and facts["error_file"] == "cycle_controller.py"
+    assert facts["error_type"] == "TimeoutError" and facts["stage"] == "starting"
+    assert facts["observation"] == {
+        "cycle_phases": 2,
+        "wait_call_line": None,
+        "provider_rejections": 1,
+        "forced_cleanup": True,
+        "provider_main": 0,
+        "provider_aux": 1,
+    }
+
+
 @pytest.mark.parametrize("prior_turns", [1, 5])
 def test_controlled_codex_seed_round_trips_actual_codec_and_core(
     tmp_path, monkeypatch, prior_turns, codex_import_provider

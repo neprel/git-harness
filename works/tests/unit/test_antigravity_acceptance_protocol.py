@@ -121,6 +121,24 @@ def test_timer_log_observation_is_bounded_and_ignores_payloads(tmp_path):
     assert timer_log_facts(path)["timer_due_count"] is None
 
 
+def test_timer_cleanup_waits_for_one_complete_accepted_send(tmp_path, monkeypatch):
+    from tests.native.antigravity import controller
+
+    actor, timer, caller = object(), {"id": "only-timer"}, {}
+    stopped = []
+    monkeypatch.setattr(controller, "workers", lambda _: [{"status": "running"}])
+    monkeypatch.setattr(controller, "stopped", lambda *args: stopped.append(args))
+    path = tmp_path / "timer.log"
+    for text in (None, "tick: 1 pending notification\n", "send: accepted via native"):
+        if text is not None:
+            path.write_text(text)
+        assert controller.stop_accepted_timer(actor, timer, caller, path) is False
+        assert not stopped
+    path.write_text("tick: 1 pending notification\nsend: accepted via native\n")
+    assert controller.stop_accepted_timer(actor, timer, caller, path) is True
+    assert stopped == [(actor, timer, caller)]
+
+
 def body(turn):
     if turn == 5:
         pairs = [("user", p.SEED), ("model", p.SUMMARY), ("user", p.RECEIVE)]

@@ -1,3 +1,15 @@
+# CURRENT910f CI FINAL FAIL; source-linked fixture corrections next
+
+CI46798808742FAIL, ReleasePR46798808734SUCCESS (approved native/build skips).
+Both6portable+4foundationPASS. Native8PASS3FAIL/noerror-skip; exact reports and
+findings under probes/TASK-018/hosted-910f. Channelswait508/MCPselection2/main0;
+Agy timer due2/send1/accepted1/main-limit5 refusal; cycle nonzero with missing
+childfailurefacts, actualcauseUNKNOWN. No manualRelease/retry/newNative/push.
+Manager native roundtrip reconfirmed; source/controls/originalreview before
+finite failedcase execution. Proposed samebudget staged2Up, stop timer after
+firstaccepted then retainreply+freshStop checks, boundedcyclechildfacts only.
+No runtime/quota/deadline relax.018OPEN/016waits/rootLICENSE and peers preserved.
+
 # CURRENT recovery: push910f COMPLETED, monitor existing CI, NO repeat
 
 Remote910fbc9e4d5ced02d1ce07af7ff58ff5f56b3e28 confirmed afterserverrestart.

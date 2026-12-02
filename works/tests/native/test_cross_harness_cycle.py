@@ -11,7 +11,12 @@ from pathlib import Path
 import pytest
 
 from tests.native.antigravity.capsule import current_runtime
-from tests.support.native_isolation import enable_loopback, run_audited_client, verify_isolation
+from tests.support.native_isolation import (
+    enable_loopback,
+    record_failure,
+    run_audited_client,
+    verify_isolation,
+)
 
 pytestmark = pytest.mark.native
 VERSIONS = {
@@ -26,6 +31,26 @@ VERSIONS = {
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def record_cycle_failure(out, report, state):
+    """Project only bounded primary failure facts, never the private child report."""
+    phases = state.get("phases", [])
+    report["controller"] = {
+        key: state.get(key) for key in ("error_type", "error_file", "error_line")
+    }
+    report["controller"].update(
+        stage=phases[-1].get("stage") if phases else "startup",
+        failure_observation={
+            "cycle_phases": len(phases),
+            "wait_call_line": state.get("wait_call_line"),
+            "provider_rejections": len(state.get("provider_rejections", [])),
+            "forced_cleanup": state.get("forced_cleanup"),
+            "provider_main": sum(state.get("main", [])),
+            "provider_aux": sum(state.get("aux", [])),
+        },
+    )
+    report["failure_facts"] = record_failure(out, "shared-cycle", report)
 
 
 def exercise(
@@ -125,8 +150,10 @@ def exercise(
                 timeout=420,
             )
             report["controller_exit"] = result.returncode
-            assert result.returncode == 0
             state = json.loads((evidence / "controller.json").read_text())
+            if result.returncode != 0:
+                record_cycle_failure(out, report, state)
+            assert result.returncode == 0
             if observe_codex:
                 assert state["result"] == "observed" and not state["phases"]
                 assert not any(state["main"][:5]) and state["main"][5] <= 1

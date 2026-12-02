@@ -60,6 +60,59 @@ def test_final_frame_selection_is_a_scalar_known_menu_observation(selected):
     assert controller.observed_mcp_selection(frame) == selected
 
 
+@pytest.mark.parametrize("mode", ["success", "stuck", "slow", "wrong-start"])
+def test_mcp_keys_require_each_readback_with_one_shared_budget(tmp_path, monkeypatch, mode):
+    clock = [0.0]
+    monkeypatch.setattr(controller.time, "monotonic", lambda: clock[0])
+    case = controller.Scenario(tmp_path, "never-executed")
+
+    class Menu:
+        status = None
+        selected = 1 if mode == "wrong-start" else 2
+
+        def __init__(self):
+            self.keys = []
+            self.pending = False
+
+        def screen(self):
+            options = (
+                "Use this MCP server",
+                "Use this and all future MCP servers in this project",
+                "Continue without using this MCP server",
+            )
+            return "\n".join(
+                ["New MCP server found in this project: git-harness"]
+                + [("❯ " if i == self.selected else "") + text for i, text in enumerate(options)]
+            )
+
+        def write(self, raw):
+            assert raw == b"\x1b[A" and not self.pending
+            self.keys.append(raw)
+            self.pending = True
+
+        def pump(self):
+            clock[0] += 0.1
+            if self.pending and (
+                mode == "success" or mode == "slow" and len(self.keys) == 1 and clock[0] >= 2.5
+            ):
+                self.selected -= 1
+                self.pending = False
+
+    case.view = Menu()
+    if mode == "success":
+        case.select_this_mcp()
+        assert case.view.selected == 0 and len(case.view.keys) == 2
+    elif mode == "wrong-start":
+        with pytest.raises(RuntimeError):
+            case.select_this_mcp()
+        assert not case.view.keys
+    else:
+        with pytest.raises(TimeoutError):
+            case.select_this_mcp()
+        assert len(case.view.keys) == (1 if mode == "stuck" else 2)
+        assert 3 <= clock[0] < 3.2
+
+
 TOOL_PATHS = tuple(str(Path(tool).parent) for name in ("openssl",) if (tool := shutil.which(name)))
 
 
@@ -552,7 +605,13 @@ def test_this_only_mcp_choice_is_not_all_future_servers(tmp_path, monkeypatch):
 
     def write(raw):
         writes.append(raw)
-        if raw == b"\x1b[A\x1b[A":
+        if raw == b"\x1b[A" and len(writes) == 1:
+            frame[0] = (
+                title
+                + "Use this MCP server\n❯ Use this and all future MCP servers in this project\n"
+                "Continue without using this MCP server"
+            )
+        elif raw == b"\x1b[A" and len(writes) == 2:
             frame[0] = (
                 title
                 + "❯ Use this MCP server\nUse this and all future MCP servers in this project\n"
@@ -573,7 +632,7 @@ def test_this_only_mcp_choice_is_not_all_future_servers(tmp_path, monkeypatch):
     native = object()
     monkeypatch.setattr(case, "selected", lambda: native)
     assert case.onboard() is native
-    assert writes == [b"\x1b[A\x1b[A", b"\r", b"1"]
+    assert writes == [b"\x1b[A", b"\x1b[A", b"\r", b"1"]
 
 
 def test_exact_current_development_dialog_selects_one_once_and_requires_transition(
