@@ -1,0 +1,49 @@
+{
+  "existing_prepare_block_exact_modulo_owned_ref_assignments": true,
+  "existing_registration_call_exact": true,
+  "platform_version_gate_only_deferred_location": true,
+  "whole_cold_ast_only_directory_readiness": true,
+  "only_expected_three_works_paths": true,
+  "source_revision": "6d50efb7",
+  "baseline": "9c8bd34a",
+  "native_invocations": 0,
+  "pinned_lifecycle": {
+    "commit": "0fd7e2829449b052abf0078666669302923d77af",
+    "verified_file_blob_sha_count": 8,
+    "actual_plugin_optional_context_reproduced": true,
+    "native_invocations": 0
+  },
+  "pinned_blobs_match_existing_upstream_tree": true,
+  "python_tests": {
+    "passed": 569,
+    "seconds": 21.85
+  },
+  "node_source_tests": {
+    "passed": 17,
+    "skipped": 0,
+    "native": false
+  },
+  "consumer_regressions": {
+    "launch_case": {
+      "old_pid_only_fails": true,
+      "corrected_actual_consumer_passes": true
+    },
+    "start_view": {
+      "old_pid_only_fails": true,
+      "corrected_actual_consumer_passes": true
+    }
+  },
+  "resources": {
+    "git_harness/harnesses/opencode/plugin.ts": "6a63a6fe92dc871a16838dcc249de7be32da0b602acdd59f892e07ff01dc8d25",
+    "git_harness/harnesses/opencode/registration.ts": "52301890df77d249c63f98cde6e4b4a20f89c3e58855dd4fc6f8d8fd58bc71ad"
+  },
+  "distribution": {
+    "artifacts": [
+      "git_harness-1.0.0-py3-none-any.whl",
+      "git_harness-1.0.0.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "ruff_and_format_files": 2
+}

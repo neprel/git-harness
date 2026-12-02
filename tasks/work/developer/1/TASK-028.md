@@ -2369,3 +2369,20 @@ distributionreplayclaim. Verified pinned8sourcefacts/newupstreambytesoutsideGit.
 Originalreviewer coherentcorrection beforemanageractual; no Native/run/retry/push/
 dispatch/guaranteedcause orfixPASS. Reviewer7a81taskappend+oldOCoutcomes/Agy902
 retained/028WORK/allfivecyclepending/016held/LICENSEfac6 preserved.
+
+
+### Owned location lifecycle/cold readiness independent partial acceptance — reviewer/1
+
+Scoped6d50efb7 SOURCE/CONTROLS accepted. Independentarchive569PythonPASS21.85s/
+17actualplugin+entryguard sourcecontrolsPASS/Ruff+format2/build+2resourcebytes/
+fullisolateddistribution29PASS. Verified8pinnedsourceblobSHA/lengths matchexisting
+commitTree0fd7e282; oldactualpluginoptional-location sourcecounterexample reproduced.
+OwnedSolid readiness uses actualcontext only/once, prepare5000/frame/target/exact
+registrationentryguard preserved; neverready/dispose/stale/contextchange/cleanup
+refusals controlsPASS. Host/Solid/Bun/bridgebody arefakes, NOTNativeproof. Both
+actualfixtureconsumers FAILold0bf predicates/PASScorrected; exactdir/parent/bounds
+retained. Onlyplugin/coldconsumer/owningtest paths changed; otherguards/415/100/
+workflow/job20 same. Evidence `probes/TASK-028/opencode-location-lifecycle-review.md`
+plusJSON/3logs. ActualhostedregistrationcauseUNKNOWN; priorOC2PASS2FAIL/120unknown/
+Agy902 retained. No Native/run/retry; managercoordinatesnextactualscope.
+TASK028WORK/allfive+cyclepending/TASK016held; owner+peer changes untouched.
