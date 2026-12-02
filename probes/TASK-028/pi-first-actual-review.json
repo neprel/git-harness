@@ -1,0 +1,12 @@
+{
+  "head": "b63c9c9f80b275155fe7a8343b8cda1f67c37309",
+  "run": 46957085879,
+  "attempt": 1,
+  "artifact": 15645988242,
+  "digest": "sha256:16e7f65ac61bcb6606aced4bc58f83ff8ef44b9ea262bf1c7173c6a20041b6b6",
+  "raw_verified": true,
+  "tests": 1,
+  "failures": 1,
+  "seconds": 60.44,
+  "native_replays": 0
+}
