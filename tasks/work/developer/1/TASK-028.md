@@ -87,3 +87,27 @@ Codex/OpenCode/Pi peerPID binding, perOS executable/Node pins, LinuxDocker/strac
 pidfd testassumptions. Darwinboot/activationnamespace branches alreadyexist.
 Actualhosted confinement/identity/functionalproof needed; no newinterface/framework
 proposed. No sourceimplementation/client/install/Native/hosted/push/fullsuite.
+
+
+### Specification accepted; normal implementation authorized — manager/1
+
+Original reviewer accepts CHANGE-011/TASK-028 at182ffa67. Requirements are approved;
+implementation/hosted acceptance criteria remain unchecked. Proceed with the
+minimum native macOS port and existing-scenario verification. Reuse shared code,
+current official pins and native interfaces. Platform-specific observations may
+prove the same behavior without reproducing Linux syscall syntax.
+
+Use focused synthetic/OS tests locally, with no owner's native client invocation.
+Real macOS harness execution is authorized only on free disposable GitHub-hosted
+macOS runners with the specified mocks/private state/isolation; current Linux
+Docker paths remain. Choose a standard free runner based on available artifacts
+and capacity, recording its real OS/CPU; no paid or all-architecture matrix.
+Coordinate coherent reviewed source/workflow checkpoints with manager before
+push/dispatch. A necessary hosted probe can establish unknown native behavior;
+do not add a diagnostic framework or require another owner bootstrap approval.
+Report material public-interface/dependency/scope changes and concrete unavailable
+facilities instead of guessing or silently weakening functionality.
+
+TASK-016's manual release remains held. Preserve all source/review history and
+old failures. No release tag/upload/account action. Original reviewer independently
+reviews actual implementation and hosted proof before accepting this task.

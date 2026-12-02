@@ -1,5 +1,22 @@
 # Git Harness manager handoff
 
+## CURRENT: CHANGE011/TASK028 spec accepted, native macOS port active
+
+Reviewer SPEC/TASKPASS182ffa67, scopeowner-approved; TASK028 assigneddeveloper1/
+reviewer1 now normalimplementation authorized, ACunchecked. TASK016/oldfcfmanual
+remainHELD (NONEdispatched). Sourceinventory officialMacpins bothCPU available,
+sharedcode reuse; chooseONEappropriatefreehostedMacrunner noallarchmatrix.
+Developer may implementminimumport+focusedsynthetic/OS tests, noownerhostnative
+clients. REALMacclients ONLYfreehostedprivate/mock/isolation, LinuxDockerretained.
+Coherent reviewedsource/workflow checkpoints -> manager coordinatepush/dispatch;
+necessaryhostedprobes okay, no extraownerbootstrapgate/newsecurityframework.
+No product/publicscope/dependencyexpansion withoutcoordination. NewOSobservations
+needfunctional equivalence, notLinuxtraceformat. Rootcompact259SOURCEPASS04ecc
+pendingpushalongwithplatformwork; ownerAGENTS/LICENSE dirtyuntouched. Current
+fcfCI Native11PASS/portable4PASS,2Macjobs cancelledcapacity; evidencepreserved,
+no extra retry/release artifact claim. Originalreviewsource+hostedproof before028
+acceptance, then016release and011/010 archival per lifecycle. No tag/upload/accounts.
+
 ## CURRENT: owner requires native macOS parity, release hold
 
 Owner requires same tests bothOS includingrealharness integration onFREE GitHub
