@@ -1260,3 +1260,13 @@ Concrete delta should map full configuration to actual test_claude.py::
 test_channels_existing_tui and retain ordinary hook/lifecycle claims; all11nodes
 stay selected. No code/image/actual acceptance yet; reviewer Native0/TEN positives
 and previous failures preserved. No new owner gate/input experiment.
+
+### Private ordinary hook-only setup source — developer/1
+
+Manager latestclarification +original66f9eb62 permit smaller existing hook_edit
+validate/apply, no create-delete/publicoption. [Source](../../../../probes/TASK-018/hosted-2e/owned-hooks-source.md):
+freshMCP absencebefore-after, actualhooks/userpreserve, negativeguards before
+settingsmutation. Fullpublicconfiguration/unit+actualChannels retained; map
+configuration toexistingChannelsnode, all11selected.124focused+34mapCIPASS/Ruff299.
+Originalcombinedsource/doc/map/imagepreflight beforeONEordinary360; noNativeyet/
+TENpositivesexcluded/no keys/configschema/productchange/018OPEN.

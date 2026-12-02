@@ -1,3 +1,20 @@
+# CURRENT owned-hooks source/image preflight pending, no Native running
+
+Manager latest +original66f9eb62 allow existing hook_edit.validate/apply directly
+in PRIVATEfreshordinary fixture, no create-delete/publicoption. Helper asserts
+.mcp absentincldanglingsymlink before/after; realguardedhooks/userenv preserved.
+Negativeforeignfile/symlink/danglingguards beforemutation PASS. Fullpublicconfigure
+unit+actualChannels unchanged, acceptanceconfiguration nowexistingChannelsnode/
+all11nodesselected.124focused9.35s+34mapCI0.36s/Ruff299PASS. NativeCore0/realtrust/
+owner/empty/tmux/history/keys/attachedclient/cleanup/bounds unchanged.
+Image0f09ff449c99e4d52d3b17265c7ff248d7ed04443b376f3991af0480dd05381c sourceonlyf49,
+111runtime/wheel237d/pins; exactsourceinspection next. Original combined source/
+doc/map/image preflight before run_owned_hooks.py ONEordinary360/TENpositives/
+Agy/cycle excluded/no retry. No newNative/readerplugin/Esc/framework/flags.
+Priorattached5106/715e ONEFAIL andallolderFAILs retained.018OPEN/016waits/final
+actualhosted/defaultMac/manualbuildonly required. PreserveownerLICENSE/AGENTS/
+peers/native messaging/commit--onlyownpaths/no newagents/threads/push/tag/publish.
+
 # CURRENT attached d6/1bb ONEFAIL, no Native running
 
 attached-results/claude JSON driver-inner1/ONEFAIL0error-skip/safe-privateexport-

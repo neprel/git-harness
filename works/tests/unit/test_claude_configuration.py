@@ -23,6 +23,42 @@ def request(workspace):
     )
 
 
+def test_private_owned_hooks_preserve_user_settings_without_mcp(workspace):
+    from tests.native.claude.capsule import configure_owned_hooks
+
+    path = workspace.work / ".claude/settings.json"
+    path.parent.mkdir()
+    user = {"type": "command", "command": "/usr/bin/true"}
+    path.write_text(
+        json.dumps({"env": {"KEEP": "literal"}, "hooks": {"SessionStart": [{"hooks": [user]}]}})
+    )
+    configure_owned_hooks(request(workspace))
+    data = json.loads(path.read_text())
+    assert data["env"] == {"KEEP": "literal"}
+    assert data["hooks"]["SessionStart"][0]["hooks"] == [user]
+    for event in ("SessionStart", "SessionEnd"):
+        assert configuration.MARKER in data["hooks"][event][-1]["hooks"][0]["command"]
+    assert not (workspace.work / ".mcp.json").exists()
+
+
+@pytest.mark.parametrize("kind", ["file", "symlink", "dangling"])
+def test_private_owned_hooks_refuse_existing_mcp_before_mutation(workspace, kind):
+    from tests.native.claude.capsule import configure_owned_hooks
+
+    path = workspace.work / ".mcp.json"
+    other = workspace.work / "keep.json"
+    other.write_bytes(b'{"user":"keep"}')
+    if kind == "file":
+        path.write_bytes(other.read_bytes())
+    else:
+        path.symlink_to(other if kind == "symlink" else workspace.work / "absent")
+    with pytest.raises(AssertionError):
+        configure_owned_hooks(request(workspace))
+    assert other.read_bytes() == b'{"user":"keep"}'
+    assert not (workspace.work / ".claude/settings.json").exists()
+    assert path.is_symlink() if kind != "file" else path.read_bytes() == other.read_bytes()
+
+
 def test_selective_merge_idempotence_and_managed_upgrade(workspace):
     req = request(workspace)
     path = workspace.work / ".claude/settings.json"

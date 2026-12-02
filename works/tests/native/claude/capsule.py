@@ -15,6 +15,18 @@ PAYLOAD = "TASK012_CORE_世界\nexact second line"
 FIXED = "TASK012_FIXED_REPLY"
 
 
+def configure_owned_hooks(request):
+    """Prepare only owned lifecycle hooks in this fresh private fixture."""
+    from git_harness.harnesses.claude.configuration import hook_edit
+
+    unused_mcp = request.config_directory / ".mcp.json"
+    assert not unused_mcp.exists() and not unused_mcp.is_symlink()
+    edit = hook_edit(request)
+    edit.validate()
+    edit.apply()
+    assert not unused_mcp.exists() and not unused_mcp.is_symlink()
+
+
 def classify(request, fixture):
     if request.get("model") != fixture["model"]:
         raise ValueError("unrecognized fixture model")
@@ -59,7 +71,6 @@ def exercise(request, monkeypatch, output, root):
         and Path("/.dockerenv").is_file()
     ), "Claude native acceptance requires private Linux ARM Docker before client lookup"
     import git_harness
-    from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.base import ConfigureRequest
     from git_harness.invocation import installed_invocation
     from tests.support.native_isolation import (
@@ -246,7 +257,7 @@ def exercise(request, monkeypatch, output, root):
                     }
                 )
             )
-            HARNESSES["claude"].configure(
+            configure_owned_hooks(
                 ConfigureRequest(
                     workspace.work, workspace.work, environment, installed_invocation()
                 )
@@ -255,6 +266,7 @@ def exercise(request, monkeypatch, output, root):
             assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
             assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
             report["configuration_preserved_user_entries"] = True
+            report["configuration_scope"] = "owned lifecycle hooks only; Channels tested separately"
             try:
                 report["audited_root_invocations"] += 1
                 try:

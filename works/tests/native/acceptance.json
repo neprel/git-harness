@@ -36,7 +36,7 @@
     "claude": {
       "cases": {
         "discovery": "tests/native/test_claude.py::test_owned_core_ordinary",
-        "configuration": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "configuration": "tests/native/test_claude.py::test_channels_existing_tui",
         "startup": "tests/native/test_claude.py::test_owned_core_ordinary",
         "shutdown": "tests/native/test_claude.py::test_owned_core_ordinary",
         "registration": "tests/native/test_claude.py::test_owned_core_ordinary",

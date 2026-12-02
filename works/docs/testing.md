@@ -213,13 +213,14 @@ package, with the same private-container boundary and85+<=5TOTAL90/audit103 budg
 installed-wheel provenance is separate. It does not load archived product bytes
 or passing reports. No native API queue, all-route or hosted pass is implied.
 
-The ordinary owned-supervisor case declines the optional managed MCP server
-only when the exact known dialog freshly selects “Continue without using this
-MCP server”, using one Enter and no resend. This matches the accepted Core
-cycle and keeps owned tmux/history/lifecycle checks separate from Channels.
-The Channels case explicitly accepts THIS managed server and verifies its
-startup, delivery and busy handling independently. Unknown dialogs or selections
-are refused; the actual owner, empty composer and cleanup checks remain.
+The ordinary owned-supervisor fixture applies the existing guarded lifecycle
+hook edit in a fresh private workspace and verifies that no MCP configuration
+exists before or after. It keeps actual workspace consent, owner, empty composer,
+tmux delivery, history and cleanup checks. This is private test preparation;
+public configure still installs both hooks and Channels resources. The separate
+Channels case exercises full public configuration, explicitly accepts THIS managed
+server and verifies startup, delivery and busy handling. Unit tests retain full
+configuration merge, conflict, idempotence and installed helper checks.
 
 | Claude requirement | Executable checks | Verified boundary |
 | --- | --- | --- |
