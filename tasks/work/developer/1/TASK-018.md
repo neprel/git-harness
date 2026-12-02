@@ -2128,3 +2128,21 @@ Whole018+testedmanualartifact stillpending/016waits/reviewerNative-push-dispatch
 ### Current manual native reply-observation failure — developer/1
 
 ONEmanual46819046190 exact6ed completedFAIL onlyClaudeChannels:10/11NativePASS, waitcaller777/controller372 afteroneMAIN/no rejects; contiguousreply notseen in strippedrawPTY within25s, rendered/persisted state/underlyingcause UNKNOWN. CI11NativePASS and CI+PRSUCCESS remain.18portable3454PASS each/no errorskips/>=85;12foundationPASS. Build/publishSKIP/no distributions. [Facts and bounded source assessment](../../../../probes/TASK-018/hosted-6ed4/findings.md). No retry/redispatch/localNative/image/source change yet; originalreview/manager assessment next/018OPEN/016waits/LICENSE preserved.
+
+### Current rendered reply observation — developer/1
+
+Source `5a0fee0a` changes only the existing 25-second reply-wait predicate to
+one capture of the existing output-only renderer. Current exact fixed text is
+required; raw byte history and the diagnostic accumulated flag cannot complete
+the wait. All 14 other Scenario methods are AST unchanged; replacing this one
+predicate reconstructs the original run AST. Input freshness, owner, idle,
+native history, normal exit, End, timer and cleanup checks remain unchanged.
+[Source and controls](../../../../probes/TASK-018/hosted-6ed4/reply-source-controls.json):
+152 Python checks pass in 15.34s, two real cat-only renderer checks pass in 5.02s.
+No coding client/model was launched. The CR/cursor example demonstrates a raw
+substring miss with a rendered match; it does not establish the hosted cause.
+Stale/raw-only/partial/missing frames do not pass; wrong assistant roles and
+existing duplicate request refusal remain checked. Full current suite is running;
+Ruff 299, requirement map and workflow lint pass. Original exact-source review
+requested. No native/image/push/manual execution before reviewed scope choice.
+TASK-018 stays open; TASK-016 waits; root LICENSE and all old outcomes preserved.

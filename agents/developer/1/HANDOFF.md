@@ -1,3 +1,18 @@
+# CURRENT 5a0fee0a rendered reply source; full suite/review pending
+
+Channels test-only wait uses one current existing renderer capture; exact fixed
+reply required, no raw/any flag completion. Same 25s; all14 other Scenario methods
+AST unchanged, run unchanged after one predicate substitution. All input/owner/
+idle/history/normalexit/End/timer/cleanup guards unchanged.152 Python controls PASS
+15.34s;2 real output-only cat/tmux checks PASS5.02s; coding clients/model0. Ruff299/
+map/workflowlint pass. Full current suite session14106, raw /tmp/task018-6ed-reply-
+portable.log, JUnit/coverage same prefix. Original exact review requested; no
+localNative/image/push/newmanual until reviewed smallest execution scope selected.
+Last remote6ed: CI+PR SUCCESS/reviewc5; ONEmanual46819046190 FAIL onlyChannels
+wait777/main1/reject0; underlying cause UNKNOWN.18portable3454PASS ea/12foundation/
+CI11NativePASS/manual10PASS1FAIL/buildpublishSKIP/no distributions. Evidence under
+hosted-6ed4; preserve old results.018OPEN/016waits/LICENSEfac6/ownerAGENTS/peerfiles.
+
 # CURRENT6ed ONEmanual46819046190 FAILED ClaudeChannels wait777; source assessment
 
 CI46817825660+PR46817825671 SUCCESS/native11PASS/reviewc5. Manual10PASS1FAIL
