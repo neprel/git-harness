@@ -1,3 +1,18 @@
+# CURRENT finalhosted EFDF running; monitor exact3runs, NO newpush
+
+Canonicalnormalpush efdf8f4a9e19eb52b96ecddd47e7c0bc2b9568db confirmed. CI
+46791119323/ReleasePR46791119874/ONEmanualbuildonlyRelease46791187865 samehead.
+final-dispatch.json attempt1/command0; final-runs-start.json +currentfinal-run-*.json
+underhosted-2e. Manualmustfullgates/build artifacts distributions-EFDF/no publish;
+PRRelease approvedskipduplicateNative/build. No extra dispatch/rerun/cancel/push/
+tag/upload/account. Evidencecommits afterEFDF stayLOCAL duringgates toavoidCI
+restart. MonitorALL6portablejobs(eachrun),4foundation/nativeclients/cycle and
+manualbuild artifact/hash; distinguish actualMaccapacitycancellation fromtestFAIL.
+All11qualifiedLOCALpositives accepted8db acrosscheckpoints, nothostedpass.
+Local3428PASS/85.097truebranches/29dist/111runtime exact verified; wheel237d/
+sdiste88f.018OPEN/016waits/finalhosted/defaultMac/manualbuildonly pending.
+PreserveownerLICENSE/AGENTS/peers/native messaging/commit--onlyownpaths.
+
 # CURRENT localverificationPASS; canonicalpush/finalgates next authorized
 
 Original8db acceptsordinary734/c70 PASS; all11distinctqualifiedLOCALpositives

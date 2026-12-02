@@ -1,0 +1,13 @@
+{
+  "revision": "efdf8f4a9e19eb52b96ecddd47e7c0bc2b9568db",
+  "branch": "work/git-harness-implementation",
+  "remote_verified": true,
+  "prior_manual_ids": [
+    45998800861,
+    45998469282
+  ],
+  "dispatch_started_utc": "2026-12-02T01:56:24.174499+00:00",
+  "manual_dispatch_attempts": 1,
+  "scope": "ONE manual build-only Release; no tag/publish/account action",
+  "dispatch_command_exit": 0
+}
