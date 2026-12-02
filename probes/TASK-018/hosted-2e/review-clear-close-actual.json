@@ -1,0 +1,15 @@
+{
+  "source_revision": "734ffcd0",
+  "image": "sha256:c70facd163802f146a8a5bbb8e3350dc75dcbf74d9d76407db0ac5752278411f",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selection_reports_driver_inner_export_removal_absence_verified": true,
+  "image_container_inventory_empty": true,
+  "strict_ordinary_assertions_required_by_verified_source_path": true,
+  "full_controller_report_not_exported_in_public_summary": true,
+  "private_screen_copy_not_needed_for_pass": true,
+  "scope": "qualified local ordinary owned hooks-only tmux/history/lifecycle PASS; not hosted/full-task acceptance",
+  "reviewer_native_executions": 0
+}

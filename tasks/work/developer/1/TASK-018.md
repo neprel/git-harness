@@ -1359,3 +1359,18 @@ AllTENotherpositives excluded;11distinctqualifiedlocalpositives nowacrossrecorde
 checkpoints (NOTonehostedgate/whole018PASS). Originalactualreviewrequested;
 currentportable/finalgenuinehosted/defaultMac/manualbuildonly remainrequired.
 No push/tag/publish/newNative;018OPEN/016waits.
+
+
+### Independent ordinary actual acceptance — reviewer/1
+
+Qualified local734ffcd0/c70facd1 ONE ordinary PASS/0 failures-errors-skips.
+[Assessment/verified facts](../../../../probes/TASK-018/hosted-2e/clear-close-source.md).
+Selection/reports/driver-inner0/export-rm0/absence plus independent empty inventory
+verified; strict source path requires owner/empty/tmux/history/clear authority,
+bothCore0/originaltimer/no forced cleanup/knownremaining[]. Public summary is not
+full controller export; result bound to reviewed exact source/image. Hooks-only
+ordinary scope explicit, publicconfigure/Channels separate. All11 distinct nodes
+now locally positive across revisions, NOT current hosted matrix/whole018 PASS.
+All old failures kept/no MCP-cause claim. Manager coordinates portable/canonical
+push/final hosted/default-Mac/manual-build gates; TASK018 stays open/016 waits.
+Reviewer Native/model/client0/no push/publish/account action.

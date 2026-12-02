@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actual734ffcd0/c70facd1 qualifiedLOCALordinaryPASS1/0fail-error-
+skip; selection/reports/driver-inner0/export-rm0/absence+emptyimageinventory verified.
+Strictreviewedsourcepath requires owner/empty/tmux/unsent-busyrefusal/history/
+resume-clear authority/bothCore0/originaltimer/no forcedcleanup/knownremaining[]/
+bothclientteardowns. Publicsummary notfullcontrollerexport/exactimagebound.
+clear-close-source/task+review-clear-close-actual.jsonrecord. All11distinctnodes
+nowqualifiedLOCALpositivesacrossrevisions NOTcurrenthostedgate/simultaneousmatrix/
+whole018PASS. AlloldFAILskept/noMCPcauseclaim/no positive replay/newNative loop.
+Manager coordinates currentportable/canonicalpush/finalhosted/defaultMac/manual
+buildonly;018staysdeveloper/016waits. ReviewerNative/model/client/push/publish/
+account0/preserveownerpeerfiles.
+
 CURRENT TASK018 clearclose734ffcd0/imagec70facd1 SOURCEdefectCLOSED/qualified
 SOURCE/IMAGEPASS.124controls9.56s/Ruff299; actualPython oldmanual=>failed/forced
 vshelper+repeat=>passed/notforced, forcedcaseexpectedFAIL; PID/FD/tempdir/budget

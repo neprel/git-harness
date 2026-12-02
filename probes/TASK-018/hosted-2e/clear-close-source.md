@@ -88,3 +88,33 @@ normalCore0/receipt/timer/history/refusal/knownremaining[]/noforce andbothnormal
 clientteardowns. TENpositives excluded. No oldFAILreclassification/oldMCPcause
 claim;11distinctqualifiedlocalpositives acrosscheckpoints, notcurrenthostedgate.
 Originalactualassessment pending;018/finalhosted remainOPEN.
+
+
+## Independent actual734/c70 ordinary acceptance — reviewer/1
+
+Qualified LOCAL ORDINARY PASS:ONE test,0 failures/errors/skips. Exact selected
+node/image, aggregate/per-client reports, driver/inner exits0, report export0,
+removal0 and absence agree. Driver log equals aggregate results. Independent
+image-filtered inventory is empty. No private screen export is required on pass.
+[Verified result facts](review-clear-close-actual.json).
+
+The public exported report is a test summary, not the full controller report.
+Acceptance is therefore bound to the exact previously reviewed image/source and
+strict executable source path: capsule/test require passed result, no forced
+cleanup, known_remaining[], fresh and resumed Core exit0, original timer stopped,
+clear SID change, exactly one main plus one title request and clean provider.
+The controller retains actual owner/empty input/tmux delivery, unsent and busy
+refusal, history prefix/context, captured-home resume, post-clear authority
+refusal, original receipt finalization and both shared normal client teardowns.
+No reader plugin, assertion weakening or alternate runtime is involved. Private
+hooks-only fixture scope remains explicit; public full configure/Channels proof
+is separate. This does not establish a cause for earlier MCP input failures.
+
+Together with the ten prior independently assessed distinct positives, all11
+maintained required nodes now have qualified local positive evidence across
+recorded revisions. This is NOT one current hosted native gate, a simultaneous
+matrix or full TASK018 acceptance. All old failures remain failures. No automatic
+positive replay or new Native loop; manager coordinates current portable checks,
+canonical push and genuine hosted/default-Mac/manual build-only gates. TASK018
+stays with developer and TASK016 waits. Reviewer Native/model/client runs:0.
+No push/tag/publish/account action or owner/peer file modification by reviewer.
