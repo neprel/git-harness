@@ -1,0 +1,10 @@
+{
+  "run": 46940958640,
+  "head": "bc5afea5582b98e5f4835b419be0b584c9997c2a",
+  "attempt": 1,
+  "artifacts": 0,
+  "raw_verified": true,
+  "timeout_seconds": 120,
+  "per_test_verdicts": null,
+  "native_replays": 0
+}
