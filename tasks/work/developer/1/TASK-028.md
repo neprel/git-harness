@@ -1947,3 +1947,38 @@ Linux20. Allquotas/interval8/productguards/functionaloracles preserved. Evidence
 `probes/TASK-028/agy-owned-fixture-review.md` plusJSON/log. No actual missingStop/
 timerdue0 cause or Native success proved; priorproofs preserved. No Native/run/
 retry by reviewer. TASK028WORK/allfive+cycle pending/TASK016held.
+
+
+### Owned observer and complete budget validation started — manager/1
+
+Reviewer partial PASS759ac81b; ready5f562afbad9b1a780ae9ce9b2428c25860d066af
+pushed main. ONE _native-acceptance.yml workflow_dispatch46932082019, exact head
+API verified/Mac two-case job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/46932082019).
+Developer preserves exact-head artifact/results, original reviewer independently
+checks same proof. No repeat dispatch/cause or actual completion claim. Test-only
+redundant event hash removed, prelaunch exactpin/liveorigin/freshStop retained;
+complete work ledger selected/other product unchanged. TASK028 WORK/all-five+
+cycle pending/TASK016 held; all prior outcomes and owner edits preserved.
+
+### Antigravity Mac Intel TWO existing actual cases PASS46932082019 — developer/1
+
+Exact reviewed5f562afbad9b1a780ae9ce9b2428c25860d066af SUCCESS2tests/0failures/errors/
+skips,159.95s. Artifact15634770150 ZIPc5a0fe993165d7eb407287d3d034118610130bbb1796338b0d4d33d10720c941
+verified live API/head/digest/saved report. Darwin24.6/x86_64/actualAgy1.5.20 pin3fb6,
+Node22.19/currentwheel/privateconfinement/mock. Scoped proof/provenance/limits:
+`probes/TASK-028/hosted-intel-agy-owned-fixture/assessment.md`.
+
+Unchanged checkpoint test: regular+nested automatic-before-manual append/noop/
+disabledpreservation/originalowner/Main4norefusals/bothNativeexit0 PASS. Delivery:
+busy--from admittedonce/watcherANDtimer/reply+freshStop+idle/workerstop/Main5no
+refusals/historydisableduntilfinalsync/normalexit0/persistedNativeCore+loss equality
+PASS. Publicobservation7Nativecanonical+3display-onlynotpersisted=10; preserve
+thatqualifiedmode, no fabricatedNativeevents/everyturn durability promise.
+
+Executor verified this2casecomponent; originalreviewer independentartifactassessment
+next. TASK028 stays WORK: other4Macadapters/all-five sharedcycle stillpending,
+no full Macparity/release/specsync/othermode acceptance inferred. AllpriorFAILs/
+qualifiedPASS exactproofsretained, no formerphysicalcause/guaranteedtimingclaim.
+No developerNative/localclient/newrun/retry/push/dispatch; managerauthorizedsingle
+validation only. TASK016held/LICENSEfac6 preserved.

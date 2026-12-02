@@ -1,3 +1,18 @@
+# CURRENT TASK028AgyMacIntel2nativecasesPASS46932082019 pendingindependentreview
+
+Exact5f562afb/art15634770150 ZIPc5a0fe99 verified/livehead/digest/report. SUCCESS2/0/
+errors0/skips0/159.95s job4m1. Darwin24.6x86_64/Agy1.5.20SHA3fb6/Node22.19/current
+wheel/privateconfinement/mock. Checkpointregular+nestedauto-before-sync/noop/owner/
+disabled/Main4norefusal/2Nativeexit0 PASS. Deliverybusyfromonce/watcher+timer/
+replyfreshStopidle/workerstopped/Main5norefusal/historydisableduntilfinalsync/
+normalexit0/persistedNativeCore+loss equality PASS. Public7Nativecanonical+3display
+notpersisted=10, qualifiedmode NOTeveryturnpersisted. Safehosted-intel-agy-owned-
+fixture/assessment/provenance/report; rawprivate35107B SHAe008bc46 mode600.
+Commit evidence/task/HANDOFF thenmanager+originalreviewer sameartifactassessment;
+NOnewreplayrequested. TASK028WORK other4Mac/allfivecyclepending/016HELD. No full
+parity/release/specsync/physicalcause/guaranteedtimingclaim. OldFAILsretained/LICENSEfac6.
+No developerNative/localclient/push/dispatch/retry/run.
+
 # CURRENT TASK028 ownedActorobserver+fullpathwatchdog ready originalreview
 
 Managerapproved ONLYredundantTESTeventSHA removal: capsuleFULLpin beforelaunch +

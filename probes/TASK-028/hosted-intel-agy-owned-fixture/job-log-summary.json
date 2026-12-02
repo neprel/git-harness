@@ -1,0 +1,10 @@
+{
+  "pytest_pass_summary_seconds": [
+    "159.95"
+  ],
+  "selected_native_tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_summary_overflow_mentions": 0
+}
