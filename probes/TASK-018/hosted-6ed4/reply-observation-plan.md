@@ -1,0 +1,11 @@
+# Reply observation source assessment
+
+Native Channels failure at channel_controller.py wait caller777 does not establish a product failure or terminal-rendering cause. It establishes only the missing contiguous byte-history marker within25s after release-main.
+
+The controller already feeds all PTY output into its private output-only Renderer, whose capture emulates cursor position/erase/redraw. `plain(raw)` strips CSI but leaves CR and does not replay cursor movement. A synthetic ASCII fixed reply written as first26bytes, CR+CSI26C, lastbyte is displayed contiguously but fails the existing substring predicate. No native client or user state is required to demonstrate this distinction. Existing View.screen additionally takes two captures and returns empty if they differ; startup/input consent guards retain that behavior.
+
+Candidate narrow correction: a read-only `reply_rendered` predicate samples the existing output-only renderer once per existing wait poll; require the exact full fixed reply in that current rendered frame, with unchanged25s phase deadline and subsequent fresh-idle, actual native transcript, unsynced-history, normalexit, End/cursor/timer/registration assertions. Do not use accumulated `any_seen` booleans or raw-substring OR as completion authority. Do not call View.screen's two-capture stability guard for this output observation; no keyboard consent or action is involved. Existing input guards remain unchanged.
+
+Bounded scalar diagnostics only: current raw-contiguous match, current rendered-exact match, any rendered-exact seen, release-main existence, main1/reject0 already exported. No frames/native text/transcript/request/auth payload. Observation fields obey existing2048B limit. Completion must use current rendered-exact only; accumulated diagnostic never authorizes completion.
+
+Tests should demonstrate stale raw-only marker refusal, split-raw/current-rendered success, incomplete/absent frame refusal, current-frame authority and scalar-only diagnostics with injected views; explicit existing output-only real tmux renderer check can demonstrate CR/cursor reconstruction without coding-client/model execution. No new dependency/parser/infrastructure/input/retry or enlarged bound. Exact code/controls review precedes any native or hosted execution decision.

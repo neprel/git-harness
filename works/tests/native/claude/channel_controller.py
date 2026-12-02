@@ -371,6 +371,17 @@ class Scenario:
                 raise RuntimeError("TUI ended before observation")
         raise TimeoutError("finite observation phase expired")
 
+    def reply_rendered(self):
+        # Output observation only: replay cursor movement in the existing
+        # renderer. Stripping escapes from byte history cannot reconstruct it.
+        # Input/consent actions still use their unchanged fresh-frame guards.
+        rendered = FIXED in self.view.renderer.capture()
+        observation = self.report.setdefault("failure_observation", {})
+        observation["reply_raw_contiguous"] = FIXED in plain(self.view.output)
+        observation["reply_rendered_current"] = rendered
+        observation["reply_rendered_any"] = observation.get("reply_rendered_any", False) or rendered
+        return rendered
+
     def core(self, *arguments, expected=0):
         result = subprocess.run(
             [
@@ -774,7 +785,7 @@ class Scenario:
             self.report["history"]["baseline_sync_exit"] = baseline_sync.returncode
             self.canonical("before_reply")
             self.output.joinpath("release-main").touch()
-            self.wait(lambda: FIXED in plain(self.view.output), 25)
+            self.wait(self.reply_rendered, 25)
             self.wait(
                 lambda: json.loads(self.core("check", "--json").stdout).get("status") == "idle", 15
             )

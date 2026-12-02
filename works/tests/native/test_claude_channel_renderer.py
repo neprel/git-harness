@@ -43,6 +43,11 @@ def test_output_renderer_query_replies_cannot_echo_into_current_frame(tmp_path):
         second = renderer.capture()
         assert "DoyouwanttousethisAPIkey?" in "".join(second.split())
         assert "❯No" in second and "BEFORE QUERY" not in second
+        split = controller.FIXED[:-1].encode() + b"\r\x1b[26C" + controller.FIXED[-1:].encode()
+        assert controller.FIXED not in controller.plain(split)
+        renderer.feed(b"\x1b[2J\x1b[H" + split)
+        time.sleep(0.1)
+        assert controller.FIXED in renderer.capture()
     finally:
         renderer.close()
 

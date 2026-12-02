@@ -43,6 +43,38 @@ def test_wait_failure_reports_predicate_call_site_without_native(tmp_path):
     )
 
 
+def test_reply_observation_uses_current_rendered_frame_not_raw_history(tmp_path):
+    case = controller.Scenario(tmp_path, "never-executed")
+    # The fixed text can be drawn across a CR/cursor-position sequence.
+    split = fixture.FIXED[:-1].encode() + b"\r\x1b[26C" + fixture.FIXED[-1:].encode()
+    assert fixture.FIXED not in controller.plain(split)
+    frames = iter([fixture.FIXED[:-1], fixture.FIXED, "", "unrelated private text"])
+    captures = []
+
+    def capture():
+        captures.append(True)
+        return next(frames)
+
+    case.view = SimpleNamespace(output=split, renderer=SimpleNamespace(capture=capture))
+    assert not case.reply_rendered()
+    assert case.report["failure_observation"] == {
+        "reply_raw_contiguous": False,
+        "reply_rendered_current": False,
+        "reply_rendered_any": False,
+    }
+    assert case.reply_rendered()
+    case.view.output = fixture.FIXED.encode()  # Old byte history is not current authority.
+    assert not case.reply_rendered()
+    assert not case.reply_rendered()
+    assert len(captures) == 4
+    assert case.report["failure_observation"] == {
+        "reply_raw_contiguous": True,
+        "reply_rendered_current": False,
+        "reply_rendered_any": True,
+    }
+    assert all(isinstance(value, bool) for value in case.report["failure_observation"].values())
+
+
 @pytest.mark.parametrize("selected", [0, 1, 2, None])
 def test_final_frame_selection_is_a_scalar_known_menu_observation(selected):
     options = (
@@ -803,6 +835,14 @@ def test_automatic_oracle_requires_actual_unsynced_assistant():
     report, after = automatic_fixture()
     controller.validate_automatic(report, after)
     after["events"].pop()
+    with pytest.raises(AssertionError, match="unsynced assistant"):
+        controller.validate_automatic(report, after)
+
+
+@pytest.mark.parametrize("role", ["user", "system", "tool"])
+def test_rendered_reply_cannot_replace_actual_assistant_history(role):
+    report, after = automatic_fixture()
+    after["events"][-1]["role"] = role
     with pytest.raises(AssertionError, match="unsynced assistant"):
         controller.validate_automatic(report, after)
 
