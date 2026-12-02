@@ -48,3 +48,49 @@ Exacte145e3b0/image8dbe source-onlyinspection verified391trackedworks/111runtime
 wheel237d/fivepins/Node/Piaddon/ARM/ONEChannelcollection, provenanceJSON/reproducer
 retained. Innerdrivercompile andacceptedD1finallyAST unchanged afterprefix
 normalization. Original combinedsource/imagepreflight requested; no newNative yet.
+
+
+## Independent diagnostic source/image preflight — reviewer/1
+
+Qualified SOURCE/IMAGE PREFLIGHT PASS exacte145e3b0/image8dbec28f725547f9d1c42b44440a062e953a8d73a6f41eecd188be185a35f3ff.
+Channels adds fixed stage plus integer immediate caller line and existing provider
+counts after controller exit. AST comparison confirms the original wait predicate/
+timeout body unchanged after removing two observation assignments. The line
+identifies the last entered wait; if an error later occurs outside wait, it can
+be stale and is not an independent phase/cause proof. After-controller counters
+are not admission receipts or event-order evidence.
+
+Agy diagnostics remain passive: fixed route/guard integers, bounded byte count,
+main/aux/allowed/limit and auxiliary-match booleans. Actual validators' ASTs are
+unchanged, and the same five-main/two-aux limits/refusal responses remain. Private
+nonverbose timer logging uses the existing log-file facility; processes.py:94
+excludes it from the fingerprint. The original8s scheduling/timeout is unchanged.
+The65536-byte helper reports unknown on missing/oversized input and counts only
+complete lines. No raw request, arbitrary route, header, digest string or payload
+is exported. These observations do not establish a refusal cause by themselves.
+
+Independent213 focused tests passed in18.02s; Ruff check/format299 and workflow
+lint passed. [Controls](review-channels-facts-controls.log),
+[style](review-channels-facts-style.log), [workflow](review-channels-facts-actionlint.log).
+Tests include actual loopback refusal/quota cases, caller-line timeout and timer
+privacy/partial/missing/oversized/UTF8 byte bounds. A representative existing CI
+fact augmented with every new Agy scalar remains below unchanged2048 bytes:
+[bound check](review-channels-facts-bound.json). Runtime report bounds stay strict.
+No full-suite/coverage or actual Native result is claimed.
+
+Independent offline image check verifies391 works files againste145,111 installed
+runtime files, wheel237d, five pins/locks, Node/Pi addon, ARM and f49 parent-layer
+prefix. ONE Channels node collects. [Provenance](review-channels-facts-image.json),
+[inspector](review-check_channels_facts_image.py). Inner driver compiles; accepted
+D1 finally AST is unchanged after prefix normalization, with no reader plugin.
+Private export only reuses existing last-frame.txt with8192-byte limit,0700 dir/
+0600 file, no added capture or public raw screen. Original isolation/network audit,
+controller180/audit200/container360 and input/predicate/guard semantics remain.
+Local uv0.9.30 remains diagnostic, not CI0.13.0 acceptance.
+
+No source/image blocker to manager-coordinated ONE Channels node/ONE private
+container360. All TEN manual positives including Agy/cycle are excluded. No Agy
+Native replay, new full gate, automatic retry or runtime/input/budget correction.
+Both hosted failure records and manual Agy positive remain qualified. Actual
+Channels phase and final genuine CI/manual build-only/whole018 acceptance remain
+open;016 waits. Reviewer Native/model/client/push/dispatch/cancel/publish:0.

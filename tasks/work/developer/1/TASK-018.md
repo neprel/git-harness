@@ -1458,3 +1458,16 @@ nonverboseprivate logfile/counts; validators/5Main2Aux unchanged/NOAgyreplay.
 privatefinalscreen export reused/bounded, no rawpublicbody/auth. Originalexact
 source/imagepreflight beforeONEChannels360/allTENmanualpositivesexcluded; no new
 Native/push/dispatch/cancel now/018OPEN.
+
+
+### Independent Channels facts exact preflight — reviewer/1
+
+Qualifiede145e3b0/image8dbec28f SOURCE/IMAGE PASS.
+[Assessment/controls/provenance](../../../../probes/TASK-018/hosted-efdf/channels-facts-source.md).
+213 tests18.02s/Ruff299/workflow lint pass. Channels wait behavior and Agy validators
+AST unchanged; new facts scalar/bounded, waitline means lastenteredwait/notcause.
+Private timer log keeps8s/quotas/guards; no AgyNative. Exact391works111runtime/
+wheel237d/pins/Node/addon/ARM/f49prefix/ONEChannelscollect/D1finallyAST verified.
+Existing private last-frame export only/no addedcapture or readerplugin. No blocker
+managerONEChannels/container360, allTENmanualpositives-Agy-cycle excluded/no retry.
+ReviewerNative0/actualChannels/finalhosted/manualbuild/whole018 open/016waits.
