@@ -46,3 +46,35 @@ No Native/model/client/reviewer push/dispatch/manual/publish action. Whole018/
 final genuine CI/tested manual build-only remain open;016 waits. Owner/peer files
 and uncommitted executor evidence are preserved. Reviewer task append is left
 unstaged beside the executor's pending task changes.
+
+
+## Read-only reply stability contract comparison — reviewer/1
+
+Manager's minimal separation is supported: the full second-frame equality in
+Actor.trigger_replied is an EXTRA read-only observation predicate, not a specified
+input/authority requirement. FEATURE012 R5/R6/common delivery/history requirements
+and accepted TASK026 trigger_probe.py:178-252 require the actual controlled reply,
+current original owner/SID, idle and a new verified fully-idle/noncontinuation Stop.
+That accepted trigger predicate does not require identical whole terminal frames.
+trigger_replied itself sends no input and cannot establish completion alone.
+Unrelated status output can change while the same reply remains visible; no
+actual fe14 redraw cause has been proved.
+
+The minimal correction can remove ONLY self.view.renderer.capture()==frame from
+this read-only helper, while retaining rendered_trigger_reply: a known controlled
+reply marker occurring exactly once as a complete assistant line. Missing marker,
+substring-only/extra text, duplicate lines and unknown marker still refuse.
+Callers must still verify current owner/SID, new fully-idle Stop/current idle,
+worker lifecycle, normal exit and ALL available Native/Core prefix/order/loss
+checks. No UI-derived history. Every pre-input/consent/paste/Enter freshness
+check remains unchanged. No timeout/quota/runtime/API or native permission change.
+
+Prior diagnostic-only recommendation in e511e09d did not make the optional full-
+frame equality compulsory. Preserve product non-idle/Stop short circuit, not an
+invented equality requirement for read-only observation. Minimal dynamic-status-
+redraw positive and missing/duplicate/unknown-reply negative controls should
+verify the correction, with only passive existing-frame scalar facts if useful.
+Exact submitted source/control/image review still precedes manager's sole failed-
+Agy case; no Native replay or new owner gate follows from this contract comparison.
+Existing fe14 failed observation remains failed and unexplained; no retroactive
+cause/PASS. Reviewer Native0; pending peer implementation was not changed.

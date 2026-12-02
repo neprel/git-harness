@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 readonlytriggerreply contractcomparison supports managerONLY
+fullsecondframeequality removal: EXTRAobservationpredicate/notinputauthority.
+Accepted026 trigger178-252/current012 needactualcontrolledreply/currentownerSID/
+idle/newverifiedfullyIdleStop+finalNativeCore, notidenticalwholeframe. Retainexact
+singlecontrolledassistantline/negativeunknown-missing-duplicate; ALLpreinputfresh
+checks/budgetquota/runtime/completionhistoryguards unchanged. e511diagonlysuggestion
+NOTmandatoryextraequality. hosted-fe14 review-findings/taskappendUNSTAGEDwithpeer
+pendingedits; no peerproductedit. Minimaldynamicredrawcontrol+exactsource/image
+preflight beforemanagerONLYfailedAgycase. fe14causeUNKNOWN/no retroPASS/newNative/
+ownergate; reviewerNative0/whole018OPEN/preserveownerpeerfiles.
+
 CURRENT TASK018 hostedfe14 CI46803259724 10PASS1FAIL0errors-skips/all11 verified
 live15567913120 digest/head/run/6JSON; PRcheckoutcb927 fulltree=head63c070d.
 CINOWcompleted nativeFAIL only/6portable4foundationPASS; PRReleaseSUCCESS/no manual.
