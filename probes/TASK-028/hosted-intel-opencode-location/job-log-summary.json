@@ -1,0 +1,19 @@
+{
+  "run": 46950471937,
+  "head": "f2d6d0acb4cec3f42255025c5577d58d21097638",
+  "result": "passed",
+  "tests": 4,
+  "passed": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 141.33,
+  "passed_nodes": [
+    "test_root_family",
+    "test_launch_configuration_and_nested_targets",
+    "test_send_queue_and_retirement",
+    "test_cold_history_and_core_resume"
+  ],
+  "outer_timeout": false,
+  "native_local_invocations": 0
+}

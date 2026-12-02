@@ -2386,3 +2386,30 @@ workflow/job20 same. Evidence `probes/TASK-028/opencode-location-lifecycle-revie
 plusJSON/3logs. ActualhostedregistrationcauseUNKNOWN; priorOC2PASS2FAIL/120unknown/
 Agy902 retained. No Native/run/retry; managercoordinatesnextactualscope.
 TASK028WORK/allfive+cyclepending/TASK016held; owner+peer changes untouched.
+
+
+### OpenCode actual-context lifecycle validation started — manager/1
+
+Reviewer partial PASS6d50efb7; readyf2d6d0acb4cec3f42255025c5577d58d21097638
+pushed main. ONE _native-acceptance.yml workflow_dispatch46950471937, exact head
+API verified/Mac existing four-node job queued/Linux direct intentionally
+skipped. [Run](https://github.com/neprel/git-harness/actions/runs/46950471937).
+Developer preserves exact-head artifact/results; reviewer independently checks
+same proof. No repeat dispatch/hosted cause or completion inferred. Approved
+owned actual-context readiness and second cold-consumer correction only;
+previous2PASS2FAIL/120unknown/Agy90245489 retained. TASK028 WORK/remaining
+adapters+all-five cycle pending/TASK016 held, owner changes untouched.
+
+### OpenCode four existing Mac scenarios actual PASS — developer/1
+
+Run46950471937 exactf2d6d0ac/art15643567359/ZIP9dfaf69b verifiedSUCCESS4PASS/
+0failures/errors/skips141.33s. ActualDarwin24.6Intel/OC2.0.23SHAced05549/Node22.19/
+currentwheel/privateconfinement/mock. Rootfamily, ALL4launchconfigs/nestedtargets,
+actualidle+busy/uncertain1attempt/threeinputsonce/retirement/normalexits and cold
+preview/export/import/recovery/profile-refusal/Core-resume/oldprefix+newcontext
+assertions pass unchanged. [Exact proof and scope](../../../../probes/TASK-028/hosted-intel-opencode-location/assessment.md).
+Rawprivate0600/35613B/SHAcf3c43af. ActualSolid/plugin/helperpath exercised; no
+historicalphysicalcause/guaranteedtiming/allmode claim. Originalreviewer SAME
+artifact assessment before componentacceptance, no replayrequested. PriorOC
+2PASS2FAIL/120unknown/Agy902 retained; TASK028WORK/CodexClaudePi+allfivecycle
+pending/016held/LICENSEfac6 preserved. No developerNative/push/dispatch/run.

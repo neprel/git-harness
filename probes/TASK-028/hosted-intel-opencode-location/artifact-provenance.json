@@ -1,0 +1,28 @@
+{
+  "artifact": {
+    "id": 15643567359,
+    "node_id": "MDg6QXJ0aWZhY3QxNTY0MzU2NzM1OQ==",
+    "name": "macos-opencode-1",
+    "size_in_bytes": 537,
+    "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15643567359",
+    "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15643567359/zip",
+    "expired": false,
+    "digest": "sha256:9dfaf69bb471ff9acb8c553210bd139e5474136ddb2b731dbbceeb4fbd35677c",
+    "created_at": "2026-12-02T19:23:28Z",
+    "updated_at": "2026-12-02T19:23:28Z",
+    "expires_at": "2026-12-09T19:23:27Z",
+    "workflow_run": {
+      "id": 46950471937,
+      "repository_id": 1472945224,
+      "head_repository_id": 1472945224,
+      "head_branch": "main",
+      "head_sha": "f2d6d0acb4cec3f42255025c5577d58d21097638"
+    }
+  },
+  "zip_sha256": "9dfaf69bb471ff9acb8c553210bd139e5474136ddb2b731dbbceeb4fbd35677c",
+  "zip_bytes": 537,
+  "report_sha256": "834b25cee49505f0c6989da150efe7eae5de0a758a2de9178794eee6d253bbe9",
+  "members": [
+    "macos-opencode.json"
+  ]
+}
