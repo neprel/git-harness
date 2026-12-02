@@ -205,16 +205,75 @@ def split_kill_trace(trace, *, after_worker_exit=True):
 
 
 @pytest.mark.parametrize("kill_form", ["complete", "split_before_exit", "split_after_exit"])
-def test_actual_split_exit_and_original_worker_signal_survive_current_parser(kill_form):
+@pytest.mark.parametrize("exit_form", ["resumed", "terminal"])
+def test_actual_split_exit_and_original_worker_signal_survive_current_parser(kill_form, exit_form):
     state = json.loads((FIXTURES / "channel-2.1.295-shutdown.json").read_text())
     trace = (FIXTURES / "channel-2.1.295-shutdown.trace").read_text()
     if kill_form != "complete":
         trace = split_kill_trace(trace, after_worker_exit=kill_form == "split_after_exit")
+    if exit_form == "terminal":
+        trace = trace.replace(
+            "216   1796006551.842465 exit_group(0)   = ?",
+            "216 1796006551.842464 exit_group(0 <unfinished ...>\n"
+            "216 1796006551.842465 +++ exited with 0 +++",
+        ).replace(
+            "61    1796006551.862434 <... exit_group resumed>) = ?",
+            "61 1796006551.862434 +++ exited with 0 +++",
+        )
     proof = channel_trace.lifecycle_ordering(trace, state)
     assert proof["managed_hook_seconds"] == "0.731798"
     assert proof["parent_exit_syntax"].startswith("split")
     assert proof["original_worker_signalled_by_hook"]
     assert proof["stdin_eof"] == "not inferred"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "valid",
+        "missing_entry",
+        "foreign_entry",
+        "nonzero_entry",
+        "missing_terminal",
+        "foreign_terminal",
+        "nonzero_terminal",
+        "killed",
+        "terminal_before_entry",
+        "terminal_at_entry",
+        "nonzero_confirmed",
+    ],
+)
+def test_split_hook_parent_exit_requires_independent_exact_zero_termination(change):
+    entry = "10 2.0 exit_group(0 <unfinished ...>"
+    terminal = "10 3.0 +++ exited with 0 +++"
+    status = 0
+    if change == "missing_entry":
+        entry = ""
+    elif change == "foreign_entry":
+        entry = entry.replace("10 ", "11 ")
+    elif change == "nonzero_entry":
+        entry = entry.replace("exit_group(0", "exit_group(1")
+    elif change == "missing_terminal":
+        terminal = ""
+    elif change == "foreign_terminal":
+        terminal = terminal.replace("10 ", "11 ")
+    elif change == "nonzero_terminal":
+        terminal = terminal.replace("with 0", "with 1")
+    elif change == "killed":
+        terminal = "10 3.0 +++ killed by SIGTERM +++"
+    elif change == "terminal_before_entry":
+        terminal = terminal.replace("3.0", "1.0")
+    elif change == "terminal_at_entry":
+        terminal = terminal.replace("3.0", "2.0")
+    elif change == "nonzero_confirmed":
+        status = 1
+    rows = channel_trace.trace_rows(entry + "\n" + terminal)
+    if change == "valid":
+        stamp, form = channel_trace.exit_zero(rows, 10, confirmed_status=status)
+        assert stamp == 3 and "terminal" in form
+    else:
+        with pytest.raises(AssertionError):
+            channel_trace.exit_zero(rows, 10, confirmed_status=status)
 
 
 @pytest.mark.parametrize(

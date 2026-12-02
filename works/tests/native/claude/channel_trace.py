@@ -14,7 +14,7 @@ def trace_rows(raw):
 
 
 def exit_zero(rows, pid, *, confirmed_status):
-    """Accept split exit arguments only with a matching resume and independent status."""
+    """Bind zero exit arguments to a resume or terminal row and independent status."""
     assert confirmed_status == 0
     for who, stamp, call in rows:
         if who != pid:
@@ -22,11 +22,21 @@ def exit_zero(rows, pid, *, confirmed_status):
         if "exit_group(0)" in call:
             return stamp, "complete zero argument plus independent exit status"
         if re.search(r"exit_group\(0\s+<unfinished \.\.\.>", call):
-            assert any(
+            if any(
                 who2 == pid and stamp2 > stamp and "<... exit_group resumed>" in call2
                 for who2, stamp2, call2 in rows
+            ):
+                return stamp, "split zero argument/resumed plus independent exit status"
+            terminal = next(
+                (
+                    stamp2
+                    for who2, stamp2, call2 in rows
+                    if who2 == pid and stamp2 > stamp and call2 == "+++ exited with 0 +++"
+                ),
+                None,
             )
-            return stamp, "split zero argument/resumed plus independent exit status"
+            assert terminal is not None
+            return terminal, "split zero argument/terminal plus independent exit status"
     raise AssertionError("no positively observed zero exit argument")
 
 

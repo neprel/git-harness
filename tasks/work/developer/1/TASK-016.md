@@ -541,3 +541,26 @@ beforehosted. A3global45/outer60 unchangedpendingphaseevidence; hook3srequired
 byactualconfiguration. Rootedc SOURCEPASS/nativearchitectureandlicenseevidence
 notexpandedbyownereditorial removals. No source/test/Native/rerun/push/branch/
 manual fromaudit. Preservedallmanager/developertaskappends; await exactpatch.
+
+### Authorized A1/A2 source corrections — developer/1
+
+A1 mainCycle.run registration callback now calls current(name) regardless of
+filtered frame; wait still pumps/handlesconsent and actualinput/currentowner/idle/
+context/history behavior is unchanged. Existing launch-directory proof tests real
+Cycle.wait with empty/nonempty frames: None registration first, confirmed session
+second, pumpingtwice/noinput. Diagnostic-only registration branches untouched.
+
+A2 exit_zero keeps complete and split-resume paths; fallback requires exactPID
+zero unfinishedentry, strictly later exactPID terminal0 and independentstatus0.
+Returns actual terminaltimestamp for lifecycle order/3s checks. Existing actual
+fixture controls exercise hook+parentterminal fallback with all3kill forms; focused
+negative controls refuse missing/foreign/nonzeroentry/terminal, killedprocess,
+early/equalterminal and nonzeroconfirmation. Originalfixture bytes preserved.
+
+[Scope/proof/command](../../../../probes/TASK-016/audit-a1a2-controls.json) and
+[affectedchecks](../../../../probes/TASK-016/audit-a1a2-controls.log):266PASS9.55s/
+Ruff4PASS. ASTreversal reconstructs previous entirecyclemodule afteronlymainlambda
+gate; entiretracemodule afteronlyexitfallback/docstring. Allotherguards unchanged.
+A3global45s/outer60 and3shook unchanged. No product/workflow/pins/nodecounts/Native/
+image/fullsuite/hosted/push/retry/publication. PriorFAILs/causequalifications and
+ownerfiles preserved. Exactsource originalreview next; whole016OPEN.

@@ -1,0 +1,20 @@
+{
+  "base_head": "34a02112239ca7caaa2ad0defe5e918d65f02e71",
+  "cycle_ast_only_main_registration_frame_gate_removed": true,
+  "trace_ast_only_exit_zero_fallback_and_docstring_added": true,
+  "old_complete_and_resumed_paths_preserved": true,
+  "fallback_uses_actual_terminal_timestamp": true,
+  "tests_passed": 266,
+  "seconds": 9.55,
+  "ruff_files_passed": 4,
+  "native_invocations": 0,
+  "full_local_suite": false,
+  "deadlines_unchanged": true,
+  "command": "uv run --locked pytest --no-cov -q tests/unit/test_cycle_controller.py tests/unit/test_cycle_protocol.py tests/unit/test_claude_channel_native_proof.py tests/unit/test_claude_channel_native_suite.py tests/unit/test_native_isolation.py",
+  "source_hashes": {
+    "works/tests/native/cycle_controller.py": "4e8348c6e1784b118ec5672b1752b594c7393c6c3b5dbeef713c4f11a7576766",
+    "works/tests/native/claude/channel_trace.py": "bb9b0aac878775698a4780b5fb2bdf827f60764349d55cfc7028cb17efadb124",
+    "works/tests/unit/test_cycle_controller.py": "079d68585da29c48fa2a4f661d8258e76b3c8e7778a5ab4acfe4eac6cc568761",
+    "works/tests/unit/test_claude_channel_native_proof.py": "6007bc4b23db785a284a113a54cfad13f45cc71237ede85f39e8b4cab1931c07"
+  }
+}

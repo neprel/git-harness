@@ -250,8 +250,9 @@ def test_continuously_changed_consent_expires_without_input(tmp_path, monkeypatc
     assert not writes and not actions
 
 
+@pytest.mark.parametrize("frame", ["", "stable startup"])
 def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, frame
 ):
     from git_harness.defaults import Environment
     from git_harness.history import EventKind, MessageContent, Role
@@ -270,7 +271,7 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     )
     case.store = SimpleNamespace(snapshot=lambda: SimpleNamespace(events=events))
     case.report, case.deadline = {"phases": []}, float("inf")
-    case.server = SimpleNamespace(requests=[])
+    case.server = SimpleNamespace(requests=[], rejections=[])
     monkeypatch.setattr(controller, "seed_source", lambda *args: "fixture")
     observed = []
 
@@ -279,11 +280,40 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
 
     def launch(argv, environment, launch_directory):
         observed.append((argv, environment, launch_directory))
+        return SimpleNamespace(status=None)
+
+    native = object()
+    current = []
+
+    def registration(name):
+        current.append(name)
+        return native if len(current) == 2 else None
+
+    pumped = []
+
+    def next_frame(*args):
+        pumped.append(True)
+        return frame
+
+    def wait(name, actions, seen, predicate, until):
+        # The actual run registration callback needs independent owner/idle
+        # proof, even when the pumped read-only renderer frame is empty.
+        assert (
+            Cycle.wait(
+                case, name, actions, seen, predicate, min(until, controller.time.monotonic() + 0.05)
+            )
+            is native
+        )
         raise BeforeNative
 
     monkeypatch.setattr(controller, "View", launch)
+    monkeypatch.setattr(case, "current", registration)
+    monkeypatch.setattr(case, "frame", next_frame)
+    monkeypatch.setattr(case, "wait", wait)
+    monkeypatch.setattr(case, "enter", lambda *a: pytest.fail("unexpected input"))
     with pytest.raises(BeforeNative):
         case.run()
+    assert current == [controller.ORDER[0]] * 2 and len(pumped) == 2
     argv, environment, actual_cwd = observed[0]
     option = argv[argv.index("--target") + 1]
     env = Environment.from_environ(environment)

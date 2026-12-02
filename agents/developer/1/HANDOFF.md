@@ -1,3 +1,14 @@
+# CURRENT TASK016 A1/A2 source corrections ready for original review
+
+266affectedPythonPASS9.55s/Ruff4. A1ONLYmaincycle registrationframegate removed;
+actualwait pumps twice/Nonefirst/sessionsecond on emptyandnonempty frames/noinput.
+A2ONLYexit_zero terminalfallback exactPIDzeroentry+laterterminal0+confirmed0;
+returnsactualterminalstamp, oldcomplete/resumed/forms/allorder/3s preserved.
+ASTreversal proofs probes/TASK-016/audit-a1a2-controls.json/log. A3global45/outer60
+UNCHANGED; no Native/image/fullsuite/hosted/push/retry. Originalreview next, then
+managercombinedhead with acceptedrootedc242af. Whole016OPEN/no newarchives;
+oldbff/57/48failed preserved. OwnerLICENSEfac6 unchanged. No newagents/threads.
+
 # CURRENT TASK016 minimum readonly observer correction ready for exact source review
 
 Manager authorized2trigger callsite capture arguments only; existingInput/Actor.frame/

@@ -710,7 +710,7 @@ class Cycle:
                 name,
                 actions,
                 seen,
-                lambda frame, name=name: self.current(name) if frame else None,
+                lambda frame, name=name: self.current(name),
                 until,
             )
             row.update(
