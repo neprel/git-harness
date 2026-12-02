@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 ac9ce28e CI46823880731+PR46823880734 qualifiedSUCCESS independently
+verified13ZIPdigests/livehead/6nativeJSON+12portablebytes. Native11PASS includingONE
+cycle/12portable3472PASS true85.0785..85.2282/8foundation/2lint;PRnativebuildpublish
+SKIPcorrect. PRmerge250e660a fulltree28212f89=rawac9 API/local; works/workflows SAME
+reviewedb961. hosted-ac9c/review-pre-manual.md+evidence+reproducer. ONEmanual46825344541
+exactrawac9 IN_PROGRESS atobservation/UNASSESSED; no distributions/whole018acceptance
+untilfinalmanual/artifactproof. No reviewerNative/push/dispatch/retry/productedit.
+Taskreviewappend below included onlyif cleanbeforeappend; preserveowner/peerfiles.
+
 CURRENT TASK018 b961611b workertrace SOURCE/CONTROLSPASS: positiveexactsamePID
 zeroentry<terminal0, optionalresume; strictsignal/worker/hook/wait/parent unchanged,
 parent/hook3helpers ASTsame. e9 resumerestriction returned+corrected. Channels-q
