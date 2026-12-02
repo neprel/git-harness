@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK016 exact01f340bd DOCSOURCE R1 returned originaldeveloper beforebuild:
+testing.md ChooseAgy incorrectlycovers foundation/directprovision; CLIENTSfour
+npm only, AgyaddedONLY--clientall andadapter/acceptance. CorrectPROSEONLY; other
+5Markdown edits alignacceptedclaims/runtime111+tests/scripts/workflows/lock/version
+unchangedac9. probes/TASK-016/review-documentation.md+scopeJSON, taskappendUNSTAGED
+for developertopreserve/include. No Native/client/build/push/dispatch/productedit;
+re-reviewcorrectedsource before newbuild. Whole016OPEN/018accepted e2527084.
+
 CURRENT TASK018 WHOLEACCEPTED exacttestedac9ce28e4f47d213fde672e05d537b47077e2880;
 now tasks/done/developer/TASK-018.md, all6ACverified/TASK017done. hosted-ac9c/
 review-final-acceptance.md mapsallcriteria; live21ZIPdigests+heads+bytesverified

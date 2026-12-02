@@ -1,0 +1,22 @@
+{
+  "source": "01f340bda4a0ec4ebcc12d7a42fa1ef6ad9f1ea0",
+  "changed_product_paths": [
+    "works/PUBLISHING.md",
+    "works/README.md",
+    "works/docs/configuration.md",
+    "works/docs/history.md",
+    "works/docs/testing.md"
+  ],
+  "runtime_tests_scripts_workflows_dependencies_version_unchanged": true,
+  "direct_provisioning_clients": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi"
+  ],
+  "combined_manifest_client": "all",
+  "antigravity_in_direct_clients": false,
+  "foundation_indexes_four_client_npm_registry": true,
+  "documentation_recipe_incorrectly_lists_antigravity_as_foundation_choice": true,
+  "native_invocations": 0
+}
