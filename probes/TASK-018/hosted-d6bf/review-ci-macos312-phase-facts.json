@@ -1,0 +1,19 @@
+{
+  "head_sha": "d6bf2240d1a327c791aba1f9d314ab2b3252b72b",
+  "run_id": 46813008861,
+  "job_id": 143227670182,
+  "raw_log_bytes": 73453,
+  "raw_log_sha256": "d6b22a6de3cf27afdd43c5e531c9363f36375768d80c07d4dd56b241b15f5348",
+  "passes": 3452,
+  "failures": 2,
+  "errors": 0,
+  "agy_started_false": true,
+  "agy_child_count_assertion_not_reached": true,
+  "claude_status": "unavailable",
+  "claude_request_bytes_and_dispatch_not_established": true,
+  "exact_fault_phases_and_hosted_causes_unknown": true,
+  "candidate_scope": "test-only effect-phase setup/fault boundaries; no status mapping/runtime change",
+  "required_native_output_bytes_above_limit": true,
+  "required_post_write_uncertainty_one_request_no_retry": true,
+  "reviewer_native_executions": 0
+}

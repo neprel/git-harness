@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 d6bfCI46813008861Mac312 job1432276701823452PASS2FAIL verified
+livehead/run/failure+73453B SHAd6b22a6d. Agy2sstartedFALSE/countassertNOTreached;
+Claude0.05TOTALUNAVAILABLE/requestbytesNOTobserved; exactpaths/causesUNKNOWN.
+Posteffecttestsneedactualchild/requesttransmission beforefault; normalsetup+
+phase-localexistinghooks candidateconsistent/no statusmapping/runtime/guard/default
+change/framework. >LIMITactualoutput/timeoutzero/onechild-reap/one-requestUNCERTAIN/
+no retry+explicitwholebudget controls MUSTstay. hosted-d6bf review-findings/facts
+saved/taskappendUNSTAGEDwithpeerpendingedits. Exactsource-controls next/otherjobs
+continue/no cancel-rerun-push-dispatch-manual/localNative/image. ReviewerNative0/
+whole018OPEN/016waits/priorpositive+FAILs+ownerpeerfilespreserved.
+
 CURRENT TASK018 b00aa272 TEST-onlychildobservation SOURCE/CONTROLSPASS.29independent
 5.04s/Ruff299/map/workflowlint; SAMEidentitystop5read-onlypoll/knownFalseONLY,
 TrueNonefail/no signal; readiness5-op0.05-APIError-identity/15otherfunctions AST
