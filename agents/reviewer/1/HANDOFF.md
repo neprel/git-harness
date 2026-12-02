@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK016 exactf5411324 rootREADMEWORKFLOWSOURCEPASS: only10rootREADME
+lines/3relativelinks spec/tasks/probes resolved; approvedspec+roles+independentreview
++tasklifecycle+substantialownerapproval+archive/evidence coherentwithprojectrules.
+Allworks/workflows EXACTd907; review-short-readme.md+JSON/taskupdated. Thisrecord
+isfinalpermittedcommit; RESTOREFREEZE allcommits/push/branch/manual. Managercontrols
+finalpush/merge--merge/switchmain/safeoldbranchcleanup/mainCI->ONEmanualMAINartifact.
+Oldbcba9/11FAIL preserved/notrelabeled; whole016OPEN/finalmainartifactpending.
+No reviewerproductedit/client/model/Native/build/dispatch/upload/accountaction.
+
 CURRENT TASK016 exactd907741b SHORTREADME SOURCEPASS: ownerauthorizedONLYroot
 README+worksREADME (77/74lines/commontextsame),4CLIexamples parsewithout execution/
 8repotargets existintendedmergetree. Scoped5pins/LinuxARM/portablematrix/uncertainty/

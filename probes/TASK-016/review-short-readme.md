@@ -37,3 +37,18 @@ manager cleanup/merge: freeze further commits/pushes/branch changes/manual dispa
 No product edits or changes to owner AGENTS.md/LICENSE/peer files. Whole TASK-016
 remains open pending final exact-main artifact/installed/default/resource/license/
 platform/name/ownerhandoff verification. No tag, publication or account action.
+
+## Owner repository-workflow addition
+
+SOURCE PASS exactf54113248e101b8fa1ea19a1e4785c69be11e445. Only rootREADME
+adds the short How we develop section. Its three relative targets resolve in
+the reviewed commit: specs/current/git-harness/SPEC.md, tasks/ and probes/.
+The description matches current project instructions: approved specs govern
+behavior, manager plans tasks, developer implements, independent reviewer accepts;
+task locations encode work/review/done. Substantial changes require owner approval
+before implementation; completed changes update current specs and archive, with
+probe/Git evidence. The short summary introduces no gate or alternative workflow.
+All works/workflow files are unchanged from the accepted d907README source.
+No tests, Native/client execution, new build or assets needed for this root-only
+editorial check. Final review-record commit precedes restored freeze; manager
+controls all push/merge/branch/manual actions. Whole TASK-016 remains open.

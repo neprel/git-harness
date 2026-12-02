@@ -24,5 +24,17 @@
   "runtime_tests_scripts_workflows_dependencies_versions_unchanged": true,
   "native_client_invocations": 0,
   "new_builds": 0,
-  "final_main_artifact_required": true
+  "final_main_artifact_required": true,
+  "owner_workflow_addition": {
+    "source": "f54113248e101b8fa1ea19a1e4785c69be11e445",
+    "verdict": "SOURCE PASS",
+    "only_changed_path": "README.md",
+    "relative_link_targets_exist": [
+      "specs/current/git-harness/SPEC.md",
+      "tasks/",
+      "probes/"
+    ],
+    "coherent_with_project_role_specification_and_task_rules": true,
+    "works_and_workflows_unchanged": true
+  }
 }

@@ -141,3 +141,11 @@ loss and detailedguides retained; no runtime/tests/scripts/workflows/deps/versio
 changes. No sourceblocker. NewtestedMAINartifact required (oldac9/bcba historical).
 Thisreviewrecord is finalpermittedreviewercommit beforemanagercleanup/merge;
 freezeallfurthercommits/push/branch/manual untilmanagerproceeds. Whole016OPEN.
+
+
+RootREADME workflow addition SOURCEPASS exactf5411324 — reviewer/1. Short
+approved-spec/manager-developer-independentreview/work-review-done/ownerapproval/
+archive-probe-Git summary matches projectrules;3relative links resolve. RootREADME
+ONLY changed; works/workflows remain exactd907. [Review](../../../../probes/TASK-016/review-short-readme.md).
+No tests/Native/build required orrun; restoreallcommit/push/branch/manualfreeze
+afterthisreviewrecord. Whole016pendingnewMAINartifact/finalproof.
