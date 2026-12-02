@@ -2146,3 +2146,5 @@ existing duplicate request refusal remain checked. Full current suite is running
 Ruff 299, requirement map and workflow lint pass. Original exact-source review
 requested. No native/image/push/manual execution before reviewed scope choice.
 TASK-018 stays open; TASK-016 waits; root LICENSE and all old outcomes preserved.
+
+Current5a0fee0a full3458PASS/18Native deselected/52warnings/103.89s; truebranches4551/5348=85.097%. [Validation](../../../../probes/TASK-018/hosted-6ed4/reply-validation.json). Ruff299/map/workflowlint0; package inputs unchanged9f620/prior29distributionchecks apply. Exactsource review pending; no Native/image/push/manual.
