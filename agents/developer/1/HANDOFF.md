@@ -1,3 +1,13 @@
+# CURRENT TASK028 passive source correction ready original reviewer
+
+Reviewerb9foundconfig/configure whitelist mismatch; fixedactualconfig. Also
+commandfacts copied outsideactorconditional toretainfailedconfig/primebefore
+Actorcreation. Nativecachefacts stayconditional/no extraoperation. Final97focused
+PASS5.47s/Ruff4/ASTcontrolsPASS, b9independent245PASS7.29s historical.
+Correctiondetails/logs agy-passive-observations.md. Returnexactscopedcommit to
+originalreviewer, thenmanagerONEboundedhosteddiagnostic onlyaftersourcePASS.
+No Native/hosted/push/retry/budget/productchanges; taskWORK/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 minimumPASSIVE observations ready original source review
 
 Commandfailure exactname/exit/elapsedms/fixedstatusreasoncodes; no rawoutputs.

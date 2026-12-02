@@ -870,20 +870,22 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             )
         finally:
             provider.release_first.set()
+            report["failure_observation"] = dict(report.get("command_observation", {}))
             if actor is not None:
                 last_probe = locals().get("state")
                 available = getattr(last_probe, "available", None)
                 phase = getattr(getattr(last_probe, "status", None), "value", None)
-                report["failure_observation"] = {
-                    **report.get("command_observation", {}),
-                    "registration_present": actor.target.path.exists(),
-                    "probe_observed": locals().get("state") is not None,
-                    "native_available": available is True,
-                    "native_unknown": available is None,
-                    "native_idle": phase == "idle",
-                    "native_busy": phase == "busy",
-                    "history_read_error": actor.read_error,
-                }
+                report["failure_observation"].update(
+                    {
+                        "registration_present": actor.target.path.exists(),
+                        "probe_observed": locals().get("state") is not None,
+                        "native_available": available is True,
+                        "native_unknown": available is None,
+                        "native_idle": phase == "idle",
+                        "native_busy": phase == "busy",
+                        "history_read_error": actor.read_error,
+                    }
+                )
             if actor is not None and not checkpoint_only:
                 observed = {
                     **report["failure_observation"],

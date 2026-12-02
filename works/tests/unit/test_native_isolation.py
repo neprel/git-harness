@@ -11,6 +11,23 @@ from tests.support.native_isolation import IsolationUnavailable, audit_network, 
 pytestmark = pytest.mark.unit
 
 
+@pytest.mark.parametrize(
+    "name", ["config", "prime", "message", "sync", "stop", "watcher", "timer", "configure"]
+)
+def test_failure_export_uses_only_actual_fixed_command_names(tmp_path, name):
+    output = tmp_path / "private"
+    output.mkdir()
+    facts = native_isolation.record_failure(
+        output,
+        "antigravity-checkpoint",
+        {"controller": {"failure_observation": {"failed_command": name, "command_returncode": 1}}},
+    )
+    expected = {"command_returncode": 1}
+    if name != "configure":
+        expected["failed_command"] = name
+    assert facts["observation"] == expected
+
+
 def test_failure_export_keeps_only_source_locations_and_scalar_process_facts(tmp_path):
     output = tmp_path / "case" / "private"
     output.mkdir(parents=True)

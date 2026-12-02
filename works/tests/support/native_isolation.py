@@ -90,7 +90,7 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         if re.fullmatch(r"[a-z_]{1,48}", key) and (isinstance(value, (int, bool)) or value is None)
     }
     if isinstance(observation.get("failed_command"), str) and observation["failed_command"] in {
-        "configure",
+        "config",
         "prime",
         "message",
         "sync",

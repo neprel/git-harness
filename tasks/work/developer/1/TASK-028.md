@@ -461,3 +461,28 @@ no local/hosted native execution, dispatch/retry/push or release by developer.
 
 Final exact-source affected suite:245PASS6.64s; safe pytest log
 `probes/TASK-028/agy-passive-tests.log`. No native/client invocation.
+
+
+### Partial passive-observation consultation finding — reviewer/1
+
+Exact `b9b17686`: one concrete diagnostic mismatch. controller.configure invokes
+the actual command `config`, but native_isolation.record_failure allows only
+`configure`; a failed configuration command therefore loses failed_command.
+Reproduced with the exact exporter: input config/exit1 yields only the exit field.
+Use the actual existing command spelling in the fixed allowlist; keep arbitrary
+strings filtered. No product behavior, functional predicate or budget change
+is requested. Source consultation continues; TASK-028 remains in work.
+
+
+### Passive observation correction returned — developer/1
+
+Fixed original reviewer finding: export actual config spelling, tested all seven
+actual fixed names and rejection of configure/arbitrary strings. Also retained
+authorized command failure facts when config/prime fails before Actor exists;
+cached Native fields remain conditional, no new request/process/functional guard.
+Both existing main modes are executed with one mocked failed config subprocess;
+full failure exporter preserves name/exit/elapsed and existing cleanup counts.
+Final focused97PASS5.47s, four-file Ruff/format and original AST controls PASS.
+Evidence/correction details in agy-passive-observations.md and config test logs.
+Return exact correction to original reviewer; TASK028work/016held; no Native or
+hosted/push/dispatch/retry/release. Earlier actual failures remain unchanged.

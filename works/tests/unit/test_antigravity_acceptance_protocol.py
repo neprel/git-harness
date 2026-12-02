@@ -134,6 +134,66 @@ def test_existing_caught_history_conflict_is_cached_without_an_extra_read(monkey
     assert actor.read_error == 0 and len(calls) == 2
 
 
+@pytest.mark.parametrize("checkpoint", [True, False])
+def test_failed_config_before_actor_keeps_command_facts_in_both_cases(
+    monkeypatch, tmp_path, checkpoint
+):
+    import subprocess
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+    from tests.support.native_isolation import record_failure
+
+    calls = []
+
+    def run(arguments, **options):
+        calls.append((arguments, options))
+        return subprocess.CompletedProcess(arguments, 1, "PRIVATE_STDOUT", "PRIVATE_STDERR")
+
+    @contextmanager
+    def fixture(*args, **kwargs):
+        yield SimpleNamespace(
+            server_port=1,
+            release_first=SimpleNamespace(set=lambda: None),
+            main=0,
+            aux=0,
+            requests=[],
+            rejected=[],
+        )
+
+    monkeypatch.setattr(controller.subprocess, "run", run)
+    monkeypatch.setattr(controller.wire, "fixture", fixture)
+    monkeypatch.setattr(controller.resource, "setrlimit", lambda *args: None)
+    monkeypatch.setattr(controller.shutil, "which", lambda *args, **kwargs: "/usr/bin/true")
+    root = tmp_path / "private"
+    assert (
+        controller.main(
+            root,
+            tmp_path / "unexecuted.data",
+            checkpoint_only=checkpoint,
+            delivery_only=not checkpoint,
+        )
+        == 1
+    )
+    report = json.loads((root / "evidence/controller.json").read_text())
+    assert report["stage"] == "configure-primary"
+    assert len(calls) == 1 and calls[0][0][5] == "config"
+    assert calls[0][1]["timeout"] == 5
+    observation = report["failure_observation"]
+    assert observation["failed_command"] == "config"
+    assert observation["command_returncode"] == 1
+    assert observation["command_elapsed_ms"] >= 0
+    assert "probe_observed" not in observation  # Actor was never created.
+    facts = record_failure(root / "evidence", "antigravity-checkpoint", {"controller": report})
+    assert facts["observation"] == {
+        **observation,
+        "provider_main_after_cleanup": 0,
+        "provider_aux_after_cleanup": 0,
+    }
+    assert "PRIVATE_" not in json.dumps(facts)
+
+
 def test_stored_step_observation_distinguishes_native_marker_from_projection(tmp_path):
     import sqlite3
     from contextlib import closing

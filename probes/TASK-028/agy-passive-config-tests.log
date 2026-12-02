@@ -1,0 +1,7 @@
+Development test-oracle failure summary (no native execution):
+First new two-case regression:2failed/95passed; test inspected argv[6] instead
+of actual command argv[5]. Corrected test index.
+Second:2failed/95passed; expected export omitted existing provider cleanup
+counters. Corrected test expectation; implementation fields were preserved.
+Final corrected-source97PASS5.47s retained separately in
+agy-passive-config-corrected-tests.log.

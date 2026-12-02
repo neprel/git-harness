@@ -42,3 +42,21 @@ Product/workflow diff is empty. All2/5/45/60 bounds remain unchanged.
 No local native client, hosted execution, push, retry or release by developer.
 Exact source needs original reviewer consultation before manager's single hosted
 bounded diagnostic. Both failed runs remain failed; TASK028work/TASK016held.
+
+## Original reviewer correction
+
+Reviewer found fixed exporter spelling configure differed from actual config.
+Changed only that whitelist entry, retaining arbitrary-string filtering. Source
+inspection also showed configure/prime failures occur before Actor creation;
+command observations now copy outside the Actor conditional, with cached native
+probe/read facts still conditional. No new process/request/condition/assertion.
+
+Eight fixed-name controls (seven actual command names plus configure refusal) and
+both existing main modes exercise config failure before any Actor/native creation.
+Subprocess is mocked and still called once with existing5s bound; both reports
+retain config/returncode/elapsed plus existing provider cleanup counters and no
+private buffers. Final focused protocol+isolation97PASS5.47s; four-file lint and
+format PASS; original AST controls PASS. Original independent245PASS7.29s remains
+qualified for b9b17686; final delta requires only these focused controls. New-test
+setup index/cleanup-counter oracle errors were corrected, not product failures;
+counts retained in agy-passive-config-tests.log. No native/hosted execution.
