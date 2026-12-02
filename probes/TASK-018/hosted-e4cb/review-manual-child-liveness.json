@@ -1,0 +1,19 @@
+{
+  "head_sha": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1",
+  "manual_run": 46810946106,
+  "job_id": 143220702402,
+  "raw_log_bytes": 68926,
+  "raw_log_sha256": "3eedf418877f529f1e55c75322be97994cf3e3a1b697157ba3b2427173764ef2",
+  "passes": 3449,
+  "failures": 1,
+  "errors": 0,
+  "test": "test_deadline_kills_owned_fake_command_group",
+  "immediate_exact_identity_alive": true,
+  "later_liveness_unobserved": true,
+  "persistent_leak_or_failed_kill_unproved": true,
+  "candidate": "test-only known-False bounded exact-identity polling; no signal",
+  "readiness_seconds_unchanged": 5,
+  "operation_remaining_seconds_unchanged": 0.05,
+  "production_group_kill_reap_and_uncertainty_must_stay": true,
+  "reviewer_native_executions": 0
+}

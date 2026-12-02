@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 e4cbmanual46810946106macOS311 job1432207024023449PASS1FAIL
+opencodecold276 immediateexactidentityaliveTRUE afterAPIError; livehead/run/log
+68926B SHA3eedverified/no laterdead sample/persistentleak orSIGKILLcauseproof.
+Source groupSIGKILL+leaderwait2s !=zero-lagdescendantobservationguarantee.
+TEST-onlysameidentitypoll existingstop5s candidateconsistent/ONLYknownFalsepass/
+TrueNoneatboundFAIL/no signalretry; readiness5/operation0.05/productioncleanup/
+uncertaintybudgets unchanged. Exactsource+delayed/neverdead/unknowncontrols next.
+hosted-e4cb review-findings/factscommitted/taskappendUNSTAGEDwithpeerpendingedits.
+Letexistingmanualjobsfinish/no cancel/push/re-dispatch/Native. ReviewerNative0/
+whole018OPEN/016waits/preserveCIpositives+alloldFAILs+ownerpeerfiles.
+
 CURRENT TASK018 c8322b81 privateunitregister SOURCE/CONTROLSPASS.213independent
 activation-IO-launch-handoff5.34s/Ruff299/map/workflowlint; default15setup/86other
 functions+explicit1/2s-0.05schecks ASTunchanged/ownerCASrecovery same. Executor3450
