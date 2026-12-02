@@ -1359,3 +1359,36 @@ NativeStop: separate3s observer hashes/ancestry/readfacts before writing its JSO
 its actual timing/error/file facts are unavailable. No observer cause, guard
 change/newrun/extra diagnostics inferred. All old FAILs retained; originalreviewer
 assesses same proof/TASK028WORK/all-five+cycle pending/TASK016held/LICENSEfac6.
+
+
+### Watcher accepted/live; fresh test-Stop observation unresolved — manager/1
+
+Developer reports46910885702 checkpoint again PASS, delivery outer timeout at
+watcher979. Watcher batch1 accepted1 with running lease/no CLI-Native errors;
+Main4/write4/reply/idle progress. Matching verified Stop count2 equals prior
+floor2, so fresh observation false and timer not started. This does not prove
+Native Stop absent; separate test observer may fail before recording.
+Developer/reviewer investigate exact observer source, SID/stamp predicate,
+mandatory pre-record operations and retained failure facts. Preserve freshStop
+and all functional conditions; no guessed budget/guard correction or new run.
+Prior exact watcher acceptance and checkpoint PASS are qualified evidence only,
+not task acceptance. TASK028 WORK/all-five+cycle pending/TASK016 held.
+
+### Fresh Stop observer existing-source investigation — developer/1
+
+Current proof preserves checkpoint PASS/accepted live watcher; no actual NativeStop
+absence/observer timeout cause demonstrated. Separate product completed_turn3 and
+test observer3 originate different paths. Test observer b92cca98 verifies full
+hash/Nativebirth/cwd/ancestry/SID/payload, then optional metadata/history read_facts
+(cd878dac/0a0b9b39), filecap16, finally writesJSON. Actor.stops uses only verified
+origin/immediateparent/SID/fullyIdle/continuationFalse and fresh count>floor; no
+supplementary timestamp/history field. Raw/artifact has no observerfiles/errors/
+startedphase/allfilecounts; rejected/missing/killed cannot be distinguished.
+
+Smallest candidate structural correction: remove ONLY optional read_facts
+ enrichment from hook.main (helper/existing controller-finalcall retained); keep
+same single record publication after all mandatory checks, all guards/counts and
+Native3. This removes diagnosis gating verified event publication, not proof of
+actual3s timeout. Reviewer consulted before manager source decision; no source
+edit/newdiag/run/push. Detailed provenance/alignment/facts and alternative minimal
+cached existing-file rejection summary: `probes/TASK-028/agy-stop-observer-assessment.md`.
