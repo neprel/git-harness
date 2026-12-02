@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actual79061/c2c:1localAgyPASS/1ClaudeFAIL/0error-skip/2
+containers exactselection/reports/driver/exits/export-rm0/absenceTRUE+independent
+imageinventoryempty. AgyALLactualNative/Core7/source_losses equality/prefix6/
+order/provenance/unique/workerstop/freshStop/EOF PASS,3displayedabsent explicit.
+Old10FAILs retained/no UIderivedevents/losslesscontextclaim. TENTHpositive preserve
+withall9earlier/globalcycle outsidefurtherdiagnostics; onlyordinaryClaude unresolved.
+Claude1arrow0confirm/selected2expected1/Native52+8threads/rawTTY/fd0windowreads0
+notallinputabsence/semanticcause; sameTTYalias/source+Pythondupfdcontrol next,
+exactsource/image/managerfinitecoordination before ordinary-onlyNative. Existing
+input-history-source/task/hashJSONrecord. ReviewerNative/model/push/publish/
+account0; finalgenuinehosted/defaultMac/manualbuildonly/whole018OPEN.
+
 CURRENT TASK018 inputhistory79061ee6 qualifiedSOURCE/DOC/IMAGEpreflightPASS;
 root5190190f012R6 coherent/no image/replayneededjustrootdoc.233controls12.23s/
 Ruffformat299/actionlint/2collectonlyPASS. ONLYinvented10removed; ALLactualNative=

@@ -1,0 +1,26 @@
+{
+  "tests": 2,
+  "passed": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "containers": 2,
+  "local_positive_node": "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers",
+  "antigravity_observations": [
+    {
+      "primary_native_canonical_events": 7,
+      "final_history_after_normal_exit": true,
+      "persisted_native_core_equal": true,
+      "persisted_native_loss_counts_equal": true,
+      "displayed_trigger_events_not_persisted": 3
+    }
+  ],
+  "no_remaining_exact_image_containers": true,
+  "native_replays_by_reviewer": 0,
+  "sha256": {
+    "input-history-results.json": "a7fa464cac81e0fd82b62261904ec3af7618eae206ed20f0d1bb599470346cc8",
+    "input-history-driver.log": "a7fa464cac81e0fd82b62261904ec3af7618eae206ed20f0d1bb599470346cc8",
+    "input-history-claude.json": "caa6cbacdba08974c4fae4a45560949911ab6ed20caa8534fc3eb0206ba882d0",
+    "input-history-antigravity.json": "c62a34551576d946e3f86c3d297ff7e19da5a8037f5bada942a9695be70da07a"
+  }
+}

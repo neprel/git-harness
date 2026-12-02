@@ -120,3 +120,45 @@ excluding allnine positives/globalcycle. Manager coordinates finite execution;
 no automaticretry/newactualPASS/finalhosted/defaultMac/manualbuildonly/whole018
 acceptance. Owner AGENTS/LICENSE and peer changes preserved; reviewer push/tag/
 publication/account0. Root5190190f documentation needs no new image or replay.
+
+## Independent actual79061/c2c evidence assessment — reviewer/1
+
+Qualified actual result: Agy selected delivery/trigger case PASS, ordinaryClaude
+FAIL, two tests/two privatec2c containers, zero errors/skips. Whole diagnostic
+remains failed/driver1, not a genuine final hosted gate or wholeTASK018 acceptance.
+Exact selection/image/per-client reports/aggregate/parsed driver log/start-inner-
+pytest exits agree; safe exports/removals0 and recorded absence true. Independent
+Docker inventory finds no exactc2c container remaining; duplicate Claude facts are
+identical aliases, not extra testcases. [Input hashes/counts](review-input-actual.json).
+No Native/client/model replay by reviewer.
+
+Agy safe observation matches the reviewed strict source: sevenactualNative/Core
+canonical events after normalexit, persisted_native_core_equal true and exact
+owning-source loss-count equality true, three displayed trigger events absent
+from persisted Nativeportable source explicitly reported. Actual6prefix/order/
+provenance/unique identity/tail-semantics checks and currentowner-SID-idle/fresh
+verified fullyIdleStop/exactworkersstop/normalEOF assertions remain required and
+passed this case. This proves preservation of available source in this tested
+mode, not persistence/transfer of every rendered turn. No UI-derived events,
+lossless context or undocumented RPC/flush promise. Old10event failures remain
+historicalFAIL; this is a new explicitly qualified oracle/result, not relabeling.
+
+Accept as bounded current-runtime local Antigravity delivery/trigger positive;
+it becomes tenth distinct positive node. Preserve it with nine earlier positives/
+globalcycle outside further diagnostic selection. Separate checkpoint history
+coverage remains distinct. Actual final hosted/defaultMac/manualbuildonly gates
+still open, no automatic wholesale replay or whole-task move.
+
+OrdinaryClaude remains onboard588/MCP selected2/expected1, onearrow/zeroconfirm.
+Known bound NativePID52/eight captured threads, fd0isatty true/canonical false/
+echo false. Exact captured-thread fd0 completions/bytes/three-byte reads in the
+arrow-to-failure window are zero. This does NOT prove Native consumed no input:
+duplicated TTY FDs, later threads or other I/O lie outside this observer. No key
+resend/input mode/focus/runtime cause, policy or budget change accepted here.
+Source-only sameTTY alias assessment and Python-only duplicate-FD control may
+qualify an expanded observation; exact source/image review/manager finite scope
+remain before another ordinary-only Native case.
+
+Owner AGENTS/LICENSE/peer evidence unchanged; reviewer push/publication/account0.
+All previous failures/Native persistence limits and source-completeness boundaries
+remain. No new result/closure inferred for the sole unresolved ordinaryClaude node.

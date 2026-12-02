@@ -1010,3 +1010,17 @@ events/loss equality PASS, prefix6 and3displayed-unpersisted events explicitly
 reported/normalEOF. Tenpositives nowpreserved. Claude1arrow0confirm/rawTTY/
 8boundthreads/fd0readcount0; no universalno-consumptionclaim. OnlyordinaryClaude
 remains, no nextNativeuntil source-linked reader-scope assessment/preflight.
+
+
+### Independent actual79061/c2c evidence assessment — reviewer/1
+
+Qualified2tests/1localAgyPASS/1ClaudeFAIL/0error-skip/exactc2c2containers verified
+selection/perclient/aggregate/driver/exits/export-rm0/absence+emptyimageinventory.
+[Assessment/input hashes](../../../../probes/TASK-018/hosted-2e/input-history-source.md).
+AgyALLactualNative/Core7/source_losses equality/prefix6/order/provenance/unique/
+normalEOF checksPASS;3displayedabsentNative explicitlyreported/no UIderivedevents/
+losslesscontextclaim. Old10FAILs unchanged. Tenth distinctpositive preservewith
+nineearlier/globalcycle outsidefurtherdiagnostics; ONLYordinaryClaude unresolved.
+Claude1arrow0confirm/rawTTY/8knownthreads/fd0readwindow0 notallinputabsence/cause.
+No newkey/runtimefix/retry; sourcealias/Native0control/exactpreflight beforemore
+Native. ReviewerNative/model/push/publish/account0; finalhosted/whole018OPEN.
