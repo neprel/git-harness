@@ -1,0 +1,50 @@
+{
+  "runtime_native_parent_whole_ast_unchanged": true,
+  "runtime_parent_whole_ast_unchanged": true,
+  "runtime_current_whole_ast_unchanged": true,
+  "runtime_context_whole_ast_unchanged": true,
+  "runtime_effective_status_whole_ast_unchanged": true,
+  "runtime_selected_whole_ast_unchanged": true,
+  "works/src/git_harness/harnesses/antigravity/runtime.py_whole_ast_exact_reversal": true,
+  "works/src/git_harness/harnesses/antigravity/registration.py_whole_ast_exact_reversal": true,
+  "works/src/git_harness/harnesses/antigravity/checkpoint.py_whole_ast_exact_reversal": true,
+  "works/tests/native/antigravity/controller.py_whole_ast_exact_reversal": true,
+  "works/tests/support/native_isolation.py_whole_ast_exact_reversal": true,
+  "works/scripts/run_native.py_whole_ast_exact_reversal": true,
+  "public_adapter_pin_hooks_oracles_timing_workflow_bytes_unchanged": true,
+  "changed_works_paths": [
+    "works/scripts/run_native.py",
+    "works/src/git_harness/harnesses/antigravity/checkpoint.py",
+    "works/src/git_harness/harnesses/antigravity/registration.py",
+    "works/src/git_harness/harnesses/antigravity/runtime.py",
+    "works/tests/native/antigravity/controller.py",
+    "works/tests/support/native_isolation.py",
+    "works/tests/unit/test_antigravity_acceptance_protocol.py",
+    "works/tests/unit/test_antigravity_checkpoint.py",
+    "works/tests/unit/test_antigravity_integration.py",
+    "works/tests/unit/test_antigravity_registration.py",
+    "works/tests/unit/test_ci_release.py",
+    "works/tests/unit/test_native_isolation.py"
+  ],
+  "native_invocations": 0,
+  "source_revision": "9525faca",
+  "baseline_revision": "e56f0e9f",
+  "focused_tests": {
+    "passed": 605,
+    "seconds": 11.25
+  },
+  "ruff_files": 12,
+  "format_files": 12,
+  "sizing": {
+    "source_union_scalar_keys": 194,
+    "modeled_integer_digits_including_sign": 20,
+    "frames": 4,
+    "frame_file_chars": 80,
+    "frame_function_chars": 80,
+    "all_branches_overapprox_record_bytes_including_newline": 9001,
+    "proposed_failure_file_limit_bytes": 16384,
+    "proposed_limit_exceeds_modeled_union": true,
+    "arbitrary_python_int_or_input_dict_has_finite_worst_case": false,
+    "native_invocations": 0
+  }
+}

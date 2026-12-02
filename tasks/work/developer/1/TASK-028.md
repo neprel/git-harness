@@ -1658,3 +1658,18 @@ Rationale/source/sizing/reproduction/logs:
 Return coherent source to original reviewer partialconsultation. No Native/newrun/
 retry/push/dispatch; no reconstructed lostdeliveryfacts/no guaranteedcallbackfits3.
 TASK028WORK/allfive+cycle pending/TASK016held/LICENSEfac6 preserved.
+
+
+### Same-invocation origin/report correction partial acceptance — reviewer/1
+
+Scoped source9525faca independently accepted SOURCE/CONTROLS only. Immutable
+archive605PASS11.25s/Ruff+format12; six whole-module AST reversals matche56f0e9f.
+Public observe/Adapter/current/fullSHA, original authority/pending/newer-idle/
+worker/history/sync/CAS and decreasing budgets preserved; fresh same-call origin
+binding controls pass.1parent/2hash controls append private Core/clear pending or
+expire without append; no assertion that2hashes always fit3s. Shared failure-only
+16KiB inclnewline/filter/boundary controls pass,194-key model9001B reproduced;
+other2048 limits unchanged. Evidence/reproduction:
+`probes/TASK-028/agy-origin-report-review.md` and linked JSON/log.
+No Native/run/retry/product edit. Attempt2 remains2FAIL/deliveryfacts unknown,
+prior qualified actual passes preserved. TASK028WORK/allfive+cycle pending/016held.
