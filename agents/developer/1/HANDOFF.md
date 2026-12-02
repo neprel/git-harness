@@ -1,3 +1,12 @@
+# CURRENT reviewed874 diagnostic source readyONEcanonicalpush+genuineCI
+
+Original5ced6800 SOURCEonlyPASS87403575/114independent/full3436 evidence/85.097/
+packagedpaths+prior29distchecks. Managerauthorized ONEordinarynormalpush/full
+CI11nodes-sixcontainers-onecycle, notdiagnosticworkflow. Nextpushnewexacthead,
+identifyCI+ReleasePRauto runs. WAITCIgreen beforeanysecondmanualRelease. No local
+Native/Agy/cyclepositive replay/rerun/tag/upload/account/newownergate. EFDFFAILs
+remain/unknowncause,018OPEN/016waits. PreserveownerLICENSE/AGENTS/peers.
+
 # CURRENT updatedsource+portable PASS; originalsource-onlyreview thenONEgenuineCI
 
 AfterlocalChannels e145/8dbe PASS/hostedfault unreproduced/911qualified, Manager
