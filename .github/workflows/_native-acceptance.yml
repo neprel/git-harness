@@ -57,8 +57,8 @@
       ],
       "if": "github.workflow != 'Required native acceptance' || github.event_name != 'workflow_dispatch'"
     },
-    "macos-antigravity": {
-      "name": "macOS Antigravity checkpoint and delivery",
+    "macos-opencode": {
+      "name": "macOS OpenCode existing acceptance cases",
       "if": "github.workflow == 'Required native acceptance' && github.event_name == 'workflow_dispatch'",
       "runs-on": "macos-15-intel",
       "timeout-minutes": 20,
@@ -81,19 +81,19 @@
           }
         },
         {
-          "name": "Prepare existing renderer and pinned data-only clients",
-          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl"
+          "name": "Prepare existing renderer and pinned OpenCode",
+          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client opencode\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl"
         },
         {
-          "name": "Run the two existing Antigravity cases under private macOS confinement",
-          "run": "uv run --locked --no-sync python scripts/run_native.py --manifest \"$RUNNER_TEMP/git-harness-native/manifest.json\" --client antigravity --suite acceptance --report reports/macos-antigravity.json"
+          "name": "Run the four existing OpenCode cases under private macOS confinement",
+          "run": "uv run --locked --no-sync python scripts/run_native.py --manifest \"$RUNNER_TEMP/git-harness-native/manifest.json\" --client opencode --suite acceptance --report reports/macos-opencode.json"
         },
         {
           "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
           "if": "always()",
           "with": {
-            "name": "macos-antigravity-${{ github.run_attempt }}",
-            "path": "works/reports/macos-antigravity.json",
+            "name": "macos-opencode-${{ github.run_attempt }}",
+            "path": "works/reports/macos-opencode.json",
             "if-no-files-found": "error",
             "retention-days": 7
           }

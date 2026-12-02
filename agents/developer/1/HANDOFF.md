@@ -1,3 +1,17 @@
+# CURRENT TASK028 OpenCode source accepted e8761238 + minimumMacselection
+
+Originalreviewer519PASS21.40s/sourcecontrols/build/resources/FULL29distributionPASS
+usingcleanisolatedpair, sharedoldarchivesuntouched. SOURCEonly noNativeacceptance.
+Managerauthorized existingdirectMacjob switch Agy->OpenCode4mappednodes; changeonly
+job/stepnames/provision--clientopencode/execution/report/artifactpaths. ReusedLinux
+CIRelease/directcondition/actionpins/privatewheel/sandbox/job20/runner120/controller100
+unchanged; Agy90245489 notautoreplayed. 105selectiontestsPASS.88s/Ruff1; workflowlint0
+and exactJSONcontrolsPASS; scopedcommit thenoriginalreviewercoherentruntime+selection verdict.
+probes/TASK028/opencode-macos-selection.md. Preserve reviewer+manager unstagedtask
+appends in nextownedmetadata commit. NO Native/push/dispatch. TASK028WORK/016held/
+all5cyclepending/LICENSEfac6. Earlier distroglobblock supersededONLYbyreviewer's
+29PASS; firstfakeCLI3sFAIL/unprovedcause remains, unchangedrepeat370PASS.
+
 # CURRENT TASK028 OpenCode MacIntel source checkpoint ready originalreview
 
 Existingadapter privateplatformpredicate Linux+DarwinIntel, matchingpluginexact2.0.23;

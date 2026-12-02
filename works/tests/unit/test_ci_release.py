@@ -455,12 +455,12 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
 
 
-def test_mac_antigravity_candidate_preserves_reused_linux_native_gate():
+def test_mac_opencode_candidate_preserves_reused_linux_native_gate():
     from tests.support.acceptance import acceptance_nodes
 
     workflow = json.loads((WORKFLOWS / "_native-acceptance.yml").read_text())
     assert "workflow_dispatch" in workflow["on"]
-    mac = workflow["jobs"]["macos-antigravity"]
+    mac = workflow["jobs"]["macos-opencode"]
     assert mac["runs-on"] == "macos-15-intel"
     for caller, event, mac_only in (
         (workflow["name"], "workflow_dispatch", True),
@@ -469,7 +469,7 @@ def test_mac_antigravity_candidate_preserves_reused_linux_native_gate():
         ("CI", "push", False),
         ("CI", "pull_request", False),
     ):
-        for job, expected in (("macos-antigravity", mac_only), ("native-acceptance", not mac_only)):
+        for job, expected in (("macos-opencode", mac_only), ("native-acceptance", not mac_only)):
             condition = (
                 workflow["jobs"][job]["if"]
                 .replace("github.workflow", "caller")
@@ -483,11 +483,11 @@ def test_mac_antigravity_candidate_preserves_reused_linux_native_gate():
             )
     runs = [step["run"] for step in mac["steps"] if "run" in step]
     assert len(runs) == 2
-    assert "scripts/provision_native.py" in runs[0] and "--client all" in runs[0]
+    assert "scripts/provision_native.py" in runs[0] and "--client opencode" in runs[0]
     assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
-    assert "--client antigravity --suite acceptance" in runs[1]
+    assert "--client opencode --suite acceptance" in runs[1]
     assert "--inside" not in runs[1]  # The existing runner must apply confinement first.
-    assert len(acceptance_nodes("antigravity")) == 2
+    assert len(acceptance_nodes("opencode")) == 4
 
 
 @pytest.mark.parametrize("denied", [True, False])

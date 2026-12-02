@@ -2036,3 +2036,51 @@ Submitting to original reviewer for source-only component assessment; task stays
 WORK, no native/support/full-parity acceptance. Manager must select hosted
 OpenCode job after review (existing Mac workflow remains Agy-specific).
 No local Native, dispatch, push or paid inference; LICENSEfac6 preserved.
+
+
+### Next actual native scope: OpenCode existing four nodes — manager/1
+
+Developer selected OpenCode2.0.23 minimal Mac port d5d739d8 using accepted Darwin
+peer helpers and existing transports/history; source-only review underway.
+Authorize minimum existing direct Mac job selection/name/command switch for
+OpenCode's four existing mapped native nodes on same free Intel runner/private
+mocks. Preserve reusable CI/Release Linux semantics and accepted Agy proof;
+no new workflow/inputs/framework or all-client replay. Existing OC controller100/
+outer120 bounds unchanged absent demonstrated issue. Original reviewer verifies
+coherent runtime+selection controls before manager dispatch. No developer
+local-native/push/dispatch; TASK028 WORK/other adapters+cycle pending/016 held.
+
+
+### OpenCode macOS source partial independent acceptance — reviewer/1
+
+Scopedd5d739d8 accepted SOURCE/CONTROLS only. Immutable archive519PASS21.40s/
+Ruff+format8. Wholeadapter/registrationAST/pluginbytes/nativewrapperAST reversal
+prove only selected platform/canonicalfixture/OS-observation changes; all other
+product/controllers/guards/bounds/quotas/defaults/dependencies/workflows unchanged.
+Actualpredicate LinuxARM/Intel+DarwinIntel true/DarwinARM+Windows false verified.
+Fresh uvbuild/resources match wheel+sdist, full isolated distribution29checksPASS
+(cleanpair avoids sharedmultiversiondist; existingartifacts preserved). Evidence:
+`probes/TASK-028/opencode-macos-review.md` plusJSON/logs. No Native invocation/
+actualMac capability acceptance. Agy90245489/oldfailures retained; minimal direct
+OpenCode job selection still needs coherent review before manager's next actual
+scope. TASK028WORK/allfive+cyclepending/016held. Task peer-dirty; append preserved
+unstaged for next owned metadata commit.
+
+### OpenCode direct Mac selection — developer/1
+
+After runtime source acceptancee8761238, prepared manager-authorized minimum
+existing Mac job switch from Agy to the four existing mapped OpenCode nodes.
+Only job/step names, existing --client opencode selector and report/artifact
+paths change. Same free Intel runner/job20min, direct-only condition, locked
+provisioning/private installed wheel and confinement. Reusable Linux CI/Release,
+functional controllers, runner120/controller100 and accepted Agy90245489 unchanged.
+[Selection evidence/reproduction](../../../../probes/TASK-028/opencode-macos-selection.md).
+105 tests/0.88s and Ruff/format pass; original reviewer must accept coherent
+runtime+selection before manager dispatch. No developer Native/push/dispatch.
+Reviewer independently resolved executor distribution glob limitation using a
+fresh isolated pair: all29 checks pass, shared prior archives untouched.
+TASK-028 stays WORK; actual Mac OpenCode/allfivecycle pending, TASK-016 held.
+
+Selection workflow lint exits0; exact JSON controls confirm only documented Mac
+fields differ frome8761238, other jobs/CI/Release and functional/runner/isolation
+bytes unchanged. Submit source+selection to original reviewer before dispatch.

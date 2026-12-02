@@ -1,0 +1,22 @@
+{
+  "result": "passed",
+  "base": "e8761238",
+  "only_direct_mac_selection_changed": true,
+  "other_workflow_content_equal": true,
+  "same_free_runner_and_job_timeout": true,
+  "four_existing_nodes": [
+    "tests/native/test_opencode.py::test_root_family",
+    "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+    "tests/native/test_opencode.py::test_send_queue_and_retirement",
+    "tests/native/test_opencode.py::test_cold_history_and_core_resume"
+  ],
+  "unchanged_sha256": {
+    "works/scripts/run_native.py": "f086e2bbad67d1c43c6021b7ae282a357630bd67e60ef06e9de805c2674df4d4",
+    "works/tests/native/test_opencode.py": "7f229af4980691ae5bbabdbdcc425c8714e43cc9d334e914ab7a8d9004185d82",
+    "works/tests/support/native_isolation.py": "a44306401e453b48254e15c3de9c1aa357e84b27ab2b8ee9950059d89ebdcd83",
+    "works/tests/support/acceptance.py": "be35f571087ec63c21cba4a2d3de1ab23de2d68108c804110d587959a5a14e14",
+    ".github/workflows/ci.yml": "80257753eac3e10f1064851237d9c40de63324badf012c008ab3f9a28de46057",
+    ".github/workflows/release.yml": "f801c38b9c59c1b859e61b576ac2b8e5f520f58912942bb6ca45ce0def064f6d"
+  },
+  "native_invocations": 0
+}
