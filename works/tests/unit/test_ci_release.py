@@ -252,8 +252,9 @@ def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(tmp_path, 
 
 @pytest.mark.parametrize("client", ["codex", "claude", "opencode", "pi", "antigravity"])
 @pytest.mark.parametrize("suite", ["foundation", "adapter", "acceptance", "cycle"])
+@pytest.mark.parametrize("isolation", [False, True])
 def test_outer_native_runner_composes_only_antigravity_acceptance(
-    monkeypatch, tmp_path, client, suite
+    monkeypatch, tmp_path, client, suite, isolation
 ):
     from types import SimpleNamespace
 
@@ -282,11 +283,23 @@ def test_outer_native_runner_composes_only_antigravity_acceptance(
     )
     assert (
         run_native.main(
-            ["--client", client, "--suite", suite, "--manifest", str(tmp_path / "manifest.json")]
+            [
+                "--client",
+                client,
+                "--suite",
+                suite,
+                "--manifest",
+                str(tmp_path / "manifest.json"),
+                *(["--isolation-only"] if isolation else []),
+            ]
         )
         == 0
     )
-    assert calls == [315 if client == "antigravity" and suite in {"acceptance", "adapter"} else 120]
+    assert calls == [
+        315
+        if not isolation and client == "antigravity" and suite in {"acceptance", "adapter"}
+        else 120
+    ]
     assert closed == [True]
 
 

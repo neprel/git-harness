@@ -69,3 +69,14 @@ Return exact coherent source to original reviewer partial consultation, then
 manager coordinates ONE bounded two-case native run. No local native harness,
 source push/dispatch/retry/paid inference/release by developer. All prior actual
 failures remain failed; TASK028WORK/all-five+shared-cycle pending/TASK016HELD.
+
+## Original reviewer selector correction
+
+Reviewer reproduced isolation-only with Agy acceptance/adapter selectors getting
+315 even though no native cases were selected. The outer condition now explicitly
+excludes args.isolation_only; actual Agy aliases still315, every isolation-only
+combination120. Expanded the real-runner/fake-process matrix from20 to40 selected
+paths; final CI/release controls72PASS0.45s, two-file Ruff/format PASS, all whole-AST
+policy reversal checks still PASS. No other policy/product/native change.
+The original329 result remains qualified for c7d27594; corrected focused result
+is in agy-budget-selector-controls.log. No broad replay or native run performed.

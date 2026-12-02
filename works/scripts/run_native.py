@@ -174,7 +174,11 @@ def main(argv=None):
             workspace.work = ROOT
             owned = Processes(workspace)
             timeout = 120
-            if args.client == "antigravity" and args.suite in {"acceptance", "adapter"}:
+            if (
+                not args.isolation_only
+                and args.client == "antigravity"
+                and args.suite in {"acceptance", "adapter"}
+            ):
                 from tests.support.acceptance import antigravity_timing
 
                 checkpoint = antigravity_timing(checkpoint_only=True)

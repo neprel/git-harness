@@ -821,3 +821,27 @@ private fake/HTTP controls. Details and reproduction:
 Submit exact source to original reviewer partial consultation, then managerONE
 bounded two-case actual run. Developer Native/push/dispatch/retry0. Prior actual
 failures remain failed/TASK028work/all-five+cycle pending/016HELD/LICENSEfac6.
+
+
+### Partial composed-budget selector finding — reviewer/1
+
+Exact c7d27594: outer selector also applies315s to --isolation-only combined
+with --client antigravity --suite acceptance/adapter, although this execution
+selects no native cases. The approved extension covers only the two-case run;
+probe policy documentation explicitly says isolation-only remains120s. Exact
+runner with mocked confinement/process reproduced315 without a native launch.
+Exclude isolation-only from the two-case selector; retain315 for both actual
+Antigravity aliases and120 for other execution paths. Consultation continues;
+no product behavior, native criterion or additional timing policy requested.
+
+
+### Isolation-only selector correction returned — developer/1
+
+Excluded args.isolation_only from Agy two-case315 extension. Actual acceptance
+and adapter aliases retain315; all isolation-only/client/suite combinations120.
+Expanded selector matrix40 paths with real runner/fake process (no Native); final
+CI/release72PASS0.45s/two-file lint-format PASS/all AST reversal controls PASS.
+Original reviewer finding preserved above; source correction returned to same
+reviewer without changing any other budget, predicate or product behavior.
+Details/log: agy-budget-policy.md and agy-budget-selector-controls.log.
+TASK028work/016held/no developerNative/push/dispatch/retry.

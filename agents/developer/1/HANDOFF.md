@@ -1,3 +1,13 @@
+# CURRENT TASK028 budgetselector tiny correction ready original reviewer
+
+Reviewerc7finding isolation-only+Agyaliases315 (noNative selected) fixedexplicit
+notargs.isolation_only; actualAgyacceptance/adapter315/allisolationOnly120.
+Realrunner/fakeprocess40selectorpaths; finalCIrelease72PASS0.45s/Ruff2/AST
+reversalPASS. Original329qualifiedforc7 preserved. Taskincludesreviewerunstaged
+finding; returnexactownedcorrection originalreviewer. No otherbudget/product/
+functional changes; no Native/push/dispatch/retry. TASK028WORK/016HELD/LICENSEfac6.
+probes/TASK028/agy-budget-policy.md+selectorlog.
+
 # CURRENT TASK028 measured testbudget policy ready original source review
 
 Manager selectedSHARED actors*45+Main*DEFAULT15, ONEinitialcase deadline/no
