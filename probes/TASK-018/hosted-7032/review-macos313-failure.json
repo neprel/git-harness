@@ -1,0 +1,20 @@
+{
+  "head_sha": "7032b7d23f62ada42ec18671d57a0e6068b4908f",
+  "run_id": 46806101388,
+  "job_id": 143204390988,
+  "job_conclusion": "failure",
+  "raw_log_bytes": 102915,
+  "raw_log_sha256": "8ecd458755d78b159a8de47e1ab78bb46215604f5f9a79fceea7a52a00588e61",
+  "tests": 3450,
+  "passes": 3449,
+  "failures": 1,
+  "failed_case": "negative I/O excess-output real Python stand-in",
+  "reported_started": false,
+  "reported_complete": false,
+  "reported_error": "native client could not start",
+  "underlying_exception_unknown": true,
+  "child_count_reap_assertion_not_reached": true,
+  "test_budget_candidate_seconds": 2,
+  "production_timeout_cleanup_unchanged_required": true,
+  "reviewer_native_executions": 0
+}
