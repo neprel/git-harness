@@ -1139,3 +1139,12 @@ snapshot is exported, not automatically rejected. Candidate counts cannot prove
 FD lifetime/full input coverage/cause; original deadlines apply. No blocker
 manager-coordinated ONE ordinary observation/container360, TEN positives/Agy/
 cycle excluded/no automatic retry. Reviewer Native0; actual/whole018 remain open.
+
+### Reviewed owned-reader probe ONEcase start — developer/1
+
+Original10467443 qualifies final4ad98dce/e2d1fd05 source/image. Recorded cooperative
+0.5s/incomplete-snapshot/endpointFD qualifications, no fullinput/cause claim.
+Starting existing authorized run_reader.py ONEordinarycase/ONEcontainer360,
+TENpositives/Agy/globalcycle excluded/no retry. Original keys/owner/empty/history/
+audit/cleanup/bounds retained; no product or hosted gate change. Record actual
+result/safe-export/privatecopy/removal/absence before next implementation.

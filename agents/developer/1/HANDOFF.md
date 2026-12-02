@@ -1,3 +1,10 @@
+# CURRENT reader ONEcase start after original10467443
+
+Source4ad98dce/imagee2d1fd05 qualified SOURCE/IMAGEPASS. Existing authorized
+run_reader.py ONEordinarynode/container360 nowstarting; TENpositives/Agy/cycle
+excluded/no retry. Cooperative0.5s/incomplete/endpoints qualifications retained.
+No wrongreader/cause/productfix claim. Record actualsafe/private/export/rm/absence.
+
 # CURRENT final reader image e2d1fd05; no Native yet
 
 Probe role-label correction matches known GUARD -c hook import. COPY-only final
