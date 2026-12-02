@@ -1,3 +1,12 @@
+# CURRENT canonical6ed48401 push confirmed; discover existing CI
+
+Normal push d6bf->6ed48401ec104630ad0cd21ab1a1675eebc9796d completed0.
+Do not repeat push: initial run-list empty immediately after push; discover existing
+CI/PR runs by exactSHA. Current source equals reviewed30c/R1closedf9/full3454PASS.
+WAIT newCIgreen before ONE manual build-only; no manual for6ed yet. No localNative/
+image/unchanged retry/tag/publish. Metadata after push staysLOCAL.018OPEN/016waits/
+rootLICENSEfac6 and peerfiles preserved.
+
 # CURRENT30c R1CLOSEDf9; fullcurrent3454PASS; nextONEcanonicalCI
 
 Exact30c294b4 EOFboundedbySAMErequestednormal15s; onebody/EOF/UNCERTAIN/no retry,
