@@ -1,0 +1,20 @@
+{
+  "source": "f53cf02f93c2e8dbb7386c04540f52c61bc2f3f3",
+  "baseline": "f4218e03b48e3c33eafc496faa2c6cf4e71d052b",
+  "whole_native_AST_identical_after_only_passive_reversal": true,
+  "whole_registration_AST_identical_after_only_Darwin_branch_import_docstring_removed": true,
+  "controller_main_assertions_if_while_functional_calls_unchanged": true,
+  "workflow_diff_empty": true,
+  "native_invocations": 0,
+  "task_acceptance": false,
+  "tests_passed": 267,
+  "seconds": 8.17,
+  "ruff_format_files": 6,
+  "export_control": {
+    "prior_actual_delivery_record_plus_all_new_scalars_bytes": 1654,
+    "unchanged_export_limit": 2048,
+    "native_invocations": 0
+  },
+  "hosted_dispatches": 0,
+  "full_prior_hosted_failure_chain_proven": false
+}

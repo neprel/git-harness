@@ -600,3 +600,19 @@ after Darwin branch/import/doc removal; main assertions/predicates/calls and
 workflows unchanged. All2/5/45/60/configuredhook guards remain. No Native, hosted
 dispatch/push/retry/release by developer. Submit exact source to original reviewer
 partial consultation; TASK028 stays work/all-five+cycle pending,016held.
+
+
+### Partial Darwin delegate/passive consultation — reviewer/1
+
+Qualified `f53cf02f` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-delegate-review.md).
+Isolated267 PASS8.17s/Ruff+format6. Unshimmed actual Darwin Python/shell delegate
+preserves binary stdin/stdout/environment/exec PID and leaves private TMPDIR empty.
+Linux delegate whole-module AST remains exact after removing only the Mac branch.
+Pre-send fixed facts preserve started/confirmed outcomes/no extra calls; callback
+summary uses existing logs only. Whole native AST passive reversal and controller
+functional predicates/calls match; workflow bytes/all2/5/45/60 bounds unchanged.
+Augmented actual failure record1654 bytes under2048. Definite memfd source gap
+closed; no source blocker to manager's bounded next two-case hosted run. Old
+failed run chains remain unproved; no actual native pass accepted. Native0/no
+dispatch/product edits by reviewer. Partial consultation only: TASK-028 WORK,
+whole all-five/shared-cycle proof pending; TASK-016 held.
