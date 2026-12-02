@@ -10,9 +10,9 @@ acceptance. No external client, HOME settings or credentials were accessed.
 
 Exact CliSettingsFilePath body9bc3510..9bc3560 loads a four-word fs.Path from
 backend offsets150..168 and calls Path.String7e415c0. Retained
-[getter assembly](settings-path-getter.asm) therefore shows a preconstructed path,
+[getter assembly](https://github.com/neprel/git-harness/blob/4a76722d8a92cf78de394e40cfa8ce2ce9dba7a3/probes/TASK-026/settings-path-getter.asm) therefore shows a preconstructed path,
 not discovery of a project settings file at call time.
-[Reader assembly](settings-reader.asm), ReadCliSettingsFromDiska8d5250..a8d5380,
+[Reader assembly](https://github.com/neprel/git-harness/blob/4a76722d8a92cf78de394e40cfa8ce2ce9dba7a3/probes/TASK-026/settings-reader.asm), ReadCliSettingsFromDiska8d5250..a8d5380,
 uses a backend-interface call; it does not itself enumerate workspace ancestors.
 These narrow bodies do NOT establish no override exists. The constructor/profile
 path origin and any startup override must still be traced before selecting a
