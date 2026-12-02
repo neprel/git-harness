@@ -195,3 +195,17 @@ message verified; underlyingIOcauseUNKNOWN/oldFAIL preserved. No runtime/package
 workflow/doc changes or newNative/build/fullsuite gate. Restoreallfreezeafterthis
 reviewrecord; managercontrolsnextCI/merge/dispatch. Whole016OPEN; separately
 reported857nativecyclefailure unassessedbythisnarrowreview.
+
+### Authorized cycle prerequisite scope correction — developer/1
+
+After original read-only contract assessment, manager authorizes the normal cycle's
+Claude-only guarded hooks fixture; other four adapter configuration paths remain
+unchanged. Reuse existing configure_owned_hooks with fresh MCP-absence refusal.
+The existing explicit observe-Claude-startup diagnostic calls full real public
+configuration before View launch, preserving its MCP/menu assertions and selector.
+No product configuration, flags, keys, Core/history/context/owner/budgets/provider/
+cleanup or11 required nodes change. [AST and139 existing controls](../../../../probes/TASK-016/cycle-prerequisite-controls.json)
+pass8.59s; lint/format3files pass. New test functions0, Native/model/image/full-local
+runs0. Full Channels fixture/product configuration unchanged. 857 actual startup
+cause remains unknown and failed results stay failed. Exact original source review
+next, then ready SHA/all-commit freeze; manager owns push/merge/main artifact.

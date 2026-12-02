@@ -108,8 +108,15 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
     monkeypatch.setattr(
         subprocess, "Popen", lambda *a, **k: pytest.fail("unexpected Native process")
     )
+    configured = []
     for adapter in HARNESSES.values():
-        monkeypatch.setattr(adapter, "configure", lambda request: ConfigureResult(()))
+
+        def configure(request, name=adapter.name):
+            assert name != "claude", "ordinary cycle must not install unused MCP"
+            configured.append(name)
+            return ConfigureResult(())
+
+        monkeypatch.setattr(adapter, "configure", configure)
     clients = {}
     for name in HARNESSES:
         path = tmp_path / ("never-execute-" + name)
@@ -123,6 +130,14 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
     assert workspace.work.relative_to(workspace.root).as_posix() == "work/agents/developer/1"
     import json
 
+    from git_harness.harnesses.claude.configuration import MARKER
+
+    assert configured == [name for name in HARNESSES if name != "claude"]
+    assert not (workspace.work / ".mcp.json").exists()
+    assert not (workspace.work / ".mcp.json").is_symlink()
+    hooks = json.loads((workspace.work / ".claude/settings.json").read_text())["hooks"]
+    for event in ("SessionStart", "SessionEnd"):
+        assert MARKER in hooks[event][-1]["hooks"][0]["command"]
     native_config = json.loads((workspace.work / "opencode.json").read_text())
     assert native_config["warming"] is False
     assert native_config["providers"]["fixture"]["settings"] == {
@@ -514,8 +529,12 @@ def test_startup_observation_retains_only_bounded_public_menu_region():
 
 
 def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_path, monkeypatch):
+    import json
+
+    from git_harness.harnesses.claude.configuration import CHANNEL_MARKER, MARKER
     from tests.native import cycle_controller as controller
 
+    monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("Native process"))
     case = object.__new__(Cycle)
     case.cwd, case.env, case.target = tmp_path, {}, object()
     case.report, case.server = {}, SimpleNamespace(requests=[])
@@ -526,6 +545,12 @@ def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_p
         pass
 
     def launch(argv, environment, cwd):
+        # Full real configuration must be present before the diagnostic's TUI.
+        mcp = json.loads((cwd / ".mcp.json").read_text())["mcpServers"]["git-harness"]
+        assert CHANNEL_MARKER in mcp["args"][3]
+        hooks = json.loads((cwd / ".claude/settings.json").read_text())["hooks"]
+        for event in ("SessionStart", "SessionEnd"):
+            assert MARKER in hooks[event][-1]["hooks"][0]["command"]
         observed.append(argv)
         raise BeforeNative
 

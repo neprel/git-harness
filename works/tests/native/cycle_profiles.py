@@ -25,6 +25,7 @@ from git_harness.history import (
     SourceIdentity,
 )
 from git_harness.invocation import installed_invocation
+from tests.native.claude.capsule import configure_owned_hooks
 from tests.native.cycle_protocol import CLAUDE, REPLIES, UNRELATED, USERS
 from tests.support.workspace import Workspace
 
@@ -160,10 +161,13 @@ def prepare(root, manifest, provider_url):
     data, _ = gemini_history.serialize_candidate((old,), sid, trajectory, workspace.work, stamp)
     selection.publish_fresh(profile, data, sid, trajectory, workspace.work, stamp)
     for adapter in HARNESSES.values():
-        result = adapter.configure(
-            ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
-        )
-        assert isinstance(result, ConfigureResult), adapter.name
+        request = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
+        if adapter.name == "claude":
+            # This cycle uses the owned history mode, not Channels delivery.
+            configure_owned_hooks(request)
+        else:
+            result = adapter.configure(request)
+            assert isinstance(result, ConfigureResult), adapter.name
     return workspace
 
 

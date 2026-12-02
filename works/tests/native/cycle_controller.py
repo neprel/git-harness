@@ -621,6 +621,14 @@ class Cycle:
             assert stopped.returncode == 0
 
     def observe_claude_startup(self):
+        from git_harness.harnesses.base import ConfigureRequest, ConfigureResult
+        from git_harness.invocation import installed_invocation
+
+        # The existing explicit MCP diagnostic still exercises full real config.
+        configured = HARNESSES["claude"].configure(
+            ConfigureRequest(self.cwd, self.cwd, self.env, installed_invocation())
+        )
+        assert isinstance(configured, ConfigureResult)
         self.startup_observation = True
         self.report["scope"] = "one Claude startup menu observation; zero Main; no cycle"
         seed_source(self.target, self.env)
