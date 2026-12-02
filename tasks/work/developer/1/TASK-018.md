@@ -1247,3 +1247,16 @@ apply; omit unused channel_edit, no guesseddisable schema/flags/trust/deletions.
 Core/trust/tmux/history/hooks proof; publicfullconfigure selective/user-preserve
 tests and actualChannels node remain. Originalmapping review BEFOREexactsource
 delta; no implementation/newNative yet/TENpositivesexcluded/018OPEN.
+
+
+### Hook-only private prerequisite mapping reviewed — reviewer/1
+
+Source-only40e769e6 mapping PASS: existing guarded hook_edit validate/apply is
+permissible for fresh private ordinary fixture with .mcp absence/preserved hooks;
+full public configure remains unchanged/unit-covered/actual Channels-covered.
+[Mapping and exact node correction](../../../../probes/TASK-018/hosted-2e/owned-hooks-plan.md).
+Prior a0439 full-configure-then-omit suggestion was not a mandatory prerequisite.
+Concrete delta should map full configuration to actual test_claude.py::
+test_channels_existing_tui and retain ordinary hook/lifecycle claims; all11nodes
+stay selected. No code/image/actual acceptance yet; reviewer Native0/TEN positives
+and previous failures preserved. No new owner gate/input experiment.

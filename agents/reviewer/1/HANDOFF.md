@@ -5,6 +5,15 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 hook-onlyplan40e769e6 SOURCE-onlymappingPASS. Existingguarded
+hook_edit validate/apply permissible PRIVATEfreshordinarywith.mcpabsent/hooks
+preserved; fullpublicconfigure unchanged/unit+actualChannels coverage. Earlier
+a0439fullconfigure-then-omit exampleNOTmandatory. Delta remapconfiguration to
+actual test_claude.py::test_channels_existing_tui (planwrongfilecorrect), ordinary
+hook/lifecycle remains/all11nodes selected. owned-hooks-plan/taskrecord; exact
+source/image/actualordinary pending/noNative/replay/newkeysflags/trust/product
+change/ownergate. ReviewerNative0/TENpositives+allFAILspreserved/whole018OPEN.
+
 CURRENT TASK018 managerrequested ordinary prerequisite separation sourceassessment:
 no concrete008/011requiredresource conflict to privateONLYunusedmanagedMCPomission
 AFTERrealconfigure/outputverification, retainlifecyclehooks/owner/empty/tmux/
