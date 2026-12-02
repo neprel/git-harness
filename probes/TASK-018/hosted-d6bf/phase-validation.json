@@ -1,0 +1,20 @@
+{
+  "source_revision": "dab9a578",
+  "focused_pass": 116,
+  "focused_seconds": 3.41,
+  "portable_pass": 3454,
+  "native_deselected": 18,
+  "warnings": 52,
+  "seconds": 108.03,
+  "covered_branches": 4551,
+  "num_branches": 5348,
+  "true_branch_coverage": 85.09723261032161,
+  "ruff_files": 299,
+  "requirement_map_exit": 0,
+  "workflow_lint_exit": 0,
+  "packaged_paths_identical_to": "9f620f1f",
+  "prior_clean_distribution_checks_apply": 29,
+  "runtime_native_fixtures_scripts_workflows_identical_to": "d6bf2240",
+  "local_native_replays": 0,
+  "local_native_image_rebuilds": 0
+}

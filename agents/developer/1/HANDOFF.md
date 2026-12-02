@@ -1,3 +1,33 @@
+# CURRENTdab9 TESTphase fixtures/fullcurrentPASS; originalreviewpending
+
+Only2affectedunitfunctions;54otherfunctions/dedicatedshorttotal/socket/nonsend
+controls ASTunchanged. Actualchild->oneIOBudget/oneattempt-reap/>LIMITvs0;
+actualonePOSTbody->EOF/UNCERTAIN/no retry,0.5 return boundAFTERclose; setupnormal15.
+Stage+exceptionclass only diagnostics.116focusedPASS3.41s/3454fullPASS108.03s/
+18deselected/52warnings/4551of5348branches85.097/Ruff299/map-workflowlint0.
+Runtime/Native/scripts/workflows unchangedd6bf; packageinputs unchanged9f620/
+prior29checks; no localNative/image rerun. Sourcecontrolsreview active, next
+currentheadCI afterexactreview/fullchecks. Remote d6bf unchanged/metadataLOCAL.
+D6bfNative11PASS15572191284/d1a254fd; CIFAILonlyMac312twoassertions/PRSUCCESS/
+12portable3454each2fails/no errorskips/8foundationPASS/NOmanual. Earlieroldsources/
+manuale4cbFAIL preserved; underlyingcausesunestablished.018OPEN/016waits/LICfac6.
+
+# CURRENTdab9 TEST-only phase fixtures/fullcurrentPASS; source review next
+
+Dab9a578 ONLYtwoaffectedfunctions inunitAgyNative+ClaudeChannel. Agy normal15
+setup/oneafter-childIOBudget(sleep.05/outputnormal15)/oneattempt-child-reap/actual
+>LIMITvs0 streambytes; boundedphase/exceptionclass diagnostics. Claude actualone
+POSTbody read thenEOF/no retry/UNCERTAIN; normalsetup15/0.5 return bound AFTERclose.
+Dedicatedtotaldeadline/nonsend tests+all54otherfunctions ASTunchanged.116focused
+PASS3.41s/current3454fullPASS108.03s/18deselected/52warnings/4551of5348branches
+85.097/Ruff299/map-workflowlint0. Runtime/Native/workflow/packageunchanged;
+NOlocalNative/image replay. Originalexactsource-controlsreview requestednext.
+Remote d6bf unchanged:CI46813008861FAILonlyMac312twoassertions (actual2budget
+startedFalse +request.05UNAVAILABLE; phases/causesunobserved), PR46813008800SUCCESS.
+Native11PASS15572191284/d1a254fd verified;12portable3454each/2failtotal/8foundation
+PASS/no d6bfmanual/distributions. Olde4cbmanualFAIL/allolderproofs preserved.
+No push/dispatch/manual/retry/cancel now;018OPEN/016waits/LICfac6/ownerAGENTS/peers.
+
 # CURRENTd6bf CI Mac312 twoportableFAIL; phase-fixture contractassessment next
 
 CI46813008861 job143227670182 tests3454/3452PASS2FAIL268.66s. Agynegativeoutput

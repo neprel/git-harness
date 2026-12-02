@@ -2073,3 +2073,5 @@ thenEOF/no-retry/UNCERTAIN with0.5s return observation AFTERclose. Dedicatedshor
 totaldeadline/nonsend/productionownership-runtime untouchedAST.116focusedPASS
 3.41s/Ruff; full3454PASS108.03s/85.097. Originalexactreview next, no localNative/
 image/push/manual; oldunderlyingcausesUNKNOWN/018OPEN.
+
+Currentdab9 full3454PASS/18Nativedeselected/52warnings/108.03s/4551of5348truebranches85.097;116focusedPASS3.41s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-d6bf/phase-validation.json). Runtime/Native/scripts/workflows unchangedd6bf andpackageinputs identical9f620/prior29checksapply. Only2affectedtestfunctions changed;54otherfunctions/dedicatedshorttotaldeadline-nonsendcontrols unchangedAST. No localNative/image/push/manual; exactsource review pending/oldcausesUNKNOWN/018OPEN.
