@@ -7,6 +7,9 @@ import sys
 
 def arguments(values):
     values = list(values)
+    # Keep attach/detach noise suppressed, but retain exact-PID terminal status
+    # to corroborate zero arguments when exit_group is printed across two rows.
+    values[values.index("-qq")] = "-q"
     index = values.index("trace=connect,sendto,sendmsg,sendmmsg")
     values[index] += ",read,close,process"
     return ["/usr/bin/strace", "-ttt", "-yy", "-e", "raw=read", *values]

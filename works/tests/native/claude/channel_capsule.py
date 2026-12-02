@@ -258,6 +258,22 @@ def exercise(request, monkeypatch, output, root):
                         "worker_zero_exit": sum(
                             pid == worker and "exit_group(0)" in call for pid, _, call in rows
                         ),
+                        "worker_zero_unfinished": sum(
+                            pid == worker and "exit_group(0 <unfinished ...>" in call
+                            for pid, _, call in rows
+                        ),
+                        "worker_exit_resumed": sum(
+                            pid == worker and call.startswith("<... exit_group resumed>")
+                            for pid, _, call in rows
+                        ),
+                        "worker_terminal_zero": sum(
+                            pid == worker and call == "+++ exited with 0 +++"
+                            for pid, _, call in rows
+                        ),
+                        "worker_killed_sigterm": sum(
+                            pid == worker and call == "+++ killed by SIGTERM +++"
+                            for pid, _, call in rows
+                        ),
                         "parent_wait_explicit_hook": sum(
                             call.startswith(f"wait4({hook},") for call in calls
                         ),

@@ -6,10 +6,46 @@ from pathlib import Path
 import pytest
 
 from git_harness.harnesses.claude import history
-from tests.native.claude import channel_trace
+from tests.native.claude import channel_strace, channel_trace
 
 pytestmark = pytest.mark.unit
 FIXTURES = Path(__file__).parents[1] / "fixtures/claude"
+
+
+def test_channel_trace_keeps_terminal_status_and_all_payload_destination_guards():
+    original = [
+        "-f",
+        "-qq",
+        "-v",
+        "-e",
+        "trace=connect,sendto,sendmsg,sendmmsg",
+        "-s",
+        "0",
+        "-o",
+        "/private/synthetic.trace",
+        "--",
+        "/bin/true",
+    ]
+    result = channel_strace.arguments(original)
+    assert result == [
+        "/usr/bin/strace",
+        "-ttt",
+        "-yy",
+        "-e",
+        "raw=read",
+        "-f",
+        "-q",
+        "-v",
+        "-e",
+        "trace=connect,sendto,sendmsg,sendmmsg,read,close,process",
+        "-s",
+        "0",
+        "-o",
+        "/private/synthetic.trace",
+        "--",
+        "/bin/true",
+    ]
+    assert original[1] == "-qq"  # The shared auditor argument list is not changed.
 
 
 def managed_dialog(selected=2, server="git-harness"):
@@ -166,6 +202,53 @@ def test_actual_split_exit_and_original_worker_signal_survive_current_parser():
     assert proof["parent_exit_syntax"].startswith("split")
     assert proof["original_worker_signalled_by_hook"]
     assert proof["stdin_eof"] == "not inferred"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "valid",
+        "no_resume",
+        "foreign_resume",
+        "no_terminal",
+        "foreign_terminal",
+        "nonzero_terminal",
+        "nonzero_argument",
+        "terminal_before_resume",
+        "after_hook",
+    ],
+)
+def test_split_worker_exit_requires_exact_zero_termination_and_existing_order(change):
+    state = json.loads((FIXTURES / "channel-2.1.295-shutdown.json").read_text())
+    original = (FIXTURES / "channel-2.1.295-shutdown.trace").read_text()
+    split = (
+        "188 1796006551.831304 exit_group(0 <unfinished ...>\n"
+        "188 1796006551.831305 <... exit_group resumed>) = ?\n"
+        "188 1796006551.831306 +++ exited with 0 +++"
+    )
+    if change == "no_resume":
+        split = "\n".join(line for line in split.splitlines() if "resumed" not in line)
+    elif change == "foreign_resume":
+        split = split.replace("188 1796006551.831305", "999 1796006551.831305")
+    elif change == "no_terminal":
+        split = "\n".join(line for line in split.splitlines() if "+++" not in line)
+    elif change == "foreign_terminal":
+        split = split.replace("188 1796006551.831306", "999 1796006551.831306")
+    elif change == "nonzero_terminal":
+        split = split.replace("exited with 0", "exited with 1")
+    elif change == "nonzero_argument":
+        split = split.replace("exit_group(0", "exit_group(1")
+    elif change == "terminal_before_resume":
+        split = split.replace("1796006551.831306", "1796006551.831304")
+    elif change == "after_hook":
+        split = split.replace("1796006551.831306", "1796006551.842466")
+    trace = original.replace("188   1796006551.831304 exit_group(0)   = ?", split)
+    assert trace != original
+    if change == "valid":
+        assert channel_trace.lifecycle_ordering(trace, state)["original_worker_signalled_by_hook"]
+    else:
+        with pytest.raises((AssertionError, ValueError)):
+            channel_trace.lifecycle_ordering(trace, state)
 
 
 @pytest.mark.parametrize("bad", ["no_resume", "foreign_resume", "nonzero", "wrong_worker"])

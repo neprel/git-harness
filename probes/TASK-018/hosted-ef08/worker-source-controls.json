@@ -1,0 +1,31 @@
+{
+  "baseline": "ef081c50a1e809008ca74c5df7beb723c9829e33",
+  "source_sha256": {
+    "works/tests/native/claude/channel_trace.py": "c692efa78011474eec49792e057d9e5789a8d5d4fed386860a2b3c66a4c31d89",
+    "works/tests/native/claude/channel_capsule.py": "f994d767eaa580c6cf5212503f17ab1004b4f837000872a403b43109533d5747",
+    "works/tests/native/claude/channel_strace.py": "3b08a65dba1e5be5a148f37ad1ade2dda1207211a749cb62d5e53b7302d15789",
+    "works/tests/unit/test_claude_channel_native_proof.py": "4eeffbc53b1db208a1d2362500620e59316d5e2fd918a453f240970110d86fe8"
+  },
+  "focused_pass": 162,
+  "focused_seconds": 15.6,
+  "split_worker_negative_modes": [
+    "no_resume",
+    "foreign_resume",
+    "no_terminal",
+    "foreign_terminal",
+    "nonzero_terminal",
+    "nonzero_argument",
+    "terminal_before_resume",
+    "after_hook"
+  ],
+  "unchanged_complete_trace_passes": true,
+  "wrapper_change": "Channels-only -qq to -q retains exactPID terminal exit status",
+  "shared_foundation_changed": false,
+  "payload_destination_guard_options_unchanged": true,
+  "coding_client_launches": 0,
+  "offline_os_controls": 2,
+  "historical_evidence_byte_unchanged": true,
+  "production_workflows_scripts_unchanged": true,
+  "hosted_actual_worker_exit_form": "unknown",
+  "full_current_suite": "running"
+}
