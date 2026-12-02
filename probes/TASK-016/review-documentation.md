@@ -27,3 +27,23 @@ Markdown paths are the only changed works/workflow inputs; runtime111, tests,
 scripts, workflows, dependency lock and version remain identical to ac9.
 [Source-only facts](review-documentation-scope.json). No Native/client/model run,
 new build, push, dispatch, tag, upload, product edit or owner approval request.
+
+## Corrected source acceptance
+
+R1 CLOSED; qualified documentation SOURCE PASS exact
+f5f8aea5ad08a3271b598406aa0f1b8f2c65610f. Direct provisioning/foundation lists
+only the four npm clients; --client all on LinuxARM64 adds Antigravity for its
+acceptance suite. Only this recipe prose changed from01f; other editorial changes
+retain the approved claims/limits/release policy. [Independent exact-source facts](review-documentation-corrected.json)
+verify the five Markdown paths are the only product/workflow differences from
+testedac9,111 runtime files byte-identical and no test/script/workflow/dependency/
+version change. [Requirement map](review-documentation-map.log) passes from an
+isolated exactf5f8 snapshot works directory with locked uv. No Native, image
+rebuild, full-suite repetition or new gate is required for source review.
+
+No source blocker to the already planned new tested archives and normal hosted
+CI/build-only sequence. README/docs change package inputs, so ac9's old artifact
+remains historical and must not be relabeled. New exact archives, version/default/
+resource/license/platform/name/ownerhandoff and hosted evidence still await final
+TASK-016 verification; this is source approval, not whole-task acceptance.
+No reviewer client/model run, build, product edit, push, dispatch or upload.
