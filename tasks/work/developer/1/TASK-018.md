@@ -1093,3 +1093,11 @@ alias NativeNEVERstarted. Existingauthorized ONEordinaryClaude node/ONEprivate
 container360 startsnext; excludesTENpositives/Agy/globalcycle/no retry. Actual
 owner/empty/tmux/history/cleanup/bounds retained, Channelsunchanged. No push or
 newownergate; recordactualresults/export/privatecopy/rm/absence before nextwork.
+
+### Actual minimalowneddecline ONEcase result — developer/1
+
+0PASS/1FAIL0error-skip; safe/privateexport/rm0/absenceTRUE,driver1.
+[Facts](../../../../probes/TASK-018/hosted-2e/findings.md): oneknownContinue Enter
+attempted, actualMCPmenuunchanged/onboard537timeout. Attemptflagnotchoiceproof.
+TENpositives/Agy/globalcycle excluded; no newNative/input/config/TTY workaround.
+Source-only actualreader-ordering assessment needed; no arbitraryhookcauseclaim.

@@ -257,3 +257,23 @@ syscalls outside this observer's scope. No newkey/resend/permission/timingfix.
 Next inspectactualsameTTYfdaliases/reader ordering source-only and Native0
 duplicate-fd control before any further ordinary-onlycase; Agyandall10positives
 excluded fromdiagnostics. No Core/runtimecause or broadNativeabsenceclaim.
+
+## Actual minimalowneddecline6ea/image9a42: ordinaryFAIL
+
+ONEordinarynode/ONEprivatecontainer:0PASS/1FAIL/0error-skip; safe/privateexport/
+rm0/actualabsenceTRUE,driver1. AllTENpositives/Agy/globalcycle excluded.
+KnownmanagedContinue default was freshlyobserved, oneEnter attempted (private
+controllerflag optional_mcp_declinedTRUE means ATTEMPT, notconfirmedNativechoice).
+Actualcontrolledscreen stillsameMCPContinue menu, ordinaryonboard537timeout.
+No arrow/resend/THISacceptance; actualempty neverclaimed. This inputproblem
+therefore survives removingextraTHIS requirement; do not invent a consent or
+normalNativepass. Native0expandedaliascase stayedunexecuted asmanagerdirected.
+
+Source-only stdinpath review: commonlaunch.Popen andClaude supervisor.Popen
+inherit terminal/processgroup, not a customrelay. Existingmanagedstdin consumers
+includeClaudehooks.main(JSONread) and channel_server framing; no actualwrong
+consumer proved. PreviousNativefd0zero was narrow and cannotidentifywhich owned
+reader consumed input. No product/hook/parser/interface fix or newkey/config/
+TTY workaround applied. Next observation, ifneeded, must identify actualowned
+process/descriptor reader ordering withoutbuffers andwithout unchanged-key
+resend; preserve allfailedrecords and independent review beforeNative.
