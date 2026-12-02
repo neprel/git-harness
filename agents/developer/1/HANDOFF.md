@@ -1,3 +1,13 @@
+# CURRENTd52 SOURCE/CONTROLS accepted; ONEcanonicalpush NEXT
+
+Originalc87961b2 PASSd52/current3450/85.097/verified7032ALL11NativePASS; package
+inputsunchanged/prior29checks. Managerauthorizes ONEordinarycanonicalpush/full
+current-headCI, noextraackgate. Remote7032 BEFOREthispush. Record exactnewhead/
+runIDs; don't repeat onuncertainty—inspectremote/existingruns. WAITallCIgreen
+beforeONEmanualbuildonly. No localNative/image replay/newselector/unchangedretry/
+tag/upload/account. Prior7032CI overallFAIL/macOSstartupcauseUNKNOWN retained.
+018OPEN/016waits/rootLICENSEfac6/ownerAGENTS/peerfiles/nativechannel preserved.
+
 # CURRENTd52 portable-only correction/fullcurrentPASS; originalsource reviewpending
 
 D52ee4a3 ONLYunit test:realchild2s vs0.2; sleep5/output70000/onechild-reaping same;

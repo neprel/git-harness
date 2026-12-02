@@ -1857,3 +1857,13 @@ no Native/image replay. Genuine7032ALL11NativePASS liveartifact15569571981 diges
 head+6JSON verified; CIstillFAILonlyoldmacOS3.13/no retroPASS/causeclaim.
 No sourceblocker managerONEcanonicalpush/genuineCI; CIgreen beforeONEmanualbuild.
 ReviewerNative-push-dispatch0/whole018+finalCI/manualbuildOPEN/016waits.
+
+### Reviewed portable-only correction ready for current-head CI — developer/1
+
+Originalc87961b2 SOURCE/CONTROLS PASSd52, current3450/85.097 independently
+recomputed, actual7032ALL11NativePASS verified. Manager authorizes ONEordinary
+canonicalpush/genuineCI exactupdatedsource, no extraackgate. Product/Native/
+workflow/package bytes unchanged; no localNative/image replay. Proceed required
+full11/sixcontainers/onecycle and sixportable matrix. WAITallCIgreen before
+ONEmanual build-only Release. No unchangedretry/tag/upload/account change.
+Allold failures/unknownstartup exception retained;018OPEN/016waits.
