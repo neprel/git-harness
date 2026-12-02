@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 managerSCOPE ruling ordinaryMCP confirmedmap/source:
+mandatoryTHIS acceptance EXTRA forordinaryowned supervisor/tmux/history node;
+sourceScenario expects tmux, nativeDelivery/busy separateChannels, globalcycle
+alreadydefaultdeclines. StopexpandedTTYalias Native execution IFunstarted; prior
+162preflight+controls/actualFAILs historical, notautomaticexecutionmandate.
+Nextminimal exactmanaged/freshselectedContinuewithout->ONEEnter/noresend/unknown
+refusal, retainowner/actualempty/tmux/history/cleanup/deadlines. ChannelsTHIS/proofs
+unchanged; no newmode/flags/requirement/bypass. Existingtty-alias-source/task
+comparisonrecorded. Newexactsource/controls/image preflightpendingbeforeONE
+remainingordinarycase; allTENpositives/Agy/globalcycle excluded. No reviewerNative
+running/input/productedit; preserveowner/peerfiles/oldFAILs/whole018OPEN.
+
 CURRENT TASK018 ttyaliasd1d80ccd qualifiedSOURCE+IMAGEpreflightPASS.
 143controls14.59s/Ruffformat299/actionlint/ONEcollectonlyPASS. KnownNativePIDbirth
 ownFDmetadata<=256/samedev-inode-rdev +samePIDthreadrefresh union<=256 readonly,

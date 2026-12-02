@@ -95,3 +95,29 @@ No source/image blocker for that exact ordinary-only finite selection; manager
 coordinates execution. No Native/client/model/push/publication/account action by
 reviewer, no causal fix/newPASS/finalhosted/manualbuildonly/whole018 acceptance.
 Owner AGENTS/LICENSE and peer evidence/all ten positives/old failures preserved.
+
+## Ordinary MCP scope correction — independent reviewer/1 comparison
+
+Manager ruling supersedes further expanded-alias diagnostic execution if not yet
+started. Prior162fdf02 source/image verdict, packet/observer controls and all
+actual failures remain historical; they do not establish that MCP THIS consent
+is a required ordinary owned-mode criterion. Reviewer has no Native run active.
+
+Independent acceptance-map/source comparison confirms ordinary node covers
+supervisor/startup/registration/check/run-resume/idle/tmux/history/cleanup, and
+Scenario.run explicitly expects `tmux` delivery. Native delivery/busy mapping is
+the separate Channels node; nested receiving is the separate accepted global
+cycle. Ordinary controller MCP references are onboarding/diagnostics, not a
+necessary transport/history predicate. Existing accepted cycle consent selects
+exact verified Continuewithout when normal generated managed dialog is observed.
+
+Minimal ordinary-only correction: exact known managed header/options and fresh
+selected Continuewithout -> one Enter; unknown server/selection refuses and
+unchanged frame must not cause resend. No arrow/THIS acceptance or optional-MCP
+input investigation is required for this node. This is scope correction, not a
+new feature/flag/mode, permission bypass or owner requirement change. Preserve
+all actual owner/empty-composer/tmux/history/cleanup guards and deadlines. Channels
+THIS consent and its independent proofs remain untouched. New exact source/
+controls/image return for original review before one remaining ordinary case;
+no new Native/automaticretry or oldFAIL relabel by this comparison. Ten positives/
+Agy/globalcycle remain excluded; whole018/finalhosted/manualbuildonly open.

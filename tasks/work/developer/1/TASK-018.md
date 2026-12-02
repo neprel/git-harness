@@ -1048,3 +1048,15 @@ wheel237d/fivepins/Node/addon/f49ARMbase independentlyofflineverified.
 D1/privatecopy/JUnit/D2unchanged. No blocker ONEordinarynode/ONEcontainer360 only,
 allTENpositives/Agy/globalcycleexcluded; managercoordinates/no automaticretry.
 ReviewerNative/model/push/publish/account0; actualresult/finalhosted/whole018OPEN.
+
+
+### Ordinary MCP scope ruling verified — reviewer/1
+
+Manager ends unstarted expandedTTYalias execution; mandatoryTHIS consent extra
+for ordinaryowned supervisor/tmux/history node. [Map/source comparison](../../../../probes/TASK-018/hosted-2e/tty-alias-source.md).
+OrdinaryScenario expects tmux; native_delivery/busy are separateChannels, cycle
+alreadyuses exactdefaultdecline. Review minimal knownmanaged/freshselectedContinue
+oneEnter/noresend/unknownrefusal delta+image; retain owner/empty/tmux/history/
+cleanup checks. ChannelsTHIS/proofs unchanged. Prior162preflight/packet/FAILs stay
+historical, not necessity/automaticexecution mandate. ReviewerNative0; allTEN
+positives preserved/whole018OPEN, newsource preflightpending.
