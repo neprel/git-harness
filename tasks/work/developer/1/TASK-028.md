@@ -719,3 +719,43 @@ remain; protocol/capsule/registration/exporter/workflows unchanged. Independent
 bounded two-case diagnostic; Native0/no dispatch/product edit by reviewer. No
 behavioral repair/default15 choice or old failure cause inferred. Partial only:
 TASK-028 WORK/all-five/shared-cycle proof pending; TASK-016 held.
+
+
+Manager pushed reviewed9a890745 and dispatched ONE diagnostic46886944214;
+API pins workflow_dispatch/exact9a8907458122b69cb961bd82195e385985cf6220.
+Mac two-case job is running, direct Linux skipped. Observe existing result only;
+possible-admission facts supply no retry authority or acceptance claim.
+
+Developer API verifies diagnostic46886944214 workflow_dispatch exact
+9a8907458122b69cb961bd82195e385985cf6220; run snapshot saved in
+probes/TASK-028/hosted-intel-agy-unconfirmed/. Monitor this run only; no source
+change/retry/new dispatch. Actual outcomes pending; TASK028work/016held.
+
+
+### Phase/RPC diagnostic46886944214 actual FAILED — developer/1
+
+Exact9a8907458122b69cb961bd82195e385985cf6220 workflow_dispatch,2tests/2failures/
+0errors-skips. Artifact15606782045 ZIP SHA256
+5e770c224f89872d17c1f819c5bbf52f273e31f368ede05d048fe78c0d016559
+verified against live run/head/digest. Safe reports/provenance:
+`probes/TASK-028/hosted-intel-agy-unconfirmed/`; raw log private0600.
+
+Checkpoint now reaches nested-checkpoint/controller875: setup37076ms,active9235ms,
+global45s deadline exhausted, available/idle true. MAIN1/AUX1/write1/error0/refused0;
+existing history read calls1/result2/events2, no conflict. Cached callbacks2/failed0
+complete. This is partial actual progress, not complete checkpoint acceptance.
+
+Delivery busy-from public message exit5/uncertain/reason13,3341ms/no subprocess
+timeout. send_stage11=post-SEND selected-model recheck, error8=GitHarnessError,
+started=true, reply_kind2=expected empty reply, budget_expired=true. Thus expected
+RPC reply was obtained; existing budget failure at the post-model expression
+prevents confirmed admission. Exact before-versus-inside selected_model call is
+not distinguished. No RPC failure frame is expected after this valid RPC result.
+Setup36901ms,active8175ms,global45s exhausted; MAIN1/AUX1/write0/error0/refused0 at
+cleanup sampling; after final cleanup MAIN2/AUX1. History calls0/eventsnull; cached
+callback1/failed0 complete. No workers started; no automatic retry/fallback.
+
+Phase setup includes configure/prime/Actor startup, not a single-operation timing.
+These facts support reviewing fixture time allocation/default15 policy; they do
+not authorize a guessed deadline change or weaken post-send safety checks. All
+previous failures retained; TASK028work/016held; no new source/run inferred.

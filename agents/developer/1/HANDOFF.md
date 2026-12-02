@@ -1,3 +1,17 @@
+# CURRENT TASK028 phase/RPC46886944214 FAILED2/2; actual budget facts
+
+Exact9a890745 verified/art15606782045 ZIP5e770c22 verified/evidence
+hosted-intel-agy-unconfirmed. Checkpoint progressednested-checkpoint875:
+setup37076ms/active9235ms/45exhausted/idle true/MAIN1AUX1write1/read1result2events2.
+Deliveryexit5uncertain/3341ms; SENDexpectedemptyreplykind2 obtained thenstage11
+postmodel expression GitHarnessError8/budgetexpired true/started true. Exact
+beforevsinside selected_model notdistinguished; noRPCfailureframe expected.
+setup36901ms/active8175ms/45exhausted/read0eventsnull/Main1Aux1write0refused0 at
+cleanup sampling, finalMain2Aux1/no workers. Correctuncertainty NOretry/fallback.
+Notify manager/originalreviewer aftertaskupdate; fixtureallocation/default15
+review now fact-supported butNOnewfix/deadline/run inferred. AllpriorFAILs/
+TASK028WORK/016HELD/LICENSEfac6. Raw/tmp/task028-intel-agy-unconfirmed-native.raw600.
+
 # CURRENT TASK028 possible-admission PASSIVE facts ready original source review
 
 Nativeunverifiedfacts nowstartedTrue too: SEND/postmodel11/postowner12/replykind
