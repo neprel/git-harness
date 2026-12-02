@@ -1,3 +1,20 @@
+# CURRENT EFDF hostedCI Native9PASS2FAIL; finalmanual stillrunning
+
+RemoteEFDF unchanged/NO newpush/dispatch/cancel/retry. CI46791119323 Nativejob
+143153527927 all11:9PASS2FAIL0error-skip/ONEcyclePASS. ONLYClaudeChannels generic
+wait358(no phaseexport) andAgydeliverytimer/provider.refused472(Main5/Aux1/5writes/
+0errors/idle/freshStop) fail. No rejectedroute/bodyclassification exported, no
+actualcause/guessfix. OrdinaryClaude/all4OC/Codex/Pi/Agycheckpoint/cycle preserve
+currenthostedpositives/no debugreplay. Sanitized6JSON+zipdigestprovenance under
+probes/TASK-018/hosted-efdf; rawNativejoblogPRIVATE /tmp/task018-final-ci-native.raw
+(121963B), artifactstagingpointer/tmp/task018-final-ci-native-location.
+ManualRelease46791187865 stillrunning; ReleasePR46791119874 approvedskipNative/
+build. AllCI6portable completing(actualMac3.13PASS),4foundationeachrunPASS.
+NextrecordALLfinalmatrix/manualNative/artifacts, managercoordinateonly2failed
+nodes ifneeded/sourceobservations before any fixes/Native.018OPEN/016waits;
+final-run-*.json underhosted-2e lateststatus. Local11positives/3428/85.097/29dist
+remainqualified. EvidencecommitsLOCAL afterEFDF, preserveowner/LICENSE/peers.
+
 # CURRENT finalhosted EFDF running; monitor exact3runs, NO newpush
 
 Canonicalnormalpush efdf8f4a9e19eb52b96ecddd47e7c0bc2b9568db confirmed. CI

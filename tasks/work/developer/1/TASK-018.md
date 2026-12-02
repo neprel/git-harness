@@ -1399,3 +1399,12 @@ fullgates/build andcannotpublish. Allresults pending; recordALLmatrix/native/
 cycle/artifacts/capacity-vs-testfailure. Localverification/evidencecommits after
 push stayLOCAL duringactivegates; no additionalpush/cancel/rerun/tag/upload/account.
 018OPEN/016waits.
+
+### Exact EFDF hosted Native CI result — developer/1
+
+[Reports](../../../../probes/TASK-018/hosted-efdf/findings.md):9PASS/2FAIL0error-skip/
+all11/ONEcyclePASS. OrdinaryClaude+allpreviouscurrentpositives pass; failingonly
+Channels genericwait358(no phaseexport) andAgytimer/providerrefused472(Main5/Aux1/
+5writes, rejectrouteunexported). Safeartifactdigestverified/rawlogPRIVATE. No
+cause/guessfix/newNative/retry/push/cancel; ONEmanualRelease stillrunning. Current
+6portableCI outcomes completing, finalmanual/artifact gatespending/018OPEN.
