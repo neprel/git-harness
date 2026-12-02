@@ -1555,3 +1555,16 @@ Channels MCP selection remains2 at wait508; Agy timer second due tick/main-limit
 refusal; new globalcycle FAIL has no child failure facts. Causes/limits and
 source-linked fixture candidates recorded; no fix/acceptance claim. No manual
 Release or retry/newNative launched;018OPEN/016waits/prior outcomes preserved.
+
+### Source correction checkpoint becb34ff — developer/1
+
+Original reviewer source-only assessment requested for Channels staged2Up/shared3s,
+Agy stop-after-first-accepted before retained completion checks, and boundedcycle
+primary-site export.188 focused controls PASS16.99s; Ruff299/map/workflowlint PASS.
+Full portable run in progress. Data-only imageea430942 prepared/Native0; exact
+source/pin/111runtime/wheel/three-node collection checks pending. Reused bounded
+driver selects only three failed nodes/three sequential containers (360/90/480s),
+no retries, prior eight positives excluded. No Native execution until original
+source/controls/image review and manager finite scope. Whole018 remains OPEN.
+
+Correctedbecb portable verification:3442PASS/18Native deselected/52warnings/103.85s; 4551/5348 actualbranches=85.09723261032161%. Existing report gate0; exactimage source/pins/111runtime/wheel/three-node collection PASS Native0. [Evidence](../../../../probes/TASK-018/hosted-910f/correction-validation.json). Packaged paths identical9f620/prior29distribution checks apply. Original review pending; no Native executed.

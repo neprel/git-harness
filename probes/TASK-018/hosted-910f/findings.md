@@ -44,3 +44,21 @@ Private native job log:142220 bytes, SHA256
 Only scalar/source-site facts exported; raw log/UI/profiles remain private.
 No rerun, push, dispatch, local native launch, tag or publication in this recovery.
 TASK-018 remains open; TASK-016 waits. Root LICENSE preserved.
+
+## Source correction checkpoint
+
+`becb34ff` implements the three bounded fixture changes above. Current complete
+portable verification:3442PASS/18 native deselected/52 pre-existing SQLite
+warnings/103.85s;4551/5348 truebranches85.09723261032161%. Ruff299, requirement
+map and workflow lint pass.188 focused controls pass16.99s. An initial focused
+run retained an obsolete compound-key mock (187pass/1fail); the mock now models
+the separately acknowledged transitions. Its default whole-package coverage
+threshold also failed on that subset; subsequent focused checks explicitly
+disabled coverage, and the complete current run passed the unchanged real gate.
+No native result is implied by these Python checks.
+
+Source-only imageea430942 verifies every tracked works path frombecb,111 installed
+runtime files, wheel237d, all five pins/Node/addon and exactly the three failed
+nodes collected. Native invocations0. Retained localuv0.9.30 vsCI0.13.0 remains
+a qualification. Packaged paths identical9f620; prior29 distribution checks apply.
+Original source/controls/image review precedes any finite native execution.
