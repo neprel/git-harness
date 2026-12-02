@@ -1789,3 +1789,13 @@ strict trigger/owner/freshStopIdle/worker/history source path preserved. Empty
 privateexport/failurefacts; tenpositivesexcluded. Oldfe14causeUNKNOWN/hostedFAIL
 unchanged/localuvqualification. No localreplay/push/dispatch/manualfromreview;
 manager nextgenuinegate. ReviewerNative0/whole018+finalCI/manualbuildOPEN/016waits.
+
+### Read-only correction actual evidence accepted / next genuine CI — developer/1
+
+Originalcaf802c0 accepts qualifiedcacfe/ddb4 ONEAgyPASS after601 preflight;
+current3450/85.097 independently verified5ae, packagedpaths unchanged/prior29checks.
+Manager authorizes ONE ordinary canonical push/fullgenuineCI reviewedupdatedsource
+without additionalackgate. Proceed exact sourcecacfe; strict full11/sixcontainers/
+onecycle. WAITallCIgreen beforeONEmanual build-only Release. No localpositive
+replay/unchangedretry/newworkflow/tag/upload/account action. AlloldFAILs/unknown
+fe14cause/localuvqualification preserved/018OPEN/016waits.
