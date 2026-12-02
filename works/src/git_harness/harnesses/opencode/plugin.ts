@@ -9,8 +9,11 @@ const prepare: string[] = __GIT_HARNESS_PREPARE__
 export default Plugin.define({
   id: "git-harness",
   async setup(context) {
-    if (process.platform !== "linux" || context.app.version !== "2.0.23" || !context.location)
-      throw Error("git-harness requires the Linux OpenCode 2.0.23 integration")
+    if (
+      !(process.platform === "linux" || (process.platform === "darwin" && process.arch === "x64")) ||
+      context.app.version !== "2.0.23" || !context.location
+    )
+      throw Error("git-harness requires the Linux or macOS Intel OpenCode 2.0.23 integration")
     const launch = realpathSync(context.location.directory)
     const environment = { ...process.env }
     const child = Bun.spawn(prepare, { cwd: launch, stdin: "ignore", stdout: "pipe", stderr: "pipe", env: environment })

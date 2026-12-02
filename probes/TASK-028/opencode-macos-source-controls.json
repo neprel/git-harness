@@ -1,0 +1,21 @@
+{
+  "result": "passed",
+  "base": "90245489",
+  "adapter_linux_ast_restored": true,
+  "registration_ast_restored": true,
+  "plugin_bytes_restored": true,
+  "functional_wrapper_ast_restored": true,
+  "unchanged_sha256": {
+    "works/tests/native/opencode/cases_controller.py": "b08b2f2cdd28dab406448360eee93a2056a564010f2699b411a8d668b31d045f",
+    "works/tests/native/opencode/cases_fixture.ts": "a63b1b12732ca24cf60ae646b1f773b473212dc589743bf880e3768d5e9c63b2",
+    "works/tests/native/opencode/cold_child.py": "83f94a3b9520dd055ba89ea1daadcc55c62377df9757c70eadc20082533825c9",
+    "works/tests/native/opencode/cold_controller.py": "78b24fe61da4681245c759249b486bc65ddb987ee29f80951df922000923e507",
+    "works/tests/native/opencode/family_controller.py": "d966a1701f674cbf248ebbbc9be60ac388e75891aa6266897172940f8265a7b6",
+    "works/tests/native/opencode/family_routes.ts": "ecc185f5b3352d06af201f16cd2db4e88ad3d67c3e568718b5ffd23fd95c2957",
+    "works/tests/native/opencode/send_controller.py": "2560590e034e88b63f5646ab3debe104daff0175bc640f7dbfd0cdc1d5f06313",
+    "works/tests/native/opencode/send_transition.ts": "05304a238357b94c1c503ebc020f961246b0a17e409f661f77f647e6c5772fca",
+    "works/tests/support/native_isolation.py": "a44306401e453b48254e15c3de9c1aa357e84b27ab2b8ee9950059d89ebdcd83",
+    "works/tests/support/acceptance.py": "be35f571087ec63c21cba4a2d3de1ab23de2d68108c804110d587959a5a14e14"
+  },
+  "native_invocations": 0
+}

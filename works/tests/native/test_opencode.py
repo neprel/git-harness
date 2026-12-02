@@ -44,7 +44,7 @@ def _exercise(request, monkeypatch, scenario):
     assert sha256(node / "bin/node") == manifest["node"]["sha256"]
     # Short private roots also keep native Unix socket paths within OS limits.
     with tempfile.TemporaryDirectory(prefix="gh-oc-", dir="/tmp") as directory:
-        workspace = Workspace(Path(directory) / "native")
+        workspace = Workspace(Path(directory).resolve() / "native")
         out = request.getfixturevalue("tmp_path") / "opencode-evidence"
         out.mkdir()
         environment = {
@@ -150,7 +150,10 @@ def _exercise(request, monkeypatch, scenario):
                 assert report["native_service_stop_exit"] == 0
             provider.assert_clean()
             assert (8 if scenario == "cases" else 1) <= len(provider.requests) <= maximum
-            assert "127.0.0.1" in (out / "native.trace").read_text()
+            if sys.platform == "linux":
+                assert "127.0.0.1" in (out / "native.trace").read_text()
+            # On Darwin run_audited_client verifies inherited child confinement;
+            # the observed fixed provider requests above prove actual loopback IO.
             if scenario == "cold":
                 counter = json.loads((out / "provider-count.json").read_text())
                 assert counter["requests"] == len(provider.requests) == 3

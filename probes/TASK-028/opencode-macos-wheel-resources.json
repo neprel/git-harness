@@ -1,0 +1,14 @@
+{
+  "result": "passed",
+  "artifacts": [
+    "git_harness-1.0.0-py3-none-any.whl",
+    "git_harness-1.0.0.tar.gz"
+  ],
+  "source_bytes_match": {
+    "git_harness/harnesses/opencode/adapter.py": "9b4edbe328722ff5b0bbc5b788f959d6829fa6153924962e16351cbe564b99ee",
+    "git_harness/harnesses/opencode/registration.py": "1abee47f2e7833cf8219bc1ee6de03f0c1e0b7b4264f03295d144b099aa4a16c",
+    "git_harness/harnesses/opencode/plugin.ts": "281d2d04a6170b76afe4da29bf19103eebadecf375f534edc8b1f1c5b6e4adb7"
+  },
+  "native_invocations": 0,
+  "full_distribution_verifier": "not completed: existing0.1.0 and1.0.0 artifacts violate its single-pair glob; prior artifacts preserved"
+}

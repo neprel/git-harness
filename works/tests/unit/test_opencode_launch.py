@@ -68,7 +68,7 @@ def test_resume_argument_and_directory_selection_refusal(workspace):
         plan(LaunchRequest(workspace.work, workspace.work, {}))
 
 
-def test_public_linux_launch_uses_exact_file_and_mac_remains_unsupported(workspace, monkeypatch):
+def test_public_supported_launch_uses_exact_file(workspace, monkeypatch):
     from git_harness.harnesses.base import Unsupported
     from git_harness.harnesses.opencode import adapter
 
@@ -76,4 +76,9 @@ def test_public_linux_launch_uses_exact_file_and_mac_remains_unsupported(workspa
     monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="linux"))
     assert Adapter().launch(request) == plan(request)
     monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
+    assert Adapter().launch(request) == plan(request)
+    monkeypatch.setattr(adapter.platform, "machine", lambda: "arm64")
+    assert isinstance(Adapter().launch(request), Unsupported)
+    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="win32"))
     assert isinstance(Adapter().launch(request), Unsupported)

@@ -16,8 +16,8 @@ from git_harness.harnesses.opencode import registration as service
 from git_harness.session import read_registration
 
 
-@pytest.fixture
-def bridge(workspace, processes, monkeypatch):
+@pytest.fixture(params=["linux", "darwin"])
+def bridge(request, workspace, processes, monkeypatch):
     child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
     process = psutil.Process(child.pid)
     parent = SimpleNamespace(
@@ -33,7 +33,10 @@ def bridge(workspace, processes, monkeypatch):
             Process=lambda pid=None: parent if pid else SimpleNamespace(parent=lambda: parent)
         ),
     )
-    monkeypatch.setattr(service, "sys", SimpleNamespace(platform="linux", stderr=sys.stderr))
+    from git_harness.harnesses.opencode import adapter
+
+    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=request.param))
+    monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
     monkeypatch.setattr(service, "capture", lambda backend, url: None)
     context = {
         "target": str(workspace.work / "agent.json"),

@@ -65,7 +65,10 @@ def history_request():
     return ReadHistoryRequest(NativeSession("opencode", SID, CWD, enrollment=enrolled), 2)
 
 
-def test_bound_history_read_uses_real_export_prefix_and_propagates_conflict(monkeypatch):
+@pytest.mark.parametrize("tested_platform", ["linux", "darwin"])
+def test_bound_history_read_uses_real_export_prefix_and_propagates_conflict(
+    monkeypatch, tested_platform
+):
     from types import SimpleNamespace
 
     from git_harness.harnesses.opencode import adapter
@@ -75,7 +78,8 @@ def test_bound_history_read_uses_real_export_prefix_and_propagates_conflict(monk
     with server() as (state, client):
         monkeypatch.setattr(operation, "native_client", lambda enrolled: (client, "backend-proof"))
         monkeypatch.setattr(operation, "process_alive", lambda backend: backend == "backend-proof")
-        monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="linux"))
+        monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=tested_platform))
+        monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
         first = adapter.Adapter().read_history(request)
         assert first.session == request.session and first.events and first.losses
         again = operation.read(replace(request, cursor=first.cursor))

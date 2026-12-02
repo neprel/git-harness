@@ -1,5 +1,6 @@
 """OpenCode adapter; unsupported operations remain explicit."""
 
+import platform
 import sys
 
 from ...delivery import DeliveryResult
@@ -26,6 +27,10 @@ from ..base import (
 from .launch import REGISTRATION
 
 
+def supported_platform() -> bool:
+    return sys.platform == "linux" or (sys.platform == "darwin" and platform.machine() == "x86_64")
+
+
 class Adapter:
     name = "opencode"
     capabilities = Capabilities(
@@ -39,11 +44,11 @@ class Adapter:
                 Capability.WRITE_HISTORY,
             }
         )
-        if sys.platform == "linux"
+        if supported_platform()
         else frozenset(),
-        ("2.0.23",) if sys.platform == "linux" else (),
+        ("2.0.23",) if supported_platform() else (),
         identity_environment=(REGISTRATION,),
-        activation_ownership=sys.platform == "linux",
+        activation_ownership=supported_platform(),
     )
 
     def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported:
@@ -55,7 +60,7 @@ class Adapter:
         return WitnessAdapter().probe(request)
 
     def launch(self, request: LaunchRequest) -> LaunchPlan | Unsupported:
-        if sys.platform == "linux":
+        if supported_platform():
             from .launch import plan
 
             return plan(request)
@@ -69,14 +74,14 @@ class Adapter:
     def read_history(
         self, request: ReadHistoryRequest
     ) -> ReadHistoryResult | MissingHistory | Unsupported:
-        if sys.platform == "linux":
+        if supported_platform():
             from .read import read
 
             return read(request)
         return Unsupported(Capability.READ_HISTORY, "opencode read_history is not implemented")
 
     def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported:
-        if sys.platform == "linux":
+        if supported_platform():
             from .write import write
 
             return write(request)

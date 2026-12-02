@@ -25,8 +25,8 @@ from git_harness.history import (
 from git_harness.processes import ProcessIdentity
 
 
-@pytest.fixture
-def writer(workspace, monkeypatch):
+@pytest.fixture(params=["linux", "darwin"])
+def writer(request, workspace, monkeypatch):
     events = (
         PortableEvent(
             "original",
@@ -36,6 +36,7 @@ def writer(workspace, monkeypatch):
             Role.USER,
         ),
     )
+    tested_platform = request.param
     request = WriteHistoryRequest(
         workspace.work, workspace.environment, events, ProjectionBoundary(1, 1, "original"), 1
     )
@@ -64,7 +65,8 @@ def writer(workspace, monkeypatch):
     )
     checks = []
     monkeypatch.setattr(origin, "recheck", lambda *args: checks.append(args))
-    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=tested_platform))
+    monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
     return request, selected, backend, client, attempts, seen, checks
 
 

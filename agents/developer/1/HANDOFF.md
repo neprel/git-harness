@@ -1,3 +1,19 @@
+# CURRENT TASK028 OpenCode MacIntel source checkpoint ready originalreview
+
+Existingadapter privateplatformpredicate Linux+DarwinIntel, matchingpluginexact2.0.23;
+registrationsamepredicate, allowner/backend/witness/historyguards unchanged. Existing
+DarwinpeerPIDUID+provisionhelpers reused, nativefixturecanonicalroot and Linuxtrace
+branch; Macverifiedinheritedchildsandbox+actualproviderrequests. ALL4functional
+controllers unchanged/no newtimeout/quota/interface/dependency. 370focusedPASS21.25s,
+149runnerpeerprovisionPASS5.64s/Ruff8/sourceAST+bytesreversal/wheel+sdist3resourcesPASS.
+FirstfakeCLIversion3sdeadline FAIL retainedprivatehash, unchangedrepeatPASS/causeunknown.
+Full distroverifier blockedexisting0.1+1.0artifactglob, noPASSclaim/artifactsuntouched.
+probes/TASK028/opencode-macos-port.md+sourcechecks/logs. Scopedcommit thenoriginal
+reviewer SOURCEonly beforemanageractualMacIntel4mappednodes/jobselection. Current
+workflowAgyonly/runner120/controller100 unchanged/no guaranteedfit. No Native/push/
+dispatch/run. Agyactual90245489 preserved; TASK028WORK other3+OCactual/all5cyclepending/
+016held/LICENSEfac6. Codexwriterlock/Claudemetadata/PiNodeextensiongaps retained.
+
 # CURRENT TASK028AgyMacIntel2nativecasesPASS46932082019 pendingindependentreview
 
 Exact5f562afb/art15634770150 ZIPc5a0fe99 verified/livehead/digest/report. SUCCESS2/0/

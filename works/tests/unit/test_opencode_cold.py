@@ -39,8 +39,8 @@ from git_harness.validation import duration
 from tests.unit.test_opencode_origin import dead_child, enrolled_origin
 
 
-@pytest.fixture
-def native(workspace, monkeypatch):
+@pytest.fixture(params=["linux", "darwin"])
+def native(request, workspace, monkeypatch):
     selected, environment = profile.selected(workspace.environment)
     database = Path(selected["database"])
     database.parent.mkdir(parents=True, exist_ok=True)
@@ -91,10 +91,12 @@ else:raise SystemExit(7)
         MessageContent("owned cold context 世界"),
         Role.USER,
     )
+    tested_platform = request.param
     request = WriteHistoryRequest(
         workspace.work, environment, (event,), ProjectionBoundary(1, 1, "old"), 3
     )
-    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=tested_platform))
+    monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
     return selected, request, control, log
 
 

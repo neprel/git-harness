@@ -1,0 +1,14 @@
+{
+  "result": "failed",
+  "passed": 369,
+  "failed": 1,
+  "seconds": 22.07,
+  "case": "test_real_writer_scoped_import_then_cold_reader_validates_receipt_and_delta[linux]",
+  "observation": "private fake Python CLI --version did not complete within original 3s total budget; cause unproved",
+  "native_client_executed": false,
+  "private_log": "/tmp/task028-opencode-macos-first-tests.raw",
+  "bytes": 9222,
+  "sha256": "39f774308a64cb9a0e178a6478fc14f30f1f19d14692a140b7cd089a7f5388b7",
+  "mode": "0600",
+  "repeat": "unchanged test/timeout, 370 passed in21.25s"
+}

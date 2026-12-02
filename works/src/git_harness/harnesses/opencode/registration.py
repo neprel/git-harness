@@ -35,7 +35,7 @@ from ...errors import GitHarnessError
 from ...history import HistoryStore, SourceIdentity, SyncRequest, synchronize
 from ...processes import ProcessIdentity, stop_workers
 from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
-from .adapter import Adapter
+from .adapter import Adapter, supported_platform
 from .api import Endpoint
 from .origin import capture
 
@@ -171,7 +171,7 @@ def run(pipe):
         parent is None
         or parent.pid != context["pid"]
         or Path(parent.exe()).name != "opencode"
-        or sys.platform != "linux"
+        or not supported_platform()
     ):
         raise uncertain("OpenCode helper has no matching native parent")
     process = ProcessIdentity(parent.pid, parent.create_time())

@@ -2010,3 +2010,29 @@ Agy1.5.20 component accepted ONLY; no replay/localNative/newrun. Evidence:
 `probes/TASK-028/agy-owned-fixture-actual-review.md` and adjacentJSON plus saved
 executor artifact. EarlierFAILs/passes intact; no formercause/timingSLA claim.
 TASK028WORK/other4macOS+allfivecycle pending/TASK016held, no specsync/release.
+
+### Next component selected — developer/1
+
+OpenCode2.0.23/macOS Intel is the smallest remaining source port: reuse accepted
+Darwin peer PID/UID witness and existing native plugin/pipe/API/history contract.
+Implement matching Python/plugin platform guards and canonical private fixture
+root; use inherited verified Mac confinement/provider IO instead of Linux trace.
+No ownership, delivery, history, timeout, quota or functional scenario change.
+Codex writer-lock binding, Claude native metadata format and Pi Node/extension
+port remain independent gaps. Agy two-case actual acceptance90245489 is preserved.
+OpenCode source/portable verification is in progress; no local Native invocation,
+hosted dispatch, push or support acceptance. TASK-028 stays WORK/016 held.
+
+### OpenCode macOS Intel source checkpoint — developer/1
+
+Prepared minimum existing-adapter/plugin platform port and canonical private
+fixture/network observation delta. [Scope, evidence and reproduction](../../../../probes/TASK-028/opencode-macos-port.md).
+370 focused passes/21.25s +149 runner/peer/provision controls/5.64s; Ruff/format,
+complete source-delta restoration and wheel/sdist resource-byte checks pass.
+First fakeCLI timeout retained; unchanged repeat passes, cause unproved. Build
+passes; full distribution verifier stopped at pre-existing multi-version glob
+and is not claimed. No functional controller/guard/timeout/quota/history change.
+Submitting to original reviewer for source-only component assessment; task stays
+WORK, no native/support/full-parity acceptance. Manager must select hosted
+OpenCode job after review (existing Mac workflow remains Agy-specific).
+No local Native, dispatch, push or paid inference; LICENSEfac6 preserved.
