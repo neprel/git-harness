@@ -338,26 +338,30 @@ def test_selective_status_configuration_preserves_user_fields_command_and_noop(t
 
 
 def test_actual_delegate_exec_preserves_stdin_and_user_stdout(tmp_path):
+    import os
     import subprocess
     import sys
 
-    code = """import os,tempfile
-# Linux uses real memfd. The portable test supplies an anonymous fd on macOS;
-# exec/dup2/user stdin/stdout behavior remains actual, not mocked.
-if not hasattr(os,"memfd_create"):
-    keep=[]
-    def allocate(*args):
-        file=tempfile.TemporaryFile();keep.append(file)
-        return os.dup(file.fileno())
-    os.memfd_create=allocate
-    os.MFD_CLOEXEC=0
+    scratch = tmp_path / "delegate-input"
+    scratch.mkdir(mode=0o700)
+    code = """import os
 from git_harness.harnesses.antigravity.registration import delegate
-delegate('/bin/cat', b'exact native input\\n')
+print(os.getpid(), flush=True)
+delegate(
+    'printf "%s\\n" "$$" "$GIT_HARNESS_DELEGATE_TEST"; /bin/cat', b'exact native input\\x00\\n')
 """
     result = subprocess.run(
-        [sys.executable, "-I", "-B", "-c", code], capture_output=True, timeout=2
+        [sys.executable, "-I", "-B", "-c", code],
+        capture_output=True,
+        timeout=2,
+        env={**os.environ, "TMPDIR": str(scratch), "GIT_HARNESS_DELEGATE_TEST": "preserved"},
     )
-    assert result.returncode == 0 and result.stdout == b"exact native input\n"
+    assert result.returncode == 0
+    before, after, environment, raw = result.stdout.split(b"\n", 3)
+    assert before == after and before.isdigit()
+    assert environment == b"preserved"
+    assert raw == b"exact native input\x00\n"
+    assert not list(scratch.iterdir())
 
 
 def test_product_status_bridge_persists_core_origin_and_withdraws_changed_view(source, monkeypatch):

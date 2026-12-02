@@ -368,7 +368,7 @@ def selected_current(current, monkeypatch):
 
 @pytest.mark.parametrize("selector", ["current-model", "Current Label"])
 def test_configured_send_uses_owned_current_catalog_and_exact_native_tui_request(
-    selected_current, monkeypatch, selector
+    selected_current, monkeypatch, selector, capsys
 ):
     from git_harness.harnesses.antigravity.wire import fields, one
 
@@ -401,11 +401,12 @@ def test_configured_send_uses_owned_current_catalog_and_exact_native_tui_request
     planner = fields(one(fields(one(request, 5, 2)), 1, 2))
     assert one(planner, 1, 0) == 777
     assert one(planner, 28, 2).decode() == "current-model"
+    assert capsys.readouterr().err == ""
 
 
-@pytest.mark.parametrize("change", ["catalog_error", "selection", "owner"])
+@pytest.mark.parametrize("change", ["catalog_error", "invalid_catalog", "selection", "owner"])
 def test_catalog_failure_or_selection_change_is_definite_no_send(
-    selected_current, monkeypatch, change
+    selected_current, monkeypatch, change, capsys
 ):
     (session, process, _, _, _), selected = selected_current
     calls = []
@@ -414,6 +415,8 @@ def test_catalog_failure_or_selection_change_is_definite_no_send(
         calls.append(method)
         if change == "catalog_error":
             return True, None
+        if change == "invalid_catalog":
+            return True, catalog_entry("PRIVATE_OLD_MODEL", 111)
         if change == "selection":
             selected[0] = "changed-model"
         if change == "owner":
@@ -423,11 +426,17 @@ def test_catalog_failure_or_selection_change_is_definite_no_send(
     monkeypatch.setattr(native, "_unary", unary)
     assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
     assert calls == [native._MODEL_CONFIG]
+    fact = json.loads(capsys.readouterr().err.removeprefix("git-harness: Antigravity pre-send: "))
+    assert fact == {
+        "stage": {"catalog_error": 6, "invalid_catalog": 7, "selection": 8, "owner": 9}[change],
+        "error": 2 if change == "invalid_catalog" else 0,
+        "budget_expired": False,
+    }
 
 
 @pytest.mark.parametrize("change", ["missing_reply", "wrong_reply", "selection", "owner"])
 def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
-    selected_current, monkeypatch, change
+    selected_current, monkeypatch, change, capsys
 ):
     (session, process, _, _, _), selected = selected_current
     calls = []
@@ -448,6 +457,70 @@ def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
     monkeypatch.setattr(native, "_unary", unary)
     assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(True)
     assert calls == [native._MODEL_CONFIG, native._SEND]
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("change", ["credential", "listeners"])
+def test_pre_send_missing_owned_inputs_have_distinct_fixed_stages(
+    selected_current, monkeypatch, capsys, change
+):
+    (session, process, environment, _, _), _ = selected_current
+    calls = []
+    if change == "credential":
+        environment.pop("ANTIGRAVITY_CSRF_TOKEN")
+    else:
+        process.net_connections = lambda **kwargs: []
+    monkeypatch.setattr(native, "_unary", lambda *args: calls.append(args))
+    assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
+    fact = json.loads(capsys.readouterr().err.removeprefix("git-harness: Antigravity pre-send: "))
+    assert fact == {
+        "stage": 3 if change == "credential" else 4,
+        "error": 0 if change == "credential" else 2,
+        "budget_expired": False,
+    }
+    assert not calls
+
+
+@pytest.mark.parametrize("timeout", [0, 1])
+def test_pre_send_existing_error_and_budget_categories_do_not_export_values(
+    selected_current, monkeypatch, capsys, timeout
+):
+    from git_harness.harnesses.antigravity import runtime
+
+    (session, _, _, _, _), _ = selected_current
+    calls = []
+
+    def selected(*args):
+        raise PermissionError("PRIVATE_MODEL_TOKEN_ADDRESS")
+
+    monkeypatch.setattr(runtime, "selected_model", selected)
+    monkeypatch.setattr(native, "_unary", lambda *args: calls.append(args))
+    assert native.send_configured(
+        session, "PRIVATE_MESSAGE", session.owner, timeout
+    ) == native.ConfiguredSend(False)
+    text = capsys.readouterr().err
+    fact = json.loads(text.removeprefix("git-harness: Antigravity pre-send: "))
+    assert fact == {"stage": 1, "error": 8 if timeout == 0 else 12, "budget_expired": timeout == 0}
+    assert "PRIVATE_" not in text and not calls
+
+
+def test_pre_send_diagnostic_write_failure_preserves_original_outcome(
+    selected_current, monkeypatch
+):
+    (session, _, _, _, _), _ = selected_current
+    calls = []
+
+    def unary(*args):
+        calls.append(args[3])
+        return True, None
+
+    def broken(*args, **kwargs):
+        raise BrokenPipeError("PRIVATE_DIAGNOSTIC_STREAM")
+
+    monkeypatch.setattr(native, "_unary", unary)
+    monkeypatch.setattr(native, "print", broken, raising=False)
+    assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
+    assert calls == [native._MODEL_CONFIG]
 
 
 @pytest.mark.parametrize("mode", ["success", "redirect", "slow_header", "slow_body"])

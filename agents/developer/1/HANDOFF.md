@@ -1,3 +1,18 @@
+# CURRENT TASK028 Darwin delegate+existing-operation facts ready source review
+
+Darwinregistration.delegate anonymousTemporaryFile preservesstdinbytes/stdout/
+env/execPID; LinuxmemfdblockASTexact. OldtestAPIshimremoved actualDarwinPython
+subprocessPASS/privateTMPDIRempty. Pre-sendfixedstage/error/budgetfacts onlyon
+unverifiedpre-startoutcome; sameConfiguredSendclassification/no retries/newOS
+probe/calls; diagnosticIOerrorpreservesoutcome. Existingcallbackfactssummarized
+numericcodes/siteLine/budget no rawsymbols/model/token/addresses.
+Final267affectedPASS8.71s/Ruff6/sourceASTreverse wholeNative+registrationPASS;
+controllerguards/calls/workflows/all2/5/45/60 exact. probes/TASK028/agy-delegate-port.md
++controls/logs. Commitcoherentownedpaths, originalreviewerpartialconsultation;
+managerONEhostedMac2case onlyafterPASS, no developerNative/push/dispatch.
+MemfddefectNOTfullcauseofprior46874694907fail (registrationbeforedelegate).
+BothactualcasesFAILED/oldrunsretained/taskWORK/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 passive diagnostic46874694907 FAILED2/2
 
 Exacte2f4bc71 verified, art15600087056 ZIP341280116bee verified; safeevidence

@@ -1,0 +1,10 @@
+Development control summary; no native harness execution.
+Initial affected existing suite239PASS8.19s; with new diagnostic controls264PASS7.32s.
+Strengthened actual delegate test first1failed/263passed7.53s: its emptiness
+assertion inspected the autouse Workspace root, which already contains fixture
+folders. Corrected oracle to inspect its dedicated0700 TMPDIR;264PASS6.77s
+retained in agy-delegate-corrected-controls.log.
+Additional endpoint diagnostic test first1failed/56passed1.22s: expected later
+listener stage5, but unchanged _address already refuses missing owned listener
+at stage4 with ValueError. Corrected expected existing guard, no product repair.
+Final exact-source affected267PASS8.71s in agy-delegate-final-controls.log.

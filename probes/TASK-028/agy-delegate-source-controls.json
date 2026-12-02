@@ -1,0 +1,11 @@
+{
+  "native_whole_module_after_passive_reversal": true,
+  "registration_whole_module_after_darwin_branch_removal": true,
+  "send_callback_error_codes_identical": true,
+  "main_Assert_unchanged": true,
+  "main_If_unchanged": true,
+  "main_While_unchanged": true,
+  "main_functional_calls_unchanged": true,
+  "workflow_diff_empty": true,
+  "native_invocations": 0
+}

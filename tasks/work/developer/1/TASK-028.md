@@ -555,3 +555,48 @@ argv-overwriting process.title path; psutil7.2.2 parses argc-counted procargs.
 Existing exact pi-title/empty-argument filtering is source-supported, not verified
 on actual Mac Pi. Links/limitations in macos-pi-port-map.md; upstream byte hashes
 in macos-pi-title-source-facts.json. No upstream source copies or clients executed.
+
+
+### Native callback portability and missing pre-send facts — manager/1
+
+Reviewer independently confirms registration.delegate uses Linux-only memfd APIs;
+the existing integration test injects a Darwin shim and hides this real platform
+omission. Registration/observation precedes delegation, so the defect alone does
+not prove the hosted registration/model failure chain.
+
+Authorize a Darwin-only anonymous stdlib TemporaryFile descriptor equivalent:
+copy and rewind the same stdin bytes, dup to stdin, close the original safely,
+then the same /bin/sh exec/environment/stdout/PID semantics. Keep Linux behavior
+unchanged; no persistent store/helper/dependency or timeout/interface change.
+Replace the test shim with actual private Python subprocess coverage for exact
+stdin/stdout/exec-PID on the real OS. No native harness is needed for these tests.
+
+In the same coherent checkpoint, export only bounded existing callback scalar
+facts (site/error class/budget-expired) and fixed pre-send stage/error/budget facts
+from operations already performed. Keep these private/within existing diagnostic
+reason paths: no new public flag, common interface, transcript/model/token/address
+value, raw buffer or extra native/OS probe. Preserve started/confirmed delivery
+classification, no retry/fallback after possible admission, hash/owner checks,
+request counts and every2s/5s/45s/60s/configured hook bound. Diagnostics must not
+replace the original outcome. This is not a new audit framework or acceptance
+gate. Original reviewer checks exact source and focused controls before manager
+coordinates one further bounded two-case hosted run. No guessed timeout fix,
+local native client, paid inference or release action.
+
+
+### Darwin delegate correction and fixed existing-operation facts — developer/1
+
+Darwin-only TemporaryFile anonymous descriptor replaces unavailable memfd; exact
+Linux block retained. Removed test API injection; actual Darwin Python/shell test
+verifies binary stdin/stdout, inherited env, execPID and no remaining TMPDIR file.
+Private pre-send stage/error/budget scalars preserve original ConfiguredSend
+classification, suppress diagnostic-write failure and add no request/lookup.
+Controller exports bounded summaries of callback scalars already collected; no
+raw source symbols/model/token/address/buffers. Fixed categories documented at
+`probes/TASK-028/agy-delegate-port.md`; source/export controls linked there.
+Final267affectedPASS8.71s/six-file lint-format PASS. AST reversal proves whole
+native module unchanged after passive facts and whole registration unchanged
+after Darwin branch/import/doc removal; main assertions/predicates/calls and
+workflows unchanged. All2/5/45/60/configuredhook guards remain. No Native, hosted
+dispatch/push/retry/release by developer. Submit exact source to original reviewer
+partial consultation; TASK028 stays work/all-five+cycle pending,016held.

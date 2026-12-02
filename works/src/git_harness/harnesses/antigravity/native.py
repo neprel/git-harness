@@ -18,6 +18,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -189,7 +190,26 @@ def send_configured(session, message, expected_owner, timeout):
     """Normal TUI native request with CURRENT launch model; no inference/bootstrap."""
     from . import runtime
 
-    started = False
+    started, stage, budget = False, 0, None
+
+    def unverified(error=0):
+        # Private source categories only. Diagnostic I/O must not replace outcome.
+        if not started:
+            with contextlib.suppress(OSError, ValueError):
+                print(
+                    "git-harness: Antigravity pre-send: "
+                    + json.dumps(
+                        {
+                            "stage": stage,
+                            "error": error,
+                            "budget_expired": budget is not None
+                            and time.monotonic() >= budget.deadline,
+                        }
+                    ),
+                    file=sys.stderr,
+                )
+        return ConfiguredSend(started)
+
     try:
         budget = Budget(timeout)
         if (
@@ -201,18 +221,23 @@ def send_configured(session, message, expected_owner, timeout):
             or not message.strip()
             or "\0" in message
         ):
-            return ConfiguredSend(False)
+            return unverified()
         session_id(session.session_id)
+        stage = 1
         selected = runtime.selected_model(session, budget.remaining())
+        stage = 2
         process = _process(session.owner.process.pid)
         if not _same(process, session):
-            return ConfiguredSend(False)
+            return unverified()
+        stage = 3
         environment = process.environ()
         credential = environment.get("ANTIGRAVITY_CSRF_TOKEN")
         if not credential:
-            return ConfiguredSend(False)
+            return unverified()
+        stage = 4
         address = _address(process, session, Path(environment["HOME"]))
         port = int(address.rsplit(":", 1)[1])
+        stage = 5
         hosts = sorted(
             {
                 row.laddr.ip
@@ -224,15 +249,20 @@ def send_configured(session, message, expected_owner, timeout):
             key=lambda value: (":" in value, value),
         )
         if not hosts:
-            return ConfiguredSend(False)
+            return unverified()
+        stage = 6
         _, catalog = _unary(hosts[0], port, credential, _MODEL_CONFIG, b"", budget)
         if catalog is None:
-            return ConfiguredSend(False)
+            return unverified()
+        stage = 7
         config = _catalog_config(catalog, selected)
+        stage = 8
         if runtime.selected_model(session, budget.remaining()) != selected:
-            return ConfiguredSend(False)
+            return unverified()
+        stage = 9
         if not _same(process, session):
-            return ConfiguredSend(False)
+            return unverified()
+        stage = 10
         payload = (
             text_field(1, session.session_id)
             + bytes_field(2, text_field(1, message))
@@ -242,14 +272,38 @@ def send_configured(session, message, expected_owner, timeout):
         # The scoped LS response is empty. This is native method success, not
         # the unrelated remote-proxy response or the old recipient/content echo.
         if response != b"":
-            return ConfiguredSend(started)
+            return unverified()
         if runtime.selected_model(session, budget.remaining()) != selected:
             return ConfiguredSend(started)
         if not _same(process, session):
             return ConfiguredSend(started)
         return ConfiguredSend(started, True)
-    except (OSError, ValueError, TypeError, KeyError, UnicodeError, psutil.Error, GitHarnessError):
-        return ConfiguredSend(started)
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        UnicodeError,
+        psutil.Error,
+        GitHarnessError,
+    ) as error:
+        classes = (
+            "OSError",
+            "ValueError",
+            "TypeError",
+            "KeyError",
+            "UnicodeError",
+            "AccessDenied",
+            "NoSuchProcess",
+            "GitHarnessError",
+            "HistoryConflict",
+            "TimeoutError",
+            "FileNotFoundError",
+            "PermissionError",
+            "ProcessLookupError",
+        )
+        code = next((i for i, name in enumerate(classes, 1) if type(error).__name__ == name), 99)
+        return unverified(code)
 
 
 @dataclass(frozen=True)

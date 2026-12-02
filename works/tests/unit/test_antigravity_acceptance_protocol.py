@@ -18,6 +18,68 @@ WATCH = {
 TIMER = {"event": "timer.tick", "timestamp": "2026-12-01T00:00:00Z", "message": p.TIMER}
 
 
+def test_callback_summary_exports_only_existing_fixed_source_categories():
+    from tests.native.antigravity.controller import callback_failure_facts
+
+    facts = [
+        {
+            "pid": 1,
+            "stage": "register",
+            "error": "GitHarnessError",
+            "site": ["remaining", 119],
+            "budget_expired": True,
+        },
+        {"pid": 2, "stage": "after_status", "result": "complete"},
+    ]
+    assert callback_failure_facts(facts) == {
+        "callback_count": 2,
+        "callback_failed_count": 1,
+        "callback_stage": 4,
+        "callback_error": 8,
+        "callback_budget_expired": True,
+        "callback_site_line": 119,
+        "callback_site": 5,
+    }
+    facts[0].update(error="PRIVATE_CLASS", stage="PRIVATE_MODEL", site=["PRIVATE_TOKEN", 1])
+    output = callback_failure_facts(facts)
+    assert (
+        output["callback_error"] == 99 and output["callback_stage"] == output["callback_site"] == 0
+    )
+    assert "PRIVATE_" not in json.dumps(output)
+    assert callback_failure_facts([])["callback_count"] == 0
+
+
+@pytest.mark.parametrize("invalid", [False, True])
+def test_failed_command_keeps_fixed_pre_send_facts_and_final_public_reason(
+    monkeypatch, tmp_path, invalid
+):
+    import subprocess
+
+    from tests.native.antigravity import controller
+
+    fact = {"stage": 6, "error": 0, "budget_expired": True}
+    if invalid:
+        fact["stage"] = "PRIVATE_MODEL"
+    stderr = "git-harness: Antigravity pre-send: " + json.dumps(fact) + "\n"
+    stderr += (
+        "unavailable: PRIVATE_TARGET via native: Antigravity current native model is unverified\n"
+    )
+    monkeypatch.setattr(
+        controller.subprocess,
+        "run",
+        lambda args, **kwargs: subprocess.CompletedProcess(args, 3, "PRIVATE_STDOUT", stderr),
+    )
+    with pytest.raises(AssertionError) as error:
+        controller.call(tmp_path, {}, ["message", "PRIVATE_INPUT", "--timeout", "2s"])
+    output = error.value.observation
+    assert output["command_returncode"] == 3
+    assert output["command_status"] == 1 and output["command_reason"] == 12
+    assert {key: value for key, value in output.items() if key.startswith("send_")} == (
+        {} if invalid else {"send_stage": 6, "send_error": 0, "send_budget_expired": True}
+    )
+    assert "PRIVATE_" not in json.dumps(output)
+
+
 @pytest.mark.parametrize("barrier", [False, True])
 def test_provider_refusal_distinguishes_admission_from_first_response_expiry(barrier):
     from types import SimpleNamespace

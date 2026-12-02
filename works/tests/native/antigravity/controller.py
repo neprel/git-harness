@@ -66,6 +66,62 @@ from tests.support.history_harness import HistoryHarness  # noqa: E402
 DIAGNOSTIC_MANAGED_WRAPPER = False
 
 
+def callback_failure_facts(facts):
+    """Summarize only callbacks already collected from the existing private log."""
+    failures = [fact for fact in facts if "error" in fact]
+    last = (failures or facts or [{}])[-1]
+    stages = ("payload", "observe", "context", "register", "capture", "after_status")
+    classes = (
+        "OSError",
+        "ValueError",
+        "TypeError",
+        "KeyError",
+        "UnicodeError",
+        "AccessDenied",
+        "NoSuchProcess",
+        "GitHarnessError",
+        "HistoryConflict",
+        "TimeoutError",
+        "FileNotFoundError",
+        "PermissionError",
+        "ProcessLookupError",
+    )
+    site = last.get("site", [None, None])
+    sites = (
+        "observe",
+        "native_parent",
+        "context",
+        "current",
+        "remaining",
+        "register",
+        "capture",
+        "after_status",
+        "_json",
+        "_same",
+        "selected_model",
+        "require_current",
+        "file_digest",
+        "read_registration",
+        "publish",
+        "validate",
+    )
+    result = {
+        "callback_count": len(facts),
+        "callback_failed_count": len(failures),
+        "callback_stage": next(
+            (i for i, name in enumerate(stages, 1) if last.get("stage") == name), 0
+        ),
+        "callback_error": next(
+            (i for i, name in enumerate(classes, 1) if last.get("error") == name),
+            99 if failures else 0,
+        ),
+        "callback_budget_expired": last.get("budget_expired"),
+        "callback_site_line": site[1] if type(site[1]) is int else None,
+        "callback_site": next((i for i, name in enumerate(sites, 1) if site[0] == name), 0),
+    }
+    return result
+
+
 def timer_log_facts(path):
     facts = dict(
         timer_log_seen=False, timer_due_count=None, timer_send_count=None, timer_accepted_count=None
@@ -312,19 +368,37 @@ def call(cwd, environment, arguments):
             "Antigravity native admission is unconfirmed",
         )
         stderr = result.stderr if result is not None else ""
+        lines = stderr.splitlines()
+        status_line = lines[-1] if lines else ""
         error.observation = {
             "failed_command": arguments[0],
             "command_returncode": result.returncode if result is not None else None,
             "command_elapsed_ms": int((time.monotonic() - started) * 1000),
             "command_timeout": isinstance(error, subprocess.TimeoutExpired),
             "command_status": next(
-                (i for i, value in enumerate(statuses, 1) if stderr.startswith(value + ": ")), 0
+                (i for i, value in enumerate(statuses, 1) if status_line.startswith(value + ": ")),
+                0,
             ),
             "command_reason": next(
-                (i for i, value in enumerate(reasons, 1) if stderr.endswith(": " + value + "\n")),
+                (i for i, value in enumerate(reasons, 1) if status_line.endswith(": " + value)),
                 0,
             ),
         }
+        for line in lines:
+            prefix = "git-harness: Antigravity pre-send: "
+            if not line.startswith(prefix):
+                continue
+            with suppress(ValueError, TypeError):
+                fact = json.loads(line.removeprefix(prefix))
+                if (
+                    set(fact) == {"stage", "error", "budget_expired"}
+                    and type(fact["stage"]) is int
+                    and 0 <= fact["stage"] <= 10
+                    and type(fact["error"]) is int
+                    and fact["error"] in {*range(14), 99}
+                    and type(fact["budget_expired"]) is bool
+                ):
+                    error.observation.update({"send_" + key: value for key, value in fact.items()})
         raise
     return result
 
@@ -992,6 +1066,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                                 )
                                 status_facts.append(fact)
                 report["status_callback_facts"] = status_facts
+                report["failure_observation"].update(callback_failure_facts(status_facts))
                 with suppress(Exception):
                     report["final_read_facts"] = read_facts(
                         psutil.Process(actor.view.pid), actor.cwd

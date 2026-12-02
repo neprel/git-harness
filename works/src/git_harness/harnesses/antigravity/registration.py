@@ -3,6 +3,7 @@
 import json
 import os
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -19,20 +20,26 @@ from . import runtime
 def delegate(command, raw):
     """Keep the user's exact native stdin/stdout and shell semantics in this PID.
 
-    Linux memfd is anonymous memory, not a token/history store or helper process.
+    Linux memfd or a Darwin unlinked temporary descriptor holds only this input.
     Exec leaves the native5s command deadline and process cleanup in force.
     """
     if not command:
         print("")
         return 0
-    fd = os.memfd_create("git-harness-status-input", os.MFD_CLOEXEC)
-    try:
-        with os.fdopen(os.dup(fd), "wb") as stream:
+    if sys.platform == "darwin":
+        with tempfile.TemporaryFile() as stream:
             stream.write(raw)
-        os.lseek(fd, 0, os.SEEK_SET)
-        os.dup2(fd, sys.stdin.fileno(), inheritable=True)
-    finally:
-        os.close(fd)
+            stream.seek(0)
+            os.dup2(stream.fileno(), sys.stdin.fileno(), inheritable=True)
+    else:
+        fd = os.memfd_create("git-harness-status-input", os.MFD_CLOEXEC)
+        try:
+            with os.fdopen(os.dup(fd), "wb") as stream:
+                stream.write(raw)
+            os.lseek(fd, 0, os.SEEK_SET)
+            os.dup2(fd, sys.stdin.fileno(), inheritable=True)
+        finally:
+            os.close(fd)
     os.execve("/bin/sh", ("sh", "-c", command), dict(os.environ))
 
 
