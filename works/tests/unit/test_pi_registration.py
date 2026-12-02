@@ -258,5 +258,159 @@ def test_helper_rejection_diagnostic_is_bounded_and_content_free(
     assert registration.main(["prepare"]) == 1
     captured = capsys.readouterr()
     assert captured.out == ""
-    assert captured.err == "git-harness Pi helper unverified: " + code + "\n"
+    lines = captured.err.splitlines()
+    assert lines[0] == "git-harness Pi helper unverified: " + code
+    prefix = "git-harness Pi helper diagnostic: "
+    assert lines[1].startswith(prefix)
+    values = tuple(map(int, lines[1].removeprefix(prefix).split(",")))
+    assert len(values) == 6 and values[:2] == (1, 9)
+    assert len(captured.err) < 180
     assert "secret-api-key" not in captured.err
+
+
+@pytest.mark.parametrize(
+    "error,kind",
+    [
+        (PermissionError("PRIVATE_PAYLOAD"), 1),
+        (FileNotFoundError("PRIVATE_PAYLOAD"), 2),
+        (ProcessLookupError("PRIVATE_PAYLOAD"), 3),
+        (TimeoutError("PRIVATE_PAYLOAD"), 4),
+        (psutil.AccessDenied(123, "PRIVATE_PAYLOAD"), 5),
+        (psutil.NoSuchProcess(123, "PRIVATE_PAYLOAD"), 6),
+        (psutil.Error("PRIVATE_PAYLOAD"), 7),
+        (GitHarnessError("private", "PRIVATE_PAYLOAD"), 8),
+        (ValueError("PRIVATE_PAYLOAD"), 9),
+        (TypeError("PRIVATE_PAYLOAD"), 10),
+        (KeyError("PRIVATE_PAYLOAD"), 11),
+        (OSError("PRIVATE_PAYLOAD"), 12),
+        (RuntimeError("PRIVATE_PAYLOAD"), 13),
+        (Exception("PRIVATE_PAYLOAD"), 0),
+    ],
+)
+def test_private_diagnostic_codes_are_closed_and_content_free(error, kind):
+    value = registration._error_diagnostic(error, ["prepare"])
+    assert value == (1, kind, 0, 0, 0, 0)
+    assert "PRIVATE_PAYLOAD" not in str(value) and "123" not in str(value)
+
+
+@pytest.mark.parametrize(
+    "arguments,operation",
+    [
+        (["prepare"], 1),
+        (["register"], 2),
+        (["finalize"], 3),
+        (["PRIVATE_PAYLOAD"], 0),
+        ([], 0),
+        ([1], 0),
+        ([[], []], 0),
+        (None, 0),
+    ],
+)
+def test_private_diagnostic_operation_never_echoes_unknown_arguments(arguments, operation):
+    assert registration._error_diagnostic(ValueError("PRIVATE_PAYLOAD"), arguments) == (
+        operation,
+        9,
+        0,
+        0,
+        0,
+        0,
+    )
+
+
+def test_private_diagnostic_uses_only_caught_frames_without_queries_reads_or_clocks(monkeypatch):
+    import builtins
+    import time
+
+    namespace = {}
+    exec(
+        compile(
+            "def inner(error):\n raise error\n",
+            "/PRIVATE_PAYLOAD/git_harness/harnesses/pi/native.py",
+            "exec",
+        ),
+        namespace,
+    )
+    exec(
+        compile(
+            "def outer(error):\n inner(error)\n",
+            "/PRIVATE_PAYLOAD/git_harness/harnesses/pi/registration.py",
+            "exec",
+        ),
+        namespace,
+    )
+    try:
+        namespace["outer"](PermissionError("PRIVATE_PAYLOAD"))
+    except PermissionError as error:
+
+        def forbidden(*args, **kwargs):
+            pytest.fail("diagnostic attempted I/O/query/clock")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(builtins, "open", forbidden)
+            patch.setattr(Path, "read_text", forbidden)
+            patch.setattr(registration.psutil, "Process", forbidden)
+            patch.setattr(time, "monotonic", forbidden)
+            result = registration._error_diagnostic(error, ["register"])
+    assert result == (2, 1, 2, 2, 1, 2)
+    assert "PRIVATE_PAYLOAD" not in str(result)
+
+
+def test_private_diagnostic_truncated_traceback_is_unknown_not_a_guessed_site():
+    namespace = {}
+    exec(
+        compile(
+            "def deep(n):\n if n: return deep(n-1)\n raise ValueError('PRIVATE_PAYLOAD')\n",
+            "/PRIVATE_PAYLOAD/git_harness/harnesses/pi/native.py",
+            "exec",
+        ),
+        namespace,
+    )
+    try:
+        namespace["deep"](40)
+    except ValueError as error:
+        result = registration._error_diagnostic(error, ["prepare"])
+    assert result == (1, 9, 0, 0, 0, 0)
+
+
+def test_failed_diagnostic_itself_preserves_original_private_refusal(monkeypatch, capsys):
+    def reject(*args):
+        raise ValueError("Pi native parent command differs")
+
+    def failed_metadata(*args):
+        raise RuntimeError("PRIVATE_PAYLOAD")
+
+    monkeypatch.setattr(registration, "read_pipe", lambda *args: {})
+    monkeypatch.setattr(registration, "handle", reject)
+    monkeypatch.setattr(registration, "_error_diagnostic", failed_metadata)
+    assert registration.main(["register"]) == 1
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert output.err == (
+        "git-harness Pi helper unverified: native_command\n"
+        "git-harness Pi helper diagnostic: 0,0,0,0,0,0\n"
+    )
+    assert "PRIVATE_PAYLOAD" not in output.err
+
+
+def test_optional_diagnostic_write_failure_keeps_original_refusal(monkeypatch):
+    writes = []
+
+    class Stream:
+        def write(self, value):
+            if value.startswith("git-harness Pi helper diagnostic:"):
+                raise OSError("PRIVATE_PAYLOAD")
+            writes.append(value)
+
+        def flush(self):
+            pass
+
+    def reject(*args):
+        raise ValueError("Pi native parent command differs")
+
+    monkeypatch.setattr(registration, "read_pipe", lambda *args: {})
+    monkeypatch.setattr(registration, "handle", reject)
+    with monkeypatch.context() as patch:
+        patch.setattr(registration.sys, "stderr", Stream())
+        result = registration.main(["prepare"])
+    assert result == 1
+    assert "".join(writes) == "git-harness Pi helper unverified: native_command\n"

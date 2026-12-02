@@ -1,0 +1,37 @@
+(node:3547) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ valid six fixed codes preserve base refusal, once, timer and prefix (1.794833ms)
+✔ legacy code/fallback unchanged "git-harness Pi helper unverified: native" (0.37375ms)
+✔ legacy code/fallback unchanged "git-harness Pi helper unverified: native" (0.129167ms)
+✔ legacy code/fallback unchanged "git-harness Pi helper unverified: native" (0.759042ms)
+✔ legacy code/fallback unchanged "git-harness Pi helper unverified: PRIVAT" (0.315125ms)
+✔ legacy code/fallback unchanged "PRIVATE_PAYLOAD /private/path\n" (0.118542ms)
+✔ legacy code/fallback unchanged "git-harness Pi helper unverified: native" (0.069375ms)
+✔ malformed/range fallback 1,14,2,1,1,1 (0.106583ms)
+✔ malformed/range fallback 1,1,12,1,1,1 (0.069542ms)
+✔ malformed/range fallback 1,1,2,1,12,1 (0.115916ms)
+✔ malformed/range fallback 4,1,2,1,1,1 (0.071208ms)
+✔ malformed/range fallback 1,1,2,-1,1,1 (0.054334ms)
+✔ malformed/range fallback 1,1,2,1000000,1,1 (0.039583ms)
+✔ malformed/range fallback 1,1,2,1,1 (0.0355ms)
+✔ malformed/range fallback 1,1,2,1,1,1,1 (0.046833ms)
+✔ malformed/range fallback PRIVATE_PAYLOAD (0.038084ms)
+✔ malformed warning data not echoed undefined (0.049083ms)
+✔ malformed warning data not echoed null (0.037667ms)
+✔ malformed warning data not echoed [object Object] (0.025416ms)
+✔ malformed warning data not echoed 1,2 (0.02275ms)
+✔ malformed warning data not echoed 1,2,3,4,5,PRIVATE_PAYLOAD (0.026417ms)
+✔ malformed warning data not echoed 1,2,3,4,5,NaN (0.027542ms)
+✔ malformed warning data not echoed 1,2,3,4,5,Infinity (0.0335ms)
+✔ malformed warning data not echoed 1,2,3,4,-1,0 (0.028666ms)
+✔ unknown zero codes do not invent source identity (0.075875ms)
+✔ successful stdout protocol/ordinary stderr unchanged (0.096833ms)
+✔ existing helper5000 expiry kill/refusal has no retry (0.100292ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.989209

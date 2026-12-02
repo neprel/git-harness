@@ -6,6 +6,7 @@ import selectors
 import socket
 import stat
 import sys
+from contextlib import suppress
 from dataclasses import asdict, replace
 
 import psutil
@@ -246,6 +247,68 @@ def read_pipe(budget, incoming=0, outgoing=1):
     return _load(bytes(pending[:-1]))
 
 
+def _error_diagnostic(error, arguments):
+    """Fixed private codes from the caught exception only; no I/O or payloads."""
+    operation = 0
+    if (
+        isinstance(arguments, (list, tuple))
+        and len(arguments) == 1
+        and isinstance(arguments[0], str)
+    ):
+        operation = {"prepare": 1, "register": 2, "finalize": 3}.get(arguments[0], 0)
+    kinds = (
+        PermissionError,
+        FileNotFoundError,
+        ProcessLookupError,
+        TimeoutError,
+        psutil.AccessDenied,
+        psutil.NoSuchProcess,
+        psutil.Error,
+        GitHarnessError,
+        ValueError,
+        TypeError,
+        KeyError,
+        OSError,
+        RuntimeError,
+    )
+    kind = next((index for index, cls in enumerate(kinds, 1) if isinstance(error, cls)), 0)
+    modules = (
+        "harnesses/pi/registration.py",
+        "harnesses/pi/native.py",
+        "harnesses/pi/read_context.py",
+        "harnesses/pi/activity.py",
+        "harnesses/pi/storage.py",
+        "harnesses/pi/protocol.py",
+        "harnesses/pi/history.py",
+        "activation.py",
+        "session.py",
+        "history.py",
+        "processes.py",
+    )
+    points = []
+    frame = error.__traceback__
+    for _ in range(32):
+        if frame is None:
+            break
+        filename = frame.tb_frame.f_code.co_filename.replace("\\", "/")
+        site = next(
+            (
+                index
+                for index, name in enumerate(modules, 1)
+                if filename.endswith("/git_harness/" + name)
+            ),
+            0,
+        )
+        if site and 0 < frame.tb_lineno <= 999999:
+            points.append((site, frame.tb_lineno))
+        frame = frame.tb_next
+    if frame is not None:
+        points = []  # Truncated traceback is unknown, never an invented innermost site.
+    site, line = points[-1] if points else (0, 0)
+    caller, caller_line = points[-2] if len(points) > 1 else (0, 0)
+    return operation, kind, site, line, caller, caller_line
+
+
 def main(arguments=None):
     from .. import HARNESSES
 
@@ -287,4 +350,14 @@ def main(arguments=None):
             "Pi native modules differ from the verified build": "native_build",
         }.get(str(error), "native_operation")
         print("git-harness Pi helper unverified: " + stage, file=sys.stderr)
+        try:
+            diagnostic = _error_diagnostic(error, args)
+        except Exception:
+            diagnostic = (0, 0, 0, 0, 0, 0)
+        with suppress(OSError):
+            print(
+                "git-harness Pi helper diagnostic: " + ",".join(map(str, diagnostic)),
+                file=sys.stderr,
+            )
+
         return 1

@@ -193,6 +193,29 @@ class View:
             facts["warn_" + code] = (
                 "startup did not verify Core registration [" + code + "]" in plain
             )
+        fields = (
+            "helper_operation",
+            "helper_kind",
+            "helper_site",
+            "helper_line",
+            "helper_caller",
+            "helper_caller_line",
+        )
+        facts.update(dict.fromkeys(fields))
+        matches = re.findall(
+            r"startup did not verify Core registration \[(?:native_context|native_mode|"
+            r"native_parent|native_command|native_route|native_resource|native_changed|"
+            r"native_build|native_operation|helper_failed|startup)\] "
+            r"\[d:([0-3]),([0-9]{1,2}),([0-9]{1,2}),([0-9]{1,6}),"
+            r"([0-9]{1,2}),([0-9]{1,6})\](?=\s|$)",
+            plain,
+        )
+        if matches:
+            values = tuple(map(int, matches[-1]))
+            if values[1] <= 13 and values[2] <= 11 and values[4] <= 11:
+                facts.update(
+                    (key, value or None) for key, value in zip(fields, values, strict=True)
+                )
 
     def wait(self, predicate, seconds=20):
         until = min(phase_end(), time.monotonic() + seconds)

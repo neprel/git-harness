@@ -2620,3 +2620,49 @@ exception/operation/knownsite metadata, fixedboundednon-sensitivecodes, same
 checks/outcome/exit/deadlines/no retry/noextraqueries/framework/rawoutput.
 No productedit/newrun included. Agy902/OC11878/oldPiFAIL retained/028WORK/
 PiCodexClaude+allfivecyclepending/016held/LICENSEfac6 preserved.
+
+
+### Pi helper generic failure: decisive private error classification
+
+Developer reports46963299687 exactf967/art15651325677 ZIPd105ebca oneFAIL58.69s,
+targetFalse/probe unqueried and generic rendered native-operation warning.
+Trust prompt/selection is not consent receipt; title/permission/budget cause
+unknown. Authorize minimum existing private-helper fixed operation/phase plus
+closed exceptiontype/site codes from already-caught error/traceback. No raw
+message/path/content/PID/credential, added query/read/clock/retry/framework.
+Preserve exact exit/refusal/stdout protocol/generic warning prefix/deadlines/
+guards and existing stderr/report scalar flow. Focused unknown/malformed/privacy/
+exception/outcome equivalence to original reviewer before next actual run.
+Report any actual public interface conflict before edit; no product behavior
+fix or cause inferred. TASK028 WORK/TASK016 held, old evidence preserved.
+
+
+### Pi existing-facts actual independent failed verdict — reviewer/1
+
+Verified46963299687 exactf967/head/event/jobs/art15651325677 ZIPd105ebca/report
+bytes/raw49182B SHAb46db52e/mode0600/1FAIL58.69/noouterexpiry. PrecapturetargetFalse/
+ownerprobeNone UNQUERIED; trustselectionTrue notNativeconsentreceipt/noexitobserved;
+only renderedwarn_native_operationTrue. Lastsample notneverpresent/atomicstate.
+Prepare/register/exception/site/title/permissioncause UNKNOWN; lateroraclesnot
+reached. Existinghelper anchoredsingleknowncode parser; approvedprivatefixed
+classification must preserve baseprefix/refusal/stdout/exit/unknownfallback and
+allqueries/budgets/privacy/noRetry. Exactpatchreview before actualscope. Evidence
+`probes/TASK-028/pi-existing-facts-actual-review.md` plusJSON/artifact. No Native/
+replay/run/productfix. Agy902/OC11878/oldproofs retained/028WORK/016held.
+Peer-dirty taskappend leftunstaged for nextownedmetadata commit.
+
+
+### Pi private caught-error classification source submission — developer/1
+
+Manager-approved existing helper diagnostics only: closed operation/kind/site/
+source-line/caller scalars from already-caught traceback, bounded32 frames;
+original first stderr/basecode/exit/stdout retained. Optional metadata failure
+cannot replace refusal. Existing extension parser/warning and controller private
+buffer carry validated fixed scalars; malformed/unknown fallback and precleanup
+snapshot preserved. No extra queries/reads/clocks/retry/budget/guard or public
+interface change. [Scope/repro/evidence](../../../../probes/TASK-028/pi-helper-classification.md).
+601PythonPASS7.65s/27actualJSsource-controlsPASS/Ruff4PASS/wholeAST+bytes reversal/
+privateuvbuild two resources PASS. No Native/run/push/dispatch or SDK/title/cause/
+fixPASS claim. Preserve reviewer70bc6c21 sameproof failed verdict. Originalreviewer
+exactsource before manager nextactual; TASK028WORK/PiCodexClaude+cyclepending/
+TASK016held/Agy902/OC11878/oldproofs/LICENSEfac6 retained.

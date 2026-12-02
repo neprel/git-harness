@@ -1,3 +1,18 @@
+# CURRENT TASK028 Pi private helper classification ready originalreview
+
+Managerapproved closed op/kind/site/line/caller from alreadycaught traceback
+max32; no rawmessage/path/PID/nativepayload. Exact firststderr/basecode/exit/stdout
+retained; optionalmetadata fallback+writeerror preserve refusal. ExistingTSparser
+accepts anchoredlegacyorvalidatedfixedline; samewarningprefix/5000timer/onetry/
+MAXFRAME/guards. ControllerONLYexistingprivateplain->sixboundedscalars0None,
+precleanup snapshot retained. 601PythonPASS7.65/27actualJSsourcecontrolsPASS/
+Ruff4/wholePythoncontrollerAST+extensionbytesreversal/privateuvbuild2resources
+match. probes/TASK028/pi-helper-classification.md+repro/logs. No Native/run/retry/
+push/dispatch/productfix/cause/titleSDKclaim. Exactsource originalreviewer before
+manageractual. Reviewer70bc6c21 taskappend preserved. PriorPiFAILtargetFalse/
+ownerprobeUNQUERIED/renderedgenericwarning actualcauseUNKNOWN/oldproofs retained/
+Agy902OC11878accepted/028WORK/PiCodexClaude+all5cyclepending/016held/LICENSEfac6.
+
 # CURRENT TASK028 Pi46963299687 FAIL targetabsent+genericnative_operation
 
 Exactf967/art15651325677 ZIPd105ebca verified1FAIL0errskip58.69s/no165expiry.

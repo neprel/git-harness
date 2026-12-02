@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "private_output": true,
+  "resources": [
+    {
+      "path": "src/git_harness/harnesses/pi/registration.py",
+      "sha256": "3072ab6dbca493458e7dfb6bdc07b62d5778c7749a32f3618cf476e3490600df",
+      "wheel_matches": true,
+      "sdist_matches": true
+    },
+    {
+      "path": "src/git_harness/harnesses/pi/extension.ts",
+      "sha256": "3669b3c52087533438cc6d4a23da9c34e9fee470f00bbb4bcb0a3a79760028b0",
+      "wheel_matches": true,
+      "sdist_matches": true
+    }
+  ],
+  "native_invocations": 0
+}

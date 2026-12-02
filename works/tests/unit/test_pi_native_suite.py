@@ -737,3 +737,37 @@ def test_state_observation_keeps_existing_exception_and_reload_read_rules(mode):
     facts = namespace["report"]["failure_observation"]
     assert facts["probe_available"] is None and facts["probe_idle"] is None
     assert "PRIVATE_PAYLOAD" not in json.dumps(facts)
+
+
+@pytest.mark.parametrize(
+    "suffix,expected",
+    [
+        ("1,5,2,73,1,218", (1, 5, 2, 73, 1, 218)),
+        ("0,0,0,0,0,0", (None,) * 6),
+        ("1,14,2,73,1,218", (None,) * 6),
+        ("1,5,12,73,1,218", (None,) * 6),
+        ("1,5,2,73,12,218", (None,) * 6),
+        ("1,5,2,-1,1,218", (None,) * 6),
+        ("PRIVATE_PAYLOAD", (None,) * 6),
+    ],
+)
+def test_pump_parses_only_bounded_fixed_helper_metadata(view_class, suffix, expected):
+    message = "startup did not verify Core registration [native_operation] [d:" + suffix + "]"
+    fixture = f"print({message!r},flush=True);assert input()=='/quit'"
+    view = view_class["View"]("fake", [sys.executable, "-I", "-c", fixture])
+    try:
+        view.wait(lambda: b"startup did not" in view.output, seconds=3)
+        facts = view_class["report"]["failure_observation"]
+        keys = (
+            "helper_operation",
+            "helper_kind",
+            "helper_site",
+            "helper_line",
+            "helper_caller",
+            "helper_caller_line",
+        )
+        assert tuple(facts[key] for key in keys) == expected
+        assert facts["warn_native_operation"] is True
+        assert "PRIVATE_PAYLOAD" not in json.dumps(facts)
+    finally:
+        view.close()

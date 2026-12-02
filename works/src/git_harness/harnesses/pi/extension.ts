@@ -47,6 +47,14 @@ const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.st
 const canonicalFile = (value: string) => join(realpathSync(dirname(value)), resolve(value).split("/").at(-1)!)
 const warn = (reason: string) => console.error("git-harness Pi: " + reason)
 
+function helperDiagnostic(value: unknown): number[] | undefined {
+  if (!Array.isArray(value) || value.length !== 6 || !value.every(Number.isInteger) ||
+      value.some(item => item < 0)) return
+  if (value[0] > 3 || value[1] > 13 || value[2] > 11 || value[3] > 999999 ||
+      value[4] > 11 || value[5] > 999999) return
+  return value
+}
+
 function invoke(mode: "prepare" | "register" | "finalize", value: any, cwd: string): Promise<any> {
   return new Promise((accept, reject) => {
     const child = spawn(helper[0], [...helper.slice(1), mode], { cwd, env: { ...process.env }, stdio: ["pipe", "pipe", "pipe"] })
@@ -62,8 +70,13 @@ function invoke(mode: "prepare" | "register" | "finalize", value: any, cwd: stri
     child.on("close", code => {
       clearTimeout(timer)
       if (code !== 0 || output.length > MAX_FRAME || errors.length > MAX_FRAME) {
-        const failure = /^git-harness Pi helper unverified: ([a-z_]+)\r?\n$/.exec(errors.toString("utf8"))
-        return reject(Error(failure && failureCodes.has(failure[1]) ? failure[1] : "helper_failed"))
+        const failure = /^git-harness Pi helper unverified: ([a-z_]+)\r?\n(?:git-harness Pi helper diagnostic: ([0-3]),([0-9]{1,2}),([0-9]{1,2}),([0-9]{1,6}),([0-9]{1,2}),([0-9]{1,6})\r?\n)?$/.exec(errors.toString("utf8"))
+        const diagnostic = failure?.[2] === undefined ? undefined : helperDiagnostic(failure.slice(2).map(Number))
+        if (!failure || !failureCodes.has(failure[1]) || (failure[2] !== undefined && !diagnostic))
+          return reject(Error("helper_failed"))
+        const refused = Error(failure[1])
+        if (diagnostic) Object.assign(refused, { diagnostic })
+        return reject(refused)
       }
       try { accept(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(output))) }
       catch { reject(Error("invalid installed Core helper response")) }
@@ -186,7 +199,8 @@ export default function (pi: ExtensionAPI) {
       scope.owner = scope.receipt.owner
     } catch (error) {
       const code = error instanceof Error && failureCodes.has(error.message) ? error.message : "startup"
-      warn("startup did not verify Core registration [" + code + "]"); await close(scope)
+      const diagnostic = error instanceof Error ? helperDiagnostic((error as Error & { diagnostic?: unknown }).diagnostic) : undefined
+      warn("startup did not verify Core registration [" + code + "]" + (diagnostic ? " [d:" + diagnostic.join(",") + "]" : "")); await close(scope)
     }
   })
   pi.on("session_shutdown", async event => {
