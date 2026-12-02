@@ -1,0 +1,227 @@
+{
+  "head_sha": "6ed48401ec104630ad0cd21ab1a1675eebc9796d",
+  "tree": "783676753db56aa3fae54ab2f3a63c50c2c7a7ea",
+  "pr_checkout": "6ee0a7606c535341b9835fecb763d2cab7bd52b8",
+  "head_pr_full_tree_equal": true,
+  "ci_run": 46817825660,
+  "pr_run": 46817825671,
+  "job_summary": {
+    "ci": {
+      "conclusion": "success",
+      "portable_passed": 6,
+      "foundation_passed": 4
+    },
+    "pr": {
+      "conclusion": "success",
+      "portable_passed": 6,
+      "foundation_passed": 4
+    }
+  },
+  "artifact_digests": [
+    {
+      "run_kind": "ci",
+      "id": 15575355264,
+      "name": "portable-macos-latest-3.11-1",
+      "sha256": "f94409299679efc32efee78d6632db7552b5cdd867906481e7c3b408ec21be47",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.07853403141361,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "ci",
+      "id": 15575335051,
+      "name": "native-acceptance-all-1",
+      "sha256": "7886cb74e286d27d5f8d6e27636572558473c9b57991d1fddde5c02cf4db31ac",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "native",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "run_kind": "ci",
+      "id": 15575325090,
+      "name": "portable-macos-latest-3.12-1",
+      "sha256": "e9836e67aa3bed984f1b789e2094003295398bb3be1e84aea192278406a58d10",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.09723261032161,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "ci",
+      "id": 15574691090,
+      "name": "portable-ubuntu-latest-3.13-1",
+      "sha256": "7b47103be0942a9ebfcd4310c6ac230276fa0ecf6973f96a144b28269ad1f6fe",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.22812266267763,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "ci",
+      "id": 15574312365,
+      "name": "portable-ubuntu-latest-3.12-1",
+      "sha256": "72138f1eea2389bb6e2a47954bb06e2cbb9fdaf3d22139217c124b66d671cc66",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.22812266267763,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "ci",
+      "id": 15574267777,
+      "name": "portable-macos-latest-3.13-1",
+      "sha256": "8c6783dd756a6302805403b72cde38b559c7474b0cc544ea8073fa4db577fc0c",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.09723261032161,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "ci",
+      "id": 15573474590,
+      "name": "portable-ubuntu-latest-3.11-1",
+      "sha256": "5ed52eff111267bed8afa82fad6f3cd1d4b2e326f91198d44509dd7cc4915a4c",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.22812266267763,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "pr",
+      "id": 15575005217,
+      "name": "portable-macos-latest-3.12-1",
+      "sha256": "58a73e1a87d7fa7bb629c828b25c4ead2c1f47222c058bc9bcf509a85c33f686",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.07853403141361,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "pr",
+      "id": 15574905350,
+      "name": "portable-macos-latest-3.11-1",
+      "sha256": "354e01f62f6b69e63c16bbb66b3c57c3fd255bc0e374c8f872f92a305e17fa54",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.09723261032161,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "pr",
+      "id": 15574820024,
+      "name": "portable-ubuntu-latest-3.11-1",
+      "sha256": "eaaeef76010157e148cc5999ac4aaa8acf30a1372773ffb3b3ee134e53472789",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.22812266267763,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "pr",
+      "id": 15574232789,
+      "name": "portable-ubuntu-latest-3.13-1",
+      "sha256": "f091e4d1aab8704324f2f7b698d1bd6bc6608fda18e868461b9acd86af9d17bc",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.22812266267763,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "pr",
+      "id": 15574029260,
+      "name": "portable-macos-latest-3.13-1",
+      "sha256": "addf53d39453f0a607604cf933587dd6e89260e10e2d11ec1f6b47b93e2880a5",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.09723261032161,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    },
+    {
+      "run_kind": "pr",
+      "id": 15573564535,
+      "name": "portable-ubuntu-latest-3.12-1",
+      "sha256": "56399bf802c3a070afdedb2822375a521288eca10d8dd57c48602e897ce7784d",
+      "digest_verified": true,
+      "reports": [
+        {
+          "kind": "portable",
+          "tests": 3454,
+          "branch_coverage": 85.22812266267763,
+          "report_commit": "6ee0a7606c535341b9835fecb763d2cab7bd52b8"
+        }
+      ]
+    }
+  ],
+  "portable_reports_verified": 12,
+  "portable_tests_each": 3454,
+  "native_tests": 11,
+  "native_failures_errors_skips": 0,
+  "manual_run": 46819046190,
+  "manual_status_at_review": "in_progress",
+  "manual_conclusion_at_review": "",
+  "release_build_not_yet_assessed": true,
+  "reviewer_native_push_dispatch_actions": 0
+}
