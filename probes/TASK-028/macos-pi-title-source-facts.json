@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "node_process_object": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.19.0/src/node_process_object.cc",
+      "bytes": 9139,
+      "sha256": "bdb3380880f96edf2be856630f25fe4d5f8e877fd8ff75550883eb4a6d9e9ccc"
+    },
+    "uv_process_title": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.19.0/deps/uv/src/unix/proctitle.c",
+      "bytes": 4060,
+      "sha256": "16ff3c208dcce3798dc80bf596828a93f6ac42b1732e1ba75c331dfa3e90fffe"
+    },
+    "uv_build": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.19.0/deps/uv/uv.gyp",
+      "bytes": 10943,
+      "sha256": "5dc464a84a8fb3dc3798325869db22ab3cd0d8815bb463580d182323929a7dec"
+    },
+    "uv_darwin_title": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.19.0/deps/uv/src/unix/darwin-proctitle.c",
+      "bytes": 6760,
+      "sha256": "f68470f2a5ee9361d49083f0ec4c42e2a01a082907f9be983f31ab405e77b49d"
+    },
+    "psutil_osx_process": {
+      "url": "https://raw.githubusercontent.com/giampaolo/psutil/release-7.2.2/psutil/arch/osx/proc.c",
+      "bytes": 30618,
+      "sha256": "21dd232286a58b936233da034e00f507be2b67f7f6361d781bf5b97ca20639f9"
+    }
+  },
+  "source_copies_in_git": 0,
+  "native_invocations": 0
+}

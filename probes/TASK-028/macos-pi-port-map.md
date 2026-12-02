@@ -44,3 +44,24 @@ product changes. This is not native support or acceptance evidence.
 
 Next implementation must retain existing Linux branches and all functional
 assertions. No OS guards/pins/capsule/workflow changes were made by this map.
+
+## Pinned source clarification: process.title
+
+Source-only evidence, no Node/Pi execution or source copies in Git. URLs/byte
+hashes are retained in `macos-pi-title-source-facts.json`.
+
+Node22.19.0 [process setter](https://github.com/nodejs/node/blob/v22.19.0/src/node_process_object.cc)
+calls uv_set_process_title. Its pinned [build selection](https://github.com/nodejs/node/blob/v22.19.0/deps/uv/uv.gyp)
+includes generic Unix proctitle.c on Mac as well as Linux. That
+[generic implementation](https://github.com/nodejs/node/blob/v22.19.0/deps/uv/src/unix/proctitle.c)
+retains the original argv memory range, copies title there and clears its
+remainder before the platform title hook. The separate
+[Darwin hook](https://github.com/nodejs/node/blob/v22.19.0/deps/uv/src/unix/darwin-proctitle.c)
+also updates application display information.
+
+Pinned psutil7.2.2 [Mac cmdline parser](https://github.com/giampaolo/psutil/blob/release-7.2.2/psutil/arch/osx/proc.c)
+reads procargs and decodes argc-counted NUL-delimited argument slots. This supports
+the hypothesis that existing Pi verification, which filters empty argv entries
+before checking the exact single pi title, can remain usable on Mac. It is not
+an actual observation of hosted Pi/Node cmdline; do not weaken or replace argv
+checks based on this source evidence. Actual native confirmation remains open.

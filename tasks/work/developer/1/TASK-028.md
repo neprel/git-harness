@@ -549,3 +549,9 @@ Checkpoint is separate: seed-primary/controller775, registration_present=false,
 probe_observed=false; Main1/Aux1. history_read_error0 means no caught conflict,
 not proof a read occurred. Both cases failed; no acceptance/source repair/retry
 is inferred. Existing source/guards/bounds remain; TASK028work/016held.
+
+Independent Pi static follow-up: pinned Node22.19.0 Mac build uses the generic
+argv-overwriting process.title path; psutil7.2.2 parses argc-counted procargs.
+Existing exact pi-title/empty-argument filtering is source-supported, not verified
+on actual Mac Pi. Links/limitations in macos-pi-port-map.md; upstream byte hashes
+in macos-pi-title-source-facts.json. No upstream source copies or clients executed.
