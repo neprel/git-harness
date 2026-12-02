@@ -1,3 +1,13 @@
+# CURRENT recovery: push910f COMPLETED, monitor existing CI, NO repeat
+
+Remote910fbc9e4d5ced02d1ce07af7ff58ff5f56b3e28 confirmed afterserverrestart.
+CI46798808742 +ReleasePR46798808734 alreadyrunning/samehead, startJSON under
+probes/TASK-018/hosted-910f. No manualdispatch for910f yet. WAITCIgreen before
+manualRelease; no repeatpush/dispatch/cancel/localNative/Agy/cycle/newworkflow.
+Original5ced reviewed874source/current3436/85.097/prior29distchecks unchanged.
+EFDF9/2CI+10/1manualFAILs remain, no cause/fix claim. RootLICENSEfac6 preserved.
+Metadata commits after910f stayLOCAL duringgates.018OPEN/016waits.
+
 # CURRENT reviewed874 diagnostic source readyONEcanonicalpush+genuineCI
 
 Original5ced6800 SOURCEonlyPASS87403575/114independent/full3436 evidence/85.097/

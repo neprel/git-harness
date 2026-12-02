@@ -1536,3 +1536,12 @@ authorizes ONEordinarycanonicalpush+genuineCI/full11-sixcontainers-onecycle,
 notnewdiagnosticworkflow/localpositive replay. Proceedexactreviewedupdatedsource;
 WAITCIgreen beforeanysecondmanualRelease. No tag/upload/account/unchangedretry;
 oldEFDFfailures andunknowncause remain,018OPEN.
+
+### Recovery verifies completed canonical push / current CI — developer/1
+
+Server restart interrupted monitoring, not push: remote exact910fbc9e4d5ced02d1ce
+07af7ff58ff5f56b3e28 confirmed. [CI46798808742](https://github.com/neprel/git-harness/actions/runs/46798808742)
+and [ReleasePR46798808734](https://github.com/neprel/git-harness/actions/runs/46798808734)
+already running, samehead. No push/dispatch repeated. [Start snapshot](../../../../probes/TASK-018/hosted-910f/runs-start.json).
+WAITCIgreen beforemanualRelease, no localNative/replay/newworkflow. RootLICENSE
+SHA unchangedfac6. AllpreviousEFDFfailures preserved/018OPEN.
