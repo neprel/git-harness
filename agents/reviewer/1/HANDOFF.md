@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actualattached d6/1bb ONEFAIL0errors-skips independentlyqualified.
+Selection/reports/exits/private-reportexport-rm0/absence+emptyinventory verified.
+Onboard604 followsrequired ownattachedPIDcheck byexactsourcepath; actualclientPID
+notexported inpublicfailurefacts. Private737B SHA/0600 matchespriorfinalscreen/
+Continue2; Enterattemptflag notNativechoice/empty/Core0 proof. Attachmentalone
+insufficient/notdetachedmodeorNativehandlercause. attached-source/task+review-
+attached-actual.json recorded. Managerfinitenextscope/noautomaticNative retry/
+keydelayconfigTTYproductfix. TENpositives/Agy/cycle preserved/alloldFAILskept.
+ReviewerNative/model0/whole018+finalhostedOPEN;016waits/preserveowner-peerfiles.
+
 CURRENT TASK018 attached ordinaryd6f5c7ff/image1bbd93ee qualifiedSOURCE/IMAGE PASS.
 173controls10.64s/Ruff299/workflowlint and actualPython attachedPID/normalclient0/
 forcedcleanup/processabsence/FD/tempdirrelease/budget pass, NOTNativeCore0/consent.

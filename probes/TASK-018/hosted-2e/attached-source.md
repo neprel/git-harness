@@ -117,3 +117,30 @@ check, but sameknownMCPmenu/defaultEnterattempt/timeout, private737B unchanged.
 Attachment notsufficient; no Nativecause inferred. No newNative/retry/keys/config/
 TTY/runtime correction, allTENpositives excluded. Findings/privatehash retained;
 original actualassessment requested andmanager next finiteconsent scope needed.
+
+
+## Independent actual attached d6/1bb evidence assessment — reviewer/1
+
+Qualified result remains ONE ordinary FAIL,0 errors/skips. Exact node/image,
+aggregate/per-client reports, driver/inner exits1, private/report exports0,
+removal0 and recorded absence agree. Independent image-filtered inventory is
+empty. Duplicate failure facts are identical, not separate runs.
+[Verified facts/private hash](review-attached-actual.json).
+
+Exactd6 source requires attach_client to verify its PID in list-clients before
+onboard. Failure at onboard604 therefore follows that check; no attachment-check
+failure is reported. The public failure facts do not export the actual attached
+PID, so this is a source-path inference rather than a separately inspected PID
+record. The737-byte private screen matches its hash/0600 mode and is byte-identical
+to the previous final screen; exact recognizer still selects Continue without.
+optional_mcp_declined=true remains an Enter-attempt flag, not Native choice proof.
+Actual empty readiness, Native/helper/Core exit0 and ordinary acceptance remain
+unproved. Attachment with accepted client TERM was insufficient to resolve this
+case; it does not establish a detached-mode or Native input-handler cause.
+
+No further Native execution, key resend, arbitrary delay/config/TTY or product
+fix follows from this evidence assessment. Manager coordinates the next finite
+ordinary-consent scope. All TEN positives/Antigravity/global cycle remain excluded;
+prior failed runs and reverted control experiment stay preserved. Reviewer
+Native/model executions:0; final hosted/default-Mac/manual build-only and whole
+TASK018 remain open, TASK016 waits.

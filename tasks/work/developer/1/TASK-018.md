@@ -1212,3 +1212,15 @@ verification; sameMCPmenu/defaultEnterattempt/onboard604timeout remains. No
 actualempty/Native0/causalclaim, TENpositives excluded/no retry/workaround.
 Originalactualassessment requested; manager next finiteconsent scope needed.
 018 remainsOPEN/finalhosted/defaultMac/manualbuildonly pending/016waits.
+
+
+### Independent actual attached ordinary result — reviewer/1
+
+Qualifiedd6/1bb ONE ordinary FAIL/0 errors-skips; selection/reports/exits,
+private/report exports/removal/absence and empty image inventory verified.
+[Assessment/hash facts](../../../../probes/TASK-018/hosted-2e/attached-source.md).
+Onboard604 follows required attachment PID check by source path; actual client
+PID not exported in public failure facts. Private737B exact same Continue menu;
+Enter-attempt flag is not Native choice. Attachment insufficient/no cause/empty/
+Native-Core0 proof. Manager finite next scope, no automatic retry/workaround.
+TEN positives/Agy/cycle preserved. Reviewer Native0/whole018 remains open.

@@ -1,0 +1,19 @@
+{
+  "source_revision": "d6f5c7ff",
+  "image": "sha256:1bbd93ee10124a9dd46030923d98ea9e445bed21d64e9b615bf6d069ce0c5d4c",
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "unique_failure_facts": 1,
+  "export_cleanup_absence_and_empty_inventory_verified": true,
+  "attachment_verified_by_preceding_required_source_path": true,
+  "actual_attached_pid_not_in_public_failure_facts": true,
+  "private_screen_bytes": 737,
+  "private_screen_sha256": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef",
+  "private_mode": "0600",
+  "exact_final_selected_option": 2,
+  "consent_flag_means_attempt_only": true,
+  "cause_and_native_exit_unproved": true,
+  "reviewer_native_executions": 0
+}
