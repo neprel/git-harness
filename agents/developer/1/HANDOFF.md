@@ -1,3 +1,14 @@
+# CURRENTc832 source-controls accepted41b; ONEcanonicalpush NEXT
+
+Privateunitnormalregister default15/86otherfunctions+shortdeadlineguards unchanged;
+213independent/3450full85.097 verified41b9ddf0. Native/runtime/workflow/package
+unchanged4be5/9f620/prior29checks. ManagerONEordinarycanonicalpush/currentCI after
+exactreview/fullchecks; noextraackgate. Remote4be5 BEFOREpush; recordexactnewhead/
+runIDs, don'trepeat onuncertainty—inspectremote/existingruns. WAITcurrentCIgreen
+beforeONEmanualbuildonly. No localNative/image replay/selector/unchangedretry/tag/
+upload/account action. 4be5 mainCI SUCCESS/NativeALL11PASS, separatePRsetupERROR
+retained/detailedcauseUNKNOWN.018OPEN/016waits/rootLICENSEfac6/ownerAGENTS/peers.
+
 # CURRENTc832 ordinarysetup TESTbudget/fullcurrentPASS; source reviewpending
 
 Onlytest_activation.py helpernormalregister usesexistingpublicdefault15s;

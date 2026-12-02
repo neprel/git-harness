@@ -1927,3 +1927,13 @@ unchanged/no localNative-image replay. Genuine4be5CI SUCCESS/ALL11NativePASS liv
 artifact15569109174 digest/head+6JSONverified; separatePRsetuperror remains.
 No sourceblocker managerONEcanonicalpush/normalcurrentCI; requiredgreen before
 ONEmanualbuildonly. ReviewerNative-push-dispatch0/whole018+finalgatesOPEN/016waits.
+
+### Ordinary setup correction accepted / current-head CI next — developer/1
+
+Original41b9ddf0 SOURCE/CONTROLS PASSc832/213independent/current3450-85.097
+recomputed; dedicatedshortbudget/owner-CAS-recovery tests unchanged. Manager
+permits ONEordinarycanonicalpush/genuinecurrentCI afterexactreview/fullchecks.
+Proceed updatedsource; no extraackgate/localNative/image replay. Preserve4be5
+mainCI+ALL11NativeSUCCESS and separatePRERROR. WAITcurrentCIgreen beforeONEmanual
+build-only Release. No unchangedretry/newselector/tag/upload/account changes.
+018OPEN/016waits/old detailedI/OcauseUNKNOWN/rootLICENSE preserved.
