@@ -568,8 +568,9 @@ def test_report_cli_enforces_actual_branch_floor_at_boundary(
     assert report["tests"] == 1 and report["failures"] == report["errors"] == report["skipped"] == 0
 
 
+@pytest.mark.parametrize("failure_bytes", [None, 16384, 16385])
 def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_removed(
-    monkeypatch, tmp_path
+    monkeypatch, tmp_path, failure_bytes
 ):
     from types import SimpleNamespace
 
@@ -598,6 +599,11 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
                 "controller": {"error_type": "AssertionError", "error_line": 386},
             },
         )
+        if failure_bytes is not None:
+            path = output.parent / "native-failure.json"
+            content = path.read_text()
+            assert len(content.encode()) < failure_bytes
+            path.write_text(content + " " * (failure_bytes - len(content.encode())))
         (output.parent / "native-observation.json").write_text(
             json.dumps(
                 {"primary_native_canonical_events": 7, "displayed_trigger_events_not_persisted": 3}
@@ -622,6 +628,25 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
         )
     )
     output = tmp_path / "report.json"
+    if failure_bytes is not None and failure_bytes > native_isolation.FAILURE_REPORT_LIMIT:
+        assert (
+            run_native.main(
+                [
+                    "--inside",
+                    "--client",
+                    "codex",
+                    "--manifest",
+                    str(manifest),
+                    "--suite",
+                    "acceptance",
+                    "--report",
+                    str(output),
+                ]
+            )
+            == 4
+        )
+        assert not output.exists() and not roots[0].exists()
+        return
     assert (
         run_native.main(
             [

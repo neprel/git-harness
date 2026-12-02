@@ -237,7 +237,7 @@ def test_native_parent_loss_still_delegates_original_status_command(source, monk
 
     raw = json.dumps(source.payload).encode()
     monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
-    monkeypatch.setattr(runtime, "observe", disappeared)
+    monkeypatch.setattr(runtime, "_observe", disappeared)
     seen = []
     monkeypatch.setattr(
         registration, "delegate", lambda command, data: seen.append((command, data))
@@ -292,7 +292,7 @@ def test_status_reports_actual_expired_budget_and_preserves_delegate(source, mon
     raw = json.dumps(source.payload).encode()
     monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
     monkeypatch.setattr(registration, "Budget", lambda timeout: Budget(0))
-    monkeypatch.setattr(runtime, "observe", lambda *a: pytest.fail("expired callback"))
+    monkeypatch.setattr(runtime, "_observe", lambda *a: pytest.fail("expired callback"))
     seen = []
     monkeypatch.setattr(
         registration, "delegate", lambda command, data: seen.append((command, data))
@@ -402,7 +402,7 @@ def test_inner_observe_budget_caller_and_phases_preserve_status_delegation(
     registration.main(["--delegate", "original"])
     assert seen == [("original", raw)]
     facts = json.loads(capsys.readouterr().err.split("is unverified: ", 1)[1])
-    assert facts["site"][0] == "remaining" and facts["caller"][0] == "observe"
+    assert facts["site"][0] == "remaining" and facts["caller"][0] == "_observe"
     assert facts["observe"]["phase"] == 3 and facts["observe"]["lock_entered"] is False
 
 
@@ -967,7 +967,7 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
         assert payload == source.payload
         remaining.append(timeout)
         clock[0] += elapsed
-        return SimpleNamespace(session=session)
+        return SimpleNamespace(session=session), None
 
     def register(target, observed, adapter, timeout, **kwargs):
         assert observed is session
@@ -980,11 +980,11 @@ def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
         remaining.append(timeout)
         clock[0] += 0.1
 
-    def after_status(observed, timeout):
+    def after_status(observed, timeout, *, origin=None):
         assert observed is session
         remaining.append(timeout)
 
-    monkeypatch.setattr(runtime, "observe", observe)
+    monkeypatch.setattr(runtime, "_observe", observe)
     monkeypatch.setattr(registration, "register", register)
     monkeypatch.setattr(checkpoint, "capture", capture)
     monkeypatch.setattr(checkpoint, "after_status", after_status)
@@ -1016,9 +1016,9 @@ def test_status_expiry_after_parent_work_still_refuses_and_delegates(source, mon
 
     def observe(payload, timeout):
         clock[0] += 3.1
-        return SimpleNamespace(session=session)
+        return SimpleNamespace(session=session), None
 
-    monkeypatch.setattr(runtime, "observe", observe)
+    monkeypatch.setattr(runtime, "_observe", observe)
     monkeypatch.setattr(
         registration, "register", lambda *a, **k: pytest.fail("expired registration")
     )

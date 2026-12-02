@@ -66,7 +66,7 @@ def main(arguments=None):
         payload = json.loads(raw)
         budget = Budget(min(duration(DEFAULTS.timeout), 3.0))
         stage = "observe"
-        result = runtime.observe(payload, budget.remaining())
+        result, origin = runtime._observe(payload, budget.remaining())
         if result is not None:
             from .. import HARNESSES
             from .adapter import Adapter
@@ -90,7 +90,7 @@ def main(arguments=None):
             stage = "capture"
             capture(result.session, data, budget.remaining())
             stage = "after_status"
-            report_checkpoint(after_status(result.session, budget.remaining()))
+            report_checkpoint(after_status(result.session, budget.remaining(), origin=origin))
         print(
             "git-harness: Antigravity status callback: "
             + json.dumps({"pid": os.getpid(), "stage": stage, "result": "complete"}),

@@ -1149,3 +1149,20 @@ def test_native_hook_publishes_only_mandatory_verified_event_without_enrichment(
     actor = controller.Actor.__new__(controller.Actor)
     actor.root, actor.sid, actor.view = root, sid, SimpleNamespace(pid=77)
     assert len(actor.stops()) == int(change == "valid")
+
+
+def test_private_observe_extraction_preserves_existing_diagnostic_source_codes():
+    from tests.native.antigravity.controller import callback_failure_facts
+
+    facts = callback_failure_facts(
+        [
+            {
+                "error": "GitHarnessError",
+                "stage": "observe",
+                "site": ["_observe", 125],
+                "caller": ["_observe", 130],
+            }
+        ]
+    )
+    assert facts["callback_site"] == 1 and facts["callback_caller"] == 2
+    assert facts["callback_site_line"] == 125 and facts["caller_line"] == 130

@@ -1,0 +1,10 @@
+{
+  "works/src/git_harness/harnesses/antigravity/runtime.py_whole_ast_after_exact_reversal": true,
+  "works/src/git_harness/harnesses/antigravity/registration.py_whole_ast_after_exact_reversal": true,
+  "works/src/git_harness/harnesses/antigravity/checkpoint.py_whole_ast_after_exact_reversal": true,
+  "works/tests/native/antigravity/controller.py_whole_ast_after_exact_reversal": true,
+  "works/tests/support/native_isolation.py_whole_ast_after_exact_reversal": true,
+  "works/scripts/run_native.py_whole_ast_after_exact_reversal": true,
+  "public_adapter_base_current_pin_transport_hooks_protocol_fixtures_timing_workflow_unchanged": true,
+  "native_invocations": 0
+}

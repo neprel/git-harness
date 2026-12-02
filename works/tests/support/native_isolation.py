@@ -11,6 +11,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FAILURE_REPORT_LIMIT = 16 * 1024
+
 
 class IsolationUnavailable(RuntimeError):
     pass
@@ -104,7 +106,7 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         if isinstance(provider.get(key), int):
             facts["observation"]["provider_" + key + "_after_cleanup"] = provider[key]
     encoded = json.dumps(facts, separators=(",", ":"))
-    assert len(encoded.encode()) <= 2048
+    assert len(encoded.encode()) + 1 <= FAILURE_REPORT_LIMIT
     (output.parent / "native-failure.json").write_text(encoded + "\n")
     return facts
 

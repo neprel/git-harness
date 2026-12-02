@@ -13,7 +13,7 @@ import os
 import stat
 import time
 import uuid
-from dataclasses import asdict, replace
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 import psutil
@@ -108,7 +108,48 @@ def parent(payload):
     return process, cwd, home, environment
 
 
+@dataclass(frozen=True)
+class _CallbackOrigin:
+    process: ProcessIdentity
+    callback: ProcessIdentity
+    cwd: Path
+    home: Path
+    target: Path
+
+
+def _parent_from_origin(origin):
+    """Recheck this invocation's live origin; current() still hashes before sync."""
+    if not isinstance(origin, _CallbackOrigin):
+        raise HistoryConflict("Antigravity callback origin is unverified")
+    ancestor = _process(os.getppid())
+    for _ in range(8):
+        if ancestor.pid == origin.process.pid:
+            break
+        ancestor = ancestor.parent()
+        if ancestor is None:
+            raise HistoryConflict("Antigravity callback ancestor changed")
+    else:
+        raise HistoryConflict("Antigravity callback ancestor is unverified")
+    process = _process(origin.process.pid)
+    if (
+        ProcessIdentity(process.pid, process.create_time()) != origin.process
+        or process.uids().real != os.geteuid()
+        or Path(process.cwd()).resolve(strict=True) != origin.cwd
+        or Path(process.exe()).resolve(strict=True).stat().st_size != native.BINARY_SIZE
+    ):
+        raise HistoryConflict("Antigravity callback native origin changed")
+    environment = process.environ()
+    home = Path(environment["HOME"])
+    if not home.is_absolute() or home.resolve(strict=True) != origin.home:
+        raise HistoryConflict("Antigravity callback native HOME changed")
+    return process, origin.cwd, origin.home, environment
+
+
 def observe(payload, timeout=1.0):
+    return _observe(payload, timeout)[0]
+
+
+def _observe(payload, timeout=1.0):
     """Called by native statusLine only. Publish no identity for an unstarted UI."""
     budget = Budget(timeout)
     phases = {"parent_ms": None, "prepare_ms": None, "lock_ms": None, "lock_entered": False}
@@ -141,7 +182,7 @@ def observe(payload, timeout=1.0):
             phases["lock_entered"] = True
             previous = _json(path) if path.exists() else None
             if previous and tuple(previous["callback"]) >= stamp:
-                return None  # Delayed/duplicate observation cannot revive an older view.
+                return None, None  # Delayed/duplicate observation cannot revive an older view.
             generation = (
                 previous["generation"]
                 if previous and previous["native_id"] == sid
@@ -172,7 +213,7 @@ def observe(payload, timeout=1.0):
         phases["lock_ms"] = int((now - phase_started) * 1000)
         phase, phase_started = 4, now
         if not sid:
-            return None
+            return None, None
         context = {
             "version": 1,
             "native_id": sid,
@@ -201,8 +242,11 @@ def observe(payload, timeout=1.0):
                 session, environment, min(0.1, budget.remaining() / 4)
             )
             session = replace(session, endpoints=endpoints)
-        return DiscoverResult(
-            session, ("native statusLine ID", "pinned original parent", "captured profile")
+        return (
+            DiscoverResult(
+                session, ("native statusLine ID", "pinned original parent", "captured profile")
+            ),
+            _CallbackOrigin(identity, ProcessIdentity(stamp[1], stamp[0]), cwd, home, target.path),
         )
     except Exception as error:
         # Only fixed timings of work already performed; never replace the error.

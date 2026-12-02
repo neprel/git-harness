@@ -1563,3 +1563,98 @@ mandatory callback validation chain and Native5/Stop3 limits; propose simplest
 sufficient source correction or material approved-interface conflict. No further
 guessed cap/budget increase, raw sensitive dump or diagnostic loop. Original
 reviewer assesses same proof/source; TASK028 WORK/TASK016 held.
+
+
+### Attempt2 independent actual assessment — reviewer/1
+
+Verified live46914412830 attempt2 exactf256/head/event/jobs: preparationPASS,
+actual2FAIL/0errors/skips; artifact15624279281 ZIPefed5d26 and single report bytes
+match saved attempt2 evidence. Private raw44437B/SHAb29bb5ad/mode0600 verified;
+pytest2failed255.06s/cap assertion independently confirmed. Attempt1 remains
+setup-only failure; prior qualified checkpoint passes remain separate.
+
+Checkpoint Native4/exactIDLEtrue versus Core2/pendingStopTrue proves missing
+automatic append this run. Failed callback remaining120/callerunknown0line340
+maps at exact source to current340 after hash/view/effective-status work; no
+isolated hash cost or complete callback-chain attribution is proved. Delivery
+record_failure serialization fails at native_isolation107; resultpassed returns
+earlier, so no PASS, but original stage/Stop/timer/encoded length remain unknown.
+No recovery or substitution from duplicated checkpoint facts.
+
+No normative2048 limit found in current specs or approvedCHANGE011; this is an
+incidental test assertion, not a product acceptance criterion. Correction may
+remove that incidental restriction while retaining safe typed/scalar export and
+functional oracles; no guessed budget change or further Native run is authorized
+by this assessment. No product edits. TASK028WORK/TASK016held. Evidence:
+`probes/TASK-028/hosted-intel-agy-stop-observer-attempt2/`.
+
+### Actual attempt2 report/callback source decision — developer/1
+
+Manager requested requirement/source decisions before edits.2048 from56264166
+producer+consumer is incidental; FEATURE011R8 concise/sanitized/finite, no numeric
+limit. Closed-source overapprox194keys,20digit signed64 scalars,4maxframes/headers/
+newline=9001B. ArbitraryPythonints/dicts have no finite worstcase; no newinteger
+rule. Propose shared16KiB FAILUREfilelimit inclnewline, retain filters/11records/
+4frames/other2048limits/shape/values, no compactionguess/rawdump. Source sizing
+script+JSON linked from `probes/TASK-028/agy-report-and-callback-decision.md`.
+
+Normal status checkpoint chain has3full hashes: observeparent, recursive
+on_stop.native_parent, current; same-owner register/capture and ordinary sync
+introduce none. DirectStop immediate after_status also repeats its own parent.
+Concrete private same-invocation CallbackOrigin passing proposal in note:
+observation carries actual Nativeorigin+currentcallbackstamp/public DiscoverResult
+unwrapped; after_status/on_stop optionalorigin; fresh process/environment/ancestry/
+callback binding rechecked, original guards + FULLcurrentSHA/sync/compare-clear
+retained; rawcallbackdefault stillfulldiscovery. No crosscallbackcache/deadline
+reset/budgetchange.3->2fullhashes, but no claim2alwaysfitsNative5/Stop3/internal3.
+No budget-only sufficiency proved; report any actual envelope gap before material
+interface changes. Reviewer consulted; no product/fixture edits/newrun/Native/push.
+
+
+### Selected minimal correction boundaries — manager/1
+
+Approve one shared16KiB failure-file limit including newline, producer/runner
+only. Conservative current closed-scalar model9001B supports margin, not a
+mathematical arbitrary-dict/int bound. Keep filters/11files/other2048 bounds;
+no repeated key compaction/invented validation. Verify edge/newline/oversize.
+
+For duplicate callback discovery choose smallest private boundary: public
+observe(payload,timeout) still returns existing DiscoverResult, Adapter unchanged.
+Private _observe returns result plus same-invocation verified-parent context for
+registration only; private after_status/on_stop may accept it. Use readable tuple
+or small carrier of existing fields, no authority framework/crosscallback cache.
+Preserve fresh callback/PIDbirth/UID/cwd/HOME/env/target/ancestry, final current
+fullSHA/status/view, original authority/pending/order/history/worker/CAS and same
+decreasing budget. Remove redundant fullparent discovery only. Two remaining
+hashes may still exceed3; no sufficiency/acceptance claim. Exact coherent source
+and focused mismatch/stale/same-call guards go to original reviewer. No new run
+yet, TASK028 WORK/TASK016 held.
+
+### Authorized local-origin reuse and adequate failure-file capacity — developer/1
+
+Manager approved failure-only shared16KiB includingnewline and reviewer KISS
+private _observe extraction. Implemented ordinary public observe/DiscoverResult
+unchanged/Adapter unchanged; private(result,localorigin) used by registration.
+Small frozen existingfacts Native/callback ProcessIdentity+cwd/HOME/target only,
+no mutable process/env/cache/persistence. after_status/on_stop optional localorigin
+freshly checks ancestry/NativePIDbirthUIDcwdexe-size/HOME/liveenvironment/target/
+CURRENTcallback PIDbirth beforemutation; rawStop stillfullparent, recursionreuses.
+Finalcurrent FULLSHA/status/view and all original capturedowner/source/pending/
+callbackorder/worker/history/sync/CAS guards remain. Same budgets/defaults/Native5/
+hook3/no new requests; only TESTsource aliases preserve observe diagnosticcodes.
+
+605 focused PASS12.21s/Ruff+format12 PASS. Actual privateCore/SQLite status+direct
+Stop race paths use1fullparent+2SHA with decreasing3s; .8s/hash succeeds,1.6s/hash
+expires/noCorechange/pendingretained (no3s sufficiencyclaim). ChangedNative/callback
+PIDbirth/UIDcwdHOMEtargetancestry/size/finalSHA/context, originalowner/generation/
+pending/worker/disabled guards refuse. Failure-file exact16384 inclnewline accepted
+bywriter+reader,16385 refused, secret stringsfiltered/False0Nonekept/>2048fits;
+other2048/11file/4frame limits unchanged. Sixwholemodule AST reversals and unchanged
+publicAdapter/native/hook/oracle/quotas/outer/workflow controls PASS. Initiallocal
+wiring/mock/control failures corrected; all actual priorFAIL/PASS proofspreserved.
+Rationale/source/sizing/reproduction/logs:
+`probes/TASK-028/agy-report-and-callback-decision.md`.
+
+Return coherent source to original reviewer partialconsultation. No Native/newrun/
+retry/push/dispatch; no reconstructed lostdeliveryfacts/no guaranteedcallbackfits3.
+TASK028WORK/allfive+cycle pending/TASK016held/LICENSEfac6 preserved.

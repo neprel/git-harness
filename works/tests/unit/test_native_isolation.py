@@ -409,3 +409,36 @@ def test_junit_fallback_retains_only_bounded_source_locations(tmp_path):
         {"error_type": "FileNotFoundError", "frames": [{"file": "test_capsule.py", "line": 87}]}
     ]
     assert "private" not in json.dumps(facts)
+
+
+def test_failure_report_file_limit_includes_newline_and_keeps_filters(tmp_path):
+    folder = tmp_path / "private"
+    folder.mkdir()
+    report = {
+        "controller": {
+            "failure_observation": {
+                "private_text": "SECRET",
+                "known_false": False,
+                "known_zero": 0,
+                "pending": None,
+                **{f"counter_{chr(97 + i // 26)}{chr(97 + i % 26)}": -(2**63) for i in range(194)},
+            }
+        }
+    }
+    facts = native_isolation.record_failure(folder, "antigravity-delivery", report)
+    path = folder.parent / "native-failure.json"
+    assert 2048 < path.stat().st_size < native_isolation.FAILURE_REPORT_LIMIT
+    assert "SECRET" not in path.read_text()
+    assert facts["observation"]["known_false"] is False
+    assert facts["observation"]["known_zero"] == 0 and facts["observation"]["pending"] is None
+    # Controlled case names are internal input; vary its length to exercise the
+    # exact file boundary without new runtime value restrictions.
+    empty = {"controller": {}}
+    native_isolation.record_failure(folder, "", empty)
+    size = path.stat().st_size
+    near = "c" * (native_isolation.FAILURE_REPORT_LIMIT - size)
+    native_isolation.record_failure(folder, near, empty)
+    assert path.stat().st_size == native_isolation.FAILURE_REPORT_LIMIT
+    with pytest.raises(AssertionError):
+        native_isolation.record_failure(folder, near + "c", empty)
+    assert path.stat().st_size == native_isolation.FAILURE_REPORT_LIMIT

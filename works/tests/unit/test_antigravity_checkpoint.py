@@ -439,3 +439,194 @@ def test_completed_turn_mandatory_parent_over_one_second_uses_bounded_shared_bud
     assert ("completed-turn checkpoint is unverified: GitHarnessError" in output.err) is expired
     assert ("pending_stop" in json.loads(view_path.read_text())) is (not expired)
     assert store.index_path.read_bytes() == before
+
+
+@pytest.mark.parametrize("mode", ["status", "direct"])
+@pytest.mark.parametrize("hash_cost", [0.8, 1.6])
+def test_same_invocation_checkpoint_reuses_parent_but_rehashes_current(
+    paired, monkeypatch, mode, hash_cost
+):
+    from types import SimpleNamespace
+
+    from git_harness import activation
+
+    source, _, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    if mode == "status":
+        publish(source, "working")
+        assert checkpoint.on_stop(payload, 1) is None
+        source.callback[0] += 1
+    else:
+        stamp = source.callback[0]
+        publish(source)
+        source.callback[0] = stamp
+    parent, digest = runtime.native_parent, runtime.hashlib.file_digest
+    counts = {"parent": 0, "sha": 0}
+    clock = [100.0]
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+
+    def checked_parent():
+        counts["parent"] += 1
+        return parent()
+
+    def checked_digest(*args):
+        counts["sha"] += 1
+        clock[0] += hash_cost
+        return digest(*args)
+
+    monkeypatch.setattr(runtime, "native_parent", checked_parent)
+    monkeypatch.setattr(runtime.hashlib, "file_digest", checked_digest)
+    deadline = activation.Budget(3)
+    if mode == "status":
+        observed, origin = runtime._observe(source.payload, deadline.remaining())
+
+        def complete():
+            return checkpoint.after_status(observed.session, deadline.remaining(), origin=origin)
+    else:
+
+        def complete():
+            return checkpoint.on_stop(payload, deadline.remaining())
+
+    if hash_cost > 1:
+        from git_harness.errors import GitHarnessError
+
+        with pytest.raises(GitHarnessError, match="total time budget"):
+            complete()
+        assert len(store.snapshot().events) == 0
+        assert "pending_stop" in json.loads(Path(runtime.context(saved)["view"]).read_text())
+    else:
+        result = complete()
+        assert result.added_count == 2
+        assert deadline.remaining() == pytest.approx(1.4)
+        assert len(store.snapshot().events) == 2
+        assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())
+    assert counts == {"parent": 1, "sha": 2}
+    assert clock[0] == pytest.approx(100 + 2 * hash_cost)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "callback",
+        "callback_pid",
+        "pid",
+        "birth",
+        "uid",
+        "cwd",
+        "home",
+        "target",
+        "ancestry",
+        "size",
+        "sha",
+        "foreign",
+    ],
+)
+def test_reused_callback_origin_refuses_changed_binding_before_checkpoint(
+    paired, monkeypatch, change
+):
+    import os
+    from types import SimpleNamespace
+
+    source, _, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    publish(source, "working")
+    assert checkpoint.on_stop(payload, 1) is None
+    source.callback[0] += 1
+    observed, origin = runtime._observe(source.payload, 1)
+    before = store.index_path.read_bytes()
+    if change == "callback":
+        source.callback[0] += 1
+    elif change == "callback_pid":
+        original = runtime._process
+        monkeypatch.setattr(
+            runtime,
+            "_process",
+            lambda pid: (
+                SimpleNamespace(pid=1001, create_time=lambda: source.callback[0])
+                if pid == os.getpid()
+                else original(pid)
+            ),
+        )
+    elif change == "pid":
+        origin = replace(origin, process=replace(origin.process, pid=origin.process.pid + 1))
+        monkeypatch.setattr(source.parent, "parent", lambda: None, raising=False)
+    elif change == "birth":
+        monkeypatch.setattr(source.parent, "create_time", lambda: 6.0)
+    elif change == "uid":
+        monkeypatch.setattr(source.parent, "uids", lambda: SimpleNamespace(real=os.geteuid() + 1))
+    elif change == "cwd":
+        monkeypatch.setattr(source.parent, "cwd", lambda: str(source.home))
+    elif change in {"home", "target"}:
+        environment = source.parent.environ()
+        environment["HOME" if change == "home" else "GIT_HARNESS_FILE"] = (
+            str(source.work) if change == "home" else "different.json"
+        )
+        monkeypatch.setattr(source.parent, "environ", lambda: environment)
+    elif change == "ancestry":
+        original = runtime._process
+        monkeypatch.setattr(
+            runtime,
+            "_process",
+            lambda pid: (
+                SimpleNamespace(pid=-1, parent=lambda: None)
+                if pid == os.getppid()
+                else original(pid)
+            ),
+        )
+    elif change == "size":
+        source.executable.write_bytes(b"changed")
+    elif change == "sha":
+        monkeypatch.setattr(
+            runtime.hashlib, "file_digest", lambda *a: SimpleNamespace(hexdigest=lambda: "0" * 64)
+        )
+    elif change == "foreign":
+        origin = object()
+    monkeypatch.setattr(
+        checkpoint, "synchronize", lambda *a: pytest.fail("changed origin cannot sync")
+    )
+    with pytest.raises(HistoryConflict):
+        checkpoint.after_status(observed.session, 1, origin=origin)
+    assert store.index_path.read_bytes() == before
+    assert "pending_stop" in json.loads(Path(runtime.context(saved)["view"]).read_text())
+
+
+@pytest.mark.parametrize("change", ["owner", "generation", "pending", "worker", "disabled"])
+def test_same_invocation_context_preserves_original_pending_and_history_guards(
+    paired, monkeypatch, change
+):
+    source, target, saved, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    publish(source, "working")
+    assert checkpoint.on_stop(payload, 1) is None
+    source.callback[0] += 1
+    observed, origin = runtime._observe(source.payload, 1)
+    before = store.index_path.read_bytes()
+    view_path = Path(runtime.context(saved)["view"])
+    if change == "owner":
+        data = sessions.read_registration(target)
+        data["agent_id"] = "another-owner"
+        sessions.atomic_json(target.path, data)
+    elif change in {"generation", "pending"}:
+        view = json.loads(view_path.read_text())
+        if change == "generation":
+            view["generation"] = OTHER.replace("-", "")
+        else:
+            view["pending_stop"]["payload"]["conversationId"] = OTHER
+        sessions.atomic_json(view_path, view)
+    elif change == "worker":
+        monkeypatch.setattr(checkpoint, "read_workers", lambda *a: [{"status": "running"}])
+    elif change == "disabled":
+        store.index_path.unlink()
+    if change in {"owner", "generation", "pending"}:
+        with pytest.raises(HistoryConflict):
+            checkpoint.after_status(observed.session, 1, origin=origin)
+    else:
+        assert checkpoint.after_status(observed.session, 1, origin=origin) is None
+    if change == "disabled":
+        assert not store.index_path.exists()
+    else:
+        assert store.index_path.read_bytes() == before
+    assert "pending_stop" in json.loads(view_path.read_text())

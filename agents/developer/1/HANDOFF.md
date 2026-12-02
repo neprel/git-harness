@@ -1,3 +1,20 @@
+# CURRENT TASK028 localorigin reuse+failure16KiB ready originalreview
+
+Managerapproved KISSprivate_observe->(result,origin), publicobserve/Adapter unchanged.
+Onefrozen existingfacts Native/callbackPIDbirth+cwdHOMEtarget, noProcess/envcache/
+persistence; freshactualancestry/PIDbirthUIDcwdexe-size/HOMEenvtarget/callbackchecks.
+RawStopfullparent retained/recursivepasssameorigin; finalcurrentFULLSHA/status/view/
+originalauthority/pending/order/worker/history/syncCAS same. Normal3SHA->2,1fullparent
++freshbinding recheck; NOnewbudget/nativequery/request/framework/publicresult.
+SharedfailureFILE16KiB inclnewline producer+runner; filters/11files/other2048same;
+194key conservative20digit4frame model9001B, no arbitraryintboundclaim/newvalidation.
+605PASS12.21s/Ruff12/6moduleASTexactreversalPASS. .8s/hashsyncCore/pendingclear;
+1.6s/hash3.2expiresunchangedCore/pendingprovesnoreset/sufficiencyclaim. Negative
+binding/source/pendingguards+file16384/16385/filtercontrolsPASS. Note probes/TASK028/
+agy-report-and-callback-decision.md+controls/log/sizer. Scopedcommitthenoriginal
+reviewerbeforemanageractual. OldPASSFAIL/lostdeliveryfactsuncertainty retained.
+No developerNative/run/retry/push/dispatch; 028WORK/all5+cyclepending/016HELD/LICENSEfac6.
+
 # CURRENT TASK02846914412830 ATTEMPT2actualFAIL2/2 +deliverysummaryoverflow
 
 Exactf256930c/attempt2/job143586051551/art15624279281 macos-antigravity-2 ZIPefed5d26

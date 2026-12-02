@@ -92,24 +92,24 @@ def _pending(session, budget, value, *, expected=None):
         atomic_json(path, view)
 
 
-def after_status(observed, timeout):
+def after_status(observed, timeout, *, origin=None):
     """Retry a verified original Stop only after a newer Native idle publication."""
-    origin = runtime.context(observed)
-    view = runtime._json(Path(origin["view"]))
+    context = runtime.context(observed)
+    view = runtime._json(Path(context["view"]))
     pending = view.get("pending_stop")
     if pending is None or view.get("state") != "idle":
         return None
     if tuple(view["callback"]) <= tuple(pending["callback"]):
         return None
     if (
-        pending["generation"] != origin["generation"]
+        pending["generation"] != context["generation"]
         or pending["payload"]["conversationId"] != observed.session_id
     ):
         raise HistoryConflict("Antigravity pending Stop original generation differs")
-    return on_stop(pending["payload"], timeout, expected_pending=pending)
+    return on_stop(pending["payload"], timeout, expected_pending=pending, origin=origin)
 
 
-def on_stop(payload, timeout, *, expected_pending=None):
+def on_stop(payload, timeout, *, expected_pending=None, origin=None):
     if (
         not isinstance(payload, dict)
         or payload.get("fullyIdle") is not True
@@ -117,7 +117,9 @@ def on_stop(payload, timeout, *, expected_pending=None):
     ):
         return _skip("turn_not_complete")
     budget = Budget(timeout)
-    process, cwd, home, environment = runtime.native_parent()
+    process, cwd, home, environment = (
+        runtime.native_parent() if origin is None else runtime._parent_from_origin(origin)
+    )
     # Owned run retains its separate verified actual-child-exit finalizer.
     if runtime.REGISTRATION in environment:
         return _skip("owned_run")
@@ -127,6 +129,8 @@ def on_stop(payload, timeout, *, expected_pending=None):
     ):
         raise HistoryConflict("Antigravity completed-turn workspace is unverified")
     target = runtime.selected(cwd, environment)
+    if origin is not None and target.path != origin.target:
+        raise HistoryConflict("Antigravity callback target changed")
     identity = ProcessIdentity(process.pid, process.create_time())
     view = runtime._json(runtime._view_path(target, identity))
     captured = view.get("checkpoint")
@@ -140,7 +144,14 @@ def on_stop(payload, timeout, *, expected_pending=None):
     ):
         raise HistoryConflict("Antigravity completed-turn original source differs")
     callback = runtime._process(os.getpid())
-    if tuple(captured["callback"]) >= (callback.create_time(), callback.pid):
+    stamp = (callback.create_time(), callback.pid)
+    if origin is not None and origin.callback != ProcessIdentity(stamp[1], stamp[0]):
+        raise HistoryConflict("Antigravity callback origin belongs to another invocation")
+    if origin is None:
+        origin = runtime._CallbackOrigin(
+            identity, ProcessIdentity(stamp[1], stamp[0]), cwd, home, target.path
+        )
+    if tuple(captured["callback"]) >= stamp:
         return _skip("older_callback")
     owner = captured["owner"]
     original = RuntimeOwner(
@@ -197,7 +208,7 @@ def on_stop(payload, timeout, *, expected_pending=None):
         )
         # A later idle callback may have published just before this marker.
         # Consume that verified publication now, or leave it for the callback.
-        return after_status(session, budget.remaining())
+        return after_status(session, budget.remaining(), origin=origin)
     state = runtime.current(session, budget.remaining())
     if state.available is not True or state.status is not Activity.IDLE:
         return _skip("current_not_idle")

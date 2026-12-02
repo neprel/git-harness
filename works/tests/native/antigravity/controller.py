@@ -88,6 +88,8 @@ def callback_failure_facts(facts):
         "ProcessLookupError",
     )
     site = last.get("site", [None, None])
+    if isinstance(site, list) and len(site) == 2 and site[0] == "_observe":
+        site = ["observe", site[1]]
     sites = (
         "observe",
         "native_parent",
@@ -121,6 +123,8 @@ def callback_failure_facts(facts):
         "callback_site": next((i for i, name in enumerate(sites, 1) if site[0] == name), 0),
     }
     caller = last.get("caller")
+    if isinstance(caller, list) and len(caller) == 2 and caller[0] == "_observe":
+        caller = ["observe", caller[1]]
     if isinstance(caller, list) and len(caller) == 2:
         callers = (
             "main",

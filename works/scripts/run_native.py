@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tests.support.native_isolation import (  # noqa: E402
+    FAILURE_REPORT_LIMIT,
     IsolationUnavailable,
     confinement_command,
     enable_loopback,
@@ -110,7 +111,9 @@ def main(argv=None):
 
                     report = summarize(junit)
                     paths = list(Path(directory).glob("*/native-failure.json"))
-                    if len(paths) > 11 or any(path.stat().st_size > 2048 for path in paths):
+                    if len(paths) > 11 or any(
+                        path.stat().st_size > FAILURE_REPORT_LIMIT for path in paths
+                    ):
                         raise ValueError("native failure summaries exceed the finite case bounds")
                     report["failure_facts"] = [json.loads(path.read_text()) for path in paths]
                     observations = sorted(

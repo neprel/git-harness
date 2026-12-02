@@ -93,12 +93,12 @@ def test_status_handoff_uses_previous_adapter_and_keeps_refusals(
 
     monkeypatch.setattr(previous_adapter, "probe", old_probe)
     monkeypatch.setattr(
-        registration.runtime, "observe", lambda *args: SimpleNamespace(session=native)
+        registration.runtime, "_observe", lambda *args: (SimpleNamespace(session=native), None)
     )
     monkeypatch.setattr(registration.runtime, "context", lambda *args: {"target": str(target.path)})
     monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(b"{}")))
     monkeypatch.setattr(checkpoint, "capture", lambda *args: captures.append(args))
-    monkeypatch.setattr(checkpoint, "after_status", lambda *args: None)
+    monkeypatch.setattr(checkpoint, "after_status", lambda *args, **kwargs: None)
     monkeypatch.setattr(registration, "delegate", lambda *args: (delegates.append(args), 0)[1])
     assert registration.main(["--delegate", "fixture-status"]) == 0
     assert delegates == [("fixture-status", b"{}")]

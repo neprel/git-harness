@@ -1,0 +1,12 @@
+{
+  "source_union_scalar_keys": 194,
+  "modeled_integer_digits_including_sign": 20,
+  "frames": 4,
+  "frame_file_chars": 80,
+  "frame_function_chars": 80,
+  "all_branches_overapprox_record_bytes_including_newline": 9001,
+  "proposed_failure_file_limit_bytes": 16384,
+  "proposed_limit_exceeds_modeled_union": true,
+  "arbitrary_python_int_or_input_dict_has_finite_worst_case": false,
+  "native_invocations": 0
+}
