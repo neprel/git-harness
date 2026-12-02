@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 attached ordinaryd6f5c7ff/image1bbd93ee qualifiedSOURCE/IMAGE PASS.
+173controls10.64s/Ruff299/workflowlint and actualPython attachedPID/normalclient0/
+forcedcleanup/processabsence/FD/tempdirrelease/budget pass, NOTNativeCore0/consent.
+Same026View/server/pane/client-onlyTERM/currentkeys/NativeCore0oracle unchanged;
+client+renderer tracked/reaped.391works/111runtime/wheel237d/pins/Node/addon/ARM/
+f49prefix/ONEcollect verified; D1finallyAST unchanged/no readerplugin. Existing
+attached-source/task+8review artifacts record. No blocker managerONEordinary/
+container360 excludesTENpositives/Agy/cycle/no automaticretry. AlloldFAILs kept/
+reviewerNative0/actualNative-hosted/defaultMac/manualbuildonly/whole018OPEN.
+Preserveowner-peerfiles; --only owned commitpaths.
+
 CURRENT TASK018 actualreader4ad/e2d ONEFAIL0errors-skips independentlyqualified.
 Selection/reports/exits/export-private-rm0/absence +emptyimageinventory verified.
 Bothsnapshots incompleteFALSE/16.4+24.6ms; Native52/samebirth/TTYfds0,1,2,7,8,9.

@@ -67,3 +67,44 @@ outer finally AST unchanged from accepted owned-decline driver after prefix
 normalization. Finald6 focused109PASS8.71s; Ruff
 check/format299PASS. No fullsuite/coverage/newNativeclaim. Originalsource/image
 assessment requested before ONEordinarycase; allTENpositives excluded.
+
+
+## Independent exact source/image preflight — reviewer/1
+
+Qualified SOURCE/IMAGE PREFLIGHT PASS for d6f5c7ff and image
+1bbd93ee10124a9dd46030923d98ea9e445bed21d64e9b615bf6d069ce0c5d4c.
+The attachment uses the existing TASK026 View/attach-session recipe on the same
+server/pane, with client PID membership verified before onboarding. TERM changes
+only for the new client/renderer; Native/Core launch environment and actual
+send-keys/default-decline path remain unchanged. Client/renderer identities join
+the existing owned cleanup set. Original Native/helper/Core exit0 assertion is
+unchanged; normal detach separately requires client exit0 before server removal.
+No reader plugin or product/runtime change is present. This is a source-level
+fixture correction, not evidence of a previous Native keyboard failure cause.
+
+Independent173 focused tests passed in10.64s; Ruff check/format299 and workflow
+lint passed. [Tests](review-attached-controls.log), [style](review-attached-style.log),
+[workflow](review-attached-actionlint.log). Independent actual Python-only normal
+and forced lifecycle controls pass: attached PID, normal client0, known process
+absence, FD closure, tempdir release and original cleanup budget not exhausted.
+[Control](review-attached-control.json), [log](review-attached-control.log),
+[reproducer](review-check_attached.py). These controls use a sleeping Python pane;
+they do NOT prove Native/Core exit0, Native consent handling or an ordinary pass.
+The initial Python failures and reverted status-poll experiment remain historical.
+
+Independent offline image inspection verifies391 tracked works files againstd6,
+111 installed runtime files, wheel237d, five pins/locks, Node/Pi addon, ARM and
+f49 parent-layer prefix. ONE ordinary node collects. [Provenance](review-attached-image.json),
+[inspector](review-check_attached_image.py). Finite driver inner program compiles;
+accepted D1 finally AST is unchanged after filename normalization; reader plugin
+is absent. Existing export/private-screen/JUnit/cleanup controls remain applicable.
+Local uv0.9.30 remains diagnostic, not CI0.13.0 verification. No new full-suite or
+coverage result is claimed. Reviewer setup first hit an unsupported host tarfile
+keyword; snapshot extraction was corrected before verification, without any
+Native client execution or changes to the submitted files.
+
+No source/image blocker for the manager-coordinated ONE ordinary case in ONE
+private container360, excluding all TEN positives/Antigravity/global cycle.
+No automatic retry, new input workaround or prior failure relabeling. Actual
+Native/hosted/default-Mac/manual build-only gates and whole TASK018 remain open;
+TASK016 waits. Reviewer Native/model executions:0. Owner and peer files preserved.

@@ -1,0 +1,71 @@
+{
+  "source_revision": "d6f5c7ff",
+  "ordinary_nodes_collected": 1,
+  "source_files_exact": 391,
+  "installed_runtime_files_exact": 111,
+  "wheel_sha256": "237d698b9620bb40e7c28e793aaaf4d4a2a8ac018336a8df1c20c514c60f6083",
+  "manifest": {
+    "schema_version": 1,
+    "platform": "linux",
+    "architecture": "aarch64",
+    "node": {
+      "version": "22.19.0",
+      "directory": "/opt/task018/native/node-v22.19.0-linux-arm64",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    },
+    "clients": {
+      "codex": {
+        "version": "0.165.0",
+        "executable": "/opt/task018/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+        "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2",
+        "architecture": "aarch64"
+      },
+      "claude": {
+        "version": "2.1.295",
+        "executable": "/opt/task018/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+        "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+        "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+        "architecture": "aarch64",
+        "elf_machine": 183
+      },
+      "opencode": {
+        "version": "2.0.23",
+        "executable": "/opt/task018/native/opencode/node_modules/@opencode/cli-linux-arm64/bin/opencode",
+        "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+        "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+        "architecture": "aarch64"
+      },
+      "pi": {
+        "version": "0.80.6",
+        "executable": "/opt/task018/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+        "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+        "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+        "architecture": "aarch64",
+        "optional_arm_addon": {
+          "path": "/opt/task018/native/pi/node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-linux-arm64-gnu/clipboard.linux-arm64-gnu.node",
+          "sha256": "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf",
+          "elf_machine": 183
+        }
+      },
+      "antigravity": {
+        "schema_version": 1,
+        "version": "1.5.20",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+        "executable": "/opt/task018/native/antigravity/antigravity",
+        "pin_sha256": "124f4f2f0dd13472d8624dbff61747030235e3ba4ff9f7df8063b7ff2372d5ce"
+      }
+    }
+  },
+  "uv": "uv 0.9.30",
+  "native_invocations": 0,
+  "image": "sha256:1bbd93ee10124a9dd46030923d98ea9e445bed21d64e9b615bf6d069ce0c5d4c",
+  "base": "sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e",
+  "base_layers_prefix_verified": true,
+  "architecture": "arm64",
+  "driver_cleanup_ast_unchanged": true,
+  "reader_plugin_absent": true
+}

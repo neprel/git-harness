@@ -1182,3 +1182,16 @@ FDreap/release; actualNative0 oracle unchanged. Python-only attachment/normal
 clientdetach/forcedcleanup controls PASS (NOTNative0 proof), initialfailurelogs
 retained; stoppedstringpool investigation/no causalclaim. Originalsource/image
 preflight beforeONEordinary360/allTENpositives excluded, no newNative yet.
+
+
+### Independent attached ordinary source/image preflight — reviewer/1
+
+Qualifiedd6f5c7ff/image1bbd93ee SOURCE/IMAGE PASS.
+[Assessment and evidence](../../../../probes/TASK-018/hosted-2e/attached-source.md).
+Independent173 controls10.64s/Ruff299/workflow lint and actual Python normal/
+forced attached-client lifecycle pass; NOT Native/Core exit0 or consent proof.
+Exact391works/111runtime/wheel237d/pins/Node/addon/ARM/f49 parent and ONEcollect
+verified. Same server/pane, client-only TERM, original Native/Core0 oracle/keys/
+guards preserved; renderer/client tracked/reaped/FDs released. D1 driver finally
+AST unchanged/no reader plugin. No blocker manager ONE ordinary/container360,
+TEN positives/Agy/cycle excluded/no retry. Reviewer Native0/whole018 remains open.
