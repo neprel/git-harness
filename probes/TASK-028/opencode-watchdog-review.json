@@ -1,0 +1,19 @@
+{
+  "whole_acceptance_module_only_helper_added": true,
+  "whole_wrapper_ast_only_unchanged100_helper_refactor": true,
+  "whole_runner_ast_only_one_selected_branch": true,
+  "product_workflow_controllers_isolation_unchanged": true,
+  "only_expected_four_works_paths": true,
+  "source_revision": "3291fc7b",
+  "base": "bc5afea5",
+  "native_invocations": 0,
+  "tests": {
+    "passed": 568,
+    "seconds": 18.99
+  },
+  "ruff_and_format_files": 4,
+  "selector_combinations": 80,
+  "expiry_controls": 4,
+  "opencode_controller": 100,
+  "opencode_runner": 415
+}

@@ -2249,3 +2249,16 @@ Allproduct/workflow/controllers/isolation unchanged; no guaranteedfit/newproduct
 SLA or exactcasecause inferred. Originalreviewer beforemanageractual; no newrun/
 push/dispatch/localNative. Reviewer6d9actualunknownappend/oldOC2PASS2FAIL/Agy902
 retained/TASK028WORK/allfivecyclepending/016held/LICENSEfac6 preserved.
+
+
+### OpenCode aggregate watchdog independent partial acceptance — reviewer/1
+
+Scoped3291fc7b accepted SOURCE/CONTROLS. Immutablearchive568PASS18.99s/Ruff+
+format4;80actualmainselector combinations/4expiry controlsPASS. Sharedhelper
+actual4nodes/controller100=>415 for BOTHOS nonisolationOCacceptance/adapter only;
+others120/Agy763 retained. One communicate/cleanup/exit4/no retry/reset/report
+leak unchanged. Wholehelper/wrapper/runnerAST reversals prove scopedonlydelta;
+allproduct/workflows/scenariocontrollers/isolation/guards/quotas/bounds unchanged.
+Evidence `probes/TASK-028/opencode-watchdog-review.md` plusJSON/log. Priorouter120
+unknown/OC2PASS2FAIL/Agy902 retained; no exactslowcasecause/guaranteedfit/Nativefix
+claim. No Native/run/retry; manager selects nextactualscope. TASK028WORK/016held.
