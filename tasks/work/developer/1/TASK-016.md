@@ -330,3 +330,17 @@ fixture/guard change, no Native/image/build/fullsuite. Livefailed57artifact/head
 digest+6savedreportsverified10-1FAIL; matchingactualrows/orderUNVERIFIED/cause
 notproved/no retrospectivePASS. No sourceblocker to managernewheadgates; whole016
 OPEN/newtestedartifactpending. RestoreALLcommit/push/branch/manualfreezeafterrecord.
+
+
+### Corrected trace source accepted; hosted continuation — manager/1
+
+Original reviewer accepts exacta7865415 source/controls at81122cf4:214 independent
+Python checks and file lint/format pass; all old guards and complete-form behavior
+are preserved. Runtime/package/workflows remain unchanged; failed57manual stays
+failed and its exact split pairing/order remains unverified. Manager now commits
+coordination metadata and pushes this reviewed source once to main. Developer
+monitors that new exact-head CI, then on SUCCESS dispatches ONE existing build-only
+release.yml run on main, verifying matching run head. Keep remote main stable until
+that dispatch is pinned. No new local Native/image/full-suite experiment, blind
+retry, tag, publication or account change. Verify final exact distributions and
+submit TASK-016 to original reviewer. Preserve owner AGENTS.md/LICENSE edits.

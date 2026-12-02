@@ -1,5 +1,73 @@
 # Git Harness manager handoff
 
+## CURRENT: split-kill source accepted, new-head hosted gates authorized — 2026-12-02
+
+Original reviewer SOURCE/CONTROLSPASS a7865415 at81122cf4,214 independentPython
+checks+Ruff2. Completepath/allguards/order/nodecounts/runtime/package/workflows
+unchanged; exactsplit samehook/worker/signal/zeroresume binding nowaccepted.
+Old57manual46841798561 remains10PASS/1traceFAIL/no finaldistributions; never
+retroclaimactualpair/order. Manager pushes reviewedsource+coord metadata once.
+Developer authorized exactnewheadCI -> SUCCESS -> ONE mainbuildonly, verify
+samehead and keepremote stable untildispatch pinned. Finalartifact/016review still
+pending. No newlocalNative/image/fullsuite/retry/tag/upload/accounts. Ownerfiles
+untouched; rootREADMEalreadyGitHub. Managerarchives010 onlyafter016acceptance.
+
+## CURRENT: manual57 fails trace oracle; narrow correction assigned — 2026-12-02
+
+Manual46841798561 actual57 native10PASS/1FAIL ClaudeChannels channel_trace.py71
+StopIteration. Controllerexit0, splitkill counts verified artifact15585189683
+SHA6d95dcea; exactpair/order notexported, no retroactivePASS. Reviewer readonly
+contract checked; developer authorized ONLYtestparser+existingPythonproof for
+exacthook/exactworker/SIGTERM unfinished+matching samePID0resume, nointervening
+borrowing; entry timestamp for oldorder, entry<resume<hookexit (resume mayfollow
+workerexit). Preserve completeform/receivedSIGTERMfromhook/worker0/parentwait0/
+allstrictorders/<3s/allcontrollerguards. Task managerappend uncommitted/current.
+Developer source+focusedcontrols -> originalreviewer before anynewhostedrun.
+No product/dependency/workflow/newNative/localfullsuite/dispatch currently.
+Oldrun remainsFAIL/newtestedarchives unavailable. Root README48ae alreadypushed;
+main metadata310ab local; ownerAGENTS/LICENSE untouched. Release/016 stillOPEN.
+
+## CURRENT: README pushed, final manual build running — 2026-12-02
+
+Remote/local main48ae025afedb15b289b4bd8ff42caa87fdebeb19; reviewed root README
+examples/JSON/flow now onGitHub. works/workflows identical57de91dc. Exact57 CI
+46837517455 attempt2 SUCCESS: attempt1 Mac311cancelled before runner acquisition,
+GitHub annotations explicitly macOSARMcapacity; ONE targetedjobrerun succeeded.
+Preserve attempt1 failure, never product-cause inference. Developer issued ONE
+manualrelease46841798561 after57CIgreen; manager verified workflow_dispatch/head57
+beforefastforwardpush48ae. Continue THISrun only; finalpackages/016review pending.
+No extra manual/native rerun for rootdocs. Developer owns uncommitted task/probe/
+handoff updates; ownerAGENTS/LICENSE untouched. No tag/upload/accountactions.
+After final016acceptance manager updates plan and archives010. Earlier pending
+push/freeze notes below superseded; no old branch recreation.
+
+## CURRENT README additions accepted, pending push — 2026-12-02
+
+Owner explicitly requested feature command examples, agent.json identity format,
+and a flow diagram. Root READMEd17546fb SOURCEPASS; original reviewer record
+48ae025afedb15b289b4bd8ff42caa87fdebeb19. Local main48ae; remote main stays57
+to preserve ongoing mainCI46837517455 -> ONE developer-authorized manual dispatch
+on exact57. DO NOT push before dispatch runhead57 is established. After that,
+manager can normal fast-forward push reviewed root/metadata commits; works and
+workflows remain byte-identical57, so no new package/Native tests for README.
+Eight examples parse, registration validates,13 links resolve. Ownerfiles dirty
+untouched. Reviewcommit includes existing manager cleanup/task append. No new
+branch, PR, source feature, tag/upload or account action. TASK016 still active.
+
+## CURRENT: merged main, root README accepted — 2026-12-02
+
+PR2 MERGED normally at57de91dc924925b5054024e32d756242b97fb213; only main
+remains locally/remotely. PR1 CLOSED/history preserved. Owner AGENTS/LICENSE
+untouched; do not stage/stash/reset. Root customer README1552ca59 SOURCEPASS,
+review a6463f9b; generic other-harness tmux unsupported and honestly qualified.
+Product/workflows/tests match508; 508CI46834478506+PRRelease46834478572 SUCCESS.
+Exact57mainCI pending. Developer authorized ONE release.yml build-only on main
+ONLY after57CI SUCCESS, verify runhead57, no speculative retry. No tag/upload/
+account/source/push/branch action. TASK016 finalartifact+independentreview pending;
+CHANGE010 archive only after016 accepted. Manager task append currently local;
+keepmainremote57 stable for dispatch. Earlier freeze/branch instructions below
+are historical where contradicted by this current section.
+
 ## OWNER authorizes merge/branch cleanup; README source ready — 2026-12-02
 
 Userasks cleanupunneededPRs,mergeMAIN,delete merged/unneededbranches beforepublish.
