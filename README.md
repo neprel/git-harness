@@ -60,7 +60,6 @@ the native TUI. `stop` stops our workers and preserves the harness and history.
 Native queue admission is not proof that an agent has answered; Claude Channels
 and Pi can report uncertain delivery because they lack a correlated receipt.
 
-These integrations are verified on **Linux ARM64** in the listed modes.
 History transfer has [documented losses](works/docs/history.md), including some
 Antigravity replies displayed but not saved by the native client.
 Portable CLI tests cover Linux/macOS with Python 3.11–3.13; native macOS and
