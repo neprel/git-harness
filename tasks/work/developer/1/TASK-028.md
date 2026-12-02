@@ -759,3 +759,65 @@ Phase setup includes configure/prime/Actor startup, not a single-operation timin
 These facts support reviewing fixture time allocation/default15 policy; they do
 not authorize a guessed deadline change or weaken post-send safety checks. All
 previous failures retained; TASK028work/016held; no new source/run inferred.
+
+
+### Measured functional fixture budget correction — manager/1
+
+Run46886944214 proves the expected empty SEND RPC reply arrived, followed by
+GitHarnessError/expired budget at post-SEND model verification. Exit5/no retry
+was correct under that short call budget. Both cases spent about37s in setup,
+leaving about8s under the shared45s window. Checkpoint had already reached nested
+checkpoint with an idle session and two history events. These are measured test
+allocation defects, not evidence of a model mismatch or a native functional pass.
+
+Authorize this concrete test-only composition on both OSes:
+- Positive public busy message and positive history reads use existing
+  DEFAULTS.timeout15s. Keep deliberate short/negative timeout tests, lightweight
+  bounded polling and configured3s hooks unchanged; no product default changes.
+- CLI subprocess wrapper gets15s plus the existing5s startup/finish grace (20s),
+  rather than truncating a valid15s request at5s.
+- Reserve existing45s setup allowance per actor (one delivery actor, two
+  checkpoint/full actors), plus existing15s default per fixed Main exchange
+  (delivery5, checkpoint4, full6). Controller watchdogs are therefore120/150/180s;
+  these are finite fixture allowances, not new product SLAs or per-step assertions.
+- Capsule adds15s finalization grace:135/165/195s. Antigravity's two-case acceptance
+  runner gets135+165+15=315s; other clients/suites retain their existing120s wrapper.
+- First-response barrier uses the finite remaining controller-case deadline,
+  not an independent5s timer that includes registration/CLI startup. Cleanup still
+  releases it. Admission steps/context/request limits remain exactly unchanged.
+
+Derive these values in one small helper in an existing test module, not a timing
+framework or duplicated new magic numbers. Preserve every functional assertion,
+owner/hash/model/fresh-Stop/prefix/loss/request/cleanup condition and actual
+uncertain classification. Diagnostics and earlier failed outcomes remain.
+Original reviewer checks coherent source/positive-negative timing controls and
+updated maintained test documentation before one manager-coordinated native run.
+No local native client, new model turn, blind retry or release action now.
+
+
+Budget-selector clarification: Antigravity's existing --suite adapter selects the
+same two nodes as --suite acceptance, so both aliases use315s. Foundation/cycle
+and other clients retain120s. This preserves the existing alias behavior; it adds
+no case, flag or acceptance requirement.
+
+
+### Measured composed fixture policy prepared — developer/1
+
+One helper in existing acceptance test module derives BOTH-OS controller
+actors*45+Main*DEFAULT15: delivery120/checkpoint150/full180; capsule+15 gives
+135/165/195. Agy two-case acceptance and manager-approved semantic adapter alias
+get315outer; all other client/suite wrappers remain120. Positive busy/idle CLI and
+controller history reads use DEFAULT15; wrapper20; first-response barrier waits
+remaining SAMEinitial case deadline. No per-TUI reset/pause or new framework.
+All product/workflow/hook3/polling/negative unit bytes/functional guards and
+request quotas unchanged; no extra read/model request/retry. Whole AST reversal
+for all five changed execution modules matches d4174212 after only authorized
+timing/import/wiring reversal. Maintained testing docs updated without changing
+old qualified outcomes or claiming macOS acceptance.
+Final329PASS9.29s/seven-file lint-format PASS; helper modes, twenty outer-selector
+cases, remaining/expired barrier and functional work after37s setup verified with
+private fake/HTTP controls. Details and reproduction:
+`probes/TASK-028/agy-budget-policy.md` and linked source-controls/log.
+Submit exact source to original reviewer partial consultation, then managerONE
+bounded two-case actual run. Developer Native/push/dispatch/retry0. Prior actual
+failures remain failed/TASK028work/all-five+cycle pending/016HELD/LICENSEfac6.

@@ -342,6 +342,19 @@ the existing Claude ELF and Pi addon integrity metadata. `--native-client antigr
 selects its two maintained cases. See the
 [test instructions](../tests/native/antigravity/README.md) for explicit invocation.
 
+The shared finite fixture budget is45s per planned actor plus DEFAULTS.timeout
+(currently15s) per fixed MAIN exchange: delivery120s/checkpoint150s/full180s,
+with capsule finalization15s (135/165/195s). The two-case Antigravity acceptance
+runner and its existing `adapter` alias allow135+165+15=315s; other clients and
+foundation/cycle retain120s. Positive controller messages/history reads use default15s
+and CLI wrappers allow20s including startup/finish grace. The first-response hold
+uses the remaining controller deadline. This changes test allocation on both OSes,
+not product defaults, deliberate negative/polling timeouts, configured3s hooks,
+request quotas or functional assertions. All prior accepted and failed records
+retain their original timing qualifications. See the linked test instructions;
+macOS native parity still requires complete actual acceptance.
+
+
 Run only in a private provisioned Linux ARM64 Docker environment with network
 `none`, fresh state, loopback fixed responses and the existing syscall audit.
 The finite composition uses two sequential ordinary-terminal TUIs, four fixed Main

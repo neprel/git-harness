@@ -250,6 +250,46 @@ def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(tmp_path, 
         integration_nodes(root=tmp_path)
 
 
+@pytest.mark.parametrize("client", ["codex", "claude", "opencode", "pi", "antigravity"])
+@pytest.mark.parametrize("suite", ["foundation", "adapter", "acceptance", "cycle"])
+def test_outer_native_runner_composes_only_antigravity_acceptance(
+    monkeypatch, tmp_path, client, suite
+):
+    from types import SimpleNamespace
+
+    from scripts import run_native
+
+    calls, closed = [], []
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def spawn(self, arguments):
+            def communicate(timeout):
+                calls.append(timeout)
+                return b"", b""
+
+            return SimpleNamespace(communicate=communicate, returncode=0)
+
+        def close(self):
+            closed.append(True)
+
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    monkeypatch.setattr(
+        run_native, "confinement_command", lambda *args, **kwargs: ["never-executed"]
+    )
+    assert (
+        run_native.main(
+            ["--client", client, "--suite", suite, "--manifest", str(tmp_path / "manifest.json")]
+        )
+        == 0
+    )
+    assert calls == [315 if client == "antigravity" and suite in {"acceptance", "adapter"} else 120]
+    assert closed == [True]
+
+
 def test_native_release_report_checks_executable_map_without_claiming_execution():
     result = subprocess.run(
         [sys.executable, "scripts/check_native_acceptance.py"],

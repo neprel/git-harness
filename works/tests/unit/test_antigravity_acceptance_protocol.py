@@ -18,6 +18,24 @@ WATCH = {
 TIMER = {"event": "timer.tick", "timestamp": "2026-12-01T00:00:00Z", "message": p.TIMER}
 
 
+@pytest.mark.parametrize(
+    "checkpoint,delivery,controller,capsule",
+    [(False, True, 120, 135), (True, False, 150, 165), (False, False, 180, 195)],
+)
+def test_composed_timing_covers_existing_actors_and_fixed_turns(
+    checkpoint, delivery, controller, capsule
+):
+    from tests.support.acceptance import antigravity_timing
+
+    result = antigravity_timing(checkpoint_only=checkpoint, delivery_only=delivery)
+    assert result == {"default": 15, "command": 20, "controller": controller, "capsule": capsule}
+    with p.fixture(SENDER, checkpoint_only=checkpoint, delivery_only=delivery) as provider:
+        actors = 1 if delivery else 2
+        assert result["controller"] == actors * 45 + provider.main_limit * result["default"]
+    with pytest.raises(ValueError):
+        antigravity_timing(checkpoint_only=True, delivery_only=True)
+
+
 def test_callback_summary_exports_only_existing_fixed_source_categories():
     from tests.native.antigravity.controller import callback_failure_facts
 
@@ -94,13 +112,16 @@ def test_failed_command_keeps_fixed_pre_send_facts_and_final_public_reason(
     assert "PRIVATE_" not in json.dumps(output)
 
 
-@pytest.mark.parametrize("barrier", [False, True])
-def test_provider_refusal_distinguishes_admission_from_first_response_expiry(barrier):
+@pytest.mark.parametrize("barrier", ["admission", "future", "expired"])
+def test_provider_refusal_distinguishes_admission_from_first_response_expiry(barrier, monkeypatch):
     from types import SimpleNamespace
 
+    monkeypatch.setattr(p, "time", SimpleNamespace(monotonic=lambda: 100.0))
     waits = []
     with p.fixture(SENDER, delivery_only=True) as server:
-        server.allowed = 0 if barrier else 1
+        held = barrier != "admission"
+        server.allowed = 0 if held else 1
+        server.deadline = 107.0 if barrier == "future" else 99.0
         server.release_first = SimpleNamespace(
             wait=lambda seconds: waits.append(seconds) or False, set=lambda: None
         )
@@ -113,10 +134,10 @@ def test_provider_refusal_distinguishes_admission_from_first_response_expiry(bar
             urllib.request.urlopen(request, timeout=2)
         assert refusal.value.code == 400
         refusal.value.close()
-        assert server.last_refusal["guard"] == (9 if barrier else 5)
-        assert server.main == int(barrier)
-        assert server.first_blocked.is_set() is barrier
-        assert waits == ([5] if barrier else [])
+        assert server.last_refusal["guard"] == (9 if held else 5)
+        assert server.main == int(held)
+        assert server.first_blocked.is_set() is held
+        assert waits == ([] if not held else [7.0] if barrier == "future" else [0])
         assert not server.written_turns
 
 
@@ -146,7 +167,9 @@ def test_failed_public_command_exports_only_fixed_categories(monkeypatch, tmp_pa
     def run(arguments, **options):
         calls.append((arguments, options))
         if mode == "timeout":
-            raise subprocess.TimeoutExpired(arguments, 5, output=secret, stderr=secret)
+            raise subprocess.TimeoutExpired(
+                arguments, options["timeout"], output=secret, stderr=secret
+            )
         return result
 
     monkeypatch.setattr(controller.subprocess, "run", run)
@@ -182,7 +205,7 @@ def test_failed_public_command_exports_only_fixed_categories(monkeypatch, tmp_pa
         "env": {},
         "capture_output": True,
         "text": True,
-        "timeout": 5,
+        "timeout": 20,
     }
 
 
@@ -211,6 +234,7 @@ def test_existing_caught_history_conflict_is_cached_without_an_extra_read(monkey
     assert actor.replied(p.REPLY, session) is False
     assert actor.read_error == 0 and len(calls) == 2
     assert (actor.read_calls, actor.read_result, actor.read_events) == (2, 2, 0)
+    assert all(request.timeout == 15 for request in calls)
 
 
 @pytest.mark.parametrize("checkpoint", [True, False])
@@ -267,7 +291,7 @@ def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
     monkeypatch.setattr(controller, "read_facts", lambda *args: {})
     monkeypatch.setattr(controller.resource, "setrlimit", lambda *args: None)
     monkeypatch.setattr(controller.shutil, "which", lambda *args, **kwargs: "/usr/bin/true")
-    clock = iter([10.0, 13.0, 14.0, 15.0])
+    clock = iter([10.0, 47.0, 55.0, 57.0])
     monkeypatch.setattr(controller, "time", SimpleNamespace(monotonic=lambda: next(clock)))
     root = tmp_path / "case"
     assert (
@@ -281,7 +305,8 @@ def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
     )
     report = json.loads((root / "evidence/controller.json").read_text())
     facts = report["failure_observation"]
-    assert facts["setup_ms"] == 3000 and facts["active_ms"] == 2000
+    assert report["error_type"] == "ValueError"  # Work still runs after the measured37s setup.
+    assert facts["setup_ms"] == 37000 and facts["active_ms"] == 10000
     assert facts["deadline_exhausted"] is False
     assert facts["provider_main"] == facts["provider_responses_written"] == 1
     assert facts["provider_response_write_errors"] == facts["provider_refused_count"] == 0
@@ -337,7 +362,7 @@ def test_failed_config_before_actor_keeps_command_facts_in_both_cases(
     report = json.loads((root / "evidence/controller.json").read_text())
     assert report["stage"] == "configure-primary"
     assert len(calls) == 1 and calls[0][0][5] == "config"
-    assert calls[0][1]["timeout"] == 5
+    assert calls[0][1]["timeout"] == 20
     observation = report["failure_observation"]
     assert observation["failed_command"] == "config"
     assert observation["command_returncode"] == 1

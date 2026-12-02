@@ -19,7 +19,7 @@ import psutil
 
 # Test helpers only. Product imports resolve from the installed distribution.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from git_harness.defaults import Environment  # noqa: E402
+from git_harness.defaults import DEFAULTS, Environment  # noqa: E402
 from git_harness.harnesses import HARNESSES  # noqa: E402
 from git_harness.harnesses.antigravity import runtime  # noqa: E402
 from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest  # noqa: E402
@@ -59,6 +59,7 @@ from tests.native.antigravity.oracle import (  # noqa: E402
 )
 from tests.native.antigravity.provision import pin_path  # noqa: E402
 from tests.native.claude.channel_controller import View  # noqa: E402
+from tests.support.acceptance import antigravity_timing  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
 
 # Temporary diagnostic composition; final acceptance must use the generated
@@ -249,7 +250,9 @@ class Actor:
     def replied(self, marker, session):
         self.read_calls += 1
         try:
-            result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
+            result = HARNESSES["antigravity"].read_history(
+                ReadHistoryRequest(session, antigravity_timing()["default"])
+            )
         except HistoryConflict:
             self.read_error = 1  # Existing caught HistoryConflict; no error text.
             self.read_result, self.read_events = 1, None
@@ -351,7 +354,7 @@ def call(cwd, environment, arguments):
             env=environment,
             capture_output=True,
             text=True,
-            timeout=5,
+            timeout=antigravity_timing()["command"],
         )
         assert result.returncode == 0, "public command failed: " + arguments[0]
     except (AssertionError, subprocess.TimeoutExpired) as error:
@@ -549,7 +552,9 @@ def install_history(root, cwd, environment):
         prefix.append(PortableEvent(canonical_event_id(provenance), provenance, kind, body, role))
     source.create("controlled-source", tuple(prefix))
     prior = source.read_history(
-        ReadHistoryRequest(NativeSession("fixture", "controlled-source", cwd), 2)
+        ReadHistoryRequest(
+            NativeSession("fixture", "controlled-source", cwd), antigravity_timing()["default"]
+        )
     )
     store = HistoryStore(target, Environment.from_environ(environment))
     with store.writer(create=True, timeout=3) as writer:
@@ -637,11 +642,17 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
         None,
     )
     setup_started = time.monotonic()
-    deadline = setup_started + 45
+    deadline = (
+        setup_started
+        + antigravity_timing(checkpoint_only=checkpoint_only, delivery_only=delivery_only)[
+            "controller"
+        ]
+    )
     active_started = None
     with wire.fixture(
         str(target.path), checkpoint_only=checkpoint_only, delivery_only=delivery_only
     ) as provider:
+        provider.deadline = deadline
         environment["GOOGLE_GEMINI_BASE_URL"] = f"http://127.0.0.1:{provider.server_port}"
         caller = {**environment, "HOME": str(root / "caller")}
         try:
@@ -689,7 +700,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                             "--target",
                             str(target.path),
                             "--timeout",
-                            "2s",
+                            DEFAULTS.timeout,
                         ],
                     )
                     assert "native accepted:" in response.stdout
@@ -720,7 +731,14 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     response = call(
                         cwd,
                         caller,
-                        ["message", wire.IDLE, "--target", str(target.path), "--timeout", "2s"],
+                        [
+                            "message",
+                            wire.IDLE,
+                            "--target",
+                            str(target.path),
+                            "--timeout",
+                            DEFAULTS.timeout,
+                        ],
                     )
                     assert "native accepted:" in response.stdout
                     enabled = True
@@ -841,7 +859,9 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         assert not store_for(actor).index_path.exists()
                     report["stage"] = "final-sync"
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
-                    actual = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
+                    actual = HARNESSES["antigravity"].read_history(
+                        ReadHistoryRequest(session, antigravity_timing()["default"])
+                    )
                     assert actual.session.session_id == actor.sid
                     absent = verify_trigger_history(
                         actor.pretrigger_events,

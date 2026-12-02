@@ -173,9 +173,16 @@ def main(argv=None):
             workspace.environment["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
             workspace.work = ROOT
             owned = Processes(workspace)
+            timeout = 120
+            if args.client == "antigravity" and args.suite in {"acceptance", "adapter"}:
+                from tests.support.acceptance import antigravity_timing
+
+                checkpoint = antigravity_timing(checkpoint_only=True)
+                delivery = antigravity_timing(delivery_only=True)
+                timeout = checkpoint["capsule"] + delivery["capsule"] + checkpoint["default"]
             process = owned.spawn(confined)
             try:
-                out, err = process.communicate(timeout=120)
+                out, err = process.communicate(timeout=timeout)
                 sys.stdout.write(out.decode(errors="replace"))
                 sys.stderr.write(err.decode(errors="replace"))
                 return process.returncode

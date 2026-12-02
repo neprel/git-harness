@@ -3,6 +3,9 @@
 import json
 from pathlib import Path
 
+from git_harness.defaults import DEFAULTS
+from git_harness.validation import duration
+
 CLIENTS = ("codex", "claude", "opencode", "pi", "antigravity")
 CASES = (
     "discovery",
@@ -19,6 +22,22 @@ CASES = (
     "nested_layout",
 )
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def antigravity_timing(*, checkpoint_only=False, delivery_only=False):
+    """Finite fixture allowances; public defaults and functional quotas stay fixed."""
+    if checkpoint_only and delivery_only:
+        raise ValueError("choose one Antigravity case")
+    positive = duration(DEFAULTS.timeout)
+    actors = 1 if delivery_only else 2
+    main = 4 if checkpoint_only else 5 if delivery_only else 6
+    controller = actors * 45 + main * positive
+    return {
+        "default": positive,
+        "command": positive + 5,
+        "controller": controller,
+        "capsule": controller + positive,
+    }
 
 
 def acceptance_nodes(client: str, *, root: Path = ROOT) -> list[str]:

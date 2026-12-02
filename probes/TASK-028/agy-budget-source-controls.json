@@ -1,0 +1,10 @@
+{
+  "works/tests/support/acceptance.py_whole_ast_after_exact_policy_reversal": true,
+  "works/tests/native/antigravity/controller.py_whole_ast_after_exact_policy_reversal": true,
+  "works/tests/native/antigravity/protocol.py_whole_ast_after_exact_policy_reversal": true,
+  "works/tests/native/antigravity/capsule.py_whole_ast_after_exact_policy_reversal": true,
+  "works/scripts/run_native.py_whole_ast_after_exact_policy_reversal": true,
+  "all_product_and_workflow_bytes_unchanged": true,
+  "actual_hook_and_negative_native_tests_unchanged": true,
+  "native_invocations": 0
+}

@@ -74,3 +74,20 @@ The Gemini response-envelope recipe derives from session-migrate
 is retained in `tests/support/LICENSE.session-migrate`. Accepted TASK-026 recipes
 for sender, trigger and summary context supply the bounded test behavior; no
 historical product snapshot, pass fixture or probe module is imported at runtime.
+
+The maintained functional fixture uses one composed finite watchdog on both OSes:
+45 seconds per planned actor plus the public 15-second default per fixed MAIN
+exchange. Delivery has one actor/five MAINs (controller120s, capsule135s),
+checkpoint two actors/four MAINs (150s/165s), and full composition two actors/six
+MAINs (180s/195s). Capsule finalization adds15s. The two-case `--suite acceptance`
+runner and its existing `--suite adapter` alias get135+165+15=315s, including
+report/cleanup allowance; foundation/cycle and other clients retain120s. These are test
+allowances, not public operation SLAs or evidence of macOS acceptance.
+
+Positive controller messages and history reads use the existing public default15s; the CLI
+subprocess wrapper allows15+5s startup/finish grace. Lightweight probes, negative
+timeout tests, configured3s hooks and every functional assertion remain unchanged.
+The first-response barrier waits only until the same finite controller deadline;
+cleanup still releases it, without adding a request or changing the exact context
+and response quotas. Earlier45/60s qualified records and subsequent failed macOS
+runs remain historical evidence; this timing policy does not rewrite their results.

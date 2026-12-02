@@ -14,6 +14,8 @@ from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
+from tests.support.acceptance import antigravity_timing
+
 SEED = "TASK026_NATIVE_CONTEXT_SEED"
 REPLY = "TASK026_NATIVE_CONTEXT_REPLY"
 SEND = "TASK026_BUSY_SEND_Привет\nλ🙂"
@@ -269,7 +271,9 @@ class Handler(BaseHTTPRequestHandler):
                 if turn == 0 and not self.server.checkpoint_only:
                     self.server.first_blocked.set()
                     self.refusal_guard = 9  # Existing first-response barrier expiry.
-                    if not self.server.release_first.wait(5):
+                    if not self.server.release_first.wait(
+                        max(0, self.server.deadline - time.monotonic())
+                    ):
                         raise ValueError
                     self.server.first_blocked.clear()
                 replies = (
@@ -316,6 +320,12 @@ def fixture(sender, *, checkpoint_only=False, delivery_only=False):
     server.last_refusal = {}
     server.refused, server.first_blocked = threading.Event(), threading.Event()
     server.release_first = threading.Event()
+    server.deadline = (
+        time.monotonic()
+        + antigravity_timing(checkpoint_only=checkpoint_only, delivery_only=delivery_only)[
+            "controller"
+        ]
+    )
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:

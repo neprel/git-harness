@@ -10,6 +10,7 @@ from pathlib import Path
 
 import git_harness
 from tests.native.antigravity.provision import pin_path
+from tests.support.acceptance import antigravity_timing
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
@@ -80,7 +81,9 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
             cwd=Path(temporary),
             trace=trace,
             strace="/usr/bin/strace",
-            timeout=60,
+            timeout=antigravity_timing(
+                checkpoint_only=checkpoint_only, delivery_only=delivery_only
+            )["capsule"],
         )
         if (root / "evidence").exists():
             shutil.copytree(root / "evidence", out / "observations")

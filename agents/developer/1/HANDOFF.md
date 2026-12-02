@@ -1,3 +1,17 @@
+# CURRENT TASK028 measured testbudget policy ready original source review
+
+Manager selectedSHARED actors*45+Main*DEFAULT15, ONEinitialcase deadline/no
+pause/resetframework: delivery120/checkpoint150/full180;capsule135/165/195.
+AgyacceptanceANDapprovedexistingadapteraliasouter315; otherclients/foundation/
+cycle/isolation120. Positivebusy/idleCLI+controllerhistoryDEFAULT15/wrapper20;
+firstbarrierremainingSAMEcase. Hook3/poll1/negative/product/sourceassertions/
+requests/cleanup/classificationallunchanged. OnehelperEXISTINGacceptance.py.
+Final329PASS9.29s/Ruff7/wholeASTexactreversal5modules PASS. Docsupdated;
+probes/TASK028/agy-budget-policy.md/sourcecontrols/log/repro. Commitcoherentowned
+paths thenoriginalreviewerpartialconsultation; managerONEactualMac2caseafterPASS.
+No developerNative/push/dispatch/retry/release; allprioractualFAILs retained.
+TASK028WORK/all5sharedpending/016HELD/ownerLICENSEfac6.
+
 # CURRENT TASK028 phase/RPC46886944214 FAILED2/2; actual budget facts
 
 Exact9a890745 verified/art15606782045 ZIP5e770c22 verified/evidence
