@@ -1,3 +1,19 @@
+# CURRENT TASK028 Pi46963299687 FAIL targetabsent+genericnative_operation
+
+Exactf967/art15651325677 ZIPd105ebca verified1FAIL0errskip58.69s/no165expiry.
+Firstidlecontroller369->wait205/capsule221. Precapture targetFalse; owner/alive/
+probeavailable/idleNoneUNQUERIED. Trustprompt+controllerselectionTrue(notNative
+consentreceipt); viewexitnotobservedlastpump. ONLYwarn_native_operationTrue,
+otherwarnFalse notproofguardshealthy. Nativehelpergenericcaughtfallback lacks
+operationprepare/register/exceptiontype/site, no title/SDK/permission/budgetfault
+inferred. Safehosted-intel-pi-existing-facts/assessment/report/provenance; raw0600/
+49182B/SHAb46db52e. Commit+manager/originalreviewer SAMEartifact/no replay. Propose
+manager-coordinated existingprivatehelpererrorclassifier ONLYalreadycaught
+exception/op/knownsitemetadata->fixednon-sensitivecodes, no raw/PID/path/query/
+NativeAPI/checks/outcome/deadline/retry/framework change. No productedit/newrun
+included beforeexactscope+source review. Agy902/OC11878/oldPiFAIL/oldproofsretained/
+028WORK/PiCodexClaude+all5cyclepending/016held/LICENSEfac6. No localNative/push/dispatch.
+
 # CURRENT TASK028 PiTEST existingfacts observation readyoriginalreview
 
 Managerapproved controllerONLY existingstate/probe target/owner/alive/available/

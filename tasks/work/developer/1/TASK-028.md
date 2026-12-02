@@ -2591,3 +2591,32 @@ underunchanged16KiB, not arbitraryintworstcase. Evidence
 `probes/TASK-028/pi-existing-facts-review.md` plusJSON/log. No Native/run/retry/
 productfix/SDKtitle/causeclaim. PriorPi1FAIL/Agy902/OC11878/oldproofs retained;
 TASK028WORK/PiCodexClaude+cyclepending/016held; owner+peerchanges untouched.
+
+
+### Pi existing-fact observation validation started — manager/1
+
+Reviewer partial PASSc81f41c4; readyf967a2e9ca1aa5d204dd8a35632276cbc63cc289
+pushed main. ONE _native-acceptance.yml workflow_dispatch46963299687, exact head
+API verified/Mac Pi single-node job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/46963299687).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/product fix/SDK-title compatibility claim; test-only
+already-computed facts export, all runtime/query/budget semantics unchanged.
+Prior Pi failure/Agy90245489/OC11878ce1 retained, TASK028 WORK/CodexClaude+
+all-five cycle pending/TASK016 held, owner changes untouched.
+
+### Pi existing-facts actual FAIL — developer/1
+
+Run46963299687 exactf967a2e9/art15651325677/ZIPd105ebca verified1FAIL0errskip
+58.69s/noouter165expiry; firstidle controller369->205/capsule221. Precapture:
+targetFalse, owner/probeNone UNQUERIED, trustprompt/controllerselectionTrue,
+viewexitnotobserved, genericwarn_native_operationTrue/allotherwarnFalse.
+[Proof and source qualification](../../../../probes/TASK-028/hosted-intel-pi-existing-facts/assessment.md).
+Rawprivate0600/49182B/SHAb46db52e; no newrawcontents. Existinghelper generic
+catch code doesn't identify exception/type/site or prepare/register; no native
+title/SDK/permission/deadline fault inferred. Sameproof toreviewer. Propose
+manager-coordinated minimum privatehelpererrorclassification from ALREADYcaught
+exception/operation/knownsite metadata, fixedboundednon-sensitivecodes, same
+checks/outcome/exit/deadlines/no retry/noextraqueries/framework/rawoutput.
+No productedit/newrun included. Agy902/OC11878/oldPiFAIL retained/028WORK/
+PiCodexClaude+allfivecyclepending/016held/LICENSEfac6 preserved.
