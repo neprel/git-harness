@@ -302,6 +302,8 @@ def test_outer_native_runner_composes_only_selected_acceptance(
         if not isolation and client == "antigravity" and suite in {"acceptance", "adapter"}
         else 415
         if not isolation and client == "opencode" and suite in {"acceptance", "adapter"}
+        else 165
+        if not isolation and client == "pi" and suite in {"acceptance", "adapter"}
         else 120
     ]
     assert closed == [True]
@@ -459,12 +461,12 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
 
 
-def test_mac_opencode_candidate_preserves_reused_linux_native_gate():
+def test_mac_pi_candidate_preserves_reused_linux_native_gate():
     from tests.support.acceptance import acceptance_nodes
 
     workflow = json.loads((WORKFLOWS / "_native-acceptance.yml").read_text())
     assert "workflow_dispatch" in workflow["on"]
-    mac = workflow["jobs"]["macos-opencode"]
+    mac = workflow["jobs"]["macos-pi"]
     assert mac["runs-on"] == "macos-15-intel"
     for caller, event, mac_only in (
         (workflow["name"], "workflow_dispatch", True),
@@ -473,7 +475,7 @@ def test_mac_opencode_candidate_preserves_reused_linux_native_gate():
         ("CI", "push", False),
         ("CI", "pull_request", False),
     ):
-        for job, expected in (("macos-opencode", mac_only), ("native-acceptance", not mac_only)):
+        for job, expected in (("macos-pi", mac_only), ("native-acceptance", not mac_only)):
             condition = (
                 workflow["jobs"][job]["if"]
                 .replace("github.workflow", "caller")
@@ -487,11 +489,11 @@ def test_mac_opencode_candidate_preserves_reused_linux_native_gate():
             )
     runs = [step["run"] for step in mac["steps"] if "run" in step]
     assert len(runs) == 2
-    assert "scripts/provision_native.py" in runs[0] and "--client opencode" in runs[0]
+    assert "scripts/provision_native.py" in runs[0] and "--client pi" in runs[0]
     assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
-    assert "--client opencode --suite acceptance" in runs[1]
+    assert "--client pi --suite acceptance" in runs[1]
     assert "--inside" not in runs[1]  # The existing runner must apply confinement first.
-    assert len(acceptance_nodes("opencode")) == 4
+    assert len(acceptance_nodes("pi")) == 1
 
 
 @pytest.mark.parametrize("denied", [True, False])
@@ -710,8 +712,9 @@ def test_opencode_watchdog_composes_actual_nodes_and_unchanged_controller_allowa
 
 @pytest.mark.parametrize("os_name", ["linux", "darwin"])
 @pytest.mark.parametrize("suite", ["adapter", "acceptance"])
-def test_opencode_outer_expiry_closes_once_without_retry_or_deadline_reset(
-    monkeypatch, tmp_path, capsys, os_name, suite
+@pytest.mark.parametrize("client, timeout", [("opencode", 415), ("pi", 165)])
+def test_selected_outer_expiry_closes_once_without_retry_or_deadline_reset(
+    monkeypatch, tmp_path, capsys, os_name, suite, client, timeout
 ):
     from types import SimpleNamespace
 
@@ -746,7 +749,7 @@ def test_opencode_outer_expiry_closes_once_without_retry_or_deadline_reset(
         run_native.main(
             [
                 "--client",
-                "opencode",
+                client,
                 "--suite",
                 suite,
                 "--manifest",
@@ -757,8 +760,46 @@ def test_opencode_outer_expiry_closes_once_without_retry_or_deadline_reset(
         )
         == 4
     )
-    assert calls == [415] and closed == [True] and spawned == [["unexecuted"]]
+    assert calls == [timeout] and closed == [True] and spawned == [["unexecuted"]]
     output = capsys.readouterr()
-    assert "timed out after 415" in output.err
+    assert f"timed out after {timeout}" in output.err
     assert "PRIVATE_PARTIAL" not in output.out + output.err
     assert not report.exists()
+
+
+def test_pi_watchdog_preserves_single_actual_node_capsule150_controller125():
+    import ast
+
+    from tests.support.acceptance import pi_timing
+
+    nodes = acceptance_nodes("pi")
+    assert nodes == ["tests/native/test_pi.py::test_owned_core_composition"]
+    entry = ast.parse((PRODUCT / "tests/native/test_pi.py").read_text())
+    assert any(
+        isinstance(n, ast.FunctionDef) and n.name == "test_owned_core_composition"
+        for n in entry.body
+    )
+    capsule = PRODUCT / "tests/native/pi/capsule.py"
+    calls = [
+        n
+        for n in ast.walk(ast.parse(capsule.read_text()))
+        if isinstance(n, ast.Call)
+        and isinstance(n.func, ast.Name)
+        and n.func.id == "run_audited_client"
+    ]
+    assert len(calls) == 1
+    timeout = next(k.value for k in calls[0].keywords if k.arg == "timeout")
+    assert (
+        eval(compile(ast.Expression(timeout), str(capsule), "eval"), {"pi_timing": pi_timing})
+        == 150
+    )
+    assert pi_timing() == {"capsule": 150, "runner": 165}
+    controller = ast.parse((PRODUCT / "tests/native/pi/controller.py").read_text())
+    deadline = next(
+        n
+        for n in controller.body
+        if isinstance(n, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "deadline" for t in n.targets)
+    )
+    assert isinstance(deadline.value, ast.BinOp) and isinstance(deadline.value.op, ast.Add)
+    assert deadline.value.right.value == 125

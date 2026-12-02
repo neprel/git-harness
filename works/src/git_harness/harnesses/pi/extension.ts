@@ -73,8 +73,9 @@ function invoke(mode: "prepare" | "register" | "finalize", value: any, cwd: stri
 }
 
 export default function (pi: ExtensionAPI) {
-  if (process.platform !== "linux" || process.arch !== "arm64" || VERSION !== "0.80.6")
-    throw Error("git-harness Pi requires the verified Linux ARM 0.80.6 build")
+  if (!((process.platform === "linux" && process.arch === "arm64") ||
+        (process.platform === "darwin" && process.arch === "x64")) || VERSION !== "0.80.6")
+    throw Error("git-harness Pi requires the pinned Linux ARM or macOS Intel 0.80.6 build")
   let current: Scope | undefined
   const snapshot = (scope: Scope): Native | undefined => {
     try {

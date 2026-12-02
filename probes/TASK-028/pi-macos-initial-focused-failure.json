@@ -1,0 +1,14 @@
+{
+  "result": "failed",
+  "passed": 552,
+  "failed": 1,
+  "seconds": 10.94,
+  "case": "test_native_acceptance_refuses_unverified_platform_before_any_client_lookup",
+  "cause": "old unit test forced x86_64 without setting OS; on actual Darwin host this is now supported",
+  "correction": "explicitly test unsupported Linux/x86_64; same before-client-lookup assertion preserved, new supported/unsupported capsule matrix also covers Darwin",
+  "private_log": "/tmp/task028-pi-initial-focused-tests.raw",
+  "bytes": 2550,
+  "sha256": "8bd24a792e1ee9620e653ed2d3e42301a26ff030a517c979374dd58bf7f4ebf4",
+  "mode": "0600",
+  "native_invocations": 0
+}

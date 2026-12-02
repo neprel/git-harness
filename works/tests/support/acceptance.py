@@ -62,6 +62,12 @@ def opencode_timing():
     }
 
 
+def pi_timing():
+    """One existing Pi capsule allowance plus one aggregate startup reserve."""
+    capsule = 150
+    return {"capsule": capsule, "runner": capsule + duration(DEFAULTS.timeout)}
+
+
 def acceptance_nodes(client: str, *, root: Path = ROOT) -> list[str]:
     value = json.loads((root / "tests/native/acceptance.json").read_text())
     if value.get("schema_version") != 1 or client not in CLIENTS:

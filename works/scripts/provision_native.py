@@ -81,7 +81,7 @@ def main():
             platform=sys.platform,
         )
         manifest["clients"][client] = record
-        if args.client == "all" and sys.platform == "darwin":
+        if sys.platform == "darwin" and (args.client == "all" or client == "pi"):
             record["architecture"] = "x86_64"
             if client != "pi":
                 with Path(record["executable"]).open("rb") as stream:
@@ -89,6 +89,25 @@ def main():
                 assert header[:4] == b"\xcf\xfa\xed\xfe"
                 assert int.from_bytes(header[4:8], "little") == 0x01000007
                 record["mach_o_cpu"] = 0x01000007
+            else:
+                from git_harness.harnesses.pi.native import client_files
+
+                entry = Path(record["executable"])
+                client_files(node / "bin/node", entry)
+                addon = entry.parents[1] / (
+                    "node_modules/@mariozechner/clipboard-darwin-x64/clipboard.darwin-x64.node"
+                )
+                digest = sha256(addon)
+                assert digest == "57a7dad2e361cf1f5537c5e0f4b7d40d6ca793a8aa133d14f1330bd7c5670d70"
+                with addon.open("rb") as stream:
+                    header = stream.read(16)
+                assert header[:4] == b"\xcf\xfa\xed\xfe"
+                assert int.from_bytes(header[4:8], "little") == 0x01000007
+                record["optional_darwin_addon"] = {
+                    "path": str(addon),
+                    "sha256": digest,
+                    "mach_o_cpu": 0x01000007,
+                }
         elif args.client == "all":
             record["architecture"] = "aarch64"
             if client == "claude":

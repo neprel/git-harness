@@ -1,6 +1,7 @@
 """Support metadata advertises only the verified platform and interfaces."""
 
 import importlib.util
+from types import SimpleNamespace
 
 import pytest
 
@@ -44,6 +45,7 @@ def test_native_acceptance_refuses_unverified_platform_before_any_client_lookup(
 ):
     from tests.native.pi import capsule
 
+    monkeypatch.setattr(capsule, "sys", SimpleNamespace(platform="linux"))
     monkeypatch.setattr(capsule.platform, "machine", lambda: "x86_64")
     monkeypatch.setattr(
         capsule, "verify_isolation", lambda: pytest.fail("no native isolation/client lookup")

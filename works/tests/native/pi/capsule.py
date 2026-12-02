@@ -16,6 +16,7 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ConfigureRequest
 from git_harness.harnesses.pi import native
 from git_harness.invocation import installed_invocation
+from tests.support.acceptance import pi_timing
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
@@ -83,11 +84,12 @@ def current_runtime():
 
 
 def exercise(request, monkeypatch, out, workspace_root):
-    assert (
+    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+    assert mac or (
         sys.platform == "linux"
         and platform.machine() == "aarch64"
         and Path("/.dockerenv").is_file()
-    ), "Pi native acceptance requires private Linux ARM Docker before client lookup"
+    ), "Pi native acceptance requires private Linux ARM Docker or macOS Intel before client lookup"
     out.mkdir()
     report = {"scope": "current runtime; two sequential TUIs/3fixedMAIN/zeroAUX/one3600timer"}
     workspace = provider = None
@@ -103,11 +105,16 @@ def exercise(request, monkeypatch, out, workspace_root):
         node = Path(manifest["node"]["directory"]) / "bin/node"
         entry = Path(record["executable"]).resolve()
         assert manifest["node"]["version"] == "22.19.0"
-        assert record["version"] == "0.80.6" and record["architecture"] == "aarch64"
+        assert record["version"] == "0.80.6"
+        assert record["architecture"] == ("x86_64" if mac else "aarch64")
         native.client_files(node, entry)
-        addon = record["optional_arm_addon"]
-        assert digest(Path(addon["path"])) == addon["sha256"] and addon["elf_machine"] == 183
-        workspace = Workspace(workspace_root)
+        addon = record["optional_darwin_addon" if mac else "optional_arm_addon"]
+        assert digest(Path(addon["path"])) == addon["sha256"]
+        if mac:
+            assert addon["mach_o_cpu"] == 0x01000007
+        else:
+            assert addon["elf_machine"] == 183
+        workspace = Workspace(workspace_root.resolve())
         env = workspace.environment
         (workspace.bin / "pi").symlink_to(entry)
         env.update(
@@ -205,7 +212,7 @@ def exercise(request, monkeypatch, out, workspace_root):
                     cwd=workspace.work,
                     trace=out / "installed-core.trace",
                     strace="/usr/bin/strace",
-                    timeout=150,
+                    timeout=pi_timing()["capsule"],
                 )
                 (out / "controller.stdout").write_bytes(result.stdout)
                 (out / "controller.stderr").write_bytes(result.stderr)
@@ -221,10 +228,13 @@ def exercise(request, monkeypatch, out, workspace_root):
                 for sequence, (_, body) in enumerate(provider.requests, 1):
                     verify_main(body, sequence)
                 provider.assert_clean()
-                trace = (out / "installed-core.trace").read_text()
-                assert "127.0.0.1" in trace and f"htons({provider.server_port})" in trace
-                ports = re.findall(r"sin6?_port=htons\((\d+)\)", trace)
-                assert ports and set(ports) == {str(provider.server_port)}
+                if not mac:
+                    trace = (out / "installed-core.trace").read_text()
+                    assert "127.0.0.1" in trace and f"htons({provider.server_port})" in trace
+                    ports = re.findall(r"sin6?_port=htons\((\d+)\)", trace)
+                    assert ports and set(ports) == {str(provider.server_port)}
+                # Darwin uses inherited verified child confinement; all three
+                # actual provider requests and ordered content above stay required.
                 native.client_files(node, entry)
                 report.update(
                     result="passed",

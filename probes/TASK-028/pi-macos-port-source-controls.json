@@ -1,0 +1,18 @@
+{
+  "result": "passed",
+  "base": "11878ce1",
+  "whole_native_ast_restored": true,
+  "whole_extension_bytes_restored": true,
+  "whole_provision_ast_restored": true,
+  "whole_capsule_functional_ast_restored": true,
+  "whole_entry_helper_runner_ast_restored": true,
+  "workflow_only_selected_mac_fields": true,
+  "unchanged": [
+    "works/tests/native/pi/controller.py",
+    "works/src/git_harness/harnesses/pi/protocol.py",
+    "works/tests/support/native_isolation.py",
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml"
+  ],
+  "native_invocations": 0
+}

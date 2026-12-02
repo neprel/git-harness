@@ -1,3 +1,22 @@
+# CURRENT TASK028 PiMacIntel source+fixture+selection readyoriginalreview
+
+Agy902/OC11878 qualifiedactualaccepted/no replay. ManagerapprovedPi minimumport:
+LinuxARM+DarwinIntel native/JSplatform +verifiedMacNodeSHA, entry165JS/modules/
+package/argvtitle/parentUIDPIDbirthcwdprofile/resource/resnapshot/SDK/history/
+UNCERTAINsendreloadguards SAME. MacPi-only lockaddonSHA+MachIntel beforemanifest;
+LinuxARM ELF/strace untouched. Canonicalfixture/Macinheritedchildconfinement+
+exact3MAINordered0AUX unchangedfunctionalcontroller125/capsule150. ONLYPi aliases
+outer165bothOS/others120+OC415+Agy763/oneinitialdeadline. ExistingMacjobPi-only
+fields/client/report/artifact; sameIntel/job20/actions/condition/reusableLinuxCI.
+553PythonPASS8s/Ruff11/6actualJSguard sourcePASS/workflowlint0/privatebuild2resource
+bytes/sourcewholeAST+extensionbytesreversal PASS. Initial552+1 oldOSassumptionfail
+preservedprivate; explicitunsupportedLinuxx86 prelookupassertion+newMacmatrix same.
+ActualMacPi title/SDK/delivery/history/normalexit UNVERIFIED, noNativePASSclaimed.
+probes/TASK028/pi-macos-port.md+repro/sourcepin/provision/budget/selectioncontrols.
+Scopedcommit+originalreviewer COHERENTsource beforemanagerONEexistingnativecase.
+Preserve/include11878OCpeerappend+managerPiauthorization intask. No Native/local
+client/run/retry/push/dispatch; 028WORK/CodexClaudePi+all5cyclepending/016held/LICENSEfac6.
+
 # CURRENT TASK028 OC46950471937 ACTUAL4PASS pendingindependentartifactreview
 
 Exactf2d6d0ac/art15643567359 ZIP9dfaf69b live/head/digest/reportverifiedSUCCESS4PASS/

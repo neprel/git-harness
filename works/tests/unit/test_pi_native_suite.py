@@ -430,3 +430,42 @@ def test_current_runtime_is_the_current_package_and_all111_resources():
         hashlib.sha256((package.parent / name).read_bytes()).hexdigest() == digest
         for name, digest in value["files"].items()
     )
+
+
+@pytest.mark.parametrize(
+    "os_name,machine,docker,allowed",
+    [
+        ("darwin", "x86_64", False, True),
+        ("linux", "aarch64", True, True),
+        ("darwin", "arm64", False, False),
+        ("linux", "x86_64", True, False),
+        ("linux", "aarch64", False, False),
+    ],
+)
+def test_capsule_requires_supported_private_os_and_isolation_before_manifest(
+    tmp_path, monkeypatch, os_name, machine, docker, allowed
+):
+    from tests.native.pi import capsule
+
+    calls = []
+
+    class ManifestBoundary(BaseException):
+        pass
+
+    def lookup(name):
+        calls.append("manifest")
+        raise ManifestBoundary
+
+    is_file = Path.is_file
+    monkeypatch.setattr(
+        Path, "is_file", lambda path: docker if path == Path("/.dockerenv") else is_file(path)
+    )
+    monkeypatch.setattr(capsule, "sys", SimpleNamespace(platform=os_name))
+    monkeypatch.setattr(capsule.platform, "machine", lambda: machine)
+    monkeypatch.setattr(capsule, "enable_loopback", lambda: calls.append("loopback"))
+    monkeypatch.setattr(capsule, "verify_isolation", lambda: calls.append("isolated") or {})
+    monkeypatch.setattr(capsule, "record_failure", lambda *args: {})
+    request = SimpleNamespace(config=SimpleNamespace(getoption=lookup))
+    with pytest.raises(ManifestBoundary if allowed else AssertionError):
+        capsule.exercise(request, monkeypatch, tmp_path / "out", tmp_path / "native")
+    assert calls == (["loopback", "isolated", "manifest"] if allowed else [])

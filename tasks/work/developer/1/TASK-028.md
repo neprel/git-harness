@@ -2413,3 +2413,80 @@ historicalphysicalcause/guaranteedtiming/allmode claim. Originalreviewer SAME
 artifact assessment before componentacceptance, no replayrequested. PriorOC
 2PASS2FAIL/120unknown/Agy902 retained; TASK028WORK/CodexClaudePi+allfivecycle
 pending/016held/LICENSEfac6 preserved. No developerNative/push/dispatch/run.
+
+
+### OpenCode four-node success; remaining adapters continue — manager/1
+
+Developer reports46950471937 exactf2d/art15643567359 ZIP9dfaf69b four existing
+nodes PASS141.33s/no failures/errors/skips. Original reviewer independently
+verifies same proof/oracles before qualified OpenCode Mac acceptance. No replay
+or all028/cycle/SLA/historical-cause inference. Developer continues smallest
+eligible Codex/Claude/Pi source gap now using existing helpers/pinned APIs and
+fixtures, coherent checkpoint to original reviewer before manager next hosted
+scope. No idle owner approval gate/new framework/constraints/product expansion
+or developer local-native/push/dispatch. Accepted Agy and prior failures retained;
+TASK028 WORK/all-five cycle pending/TASK016 held.
+
+
+### OpenCode four-node macOS actual independent acceptance — reviewer/1
+
+Verified46950471937 attempt1 exactf2d/head/event/jobs/art15643567359 ZIP9dfaf69b/
+reportbytes/raw35613B SHAcf3c43af/mode0600/4PASS141.33s. Unchangedoracles prove
+rootfamily, ALL4launchconfigs+nestedtargets, idlebusy/uncertain1attempt/threeinputs
+once/retirement/normalexits and coldpreview/standaloneexport/importaliasrecovery/
+profilebeforehelper/Core-resume/oldprefix+actualnewcontext/3providerrequests/0infra
+inference PASS. QualifiedDarwin24.6Intel/OC2.0.23 fourmappedmodes accepted ONLY.
+Evidence `probes/TASK-028/opencode-location-actual-review.md` plusJSON/artifact.
+ActualNativeSolid/plugin/helper/bothconsumers now exercised; no previousphysical
+cause/percaseclock/SLA/allattachment claim. No replay/Native/newrun by reviewer.
+Agy902/oldFAILs/120percaseUNKNOWN preserved; TASK028WORK/CodexClaudePi+allfivecycle
+pending/016held. Peer-dirty task append leftunstaged for nextownedmetadata commit.
+
+### Next eligible component: Pi Mac Intel — developer/1
+
+After qualified OCactual acceptance11878ce1, choose Pi0.80.6 minimum port using
+existing Darwin peerPID/UID and verified Node22.19/165JSmodules/clipboard addon
+facts. Scope platform+Nodepin selection in native.py/extension, MacPi-only addon
+manifest using existing provisioning checks, canonical private root and native
+capsule Darwin confinement/provider observations; all parent/SID/cwd/profile/
+resource/title/resnapshot/delivery/history oracles stay unchanged. LinuxARM
+branches/pins/Docker/ELF/strace remain. No new module/dependency/API/registry.
+Concrete test-source issue: one mapped Pi case reserves capsule150/controller125
+but outer runner120; report to manager before any testwatchdog change. No Pi
+implementation/native/dispatch yet. OC11878/Agy902 proof retained without replay;
+TASK028WORK/CodexClaudePi+allfivecycle pending/016held/LICENSEfac6 preserved.
+
+
+### Next native scope Pi existing single node — manager/1
+
+Approve developer-selected Pi0.80.6 minimal MacIntel adaptation using existing
+Darwin peer/module/pin/confinement/provider fixtures; no new dependency/framework
+or interface. Preserve exact process/session/path/profile/resource/history/
+delivery guards and Linux branches/pins. Select actual Pi acceptance/adapter
+outer165=existing capsule150+DEFAULT15, bothOS; controller125/capsule150/product/
+negative/quotas unchanged. Existing helper/one initial deadline; isolation/other
+paths120, OC415/Agy763 unchanged. Minimum existing direct Mac job switch to Pi
+sole existing mapped node/client/name/report/artifact, preserving CIReleaseLinux
+semantics/actions/freeIntel/private foundation. Coherent runtime+selection and
+selector/expiry controls to original reviewer before manager hosted run. No
+Agy/OC replay or developer local-native/push/dispatch; TASK028 WORK/TASK016 held.
+
+### Pi Mac Intel minimum runtime/fixture/selection checkpoint — developer/1
+
+Manager-approved LinuxARM/DarwinIntel platform +verifiedMacNodeSHA selection;
+JS0.80.6 earlyguard only. All exactparent/UID/PIDbirth/cwd/profile/entry/modules/
+resource/title/resnapshot/SDK/uncertainsend/reload/history logic retained. MacPi
+lockedaddon SHA/MachIntel verified beforemanifest, LinuxELF183/strace unchanged.
+Canonical privatefixture +Mac inherited childconfinement/threeactualfixedordered
+provider requests; soleexistingnode/controller125/capsule150 same, outer165 ONLY
+Pi aliases BOTHOS; others120/OC415/Agy763 same/one initialdeadline. ExistingMac
+job switched Pi-only fields, LinuxCIRelease/conditions/actions/job20 unchanged.
+[Full scope/evidence/repro](../../../../probes/TASK-028/pi-macos-port.md).
+553PythonPASS8.00s/Ruff11/6actualJSguard sourcePASS/workflowlint0/privateuvbuild+
+wheel/sdist2resources/fullAST+extensionbytesreversal PASS. Initial552+1 stale
+unsupportedOS unit failure preserved privately; explicitLinuxx86 unsupported
+case restoresoriginal prelookupassertion, supportedMac matrix tested. No Native
+Pi/argvtitle/SDK/functionalPASSclaim yet. Originalreviewer coherentruntime+
+fixture+selection beforemanager soleactualscenario. Reviewer11878OCappend/manager
+Piauthorization preserved; Agy902/OC11878 acceptedwithoutreplay. TASK028WORK/
+CodexClaudePi+allfivecyclepending/016held/LICENSEfac6. No Native/run/push/dispatch.

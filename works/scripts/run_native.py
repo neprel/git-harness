@@ -195,6 +195,14 @@ def main(argv=None):
                 from tests.support.acceptance import opencode_timing
 
                 timeout = opencode_timing()["runner"]
+            if (
+                not args.isolation_only
+                and args.client == "pi"
+                and args.suite in {"acceptance", "adapter"}
+            ):
+                from tests.support.acceptance import pi_timing
+
+                timeout = pi_timing()["runner"]
             process = owned.spawn(confined)
             try:
                 out, err = process.communicate(timeout=timeout)

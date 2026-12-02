@@ -16,6 +16,7 @@ from . import configuration, read_context
 from .history import VERSION, session_id
 
 NODE_SHA256 = "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+MAC_NODE_SHA256 = "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
 ENTRY_SHA256 = "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
 # Aggregate of the 165 exact npm root dist/*.js records retained in the accepted
 # TASK-014 native-initial.py EXPECTED_MODULES, sorted by package-relative path.
@@ -92,11 +93,16 @@ REGISTRATION = "_GIT_HARNESS_PI_REGISTRATION"
 
 
 def supported_platform():
-    return platform.system() == "Linux" and platform.machine() == "aarch64"
+    return (platform.system(), platform.machine()) in {("Linux", "aarch64"), ("Darwin", "x86_64")}
 
 
 def client_files(executable, entry):
-    if hashlib.sha256(raw_file(executable, 200 * 1024 * 1024)).hexdigest() != NODE_SHA256:
+    node_sha256 = (
+        MAC_NODE_SHA256
+        if (platform.system(), platform.machine()) == ("Darwin", "x86_64")
+        else NODE_SHA256
+    )
+    if hashlib.sha256(raw_file(executable, 200 * 1024 * 1024)).hexdigest() != node_sha256:
         raise ValueError("Pi native Node build differs")
     if hashlib.sha256(raw_file(entry, 4 * 1024 * 1024)).hexdigest() != ENTRY_SHA256:
         raise ValueError("Pi native CLI build differs")
@@ -149,7 +155,7 @@ def validate_context(value):
 def verify(value, extension):
     validate_context(value)
     if not supported_platform():
-        raise ValueError("Pi native parent is verified on Linux ARM only")
+        raise ValueError("Pi native parent requires Linux ARM or macOS Intel")
     parent = psutil.Process(os.getppid())
     captured = snapshot(parent)
     identity, uid, executable, arguments, cwd, environment = captured

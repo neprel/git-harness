@@ -1,0 +1,15 @@
+{
+  "result": "passed",
+  "private_output_directory": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-pi-macos-build-sdxklew0",
+  "artifacts": [
+    "git_harness-1.0.0-py3-none-any.whl",
+    "git_harness-1.0.0.tar.gz"
+  ],
+  "source_resource_sha256": {
+    "git_harness/harnesses/pi/native.py": "3500d79b6c460dd060d5fd28e3827b0ac8b59e3eb6e627d93297ebd4e8f01315",
+    "git_harness/harnesses/pi/extension.ts": "756cb44eafe170ff7d61063b518725c992a7b9c4448863209e4287fb06534661"
+  },
+  "wheel_sdist_bytes_match": true,
+  "existing_shared_dist_untouched": true,
+  "native_invocations": 0
+}

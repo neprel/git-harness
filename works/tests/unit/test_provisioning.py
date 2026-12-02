@@ -256,3 +256,101 @@ def test_arm64_installs_unchanged_lock_without_scripts(
     assert pin["version"] == version
     assert pin["lock_sha256"] == sha256(locks / (client + ".json"))
     assert pin["executable"].endswith(suffix)
+
+
+@pytest.mark.parametrize(
+    "os_name,architecture,client,change",
+    [("darwin", "x86_64", "pi", change) for change in ("valid", "hash", "magic", "cpu")]
+    + [("darwin", "x86_64", "all", "valid"), ("linux", "aarch64", "all", "valid")],
+)
+def test_pi_provision_records_only_verified_platform_addon(
+    monkeypatch, tmp_path, os_name, architecture, client, change
+):
+    import sys
+
+    from git_harness.harnesses.pi import native
+    from scripts import provision_native as provision
+    from tests.native.antigravity import provision as agy
+
+    destination = tmp_path / "new"
+    checked, installs = [], []
+    arm_hash = "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf"
+    mac_hash = "57a7dad2e361cf1f5537c5e0f4b7d40d6ca793a8aa133d14f1330bd7c5670d70"
+    real_sha = provision.sha256
+
+    def download(url, path, digest):
+        path.write_bytes(b"synthetic archive, not extracted or executed")
+
+    def extract(archive, target):
+        node = target / "fake-node"
+        (node / "bin").mkdir(parents=True)
+        (node / "bin/node").write_bytes(b"synthetic node, never executed")
+        return node
+
+    def install(node, target, name, locks, **options):
+        installs.append((name, options))
+        if name != "pi":
+            entry = target / "bin" / name
+            entry.parent.mkdir(parents=True)
+            header = bytearray(64)
+            if os_name == "darwin":
+                header[:8] = b"\xcf\xfa\xed\xfe" + (0x01000007).to_bytes(4, "little")
+            else:
+                header[:6] = b"\x7fELF\x02\x01"
+                header[18:20] = (183).to_bytes(2, "little")
+            entry.write_bytes(header)
+        else:
+            root = target / "node_modules/@earendil-works/pi-coding-agent"
+            entry = root / "dist/cli.js"
+            entry.parent.mkdir(parents=True)
+            entry.write_bytes(b"synthetic JS, never executed")
+            suffix = "darwin-x64" if os_name == "darwin" else "linux-arm64-gnu"
+            addon = root / f"node_modules/@mariozechner/clipboard-{suffix}/clipboard.{suffix}.node"
+            addon.parent.mkdir(parents=True)
+            header = bytearray(64)
+            if os_name == "darwin":
+                header[:8] = b"\xcf\xfa\xed\xfe" + (0x01000007).to_bytes(4, "little")
+                if change == "magic":
+                    header[0] = 0
+                if change == "cpu":
+                    header[4:8] = (0x0100000C).to_bytes(4, "little")
+            else:
+                header[:6] = b"\x7fELF\x02\x01"
+                header[18:20] = (183).to_bytes(2, "little")
+            addon.write_bytes(header)
+        return {"version": provision.CLIENTS[name][1], "executable": str(entry)}
+
+    def digest(path):
+        if path.name.startswith("clipboard."):
+            return "0" * 64 if change == "hash" else mac_hash if os_name == "darwin" else arm_hash
+        return real_sha(path)
+
+    monkeypatch.chdir(provision.ROOT)
+    monkeypatch.setattr(provision, "sys", type("System", (), {"platform": os_name}))
+    monkeypatch.setattr(provision.platform, "machine", lambda: architecture)
+    monkeypatch.setattr(provision, "download", download)
+    monkeypatch.setattr(provision, "extract_node", extract)
+    monkeypatch.setattr(provision, "install_client", install)
+    monkeypatch.setattr(provision, "sha256", digest)
+    monkeypatch.setattr(native, "client_files", lambda *values: checked.append(values))
+    monkeypatch.setattr(agy, "provision", lambda *args, **options: {"version": "1.5.20"})
+    monkeypatch.setattr(
+        sys, "argv", ["provision_native", "--destination", str(destination), "--client", client]
+    )
+    if change != "valid":
+        with pytest.raises(AssertionError):
+            provision.main()
+        assert not (destination / "manifest.json").exists()
+    else:
+        provision.main()
+        manifest = json.loads((destination / "manifest.json").read_text())
+        pin = manifest["clients"]["pi"]
+        assert pin["architecture"] == architecture
+        key = "optional_darwin_addon" if os_name == "darwin" else "optional_arm_addon"
+        assert pin[key]["sha256"] == (mac_hash if os_name == "darwin" else arm_hash)
+        assert pin[key]["mach_o_cpu" if os_name == "darwin" else "elf_machine"] == (
+            0x01000007 if os_name == "darwin" else 183
+        )
+        assert ("optional_arm_addon" if os_name == "darwin" else "optional_darwin_addon") not in pin
+        assert len(installs) == (1 if client == "pi" else 4)
+    assert len(checked) == 1

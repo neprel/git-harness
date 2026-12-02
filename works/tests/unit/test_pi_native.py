@@ -15,8 +15,8 @@ pytestmark = pytest.mark.unit
 SID = "10000000-0000-4000-8000-000000000000"
 
 
-@pytest.fixture
-def parent(workspace, monkeypatch):
+@pytest.fixture(params=[("Linux", "aarch64"), ("Darwin", "x86_64")])
+def parent(request, workspace, monkeypatch):
     workspace.environment["GIT_HARNESS_HISTORY_MAX_SIZE"] = "1"
     root = workspace.root / "synthetic-package"
     dist = root / "dist"
@@ -44,7 +44,11 @@ def parent(workspace, monkeypatch):
     monkeypatch.setattr(native, "MODULES_SHA256", digest)
     executable = workspace.root / "synthetic-node"
     executable.write_bytes(b"synthetic Node, not executed")
-    monkeypatch.setattr(native, "NODE_SHA256", hashlib.sha256(executable.read_bytes()).hexdigest())
+    monkeypatch.setattr(
+        native,
+        "NODE_SHA256" if request.param[0] == "Linux" else "MAC_NODE_SHA256",
+        hashlib.sha256(executable.read_bytes()).hexdigest(),
+    )
     monkeypatch.setattr(native, "ENTRY_SHA256", hashlib.sha256(entry.read_bytes()).hexdigest())
     extension = workspace.work / ".pi/extensions/git-harness.ts"
     extension.parent.mkdir(parents=True)
@@ -77,8 +81,8 @@ def parent(workspace, monkeypatch):
         cwd=lambda: str(workspace.work),
     )
     monkeypatch.setattr(native.psutil, "Process", lambda *_: fake)
-    monkeypatch.setattr(native.platform, "system", lambda: "Linux")
-    monkeypatch.setattr(native.platform, "machine", lambda: "aarch64")
+    monkeypatch.setattr(native.platform, "system", lambda: request.param[0])
+    monkeypatch.setattr(native.platform, "machine", lambda: request.param[1])
     monkeypatch.setattr(native, "process_alive", lambda _: True)
     monkeypatch.chdir(workspace.work)
     return context, extension, arguments, fake, entry
@@ -293,3 +297,30 @@ def test_configured_root_keeps_unrelated_explicit_extensions(parent):
     context["explicit_extension"] = False
     native.verify(context, str(extension))
     assert unrelated.read_text() == "// user code, never executed in this test"
+
+
+@pytest.mark.parametrize(
+    "system,machine,expected",
+    [
+        ("Linux", "aarch64", True),
+        ("Darwin", "x86_64", True),
+        ("Linux", "x86_64", False),
+        ("Darwin", "arm64", False),
+        ("Windows", "AMD64", False),
+    ],
+)
+def test_exact_native_platform_selection(monkeypatch, system, machine, expected):
+    monkeypatch.setattr(native.platform, "system", lambda: system)
+    monkeypatch.setattr(native.platform, "machine", lambda: machine)
+    assert native.supported_platform() is expected
+
+
+def test_other_os_node_pin_cannot_replace_selected_native_node_pin(parent, monkeypatch):
+    context, extension, _, _, _ = parent
+    selected = "MAC_NODE_SHA256" if native.platform.system() == "Darwin" else "NODE_SHA256"
+    other = "NODE_SHA256" if selected == "MAC_NODE_SHA256" else "MAC_NODE_SHA256"
+    monkeypatch.setattr(native, other, "0" * 64)
+    assert native.verify(context, str(extension))[0].pid == context["pid"]
+    monkeypatch.setattr(native, selected, "0" * 64)
+    with pytest.raises(ValueError, match="Node build differs"):
+        native.verify(context, str(extension))

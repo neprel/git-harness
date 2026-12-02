@@ -1,0 +1,16 @@
+(node:90895) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ linux/arm64/0.80.6 (0.505208ms)
+✔ darwin/x64/0.80.6 (0.069458ms)
+✔ linux/x64/0.80.6 (0.242417ms)
+✔ darwin/arm64/0.80.6 (0.088167ms)
+✔ win32/x64/0.80.6 (0.08825ms)
+✔ darwin/x64/0.80.7 (0.684125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.722084
