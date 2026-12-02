@@ -9,8 +9,8 @@ Works with existing TUIs. No LLM calls by Git Harness.
 |---|---|
 | Transfer context through common history | `git-harness sync` → `git-harness run --harness claude` |
 | Message a running agent; provide a reply target | `git-harness message --target agents/developer/1 --from agents/manager/1 "Run tests"` |
-| Watch files or logs | `git-harness watcher --path "src/**/*.py" --message "Review changes" --background` |
-| Send interval or cron reminders | `git-harness timer --every 5m --message "Check tasks" --background` |
+| Watch files or logs | `git-harness watcher --target agents/developer/1 --path "src/**/*.py" --message "Review changes" --background` |
+| Send interval or cron reminders | `git-harness timer --target agents/developer/1 --every 5m --message "Check tasks" --background` |
 | Check availability and state | `git-harness check --target agents/developer/1 --json` |
 | Start or resume an interactive session | `git-harness run --harness codex` |
 | Stop workers; collect orphaned watchers/timers | `git-harness stop` / `git-harness stop --gc` |
@@ -66,8 +66,9 @@ Native integration maintains it:
 - `harness`: current/last-used harness; nested objects retain native session IDs.
 - Optional fields: transport endpoints and tmux pane. Availability comes from `check`.
 
-`--target` / `--from` accept a directory or registration file. History is stored
-separately in adjacent `history/` when enabled.
+`--target` / `--from` accept a directory or registration file. `--target` defaults
+to `.`; watcher `--path` resolves from the command’s working directory. History
+is stored separately in adjacent `history/` when enabled.
 
 ## Flow
 
