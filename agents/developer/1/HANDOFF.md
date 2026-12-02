@@ -1,3 +1,16 @@
+# CURRENT TASK028 run46904095756 FAIL2/2 before watcher/checkpoint
+
+Exactreadya6b1abc4/art15617912030 ZIPc6fc0556 verified/safehosted-intel-agy-watcher.
+Bothseed-primary/no reg/probe/read; observe remaining120/observe140/phase3parent
+1544checkpoint/1336delivery ms/prep1/lock0/notentered =>1s prelock exceeded.
+Aggregateparentvalidation NOTisolatedhash/lock. IDLEreplyFalse/Core0/pendingunknown.
+Checkpoint150s Main1Aux1write1/statuserrors2/checkpointerrors1; delivery120s Main1
+Aux1write0/refused1guard9/statuserrors1/checkpointerrors0. No watcher/timerstarted;
+previous468977watcher/nestedpredicategaps stillunresolved. Detailed assessment in
+probes/TASK028/hosted-intel-agy-watcher. No guessedfix/cache/timeout/guard/retry/run.
+Commit exact evidence+task/HANDOFF; originalreviewer independent/managernextscope.
+AlloldFAILs/TASK028WORK/all5+cyclepending/TASK016HELD/LICENSEfac6 preserved.
+
 # CURRENT TASK028 minimal watcher/Core passive checkpoint ready source review
 
 Fixed CLI/errorcode vsdiagnostic count +existing Native/RPCframes fromSAMEwatcher

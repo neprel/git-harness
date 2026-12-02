@@ -1096,3 +1096,48 @@ public omission onlyNone, every measuredFalse/0 and private report preserved.
 No source blocker to manager's bounded two-case diagnostic; no worker/checkpoint
 repair or cause inferred. Native0/no dispatch/product edit by reviewer. All prior
 FAILs retained; partial only: TASK-028 WORK/all-five+cycle pending; TASK-016 held.
+
+
+### Existing watcher/checkpoint facts validation started — manager/1
+
+Reviewer partial PASS exacte3af7f9b; ready a6b1abc45ae11f094ae52867e449f4092cd3f30b
+pushed main. ONE _native-acceptance.yml workflow_dispatch46904095756, exact head
+verified by API; Mac two-case job running, direct Linux intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/46904095756).
+Developer preserves exact-head artifact/fixed watcher code and checkpoint facts;
+reviewer independently checks same proof. No repeat dispatch or cause inferred.
+No added I/O/clock/product/timing/guard changes; old FAILs retained. TASK028 work/
+all-five+cycle pending, TASK016 held; owner AGENTS/LICENSE untouched.
+
+### Existing watcher/Core diagnostic run46904095756 — developer/1
+
+Actual exact reviewed a6b1abc45ae11f094ae52867e449f4092cd3f30b FAILED2/2.
+Artifact15617912030 ZIPc6fc0556932fc376a4ccc1f5c7c3f652dd7ec6dd25d7c4e93ff77e7b5449f345
+verified against live API/head. Safe run/report/provenance and detailed findings:
+`probes/TASK-028/hosted-intel-agy-watcher/assessment.md`.
+
+Both fail seed-primary/no registration/probe/history reads. Failed callbacks
+observe/remaining120/callerobserve140/phase3; parent1544ms checkpoint and1336ms
+delivery, preparation1ms/lock0/notentered: unchanged1s expires BEFORE lock.
+Parent is aggregate validation, not isolated hash timing. Existing IDLEreplyFalse/
+Coreevents0 confirmed; pendingStop absent remains unknown. Checkpoint150s exhausted
+Main1Aux1/write1/statuserrors2/checkpointerrors1; delivery120s/Main1Aux1/write0/
+refused1guard9/statuserrors1/checkpointerrors0. No watcher/timer reached, so previous
+watcher/nested-checkpoint failure gaps remain unresolved. All old FAILs retained;
+no new fix/run/timeout/cache/guard change inferred. TASK028WORK/all-five+cycle
+pending/TASK016held. Notify manager/original reviewer for independent assessment.
+
+
+### Repeated measured registration-budget failure — manager/1
+
+Developer reports46904095756 FAIL2/2, no registration or watcher reached.
+Parent validation1544ms/1336ms repeats earlier1054ms, exceeding existing status
+bridge1s before lock. This demonstrates an inadequate current allocation for
+mandatory validation on hosted Mac; it does not isolate a hash benchmark.
+No further repetition of unchanged diagnostic cases. Developer and reviewer
+inspect approved timeout requirements/provenance and propose the simplest
+correction using existing budgets, preserving all required validation and
+uncertainty. Distinguish normative bounds from incidental hardcoded limits;
+report a real approved-interface conflict before substantial change. No caching,
+new framework, source fix or new run authorized by this investigation alone.
+TASK028 WORK/TASK016 held; previous watcher/checkpoint gaps unresolved.
