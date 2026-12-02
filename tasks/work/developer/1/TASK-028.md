@@ -2490,3 +2490,19 @@ Pi/argvtitle/SDK/functionalPASSclaim yet. Originalreviewer coherentruntime+
 fixture+selection beforemanager soleactualscenario. Reviewer11878OCappend/manager
 Piauthorization preserved; Agy902/OC11878 acceptedwithoutreplay. TASK028WORK/
 CodexClaudePi+allfivecyclepending/016held/LICENSEfac6. No Native/run/push/dispatch.
+
+
+### Pi macOS coherent source independent partial acceptance — reviewer/1
+
+Scoped1ca194b8 SOURCE/CONTROLS accepted. Independentarchive553PythonPASS9.73s/
+6actualJSguard sourcePASS/Ruff+format11/workflowlint0/build+2resources/fullisolated
+29distributionPASS. Rehashed cachedNode/entry/addon+lockedSHA512/MachIntel and
+all165JSaggregate asDATAonly. Whole native/provision/capsule/entry/helper/runner
+AST+entireextensionbyte reversal prove selectedplatform/pin/fixture165 changes,
+Linux branches/allotherSDK/title/owner/history/sendUNCERTAIN guards intact.
+WorkflowONLYexistingdirectMacPi fields, LinuxCIRelease same.80selectors/8expiry
+controls retain other120/OC415/Agy763; actual1mappednode/capsule150/controller125/
+outer165 verified. Evidence `probes/TASK-028/pi-macos-review.md` plusJSON/3logs.
+No Native/replay/run/supportclaim; actualMacargv/title/SDK/delivery/context/history
+pending. Agy902/OC11878/oldproofs retained; TASK028WORK/PiCodexClaude+cyclepending/
+TASK016held. OwnerAGENTS/LICENSE/peerchanges untouched.
