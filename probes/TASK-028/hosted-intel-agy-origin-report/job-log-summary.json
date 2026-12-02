@@ -1,0 +1,13 @@
+{
+  "pytest_summary_seconds": [
+    "272.50"
+  ],
+  "failure_facts_compact_file_equivalent_bytes": [
+    1022,
+    1887,
+    1887,
+    1022
+  ],
+  "failure_summary_overflow_mentions": 0,
+  "all_saved_failure_facts_within_16k": true
+}

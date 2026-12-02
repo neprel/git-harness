@@ -1673,3 +1673,38 @@ other2048 limits unchanged. Evidence/reproduction:
 `probes/TASK-028/agy-origin-report-review.md` and linked JSON/log.
 No Native/run/retry/product edit. Attempt2 remains2FAIL/deliveryfacts unknown,
 prior qualified actual passes preserved. TASK028WORK/allfive+cycle pending/016held.
+
+
+### Local origin reuse and report correction validation — manager/1
+
+Reviewer partial PASS9525faca, readybd23c4e7ea1415e9b89ec4a87b60c411880e5638
+pushed main. ONE direct _native-acceptance.yml workflow_dispatch46923437335,
+exact head verified API; Mac two-case job running/Linux direct intentionally
+skipped. [Run](https://github.com/neprel/git-harness/actions/runs/46923437335).
+Developer preserves exact-head artifact/results; reviewer independently checks
+same proof. No repeat dispatch/3s completion/delivery acceptance inferred.
+Previous actual failures/qualified passes retained; TASK028 WORK/all-five+cycle
+pending, TASK016 held. Owner AGENTS/LICENSE untouched.
+
+### Origin/report actual46923437335 FAILED2/2 — developer/1
+
+Exact reviewedbd23c4e7ea1415e9b89ec4a87b60c411880e5638/art15630032141
+ZIP3ed32812176531abc6cbed1862c2b7401a42f12a1099bc3c994f82b01e88db3d verified
+live head/run/digest.2FAIL0errors/skips; bothfailurefacts nowretained, no overflow.
+Safe evidence/assessment `probes/TASK-028/hosted-intel-agy-origin-report/assessment.md`.
+
+Checkpointnested983/150s/Native4IDLEtrue/Core2/pendingTrue. Failedafter_status
+HistoryConflict9/NOTexpired/site123/calleron_stop7line121. CONFIRMED own source
+wiringbug: registration69 originfromprivate_observe overwritten75bycontextdict,
+passed93towrongtype _parent_from_origin123. Rename existing metadata var context
+and realregistration.main-through-Core regression needed; originalreviewer gets
+correction. Existingdirecthelper tests/mockedentry missed this actualplumbing.
+
+Delivery timer759 providerrefused (NOTdeadline), setup37278active75409/Main5write5/
+refused1route1guard3 limit5/allowed4 =>extra MAIN beyondquota, not schema/barrier.
+Watcheraccepted1/newverifiedStop3>2/idle+reply; timerstarted/due2/send1accepted1/
+worker1running1; cachedNativeprobeunknown,callbacks8failed0. Finaltimer/normalexit/
+sync notaccepted. Sourcecleanupafterack currentlygatedbehind actor.current/available;
+recurrence8s mayoutruncleanup, exacttick/Nativeattempt binding unretained. No quota/
+freshStop/interval/deadline fix inferred. AlloldFAIL/PASSproofs/TASK028WORK/016held
+preserved. No developerNative/newrun/retry/push; LICENSEfac6 unchanged.

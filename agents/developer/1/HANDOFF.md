@@ -1,3 +1,19 @@
+# CURRENT TASK02846923437335FAIL2/2 confirmedoriginshadow+timerextraMAIN
+
+Exactbd23/art15630032141 ZIP3ed32812 verified/hosted-intel-agy-origin-report.
+Checkpointnested983/Native4IDLEtrue/Core2pending; afterstatusHistoryConflict9
+NOTexpired/runtime_parent_from_origin123 rejectsTYPE. Confirmedregistration69origin
+local overwritten75bycontextdict thenpassed93. Correct onlymetadata varname->context
++REALregistration.main-through-Core test; oldtests mockboundarymissedbug. Return
+originalreviewer. No newguards/budgets/Nativecause needed.
+Deliverytimer759/refused1guard3 Main5==limit5/write5/allowed4, NOTdeadline;
+watchaccepted1+freshStop3>2, timerdue2/send1accepted1/worker1running1. Cleanupack
+check sitsAFTERprobe/available gate; recurrence mayoutpaceit butexactattemptcause
+unretained. No quota/freshStop/interval/deadline change inferred. Bothfactsretained
+16KiB/nooverflow; priorlostfactsnotrecovered. Rawprivate38514B SHA9ed638b0.
+Commit exactevidence/task/HANDOFF thenmanager+originalreviewer; fixconfirmedown
+shadowing withinapprovedscope. No newrun/retry/push/Native. 028WORK/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 localorigin reuse+failure16KiB ready originalreview
 
 Managerapproved KISSprivate_observe->(result,origin), publicobserve/Adapter unchanged.
