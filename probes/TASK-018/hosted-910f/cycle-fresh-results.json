@@ -1,0 +1,31 @@
+[
+  {
+    "client": "codex",
+    "selected_nodes": [
+      "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 0,
+    "inner_exit": 0,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:de5b9d7a7a415cfa9c56f9b63c6e866bd5119843bf51da7891a8b5a329d1c980",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "codex",
+      "exit": 0,
+      "selected_nodes": [
+        "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+      ],
+      "failure_facts": []
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": false
+  }
+]

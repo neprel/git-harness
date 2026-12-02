@@ -96,3 +96,20 @@ without any key.71 focused cycle/controller/protocol tests PASS0.74s; Ruff pass.
 Only the failed cycle is selected in run_cycle_fresh.py (one container480s);
 Channels/Agy and the earlier eight positives are excluded. Original review and
 source-image preflight precede execution; no automatic retry.
+
+## Corrected cycle-only actual result
+
+Exact8003e284/de5b9d7a after8c4675ff source/image preflight and manager finite
+scope: ONE shared cycle **1PASS/0failure-error-skip**, driver/inner0. Only the
+cycle node was selected. Its existing strict assertions require all six Core
+phases, actual receiving context/suffix/native readback, canonical counts
+2/4/6/8/10/12, normal foreground exit0 and original-owner absence at every switch,
+zero provider refusals and no forced cleanup. Empty failure facts are expected
+on success; no failure phase or private frame is recovered from this result.
+
+Report export0/remove0/absenceTRUE; image-filtered all-container inventory empty.
+No Channels/Agy or other positive replay. Prior cycle local failure and910f/EFDF
+hosted failures remain; hosted910f cycle cause still unknown. Localuv0.9.30 vs
+CI0.13 qualification remains. No canonical push/dispatch/manual/tag/publication.
+Original actual-result assessment and next genuine hosted gate remain pending;
+TASK-018 is open and016 waits. Root LICENSE SHAfac6 remains unchanged.
