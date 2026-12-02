@@ -316,3 +316,17 @@ Historical trace fixtures remain byte-for-byte. No production/package/workflow/
 node-count/Native/model/image/full-local changes or runs. Failed57 exact pair/order
 remains unverified and its failure is preserved. No new hosted run/dispatch until
 original exact-source review and manager scope.
+
+
+### Independent split-kill parser source review — reviewer/1
+
+Qualified SOURCE/CONTROLSPASS exacta7865415. [Review/contract/proof/evidence](../../../../probes/TASK-016/review-split-kill-parser.md).
+Completepredicate/firstmatch unchanged. Splitrequires exacthook/exactworkerSIGTERM
+entry,nextsamePIDnon-signal row matchingzeroresume, entry<resume<hookexit; ENTRY
+stamp retainsoldstrictorder andlate-resumeafterworkerexit passes. WholemoduleAST
+oldafteronlyhelperremoval+oneassignment reversal/alloriginalguardspreserved.
+Independent214affectedchecks10.60s+Ruff2PASS. No runtime/package/workflow/map/
+fixture/guard change, no Native/image/build/fullsuite. Livefailed57artifact/head/
+digest+6savedreportsverified10-1FAIL; matchingactualrows/orderUNVERIFIED/cause
+notproved/no retrospectivePASS. No sourceblocker to managernewheadgates; whole016
+OPEN/newtestedartifactpending. RestoreALLcommit/push/branch/manualfreezeafterrecord.

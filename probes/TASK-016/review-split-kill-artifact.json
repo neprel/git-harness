@@ -1,0 +1,23 @@
+{
+  "head": "57de91dc924925b5054024e32d756242b97fb213",
+  "run": 46841798561,
+  "artifact": 15585189683,
+  "zip_sha256": "6d95dcea4791dc62aac97b03d8d398b7c6c144cbc6990de781c8ed827cd521a3",
+  "live_head_run_digest_and_six_saved_json_bytes_match": [
+    "manual-native-acceptance-antigravity.json",
+    "manual-native-acceptance-claude.json",
+    "manual-native-acceptance-codex.json",
+    "manual-native-acceptance-cycle.json",
+    "manual-native-acceptance-opencode.json",
+    "manual-native-acceptance-pi.json"
+  ],
+  "tests": 11,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failed_source_byte_matches_current": true,
+  "controller_exit": 0,
+  "failure": "StopIteration channel_trace.py71 complete kill predicate",
+  "matching_split_rows_and_full_trace_order": "not exported; cannot establish actual complete lifecycle from counts",
+  "native_invocations": 0
+}

@@ -1,0 +1,19 @@
+{
+  "source": "a78654152b124cd5e71df55f4343375151f971f4",
+  "baseline": "57de91dc924925b5054024e32d756242b97fb213",
+  "changed_product_paths": [
+    "works/tests/native/claude/channel_trace.py",
+    "works/tests/unit/test_claude_channel_native_proof.py"
+  ],
+  "module_ast_identical_after_only_helper_removal_and_signal_assignment_reversal": true,
+  "complete_predicate_generator_and_first_match_semantics_identical": true,
+  "split_zero_resume_bound_to_next_same_sender_non_signal_row": true,
+  "returns_entry_timestamp_with_entry_before_resume_before_hook_exit": true,
+  "valid_resume_after_worker_exit_control_present": true,
+  "all_original_signal_worker_zero_exit_parent_hook_wait_order_and_3s_guards_unchanged": true,
+  "runtime_packaged_inputs_workflows_native_map_and_historical_fixtures_byte_unchanged": true,
+  "required_native_nodes_unchanged": 11,
+  "failed57_pair_and_order_still_unverified": true,
+  "native_client_invocations": 0,
+  "builds": 0
+}
