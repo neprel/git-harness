@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 4be5 PRLinux3.13 job143211333255/46808165800 setupERROR verified
+livehead/run/failure+99077B SHAbb5e;3449PASS0FAIL1ERROR retained_views beforebody,
+actualprivate2sBudgetexpiry/detailedIO-schedulingcauseUNKNOWN. Ordinaryregister
+helper default15s reusecandidatecontractconsistent, not2sSLA; preserveexplicit
+1/2s totalbudget+0.05sIO/owner-CAS-recovery/runtimechecks. ExistingClauderealfile
+precedent. hosted-4be5 review-findings+review-pr-linux313-setup.jsonsaved/taskappend
+UNSTAGEDwithpeerpendingedits. Exactsource+allactivationIOcontrolsreview next/no
+Native/currentjobscontinue/no cancel-rerun-push-dispatch-manual. ReviewerNative0/
+whole018OPEN/016waits/preserveoldresults+ownerpeerfiles.
+
 CURRENT TASK018 d52ee4a3 unit-onlybudget SOURCE/CONTROLSPASS.51independentrealPython
 controls3.15s/Ruff299/map/workflowlint;2sadjacentbudget/sleep5-output70000/onechild/
 reap assertions+actual>LIMITvs0 bytes retained. Runtime/Native/workflow/package
