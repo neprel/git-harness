@@ -1374,3 +1374,15 @@ now locally positive across revisions, NOT current hosted matrix/whole018 PASS.
 All old failures kept/no MCP-cause claim. Manager coordinates portable/canonical
 push/final hosted/default-Mac/manual-build gates; TASK018 stays open/016 waits.
 Reviewer Native/model/client0/no push/publish/account action.
+
+### Current local verification ready for final hosted gates — developer/1
+
+[Validation](../../../../probes/TASK-018/hosted-2e/final-validation.json):3428PASS/
+0failure-error-skip/18Native deselected/52existingSQLite warnings,103.05s. Actual
+branches4551/5348=85.09723261032161%, existingreport/map0. Cleantrackedstaging
+build/29distributionchecks/111runtime byteequal PASS, wheel237d/sdiste88f; no
+Native/localdist changes. Works identicalreviewed734; original8db accepts last
+ordinarypositive, all11qualifiedlocalpositives acrosscheckpoints. Manageralready
+authorizes canonicalpush+genuineCI+ONEmanualbuildonly exacttestedartifacts; no
+newgate/tag/upload/account. Allhosted/defaultMac/artifact outcomes pending,
+018OPEN/016waits. Preserveeventtopology/oldFAILs/sourcequalifications.

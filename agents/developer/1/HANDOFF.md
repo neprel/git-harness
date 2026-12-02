@@ -1,3 +1,20 @@
+# CURRENT localverificationPASS; canonicalpush/finalgates next authorized
+
+Original8db acceptsordinary734/c70 PASS; all11distinctqualifiedLOCALpositives
+acrosscheckpoints, NOTcurrenthostedgate/018PASS. Fullcurrentportable3428PASS/
+0failure-error-skip/18Native deselected/52SQLitewarnings/103.05s; branch4551/5348
+85.09723261032161%/existingreport0/map0. Worksbyteidentical734. Cleantrackedstage
+9f620f1f build29distchecks/111runtime exact PASS, wheel237d/sdiste88f/localdist
+untouched; localartifacts NOThostedreleaseartifacts. final-validation/package/
+portable JSON/logs underhosted-2e, check_final_package.py repro, stagingpointer
+/tmp/task018-final-package-location. Managerauthorized canonicalpush +finalCI +
+ONEmanualbuildonly Release afterchecks/actualassessment (bothdone); no newowner
+gate/tag/upload/account. PreserveapprovedReleasePR skipduplicateNative/build,
+manualfullgates/buildonly/no publish. Nextpushcurrentbranch normally, identify
+exactSHA/runs andrecordALLmatrix/native/cycle/artifacts/capacity-vs-testfailures.
+No Native/debug replay now.018OPEN/016waits/finalhosted/defaultMac/buildonly needed.
+PreserveownerAGENTS/LICENSE/peers/native messaging/commit--onlyownpaths.
+
 # CURRENT actual clear-close734/c70 ONEordinaryPASS; no Native running
 
 clear-close-results/claude:1PASS0fail-error-skip/driver-inner0/reportexport-rm0/

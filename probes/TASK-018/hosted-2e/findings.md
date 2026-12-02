@@ -346,3 +346,20 @@ recordedcheckpoints, not onecurrenthostedrun/simultaneousmatrix/fullTASK018PASS.
 Originalactualassessment requested. Finalgenuinehosted/defaultMac/manualbuildonly
 required; managercoordinatescanonicalpush/finalgates. No push/tag/publish/account
 action or newNative loop. Currentportable source verification proceeds separately.
+
+## Current final local portable and package verification
+
+3428PASS/0failure-error-skip/18Native deselected/52SQLiteResourceWarnings in103.05s.
+Existingreport_ci branchgate0:4551/5348=85.09723261032161%; combined90.52 notused
+asbranchfloor. Requirementsmap0. Sourceworks byteidenticalreviewed734ffcd0.
+Local cleantrackedstaging9f620f1f build+29distributionchecks PASS;111source/wheel/
+sdist runtimefiles exact. WheelSHA237d unchanged, sdistSHAe88fb32e475031c0769cbd56
+aaf0e2af548e0cea4fcf460634c9bfc9a09eb3a3. Originaldist untouched/no Native run.
+Artifacts retained onlylocalstaging, NOThostedreleaseartifacts/owneruploadinput.
+Reproducecheck_final_package.py; finalvalidation/report/packageJSON/logs retained.
+
+Manager authorized ordinarycanonicalpush andfinalCI plusONEmanualbuildonlyRelease
+afterthesechecks/actual8dbd assessment. ReleasePR event keepsduplicateNative/build
+skipped byapprovedtopology; manualfullgates/build cannotpublish. No newowner
+gate/tag/upload/account/action. Record allgenuinehostedmatrix/native/cycle/artifact
+results, distinguish capacity cancellations from testfailures.018stillOPEN.
