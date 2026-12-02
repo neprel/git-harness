@@ -564,3 +564,17 @@ gate; entiretracemodule afteronlyexitfallback/docstring. Allotherguards unchange
 A3global45s/outer60 and3shook unchanged. No product/workflow/pins/nodecounts/Native/
 image/fullsuite/hosted/push/retry/publication. PriorFAILs/causequalifications and
 ownerfiles preserved. Exactsource originalreview next; whole016OPEN.
+
+
+### Independent authorized A1/A2 source review — reviewer/1
+
+Qualified SOURCE/CONTROLSPASS exacta06cf775. [Detailed verdict/evidence](../../../../probes/TASK-016/review-short-readme.md#owner-authorized-a1a2-exact-implementation-review).
+A1ONLYordinaryrun registrationlambda; wait/frame/consent/currentunknown-to-ready
+proof preserved. A2exactPIDzeroentry+laterterminal0+independent0 returnsactual
+terminalstamp, oldcomplete/resumepaths unchanged. EntiremoduleASTs reconstruct
+old afteronlythosechanges; allowner/input/context/history/requests/cleanup/order/
+wait/hook3s guards unchanged. Independent266checks10.10s/Ruff4PASS. Runtime/package/
+workflows/pins/nodes/A3global45-outer60 unchanged. No Native/image/fullsuite/
+hosted/productedit; no new acceptancegate or A3diagnosticblocker. OldFAILs/causes
+notrelabeled; whole016needsactualnewheadgates/testedartifact. Twoexistingmetadata
+pathsONLY committed, thenfreeze; managercontrolspush/hosted/manualscope.

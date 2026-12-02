@@ -165,3 +165,44 @@ normal exit/worker cleanup;85% branch floor/no required skips/exact artifact gat
 A1/A2 are not claims about past causes and do not authorize a retry or Native
 experiment. Whole TASK016 remains open until exact final hosted gates/artifacts.
 Manager records owner scope and controls subsequent implementation/run decisions.
+
+## Owner-authorized A1/A2 exact implementation review
+
+Qualified SOURCE/CONTROLS PASS exacta06cf77572f79e7d653adc20a1e27d88b6414a2b. A1 changes ONLY
+the ordinary Cycle.run registration lambda to evaluate current(name) independently
+of an empty filtered frame. Entire cycle module AST reconstructs its predecessor
+after that one reversal. Actual wait still pumps frame/consent twice in the
+controlled unknown-then-ready case for both empty/nonempty frames, performs no
+input, and cannot pass before independent current() evidence. All later input,
+actual receiving context/new turn/suffix, history/owner/provider/cleanup checks
+and diagnostic branches are unchanged.
+
+A2 retains exact old complete and resumed exit paths. ONLY when no matching
+resume exists, the fallback requires independently confirmed status0, the exact
+PID's zero unfinished entry and a later exact-PID terminal0 row. It returns actual
+terminal time, not entry time. Missing/foreign/nonzero/killed/out-of-order status
+refuses; old exact hook wait, signal/worker/parent ordering and hook<3s still bind
+the observed completion. Entire trace module AST reconstructs the predecessor
+after reversing only this fallback/docstring; old resumed condition/result are
+AST-identical. Integrated hook+parent terminal alternatives pass all three existing
+complete/early-split/late-split kill forms; historical fixtures remain unchanged.
+
+Independent exact-archive verification from works/:266PASS in10.10s using
+`uv run --locked pytest --no-cov tests/unit/test_cycle_controller.py tests/unit/test_cycle_protocol.py tests/unit/test_claude_channel_native_proof.py tests/unit/test_claude_channel_native_suite.py tests/unit/test_native_isolation.py`.
+Ruff check/format PASS4 changed files. Independent scope proof confirms only
+two native test-support modules and their two proof files differ from34a02112.
+Private reproducibility log SHA256 `d7f2bcd5794f683b58cec36a4f9e502c7b36f15a9666763faecc991c8024b890`;
+independent scope/AST facts SHA256 `8d48eb36b7e6258f77a71e12809cc18f6d9f15e4be87fee4140e7ee4082b48d6`.
+Executor source hashes/controls remain unchanged in audit-a1a2-controls.json/log;
+this independent verdict is appended to the existing review record only.
+
+Runtime111, packaged docs/resources/version/dependencies, workflows, pins, native
+map/nodes, isolation and actual functional acceptance remain unchanged. A3 inner45s
+and outer60s are unchanged; actual configured hook3s is preserved. No new budget
+framework, Native/image/release build/full-suite rerun, hosted dispatch, product
+edit, push/tag/upload or account action. Old failed runs/unknown causes remain
+failed; no claim these candidates caused or fixed a past hosted failure.
+No source blocker to manager's already specified new-head hosted gates. A3 remains
+a policy/evidence limit, not a newly imposed diagnostic acceptance blocker. Whole
+TASK016 still requires actual final exact-head CI/manual-tested artifact/owner
+handoff. Restore mutation freeze after this two-path review-record commit.
