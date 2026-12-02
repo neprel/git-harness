@@ -1479,3 +1479,12 @@ ASTunchanged/privatebound/exactsource-pins/ONEcollect/D1cleanup. Startingexistin
 authorized run_channels_facts.py ONEChannelsnode/ONEcontainer360 ONLY; TENmanual
 positives/Agy/cycle excluded/NOAgyNative/no retry. No predicates/inputs/probes/
 quota/budget change; recordactualfacts/privatehash/export/rm/absence next.
+
+### ONE local Channels diagnostic PASS, hosted fault unreproduced — developer/1
+
+[Findings](../../../../probes/TASK-018/hosted-efdf/findings.md):ONEPASS0fail-error-
+skip/driver-inner0/reportexport-rm0/absenceTRUE. AllcurrentChannelsassertions run;
+no failurephase/selection facts produced. Instrumentationonly/no Nativeinput/
+predicate/runtime/budgetfix; twoEFDFhostedtimeouts remainFAIL/unknowncause. Local
+uv0.9 vsCI0.13 qualification retained. No positive replay/Agy/cycle/newNative/
+push/dispatch; source-only exactenvironment/fixture comparison next.018OPEN.

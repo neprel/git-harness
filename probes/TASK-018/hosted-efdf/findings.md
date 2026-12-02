@@ -120,3 +120,16 @@ Pythoncontrols/exactoriginalsource-imagepreflight. AgyCIrefusal stays unresolved
 addPASSIVE fixedrejection/duecounts only forfuturegates, NOAgyreplay now. Preserve
 10currentmanualpositives/cycle, alloldFAILs; no blanketretry/dispatch/push/cancel/
 new Native loop.018OPEN/016waits/finalgenuineCI+manualbuildallgates stillrequired.
+
+## ONE local Channels scalar diagnostic PASS, hosted fault not reproduced
+
+Exacte145e3b0/image8dbec28f ONEChannels node PASS/0fail-error-skip, driver-inner0/
+reportexport-rm0/absenceTRUE. No privateframeexport needed onPASS. Existing full
+configuration/consent/startup/MAIN/busyDEFERRED3/history/normalNative0/worker and
+fixture cleanup assertions execute. No input/predicate/timeout/quota/runtime fix
+wasmade; instrumentation only. No failingwaitsite/responsecounter/selection facts
+were produced, so this is NOT a fix/cause/CIpass for two currenthostedtimeouts.
+Retainedimage usesuv0.9.30; genuineCI usesuv0.13.0/currentfoundation. This known
+qualification remains; do not guess which difference matters. No new local
+positive replay/Agy/cycle/fullgate/dispatch/push. Source-only exactenvironment/
+fixture comparison can inform manager nextscope. Bothhostedfailures remainOPEN.

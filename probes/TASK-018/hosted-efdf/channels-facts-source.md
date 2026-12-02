@@ -94,3 +94,12 @@ Native replay, new full gate, automatic retry or runtime/input/budget correction
 Both hosted failure records and manual Agy positive remain qualified. Actual
 Channels phase and final genuine CI/manual build-only/whole018 acceptance remain
 open;016 waits. Reviewer Native/model/client/push/dispatch/cancel/publish:0.
+
+## Actual ONEdiagnostic result — developer/1
+
+channels-facts-results/claude.json:ONEPASS0fail-error-skip/driver-inner0/reportexport-
+rm0/absenceTRUE, failurefacts/observations empty. All currentChannels assertions
+execute; no new privateframe onPASS. Hostfault notreproduced/no cause/fix/hosted
+acceptance claim. No input/predicate/quota/budget/runtime changes. Retaineduv0.9
+imagequalification vsCI0.13 remains. No positive replay/newNative/Agy/cycle/push/
+dispatch; manager nextsource-only comparison needed.

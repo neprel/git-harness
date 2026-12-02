@@ -1,3 +1,26 @@
+# CURRENT ONE local Channels diag PASS, hostedfault NOTreproduced; no Native running
+
+channels-facts-results/claude JSON ONEPASS0fail-error-skip/driver-inner0/reportexport-
+rm0/absenceTRUE, emptyfailurefacts/observations/no privateframe. AllChannels
+assertions execute. Instrumentationonly, no input/predicate/budget/runtimefix;
+EFDF CI/manual Channelswait358 stillFAIL/unknowncause. DO NOT claimfix/hostedPASS
+or rerunlocalpositive/Agy/cycle. Retained8dbimageuv0.9.30 vsCI0.13/currentfoundation
+qualification. Managernextsource-only exactenvironment/fixture comparison needed.
+Currente145/7b source diagnostics reviewed1668177c; parentCIall18portable/12foundation
+PASS, manual10/1/CI9/2/PRsuccess/buildpublishSKIP/no dist preserved. RemoteEFDF
+unchanged, no newpush/dispatch/cancel; metadataLOCAL afterEFDF.018OPEN/016waits.
+
+Potential bounded sourcecomparison only: tests/native/Dockerfile.foundation pinned
+uvbasee5b655.. +setup-uv0.13; localretainedf49/base456Python3.12.12/uv0.9.30. Check
+actualimagePython/OpenSSL/tmux/uv/base-layer metadata (Native0), notguessdifferences.
+Channelsonecase passeslocally vsrealgroup ordinary+Channels failshosted; inspect
+sharedfixture/module/config dataonly before any newNative. Rootfixture variable
+GIT_HARNESS_CHANNEL_CASE_ROOT setcorrectly fromcapsule tochild, notobviousrootbug.
+No literalMCP/input/workaround change without facts. ExistingChannelspublicsource
+sends2CSIUp inonewrite atMCP, but no phase/selection evidence yet! Do not guess.
+PrivateGHAlog lacksfacts; currentreporteronlyints/bools/Noneobs/stageletters.
+PreserveownerLICENSE/AGENTS/peers/native messaging/commit--onlyownpaths.
+
 # CURRENT ONEChannels diagnostic starting after1668177c
 
 Exacte145e3b0/8dbec28f qualifiedSOURCE/IMAGEPASS213independentcontrols/ASTsame/
