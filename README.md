@@ -155,4 +155,4 @@ Git and task reviews preserve the history.
 [Timers](works/docs/timers.md) · [Testing](works/docs/testing.md) · [Publishing](works/PUBLISHING.md)
 
 Product source and development commands live in [`works/`](works/).
-MIT licensed; adapted history code retains the [session-migrate notice](works/THIRD_PARTY_NOTICES.md).
+MIT licensed.
