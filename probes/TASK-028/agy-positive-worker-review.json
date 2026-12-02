@@ -1,0 +1,29 @@
+{
+  "source": "673791fae16f60ad9bd6e1d3a05f48b743beb290",
+  "baseline": "100ea5976bf93177296727b135e5b8de25260661",
+  "whole_controller_bytes_only_two_approved_positive_argument_replacements": true,
+  "all_other_product_tests_workflows_configuration_hooks_deadlines_negative_controls_and_nodes_unchanged": true,
+  "native_invocations": 0,
+  "task_acceptance": false,
+  "relevant_tests_passed": 194,
+  "seconds": 9.25,
+  "ruff_format_files": 1,
+  "actual_argument_parse": {
+    "controls": [
+      {
+        "command": "watcher",
+        "actual_positive_timeout": 15.0,
+        "public_default": 15.0,
+        "explicit_short_timeout": 0.001
+      },
+      {
+        "command": "timer",
+        "actual_positive_timeout": 15.0,
+        "public_default": 15.0,
+        "explicit_short_timeout": 0.001
+      }
+    ],
+    "native_invocations": 0
+  },
+  "hosted_dispatches": 0
+}

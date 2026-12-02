@@ -1312,3 +1312,17 @@ two-batch summary alone; no retry/fallback/guard weakening. Positive fixture
 worker3 is not a product SLA; approved two-argument DEFAULT15 correction is
 within FEATURE-001 scope. No source edits/native run by reviewer. TASK-028 remains
 WORK/all-five+shared-cycle pending; TASK-016 held; prior failures stay failed.
+
+
+### Partial positive-worker fixture consultation — reviewer/1
+
+Qualified `673791fa` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-positive-worker-review.md).
+Whole controller bytes differ only at the two authorized positive watcher/timer
+arguments3s->DEFAULTS.timeout. Exact isolated relevant194 PASS9.25s/Ruff+format1;
+actual argument lists through real CLI parser select15s default and honor1ms.
+All product/hooks/status3/Stop3/negative/outer/helper/protocol/quotas/assertions
+unchanged. Prior actual checkpoint PASS remains exact-source qualified; its
+branch does not reach modified lists. No source blocker to manager's next bounded
+actual validation; no delivery15s success or fatal-attempt cause claimed. Native0/
+no dispatch/product edit by reviewer. Partial only: TASK-028 WORK/all-five+cycle
+pending; TASK-016 held; old failed artifacts unchanged.
