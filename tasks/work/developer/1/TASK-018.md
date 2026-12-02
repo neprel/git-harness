@@ -2124,3 +2124,7 @@ Qualified exact6ed currentCI46817825660+PRRelease46817825671 SUCCESS verified.
 build/publish skips correct. No replay/codechange. ONEmanual46819046190 ongoing
 at observation/UNASSESSED, no distributions/publication claim or redispatch.
 Whole018+testedmanualartifact stillpending/016waits/reviewerNative-push-dispatch0.
+
+### Current manual native reply-observation failure — developer/1
+
+ONEmanual46819046190 exact6ed completedFAIL onlyClaudeChannels:10/11NativePASS, waitcaller777/controller372 afteroneMAIN/no rejects; contiguousreply notseen in strippedrawPTY within25s, rendered/persisted state/underlyingcause UNKNOWN. CI11NativePASS and CI+PRSUCCESS remain.18portable3454PASS each/no errorskips/>=85;12foundationPASS. Build/publishSKIP/no distributions. [Facts and bounded source assessment](../../../../probes/TASK-018/hosted-6ed4/findings.md). No retry/redispatch/localNative/image/source change yet; originalreview/manager assessment next/018OPEN/016waits/LICENSE preserved.

@@ -1,3 +1,14 @@
+# CURRENT6ed ONEmanual46819046190 FAILED ClaudeChannels wait777; source assessment
+
+CI46817825660+PR46817825671 SUCCESS/native11PASS/reviewc5. Manual10PASS1FAIL
+onlyChannels rawPTYfixedreply wait777/372,main1/reject0/causeUNKNOWN.18portable
+3454PASS ea/12foundationPASS/buildpublishSKIP/no distributions. Artifact15575181632
+b5c3ed9f verified; safe findings/final-matrix/manualJSON underhosted-6ed4. No retry/
+newmanual/push/localNative/image/sourcechange yet. Assess existingrawvsrendered
+read-only observation/diagnostics with originalreview/manager. Preserve25s/all
+ownership-idle-history-cleanup guards/no extra model calls.018OPEN/016waits/
+rootLICENSEfac6/ownerAGENTS/peerfiles/oldfailures preserved; metadataLOCAL.
+
 # CURRENT6ed CI+PR SUCCESS; ONEmanual46819046190 accepted
 
 Do NOT redispatch/push. Exact6ed48401ec104630ad0cd21ab1a1675eebc9796d CI46817825660
