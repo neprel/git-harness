@@ -1,3 +1,18 @@
+# CURRENT TASK028 OC46943460175 actual2PASS2FAIL nooutertimeout
+
+Exact9c8bd34a/art15639529347 ZIPb3860312 verified/4tests2PASS2FAIL0errskip103.07s.
+Rootfamily+sendqueue actualPASSagain. Cases244->162->73 missingselectedfile15s;
+precedingactualdirectory/PIDparent/env/UI/inputecho PASS(firstexplicit). Plugin
+error/route/reasonunexported; latecontextlocationinitialrefusal candidateonly.
+Cold202->start_view122 KeyError, SECONDpid-onlyrowconsumer121 missed in executor
+readinessfix. Applysamebothkeysactualwait+BOTHconsumer regression, exactdirPID/
+waitbounds unchanged. FailsBEFOREglobalscan, UIDfilteractualunverified. Safe
+hosted-intel-opencode-watchdog/assessment/report/provenance; raw0600/36503B/
+SHA204f3e19. Committhenmanager+originalreviewer SAMEproof; sourceinvestigate
+missingregistration+confirmedcoldconsumerfix, originalreviewbeforemanageractual.
+No newrun/retry/localNative/push/dispatch/guardbudgetchange. Agy902/oldOC2PASS2FAIL/
+outer120UNKNOWN retained/028WORK/otheradaptersall5cyclepending/016held/LICENSEfac6.
+
 # CURRENT TASK028 selectedOCouter415 correction ready originalreview
 
 Managerauthorized ONLYBOTHOS nonisolationOCacceptance+adapter aggregate415=actual4

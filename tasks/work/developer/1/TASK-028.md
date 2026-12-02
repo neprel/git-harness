@@ -2262,3 +2262,29 @@ allproduct/workflows/scenariocontrollers/isolation/guards/quotas/bounds unchange
 Evidence `probes/TASK-028/opencode-watchdog-review.md` plusJSON/log. Priorouter120
 unknown/OC2PASS2FAIL/Agy902 retained; no exactslowcasecause/guaranteedfit/Nativefix
 claim. No Native/run/retry; manager selects nextactualscope. TASK028WORK/016held.
+
+
+### OpenCode aggregate415 validation started — manager/1
+
+Reviewer partial PASS3291fc7b; ready9c8bd34aa108d7783bd00033ad2bb876653bc9bb
+pushed main. ONE _native-acceptance.yml workflow_dispatch46943460175, exact head
+API verified/Mac four-node job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/46943460175).
+Developer preserves exact-head artifact/results; reviewer independently checks
+same proof. No repeat dispatch/per-case completion inference. Four scenario
+controllers remain100, only aggregate415 correction; previous120 outcome unknown
+and earlier2PASS2FAIL retained. Agy90245489 accepted; TASK028 WORK/remaining
+adapters+all-five cycle pending/TASK016 held, owner changes untouched.
+
+### OpenCode415 actual result — developer/1
+
+Run46943460175 exact9c8bd34a/art15639529347/ZIPb3860312 verified:4tests2PASS2FAIL/
+0errors/skips103.07s; normalpytestreport, no outertimeout. Rootfamily+sendqueue
+qualifyPASS again. Cases244->launch_case162->wait_for73: first actualdirectory/
+PIDparent/env/UI/inputecho pass, selectedfile absent15s; plugin error/route/cause
+unretained, latecontextlocation refusal onlycandidate. Cold202->start_view122
+KeyError: SECOND samefixture pid-only consumer121 was missed in executorfix.
+[Exact evidence/limitations](../../../../probes/TASK-028/hosted-intel-opencode-watchdog/assessment.md).
+Rawprivate0600/36503B/SHA204f3e19. Sameproof to reviewer, correctsecondconsumer
+and diagnose missingregistration source; no guard/budget weakening/newrun.
+Agy902/oldOC2PASS2FAIL/120unknown retained/028WORK/allfivecycle/016held/LICENSEfac6.

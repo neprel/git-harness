@@ -1,0 +1,21 @@
+{
+  "run": 46943460175,
+  "head": "9c8bd34aa108d7783bd00033ad2bb876653bc9bb",
+  "tests": 4,
+  "passed": 2,
+  "failed": 2,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 103.07,
+  "passed_nodes": [
+    "test_root_family",
+    "test_send_queue_and_retirement"
+  ],
+  "failed_nodes": [
+    "test_launch_configuration_and_nested_targets",
+    "test_cold_history_and_core_resume"
+  ],
+  "outer_timeout": false,
+  "scope": "selected four native cases; no whole adapter or task acceptance",
+  "native_local_invocations": 0
+}
