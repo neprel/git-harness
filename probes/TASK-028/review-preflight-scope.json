@@ -1,0 +1,16 @@
+{
+  "source": "4a76722d8a92cf78de394e40cfa8ce2ce9dba7a3",
+  "baseline": "ccc0b8eae114745ed4ef29553496fc6eb60efcbd",
+  "linux_foundation_job_and_workflow_other_fields_deep_equal_after_only_new_selectors_job_trigger_removed": true,
+  "run_native_whole_ast_equal_after_only_platform_import_and_isolation_report_removed": true,
+  "provisioning_whole_ast_equal_after_only_darwin_x64_node_pin_removed": true,
+  "official_node22_19_darwin_x64_archive_sha256_independently_matched": true,
+  "direct_vs_reusable_contexts_verified": 5,
+  "focused_checks": 81,
+  "seconds": 1.5,
+  "ruff_files": 3,
+  "workflow_lint": "pass",
+  "native_client_invocations": 0,
+  "hosted_dispatches": 0,
+  "runtime_capabilities_and_client_gates_unchanged": true
+}

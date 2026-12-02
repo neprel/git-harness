@@ -1,0 +1,17 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-mac-preflight-ei1luxb9/works
+      Built git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-mac-preflight-ei1luxb9/works
+Installed 15 packages in 39ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-mac-preflight-ei1luxb9/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 81 items
+
+tests/unit/test_ci_release.py ...............................            [ 38%]
+tests/unit/test_provisioning.py ....................                     [ 62%]
+tests/unit/test_native_isolation.py ..............................       [100%]
+
+============================== 81 passed in 1.50s ==============================

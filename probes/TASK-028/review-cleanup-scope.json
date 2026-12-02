@@ -1,0 +1,12 @@
+{
+  "reviewed_cleanup_head": "5ba0ab9cfe6557e88bc387a9e689a2d485ab9a76",
+  "source_preflight_revision": "4a76722d8a92cf78de394e40cfa8ce2ce9dba7a3",
+  "deleted_rust_probe_sources": 114,
+  "deleted_assembly_probe_sources": 30,
+  "deletions_only_authorized_probe_directories": true,
+  "only_other_changed_path": "probes/TASK-026/settings-source-check.md",
+  "only_two_links_changed_to_immutable_commit": true,
+  "no_current_tracked_rust_or_assembly_sources": true,
+  "product_and_workflows_unchanged": true,
+  "deleted_source_contents_not_read_or_recreated": true
+}
