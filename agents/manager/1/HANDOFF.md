@@ -1,5 +1,19 @@
 # Git Harness manager handoff
 
+## CURRENT: first hosted MacPython preflight source ready, one dispatch
+
+Reviewer66a54dd4 SOURCEPASS first4a767 (existing_nativefoundationdirectdispatch
+Mac15IntelPython/data-only, Linuxcaller semantics retained), cleanup5ba SCOPEPASS.
+Manager nowpushes reviewedcheckpoint+coord andONEdirect_native-foundation main
+workflow_dispatch. Mustpin/verifyheadbeforefurtherpush, no uncertainrepeat. NOT
+release/nativeMacparityproof; no realharness inthisrun. Task016/remotereleasehold.
+SeparateDarwinpeerport6source/testfiles+probeevidence UNCOMMITTED; DO NOTinclude
+inpreflightcheckpoint or alter/stash. OwnerAGENTS/LICENSE dirtyuntouched. Owner
+requestedRust/Assemblydeletion144 committed5ba;2immutableGitlinksfixed, no current
+trackedRust/Assembly. ProductruntimeHEAD stillLinuxbaseline, sourceportlater.
+SourceTask028active, beforeactualnativeMac needexistingverifiedisolation; no new
+kernel-audit/framework/paid/localownerclients/tag/upload/account changes.
+
 ## CURRENT: CHANGE011/TASK028 spec accepted, native macOS port active
 
 Reviewer SPEC/TASKPASS182ffa67, scopeowner-approved; TASK028 assigneddeveloper1/

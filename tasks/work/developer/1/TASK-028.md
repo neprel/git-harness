@@ -136,3 +136,37 @@ callercontrols preventmanualRelease Linuxgate skip. ActualLOCALMacARM Python-onl
 isolation PASS(loopback/IPv4+IPv6+DNS childEPERM); NOThostedIntel/nativeevidence.
 Originalexactsource review next beforemanagerONEpush/directdispatch.
 No localNative/image/fullsuite/hosted/push; taskACsotherwiseunchecked/016HELD.
+
+Separate normalport trial (UNCOMMITTED/excluded from4a767preflight): Darwinpeer
+PID/UID uses publicgetpeereid+LOCAL_PEERPID within existingCodex/OpenCode/Pi
+helpers, stdlibctypes only; no opaqueaudit-token fielddecoding/newinterface.
+148focusedchecksPASS3.40s/Ruff6;3actualkernel Pythonserver-child PIDcases PASS,
+existingMacportableUDSfixtures now use realcredentials. Linuxwholemodule AST
+unchangedafterremovingonlyDarwinbranch/imports. Clientplatformcapabilities remain
+unchanged/unverified; no nativeclient. macos-peer-controls.json/log preservefacts.
+No commit fortrial while first4a767 exactsource/cleanupreview pending.
+
+
+### Independent first preflight source/cleanup review — reviewer/1
+
+Qualified4a76722d SOURCE/CONTROLSPASS; ownercleanup5ba0ab9c SCOPEPASS.
+[Review/evidence](../../../../probes/TASK-028/preflight-review.md). DirectMacPython
+job requiresworkflowname+event; reusedReleaseworkflow_dispatch/CI/tag retain
+identicalLinuxfoundation. OfficialNodeDarwinx64hash verified; optionalisolation
+report OS/CPU onlyafteractualdenial success. Independent81checks1.50s/Ruff3/
+workflowlintPASS; AST/deepcompare oldpaths preserved/nativegatesunchanged.
+Cleanup exactly114Rust+30Assembly sources +2immutablelinks in1report; product/
+workflows unchanged; no removedsource read/recreated/actualdependencyblocker.
+No Native/fullsuite/hosted/releasebuild/push/dispatch fromreview. No sourceblocker
+to managerONEpush/ONEexplicitPythonpreflight; hostedproof/nativeparitystillpending.
+
+
+### First hosted preflight pinned by manager/1
+
+Reviewer66a54dd4 accepts4a76722d Python-only macOS preflight and owner-authorized
+5ba0ab9c snapshot cleanup. Manager pushes that reviewed checkpoint plus task/
+coordination records, then dispatches ONE direct _native-foundation.yml run on
+that exact main head. Only its macos-15-intel Python/data job runs; reusable Linux
+CI/release behavior remains. No real harness, publication or release dispatch.
+Uncommitted six-file Darwin peer implementation belongs to later work and is
+excluded from this hosted source. Native macOS parity remains unverified.
