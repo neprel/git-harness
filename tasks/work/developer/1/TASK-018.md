@@ -2003,3 +2003,16 @@ readiness/operation/identity unchanged. Fullcurrent/originalreview next; no
 localNative/image/push/manual yet/persistentleak NOTproved/018OPEN.
 
 Currentb00 full3454PASS/18Nativedeselected/52warnings/110.35s/4551of5348truebranches85.097;29focusedPASS4.94s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-e4cb/child-observation-validation.json). Packageinputs identical9f620/prior29checks/runtime-Native-workflows-scripts identicale4cb. No localNative/image rerun; exactsource review pending before nextgenuineCI/manual decisions. Oldpersistentleakcause NOTestablished/018OPEN.
+
+
+### Independent exact-child observation test review — reviewer/1
+
+Qualifiedb00aa272 SOURCE/CONTROLS PASS; sameidentityread-onlystop5spoll ONLYknown
+False/no signal; readiness5/operation0.05/APIError/identity+15functions unchanged.
+[Review/evidence](../../../../probes/TASK-018/hosted-e4cb/review-child-observation.md).
+29 independent tests5.04s/Ruff299/map/workflowlint; executor3454rawJUnit/true4551/
+5348 branches85.097recomputed. Runtime/Native/workflow/packageunchanged/no replay.
+CI+manual native22PASS/0fail-error-skip verified both live digests/sixJSON each;
+manualFAILonlyoldportable/buildpublishSKIP/no distributions/oldcauseUNKNOWN.
+No sourceblocker managerONEcanonicalpush/normalCI, requiredgreen beforemanualbuild.
+ReviewerNative-push-dispatch0/whole018+finalgatesOPEN/016waits.

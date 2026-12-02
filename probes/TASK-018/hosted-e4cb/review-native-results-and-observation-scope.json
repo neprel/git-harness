@@ -1,0 +1,35 @@
+{
+  "correction_source": "b00aa272",
+  "unchanged_existing_functions_ast": 15,
+  "readiness_operation_apierror_identity_construction_ast_unchanged": true,
+  "only_test_observation_changes": true,
+  "production_native_scripts_workflows_packagedinputs_unchanged": true,
+  "verified_native_archives": [
+    {
+      "kind": "ci",
+      "run_id": 46810074529,
+      "artifact_id": 15570257838,
+      "zip_sha256": "4ce1d0add3e6bcce1fe7e467ab8ad6fe57aab9d09c23ae7f5cab5044523be103",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "kind": "manual",
+      "run_id": 46810946106,
+      "artifact_id": 15570557904,
+      "zip_sha256": "088c42e13a33919597b988d4bacd5f2e551d6486e4d5f4dd3bef74589ef86a49",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "manual_conclusion": "failure only macOS3.11 portable",
+  "manual_build": "skipped",
+  "manual_publish": "skipped",
+  "no_release_distributions_claimed": true,
+  "old_failure_detailed_cause_unknown": true,
+  "reviewer_native_executions": 0
+}

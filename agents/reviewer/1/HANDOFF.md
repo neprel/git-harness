@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 b00aa272 TEST-onlychildobservation SOURCE/CONTROLSPASS.29independent
+5.04s/Ruff299/map/workflowlint; SAMEidentitystop5read-onlypoll/knownFalseONLY,
+TrueNonefail/no signal; readiness5-op0.05-APIError-identity/15otherfunctions AST
+unchanged. Executor3454rawJUnit/4551of5348branches85.097recomputed/notindependent
+fullrepeat. RuntimeNativeworkflowspackageunchanged/prior29distapply/no localreplay.
+CI46810074529+manual46810946106 Native22PASS verified15570257838+15570557904live
+head/digest+6JSONeach; oldmanualportableFAIL/buildpublishSKIP/no distributions/
+persistentleakcauseUNKNOWN. hosted-e4cb review-child-observation/task+6artifactssaved.
+No sourceblocker managerONEcanonicalpush/normalCI; requiredgreenbeforemanualbuild.
+No newselector/localNative/unchangedretry; reviewerNative-push-dispatch0/whole018+
+currentCI/testedmanualdistributionOPEN/016waits/preserveownerpeer+oldresults.
+
 CURRENT TASK018 e4cbmanual46810946106macOS311 job1432207024023449PASS1FAIL
 opencodecold276 immediateexactidentityaliveTRUE afterAPIError; livehead/run/log
 68926B SHA3eedverified/no laterdead sample/persistentleak orSIGKILLcauseproof.

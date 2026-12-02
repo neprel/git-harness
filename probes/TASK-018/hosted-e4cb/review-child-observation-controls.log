@@ -1,0 +1,15 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-child-observation-b00aa272/works
+      Built git-harness @ file:///private/tmp/task018-review-child-observation-b00aa272/works
+Installed 15 packages in 31ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-child-observation-b00aa272/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 29 items
+
+tests/unit/test_opencode_cold.py .............................           [100%]
+
+============================== 29 passed in 5.04s ==============================
