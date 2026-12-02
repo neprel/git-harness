@@ -1,3 +1,18 @@
+# CURRENTd6bf CI Mac312 twoportableFAIL; phase-fixture contractassessment next
+
+CI46813008861 job143227670182 tests3454/3452PASS2FAIL268.66s. Agynegativeoutput
+native.invoke2s reportsstartedFalse/clientcouldnotstart, childcountunobserved.
+Claude lostresponse send0.05total getsUNAVAILABLE/no nativewrite vsUNCERTAIN;
+requestbytes/dispatch notobserved. ExacthostedpathsUNKNOWN; pre-effect outcomes
+can bevalid when tests don'testablish intendedafter-effect phase. Sourceproposal
+ordinarysetupdefaultbudget +shortIOfault ONLYafterobservedchild/requestbytes;
+retain output>LIMIT/timeoutzero/onechild-reap andone-request/uncertain/no-retry.
+No production status/budget/ownership/capture change/no newframework. Original
+contractassessment beforeimplementation. Othercurrentjobscontinue; NOcancel/
+retry/push/manual/localNative/image. Safe facts underhosted-d6bf, raw/tmp/task018-
+d6bf-ci-macos312.raw73453B/SHAd6b22a6d.018OPEN/016waits/remote d6bf unchanged/
+metadataLOCAL/LICfac6/ownerAGENTS/peerfiles/oldqualifiedresults preserved.
+
 # CURRENT pushd6bf COMPLETED; monitor existingCI, NOrepeat
 
 Exactremoted6bf2240d1a327c791aba1f9d314ab2b3252b72b normalpush0confirmed.

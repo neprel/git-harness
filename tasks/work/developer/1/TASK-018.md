@@ -2037,3 +2037,39 @@ No repeatedpush/dispatch. Sourceb00/742review/current3454/85.097; runtime/Native
 workflows/package unchanged. WAITupdatedCIgreen beforeONEnewheadmanual build-only;
 oldmanuale4cbFAIL is preserved/notretried. MetadataLOCAL/no localNative/image/
 selector/tag/account/publication.018OPEN/016waits/rootLICENSE preserved.
+
+### d6bf macOS3.12 two phase-precondition failures — developer/1
+
+[Safe facts](../../../../probes/TASK-018/hosted-d6bf/ci-macos312-failure-sites.json):
+3452PASS2FAIL: Agyexcess-output reportsstartedFalse/nativecouldnotstart under2s
+(total)/childcountassertnotreached; Claude lost-response expectedUNCERTAIN gets
+UNAVAILABLE/made no nativewrite under0.05total inclpreflight. Neither effect
+phase precondition established; underlyinghostedpaths UNKNOWN. Sourcecontract
+proposal setupnormalbudget +actualafter-start/after-requestbytes short I/O fault/
+controls, preserving production totalbudget/status/ownership/reaping. No magic
+budgetincrease/requirementchange/newframework. Otherjobsrun/no cancel/retry/push/
+manual/localNative. Originalcontract assessment next/018OPEN.
+
+
+### Independent post-effect test composition assessment — reviewer/1
+
+Verifiedd6bfMac312 job143227670182/head/logSHA:3452PASS2FAIL; Agychildnotstarted/
+countassertnotreached, Clauderequestbytesunobserved/UNAVAILABLE notwrongmapping.
+[Review/facts](../../../../probes/TASK-018/hosted-d6bf/review-findings.md).
+Normalsetup+phase-localfault onlyafterrealchild/requestbytes is contract-consistent,
+retain >LIMIT/zero/onechild-reap/one-request-UNCERTAIN/no retry and explicit total-
+budget controls. No runtime/status/guard/default change/framework or larger-number
+readiness claim. Exactsource+controls next; otherjobscontinue/no cancel/push/manual/
+Native. ReviewerNative0/whole018OPEN; appendUNSTAGEDwithpeer task edits.
+
+### d6bf final / two phase-local test fixtures — developer/1
+
+[Matrix](../../../../probes/TASK-018/hosted-d6bf/final-matrix.json): NativeALL11PASS
+(15572191284/d1a254fd verified), CIFAILonlyMac312twoassertions, PRSUCCESS;12portable
+3454each/2failuretotal/0error-skip/branches>=85/8foundationPASS. No manual.
+Only affectedtwo TESTfunctions change: normalsetup15s/child-observed oneIOBudget
+(sleep0.05/output15)/output>LIMIT/zero+reap/oneattempt; Claude oneactualPOSTbody
+thenEOF/no-retry/UNCERTAIN with0.5s return observation AFTERclose. Dedicatedshort
+totaldeadline/nonsend/productionownership-runtime untouchedAST.116focusedPASS
+3.41s/Ruff; full3454PASS108.03s/85.097. Originalexactreview next, no localNative/
+image/push/manual; oldunderlyingcausesUNKNOWN/018OPEN.

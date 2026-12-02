@@ -171,11 +171,25 @@ def test_real_bounded_standin_reply_and_refusal_redaction(current, monkeypatch, 
 
 @pytest.mark.parametrize("script", ["import time;time.sleep(5)", "print('x'*70000)"])
 def test_timeout_or_excess_output_is_uncertain_and_child_is_reaped(current, monkeypatch, script):
+    from git_harness.defaults import DEFAULTS
+    from git_harness.validation import duration
+
     session, process, env, log, executable = current
     original = subprocess.Popen
     children = []
     output_fds, output_bytes = set(), []
+    attempts, startup_errors = [], []
     original_read = os.read
+    budget_type = native.Budget
+    normal_timeout = duration(DEFAULTS.timeout)
+    setup_budget, io_budgets = budget_type(normal_timeout), []
+
+    def remaining_after_start():
+        if not children:
+            return setup_budget.remaining()
+        if not io_budgets:
+            io_budgets.append(budget_type(0.05 if script.startswith("import") else normal_timeout))
+        return io_budgets[0].remaining()
 
     def read(fd, size):
         raw = original_read(fd, size)
@@ -184,18 +198,32 @@ def test_timeout_or_excess_output_is_uncertain_and_child_is_reaped(current, monk
         return raw
 
     def standin(argv, **kwargs):
-        child = original([sys.executable, "-I", "-B", "-c", script], **kwargs)
+        attempts.append(True)
+        try:
+            child = original([sys.executable, "-I", "-B", "-c", script], **kwargs)
+        except Exception as error:
+            startup_errors.append(type(error).__name__)
+            raise
         children.append(child)
         output_fds.update((child.stdout.fileno(), child.stderr.fileno()))
         return child
 
     monkeypatch.setattr(native.subprocess, "Popen", standin)
     monkeypatch.setattr(native.os, "read", read)
-    # Exercise a started child, as in the adjacent real stand-in test. A tiny
-    # total budget can expire during ownership checks before testing pipe limits.
-    result = native.invoke(session, "get-conversation-metadata", 2)
+    # This case tests child I/O, not preflight speed or the whole-operation budget.
+    # Start its real I/O deadline only once the owned stand-in exists.
+    monkeypatch.setattr(
+        native, "Budget", lambda _: SimpleNamespace(remaining=remaining_after_start)
+    )
+    result = native.invoke(session, "get-conversation-metadata", normal_timeout)
+    assert len(children) == len(attempts) == 1, {
+        "phase": "child_setup",
+        "popen_attempts": len(attempts),
+        "exception_classes": startup_errors,
+        "started": result.started,
+    }
     assert result.started and not result.complete and not result.ok
-    assert len(children) == 1 and children[0].poll() is not None
+    assert len(io_budgets) == 1 and children[0].poll() is not None
     if script.startswith("print"):
         assert sum(output_bytes) > native.LIMIT
     else:

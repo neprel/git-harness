@@ -750,17 +750,29 @@ def test_ingress_validation_refuses_before_write_and_dispatch_failure_is_uncerta
 
 
 def test_lost_response_after_request_bytes_is_bounded_and_uncertain(registered, monkeypatch):
+    from git_harness.defaults import DEFAULTS
+    from git_harness.validation import duration
+
     r = registered
+    received, closed_at = [], []
 
-    def delayed(*args):
-        time.sleep(0.2)
-        return "uncertain"
+    def lose_response(handler):
+        raw = handler.rfile.read(int(handler.headers["Content-Length"]))
+        received.append((handler.path, json.loads(raw)))
+        closed_at.append(time.monotonic())
+        handler.close_connection = True
+        handler.connection.shutdown(socket.SHUT_RDWR)
 
-    monkeypatch.setattr(r.server, "dispatch", delayed)
-    before = time.monotonic()
-    result = r.adapter.send(SendRequest(r.native, "one", 0.05, r.native.owner))
+    # Observe actual request bytes, then lose the reply. Setup/owner checks get
+    # the normal budget; the dedicated short-total-deadline tests stay separate.
+    monkeypatch.setattr(channel_server.Handler, "do_POST", lose_response)
+    result = r.adapter.send(
+        SendRequest(r.native, "one", duration(DEFAULTS.timeout), r.native.owner)
+    )
+    assert len(received) == 1
+    assert received[0][0] == r.server.path + "/send" and received[0][1]["message"] == "one"
     assert result.status is DeliveryStatus.UNCERTAIN
-    assert time.monotonic() - before < 0.5
+    assert time.monotonic() - closed_at[0] < 0.5
 
 
 def test_child_waits_for_native_publication_then_closes_only_its_ingress(registered, monkeypatch):
