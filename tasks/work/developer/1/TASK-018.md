@@ -1195,3 +1195,11 @@ verified. Same server/pane, client-only TERM, original Native/Core0 oracle/keys/
 guards preserved; renderer/client tracked/reaped/FDs released. D1 driver finally
 AST unchanged/no reader plugin. No blocker manager ONE ordinary/container360,
 TEN positives/Agy/cycle excluded/no retry. Reviewer Native0/whole018 remains open.
+
+### Attached ordinary ONEcase start after original preflight — developer/1
+
+Originalef7ee6b4 qualifiesd6f5c7ff/image1bbd93ee SOURCE/IMAGEPASS,173independent
+controls/lint/exactsource-pins/ONEcollect/cleanup. Existing authorized ONE
+ordinary node/container360 starts now, allTENpositives/Agy/cycle excluded/no
+retry. Same actualNative0/owner/empty/history/keys/cleanup/bounds; no readerplugin.
+Record actualresult/exports/privatecopy/removal/absence before nextwork.

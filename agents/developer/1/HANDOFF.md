@@ -1,3 +1,11 @@
+# CURRENT attached ONEcase starting after originalef7ee6b4
+
+Exactd6f5c7ff/1bbd93ee qualifiedSOURCE/IMAGEPASS173independentcontrols/exact391
+works111runtimepins/ONEcollect/D1cleanup. Starting run_attached.py ONEordinary
+node/container360 only/allTENpositives/Agy/cycle excluded/no retry. SameNative
+keys/owner/empty/history/Native0/cleanup/bounds, no readerplugin. Record actual
+exports/privatecopy/rm/absence before furtherwork;018OPEN/016waits.
+
 # CURRENT attached fixture SOURCE-ONLY, no Native running
 
 Manager confirms ordinary openTUI needs realattachedclient; stopcompiledstringpool
