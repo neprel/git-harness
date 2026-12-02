@@ -43,3 +43,8 @@ last-frame.txt only, <=8KiB to private0700dir/0600file; publiclyonlyhash/size.
 No new screen/native calls, profile/body/auth export or reporter schema change.
 Before ONEcase original combinedsource/image review; allTENmanualpositives/
 Agy/cycle excluded. Whole018/finalgenuineCI+manualbuildallgates remainOPEN.
+
+Exacte145e3b0/image8dbe source-onlyinspection verified391trackedworks/111runtime/
+wheel237d/fivepins/Node/Piaddon/ARM/ONEChannelcollection, provenanceJSON/reproducer
+retained. Innerdrivercompile andacceptedD1finallyAST unchanged afterprefix
+normalization. Original combinedsource/imagepreflight requested; no newNative yet.
