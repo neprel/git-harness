@@ -468,3 +468,76 @@ unknowncause preserved, timeruntested/freshStopshortcircuited. No runtime/packag
 workflow/nodechange/Native/image/releasebuild/fullsuite. OptionaldiagnosticNative
 REVOKED/notpending. No sourceblocker to managernewheadgates; whole016OPEN.
 Afterrecord restoreALLcommit/push/branch/manualfreeze; no approval/newgate.
+
+
+### Owner clarification: stable functional CI and transparent README — manager/1
+
+Owner requests that CI verify functionality with stable tests, and questions
+unnecessary constraints causing fluctuations. Reviewer audits current CI/native
+test predicates against approved requirements and demonstrated necessity;
+classify arbitrary representation/timing/rendering conditions separately from
+functional criteria. Report material conflicts and proposed corrections to the
+owner before substantial changes. Do not invent gates, redesign infrastructure,
+perform security work, hide old failures or obtain green by blind retries.
+Existing source correction8a39d210 awaits original independent review. Freeze
+new pushes/hosted/manual runs pending audit/source verdict and manager direction.
+No local Native/full-suite rerun is authorized.
+
+Owner also requests root README's harness table explain actual native delivery,
+registration/status and history/resume mechanisms. Manager edits root only,
+tracing facts to the actual adapters. This is documentation of existing behavior,
+not authorization for new transports, native commands or public capabilities.
+
+
+### Bounded CI audit results and local corrections — manager/1
+
+Reviewer reports two source-level false-negative conditions: A1 shared cycle
+registration is gated on nonempty View.screen despite independent current(name)
+owner/idle proof; A2 exit_zero requires a literal resumed exit_group record even
+when the exact process has definitive zero termination and independent zero
+wait/status. Owner has been informed of both proposed corrections. They affect
+only representation/observation, not product requirements or functionality.
+
+Authorize minimum test-only corrections: A1 remove only the nonempty-frame gate
+for read-only cycle registration, preserving frame pumping/consent and every
+actual input/context/native-turn guard; A2 retain complete/split-resume paths and
+add only exact-PID zero-entry plus later exact-PID terminal-zero fallback with
+independent confirmed status0 and all lifecycle/parent-wait/order/configured hook
+budget guards. Existing focused Python proofs must cover foreign/nonzero/missing/
+wrong-order refusals and demonstrate the intended observation boundary. Return
+exact source and affected controls to original reviewer before hosted continuation.
+No product/dependency/interface/workflow/framework or native node-count changes.
+
+A3: Agy's45s case deadline includes setup and three prior turns plus watcher/timer;
+its outer capsule has60s. No45s product SLA was found. This is a fixture policy
+coupling, not a demonstrated bff cause. DO NOT change these deadlines or introduce
+new time criteria without measured phase evidence/proposed correction. Preserve
+Claude's3s hook bound, which matches actual configuration/FEATURE-008 R2, and all
+input freshness/identity/context/loss/request/pin/isolation/coverage/no-skip/cleanup
+requirements. No local Native/image/full-suite/push/hosted/manual/retry now.
+
+
+### Owner-requested bounded oracle audit and root mechanisms — reviewer/1
+
+Read-only sourceaudit recorded in [bounded findings](../../../../probes/TASK-016/review-short-readme.md#bounded-oracle-audit).
+A0currentreplyfalse-negative alreadyclosed8a39. A1cycle readonlyregistration
+nonempty-frame gate andA2exitliteralresume despiteindependentstatus are small
+source-control candidates for ownerconsideration; A3global45s/setup coupling is
+budgetpolicy risk, not provenbffcause or authorizedtimeoutincrease. Keepactual
+3sconfiguredhookbudget,input/owner/history/suffix/loss/request/pin/isolation/
+coverage/no-skip/cleanup/artifact gates. No new acceptancegates/waivers/framework.
+Rootmechanisms finaledc242af SOURCEPASS; RPC/API/extension/resume names match
+local5adapters;12relativelinks resolve. Ownerarch/footer/blockmove edits honored;
+no AMDnativeproof inferred, actualacceptance runnerARM remainsqualified.
+[Rootreview](../../../../probes/TASK-016/review-short-readme.md). No tests/reruns/Native/
+product/sourcebudget/interface changes from audit. Metadataappends preservepeer
+updates; no commit/push/branch/manual action, managerchoosesownerdecisions.
+
+
+Boundedaudit finalrecord — reviewer/1: findings consolidated into existing
+review-short-readme/TASK016 ONLY, no new trackedartifact/process. Ownerinformed;
+managerauthorizes minimalTESTONLYA1/A2 withalloldguards/proofs, exactsource review
+beforehosted. A3global45/outer60 unchangedpendingphaseevidence; hook3srequired
+byactualconfiguration. Rootedc SOURCEPASS/nativearchitectureandlicenseevidence
+notexpandedbyownereditorial removals. No source/test/Native/rerun/push/branch/
+manual fromaudit. Preservedallmanager/developertaskappends; await exactpatch.

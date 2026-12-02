@@ -107,3 +107,61 @@ commit. Existing manager/developer task updates are preserved in that commit as
 requested. Restore full freeze afterward; manager controls remote stable57,
 manual-run identity resolution, any later push and final artifact scope.
 WholeTASK016 remains open; no main/release pass is inferred from source review.
+
+## Per-harness native mechanism table and owner editorial changes
+
+SOURCE PASS finalrootedc242afff5809583711fda078bf893604a77a1d. The table matches
+current source: Codex API thread/queue/add and thread/read over owned app-server,
+remote resume; OpenCode POST/api/session/ID/prompt with delivery queue and session
+resume; Pi extension sendUserMessage deliverAs followUp and file resume; Agy
+SendUserCascadeMessage and conversation/SQLite integration; Claude MCP channel
+notification with explicit opt-in plus native hooks/session history. Generic
+watcher/timer/config/init/prime/stop and uncertain admission summaries agree
+with actual command implementations. No invented CLI queue subprocess.
+Claude also supports owned-supervisor/native-metadata probe without MCP; the cell
+is a summary of supported mechanisms, not a requirement that MCP be active in
+ordinary mode. Optional wording precision was reported without adding a gate.
+
+Get-started relocation changes no commands. Owner explicitly removed the root
+LinuxARM qualification sentence and session-migrate footer notice link; actual
+runtime/platform evidence and packaged LICENSE/THIRD_PARTY_NOTICES are unchanged.
+Removal is not NativeAMD verification: actual native acceptance still selects
+ubuntu-24.04-arm, while portable/foundation use their documented runners. Detailed
+guides/accepted evidence retain exact support boundaries. No new positiveAMD,
+macOS-native or Windows claim appears in rootREADME.
+All12 remaining relative link occurrences resolve; prior command/schema controls
+still apply because commands and product code are unchanged. All works/workflows
+are byte-identical to accepted8a39. No web/Native/tests/build needed or executed
+for this root-only source check. No product edits or approval/process expansion.
+
+## Bounded oracle audit
+
+Read-only audit through source8a39/rootedc: no product changes, tests/reruns or
+Native. Owner was informed before manager authorized the following minimal
+TEST-ONLY candidates; their implementations still need exact-source review.
+
+- A0 CLOSED8a39: demonstrated read-only reply false-negative from unrelated
+  whole-screen redraw. Only two current-renderer arguments change; actual hosted
+  bff cause remains unproved and no failed result is waived.
+- A1: cycle_controller713 unnecessarily conditions read-only current(name)
+  metadata readiness on nonempty View.screen. Minimum authorized change removes
+  ONLY that condition in ordinary Cycle.run, keeping frame/consent/input handling
+  and actual owner/context/new-turn/suffix/history/provider/cleanup requirements.
+- A2: channel_trace16-29 requires literal nonreturning exit resume even with
+  independently confirmed zero status. Minimum authorized alternative requires
+  exact-PID zero unfinished entry followed by exact-PID terminal0, entry<terminal;
+  use actual terminal timestamp and retain old complete/resume paths, exact
+  parent/hook status/wait, all ordering and configured hook-budget guards.
+- A3: Agy controller496 shares45s from before configuration/earlier turns through
+  watcher and mandatory8s timer; capsule78 caps60s. This is test-budget coupling,
+  not a proved hosted cause or45s product SLA. NO deadline change is authorized
+  without phase evidence;45/60 stay unchanged. No budget framework/new matrix.
+
+Required constraints remain: hook<3s matches actual SessionEnd timeout3 in
+configuration.py60 and FEATURE008R2; current owner/SID/birth/stale-callback
+protections; stable known input/paste/Enter; actual context/new suffix/prefix/
+provenance/loss/no duplicates; fixed mock requests; pins/positive isolation;
+normal exit/worker cleanup;85% branch floor/no required skips/exact artifact gates.
+A1/A2 are not claims about past causes and do not authorize a retry or Native
+experiment. Whole TASK016 remains open until exact final hosted gates/artifacts.
+Manager records owner scope and controls subsequent implementation/run decisions.
