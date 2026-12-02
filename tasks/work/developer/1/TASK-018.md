@@ -936,3 +936,18 @@ onboard546; no packetcauseclaim. Agyactualtrigger/freshStop/workerstop/normalEOF
 publicsync0 reached, prefix6 passes, exact10Nativehistory failsoracle138: Native
 SQLite7/lastUSER afterexit. No decoderloss/Coreequality/10PASS claimed. Report
 managercontractcomparison; no nextNative/guardguess/retry/push,9positives kept.
+
+
+### Independent actualda94/3fea and exact-ten comparison — reviewer/1
+
+Qualified2FAIL/0PASS/error-skip/exact3fea2containers verified exports/private/rm0/
+absence+emptyimageinventory/privatebounds. [Assessment/hash record](../../../../probes/TASK-018/hosted-2e/key-cleanup-source.md).
+ClaudeCSIalone unresolved. Agy reachesfinal-sync/oracle138 aftertrigger/workerstop/
+EOF0/sync0/prefix6; NativeSQLite7lastUSER/noWATCHmarker, laterNative-Core equality
+NOTreached. Exactten assumesNativepersistsallrenderedturns, strongerthanapproved
+source-history contract; earlierreviewrequirement qualified, allFAILs preserved.
+StillmustverifyallactualreadableNativecontent/Coreprefix-order-loss-uniqueness/
+equality; no silentomission. Boundedsourceprovenance assessment separatesNative
+persistencelimit vs skippedreadableNativeexportcontent. No decoderbug/newPASS/
+gateedit/runtimefix inferred; ownerchoiceonlyforstrongernewdurabilitypromise.
+Managercoordinatesnextsource/finitecase,9positives preserved; reviewerNative0.

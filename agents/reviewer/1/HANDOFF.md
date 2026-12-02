@@ -5,6 +5,20 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actualda94/3fea2FAIL verified exports/private/rm0/absence+
+emptyimageinventory/privatebounds. ClaudeCSIaloneunresolved/onboard546. Agy
+final-sync/oracle138 exact10FAIL AFTERtriggerguards/exactworkerstop/EOF0/sync0/
+prefix6; SQLite7lastUSER/noWATCHmarker. LaterNative/CoreequalityNOTreached.
+CONTRACTcomparison: mandatory10 assumesNativepersistsallrenderedturns, stronger
+than003/004/005/006/012; qualifyearlierreviewerinterpretation, preservealloldFAILs.
+Required ALLactualreadableNativeevents/Coreprefix-order-loss-unique/equality still
+unprovedatfinalboundary. Needboundedsourceprovenance distinguishNativepersistence
+limit vs additionalreadablecontentadapteromits; no decoderbug/runtimefix/relabel
+orUI=>DB/silentsuffixdiscard. Ifcompletepersistedsourceonly7, deliveryqualify026+
+actualNativeCoreequality/explicitlimit; ownerchoiceonlynewdurabilitypromise.
+Existingkey-cleanup-source/task/hashJSONrecord. Manager source/finitecoordination;
+9positives/globalcycle preserved/whole018OPEN; reviewerNative/model/push/account0.
+
 CURRENT TASK018 keycleanupda94a1e2 D2CLOSED/qualifiedSOURCE+IMAGEpreflightPASS.
 119controls3.84s(incl29checkpoint)/Ruffformat299/actionlint/2collectonlyPASS.
 ActualPythonRenderer+exactnormalclose/reportAST noworiginalpostexiterror/cursor

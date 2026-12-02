@@ -107,3 +107,56 @@ allnine positives/globalcycle excluded. Manager coordinates finite execution;
 no retry, actualnewresult or finalhosted/whole018 acceptance. Preserve all original
 failures, D1/D2 history and owner AGENTS/LICENSE/peer files. Reviewer push/tag/
 publication/account0. No new product requirement/dependency/permission scope.
+
+## Independent actualda94/3fea and exact-ten contract assessment — reviewer/1
+
+Qualified actual result:2FAIL/zeroPASS/errors/skips, two private3fea containers.
+Exact selection/image/per-client summaries/aggregate/parsed driver/exits agree;
+both safe/private exports/removals0/recorded absence true, independent exactimage
+inventory empty. Private0700/0600/size/hash bounds verified
+([review record](review-key-actual.json)). D2 correction retained originalAgy
+failure facts; no actual Native replay by reviewer.
+
+Claude remains on the known controlled MCP Continuewithout selection, onboard546
+timeout. LiteralCSI alone did not establish transition or fix the case; no Native
+SS3 rejection/key-drop cause is inferred. Actualhelper replay on retained frame is
+not proof of Native key consumption. Current failure/source/packet evidence stays.
+
+Agy original failure is now final-sync/oracle138 exact10 assertion. Source path
+establishes that prior trigger exact replies/currentowner-idle/freshverifiedStops,
+exact worker stopping, actual normalNativeEOF0, publicsync0 and originalsix-event
+Native prefix checks completed before that assertion. Safe facts Main5/Aux1/
+write5/no writeerrors/zero workers/nativeexited/deadline notexhausted agree with
+this boundary. ReadonlySQLite still sevensteps/threecompletedplanners/lastUSER/
+no WATCH_REPLY. Later Native/Core equality was NOT reached; no final equality or
+wholecasePASS is accepted here. Do not infer additional finalcodec count/content
+from the SQLite count alone or a stale watchread count.
+
+Contract comparison with003/004/005/006/012 and accepted026:
+1. Preserve ALL actual readable persisted Native events, originalsource/SID,
+   canonicalprefix/cursor/semanticorder/identity/loss/duplicates, then verify actual
+   Native/Core equality. That is required and has not yet been demonstrated at
+   this final boundary by this failed case.
+2. Exactlyten persisted events assumes every rendered fixed user/assistant pair
+   is committed by Native. No blanket ten-events-per-test or UI-to-Native durability
+   guarantee is approved. Prior reviewer acceptance of the mandatory ten-event
+   helper was too strong; this record qualifies that interpretation while
+   preserving all previous source verdicts/failures historically.
+
+Current UI/write/normalEOF/SQLite7 facts are not decoder-loss proof and are not
+sufficient to waive missing required conversation content. Distinguish a native
+persistence omission from a readable native source/sidecar/export path that the
+adapter omitted through a bounded source/provenance assessment. If additional
+readable persisted content exists and is skipped, that is an export gap under
+approvedR4, not a blanket reply waiver. If the verified complete persisted native
+source itself has only availableseven, delivery can be qualified against accepted026
+and actual available-source/Core prefix/equality with explicit UI/persistence
+limits; no UI-derived DB content or silently discarded actual suffix. Owner choice
+is only needed for a stronger new UI-persistence promise, not to fabricate ten.
+Do not mark this failed test green before exact reviewed source and actual equality
+proof. No Native/runtime fix/relabeling authorized by this assessment; manager
+coordinates the source comparison/necessary finite next scope without blanketretry.
+
+Allnine positives/globalcycle and all actualFAILs remain; finalhosted/defaultMac/
+manualbuildonly/whole018 acceptance open. Reviewer Native/model/push/publication/
+account0; owner AGENTS/LICENSE and peer files preserved. No code/gate changed.
