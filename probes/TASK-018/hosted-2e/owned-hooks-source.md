@@ -28,3 +28,9 @@ Original combined source/doc/map/image preflight before ONEordinarycontainer360
 run_owned_hooks.py; allTENpositives/Agy/globalcycle excluded/no retry. Actual
 Native behavior notproved and no newNative yet. PriorFAILs remain qualified;
 018/finalgenuinehosted/defaultMac/manualbuildonlyOPEN/016waits.
+
+Exact86ccaadc/image0f09 source-only verification PASS:391trackedworks/111runtime/
+wheel237d/fivepins/Node/Piaddon/ARM/ONEordinarycollect; owned-hooks-provenance.json
+retains hashes and qualification. Innerdriver program compiles; acceptedD1finally
+AST unchanged afterprefixnormalization. Original combinedpreflight requested,
+no Native yet.
