@@ -1,0 +1,21 @@
+{
+  "source": "50bde1f4fbf39d1b2588397114699945ffc4a98f",
+  "baseline": "dc78182e08c9edddfab45369d3fc6468a99f2897",
+  "whole_runtime_AST_identical_after_only_phase_wrapper_clock_and_metadata_reversal": true,
+  "whole_registration_AST_identical_after_only_caller_and_private_metadata_reversal": true,
+  "whole_controller_AST_identical_after_only_closed_summary_reversal": true,
+  "native_transport_hooks_protocol_capsule_timing_helper_runner_workflows_unchanged": true,
+  "native_invocations": 0,
+  "task_acceptance": false,
+  "tests_passed": 549,
+  "seconds": 10.96,
+  "ruff_format_files": 5,
+  "export_sample": {
+    "records_checked": 24,
+    "largest_augmented_bytes": 2004,
+    "unchanged_limit": 2048,
+    "sample_includes_all_new_fields_and_large_finite_values": true,
+    "native_invocations": 0
+  },
+  "hosted_dispatches": 0
+}

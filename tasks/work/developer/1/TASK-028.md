@@ -948,3 +948,17 @@ augmented retained record2009<2048. Details/source map/reproduction/evidence:
 `probes/TASK-028/agy-observe-phases.md` and linked controls/logs.
 Submit exact source original reviewer partial consultation before manager's next
 validation if needed. Native/push/dispatch/retry0; priorFAILs retained,028WORK/016HELD.
+
+
+### Partial observe caller/phase consultation — reviewer/1
+
+Qualified `50bde1f4` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-observe-review.md).
+Isolated549 PASS10.96s/Ruff+format5. Outer/inner/pre-lock/acquisition/body controls
+preserve original exception and delegation, with fixed partial phase/caller
+facts only. Whole runtime/registration/controller AST reversals match baseline
+after passive additions removed; no extra hash/query/request/read/cache. Status1,
+completed-turn1, configured Stop3 and composed fixture/transport/workflow bounds
+remain unchanged. Independent24-record augmented sample max2004<2048. No source
+blocker to manager's bounded two-case diagnostic. No hash-cost/lock/contention or
+budget repair inferred; old actual failures remain failed. Native0/no dispatch/
+product edit by reviewer. Partial only: TASK-028 WORK/all-five+cycle pending;016 held.
