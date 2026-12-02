@@ -63,6 +63,16 @@ Admission can be uncertain; do not retry blindly. History transfer has explicit
 losses: for example, displayed Antigravity trigger replies can be absent from
 persisted Native and portable history. The guides explain the exact boundaries.
 
+## How we develop
+
+Approved [specifications](specs/current/git-harness/SPEC.md) define behavior.
+The manager creates [tasks](tasks/), the developer implements them, and an
+independent reviewer accepts the results: **work → review → done**.
+
+Substantial changes need owner approval before implementation. Completed changes
+update the current specs and move to the archive. Experiments and evidence stay
+in [probes](probes/); Git preserves decisions and review history.
+
 ## Go further
 
 - [Setup and nested projects](https://github.com/neprel/git-harness/blob/main/works/docs/configuration.md)
