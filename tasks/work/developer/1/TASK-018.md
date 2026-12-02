@@ -951,3 +951,17 @@ equality; no silentomission. Boundedsourceprovenance assessment separatesNative
 persistencelimit vs skippedreadableNativeexportcontent. No decoderbug/newPASS/
 gateedit/runtimefix inferred; ownerchoiceonlyforstrongernewdurabilitypromise.
 Managercoordinatesnextsource/finitecase,9positives preserved; reviewerNative0.
+
+
+### Independent bounded Native-source audit — reviewer/1
+
+Qualified unchangedda94 reader sourceauditPASS: sixruntimeSHA +exactAgyclient
+failureevidenceSHA independentlyverified. [Audit/binding/controls](../../../../probes/TASK-018/hosted-2e/key-cleanup-source.md).
+CapturedHOME/SID/defaultcursorNone/freshread-onlySQLitebackup+WAL/ALLorderedcomplete
+rows/explicitloss verified;4sourcecontrolsPASS0.30s. No verifiedskippedreadable
+export/sourcepath found, no universalabsence/newRPCclaim. PreviousNative-Core
+finalequality stillunexecuted; nextactualfullcount/equality mustbereported.
+Managerdirected removeONLYinvented10, retainALLactualNative/Coreprefix-order-
+provenance-unique-loss checks, explicitrendered-vs-persistedlimit/no losslessUIcontext
+claim. Exactneworacle/docdelta pending; no automaticPASS/Native/runtimefix/relabel.
+Ninepositives/failures preserved, reviewerNative/model/push/publish/account0.

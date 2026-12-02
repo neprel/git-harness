@@ -160,3 +160,47 @@ coordinates the source comparison/necessary finite next scope without blanketret
 Allnine positives/globalcycle and all actualFAILs remain; finalhosted/defaultMac/
 manualbuildonly/whole018 acceptance open. Reviewer Native/model/push/publication/
 account0; owner AGENTS/LICENSE and peer files preserved. No code/gate changed.
+
+## Independent bounded Native-source completeness audit — reviewer/1
+
+Qualified existing-reader source audit PASS, runtime unchanged atda94. Reviewed
+native-source-completeness.md/json; all six runtime SHA values independently
+match exactda94 Git bytes/current product files. Declared actual evidence SHA
+binds `key-cleanup-antigravity.json` (not aggregate results), independently verified
+([binding](review-native-source-binding.json)). This is bounded source/evidence
+assessment, not a new Native run or universal absence proof for unverified APIs.
+
+storage.read resolves the captured history_context, validates captured HOME/SID/
+optional history_path and opens a fresh mode=ro/query_only connection. SQLite
+backup to new in-memory DB includes committed WAL; file identity and deadline
+checks remain. The exact final ReadHistoryRequest(session,1) defaults cursorNone.
+history.decode validates schema/integrity/native identity/step types, selects ALL
+steps ORDERBYidx, validates complete-prefix status and projects fromzero with
+explicit omission/loss counters. Captured-origin resolution does not borrow the
+later callerHOME/newest session. No cache/old-cursor limit or verified readable
+export path skipped in this inspected source. Existing Native invoke accepts only
+verified metadata/send commands; unverified RPC/ELF names or transcriptPath are
+not established complete alternative export interfaces.
+
+Independent four meaningful source controls PASS0.30s from isolated unchanged
+da94 works: actual committedWAL backup/native-file immutability, exact append
+cursor, unknown completed-step loss accounting and captured-origin vs laterHOME
+([log](review-native-source-controls.log)). These are synthetic/Python controls,
+not a replay or inspection of removed actual Native profiles. SevenSQLite rows/
+no WATCH marker and successfulsix-event prefix are retained actual observations;
+the artifact's finalseven-event description must not substitute for the next
+actual full Native/Core count/equality proof, which previous tenassert prevented.
+
+Manager's exact scope is consistent with this bounded audit: replace ONLY the
+invented mandatoryten-persisted-events predicate with complete actual readable
+Nativeportable/Core equality, originalprefix/cursor/sourceprovenance/order/unique
+identity/loss checks. Record the displayed-versus-persisted limitation explicitly:
+rendered fixed replies may be absent from the verified persisted Native source
+even after normalclose in this testedmode, so no lossless rendered-context claim.
+No UI-derived events/DB fabrication, silent omission of readable Native content,
+new RPC/flush or runtime fix. Existing delivery/freshStop/worker/EOF guards stay.
+
+Exact new oracle/doc delta is still under developer preparation and not accepted
+by this source audit alone. Preserve all originalFAILs; no automaticPASS/relabel,
+Native/run/push/publication/account action by reviewer. Ninepositives/globalcycle
+and finalhosted/defaultMac/manualbuildonly/whole018 boundaries remain unchanged.

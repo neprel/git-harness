@@ -1,0 +1,18 @@
+{
+  "runtime_revision": "da94a1e2",
+  "runtime_hashes_verified": {
+    "works/src/git_harness/harnesses/antigravity/storage.py": "bbeefc3204f48ef41422c249fcfa60026f4c929f5444e10e849ccd30ecd0e7d6",
+    "works/src/git_harness/harnesses/antigravity/history.py": "afd322ed5b33ddfe7d426f85e7bd6fd86b87b04b89a6a6c8e2543e4232c92894",
+    "works/src/git_harness/harnesses/antigravity/read_context.py": "3705e9a15cd51fa84ef97e2ac072134229039405bec7cb33f8565291ed65b586",
+    "works/src/git_harness/harnesses/antigravity/runtime.py": "176550a86cb338d3cf23ca0b261e92b861d94a3cffebf6bb85da6968c535751d",
+    "works/src/git_harness/harnesses/antigravity/native.py": "34a4cc41b7d76bdf75510c61cced8d7f65cb17ef59a7e706fb1eeb26ef0d8e38",
+    "works/src/git_harness/harnesses/base.py": "cee25ed4aedc20a2fb697563b339a73c526ef90e7d156a4028a3162bc419a3e6"
+  },
+  "actual_evidence_file": "probes/TASK-018/hosted-2e/key-cleanup-antigravity.json",
+  "actual_evidence_sha256": "7596073b8fbff3971e0ccbea8aa9af7181eca3f0f7a525757978dda23cba10a5",
+  "native_invocations": 0,
+  "portable_source_controls_passed": 4,
+  "portable_source_controls_seconds": 0.3,
+  "final_native_core_equality_claimed": false,
+  "universal_alternative_source_absence_claimed": false
+}
