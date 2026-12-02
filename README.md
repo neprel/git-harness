@@ -40,6 +40,22 @@ The CLI does not call a model to coordinate agents. Native delivery comes first;
 tmux fallback pastes the message and sends Enter separately. Possible delivery
 without confirmation is reported as uncertain and is not retried automatically.
 
+## Get started
+
+Install [uv](https://docs.astral.sh/uv/) and a supported native client.
+From your project directory:
+
+```sh
+uv tool install git-harness
+git-harness config --harness codex
+git-harness run --harness codex
+```
+
+Before the first PyPI publication, install the tested release wheel instead.
+Grant normal client project/hook trust when prompted. `git harness` is an
+alternative command; `git-harness prime` shows examples and `COMMAND --help`
+lists options. Use explicit `sync` to enable portable history.
+
 ## Supported harnesses
 
 The same Git Harness commands use each client's existing native mechanisms:
@@ -131,22 +147,6 @@ reviewer verifies the results: **work → review → done**.
 Substantial changes need owner approval; accepted changes update the current
 specs and move to the archive. [Probes](probes/) hold experiments and evidence;
 Git and task reviews preserve the history.
-
-## Get started
-
-Install [uv](https://docs.astral.sh/uv/) and a supported native client.
-From your project directory:
-
-```sh
-uv tool install git-harness
-git-harness config --harness codex
-git-harness run --harness codex
-```
-
-Before the first PyPI publication, install the tested release wheel instead.
-Grant normal client project/hook trust when prompted. `git harness` is an
-alternative command; `git-harness prime` shows examples and `COMMAND --help`
-lists options. Use explicit `sync` to enable portable history.
 
 ## Guides
 
