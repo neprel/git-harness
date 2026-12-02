@@ -7,7 +7,7 @@ developer: developer/1
 reviewer: reviewer/1
 priority: 1
 specs: ["git-harness/FEATURE-001", "git-harness/FEATURE-006", "git-harness/FEATURE-011"]
-depends_on: ["TASK-015", "TASK-018"]
+depends_on: ["TASK-015", "TASK-018", "TASK-028"]
 ---
 
 # Prepare release candidate
@@ -607,3 +607,27 @@ validatorPASS,11relativelinks resolve; allworks/workflows unchangedfcf.
 Onlyexistingreview/task metadata committed,preservingpeerappends; no newtests/
 framework/gates/Native/build/productedit/push/ref/manual. Remote pinnedfcf stays
 unchanged; restorefreeze/whole016finalartifactpending.
+
+Owner/manager newLinux+macOS functional/integration parity scope supersedes
+conditional fcfmanual authorization: HOLD/no workflow_dispatch has been sent
+forfcf bydeveloper. CurrentCI46851647126 monitoring/evidenceONLY. Native11PASS
+artifact15589648614 ZIP89a9b0023be696c5384fde0f28b5c87d561fb2b3b7489394eeb26a036cd9cc75
+APIhead/run/digestverified; Linux3portable3501PASS each; Macjobs pending. Manager
+prepares substantive specification/platformfeasibility; no newNative/source/push/
+localMacclient run. No new finalarchives;TASK016OPEN.
+
+
+### Owner-required native Linux/macOS parity — manager/1, 2026-12-02
+
+Owner requires the same functional and real-harness integration tests on Linux
+and macOS using free GitHub-hosted runners where available. CHANGE-011 records
+the substantial platform delta; TASK-028 implements it after original reviewer
+checks its specification/task. Developer confirmed no fcf manual release dispatch
+was sent; that conditional dispatch is now held. Existing fcf CI evidence is
+retained as Linux/portable evidence, not complete macOS native support.
+
+TASK-016 now waits for accepted TASK-028. Existing executor/reviewer and all
+execution/review records remain. Continue final release only after that dependency
+is satisfied. No additional release dispatch, tag/upload/account action. The
+owner's local Codex/Claude prohibition remains; new authorization is isolated
+GitHub-hosted macOS real clients with mock endpoints, not local native testing.

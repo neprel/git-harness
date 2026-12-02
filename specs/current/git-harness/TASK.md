@@ -6,6 +6,8 @@ codec combinations, valid per-adapter native proofs and the qualified all-five
 native cycle. TASK-018 is independently accepted e2527084, including successful hostedCI and
 tested build-only distributions. TASK-016 is assigned for final1.0.0 documentation,
 artifact verification and owner handoff; publication remains an owner action.
+Owner-approved CHANGE-011 adds TASK-028 for native Linux/macOS parity; TASK-016
+waits for its independent acceptance. Existing accepted evidence keeps its scope.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -70,6 +72,10 @@ graph TD
   A17 --> A3
   A17 --> A18
   A18 --> A16
+  A28["TASK-028: Native macOS parity and hosted verification"]
+  A17 --> A28
+  A18 --> A28
+  A28 --> A16
   A1 --> A2
   A2 --> A3
   A3 --> A4

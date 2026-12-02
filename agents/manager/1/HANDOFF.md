@@ -1,5 +1,35 @@
 # Git Harness manager handoff
 
+## CURRENT: owner requires native macOS parity, release hold
+
+Owner requires same tests bothOS includingrealharness integration onFREE GitHub
+hosted macOS ifavailable. OfficialGitHubdoc confirms standardrunnersfree forpublic;
+repoAPIpublic. Currentadapters actuallyLinux-gated (notmerelymissingworkflow).
+CHANGE011-macos-native-parity records ownerapprovedrequirement, pendingoriginal
+spec/taskreview beforeimplementation; TASK028 assigneddeveloper1/reviewer1,
+TASK016 nowdepends028/held. Developer confirmed fcfmanual NONE; DO NOTdispatch.
+OldfcfCI mayfinish/evidence retained; notmacnativeacceptance. No localsMacclients/
+paid inference/runners/newsecurityframework. PriorDockeronly continuesforownerhost;
+new exceptionisolatedGitHubmacOS withmocks, actualmacclient notLinuxDockerproof.
+Manager notifiesreviewerreviewchange+task beforedeveloperimplementation. Rootcompact
+259 accepted04ecc; pendingpushwhileplatformspec review. OwnerAGENTS/LICENSE dirty
+untouched, sourceunchanged. CurrentplanDAG updated, uniqueIDs28/acyclic/refsvalid.
+No publication/tag/accountchange. Preserve allacceptedLinux/archives/history.
+
+## CURRENT: compact engineer README25962654 pending source review/push
+
+Owner saysREADMEtoo verbose; rootONLY25962654 reduces1017->557words, keeps
+featurecommands/native-methodstable/Getstarted/JSON/flow/spec-taskroles.9inline
+commands parse(noexecute),registrationvalid,11linksresolve. Reviewer assigned
+concise factualregression record ONLYexistingtask/reviewshortREADME; no newgate.
+Remote mainfcf remainsstableforCI46851647126 -> green -> ONEmanualsamehead.
+fcf Native11PASS/Linux3/foundation/lintPASS; lastseen ALL3macOSqueued. Developer
+monitors, no manualyet. OwneraskedwhyMac: explainedworkflowexplicit3Pythonx2OS
+perFEATURE011R8; nativeharnesses onlyLinux. No platformscopechange authorized.
+No newNative/testsuite/push untilmanualrunheadfcf resolved. Afterthatmanager can
+push compactroot+reviewmetadata, works/workflows unchangedfcf. OwnerAGENTS/LICENSE
+untouched, peersmetadata preserved. Finalartifact/TASK016acceptance stillpending.
+
 ## CURRENT: audit corrections accepted; combined reviewed-head hosted continuation
 
 SourceA1/A2 a06cf775 accepted2b08f182 (266 independentPython/Ruff4); priorreadonly
