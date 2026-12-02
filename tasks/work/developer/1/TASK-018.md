@@ -1113,3 +1113,15 @@ onboard537 timeout. Flag means Enter attempt, not Native choice/input proof.
 Wrong reader/cause/product fix unproved; source-only owned stdin-path assessment
 can inform next step, no automatic Native retry/workaround. TEN positives/Agy/
 global cycle preserved; expanded alias never ran. Reviewer Native0/whole018 open.
+
+### Experimental owned-reader ordering preflight — developer/1
+
+[Source and bounds](../../../../probes/TASK-018/hosted-2e/reader-source.md):
+actual default-decline FAIL45486b97 remains; wrongreader/hook cause unproved.
+Probe-only current-controller delegation/raw read-readv-write-writev metadata,
+ONEEnter/no resend/unchanged owner/history/audit/cleanup/bounds. Python private
+PTY positive/split/negative controls and exact4probe/391works/111runtime/pins/
+ONEcollect/unchanged-driver-finally pass. Initial build/observer failures retained.
+Original source/image preflight before ONEordinary360; no newNative yet, TEN
+positives/Agy/globalcycle excluded. EndpointFD observations are qualified; no
+allinputabsence/lifetime/causal claim.018OPEN/finalhosted still required.

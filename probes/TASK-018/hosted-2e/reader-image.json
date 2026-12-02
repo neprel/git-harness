@@ -1,0 +1,12 @@
+{
+  "base": "sha256:9a42c6d4c2a52a18a1827173bdade2efca05cf8875f309bf037de12fa9747afc",
+  "image": "sha256:5356c52d1cb573135feab56996df8a91eef72e38f8e7aa97b687ab6d3764532d",
+  "probe_sha256": {
+    "reader_observer.py": "b5b8f14cd105eb90457b9c5ef87252b037ffb1d2c5907c84ab33b13e54529447",
+    "reader_strace.py": "c6353a0a7d15a5aa5bb140fa154ed4b19e358c8ef582a0b2909424aa38ed9395",
+    "reader_plugin.py": "4afc2b927d26f080d464143aafa13c82e2b389b160d65990307870da3cc8168a",
+    "reader_control_inner.py": "d081ccd8425f3e0ddc1e2e75d73c6665dfbde7e25263161ddea161ca414b4c87"
+  },
+  "native_invocations": 0,
+  "works_unchanged": true
+}

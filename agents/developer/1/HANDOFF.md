@@ -1,3 +1,22 @@
+# CURRENT TASK018 ordinary reader ordering SOURCE-ONLY preflight
+
+Actual minimaldefaultdecline6ea/image9a42 ONEFAILdf77/review45486b97, ONEEnter
+attempt notchoiceproof; no wrongreader/cause established. TENpositives preserved/
+excluded, expandedalias NativeNEVERexecuted. Source launch/supervisor inherited
+TTY/no relay, hooks JSONstdin exists but no actualwrongreader claim.
+
+Probe-only reader_observer/strace/plugin/currentcontroller delegation +raw
+read/readv/write/writev/process metadata at ONEEnter and failure, no buffers/
+newkeys/resends/config/TTY mutation/runtime/budget changes. Image5356c52d1cb573135feab56996df8a91eef72e38f8e7aa97b687ab6d3764532d COPY-only9a42:
+391works exact6ea/111runtime/wheel237d/pins. ActualPythonPTYdupreadv/masterwrite/
+parser negativesPASS,4probehash/bootstrap/ONEcollect/finallyASTPASS, Native0.
+Initialbuild/observerfailures retained reader-source.md. EndpointFD candidate
+counts qualified, no lifetime/allinputabsence/cause claim. Originalsource/image
+preflight before run_reader.py ONEordinary360/allTENpositivesexcluded/no retry.
+No newNative yet.018OPEN/016waits/finalgenuinehosted/defaultMac/manualbuildonly
+required. PreserveownerAGENTS/LICENSE/peerfiles, commit--onlyownpaths/native
+messaging/no newagents/threads/push/tag/publish/accounts.
+
 # CURRENT TASK018 ONLYordinaryClaude; minimaldecline6ea66e3d/image9a42 preflight
 
 Manager/peerdb709 confirmmandatoryMCPTHIS extra forowned-supervisor/tmux/history
