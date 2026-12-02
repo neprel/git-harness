@@ -62,3 +62,37 @@ runtime files, wheel237d, all five pins/Node/addon and exactly the three failed
 nodes collected. Native invocations0. Retained localuv0.9.30 vsCI0.13.0 remains
 a qualification. Packaged paths identical9f620; prior29 distribution checks apply.
 Original source/controls/image review precedes any finite native execution.
+
+## Exactly three local failed-node outcomes
+
+Reviewedbecb34ff/ea430942/c294463c: Channels1PASS, Antigravity delivery1PASS,
+shared cycle1FAIL; all0errors/skips. Driverexit1. All3 reports exported, containers
+removed0 and absence verified. No retry/hosted gate/push/dispatch/manual.
+Localuv0.9.30 qualification and all910f/EFDF failures remain.
+
+Agy delivered case retains7 actual native/canonical events, exact event/loss
+equality after normal exit;3 displayed replies not persisted, as previously
+qualified. Full native assertions execute; stop-after-accepted is cleanup only.
+
+Cycle: AssertionError cycle_controller.py:277 (fresh consent-frame equality),
+waitcaller700, stage starting,5 phases, provider main3/aux0/rejections0, forced
+cleanup true. ORDER index4 identifies Antigravity startup. This is a new observed
+local failure; it does not establish the earlier910f hosted failure had this cause.
+Source stops before writing a choice when a subsequent screen capture differs.
+Candidate smallest correction: if the capture differs, return no usable frame
+and send no key; outer existing wait re-reads/revalidates ordinary consent within
+unchanged55s/390s budgets. No stale input/resend/unknown consent approval, runtime
+change or timeout relaxation. Source/controls/image/original review before any
+separately scoped cycle-only execution. The two local positives are not repeated.
+
+## Cycle freshness source correction
+
+Controller now sends no key and returns no usable frame when its pre-key capture
+differs. The existing wait recaptures/re-evaluates consent; actions are recorded
+only after an actual write. No input vocabulary/current owner/context/history/
+completion check/deadline change. Two deterministic controls cover changed then
+stable fresh input exactly once, and continuously changing frames timing out
+without any key.71 focused cycle/controller/protocol tests PASS0.74s; Ruff pass.
+Only the failed cycle is selected in run_cycle_fresh.py (one container480s);
+Channels/Agy and the earlier eight positives are excluded. Original review and
+source-image preflight precede execution; no automatic retry.

@@ -195,6 +195,46 @@ def test_consumed_but_still_visible_modal_cannot_be_treated_as_editor(tmp_path):
     assert not written
 
 
+def test_changed_consent_frame_gets_no_key_until_freshly_revalidated(tmp_path):
+    old = "Choose your color scheme\ninitial render"
+    fresh = "Choose your color scheme\ncompleted render"
+    frames = iter((old, fresh, fresh, fresh, "editor"))
+    writes, actions = [], []
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.responses, case.report = tmp_path, {}, set(), {}
+    case.view = SimpleNamespace(
+        pump=lambda: None, output=b"", screen=lambda: next(frames), write=writes.append
+    )
+    assert case.frame("antigravity", actions, {}) == ""
+    assert not writes and not actions
+    assert case.frame("antigravity", actions, {}) == ""
+    assert writes == [b"\r"] and actions == ["theme"]
+    assert case.frame("antigravity", actions, {}) == "editor"
+    assert writes == [b"\r"]
+
+
+def test_continuously_changed_consent_expires_without_input(tmp_path, monkeypatch):
+    from tests.native import cycle_controller as controller
+
+    ticks = iter(i / 100 for i in range(105))
+    monkeypatch.setattr(controller.time, "monotonic", lambda: next(ticks))
+    frames = iter("Choose your color scheme\nrender" + str(i) for i in range(300))
+    writes, actions = [], []
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.responses, case.report = tmp_path, {}, set(), {}
+    case.deadline, case.server = 1, SimpleNamespace(rejections=[])
+    case.view = SimpleNamespace(
+        pump=lambda: None,
+        output=b"",
+        screen=lambda: next(frames),
+        write=writes.append,
+        status=None,
+    )
+    with pytest.raises(TimeoutError):
+        case.wait("antigravity", actions, {}, lambda frame: False, 1)
+    assert not writes and not actions
+
+
 def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     tmp_path, monkeypatch
 ):

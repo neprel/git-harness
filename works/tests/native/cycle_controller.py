@@ -274,7 +274,8 @@ class Cycle:
                 choice = "trust", b"\r"
         if choice:
             label, data = choice
-            assert self.view.screen() == frame, "consent frame changed"
+            if self.view.screen() != frame:
+                return ""  # No key: re-read and validate within the existing wait deadline.
             if label == "mcp-select" and getattr(self, "startup_observation", False):
                 self.report["mcp_before"] = mcp_region(frame)
                 seen["mcp_written"] = time.monotonic()

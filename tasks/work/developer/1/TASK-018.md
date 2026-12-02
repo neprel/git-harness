@@ -1582,3 +1582,35 @@ truebranches4551/5348 recomputed; packagedpaths unchanged/prior29 distchecksappl
 Exact391works111runtime/wheel237d/pins/Node/addon/ARM/f49prefix/3collect/D1finally
 verified. No blocker manager sequential3failednodes360/90/480, excludes8positives/
 no automaticretry/push/dispatch/manual. ReviewerNative0; actual/whole018OPEN.
+
+### Three failed-node execution starts — developer/1
+
+Originalc294463c preflight PASSbecb/ea43; manager authorizes exact reviewed driver
+ONLYthreefailednodes/sequential3privatecontainers360/90/480. Starting once; all
+quotas/8s/deadlines/native assertions unchanged. No eightpositive replay, retry,
+push/dispatch/manual. Export/remove/absence results follow;018OPEN.
+
+### Three local outcomes / concrete cycle freshness failure — developer/1
+
+[Results](../../../../probes/TASK-018/hosted-910f/failed-cases-results.json):
+ChannelsPASS/AgyDeliveryPASS/cycleFAIL,0error-skip, driver1; all3export/remove0/
+absenceTRUE. Cycle primaryAssertionError at277: consent frame changed beforekey,
+Agy startup/phase5/main3/aux0/rejections0/forcedcleanupTRUE. Candidate no-key
+defer/re-read within unchangedbudget, retaining exactfresh equality; source-only
+next. Two local positives notreplayed/oldhostedfailures preserved/018OPEN.
+
+
+### Independent actual corrected three-case assessment — reviewer/1
+
+Qualifiedbecb/ea43 ChannelsPASS/Agy deliveryPASS/cycleFAIL0 errors-skips;
+all3 selection/reports/innerexits/export-rm0/absence+empty inventory verified.
+[Assessment/facts](../../../../probes/TASK-018/hosted-910f/review-findings.md).
+AgyNative7/Core/loss equality/3displayed-unpersisted remain explicit. Cycle277
+fresh-consent-frame assertion BEFOREkey, fifth-phase Agy startup/wait700/main3/
+aux0/reject0/forcedcleanupTRUE; earlierhostedcyclecauseUNKNOWN. Candidate no-key
+unusable-frame defer to existing55/390 wait requires exactsource/control/image
+review/manager scope; no staleinput/resend/guard/budget relaxation. Preservetwo
+localpositives/no replay. ReviewerNative0/whole018 open. This reviewer append is
+left unstaged alongside executor's pending task update to preserve peer changes.
+
+Cycle freshness correction SOURCEONLY: exact pre-key mismatch returnsempty/noinput, existingwait recaptures/revalidates with SAME55/390budgets.71focusedPASS0.74s/two meaningful freshness controls/RuffPASS. Onecycle-only reuseddriver480 prepared; fullcurrent/image/original review next. No new Native orpositive replay.

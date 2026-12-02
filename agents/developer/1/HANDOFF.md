@@ -1,3 +1,22 @@
+# CURRENT3local results2PASS1FAIL; CYCLE fresh-frame correction SOURCEONLY next
+
+Reviewedbecb/ea43/c294 drivercomplete1:ChannelsPASS/AgyDeliveryPASS/cycleFAIL.
+All3reportexport/remove0/absenceTRUE. No Native running/retry/push/dispatch/manual.
+CycleAssertionError277 freshconsentframechanged atAgy startup(phase5), wait700,
+main3/aux0/rejections0/forcedcleanupTRUE. Original910fcyclecause STILLunknown;
+thislocalfailure notattributedretroactively. Sourcecandidate no-keyreturnempty
+ifnextcapture!=frame; existingwait recaptures/revalidates underSAME55/390budget.
+Retainfreshguard/no staleinput/no resends. Originalsource-controls-image review
+beforecycle-only scope; doNOTrepeat two currentpositives.018OPEN/016waits.
+
+# CURRENT threeFAILED-node execution STARTING afterc294+manager scope
+
+Execute hosted-910f/run_failed_cases.py ONCE exactbecb/ea430942, sequential3private
+containers360/90/480 ONLYChannels/AgyDelivery/globalcycle. Manager explicitly
+scoped afteroriginalc294source/imagePASS. No automaticretry/fullgate/push/
+dispatch/manual. Nextinspectfailed-cases-results.json/export-rm-absence; record
+actualoutcomes/cycleprimaryfacts (unknowncause sofar). Eightpositives excluded.
+
 # CURRENTbecb SOURCE correction/fullportable/image PASS; original review pending
 
 Sourcebecb34ff implements finite stagedMCP2Up/shared3s, stoptimer afterfirstaccepted
