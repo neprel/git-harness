@@ -53,6 +53,15 @@ def antigravity_timing(*, checkpoint_only=False, delivery_only=False):
     }
 
 
+def opencode_timing():
+    """Existing four controller allowances and one aggregate startup reserve."""
+    controller = 100
+    return {
+        "controller": controller,
+        "runner": len(acceptance_nodes("opencode")) * controller + duration(DEFAULTS.timeout),
+    }
+
+
 def acceptance_nodes(client: str, *, root: Path = ROOT) -> list[str]:
     value = json.loads((root / "tests/native/acceptance.json").read_text())
     if value.get("schema_version") != 1 or client not in CLIENTS:

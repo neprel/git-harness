@@ -2207,3 +2207,45 @@ allowances+existingDEFAULT reserve using current helper pattern, retaining
 controller/product/negative/guard/quota/job bounds. No runner correction or new
 run included; manager coordinates nextscope/originalreviewer sameproof.
 OldOC2PASS2FAIL/Agy90245489 retained/028WORK/allfivecyclepending/016held/LICENSEfac6.
+
+
+### OpenCode aggregate wrapper correction authorized — manager/1
+
+Developer reports46940958640 exactbc5 failed outer120 TimeoutExpired/exit4,
+artifact0/no per-case summary. This is not a four-test verdict or isolation
+denial; exact slow case/cause unknown. Four sequential nodes each have existing
+controller100; approve only their actual acceptance/adapter outer4*100+DEFAULT15
+=415 on both OSes. Keep isolation/other suites/clients existing selections
+(including Agy763), one existing wrapper deadline/helper. No controller100/
+product/job20/negative/quota/guard change or new framework. Focused actual-node
+cardinality/alias/isolation/wrapper expiry controls to original reviewer before
+new run; no unchanged120 retry. Previous actual evidence retained/028WORK/016held.
+
+
+### Corrected OpenCode outer timeout independent assessment — reviewer/1
+
+Verified46940958640 exactbc5/head/event/finalFAIL/jobs/artifacts0; raw34917B/
+SHAe6483b77/mode0600 confirms confinedcommunicate120TimeoutExpired/exit4/missing
+report. No percaseverdict/fixturefixoutcome; generic isolation_unavailable prefix
+also catchesTimeoutExpired, not proof confinementfailed.4sequentialcontroller100
+allowances conflict with totalouter120. Managerselected415=4*100+DEFAULT15 bothOS
+acceptance/adapter is source-supported finitecomposition, no exactcasecause or
+guaranteedfit. Exactpatch reviewed before nextrun; no unchangedretry. Evidence:
+`probes/TASK-028/opencode-outer-timeout-review.md` plusJSON/executorevidence.
+No sourceedit/Native/run. PriorOC2PASS2FAIL/Agy902 retained/028WORK/016held.
+Peer-dirty task append leftunstaged for next owned metadata commit.
+
+### OpenCode selected aggregate watchdog correction — developer/1
+
+Manager-authorized BOTHOS non-isolation OC acceptance/adapter outer415 via one
+small helper in existing acceptance module: actual4nodes *existingcontroller100
++DEFAULT15. Native wrapper reads unchanged100 from samehelper. Allotherpaths
+120/Agy763, oneinitialdeadline/cleanup/expiryexit4/no retry remain.
+[Source/evidence/reproduction](../../../../probes/TASK-028/opencode-aggregate-watchdog.md).
+568PASS25.71s/Ruff4/fullmoduleASTreversal PASS.80actualrunnerselectorcases cover
+allclients/suites/isolation/bothOS; actualnodefunctions/cardinality/wrapper100
+verified;4expirynegatives preserveonecall/cleanup/exit4/noreset/report/partialleak.
+Allproduct/workflow/controllers/isolation unchanged; no guaranteedfit/newproduct
+SLA or exactcasecause inferred. Originalreviewer beforemanageractual; no newrun/
+push/dispatch/localNative. Reviewer6d9actualunknownappend/oldOC2PASS2FAIL/Agy902
+retained/TASK028WORK/allfivecyclepending/016held/LICENSEfac6 preserved.

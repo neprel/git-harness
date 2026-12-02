@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "base": "bc5afea5",
+  "helper_only_added": true,
+  "wrapper_ast_restored_to_100_controller": true,
+  "runner_ast_restored_by_one_selected_branch_removal": true,
+  "all_product_workflow_controllers_isolation_unchanged": true,
+  "native_invocations": 0
+}

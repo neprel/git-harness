@@ -253,8 +253,9 @@ def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(tmp_path, 
 @pytest.mark.parametrize("client", ["codex", "claude", "opencode", "pi", "antigravity"])
 @pytest.mark.parametrize("suite", ["foundation", "adapter", "acceptance", "cycle"])
 @pytest.mark.parametrize("isolation", [False, True])
-def test_outer_native_runner_composes_only_antigravity_acceptance(
-    monkeypatch, tmp_path, client, suite, isolation
+@pytest.mark.parametrize("os_name", ["linux", "darwin"])
+def test_outer_native_runner_composes_only_selected_acceptance(
+    monkeypatch, tmp_path, client, suite, isolation, os_name
 ):
     from types import SimpleNamespace
 
@@ -277,6 +278,7 @@ def test_outer_native_runner_composes_only_antigravity_acceptance(
             closed.append(True)
 
     monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native.sys, "platform", os_name)
     monkeypatch.setattr(run_native, "Processes", Processes)
     monkeypatch.setattr(
         run_native, "confinement_command", lambda *args, **kwargs: ["never-executed"]
@@ -298,6 +300,8 @@ def test_outer_native_runner_composes_only_antigravity_acceptance(
     assert calls == [
         763
         if not isolation and client == "antigravity" and suite in {"acceptance", "adapter"}
+        else 415
+        if not isolation and client == "opencode" and suite in {"acceptance", "adapter"}
         else 120
     ]
     assert closed == [True]
@@ -671,3 +675,90 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
     ]
     assert "PRIVATE" not in output.read_text()
     assert not roots[0].exists()
+
+
+def test_opencode_watchdog_composes_actual_nodes_and_unchanged_controller_allowance():
+    import ast
+
+    from tests.support.acceptance import opencode_timing
+
+    nodes = acceptance_nodes("opencode")
+    assert len(nodes) == 4 and len(set(nodes)) == 4
+    for node in nodes:
+        filename, name = node.split("::")
+        tree = ast.parse((PRODUCT / filename).read_text())
+        assert any(isinstance(n, ast.FunctionDef) and n.name == name for n in tree.body)
+    source = PRODUCT / "tests/native/test_opencode.py"
+    calls = [
+        n
+        for n in ast.walk(ast.parse(source.read_text()))
+        if isinstance(n, ast.Call)
+        and isinstance(n.func, ast.Name)
+        and n.func.id == "run_audited_client"
+    ]
+    assert len(calls) == 1
+    timeout = next(keyword.value for keyword in calls[0].keywords if keyword.arg == "timeout")
+    assert (
+        eval(
+            compile(ast.Expression(timeout), str(source), "eval"),
+            {"opencode_timing": opencode_timing},
+        )
+        == 100
+    )
+    assert opencode_timing() == {"controller": 100, "runner": 415}
+
+
+@pytest.mark.parametrize("os_name", ["linux", "darwin"])
+@pytest.mark.parametrize("suite", ["adapter", "acceptance"])
+def test_opencode_outer_expiry_closes_once_without_retry_or_deadline_reset(
+    monkeypatch, tmp_path, capsys, os_name, suite
+):
+    from types import SimpleNamespace
+
+    from scripts import run_native
+
+    calls, closed, spawned = [], [], []
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def spawn(self, arguments):
+            spawned.append(arguments)
+
+            def communicate(timeout):
+                calls.append(timeout)
+                raise subprocess.TimeoutExpired(
+                    arguments, timeout, output=b"PRIVATE_PARTIAL", stderr=b"PRIVATE_PARTIAL"
+                )
+
+            return SimpleNamespace(communicate=communicate)
+
+        def close(self):
+            closed.append(True)
+
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native.sys, "platform", os_name)
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    monkeypatch.setattr(run_native, "confinement_command", lambda *args, **kwargs: ["unexecuted"])
+    report = tmp_path / "report.json"
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "opencode",
+                "--suite",
+                suite,
+                "--manifest",
+                str(tmp_path / "manifest.json"),
+                "--report",
+                str(report),
+            ]
+        )
+        == 4
+    )
+    assert calls == [415] and closed == [True] and spawned == [["unexecuted"]]
+    output = capsys.readouterr()
+    assert "timed out after 415" in output.err
+    assert "PRIVATE_PARTIAL" not in output.out + output.err
+    assert not report.exists()

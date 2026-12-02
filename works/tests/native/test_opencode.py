@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 
 import git_harness
+from tests.support.acceptance import opencode_timing
 from tests.support.native_isolation import record_failure, run_audited_client, verify_isolation
 from tests.support.offline_provider import Handler, Step, offline_provider
 from tests.support.provisioning import CLIENTS, NODE_VERSION, sha256
@@ -130,7 +131,7 @@ def _exercise(request, monkeypatch, scenario):
                 cwd=workspace.work,
                 trace=out / "native.trace",
                 strace="/usr/bin/strace",
-                timeout=100,
+                timeout=opencode_timing()["controller"],
             )
             if result.returncode:
                 controller_path = out / "controller.json"

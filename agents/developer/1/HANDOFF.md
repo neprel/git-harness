@@ -1,3 +1,17 @@
+# CURRENT TASK028 selectedOCouter415 correction ready originalreview
+
+Managerauthorized ONLYBOTHOS nonisolationOCacceptance+adapter aggregate415=actual4
+nodes*existingcontroller100+DEFAULT15. One existingacceptance-modulehelper shares
+controller100(nativewrapperliteralrefactoronly) and runner415; others120/Agy763same.
+Oneinitialcommunicate/deadline/cleanup/expiry4/noretry unchanged.568PASS25.71s/Ruff4/
+80selector combos/actual4nodes+wrapper100/4expirynegatives/sourcecompleteASTreversal
+PASS. Allproduct/workflow/functionalcontrollers/isolationbytesunchanged. No new
+framework/input/diag/matrix; no guaranteedfit/SLA/exactslowcasecause. Note probes/
+TASK028/opencode-aggregate-watchdog.md+repro/controls/logs. Scopedcommit+original
+reviewer beforemanageractual. Includepeer6d9actualunknowntaskappend; preserveoldOC
+2PASS2FAIL/correctedouter120unknown/Agy902/028WORK/all5cyclepending/016held/LICENSEfac6.
+No Native/localclient/run/retry/push/dispatch.
+
 # CURRENT TASK028 correctedOC46940958640 OUTER120timeout/artifact0
 
 Exactreviewedbc5afea5 failure: raw genericnative_isolation_unavailable COMMANDtimed

@@ -187,6 +187,14 @@ def main(argv=None):
                 checkpoint = antigravity_timing(checkpoint_only=True)
                 delivery = antigravity_timing(delivery_only=True)
                 timeout = checkpoint["capsule"] + delivery["capsule"] + checkpoint["default"]
+            if (
+                not args.isolation_only
+                and args.client == "opencode"
+                and args.suite in {"acceptance", "adapter"}
+            ):
+                from tests.support.acceptance import opencode_timing
+
+                timeout = opencode_timing()["runner"]
             process = owned.spawn(confined)
             try:
                 out, err = process.communicate(timeout=timeout)
