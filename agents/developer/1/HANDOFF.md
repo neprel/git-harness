@@ -1,3 +1,14 @@
+# CURRENT phase R1 ONLYunsupported.5s bound corrected; freezeupdatedsource
+
+Original71654c36 qualifieddab9phase logic/116independent/full3454, R1 ONLYextra
+postfault0.5s untracedhostSLA. Manageragrees. WorkingupdatedEOFcase usesSAME
+existingrequestednormalbudget15s finitebound; onebody/EOF/UNCERTAIN/no retry and
+all dedicatedshortsocket/totaldeadline controls unchanged. Updated116PASS3.44s/
+Ruff. Freeze newsource+fullcurrent; returnoriginalreviewer. No production/Native/
+workflow/package/localNative/image/push/manual. Remote d6bf same/metadataLOCAL.
+D6bfNative11PASS/CIportable2FAIL/PRSUCCESS/no d6bfmanual; oldcausesunknown.
+018OPEN/016waits/LICfac6/ownerAGENTS/peerfiles/alloldresults preserved.
+
 # CURRENTdab9 TESTphase fixtures/fullcurrentPASS; originalreviewpending
 
 Only2affectedunitfunctions;54otherfunctions/dedicatedshorttotal/socket/nonsend

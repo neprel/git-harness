@@ -755,6 +755,7 @@ def test_lost_response_after_request_bytes_is_bounded_and_uncertain(registered, 
 
     r = registered
     received, closed_at = [], []
+    timeout = duration(DEFAULTS.timeout)
 
     def lose_response(handler):
         raw = handler.rfile.read(int(handler.headers["Content-Length"]))
@@ -766,13 +767,11 @@ def test_lost_response_after_request_bytes_is_bounded_and_uncertain(registered, 
     # Observe actual request bytes, then lose the reply. Setup/owner checks get
     # the normal budget; the dedicated short-total-deadline tests stay separate.
     monkeypatch.setattr(channel_server.Handler, "do_POST", lose_response)
-    result = r.adapter.send(
-        SendRequest(r.native, "one", duration(DEFAULTS.timeout), r.native.owner)
-    )
+    result = r.adapter.send(SendRequest(r.native, "one", timeout, r.native.owner))
     assert len(received) == 1
     assert received[0][0] == r.server.path + "/send" and received[0][1]["message"] == "one"
     assert result.status is DeliveryStatus.UNCERTAIN
-    assert time.monotonic() - closed_at[0] < 0.5
+    assert time.monotonic() - closed_at[0] < timeout
 
 
 def test_child_waits_for_native_publication_then_closes_only_its_ingress(registered, monkeypatch):

@@ -63,3 +63,13 @@ Ruff; current full3454PASS108.03s/18Native deselected/52warnings/4551of5348true
 branches85.097%. Production/runtime/Native/workflows/package unchanged; original
 source/controls review before nextgenuineCI. No localNative/image/push/manual.
 Old underlying hosted causes remain unknown, not proven latency or bad mapping.
+
+## Phase review R1 refinement
+
+Original71654c36 qualifies phase logic and116 independent controls, but rejects
+the untraced extra0.5s host wall-time assertion. Manager likewise confirms no
+500ms requirement. Updated EOF case reuses the SAME requested normal budget
+(duration(DEFAULTS.timeout)=15s) for its finite post-close observation. Actual
+one-body/EOF/UNCERTAIN/no-retry checks and dedicated short socket/total deadline
+controls remain. No production budget/default or semantic change. Updated116
+focused checksPASS3.44s/Ruff; new exactsource/full verification follows.
