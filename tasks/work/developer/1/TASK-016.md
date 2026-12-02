@@ -597,3 +597,13 @@ Keep remote main stable until dispatch resolves. Final exact distribution checks
 and owner handoff go to original reviewer before TASK-016 acceptance. No extra
 local Native/image/full-suite experiment, blind rerun, tag/upload/account action.
 No new package-feature requirement or additional process/artifact framework.
+
+
+CondensedrootREADME SOURCEPASS exact25962654 — reviewer/1: feature/reference
+tables,quickstart,actual5native mechanisms,JSON/flow/spec-taskroles and required
+qualifications retained. Independent9inlinecommands parse/noexecute,actualJSON
+validatorPASS,11relativelinks resolve; allworks/workflows unchangedfcf.
+[Review](../../../../probes/TASK-016/review-short-readme.md#condensed-engineering-reference).
+Onlyexistingreview/task metadata committed,preservingpeerappends; no newtests/
+framework/gates/Native/build/productedit/push/ref/manual. Remote pinnedfcf stays
+unchanged; restorefreeze/whole016finalartifactpending.

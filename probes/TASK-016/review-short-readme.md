@@ -206,3 +206,23 @@ No source blocker to manager's already specified new-head hosted gates. A3 remai
 a policy/evidence limit, not a newly imposed diagnostic acceptance blocker. Whole
 TASK016 still requires actual final exact-head CI/manual-tested artifact/owner
 handoff. Restore mutation freeze after this two-path review-record commit.
+
+## Condensed engineering reference
+
+SOURCE PASS exact259626543b9a2c49d7cfd6a67bd0d4a7b5719614. Root-only condensation
+retains the feature commands, unchanged quickstart, verified five-harness native
+mechanism table, registration example, conceptual flow and spec/task/reviewer
+workflow. Claude metadata/MCP optionality is now explicit. Native-first safe-input
+fallback, uncertain no-retry, history losses, configured-session/source-exit and
+normal trust qualifications remain; guides retain detailed support boundaries.
+The per-directory registration wording describes the default convention; explicit
+file targets are still documented, not a new file-count restriction.
+
+Independent parse-only check:9 feature inline commands accepted by unchanged
+build_parser, JSON accepted by actual validate_registration,11 relative link
+occurrences resolve. No product command, Native/client, pytest/full suite or
+build executed. All works/workflow files remain byte-identical to fcfddb38; root
+condensation does not change the pinned package inputs or justify another Native
+replay. Only existing review/task metadata are committed; preserve peer task
+updates, leave remote pinned revision unchanged and restore mutation freeze.
+WholeTASK016 still awaits actual final hosted gates/tested artifact/owner handoff.
