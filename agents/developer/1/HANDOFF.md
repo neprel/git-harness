@@ -1,3 +1,11 @@
+# CURRENT ONEChannels diagnostic starting after1668177c
+
+Exacte145e3b0/8dbec28f qualifiedSOURCE/IMAGEPASS213independentcontrols/ASTsame/
+lint/sourcepins/ONEcollect/D1cleanup/privatebound. Startingrun_channels_facts.py
+ONEtest_channels_existing_tui/ONEcontainer360, allTENmanualpositives/Agy/cycle
+excluded/NOAgyNative/no retry. No Nativepredicate/input/probe/quota/budgetchange.
+Recordactualwaitsite/counts/privateUIhash/export/rm/absence next;018OPEN.
+
 # CURRENT scalar diagnostic source/image preflight pending, Native0
 
 Minimal Channels fixedstagechannel_wait +integerwaitcallerline/existingMain-

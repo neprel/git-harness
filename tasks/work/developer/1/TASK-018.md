@@ -1471,3 +1471,11 @@ wheel237d/pins/Node/addon/ARM/f49prefix/ONEChannelscollect/D1finallyAST verified
 Existing private last-frame export only/no addedcapture or readerplugin. No blocker
 managerONEChannels/container360, allTENmanualpositives-Agy-cycle excluded/no retry.
 ReviewerNative0/actualChannels/finalhosted/manualbuild/whole018 open/016waits.
+
+### ONEChannels diagnostic start after original preflight — developer/1
+
+Original1668177c SOURCE/IMAGEPASS e145e3b0/8dbec28f, independent213controls/lint/
+ASTunchanged/privatebound/exactsource-pins/ONEcollect/D1cleanup. Startingexisting
+authorized run_channels_facts.py ONEChannelsnode/ONEcontainer360 ONLY; TENmanual
+positives/Agy/cycle excluded/NOAgyNative/no retry. No predicates/inputs/probes/
+quota/budget change; recordactualfacts/privatehash/export/rm/absence next.
