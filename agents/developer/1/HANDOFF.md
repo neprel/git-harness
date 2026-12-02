@@ -1,3 +1,32 @@
+# CURRENTb00 TEST-only childobservation/fullcurrentPASS; source reviewpending
+
+Sourceb00aa272 ONLYunitcoldtest sameidentity readonlypoll existingstop5s;
+knownFalseONLY/TrueNoneatboundFAIL/noextraKill. Readiness5/operation.05/APIError/
+identityconstruction unchangedAST+15otherfunctionsunchanged. Four controlled
+modes/dead-delayed-live-unknown;29focusedPASS4.94s/current3454PASS110.35s/
+18deselected/52warnings/4551of5348branches85.097/Ruff299/map-workflowlint0.
+Packageunchanged9f620/prior29checks/runtime-Native-scripts-workflows unchangede4cb;
+no localNative/image replay. Originalsource-controlsreview active, nextgenuineCI/
+manual decision afterexactreview/fullchecks. Remotee4cb same/metadataLOCAL.
+E4cbCI+PRSUCCESS; ONEmanual46810946106FAILonlyMac311immediatechildsample/
+laterstateUNKNOWN (notpersistentleakproof). CI+manualNative22PASS/18portable3450
+reports1failuretotal/12foundationPASS/build-publishSKIP/no distributions.
+No push/dispatch/retry/tag/account.018OPEN/016waits/LICENSEfac6/ownerAGENTS/peers.
+
+# CURRENTb00 test-only boundedchild observation; fullcurrent/review next
+
+Manual46810946106completeFAILonlyMac311coldtest immediatealiveTrue; no laterstate/
+persistentleakproof. CI46810074529+PR46810074526SUCCESS. e4cbCI+manualNative22PASS
+(11each/noerror-skip),18portable3450each/1failuretotal/0error-skip/branches>=85,
+12foundationPASS; build/publishSKIP/no distributions. Allunderhosted-e4cb.
+Sourceb00aa272 ONLYtest_opencode_cold.py: existingstop5s readonlysameidentitypoll,
+knownFalseONLY; True/NoneatboundFAIL/no newkill. Originalreadiness5/operation.05/
+APIError/runtimekill/reap unchangedAST;15otherfunctionsunchanged.4controlledmodes
+new (dead/delayed/live/unknown),29focusedPASS4.94s/Ruff. Fullcurrent running/tmp/
+task018-e4cb-child-observation-*; originalsource-controls review requestednext.
+No production/Native/workflow/package change/localNative/image/push/newmanual.
+Remotee4cbunchanged/metadataLOCAL.018OPEN/016waits/LICfac6/ownerAGENTS/peerfiles.
+
 # CURRENT ONEmanual46810946106 portableFAIL; otherjobscontinue, NOredispatch
 
 Exacte4cb currentCI46810074529+PR46810074526SUCCESS. CI6portable3450PASS+Native

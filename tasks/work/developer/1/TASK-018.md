@@ -2001,3 +2001,5 @@ operation.05/APIError/runtimekill/reaping unchanged.29focusedPASS4.94s/Ruff;
 4deterministic delayed/staysalive/unknown/dead controls. AST15otherfunctions+
 readiness/operation/identity unchanged. Fullcurrent/originalreview next; no
 localNative/image/push/manual yet/persistentleak NOTproved/018OPEN.
+
+Currentb00 full3454PASS/18Nativedeselected/52warnings/110.35s/4551of5348truebranches85.097;29focusedPASS4.94s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-e4cb/child-observation-validation.json). Packageinputs identical9f620/prior29checks/runtime-Native-workflows-scripts identicale4cb. No localNative/image rerun; exactsource review pending before nextgenuineCI/manual decisions. Oldpersistentleakcause NOTestablished/018OPEN.
