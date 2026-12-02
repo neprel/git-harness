@@ -1,3 +1,17 @@
+# CURRENT TASK02846910885702 checkpointPASS/deliveryFAIL missingfreshStop
+
+Exact98c0bb35/art15622556235 ZIP503e5a0e verified/hosted-intel-agy-worker-default.
+2tests1FAIL0errors/skips; checkpointagainPASS/wholeFAIL. Deliverywatcher979 end
+assertion/120s exhausted/setup39013active81456/Main4Aux1write4/refused0.
+Watcherrecord1running1/batch1accepted1/noCLIorNativeerror; callbacks7failed0/status
+checkpointErrors0/IDLEtrue/pendingfalse/Core0disabled. Exactwatchreply+idletrue but
+verifiedStop2==floor2 =>freshfalse/timernotstarted. NativeRead6/persisted7/planner3/
+watchmarker0. MissingmatchingTESTobserverrecord !=proofNativeStopabsent; observer
+3s hash/ancestry/readfactsbeforeJSON couldfail/timeout, timing/errornotretained.
+NOcause/guard/budget/observerfix/newdiag/run inferred. Commit evidence/task/HANDOFF
+andnotify manager/originalreviewer. Rawprivate/tmp/task028-intel-agy-worker-default-
+native.raw600 SHAe6d93bfb/36697B. PriorFAILs/028WORK/all5+cyclepending/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 exacttwo positive workerargs3->DEFAULT15 ready originalreview
 
 Managerapproved EXACTwatcher/timerpositive --timeout3s->DEFAULTS.timeout bothOS.

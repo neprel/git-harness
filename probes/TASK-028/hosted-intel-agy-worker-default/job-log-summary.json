@@ -1,0 +1,10 @@
+{
+  "pytest_summary_count": 1,
+  "pytest_seconds": [
+    "202.99"
+  ],
+  "watcher_log_exported": false,
+  "artifact_members": [
+    "macos-antigravity.json"
+  ]
+}

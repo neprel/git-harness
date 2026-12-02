@@ -1326,3 +1326,36 @@ branch does not reach modified lists. No source blocker to manager's next bounde
 actual validation; no delivery15s success or fatal-attempt cause claimed. Native0/
 no dispatch/product edit by reviewer. Partial only: TASK-028 WORK/all-five+cycle
 pending; TASK-016 held; old failed artifacts unchanged.
+
+
+### Positive worker-default validation started — manager/1
+
+Reviewer partial PASS673791fa; ready98c0bb35a2c7e04b64e97b04b89b2dc50723b8c5
+pushed main. ONE direct _native-acceptance.yml workflow_dispatch46910885702,
+exact head API verified, Mac two-case job running/Linux direct intentionally
+skipped. [Run](https://github.com/neprel/git-harness/actions/runs/46910885702).
+Developer preserves exact-head artifact/results and reviewer independently
+checks same proof. Only two positive fixture args now use ordinary15; no other
+product/hook/negative/deadline/assertion change. Prior checkpoint actual PASS
+remains qualified; no new delivery pass inferred. TASK028 WORK/all-five+cycle
+pending, TASK016 held. No repeat dispatch; owner changes untouched.
+
+### Positive worker default actual46910885702 — developer/1
+
+Exact reviewed98c0bb35a2c7e04b64e97b04b89b2dc50723b8c5:2tests/1FAIL/0errors/skips.
+Unchanged checkpoint case again PASS; delivery watcher979 final completion timed
+out. Artifact15622556235 ZIP503e5a0ebef2d1a0cce0e4cabbee729200c4ce4d900682db4352f4d537d4aaa1
+verified live API/head; safe evidence/qualified source assessment:
+`probes/TASK-028/hosted-intel-agy-worker-default/assessment.md`.
+
+Delivery setup39013/active81456ms/120s exhausted/Main4Aux1write4/errors0/refused0.
+Watcher record1/running1/batch1/accepted1/no other statuses/no CLI error/Native
+frame. Callbacks7/failed0/status+checkpointerrors0/IDLEtrue/pendingfalse/Core0disabled.
+Exact watch reply rendered+idle view, but verifiedStop count2==floor2: missing
+fresh completed Stop guard, so timer never starts. Native read6/persisted7/planner3/
+watchmarker0. This is a different failure from prior terminal uncertainty; do not
+infer every15s send succeeds. Missing matching test-hook record does NOT prove no
+NativeStop: separate3s observer hashes/ancestry/readfacts before writing its JSON;
+its actual timing/error/file facts are unavailable. No observer cause, guard
+change/newrun/extra diagnostics inferred. All old FAILs retained; originalreviewer
+assesses same proof/TASK028WORK/all-five+cycle pending/TASK016held/LICENSEfac6.
