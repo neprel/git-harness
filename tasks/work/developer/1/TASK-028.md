@@ -501,3 +501,20 @@ product/workflow bytes unchanged. No source blocker to manager's single bounded
 hosted two-case diagnostic. Native0/no dispatch/product edit by reviewer; old
 failures/unknown cause chains preserved. Partial consultation only: TASK-028 WORK,
 whole parity/shared-cycle review pending, TASK-016 held.
+
+
+### Passive diagnostic source accepted; one bounded invocation — manager/1
+
+Original reviewer accepts finalc4c7e043 at2b7ab29e. Independent initial245 and
+final affected97 controls plus lint pass; config-name/early-command facts are
+correct. Guard5 now identifies admission mismatch; guard9 identifies the same
+existing first-response wait expiry. Command outputs are represented only by
+fixed content-free categories and elapsed time. Product/workflows/functional
+assertions/request counts and2s/5s/45s/60s bounds remain unchanged.
+
+Manager pushes reviewed passive source plus coordination records and dispatches
+ONE direct _native-acceptance.yml two-case macOS diagnostic at that exact main
+head. Do not repeat or repair guessed causes before its actual facts. It is not
+a release or whole-task acceptance; TASK-028 stays in work, TASK-016 remains held.
+Prior runs remain failed. No owner-local native client, paid inference or new
+framework/acceptance gate.

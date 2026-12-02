@@ -1,15 +1,16 @@
 # Git Harness manager handoff
 
-## CURRENT: platform identity fixes accepted, ONE new MacAgy run
+## CURRENT: passive MacAgy diagnostic source ready for ONE hosted run
 
-Exacte25a4e90 size/observerpin+2booleans SOURCEPASSfea5172c; independent494PASS/
-Ruff5. ActualMacdata modeledpositivehash1, wrongsize0/wronghashUIDrefuse; original
-Linux/functional/busy/Stop/45/60guards same. Managerpushreviewedsource+coord then
-ONEnew direct_native-acceptance.yml macOS2case run at exactnewmain. Pin/no repeat.
-Previous46866555877/d621/artifact15596741922 staysFAIL2/2; fullchainunproved.
-No localNative/newpin/deadlineincrease/framework/paid/release. Task028WORK/all5+
-cyclepending/016HELD. OwnerAGENTS/LICENSE untouched; peerspreserved. Earlier
-failedrun/inprogress/nowdispatchnotes historical, neverredispatch oldhead.
+Finalc4c7e043 diagnostic SOURCEPASS2b7ab29e (initial245/final97 independentchecks,
+Ruff/map). Product/workflows/assertions/requestcounts/2/5/45/60same. Reportfailed
+command code/fixedsafe category/elapsed, distinctguard5mismatch/9barrierexpiry,
+bothmodecachedprobe/readerror; no newcalls/rawexports/framework. Managerpush+
+ONEdirect_native-acceptance two-case Macdiagnostic atnewhead; pin/no repeat.
+Prior46870935325/cb/15599230243 remainsFAIL2/2/fullcauseunproved; reg/busyworks,
+actualCLIcode previouslyunexported/no confirmeduncertain/schemaerror. TASK028WORK/
+allfive+cyclepending/016HELD. OwnerAGENTS/LICENSE untouched, no localNative/paid/
+newdeadline/pin/release. Waitactualfacts beforefurthercorrection.
 
 ## CURRENT: source ready for ONE real Antigravity Mac hosted run
 
