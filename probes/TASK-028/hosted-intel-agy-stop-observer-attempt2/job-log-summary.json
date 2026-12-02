@@ -1,0 +1,35 @@
+{
+  "failed_nodes": [
+    "test_existing_tui_core_and_completed_turns",
+    "test_existing_tui_native_delivery_and_triggers"
+  ],
+  "failure_source_locations": [
+    [
+      "tests/native/antigravity/capsule.py",
+      "121",
+      "in"
+    ],
+    [
+      "tests/support/native_isolation.py",
+      "107",
+      "AssertionError"
+    ]
+  ],
+  "pytest_summary_seconds": [
+    "255.06"
+  ],
+  "bounded_failure_size_assertion_mentions": 1,
+  "assertions": {
+    "current_runtime_unchanged": 0,
+    "assert actor is None": 0,
+    "assert result[\"result\"] == \"passed\"": 1,
+    "TimeoutExpired": 0,
+    "IndexError": 0,
+    "FileNotFoundError": 0
+  },
+  "oversized_summary": {
+    "public_summary_measured_sizes": [],
+    "encoded_literal_candidates": 0,
+    "decoded_literal": false
+  }
+}

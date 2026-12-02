@@ -1512,3 +1512,54 @@ preserved; no automaticloop/sourcefix/timeoutincrease. Detailed assessment+fixed
 comparison facts in existing `probes/TASK-028/hosted-intel-agy-stop-observer/`.
 No developer dispatch/rerun/push/Native orsource edits; originalreviewer assesses
 sameproof. Actual leanobserver validation pending/TASK028WORK/016held.
+
+
+### One unchanged preparation retry started — manager/1
+
+Retained source/setup assessment demonstrates no deterministic correction;
+identical provisioning previously passed, npm buffers were not exported.
+Started ONE gh run rerun --failed for46914412830, attempt2, retaining exact
+f256930c5b9e78fc141d2d4e006a792427092075, pins/workflow/180s/setup unchanged.
+API verifies attempt2/Mac job running/direct Linux skipped.
+[Attempt2](https://github.com/neprel/git-harness/actions/runs/46914412830/attempts/2).
+Attempt1 remains preparation-only failure; no functional retry or blind loop.
+Developer preserves attempt-specific head/artifact/results; reviewer independently
+checks same proof. No further retry authorized if setup fails again. TASK028
+WORK/TASK016 held; previous evidence and owner changes preserved.
+
+### Lean observer46914412830 ATTEMPT2 actual FAILED2/2 — developer/1
+
+ONE unchanged manager infrastructure retry: exactf256930c verified/run_attempt2/
+job143586051551, prepPASS/actual2FAIL0errors/skips. Artifact15624279281 name
+macos-antigravity-2 ZIPefed5d2666d5061d676e5e2076d67e7aa586de4999ee161a3c6389fa560ff67d
+verified live run/head/digest; attempt1 setupFAIL separately preserved.
+`probes/TASK-028/hosted-intel-agy-stop-observer-attempt2/assessment.md`.
+
+Checkpoint nested979/150s exhausted/setup38045active112181/Main2Aux1write2/refused0.
+Native89reads/result2/events4/IDLEtrue, Core2 not4/pendingStopTrue/statuserrors1/
+checkpointerrors0. Lastfailedafter_status/error8/expired/remaining120/callerunknown0
+line340; exactsource candidate runtime.current340 posthash/status remainingcheck,
+no isolatedoperation timing/observerphase retained. Missing automaticappend now
+proved; no user-response gap/manualsync substitute. PriorcheckpointPASS retained.
+
+Delivery failure at capsule121->native_isolation107 publicsummary2048 assertion;
+no deliveryfacts emitted, only duplicate checkpointrecords in artifact. Actual
+oversize length/underlying stage/Stop/timer facts absent; no complete JSON recovery
+from rawtrace. Do not infer timerPASS/missingStop recurrence/Nativecause or that
+serialization is sole defect. Manager/reviewer notified; no capincrease/fielddrop/
+newdiag/fix/retry/run inferred. TASK028WORK/allfive+cycle pending/016held/LICENSEfac6.
+
+
+### Attempt2 actual failure; reassess incidental test constraints — manager/1
+
+Developer reports46914412830 attempt2 preparation passed, actual2FAIL.
+Checkpoint native4/Core2/pendingTrue, current340 budget expiry; delivery facts
+lost because report exceeded2048. Do not infer delivery behavior from absent
+report. No new run/retry. Investigate normative basis of report2048 versus
+incidental test bound, calculate closed-schema worst-case and propose adequate
+simple bound/lossless shape instead of repeated guessed compaction. User requires
+stable functional tests without unnecessary restrictions. Separately map full
+mandatory callback validation chain and Native5/Stop3 limits; propose simplest
+sufficient source correction or material approved-interface conflict. No further
+guessed cap/budget increase, raw sensitive dump or diagnostic loop. Original
+reviewer assesses same proof/source; TASK028 WORK/TASK016 held.

@@ -1,3 +1,18 @@
+# CURRENT TASK02846914412830 ATTEMPT2actualFAIL2/2 +deliverysummaryoverflow
+
+Exactf256930c/attempt2/job143586051551/art15624279281 macos-antigravity-2 ZIPefed5d26
+verified. PrepPASS/actual2FAIL0errors/skips. Attempt1setupFAIL preservedelsewhere.
+Checkpointnested979/150sexhausted/Main2Aux1write2/refused0/IDLEtrue/NativeRead4/
+Core2not4/pendingTrue. callbacks4failed1/afterstatuserror8expiredremaining120/
+callerunknown0line340 ->sourcecandidate runtime.current posthash/statusbudget.
+Deliveryfailedcapsule121/native_isolation107 cap2048; NOdeliveryfactswritten,
+actualsize/controllerstage/Stop/timerUNKNOWN. Artifactonlycheckpointfacts.
+Rawprivate/tmp/task028-intel-agy-stop-observer-attempt2-native.raw60044437B
+SHAb29bb5ad. Safehosted-intel-agy-stop-observer-attempt2 assessment/provenance.
+Commit exact evidence/task/HANDOFF; manager+originalreviewer. NO newretry/diag/
+capraise/value drop/Native/push/sourcefix inferred. OldPASSFAILexactproofs retained/
+028WORK/all5+cyclepending/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 setupinvestigation recommendsONEunchangedinfraretry only
 
 469144 prepFAIL npmciClaude180, bufferscaptureTrue/unhandled =>notretained/progress
