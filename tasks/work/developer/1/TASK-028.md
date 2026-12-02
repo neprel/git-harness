@@ -2506,3 +2506,29 @@ outer165 verified. Evidence `probes/TASK-028/pi-macos-review.md` plusJSON/3logs.
 No Native/replay/run/supportclaim; actualMacargv/title/SDK/delivery/context/history
 pending. Agy902/OC11878/oldproofs retained; TASK028WORK/PiCodexClaude+cyclepending/
 TASK016held. OwnerAGENTS/LICENSE/peerchanges untouched.
+
+
+### Pi existing single-node hosted validation started — manager/1
+
+Reviewer partial PASS1ca194b8; readyb63c9c9f80b275155fe7a8343b8cda1f67c37309
+pushed main. ONE _native-acceptance.yml workflow_dispatch46957085879, exact head
+API verified/Mac Pi existing single-node job running/Linux direct intentionally
+skipped. [Run](https://github.com/neprel/git-harness/actions/runs/46957085879).
+Developer preserves exact-head artifact/results; reviewer independently checks
+same proof. No repeat dispatch/SDK/title or compatibility completion inferred.
+Agy90245489/OC11878ce1 accepted/no replay; old outcomes retained. TASK028 WORK/
+CodexClaude+all-five cycle pending/TASK016 held; owner changes untouched.
+
+### Pi first actual Mac case FAIL — developer/1
+
+Run46957085879 exactb63c9c9f/art15645988242/ZIP16e7f65a verified1FAIL0errors/skips
+60.44s, no outer165timeout. Controller331 initial a.wait(idle)->wait183 expires;
+capsule221 asserts controllerexit. No initialregisteredidle established; target/
+owner/probe/trust/helperfixedwarning facts unretained. Nativeargv/title/SDKfault
+or specificcause UNKNOWN; downstreamdelivery/reload/history cases not reached.
+[Exact proof/limits/proposed existing-facts observation](../../../../probes/TASK-028/hosted-intel-pi/assessment.md).
+Rawprivate0600/48996B/SHAef80242b; duplicatefactentries not2FAIL. Sameproof to
+originalreviewer; no guard/budget/native retry inferred. Proposed TESTonlycopy
+alreadyobserved pump/state values to existing failure_observation scalar dict,
+no extraqueries/rawexports/framework; manager coordinates nextscope. Agy902/
+OC11878/oldproof retained/028WORK/PiCodexClaude+allfivecycle/016held/LICENSEfac6.

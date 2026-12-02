@@ -1,3 +1,18 @@
+# CURRENT TASK028 Pi46957085879 actualFAIL initialidle unestablished
+
+Exactb63/art15645988242 ZIP16e7f65a verified1FAIL0errors/skips60.44s/noouter165
+expiry. Controller331 FIRSTa.wait(idle)->wait183 boundedobs20s/capped125; capsule221
+returncodeassert. Targetabsent/ownerdead/probeunknownorbusy/trust/helperstartup
+fixedcode notexported, physicalcause/argvtitle/SDKfaultUNKNOWN. Laterdelivery/
+reload/history/import/context not reached. DuplicatefactentriesNOT2FAIL. Safe
+hosted-intel-pi/assessment/report/provenance; raw0600/48996B/SHAef80242b.
+Commit+manager/originalreviewer SAMEartifactassessment, NOreplayrequested. Propose
+TESTONLY existingView.pump privateplain+state/probe existingfacts ->existing
+failure_observation bool/scalarfilter; noNativequery/raw/budget/guard/framework
+change. Meaningfulprivacy/noextraquery/unchangedoracle controls+source review
+beforemanageractual. No localNative/client/run/retry/push/dispatch. Agy902/OC11878/
+oldproof retained/028WORK/PiCodexClaude+all5cyclepending/016held/LICENSEfac6.
+
 # CURRENT TASK028 PiMacIntel source+fixture+selection readyoriginalreview
 
 Agy902/OC11878 qualifiedactualaccepted/no replay. ManagerapprovedPi minimumport:
