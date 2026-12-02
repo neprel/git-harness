@@ -1,0 +1,28 @@
+{
+  "registration_whole_bytes_only_metadata_rename": true,
+  "controller_whole_bytes_only_guarded_cleanup_move": true,
+  "only_expected_four_works_files": true,
+  "source_revision": "06d1f729",
+  "baseline_revision": "bd23c4e7",
+  "native_invocations": 0,
+  "fixed_tests": {
+    "passed": 618,
+    "seconds": 12.25
+  },
+  "old_revision_new_entry_regression": {
+    "failed": 1,
+    "deselected": 53,
+    "seconds": 1.16,
+    "error": "HistoryConflict",
+    "site": [
+      "_parent_from_origin",
+      123
+    ],
+    "caller": [
+      "on_stop",
+      121
+    ],
+    "budget_expired": false
+  },
+  "ruff_and_format_files": 4
+}

@@ -1,0 +1,44 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-shadow-timer-tlntx5re/old/works
+      Built git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-shadow-timer-tlntx5re/old/works
+Installed 15 packages in 19ms
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_real_status_entry_keeps_verified_origin_through_registration_and_checkpoint _
+
+paired = (namespace(work=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3320/test_...s_v0/work'], 'fullyIdle': True, 'continuationActive': False}, <git_harness.history.HistoryStore object at 0x1012ebe00>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101237360>
+capsys = <_pytest.capture.CaptureFixture object at 0x1012ebcb0>
+
+    def test_real_status_entry_keeps_verified_origin_through_registration_and_checkpoint(
+        paired, monkeypatch, capsys
+    ):
+        source, _, saved, payload, store = paired
+        native_turns(source, 2)
+        store.enable()
+        publish(source, "working")
+        assert checkpoint.on_stop(payload, 1) is None
+        source.callback[0] += 1
+        raw = json.dumps(source.payload).encode()
+        delegated = []
+        monkeypatch.setattr(registration.sys, "stdin", type("Input", (), {"buffer": io.BytesIO(raw)})())
+        monkeypatch.setattr(
+            registration, "delegate", lambda command, data: delegated.append((command, data)) or 7
+        )
+        # Real observe/register/capture/after_status/on_stop/current/synchronize:
+        # no boundary mock can hide a context dictionary overwriting local origin.
+        assert registration.main(["--delegate", "original"]) == 7
+        assert delegated == [("original", raw)]
+        output = capsys.readouterr()
+>       assert "is unverified" not in output.err
+E       assert 'is unverified' not in 'git-harness...d": false}\n'
+E         
+E         'is unverified' is contained here:
+E           istration is unverified: {"pid": 53773, "stage": "after_status", "error": "HistoryConflict", "site": ["_parent_from_origin", 123], "caller": ["on_stop", 121], "observe": {}, "budget_expired": false}
+E         ?           +++++++++++++
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-shadow-timer-tlntx5re/old/works/tests/unit/test_antigravity_checkpoint.py:655: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_antigravity_checkpoint.py::test_real_status_entry_keeps_verified_origin_through_registration_and_checkpoint
+1 failed, 53 deselected in 1.16s

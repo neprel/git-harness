@@ -1788,3 +1788,21 @@ Details/log/sourcecontrols/repro: `probes/TASK-028/agy-origin-shadow-and-timer-o
 Return coherent correction to original reviewer partialconsultation. No Native/
 newrun/retry/push/dispatch, no precise sixthrequest/sufficiency claim. OldFAIL/PASS
 proofs preserved/TASK028WORK/allfive+cycle pending/TASK016held/LICENSEfac6.
+
+
+### Origin wiring/timer cleanup partial correction acceptance — reviewer/1
+
+Scoped source06d1f729 accepted SOURCE/CONTROLS only. New realregistration.main
+entry regression independently FAILS oldbd23 with exact _parent_from_origin123/
+on_stop121 HistoryConflict/NOTexpired; fixed618PASS12.25s/Ruff+format4. Old product
+bytes untouched in reproduction. Whole registration/controller byte comparisons
+prove ONLY metadata local rename and guarded ackcleanup relocation; all other
+works/.github bytes unchanged except2owning unit-test files. Real entry appends2/
+clears pending;12actual-loop controls stop ack before missing/unknown/busy probe,
+retain noack/noduplicate behavior and prevent unverified completion. All final
+oracles/quotas/interval8/guards/budgets unchanged; no exact sixthrequest tick or
+Native sufficiency claim. Evidence/reproduction:
+`probes/TASK-028/agy-shadow-timer-review.md` plus JSON/logs. Prior bd23 readiness
+is superseded for demonstrated shadow defect, now corrected locally; actual
+46923437335 remains2FAIL. No Native/run/retry. TASK028WORK/allfive+cycle pending/
+TASK016held.
