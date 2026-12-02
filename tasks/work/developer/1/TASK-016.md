@@ -130,3 +130,14 @@ Reviewer task append preserved/included. Next one ordinary canonical CI, green
 before one build-only manual; old ac9 archive remains unchanged historical input.
 
 Normalpush bcba0575109a85b13a241d14e6dddcced0205395 confirmed0. CI46829011067+PRRelease46829011025 createdexacthead; monitorexistingruns/no repush. WAITnewCIgreen beforeONEmanualbuildonly (noneforbcbayet). Correcteddocs/newarchive scope approvedaaaebbac/b1c; metadataLOCAL/016OPEN/oldac9baseline preserved.
+
+
+### Owner short README source review — reviewer/1
+
+SOURCEPASS exactd907741b root77lines/package74lines. [Review/facts](../../../../probes/TASK-016/review-short-readme.md).
+FourCLIexamples parse without execution;8repositorylinktargets exist in intended
+mergetree. Fivepins/configuredLinuxARMscope, portablematrix, uncertainty/Agyhistory
+loss and detailedguides retained; no runtime/tests/scripts/workflows/deps/version
+changes. No sourceblocker. NewtestedMAINartifact required (oldac9/bcba historical).
+Thisreviewrecord is finalpermittedreviewercommit beforemanagercleanup/merge;
+freezeallfurthercommits/push/branch/manual untilmanagerproceeds. Whole016OPEN.

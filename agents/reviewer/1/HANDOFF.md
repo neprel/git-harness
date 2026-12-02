@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK016 exactd907741b SHORTREADME SOURCEPASS: ownerauthorizedONLYroot
+README+worksREADME (77/74lines/commontextsame),4CLIexamples parsewithout execution/
+8repotargets existintendedmergetree. Scoped5pins/LinuxARM/portablematrix/uncertainty/
+Agyhistoryloss retained. Runtime111/tests/scripts/workflows/deps/version unchanged.
+probes/TASK-016/review-short-readme.md+facts; taskrecord included cleanappend.
+FINALREVIEWERCOMMITBEFOREFREEZE: no furthercommit/push/branch/manual untilmanager
+cleanup/merge/switchmain. Managerowner-authorized merge--merge/no rewrite+safeold
+branchcleanup; thenmainCIgreen->ONEmanualMAINartifact. Oldac9/bcba archives historical
+READMEchanged; finalmainartifact/defaults/resources/licenses/name/ownerhandoffproof
+pending/whole016OPEN. No reviewerNative/build/push/dispatch/productedit/upload.
+
 CURRENT TASK016 exactf5f8aea5 DOCSOURCEPASS/R1CLOSED: direct4npmfoundation vsall
 addsAgyacceptancecorrect. FiveproductMarkdownpathsONLY changedac9;111runtimefiles
 byteequal/tests/scripts/workflow/lock/versionunchanged. Independentisolatedexact

@@ -1,0 +1,28 @@
+{
+  "source": "d907741b1d2562918d98c34e826f3a361c048f41",
+  "verdict": "SOURCE PASS",
+  "owner_scope": "Short root and packaged README rewrite before merge",
+  "only_source_paths_changed": [
+    "README.md",
+    "works/README.md"
+  ],
+  "root_lines": 77,
+  "package_lines": 74,
+  "shared_text_identical": true,
+  "repository_link_targets_in_reviewed_merge_tree": [
+    "works/PUBLISHING.md",
+    "works/THIRD_PARTY_NOTICES.md",
+    "works/docs/configuration.md",
+    "works/docs/delivery.md",
+    "works/docs/history.md",
+    "works/docs/testing.md",
+    "works/docs/timers.md",
+    "works/docs/watchers.md"
+  ],
+  "documented_cli_commands_parse": 4,
+  "commands_executed": 0,
+  "runtime_tests_scripts_workflows_dependencies_versions_unchanged": true,
+  "native_client_invocations": 0,
+  "new_builds": 0,
+  "final_main_artifact_required": true
+}
