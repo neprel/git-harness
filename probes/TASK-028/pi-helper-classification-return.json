@@ -1,0 +1,22 @@
+{
+  "source_revision": "60f44d1d",
+  "baseline": "f967a2e9",
+  "result": "correction_required",
+  "independent_python_tests": {
+    "passed": 601,
+    "seconds": 9.0
+  },
+  "independent_js_source_tests": {
+    "passed": 27,
+    "skipped": 0
+  },
+  "closed_stderr": {
+    "baseline": {
+      "exit": 1
+    },
+    "submitted": {
+      "raised": "ValueError"
+    }
+  },
+  "native_invocations": 0
+}
