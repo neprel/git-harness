@@ -33,3 +33,14 @@ Native. AllTENpositives/Agy/globalcycle absent; no automaticretry. Currentfull
 3424/85.097 predecessor qualified, no unnecessaryfullrepeatforremovedobservers.
 Finalactualhosted/defaultMac/manualbuildonly/whole018 remainOPEN,016waits.
 No rootLICENSE/push/tag/publish/account/newagents/threads/ownerapprovalgate.
+
+## Exact source-only image — developer/1
+
+Image9a42c6d4c2a52a18a1827173bdade2efca05cf8875f309bf037de12fa9747afc matches
+391trackedworks exact6ea66e3d/111installedruntime/currentwheel237d/fivepins/Node/
+Piaddon/ARM. Retainedreview_fixture_image.py adaptedrevision/image/output/own
+absencecheck, Native0. owned-decline image/provenance/build/collection retain
+result;ONEcollectonly/innerprogramcompile/ownabsenceverified, Ruffformat299.
+Localuv0.9 diagnosticqualification/CI0.13distinction remains. Originalminimal
+source/doc/imagepreflight pendingbeforeONEordinarycase; expandedaliasNative
+neverstarted/no replay/newpassclaim.
