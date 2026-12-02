@@ -67,3 +67,51 @@ No PID/FD bindings, counts or Native actions change. Final COPY-only image
 e2d1fd05c7c88daccf7dc5676c37dea3b9f1067fc149f3e05106ebbffa77680e
 repassed actual Python PTY, bootstrap/ONEcollection/finallyAST,391works/111runtime/
 pins verification. Prior5356 was never Native-executed. Native0/preflight pending.
+
+
+## Independent probe source/image preflight — reviewer/1
+
+Qualified SOURCE/IMAGE PREFLIGHT PASS for probe4ad98dce on imagee2d1fd05,
+parent9a42. No maintained works file changed from6ea. The observer delegates
+original keys and cleanup, requires the same one default Enter, and adds raw
+syscall/owned endpoint metadata only. The mandatory network trace remains in
+place; read/readv/write/writev use raw pointers rather than decoded buffers.
+No product behavior, readiness test, key resend or deadline increase is added.
+
+Independent Python-only PTY control reproduced one master write and one duplicate
+fd readv, with split/window/wrong-PID/wrong-fd/zero-return negatives passing.
+[Control result](review-reader-control.json). Independent bootstrap/setup verifies
+four exact probe files, one ordinary-node collection, inner compilation and
+unchanged accepted cleanup finally AST: [setup](review-reader-setup.json).
+Independent image check verifies391 works files against6ea,111 installed runtime
+files, wheel237d, five pins/locks, Node/addon and ARM;9a42 base-layer prefix and
+four probe source hashes checked: [provenance](review-reader-image.json).
+Reproducers are review-check_reader.py, review-check_reader_setup.py and
+review-check_reader_image.py; execute from works using uv, without Native clients.
+All independent control containers were removed and absence verified.
+
+Qualification of the earlier bound wording:0.5s is a cooperative check between
+processes, not a strict wall-clock cap inside a process/descriptor census.
+The incomplete flag is exported, not automatically rejected by this plugin.
+Count/size assertions fail observation when exceeded; an incomplete snapshot
+must remain explicitly incomplete. Existing controller/audit/container deadlines
+still apply, and the observation consumes time within them. Neither snapshot
+completeness nor full input-path coverage is proved by these controls. Bindings
+are endpoint candidates from sampled PID/birth/thread/fd metadata; FD reuse,
+short-lived unsampled readers and wall-clock resolution limits remain. Positive
+counts alone do not identify a defective reader; zeros do not prove no input.
+
+No source/image blocker to the manager-coordinated ONE ordinary case/ONE
+container360 observation, excluding all TEN positives/Antigravity/global cycle.
+No automatic retry or runtime/key/config/TTY correction follows. Initial
+instrumentation/build failures remain preserved. Actual reader ordering and
+Native/hosted acceptance are not established; TASK018 stays open. Reviewer
+Native/model/client executions:0. Local uv0.9.30 is not CI0.13.0 acceptance.
+
+
+Final preflight binds4ad98dce/e2d1fd05c7c88daccf7dc5676c37dea3b9f1067fc149f3e05106ebbffa77680e.
+The final delta changes only the hook role-label predicate to the exact import
+substring used by configuration.py:21; endpoint bindings/counts/input are unchanged.
+Independent PTY controls, setup and full image byte/pin checks were rerun on this
+final image. Earlier5356 image was never used for Native execution. No actual
+Native ordering result or cause is inferred from this source-only correction.

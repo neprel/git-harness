@@ -1125,3 +1125,17 @@ ONEcollect/unchanged-driver-finally pass. Initial build/observer failures retain
 Original source/image preflight before ONEordinary360; no newNative yet, TEN
 positives/Agy/globalcycle excluded. EndpointFD observations are qualified; no
 allinputabsence/lifetime/causal claim.018OPEN/finalhosted still required.
+
+
+### Independent reader probe source/image preflight — reviewer/1
+
+Qualified probe4ad98dce/imagee2d1fd05 SOURCE/IMAGE PASS.
+[Assessment/provenance/control results](../../../../probes/TASK-018/hosted-2e/reader-source.md).
+Independent actual Python PTY write/duplicate-readv and parser negatives, four
+probe hashes/bootstrap/ONE collection/inner compile/cleanup AST pass. Image exact
+391works6ea/111runtime/wheel237d/five pins/Node/addon/ARM/9a42 parent verified.
+0.5s snapshot check is cooperative between processes, not strict; incomplete
+snapshot is exported, not automatically rejected. Candidate counts cannot prove
+FD lifetime/full input coverage/cause; original deadlines apply. No blocker
+manager-coordinated ONE ordinary observation/container360, TEN positives/Agy/
+cycle excluded/no automatic retry. Reviewer Native0; actual/whole018 remain open.
