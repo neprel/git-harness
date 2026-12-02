@@ -1,0 +1,41 @@
+{
+  "preparation_failure": "subprocess.TimeoutExpired",
+  "operation": "npm ci",
+  "client_cache_component": "claude",
+  "timeout_seconds": 180,
+  "source_frames": [
+    [
+      "provision_native.py",
+      "75",
+      "main"
+    ],
+    [
+      "provisioning.py",
+      "163",
+      "install_client"
+    ],
+    [
+      "subprocess.py",
+      "550",
+      "run"
+    ],
+    [
+      "subprocess.py",
+      "1209",
+      "communicate"
+    ],
+    [
+      "subprocess.py",
+      "2116",
+      "_communicate"
+    ],
+    [
+      "subprocess.py",
+      "1253",
+      "_check_timeout"
+    ]
+  ],
+  "native_case_step": "skipped",
+  "artifact_count": 0,
+  "upload_no_files_message_count": 1
+}

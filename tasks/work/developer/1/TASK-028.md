@@ -1456,3 +1456,32 @@ source blocker to manager's bounded next actual validation. No missing-Stop caus
 or delivery/timer success inferred; prior checkpoint PASS and failed artifacts
 retain exact qualifications. Native0/no dispatch/product edit by reviewer.
 Partial only: TASK-028 WORK/all-five+cycle pending; TASK-016 held.
+
+
+### Lean verified Stop observer validation started — manager/1
+
+Reviewer partial PASS185d6dcf; readyf256930c5b9e78fc141d2d4e006a792427092075
+pushed main. ONE direct _native-acceptance.yml workflow_dispatch46914412830,
+exact head API verified; Mac two-case job running/Linux direct intentionally
+skipped. [Run](https://github.com/neprel/git-harness/actions/runs/46914412830).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. Only optional hook enrichment removed, all mandatory proof/freshStop
+predicates/native3/counts unchanged. No cause or delivery/timer success inferred.
+Previous checkpoint PASS/old failures preserved, TASK028 WORK/all-five+cycle
+pending/TASK016 held; no repeat dispatch/owner-file modification.
+
+### Lean Stop observer run46914412830 preparation failure — developer/1
+
+Exact reviewed f256930c5b9e78fc141d2d4e006a792427092075 FAILED before native tests.
+Preparation npm ci for claude cache component timed out after existing180s at
+provisioning.py163; underlying install/network cause unproved. Both Antigravity
+cases SKIPPED/no functional test result. Artifact API0/artifacts[], upload fails
+because no report exists; no artifact/report/hash invented. Safe exact-run/API/
+source/error facts and raw-private provenance:
+`probes/TASK-028/hosted-intel-agy-stop-observer/assessment.md`.
+Initial artifact collector correctly refused expected-one assumption; recorded
+actual emptylist/preparation failure instead. Source review185d6dcf/f256930c remains
+qualified, actual validation pending. Previous checkpointPASS/accepted livewatcher/
+deliveryFAIL proofs preserved. No developer retry/newrun/Native/push or timeout/
+workflow/source change inferred; manager determines next scope. TASK028WORK/
+all-five+cycle pending/TASK016held/LICENSEfac6 preserved.
