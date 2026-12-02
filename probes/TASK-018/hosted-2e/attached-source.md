@@ -56,3 +56,14 @@ is NOT active. TEN positives/Antigravity/global cycle are excluded; no retries.
 15s/85s/90s/103s/360s bounds unchanged. Image fromf49 refreshes source only;
 111 runtime/wheel237d/five pins unchanged, local uv0.9.30 diagnostic qualification
 remains. Whole018/finalhosted/defaultMac/manualbuildonly remain open;016 waits.
+
+## Exact source/image preflight evidence
+
+Image1bbd93ee10124a9dd46030923d98ea9e445bed21d64e9b615bf6d069ce0c5d4c
+verified391trackedworks against exactd6f5c7ff/111installedruntime/wheel237d/
+fivepins/Node/Piaddon/ARM plusONEordinarynode collect. attached-provenance.json
+and check_attached_image.py reproduce. run_attached.py inner program compiled;
+outer finally AST unchanged from accepted owned-decline driver after prefix
+normalization. Finald6 focused109PASS8.37s (seeactual log for exacttime); Ruff
+check/format299PASS. No fullsuite/coverage/newNativeclaim. Originalsource/image
+assessment requested before ONEordinarycase; allTENpositives excluded.
