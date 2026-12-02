@@ -1,3 +1,19 @@
+# CURRENT e9a3ea9d worker split-exit proof; full suite/review pending
+
+Test-only Channels parser retains completeworker path; splitfallback exactPID
+terminal0+existingzeroarg/matchingresume<=terminal, terminalstamp strictorder.
+No dead=>0. Channelswrapper ONLY-qq->-q exposes actualstatus; sharedfoundation,
+-v/-s0/rawread/destinationaudit/resourcecap unchanged.4scalardiagnostic fields.
+162PythonPASS15.60s/eightnegativeforms/argv; TWOprivateoffline /bin/true OScontrols
+provequietflag statusdifference, codingclients0/noimagebuild. Historicalfixtures/
+product/workflows unchanged. Fullcurrent session71038 /tmp/task018-ef08-worker-
+portable.log, JUnit/coverage sameprefix; Ruff299/map-workflowlint0. Exactreview
+requested; no Native/image/push/manual before review/nextscope. Remoteef08:
+CI46821072308FAILonlyChannels trace76 aftercontroller0 (rendered/idle/history/
+normalexit/timerdead/allguards PASS), native10PASS1FAIL, actualworkerexitUNKNOWN;
+PR46821072363SUCCESS/12portable3458PASS/8foundation/no ef08manual/distributions.
+Evidencehosted-ef08; preserve6ed/alloldfailures.018OPEN/016waits/LICfac6/ownerpeerfiles.
+
 # CURRENT ef08 native FAIL after Channels controller0 at worker trace literal
 
 CI46821072308 native10PASS1FAIL (Channels only), controller0/trace channel_trace.py76

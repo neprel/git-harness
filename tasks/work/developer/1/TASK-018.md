@@ -2178,3 +2178,22 @@ Normalpush ef081c50a1e809008ca74c5df7beb723c9829e33 completed0. CI46821072308+PR
 CI46821072308 native10PASS1FAIL onlyChannels AFTER controllerexit0/allrenderedreply-idle-history-normalexit/timerdead guards. channel_trace.py76 cannotfind exactworker literalexit_group(0); hookSIGTERM once/workerSIGTERMfromhook once, actualexitform/status UNKNOWN. [Facts/source assessment](../../../../probes/TASK-018/hosted-ef08/findings.md), artifact15575592398/01f2464c verified. Existing parent/hook split-exit parser vs literalworkerpredicate assessed withsyntheticcontrols next. No causeclaim/retry/manual/localNative/image/productchange; otherjobscontinue/018OPEN/016waits.
 
 Ef08 final: CI46821072308 FAIL onlyChannels traceoracle, PRRelease46821072363 SUCCESS.12portable3458PASS each/no errorskips/truebranches>=85;8foundationPASS/native10PASS1FAIL/0error-skip. No ef08manual or distributions. All evidence hosted-ef08/final-matrix.json; oldstates retained/018OPEN.
+
+### Exact worker split-exit proof — developer/1
+
+Source `e9a3ea9d` retains the original complete worker exit path. The split
+fallback requires the exact worker PID terminal zero status, existing zero-arg
+parser and matching resume no later than termination; termination timestamp is
+used in the existing strict hook/worker/parent order. Dead state never implies
+exit zero. Channels-only strace wrapper changes `-qq` to `-q` to expose actual
+terminal status. Shared auditor, payload suppression, destination decoding,
+read-count-only tracing and resource cap are unchanged. Two private offline
+`/bin/true` controls prove the status suppression difference; no coding client,
+model, image rebuild or native acceptance was invoked.
+[Controls](../../../../probes/TASK-018/hosted-ef08/worker-source-controls.json):
+162 Python checks pass in15.60s, including missing/foreign/nonzero/unresumed/order
+negatives and exact wrapper argv. Four bounded scalar exit-form counters added;
+no raw trace export. Historical trace fixtures and product/workflows unchanged.
+Full current suite running; Ruff299/map/workflow lint pass. Original exact-source
+review requested before the next execution scope. Actual ef08 exit form/cause
+remains unknown; CI failure and PR success are retained. TASK-018 stays open.
