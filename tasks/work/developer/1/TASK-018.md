@@ -1171,3 +1171,14 @@ independently reparsed. Private737B same known Continue menu/onboard537 timeout.
 fd0-only blind spot confirmed; no wrong-reader/semantic Enter/cause proof or pass.
 Source-only accepted-recipe comparison next, no automatic retry/workaround;
 TEN positives/Agy/cycle preserved. Reviewer Native0/whole018 remains open.
+
+### Minimal attached client fixture source — developer/1
+
+Manager confirms open private tmux TUI needs a real attached client.
+[Source/bounds/controls](../../../../probes/TASK-018/hosted-2e/attached-source.md):
+reuse026 View/attach-session on SAMEserver/pane, client-only acceptedTERM, no
+Nativeenv/keys/config/runtime change. Verifyownedclient PID, sharedcleanup5s/
+FDreap/release; actualNative0 oracle unchanged. Python-only attachment/normal
+clientdetach/forcedcleanup controls PASS (NOTNative0 proof), initialfailurelogs
+retained; stoppedstringpool investigation/no causalclaim. Originalsource/image
+preflight beforeONEordinary360/allTENpositives excluded, no newNative yet.

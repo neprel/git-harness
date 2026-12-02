@@ -1,0 +1,8 @@
+{"phase": "python-only", "elapsed": 10.093217112938873, "fields": ["11", "1", "", "0", "1", "120", "40", "10"], "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"}
+ 
+
+Traceback (most recent call last):
+  File "<string>", line 30, in <module>
+  File "/workspace/works/tests/native/claude/controller.py", line 658, in exit
+    raise TimeoutError("normal Core exit not observed")
+TimeoutError: normal Core exit not observed

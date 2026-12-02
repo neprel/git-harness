@@ -127,6 +127,7 @@ class Scenario:
         self.previous = None
         self.previous_owner = None
         self.pane = None
+        self.client = None
         self.launch_started = self.started
         self.state = {
             "scope": "one fresh Core turn, one cold resume/clear, original finalization",
@@ -245,6 +246,8 @@ class Scenario:
             raise RuntimeError("bounded selected metadata capture is incomplete")
 
     def screen(self):
+        if self.client is not None:
+            self.client.pump()
         fields = (
             self.tmux(
                 "display-message",
@@ -278,6 +281,70 @@ class Scenario:
             stream.write(json.dumps(row) + "\n")
         self.capture_metadata(min(self.deadline, time.monotonic() + 0.5))
         return row
+
+    def attach_client(self):
+        # Same private-PTY View/attach-session recipe as TASK-026 NativeTmuxView.
+        # The Native pane and all actual input remain on this existing server.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+        from tests.native.claude.channel_controller import View
+
+        assert self.client is None
+        self.client = View(
+            ["/usr/bin/tmux", "-u", "-N", "-S", self.socket, "attach-session", "-t", "only"],
+            {**os.environ, "TERM": "xterm-256color"},
+            self.target.launch_directory,
+        )
+        self.track(self.client.pid, self.client.birth)
+        # Include the helper's output-only renderer in the existing cleanup set.
+        for pid in self.client.renderer.tmux(
+            "display-message", "-p", "-t", "render", "#{pid} #{pane_pid}"
+        ).split():
+            self.track(int(pid))
+        while (
+            str(self.client.pid)
+            not in self.tmux("list-clients", "-t", "only", "-F", "#{client_pid}").split()
+        ):
+            self.remaining(1)
+            if time.monotonic() >= self.launch_started + 15:
+                raise TimeoutError("private client did not attach within startup budget")
+            self.client.pump()
+            if self.client.status is not None:
+                raise RuntimeError("private attached client exited before startup")
+        self.state.setdefault("attached_clients", []).append(
+            {"pid": self.client.pid, "birth": self.client.birth, "attached_verified": True}
+        )
+
+    def reap_client(self):
+        if self.client is not None and self.client.status is None:
+            waited, status = os.waitpid(self.client.pid, os.WNOHANG)
+            if waited:
+                self.client.status = os.waitstatus_to_exitcode(status)
+
+    def release_client(self):
+        # Processes are already reaped/verified by normal exit or owned cleanup.
+        # Release only our PTY/FIFO/tempdir; do not start a second cleanup budget.
+        client, self.client = self.client, None
+        if client is not None:
+            try:
+                os.close(client.master)
+            finally:
+                try:
+                    os.close(client.renderer.writer)
+                finally:
+                    client.renderer.temporary.cleanup()
+
+    def close_attached_client(self, end):
+        self.tmux("detach-client", "-s", "only")
+        while self.client.status is None and time.monotonic() < end:
+            self.client.pump()
+        assert self.client.status == 0, "attached client did not exit normally"
+        self.tmux("kill-server")
+        self.socket = None
+        client, self.client = self.client, None
+        try:
+            client.renderer.close()
+        finally:
+            os.close(client.master)
 
     def keys(self, label, *keys):
         self.tmux("send-keys", "-t", "%0", *keys)
@@ -579,6 +646,7 @@ class Scenario:
         )
         self.tmux("set-option", "-g", "status", "off")
         self.tmux("set-window-option", "-t", "only", "remain-on-exit", "on")
+        self.attach_client()
         return self.onboard()
 
     def native_command(self, text):
@@ -601,8 +669,7 @@ class Scenario:
                 break
         else:
             raise TimeoutError("normal Core exit not observed")
-        self.tmux("kill-server")
-        self.socket = None
+        self.close_attached_client(end)
 
     def start_timer(self, native):
         self.cli(
@@ -733,6 +800,7 @@ class Scenario:
 
     def cleanup(self):
         def identities():
+            self.reap_client()
             return [
                 (pid, birth)
                 for pid, birth in self.known.items()
@@ -830,6 +898,7 @@ class Scenario:
         self.state["cleanup_budget_exhausted"] = (
             bool(remaining) and time.monotonic() >= until_cleanup
         )
+        self.release_client()
         if self.state["forced_cleanup"] or remaining:
             self.state["result"] = "failed"
         (self.output / "owned-controller.json").write_text(json.dumps(self.state, indent=2) + "\n")

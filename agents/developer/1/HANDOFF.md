@@ -1,3 +1,22 @@
+# CURRENT attached fixture SOURCE-ONLY, no Native running
+
+Manager confirms ordinary openTUI needs realattachedclient; stopcompiledstringpool
+archaeology. Currentcontroller reuses026 View/attach-session/SAMEserver/pane,
+client-onlyTERM=xterm-256color acceptedrecipe, actualNativeenv/keys/owner/empty/
+history/normalNative0 oracle unchanged. ClientPIDverified/knownrenderer tracked,
+normaldetachclient0 +sameoriginal10s phase, failure existing5s reapsclient then
+FD/tempdir release, no nestedcleanup budget. Python-only lifecycle controlsPASS,
+NOT Native/Core0 proof; initialTERM/PATH/dead-status/client-exitFAILs retained,
+experimentalblankstatuspoll REVERTED. attached-source.md exactqualifications.
+
+Source-only1bbd93ee10124a9dd46030923d98ea9e445bed21d64e9b615bf6d069ce0c5d4c image,
+111runtime/wheel237d/pins unchanged. Original source/imagepreflight pending;
+run_attached.py ONEordinarynode/container360 only/allTENpositives/Agy/cycle
+excluded/no retry. No newNative. Priorreader774d/f4e8 ONEFAIL preservesfd7read1B
+andmasterwritev1B endpointonly, notorder/bytevalue/cause.018OPEN/016waits/final
+actualhosted/defaultMac/manualbuildonly required. Preserveowner/LICENSE/peers,
+commit--onlyownpaths/no newagents/threads/push/tag/publish/accounts.
+
 # CURRENT actual reader4ad98/e2d1 ONEFAIL; no Native running
 
 reader-results/claude JSON:1FAIL0error-skip, export/private/rm0/absenceTRUE.

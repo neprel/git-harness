@@ -1,0 +1,22 @@
+{
+  "native_invocations": 0,
+  "cases": [
+    {
+      "normal": true,
+      "attached_verified": true,
+      "known_remaining": [],
+      "fds_closed": true,
+      "renderdir_removed": true,
+      "cleanup_budget_exhausted": false
+    },
+    {
+      "normal": false,
+      "attached_verified": true,
+      "known_remaining": [],
+      "fds_closed": true,
+      "renderdir_removed": true,
+      "cleanup_budget_exhausted": false
+    }
+  ],
+  "container_absence_verified": true
+}

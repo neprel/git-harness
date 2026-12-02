@@ -1,0 +1,5 @@
+{
+  "claude": [
+    "tests/native/test_claude.py::test_owned_core_ordinary"
+  ]
+}
