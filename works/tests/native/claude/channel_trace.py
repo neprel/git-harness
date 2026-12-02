@@ -77,19 +77,34 @@ def lifecycle_ordering(trace, state):
         stamp for pid, stamp, call in rows if pid == worker and "exit_group(0)" in call
     ]
     if complete_worker:
-        worker_end = min(complete_worker)
+        worker_entry = worker_end = min(complete_worker)
     else:
-        # A split zero argument is insufficient by itself. Bind its resume and
-        # actual zero termination to this exact worker before the hook exits.
+        # A split zero argument is insufficient by itself. Bind actual zero
+        # termination to this exact worker. A nonreturning exit need not have
+        # a literal resumed row when its terminal status is positively known.
+        worker_entry = min(
+            stamp
+            for pid, stamp, call in rows
+            if pid == worker and re.search(r"exit_group\(0\s+<unfinished \.\.\.>", call)
+        )
         worker_end = min(
             stamp for pid, stamp, call in rows if pid == worker and call == "+++ exited with 0 +++"
         )
-        exit_zero([row for row in rows if row[1] <= worker_end], worker, confirmed_status=0)
+        assert worker_entry < worker_end
     assert any(
         pid == worker and "--- SIGTERM" in call and f"si_pid={hook['pid']}" in call
         for pid, _, call in rows
     )
-    assert child_end < hook_start < signal_worker < worker_end < hook_end < wait_zero < parent_end
+    assert (
+        child_end
+        < hook_start
+        < signal_worker
+        < worker_entry
+        <= worker_end
+        < hook_end
+        < wait_zero
+        < parent_end
+    )
     assert hook_start * 10**9 > state["exit_submitted_ns"]
     assert hook_end - hook_start < 3
     return {

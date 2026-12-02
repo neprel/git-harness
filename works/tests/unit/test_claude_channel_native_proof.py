@@ -214,7 +214,11 @@ def test_actual_split_exit_and_original_worker_signal_survive_current_parser():
         "foreign_terminal",
         "nonzero_terminal",
         "nonzero_argument",
-        "terminal_before_resume",
+        "no_entry",
+        "foreign_entry",
+        "terminal_before_entry",
+        "terminal_at_entry",
+        "entry_before_signal",
         "after_hook",
     ],
 )
@@ -238,13 +242,21 @@ def test_split_worker_exit_requires_exact_zero_termination_and_existing_order(ch
         split = split.replace("exited with 0", "exited with 1")
     elif change == "nonzero_argument":
         split = split.replace("exit_group(0", "exit_group(1")
-    elif change == "terminal_before_resume":
+    elif change == "no_entry":
+        split = "\n".join(line for line in split.splitlines() if "unfinished" not in line)
+    elif change == "foreign_entry":
+        split = split.replace("188 1796006551.831304", "999 1796006551.831304")
+    elif change == "terminal_before_entry":
+        split = split.replace("1796006551.831306", "1796006551.831303")
+    elif change == "terminal_at_entry":
         split = split.replace("1796006551.831306", "1796006551.831304")
+    elif change == "entry_before_signal":
+        split = split.replace("1796006551.831304", "1796006551.817709")
     elif change == "after_hook":
         split = split.replace("1796006551.831306", "1796006551.842466")
     trace = original.replace("188   1796006551.831304 exit_group(0)   = ?", split)
     assert trace != original
-    if change == "valid":
+    if change in {"valid", "no_resume", "foreign_resume"}:
         assert channel_trace.lifecycle_ordering(trace, state)["original_worker_signalled_by_hook"]
     else:
         with pytest.raises((AssertionError, ValueError)):
