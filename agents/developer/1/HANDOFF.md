@@ -1,3 +1,14 @@
+# CURRENT attached d6/1bb ONEFAIL, no Native running
+
+attached-results/claude JSON driver-inner1/ONEFAIL0error-skip/safe-privateexport-
+rm0/absenceTRUE. Onboard604 reached afterpositive ownattachedclientPID check,
+sameknownMCPContinue/defaultONEEnter attempted, private737Bmenu unchanged. No
+actualempty/Native0/causalclaim. Attachment notsufficient, priorFAILs retained.
+TENpositives/Agy/cycle excluded, no retry/newkeys/config/TTY/runtime workaround.
+Originalactualassessment requested; manager nextfiniteconsent scope needed, no
+bytecode/framework exploration.018OPEN/016waits/finalgenuinehosted/defaultMac/
+manualbuildonly needed. PreserveownerLICENSE/AGENTS/peers/native messaging.
+
 # CURRENT attached ONEcase starting after originalef7ee6b4
 
 Exactd6f5c7ff/1bbd93ee qualifiedSOURCE/IMAGEPASS173independentcontrols/exact391

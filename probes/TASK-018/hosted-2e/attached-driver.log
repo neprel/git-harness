@@ -1,0 +1,83 @@
+[
+  {
+    "client": "claude",
+    "selected_nodes": [
+      "tests/native/test_claude.py::test_owned_core_ordinary"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:1bbd93ee10124a9dd46030923d98ea9e445bed21d64e9b615bf6d069ce0c5d4c",
+    "private_screen_export_exit": 0,
+    "private_screen_bytes": 737,
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "claude",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_claude.py::test_owned_core_ordinary"
+      ],
+      "failure_facts": [
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "frames": [],
+          "stage": null,
+          "error_line": 604,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "theme_visible": false,
+            "key_confirmation_visible": false,
+            "security_visible": false,
+            "trust_visible": false,
+            "shortcuts_visible": false,
+            "theme_action_sent": true,
+            "key_action_sent": true,
+            "trust_action_sent": true,
+            "optional_mcp_declined": true,
+            "pane_dead": false,
+            "visible_characters": 494
+          }
+        },
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "frames": [],
+          "stage": null,
+          "error_line": 604,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "theme_visible": false,
+            "key_confirmation_visible": false,
+            "security_visible": false,
+            "trust_visible": false,
+            "shortcuts_visible": false,
+            "theme_action_sent": true,
+            "key_action_sent": true,
+            "trust_action_sent": true,
+            "optional_mcp_declined": true,
+            "pane_dead": false,
+            "visible_characters": 494
+          }
+        }
+      ],
+      "observations": []
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  }
+]

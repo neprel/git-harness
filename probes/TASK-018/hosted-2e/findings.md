@@ -297,3 +297,15 @@ Nextsource-only comparison withacceptedCorecycle/Channelsinputordering and exact
 knownrecipe can inform any correction. Do not assumeNativekeyboardhandler cause,
 add arbitrarydelay/newkey, change product or rerun unchangedcase. Original
 actualevidence assessment requested;018 andfinalhosted remainOPEN.
+
+## Actual attached d6f5c7ff/image1bbd93ee: ONEordinaryFAIL
+
+1FAIL/0error-skip, driver/inner1/safe-privateexport-rm0/absenceTRUE. Sourceflow
+reaches onboard604 only after own attachedclientPID positivelyobserved, but
+knownMCPContinue/defaultONEEnter attempt stilldoesnotadvance. Private737Bmenu
+unchanged; no actualempty/normalNative0 claimed. Client-only acceptedTERM/View
+andrealattachment didnotresolve thiscase; notproofdetachedmode causedoldFAILs.
+TENpositives/Agy/globalcycle excluded. No moreNative/keyresend/config/TTY/native
+flag or runtimefix. OptionalEnterhandler/cause remainsunproved. Nextstep needs
+manager finiteordinary-consent scope, not unchangedreplay or framework/bytecode
+archaeology. All previous qualifiedFAILs remain;018/finalhosted remainOPEN.

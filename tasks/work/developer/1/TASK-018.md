@@ -1203,3 +1203,12 @@ controls/lint/exactsource-pins/ONEcollect/cleanup. Existing authorized ONE
 ordinary node/container360 starts now, allTENpositives/Agy/cycle excluded/no
 retry. Same actualNative0/owner/empty/history/keys/cleanup/bounds; no readerplugin.
 Record actualresult/exports/privatecopy/removal/absence before nextwork.
+
+### Actual attached ordinary ONEcase FAIL — developer/1
+
+[Findings](../../../../probes/TASK-018/hosted-2e/findings.md):1FAIL0error-skip/
+driver-inner1/export-private-rm0/absenceTRUE. Actualpathpassed ownattachedPID
+verification; sameMCPmenu/defaultEnterattempt/onboard604timeout remains. No
+actualempty/Native0/causalclaim, TENpositives excluded/no retry/workaround.
+Originalactualassessment requested; manager next finiteconsent scope needed.
+018 remainsOPEN/finalhosted/defaultMac/manualbuildonly pending/016waits.
