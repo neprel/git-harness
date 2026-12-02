@@ -277,3 +277,23 @@ reader consumed input. No product/hook/parser/interface fix or newkey/config/
 TTY workaround applied. Next observation, ifneeded, must identify actualowned
 process/descriptor reader ordering withoutbuffers andwithout unchanged-key
 resend; preserve allfailedrecords and independent review beforeNative.
+
+## Actual owned-reader4ad98/e2d1: ordinaryFAIL, Native alias read observed
+
+ONEordinarynode/ONEprivatecontainer0PASS/1FAIL0error-skip, driver/inner1, safe/
+privateexport/rm0/absenceTRUE. Bothendpoint snapshots incompleteFALSE. Exact
+knownsameNativePID52/birth persists, sameTTYaliases0,1,2,7,8,9; knownthreads
+refreshed atfailure. BetweenONEdefaultEnter dispatch andonboard537timeout,
+observedpty-masterPID34/fd5 ONEwritev/1byte andNativePID52/fd7 ONEread/1byte.
+No positiveTTYread count from sampledCore/helper/hook inthiswindow. This fixes
+priorfd0-only blindspot and doesnot support awrongreader finding. Countsbinding
+remainsendpoint-qualified (no FDlifetime/fullinput/bytevalue/Nativehandler proof).
+Rawbuffersnotexported. Nativeconsumption ofonebyte isnot semanticconfirmation
+ofEnter. Private737Bscreen remains sameknownMCPContinue menu; attemptflagtrue/
+actualempty notproved. No keysresent or config/TTY/runtime workaround applied.
+TENpositives/Agy/globalcycle excluded; expandedalias priorcase neverran.
+
+Nextsource-only comparison withacceptedCorecycle/Channelsinputordering and exact
+knownrecipe can inform any correction. Do not assumeNativekeyboardhandler cause,
+add arbitrarydelay/newkey, change product or rerun unchangedcase. Original
+actualevidence assessment requested;018 andfinalhosted remainOPEN.

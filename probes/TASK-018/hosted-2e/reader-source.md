@@ -115,3 +115,13 @@ substring used by configuration.py:21; endpoint bindings/counts/input are unchan
 Independent PTY controls, setup and full image byte/pin checks were rerun on this
 final image. Earlier5356 image was never used for Native execution. No actual
 Native ordering result or cause is inferred from this source-only correction.
+
+## Actual ONEcase result, developer/1
+
+reader-results.json/reader-claude.json preserve1FAIL/0error-skip, bothsnapshots
+completeflagsFALSE, onepty-masterwritev1byte andNativefd7read1byte, unchanged
+MCPmenu/onboard537timeout. Driver/inner1/export-private-rm0/absenceTRUE.
+reader-private-hashes.json retains737Bprivatehash/mode withoutscreencontent.
+EndpointFD qualifications remain; no wrongreader/handler/bytevalue/semanticinput
+claim or further Native. TENpositives excluded. See findings.md; independent
+actualassessment pending.

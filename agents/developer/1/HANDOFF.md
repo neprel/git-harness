@@ -1,3 +1,15 @@
+# CURRENT actual reader4ad98/e2d1 ONEFAIL; no Native running
+
+reader-results/claude JSON:1FAIL0error-skip, export/private/rm0/absenceTRUE.
+SampledPTYmaster34/fd5 ONEwritev1byte, sameNative52/fd7 ONEread1byte between
+ONEdefaultEnter andfailure; bothsnapshot incompleteFALSE. Private737B MCPmenu
+unchanged/onboard537timeout. Aliasblindspot confirmed, no wrongreader/bytevalue/
+Nativehandler/semanticEnter/lifetime/fullinput/cause claim. TENpositives/Agy/
+cycle excluded, no retry/newkeys/config/runtime change. Originalactualreview
+requested. Nextsource-only acceptedCorecycle/Channelsinputordering comparison.
+018OPEN/016waits/finalgenuinehosted/defaultMac/manualbuildonly required.
+PreserveownerAGENTS/LICENSE/peerfiles/native messaging/no newagents/threads.
+
 # CURRENT reader ONEcase start after original10467443
 
 Source4ad98dce/imagee2d1fd05 qualified SOURCE/IMAGEPASS. Existing authorized

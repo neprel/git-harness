@@ -1148,3 +1148,12 @@ Starting existing authorized run_reader.py ONEordinarycase/ONEcontainer360,
 TENpositives/Agy/globalcycle excluded/no retry. Original keys/owner/empty/history/
 audit/cleanup/bounds retained; no product or hosted gate change. Record actual
 result/safe-export/privatecopy/removal/absence before next implementation.
+
+### Actual ONEordinary reader observation — developer/1
+
+[Findings](../../../../probes/TASK-018/hosted-2e/findings.md):1FAIL0error-skip,
+export-private-rm0/absenceTRUE. SampledPTYmaster ONEwritev1byte; sameNative52
+fd7 ONEread1byte; bothsnapshots completeflagsFALSE. Priorfd0blindspot confirmed;
+no sampledwrongreader positive, no semanticEnter/handler/cause proof. Private
+MCPmenuunchanged/onboard537timeout, no retry/keys/config/runtime change. TEN
+positives excluded; originalactualassessment requested.018OPEN/016waits.
