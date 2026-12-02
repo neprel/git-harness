@@ -44,3 +44,38 @@ result;ONEcollectonly/innerprogramcompile/ownabsenceverified, Ruffformat299.
 Localuv0.9 diagnosticqualification/CI0.13distinction remains. Originalminimal
 source/doc/imagepreflight pendingbeforeONEordinarycase; expandedaliasNative
 neverstarted/no replay/newpassclaim.
+
+
+## Independent source/doc/image assessment — reviewer/1
+
+Qualified SOURCE/DOC/IMAGE PREFLIGHT PASS for exact6ea66e3d and image
+9a42c6d4c2a52a18a1827173bdade2efca05cf8875f309bf037de12fa9747afc.
+The exact known managed dialog must freshly select Continue without using this
+MCP server. One Enter is sent per launch; unknown server/options/selection fail,
+and repeated frames cannot resend. Both onboarding and startup wait retain the
+shared handler and state. The actual owner, empty composer, tmux, history,
+cleanup and existing deadlines remain required. Channels THIS and product runtime
+are unchanged. Historical observer reproducers now read their exact Git revisions.
+This implements the manager scope ruling recorded in db709c17.
+
+Independent exact-snapshot verification:173 focused tests passed in10.07s;
+Ruff check and format passed for299 files; workflow lint passed; collection selects
+only test_owned_core_ordinary. Logs: [controls](review-decline-controls.log),
+[style](review-decline-style.log), [workflow](review-decline-actionlint.log),
+[collection](review-decline-collect.log). These are source controls, not Native runs.
+
+Python-only offline image inspection verified391 tracked works files against6ea,
+111 installed runtime files, wheel237d, all five pins/locks, Node and Pi addon,
+ARM architecture and the f49 base-layer prefix. [Inspector](review-decline-image.py),
+[result](review-decline-image.json), [log](review-decline-image.log).
+The D1 cleanup finally AST matches accepted7405bf9e after output-prefix
+normalization; private export/JUnit fallback/D2 behavior remains unchanged.
+Existing cleanup controls remain applicable. Local uv0.9.30 is diagnostic evidence,
+not CI uv0.13.0 acceptance. No full-suite or coverage result is newly claimed.
+
+No source/image blocker for the manager-coordinated ONE ordinary Claude node in
+ONE container with360s bound. All TEN positive nodes, Antigravity and global cycle
+are excluded; no automatic retry or optional MCP input investigation. Expanded
+alias Native execution never started. Actual new Native/hosted/default-Mac/manual
+build-only results and whole TASK-018 remain open; TASK-016 still waits. All prior
+failures and qualifications remain. Reviewer Native/model executions:0.

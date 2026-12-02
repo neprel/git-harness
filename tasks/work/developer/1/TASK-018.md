@@ -1071,3 +1071,16 @@ onboard/startupwait, actualowner/empty/tmux/history/cleanup/bounds retained.
 Unneededinputobserver code removedfrommaintainedcase, historicalprobes pinned.
 168controlsPASS10.32s/Ruff. Originalsource/doc/imagepreflight beforeONEremaining
 ordinarycase360; allTENpositives/Agy/globalcycle excluded/no retry/newPASS.
+
+
+### Independent minimal owned-decline preflight — reviewer/1
+
+Qualified6ea66e3d SOURCE/DOC/IMAGE PASS:173 controls10.07s, Ruff299, workflow lint
+and ONE ordinary-node collection pass. [Assessment and evidence](../../../../probes/TASK-018/hosted-2e/owned-decline-source.md).
+Fresh exact managed default decline sends ONE Enter/no resend; unknown states
+refuse. Both onboarding/startup handoffs preserve owner/empty/tmux/history and
+bounds. Channels/runtime unchanged. Exact9a42 image391 source/111 runtime/wheel237d/
+five pins/Node/addon/f49 ARM base independently verified; accepted D1 finally AST
+unchanged. No blocker ONE ordinary case/ONE container360, manager coordinated,
+excluding all TEN positives/Agy/global cycle. No automatic retry. Reviewer Native0;
+actual Native/hosted/default-Mac/manual build-only and whole018 remain open.

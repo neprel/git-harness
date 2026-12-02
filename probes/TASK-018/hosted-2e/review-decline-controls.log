@@ -1,0 +1,21 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-decline-6ea66e3d/works
+      Built git-harness @ file:///private/tmp/task018-review-decline-6ea66e3d/works
+Installed 15 packages in 37ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-decline-6ea66e3d/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 173 items
+
+tests/unit/test_claude_channel_native_proof.py ......................... [ 14%]
+.                                                                        [ 15%]
+tests/unit/test_claude_native_gate.py .....                              [ 17%]
+tests/unit/test_ci_release.py .............................              [ 34%]
+tests/unit/test_claude_channel_native_suite.py ......................... [ 49%]
+..........................................................               [ 82%]
+tests/unit/test_native_isolation.py ..............................       [100%]
+
+============================= 173 passed in 10.07s =============================

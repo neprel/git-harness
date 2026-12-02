@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 minimal owned-decline6ea66e3d qualified SOURCE/DOC/IMAGE PASS.
+173 controls10.07s/Ruff299/workflow lint/ONEcollect pass; fresh exact managed
+Continue without->ONE Enter/no resend/unknown refusal in both onboarding/startup.
+Owner/empty/tmux/history/bounds preserved; Channels/runtime unchanged. Exact9a42
+image391works/111runtime/wheel237d/fivepins/Node/addon/f49ARM verified Native0;
+accepted7405 D1 finally AST unchanged. Existing owned-decline-source/task plus
+7review-decline evidence files record. No blocker manager-coordinated ONE ordinary
+case/ONEcontainer360 excluding TEN positives/Agy/globalcycle; no automaticretry.
+Expandedalias Native never started. Actual Native/finalhosted/defaultMac/manual
+build-only/whole018 OPEN;016waits. ReviewerNative/model0/preserveowner-peerfiles.
+
 CURRENT TASK018 managerSCOPE ruling ordinaryMCP confirmedmap/source:
 mandatoryTHIS acceptance EXTRA forordinaryowned supervisor/tmux/history node;
 sourceScenario expects tmux, nativeDelivery/busy separateChannels, globalcycle
