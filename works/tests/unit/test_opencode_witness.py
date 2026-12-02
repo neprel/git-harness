@@ -105,12 +105,6 @@ def native_witness(workspace, monkeypatch):
 
         thread = threading.Thread(target=serve)
         thread.start()
-        if not hasattr(socket, "SO_PEERCRED"):
-            # Only the Linux native run proves kernel PID; this portable branch
-            # models that result while exercising actual Unix transport/framing.
-            monkeypatch.setattr(
-                service, "peer_identity", lambda connection: (os.getpid(), os.getuid())
-            )
         try:
             yield enrollment, state
         finally:

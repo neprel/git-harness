@@ -1,0 +1,23 @@
+{
+  "status": "uncommitted separate port; excluded from first hosted preflight source",
+  "base_head": "4a76722d",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "tests_passed": 148,
+  "seconds": 3.4,
+  "ruff_files_passed": 6,
+  "native_client_invocations": 0,
+  "real_kernel_child_peer_cases": 3,
+  "linux_module_ast_unchanged_after_removing_darwin_branch_and_imports": true,
+  "darwin_apis": [
+    "getpeereid (libSystem via stdlib ctypes)",
+    "SOL_LOCAL/LOCAL_PEERPID getsockopt"
+  ],
+  "opaque_audit_token_manual_decoding": false,
+  "public_platform_capabilities_changed": false,
+  "source_hashes": {
+    "src/git_harness/harnesses/codex/api.py": "69a1f8a0a349d2268a6505f6692083c1c4d6070d1b9b772bd6a76607f123f993",
+    "src/git_harness/harnesses/opencode/witness.py": "fba563b1c694e5840c58b49ee27040de1b18fd9e009360ae01110bc72f50e975",
+    "src/git_harness/harnesses/pi/protocol.py": "1991b0bdfdda9319b58413b669e7ca132a9b34f98e2ed0d3673d996aa7c8eadb"
+  }
+}

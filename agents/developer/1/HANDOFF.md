@@ -1,3 +1,22 @@
+# CURRENT TASK028 Darwinpeer source ready for original review; IntelPython preflightPASS
+
+Managerpushed31e86c8a/ONEdirectfoundationdispatch46857952203 SUCCESS. Exacthead/
+event/APIartifact15593105574ZIP8a00a957 verified; Darwin24.6x86_64loopback+child
+IPv4IPv6DNS EPERM. LinuxmatrixSKIPPED directroute. ZEROrealMacclients; no needrepeat
+preflight. Source4a767/cleanup5ba reviewed66a54. No sourcepush/dispatch bydeveloper.
+Separatepeerport6files148PASS3.40/Ruff6: publicgetpeereid+LOCAL_PEERPID existing
+Codex/OpenCode/Pi helpers, LinuxASTsame/actual3PythonchildPID. NoMaccapabilities
+enabled/nativepinschanged. Managerauthorizescoherentcommit/source review now.
+Task+probes records include independentfirsthostedproof andflockgap (F_GETLK PID-1
+notpositiveattribution). No procfsmechanism-as-requirement/newframework/census.
+StaticIntelartifactinspection outsideGit: 5pins bytesverified; Agy1.5.20partial
+transfer120s failure saved/data preserved, resumingHTTPRange exactpublishedhash;
+activeexecsession13846/log/tmp/task028-static-macos-artifacts-resume.log.
+Updater1.5.22 NOTadopted; retain1.5.20. Neverexecuteownerhostclient. Fullportscope
+authorized butnextGitHubcheckpoint mustcoordinatereviewedsource+actualMacprivate
+mockscenarios. No paid/newinterfaces/dependencies/tag/upload/release.
+TASK016HELD/dependson028; fcfCIcapacityFAILpreserved/no fcfmanual. LICENSEfac6.
+
 # CURRENT TASK028 firstMacPython-only checkpoint ready for original review
 
 Firstscope authorized bymanager afterspecPASS182ffa/implementationccc0b8ea.

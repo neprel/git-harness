@@ -1,0 +1,8 @@
+{
+  "platform": "darwin",
+  "python_child_flock_blocks": true,
+  "fcntl_reports_pid": false,
+  "fcntl_pid_unknown": true,
+  "fcntl_reports_write_lock": true,
+  "native_client_invocations": 0
+}

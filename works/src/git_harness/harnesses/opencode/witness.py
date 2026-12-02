@@ -8,12 +8,14 @@ or its native managed-service connection file.
 
 from __future__ import annotations
 
+import ctypes
 import json
 import math
 import os
 import socket
 import stat
 import struct
+import sys
 import uuid
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -79,6 +81,21 @@ def reference(enrollment):
 
 
 def peer_identity(connection):
+    if sys.platform == "darwin":
+        # Darwin's public getpeereid and SOL_LOCAL/LOCAL_PEERPID APIs.
+        query = ctypes.CDLL(None, use_errno=True).getpeereid
+        query.argtypes = [
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_uint),
+            ctypes.POINTER(ctypes.c_uint),
+        ]
+        query.restype = ctypes.c_int
+        uid, gid = ctypes.c_uint(), ctypes.c_uint()
+        if query(connection.fileno(), ctypes.byref(uid), ctypes.byref(gid)) != 0:
+            code = ctypes.get_errno()
+            raise OSError(code, os.strerror(code))
+        pid = connection.getsockopt(0, 2)
+        return pid, uid.value
     if not hasattr(socket, "SO_PEERCRED"):
         raise ValueError("native witness is verified on Linux only")
     pid, uid, _ = struct.unpack(

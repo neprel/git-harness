@@ -170,3 +170,25 @@ that exact main head. Only its macos-15-intel Python/data job runs; reusable Lin
 CI/release behavior remains. No real harness, publication or release dispatch.
 Uncommitted six-file Darwin peer implementation belongs to later work and is
 excluded from this hosted source. Native macOS parity remains unverified.
+
+ONE manager-dispatched directpreflight46857952203 exact31e86c8aec59613e350e7a2f98038a0dd1d831d8
+SUCCESS: macOSPythonjobPASS/LinuxmatrixSKIPPED asdirectroute. Artifact15593105574
+ZIP8a00a9576ee80907c437cd13b32dd2f351f768bfd6a150808feb36a12918e54a
+APIhead/run/digestverified, reportDarwin24.6.0/x86_64 loopbackconnected and child
+IPv4/IPv6/DNS EPERM. Evidence hosted-intel-preflight. ZERO harnessinvocations;
+actualMacclientparitystillUNPROVED/TASK016HELD/no additionaldispatch.
+
+### Coherent Darwin peer source port — developer/1
+
+Manager authorized commit afterfirstpreflightpinned. [Peerport](../../../../probes/TASK-028/macos-peer-port.md):
+existingCodex/OpenCode/Pi peerhelpers addpublicDarwin getpeereid/LOCAL_PEERPID
+via stdlibctypes; originalLinuxpaths unchanged. ThreeexistingUDSproofs nowuse
+actualMaccredentials; three realprivatePythonserver-child PIDchecks pass.
+148affectedPASS3.40s/Ruff6, noHarness/platformcapability/interface/schema/dependency
+change. WholemoduleAST unchangedafteronlyDarwinbranch/importremoval.
+Originalsource review next; no push/newdispatch. FirsthostedPythonpreflightPASS
+is separate31source/zeroNative. Actualallfiveclientparity remainsincomplete.
+CodexF_GETLK PID=-1 observation reportedmanager; no activity/owner guardrelaxed.
+StaticAgy1.5.20archive transfer hit120s/incomplete; NOTverified/NOTnativefailure,
+oldbytesretained. Updaternowadvertises1.5.22, explicitlyNOTadopted. Pinned1.5.20
+releasebytes verification continues separately withoutclientexecution.

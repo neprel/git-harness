@@ -60,14 +60,9 @@ def frame(value, opcode=1, final=True):
 
 @pytest.fixture
 def server(workspace, monkeypatch):
-    # Linux exercises the real peer credential API. macOS has no supported native
-    # credential implementation here; only that OS call is mocked in its unit run.
+    # Both Linux and macOS exercise actual kernel peer credentials here.
     process = psutil.Process()
     backend = ProcessIdentity(process.pid, process.create_time())
-    if not hasattr(socket, "SO_PEERCRED"):
-        monkeypatch.setattr(
-            api, "_peer", lambda connection: (process.pid, os.getuid(), os.getgid())
-        )
 
     @contextlib.contextmanager
     def create(mode="normal", **overrides):
@@ -389,9 +384,41 @@ def test_peer_uid_mismatch_refuses_before_rpc(server, workspace, monkeypatch):
 
 
 def test_missing_platform_peer_credentials_is_explicitly_unsupported(monkeypatch):
+    monkeypatch.setattr(api.sys, "platform", "unsupported")
     monkeypatch.delattr(api.socket, "SO_PEERCRED", raising=False)
     with pytest.raises(api.APIError, match="unsupported"):
         api._peer(None)
+
+
+@pytest.mark.parametrize("adapter", ["codex", "opencode", "pi"])
+def test_kernel_peer_identity_is_the_actual_python_server_child(processes, adapter):
+    import select
+    import sys
+    import tempfile
+
+    from git_harness.harnesses.opencode import witness
+    from git_harness.harnesses.pi import protocol
+
+    peer = {"codex": api._peer, "opencode": witness.peer_identity, "pi": protocol.peer_identity}[
+        adapter
+    ]
+    program = (
+        "import socket,sys;server=socket.socket(socket.AF_UNIX);"
+        "server.bind(sys.argv[1]);server.listen(1);print('ready',flush=True);"
+        "connection,_=server.accept();connection.recv(1);connection.close();server.close()"
+    )
+    with tempfile.TemporaryDirectory(prefix="gh-kernel-peer-", dir="/tmp") as directory:
+        path = str(Path(directory) / "peer.sock")
+        child = processes.spawn([sys.executable, "-I", "-B", "-c", program, path])
+        assert select.select([child.stdout], [], [], 2)[0]
+        assert child.stdout.readline() == b"ready\n"
+        with socket.socket(socket.AF_UNIX) as connection:
+            connection.connect(path)
+            actual = peer(connection)
+            assert actual[:2] == (child.pid, os.getuid())
+            assert actual[0] != os.getpid()
+            connection.sendall(b".")
+        assert child.wait(timeout=2) == 0
 
 
 def test_active_thread_metadata_does_not_become_a_delivery_receipt(server, workspace):

@@ -35,11 +35,7 @@ def endpoint(monkeypatch):
         process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
         owner = RuntimeOwner("fixture-agent", process, "pi:" + SID)
         native = NativeSession("pi", SID, root, {"socket": str(path)}, owner=owner)
-        # macOS portable checks fake PID credentials; Linux uses real SO_PEERCRED.
-        if not hasattr(socket, "SO_PEERCRED"):
-            monkeypatch.setattr(
-                protocol, "peer_identity", lambda connection: (process.pid, os.geteuid())
-            )
+        # Both Linux and macOS use actual kernel PID credentials.
         yield listener, native, path
         listener.close()
 
@@ -198,6 +194,7 @@ def test_wrong_kernel_peer_refuses_before_send(endpoint, monkeypatch):
 
 
 def test_linux_peer_credential_decoding(monkeypatch):
+    monkeypatch.setattr(protocol.sys, "platform", "linux")
     monkeypatch.setattr(socket, "SO_PEERCRED", 17, raising=False)
 
     class Connection:

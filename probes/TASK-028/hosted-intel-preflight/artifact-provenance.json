@@ -1,0 +1,19 @@
+{
+  "run_id": 46857952203,
+  "head_sha": "31e86c8aec59613e350e7a2f98038a0dd1d831d8",
+  "artifact_id": 15593105574,
+  "zip_sha256": "8a00a9576ee80907c437cd13b32dd2f351f768bfd6a150808feb36a12918e54a",
+  "digest_matches_github": true,
+  "native_invocations": 0,
+  "result": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 1,
+      "ipv6": 1,
+      "dns": 1
+    },
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "os_release": "24.6.0"
+  }
+}
