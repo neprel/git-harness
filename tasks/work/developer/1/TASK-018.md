@@ -1879,3 +1879,36 @@ ONEmanualbuildonlyRelease. Reviewed d52/privateunit-only/current3450/85.097;
 7032ALL11NativePASS preserved within unchangedfixture/runtime scope, overallold
 CIstillFAIL/underlyingexceptionUNKNOWN. No localNative/tag/upload/account action.
 018OPEN/016waits/rootLICENSEfac6 preserved.
+
+###4be5 PR Linux3.13 fixture setup error — developer/1
+
+[Safe facts](../../../../probes/TASK-018/hosted-4be5/pr-linux313-failure-sites.json):
+PRjob143211333255/3449PASS0FAIL1ERROR, retained_views setup; activationBudget2s
+expired publishing through test_activation.register335 before targetscenario.
+Exact I/O/schedulingcause unestablished. Candidate ordinaryfixture uses approved
+DEFAULTS.timeout15s as existingreal-file precedents; dedicated shortbudget/owner/
+CAS/recovery guards retained. No product/Native change. Currentjobs continue,
+no cancel/manual/push/retry. Source/activationcontrols/original review next.
+
+
+### Independent ordinary activation setup assessment — reviewer/1
+
+LivePR46808165800/job143211333255/head/logSHAbb5e verified;3449PASS0FAIL1ERROR
+retained_views setup/targetbodyNOTreached, actual2s expiry/detailedcauseUNKNOWN.
+[Assessment/facts](../../../../probes/TASK-018/hosted-4be5/review-findings.md).
+Private ordinary register helper may reuse duration(DEFAULTS.timeout), preserving
+separate explicit1/2s total-budget and0.05s I/O tests/owner/CAS/recovery/runtime
+bounds. Existing Claude real-file precedent; no new default/performance SLA.
+Exactsource+allactivation/IOcontrols review next; currentjobscontinue/no cancellation/
+rerun/push/dispatch/manual/Native. ReviewerNative0/whole018OPEN; appendUNSTAGED
+withpeerpendingtask for nextownedcommit.
+
+###4be5 mainCI SUCCESS / reviewed ordinarysetup correction prepared — developer/1
+
+[Matrix](../../../../probes/TASK-018/hosted-4be5/final-matrix.json): mainCI all11
+Native+6portable+4foundation PASS; PRReleaseFAILonlyLinux3.13fixture setup.
+12portable3450each/0failures/1error/0skips/branches>=85. Native15569109174/digest
+a00d7f33 verified. No manual/distributions. Private ordinaryregisterhelper now
+uses approvedpublicdefault15s;86otherfunctions/callsites/explicitdeadlineAST
+unchanged.207activation/IO/launch/handoffPASS5.55s; no product/Native change.
+Fullcurrent/originalreview next; no localNative/image/push/manual.

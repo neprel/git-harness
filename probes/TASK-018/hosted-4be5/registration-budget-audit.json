@@ -1,0 +1,11 @@
+{
+  "baseline": "4be5a8e6",
+  "changed_test_helpers": [
+    "register"
+  ],
+  "unchanged_top_level_functions": 86,
+  "all_callsites_and_explicit_timeout_assertions_ast_unchanged": true,
+  "ordinary_registration_budget_seconds": 15.0,
+  "production_budget_default_unchanged": true,
+  "native_replays": 0
+}

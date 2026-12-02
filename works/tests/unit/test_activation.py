@@ -18,9 +18,11 @@ from git_harness.activation import (
     ActivationState,
     ResponderIdentity,
 )
+from git_harness.defaults import DEFAULTS
 from git_harness.errors import GitHarnessError
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target
+from git_harness.validation import duration
 from tests.support.activation_harness import ActivationHarness
 
 
@@ -332,7 +334,11 @@ def test_launch_checks_saved_checkpoint_context_beside_known_enrollments(
 
 
 def register(target, adapter, native):
-    return session.register(target, native, adapter, 2, adapters={adapter.name: adapter})
+    # Normal real-file setup uses the public operation budget. Tests of short
+    # deadlines pass their own explicit budgets to the operation under test.
+    return session.register(
+        target, native, adapter, duration(DEFAULTS.timeout), adapters={adapter.name: adapter}
+    )
 
 
 def spawn_intent(target, current):

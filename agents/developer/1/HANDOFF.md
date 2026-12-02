@@ -1,3 +1,17 @@
+# CURRENT4be5 PRLinux3.13 fixtureSETUP ERROR; currentjobs continue
+
+PRRelease46808165800 job143211333255 ERRORretained_views setup before targettest
+savedcheckpointcontext[False], tests/unit/test_activation.py335 helperregister2s
+->activationBudget120 expired duringpublication.3449PASS0FAIL1ERROR/154.71s.
+Privateactualdeadlineexpiry established, exactI/O/schedulingcauseNOTproved.
+Candidateprivateordinarysetup helper usesduration(DEFAULTS.timeout)=15s (existing
+Claude fixtureprecedent), dedicatedexplicitshortbudgettests unchanged. Inspect/
+activationcontrols/originalreview before nextCI; no product/Native/defaultchange.
+CI46808165803 Native+otherjobs stillrunning—NOcancel/rerun/manual/push/localNative.
+Safefacts underhosted-4be5; privatelog/tmp/task018-4be5-pr-linux313.raw99077B/
+SHAbb5e95c7. Old7032ALL11NativePASS+overallportableFAIL preserved.018OPEN/016waits.
+Remote4be5 unchanged/metadataLOCAL/rootLICENSEfac6/ownerAGENTS/peerfiles preserved.
+
 # CURRENT push4be5 COMPLETED; monitor existingCI, NOrepeat
 
 Exactremote4be5a8e64ca1f79b0eed19d4e32c9708c50529de normalpush0confirmed.

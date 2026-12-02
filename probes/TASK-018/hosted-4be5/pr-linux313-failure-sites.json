@@ -1,0 +1,62 @@
+{
+  "run": 46808165800,
+  "job": 143211333255,
+  "raw_bytes": 99077,
+  "raw_sha256": "bb5e95c7d97b398a921e704b2d62990d1a58473f6088bf817b50b4143fc50e63",
+  "failed_tests": [],
+  "source_sites": [
+    [
+      "src/git_harness/activation.py",
+      "120",
+      "GitHarnessError"
+    ],
+    [
+      "src/git_harness/activation.py",
+      "732",
+      "in"
+    ],
+    [
+      "src/git_harness/activation.py",
+      "776",
+      "in"
+    ],
+    [
+      "src/git_harness/activation.py",
+      "915",
+      "in"
+    ],
+    [
+      "src/git_harness/harnesses/antigravity/history.py",
+      "104",
+      "ResourceWarning"
+    ],
+    [
+      "src/git_harness/history.py",
+      "149",
+      "ResourceWarning"
+    ],
+    [
+      "src/git_harness/session.py",
+      "752",
+      "in"
+    ],
+    [
+      "tests/unit/test_activation.py",
+      "335",
+      "in"
+    ]
+  ],
+  "errored_tests": [
+    "tests/unit/test_activation.py::test_launch_checks_saved_checkpoint_context_beside_known_enrollments[False]"
+  ],
+  "phase": "retained_views fixture setup",
+  "passed": 3449,
+  "failures": 0,
+  "errors": 1,
+  "native_deselected": 18,
+  "warnings": 47,
+  "seconds": 154.71,
+  "error_type": "GitHarnessError",
+  "error_message": "activation operation exceeded its total time budget",
+  "private_fixture_budget_seconds": 2
+}
