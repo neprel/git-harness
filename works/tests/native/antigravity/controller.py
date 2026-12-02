@@ -97,6 +97,7 @@ class Actor:
         self.exit_requested = self.exit_confirmed = False
         self.reply_sources = {}
         self.watch_facts = {}
+        self.read_error = 0
         self.view = View(
             [
                 str(binary),
@@ -192,9 +193,11 @@ class Actor:
         try:
             result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
         except HistoryConflict:
+            self.read_error = 1  # Existing caught HistoryConflict; no error text.
             if marker == wire.WATCH_REPLY:
                 self.watch_facts.update(watch_history_conflict=True, watch_reply_read_success=False)
             return False  # Finite wait; never a synthetic reply or message retry.
+        self.read_error = 0
         assert result.session.session_id == self.sid
         self.last_read_events = result.events
         source = reply_evidence(marker, result.events)
@@ -279,15 +282,50 @@ class Actor:
 
 
 def call(cwd, environment, arguments):
-    result = subprocess.run(
-        [sys.executable, "-I", "-B", "-m", "git_harness", *arguments],
-        cwd=cwd,
-        env=environment,
-        capture_output=True,
-        text=True,
-        timeout=5,
-    )
-    assert result.returncode == 0, "public command failed: " + arguments[0]
+    started, result = time.monotonic(), None
+    try:
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-m", "git_harness", *arguments],
+            cwd=cwd,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        assert result.returncode == 0, "public command failed: " + arguments[0]
+    except (AssertionError, subprocess.TimeoutExpired) as error:
+        # Export fixed categories only; stdout/stderr and target paths stay private.
+        statuses = ("unavailable", "unsupported", "deferred", "uncertain")
+        reasons = (
+            "runtime ownership is unverified",
+            "expected activation binding is missing or changed",
+            "session availability is unknown",
+            "session is offline",
+            "session cannot safely accept input",
+            "native admission is uncertain",
+            "Antigravity original owner changed",
+            "Antigravity current conversation is unverified",
+            "Antigravity native process ended",
+            "Antigravity native input is not currently verified",
+            "Antigravity view changed after possible admission",
+            "Antigravity current native model is unverified",
+            "Antigravity native admission is unconfirmed",
+        )
+        stderr = result.stderr if result is not None else ""
+        error.observation = {
+            "failed_command": arguments[0],
+            "command_returncode": result.returncode if result is not None else None,
+            "command_elapsed_ms": int((time.monotonic() - started) * 1000),
+            "command_timeout": isinstance(error, subprocess.TimeoutExpired),
+            "command_status": next(
+                (i for i, value in enumerate(statuses, 1) if stderr.startswith(value + ": ")), 0
+            ),
+            "command_reason": next(
+                (i for i, value in enumerate(reasons, 1) if stderr.endswith(": " + value + "\n")),
+                0,
+            ),
+        }
+        raise
     return result
 
 
@@ -823,6 +861,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             )
             report.update(result="passed", stage="complete")
         except Exception as error:
+            report["command_observation"] = getattr(error, "observation", {})
             report.update(
                 result="failed",
                 error_type=type(error).__name__,
@@ -832,9 +871,18 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
         finally:
             provider.release_first.set()
             if actor is not None:
+                last_probe = locals().get("state")
+                available = getattr(last_probe, "available", None)
+                phase = getattr(getattr(last_probe, "status", None), "value", None)
                 report["failure_observation"] = {
+                    **report.get("command_observation", {}),
                     "registration_present": actor.target.path.exists(),
                     "probe_observed": locals().get("state") is not None,
+                    "native_available": available is True,
+                    "native_unknown": available is None,
+                    "native_idle": phase == "idle",
+                    "native_busy": phase == "busy",
+                    "history_read_error": actor.read_error,
                 }
             if actor is not None and not checkpoint_only:
                 observed = {
@@ -854,15 +902,6 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     {"refusal_" + key: value for key, value in provider.last_refusal.items()}
                 )
                 observed.update(timer_log_facts(root / "timer.log"))
-                last_probe = locals().get("state")
-                available = getattr(last_probe, "available", None)
-                phase = getattr(getattr(last_probe, "status", None), "value", None)
-                observed.update(
-                    native_available=available is True,
-                    native_unknown=available is None,
-                    native_idle=phase == "idle",
-                    native_busy=phase == "busy",
-                )
                 with suppress(Exception):
                     rows = workers(actor)
                     observed["worker_records"] = len(rows)

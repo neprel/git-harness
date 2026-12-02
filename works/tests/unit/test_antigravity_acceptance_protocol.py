@@ -18,6 +18,122 @@ WATCH = {
 TIMER = {"event": "timer.tick", "timestamp": "2026-12-01T00:00:00Z", "message": p.TIMER}
 
 
+@pytest.mark.parametrize("barrier", [False, True])
+def test_provider_refusal_distinguishes_admission_from_first_response_expiry(barrier):
+    from types import SimpleNamespace
+
+    waits = []
+    with p.fixture(SENDER, delivery_only=True) as server:
+        server.allowed = 0 if barrier else 1
+        server.release_first = SimpleNamespace(
+            wait=lambda seconds: waits.append(seconds) or False, set=lambda: None
+        )
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
+            data=json.dumps(body(0)).encode(),
+            headers={"x-goog-api-key": p.KEY},
+        )
+        with pytest.raises(urllib.error.HTTPError) as refusal:
+            urllib.request.urlopen(request, timeout=2)
+        assert refusal.value.code == 400
+        refusal.value.close()
+        assert server.last_refusal["guard"] == (9 if barrier else 5)
+        assert server.main == int(barrier)
+        assert server.first_blocked.is_set() is barrier
+        assert waits == ([5] if barrier else [])
+        assert not server.written_turns
+
+
+@pytest.mark.parametrize("mode", ["success", "uncertain", "unavailable", "unknown", "timeout"])
+def test_failed_public_command_exports_only_fixed_categories(monkeypatch, tmp_path, mode):
+    import subprocess
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+    from tests.support.native_isolation import record_failure
+
+    secret = "NEVER_EXPORT_PRIVATE_TARGET_OR_BUFFER"
+    stderr = {
+        "success": "",
+        "uncertain": (
+            f"uncertain: {secret} via native: Antigravity native admission is unconfirmed\n"
+        ),
+        "unavailable": (
+            f"unavailable: {secret} via native: Antigravity current native model is unverified\n"
+        ),
+        "unknown": secret,
+        "timeout": secret,
+    }[mode]
+    result = SimpleNamespace(returncode=0 if mode == "success" else 5, stdout=secret, stderr=stderr)
+    calls = []
+
+    def run(arguments, **options):
+        calls.append((arguments, options))
+        if mode == "timeout":
+            raise subprocess.TimeoutExpired(arguments, 5, output=secret, stderr=secret)
+        return result
+
+    monkeypatch.setattr(controller.subprocess, "run", run)
+    clock = iter([10.0, 10.25])
+    monkeypatch.setattr(controller.time, "monotonic", lambda: next(clock))
+    arguments = ["message", secret, "--timeout", "2s"]
+    if mode == "success":
+        assert controller.call(tmp_path, {}, arguments) is result
+    else:
+        kind = subprocess.TimeoutExpired if mode == "timeout" else AssertionError
+        with pytest.raises(kind) as failure:
+            controller.call(tmp_path, {}, arguments)
+        facts = failure.value.observation
+        assert facts == {
+            "failed_command": "message",
+            "command_returncode": None if mode == "timeout" else 5,
+            "command_elapsed_ms": 250,
+            "command_timeout": mode == "timeout",
+            "command_status": {"uncertain": 4, "unavailable": 1}.get(mode, 0),
+            "command_reason": {"uncertain": 13, "unavailable": 12}.get(mode, 0),
+        }
+        output = tmp_path / "private"
+        output.mkdir()
+        exported = record_failure(
+            output, "antigravity-delivery", {"controller": {"failure_observation": facts}}
+        )
+        assert exported["observation"] == facts
+        assert secret not in json.dumps(exported)
+    assert len(calls) == 1
+    assert calls[0][0][-4:] == arguments
+    assert calls[0][1] == {
+        "cwd": tmp_path,
+        "env": {},
+        "capture_output": True,
+        "text": True,
+        "timeout": 5,
+    }
+
+
+def test_existing_caught_history_conflict_is_cached_without_an_extra_read(monkeypatch):
+    from types import SimpleNamespace
+
+    from git_harness.history import HistoryConflict
+    from tests.native.antigravity import controller
+
+    actor = controller.Actor.__new__(controller.Actor)
+    actor.sid, actor.watch_facts, actor.reply_sources = "original", {}, {}
+    calls = []
+
+    def read(request):
+        calls.append(request)
+        if len(calls) == 1:
+            raise HistoryConflict("NEVER_EXPORT_PRIVATE_HISTORY_ERROR")
+        return SimpleNamespace(session=SimpleNamespace(session_id="original"), events=())
+
+    monkeypatch.setitem(controller.HARNESSES, "antigravity", SimpleNamespace(read_history=read))
+    session = SimpleNamespace(session_id="original")
+    assert actor.replied(p.REPLY, session) is False
+    assert actor.read_error == 1 and len(calls) == 1
+    assert actor.replied(p.REPLY, session) is False
+    assert actor.read_error == 0 and len(calls) == 2
+
+
 def test_stored_step_observation_distinguishes_native_marker_from_projection(tmp_path):
     import sqlite3
     from contextlib import closing

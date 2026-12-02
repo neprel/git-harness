@@ -23,7 +23,11 @@ def test_failure_export_keeps_only_source_locations_and_scalar_process_facts(tmp
             "provider_body": secret,
             "controller": {
                 "error": f"AssertionError({secret})",
-                "failure_observation": {"worker_started": True, "private": secret},
+                "failure_observation": {
+                    "worker_started": True,
+                    "private": secret,
+                    "failed_command": secret,
+                },
                 "traceback": (
                     f'File "/private/{secret}/controller.py", line 386, in finish\n{secret}'
                 ),

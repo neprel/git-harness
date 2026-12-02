@@ -268,6 +268,7 @@ class Handler(BaseHTTPRequestHandler):
                     main_turn = turn
                 if turn == 0 and not self.server.checkpoint_only:
                     self.server.first_blocked.set()
+                    self.refusal_guard = 9  # Existing first-response barrier expiry.
                     if not self.server.release_first.wait(5):
                         raise ValueError
                     self.server.first_blocked.clear()

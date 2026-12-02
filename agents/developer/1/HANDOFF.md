@@ -1,3 +1,14 @@
+# CURRENT TASK028 minimumPASSIVE observations ready original source review
+
+Commandfailure exactname/exit/elapsedms/fixedstatusreasoncodes; no rawoutputs.
+Provider guard9 existingfirstwaitexpiry vs5turnmismatch. Bothcases cachedprobe
+and caughtHistoryConflict1/clear0; no newprobe/request. Product/workflowdiffempty,
+all2/5/45/60 unchanged.245distinctaffectedchecks/5filelintPASS; ASTcontrols
+probes/TASK028/agy-passive-observations.md+check_agy_passive_controls.py+JSON.
+Commitcoherentownedpaths, sendoriginalreviewer; thenmanagerONEhosteddiagnostic
+afterexactsourceconsultation. No localNative/push/dispatch/retry/release.
+BotholdMacrunsFAIL/wholechainunproved; taskWORK/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 corrected-source hosted46870935325 FAILED2/2
 
 Exactcb3739b/head verified; artifact15599230243 ZIP5c80a2cc verified.

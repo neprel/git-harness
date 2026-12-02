@@ -1,0 +1,11 @@
+{
+  "provider_whole_module_after_passive_guard_removal": true,
+  "main_Assert_unchanged": true,
+  "main_If_unchanged": true,
+  "main_While_unchanged": true,
+  "main_functional_call_arguments_unchanged": true,
+  "public_command_subprocess_options_unchanged": true,
+  "public_command_assert_unchanged": true,
+  "product_workflow_diff_empty": true,
+  "native_invocations": 0
+}

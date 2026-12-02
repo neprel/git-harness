@@ -420,3 +420,44 @@ guard, Python Node/platform selection, existing reviewed Darwin peer, optional
 Mac addon metadata and capsule Linux-only audit boundary. JS165-module digest
 and locked Mac clipboard member hashes are independently verified in linked
 JSON facts. Actual Mac argv/terminal/history behavior remains unproved.
+
+
+### Minimum missing observations for corrected-source failure — manager/1
+
+Independent46870935325 assessment confirms registration/busy progress but no
+exported public-command exit/status/reason. Guard4 context/schema validation
+passed; guard5 conflates allowed-turn mismatch and the existing first-response
+barrier's5s expiry. Do not infer schema mismatch, exit5 or the precise failure
+chain. The failed checkpoint completion has separate sparse observations.
+
+Authorize only passive observations in the existing report: failed public command
+name/return code and fixed content-free delivery/error category/reason; its
+monotonic elapsed time; distinct existing-provider refusal codes for admission
+mismatch versus first-response-barrier expiry. Both cases may report already
+observed probe state and existing caught read-error class/code; no new probe or
+native request. Export no raw stdout/stderr, request body, transcript, token or
+private Native state. Preserve all request limits, context validation, fixture
+2s/5s/45s/60s bounds, actual configured hook bounds and product behavior at this
+step. No diagnostic framework/new process, arbitrary timeout change or source
+repair based on guessed cause. Original reviewer checks exact source/controls;
+manager then coordinates ONE bounded two-case diagnostic run on that source.
+No local client, blind retry, additional model request or release action.
+
+
+### Minimum passive observation source prepared — developer/1
+
+Existing command failure now retains exact returncode/name, monotonic elapsed ms
+and fixed numeric status/reason categories; timeout preserves original exception.
+Provider guard9 separates existing first-response wait expiry from guard5 turn
+admission mismatch. Both cases export cached probe state/caught HistoryConflict
+code only, no new read/request. Product/workflow and2/5/45/60 guards unchanged.
+245 distinct affected checks verified across runs (initial244, final protocol55/
+isolation32 after one added read-cache regression); five-file lint/format PASS.
+AST controls verify unchanged assertions/conditions/functional calls and provider
+module after passive assignment reversal. Details/reproduction/code map:
+`probes/TASK-028/agy-passive-observations.md` and linked controls.
+Submit exact source for original reviewer partial consultation; task remains work,
+no local/hosted native execution, dispatch/retry/push or release by developer.
+
+Final exact-source affected suite:245PASS6.64s; safe pytest log
+`probes/TASK-028/agy-passive-tests.log`. No native/client invocation.
