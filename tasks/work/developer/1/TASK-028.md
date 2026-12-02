@@ -264,3 +264,17 @@ zero native clients, dispatches or product edits by reviewer. This is a partial
 consultation: TASK-028 remains in work, actual hosted outcomes/all-five parity
 and shared cycle remain pending, and TASK-016 stays held. Whole-task submission
 must enter the review queue; prior evidence and findings remain unchanged.
+
+
+### Manager coordinates first real macOS Antigravity run
+
+Original reviewer source consultation57ae1c66 accepts073d4bc1, including same
+six portable cases on free Intel macOS, exact1.5.20 artifacts, local Unix IPC
+and existing two native functional scenarios. This is partial source readiness;
+TASK-028 remains in work. Manager pushes the reviewed source plus coordination
+records, then dispatches ONE direct _native-acceptance.yml run at that exact
+main head. It selects only macOS Antigravity checkpoint/delivery, not a release
+or the other native clients. Existing automatic CI runs normally; this bounded
+macOS verification need not wait for release gates. Do not repeat an uncertain
+dispatch. Preserve all real results and report before any source correction or
+further hosted invocation. No owner-local clients, paid inference, tag/upload.

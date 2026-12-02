@@ -1,5 +1,18 @@
 # Git Harness manager handoff
 
+## CURRENT: source ready for ONE real Antigravity Mac hosted run
+
+073d4bc1 AgyMac2cases +Intelportable6case label SOURCEPASS57ae1c66; independent
+484checks/Ruff12/lint/map, originalLinuxaudit/assertions/provider/45/60same.
+Manager pushreviewedsource+coord thenONEdirect_native-acceptance.yml atnewmain.
+Directroute selectsONLY macOSAntigravitycheckpoint+delivery; NOTrelease orallfive
+Macproof. Pinrunhead/no uncertainrepeat. ActualMacUnixIPCallow underexistingsandbox
+retainschildexternaldenials; runtimeexactAgy1.5.20hash, allstaticpinsverified.
+Task028staysWORK untilwholeparity/allfive/sharedcycle accepted;016HELD. Rootwatcher
+example targetreviewer ac1d/timertargetdeveloper54da included. Cleanup144Rust/ASM
+alreadyremote31, Gitpreserved. OwnerAGENTS/LICENSE dirtyuntouched; no localnative/
+paid/tag/upload/accounts. Developer monitors existingrun/results, normalportwork.
+
 ## CURRENT: Antigravity Mac checkpoint in progress; Intel label approved
 
 Darwinpeer6d430 acceptedfc2bc; actualMacnative stillunproved. Developer prepares
