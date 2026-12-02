@@ -1,3 +1,15 @@
+# CURRENT ef08 native FAIL after Channels controller0 at worker trace literal
+
+CI46821072308 native10PASS1FAIL (Channels only), controller0/trace channel_trace.py76
+worker_end literal exit_group(0) absent. Hook exact workerSIGTERM1/workerreceives1;
+actual exitform/status unknown. All controller rendered/idle/history/normalexit/
+timerdead/no forcedcleanup passed. Artifact15575592398/01f2464c verified; findings
+hosted-ef08. Otherjobs continue/PR46821072363 lastMac312. No manualforef08/newpush/
+retry/localNative/image. Source assess existing exit_zero samePIDsplit+resume with
+exactPIDterminalzero corroboration vs currentliteralworker; retainallordering/
+sender/identity/cleanup and negativecontrols, scalaronly diagnostics. No claim
+this caused6ed rawreplyfailure.018OPEN/016waits/LICfac6/ownerAGENTS/peerfiles.
+
 # CURRENT ef081c50 push confirmed; CI46821072308 / PR46821072363 running
 
 Do not repeat push. Exact remoteef081c50a1e809008ca74c5df7beb723c9829e33

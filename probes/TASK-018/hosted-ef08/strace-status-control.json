@@ -1,0 +1,23 @@
+{
+  "image": "sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e",
+  "architecture": "arm64",
+  "network": "none",
+  "executable": "/bin/true",
+  "coding_clients": 0,
+  "results": [
+    {
+      "flag": "-qq",
+      "command_exit": 0,
+      "complete_zero_argument": 1,
+      "terminal_zero_status": 0,
+      "raw_private_sha256": "bc562e459d4463c25c86b987fbf2135e2b47bc0aeb645745a364aab554fb2e1d"
+    },
+    {
+      "flag": "-q",
+      "command_exit": 0,
+      "complete_zero_argument": 1,
+      "terminal_zero_status": 1,
+      "raw_private_sha256": "c1f0f211a4876c4c4501f800356f09863f3e67342eb579d4b521b1f6abe76770"
+    }
+  ]
+}

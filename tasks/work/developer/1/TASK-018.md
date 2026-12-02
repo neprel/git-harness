@@ -2172,3 +2172,9 @@ and unknown cause; this corrects a test observation, not a claimed runtime fault
 No unchanged rerun, parallel manual, tag, publication or account action.
 
 Normalpush ef081c50a1e809008ca74c5df7beb723c9829e33 completed0. CI46821072308+PRRelease46821072363 created exactsamehead; monitor existingruns/no repush. No ef08manual yet; WAITupdatedCIgreen beforeONEbuildonly. MetadataLOCAL/018OPEN/016waits/LICENSEpreserved.
+
+### ef08 native lifecycle trace failure — developer/1
+
+CI46821072308 native10PASS1FAIL onlyChannels AFTER controllerexit0/allrenderedreply-idle-history-normalexit/timerdead guards. channel_trace.py76 cannotfind exactworker literalexit_group(0); hookSIGTERM once/workerSIGTERMfromhook once, actualexitform/status UNKNOWN. [Facts/source assessment](../../../../probes/TASK-018/hosted-ef08/findings.md), artifact15575592398/01f2464c verified. Existing parent/hook split-exit parser vs literalworkerpredicate assessed withsyntheticcontrols next. No causeclaim/retry/manual/localNative/image/productchange; otherjobscontinue/018OPEN/016waits.
+
+Ef08 final: CI46821072308 FAIL onlyChannels traceoracle, PRRelease46821072363 SUCCESS.12portable3458PASS each/no errorskips/truebranches>=85;8foundationPASS/native10PASS1FAIL/0error-skip. No ef08manual or distributions. All evidence hosted-ef08/final-matrix.json; oldstates retained/018OPEN.

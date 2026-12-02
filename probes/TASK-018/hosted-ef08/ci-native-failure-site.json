@@ -1,0 +1,12 @@
+{
+  "job_id": 143254656780,
+  "raw_private_bytes": 58332,
+  "raw_private_sha256": "a682684a01f5324ff4787e0aff4023f5bd7a0a2bbe1d76b56a786bbe77262d05",
+  "source_file": "channel_trace.py",
+  "error_line": 76,
+  "controller_exit": 0,
+  "worker_complete_zero_exit_group_matches": 0,
+  "hook_exact_worker_sigterm_complete": 1,
+  "worker_sigterm_from_hook": 1,
+  "underlying_worker_exit_form": "unknown"
+}
