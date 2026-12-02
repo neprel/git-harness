@@ -486,3 +486,18 @@ Final focused97PASS5.47s, four-file Ruff/format and original AST controls PASS.
 Evidence/correction details in agy-passive-observations.md and config test logs.
 Return exact correction to original reviewer; TASK028work/016held; no Native or
 hosted/push/dispatch/retry/release. Earlier actual failures remain unchanged.
+
+
+### Partial passive-observation consultation completed — reviewer/1
+
+Qualified final `c4c7e043` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-passive-review.md).
+Initial b9b17686 isolated245 PASS7.29s/Ruff5; final changed controls97 PASS5.85s/
+Ruff4. Config spelling finding closed; both main modes retain early failed-config
+facts before Actor creation. Existing admission mismatch vs barrier expiry now
+have distinct passive codes. Command categories filter private buffers; cached
+probe/history-error facts add no calls. AST verifies existing functional
+assertions/predicates/calls/subprocess arguments and all2/5/45/60 bounds preserved;
+product/workflow bytes unchanged. No source blocker to manager's single bounded
+hosted two-case diagnostic. Native0/no dispatch/product edit by reviewer; old
+failures/unknown cause chains preserved. Partial consultation only: TASK-028 WORK,
+whole parity/shared-cycle review pending, TASK-016 held.

@@ -1,0 +1,31 @@
+{
+  "source": "b9b176869aee419393bccd787774976f3a405e82",
+  "baseline": "ef03499806e2287f110531ad720dba64981dc452",
+  "provider_whole_AST_only_new_guard9_assignment": true,
+  "Actor_init_and_replied_AST_only_cached_read_error": true,
+  "main_all_assertions_and_if_while_predicates_unchanged": true,
+  "main_existing_functional_calls_arguments_unchanged": true,
+  "public_subprocess_argv_options_and_assertion_unchanged": true,
+  "product_and_workflow_diff_empty": true,
+  "native_invocations": 0,
+  "pending_config_command_allowlist_typo": false,
+  "final_source": "c4c7e0437d74a536eaa7538e9bea9fd97e22c22d",
+  "final_main_predicates_calls_and_subprocess_reverified": true,
+  "final_provider_only_guard9_reverified": true,
+  "final_product_workflow_diff_empty": true,
+  "config_command_and_early_actor_export_controls_passed": true,
+  "initial_tests": {
+    "source": "b9b17686",
+    "passed": 245,
+    "seconds": 7.29,
+    "style_files": 5
+  },
+  "final_delta_tests": {
+    "source": "c4c7e043",
+    "passed": 97,
+    "seconds": 5.85,
+    "style_files": 4
+  },
+  "task_acceptance": false,
+  "hosted_dispatches": 0
+}
