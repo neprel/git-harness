@@ -1,3 +1,15 @@
+# CURRENT TASK028 minimal watcher/Core passive checkpoint ready source review
+
+Fixed CLI/errorcode vsdiagnostic count +existing Native/RPCframes fromSAMEwatcher
+logread; appendon_stop7; existing IDLEmarker/Corecount/pendingStop/errorcounts.
+No newread/process/statusquery/sync/timing, product/budget/guard unchanged.
+PublicAgycopy omitsNone only/privateoriginal retained/False0kept/cap2048same.
+563focusedPASS14.91s/Ruff3/ASTwholecontrollercapsulereversalPASS/max2007B.
+probes/TASK028/agy-watcher-facts.md +sourcecontrols/log; readonlyassessmentlinked.
+Scopedcommit thenoriginalreviewerpartialsourceconsultation beforemanagernewrun.
+No Native/push/dispatch/retry; oldFAILs/TASK028WORK/all5+cyclepending/016HELD.
+OwnerLICENSEfac6 preserved; excludeownerAGENTS/LICENSE/peerHANDOFF changes.
+
 # CURRENT TASK028 caller/phase46897742951 FAILED2/2; measuredparent+workerfailure
 
 Exact0154c40d verified/art15612432603 ZIPe5b625ea verified/safeevidence

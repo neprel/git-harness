@@ -1,0 +1,26 @@
+{
+  "run_id": 46897742951,
+  "artifact_id": 15612432603,
+  "artifact_members": [
+    "macos-antigravity.json"
+  ],
+  "raw_job_known_prefix_counts": {
+    "watcher.log": 0,
+    "delivery_uncertain:": 0,
+    "owner_changed:": 0,
+    "git-harness:": 0,
+    "batch:": 0,
+    "send: uncertain": 0,
+    "operation_failed:": 0
+  },
+  "actual_background_child_exit_status_retained": false,
+  "actual_watcher_log_retained_in_artifact": false,
+  "source_conditional_uncertain_exit": 5,
+  "checkpoint_candidate_caller": {
+    "function": "on_stop",
+    "line": 201,
+    "operation": "runtime.current(session, budget.remaining())"
+  },
+  "native_invocations": 0,
+  "source_edits": 0
+}

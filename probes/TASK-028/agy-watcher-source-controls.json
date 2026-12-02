@@ -1,0 +1,8 @@
+{
+  "whole_controller_after_diagnostic_reversal": true,
+  "whole_capsule_after_public_null_reversal": true,
+  "product_workflows_protocol_timing_and_common_cap_unchanged": true,
+  "retained_augmented_max_bytes": 2007,
+  "all_measured_values_preserved_within_2048": true,
+  "native_invocations": 0
+}

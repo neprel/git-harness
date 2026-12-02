@@ -34,6 +34,24 @@ def current_runtime():
     }
 
 
+def failure_summary(report):
+    """Omit only unknown optional scalars from the bounded public copy."""
+    state = report.get("controller")
+    if not isinstance(state, dict) or not isinstance(state.get("failure_observation"), dict):
+        return report
+    return {
+        **report,
+        "controller": {
+            **state,
+            "failure_observation": {
+                key: value
+                for key, value in state["failure_observation"].items()
+                if value is not None
+            },
+        },
+    }
+
+
 def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     assert not (checkpoint_only and delivery_only)
     assert (sys.platform, platform.machine()) in {
@@ -101,7 +119,9 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
             "passed" if result.returncode == 0 and state.get("result") == "passed" else "failed"
         )
     report["failure_facts"] = record_failure(
-        out, "antigravity-delivery" if delivery_only else "antigravity-checkpoint", report
+        out,
+        "antigravity-delivery" if delivery_only else "antigravity-checkpoint",
+        failure_summary(report),
     )
     if delivery_only and report["result"] == "passed":
         state = report["controller"]

@@ -934,3 +934,118 @@ def test_minimal_checkpoint_http_has_four_fixed_replies_and_no_busy_hold():
         p.validate_checkpoint(
             body(1), 1, SENDER, 0
         )  # Busy/from belongs to the separate full suite.
+
+
+def test_on_stop_caller_extends_existing_codes_without_reclassifying_unknown():
+    from tests.native.antigravity.controller import callback_failure_facts
+
+    callers = (
+        "main",
+        "observe",
+        "mutation_lock",
+        "native_parent",
+        "parent",
+        "private_runtime",
+        "on_stop",
+        "PRIVATE",
+    )
+    for expected, caller in enumerate(callers, 1):
+        fact = {"stage": "after_status", "error": "GitHarnessError", "caller": [caller, 201]}
+        output = callback_failure_facts([fact])
+        assert output["callback_caller"] == (expected if expected < 8 else 0)
+        assert output["caller_line"] == 201
+
+
+def test_watcher_log_separates_cli_error_from_diagnostics_and_pairs_rpc():
+    from tests.native.antigravity.controller import watcher_log_facts
+
+    rpc = "git-harness: Antigravity RPC: " + json.dumps(
+        {"phase": 2, "status": 200, "content_type": 1, "error": 0}
+    )
+
+    def native(stage):
+        return "git-harness: Antigravity native send: " + json.dumps(
+            {"stage": stage, "error": 8, "started": True, "reply_kind": 2, "budget_expired": False}
+        )
+
+    lines = [
+        "batch: PRIVATE",
+        rpc,
+        native(11),
+        "delivery_uncertain: PRIVATE",
+        "git-harness: PRIVATE",
+    ]
+    facts = watcher_log_facts(lines)
+    assert facts["w_cli_errors"] == facts["w_cli_code"] == facts["watcher_batches"] == 1
+    assert facts["w_diag_lines"] == 3
+    assert facts["w_stage"] == 11 and facts["w_http"] == 200
+    assert facts["w_error"] == 8 and facts["w_rpc_error"] == 0
+    assert facts["w_started"] is True and facts["w_budget"] is False
+    assert facts["watcher_send_uncertain"] == 0  # Raised CLI error is not a returned send status.
+    later = watcher_log_facts(lines + [native(3)])
+    assert later["w_stage"] == 3 and not any(
+        k.startswith("w_rpc") or k == "w_http" or k == "w_media" for k in later
+    )
+    assert "PRIVATE" not in json.dumps(facts)
+
+
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        None,
+        [],
+        {},
+        "PRIVATE",
+        {"phase": True, "status": 200, "content_type": 1, "error": 0},
+        {"stage": 13, "error": 0, "started": False, "reply_kind": 0, "budget_expired": False},
+    ],
+)
+def test_watcher_malformed_or_unknown_frames_remain_unknown(invalid):
+    from tests.native.antigravity.controller import watcher_log_facts
+
+    facts = watcher_log_facts(
+        [
+            "PRIVATE: unknown",
+            "git-harness: Antigravity RPC: " + json.dumps(invalid),
+            "git-harness: Antigravity native send: " + json.dumps(invalid),
+            "git-harness: Antigravity RPC: malformed",
+        ]
+    )
+    assert facts["w_cli_code"] == facts["w_cli_errors"] == 0  # No recognized CLI code, not success.
+    assert not any(k in facts for k in ("w_stage", "w_http", "w_error"))
+    assert "PRIVATE" not in json.dumps(facts)
+
+
+@pytest.mark.parametrize(
+    "state", [None, [], {}, {"failure_observation": None}, {"failure_observation": []}]
+)
+def test_failure_summary_ignores_absent_or_malformed_observations(state):
+    from tests.native.antigravity.capsule import failure_summary
+
+    report = {"controller": state}
+    assert failure_summary(report) is report
+
+
+def test_failure_summary_preserves_private_data_false_zero_and_old_scalar_records():
+    from tests.native.antigravity.capsule import failure_summary
+
+    report = {
+        "controller": {
+            "failure_observation": {
+                "known_false": False,
+                "known_zero": 0,
+                "unknown": None,
+                "measured": 17,
+            },
+            "other": None,
+        }
+    }
+    original = copy.deepcopy(report)
+    summary = failure_summary(report)
+    assert summary["controller"]["failure_observation"] == {
+        "known_false": False,
+        "known_zero": 0,
+        "measured": 17,
+    }
+    assert report == original and summary["controller"]["other"] is None
+    assert failure_summary(summary) == summary

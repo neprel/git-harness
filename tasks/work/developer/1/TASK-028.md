@@ -1027,3 +1027,58 @@ same artifact/source independently. No new run or guessed timeout/polling/hash
 cache/guard changes authorized by these observations. Parent1054ms establishes
 aggregate pre-lock work exceeded1s; it does not isolate hashing or contention.
 TASK028 WORK; TASK016 held; partial progress is not full native acceptance.
+
+
+Reviewer maps after_status caller0/line201 to checkpoint.on_stop: remaining
+expires before runtime.current starts. Caller0 reflects missing on_stop in the
+closed diagnostic enum. Developer confirms watcher startup returned0 with an
+initial running record; later exact worker error is not retained. Existing
+watcher_errors counts diagnostic lines as well as errors, so error1 is not an
+identified CLI failure code. Delivery uncertainty is a hypothesis only.
+
+Authorize minimal fixed CLI error code/existing Native-RPC scalars from the
+already-collected watcher log, existing child status only if retained; add
+on_stop to caller enum and necessary fixed elapsed existing on_stop phases.
+No added queries/hash/native calls, timeout/cache/behavior changes or framework.
+Preserve report bound, original exceptions/uncertainty and functional assertions.
+Coherent source/focused controls go to original reviewer before further run.
+
+
+### Two-failure readonly source assessment — developer/1 and reviewer/1
+
+Watcher startup0/initialrunning is proved; actual batch error/childexit is NOT
+retained. watcher_errors counts generic git-harness: diagnostics, not CLIcode.
+WorkerSession.send mayraise delivery_uncertain5 (or another verifiedfailure)
+before WatchRuntime prints send status; lease finally closes/removesrecords,
+compatible with Nativewatchreply/idle and absentworker. No polling/stateweakening
+or exactexit5 claim is justified. Minimal gap: existing watcher.log fixedCLIcode
++Native/RPC scalars, no new process/send/rawexport. Worker --timeout3 is distinct
+from configuredNativehook3.
+Reviewer exactsource maps checkpoint after_status/on_stop201 argument Budget
+remaining BEFORE current call. Native4/83reads lacks already-computed verified
+IDLE_REPLY-source boolean and Corecanonical_event_count; automaticattemptfailed
+but final predicate gap unproved. Minimal reuse private computed reply/Core/
+pending/errorfacts and on_stop caller enum; no new read/sync/repair.
+Detailed source/control-flow evidence and retained-log availability:
+`probes/TASK-028/agy-watch-checkpoint-assessment.md` and source-facts JSON.
+No product/source edits or Native/retry; parent1054ms remains aggregateprelock
+measurement, not isolatedhash or workercausality. TASK028work/016held.
+
+### Minimal existing watcher/Core failure facts — developer/1
+
+Manager-authorized passive checkpoint: separate fixed watcher CLI error codes
+from diagnostic count, existing Native/RPC scalars from same bounded log read;
+append on_stop caller7; export existing exact IDLE reply/Core event count/final
+pendingStop/managed error counts. No child status invented, extra I/O, on_stop
+timing, budgets, product changes or functional-guard changes. Public Agy summary
+alone omits unknown/null optional values; every measured False/0/code retained,
+private data unchanged/common cap2048 unchanged. Details/mappings/reproduction:
+`probes/TASK-028/agy-watcher-facts.md`.
+
+563 focused PASS14.91s/Ruff+format3files PASS; whole controller/capsule AST reversal,
+unchanged product/workflows/timing/hooks/common-cap checks PASS. Augmented retained
+record maximum2007B; no Native execution. Controls/logs linked from the note.
+Initial82 tests passed but mis-scoped default whole-project coverage gate failed;
+final focused invocation uses existing -o addopts= convention. Original reviewer
+source consultation next; no full TASK028 review move or acceptance, no push/
+dispatch/retry. Prior actual FAILs retained; all-five+cycle pending/TASK016held.

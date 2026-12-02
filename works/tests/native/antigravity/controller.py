@@ -122,7 +122,15 @@ def callback_failure_facts(facts):
     }
     caller = last.get("caller")
     if isinstance(caller, list) and len(caller) == 2:
-        callers = ("main", "observe", "mutation_lock", "native_parent", "parent", "private_runtime")
+        callers = (
+            "main",
+            "observe",
+            "mutation_lock",
+            "native_parent",
+            "parent",
+            "private_runtime",
+            "on_stop",
+        )
         result["callback_caller"] = next(
             (i for i, name in enumerate(callers, 1) if caller[0] == name), 0
         )
@@ -371,6 +379,88 @@ class Actor:
         # Keep observer resources for post-exit checks and original-error cleanup.
 
 
+def native_send_facts(lines):
+    """Last unverified send and its preceding RPC frame, never raw values."""
+    result, pending_rpc = {}, {}
+    for line in lines:
+        prefix = "git-harness: Antigravity RPC: "
+        if line.startswith(prefix):
+            with suppress(ValueError, TypeError):
+                fact = json.loads(line.removeprefix(prefix))
+                if (
+                    set(fact) == {"phase", "status", "content_type", "error"}
+                    and all(type(value) is int for value in fact.values())
+                    and fact["phase"] in {1, 2}
+                    and (fact["status"] == 0 or 100 <= fact["status"] <= 599)
+                    and 0 <= fact["content_type"] <= 3
+                    and 0 <= fact["error"] <= 3
+                ):
+                    pending_rpc = {"rpc_" + key: value for key, value in fact.items()}
+            continue
+        prefix = "git-harness: Antigravity native send: "
+        if not line.startswith(prefix):
+            continue
+        with suppress(ValueError, TypeError):
+            fact = json.loads(line.removeprefix(prefix))
+            if (
+                set(fact) == {"stage", "error", "budget_expired", "started", "reply_kind"}
+                and type(fact["stage"]) is int
+                and 0 <= fact["stage"] <= 12
+                and type(fact["error"]) is int
+                and fact["error"] in {*range(14), 99}
+                and type(fact["budget_expired"]) is bool
+                and type(fact["started"]) is bool
+                and type(fact["reply_kind"]) is int
+                and 0 <= fact["reply_kind"] <= 3
+            ):
+                result = {**pending_rpc, **{"send_" + key: value for key, value in fact.items()}}
+                pending_rpc = {}
+    return result or pending_rpc
+
+
+def watcher_log_facts(lines):
+    """Fixed existing log categories; a diagnostic prefix is not a CLI error."""
+    codes = (
+        "delivery_uncertain",
+        "owner_changed",
+        "unsupported",
+        "session_unavailable",
+        "operation_failed",
+        "uncertain_owner",
+        "lock_timeout",
+        "invalid_worker",
+        "worker_start_failed",
+        "worker_start_timeout",
+        "history_conflict",
+    )
+    errors = [
+        i for line in lines for i, code in enumerate(codes, 1) if line.startswith(code + ": ")
+    ]
+    names = {
+        "send_stage": "w_stage",
+        "send_error": "w_error",
+        "send_started": "w_started",
+        "send_reply_kind": "w_reply",
+        "send_budget_expired": "w_budget",
+        "rpc_phase": "w_rpc_phase",
+        "rpc_status": "w_http",
+        "rpc_content_type": "w_media",
+        "rpc_error": "w_rpc_error",
+    }
+    result = {
+        "w_diag_lines": sum(line.startswith("git-harness:") for line in lines),
+        "w_cli_errors": len(errors),
+        "w_cli_code": errors[-1] if errors else 0,
+        "watcher_batches": sum(line.startswith("batch: ") for line in lines),
+        **{names[key]: value for key, value in native_send_facts(lines).items()},
+    }
+    for status in ("accepted", "deferred", "uncertain", "unavailable", "unsupported"):
+        result["watcher_send_" + status] = sum(
+            line.startswith("send: " + status + " via ") for line in lines
+        )
+    return result
+
+
 def call(cwd, environment, arguments):
     started, result = time.monotonic(), None
     try:
@@ -418,39 +508,7 @@ def call(cwd, environment, arguments):
                 0,
             ),
         }
-        for line in lines:
-            prefix = "git-harness: Antigravity native send: "
-            if not line.startswith(prefix):
-                continue
-            with suppress(ValueError, TypeError):
-                fact = json.loads(line.removeprefix(prefix))
-                if (
-                    set(fact) == {"stage", "error", "budget_expired", "started", "reply_kind"}
-                    and type(fact["stage"]) is int
-                    and 0 <= fact["stage"] <= 12
-                    and type(fact["error"]) is int
-                    and fact["error"] in {*range(14), 99}
-                    and type(fact["budget_expired"]) is bool
-                    and type(fact["started"]) is bool
-                    and type(fact["reply_kind"]) is int
-                    and 0 <= fact["reply_kind"] <= 3
-                ):
-                    error.observation.update({"send_" + key: value for key, value in fact.items()})
-        for line in lines:
-            prefix = "git-harness: Antigravity RPC: "
-            if not line.startswith(prefix):
-                continue
-            with suppress(ValueError, TypeError):
-                fact = json.loads(line.removeprefix(prefix))
-                if (
-                    set(fact) == {"phase", "status", "content_type", "error"}
-                    and all(type(value) is int for value in fact.values())
-                    and fact["phase"] in {1, 2}
-                    and (fact["status"] == 0 or 100 <= fact["status"] <= 599)
-                    and 0 <= fact["content_type"] <= 3
-                    and 0 <= fact["error"] <= 3
-                ):
-                    error.observation.update({"rpc_" + key: value for key, value in fact.items()})
+        error.observation.update(native_send_facts(lines))
         raise
     return result
 
@@ -1070,20 +1128,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 log = root / "watcher.log"
                 if log.is_file() and log.stat().st_size <= 65536:
                     lines = log.read_text(errors="replace").splitlines()
-                    for status in (
-                        "accepted",
-                        "deferred",
-                        "uncertain",
-                        "unavailable",
-                        "unsupported",
-                    ):
-                        observed["watcher_send_" + status] = sum(
-                            line.startswith("send: " + status + " via ") for line in lines
-                        )
-                    observed["watcher_batches"] = sum(line.startswith("batch: ") for line in lines)
-                    observed["watcher_errors"] = sum(
-                        line.startswith("git-harness:") for line in lines
-                    )
+                    observed.update(watcher_log_facts(lines))
                 observed.update(actor.watch_facts)
                 observed["native_step_read_failed"] = True
                 with suppress(Exception):
@@ -1176,6 +1221,17 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     "stop_count": len(actor.stops()),
                     "canonical_event_count": len(events(actor)),
                 }
+                report["failure_observation"].update(
+                    {
+                        "idle_reply": wire.IDLE_REPLY in actor.reply_sources,
+                        "core_events": report["actor"]["canonical_event_count"],
+                        "pending_stop": report.get("final_read_facts", {}).get(
+                            "pending_stop_present"
+                        ),
+                        "status_errors": managed_errors["status_unverified"],
+                        "checkpoint_errors": managed_errors["checkpoint_unverified"],
+                    }
+                )
                 with suppress(Exception):
                     call(
                         actor.cwd,
