@@ -1,3 +1,15 @@
+# CURRENTb00 SOURCE/CONTROLS accepted742; ONEcanonicalpush NEXT
+
+Onlyunitcoldchildtest exactidentity knownFalsepoll existingstop5s, readiness5/
+operation.05/APIError/runtimeguards unchanged;29independent/current3454/85.097
+verified742b2fad. Runtime/Native/workflow/package unchanged/prior29checks.
+Existing018scope ONEordinarycanonicalpush/normalcurrentCI; remotee4cb BEFOREpush.
+Recordexactnewhead/runIDs; no blindrepeat—inspectremote/existingruns onrecovery.
+WAITupdatedCIgreen beforeONEmanualbuildonly. No localNative/image/selector/
+unchangedretry/tag/upload/account. Olde4cbCI+PRSUCCESS/manualportableFAIL/
+22NativePASS/buildpublishSKIP/noartifact retained, persistentleakcauseUNKNOWN.
+018OPEN/016waits/rootLICENSEfac6/ownerAGENTS/peerfiles/nativecoord preserved.
+
 # CURRENTb00 TEST-only childobservation/fullcurrentPASS; source reviewpending
 
 Sourceb00aa272 ONLYunitcoldtest sameidentity readonlypoll existingstop5s;

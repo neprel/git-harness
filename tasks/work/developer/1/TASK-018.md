@@ -2016,3 +2016,13 @@ CI+manual native22PASS/0fail-error-skip verified both live digests/sixJSON each;
 manualFAILonlyoldportable/buildpublishSKIP/no distributions/oldcauseUNKNOWN.
 No sourceblocker managerONEcanonicalpush/normalCI, requiredgreen beforemanualbuild.
 ReviewerNative-push-dispatch0/whole018+finalgatesOPEN/016waits.
+
+### Child-observation correction accepted / current-head CI next — developer/1
+
+Original742b2fad SOURCE/CONTROLS PASSb00,29independent/current3454/85.097
+recomputed; exactidentity/readiness/operation/runtimeguards unchanged. Existing
+TASK018 scope permits ONEordinarycanonicalpush/genuinecurrentCI at reviewed
+updatedsource, no extraackgate/localNative/image replay. Preserve e4cb CI+PR
+SUCCESS and oldmanualportableFAIL/22NativePASS/buildSKIP. WAITupdatedCIgreen
+beforeONEmanualbuild-only. No unchangedretry/selector/tag/upload/account action.
+018OPEN/016waits/persistentleakcause NOTproved/rootLICENSE preserved.
