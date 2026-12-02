@@ -128,3 +128,5 @@ candidate validation](../../../../probes/TASK-016/local-candidate-validation.jso
 and archive manifest preserve exact hashes; these are not yet final hosted inputs.
 Reviewer task append preserved/included. Next one ordinary canonical CI, green
 before one build-only manual; old ac9 archive remains unchanged historical input.
+
+Normalpush bcba0575109a85b13a241d14e6dddcced0205395 confirmed0. CI46829011067+PRRelease46829011025 createdexacthead; monitorexistingruns/no repush. WAITnewCIgreen beforeONEmanualbuildonly (noneforbcbayet). Correcteddocs/newarchive scope approvedaaaebbac/b1c; metadataLOCAL/016OPEN/oldac9baseline preserved.

@@ -1,3 +1,17 @@
+# CURRENT TASK016 bcba pushconfirmed; CI46829011067/PR46829011025 created
+
+Exactremotebcba0575109a85b13a241d14e6dddcced0205395 normalpush0confirmed.
+DoNOTrepeatpush. ExistingCI46829011067+PRRelease46829011025 samehead; monitor
+/tmp/task016-bcba-monitor.py. ProbeTASK016/hosted-bcba start+checkoutproof. WAIT
+updatedCIgreen beforeONEmanualbuildonly (noneforbcbayet). F5docs sourceacceptedb1c;
+newlocalwheel111runtimeSAMEac9;29clean+287installeddefaults/configchecksPASS/client0.
+No runtime/test/script/workflow/lock/version changes, no extra localNative/image.
+NEWtestedhostedarchives required forcorrecteddocs; oldac9artifact15577708656 remains
+historicalbaseline. Future finalownerhandoff updateTASK016/RELEASE-CANDIDATE.md
+withNEWhashes/runs, no claimoldarchivescontaincorrections. MetadataLOCAL/016OPEN/
+018done/e252/015done/LICfac6/ownerAGENTS/peerfiles/alloldfailures preserved. No tag/
+publish/account; ownerfirstmanualuploadthenTP/laterautotags.
+
 # CURRENT TASK016 f5 docs accepted b1c; new local artifacts verified/next canonicalCI
 
 016 assigned developer1/reviewer1;015+018done. Manageraaaebbac allows5Markdown
