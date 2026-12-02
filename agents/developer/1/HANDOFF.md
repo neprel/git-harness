@@ -1,3 +1,15 @@
+# CURRENT7032 macOS3.13 portableFAIL; Native/otherjobs stillrunning
+
+CI46806101388 job143204390988 tests/unit/test_antigravity_native.py185 FAIL,
+excess-output case;3450tests3449PASS1FAIL/201.81s. Result.startedFalse/errornative
+clientcouldnotstart; childcount assertion notreached/underlyingexceptionunknown.
+Private0.2s totalbudget testrequiresactualchild; validprelaunch expiry possible.
+Candidate2s establishedadjacentrealchildbudget ONLYprivatefixture, production
+budgets/defaults/uncertainty/reaping untouched. Source/controls/originalreview
+next; no Native/pipeline retry/push/manual. Don'tcancel currentNative/otherjobs.
+Private log/tmp/task018-7032-macos313.raw102915B/SHA8ecd4587; safefacts/findings
+underhosted-7032. Remote7032 unchanged/metadataLOCAL.018OPEN/016waits/LICENSEfac6.
+
 # CURRENT push7032 COMPLETED; monitor existingCI, NO repeat
 
 Remote exact7032b7d23f62ada42ec18671d57a0e6068b4908f normalpush0 confirmed.

@@ -1,0 +1,28 @@
+{
+  "run": 46806101388,
+  "job": 143204390988,
+  "raw_bytes": 102915,
+  "raw_sha256": "8ecd458755d78b159a8de47e1ab78bb46215604f5f9a79fceea7a52a00588e61",
+  "failed_tests": [
+    "tests/unit/test_antigravity_native.py::test_timeout_or_excess_output_is_uncertain_and_child_is_reaped"
+  ],
+  "source_sites": [
+    [
+      "tests/unit/test_antigravity_native.py",
+      "185",
+      "AssertionError"
+    ]
+  ],
+  "parameter_case": "excess_output",
+  "tests": 3450,
+  "failed": 1,
+  "passed": 3449,
+  "native_deselected": 18,
+  "warnings": 52,
+  "seconds": 201.81,
+  "reported_started": false,
+  "reported_complete": false,
+  "reported_error": "native client could not start",
+  "child_count_assertion_not_reached": true,
+  "underlying_exception_not_exported": true
+}

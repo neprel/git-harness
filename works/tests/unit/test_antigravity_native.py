@@ -174,16 +174,32 @@ def test_timeout_or_excess_output_is_uncertain_and_child_is_reaped(current, monk
     session, process, env, log, executable = current
     original = subprocess.Popen
     children = []
+    output_fds, output_bytes = set(), []
+    original_read = os.read
+
+    def read(fd, size):
+        raw = original_read(fd, size)
+        if fd in output_fds:
+            output_bytes.append(len(raw))
+        return raw
 
     def standin(argv, **kwargs):
         child = original([sys.executable, "-I", "-B", "-c", script], **kwargs)
         children.append(child)
+        output_fds.update((child.stdout.fileno(), child.stderr.fileno()))
         return child
 
     monkeypatch.setattr(native.subprocess, "Popen", standin)
-    result = native.invoke(session, "get-conversation-metadata", 0.2)
+    monkeypatch.setattr(native.os, "read", read)
+    # Exercise a started child, as in the adjacent real stand-in test. A tiny
+    # total budget can expire during ownership checks before testing pipe limits.
+    result = native.invoke(session, "get-conversation-metadata", 2)
     assert result.started and not result.complete and not result.ok
     assert len(children) == 1 and children[0].poll() is not None
+    if script.startswith("print"):
+        assert sum(output_bytes) > native.LIMIT
+    else:
+        assert sum(output_bytes) == 0
 
 
 def test_owned_startup_header_remains_usable_after_log_grows(current, monkeypatch):

@@ -1810,3 +1810,36 @@ Do not repeat push/dispatch; postpush evidence stays LOCAL. WAITallCIgreen befor
 ONEmanual build-only Release. Current reviewedsourcecacfe/full3450/85.097/
 qualifiedlocalAgyPASS. Oldfe14/910f/EFDF/localFAILs/unknowncause/uvqualification
 retained. No newlocalNative/tag/upload/account change;018OPEN/016waits.
+
+###7032 portable macOS3.13 failure — developer/1
+
+[Source/scalar facts](../../../../probes/TASK-018/hosted-7032/macos313-failure-sites.json):
+job143204390988/3449PASS1FAIL at test_antigravity_native.py185, excess-output case;
+invoke reportsstartedFalse/nativeclientcouldnotstart; childcount notchecked.
+Underlyingexception unknown. Private0.2s totalbudget doesn'tguarantee childsetup;
+adjacent real-child2s budget is candidate portablefixture correctionONLY, no
+product/runtime/default/guard change. Native/otherjobs continue; no manual/retry/
+push/newNative. Original source/controls review follows concrete assessment.
+
+
+### Independent macOS3.13 portable failure assessment — reviewer/1
+
+Exact7032/job143204390988 failure/logSHA verified; excess-output negative-I/O
+case startedfalse/incomplete, childreap assertion not reached/causeunknown.
+[Assessment/facts](../../../../probes/TASK-018/hosted-7032/review-findings.md).
+Existing2s TEST budget candidate is contract-consistent for required real-child
+setup; retain sleep5/output70000/onechild/reap assertions/no retry/production
+budgets. Exactsource+Pythoncontrols review next/no Native; all currentjobscontinue/
+no cancel-rerun-push-dispatch-manual. ReviewerNative0/whole018OPEN. AppendUNSTAGED
+with peer task changes for nextownedcommit.
+
+###7032 complete Native11PASS / portable-only correction — developer/1
+
+[Matrix](../../../../probes/TASK-018/hosted-7032/final-matrix.json): nativeALL11PASS/
+0failure-error-skip, digestverified15569571981/6a01d4b6; AgyNative7/Core-loss equal/
+3displayedabsent. CI FAILonlymacOS3.13unit; PRReleaseSUCCESS. Twelveportable
+reports3450each/onefailuretotal/noerror-skip/branches>=85;8foundationPASS. No
+manual/distributionartifact. Source-only TESTbudget2s retains sleep5/output70000/
+allonechild-reaping assertions; outputbytes>LIMIT/timeout0 checks nowprove
+actualnegativepath.51focusedPASS8.58s/Ruff. Fullcurrent and originalsource review
+next; Native/runtime/package unchanged/no localNative replay. OldcauseUNKNOWN.
