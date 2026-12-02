@@ -1,0 +1,24 @@
+{
+  "source": "ca75f8b9874fda18ef20deb2af8caf2ec917228f",
+  "baseline_native": "f4218e03b48e3c33eafc496faa2c6cf4e71d052b",
+  "baseline_controller": "3cdcaf2999b487f5b7975f5d2cf956762cc5fb14",
+  "whole_native_AST_identical_after_passive_reversal_including_HTTP_short_circuit_operands_and_catch_types": true,
+  "whole_Actor_AST_identical_after_only_read_counter_removal": true,
+  "main_assertions_predicates_existing_functional_calls_unchanged": true,
+  "same_original_45s_deadline_origin": true,
+  "same_public_subprocess_argv_options_5s": true,
+  "protocol_capsule_registration_exporter_runner_workflows_unchanged": true,
+  "native_invocations": 0,
+  "task_acceptance": false,
+  "tests_passed": 273,
+  "seconds": 7.01,
+  "ruff_format_files": 4,
+  "export_reproduction": {
+    "records_checked": 16,
+    "largest_augmented_bytes": 1875,
+    "unchanged_limit": 2048,
+    "passive_sample_uses_all_new_fields_with_large_finite_values": true,
+    "native_invocations": 0
+  },
+  "hosted_dispatches": 0
+}

@@ -704,3 +704,18 @@ augmented retained failure1881bytes. Reproduction/fixed-code meanings/evidence:
 Original reviewer partial consultation next; all2/5/45/60 retained. No developer
 Native/hosted/push/dispatch/retry; all prior actual failures retained, taskWORK
 and016HELD. No new behavioral repair or native acceptance is claimed.
+
+
+### Partial unconfirmed-send/phase consultation — reviewer/1
+
+Qualified `ca75f8b9` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-unconfirmed-review.md).
+Isolated273 PASS7.01s/Ruff+format4. Possible-admission and existing RPC HTTP/body
+failure categories preserve started/confirmed tuples, uncertainty, no retry and
+short-circuit reads. Whole native AST passive reversal matches original; whole
+Actor matches after only cached read-counter removal. Both case counters/timings
+add no reads/requests. Main guards/calls, original45s origin and2/5/45/60 bounds
+remain; protocol/capsule/registration/exporter/workflows unchanged. Independent
+16-record augmented export sample max1875<2048. No source blocker to manager's
+bounded two-case diagnostic; Native0/no dispatch/product edit by reviewer. No
+behavioral repair/default15 choice or old failure cause inferred. Partial only:
+TASK-028 WORK/all-five/shared-cycle proof pending; TASK-016 held.
