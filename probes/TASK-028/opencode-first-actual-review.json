@@ -1,0 +1,17 @@
+{
+  "head": "0bf87806c69d17483068f00dd7b4f174dbabdcd0",
+  "run": 46937766481,
+  "attempt": 1,
+  "artifact": 15639915011,
+  "digest": "sha256:eea930ba9d319699629746c0ba9033fc4a81f121bd2f2f24d4cf698c6855fe76",
+  "raw_verified": true,
+  "tests": 4,
+  "failures": 2,
+  "errors": 0,
+  "skips": 0,
+  "failed_nodes": [
+    "test_cold_history_and_core_resume",
+    "test_launch_configuration_and_nested_targets"
+  ],
+  "native_replays": 0
+}
