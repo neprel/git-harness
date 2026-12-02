@@ -21,7 +21,7 @@ assembly is held; only this task becomes active after that review.
 
 ## Acceptance criteria
 
-- [ ] Inventory official macOS artifacts for the existing five native pins and
+- [x] Inventory official macOS artifacts for the existing five native pins and
       minimum adapter/test portability gaps. Report concrete blockers and any
       material proposed correction before implementation; do not guess behavior.
 - [ ] Existing config/init/check/message/watcher/timer/sync/run/stop functions work
@@ -111,3 +111,28 @@ facilities instead of guessing or silently weakening functionality.
 TASK-016's manual release remains held. Preserve all source/review history and
 old failures. No release tag/upload/account action. Original reviewer independently
 reviews actual implementation and hosted proof before accepting this task.
+
+
+First implementation checkpoint: use the existing macOS isolation/provisioning
+paths and one free standard macos-15-intel hosted job for a Python-only preflight.
+Verify loopback success and non-loopback denial including a child, report only
+OS/CPU and concise results. This checks existing isolation before real native
+execution, not a new kernel-audit/security framework. No native harness in this
+first invocation. Prepare source and focused controls for original reviewer;
+manager coordinates one push/hosted invocation. Reuse test/workflow structure;
+normal source-port work may proceed under the approved task concurrently with
+this preparation. No additional owner bootstrap confirmation is required.
+
+### First Python-only macOS source checkpoint — developer/1
+
+[Checkpoint](../../../../probes/TASK-028/preflight-checkpoint.md) reuses direct
+_native-foundation workflowdispatch forONEfree macos-15-intel Python/data-only
+job, and retains existingLinuxreusableCI/manualRelease/tag gates bycheckingboth
+callerworkflow name andevent. ExistingNode-only provisioning gains official
+Darwinx64checksum; isolation-only existingreport nowrecordsOS/CPU/release+denials.
+No product/nativecaps/clientstartup or audit/denial relaxation. Existing81focused
+checksPASS1.06s/Ruff3/format/workflowlint PASS; failed-denial refuses/no report;
+callercontrols preventmanualRelease Linuxgate skip. ActualLOCALMacARM Python-only
+isolation PASS(loopback/IPv4+IPv6+DNS childEPERM); NOThostedIntel/nativeevidence.
+Originalexactsource review next beforemanagerONEpush/directdispatch.
+No localNative/image/fullsuite/hosted/push; taskACsotherwiseunchecked/016HELD.

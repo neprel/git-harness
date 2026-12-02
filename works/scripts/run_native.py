@@ -8,6 +8,7 @@ only until a native syscall audit is available. Unavailable means failure.
 
 import argparse
 import json
+import platform
 import shutil
 import subprocess
 import sys
@@ -52,6 +53,20 @@ def main(argv=None):
             evidence = verify_isolation()
             print(json.dumps(evidence), flush=True)
             if args.isolation_only:
+                if args.report:
+                    args.report.parent.mkdir(parents=True, exist_ok=True)
+                    args.report.write_text(
+                        json.dumps(
+                            {
+                                **evidence,
+                                "platform": sys.platform,
+                                "architecture": platform.machine(),
+                                "os_release": platform.release(),
+                            },
+                            indent=2,
+                        )
+                        + "\n"
+                    )
                 return 0
             if sys.platform != "linux":
                 raise IsolationUnavailable(

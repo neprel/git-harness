@@ -1,0 +1,11 @@
+{
+  "loopback": "connected",
+  "child_denials": {
+    "ipv4": 1,
+    "ipv6": 1,
+    "dns": 1
+  },
+  "platform": "darwin",
+  "architecture": "arm64",
+  "os_release": "24.6.0"
+}

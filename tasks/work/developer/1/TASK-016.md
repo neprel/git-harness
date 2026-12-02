@@ -631,3 +631,9 @@ execution/review records remain. Continue final release only after that dependen
 is satisfied. No additional release dispatch, tag/upload/account action. The
 owner's local Codex/Claude prohibition remains; new authorization is isolated
 GitHub-hosted macOS real clients with mock endpoints, not local native testing.
+
+Exactfcf CI46851647126 FINALFAILURE:10jobsSUCCESS/2MacjobsCANCELLED before
+runneracquisition (Python312/313 runner_id0; GitHubcapacityannotations saved).
+Native11PASS/0fail-error-skip; Linux311/312/313 +Mac311 reports3501PASS each,
+minbranches85.0785%. Matrix/provenance hosted-mainfcf/final-matrix.json. No retry
+or manualdispatch; ownerHOLD/TASK028dependency supersedes earlierONEscope.

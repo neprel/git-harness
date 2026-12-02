@@ -1,3 +1,56 @@
+# CURRENT TASK028 firstMacPython-only checkpoint ready for original review
+
+Firstscope authorized bymanager afterspecPASS182ffa/implementationccc0b8ea.
+Native client execution ONLYfreehosted/private/mocks; localPythonOS controlsallowed.
+ChosenONEstandardFREE macos-15-intel/noallarchmatrix. _native-foundation.yml direct
+workflow_dispatch runsONLYPythonMacisolation/dataNode; reusableCI/manualRelease/tag
+stillLinuxfoundation (bothworkflowname+eventselector;5contextproofs).
+Node22.19Darwinx64archivehash addedexisting--node-only; run_native isolation-only
+--report recordsactualOSCPU/denials.81focusedPASS1.06s/Ruff3/workflowlint; local
+Darwin24.6ARM Pythononly actualdenialPASS; NOhosted/Nativeclaim. probes/TASK-028
+inventory/checkpoint/controls. Exactsource originalreview thenmanagerONEpush/
+dispatch; no sourcepush bydeveloper/no additionalownerbootstrapgate. Normal
+productport maycontinue separately undertask, no localclients/native/fullsuite.
+TASK016HELD/NOmanualfcf. FinalfcfCI46851647126 FAILonly2Maccapacitycancelled
+(312/313 runner0),10jobsPASS/Native11PASS/4portable3501 min85.0785%.
+AllpreviousFAILs/causesunverified preserved; ownerLICENSEfac6 unchanged.
+
+# CURRENT TASK028 SOURCEINVENTORY only; spec/taskreview pending; TASK016 HOLD
+
+ManagercreatedCHANGE011macos-native-parity/TASK028assigneddeveloper1/reviewer1.
+NOimplementation untilspec/taskreview; onlysource/officialartifactinventoryallowed.
+Inventory+taskappend probes/TASK-028/source-inventory.md/artifact-inventory.json/
+inventory_artifacts.py UNCOMMITTED.9npmMacHEAD200/all5existingpinsMacARM+Intel
+sourceavailable/Node22.19officialhashesboth. StandardFREEpublicIntelalternatives
+macos-15-intel/macOS-26-intel; noallarchmatrix/paidrunner. GapsLinuxguards/procfs/
+peerPID/platformpins/testDocker-strace-pidfd; existingDarwinboot/namespace reusable.
+No clientdownload/install/exec/Native/hosted/push/fullsuite. Sentmanager/reviewer.
+TASK016exactfcfCI46851647126 FINALFAIL10jobsPASS/2Mac312313CANCELLED runner0/
+capacityannotations; Native11PASS/artifact15589648614ZIP89a9b002;4portable3501each
+(min85.078534%). hosted-mainfcf allsafeJSONUNCOMMITTED. NO fcfmanual/HOLD scope
+superseded byTASK028dependency; no rerun. OwnerLICENSEfac6 preserved.
+
+# CURRENT OWNERHOLD TASK016 fcfmanual NOTDISPATCHED; evidenceONLY
+
+Ownerrequests samefunctional/integrationLinux+macOS/freehostedrealclientifavailable.
+Manager HOLDs plannedfcfmanual; developer hasNOTsentanyworkflow_dispatch forfcf.
+ConditionalpriorONEscope SUPERSEDED; NOmanualevenif CIgreen. CurrentCI46851647126
+exactfcfddb3830275cbb54218fa3618add2afcc35ab9 evidenceONLY; Native11PASS/digest89a9
+and Linux3portable3501PASS each; macjobs pending. Managerprepares substantialspec/
+hostedMacfeasibility. No newNative/source/push/localMacclient/fullsuite/retry/tag/
+upload/accounts. Replycurrentstate manager, preserveallpriorFAILs/ownerfiles.
+
+# CURRENT TASK016 exact combined mainfcf CI pending; ONE manual only after green
+
+Manager pushed fcfddb3830275cbb54218fa3618add2afcc35ab9 with accepted8a39/a06
+and rootedc. ExactpushCI46851647126 pending, no fcfmanual. Authorized monitor;
+on exactSUCCESS verifyremote mainfcf/no existingmanual, recordintentBEFOREONE
+release.yml --refmain build-only dispatch, verifyactualrunheadfcf/reportmanager.
+Keepremote stable untilpinned. No localNative/image/fullsuite/retry/source/push/
+tag/upload/accounts. Finalexactarchives+handoff to originalreviewer;016OPEN.
+Old48/57/bfffailed causesunproven retained; A3global45/outer60/hook3 unchanged.
+Evidence probes/TASK-016/hosted-mainfcf. OwnerLICENSEfac6 unchanged.
+
 # CURRENT TASK016 A1/A2 source corrections ready for original review
 
 266affectedPythonPASS9.55s/Ruff4. A1ONLYmaincycle registrationframegate removed;

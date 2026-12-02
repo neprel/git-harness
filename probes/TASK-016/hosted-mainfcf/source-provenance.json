@@ -1,0 +1,16 @@
+{
+  "head_sha": "fcfddb3830275cbb54218fa3618add2afcc35ab9",
+  "ci_run_id": 46851647126,
+  "base_package_head": "57de91dc924925b5054024e32d756242b97fb213",
+  "changed_test_files": [
+    "works/tests/native/antigravity/controller.py",
+    "works/tests/native/claude/channel_trace.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/unit/test_antigravity_acceptance_protocol.py",
+    "works/tests/unit/test_claude_channel_native_proof.py",
+    "works/tests/unit/test_cycle_controller.py"
+  ],
+  "runtime_package_workflow_inputs_unchanged": true,
+  "manual_dispatched": false,
+  "checked_at": "2026-12-02T09:31:08.691781+00:00"
+}

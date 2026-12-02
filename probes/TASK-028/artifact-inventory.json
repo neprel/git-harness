@@ -1,0 +1,177 @@
+{
+  "checked_at": "2026-12-02T09:46:53.598666+00:00",
+  "scope": "metadata and HEAD availability only; not native functionality or binary verification",
+  "npm": [
+    {
+      "client": "codex",
+      "lock_path": "node_modules/@openai/codex-darwin-x64",
+      "version": "0.165.0-darwin-x64",
+      "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.165.0-darwin-x64.tgz",
+      "integrity": "sha512-mxMtlntnUq0Xb8rjvHph3Ws045Q82BLbeKRRdkN70Es9mho/D/Blh1ShZvzQOnsoeVw8lbV9fOLjW1vncoufKQ==",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    },
+    {
+      "client": "codex",
+      "lock_path": "node_modules/@openai/codex-darwin-arm64",
+      "version": "0.165.0-darwin-arm64",
+      "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.165.0-darwin-arm64.tgz",
+      "integrity": "sha512-MQ/Z0Xw9v08DHunnzodi9NwA844MI3+RO72IM8o0Lr/UemnlEoBMCxpojstxX6mf5ZQwUrIg0yekDd9cFZ29hg==",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    },
+    {
+      "client": "claude",
+      "lock_path": "node_modules/@anthropic-ai/claude-code-darwin-arm64",
+      "version": "2.1.295",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-arm64/-/claude-code-darwin-arm64-2.1.295.tgz",
+      "integrity": "sha512-qGetxxeqaqHR7Ev5AfTFfYuze0S99d27DV2IuFfjXigY9CKkLUy2jf3cCXjt8y4BAlGyNrqwKmIdrCjwtjAe8g==",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    },
+    {
+      "client": "claude",
+      "lock_path": "node_modules/@anthropic-ai/claude-code-darwin-x64",
+      "version": "2.1.295",
+      "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-x64/-/claude-code-darwin-x64-2.1.295.tgz",
+      "integrity": "sha512-tmxIaD+X7GRatzp6yrgB3Gwg9zRmBdZOMf1imwLrISco2eiCBQbillVg5t//xO3F6tpRx/wsYXq/6CmeZx3HgQ==",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    },
+    {
+      "client": "opencode",
+      "lock_path": "node_modules/@opencode/cli-darwin-arm64",
+      "version": "2.0.23",
+      "url": "https://registry.npmjs.org/@opencode/cli-darwin-arm64/-/cli-darwin-arm64-2.0.23.tgz",
+      "integrity": "sha512-5qZx8IqfCKdymb711qBxkjBtNJZ9H2JIkrqIUiLwsrxmIyDMKu8tPTxKKMH91sC5fElZbrBP9M8Jq6LckDnxUw==",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    },
+    {
+      "client": "opencode",
+      "lock_path": "node_modules/@opencode/cli-darwin-x64",
+      "version": "2.0.23",
+      "url": "https://registry.npmjs.org/@opencode/cli-darwin-x64/-/cli-darwin-x64-2.0.23.tgz",
+      "integrity": "sha512-gsNPdmJ8AbWBJTEB8Qtun00E0IOLw4zCK6dMyZi3N63Th33b33p3//AeZvrdDMY61WxCX1sl18foFfApU6rSCA==",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    },
+    {
+      "client": "pi",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent",
+      "version": "0.80.6",
+      "url": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-0.80.6.tgz",
+      "integrity": "sha512-vcfD6tOk402isLl3Cm/qbn2O10TvgroMp1+/fEGM24ZdvETFCdOYv5VZ7m59EI5fPsjfSJh+CpQ5bhBrhfOg7g==",
+      "os": null,
+      "cpu": null,
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    },
+    {
+      "client": "pi",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-darwin-arm64",
+      "version": "0.3.9",
+      "url": "https://registry.npmjs.org/@mariozechner/clipboard-darwin-arm64/-/clipboard-darwin-arm64-0.3.9.tgz",
+      "integrity": "sha512-BfgV7vCEWZwJwZJw03r6bP5+tf0iI/ANuQYCxi9RNn7FrWB3yzGuMKCrNLRl6V761vXRdL8+OqZ0wd4TqlsNOQ==",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    },
+    {
+      "client": "pi",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-darwin-x64",
+      "version": "0.3.9",
+      "url": "https://registry.npmjs.org/@mariozechner/clipboard-darwin-x64/-/clipboard-darwin-x64-0.3.9.tgz",
+      "integrity": "sha512-4kURmCbS6nt8uYhtmWpUcJWyPHfmAr5dTpXD1nO3pIfa+TSQ9DbrGOYCKH+aEFW47XhQ4Vp8ZTszie+wfFvDKg==",
+      "os": [
+        "darwin"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "head_status": 200,
+      "archive_downloaded": false,
+      "native_executed": false
+    }
+  ],
+  "antigravity_release_api": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/tags/1.5.20",
+  "antigravity_release_id": 462039106,
+  "antigravity_macos": [
+    {
+      "name": "agy_cli_mac_arm64.tar.gz",
+      "browser_download_url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.20/agy_cli_mac_arm64.tar.gz",
+      "size": 85995047,
+      "digest": "sha256:361b26b1425890022e53d38c8ad5744fe769ead87cc1ec81c722f2c8d1ee7d2e"
+    },
+    {
+      "name": "agy_cli_mac_x64.tar.gz",
+      "browser_download_url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.20/agy_cli_mac_x64.tar.gz",
+      "size": 91584652,
+      "digest": "sha256:57f24d7068cf49f023759a3f930cd9aabc40e973b754d300d2a7191bbec1e13a"
+    }
+  ],
+  "node": [
+    {
+      "architecture": "arm64",
+      "url": "https://nodejs.org/dist/v22.19.0/node-v22.19.0-darwin-arm64.tar.gz",
+      "official_sha256": "c59006db713c770d6ec63ae16cb3edc11f49ee093b5c415d667bb4f436c6526d"
+    },
+    {
+      "architecture": "x64",
+      "url": "https://nodejs.org/dist/v22.19.0/node-v22.19.0-darwin-x64.tar.gz",
+      "official_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  ],
+  "node_shasums_sha256": "de2602986573174f8815e5c66a157950132166113edddd9124c30784303ede31",
+  "native_invocations": 0,
+  "hosted_dispatches": 0
+}

@@ -1,0 +1,35 @@
+{
+  "base_head": "ccc0b8eae114745ed4ef29553496fc6eb60efcbd",
+  "runner": "macos-15-intel",
+  "native_invocations": 0,
+  "local_full_suite": false,
+  "hosted_dispatches": 0,
+  "focused_tests": 81,
+  "seconds": 1.06,
+  "ruff_files_passed": 3,
+  "workflow_lint_passed": true,
+  "actual_local_os_control": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 1,
+      "ipv6": 1,
+      "dns": 1
+    },
+    "platform": "darwin",
+    "architecture": "arm64",
+    "os_release": "24.6.0"
+  },
+  "client_platform_gates_unchanged": true,
+  "linux_foundation_manual_release_caller_preserved": true,
+  "workflow_context_controls": [
+    "direct foundation dispatch: macOS Python only",
+    "reusable from Release dispatch: Linux foundation only",
+    "reusable from Release tag: Linux foundation only",
+    "reusable from CI push/PR: Linux foundation only"
+  ],
+  "source_sha256": {
+    "scripts/run_native.py": "6719ecb5d995b1743bbea9313f855b1b8171443337428f897f2e93fd17a80e05",
+    "tests/support/provisioning.py": "73fad3a0c6e3fd07d133efc785f54046f0eb9fb17f6bda5f12e9de39c365ce14",
+    "tests/unit/test_ci_release.py": "92b1ce98542e16e378abfe5c7e1325375e30904dadda108eee9adf785fcb1a18"
+  }
+}

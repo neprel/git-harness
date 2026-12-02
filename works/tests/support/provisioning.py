@@ -29,6 +29,10 @@ NODE_ARCHIVES = {
         "darwin-arm64.tar.gz",
         "c59006db713c770d6ec63ae16cb3edc11f49ee093b5c415d667bb4f436c6526d",
     ),
+    ("darwin", "x86_64"): (
+        "darwin-x64.tar.gz",
+        "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c",
+    ),
 }
 CLIENTS = {
     "codex": ("@openai/codex", "0.165.0"),

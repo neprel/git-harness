@@ -1,0 +1,56 @@
+{
+  "head_sha": "fcfddb3830275cbb54218fa3618add2afcc35ab9",
+  "ci_run_id": 46851647126,
+  "ci_status": "failure",
+  "jobs_passed": 10,
+  "jobs_cancelled": [
+    "portable / macos-latest Python 3.13",
+    "portable / macos-latest Python 3.12"
+  ],
+  "portable": [
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "tests": 3501,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "fcfddb3830275cbb54218fa3618add2afcc35ab9"
+    },
+    {
+      "artifact": "portable-macos-latest-3.11-1",
+      "tests": 3501,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.07853403141361,
+      "commit": "fcfddb3830275cbb54218fa3618add2afcc35ab9"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "tests": 3501,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "fcfddb3830275cbb54218fa3618add2afcc35ab9"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "tests": 3501,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "fcfddb3830275cbb54218fa3618add2afcc35ab9"
+    }
+  ],
+  "native_tests": 11,
+  "native_failures": 0,
+  "native_errors": 0,
+  "native_skips": 0,
+  "manual_dispatched": false,
+  "manual_scope": "owner HOLD; superseded by TASK-028",
+  "retry_issued": false,
+  "final_distributions_exist": false
+}

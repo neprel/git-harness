@@ -354,6 +354,33 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
 
 def test_native_foundation_never_executes_clients_outside_offline_docker():
     workflow = json.loads((WORKFLOWS / "_native-foundation.yml").read_text())
+    assert "workflow_dispatch" in workflow["on"]
+    mac = workflow["jobs"]["macos-isolation"]
+    assert mac["runs-on"] == "macos-15-intel"
+    for caller, event, mac_only in (
+        (workflow["name"], "workflow_dispatch", True),
+        ("Release", "workflow_dispatch", False),
+        ("Release", "push", False),
+        ("CI", "push", False),
+        ("CI", "pull_request", False),
+    ):
+        for job, expected in (("macos-isolation", mac_only), ("native-foundation", not mac_only)):
+            condition = (
+                workflow["jobs"][job]["if"]
+                .replace("github.workflow", "caller")
+                .replace("github.event_name", "event")
+                .replace("&&", "and")
+                .replace("||", "or")
+            )
+            assert (
+                eval(condition, {"__builtins__": {}}, {"caller": caller, "event": event})
+                is expected
+            )
+    mac_runs = [step["run"] for step in mac["steps"] if "run" in step]
+    assert len(mac_runs) == 1
+    assert "scripts/provision_native.py" in mac_runs[0] and "--node-only" in mac_runs[0]
+    assert "scripts/run_native.py --isolation-only --report" in mac_runs[0]
+    assert "--client" not in mac_runs[0] and "--inside" not in mac_runs[0]
     steps = workflow["jobs"]["native-foundation"]["steps"]
     runs = [step["run"] for step in steps if "run" in step]
     assert len(runs) == 2
@@ -373,6 +400,46 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     dockerfile = (PRODUCT / "tests/native/Dockerfile.foundation").read_text()
     assert "scripts/provision_native.py" in dockerfile
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
+
+
+@pytest.mark.parametrize("denied", [True, False])
+def test_isolation_only_reports_actual_os_or_refuses_without_native_tests(
+    tmp_path, monkeypatch, denied
+):
+    from types import SimpleNamespace
+
+    from scripts import run_native
+    from tests.support.native_isolation import IsolationUnavailable
+
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native.platform, "machine", lambda: "x86_64")
+    monkeypatch.setattr(run_native.platform, "release", lambda: "24.0.0")
+    monkeypatch.setitem(
+        run_native.sys.modules,
+        "pytest",
+        SimpleNamespace(main=lambda *a: pytest.fail("unexpected native tests")),
+    )
+
+    def isolation():
+        if not denied:
+            raise IsolationUnavailable("non-loopback egress was not demonstrably denied")
+        return {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+
+    monkeypatch.setattr(run_native, "verify_isolation", isolation)
+    report = tmp_path / "reports/isolation.json"
+    result = run_native.main(["--inside", "--isolation-only", "--report", str(report)])
+    assert result == (0 if denied else 4)
+    if denied:
+        assert json.loads(report.read_text()) == {
+            **isolation(),
+            "platform": "darwin",
+            "architecture": "x86_64",
+            "os_release": "24.0.0",
+        }
+    else:
+        assert not report.exists()
 
 
 @pytest.mark.parametrize("covered,expected", [(8499, 1), (8500, 0), (8501, 0)])

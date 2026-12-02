@@ -1,0 +1,68 @@
+[
+  {
+    "job_id": 143357606452,
+    "name": "portable / macos-latest Python 3.13",
+    "runner_id": 0,
+    "runner_name": "",
+    "conclusion": "cancelled",
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/fcfddb3830275cbb54218fa3618add2afcc35ab9/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/fcfddb3830275cbb54218fa3618add2afcc35ab9/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ]
+  },
+  {
+    "job_id": 143357606493,
+    "name": "portable / macos-latest Python 3.12",
+    "runner_id": 0,
+    "runner_name": "",
+    "conclusion": "cancelled",
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/fcfddb3830275cbb54218fa3618add2afcc35ab9/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/fcfddb3830275cbb54218fa3618add2afcc35ab9/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "notice",
+        "title": "",
+        "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+        "raw_details": ""
+      }
+    ]
+  }
+]
