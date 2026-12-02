@@ -93,7 +93,10 @@ manifest and private paths; do not run them against host-installed clients.
 uv run --locked --offline --no-sync python scripts/run_native.py --inside --manifest /opt/native/manifest.json --client codex --suite foundation
 ```
 
-Choose `codex`, `claude`, `opencode`, `pi` or `antigravity`. Exact pins are Codex
+For single-client provisioning and foundation checks, choose `codex`, `claude`,
+`opencode` or `pi`. On Linux ARM64, `provision_native.py --client all` provisions
+all five clients, including Antigravity; its client checks use the acceptance
+suite below, not the four-client foundation suite. Exact pins are Codex
 0.165.0 (0.144.4 fixtures remain historical), Claude 2.1.295 (2.1.209 fixtures remain historical), OpenCode 2.0.23, Pi 0.80.6 and Antigravity1.5.20. Node 22.19.0 downloads
 from nodejs.org with committed SHA-256 values. Per-client npm lockfiles pin
 transitive public-registry integrity. `npm ci --ignore-scripts` installs only

@@ -34,7 +34,8 @@
     "works/PUBLISHING.md": "8f6a15ddd7b7767dfdd6f0451cf6abb7ea708a53523848d719664970fca626ac",
     "works/docs/configuration.md": "83a90746018cf2a3f719838dd5af089671ea04db1047745ee3f1323e6267a559",
     "works/docs/history.md": "7c3cb67002e8cb6993b7a610fd9f000df60dee323170e8b63e8baf0aa6c4ebaf",
-    "works/docs/testing.md": "9689f852d788e05308722b3ba0907dfae6dde59bb5afebac0aa43eb8c46d49e4"
+    "works/docs/testing.md": "fb18d106cb5ea65a10fee9623fb61ef9836a53e17947118f150312efe4f9560b"
   },
-  "requirement_map_exit": 0
+  "requirement_map_exit": 0,
+  "review_correction": "Original reviewer recipe finding: single-client provisioning/foundation supports four npm clients; Antigravity is provisioned through all and selected for acceptance, not foundation. Script-only help/source verified, no coding client invoked."
 }
