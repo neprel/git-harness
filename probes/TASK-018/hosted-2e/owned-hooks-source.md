@@ -72,3 +72,33 @@ container360, excluding all TEN positives/Antigravity/global cycle. No automatic
 retry or prior failure relabel. Actual ordinary/hosted/default-Mac/manual build-only
 and whole018 acceptance remain open;016 waits. Reviewer Native/model/client
 executions:0. Preserve all historical findings and owner/peer changes.
+
+
+## Independent actual hooks86c/0f09 evidence assessment — reviewer/1
+
+Qualified actual result remains ONE ordinary FAIL,0 errors/skips. Selection/image,
+aggregate/per-client reports, driver/inner exits1, private/report exports0,
+removal0 and recorded absence agree; independent image inventory is empty.
+[Verified facts/private hash](review-owned-hooks-actual.json).
+
+The166-byte final private screen matches its recorded SHA/0600 permissions,
+contains no MCP dialog and shows a dead pane with status0. Failure facts now give
+capsule.py:300 AssertionError/audited_exit1, not the former onboarding timeout.
+Primary controller error and exact cleanup flags are not exported. These partial
+facts do not prove all Native/Core/history/provider/finalization requirements.
+The latest unknown/safe=false probe is consistent with the original mandatory
+post-clear authority refusal; do not promote it to a new safety-probe defect.
+
+Source defect confirmed in exact86c: the normal after-clear teardown in run still
+calls kill-server and clears socket directly, bypassing close_attached_client,
+although the first normal exit uses that helper. This can leave the client/
+renderer in owned cleanup and cause forced-cleanup failure. Actual causal
+attribution remains an inference without the missing controller cleanup flags.
+Earlier ef7ee6b4 attachment preflight missed this second callsite; qualify that
+source assessment and preserve the old results unchanged. A minimal callsite
+correction with Python old-path versus corrected-helper lifecycle verification
+is appropriate; no Native key/runtime/probe/requirement change is indicated.
+The exact correction/image remains subject to independent preflight before the
+manager-coordinated ordinary case; no automatic unchanged retry. All TEN
+positives/Agy/global cycle remain excluded. Reviewer Native/model executions:0;
+whole018/final hosted/default-Mac/manual build-only remain open;016 waits.

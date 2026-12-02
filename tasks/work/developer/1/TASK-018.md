@@ -1302,3 +1302,17 @@ unknownprobe isnotnewdefect. Sourcefinds final/clear branch skips attachedclient
 normalcleanuphelper; source-backed inference, actualcleanupflagsnotexported.
 PreserveFAIL; Pythonregression/minimalcallsite correction/originalpreflight next,
 no Nativekeys/probe/runtime change/no newNative now/TENpositivesexcluded/018OPEN.
+
+
+### Independent actual hooks-only evidence and teardown source defect — reviewer/1
+
+Qualified86c/0f09 ONEFAIL0 errors-skips/export-private-rm0/absence and empty image
+inventory verified. [Assessment/hash/source finding](../../../../probes/TASK-018/hosted-2e/owned-hooks-source.md).
+Final166B screen MCP absent/dead-pane0; report capsule300/audited1 lacks primary
+controller error/cleanup flags, no full acceptance. Post-clear unknown probe is
+required behavior. Exact source after-clear teardown skips close_attached_client;
+can cause forced cleanup, actual causal flags unproved. Earlier attachment review
+missed this second callsite; preserve/qualify prior preflight. Minimal callsite
+correction/Python lifecycle regression then exact source/image preflight, no key/
+runtime/probe change or unchanged retry. TEN positives preserved/reviewerNative0/
+whole018 open.

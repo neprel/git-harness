@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actualhooks86c/0f09 ONEFAIL0errors-skips verifiedreports/exits/
+export-private-rm0/absence+emptyinventory. Final166B SHA/0600 noMCP/deadpane0;
+capsule300/audited1 lacksprimarycontrollererror/cleanupflags/fullacceptance.
+Postclearunknownprobe EXPECTED. Exactsource afterclearteardown skipsnew
+close_attached_client helper; canforcecleanupfail/actualcauseunproved. Prior
+ef7attachmentreview MISSEDsecondcallsite; qualify/preservehistory. Minimalcallsite
+fix+Python oldmanual-vs-helper regression thenexactsource/imagepreflight needed,
+notNativekey/runtime/probechange/unchangedretry. owned-hooks-source/task+review-
+owned-hooks-actual.json record. TENpositives/Agy/cycle kept/reviewerNative0/
+whole018+finalhostedOPEN/016waits/preserveownerpeerfiles.
+
 CURRENT TASK018 ownedhooks86ccaadc/image0f09ff44 qualifiedSOURCE/DOC/MAP/IMAGEPASS.
 188controls10.11s/Ruff299/workflowlint; sameguardedhookedit/privatefreshMCPabsence/
 refusal-beforemutation/userpreserve. Publicconfigure/Channels/controller unchanged;
