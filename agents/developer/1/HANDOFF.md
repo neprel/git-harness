@@ -1,3 +1,14 @@
+# CURRENT TASK028 Pi privatehelper R1 correction44dbfbd9 ready
+
+Reviewer found optionalprintValueError on stdlibstderrclosedafterfirstnewline;
+only optionalwrite now suppressesOSError+ValueError, originalfirstline untouched.
+Actualsubmitted60f44 mainregressionFAILold/PASSnew; registration47PASS2.02s/
+focused602PASS9.30/Ruff4/source reversal/freshprivatebuild2resource bytes match.
+Prior27JSsourcePASS unchanged/applicable. pi-helper-classification.md R1+logs.
+Originalreviewer beforemanageractual; no Native/run/retry/push/dispatch/query/
+guard/budget/publicchange/causeclaim. OldPiFAIL/Agy902OC11878/028WORK/016held/
+LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi private helper classification ready originalreview
 
 Managerapproved closed op/kind/site/line/caller from alreadycaught traceback

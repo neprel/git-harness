@@ -70,7 +70,7 @@ uv run --locked ruff check src/git_harness/harnesses/pi/registration.py tests/na
 uv run --locked ruff format --check src/git_harness/harnesses/pi/registration.py tests/native/pi/controller.py tests/unit/test_pi_native_suite.py tests/unit/test_pi_registration.py
 ```
 
-- [Python log](pi-helper-classification-focused.log): 601PASS7.65s. Controls cover
+- [Python log](pi-helper-classification-focused.log): 602PASS9.30s. Controls cover
   exception/operation enums, actual caught frames, bounded/truncated tracebacks,
   no-query traps, classifier/write failure preserving refusal, and actual Python
   PTY existing-buffer valid/malformed/unknown/private-error observations.
@@ -97,3 +97,18 @@ source failures only. No previous Native failure is reclassified or erased.
 Original reviewer source assessment precedes any manager-coordinated actual run.
 TASK-028 remains WORK; Pi/Codex/Claude and all-five cycle remain pending,
 TASK-016 held. Accepted Agy90245489/OC11878ce1 and owner LICENSE are preserved.
+
+## Source return R1: closed optional stderr
+
+Reviewer reproduced a function-level refusal regression in60f44d1d: closing
+stderr after the original newline makes optional print raise ValueError while
+baseline returns1. Correction44dbfbd9 catches ValueError alongside OSError only
+around optional write; original first line remains outside suppression.
+No Native cause, query, budget, guard or classification change.
+
+Real stdlib StringIO regression closes after accepting the first newline and
+checks return1/exact first line/empty stdout. [Submitted main fails](pi-helper-closed-stderr-baseline.log): actual60f44 main compiled with read_pipe/handle fakes,
+expected pytest exit1 verified. [Corrected suite](pi-helper-closed-stderr-regression.log)
+47PASS2.02s. Fullfocused602PASS9.30s/Ruff4/source reversal/freshprivateuvbuild
+wheel+sdist two resources match. Prior27 JS source controls unchanged/applicable.
+Original reviewer re-review before manageractual; no Native/run/retry.

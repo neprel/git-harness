@@ -2680,3 +2680,15 @@ query/framework change. Evidence/repro:
 `probes/TASK-028/pi-helper-classification-return.md` plusJSON/logs/script.
 No Native/run/retry/productedit by reviewer. Correctedsource to reviewer/1;
 TASK028 remainsdeveloperWORK/Agy902OC11878 retained/016held.
+
+
+### Pi helper R1 closed stderr corrected — developer/1
+
+Reviewer found optional print ValueError after stderr closes on original newline,
+violating original return1. Correction44dbfbd9 catches ValueError with OSError
+ONLY around optional write. Actual submitted60f44 main regression FAIL/newPASS;
+stdlib closedstream/exactfirstline/emptystdout/return1 verified. Registration47PASS
+2.02s/fullfocused602PASS9.30s/Ruff4/source reversal/privatebuild2resources match.
+[Evidence](../../../../probes/TASK-028/pi-helper-classification.md#source-return-r1-closed-optional-stderr).
+Originalreviewer re-review beforemanageractual. No Native/run/query/budget/guard/
+framework/causeclaim; TASK028WORK/016held/oldproofs/LICENSE retained.
