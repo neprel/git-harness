@@ -1,0 +1,30 @@
+{
+  "reviewed_source": "f5f8aea5",
+  "baseline_head": "ac9ce28e4f47d213fde672e05d537b47077e2880",
+  "baseline_artifact_id": 15577708656,
+  "runtime_files_byte_equal": 111,
+  "wheel_changed_members": [
+    "git_harness-1.0.0.dist-info/METADATA",
+    "git_harness-1.0.0.dist-info/RECORD"
+  ],
+  "sdist_changed_members": [
+    "git_harness-1.0.0/docs/configuration.md",
+    "git_harness-1.0.0/docs/history.md",
+    "git_harness-1.0.0/docs/testing.md",
+    "git_harness-1.0.0/README.md",
+    "git_harness-1.0.0/PKG-INFO"
+  ],
+  "new_files": [
+    {
+      "filename": "git_harness-1.0.0-py3-none-any.whl",
+      "bytes": 311016,
+      "sha256": "e57247df3118d404614a9a07fb49c8bfd364e6d273bb3cf77fab76f2e9bec2b6"
+    },
+    {
+      "filename": "git_harness-1.0.0.tar.gz",
+      "bytes": 309681,
+      "sha256": "8245175611da863a49a1add6a4044b626be774b2092d2a3635313f7859181fe8"
+    }
+  ],
+  "qualification": "Local newly built documentation candidate, not yet a hosted tested publication artifact."
+}

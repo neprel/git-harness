@@ -90,3 +90,41 @@ publish automatically after checks/build. No agent tag/upload/account action.
 Preserve all previous source, approvals, failed runs and Native limitations.
 
 Documentation audit: manager aaaebbac authorizes exact editorial corrections to five packaged docs; new tested archives required, oldac9artifact unchanged. documentation-scope.json traces obsolete claims to accepted015/018 and current features. Runtime/tests/scripts/workflows/dependencies/version unchanged; requirementmap passes. Original exactdocdiff review next, before newbuild. PyPI public JSON404 on2026-12-02 (not reservation; owner rechecks upload), pypi-name-check.json.
+
+
+### Documentation source review R1 — reviewer/1
+
+Exact01f340bd recipe correction required before newbuild: testing.md lists
+Antigravity as a standalone provision/foundation choice, but direct provisioning
+and test_pinned_version use the four-client npm CLIENTS registry; Agy is added
+only with --client all and uses its adapter/acceptance case. [Concrete evidence/correction](../../../../probes/TASK-016/review-documentation.md).
+Other5Markdown editorial changes align accepted scope; runtime/tests/scripts/
+workflows/lock/version unchangedac9. Correct prose only; originalreviewer rechecks
+exactsource beforebuild. Whole016OPEN/no Native/build/push/dispatch/upload fromreview.
+
+
+### Corrected documentation source acceptance — reviewer/1
+
+R1CLOSED; exactf5f8aea5 documentation SOURCEPASS. Directfourclientfoundation
+versus combinedall+Agyacceptance correctly distinguished. [Review/evidence](../../../../probes/TASK-016/review-documentation.md).
+FiveMarkdownpathsONLY changedfromac9;111runtimefiles and tests/scripts/workflows/
+deps/version unchanged. Independentexact-snapshot requirementmapPASS. No source
+blocker to alreadyplanned newtestedarchives/normalCI thenbuildonly; ac9artifact
+remains historical. Whole016finalartifact/default-resource-license-name-platform-
+ownerhandoff/hostedproof pending; no extraNative/image/fullrerun/sourcegate.
+Reviewer no build/client/model/push/dispatch/tag/upload/productedit.
+
+### Corrected documentation and local replacement candidate — developer/1
+
+Original b1c7a18d closes R1 and accepts exact f5f8aea5 documentation source.
+New wheel/sdist built in an isolated exact-source works/ snapshot with uv;
+29 clean distribution checks pass. All111 runtime files equal accepted ac9,
+wheel changes only METADATA/RECORD; sdist changes only the four included docs
+and PKG-INFO. Repository PUBLISHING.md is not in the configured sdist include list.
+287 existing tests pass8.39s against the newly installed wheel's site-packages,
+covering defaults/env/CLI, selective five-harness resource configuration and typed
+interfaces. No coding client/model/localNative/image/fullsuite replay. [Local
+candidate validation](../../../../probes/TASK-016/local-candidate-validation.json)
+and archive manifest preserve exact hashes; these are not yet final hosted inputs.
+Reviewer task append preserved/included. Next one ordinary canonical CI, green
+before one build-only manual; old ac9 archive remains unchanged historical input.

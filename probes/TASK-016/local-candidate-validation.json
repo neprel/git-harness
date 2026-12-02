@@ -1,0 +1,35 @@
+{
+  "reviewed_source": "f5f8aea5",
+  "source_review_acceptance": "b1c7a18d",
+  "new_distribution_checks": {
+    "artifacts": [
+      "git_harness-1.0.0-py3-none-any.whl",
+      "git_harness-1.0.0.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "installed_wheel_existing_tests": 287,
+  "seconds": 8.39,
+  "junit_failures_errors_skips": 0,
+  "wheel_site_packages_origin_asserted": true,
+  "test_scope": [
+    "CLI/version/help/defaults/environment overrides and invalids",
+    "shared selective configuration preservation",
+    "Codex/Claude/OpenCode/Pi resource installation",
+    "Antigravity selective status integration configuration",
+    "typed interfaces and package resource access"
+  ],
+  "coding_client_model_invocations": 0,
+  "runtime_files_equal_accepted_ac9": 111,
+  "runtime_tests_scripts_workflows_lock_version_unchanged": true,
+  "current_version": "1.0.0",
+  "new_local_archive_manifest": "local-documentation-artifacts.json",
+  "pypi_read_only_status": 404,
+  "github_owner": "neprel",
+  "repository": "git-harness",
+  "workflow": "release.yml",
+  "environment": "pypi",
+  "hosted_new_candidate": "not yet run",
+  "old_accepted_native_proofs_reused": true
+}

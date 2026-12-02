@@ -1,3 +1,22 @@
+# CURRENT TASK016 f5 docs accepted b1c; new local artifacts verified/next canonicalCI
+
+016 assigned developer1/reviewer1;015+018done. Manageraaaebbac allows5Markdown
+editorialfix; NEWtestedarchives required, notoldac9 withnewdocclaims. Sourcef5f8aea5
+acceptedb1c7a18d/R1closed (4npmfoundation vsall+Agyacceptance corrected). Runtime/
+tests/scripts/workflows/lock/version unchangedac9; newwheel111runtimebytes SAME.
+Isolatedsnapshot pointer/tmp/task016-new-build-location; uvbuild/29cleanchecksPASS;
+287existingtestsPASS8.39s againstnewinstalledwheel/sitepackages defaults/env/config/
+resources/interfaces/client0. Newlocalwheel e57247df3118d404614a9a07fb49c8bfd364e6d273bb3cf77fab76f2e9bec2b6;
+sdist8245175611da863a49a1add6a4044b626be774b2092d2a3635313f7859181fe8.
+ProbeTASK016/local-candidate-validation+local-documentation-artifacts. LocalNOTyet
+finalhostedartifact; nextONEordinarycanonicalCI/fullgates; greenbeforeONEmanual
+buildonly underexisting016scope. No extra localNative/image/fullsuite/sourceack
+needed. PyPIJSON4042026-12-02/notreservation; exactrepoPUBLIC/main/neprel/git-harness/
+release.yml/pypi confirmed. DraftRELEASE-CANDIDATE pendingNEWhostedhashes; owner
+firstmanualuploadthenTP/laterautotags, no agenttag/upload/account/pub. Preserveall
+oldfailures/Agyhistorylimit/rootLICENSEfac6/ownerAGENTS/peerfiles. Reviewer task
+append preserved/includeowncommit. No publicationreadiness claimbefore016acceptance.
+
 # CURRENT TASK-018 whole submission to reviewer/1; manual+artifact SUCCESS
 
 Exacttestedac9ce28e4f47d213fde672e05d537b47077e2880 CI46823880731+PR46823880734+
