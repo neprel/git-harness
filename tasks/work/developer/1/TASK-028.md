@@ -354,3 +354,17 @@ changes (agy-identity-source-controls.json). No localNative/fullsuite/hosted/pus
 Failed46866555877 remainsFAIL2/2/fullcausechainUNPROVED; originalreviewmetadata
 preserved. Partialsourceconsultation beforemanagerONEboundedMac2casecoord;
 TASK028 staysWORK/all5sharedcyclepending/TASK016HELD.
+
+
+### Partial identity correction consultation — reviewer/1
+
+Qualified `e25a4e90` SOURCE/CONTROLS PASS; [independent review](../../../../probes/TASK-028/agy-identity-review.md).
+Both definite source findings from the failed first Mac run are corrected.
+Isolated494 tests passed in 8.02s; Ruff/format5 passed. Actual verified Mac data
+with modeled parent now passes one hash read; wrong size/hash/UID refuse. Both
+OS observer pins pass. Whole-module AST reversal confirms only selected size,
+observer pin and two passive failure booleans; all functional/identity/request/
+cleanup/45s/60s guards remain. No source blocker to manager's bounded next hosted
+two-case invocation. Native0/no dispatch/product edit by reviewer. Old run remains
+FAILED2/2/full failure chain unproved. Partial consultation only: TASK-028 stays
+in work, actual hosted/all-five/shared-cycle acceptance pending; TASK-016 held.

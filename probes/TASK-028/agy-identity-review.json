@@ -1,0 +1,59 @@
+{
+  "source": "e25a4e90543ec42be0498fb69c5f17765b22e97d",
+  "baseline": "d621db5d5734e5c473e49f214406f7581053f4d4",
+  "runtime_whole_AST_only_selected_size_comparison": true,
+  "native_whole_AST_only_two_size_constants": true,
+  "controller_whole_AST_only_selected_observer_pin_and_two_passive_booleans": true,
+  "changed_product_paths": [
+    "works/src/git_harness/harnesses/antigravity/native.py",
+    "works/src/git_harness/harnesses/antigravity/runtime.py",
+    "works/tests/native/antigravity/controller.py",
+    "works/tests/unit/test_antigravity_acceptance_protocol.py",
+    "works/tests/unit/test_antigravity_integration.py"
+  ],
+  "workflow_changes": false,
+  "native_invocations": 0,
+  "full_prior_hosted_failure_chain_proven": false,
+  "tests_passed": 494,
+  "seconds": 8.02,
+  "ruff_and_format_files_passed": 5,
+  "data_control": {
+    "native_invocations": 0,
+    "scope": "source/data model only; full prior hosted failure chain remains unproved",
+    "selected": {
+      "linux": {
+        "PIN": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+        "BINARY_SIZE": 263738080,
+        "SUPPORTED": true
+      },
+      "darwin": {
+        "PIN": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d",
+        "BINARY_SIZE": 239817072,
+        "SUPPORTED": true
+      }
+    },
+    "actual_mac_data_cases": [
+      {
+        "case": "valid",
+        "accepted": true,
+        "actual_file_hash_calls": 1
+      },
+      {
+        "case": "wrong_size",
+        "accepted": false,
+        "actual_file_hash_calls": 0
+      },
+      {
+        "case": "wrong_hash",
+        "accepted": false,
+        "actual_file_hash_calls": 1
+      },
+      {
+        "case": "foreign_uid",
+        "accepted": false,
+        "actual_file_hash_calls": 1
+      }
+    ]
+  },
+  "task_acceptance": false
+}
