@@ -616,3 +616,34 @@ closed; no source blocker to manager's bounded next two-case hosted run. Old
 failed run chains remain unproved; no actual native pass accepted. Native0/no
 dispatch/product edits by reviewer. Partial consultation only: TASK-028 WORK,
 whole all-five/shared-cycle proof pending; TASK-016 held.
+
+
+Manager pushed reviewed154f8023 and dispatched ONE Mac two-case run46879365747;
+API verifies workflow_dispatch/exact154f80232ff6f429615b45fd245f61cf7880af10.
+Mac job is in progress, direct Linux job skipped. This verifies the Darwin
+delegation correction and existing pre-send facts; no result yet, no redispatch.
+
+Developer API verifies delegate/stage46879365747 workflow_dispatch exact
+154f80232ff6f429615b45fd245f61cf7880af10; run snapshot saved in
+probes/TASK-028/hosted-intel-agy-delegate/. Monitor this run only; no source
+change/retry/new dispatch. Actual outcomes pending; TASK028work/016held.
+
+
+### Delegate/stage run46879365747 actual FAILED — developer/1
+
+Exact154f80232ff6f429615b45fd245f61cf7880af10 direct workflow_dispatch;
+2tests/2failures/0errors-skips. Artifact15603075601 ZIP SHA256
+90ff3406cbe584397c764295cefc44271afaa790f1278995794a0c8d3ab21293
+verified live run/head/digest. Safe reports/provenance:
+`probes/TASK-028/hosted-intel-agy-delegate/`. Raw log private only.
+Both cases now registration/probe observed, available/busy true/not unknown;
+callback_count2/failed_count0/laststage6 after_status complete. These are cached
+observations, not completion/admission proof.
+Checkpoint fails seed-primary/controller849; Main1/Aux1, no caught history error.
+Delivery public message returns5/uncertain/reason13 native admission unconfirmed,
+3576ms/no subprocess timeout. No pre-send failure frame was emitted; source logs
+only pre-start unverified outcomes, so no missing-stage repair is inferred.
+Before cleanup Main1/Aux1/written0/refused0/deadline exhausted/no workers; after
+cleanup Main2/Aux1. Actual request/response/admission ordering remains unproved;
+possible admission requires no retry/fallback. Both cases fail; all prior failure
+chains retained. No source change/retry/new run inferred; TASK028work/016held.

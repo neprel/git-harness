@@ -1,3 +1,15 @@
+# CURRENT TASK028 delegate/stage46879365747 FAILED2/2
+
+Exact154f8023 verified art15603075601 ZIP90ff3406 verified; evidence
+hosted-intel-agy-delegate. Bothregistration/probe/busy true, callback2/failed0/
+lastafter_statuscomplete. Checkpointseed-primary849/Main1Aux1/readerror0.
+Deliverymessageexit5/uncertain/reason13admissionunconfirmed/3576ms/no subprocess
+timeout; NOprestartfailureframe bydesign afterpossibleadmission. Beforecleanup
+Main1Aux1/written0/refused0/deadline/no workers; AFTERcleanupMain2Aux1. Exact
+admission/responseorderingstillunproved, DO NOTretry/fallback. Notify manager/
+originalreviewer aftertaskupdate; no sourcefix/newrun inferred. OldFAILs retained/
+TASK028WORK/016HELD/LICENSEfac6. Raw/tmp/task028-intel-agy-delegate-native.raw600.
+
 # CURRENT TASK028 Darwin delegate+existing-operation facts ready source review
 
 Darwinregistration.delegate anonymousTemporaryFile preservesstdinbytes/stdout/

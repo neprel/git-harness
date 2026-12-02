@@ -1,0 +1,28 @@
+{
+  "artifact": {
+    "id": 15603075601,
+    "node_id": "MDg6QXJ0aWZhY3QxNTYwMzA3NTYwMQ==",
+    "name": "macos-antigravity-1",
+    "size_in_bytes": 1193,
+    "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15603075601",
+    "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15603075601/zip",
+    "expired": false,
+    "digest": "sha256:90ff3406cbe584397c764295cefc44271afaa790f1278995794a0c8d3ab21293",
+    "created_at": "2026-12-02T12:19:12Z",
+    "updated_at": "2026-12-02T12:19:12Z",
+    "expires_at": "2026-12-09T12:19:10Z",
+    "workflow_run": {
+      "id": 46879365747,
+      "repository_id": 1472945224,
+      "head_repository_id": 1472945224,
+      "head_branch": "main",
+      "head_sha": "154f80232ff6f429615b45fd245f61cf7880af10"
+    }
+  },
+  "zip_sha256": "90ff3406cbe584397c764295cefc44271afaa790f1278995794a0c8d3ab21293",
+  "zip_bytes": 1193,
+  "report_sha256": "e6f3708745a8553ace340d4b60353792ec59fbe32b8398454d2afdb5a40650e2",
+  "members": [
+    "macos-antigravity.json"
+  ]
+}

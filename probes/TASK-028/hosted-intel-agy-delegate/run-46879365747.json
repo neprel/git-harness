@@ -1,0 +1,104 @@
+{
+  "conclusion": "failure",
+  "databaseId": 46879365747,
+  "event": "workflow_dispatch",
+  "headSha": "154f80232ff6f429615b45fd245f61cf7880af10",
+  "jobs": [
+    {
+      "completedAt": "2026-12-02T12:19:20Z",
+      "conclusion": "failure",
+      "databaseId": 143453995159,
+      "name": "macOS Antigravity checkpoint and delivery",
+      "startedAt": "2026-12-02T12:16:07Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T12:16:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T12:16:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T12:16:22Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-02T12:16:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T12:16:26Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-02T12:16:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T12:17:29Z",
+          "conclusion": "success",
+          "name": "Prepare existing renderer and pinned data-only clients",
+          "number": 4,
+          "startedAt": "2026-12-02T12:16:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T12:19:10Z",
+          "conclusion": "failure",
+          "name": "Run the two existing Antigravity cases under private macOS confinement",
+          "number": 5,
+          "startedAt": "2026-12-02T12:17:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T12:19:12Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "2026-12-02T12:19:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T12:19:12Z",
+          "conclusion": "skipped",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 11,
+          "startedAt": "2026-12-02T12:19:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T12:19:13Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-02T12:19:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T12:19:14Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-02T12:19:13Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46879365747/job/143453995159"
+    },
+    {
+      "completedAt": "2026-12-02T12:16:04Z",
+      "conclusion": "skipped",
+      "databaseId": 143453998619,
+      "name": "Required native acceptance all five and one shared cycle",
+      "startedAt": "2026-12-02T12:16:04Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/neprel/git-harness/actions/runs/46879365747/job/143453998619"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/neprel/git-harness/actions/runs/46879365747",
+  "workflowName": "Required native acceptance"
+}
