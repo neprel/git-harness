@@ -1,0 +1,18 @@
+{
+  "source": "634bb13844e46dbe9b495aa6b63d9b2ce1bf1dbf",
+  "baseline": "6ba03c8f63b1eebe7a6450106baa4c46a6ec571e",
+  "registration_bytes_exactly_two_authorized_cap_replacements": true,
+  "changed_product_test_paths": [
+    "works/src/git_harness/harnesses/antigravity/registration.py",
+    "works/tests/unit/test_antigravity_checkpoint.py",
+    "works/tests/unit/test_antigravity_integration.py"
+  ],
+  "all_other_product_configuration_defaults_hooks_transports_fixtures_workflows_unchanged": true,
+  "native_invocations": 0,
+  "task_acceptance": false,
+  "tests_passed": 569,
+  "seconds": 11.13,
+  "ruff_format_files": 3,
+  "hosted_dispatches": 0,
+  "whole_real_callback_completion_within_3s_proven": false
+}

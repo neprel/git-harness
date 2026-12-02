@@ -1187,3 +1187,18 @@ protocol and refuses pending publication. Rationale/tradeoff/commands/logs:
 Coherent source to original reviewer for partial consultation; TASK stays WORK.
 No Native/push/dispatch/newrun, no claim full checkpoint fits3s. Old FAILs retained,
 all-five/shared-cycle pending/TASK016held/ownerLICENSEfac6 unchanged.
+
+
+### Partial internal callback allocation correction — reviewer/1
+
+Qualified `634bb138` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-callback-budget-review.md).
+Isolated569 PASS11.13s/Ruff+format3. Byte comparison proves exactly two authorized
+min(DEFAULT,1)->min(DEFAULT,3) substitutions; all other product/configuration/
+Native5/Stop3/public15/fixture/workflow bytes unchanged. Status1.6s/decreasing
+remaining/smaller-default/3.1s expiry controls preserve refusal and exact delegation.
+Actual private on_stop1.5s pending publication versus working/no-sync and expired
+refusal preserve history/JSON/guards. No hash/cache/query/request change. No source
+blocker to manager's bounded next two-case actual validation. Full callback fit
+within3s is unproved; nominal status delegate reserve tradeoff documented. Old
+FAILs and unresolved watcher/checkpoint gaps retained. Native0/no dispatch/product
+edit by reviewer. Partial only: TASK-028 WORK/all-five+cycle pending;016 held.
