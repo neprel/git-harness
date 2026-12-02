@@ -1,0 +1,7 @@
+{
+  "whole_runtime_after_passive_reversal": true,
+  "whole_registration_after_caller_reversal": true,
+  "whole_controller_after_closed_summary_reversal": true,
+  "native_transport_hook_and_all_fixture_bounds_unchanged": true,
+  "native_invocations": 0
+}

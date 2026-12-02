@@ -67,6 +67,46 @@ def test_callback_summary_exports_only_existing_fixed_source_categories():
     assert callback_failure_facts([])["callback_count"] == 0
 
 
+@pytest.mark.parametrize("private", [False, True])
+def test_callback_observe_phase_export_is_closed_and_content_free(tmp_path, private):
+    from tests.native.antigravity.controller import callback_failure_facts
+    from tests.support.native_isolation import record_failure
+
+    fact = {
+        "pid": 1,
+        "stage": "observe",
+        "error": "GitHarnessError",
+        "site": ["remaining", 120],
+        "budget_expired": True,
+        "caller": ["observe", 127],
+        "observe": {
+            "phase": 3,
+            "parent_ms": 125,
+            "prepare_ms": 250,
+            "lock_ms": 125,
+            "lock_entered": False,
+        },
+    }
+    if private:
+        fact["caller"] = ["PRIVATE_CALLER", "PRIVATE_LINE"]
+        fact["observe"]["parent_ms"] = "PRIVATE_PARENT"
+    output = callback_failure_facts([fact])
+    assert output["callback_caller"] == (0 if private else 2)
+    assert output["caller_line"] == (None if private else 127)
+    if private:
+        assert "observe_phase" not in output
+    else:
+        assert output["observe_phase"] == 3
+        assert (output["parent_ms"], output["prepare_ms"], output["lock_ms"]) == (125, 250, 125)
+        assert output["lock_entered"] is False
+    folder = tmp_path / "private"
+    folder.mkdir()
+    exported = record_failure(
+        folder, "antigravity-checkpoint", {"controller": {"failure_observation": output}}
+    )
+    assert exported["observation"] == output and "PRIVATE" not in json.dumps(exported)
+
+
 @pytest.mark.parametrize("invalid", [False, True])
 def test_failed_command_keeps_fixed_pre_send_facts_and_final_public_reason(
     monkeypatch, tmp_path, invalid

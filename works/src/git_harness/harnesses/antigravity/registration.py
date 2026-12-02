@@ -99,7 +99,9 @@ def main(arguments=None):
     except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError) as error:
         # Fixed source locations/classes only: exception text can contain private data.
         site = error.__traceback__
+        caller = None
         while site.tb_next is not None:
+            caller = site
             site = site.tb_next
         print(
             "git-harness: Antigravity native observation/registration is unverified: "
@@ -109,6 +111,10 @@ def main(arguments=None):
                     "stage": stage,
                     "error": type(error).__name__,
                     "site": [site.tb_frame.f_code.co_name, site.tb_lineno],
+                    "caller": [caller.tb_frame.f_code.co_name, caller.tb_lineno]
+                    if caller
+                    else ["", 0],
+                    "observe": getattr(error, "_antigravity_observe", {}),
                     "budget_expired": budget is not None and time.monotonic() >= budget.deadline,
                 }
             ),

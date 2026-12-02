@@ -1,3 +1,18 @@
+# CURRENT TASK028 observe caller/phase PASSIVE facts ready original review
+
+Latestactual468925FAIL2/2 stageobserve remaining120; WHYunmeasured. Sourceone
+full239817072B SHAinsidevalidobserve, thenprep andremainingBEFORElock; lock
+timeoutdifferentSite/notremaining. STATUS1s vsconfiguredStop3 preserved.
+Runtimeerror-onlyprivatephase metadata parent/prepare/lockms+phase+lockentered,
+SAMEexception/Budget/work; no newhash/OSquery/native/cache. Registrationexisting
+errorJSONcalleraboveinnerSite; controllerclosedscalars only. Outerpreentry main
+vsinnerobserveprelock/panecaller nowdistinguishable; diagnosticsfailurecannot
+replaceoriginalexception/userdelegation. Final549PASS11.62s/Ruff5/whole3module
+ASTreversalPASS/nativehookcomposedboundsworkflowsunchanged/maxrecord2009<2048.
+probes/TASK028/agy-observe-phases.md+controls/logs. Commitcoherentpaths then
+originalreviewerpartialconsultation, managernextactualvalidationifneeded.
+No localNative/push/dispatch/retry/timeout/cachechange; oldFAILs/028WORK/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 composedbudget46892565887 FAILED2/2/callbackobserve budget
 
 Exact1d9add88 verified/art15610757115 ZIPfba3c048 verified/safeevidence

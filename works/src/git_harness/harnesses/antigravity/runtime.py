@@ -5,11 +5,13 @@ withdraws the old view; legacy Core replacement stays conservative while the
 same native process is alive. Current-ID source is the native status command.
 """
 
+import contextlib
 import hashlib
 import json
 import math
 import os
 import stat
+import time
 import uuid
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -109,82 +111,108 @@ def parent(payload):
 def observe(payload, timeout=1.0):
     """Called by native statusLine only. Publish no identity for an unstarted UI."""
     budget = Budget(timeout)
-    if not isinstance(payload, dict) or payload.get("version") != VERSION:
-        raise HistoryConflict("Antigravity status payload version is unverified")
-    process, cwd, home, environment = parent(payload)
-    sid = payload.get("conversation_id")
-    if sid != "":
-        session_id(sid)
-    if payload.get("session_id", sid) != sid:
-        raise HistoryConflict("Antigravity status identity aliases disagree")
-    identity = ProcessIdentity(process.pid, process.create_time())
-    callback = _process(os.getpid())
-    stamp = (callback.create_time(), callback.pid)
-    target = selected(cwd, environment)
-    target.path.parent.mkdir(parents=True, exist_ok=True)
-    private_runtime(target)
-    path = _view_path(target, identity)
-    with mutation_lock(target, budget.remaining()):
-        previous = _json(path) if path.exists() else None
-        if previous and tuple(previous["callback"]) >= stamp:
-            return None  # Delayed/duplicate observation cannot revive an older view.
-        generation = (
-            previous["generation"]
-            if previous and previous["native_id"] == sid
-            else uuid.uuid4().hex
-        )
-        model_id = payload["model"].get("id") if isinstance(payload.get("model"), dict) else None
-        value = {
+    phases = {"parent_ms": None, "prepare_ms": None, "lock_ms": None, "lock_entered": False}
+    phase, phase_started = 0, None
+    try:
+        if not isinstance(payload, dict) or payload.get("version") != VERSION:
+            raise HistoryConflict("Antigravity status payload version is unverified")
+        phase = 1
+        phase_started = time.monotonic()
+        process, cwd, home, environment = parent(payload)
+        now = time.monotonic()
+        phases["parent_ms"] = int((now - phase_started) * 1000)
+        phase, phase_started = 2, now
+        sid = payload.get("conversation_id")
+        if sid != "":
+            session_id(sid)
+        if payload.get("session_id", sid) != sid:
+            raise HistoryConflict("Antigravity status identity aliases disagree")
+        identity = ProcessIdentity(process.pid, process.create_time())
+        callback = _process(os.getpid())
+        stamp = (callback.create_time(), callback.pid)
+        target = selected(cwd, environment)
+        target.path.parent.mkdir(parents=True, exist_ok=True)
+        private_runtime(target)
+        path = _view_path(target, identity)
+        now = time.monotonic()
+        phases["prepare_ms"] = int((now - phase_started) * 1000)
+        phase, phase_started = 3, now
+        with mutation_lock(target, budget.remaining()):
+            phases["lock_entered"] = True
+            previous = _json(path) if path.exists() else None
+            if previous and tuple(previous["callback"]) >= stamp:
+                return None  # Delayed/duplicate observation cannot revive an older view.
+            generation = (
+                previous["generation"]
+                if previous and previous["native_id"] == sid
+                else uuid.uuid4().hex
+            )
+            model_id = (
+                payload["model"].get("id") if isinstance(payload.get("model"), dict) else None
+            )
+            value = {
+                "version": 1,
+                "native_id": sid,
+                "process": asdict(identity),
+                "cwd": str(cwd),
+                "home": str(home),
+                "target": str(target.path),
+                "generation": generation,
+                "callback": list(stamp),
+                "state": payload.get("agent_state"),
+                "model_id": model_id if isinstance(model_id, str) else None,
+            }
+            if previous and "checkpoint" in previous:
+                # First original Core authority stays immutable across same-process switches.
+                value["checkpoint"] = previous["checkpoint"]
+            if previous and previous["generation"] == generation and "pending_stop" in previous:
+                value["pending_stop"] = previous["pending_stop"]
+            atomic_json(path, value)
+        now = time.monotonic()
+        phases["lock_ms"] = int((now - phase_started) * 1000)
+        phase, phase_started = 4, now
+        if not sid:
+            return None
+        context = {
             "version": 1,
             "native_id": sid,
-            "process": asdict(identity),
-            "cwd": str(cwd),
             "home": str(home),
             "target": str(target.path),
+            "view": str(path),
             "generation": generation,
-            "callback": list(stamp),
-            "state": payload.get("agent_state"),
-            "model_id": model_id if isinstance(model_id, str) else None,
+            "process": asdict(identity),
         }
-        if previous and "checkpoint" in previous:
-            # First original Core authority stays immutable across same-process switches.
-            value["checkpoint"] = previous["checkpoint"]
-        if previous and previous["generation"] == generation and "pending_stop" in previous:
-            value["pending_stop"] = previous["pending_stop"]
-        atomic_json(path, value)
-    if not sid:
-        return None
-    context = {
-        "version": 1,
-        "native_id": sid,
-        "home": str(home),
-        "target": str(target.path),
-        "view": str(path),
-        "generation": generation,
-        "process": asdict(identity),
-    }
-    owner_context = "antigravity-owned-v1:" + json.dumps(
-        context, sort_keys=True, separators=(",", ":")
-    )
-    session = NativeSession(
-        "antigravity",
-        sid,
-        cwd,
-        history_path=home / ".gemini/antigravity-cli/conversations" / (sid + ".db"),
-        owner=RuntimeOwner("", identity, owner_context),
-        history_context=read_context.encode(NativeSession("antigravity", sid, cwd), home),
-    )
-    if environment.get("TMUX_PANE"):
-        from ...tmux import TmuxTransport
-
-        # Optional pane discovery must leave time for ordinary registration.
-        endpoints = TmuxTransport().discover_current(
-            session, environment, min(0.1, budget.remaining() / 4)
+        owner_context = "antigravity-owned-v1:" + json.dumps(
+            context, sort_keys=True, separators=(",", ":")
         )
-        session = replace(session, endpoints=endpoints)
-    return DiscoverResult(
-        session, ("native statusLine ID", "pinned original parent", "captured profile")
-    )
+        session = NativeSession(
+            "antigravity",
+            sid,
+            cwd,
+            history_path=home / ".gemini/antigravity-cli/conversations" / (sid + ".db"),
+            owner=RuntimeOwner("", identity, owner_context),
+            history_context=read_context.encode(NativeSession("antigravity", sid, cwd), home),
+        )
+        if environment.get("TMUX_PANE"):
+            from ...tmux import TmuxTransport
+
+            # Optional pane discovery must leave time for ordinary registration.
+            endpoints = TmuxTransport().discover_current(
+                session, environment, min(0.1, budget.remaining() / 4)
+            )
+            session = replace(session, endpoints=endpoints)
+        return DiscoverResult(
+            session, ("native statusLine ID", "pinned original parent", "captured profile")
+        )
+    except Exception as error:
+        # Only fixed timings of work already performed; never replace the error.
+        with contextlib.suppress(Exception):
+            if phase in (1, 2, 3):
+                phases[("parent_ms", "prepare_ms", "lock_ms")[phase - 1]] = int(
+                    (time.monotonic() - phase_started) * 1000
+                )
+            error._antigravity_observe = {"phase": phase, **phases}
+        raise
 
 
 def context(session):

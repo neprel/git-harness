@@ -902,3 +902,49 @@ watchdogs, not the old45s or wrapper truncation. This does not prove the larger
 fixture policy fixes all earlier cause chains; previous empty-RPC/post-model
 uncertainty remains historical. Do not retry/repair guessed deadlines from this
 result without source assessment. All prior failures retained; TASK028work/016held.
+
+
+### Existing-proof assessment and passive observation scope — manager/1
+
+Reviewer independently verified run46892565887/artifact15610757115 and digest.
+OBSERVE's internal one-second budget expired; the retained innermost remaining
+site does not distinguish parent observation, preparation or mutation-lock work.
+No hash-cost, model or lock defect is demonstrated. Preserve configured hook3
+and all product deadlines/guards; no guessed timeout increase or hash caching.
+Authorize minimal passive fixed caller-site above remaining and fixed elapsed
+parent/prepare/lock phases for operations already performed. Reuse bounded
+reports, disclose no paths/content/credentials, add no probes/native requests.
+Developer submits coherent source and focused controls to original reviewer.
+Manager coordinates further actual validation after source review; no dispatch
+now, no accepted native outcome, TASK028 work and TASK016 held.
+
+
+Reviewer source precision: failing JSON is status-line registration.main, with
+outer min(DEFAULT15,1s), separate from configured3s SessionStart/Stop callbacks.
+The innermost remaining site can originate before observe entry, before its
+mutation lock or at optional pane observation. mutation_lock has its own
+monotonic lock_timeout, so remaining120 does not demonstrate lock acquisition
+timeout. Preserve status1/configured hooks3; passive caller identity must
+distinguish the already-executed sites without changing their behavior.
+
+
+### Observe source assessment and minimal phase facts — developer/1
+
+Mapped failed stage: status bridge min(DEFAULT15,1s), not configuredStop3. Valid
+observe path has one full239817072B parent hash plus required ancestry/UID/cwd/env/
+birth and target/runtime prep, then Budget.remaining BEFORE mutation_lock. Direct
+lock timeout raises elsewhere, not remaining120. Outer main pre-entry and optional
+pane sites remain ambiguous until caller; no existing per-operation timing/raw
+callback records retained in job log. No demonstrated hash/lock/model cause or
+justification to remove/cache guards/change deadlines.
+Authorized passive caller+phase fields now preserve exact exception/return/Budget
+and user delegation. Runtime records only already-performed parent/prepare/lock
+elapsed work on error; private metadata, no new native/OS query/hash/request.
+Existing callback error JSON gains caller/private record, controller exports closed
+codes/ms/lock-entered only. Unknown/malformed/private values filtered.
+Final549PASS11.62s/Ruff5; whole runtime/registration/controller AST passive reversal
+matchdc78182e; native/hook/all fixture bounds/workflows byte-unchanged. Worst
+augmented retained record2009<2048. Details/source map/reproduction/evidence:
+`probes/TASK-028/agy-observe-phases.md` and linked controls/logs.
+Submit exact source original reviewer partial consultation before manager's next
+validation if needed. Native/push/dispatch/retry0; priorFAILs retained,028WORK/016HELD.

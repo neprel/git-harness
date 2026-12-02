@@ -120,6 +120,32 @@ def callback_failure_facts(facts):
         "callback_site_line": site[1] if type(site[1]) is int else None,
         "callback_site": next((i for i, name in enumerate(sites, 1) if site[0] == name), 0),
     }
+    caller = last.get("caller")
+    if isinstance(caller, list) and len(caller) == 2:
+        callers = ("main", "observe", "mutation_lock", "native_parent", "parent", "private_runtime")
+        result["callback_caller"] = next(
+            (i for i, name in enumerate(callers, 1) if caller[0] == name), 0
+        )
+        result["caller_line"] = caller[1] if type(caller[1]) is int else None
+    phases = last.get("observe")
+    if (
+        isinstance(phases, dict)
+        and set(phases) == {"phase", "parent_ms", "prepare_ms", "lock_ms", "lock_entered"}
+        and type(phases["phase"]) is int
+        and 0 <= phases["phase"] <= 4
+        and type(phases["lock_entered"]) is bool
+        and all(
+            value is None or type(value) is int and value >= 0
+            for key, value in phases.items()
+            if key.endswith("_ms")
+        )
+    ):
+        result.update(
+            {
+                "observe_phase": phases["phase"],
+                **{key: value for key, value in phases.items() if key != "phase"},
+            }
+        )
     return result
 
 
@@ -1122,6 +1148,15 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                                 assert set(fact) in (
                                     {"pid", "stage", "result"},
                                     {"pid", "stage", "error", "site", "budget_expired"},
+                                    {
+                                        "pid",
+                                        "stage",
+                                        "error",
+                                        "site",
+                                        "budget_expired",
+                                        "caller",
+                                        "observe",
+                                    },
                                 )
                                 status_facts.append(fact)
                 report["status_callback_facts"] = status_facts

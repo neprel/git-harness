@@ -304,6 +304,106 @@ def test_status_reports_actual_expired_budget_and_preserves_delegate(source, mon
     assert fact["error"] == "GitHarnessError"
     assert fact["site"][0] == "remaining"
     assert fact["budget_expired"] is True
+    assert fact["caller"][0] == "main" and fact["observe"] == {}
+
+
+@pytest.mark.parametrize("failure", ["parent", "prepare", "pre_lock", "lock", "locked_body"])
+def test_observe_failure_keeps_error_and_fixed_existing_phase_elapsed(source, monkeypatch, failure):
+    from contextlib import contextmanager
+
+    from git_harness.activation import Budget
+    from git_harness.errors import GitHarnessError
+
+    clock = iter([10.0, 10.125, 10.375, 10.5])
+    monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+    error = GitHarnessError("private_test", "PRIVATE_OBSERVE_VALUE")
+    calls = []
+    original_parent = runtime.parent
+
+    def parent(payload):
+        calls.append("parent")
+        if failure == "parent":
+            raise error
+        return original_parent(payload)
+
+    monkeypatch.setattr(runtime, "parent", parent)
+    if failure == "prepare":
+
+        def selected(*args):
+            raise error
+
+        monkeypatch.setattr(runtime, "selected", selected)
+    elif failure == "pre_lock":
+        monkeypatch.setattr(runtime, "Budget", lambda timeout: Budget(0))
+    elif failure == "lock":
+
+        @contextmanager
+        def locked(*args):
+            calls.append("lock")
+            raise error
+            yield
+
+        monkeypatch.setattr(runtime, "mutation_lock", locked)
+    elif failure == "locked_body":
+
+        def publish(*args):
+            raise error
+
+        monkeypatch.setattr(runtime, "atomic_json", publish)
+    with pytest.raises(GitHarnessError) as raised:
+        runtime.observe(source.payload)
+    if failure != "pre_lock":
+        assert raised.value is error
+    facts = raised.value._antigravity_observe
+    phase = {"parent": 1, "prepare": 2}.get(failure, 3)
+    assert facts["phase"] == phase and facts["lock_entered"] is (failure == "locked_body")
+    assert facts["parent_ms"] == 125
+    assert facts["prepare_ms"] == (250 if phase == 3 else 250 if phase == 2 else None)
+    assert facts["lock_ms"] == (125 if phase == 3 else None)
+    assert calls == (["parent", "lock"] if failure == "lock" else ["parent"])
+    assert "PRIVATE" not in json.dumps(facts)
+
+
+def test_observe_diagnostic_failure_cannot_replace_original_exception(source, monkeypatch):
+    error = HistoryConflict("PRIVATE_ORIGINAL")
+    count = []
+
+    def clock():
+        count.append(True)
+        if len(count) > 1:
+            raise ValueError("PRIVATE_DIAGNOSTIC_FAILURE")
+        return 10.0
+
+    def parent(payload):
+        raise error
+
+    monkeypatch.setattr(runtime, "parent", parent)
+    monkeypatch.setattr(runtime, "time", SimpleNamespace(monotonic=clock))
+    with pytest.raises(HistoryConflict) as caught:
+        runtime.observe(source.payload)
+    assert caught.value is error
+
+
+def test_inner_observe_budget_caller_and_phases_preserve_status_delegation(
+    source, monkeypatch, capsys
+):
+    import io
+
+    from git_harness.activation import Budget
+    from git_harness.harnesses.antigravity import registration
+
+    raw = json.dumps(source.payload).encode()
+    monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
+    monkeypatch.setattr(runtime, "Budget", lambda timeout: Budget(0))
+    seen = []
+    monkeypatch.setattr(
+        registration, "delegate", lambda command, data: seen.append((command, data))
+    )
+    registration.main(["--delegate", "original"])
+    assert seen == [("original", raw)]
+    facts = json.loads(capsys.readouterr().err.split("is unverified: ", 1)[1])
+    assert facts["site"][0] == "remaining" and facts["caller"][0] == "observe"
+    assert facts["observe"]["phase"] == 3 and facts["observe"]["lock_entered"] is False
 
 
 def test_selective_status_configuration_preserves_user_fields_command_and_noop(tmp_path):
