@@ -2692,3 +2692,20 @@ stdlib closedstream/exactfirstline/emptystdout/return1 verified. Registration47P
 [Evidence](../../../../probes/TASK-028/pi-helper-classification.md#source-return-r1-closed-optional-stderr).
 Originalreviewer re-review beforemanageractual. No Native/run/query/budget/guard/
 framework/causeclaim; TASK028WORK/016held/oldproofs/LICENSE retained.
+
+
+### Pi helper classification R1/coherent independent partial acceptance — reviewer/1
+
+R1closed/coherent44dbfbd9 SOURCE/CONTROLS accepted with60f/f967. Independent
+archive602PythonPASS7.72s/27JSsourcePASS/Ruff+format4/build+resourcebytes/full
+isolated29distributionPASS. Actualimmutablemain close-stream outcomes f967exit1/
+60fValueError/44dbexit1 verified with exactfirstline/emptystdout; optionalwrite
+onlycatch addedValueError. WholePython/controllerAST+entireextensionbytes reverse
+to baseline afterprivateclassification/parser/warningscalars; allotherguards/
+queries/reads/clocks/stdio-success/5000/165/bounds unchanged. Closed metadata/
+unknown/type/range/fallback/privacy/noextraquery/oneattempt controlsPASS. Site/
+caller lastKNOWNmoduleframes, renderedmetadata lastMATCHINGwarning, notabsolute
+innermost/immediate/current/fatal proof. Evidence
+`probes/TASK-028/pi-helper-classification-review.md` plusJSON/3R1logs. No Native/
+run/retry/productfix/SDKtitle/causeclaim; priorPiFAIL/Agy902/OC11878 retained/
+028WORK/PiCodexClaude+cyclepending/016held; owner+peerchanges untouched.

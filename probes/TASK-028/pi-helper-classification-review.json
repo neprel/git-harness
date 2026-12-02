@@ -1,0 +1,46 @@
+{
+  "result": "passed",
+  "base": "f967a2e9",
+  "whole_python_execution_ast_restored": true,
+  "whole_extension_bytes_restored": "only private error parser/validation/warning metadata removed",
+  "whole_controller_execution_ast_restored": true,
+  "all_other_guards_queries_clocks_stdio_success_protocol_budgets_unchanged": true,
+  "private_stderr_change": "optional fixed six-integer diagnostic line; original first line/exit preserved",
+  "public_runtime_interfaces_changed": false,
+  "native_invocations": 0,
+  "source_revision": "44dbfbd9",
+  "r1_product_only_optional_closed_stream_catch": true,
+  "python_tests": {
+    "passed": 602,
+    "seconds": 7.72
+  },
+  "js_source_tests": {
+    "passed": 27,
+    "skipped": 0
+  },
+  "ruff_and_format_files": 4,
+  "r1_closure": {
+    "f967a2e9": {
+      "exit": 1
+    },
+    "60f44d1d": {
+      "raised": "ValueError"
+    },
+    "44dbfbd9": {
+      "exit": 1
+    }
+  },
+  "resources": {
+    "git_harness/harnesses/pi/registration.py": "eca3507dda5d8dee43848af9cb6df6aff274071b9e31e310d0aca5a0b26be45d",
+    "git_harness/harnesses/pi/extension.ts": "3669b3c52087533438cc6d4a23da9c34e9fee470f00bbb4bcb0a3a79760028b0"
+  },
+  "distribution": {
+    "artifacts": [
+      "git_harness-1.0.0-py3-none-any.whl",
+      "git_harness-1.0.0.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "source_only": true
+}
