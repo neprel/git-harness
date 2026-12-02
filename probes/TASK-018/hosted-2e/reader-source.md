@@ -125,3 +125,31 @@ reader-private-hashes.json retains737Bprivatehash/mode withoutscreencontent.
 EndpointFD qualifications remain; no wrongreader/handler/bytevalue/semanticinput
 claim or further Native. TENpositives excluded. See findings.md; independent
 actualassessment pending.
+
+
+## Independent actual reader4ad/e2d evidence assessment — reviewer/1
+
+Qualified actual result is ONE ordinary FAIL,0 errors/skips. Selection/image,
+aggregate/per-client reports, driver/inner exits1, private/report exports0,
+removal0 and recorded absence agree. Independent image-filtered inventory is
+empty. [Checked facts and private-screen hash](review-reader-actual.json).
+
+Both endpoint snapshots report incomplete=false. Their recorded durations are
+about16.4ms and24.6ms; the same Native PID52/birth and TTY descriptors0,1,2,7,8,9
+are present. One Enter-dispatch interval precedes failure. The exported summary
+records PTY master PID34/fd5 writev1 call/1 byte and Native PID52/fd7 read1 call/
+1 byte within the selected window. No other sampled positive reads are reported.
+The raw trace was not exported and cannot be independently reparsed here; counts
+are qualified outputs of the previously controlled parser. Endpoint matching
+retains FD-lifetime/unsampled-thread/process limitations. Aggregate counts do not
+preserve individual call order, byte value or a causal write/read pairing.
+
+The private737-byte screen matches its recorded SHA and0600 permissions; exact6ea
+recognizer returns option2, Continue without. Timeout remains onboard537. Thus
+fd0-only zero was insufficient to describe Native input, but the new result does
+not prove semantic Enter acceptance, a wrong reader or Native handler defect.
+No actual empty composer or ordinary pass is established. Source-only comparison
+with accepted input recipes can inform a concrete next step. No unchanged-case
+retry, arbitrary delay/key/config/TTY or product correction is authorized by this
+assessment. TEN positives/Agy/global cycle and all failed records remain intact;
+expanded alias case never ran. Reviewer Native/model executions:0; whole018 open.

@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actualreader4ad/e2d ONEFAIL0errors-skips independentlyqualified.
+Selection/reports/exits/export-private-rm0/absence +emptyimageinventory verified.
+Bothsnapshots incompleteFALSE/16.4+24.6ms; Native52/samebirth/TTYfds0,1,2,7,8,9.
+Exportedcounts master34/fd5 writev1B +Native52/fd7 read1B inONEEnter-to-failure
+window; no other sampledpositive reads. AggregateNOTindividualorder/bytevalue/
+causalpair/fullinput/FDlifetime proof; rawtrace notindependentlyreparsed. Private
+737B SHA/0600 exactContinue2/onboard537Timeout persists. fd0blindspot confirmed,
+notwrongreader/semanticEnter/handlercause/PASS. reader-source/task+review-reader-
+actual.json saved. Source-only acceptedrecipecomparison next/no automaticretry/
+keysconfigTTYproductfix. TENpositives/Agy/cycle excluded/allFAILskept. Reviewer
+Native/model0/whole018OPEN/preserveowner-peerfiles.
+
 CURRENT TASK018 reader probe4ad98dce/imagee2d1fd05 qualifiedSOURCE/IMAGE PASS.
 Independent PythonPTY masterwrite+dupreadv/parsernegatives,4probe hashes/bootstrap/
 ONEcollect/innercompile/D1cleanupAST pass.391works6ea/111runtime/wheel237d/pins/

@@ -1157,3 +1157,17 @@ fd7 ONEread1byte; bothsnapshots completeflagsFALSE. Priorfd0blindspot confirmed;
 no sampledwrongreader positive, no semanticEnter/handler/cause proof. Private
 MCPmenuunchanged/onboard537timeout, no retry/keys/config/runtime change. TEN
 positives excluded; originalactualassessment requested.018OPEN/016waits.
+
+
+### Independent actual owned-reader assessment — reviewer/1
+
+Qualified4ad/e2d ONE ordinary FAIL/0 errors-skips; selection/reports/exits,
+exports/removal/absence and independent empty inventory verified.
+[Assessment and hash facts](../../../../probes/TASK-018/hosted-2e/reader-source.md).
+Both snapshots incomplete=false; sampled master34/fd5 writev1 byte and Native52/
+fd7 read1 byte reported in dispatch-to-failure window. Aggregate counts do not
+prove byte/order/causal pairing/FD lifetime/full input coverage; raw trace not
+independently reparsed. Private737B same known Continue menu/onboard537 timeout.
+fd0-only blind spot confirmed; no wrong-reader/semantic Enter/cause proof or pass.
+Source-only accepted-recipe comparison next, no automatic retry/workaround;
+TEN positives/Agy/cycle preserved. Reviewer Native0/whole018 remains open.
