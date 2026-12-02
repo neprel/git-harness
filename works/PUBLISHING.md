@@ -67,8 +67,9 @@ The portable Linux/macOS Python3.11/3.12/3.13 jobs, pinned native foundation,
 actual adapter acceptance and shared integration gates remain required for the
 advertised support. The local TASK-015 strategy is twenty synthetic actual-Core/
 owning-codec directions, accepted per-adapter native proofs and one all-five
-Core native cycle. One cycle is not twenty native pair passes. Current acceptance
-map/hosted provisioning gaps keep TASK-018 open; see [test guide](docs/testing.md).
+Core native cycle. One cycle is not twenty native pair passes. These required
+native gates and the build-only release path have hosted verification; each
+release must pass its exact-commit gates. See [test guide](docs/testing.md).
 Passing version-only checks or executable-reference metadata is not acceptance.
 
 The build verifies wheel/sdist metadata, clean installs, licenses, resources and

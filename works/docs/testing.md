@@ -39,7 +39,7 @@ that subprocess coverage is not merged into the parent coverage report.
 | FEATURE-002 R4 launch | `integration/test_run_command.py`, `integration/test_launch_handoff.py`, `unit/test_launch.py`, `unit/test_identity_environment.py` | Real owned Python foreground children, new/same/cross-harness resume through synthetic adapters, read-only print, separate duplicate lease, init registration without deadlock, fresh restored-owner handoff probe, stale/PID-reuse rejection, inherited cwd/config and stripped identity, native exit/signal status and missing-init warning without child lifetime bound. No real harness or inference. |
 | FEATURE-006 R1/R2/R4-R6 config/prime | `unit/test_configuration.py`, `unit/test_invocation.py`, `integration/test_config_command.py`, `integration/test_prime.py` | Managed text/ignore blocks, literal custom names and persistent history visibility, selective owned-hook/resource upgrade with unrelated matcher/order preservation, invalid JSON/structures/paths and collision refusal, symlinks/modes and file races, dry-run/repeated installs, supported/default/explicit selection, custom shared config plus independent nested launch instructions, isolated runtime version/origin/code guard, <=200-word parser-checked prime, clean-wheel installed fixture/resources/guard checks. Native trust/timeouts/inheritance remain per-adapter verification. |
 | FEATURE-004 R2/R3 and FEATURE-001 R6 timer | `unit/test_timers.py`, `unit/test_worker_session.py`, `integration/test_timer.py` | Cron/interval defaults and validation, first tick, monotonic phase and clock jumps, scheduled UTC/DST gaps and folds, full timezone-rule alias identity, bounded coalescing/latest pending tick, busy/unknown/offline/reconnect/uncertain/owner checks, actual foreground/background/dedup/stop/Ctrl+C and explicit logs with synthetic adapters. No native/inference claim. |
-| FEATURE-006 R5 resources | `integration/test_interfaces.py` and TASK-002 installed-wheel inspection | Package-relative placeholder resources; no working hooks/plugin/extension claimed. |
+| FEATURE-006 R5 resources | `integration/test_interfaces.py`, per-adapter configuration tests and `scripts/verify_distribution.py` | Installed harness-local hooks/plugins/extensions, selective installation and packaged resource/notice checks. Native compatibility retains the per-adapter boundaries below. |
 | FEATURE-011 R4/R6 layout/test foundation | `integration/test_interfaces.py`, `tests/conftest.py`, pyproject marker/coverage config | Explicit interfaces, isolated default tests, dev-only pytest/coverage/ruff and locked uv environment. Full requirement-to-test map grows with implemented tasks. |
 | FEATURE-011 R1/R6 fake time/processes/corpus | `unit/test_foundation.py`, `unit/test_fixture_corpus.py` | Literal fake executables, clean homes, bounded forced worker cleanup, wall rollback versus monotonic time, immutable four-harness native corpus and explicit lifecycle/failure scenarios. Actual product parsing follows adapter tasks. |
 | FEATURE-004 R1/R3 watcher and FEATURE-001 R6 defaults | `unit/test_watcher_batches.py`, `unit/test_watcher_options.py`, `unit/test_watcher_runtime.py`, `unit/test_watcher_command.py`, `integration/test_watcher.py` | Hidden/component globs, both move endpoints, exclusions, default/override timing, ordered bounded batches/rescan, native loss/root recreation, real foreground/background watchdog processes, own-log exclusion/notice and move, other logs, current enrollment, busy/unknown/offline/owner change and no retry after uncertain admission. Synthetic adapter only, no inference. |
@@ -75,7 +75,7 @@ subset, not an implementation of every provider API feature.
 
 ## Explicit native entry point
 
-Provision first on a **clean Linux x86_64 runner**, with network access for
+Provision first on a **clean Linux ARM64 runner**, with network access for
 dependency installation only. `unshare` (util-linux), user/PID/network namespace
 support and `strace` are OS prerequisites; use hosted-runner provisioning in
 TASK-018. No preinstalled harness, local model, account or key is required.
@@ -83,22 +83,31 @@ TASK-018. No preinstalled harness, local model, account or key is required.
 ```sh
 uv sync --locked --dev
 uv run --locked python scripts/provision_native.py --destination /tmp/NEW_NATIVE_ROOT --client codex
-uv run --locked python scripts/run_native.py --manifest /tmp/NEW_NATIVE_ROOT/manifest.json --client codex
 ```
 
-Choose `codex`, `claude`, `opencode` or `pi`. Exact candidate pins are Codex
-0.165.0 (TASK-011 candidate; 0.144.4 fixtures remain historical), Claude 2.1.295 (TASK-012 candidate; 2.1.209 fixtures remain historical), OpenCode 2.0.23 and Pi 0.80.6. Node 22.19.0 downloads
+Provisioning is data-only. Run the client checks below only inside the private
+offline Docker environment prepared by the native workflow, with its provisioned
+manifest and private paths; do not run them against host-installed clients.
+
+```sh
+uv run --locked --offline --no-sync python scripts/run_native.py --inside --manifest /opt/native/manifest.json --client codex --suite foundation
+```
+
+Choose `codex`, `claude`, `opencode`, `pi` or `antigravity`. Exact pins are Codex
+0.165.0 (0.144.4 fixtures remain historical), Claude 2.1.295 (2.1.209 fixtures remain historical), OpenCode 2.0.23, Pi 0.80.6 and Antigravity1.5.20. Node 22.19.0 downloads
 from nodejs.org with committed SHA-256 values. Per-client npm lockfiles pin
 transitive public-registry integrity. `npm ci --ignore-scripts` installs only
 under a new private destination; provisioning executes no harness. Existing
 destinations are refused, including partial attempts. Native execution verifies
 the lock/binary hashes and versions again under confinement.
 
-Native Linux arm64 provisioning selects all four locked candidates, using the same
+Native Linux arm64 provisioning selects the four npm-locked clients, using the same
 Node/client versions and a separately verified official Node archive. Claude uses
 its already locked glibc optional package without postinstall scripts. OpenCode
 selects its already locked glibc ARM executable directly. Pi selects its existing
 Node entry through `.bin/pi`, with Node22.19.0 and dependency locks unchanged.
+Antigravity uses its separately pinned official standalone artifact. Actual client
+execution, including version checks, stays inside private offline Linux Docker.
 Artifact selection does not establish native compatibility or adapter support.
 OpenCode's opt-in adapter tests are in `tests/native/test_opencode.py`, reusing
 the TASK-013 controllers for root/child lifecycle, idle/busy delivery and cleanup,
@@ -128,21 +137,19 @@ After provisioning, select the mapped adapter cases from `works/` under the same
 confinement:
 
 ```sh
-uv run --locked python scripts/run_native.py --suite adapter --client opencode --manifest /tmp/NEW_NATIVE_ROOT/manifest.json
+uv run --locked --offline --no-sync python scripts/run_native.py --inside --suite adapter --client opencode --manifest /opt/native/manifest.json
 ```
 
 `--suite adapter` and `--suite acceptance` select each client's independent lifecycle
 cases. The obsolete incoming-native-pair maps are replaced by one shared native
 cycle and a separate twenty-route synthetic cohort in `tests/native/acceptance.json`.
 The shared cycle is not launched once per client job. `check_native_acceptance.py`
-checks these executable references and all five clients' lifecycle mappings; it
-currently fails for unfilled Claude busy_queue/nested_layout and Antigravity mappings.
-The local cycle already verifies Claude nested receiving/registration in its
-tested mode. A missing map entry is not proof of missing behavior; TASK-018 must
-compare accepted evidence with each exact case requirement before promotion. A map
-reference is not execution evidence. Hosted all-five provisioning and the shared
-cycle job remain TASK-018 work; the existing four-client npm runner does not
-provision the separate Antigravity artifact. Adapter cases alone do not close
+checks these executable references and all five clients' lifecycle mappings.
+Claude busy coverage proves deferred refusal, not queue admission; the shared
+cycle verifies nested receiving/registration, not nested Channels delivery.
+Hosted all-five provisioning and the shared cycle are verified by the required
+CI and build-only release gates. A map reference alone is not execution evidence.
+Adapter cases alone do not close
 release acceptance. Shell discovery without the owned native
 plugin channel stays unsupported. macOS native support remains unadvertised and
 subject to its local verification gate.
@@ -199,7 +206,8 @@ The gate validates the current package, not a frozen product wheel or old report
 Installed-wheel origin/byte parity remain separate package checks. It retains
 bounded test-only observations of actual foreground/geometry/frame stages; these
 never alter native facts, public results or product functions. A passing ordinary
-case does not resolve ownerless import inactivity or complete Claude/TASK-018.
+case does not resolve ownerless import inactivity or replace the other required
+Claude and hosted acceptance cases.
 
 Claude's imported-context case is
 `tests/native/test_claude.py::test_imported_core_context`. Its file-only canonical
@@ -260,7 +268,7 @@ DEFERRED3 with no extra MAIN, per FEATURE-003 R2/FEATURE-008 R2. This proves saf
 refusal, not queue admission. Nested receiving and registration map to the single
 shared five-client cycle, dispatched only in the global run. This does not prove
 nested Channels delivery. Executable references and actual hosted results remain
-separate; TASK-018 hosted acceptance is open.
+separate; hosted acceptance runs this case together with the other required cases.
 
 Portable support tests cover strict HTTP/TLS request caps, normal consent,
 renderer boundaries with fakes, automatic suffix/prefix/source and worker refusal.
@@ -273,7 +281,12 @@ content-free split-exit regressions live in `tests/fixtures/claude/` and
 codec/parser, not an archived product. Original r8 driver/capsule FAILED remains
 preserved: its parser missed Native's unfinished/resumed exit_group(0). Separately
 reviewed raw actual state proves normal exit/automatic cleanup; the maintained
-parser requires matching PID/resume plus independent exit0 and handles that form.
+parent/hook parser requires matching PID/resume plus independent exit0 and handles
+that form. The worker parser also accepts an exact-PID zero unfinished entry
+followed by actual terminal exit0 in the required signal/hook/parent order;
+a nonreturning worker exit does not require a literal resume row. Channels-only
+strace `-q` preserves terminal status; payload suppression and destination audit
+remain enabled. No exit0 is inferred from a dead process alone.
 No Native rerun was used to repair an offline parser.
 
 Explicit development-channel selection must be at the start of native options,
@@ -309,7 +322,7 @@ accepted native/model runs solely for promotion. Original qualified evidence is
 tracked at [TASK-014](../../probes/TASK-014/final-acceptance-map.md), including the
 failed partial attempts and subsequent accepted reconciliation. Its version/OS
 boundaries remain explicit. Pi adapter case registration does not register
-cross-harness routes or close TASK-018 release/hosted verification.
+cross-harness routes or replace the required hosted release gates.
 
 ## Antigravity adapter acceptance
 
@@ -394,7 +407,8 @@ Pi0.80.6 and Antigravity1.5.20. Provisioning is separate from execution. Native
 execution requires private network-none Docker, controlled HOME/cwd/credentials,
 fixed loopback responses, finite request/time bounds, verified non-loopback denial
 including descendants, syscall audit and actual container removal. Never launch
-Codex or Claude on the host. Other platforms and hosted support remain unclaimed.
+Codex or Claude on the host. Other native platforms remain unclaimed; hosted
+acceptance uses the isolated Linux ARM64 execution below.
 Missing prerequisites or required skips fail; diagnostics are separate opt-in
 nodes and never an implicit extra replay. No paid inference is used.
 
@@ -406,7 +420,8 @@ full rerun. See [acceptance trace](../../probes/TASK-015/acceptance-map.md) and
 [qualified native evidence](../../probes/TASK-015/codex-close-diagnostic.md).
 Queue admission, clean/nested native layouts, lifecycle, fault/event/loss coverage
 and hosted release requirements remain independent. Claude busy deferral is not
-queue admission. TASK-018 and publication remain open.
+queue admission. Hosted CI and build-only release acceptance are verified
+separately. Publication remains an owner action.
 
 ### Hosted execution selection
 
@@ -428,5 +443,6 @@ apply. Only content-free summary JSON is uploaded; private Native state and raw
 transcripts stay in disposable containers. CI owns Native execution on PRs; Release
 PR runs portable build/install checks and skips its duplicate Native gate and
 release-artifact build. Manual build-only and tag Release execute all gates and
-produce exact tested artifacts; manual runs never publish. These are source selections, not an
-assertion that the current hosted jobs have passed.
+produce exact tested artifacts; manual runs never publish. Required jobs report
+their actual test counts and fail on missing prerequisites, required skips or
+failed assertions. Each release must pass the gates for its exact commit.

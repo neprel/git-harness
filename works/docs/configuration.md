@@ -12,8 +12,9 @@ The adapter owns its native file paths, schema, Python-built hook dictionaries
 and package resources. The shared command has no native installation branches.
 OpenCode 2.0.23 has a Linux TUI registration/probe integration, tested on Linux
 ARM64 from an installed wheel. Codex 0.165.0 hook configuration is verified only
-on Linux ARM64 for the explicit embedded TUI. Other native configuration remains
-unsupported.
+on Linux ARM64 for the explicit embedded TUI. Claude and Pi setup is described
+below; see [Antigravity setup](antigravity.md) for its configured native commands.
+Each adapter retains its documented version, platform and native trust limits.
 Portable/fake tests alone do not establish native compatibility.
 
 `config --harness codex` selectively merges Python-generated SessionStart and
@@ -172,8 +173,8 @@ root or the last configuration invocation's working directory as a session targe
 A native startup integration obtains verified per-runtime launch evidence and
 freezes that target for its lifecycle. Where a native client does not inherit ancestor config,
 the adapter must report exact tested local-link/explicit-config instructions;
-common code does not guess inheritance or native loading paths. Real native nested
-instructions remain unavailable until their adapters are verified.
+common code does not guess inheritance or native loading paths. Follow the
+adapter-specific nested setup below and in [Antigravity setup](antigravity.md).
 
 Ignore rules cover direct/conventional watcher/timer *.pid files, configured
 `.FILENAME.*` local runtime/temp namespaces and the helper's temporary config-file

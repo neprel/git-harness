@@ -88,3 +88,5 @@ Owner uploads1.0.0 manually, then sets project Trusted Publishing
 (neprel/git-harness, release.yml, pypi); subsequent owner-controlled version tags
 publish automatically after checks/build. No agent tag/upload/account action.
 Preserve all previous source, approvals, failed runs and Native limitations.
+
+Documentation audit: manager aaaebbac authorizes exact editorial corrections to five packaged docs; new tested archives required, oldac9artifact unchanged. documentation-scope.json traces obsolete claims to accepted015/018 and current features. Runtime/tests/scripts/workflows/dependencies/version unchanged; requirementmap passes. Original exactdocdiff review next, before newbuild. PyPI public JSON404 on2026-12-02 (not reservation; owner rechecks upload), pypi-name-check.json.

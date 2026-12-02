@@ -4,7 +4,7 @@ Deterministic CLI for local coding agent sessions. Product development runs
 from this `works/` directory; project specifications and task records live in
 the parent repository.
 
-This foundation build defines the CLI and typed adapter contracts. All ten
+The CLI uses typed command and adapter contracts. All ten
 commands provide help and validate arguments. `init` supports explicit registration
 and verified adapter discovery; `check` reports availability without mutation.
 `message` validates ownership and routes through the selected adapter, with
@@ -47,9 +47,9 @@ Core migration. With positively ended known backends, actual history commands ca
 use bounded native standalone helpers for the exact saved persistent database;
 strict cold previews refuse before native initialization. Core run after a normal
 backend stop is verified to resume the same SID and prior context, with a new
-turn and normal native service startup. macOS native integration and the full acceptance matrix are
-unfinished. See [configuration](docs/configuration.md) for the exact scope and
-TUI quit cleanup limits. Other native TypeScript integration remains a placeholder.
+turn and normal native service startup. macOS native integration is not advertised.
+See [configuration](docs/configuration.md) for the exact scope and TUI quit cleanup
+limits. OpenCode and Pi integration resources are included in the installed package.
 
 Codex 0.165.0 supports owned run/resume, native idle wake and busy queue, selective
 hook configuration and history import/export on the verified Linux ARM64 native
@@ -72,13 +72,16 @@ for native consent, original receipt, clear and captured-profile boundaries.
 | Harness | Verified native version/platform | Delivery scope |
 | --- | --- | --- |
 | Codex |0.165.0, Linux aarch64 | Owned native idle wake/busy queue |
-| Claude |2.1.295 glibc, Linux aarch64 | Owned idle safe tmux; busy refusal |
+| Claude |2.1.295 glibc, Linux aarch64 | Explicit Channels idle native delivery with uncertain admission; busy refusal; verified idle safe tmux fallback |
 | OpenCode |2.0.23, Linux aarch64 | Configured owned native queue |
 | Pi |0.80.6, Linux aarch64 | Existing TUI idle/busy follow-up; always uncertain admission (exit5) |
 | Antigravity |1.5.20, Linux aarch64 | Configured existing TUI native idle/busy delivery; narrow safe tmux fallback |
 
-These scopes do not establish support on other platforms/builds, all migration
-routes or hosted release acceptance. Native test fixtures provision Node22.19.0.
+Support is limited to the listed versions and configured modes. Portable CI runs
+on Linux and macOS with Python3.11/3.12/3.13; native acceptance runs in isolated
+Linux ARM64 Docker containers. History verification combines twenty synthetic
+Core/codec directions, per-adapter native proofs and one all-five native Core
+cycle, not twenty native pair runs. Native test fixtures provision Node22.19.0.
 
 Antigravity uses its pinned standalone artifact, configured native status command
 and local hooks. It supports exact-ID resume and native history transfer with
@@ -87,6 +90,8 @@ registration and an observed missed registered attempt can leave context only in
 Native history until explicit sync or a later paired turn. See
 [Antigravity setup and limitations](docs/antigravity.md), including the exact
 terminal layout and unobserved automatic-compaction identity boundary.
+Displayed trigger replies can be absent from Native persisted history and therefore
+from portable history; this is not a lossless copy of everything shown in the TUI.
 
 ```sh
 uv sync --locked --dev

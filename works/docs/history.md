@@ -4,7 +4,9 @@
 native transcripts. `sync` and `run` share its synchronization operations. All
 native compatibility requires adapter-specific verification; synthetic tests
 establish only the common contract. Linux OpenCode 2.0.23 reads and fresh imports
-have bounded installed-wheel evidence; full native route acceptance remains open.
+have bounded installed-wheel evidence. Cross-harness verification combines twenty
+synthetic Core/codec directions, per-adapter native proofs and one all-five native
+Core cycle; it does not claim twenty native pair executions.
 
 OpenCode imports prefer an already-running verified managed service in the
 requested profile. They create a fresh session through its official API, verify
@@ -33,8 +35,9 @@ a fresh SID, repeat reuse and Core same-harness continuation is verified. This
 is separate from the verified stopped-backend path: ordinary Core run resumes the
 same saved SID and context after bounded cold verification, then the native
 foreground command starts its normal replacement service. Cold import candidate
-recovery is verified once with a synthetic source. Different-harness routes and
-macOS native integration remain unfinished.
+recovery is verified once with a synthetic source. That individual import proof
+is separate from the cross-harness verification above. macOS native integration
+is not advertised.
 
 History is opt-in. Explicit `sync` (without `--dry-run`) or
 `HistoryStore.enable()` / `writer(create=True)` creates
