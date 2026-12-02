@@ -1141,3 +1141,16 @@ uncertainty. Distinguish normative bounds from incidental hardcoded limits;
 report a real approved-interface conflict before substantial change. No caching,
 new framework, source fix or new run authorized by this investigation alone.
 TASK028 WORK/TASK016 held; previous watcher/checkpoint gaps unresolved.
+
+### Internal callback budget provenance/proposal — developer/1
+
+Manager requested source-only decision after repeated measured parent block
+exceeded1s. `probes/TASK-028/agy-callback-budget-decision.md` maps requirements,
+introducing commits85d67dbe/150f9c8b and retained Native5s/managedStop3 evidence.
+No approved numeric1s requirement found; existing public15s is distinct. Proposed
+minimum: only both internal min(DEFAULT,1) caps -> min(DEFAULT,3), one shared
+remaining budget on both OSes; keep Native5/configuredStop3/public defaults and
+all hash/owner/model/history/uncertainty guards. Explicit tradeoff: nominal status
+delegation reserve4->2s, Stop3 includes startup, whole checkpoint may still exceed
+3; no success/durability claim. Original reviewer consulted; manager decision
+before source implementation. No product edits, native/push/dispatch/run.

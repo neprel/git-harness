@@ -1,3 +1,15 @@
+# CURRENT TASK028 source-only callback budget proposal pending manager decision
+
+Actual46904095756 FAILED2/2 evidence bfdbca11; parent1544/1336ms >private1s.
+No numeric1s spec; introduced85d67dbe/150f9c8b engineering reserveinsideNative5.
+Propose ONLY bothregistration min(DEFAULT,1)->min(DEFAULT,3), bothOS/sharedremaining
+budget/Native5/managedStop3/public15 unchanged. Nominalstatusdelegate reserve4->2s;
+Stop3includesstartup/extracurrenthashmayexceed3 =>no guaranteeofwholePASS.
+Fullhash/owner/model/source/uncertainty/historyguards unchanged/no caching.
+Decisionnote probes/TASK028/agy-callback-budget-decision.md andtask; originalreviewer
+consulted/managernotified. NO productimplementation authorizedyet/no run/push.
+Await manager source-scope decision beforeediting; oldFAILs/028WORK/016HELD.
+
 # CURRENT TASK028 run46904095756 FAIL2/2 before watcher/checkpoint
 
 Exactreadya6b1abc4/art15617912030 ZIPc6fc0556 verified/safehosted-intel-agy-watcher.
